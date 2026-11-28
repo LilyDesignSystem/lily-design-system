@@ -38,7 +38,7 @@
   <title>Lily Design System&trade;</title>
   <meta
     name="description"
-    content="Lily&trade; is a free, open-source, accessible, headless design system with {LILY_COMPONENTS.length} components across HTML, Svelte, React, Vue, Angular, Blazor, and Nunjucks."
+    content="Lily&trade; is a free open-source user-centered headless design system with {LILY_COMPONENTS.length} components across HTML, Svelte, React, Vue, Angular, Blazor, and Nunjucks."
   />
 </svelte:head>
 
