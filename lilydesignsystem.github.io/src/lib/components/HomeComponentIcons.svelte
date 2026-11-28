@@ -15,7 +15,7 @@
         ["search-picker", "Search"],
         ["settings-picker", "Settings"],
         ["theme-picker", "Theme"],
-        ["more", "More", "/components/"],
+        ["more", "More", "/components/", " components"],
     ] as const;
 </script>
 
@@ -23,7 +23,7 @@
     class="component-icon-row"
     aria-label={label}
 >
-    {#each components as [slug, name, href] (slug)}
+    {#each components as [slug, name, href, hidden] (slug)}
         <li>
             <a
                 class="framework-icon-link"
@@ -36,7 +36,10 @@
                     width="40"
                     height="40"
                 />
-                <span lang="en">{name}</span>
+                <span lang="en"
+                    >{name}{#if hidden}<span class="component-icon-hidden">{hidden}</span
+                        >{/if}</span
+                >
             </a>
         </li>
     {/each}
@@ -68,6 +71,16 @@
     }
     .component-icon-row > li::marker {
         content: none;
+    }
+    /* More's link says what it opens, "More components", with the second word hidden from view (Lighthouse's link-text
+       audit, tasks.md P50-T20). */
+    .component-icon-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
     /* Right to left starts the row at the right edge, so centring it mirrors. */
     .component-icon-row:dir(rtl) {

@@ -99,3 +99,27 @@ jobs:
             lilydesignsystem.github.io/test-results/
           if-no-files-found: ignore
           retention-days: 14
+
+  # Lighthouse on the docs site against its recorded baseline (tasks.md P50-T20).
+  lighthouse:
+    name: docs site Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: lilydesignsystem.github.io/pnpm-lock.yaml
+      - name: Install
+        working-directory: lilydesignsystem.github.io
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright's Chromium
+        working-directory: lilydesignsystem.github.io
+        timeout-minutes: 15
+        run: pnpm exec playwright install --with-deps chromium
+      - run: bin/ci --job lighthouse

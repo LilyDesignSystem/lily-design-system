@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// bin/check-lighthouse — Lighthouse on the docs site against a recorded baseline that may not fall (tasks.md P50-T20).
+//
+// Serves the built site (lilydesignsystem.github.io/build, from the site's build), runs Lighthouse on PAGES with its default
+// mobile emulation, and compares each page's four category scores with lilydesignsystem.github.io/lighthouse-baseline.json.
+// Accessibility, best practices and SEO may not fall at all; performance, which varies from run to run, may fall by up to
+// PERF_SLACK points. --update records the scores measured now (say why in the commit). Lighthouse is the pinned version
+// below, installed into a temporary directory when LIGHTHOUSE is not set; Chrome is CHROME_PATH, or Playwright's Chromium.
+//
+// Usage: bin/check-lighthouse [--update]     (weekly: bin/ci --job lighthouse)
+"use strict";
+
+const fs = require("node:fs");
+const http = require("node:http");
+const os = require("node:os");
+const path = require("node:path");
+const { execFile, execFileSync } = require("node:child_process");
+const { promisify } = require("node:util");
+const run = promisify(execFile);
+
+const top = path.resolve(__dirname, "..");
+const site = path.join(top, "lilydesignsystem.github.io");
+const BUILD = path.join(site, "build");
+const BASELINE = path.join(site, "lighthouse-baseline.json");
+const VERSION = "13.6.0";
+const PAGES = ["/en-us/", "/fr-fr/", "/components/", "/components/button/", "/tutorials/"];
+const PERF_SLACK = 10;
+const update = process.argv.includes("--update");
+
+if (!fs.existsSync(path.join(BUILD, "index.html"))) {
+    console.error(
+        "check-lighthouse: no lilydesignsystem.github.io/build; build the site first (pnpm run build)",
+    );
+    process.exit(1);
+}
+
+function lighthouseBin() {
+    if (process.env.LIGHTHOUSE) return process.env.LIGHTHOUSE;
+    const dir = path.join(os.tmpdir(), `lily-lighthouse-${VERSION}`);
+    const bin = path.join(dir, "node_modules", ".bin", "lighthouse");
+    if (!fs.existsSync(bin))
+        execFileSync(
+            "npm",
+            [
+                "install",
+                "--prefix",
+                dir,
+                "--no-save",
+                "--no-audit",
+                "--no-fund",
+                `lighthouse@${VERSION}`,
+            ],
+            { stdio: "inherit" },
+        );
+    return bin;
+}
+
+function chromePath() {
+    if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+    try {
+        return require(
+            require.resolve("playwright-core", { paths: [site] }),
+        ).chromium.executablePath();
+    } catch {
+        return undefined;
+    }
+}
+
+// A static server for the build: a directory serves its index.html, as GitHub Pages does.
+const TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".json": "application/json",
+    ".woff2": "font/woff2",
+    ".xml": "application/xml",
+    ".txt": "text/plain; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8",
+};
+const server = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    let file = path.join(BUILD, p);
+    if (!file.startsWith(BUILD)) return res.writeHead(403).end();
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory())
+        file = path.join(file, "index.html");
+    else if (!fs.existsSync(file) && fs.existsSync(file + ".html")) file += ".html";
+    if (!fs.existsSync(file)) return res.writeHead(404).end();
+    res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+});
+
+// The server answers in this process, so Lighthouse must run asynchronously: execFileSync would block the event loop and
+// leave every request unanswered.
+server.listen(0, "127.0.0.1", async () => {
+    const { port } = server.address();
+    const bin = lighthouseBin();
+    const chrome = chromePath();
+    const scores = {};
+    for (const page of PAGES) {
+        const out = path.join(os.tmpdir(), `lily-lighthouse-${process.pid}.json`);
+        await run(
+            bin,
+            [
+                `http://127.0.0.1:${port}${page}`,
+                "--quiet",
+                "--chrome-flags=--headless=new --no-sandbox",
+                "--only-categories=performance,accessibility,best-practices,seo",
+                "--output=json",
+                `--output-path=${out}`,
+            ],
+            {
+                maxBuffer: 64 * 1024 * 1024,
+                env: { ...process.env, ...(chrome ? { CHROME_PATH: chrome } : {}) },
+            },
+        );
+        const report = JSON.parse(fs.readFileSync(out, "utf-8"));
+        fs.rmSync(out);
+        scores[page] = Object.fromEntries(
+            Object.entries(report.categories).map(([id, c]) => [id, Math.round(c.score * 100)]),
+        );
+        console.log(
+            `check-lighthouse: ${page} ${Object.entries(scores[page])
+                .map(([k, v]) => `${k} ${v}`)
+                .join(", ")}`,
+        );
+    }
+    server.close();
+
+    if (update) {
+        fs.writeFileSync(BASELINE, JSON.stringify(scores, null, 2) + "\n");
+        console.log(`check-lighthouse: recorded ${PAGES.length} pages in lighthouse-baseline.json`);
+        return;
+    }
+    const baseline = JSON.parse(fs.readFileSync(BASELINE, "utf-8"));
+    const failures = [];
+    for (const page of PAGES) {
+        const want = baseline[page];
+        if (!want) {
+            failures.push(`${page}: no baseline; run bin/check-lighthouse --update`);
+            continue;
+        }
+        for (const [id, floor] of Object.entries(want)) {
+            const got = scores[page][id];
+            const slack = id === "performance" ? PERF_SLACK : 0;
+            if (got < floor - slack)
+                failures.push(
+                    `${page}: ${id} ${got}, below its baseline of ${floor}${slack ? ` less ${slack}` : ""}`,
+                );
+        }
+    }
+    for (const f of failures) console.log("FAIL " + f);
+    console.log(
+        `check-lighthouse: ${PAGES.length} pages: ${failures.length ? failures.length + " problem(s)" : "OK"}`,
+    );
+    process.exit(failures.length ? 1 : 0);
+});

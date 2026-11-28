@@ -23,6 +23,17 @@ test("the brand link is named by its visible text and leads home", async ({ page
     await expect(brand).toHaveAttribute("href", "/");
 });
 
+// On a phone the visible name is hidden to make room, visually only: display: none left the link unnamed (found by
+// Lighthouse, tasks.md P50-T20).
+test("the brand link keeps its name on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/components/card/");
+    const brand = page.locator("header.site-header a.site-brand");
+    await expect(brand).toHaveAccessibleName("Lily Design System™");
+    const box = await page.locator("header.site-header .site-brand-name").boundingBox();
+    expect(box?.width ?? 0).toBeLessThanOrEqual(1);
+});
+
 test("the main navigation is named in the page's language", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("header.site-header nav.site-nav")).toHaveAccessibleName("Main");

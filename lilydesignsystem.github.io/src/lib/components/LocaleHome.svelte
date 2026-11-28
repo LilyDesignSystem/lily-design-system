@@ -21,6 +21,11 @@
 
 <svelte:head>
     <title>Lily Design System&trade; — {localeLabel(locale)}</title>
+    <!-- The page's own description, in its language (Lighthouse SEO, tasks.md P50-T20). -->
+    <meta
+        name="description"
+        content={strings.home.heroTagline}
+    />
 </svelte:head>
 
 <section class="page-intro home-intro">

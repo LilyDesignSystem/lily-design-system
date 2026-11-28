@@ -25,7 +25,10 @@ for (const path of ["/", "/de-de/"]) {
         await page.goto(path);
         const row = page.locator(".component-icon-row");
         await expect(row.locator("li")).toHaveCount(NAMES.length);
-        await expect(row.locator("a span")).toHaveText(NAMES);
+        // Each name; More's link also says what it opens, with "components" hidden from view.
+        await expect(row.locator("a > span")).toHaveText(
+            NAMES.map((n) => (n === "More" ? "More components" : n)),
+        );
         for (const img of await row.locator("img").all()) {
             await expect(img).toHaveAttribute("src", /\/icon\.svg$/);
             expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);

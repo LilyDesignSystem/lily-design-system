@@ -33,13 +33,13 @@
                 class="card tile"
                 data-tile={tile}
             >
-                <h3 class="card-heading">
+                <h2 class="card-heading">
                     <a
                         class="tile-link"
                         data-lily-card-link
                         href={TARGET[tile](locale)}>{words.heading}</a
                     >
-                </h3>
+                </h2>
                 <p class="card-description">{words.description}</p>
             </div>
         {/each}
