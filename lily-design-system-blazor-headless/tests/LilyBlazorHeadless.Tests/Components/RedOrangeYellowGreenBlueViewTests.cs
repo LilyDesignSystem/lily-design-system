@@ -34,4 +34,13 @@ public class RedOrangeYellowGreenBlueViewTests : TestContext
         var root = cut.Find(".red-orange-yellow-green-blue-view");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's value, in text only; children win.
+    [Fact]
+    public void Value_is_the_text_and_children_win()
+    {
+        var cut = RenderComponent<RedOrangeYellowGreenBlueView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
+        Assert.Equal("Score 42", cut.Find(".red-orange-yellow-green-blue-view").TextContent);
+        Assert.Equal("Mine", RenderComponent<RedOrangeYellowGreenBlueView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".red-orange-yellow-green-blue-view").TextContent);
+    }
 }

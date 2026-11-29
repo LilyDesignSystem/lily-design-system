@@ -31,4 +31,14 @@ public class InputTests : TestContext
         var root = cut.Find(".input");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's type.
+    [Fact]
+    public void Type_defaults_to_text_and_can_be_set()
+    {
+        var cut = RenderComponent<Input>(p => p.Add(x => x.Label, "Name"));
+        Assert.Equal("text", cut.Find(".input").GetAttribute("type"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Type, "email"));
+        Assert.Equal("email", cut.Find(".input").GetAttribute("type"));
+    }
 }

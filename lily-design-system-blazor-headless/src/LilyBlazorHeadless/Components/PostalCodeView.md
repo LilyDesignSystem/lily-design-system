@@ -8,6 +8,7 @@ See `components/postal-code-view/index.md` for canonical documentation.
 
 - `CssClass`: string — extra CSS classes appended to `postal-code-view`
 - `ChildContent`: RenderFragment — component content
+- `Text`: string — the postal code shown; `ChildContent` wins over it
 - `AdditionalAttributes`: catches unmatched HTML attributes
 
 ## Usage

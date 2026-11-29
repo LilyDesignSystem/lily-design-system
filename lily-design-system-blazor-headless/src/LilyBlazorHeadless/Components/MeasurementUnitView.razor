@@ -5,10 +5,12 @@
     a read-only display of a measurement unit
 *@
 
-<span class="@($"measurement-unit-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"measurement-unit-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@if (ChildContent is not null) {@ChildContent} else {@Value}</span>
 
 @code {
     [Parameter] public string? Label { get; set; }
+    /// <summary>The value shown, as Svelte's <c>value</c>, in text only; children win over it.</summary>
+    [Parameter] public string? Value { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

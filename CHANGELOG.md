@@ -42,6 +42,10 @@ highlights.
   `CollectionListItem` (`Heading`, `Href`, `Meta`, `Description`, image), `Pictogram` (`Icon`, `Layout`, `Heading`, `Description`),
   `GraphicBlock` (`Title`, `Description`, `Notes`) and `GovernmentIdentifier` (`AgencyName`, `AgencyHref`, logo, `Description`), each
   rendered only when its main parameter is set, as before otherwise. Twenty-six more gaps.
+- **Added (Blazor headless):** the value views (`IbanView`, the three measurement views, `NetPromoterScoreView`,
+  `RedOrangeYellowGreenBlueView`, `ThemeView`) take `Value` and `PostalCodeView` `Text`, shown in text only with children winning;
+  `Input` `Type`; `FeaturePhoto` `Src`, `Alt`, `Loading`, `Width`, `Height`, `Caption` and `Credit`; `IconListItem` `Icon`; `HeroHeadline`
+  `Media`. Eighteen more gaps.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

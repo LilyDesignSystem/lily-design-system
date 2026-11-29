@@ -5,10 +5,20 @@
     one item in an icon list with a leading icon slot
 *@
 
-<li class="@($"icon-list-item {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</li>
+<li class="@($"icon-list-item {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Icon is not null)
+{
+    <span class="icon-list-item-icon" aria-hidden="true">@Icon</span>
+    <span class="icon-list-item-text">@ChildContent</span>
+}
+else
+{
+    @ChildContent
+}</li>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The item's icon, as Svelte's <c>icon</c>: decorative (aria-hidden), with the children in <c>span.icon-list-item-text</c>.</summary>
+    [Parameter] public RenderFragment? Icon { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

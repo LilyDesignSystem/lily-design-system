@@ -5,10 +5,36 @@
     a responsive photo with lazy loading and alt text validation
 *@
 
-<figure class="@($"feature-photo {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</figure>
+<figure class="@($"feature-photo {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Src))
+{
+    <img class="feature-photo-image" src="@Src" alt="@Alt" loading="@Loading" width="@Width" height="@Height" />
+    @if (Caption is not null || Credit is not null)
+    {
+        <figcaption class="feature-photo-caption">@if (Caption is not null)
+            {
+                <span class="feature-photo-caption-text">@Caption</span>
+            }@if (Credit is not null)
+            {
+                <span class="feature-photo-credit">@Credit</span>
+            }</figcaption>
+    }
+}@ChildContent</figure>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The photo, as Svelte's <c>src</c>: with it the image and its caption render.</summary>
+    [Parameter] public string? Src { get; set; }
+    /// <summary>The photo's alt text, the caller's words.</summary>
+    [Parameter] public string Alt { get; set; } = "";
+    /// <summary>lazy (the default, as Svelte) or eager.</summary>
+    [Parameter] public string Loading { get; set; } = "lazy";
+    /// <summary>The intrinsic width and height, so the page does not shift while it loads.</summary>
+    [Parameter] public int? Width { get; set; }
+    [Parameter] public int? Height { get; set; }
+    /// <summary><c>span.feature-photo-caption-text</c> in the figcaption.</summary>
+    [Parameter] public RenderFragment? Caption { get; set; }
+    /// <summary>Who took it: <c>span.feature-photo-credit</c>.</summary>
+    [Parameter] public RenderFragment? Credit { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

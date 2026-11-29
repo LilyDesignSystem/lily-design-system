@@ -169,7 +169,7 @@ espana-tarjeta-sanitaria-individual-view	automated evidence complete	no	no	no	no
 event	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 expander	key evidence incomplete	no	yes	no	yes	1	8	no	-
 feature-card	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
-feature-photo	ARIA evidence incomplete	no	no	no	yes	1	1	no	-
+feature-photo	ARIA evidence incomplete	no	no	no	yes	1	2	no	-
 field	automated evidence complete	yes	no	no	yes	8	8	yes	-
 fieldset	automated evidence complete	yes	no	no	no	8	8	yes	-
 figure	ARIA evidence incomplete	no	no	no	yes	8	2	no	-
@@ -229,7 +229,7 @@ iban-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 icon	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 icon-button	key evidence incomplete	no	yes	no	yes	2	8	no	-
 icon-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
-icon-list-item	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+icon-list-item	automated evidence complete	no	no	no	yes	1	8	no	-
 image	automated evidence complete	no	no	no	no	8	1	no	-
 image-cropper	automated evidence complete	no	yes	yes	yes	8	8	no	-
 image-file-input	ARIA evidence incomplete	no	no	no	yes	8	2	no	-

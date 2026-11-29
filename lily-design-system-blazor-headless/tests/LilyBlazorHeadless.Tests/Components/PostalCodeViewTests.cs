@@ -41,4 +41,12 @@ public class PostalCodeViewTests : TestContext
         var cut = RenderComponent<PostalCodeView>();
         Assert.False(cut.Find(".postal-code-view").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's text; children win.
+    [Fact]
+    public void Text_is_the_content_and_children_win()
+    {
+        Assert.Equal("SW1A 1AA", RenderComponent<PostalCodeView>(p => p.Add(x => x.Text, "SW1A 1AA")).Find(".postal-code-view").TextContent);
+        Assert.Equal("Mine", RenderComponent<PostalCodeView>(p => p.Add(x => x.Text, "x").AddChildContent("Mine")).Find(".postal-code-view").TextContent);
+    }
 }
