@@ -1,0 +1,69 @@
+Ant Design component	Lily slugs	What changes
+Button	button;icon-button	Native buttons with base classes. `type="primary"`, `danger` and `size` become your CSS; `loading` is your text and `aria-busy`. An icon-only button's `label` is required.
+Dropdown.Button	split-button	A main action and a menu of related ones in one control, on the Popover API.
+FloatButton	button	No floating button: position a `button` with your CSS. Back-to-top is a plain link to the page's top.
+Typography (Title, Text, Paragraph)	headline	Use the right element (`h1` to `h6`, `p`); `copyable` is a `clipboard-copy-button`, `ellipsis` is CSS or `middle-truncation`.
+Divider	separator	An `hr`, or `role="separator"` in a toolbar.
+Flex, Space	flex-stack	A flex wrapper with a gap.
+Grid (Row, Col)	grid	A CSS grid wrapper; columns are CSS or `minColumnWidth`, not a 24-column `span`.
+Layout (Header, Sider, Content, Footer)	grail-layout;grail-layout-top-header;grail-layout-left-aside;grail-layout-center-main;grail-layout-bottom-footer	A page of header, side columns, main and footer, each a landmark; the collapse at narrow widths is CSS.
+Splitter	resizable	A container the user drags to resize.
+Anchor	contents-nav;contents-list;contents-list-item	A labelled `nav` of links to the page's sections; keep it in view with `affix`.
+Affix	affix	Keeps a block in view while the page scrolls.
+Breadcrumb	breadcrumb-nav;breadcrumb-list;breadcrumb-list-item	A labelled `nav` and ordered list; the current page has `aria-current="page"`.
+Menu (navigation)	navigation-menu;tree-nav	Ant's Menu is mostly site navigation: real links in a labelled `nav`, or a `tree-nav` for nested sections. An ARIA menu is only for actions.
+Dropdown	dropdown-menu;context-menu	The APG menu pattern on the Popover API; `trigger={['contextMenu']}` is `context-menu`.
+Pagination	pagination-nav;pagination-list;pagination-list-item	Real links in a labelled `nav`; the page-size changer is a `select` beside it.
+Steps	step-list;step-list-item	An ordered list; the current step has `aria-current="step"`.
+Tabs	tab-bar;tab-bar-button;tab-panel	The APG tabs pattern: arrow keys between tabs, each panel labelled by its tab.
+AutoComplete	combobox	The APG combobox; the options and their filtering are yours.
+Cascader	cascader	A value picked from a hierarchy, one level at a time.
+Checkbox, Checkbox.Group	checkbox-input;checkbox-group	A native checkbox named by its `label` prop; a group is a `fieldset`.
+ColorPicker	color-radio-group	A set of swatches is `color-radio-group`; full colour entry is the `color-picker` helper package.
+DatePicker	date-input	A native date input, or the `date-time-picker` helper for a typed field with a calendar dialog. Dates are formatted with `Intl`, never a fixed pattern.
+DatePicker.RangePicker	date-range	A `fieldset` of two native date inputs.
+TimePicker	time-input	A native time input; several wheels is the several-wheels pattern.
+Form, Form.Item	form;field;label;hint;error-message;error-summary	Form.Item is a `field` with `label`, `hint` and `error-message`. Validation rules are yours: set `aria-invalid`, and on submit move focus to an `error-summary`.
+Input, Input.Password, Input.Search	text-input;password-input;search-input	Native inputs; a show-password toggle is `password-input-or-text-input-div`.
+Input.TextArea	text-area-input;text-area-input-with-character-counter	A native `textarea`; `showCount` is the counter variant, in your words.
+InputNumber	number-input	A native number input; locale formatting and stepper buttons are yours.
+Input.OTP	pin-input-div;one-time-password-input	One box per character, or (Svelte so far) one input with SMS autofill.
+Mentions	mentions-input	A text input with @ suggestions.
+Radio.Group	radio-group;radio-input	A `fieldset` of native radios; `optionType="button"` is the choice-chip look on the same inputs.
+Rate	five-star-rating-radio-group	A `fieldset` of five native radios; each star's name is your text.
+Segmented	segment-group;segment-group-item	One of a few views or modes, with arrow keys.
+Select	select;listbox;multi-select	A native `select` where its look is enough; a custom list is `listbox`; `mode="multiple"` is `multi-select`; `mode="tags"` is `tag-input-div`.
+Slider	slider;range-input;range-fieldset	A native range input; `range` (two thumbs) is `range-fieldset`.
+Switch	switch-button	A `button` with `role="switch"`: changes a setting at once.
+Transfer	transfer-list	Two lists with move buttons named in your words.
+TreeSelect	tree-nav;combobox	No tree select: a `combobox` over a flat list, or a `tree-nav` in a `popover`.
+Upload, Upload.Dragger	file-input;file-upload	A native file input; the dragger is `file-upload` with `dropZone`, and the button still chooses files. Sending the files is yours.
+Avatar, Avatar.Group	avatar-image;avatar-group	An `img` with your alt text; a group is a labelled `role="group"`.
+Badge	badge	A count or status read with what it labels; `dot` alone needs words beside it.
+Calendar	calendar-month-table	A month grid with arrow keys; events and booking are the `calendar` helper package.
+Card	card	A container with a base class; title and actions are your markup.
+Carousel	carousel;grid;card	Lily discourages carousels: slides past the first are often missed. Prefer `card`s in a `grid`.
+Collapse	accordion-list;accordion-list-item;details	One section is `details`; a set is an accordion list. `accordion` (one open) is the native `name` attribute.
+Descriptions	description-list;summary-list	Terms and values: `description-list`, or `summary-list` for a record with change links.
+Empty	empty-state;info-state	Why a list is empty and what to do next; `info-state` adds an illustration you supply.
+Image	picture	A plain `img` with your alt text; `picture` when the browser should choose among sources. Preview is a `dialog`.
+List	icon-list;description-list	Use plain `ul` or `ol`; Ant's List with pagination and actions is your composition.
+Popover	popover;contextual-help	The Popover API: light dismiss and focus return from the browser. A help button beside a field is `contextual-help`.
+QRCode	qr-code-image	Your QR image with a text alternative; Lily does not draw the code.
+Statistic, Statistic.Countdown	statistic;timer	One headline number with its title and change; a countdown is a `timer`, never used to pressure a decision.
+Table	table;table-head;table-body;table-row;table-th;table-td	The table elements with base classes. Sorting, filtering, paging and editing: the `data-grid` helper.
+Tag	tag;tag-group	A keyword or status in words; `closable` tags typed in are `tag-input-div`.
+Timeline	timeline-list;timeline-list-item	An ordered list of events; times go in `time` elements.
+Tooltip	tooltip	A `role="tooltip"` element on hover and focus; the control keeps its own name.
+Tour	tour;tour-list;tour-list-item	Steps through a product, each with your text.
+Tree	tree-nav;tree-list;tree-list-item	The APG tree pattern with arrow keys; checkable trees are your composition.
+Alert	alert	`type` becomes `data-type`, which the themes style; `role="alert"` only for what must be heard now.
+Drawer	drawer;sheet	A modal `dialog` placed at an edge by CSS.
+Modal, Modal.confirm	dialog;alert-dialog	A real `dialog` opened with `showModal()`. There is no imperative `Modal.confirm()`: render an `alert-dialog`.
+message, notification	toast;notification	A live region you render with your message; there is no imperative API. Never the only copy of an error.
+Popconfirm	alert-dialog	A confirmation is an `alert-dialog` with your question and two named buttons.
+Progress	progress;meter	A native `progress` for a task, `meter` for a measurement; circle and dashboard are CSS.
+Result	info-state	A success or error page: an `info-state` with your illustration, message and next step.
+Skeleton	skeleton	Placeholder blocks hidden from assistive technology; announce the wait with `loading`.
+Spin	loading	A status region for an unknown wait, with your text.
+Watermark	watermark	A decorative repeating mark; never the only place a status such as Draft is said.
