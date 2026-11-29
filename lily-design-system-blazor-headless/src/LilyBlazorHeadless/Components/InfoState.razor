@@ -5,10 +5,38 @@
     a composition of illustration, title, description, and action for empty, error, or info states
 *@
 
-<section class="@($"info-state {CssClass}".Trim())" data-level="@Level" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</section>
+<section class="@($"info-state {CssClass}".Trim())" data-level="@Level" role="status" aria-label="@(string.IsNullOrEmpty(Label) ? Title : Label)" @attributes="AdditionalAttributes">@if (ChildContent is not null)
+{
+    @ChildContent
+}
+else if (!string.IsNullOrEmpty(Title))
+{
+    @if (Illustration is not null)
+    {
+        <div class="info-state-illustration">@Illustration</div>
+    }
+    <h2 class="info-state-title">@Title</h2>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="info-state-description">@Description</p>
+    }
+    @if (Action is not null)
+    {
+        <div class="info-state-action">@Action</div>
+    }
+}</section>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>What happened, as Svelte's <c>title</c>: <c>h2.info-state-title</c>, and the region's name without a <c>Label</c>.</summary>
+    [Parameter] public string? Title { get; set; }
+    /// <summary>Why, and what to do: <c>p.info-state-description</c>.</summary>
+    [Parameter] public string? Description { get; set; }
+    /// <summary>The consumer's image: <c>div.info-state-illustration</c>, before the title.</summary>
+    [Parameter] public RenderFragment? Illustration { get; set; }
+    /// <summary>The next step, such as a button: <c>div.info-state-action</c>.</summary>
+    [Parameter] public RenderFragment? Action { get; set; }
+    /// <summary>Replaces the parts above entirely, as Svelte's children.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>As data-level, as in Svelte.</summary>
     [Parameter] public string Level { get; set; } = "info";

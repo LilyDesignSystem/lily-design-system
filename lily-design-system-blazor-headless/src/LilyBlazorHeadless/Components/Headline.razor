@@ -5,9 +5,37 @@
     a page headline with heading, subtitle, and byline area
 *@
 
-<div class="@($"headline {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"headline {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (Level is { } level)
+{
+    @switch (level)
+    {
+        case 1: <h1 class="headline-heading">@ChildContent</h1> break;
+        case 2: <h2 class="headline-heading">@ChildContent</h2> break;
+        case 4: <h4 class="headline-heading">@ChildContent</h4> break;
+        case 5: <h5 class="headline-heading">@ChildContent</h5> break;
+        case 6: <h6 class="headline-heading">@ChildContent</h6> break;
+        default: <h3 class="headline-heading">@ChildContent</h3> break;
+    }
+}
+else
+{
+    @ChildContent
+}@if (Subtitle is not null)
+{
+    <div class="headline-subtitle">@Subtitle</div>
+}@if (Byline is not null)
+{
+    <div class="headline-byline">@Byline</div>
+}</div>
 
 @code {
+    /// <summary>The heading level, 1 to 6, as Svelte's <c>level</c>: the children go in <c>h{Level}.headline-heading</c>. Unset (for
+    /// callers from before it), the children are written as they are.</summary>
+    [Parameter] public int? Level { get; set; }
+    /// <summary>A line below the heading: <c>div.headline-subtitle</c>.</summary>
+    [Parameter] public RenderFragment? Subtitle { get; set; }
+    /// <summary>Who wrote it: <c>div.headline-byline</c>.</summary>
+    [Parameter] public RenderFragment? Byline { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

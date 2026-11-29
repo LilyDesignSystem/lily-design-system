@@ -5,10 +5,20 @@
     a boxed callout highlighting key takeaways or next steps from a longer page
 *@
 
-<aside class="@($"summary-box {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</aside>
+<aside class="@($"summary-box {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? Heading : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading))
+{
+    <h3 class="summary-box-heading">@Heading</h3>
+    <div class="summary-box-body">@ChildContent</div>
+}
+else
+{
+    @ChildContent
+}</aside>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The heading, as Svelte's <c>heading</c>: <c>h3.summary-box-heading</c>, with the children in <c>div.summary-box-body</c>.</summary>
+    [Parameter] public string? Heading { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

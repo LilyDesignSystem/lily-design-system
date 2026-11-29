@@ -34,4 +34,17 @@ public class SummaryBoxTests : TestContext
         var root = cut.Find(".summary-box");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's heading and body.
+    [Fact]
+    public void Heading_and_body()
+    {
+        var cut = RenderComponent<SummaryBox>(p => p.Add(x => x.Heading, "Key points").AddChildContent("<p>x</p>"));
+        Assert.Equal("Key points", cut.Find(".summary-box > h3.summary-box-heading").TextContent);
+        Assert.Equal("x", cut.Find(".summary-box > .summary-box-body > p").TextContent);
+        Assert.Equal("Key points", cut.Find(".summary-box").GetAttribute("aria-label"));
+        var plain = RenderComponent<SummaryBox>(p => p.Add(x => x.Label, "Summary").AddChildContent("<p>y</p>"));
+        Assert.Empty(plain.FindAll(".summary-box-heading, .summary-box-body"));
+        Assert.Equal("Summary", plain.Find(".summary-box").GetAttribute("aria-label"));
+    }
 }

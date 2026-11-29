@@ -41,4 +41,16 @@ public class CareCardTests : TestContext
         Assert.Equal("non-urgent", RenderComponent<CareCard>().Find(".care-card").GetAttribute("data-type"));
         Assert.Equal("immediate", RenderComponent<CareCard>(p => p.Add(x => x.Type, "immediate")).Find(".care-card").GetAttribute("data-type"));
     }
+
+    // P49-T15: Svelte's heading, which also names the group.
+    [Fact]
+    public void Heading_is_an_h2_and_names_the_group()
+    {
+        var cut = RenderComponent<CareCard>(p => p.Add(x => x.Heading, "Speak to a GP").AddChildContent("<p>x</p>"));
+        Assert.Equal("Speak to a GP", cut.Find(".care-card > h2").TextContent);
+        Assert.Equal("Speak to a GP", cut.Find(".care-card").GetAttribute("aria-label"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Label, "Advice"));
+        Assert.Equal("Advice", cut.Find(".care-card").GetAttribute("aria-label"));
+        Assert.Empty(RenderComponent<CareCard>(p => p.AddChildContent("x")).FindAll("h2"));
+    }
 }

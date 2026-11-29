@@ -5,10 +5,15 @@
     a medical care instruction card with urgency levels
 *@
 
-<div class="@($"care-card {CssClass}".Trim())" data-type="@Type" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"care-card {CssClass}".Trim())" data-type="@Type" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? Heading : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading))
+{
+    <h2>@Heading</h2>
+}@ChildContent</div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The card's heading, an h2, as Svelte's <c>heading</c>; it also names the group when there is no <c>Label</c>.</summary>
+    [Parameter] public string? Heading { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>"non-urgent", "urgent" or "immediate", as data-type for the consumer's styles.</summary>
     [Parameter] public string Type { get; set; } = "non-urgent";

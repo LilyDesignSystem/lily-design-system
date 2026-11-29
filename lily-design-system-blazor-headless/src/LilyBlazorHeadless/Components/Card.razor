@@ -5,11 +5,44 @@
     a grouped content container with header, body, and footer areas
 *@
 
-<div class="@($"card {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"card {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading))
+{
+    @switch (HeadingLevel)
+    {
+        case 1: <h1>@HeadingContent</h1> break;
+        case 2: <h2>@HeadingContent</h2> break;
+        case 4: <h4>@HeadingContent</h4> break;
+        case 5: <h5>@HeadingContent</h5> break;
+        case 6: <h6>@HeadingContent</h6> break;
+        default: <h3>@HeadingContent</h3> break;
+    }
+}@ChildContent</div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The card's heading, as Svelte's <c>heading</c>, at <c>HeadingLevel</c>.</summary>
+    [Parameter] public string? Heading { get; set; }
+    /// <summary>The heading level, 2 to 6 (3, as Svelte).</summary>
+    [Parameter] public int HeadingLevel { get; set; } = 3;
+    /// <summary>When set, the heading is a link to it.</summary>
+    [Parameter] public string? Href { get; set; }
+    /// <summary>With <c>Href</c>, the whole card is the link's target (the whole-card link pattern): the link carries data-lily-card-link.</summary>
+    [Parameter] public bool WholeCardLink { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private RenderFragment HeadingContent => builder =>
+    {
+        if (string.IsNullOrEmpty(Href))
+        {
+            builder.AddContent(0, Heading);
+            return;
+        }
+        builder.OpenElement(1, "a");
+        builder.AddAttribute(2, "href", Href);
+        if (WholeCardLink) builder.AddAttribute(3, "data-lily-card-link", "");
+        builder.AddContent(4, Heading);
+        builder.CloseElement();
+    };
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }
