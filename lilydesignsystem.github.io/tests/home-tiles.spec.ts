@@ -41,7 +41,8 @@ for (const route of HOMES) {
         for (const tile of await sibling.locator(".tile").all()) {
             // One link, in the heading, with a non-empty name; one description; nothing else focusable.
             await expect(tile.locator("a")).toHaveCount(1);
-            await expect(tile.locator("h3 > a")).toHaveCount(1);
+            // h2, straight after the page's h1: an h3 skipped a level (Lighthouse heading-order, tasks.md P50-T20).
+            await expect(tile.locator("h2 > a")).toHaveCount(1);
             expect(((await tile.locator("a").textContent()) ?? "").trim()).not.toBe("");
             expect(((await tile.locator("p").textContent()) ?? "").trim()).not.toBe("");
             await expect(tile.locator("button, input, select, textarea, [tabindex]")).toHaveCount(
@@ -174,9 +175,9 @@ test("a translated language shows its own words on the three newer tiles", async
         ["/ar-001/", "الأنماط", "مقارنات", "إمكانية"],
     ] as const) {
         await page.goto(route);
-        await expect(page.locator('.tile[data-tile="styles"] h3'), route).toHaveText(styles);
-        await expect(page.locator('.tile[data-tile="compare"] h3'), route).toHaveText(compare);
-        await expect(page.locator('.tile[data-tile="accessibility"] h3'), route).toContainText(
+        await expect(page.locator('.tile[data-tile="styles"] h2'), route).toHaveText(styles);
+        await expect(page.locator('.tile[data-tile="compare"] h2'), route).toHaveText(compare);
+        await expect(page.locator('.tile[data-tile="accessibility"] h2'), route).toContainText(
             accessibility,
         );
         for (const tile of ["styles", "compare", "accessibility"] as const) {
@@ -192,9 +193,9 @@ test("a translated language shows its own words on the three newer tiles", async
 
 test("a language without a tile translation shows the English words", async ({ page }) => {
     await page.goto("/lb-001/");
-    await expect(page.locator('.tile[data-tile="styles"] h3')).toHaveText("Styles");
-    await expect(page.locator('.tile[data-tile="compare"] h3')).toHaveText("Compare");
-    await expect(page.locator('.tile[data-tile="accessibility"] h3')).toHaveText("Accessibility");
+    await expect(page.locator('.tile[data-tile="styles"] h2')).toHaveText("Styles");
+    await expect(page.locator('.tile[data-tile="compare"] h2')).toHaveText("Compare");
+    await expect(page.locator('.tile[data-tile="accessibility"] h2')).toHaveText("Accessibility");
     // The older three tiles are the language's own: never mixed with a blank.
-    await expect(page.locator('.tile[data-tile="tutorials"] h3')).not.toHaveText("Tutorials");
+    await expect(page.locator('.tile[data-tile="tutorials"] h2')).not.toHaveText("Tutorials");
 });

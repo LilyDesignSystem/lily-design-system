@@ -123,3 +123,38 @@ jobs:
         timeout-minutes: 15
         run: pnpm exec playwright install --with-deps chromium
       - run: bin/ci --job lighthouse
+
+  # Every Playwright spec of the docs site (tasks.md P51-T9); the site's own config builds and serves it.
+  site-browser-suite:
+    name: docs site browser suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: lilydesignsystem.github.io/pnpm-lock.yaml
+      - name: Install
+        working-directory: lilydesignsystem.github.io
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright's Chromium
+        working-directory: lilydesignsystem.github.io
+        timeout-minutes: 15
+        run: pnpm exec playwright install --with-deps chromium
+      - run: bin/ci --job site-browser-suite
+      # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
+      - name: Upload Playwright report and traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-site-browser-suite
+          path: |
+            lilydesignsystem.github.io/playwright-report/
+            lilydesignsystem.github.io/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
