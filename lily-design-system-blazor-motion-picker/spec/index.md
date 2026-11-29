@@ -134,6 +134,7 @@ focused list is hidden.
   fires `onChange`, and closes the listbox (`aria-expanded="false"`,
   list `hidden`) — the same close `Enter` performs.
 - §7.9 Persists to `localStorage` and re-reads on a fresh mount.
+- Stores nothing on a first visit, until a choice: the starting value is not written (tasks.md P48-T14b).
 - §7.10 An explicit `value` wins over storage, OS preference, and defaults.
 - §7.12 Extra attributes spread onto the root.
 - §7.13 Custom `children` rendering receives the motion context.

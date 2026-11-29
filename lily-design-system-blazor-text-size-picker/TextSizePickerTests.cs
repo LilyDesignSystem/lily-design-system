@@ -965,6 +965,18 @@ public class TextSizePickerTests : TestContext
         Assert.DoesNotContain(JSInterop.Invocations,
             i => i.Identifier == "Blazor._internal.domWrapper.focus");
     }
+
+    // P48-T14b: with a StorageKey, the starting value is not stored; a first visit writes nothing until a choice.
+    [Fact]
+    public async Task P48_T14b_Stores_Nothing_On_A_First_Visit_Until_A_Choice()
+    {
+        var cut = RenderComponent<TextSizePicker>(p => p.Add(x => x.Label, "Text size").Add(x => x.Sizes, Sizes).Add(x => x.StorageKey, "lily-text-size"));
+        await Task.Yield();
+        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        await cut.InvokeAsync(() => cut.Instance.SetSizeAsync("large"));
+        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+    }
+
 }
 
 public class TextSizePickerOpenStateTests : TestContext
@@ -1041,4 +1053,3 @@ public class TextSizePickerOpenStateTests : TestContext
         Assert.NotNull(cut.Find("button[aria-expanded]").GetAttribute("disabled"));
     }
 }
-

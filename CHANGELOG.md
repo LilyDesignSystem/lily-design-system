@@ -11,9 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
-- **Behaviour change (Svelte, React, Solid, Vue, Angular, HTML, Web Components and Nunjucks helpers, P48-T14b):** the text-size, locale, motion and time-zone pickers no longer write their starting
+- **Behaviour change (helpers in all nine catalogs, P48-T14b):** the text-size, locale, motion and time-zone pickers no longer write their starting
   value to `localStorage` on a first visit: with `storageKey`, nothing is stored until the person chooses, as the theme picker
-  already does (decided by the maintainer 2026-11-29). A stored choice is still restored. Every catalog but Blazor the same day; Blazor follows.
+  already does (decided by the maintainer 2026-11-29). A stored choice is still restored. Every catalog the same day, Blazor last.
 
 - **Fixed (Blazor headless):** `Meter` and `Progress` take `Max` (and `Meter` `Min`), defaulting to 100 as in Svelte; without it the
   browser's default maximum is 1, so a Blazor meter of 50 read as full. `RangeInput` takes `Min`, `Max` and `Step`,

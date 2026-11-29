@@ -100,6 +100,8 @@ public partial class TextSizePicker : ComponentBase
     private readonly string _baseId = $"text-size-picker-{Interlocked.Increment(ref _uid)}";
 
     private bool _initialised;
+
+    private string _keptValue = "";
     private bool _open;
 
     /// <summary>Records an open or close the picker made, for <c>@bind-Open</c>.</summary>
@@ -192,6 +194,7 @@ public partial class TextSizePicker : ComponentBase
             _initialised = true;
 
             var initial = await ResolveInitialAsync();
+            _keptValue = initial;
             if (!string.IsNullOrEmpty(initial))
             {
                 if (initial != Value)
@@ -416,7 +419,11 @@ public partial class TextSizePicker : ComponentBase
 
     private async Task ApplySizeAsync(string slug)
     {
-        var script = BuildApplyScript(slug, StorageKey);
+        // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written,
+        // so a first visit stores nothing until the person chooses.
+        var keep = slug != _keptValue;
+        if (keep) _keptValue = slug;
+        var script = BuildApplyScript(slug, keep ? StorageKey : null);
         try
         {
             await JS.InvokeVoidAsync("eval", script);

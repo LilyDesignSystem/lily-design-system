@@ -476,4 +476,15 @@ public class TimeZonePickerTests : TestContext
         Assert.Equal("UTC+05:30", cut.Find("[data-testid=glyph]").TextContent);
         Assert.Empty(cut.FindAll("svg.time-zone-picker-icon"));
     }
+
+    // P48-T14b: with a StorageKey, the starting value is not stored; a first visit writes nothing until a choice.
+    [Fact]
+    public async Task P48_T14b_Stores_Nothing_On_A_First_Visit_Until_A_Choice()
+    {
+        var cut = Render(p => p.Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"));
+        await Task.Yield();
+        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        await cut.InvokeAsync(() => cut.Instance.SetZoneAsync("Asia/Tokyo"));
+        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+    }
 }

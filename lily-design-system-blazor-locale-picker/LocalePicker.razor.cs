@@ -107,6 +107,8 @@ public partial class LocalePicker : ComponentBase
     private readonly string _baseId = $"locale-picker-{Interlocked.Increment(ref _uid)}";
 
     private bool _initialised;
+
+    private string _keptValue = "";
     private bool _open;
 
     /// <summary>Records an open or close the picker made, for <c>@bind-Open</c>.</summary>
@@ -200,6 +202,7 @@ public partial class LocalePicker : ComponentBase
             _initialised = true;
 
             var initial = await ResolveInitialAsync();
+            _keptValue = initial;
             if (!string.IsNullOrEmpty(initial))
             {
                 if (initial != Value)
@@ -440,7 +443,11 @@ public partial class LocalePicker : ComponentBase
 
     private async Task ApplyLocaleAsync(string code)
     {
-        var script = BuildApplyScript(code, ApplyDir, StorageKey);
+        // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written,
+        // so a first visit stores nothing until the person chooses.
+        var keep = code != _keptValue;
+        if (keep) _keptValue = code;
+        var script = BuildApplyScript(code, ApplyDir, keep ? StorageKey : null);
         try
         {
             await JS.InvokeVoidAsync("eval", script);
