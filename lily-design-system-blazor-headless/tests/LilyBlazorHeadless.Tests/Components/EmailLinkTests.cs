@@ -34,4 +34,15 @@ public class EmailLinkTests : TestContext
         var root = cut.Find(".email-link");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the address, as Svelte's email.
+    [Fact]
+    public void Email_makes_the_mailto_link_and_its_text()
+    {
+        var cut = RenderComponent<EmailLink>(p => p.Add(x => x.Email, "alice@example.com"));
+        var a = cut.Find(".email-link");
+        Assert.Equal("mailto:alice@example.com", a.GetAttribute("href"));
+        Assert.Equal("alice@example.com", a.TextContent);
+        Assert.False(a.HasAttribute("aria-label"));
+    }
 }

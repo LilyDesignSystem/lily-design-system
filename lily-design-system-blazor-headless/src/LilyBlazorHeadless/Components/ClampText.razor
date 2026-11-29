@@ -5,10 +5,12 @@
     a text container that truncates content to a maximum number of lines
 *@
 
-<div class="@($"clamp-text {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"clamp-text {CssClass}".Trim())" data-lines="@Lines" style="@($"--clamp-text-lines: {Lines};")" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>How many lines to show, as Svelte's <c>lines</c> (2): written as <c>data-lines</c> and the <c>--clamp-text-lines</c> variable the themes read.</summary>
+    [Parameter] public int Lines { get; set; } = 2;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

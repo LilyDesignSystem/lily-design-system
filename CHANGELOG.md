@@ -16,6 +16,9 @@ highlights.
   `PasswordInput` `Autocomplete` (`current-password` by default) and `ImageFileInput` `Accept` (`image/*`), as Svelte.
   `SubmitInput` and `ResetInput` take `Value`, their visible text, with no default, so the browser shows its own word rather
   than Lily's English. Numbers are written in the invariant culture. Ten of the Blazor prop gaps closed (P49-T15).
+- **Added (Blazor headless):** `EmailLink` `Email`, `TelLink` `Phone` and `DigitalObjectIdentifierLink` `Doi` build the link and its text,
+  as Svelte (`Href` is kept and wins, so existing callers are unchanged); `DownloadButton` `Download`; `AiLabel` `Text`; `Emoji`
+  `EmojiText`; `Blockquote` `CitationText`; `ClampText` `Lines` (`data-lines` and `--clamp-text-lines`). Eight more gaps.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

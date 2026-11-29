@@ -34,4 +34,16 @@ public class DownloadButtonTests : TestContext
         var root = cut.Find(".download-button");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's download, true for the file's own name or a string to rename it.
+    [Fact]
+    public void Download_is_the_native_attribute()
+    {
+        var cut = RenderComponent<DownloadButton>(p => p.Add(x => x.Label, "Report").Add(x => x.Href, "/r.pdf"));
+        Assert.False(cut.Find(".download-button").HasAttribute("download"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Download, (object)true));
+        Assert.True(cut.Find(".download-button").HasAttribute("download"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Download, (object)"report-2026.pdf"));
+        Assert.Equal("report-2026.pdf", cut.Find(".download-button").GetAttribute("download"));
+    }
 }

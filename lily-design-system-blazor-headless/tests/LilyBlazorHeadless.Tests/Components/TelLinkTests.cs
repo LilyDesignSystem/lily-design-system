@@ -34,4 +34,14 @@ public class TelLinkTests : TestContext
         var root = cut.Find(".tel-link");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the number, as Svelte's phone.
+    [Fact]
+    public void Phone_makes_the_tel_link_and_its_text()
+    {
+        var cut = RenderComponent<TelLink>(p => p.Add(x => x.Phone, "+44 20 7946 0000"));
+        var a = cut.Find(".tel-link");
+        Assert.Equal("tel:+44 20 7946 0000", a.GetAttribute("href"));
+        Assert.Equal("+44 20 7946 0000", a.TextContent);
+    }
 }

@@ -7,6 +7,7 @@ See `components/digital-object-identifier-link/index.md` for canonical documenta
 ## Parameters
 
 - `Label`: string (optional) — accessible label set on `aria-label`
+- `Doi`: string — the identifier, linked through https://doi.org/, its text by default (`Href` wins when set)
 - `CssClass`: string — extra CSS classes appended to `digital-object-identifier-link`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes

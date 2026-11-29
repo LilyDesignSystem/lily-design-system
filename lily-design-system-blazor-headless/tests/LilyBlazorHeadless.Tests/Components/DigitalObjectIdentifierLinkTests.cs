@@ -34,4 +34,15 @@ public class DigitalObjectIdentifierLinkTests : TestContext
         var root = cut.Find(".digital-object-identifier-link");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the identifier, as Svelte's doi, through the doi.org resolver.
+    [Fact]
+    public void Doi_makes_the_resolver_link_and_its_text()
+    {
+        var cut = RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1000/xyz123"));
+        var a = cut.Find(".digital-object-identifier-link");
+        Assert.Equal("https://doi.org/10.1000/xyz123", a.GetAttribute("href"));
+        Assert.Equal("noopener noreferrer", a.GetAttribute("rel"));
+        Assert.Equal("10.1000/xyz123", a.TextContent);
+    }
 }

@@ -34,4 +34,12 @@ public class AiLabelTests : TestContext
         var root = cut.Find(".ai-label");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the visible text, as Svelte's text.
+    [Fact]
+    public void Text_is_the_content()
+    {
+        var cut = RenderComponent<AiLabel>(p => p.Add(x => x.Label, "Made with AI").Add(x => x.Text, "AI"));
+        Assert.Equal("AI", cut.Find(".ai-label").TextContent);
+    }
 }

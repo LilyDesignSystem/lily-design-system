@@ -5,10 +5,12 @@
     a single emoji character with accessible name
 *@
 
-<span class="@($"emoji {CssClass}".Trim())" role="img" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</span>
+<span class="@($"emoji {CssClass}".Trim())" role="img" aria-label="@Label" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, EmojiText)))</span>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The character, as Svelte's <c>emoji</c> (named <c>EmojiText</c> because a member may not share its class's name); children win over it.</summary>
+    [Parameter] public string? EmojiText { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

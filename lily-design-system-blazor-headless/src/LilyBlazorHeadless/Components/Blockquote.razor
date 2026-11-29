@@ -5,10 +5,15 @@
     a block-level quotation with optional source citation
 *@
 
-<blockquote class="@($"blockquote {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</blockquote>
+<blockquote class="@($"blockquote {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent@if (!string.IsNullOrEmpty(CitationText))
+{
+    <footer class="blockquote-citation">@CitationText</footer>
+}</blockquote>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>Who said it, as Svelte's <c>citationText</c>: a <c>footer class="blockquote-citation"</c> after the quotation.</summary>
+    [Parameter] public string? CitationText { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

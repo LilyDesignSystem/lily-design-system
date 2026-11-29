@@ -50,4 +50,16 @@ public class ClampTextTests : TestContext
         var cut = RenderComponent<ClampText>();
         Assert.False(cut.Find(".clamp-text").HasAttribute("role"));
     }
+
+    // P49-T15: Svelte's lines, as data-lines and the --clamp-text-lines variable.
+    [Fact]
+    public void Lines_is_written_as_data_and_a_variable()
+    {
+        var cut = RenderComponent<ClampText>(p => p.AddChildContent("text"));
+        var root = cut.Find(".clamp-text");
+        Assert.Equal("2", root.GetAttribute("data-lines"));
+        Assert.Contains("--clamp-text-lines: 2;", root.GetAttribute("style"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Lines, 4));
+        Assert.Equal("4", cut.Find(".clamp-text").GetAttribute("data-lines"));
+    }
 }

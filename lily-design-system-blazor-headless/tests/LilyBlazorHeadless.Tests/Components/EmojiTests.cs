@@ -34,4 +34,12 @@ public class EmojiTests : TestContext
         var root = cut.Find(".emoji");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the character, as Svelte's emoji.
+    [Fact]
+    public void EmojiText_is_the_content()
+    {
+        var cut = RenderComponent<Emoji>(p => p.Add(x => x.Label, "Party").Add(x => x.EmojiText, "🎉"));
+        Assert.Equal("🎉", cut.Find(".emoji").TextContent);
+    }
 }

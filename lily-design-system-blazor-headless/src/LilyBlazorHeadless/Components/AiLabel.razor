@@ -5,10 +5,12 @@
     an indicator of AI instances that is a pathway to AI explainability
 *@
 
-<span class="@($"ai-label {CssClass}".Trim())" role="img" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</span>
+<span class="@($"ai-label {CssClass}".Trim())" role="img" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Text)))</span>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The visible text, as Svelte's <c>text</c> (such as "AI"); children win over it.</summary>
+    [Parameter] public string? Text { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

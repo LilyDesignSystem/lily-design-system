@@ -5,11 +5,14 @@
     a permanent hyperlink for a Digital Object Identifier (DOI) to an electronic source
 *@
 
-<a class="@($"digital-object-identifier-link {CssClass}".Trim())" href="@Href" aria-label="@Label" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Label)))</a>
+<a class="@($"digital-object-identifier-link {CssClass}".Trim())" href="@(Href ?? $"https://doi.org/{Doi}")" rel="noopener noreferrer" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Doi ?? Label)))</a>
 
 @code {
+    /// <summary>The identifier, as Svelte's <c>doi</c>, for example <c>10.1000/xyz123</c>: the link goes through https://doi.org/ and its text is the DOI.</summary>
+    [Parameter] public string? Doi { get; set; }
     [Parameter] public string Label { get; set; } = "";
-    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    /// <summary>A whole href, kept for callers from before <c>Doi</c>; it wins over <c>Doi</c>.</summary>
+    [Parameter] public string? Href { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

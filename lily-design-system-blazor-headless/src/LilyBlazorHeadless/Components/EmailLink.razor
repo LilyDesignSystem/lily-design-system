@@ -5,11 +5,15 @@
     a mailto hyperlink for an email address
 *@
 
-<a class="@($"email-link {CssClass}".Trim())" href="@Href" aria-label="@Label" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Label)))</a>
+<a class="@($"email-link {CssClass}".Trim())" href="@(Href ?? $"mailto:{Email}")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Email ?? Label)))</a>
 
 @code {
+    /// <summary>The address, as Svelte's <c>email</c>: the link is <c>mailto:</c> it and its text is the address.</summary>
+    [Parameter] public string? Email { get; set; }
+    /// <summary>An accessible name in place of the address, only when the address alone is not enough.</summary>
     [Parameter] public string Label { get; set; } = "";
-    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    /// <summary>A whole href, kept for callers from before <c>Email</c>; it wins over <c>Email</c>.</summary>
+    [Parameter] public string? Href { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

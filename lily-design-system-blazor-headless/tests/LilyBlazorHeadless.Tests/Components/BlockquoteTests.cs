@@ -34,4 +34,14 @@ public class BlockquoteTests : TestContext
         var root = cut.Find(".blockquote");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the citation, as Svelte's citationText.
+    [Fact]
+    public void CitationText_is_a_footer_after_the_quotation()
+    {
+        var cut = RenderComponent<Blockquote>(p => p.AddChildContent("<p>To be.</p>").Add(x => x.CitationText, "Hamlet"));
+        var footer = cut.Find(".blockquote > footer.blockquote-citation");
+        Assert.Equal("Hamlet", footer.TextContent);
+        Assert.Empty(RenderComponent<Blockquote>(p => p.AddChildContent("x")).FindAll(".blockquote-citation"));
+    }
 }

@@ -5,11 +5,15 @@
     a tel hyperlink for a telephone number
 *@
 
-<a class="@($"tel-link {CssClass}".Trim())" href="@Href" aria-label="@Label" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Label)))</a>
+<a class="@($"tel-link {CssClass}".Trim())" href="@(Href ?? $"tel:{Phone}")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Phone ?? Label)))</a>
 
 @code {
+    /// <summary>The number, as Svelte's <c>phone</c>, with its country code: the link is <c>tel:</c> it and its text is the number.</summary>
+    [Parameter] public string? Phone { get; set; }
+    /// <summary>An accessible name in place of the number, only when the number alone is not enough.</summary>
     [Parameter] public string Label { get; set; } = "";
-    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    /// <summary>A whole href, kept for callers from before <c>Phone</c>; it wins over <c>Phone</c>.</summary>
+    [Parameter] public string? Href { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
