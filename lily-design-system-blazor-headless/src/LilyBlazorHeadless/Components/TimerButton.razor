@@ -59,12 +59,15 @@
         catch (ObjectDisposedException) { }
     }
 
-    private async Task FireAsync()
+    // Not async: it returns OnClick's task, so the compiler writes no state machine. An async method's await counts as
+    // branches whose arm depends on whether the task completed at once, which is timing, so under load the Blazor
+    // coverage moved by four branches from run to run (tasks.md P48-T7).
+    private Task FireAsync()
     {
-        if (_fired || Disabled) return;
+        if (_fired || Disabled) return Task.CompletedTask;
         _fired = true;
         _timer?.Dispose();
-        await OnClick.InvokeAsync();
+        return OnClick.InvokeAsync();
     }
 
     public void Dispose() => _timer?.Dispose();

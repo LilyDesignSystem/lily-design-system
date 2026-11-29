@@ -65,4 +65,27 @@ public class TimerButtonTests : TestContext
         Thread.Sleep(400);
         Assert.Equal(0, fired);
     }
+
+    // Disabled after the countdown starts: the next tick reaches the end and does not fire (tasks.md P48-T7: a test that
+    // always takes this arm, so the coverage does not depend on when a tick lands).
+    [Fact]
+    public void Disabling_after_the_countdown_starts_stops_it_firing()
+    {
+        var fired = 0;
+        var cut = RenderComponent<TimerButton>(p => p.Add(x => x.Label, "Continue").Add(x => x.Duration, 0).Add(x => x.OnClick, () => fired++));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        Thread.Sleep(700);
+        Assert.Equal(0, fired);
+    }
+
+    // A press, then ticks after it: each tick finds the button already fired and leaves it (P48-T7, as above).
+    [Fact]
+    public void Ticks_after_a_press_fire_nothing_more()
+    {
+        var fired = 0;
+        var cut = RenderComponent<TimerButton>(p => p.Add(x => x.Label, "Continue").Add(x => x.Duration, 0).Add(x => x.OnClick, () => fired++));
+        cut.Find("button").Click();
+        Thread.Sleep(700);
+        Assert.Equal(1, fired);
+    }
 }
