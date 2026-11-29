@@ -13,10 +13,13 @@ on:
   pull_request:
     branches: [main]
 
-# A newer push to the same branch or pull request cancels the run it supersedes (tasks.md P24-T4).
+# A newer push to a pull request cancels the run it supersedes (tasks.md P24-T4). A push to main never does (P48-T8): each
+# main commit runs in its own group and finishes, so every commit there has its evidence. A newer push need not repeat
+# the older one's jobs (a Markdown-only push skips the matrices), and on 2026-11-29 a push every half hour cancelled each
+# run before it finished, leaving hours of commits with no completed run.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'latest' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # Does this push change anything but Markdown? If not, the test matrices are skipped (they

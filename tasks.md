@@ -4671,9 +4671,9 @@ From [spec/quality-review](spec/quality-review/index.md); the numbers in bracket
 - [ ] **P48-T7 Find the Blazor coverage flake (5).** _(2026-11-25: a Blazor figure below its floor is reported, not failed; the cause is not found.)_ Diff the branches of a 230 run and a 232 run under load. Until then report a
       figure below the floor without failing.
       Verify: ten runs under load measure the same.
-- [ ] **P48-T8 A safe way to run and commit (6).** A `bin/` wrapper that runs `bin/test` and commits only on exit 0, for
+- [x] **P48-T8 A safe way to run and commit (6).** A `bin/` wrapper that runs `bin/test` and commits only on exit 0, for
       people and agents; CI cancels only a run whose job set a newer push repeats.
-      Verify: a failing `bin/test` leaves no commit. _(2026-11-29: `bin/commit-if-green` runs `bin/test`, and the coverage floor when Svelte headless, Blazor headless or `shared/` changes, then commits only the paths named; `bin/commit-if-green.test` (in `bin/test`) shows a failing `bin/test` leaves no commit and nothing staged, and fails when the wrapper skips the check. Open: CI cancelling only a run whose jobs a newer push repeats.)_
+      Verify: a failing `bin/test` leaves no commit. _(2026-11-29: `bin/commit-if-green` runs `bin/test`, and the coverage floor when Svelte headless, Blazor headless or `shared/` changes, then commits only the paths named; `bin/commit-if-green.test` (in `bin/test`) shows a failing `bin/test` leaves no commit and nothing staged, and fails when the wrapper skips the check. The CI half the same day: `ci.yml` gives each push to main its own concurrency group and never cancels it (a pull request still cancels its older run), so every main commit has a finished run; a Markdown-only push, which skips the matrices, can no longer cancel a run that had them.)_
 
 ### Code
 
