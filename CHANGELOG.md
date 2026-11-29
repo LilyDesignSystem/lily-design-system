@@ -46,6 +46,11 @@ highlights.
   `RedOrangeYellowGreenBlueView`, `ThemeView`) take `Value` and `PostalCodeView` `Text`, shown in text only with children winning;
   `Input` `Type`; `FeaturePhoto` `Src`, `Alt`, `Loading`, `Width`, `Height`, `Caption` and `Credit`; `IconListItem` `Icon`; `HeroHeadline`
   `Media`. Eighteen more gaps.
+- **Fixed (Blazor headless):** `MentionsInput` raises `OnQuery` with the text after the trigger, which its docs promised and no
+  callback delivered, so a Blazor app could not filter its suggestions; the shared keys (`shared/widget-keys.ts`) now pass `onQuery`
+  to Blazor. `ThemeProvider` takes `Theme`, flattened to `--theme-*` custom properties, and `Base` (`data-theme`), as Svelte; it
+  rendered neither. `ContentBlock` takes `Width` (`data-width`). The split view, action group and split button callbacks are
+  recorded as Blazor's binding events.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

@@ -777,6 +777,8 @@ function attach(
         onChange: (value         ) =>
             typeof value === "number" ? call("OnKeyedChange", value) : call("OnKeyedCrop", value),
         onOpen: (open         ) => call("OnKeyedOpen", open),
+        // The text after a mention trigger (tasks.md P49-T15): MentionsInput's OnQuery, so the consumer can filter.
+        onQuery: (query        ) => call("OnKeyedQuery", query),
         onSelect: (selection                        ) =>
             typeof selection === "string"
                 ? call("OnKeyedSelect", selection, [selection], [selection])

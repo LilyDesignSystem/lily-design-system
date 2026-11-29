@@ -41,4 +41,14 @@ public class ContentBlockTests : TestContext
         var cut = RenderComponent<ContentBlock>();
         Assert.False(cut.Find(".content-block").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's width, as data-width.
+    [Fact]
+    public void Width_is_data_width()
+    {
+        var cut = RenderComponent<ContentBlock>(p => p.AddChildContent("x"));
+        Assert.Equal("normal", cut.Find(".content-block").GetAttribute("data-width"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Width, "wide"));
+        Assert.Equal("wide", cut.Find(".content-block").GetAttribute("data-width"));
+    }
 }

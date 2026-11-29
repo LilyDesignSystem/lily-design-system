@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Xunit;
@@ -85,5 +87,15 @@ public class MentionsInputTests : TestContext
         await cut.InvokeAsync(() => cut.Instance.OnKeyedOpen(false));
         Assert.False(expanded);
         Assert.Equal("false", cut.Find("input").GetAttribute("aria-expanded"));
+    }
+
+    // P49-T15: Svelte's onQuery, the text after the trigger, from the mentions keys.
+    [Fact]
+    public async Task OnQuery_reports_the_text_after_the_trigger()
+    {
+        string? query = null;
+        var cut = RenderComponent<MentionsInput>(p => p.Add(x => x.Label, "Message").Add(x => x.OnQuery, (string q) => query = q));
+        await cut.InvokeAsync(() => cut.Instance.OnKeyedQuery("sam"));
+        Assert.Equal("sam", query);
     }
 }

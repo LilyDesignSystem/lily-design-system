@@ -26,6 +26,8 @@
     [Parameter] public bool Disabled { get; set; }
     /// <summary>The mention written.</summary>
     [Parameter] public EventCallback<string> OnSelect { get; set; }
+    /// <summary>The text after the trigger character as it is typed, as Svelte's <c>onQuery</c>: filter the options from it.</summary>
+    [Parameter] public EventCallback<string> OnQuery { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
@@ -50,4 +52,6 @@
     }
 
     protected override Task KeyedSelect(string value, string[] path, string[] selected) => OnSelect.InvokeAsync(value);
+
+    protected override Task KeyedQuery(string query) => OnQuery.InvokeAsync(query);
 }

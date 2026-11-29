@@ -785,6 +785,8 @@ export function attach(
         onChange: (value: unknown) =>
             typeof value === "number" ? call("OnKeyedChange", value) : call("OnKeyedCrop", value),
         onOpen: (open: boolean) => call("OnKeyedOpen", open),
+        // The text after a mention trigger (tasks.md P49-T15): MentionsInput's OnQuery, so the consumer can filter.
+        onQuery: (query: string) => call("OnKeyedQuery", query),
         onSelect: (selection: TreeSelection | string) =>
             typeof selection === "string"
                 ? call("OnKeyedSelect", selection, [selection], [selection])

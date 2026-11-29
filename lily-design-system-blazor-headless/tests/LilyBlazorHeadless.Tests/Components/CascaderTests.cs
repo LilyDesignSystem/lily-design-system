@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Xunit;
@@ -53,5 +54,15 @@ public class CascaderTests : TestContext
         Assert.Equal(true, JSInterop.Invocations["set"][0].Arguments[0]);
         cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
         JSInterop.VerifyInvoke("set", 1);
+    }
+
+    // A keyed component that does not take a query ignores one (KeyedComponentBase's default).
+    [Fact]
+    public async Task A_query_is_ignored_where_no_component_takes_one()
+    {
+        var cut = RenderComponent<Cascader>(p => p
+            .AddChildContent("body"));
+        await cut.InvokeAsync(() => cut.Instance.OnKeyedQuery("x"));
+        Assert.NotNull(cut.Find(".cascader"));
     }
 }

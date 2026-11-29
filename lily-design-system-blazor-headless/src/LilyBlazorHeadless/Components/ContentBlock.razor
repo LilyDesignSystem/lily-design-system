@@ -5,9 +5,12 @@
     a content width constraint container with named column widths
 *@
 
-<div class="@($"content-block {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"content-block {CssClass}".Trim())" data-width="@Width" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>The column width token, as Svelte's <c>width</c> (normal): narrower, narrow, normal, wide, wider, widest or fluid,
+    /// written as data-width for the theme, never an inline size.</summary>
+    [Parameter] public string Width { get; set; } = "normal";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

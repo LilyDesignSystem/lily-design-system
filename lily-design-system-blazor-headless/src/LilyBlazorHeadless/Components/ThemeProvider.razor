@@ -2,13 +2,53 @@
 
 @*
     ThemeProvider component
-    a container that applies CSS custom properties from a theme object to its children
+    applies a theme object to the content as CSS custom properties, as Svelte: nested keys flatten to --theme-{path}
 *@
 
-<div class="@($"theme-provider {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"theme-provider {CssClass}".Trim())" data-theme="@Base" style="@StyleString" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>The theme, as Svelte's <c>theme</c>: nested keys flatten to <c>--theme-{path}</c> custom properties
+    /// (<c>{color: {primary: "#2563eb"}}</c> sets <c>--theme-color-primary</c>); null values are skipped.</summary>
+    [Parameter] public IReadOnlyDictionary<string, object?>? Theme { get; set; }
+    /// <summary>light (the default) or dark, written as data-theme so the consumer's CSS can swap variables.</summary>
+    [Parameter] public string Base { get; set; } = "light";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    // display: contents keeps the wrapper out of the layout, the one inline style a headless component writes.
+    private string StyleString
+    {
+        get
+        {
+            var sb = new System.Text.StringBuilder("display: contents;");
+            if (Theme is not null) Flatten(Theme, "--theme", sb);
+            return sb.ToString();
+        }
+    }
+
+    private static void Flatten(IReadOnlyDictionary<string, object?> obj, string prefix, System.Text.StringBuilder sb)
+    {
+        foreach (var (key, value) in obj)
+        {
+            var name = $"{prefix}-{key}";
+            switch (value)
+            {
+                case null:
+                    break;
+                case IReadOnlyDictionary<string, object?> nested:
+                    Flatten(nested, name, sb);
+                    break;
+                case System.Collections.IEnumerable and not string:
+                    break;
+                case IFormattable f:
+                    sb.Append($" {name}: {f.ToString(null, System.Globalization.CultureInfo.InvariantCulture)};");
+                    break;
+                default:
+                    sb.Append($" {name}: {value};");
+                    break;
+            }
+        }
+    }
 }

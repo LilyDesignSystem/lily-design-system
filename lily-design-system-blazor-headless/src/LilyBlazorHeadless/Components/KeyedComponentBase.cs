@@ -56,6 +56,10 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
     [JSInvokable]
     public Task OnKeyedSelect(string value, string[] path, string[] selected) => KeyedSelect(value, path, selected);
 
+    /// <summary>The text after a mention trigger, from the mentions keys.</summary>
+    [JSInvokable]
+    public Task OnKeyedQuery(string query) => KeyedQuery(query);
+
     /// <summary>The keys changed a value; a derived component that holds one overrides this.</summary>
     protected virtual Task KeyedChange(double value) => Task.CompletedTask;
 
@@ -67,6 +71,9 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
 
     /// <summary>The keys chose an item: its value, its path, and every selected value.</summary>
     protected virtual Task KeyedSelect(string value, string[] path, string[] selected) => Task.CompletedTask;
+
+    /// <summary>The query typed after a mention trigger.</summary>
+    protected virtual Task KeyedQuery(string query) => Task.CompletedTask;
 
     public virtual async ValueTask DisposeAsync()
     {

@@ -8,6 +8,7 @@ See `components/content-block/index.md` for canonical documentation.
 
 - `CssClass`: string — extra CSS classes appended to `content-block`
 - `ChildContent`: RenderFragment — component content
+- `Width`: string (default `normal`) — the column width token, as `data-width`
 - `AdditionalAttributes`: catches unmatched HTML attributes
 
 ## Usage
