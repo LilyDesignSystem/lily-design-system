@@ -219,6 +219,18 @@ describe("TextSizePicker — application (§7.6–§7.10)", () => {
         expect(document.querySelector(".text-size-picker-list")!.hasAttribute("hidden")).toBe(true);
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        render(TextSizePicker, {
+            props: { label: "Text size", sizes: SIZES, storageKey: "lily-text-size" },
+        });
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("medium");
+        expect(localStorage.getItem("lily-text-size")).toBeNull();
+        await pick("large");
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBe("large");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const { unmount } = render(TextSizePicker, {
             props: { label: "Text size", sizes: SIZES, storageKey: "lily-text-size" },

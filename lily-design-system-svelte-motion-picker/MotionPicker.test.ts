@@ -245,6 +245,18 @@ describe("MotionPicker — application (§7.6–§7.10)", () => {
         expect(document.querySelector(".motion-picker-list")!.hasAttribute("hidden")).toBe(true);
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        render(MotionPicker, {
+            props: { label: "Motion", motions: MOTIONS, storageKey: "lily-motion" },
+        });
+        await flush();
+        expect(document.documentElement.dataset.motion).toBeTruthy();
+        expect(localStorage.getItem("lily-motion")).toBeNull();
+        await pick("reduce");
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBe("reduce");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const { unmount } = render(MotionPicker, {
             props: { label: "Motion", motions: MOTIONS, storageKey: "lily-motion" },

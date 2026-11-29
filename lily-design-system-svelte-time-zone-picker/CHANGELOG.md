@@ -3,6 +3,11 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
+## Unreleased
+
+- **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
+  is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+
 ## 0.2.2 — 2026-11-06
 
 - Depends on `svelte-headless` ^0.8.0.

@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Behaviour change (Svelte helpers, P48-T14b):** the text-size, locale, motion and time-zone pickers no longer write their starting
+  value to `localStorage` on a first visit: with `storageKey`, nothing is stored until the person chooses, as the theme picker
+  already does (decided by the maintainer 2026-11-29). A stored choice is still restored. The other catalogs follow.
+
 - **Fixed (Blazor headless):** `Meter` and `Progress` take `Max` (and `Meter` `Min`), defaulting to 100 as in Svelte; without it the
   browser's default maximum is 1, so a Blazor meter of 50 read as full. `RangeInput` takes `Min`, `Max` and `Step`,
   `PasswordInput` `Autocomplete` (`current-password` by default) and `ImageFileInput` `Accept` (`image/*`), as Svelte.

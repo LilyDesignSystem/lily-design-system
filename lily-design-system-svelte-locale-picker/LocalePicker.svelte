@@ -271,6 +271,22 @@
     // updating the component altogether (effect_update_depth_exceeded) —
     // the listbox freezes mid-open with a stale aria-expanded. Guarding
     // here also matches the spec: other prop changes are not retroactive.
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    let keptValue = "";
+
+    function keepChoice(choice: string): void {
+        if (choice === keptValue) return;
+        keptValue = choice;
+        if (storageKey) {
+            try {
+                localStorage.setItem(storageKey, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     let appliedValue = "";
 
     function applyLocale(code: string): void {
@@ -282,13 +298,7 @@
         if (applyDir) {
             root.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (storageKey) {
-            try {
-                localStorage.setItem(storageKey, code);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        keepChoice(code);
         onChange?.(code);
     }
 
@@ -442,6 +452,7 @@
             if (!initial) {
                 initial = defaultValue ?? (locales.includes("en") ? "en" : locales[0]) ?? "";
             }
+            keptValue = initial;
 
             if (initial && initial !== current) {
                 value = initial;
