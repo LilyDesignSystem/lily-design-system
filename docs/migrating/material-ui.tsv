@@ -1,0 +1,56 @@
+Material UI component	Lily slugs	What changes
+Button	button	A native `button` with its base class. `variant`, `color` and `size` become your CSS (or a theme); the text is your children.
+IconButton	icon-button	The `label` prop is required and becomes `aria-label`; the icon is yours and is hidden from assistive technology.
+ButtonGroup	button-group	A labelled `role="group"` around your buttons; spacing and joined borders are CSS.
+ToggleButton, ToggleButtonGroup	toggle-button;toggle-group	`aria-pressed` on each button; one or several pressed is the group's choice, kept in your state.
+Fab, SpeedDial	button;action-group	No floating action button: position a `button` yourself. A speed dial is an `action-group`, which overflows to a menu.
+Checkbox, FormControlLabel	checkbox-input;label	A native checkbox named by its `label` prop (as `aria-label`); a visible label beside it is your markup.
+FormGroup of checkboxes	checkbox-group	A `fieldset` whose legend names the set.
+RadioGroup, Radio	radio-group;radio-input	A `fieldset` with native radios: arrow keys, form submission and reset come from the browser.
+Switch	switch-button	A `button` with `role="switch"` and `aria-checked`; its visible label is yours.
+TextField	field;text-input;label;hint;error-message	TextField is five parts in Lily: a field wrapping a label, the input, a hint and an error message, linked by ids. `helperText` is the hint; `error` sets `aria-invalid` on the input.
+TextField multiline	text-area-input;text-area-input-with-character-counter	A native `textarea`; the counter variant announces the remaining count in your words.
+TextField type="number"	number-input	A native number input; locale formatting of the value is yours.
+TextField type="search"	search-input	A native search input; put it in a `form role="search"` with your own submit.
+Select, NativeSelect, MenuItem	select;option	A native `select` and `option`s. For a custom popup list use `listbox`.
+Autocomplete	combobox;listbox	An APG combobox over a listbox. Filtering and fetching options are yours; free solo is a text input with a datalist or a combobox.
+Autocomplete multiple, Chip input	multi-select;tag-input-div	Several choices: `multi-select`, or `tag-input-div` for removable chips typed in.
+Slider	slider;range-input	A native range input; a two-thumb range is `range-fieldset`.
+Rating	five-star-rating-radio-group	A `fieldset` of five native radios; each star's accessible name is your text.
+Date and time pickers (MUI X)	date-input;time-input	Native date and time inputs; for a typed field with a calendar dialog, the `date-time-picker` helper package.
+Avatar, AvatarGroup	avatar-image;avatar-group	An `img` with your alt text; a group is a labelled `role="group"`, and how many to show is your CSS.
+Badge	badge	A visible text badge; a count's words ("3 unread") are yours, never a bare number for a screen reader.
+Chip	tag;tag-group	A tag is a keyword or status in words, not colour alone. For removable chips typed in, use `tag-input-div`.
+Divider	separator	An `hr`, or `role="separator"` between toolbar items.
+List, ListItem	description-list;icon-list	Use plain `ul`/`ol` for simple lists. A list of links is navigation: wrap it in a `nav` or a `*-nav` component.
+Table, TableHead, TableBody, TableRow, TableCell	table;table-head;table-body;table-row;table-th;table-td	The table elements with base classes. A header cell is `table-th` with `scope`; put a wide table in a `horizontal-scroller`.
+DataGrid (MUI X)	data-table	Markup only. Sorting, filtering, paging and editing are the `data-grid` helper package.
+Tooltip	tooltip	A `role="tooltip"` popover shown on hover and focus. It adds a description, never a name: the control keeps its own accessible name.
+Popover, Popper	popover;popup	The Popover API (`popover="auto"`): light dismiss and focus return come from the browser; position with CSS anchor positioning.
+Dialog	dialog;alert-dialog	A real `dialog` opened with `showModal()`: the page behind is inert and Escape closes. Use `alert-dialog` for a confirmation.
+Drawer, SwipeableDrawer	drawer;sheet;slide-out-drawer	A modal `dialog` placed at an edge by CSS; swipe gestures are not included.
+Snackbar	toast;notification	A polite live region with your message; how long it stays is yours, and a message with an action should not time out.
+Alert	alert	`role="alert"` for urgent messages, or a static notice; `severity` becomes `data-type`, which the themes style.
+Backdrop	dialog	No separate backdrop: a modal `dialog`'s `::backdrop` is styled in CSS.
+CircularProgress, LinearProgress	progress;loading	A native `progress` for a known amount; `loading` is a status region for an unknown wait, with your text.
+Skeleton	skeleton	Placeholder blocks hidden from assistive technology; announce the loading in a `loading` region.
+Accordion, AccordionSummary, AccordionDetails	details;accordion-nav;accordion-list;accordion-list-item	One section is a native `details` and `summary`. A set of sections is an accordion list.
+Tabs, Tab, TabPanel	tab-bar;tab-bar-button;tab-panel	The APG tabs pattern: arrow keys move between tabs, and each panel is labelled by its tab.
+Breadcrumbs	breadcrumb-nav;breadcrumb-list;breadcrumb-list-item	A labelled `nav` with an ordered list; the current page has `aria-current="page"`.
+Pagination	pagination-nav;pagination-list;pagination-list-item	Real links in a labelled `nav`; "Page 3" and "Next" are your words.
+Stepper, Step, StepLabel	step-list;step-list-item	An ordered list; the current step has `aria-current="step"`.
+Menu, MenuItem	menu;menu-item;dropdown-menu	The APG menu pattern, opened by a `dropdown-menu` on the Popover API. A list of page links is navigation, not a menu.
+AppBar, Toolbar	header;tool-bar	A `header` landmark for the page; `tool-bar` is the APG toolbar pattern, one tab stop with arrow keys.
+BottomNavigation	navigation-menu	A `nav` of real links fixed to the bottom by your CSS; see the mobile bottom navigation pattern.
+Link	action-link;back-link	Use a plain `a` for links in text. `action-link` and `back-link` are the styled kinds; the text is always yours.
+Card, CardHeader, CardContent, CardActions, Paper	card	A container with a base class; its heading and actions are your markup. A whole-card link is a pattern, not a prop.
+ImageList	photo-pack;masonry	A grid of `figure`s with your alt text and captions.
+Grid, Grid2	grid	A CSS grid wrapper; columns are CSS (or `minColumnWidth`), not a 12-column prop.
+Stack, Box	flex-stack	A flex wrapper. Box's `sx` styling has no equivalent: use your CSS.
+Container	container-with-fixed-width;container-with-fluid-width	Width limits come from the theme or your CSS.
+Typography	headline;section-heading	Use the right element (`h1` to `h6`, `p`); type styles are the theme's.
+Timeline (MUI Lab)	timeline-list;timeline-list-item	An ordered list of events; times go in `time` elements.
+TreeView (MUI X)	tree-nav;tree-list;tree-list-item	The APG tree pattern with arrow keys, expand and collapse.
+Transfer list	transfer-list	Two listboxes with move buttons named in your words.
+Masonry (MUI Lab)	masonry	A CSS layout wrapper; reading order stays the source order.
+Visually hidden text	screen-reader-span	Text for assistive technology only, such as "Change name" after a visible "Change".
