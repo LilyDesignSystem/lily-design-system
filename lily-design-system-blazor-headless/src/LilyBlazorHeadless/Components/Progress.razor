@@ -5,10 +5,12 @@
     a horizontal progress bar showing completion
 *@
 
-<progress class="@($"progress {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</progress>
+<progress class="@($"progress {CssClass}".Trim())" max="@Max.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</progress>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The upper bound, as Svelte's <c>max</c> (100). Without it the browser's default is 1.</summary>
+    [Parameter] public double Max { get; set; } = 100;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

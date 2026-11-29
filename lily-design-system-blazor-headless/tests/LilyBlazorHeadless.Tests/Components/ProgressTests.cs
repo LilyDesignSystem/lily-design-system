@@ -34,4 +34,14 @@ public class ProgressTests : TestContext
         var root = cut.Find(".progress");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's max (100); the browser's own default is 1.
+    [Fact]
+    public void Max_defaults_to_100_and_can_be_set()
+    {
+        var cut = RenderComponent<Progress>(p => p.Add(x => x.Label, "Upload"));
+        Assert.Equal("100", cut.Find(".progress").GetAttribute("max"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Max, 8));
+        Assert.Equal("8", cut.Find(".progress").GetAttribute("max"));
+    }
 }

@@ -5,10 +5,13 @@
     a button input that resets a form to default values <input type="reset">
 *@
 
-<input class="@($"reset-input {CssClass}".Trim())" type="reset" aria-label="@Label" @attributes="AdditionalAttributes" />
+<input class="@($"reset-input {CssClass}".Trim())" type="reset" value="@Value" aria-label="@Label" @attributes="AdditionalAttributes" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The button's visible text. No default: Lily ships no English, so without it the browser shows its own word in
+    /// the page's language (Svelte defaults it to "Reset").</summary>
+    [Parameter] public string? Value { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

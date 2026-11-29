@@ -5,10 +5,13 @@
     a button input that submits a form <input type="submit">
 *@
 
-<input class="@($"submit-input {CssClass}".Trim())" type="submit" aria-label="@Label" @attributes="AdditionalAttributes" />
+<input class="@($"submit-input {CssClass}".Trim())" type="submit" value="@Value" aria-label="@Label" @attributes="AdditionalAttributes" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The button's visible text. No default: Lily ships no English, so without it the browser shows its own word in
+    /// the page's language (Svelte defaults it to "Submit").</summary>
+    [Parameter] public string? Value { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

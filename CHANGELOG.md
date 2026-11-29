@@ -11,6 +11,12 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (Blazor headless):** `Meter` and `Progress` take `Max` (and `Meter` `Min`), defaulting to 100 as in Svelte; without it the
+  browser's default maximum is 1, so a Blazor meter of 50 read as full. `RangeInput` takes `Min`, `Max` and `Step`,
+  `PasswordInput` `Autocomplete` (`current-password` by default) and `ImageFileInput` `Accept` (`image/*`), as Svelte.
+  `SubmitInput` and `ResetInput` take `Value`, their visible text, with no default, so the browser shows its own word rather
+  than Lily's English. Numbers are written in the invariant culture. Ten of the Blazor prop gaps closed (P49-T15).
+
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses
   the TypeScript 6 API package `@typescript/typescript6`; `npm run check` type-checks with TypeScript 7. Each package's

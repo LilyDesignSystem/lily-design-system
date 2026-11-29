@@ -31,4 +31,14 @@ public class ImageFileInputTests : TestContext
         var root = cut.Find(".image-file-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's accept.
+    [Fact]
+    public void Accept_defaults_to_images_and_can_be_set()
+    {
+        var cut = RenderComponent<ImageFileInput>(p => p.Add(x => x.Label, "Photo"));
+        Assert.Equal("image/*", cut.Find(".image-file-input").GetAttribute("accept"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Accept, "image/png"));
+        Assert.Equal("image/png", cut.Find(".image-file-input").GetAttribute("accept"));
+    }
 }

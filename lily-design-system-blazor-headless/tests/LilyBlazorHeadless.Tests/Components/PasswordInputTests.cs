@@ -38,4 +38,14 @@ public class PasswordInputTests : TestContext
         var cut = RenderComponent<PasswordInput>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("input.password-input").GetAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's autocomplete hint.
+    [Fact]
+    public void Autocomplete_defaults_to_current_password_and_can_be_set()
+    {
+        var cut = RenderComponent<PasswordInput>(p => p.Add(x => x.Label, "Password"));
+        Assert.Equal("current-password", cut.Find(".password-input").GetAttribute("autocomplete"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Autocomplete, "new-password"));
+        Assert.Equal("new-password", cut.Find(".password-input").GetAttribute("autocomplete"));
+    }
 }

@@ -31,4 +31,14 @@ public class SubmitInputTests : TestContext
         var root = cut.Find(".submit-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: the visible text is the consumer's; with none the browser shows its own word, never English from Lily.
+    [Fact]
+    public void Value_is_the_visible_text_and_has_no_default()
+    {
+        var cut = RenderComponent<SubmitInput>(p => { });
+        Assert.False(cut.Find(".submit-input").HasAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, "Envoyer"));
+        Assert.Equal("Envoyer", cut.Find(".submit-input").GetAttribute("value"));
+    }
 }

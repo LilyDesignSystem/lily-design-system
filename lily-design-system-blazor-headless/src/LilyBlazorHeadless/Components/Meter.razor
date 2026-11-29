@@ -5,10 +5,14 @@
     a gauge displaying a scalar value within a known range
 *@
 
-<meter class="@($"meter {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</meter>
+<meter class="@($"meter {CssClass}".Trim())" min="@Min.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</meter>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The lower bound, as Svelte's <c>min</c> (0). The browser's own default is also 0.</summary>
+    [Parameter] public double Min { get; set; } = 0;
+    /// <summary>The upper bound, as Svelte's <c>max</c> (100). Without it the browser's default is 1, so a value of 50 read as full.</summary>
+    [Parameter] public double Max { get; set; } = 100;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
