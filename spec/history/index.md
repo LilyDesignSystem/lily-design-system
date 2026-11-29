@@ -840,6 +840,83 @@ Goal: close what the DHCW review left unverified, and fix the defects Phase 16 f
 - [CHANGELOG.md](../../CHANGELOG.md)
 - [spec/index.md](../../index.md)
 
+## Catalog growth to 661 (moved from spec/index.md §5)
+
+_Moved 2026-11-29 (tasks.md P48-T17), word for word; true as of the dates it gives._
+
+**Current count: 661 components** (491 + 24 national-identifier types × 2, added 2026-09-22 in two same-day rounds — see `spec/national-identifiers/index.md` — + 16 added 2026-10-05, triaged from a survey of Baby UI: `one-time-password-input`, `multi-select`, `multi-select-with-extras`, `empty-state`, `show-more`, `kbd-shortcut`, `calendar-year-table`, `calendar-month-table`, `calendar-week-table`, `calendar-day-table`, `thinking`, `gauge-chart`, `heatmap-chart`, `radar-chart`, `sankey-chart`, `file-tree` — + 7 charts added 2026-10-05 from the same Baby UI survey: `pie-chart`, `ring-chart`, `funnel-chart`, `candlestick-chart`, `composed-chart`, `choropleth-chart`, `sunburst-chart` — + `streaming-text` (2026-10-05, deliberately narrow: a busy-aware status region, no sources/citations/actions) + `tool-call` with its five inner parts `tool-call-name`, `tool-call-status`, `tool-call-input`, `tool-call-output`, `tool-call-error` + `mark` (2026-10-05, a Lily idea prompted by the Baby UI survey, not a Baby UI component) + `chat-composer` (2026-10-05, Baby UI's chat input built narrowly: no model picker, menus or thread) + `heatmap-chart-with-year-of-days`, `middle-truncation` and `wheel-picker` (2026-10-23) + the `convert-div` family of seven (`convert-div`, `convert-from-div`, `convert-from-value-div`, `convert-from-unit-div`, `convert-into-div`, `convert-into-value-div`, `convert-into-unit-div`; 2026-10-24) + `picture` (2026-10-28: the native `<picture>` wrapper, from the Stephcraft responsive-CSS review) + `iban-input` and `iban-view` (2026-11-03, from the design system survey: the International Bank Account Number, in the forms group, not among the national identifiers) − `mutually-exclusive` (removed 2026-11-09: its contract promised checkboxes that uncheck each other, which no catalog implemented; use `radio-group` with a "None" option, a single `checkbox-input`, or `fieldset`) + seven healthcare display components (2026-11-14, [spec/healthcare-ui](../healthcare-ui/index.md)): `observation-view`, `allergy-record-list`, `allergy-record-list-item`, `medication-view`, `decision-support-card`, `early-warning-score-view`, `age-view`, then `numeric-rating-scale-picker` and `body-map` the same day; then the record lists the same day (tasks.md P28-T3): `record-list` and `allergy-`, `medication-`, `problem-`, `immunization-`, `procedure-` and `device-record-list`, each with an `-item`, `allergy-list` and `allergy-list-item` renamed `allergy-record-list` and `allergy-record-list-item`; then fourteen radio groups and inputs (2026-11-15): `red-amber-green-`, `red-orange-yellow-green-blue-`, `five-face-rating-`, `five-star-rating-`, `net-promoter-score-`, `color-` and `emoji-character-radio-group`, each with its `-radio-input`, replacing the thirteen pickers and picker buttons they supersede (`color-picker`, `emoji-character-picker` and the five rating and status pickers, each with its `-button`), which were removed; then `international-patient-summary` and `international-patient-summary-section` (2026-11-15, structure only: the root adds any missing required section, in words); then `duration-view` (2026-11-17, [spec/lessons/openehr](../lessons/openehr/index.md)); then `range-fieldset` (2026-11-17, [spec/lessons/retool](../lessons/retool/index.md), the maintainer's name for the two-thumb range); then twelve more national identifier types, 24 components (2026-11-18, [spec/national-identifiers](../national-identifiers/index.md)); catalog-registered and fully implemented in all 8 headless catalogs, including Web Components).
+
+## Verified snapshots (moved from spec/index.md §11.4)
+
+_Moved 2026-11-29 (tasks.md P48-T17), word for word; true as of the dates it gives._
+
+#### 11.4 Verified (point-in-time snapshots; catalog counts updated to 490 on 2026-07-03, then 491 on 2026-07-07 with `image-cropper`)
+
+> Full per-framework test counts, Storybook coverage, and Playwright
+> e2e counts live in [spec/testing/index.md](../testing/index.md) —
+> kept there rather than duplicated here. This section holds only the
+> catalog-implementation checklist and a one-line pointer per suite;
+> re-run the suites for current numbers.
+
+- [x] `css-style-sheet-template.css` audit: 490 / 490 canonical slugs have
+      a class hook; 3 additional documented sub-element hooks
+      (`accordion-checkbox-input`, `accordion-checkbox-label`,
+      `accordion-checkbox-panel`).
+- [x] All 7 headless and 7 example subprojects implement all 637
+      canonical components in the same canonical layout, including the
+      national personal identifier components (Phase 2 per-subproject
+      implementation, spec §11.8) and the Angular pair (angular-headless
+      ships 490 / 490 working `.ts` + `.spec.ts` + `.stories.ts` triplets
+      as of its 2026-05-30 verification; catalog counts have grown since).
+- [x] Cross-subproject name consistency: TabGroup removed,
+      `medical-record-red-box` renamed; no orphans remain.
+- [x] Per-framework unit test suites cover every component in every
+      headless subproject and helper catalog (re-verified 2026-09-02,
+      all passing) — counts and runners: [spec/testing/index.md](../testing/index.md).
+- [x] Per-framework CSS class-name audit: `bin/check-class-names` (2026-10-25) — all 637
+      components in each of the 7 full-catalog headless libraries, and 597 of 597 in Web
+      Components, carry their canonical kebab-case base class as the first token of a class
+      list; part of `bin/test` and CI.
+- [x] Storybook story coverage: 491 / 491 in svelte, react, vue, html,
+      nunjucks, angular; Blazor deliberately has none — detail:
+      [spec/testing/index.md](../testing/index.md).
+- [x] Playwright e2e coverage on all 7 example apps (9,007 specs total
+      as of 2026-09-02, up from 5,852 on 2026-08-26 as rtl-demo,
+      theme-switching, site-preferences, and a full 491-page axe-catalog
+      sweep landed) — per-app counts: [spec/testing/index.md](../testing/index.md).
+      P1-T6's fresh sweep found and fixed two real, previously-undetected
+      defects rather than just restamping dates — see §14.1.
+
+## Highlights to 2026-11-19 (moved from spec/index.md §14.1)
+
+_Moved 2026-11-29 (tasks.md P48-T17), word for word; true as of the dates it gives._
+
+- **Unicode type-ahead (2026-11-19)** — listboxes and grids using the shared matcher can cycle through names starting
+  with supplementary CJK characters and Hangul syllables. See [keyboard type-ahead](../internationalization/index.md#keyboard-type-ahead).
+- **Contrast gate and dependency refresh (2026-11-02)** — `bin/check-theme --contrast --gate` in `bin/test` (no AA failure in 65 themes);
+  `:user-invalid` in every theme; ESLint 10; patch and minor updates in 164 packages; Vitest 5 everywhere. See [CHANGELOG.md](../../CHANGELOG.md).
+- **Modal dialogs, menus on the Popover API, form reset (2026-10-30)** — `dialog`, `alert-dialog`, `file-dialog` and
+  `timeout-dialog` open with `showModal()` in every catalog; `dropdown-menu`, `split-button`, `action-group` and
+  `context-menu` are `popover="auto"` in all nine libraries; the theme-picker's `variant="select"` in all eight
+  catalogs; form reset restores the Markdown and Org editors and `filter`. See
+  [competitive-position](../competitive-position/index.md).
+- **Proof and worldwide equity (2026-10-29)** — `warning-text` (catalog 583); the shared listbox machine in six
+  libraries; Lily Core and the self-assessed ACR (`bin/generate-core`, 0 members while the screen-reader matrix is
+  empty); strict DTCG 2025.10 tokens; Firefox and WebKit in every example app's e2e; `bin/check-worldwide` and the
+  Gregorian, digit, RTL and currency fixes from the [worldwide audit](../internationalization/worldwide-audit.md).
+- **Responsive rules and `picture` (2026-10-28)** — `AGENTS/responsive.md`, container queries and scoped overflow in
+  the 65 themes, `grid` `minColumnWidth`, `picture` (catalog 582). See [responsive](../responsive/index.md).
+- **Editors and time zones (2026-10-24)** — `markdown-editor` and `org-editor` in all nine catalogs;
+  `time-zone-picker` with CLDR names in 64 languages. See [zone-names](../zone-names/index.md).
+
+- **Label packs, critical path and parity (2026-10-18)** — 64 per-locale `labels` packs (63 unreviewed drafts) with loaders for every catalog; the optional Gantt critical-path helper (calendar or working-day lag); the Gantt `criticalLabel` and kanban title editing in all eight catalogs; `bin/check-helper-docs`, `bin/check-label-packs`, `bin/verify-published`. See [label-packs](../label-packs/index.md).
+- **`menu-picker` and `settings-picker` (2026-10-08)** — two more `*-picker`s: a hamburger and a cog icon button opening a
+  dropdown of whatever the app provides, in all eight catalogs. See [menu-picker](../menu-picker/index.md),
+  [settings-picker](../settings-picker/index.md).
+- **`link-picker` and a leftmost link picker in `picker-bar` (2026-10-07)** — an eighth `*-picker`: a home icon opening a
+  disclosure of page links the app defines (Home, About Us, Contact Us, Privacy Policy, …), in all eight catalogs, with
+  `picker-bar` 0.3.0 rendering it first when given `links`. See [link-picker](../link-picker/index.md).
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

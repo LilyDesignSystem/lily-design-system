@@ -6,6 +6,8 @@
 // or reads "N of M" (a part of the whole), or names a number below 100 for a whole catalog (a sub-count, such as a batch).
 // spec/index.md and AGENTS/*.md are loaded into every AI session, which is why a stale count there misleads every session.
 //
+// It also keeps spec/index.md under 40 KB.
+//
 // Usage: bin/check-counts           (in bin/test)
 "use strict";
 
@@ -58,6 +60,11 @@ for (const file of files) {
             }
         });
 }
+// The entry-point spec stays small enough to load into every session, as the AGENTS files are (tasks.md P48-T17).
+const SPEC_LIMIT = 40 * 1024;
+const specBytes = fs.statSync(path.join(top, "spec/index.md")).size;
+if (specBytes >= SPEC_LIMIT)
+    failures.push(`spec/index.md is ${Math.round(specBytes / 1024)} KB, at or over 40 KB: move dated history to spec/history/ and detail to its topic`);
 for (const f of failures) console.log("FAIL " + f);
 console.log(
     `check-counts: ${components} components (${components - national} core, ${national} national), ${themes} themes, ${packs} label packs, ${helpers} helper packages; ${failures.length ? failures.length + " stale" : "OK"}`,

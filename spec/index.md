@@ -65,28 +65,11 @@ coding agents.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
 - [agent-skills](agent-skills/index.md): The 30 Claude Skills: `lily-design-system-skill` (end-user), `lily-design-system-maintainer-skill` (maintainer), nine framework umbrellas, eighteen headless/helpers skills and the Alpine headless skill.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
-- [lessons/coss-ui](lessons/coss-ui/index.md): Planned work from a review of coss ui-svelte: a recipes layer, per-component JSON manifests, Copy Markdown, skill registries, validity patterns, a chat page, layer naming, an LLM-readability principle.
-- [lessons/shardsui](lessons/shardsui/index.md): Planned work from a review of ShardsUI: a state data-attribute vocabulary, missing menu parts, documented behaviour defaults, published positioning variables, and open questions on animation hooks and submenus.
-- [lessons/bootstrap](lessons/bootstrap/index.md): Planned work from a review of Bootstrap: component-scoped CSS variables, scoped modes and a no-flash snippet, paired cancelable events, an imperative element API, known-limitations docs, task-shaped skills, a Bootstrap migration guide, validation hooks, a focus-ring contract, starters.
-- [lessons/daisyui](lessons/daisyui/index.md): Planned work from a review of daisyUI: token-only themes on `[data-theme]` with one shared component sheet, a CSS slicer, a theme generator, a variant vocabulary, `:user-invalid` validation styling, AI page links, assistant rules files, a read-only MCP server, an enforced colour-pair contract, disabled-link guidance, integration guides and a playground.
-- [lessons/chanhdai](lessons/chanhdai/index.md): Planned work from a review of chanhdai.com and sv-chanhdai: a generated-files table, `.md` twins of every page, per-component `llms.txt`, `--dry-run` scaffolders, golden tests for generators, "Reduced motion" sections, a port-parity check, open-in-assistant links, an async-button pending contract, package-manager tabs, a catalog-gap table from the `ui/` layer, and eight `chan/` widgets assessed (wheel-picker and middle-truncation to add; carousel and slider contracts to tighten).
-- [detent-lessons](detent-lessons/index.md): Planned work from a review of detent and svelte-detent (2026-11-10): scrolling a `wheel-picker` chooses the centred option, ends that reach the centre, form reset and disabled submission, a CSS drum recipe, several wheels as one control, a rule for animated text; and what is declined (a physics engine, effects, haptics, key acceleration).
+- [lessons](lessons/index.md): What Lily took from reviews of other systems (coss ui, ShardsUI, Bootstrap, daisyUI, chanhdai, detent, Stephcraft, DHCW, a survey of 18 design systems, openEHR, OpenEMR, ZoBlocks, Magic UI, OpenMRS, Retool, commercial health records, Alla Kholmatova's book, openehr-rust), each a topic of planned work and what was declined.
 - [healthcare-ui](healthcare-ui/index.md): Planned work from research into clinical software (2026-11-13): `observation-view`, `allergy-record-list`, `medication-view`, `decision-support-card` (CDS Hooks), `early-warning-score-view`, `age-view`, a clinical formatting module, patient banner rules, five clinical example pages and an adopter guide; and what is declined (clinical logic, drug and terminology data, licensed scales).
 - [responsive](responsive/index.md): Responsive CSS rules: mobile first, intrinsic sizing before breakpoints, `rem` breakpoints, logical properties, reflow at 320px and 400% zoom; the themes' current state and how each rule is checked.
-- [lessons/stephcraft](lessons/stephcraft/index.md): Planned work from a review of Stephcraft's "Responsive CSS" guide: a responsive rules file and spec topic, container queries and a documented breakpoint table in the themes, a `minColumnWidth` mode for `grid`, a `picture` component, scoped overflow rules, a `grail-layout` collapse contract, 320px and 400%-zoom sweep cases, fluid spacing tokens; and what is not adopted (text that shrinks below 1rem, `display: contents` lists, a checkbox menu).
-- [lessons/dhcw-design-system](lessons/dhcw-design-system/index.md): Planned work from a review of the DHCW Design System (private beta, 2026-10-23): re-baseline the Wales themes' link colours, an overflow navigation mode, a patient banner composition, summary-card rules, Focus Not Obscured for fixed bars, a Welsh text-expansion sweep, callout limits; and what is not adopted.
 - [competitive-position](competitive-position/index.md): Planned work answering COMPARE.md's "where the alternatives are stronger": correct and widen the matrix, a proven Core tier, one behaviour core with thin adapters, native popover/anchor/invokers, a shadcn-compatible registry, strict DTCG 2025.10 tokens, a self-assessed ACR, audit funding, the screen-reader matrix, a support policy, public-sector reference versions.
 - [visual-identity](visual-identity/index.md): Planned work from a review of visual identity principles (2026-11-01): a written identity policy, a brand-overlay pattern, brand colour split from content colour, a logo-slot composition, a typeface licence audit, an icon contract, `theme-color` following the theme, an identity change log; and what is not adopted.
-- [lessons/design-system-survey](lessons/design-system-survey/index.md): Planned work from a survey of 18 design systems (React Aria, Base UI, Angular Aria, Lion, KoliBri, NL Design System, Aksel, Designsystemet, Primer, EUI and others): shared pattern testers, development warnings, a CSP contract, a finished lifecycle, a written baseline, adopter lint rules, regional themes.
-- [lessons/openehr](lessons/openehr/index.md): Planned work from a review of openEHR (2026-11-16): partial dates, a "not applicable" absence, approximate quantities, proportions, `duration-view`, named reference ranges, whose record an entry is about, `quantity-input-div`, a provenance view, a repeatable fieldset, and an openEHR-to-Lily mapping; a form generator and clinical content declined.
-- [lessons/openemr](lessons/openemr/index.md): Planned work from a review of OpenEMR (2026-11-16): no new components; flow board, find-a-patient and patient dashboard pages, rules for several open patients and tri-state answers, a `calendar` audit, and vitals, growth chart and reminder patterns; billing and US code sets declined.
-- [lessons/zoblocks](lessons/zoblocks/index.md): Planned work from a review of ZoBlocks (2026-11-16), a FHIR-typed React healthcare library: coverage statements, withheld and in-error entries kept visible, superseded values, signature outcomes with a typed method, menus that name their subject, and data grid focus that follows the row; a `mixed` switch declined.
-- [lessons/magicui](lessons/magicui/index.md): Planned work from a review of Magic UI (2026-11-16): an `avatar-group` overflow count, hover and focus parity, motion recipes, an opt-in theme view transition, a terminal transcript, an accessible `marquee` for the maintainer; animated decoration declined.
-- [lessons/openmrs](lessons/openmrs/index.md): Planned work from a review of OpenMRS 3 (2026-11-17): a never-normal test, guide rules for load failures, off-scale results, the session location, the active visit and banner flags, and a workspace panel; a form engine declined.
-- [lessons/retool](lessons/retool/index.md): Planned work from a review of Retool's input components (2026-11-17): a two-thumb range, a combobox empty state and count, a `file-upload` drop zone, a multi-select listbox for the maintainer; relative-date parsing and silent clamping declined.
-- [lessons/ehr-products](lessons/ehr-products/index.md): Planned work from a review of 24 screenshots of commercial health record products (Epic, athenaOne, eClinicalWorks, AdvancedMD, McKesson) and a consumer wellness app (2026-11-20): a change and "as of" on `statistic`, a `<meter>` in `observation-view`, `formatRange`, `listbox` option groups, the name to use and pronouns, guide rules for icon columns, freshness and derived scores, a results inbox; product look-alikes declined.
-- [lessons/smashing-magazine-design-systems](lessons/smashing-magazine-design-systems/index.md): Planned work from Alla Kholmatova's _Design Systems_ (Smashing Magazine, 2017; reviewed 2026-11-23): a purpose line per component, prominence scales for notices and actions, a purpose facet in the catalog, a glossary, ranked principles, criteria for a new component, a states grid and timing scale in the themes, a label-pack writing guide, a guide to building your own system on Lily; metaphorical names, atomic levels and design files declined.
-- [lessons/openehr-rust](lessons/openehr-rust/index.md): Planned work from a review of openehr-rust (2026-11-24), a Rust openEHR implementation: errors that never echo a clinical value, recorded precision for results, `,` in durations, leap seconds, partial dates in filters, withheld summaries, a `PHI.md`, a coverage floor; persistence, the audit chain and access control declined.
 - [quality-review](quality-review/index.md): Review of the commits and specs of 2026-11-20 to 24: GitHub CI red, a wrong privacy answer, evidence narrower than its claims, a coverage flake, the release order and stale counts; with the order of work.
 - [apple-swift](apple-swift/index.md): Research and advice (2026-11-22) for Lily on iOS and iPadOS: SwiftUI components with style protocols, a mobile decision per component, logic shared by test vectors, a SwiftPM package published through an export repository; UIKit hosting; what is declined.
 - [android-kotlin](android-kotlin/index.md): Research and advice (2026-11-22) for Lily on Android: Jetpack Compose components on `compose.foundation` only, an optional Material 3 adapter, a multiplatform core, Maven Central from the monorepo; Compose Multiplatform as a bonus; what is declined.
@@ -266,7 +249,8 @@ tab-separated columns: slug, PascalCase name, description. Mirrored by
 implementations; the example-app registries are regenerated from it by
 `bin/generate-registries`.
 
-**Current count: 661 components** (491 + 24 national-identifier types × 2, added 2026-09-22 in two same-day rounds — see `spec/national-identifiers/index.md` — + 16 added 2026-10-05, triaged from a survey of Baby UI: `one-time-password-input`, `multi-select`, `multi-select-with-extras`, `empty-state`, `show-more`, `kbd-shortcut`, `calendar-year-table`, `calendar-month-table`, `calendar-week-table`, `calendar-day-table`, `thinking`, `gauge-chart`, `heatmap-chart`, `radar-chart`, `sankey-chart`, `file-tree` — + 7 charts added 2026-10-05 from the same Baby UI survey: `pie-chart`, `ring-chart`, `funnel-chart`, `candlestick-chart`, `composed-chart`, `choropleth-chart`, `sunburst-chart` — + `streaming-text` (2026-10-05, deliberately narrow: a busy-aware status region, no sources/citations/actions) + `tool-call` with its five inner parts `tool-call-name`, `tool-call-status`, `tool-call-input`, `tool-call-output`, `tool-call-error` + `mark` (2026-10-05, a Lily idea prompted by the Baby UI survey, not a Baby UI component) + `chat-composer` (2026-10-05, Baby UI's chat input built narrowly: no model picker, menus or thread) + `heatmap-chart-with-year-of-days`, `middle-truncation` and `wheel-picker` (2026-10-23) + the `convert-div` family of seven (`convert-div`, `convert-from-div`, `convert-from-value-div`, `convert-from-unit-div`, `convert-into-div`, `convert-into-value-div`, `convert-into-unit-div`; 2026-10-24) + `picture` (2026-10-28: the native `<picture>` wrapper, from the Stephcraft responsive-CSS review) + `iban-input` and `iban-view` (2026-11-03, from the design system survey: the International Bank Account Number, in the forms group, not among the national identifiers) − `mutually-exclusive` (removed 2026-11-09: its contract promised checkboxes that uncheck each other, which no catalog implemented; use `radio-group` with a "None" option, a single `checkbox-input`, or `fieldset`) + seven healthcare display components (2026-11-14, [spec/healthcare-ui](healthcare-ui/index.md)): `observation-view`, `allergy-record-list`, `allergy-record-list-item`, `medication-view`, `decision-support-card`, `early-warning-score-view`, `age-view`, then `numeric-rating-scale-picker` and `body-map` the same day; then the record lists the same day (tasks.md P28-T3): `record-list` and `allergy-`, `medication-`, `problem-`, `immunization-`, `procedure-` and `device-record-list`, each with an `-item`, `allergy-list` and `allergy-list-item` renamed `allergy-record-list` and `allergy-record-list-item`; then fourteen radio groups and inputs (2026-11-15): `red-amber-green-`, `red-orange-yellow-green-blue-`, `five-face-rating-`, `five-star-rating-`, `net-promoter-score-`, `color-` and `emoji-character-radio-group`, each with its `-radio-input`, replacing the thirteen pickers and picker buttons they supersede (`color-picker`, `emoji-character-picker` and the five rating and status pickers, each with its `-button`), which were removed; then `international-patient-summary` and `international-patient-summary-section` (2026-11-15, structure only: the root adds any missing required section, in words); then `duration-view` (2026-11-17, [spec/lessons/openehr](lessons/openehr/index.md)); then `range-fieldset` (2026-11-17, [spec/lessons/retool](lessons/retool/index.md), the maintainer's name for the two-thumb range); then twelve more national identifier types, 24 components (2026-11-18, [spec/national-identifiers](national-identifiers/index.md)); catalog-registered and fully implemented in all 8 headless catalogs, including Web Components).
+**Current count: 661 components**: 473 core and 188 national identifier components (94 types, each an `-input` and a
+`-view`). How the catalog grew to 661, addition by addition: [history](history/index.md#catalog-growth-to-661-moved-from-specindexmd-5).
 
 The catalog spans forms, navigation, tables, layout, editorial /
 scrollytelling, data visualisation, media, overlays, pickers and
@@ -369,64 +353,8 @@ the usage-selection rules: [spec/examples/](examples/index.md#demonstration-page
 
 ## 9. Tooling
 
-Scripts live in `bin/`:
-
-- `bin/list-components-as-kebab-case`: List all component slugs (one per line).
-- `bin/list-components-as-pascal-case`: List all component PascalCase names.
-- `bin/list-implementations`: List implementation subprojects.
-- `bin/list-helper-packages`: One framework's top-level helper packages, in build order.
-- `bin/check-package-metadata`: Every published package names the monorepo as its source (monorepo publishing).
-- `bin/create-component-directory`: Scaffold one component directory.
-- `bin/create-implementation-directory`: Scaffold one implementation directory.
-- `bin/test`: Verify required files across repo + all subprojects.
-- `bin/sync`: Sync shared files across subprojects (rsync).
-- `bin/sync-special-files`: Propagate the top-level special files into every subproject.
-- `bin/update`: Update shared files.
-- `bin/generate-storybook-stories.mjs`: Generate Storybook stories.
-- `bin/publish-helpers`: Build + publish every helper package (npm / NuGet): the `*-picker`s, `picker-bar`, and the gantt / kanban / calendar packages, and the standalone `lily-design-system-svelte-data-grid`.
-- `bin/publish-headless`: Build + publish the 7 headless libraries (npm / NuGet).
-- `bin/generate-registries`: Regenerate example-app registries from the catalog.
-- `bin/check-links`: Verify relative markdown links resolve.
-- `bin/check-helper-docs`: Every Svelte grid-like helper documents each prop and lists no shipped feature as a non-goal.
-- `bin/check-label-packs`: The 64 label packs match the English pack; the helpers still take every key a pack holds.
-- `bin/verify-published`: After a publish: is every helper package's local version on npm / nuget.org? `--wait` polls through registry lag.
-- `bin/check-theme`: Conformance checks for the 65 reference themes; `--contrast` reports token-pair contrast (report only).
-- `bin/generate-theme-tokens`: DTCG token source: extract / generate / drift-check.
-- `bin/generate-api-docs`: Site canonical-contract sections, the `/r/{slug}.json` manifests and the `/components/{slug}.md` copies, from AGENTS metadata; drift-checked.
-- `bin/check-class-names`: Every implementation in all 8 headless libraries carries its slug as the first token of a class list.
-- `bin/check-html-tags`: Every implementation's root element is its contract's "HTML tag", or is allow-listed with a reason (the list may only shrink).
-- `bin/sync-example-components`: Mirror each headless library's components into its example app's copy (`--check` in `bin/test`).
-- `bin/check-coverage`: Coverage drift matrix across the 7 full-catalog headless libraries, plus a keys column (keyboard contracts whose test sends no key; allow-listed gaps may only shrink).
-- `bin/generate-component-categories`: Regenerate `components-categories.tsv` (per-component HTML tag + category) from `components.tsv`.
-- `bin/new-component`: End-to-end scaffolder for one new placeholder component.
-- `bin/generate-examples`: Per-component usage examples (from the docs) and rendered variants (`component-variants.json`) for every demonstration page.
-- `bin/generate-site-pages`: Docs-site component pages: rebuilds placeholders from `index.md`, refreshes every Example section.
-- `bin/generate-sitemap`: Docs-site `sitemap.xml` from the SvelteKit route tree (`--check` for drift).
-- `bin/ci`: The CI gate locally: `--list`, `--job <name>`, `--fast`, `--full`; `ci.yml` calls it, so the two cannot drift.
-- `bin/setup-hooks`: Opt in to `.githooks/`: `pre-push` runs `bin/ci --fast` before every push; `--undo` reverts.
-- `bin/smoke-packages`: Pack + install every headless + npm helper tarball into a scratch consumer and render it.
-- `bin/publish-github-pages`: Push the docs site subtree to its `github-pages` remote; invoked by `make publish-github-pages`.
-- `bin/check-native-primitives`: Every Svelte overlay or popup component records its native-platform decision, in step with `spec/competitive-position/native-primitives.tsv`.
-- `bin/check-dev-warnings`: Every interactive component with a required `label` warns when it is missing, in four catalogs, unless allow-listed.
-- `bin/check-recipes`: Every recipe in `recipes/` lists real slugs it uses, parses, names its controls and refers only to ids that exist.
-- `bin/check-lifecycle`: A `deprecated` or `discouraged` component names its replacement or cited alternative; `docs/adopters.md` is valid.
-- `bin/check-worldwide`: Fails on a currency, weekend, English-locale or English-label default in shipped code; prints identifier and label-pack coverage.
-- `bin/check-port-parity`: Web Components helpers vs HTML, Alpine vs Svelte: public names missing from the port, unless allow-listed.
-- `bin/check-aria-baseline`: HTML and Blazor roots against what Svelte renders, unless allow-listed.
-- `bin/check-generic-names`: HTML and Blazor: no generic root with a name, unless allow-listed.
-- `bin/check-port-logic`: Angular and Blazor vs Svelte: a port with no logic where Svelte has behaviour, unless allow-listed.
-- `bin/check-dtcg-tokens`: `themes/tokens/*.json` and the resolver are strict DTCG 2025.10.
-- `bin/check-theme-references`: Report public-sector themes whose upstream has a newer major release.
-- `bin/check-generated-files`: The Generated files table in `AGENTS/lily.md` matches `bin/`.
-- `bin/generate-core`: Lily Core, `docs/core.md`, the self-assessed ACR and the `/quality` page from the evidence (`--check`).
-- `bin/generate-framework-matrix`: The framework comparison in `docs/framework-comparison.md`, read from the packages (`--check`).
-- `bin/generate-comparisons`: The component matrix in `compare/index.md` from `compare/compare.tsv` (`--check`).
-- `bin/sync-shared-modules`: Copy the pure modules in `shared/` into every package that uses them (`--check`).
-- `bin/generate-zone-names`: CLDR time zone name packs in `shared/zone-names/` (`--check`).
-- `bin/test-generators`: Golden tests for four generators on a three-component fixture.
-- `bin/mutation-test`: StrykerJS mutation testing of the shared pure modules against a per-module baseline.
-- `bin/benchmark`: Performance benchmarks of the shared pure modules against a per-machine baseline.
-- `bin/generate-page-markdown`, `bin/extract-site-pages`, `bin/generate-locale-pages`, `bin/check-site-page-translations`: The docs site's `.md` twins, translation sources, locale routes and translation checks.
+Scripts live in `bin/`. Every one, with what it does, is a line in [AGENTS/tools.md](../AGENTS/tools.md), which is
+loaded with this file, so the list is not repeated here (2026-11-29, tasks.md P48-T17).
 
 Which of these `bin/test` runs as a gate, and the complete list with flags: [spec/tooling](tooling/index.md).
 
@@ -528,42 +456,10 @@ checked is considered live work; anything unchecked is queued in §12.
 - [x] `bin/sync` keeps shared files in sync (rsync, not symlink).
 - [x] Retired 2026-10-10: `bin/git-subtree-push` and the per-subproject subtree mirrors (packages publish from the monorepo).
 
-### 11.4 Verified (point-in-time snapshots; catalog counts updated to 490 on 2026-07-03, then 491 on 2026-07-07 with `image-cropper`)
+### 11.4 Verified
 
-> Full per-framework test counts, Storybook coverage, and Playwright
-> e2e counts live in [spec/testing/index.md](testing/index.md) —
-> kept there rather than duplicated here. This section holds only the
-> catalog-implementation checklist and a one-line pointer per suite;
-> re-run the suites for current numbers.
-
-- [x] `css-style-sheet-template.css` audit: 490 / 490 canonical slugs have
-      a class hook; 3 additional documented sub-element hooks
-      (`accordion-checkbox-input`, `accordion-checkbox-label`,
-      `accordion-checkbox-panel`).
-- [x] All 7 headless and 7 example subprojects implement all 637
-      canonical components in the same canonical layout, including the
-      national personal identifier components (Phase 2 per-subproject
-      implementation, spec §11.8) and the Angular pair (angular-headless
-      ships 490 / 490 working `.ts` + `.spec.ts` + `.stories.ts` triplets
-      as of its 2026-05-30 verification; catalog counts have grown since).
-- [x] Cross-subproject name consistency: TabGroup removed,
-      `medical-record-red-box` renamed; no orphans remain.
-- [x] Per-framework unit test suites cover every component in every
-      headless subproject and helper catalog (re-verified 2026-09-02,
-      all passing) — counts and runners: [spec/testing/index.md](testing/index.md).
-- [x] Per-framework CSS class-name audit: `bin/check-class-names` (2026-10-25) — all 637
-      components in each of the 7 full-catalog headless libraries, and 597 of 597 in Web
-      Components, carry their canonical kebab-case base class as the first token of a class
-      list; part of `bin/test` and CI.
-- [x] Storybook story coverage: 491 / 491 in svelte, react, vue, html,
-      nunjucks, angular; Blazor deliberately has none — detail:
-      [spec/testing/index.md](testing/index.md).
-- [x] Playwright e2e coverage on all 7 example apps (9,007 specs total
-      as of 2026-09-02, up from 5,852 on 2026-08-26 as rtl-demo,
-      theme-switching, site-preferences, and a full 491-page axe-catalog
-      sweep landed) — per-app counts: [spec/testing/index.md](testing/index.md).
-      P1-T6's fresh sweep found and fixed two real, previously-undetected
-      defects rather than just restamping dates — see §14.1.
+The point-in-time verification snapshots moved to [history](history/index.md#verified-snapshots-moved-from-specindexmd-114); the
+current test counts are in [spec/testing](testing/index.md), and `bin/test` and `bin/ci` are the live checks.
 
 ### 11.5 Accessibility audit (axe-core via Playwright)
 
@@ -671,33 +567,9 @@ Long-term: versioned releases per subproject npm/NuGet package
 
 The dated, per-event narrative moved to [history](history/index.md) on 2026-10-06 (it had
 grown to more than half of this file). [CHANGELOG.md](../CHANGELOG.md) remains the
-canonical release record. Most recent events, newest first:
+canonical release record.
 
-- **Unicode type-ahead (2026-11-19)** — listboxes and grids using the shared matcher can cycle through names starting
-  with supplementary CJK characters and Hangul syllables. See [keyboard type-ahead](internationalization/index.md#keyboard-type-ahead).
-- **Contrast gate and dependency refresh (2026-11-02)** — `bin/check-theme --contrast --gate` in `bin/test` (no AA failure in 65 themes);
-  `:user-invalid` in every theme; ESLint 10; patch and minor updates in 164 packages; Vitest 5 everywhere. See [CHANGELOG.md](../CHANGELOG.md).
-- **Modal dialogs, menus on the Popover API, form reset (2026-10-30)** — `dialog`, `alert-dialog`, `file-dialog` and
-  `timeout-dialog` open with `showModal()` in every catalog; `dropdown-menu`, `split-button`, `action-group` and
-  `context-menu` are `popover="auto"` in all nine libraries; the theme-picker's `variant="select"` in all eight
-  catalogs; form reset restores the Markdown and Org editors and `filter`. See
-  [competitive-position](competitive-position/index.md).
-- **Proof and worldwide equity (2026-10-29)** — `warning-text` (catalog 583); the shared listbox machine in six
-  libraries; Lily Core and the self-assessed ACR (`bin/generate-core`, 0 members while the screen-reader matrix is
-  empty); strict DTCG 2025.10 tokens; Firefox and WebKit in every example app's e2e; `bin/check-worldwide` and the
-  Gregorian, digit, RTL and currency fixes from the [worldwide audit](internationalization/worldwide-audit.md).
-- **Responsive rules and `picture` (2026-10-28)** — `AGENTS/responsive.md`, container queries and scoped overflow in
-  the 65 themes, `grid` `minColumnWidth`, `picture` (catalog 582). See [responsive](responsive/index.md).
-- **Editors and time zones (2026-10-24)** — `markdown-editor` and `org-editor` in all nine catalogs;
-  `time-zone-picker` with CLDR names in 64 languages. See [zone-names](zone-names/index.md).
-
-- **Label packs, critical path and parity (2026-10-18)** — 64 per-locale `labels` packs (63 unreviewed drafts) with loaders for every catalog; the optional Gantt critical-path helper (calendar or working-day lag); the Gantt `criticalLabel` and kanban title editing in all eight catalogs; `bin/check-helper-docs`, `bin/check-label-packs`, `bin/verify-published`. See [label-packs](label-packs/index.md).
-- **`menu-picker` and `settings-picker` (2026-10-08)** — two more `*-picker`s: a hamburger and a cog icon button opening a
-  dropdown of whatever the app provides, in all eight catalogs. See [menu-picker](menu-picker/index.md),
-  [settings-picker](settings-picker/index.md).
-- **`link-picker` and a leftmost link picker in `picker-bar` (2026-10-07)** — an eighth `*-picker`: a home icon opening a
-  disclosure of page links the app defines (Home, About Us, Contact Us, Privacy Policy, …), in all eight catalogs, with
-  `picker-bar` 0.3.0 rendering it first when given `links`. See [link-picker](link-picker/index.md).
+The most recent of them, to 2026-11-19, are in [history](history/index.md#highlights-to-2026-11-19-moved-from-specindexmd-141).
 
 ---
 
