@@ -5,10 +5,27 @@
     a scrollytelling container with step-based foreground and background composition
 *@
 
-<div class="@($"scroller {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"scroller {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Background is not null)
+{
+    <div class="scroller-background" aria-live="polite">@Background</div>
+    <ScrollerBase CssClass="scroller-foreground" Offset="@Offset" OnIndexChange="@OnIndexChange" OnProgressChange="@OnProgressChange">@ChildContent</ScrollerBase>
+}
+else
+{
+    @ChildContent
+}</div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The sticky background, as Svelte's <c>background</c>: with it the scroller composes <c>div.scroller-background</c>
+    /// (a polite live region) and a <c>ScrollerBase</c> foreground of the children, which reports the step.</summary>
+    [Parameter] public RenderFragment? Background { get; set; }
+    /// <summary>Where in the viewport a step becomes active, 0 to 1 (0.5, as Svelte).</summary>
+    [Parameter] public double Offset { get; set; } = 0.5;
+    /// <summary>The active step's index.</summary>
+    [Parameter] public EventCallback<int> OnIndexChange { get; set; }
+    /// <summary>The active step's progress, 0 to 1.</summary>
+    [Parameter] public EventCallback<double> OnProgressChange { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

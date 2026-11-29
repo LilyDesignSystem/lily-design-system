@@ -51,6 +51,10 @@ highlights.
   to Blazor. `ThemeProvider` takes `Theme`, flattened to `--theme-*` custom properties, and `Base` (`data-theme`), as Svelte; it
   rendered neither. `ContentBlock` takes `Width` (`data-width`). The split view, action group and split button callbacks are
   recorded as Blazor's binding events.
+- **Added (Blazor headless):** `Scroller` composes Svelte's background region and `ScrollerBase` foreground when given a
+  `Background`, with `Offset`, `OnIndexChange` and `OnProgressChange`; `Combobox` waits `StatusDelay` (500 ms) before announcing
+  the count, as Svelte, so a screen reader is not interrupted on every keystroke; `ImageCropper` takes a starting `Crop`;
+  `CheckListItem` renders its checkbox when `Checked` is set. Six more props are recorded as ported under Blazor names.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

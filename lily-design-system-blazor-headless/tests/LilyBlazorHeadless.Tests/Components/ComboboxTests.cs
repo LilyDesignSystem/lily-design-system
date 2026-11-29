@@ -1,3 +1,4 @@
+using System;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -137,13 +138,31 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Says_the_consumers_count_and_when_nothing_matches()
     {
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4)
+        // StatusDelay 0 announces at once; the delay itself is the next test.
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 0)
             .Add(x => x.ResultsLabel, n => $"{n} matches").Add(x => x.NoResultsLabel, "No matches"));
         Assert.Equal("4 matches", cut.Find("[role=status]").TextContent);
         cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, 0));
         Assert.Equal("No matches", cut.Find("[role=status]").TextContent);
         // No count (the consumer has not counted yet) says nothing, rather than "No matches".
         cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, (int?)null));
+        Assert.Equal("", cut.Find("[role=status]").TextContent);
+    }
+
+    // P49-T15: Svelte's statusDelay: the count waits before it is announced, and a newer count replaces a waiting one.
+    [Fact]
+    public void The_count_waits_for_StatusDelay_and_the_latest_wins()
+    {
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 150)
+            .Add(x => x.ResultsLabel, n => $"{n} matches"));
+        Assert.Equal("", cut.Find("[role=status]").TextContent);
+        cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, 2));
+        cut.WaitForAssertion(() => Assert.Equal("2 matches", cut.Find("[role=status]").TextContent), TimeSpan.FromSeconds(2));
+        // Closing clears it at once.
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        Assert.Equal("", cut.Find("[role=status]").TextContent);
+        // The same words again need no new wait.
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
     }
 

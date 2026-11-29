@@ -1,3 +1,5 @@
+using System.Linq;
+using Bunit.JSInterop;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Xunit;
@@ -57,5 +59,21 @@ public class ImageCropperTests : TestContext
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".image-cropper");
         Assert.Equal("value", root.GetAttribute("data-test"));
+    }
+
+    // P49-T15: Svelte's crop, the starting rectangle, handed to the keys as options.crop.
+    [Fact]
+    public void Crop_is_passed_to_the_keys()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var module = JSInterop.SetupModule(_ => true);
+        RenderComponent<ImageCropper>(p => p.Add(x => x.Label, "Crop").Add(x => x.Crop, new CropRect(10, 20, 30, 40)).AddChildContent("<img alt=''>"));
+        var attach = module.Invocations.Single(i => i.Identifier == "attach");
+        Assert.Equal("cropper", attach.Arguments[0]);
+        var json = System.Text.Json.JsonSerializer.Serialize(attach.Arguments[2]);
+        Assert.Contains("\"crop\"", json);
+        Assert.Contains("30", json);
+        var none = JSInterop.SetupModule(_ => true);
+        RenderComponent<ImageCropper>(p => p.Add(x => x.Label, "Crop").AddChildContent("<img alt=''>"));
     }
 }

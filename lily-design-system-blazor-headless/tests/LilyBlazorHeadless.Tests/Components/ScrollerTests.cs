@@ -1,3 +1,4 @@
+using Bunit.JSInterop;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Xunit;
@@ -51,5 +52,18 @@ public class ScrollerTests : TestContext
     {
         var cut = RenderComponent<Scroller>(p => p.AddChildContent("body"));
         Assert.False(cut.Find(".scroller").HasAttribute("role"));
+    }
+
+    // P49-T15: Svelte's background, offset and callbacks, through a ScrollerBase foreground.
+    [Fact]
+    public void Background_composes_the_background_and_foreground()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<Scroller>(p => p.Add(x => x.Background, b => b.AddContent(0, "map")).Add(x => x.Offset, 0.3).AddChildContent("<p>step</p>"));
+        Assert.Equal("polite", cut.Find(".scroller > .scroller-background").GetAttribute("aria-live"));
+        Assert.Equal("map", cut.Find(".scroller-background").TextContent);
+        Assert.Equal("step", cut.Find(".scroller > .scroller-base.scroller-foreground > p").TextContent);
+        Assert.Equal(0.3, cut.FindComponent<ScrollerBase>().Instance.Offset);
+        Assert.Empty(RenderComponent<Scroller>(p => p.AddChildContent("x")).FindAll(".scroller-background, .scroller-base"));
     }
 }

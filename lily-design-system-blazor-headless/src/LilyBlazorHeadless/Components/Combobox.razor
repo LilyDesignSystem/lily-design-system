@@ -65,7 +65,7 @@
     </div>
     @if (ResultsLabel is not null || NoResultsLabel is not null)
     {
-        <p class="combobox-status" role="status" data-results="@ResultCount">@(Open ? StatusWords : "")</p>
+        <p class="combobox-status" role="status" data-results="@ResultCount">@_status</p>
     }
 </div>
 
@@ -84,6 +84,40 @@
     [Parameter] public Func<int, string>? ResultsLabel { get; set; }
     /// <summary>The consumer's words when nothing matches, shown and announced.</summary>
     [Parameter] public string? NoResultsLabel { get; set; }
+    /// <summary>How long, in milliseconds, the count waits before it is announced, so a screen reader is not interrupted on every
+    /// keystroke (500, as Svelte); 0 announces at once.</summary>
+    [Parameter] public int StatusDelay { get; set; } = 500;
+
+    private string _status = "";
+    private CancellationTokenSource? _statusTimer;
+
+    protected override void OnParametersSet()
+    {
+        var words = Open ? StatusWords : "";
+        if (words == _status) return;
+        _statusTimer?.Cancel();
+        if (StatusDelay <= 0 || words.Length == 0)
+        {
+            _status = words;
+            return;
+        }
+        var timer = _statusTimer = new CancellationTokenSource();
+        _ = AnnounceLaterAsync(words, timer.Token);
+    }
+
+    private async Task AnnounceLaterAsync(string words, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(StatusDelay, token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        _status = words;
+        await InvokeAsync(StateHasChanged);
+    }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)]
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
@@ -155,6 +189,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        _statusTimer?.Cancel();
         try
         {
             if (_keys is not null)

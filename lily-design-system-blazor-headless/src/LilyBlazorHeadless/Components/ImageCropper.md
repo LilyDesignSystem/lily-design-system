@@ -7,6 +7,7 @@ See `components/image-cropper/index.md` for canonical documentation.
 ## Parameters
 
 - `Label`: string (required) — accessible label set on `aria-label`
+- `Crop`: CropRect? — the starting rectangle, handed to the keys
 - `CssClass`: string — extra CSS classes appended to `image-cropper`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes
