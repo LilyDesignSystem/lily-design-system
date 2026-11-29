@@ -5,10 +5,44 @@
     an identifier section with a parent agency logo, agency name, and required government links
 *@
 
-<section class="@($"government-identifier {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</section>
+<section class="@($"government-identifier {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@if (AgencyName is not null)
+{
+    <div class="government-identifier-masthead">@if (!string.IsNullOrEmpty(LogoUrl))
+        {
+            <img class="government-identifier-logo" src="@LogoUrl" alt="@LogoAlt" />
+        }<p class="government-identifier-agency">@if (!string.IsNullOrEmpty(AgencyHref))
+            {
+                <a href="@AgencyHref">@AgencyName</a>
+            }
+            else
+            {
+                <span>@AgencyName</span>
+            }</p>@if (!string.IsNullOrEmpty(Description))
+        {
+            <p class="government-identifier-description">@Description</p>
+        }</div>
+    @if (ChildContent is not null)
+    {
+        <nav class="government-identifier-links" aria-label="@Label">@ChildContent</nav>
+    }
+}
+else
+{
+    @ChildContent
+}</section>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The agency's name, as Svelte's <c>agencyName</c>: with it the masthead renders, and the children go in a <c>nav.government-identifier-links</c>.</summary>
+    [Parameter] public string? AgencyName { get; set; }
+    /// <summary>When set, the agency's name links to it.</summary>
+    [Parameter] public string? AgencyHref { get; set; }
+    /// <summary>The adopter's own logo: <c>img.government-identifier-logo</c>. Lily ships none.</summary>
+    [Parameter] public string? LogoUrl { get; set; }
+    /// <summary>The logo's alt text, the organisation's name (empty by default).</summary>
+    [Parameter] public string LogoAlt { get; set; } = "";
+    /// <summary><c>p.government-identifier-description</c>.</summary>
+    [Parameter] public string? Description { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

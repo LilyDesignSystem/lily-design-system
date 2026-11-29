@@ -34,4 +34,20 @@ public class ProductCardTests : TestContext
         var root = cut.Find(".product-card");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's name, price and image.
+    [Fact]
+    public void Name_price_and_image()
+    {
+        var cut = RenderComponent<ProductCard>(p => p.Add(x => x.Name, "Kettle").Add(x => x.Price, "£25").Add(x => x.ImageUrl, "/k.png").Add(x => x.ImageAlt, "A kettle"));
+        Assert.Equal("Kettle", cut.Find("article.product-card").GetAttribute("aria-label"));
+        Assert.Equal("Kettle", cut.Find(".product-card-header > h3.product-card-name").TextContent);
+        Assert.Equal("£25", cut.Find(".product-card-price").TextContent);
+        Assert.Equal("A kettle", cut.Find(".product-card-image").GetAttribute("alt"));
+        var plain = RenderComponent<ProductCard>(p => p.Add(x => x.Name, "Mug").Add(x => x.ImageUrl, "/m.png").Add(x => x.Label, "Item"));
+        Assert.Equal("", plain.Find(".product-card-image").GetAttribute("alt"));
+        Assert.Equal("Item", plain.Find("article").GetAttribute("aria-label"));
+        Assert.Empty(RenderComponent<ProductCard>(p => p.Add(x => x.Name, "Mug")).FindAll(".product-card-image"));
+        Assert.Empty(RenderComponent<ProductCard>(p => p.AddChildContent("x")).FindAll(".product-card-header"));
+    }
 }

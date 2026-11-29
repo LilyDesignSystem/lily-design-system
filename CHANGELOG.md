@@ -38,6 +38,10 @@ highlights.
   `CareCard` and `SummaryBox` a `Heading` that also names them; `Headline` `Level`, `Subtitle` and `Byline`; `InfoState` `Title`,
   `Description`, `Illustration` and `Action`. Where Svelte wraps the children, Blazor does so only when the new parameter is set, so
   existing callers render as before. Thirteen more gaps.
+- **Added (Blazor headless):** the parts of `FeatureCard` (`Heading`, image, `Description`), `ProductCard` (`Name`, `Price`, image),
+  `CollectionListItem` (`Heading`, `Href`, `Meta`, `Description`, image), `Pictogram` (`Icon`, `Layout`, `Heading`, `Description`),
+  `GraphicBlock` (`Title`, `Description`, `Notes`) and `GovernmentIdentifier` (`AgencyName`, `AgencyHref`, logo, `Description`), each
+  rendered only when its main parameter is set, as before otherwise. Twenty-six more gaps.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

@@ -7,6 +7,7 @@ See `components/collection-list-item/index.md` for canonical documentation.
 ## Parameters
 
 - `Label`: string (optional) — accessible label set on `aria-label`
+- `Heading`, `Href`, `Meta`, `Description`, `ImageUrl`, `ImageAlt`: the item's parts, rendered with a `Heading`
 - `CssClass`: string — extra CSS classes appended to `collection-list-item`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes

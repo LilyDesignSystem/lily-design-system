@@ -5,10 +5,29 @@
     a large content card with a prominent image positioned alongside or above the text
 *@
 
-<article class="@($"feature-card {CssClass}".Trim())" data-image-position="@ImagePosition" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</article>
+<article class="@($"feature-card {CssClass}".Trim())" data-image-position="@ImagePosition" aria-label="@(string.IsNullOrEmpty(Label) ? Heading : Label)" @attributes="AdditionalAttributes">@if (Heading is not null)
+{
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <img class="feature-card-image" src="@ImageUrl" alt="@(ImageAlt ?? "")" />
+    }
+    <header class="feature-card-header"><h3 class="feature-card-heading">@Heading</h3></header>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="feature-card-description">@Description</p>
+    }
+}@ChildContent</article>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The feature's heading, as Svelte's <c>heading</c>: the parts below render only with it, and it names the card without a <c>Label</c>.</summary>
+    [Parameter] public string? Heading { get; set; }
+    /// <summary>An image, <c>img.feature-card-image</c>.</summary>
+    [Parameter] public string? ImageUrl { get; set; }
+    /// <summary>The image's alt text; empty (decorative) when unset.</summary>
+    [Parameter] public string? ImageAlt { get; set; }
+    /// <summary><c>p.feature-card-description</c>.</summary>
+    [Parameter] public string? Description { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>As data-image-position, as in Svelte.</summary>
     [Parameter] public string ImagePosition { get; set; } = "start";

@@ -5,10 +5,44 @@
     one item in a collection list with optional image, heading, meta, and description
 *@
 
-<li class="@($"collection-list-item {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</li>
+<li class="@($"collection-list-item {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Heading is not null)
+{
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <img class="collection-list-item-image" src="@ImageUrl" alt="@ImageAlt" />
+    }
+    <h3 class="collection-list-item-heading">@if (!string.IsNullOrEmpty(Href))
+        {
+            <a href="@Href">@Heading</a>
+        }
+        else
+        {
+            @Heading
+        }</h3>
+    @if (!string.IsNullOrEmpty(Meta))
+    {
+        <p class="collection-list-item-meta">@Meta</p>
+    }
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="collection-list-item-description">@Description</p>
+    }
+}@ChildContent</li>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The item's heading, as Svelte's <c>heading</c>: <c>h3.collection-list-item-heading</c>, a link with <c>Href</c>; the parts render only with it.</summary>
+    [Parameter] public string? Heading { get; set; }
+    /// <summary>When set, the heading links to it.</summary>
+    [Parameter] public string? Href { get; set; }
+    /// <summary>A line such as the date or the author: <c>p.collection-list-item-meta</c>.</summary>
+    [Parameter] public string? Meta { get; set; }
+    /// <summary><c>p.collection-list-item-description</c>.</summary>
+    [Parameter] public string? Description { get; set; }
+    /// <summary>An image, <c>img.collection-list-item-image</c>.</summary>
+    [Parameter] public string? ImageUrl { get; set; }
+    /// <summary>The image's alt text, empty (decorative) by default.</summary>
+    [Parameter] public string ImageAlt { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

@@ -5,10 +5,25 @@
     a specialized card for displaying a product with image, title, price, and actions
 *@
 
-<article class="@($"product-card {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</article>
+<article class="@($"product-card {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? Name : Label)" @attributes="AdditionalAttributes">@if (Name is not null)
+{
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <img class="product-card-image" src="@ImageUrl" alt="@(ImageAlt ?? "")" />
+    }
+    <header class="product-card-header"><h3 class="product-card-name">@Name</h3><p class="product-card-price">@Price</p></header>
+}@ChildContent</article>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The product's name, as Svelte's <c>name</c>: <c>h3.product-card-name</c>; the parts render only with it.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The price, already formatted for the locale and currency: <c>p.product-card-price</c>.</summary>
+    [Parameter] public string? Price { get; set; }
+    /// <summary>An image, <c>img.product-card-image</c>.</summary>
+    [Parameter] public string? ImageUrl { get; set; }
+    /// <summary>The image's alt text; empty (decorative) when unset.</summary>
+    [Parameter] public string? ImageAlt { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

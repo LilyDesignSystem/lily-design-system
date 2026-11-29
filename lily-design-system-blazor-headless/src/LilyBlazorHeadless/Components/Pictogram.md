@@ -7,6 +7,7 @@ See `components/pictogram/index.md` for canonical documentation.
 ## Parameters
 
 - `Label`: string (optional) — accessible label set on `aria-label`
+- `Icon` (RenderFragment), `Layout` (default `centered`), `Heading`, `Description`: with an `Icon`, the picture and its caption
 - `CssClass`: string — extra CSS classes appended to `pictogram`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes

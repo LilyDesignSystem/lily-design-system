@@ -7,6 +7,7 @@ See `components/feature-card/index.md` for canonical documentation.
 ## Parameters
 
 - `Label`: string (optional) — accessible label set on `aria-label`
+- `Heading`, `ImageUrl`, `ImageAlt`, `Description`: the card's parts, rendered with a `Heading`; it names the card without a `Label`
 - `CssClass`: string — extra CSS classes appended to `feature-card`
 - `ChildContent`: RenderFragment — component content
 - `AdditionalAttributes`: catches unmatched HTML attributes

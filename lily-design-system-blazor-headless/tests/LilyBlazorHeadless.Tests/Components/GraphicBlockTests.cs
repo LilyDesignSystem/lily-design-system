@@ -34,4 +34,20 @@ public class GraphicBlockTests : TestContext
         var root = cut.Find(".graphic-block");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's title, description and notes.
+    [Fact]
+    public void Caption_parts_and_content()
+    {
+        var cut = RenderComponent<GraphicBlock>(p => p.Add(x => x.Label, "Chart").Add(x => x.Title, "Rainfall").Add(x => x.Description, "By month").Add(x => x.Notes, "Source: Met Office").AddChildContent("<svg></svg>"));
+        Assert.Equal("Rainfall", cut.Find("figcaption.graphic-block-caption > .graphic-block-title").TextContent);
+        Assert.Equal("By month", cut.Find(".graphic-block-description").TextContent);
+        Assert.Equal("Source: Met Office", cut.Find(".graphic-block-notes").TextContent);
+        Assert.NotNull(cut.Find(".graphic-block-content > svg"));
+        var one = RenderComponent<GraphicBlock>(p => p.Add(x => x.Label, "Chart").Add(x => x.Notes, "n"));
+        Assert.Empty(one.FindAll(".graphic-block-title, .graphic-block-description"));
+        var two = RenderComponent<GraphicBlock>(p => p.Add(x => x.Label, "Chart").Add(x => x.Description, "d"));
+        Assert.Empty(two.FindAll(".graphic-block-title, .graphic-block-notes"));
+        Assert.Empty(RenderComponent<GraphicBlock>(p => p.Add(x => x.Label, "Chart").AddChildContent("<svg></svg>")).FindAll("figcaption, .graphic-block-content"));
+    }
 }

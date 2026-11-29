@@ -86,7 +86,7 @@ code	automated evidence complete	no	no	no	no	1	8	no	-
 code-block	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 collapsible	key evidence incomplete	no	yes	no	no	2	8	no	-
 collection-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
-collection-list-item	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
+collection-list-item	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 color-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 color-radio-group	automated evidence complete	no	yes	yes	yes	8	8	no	-
 color-radio-input	automated evidence complete	no	yes	yes	yes	8	8	no	-
@@ -168,7 +168,7 @@ espana-tarjeta-sanitaria-individual-input	ARIA evidence incomplete	no	no	no	yes	
 espana-tarjeta-sanitaria-individual-view	automated evidence complete	no	no	no	no	1	7	no	-
 event	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 expander	key evidence incomplete	no	yes	no	yes	1	8	no	-
-feature-card	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
+feature-card	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
 feature-photo	ARIA evidence incomplete	no	no	no	yes	1	1	no	-
 field	automated evidence complete	yes	no	no	yes	8	8	yes	-
 fieldset	automated evidence complete	yes	no	no	no	8	8	yes	-
@@ -204,7 +204,7 @@ go-to-next-section	key evidence incomplete	no	yes	no	no	1	2	no	-
 go-to-previous-section	key evidence incomplete	no	yes	no	no	1	2	no	-
 go-to-top	key evidence incomplete	no	yes	no	yes	1	2	no	-
 government-banner	key evidence incomplete	no	yes	no	yes	1	8	no	-
-government-identifier	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
+government-identifier	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 grail-layout	automated evidence complete	no	no	no	no	8	4	yes	-
 grail-layout-bottom-footer	automated evidence complete	no	no	no	no	8	2	no	-
 grail-layout-center-main	automated evidence complete	no	no	no	no	8	1	no	-
@@ -333,7 +333,7 @@ password-input-or-text-input-div	key evidence incomplete	no	yes	no	yes	1	8	no	-
 person	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 phase-banner	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 photo-pack	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
-pictogram	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+pictogram	automated evidence complete	no	no	no	yes	1	8	no	-
 pin-input-div	automated evidence complete	no	yes	yes	yes	8	8	no	-
 place	ARIA evidence incomplete	no	no	no	yes	1	4	no	-
 polska-numer-identyfikacji-podatkowej-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
@@ -349,7 +349,7 @@ portugal-passaporte-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 portugal-passaporte-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 postal-code-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 postal-code-view	ARIA evidence incomplete	no	no	no	yes	8	4	no	-
-product-card	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+product-card	automated evidence complete	no	no	no	yes	1	8	no	-
 progress	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 progress-bar	ARIA evidence incomplete	no	no	no	yes	8	2	no	-
 progress-circle	ARIA evidence incomplete	no	no	no	yes	8	7	no	-

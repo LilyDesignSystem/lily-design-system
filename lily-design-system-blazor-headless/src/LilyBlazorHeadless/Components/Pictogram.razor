@@ -5,10 +5,36 @@
     an icon-based component pairing an icon with a title and description in a centered or side layout
 *@
 
-<figure class="@($"pictogram {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</figure>
+<figure class="@($"pictogram {CssClass}".Trim())" data-layout="@Layout" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Icon is not null)
+{
+    <div class="pictogram-icon" aria-hidden="true">@Icon</div>
+    <figcaption class="pictogram-caption">@if (!string.IsNullOrEmpty(Heading))
+        {
+            <h3 class="pictogram-heading">@Heading</h3>
+        }@if (ChildContent is not null)
+        {
+            @ChildContent
+        }
+        else if (!string.IsNullOrEmpty(Description))
+        {
+            <p class="pictogram-description">@Description</p>
+        }</figcaption>
+}
+else
+{
+    @ChildContent
+}</figure>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The picture, as Svelte's <c>icon</c>: <c>div.pictogram-icon</c>, hidden from assistive technology; with it the caption parts render.</summary>
+    [Parameter] public RenderFragment? Icon { get; set; }
+    /// <summary>centered (the default, as Svelte) or another layout the theme reads, as data-layout.</summary>
+    [Parameter] public string Layout { get; set; } = "centered";
+    /// <summary><c>h3.pictogram-heading</c> in the caption.</summary>
+    [Parameter] public string? Heading { get; set; }
+    /// <summary><c>p.pictogram-description</c> in the caption, unless children are given.</summary>
+    [Parameter] public string? Description { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

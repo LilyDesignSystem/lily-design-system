@@ -34,4 +34,21 @@ public class CollectionListItemTests : TestContext
         var root = cut.Find(".collection-list-item");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's heading, href, meta, description and image.
+    [Fact]
+    public void Parts_render_with_a_heading()
+    {
+        var cut = RenderComponent<CollectionListItem>(p => p.Add(x => x.Heading, "Guide").Add(x => x.Href, "/g").Add(x => x.Meta, "1 May").Add(x => x.Description, "How to").Add(x => x.ImageUrl, "/g.png"));
+        Assert.Equal("/g", cut.Find(".collection-list-item-heading > a").GetAttribute("href"));
+        Assert.Equal("1 May", cut.Find(".collection-list-item-meta").TextContent);
+        Assert.Equal("How to", cut.Find(".collection-list-item-description").TextContent);
+        Assert.Equal("", cut.Find(".collection-list-item-image").GetAttribute("alt"));
+        Assert.False(cut.Find("li").HasAttribute("aria-label"));
+        var plain = RenderComponent<CollectionListItem>(p => p.Add(x => x.Heading, "Guide").Add(x => x.Label, "Item"));
+        Assert.Empty(plain.FindAll(".collection-list-item-heading > a, .collection-list-item-meta, .collection-list-item-description, img"));
+        Assert.Equal("Guide", plain.Find(".collection-list-item-heading").TextContent.Trim());
+        Assert.Equal("Item", plain.Find("li").GetAttribute("aria-label"));
+        Assert.Empty(RenderComponent<CollectionListItem>(p => p.AddChildContent("x")).FindAll("h3"));
+    }
 }

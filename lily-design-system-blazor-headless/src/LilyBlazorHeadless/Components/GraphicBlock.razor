@@ -5,10 +5,33 @@
     a wrapper for charts and graphics with title, description, notes, and ARIA description
 *@
 
-<figure class="@($"graphic-block {CssClass}".Trim())" role="img" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</figure>
+<figure class="@($"graphic-block {CssClass}".Trim())" role="img" aria-label="@Label" @attributes="AdditionalAttributes">@if (Title is not null || Description is not null || Notes is not null)
+{
+    <figcaption class="graphic-block-caption">@if (Title is not null)
+        {
+            <div class="graphic-block-title">@Title</div>
+        }@if (Description is not null)
+        {
+            <div class="graphic-block-description">@Description</div>
+        }@if (Notes is not null)
+        {
+            <div class="graphic-block-notes">@Notes</div>
+        }</figcaption>
+    <div class="graphic-block-content">@ChildContent</div>
+}
+else
+{
+    @ChildContent
+}</figure>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The graphic's title, as Svelte's <c>title</c>: with any caption part, a <c>figcaption.graphic-block-caption</c> and the graphic in <c>div.graphic-block-content</c>.</summary>
+    [Parameter] public string? Title { get; set; }
+    /// <summary><c>div.graphic-block-description</c>.</summary>
+    [Parameter] public string? Description { get; set; }
+    /// <summary>Sources and notes: <c>div.graphic-block-notes</c>.</summary>
+    [Parameter] public string? Notes { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
