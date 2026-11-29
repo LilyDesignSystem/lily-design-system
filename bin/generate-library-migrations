@@ -13,6 +13,7 @@ const { execFileSync } = require("node:child_process");
 const LIBRARIES = [
     { id: "material-ui", name: "Material UI" },
     { id: "daisyui", name: "daisyUI" },
+    { id: "chakra-ui", name: "Chakra UI" },
 ];
 
 const top = path.resolve(__dirname, "..");

@@ -1,0 +1,65 @@
+Chakra UI component	Lily slugs	What changes
+Button, IconButton	button;icon-button	Native buttons with base classes. `colorPalette`, `variant` and `size` become your CSS; `loading` is your text and `aria-busy`. An icon-only button's `label` is required.
+Group, ButtonGroup	button-group	A labelled group around your buttons; attached borders are CSS.
+Toggle, ToggleGroup	toggle-button;toggle-group	`aria-pressed` on each button; the group keeps one or several pressed.
+SegmentGroup	segment-group;segment-group-item	One of a few views or modes at a time, with arrow keys.
+Checkbox, CheckboxGroup	checkbox-input;checkbox-group	A native checkbox named by its `label` prop; a group is a `fieldset`.
+RadioGroup	radio-group;radio-input	A `fieldset` of native radios; arrow keys and form reset come from the browser.
+Switch	switch-button	A `button` with `role="switch"`: changes a setting at once. Use a checkbox when the change waits for a submit.
+Field (Root, Label, HelperText, ErrorText)	field;label;hint;error-message	The same parts: HelperText is `hint`, ErrorText is `error-message`; `invalid` becomes `aria-invalid` on the input.
+Fieldset	fieldset	A native `fieldset` whose legend names the group.
+Input, InputGroup	text-input	A native input; addons and icons beside it are your markup and CSS.
+Textarea	text-area-input;text-area-input-with-character-counter	A native `textarea`; the counter variant announces the remaining count in your words.
+NumberInput	number-input	A native number input; stepper buttons and locale formatting are yours.
+PinInput	pin-input-div;one-time-password-input	One box per character, or (Svelte so far) one input with SMS autofill for a one-time code.
+NativeSelect	select;option	A native `select`.
+Select (custom)	listbox;select	A custom popup list is the APG listbox; prefer a native `select` where its look is enough.
+Combobox	combobox;multi-select	The APG combobox; several choices is `multi-select`. Filtering and fetching options are yours.
+Slider	slider;range-input;range-fieldset	A native range input; two thumbs that cannot cross is `range-fieldset`.
+RatingGroup	five-star-rating-radio-group	A `fieldset` of five native radios; each star's name is your text.
+FileUpload	file-upload;file-input	A native file input; `file-upload` with `dropZone` also accepts dropped files, and the button still chooses them.
+Editable	editable	A value changed in place, with view and edit modes.
+ColorPicker	color-radio-group	A set of swatches is `color-radio-group`; a full picker with hex, HSL and RGB entry is the `color-picker` helper package.
+Avatar, AvatarGroup	avatar-image;avatar-group	An `img` with your alt text; a group is a labelled `role="group"`.
+Badge	badge	A count or status read with what it labels; its words are yours.
+Tag	tag;tag-group	A keyword or status in words; removable tags typed in are `tag-input-div`.
+Status	status-light	A dot with a required word, so the status is never colour alone.
+Separator	separator	An `hr`, or `role="separator"` in a toolbar.
+List	icon-list	Use plain `ul` or `ol` for simple lists; `icon-list` when each item has an icon.
+DataList	description-list;summary-list	Terms and values: `description-list`, or `summary-list` for a record with change links.
+Stat	statistic	One headline number with its title, unit and change, as a labelled group.
+Table	table;table-head;table-body;table-row;table-th;table-td	The table elements with base classes; a wide table goes in a `horizontal-scroller`. Sorting and paging: the `data-grid` helper.
+Tooltip	tooltip	A `role="tooltip"` element shown on hover and focus; it describes, and the control keeps its own name.
+HoverCard	hover-card	A preview of a link's target on hover or focus; never essential content.
+Popover	popover;contextual-help	The Popover API (`popover="auto"`): light dismiss and focus return from the browser. A help button beside a field is `contextual-help`.
+Dialog	dialog;alert-dialog	A real `dialog` opened with `showModal()`: the page behind is inert and Escape closes. `role="alertdialog"` is `alert-dialog`.
+Drawer	drawer;sheet	A modal `dialog` placed at an edge by CSS.
+Toaster, toaster.create	toast;notification	A live region you render with your message; there is no imperative toaster. Never the only copy of an error.
+Alert	alert	`status` becomes `data-type`, which the themes style; `role="alert"` only for what must be heard now.
+Progress, ProgressCircle	progress;meter	A native `progress` for a task; a `meter` for a measurement in a range. Circular is CSS.
+Spinner	loading	A status region for an unknown wait, with your text; the spinner is CSS.
+Skeleton	skeleton	Placeholder blocks hidden from assistive technology; announce the wait with `loading`.
+EmptyState	empty-state	Why a list is empty and what to do next (Svelte so far).
+Accordion	accordion-list;accordion-list-item	A set of `details` sections; for one open at a time, give them the same `name`.
+Collapsible	details	A native `details` and `summary`.
+Tabs	tab-bar;tab-bar-button;tab-panel	The APG tabs pattern: arrow keys between tabs, each panel labelled by its tab.
+Breadcrumb	breadcrumb-nav;breadcrumb-list;breadcrumb-list-item	A labelled `nav` and ordered list; the current page has `aria-current="page"`.
+Pagination	pagination-nav;pagination-list;pagination-list-item	Real links in a labelled `nav`; each link's words are yours.
+Steps	step-list;step-list-item	An ordered list; the current step has `aria-current="step"`.
+Menu	dropdown-menu;menu;menu-item;context-menu	The APG menu pattern, opened by a `dropdown-menu` on the Popover API; a right-click menu is `context-menu`. Page links are navigation, not a menu.
+ActionBar	action-bar;action-bar-button	Actions on the selected items, with the selection count in your words.
+Link	action-link	Use a plain `a` in text; `action-link` is the styled kind. Its text is yours.
+Card	card	A container with a base class; its heading and actions are your markup.
+Image	picture	A plain `img` with your alt text; `picture` when the browser should choose among sources.
+Grid, SimpleGrid	grid	A CSS grid wrapper; `minChildWidth` is `minColumnWidth`.
+Stack, HStack, VStack, Flex	flex-stack	A flex wrapper with a gap; style props become CSS.
+Container	container-with-fixed-width;container-with-fluid-width	Width limits come from the theme or your CSS.
+Heading, Text	headline	Use the right element (`h1` to `h6`, `p`); type styles are the theme's.
+Highlight, Mark	mark	A native `mark`, such as a search match.
+Code, CodeBlock, Kbd	code;code-block;kbd	Native `code`, `pre` and `kbd` with base classes; syntax colouring is yours.
+Clipboard	clipboard-copy-button	A button that copies its text, with your success and failure words.
+QrCode	qr-code-image	Your QR image with a text alternative; Lily does not draw the code.
+Timeline	timeline-list;timeline-list-item	An ordered list of events; times go in `time` elements.
+TreeView	tree-nav;tree-list;tree-list-item	The APG tree pattern with arrow keys, expand and collapse.
+Splitter	resizable	A container the user drags to resize.
+VisuallyHidden	screen-reader-span	Text for assistive technology only.
