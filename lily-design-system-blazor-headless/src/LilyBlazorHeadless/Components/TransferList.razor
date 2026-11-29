@@ -5,10 +5,33 @@
     a dual list box for moving items between two lists
 *@
 
-<div class="@($"transfer-list {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"transfer-list {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@if (Source is not null || Target is not null)
+{
+    <section class="transfer-list-source" aria-label="@SourceLabel">@Source</section>
+    @if (Actions is not null)
+    {
+        <div class="transfer-list-actions">@Actions</div>
+    }
+    <section class="transfer-list-target" aria-label="@TargetLabel">@Target</section>
+}
+else
+{
+    @ChildContent
+}</div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The list to move items from, as Svelte's <c>source</c>: <c>section.transfer-list-source</c>, named by <c>SourceLabel</c>.
+    /// With it or <c>Target</c>, the three parts render; without either, the children are written as they are.</summary>
+    [Parameter] public RenderFragment? Source { get; set; }
+    /// <summary>The list to move items to: <c>section.transfer-list-target</c>, named by <c>TargetLabel</c>.</summary>
+    [Parameter] public RenderFragment? Target { get; set; }
+    /// <summary>The move buttons between the lists, named in the consumer's words: <c>div.transfer-list-actions</c>.</summary>
+    [Parameter] public RenderFragment? Actions { get; set; }
+    /// <summary>The source section's accessible name.</summary>
+    [Parameter] public string? SourceLabel { get; set; }
+    /// <summary>The target section's accessible name.</summary>
+    [Parameter] public string? TargetLabel { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

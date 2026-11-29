@@ -55,6 +55,9 @@ highlights.
   `Background`, with `Offset`, `OnIndexChange` and `OnProgressChange`; `Combobox` waits `StatusDelay` (500 ms) before announcing
   the count, as Svelte, so a screen reader is not interrupted on every keystroke; `ImageCropper` takes a starting `Crop`;
   `CheckListItem` renders its checkbox when `Checked` is set. Six more props are recorded as ported under Blazor names.
+- **Added (Blazor headless):** `TransferList` takes `Source`, `Target`, `Actions`, `SourceLabel` and `TargetLabel`;
+  `RepeatableFieldset` raises `OnAdd` and `OnRemove` with the item's index. Every Svelte prop is now a Blazor parameter or has a
+  recorded reason (P49-T15).
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

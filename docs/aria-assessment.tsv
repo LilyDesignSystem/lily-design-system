@@ -473,7 +473,7 @@ tooltip	key evidence incomplete	no	yes	yes	yes	1	5	no	-
 tour	automated evidence complete	no	yes	yes	yes	8	8	no	-
 tour-list	key evidence incomplete	no	yes	yes	yes	7	8	no	-
 tour-list-item	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
-transfer-list	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+transfer-list	automated evidence complete	no	no	no	yes	1	8	no	-
 tree-link	key evidence incomplete	no	yes	no	yes	1	6	no	-
 tree-list	automated evidence complete	no	yes	yes	yes	8	8	no	-
 tree-list-item	key evidence incomplete	no	yes	yes	yes	5	7	no	-

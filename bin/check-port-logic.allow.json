@@ -27,12 +27,5 @@
   "blazor prop listbox.as": "Blazor's Listbox always renders the ul the pickers ask for with as=\"ul\"; no Blazor caller needs another element.",
   "blazor prop split-button.onmenutoggle": "Blazor's two-way binding: MenuOpenChanged (EventCallback<bool>) is raised when the menu trigger toggles.",
   "blazor prop split-view.onSplitChange": "Blazor's two-way binding: SplitPercentChanged (EventCallback<double>) is raised with the new split, the same moment Svelte calls onSplitChange.",
-  "blazor prop transfer-list.sourceLabel": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop transfer-list.targetLabel": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop transfer-list.source": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop transfer-list.target": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop transfer-list.actions": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop repeatable-fieldset.item": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop repeatable-fieldset.onAdd": "Not ported yet (tasks.md P49-T15).",
-  "blazor prop repeatable-fieldset.onRemove": "Not ported yet (tasks.md P49-T15)."
+  "blazor prop repeatable-fieldset.item": "Ported as ItemTemplate, a RenderFragment<(TItem Item, int Index)>: Blazor's name for a templated child, as Svelte's item snippet."
 }

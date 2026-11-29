@@ -44,6 +44,10 @@
     [Parameter] public Func<int, string>? RemovedLabel { get; set; }
     /// <summary>One item's fields, given the item and its index.</summary>
     [Parameter, EditorRequired] public RenderFragment<(TItem Item, int Index)> ItemTemplate { get; set; } = default!;
+    /// <summary>Called with the new item's index after an item is added, as Svelte's <c>onAdd</c>.</summary>
+    [Parameter] public EventCallback<int> OnAdd { get; set; }
+    /// <summary>Called with the removed item's index after an item is removed, as Svelte's <c>onRemove</c>.</summary>
+    [Parameter] public EventCallback<int> OnRemove { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -61,6 +65,7 @@
         _status = AddedLabel?.Invoke(next.Count) ?? "";
         Items = next;
         await ItemsChanged.InvokeAsync(next);
+        await OnAdd.InvokeAsync(next.Count - 1);
     }
 
     private async Task RemoveAsync(int index)
@@ -71,6 +76,7 @@
         _focusAdd = true;
         Items = next;
         await ItemsChanged.InvokeAsync(next);
+        await OnRemove.InvokeAsync(index);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

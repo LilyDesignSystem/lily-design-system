@@ -74,4 +74,26 @@ public class RepeatableFieldsetTests : TestContext
         Assert.Equal(2, changed!.Count);
         Assert.Empty(cut.FindAll("[role=status]"));
     }
+
+    // P49-T15: Svelte's onAdd and onRemove, each with the item's index.
+    [Fact]
+    public void OnAdd_and_OnRemove_report_the_index()
+    {
+        int? added = null, removed = null;
+        IReadOnlyList<Medicine> items = new List<Medicine> { new(), new() };
+        var cut = RenderComponent<RepeatableFieldset<Medicine>>(p => p
+            .Add(x => x.Legend, "Medicines")
+            .Add(x => x.Items, items)
+            .Add(x => x.NewItem, () => new Medicine())
+            .Add(x => x.ItemLegend, n => $"Medicine {n}")
+            .Add(x => x.AddLabel, "Add another medicine")
+            .Add(x => x.RemoveLabel, n => $"Remove medicine {n}")
+            .Add(x => x.OnAdd, (int i) => added = i)
+            .Add(x => x.OnRemove, (int i) => removed = i)
+            .Add(x => x.ItemTemplate, ctx => builder => builder.AddContent(0, "fields")));
+        cut.Find(".repeatable-fieldset-add").Click();
+        Assert.Equal(2, added);
+        cut.FindAll(".repeatable-fieldset-remove")[0].Click();
+        Assert.Equal(0, removed);
+    }
 }
