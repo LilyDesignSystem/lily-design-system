@@ -45,5 +45,7 @@ public class DownloadButtonTests : TestContext
         Assert.True(cut.Find(".download-button").HasAttribute("download"));
         cut.SetParametersAndRender(p => p.Add(x => x.Download, (object)"report-2026.pdf"));
         Assert.Equal("report-2026.pdf", cut.Find(".download-button").GetAttribute("download"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Download, (object)false));
+        Assert.False(cut.Find(".download-button").HasAttribute("download"));
     }
 }
