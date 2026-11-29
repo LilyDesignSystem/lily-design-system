@@ -483,6 +483,21 @@ describe("TextSizePicker — size application (§7.7, §7.8)", () => {
 });
 
 describe("TextSizePicker — persistence + explicit value (§7.9, §7.10)", () => {
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        render(() => (
+            <TextSizePicker
+                label="Text size"
+                sizes={SIZES}
+                storageKey="lily-text-size"
+            />
+        ));
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBeNull();
+        pick("large");
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBe("large");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const { unmount } = render(() => (
             <TextSizePicker

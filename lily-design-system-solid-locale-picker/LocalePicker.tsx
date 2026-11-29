@@ -358,6 +358,22 @@ export function LocalePicker(props: Props): JSX.Element {
     // rewrite storage) twice.
     let applied = "";
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    let kept = "";
+
+    function keepChoice(choice: string): void {
+        if (choice === kept) return;
+        kept = choice;
+        if (props.storageKey) {
+            try {
+                localStorage.setItem(props.storageKey, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     function applyLocale(code: string): void {
         if (typeof document === "undefined" || !code) return;
         if (code === applied) return;
@@ -367,13 +383,7 @@ export function LocalePicker(props: Props): JSX.Element {
         if (props.applyDir ?? true) {
             target.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (props.storageKey) {
-            try {
-                localStorage.setItem(props.storageKey, code);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        keepChoice(code);
         props.onChange?.(code);
     }
 
@@ -497,6 +507,7 @@ export function LocalePicker(props: Props): JSX.Element {
             );
             initialised = true;
             if (!initial) return;
+            kept = initial;
             if (isControlled() || initial === internalValue()) applyLocale(initial);
             else setInternalValue(initial);
         });

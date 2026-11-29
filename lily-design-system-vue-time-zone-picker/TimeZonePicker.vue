@@ -181,16 +181,26 @@ const ids = computed(() => infos.value.map((z) => z.id));
 const infoFor = (zone: string) =>
     zoneInfo(zone, props.locale, when.value, props.labelFor, props.names);
 
-function applyZone(slug: string): void {
-    if (typeof document === "undefined" || !slug) return;
-    (props.target ?? document.documentElement).setAttribute("data-time-zone", slug);
+// Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+// first visit stores nothing until the person chooses.
+let kept = "";
+
+function keepChoice(choice: string): void {
+    if (choice === kept) return;
+    kept = choice;
     if (props.storageKey) {
         try {
-            localStorage.setItem(props.storageKey, slug);
+            localStorage.setItem(props.storageKey, choice);
         } catch {
             // ignore quota / privacy errors
         }
     }
+}
+
+function applyZone(slug: string): void {
+    if (typeof document === "undefined" || !slug) return;
+    (props.target ?? document.documentElement).setAttribute("data-time-zone", slug);
+    keepChoice(slug);
     emit("change", slug);
 }
 
@@ -338,6 +348,7 @@ onMounted(() => {
             (ids.value.includes("UTC") ? "UTC" : ids.value[0]) ??
             "";
     }
+    kept = initial;
     if (initial && initial !== current.value) {
         current.value = initial;
         emit("update:value", initial);

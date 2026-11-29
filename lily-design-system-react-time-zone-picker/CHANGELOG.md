@@ -1,5 +1,10 @@
 # CHANGELOG — @lilydesignsystem/react-time-zone-picker
 
+## Unreleased
+
+- **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
+  is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+
 ## 0.1.2 — 2026-11-06
 
 - Depends on `react-headless` ^0.8.0.

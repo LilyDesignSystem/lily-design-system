@@ -347,6 +347,22 @@ export function LocalePicker({
         return localeEndonym(locale) ? bcp47LocaleTag(locale) : undefined;
     }
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    const keptRef = React.useRef("");
+
+    function keepChoice(choice: string): void {
+        if (choice === keptRef.current) return;
+        keptRef.current = choice;
+        if (storageKey) {
+            try {
+                localStorage.setItem(storageKey, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     // The locale the DOM currently carries. Applying is idempotent: in
     // controlled mode `setLocale` applies straight away and the consumer's
     // `onChange` writes the value back, which re-runs the apply effect —
@@ -363,13 +379,7 @@ export function LocalePicker({
         if (applyDir) {
             root.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (storageKey) {
-            try {
-                localStorage.setItem(storageKey, code);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        keepChoice(code);
         onChange?.(code);
     }
 
@@ -510,6 +520,7 @@ export function LocalePicker({
             locales,
         );
         if (!initial) return;
+        keptRef.current = initial;
 
         if (isControlled) {
             applyLocale(initial);

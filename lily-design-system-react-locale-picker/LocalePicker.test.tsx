@@ -573,6 +573,21 @@ describe("LocalePicker — locale application (§5.5, §7.3)", () => {
 });
 
 describe("LocalePicker — initial-value resolution (§5.2, §5.3, §7.4)", () => {
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        render(
+            <LocalePicker
+                label="Language"
+                locales={LOCALES}
+                storageKey="lily-locale"
+            />,
+        );
+        await flush();
+        expect(localStorage.getItem("lily-locale")).toBeNull();
+        pick("fr");
+        await flush();
+        expect(localStorage.getItem("lily-locale")).toBe("fr");
+    });
+
     test("§7.18 persists to localStorage and reads back on a fresh mount", async () => {
         const { unmount } = render(
             <LocalePicker

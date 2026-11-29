@@ -292,6 +292,22 @@ function optionLang(locale: string): string | undefined {
     return localeEndonym(locale) ? bcp47LocaleTag(locale) : undefined;
 }
 
+// Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+// first visit stores nothing until the person chooses.
+let kept = "";
+
+function keepChoice(choice: string): void {
+    if (choice === kept) return;
+    kept = choice;
+    if (props.storageKey) {
+        try {
+            localStorage.setItem(props.storageKey, choice);
+        } catch {
+            // ignore quota / privacy errors
+        }
+    }
+}
+
 function applyLocale(code: string): void {
     if (typeof document === "undefined" || !code) return;
     const root = props.target ?? document.documentElement;
@@ -299,13 +315,7 @@ function applyLocale(code: string): void {
     if (props.applyDir) {
         root.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
     }
-    if (props.storageKey) {
-        try {
-            localStorage.setItem(props.storageKey, code);
-        } catch {
-            // ignore quota / privacy errors
-        }
-    }
+    keepChoice(code);
     emit("change", code);
 }
 
@@ -461,6 +471,7 @@ onMounted(() => {
             props.defaultValue ?? (props.locales.includes("en") ? "en" : props.locales[0]) ?? "";
     }
 
+    kept = initial;
     if (initial && initial !== current.value) {
         current.value = initial;
         emit("update:value", initial);

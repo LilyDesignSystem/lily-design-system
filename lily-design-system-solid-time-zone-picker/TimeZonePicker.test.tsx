@@ -311,6 +311,15 @@ describe("initial value", () => {
 });
 
 describe("persistence", () => {
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        render(() => <TimeZonePicker {...{ ...base, storageKey: "tz", defaultValue: "UTC" }} />);
+        await flush();
+        expect(localStorage.getItem("tz")).toBeNull();
+        await pick("Asia/Tokyo");
+        await flush();
+        expect(localStorage.getItem("tz")).toBe("Asia/Tokyo");
+    });
+
     test("the choice is stored under storageKey", async () => {
         render(() => <TimeZonePicker {...{ ...base, storageKey: "tz", defaultValue: "UTC" }} />);
         await flush();

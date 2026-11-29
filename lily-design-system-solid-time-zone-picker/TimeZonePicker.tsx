@@ -259,18 +259,28 @@ export function TimeZonePicker(props: Props): JSX.Element {
     // back, which re-runs the apply effect; without this guard every selection would fire `onChange` twice.
     let applied = "";
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    let kept = "";
+
+    function keepChoice(choice: string): void {
+        if (choice === kept) return;
+        kept = choice;
+        if (props.storageKey) {
+            try {
+                localStorage.setItem(props.storageKey, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     function applyZone(slug: string): void {
         if (typeof document === "undefined" || !slug) return;
         if (slug === applied) return;
         applied = slug;
         (props.target ?? document.documentElement).setAttribute("data-time-zone", slug);
-        if (props.storageKey) {
-            try {
-                localStorage.setItem(props.storageKey, slug);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        keepChoice(slug);
         props.onChange?.(slug);
     }
 
@@ -396,6 +406,7 @@ export function TimeZonePicker(props: Props): JSX.Element {
             );
             initialised = true;
             if (!initial) return;
+            kept = initial;
             if (isControlled() || initial === internalValue()) applyZone(initial);
             else setInternalValue(initial);
         });

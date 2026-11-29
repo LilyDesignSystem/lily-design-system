@@ -247,6 +247,22 @@ export function MotionPicker({
         return motionName(motion);
     }
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    const keptRef = React.useRef("");
+
+    function keepChoice(choice: string): void {
+        if (choice === keptRef.current) return;
+        keptRef.current = choice;
+        if (storageKey) {
+            try {
+                localStorage.setItem(storageKey, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     // The motion the DOM currently carries. Applying is idempotent: in
     // controlled mode `setMotion` applies straight away and the consumer's
     // `onChange` writes the value back, which re-runs the apply effect —
@@ -259,13 +275,7 @@ export function MotionPicker({
         if (slug === appliedRef.current) return;
         appliedRef.current = slug;
         (target ?? document.documentElement).setAttribute("data-motion", slug);
-        if (storageKey) {
-            try {
-                localStorage.setItem(storageKey, slug);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        keepChoice(slug);
         onChange?.(slug);
     }
 
@@ -399,6 +409,7 @@ export function MotionPicker({
             motions,
         );
         if (!initial) return;
+        keptRef.current = initial;
 
         if (isControlled) {
             applyMotion(initial);

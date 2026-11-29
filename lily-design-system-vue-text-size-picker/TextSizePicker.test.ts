@@ -405,6 +405,15 @@ describe("TextSizePicker — size application (§5, §7.6–§7.10)", () => {
         expect((wrapper.vm as any).size).toBe("x-large");
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const wrapper = build({ storageKey: "lily-text-size" });
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBeNull();
+        await pick(wrapper, "large");
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBe("large");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const wrapper = build({ storageKey: "lily-text-size" });
         await flush();

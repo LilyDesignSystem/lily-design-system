@@ -404,6 +404,15 @@ describe("MotionPicker — motion application (§5, §7.6–§7.10)", () => {
         expect((wrapper.vm as any).motion).toBe("reduce");
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const wrapper = build({ storageKey: "lily-motion" });
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBeNull();
+        await pick(wrapper, "reduce");
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBe("reduce");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const wrapper = build({ storageKey: "lily-motion" });
         await flush();
