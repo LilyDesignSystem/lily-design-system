@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// bin/check-counts — the counts in spec/index.md and AGENTS/*.md agree with the repository (tasks.md P48-T17).
+//
+// Each rule computes a count from the repository and matches the phrasings these files use for it. A phrase that names a
+// different number fails, unless it is a dated record (a date just before it says what was true then),
+// or reads "N of M" (a part of the whole), or names a number below 100 for a whole catalog (a sub-count, such as a batch).
+// spec/index.md and AGENTS/*.md are loaded into every AI session, which is why a stale count there misleads every session.
+//
+// Usage: bin/check-counts           (in bin/test)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const top = path.resolve(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(top, rel), "utf8");
+
+const components = read("components.tsv").split("\n").filter((l) => l.trim()).length;
+const national = read("components-categories.tsv")
+    .split("\n")
+    .filter((l) => l.split("\t")[2] === "national").length;
+const themes = fs.readdirSync(path.join(top, "themes")).filter((f) => f.endsWith(".css")).length;
+const packs = fs.readdirSync(path.join(top, "shared/label-packs")).filter((f) => f.endsWith(".json")).length;
+const helpers = ["svelte", "react", "vue", "angular", "html", "web-components", "nunjucks", "blazor", "solid", "alpine"]
+    .map((fw) => execFileSync(path.join(top, "bin/list-helper-packages"), [fw], { encoding: "utf8" }).split("\n").filter(Boolean).length)
+    .reduce((a, b) => a + b, 0);
+
+const RULES = [
+    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component catalog)|catalog of (\d+) components/g },
+    { name: "core components", want: components - national, re: /(\d+) core components/g },
+    { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier components/g },
+    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?theme(?:s\b| stylesheets)|(\d+) `themes\/`/g },
+    { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
+    { name: "helper packages", want: helpers, re: /(\d+) helper packages/g },
+];
+
+const files = ["spec/index.md", ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f)];
+const DATED = /\b20\d\d-\d\d-\d\d\b/;
+const failures = [];
+for (const file of files) {
+    read(file)
+        .split("\n")
+        .forEach((line, i) => {
+            for (const rule of RULES) {
+                for (const m of line.matchAll(rule.re)) {
+                    const n = Number(m[1] ?? m[2]);
+                    if (n === rule.want) continue;
+                    // A count just after a date is a dated record of what was true then.
+                    if (DATED.test(line.slice(Math.max(0, m.index - 90), m.index))) continue;
+                    if (rule.name === "components" && n < 100) continue;
+                    const before = line.slice(Math.max(0, m.index - 12), m.index);
+                    if (/\b\d+\s*(?:of|\/)\s*$/.test(before)) continue;
+                    if (rule.name === "components" && /(?:core|national|identifier)\s*$/.test(before)) continue;
+                    if (rule.name === "components" && /^ (?:core|national)/.test(line.slice(m.index + String(n).length))) continue;
+                    failures.push(`${file}:${i + 1}: "${m[0]}" says ${n} ${rule.name}; the repository has ${rule.want}`);
+                }
+            }
+        });
+}
+for (const f of failures) console.log("FAIL " + f);
+console.log(
+    `check-counts: ${components} components (${components - national} core, ${national} national), ${themes} themes, ${packs} label packs, ${helpers} helper packages; ${failures.length ? failures.length + " stale" : "OK"}`,
+);
+process.exit(failures.length ? 1 : 0);

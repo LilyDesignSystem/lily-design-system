@@ -4699,7 +4699,7 @@ From [spec/quality-review](spec/quality-review/index.md); the numbers in bracket
       Verify: a check in `bin/check-package-metadata`.
 - [ ] **P48-T17 Generated counts, smaller files (19).** Counts in `spec/index.md` and `AGENTS/*.md` from the repository; finished
       phases of `tasks.md` to an archive; renumber the second Phase 43; `spec/index.md` under 40 KB, as the AGENTS files are.
-      Verify: a `--check` in `bin/test`.
+      Verify: a `--check` in `bin/test`. _(2026-11-29, the counts: `bin/check-counts` (in `bin/test`) computes the components, core and national ones, themes, label packs and helper packages from the repository and fails on a stated count in `spec/index.md` or `AGENTS/*.md` that disagrees, unless a date just before it makes it a dated record. It found eight stale: 637 components, 164 national components (and 82 types), 63 themes three times, 175 helper packages; all fixed. Open: the archive of finished phases, the second Phase 43, `spec/index.md` under 40 KB.)_
 - [x] **P48-T18 Text-size names (20).** _(2026-11-24: agreement, script, register and case rules in spec/label-packs; ten packs
       changed, unreviewed; not released.)_
 - [ ] **P48-T19 One register in the Javanese pack, and native review (20).** Verify: a speaker's review, then `reviewed: true`.

@@ -1,7 +1,7 @@
 ## Responsive design principles rules
 
 Lily is headless: the components ship no CSS, so responsive behaviour is decided in the themes and in the consumer's
-CSS. These rules bind the 63 `themes/`, the example apps' stylesheets, and any CSS the maintainers write.
+CSS. These rules bind the 65 `themes/`, the example apps' stylesheets, and any CSS the maintainers write.
 Full topic: [spec/responsive/index.md](../spec/responsive/index.md).
 
 ### Rules
