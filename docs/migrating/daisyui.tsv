@@ -1,0 +1,58 @@
+daisyUI component	Lily slugs	What changes
+btn	button;icon-button	`btn` becomes the `button` base class; `btn-primary`, `btn-outline` and sizes are your CSS or a theme. An icon-only button is `icon-button`, whose `label` is required.
+join (buttons)	button-group	A labelled group around your buttons; the joined borders are CSS.
+card	card	A container with a base class; `card-title`, `card-body` and `card-actions` are your markup inside it.
+modal	dialog;alert-dialog	daisyUI styles the native `dialog`; Lily opens it with `showModal()` and returns focus to the opener. Use `alert-dialog` for a confirmation.
+drawer	drawer;sheet	daisyUI's drawer is a checkbox toggle; Lily's is a modal `dialog` placed at an edge, so the page behind is inert and Escape closes it.
+dropdown	dropdown-menu;popover	Actions are a `dropdown-menu` (the APG menu pattern on the Popover API); other content is a `popover`. daisyUI's focus and details tricks are not needed.
+menu	navigation-menu;menu;menu-item	A list of page links is navigation, a `navigation-menu` in a labelled `nav`. A `menu` is only for actions, with arrow keys.
+navbar	header;navigation-menu	A `header` landmark holding your logo, a `navigation-menu` and any pickers.
+footer	footer	A `contentinfo` landmark; the links and text are yours.
+dock	navigation-menu	A bottom bar of real links in a `nav`, fixed by your CSS; see the mobile bottom navigation pattern in AGENTS/components.md.
+hero	hero	A `section` with the page's main message; the heading level and the one main action are yours.
+breadcrumbs	breadcrumb-nav;breadcrumb-list;breadcrumb-list-item	A labelled `nav` and ordered list; the current page has `aria-current="page"`.
+pagination (join of buttons)	pagination-nav;pagination-list;pagination-list-item	Real links in a labelled `nav`, not buttons; each link's words are yours.
+steps	step-list;step-list-item	An ordered list; the current step has `aria-current="step"`.
+tabs, tab	tab-bar;tab-bar-button;tab-panel	daisyUI's radio tabs become the APG tabs pattern: arrow keys between tabs, each panel labelled by its tab.
+collapse	details	A native `details` and `summary`, keyboard-operable without a checkbox or focus trick.
+accordion (collapse with radio)	accordion-list;accordion-list-item	A set of `details` sections. For only one open at a time, give them the same `name` attribute (native exclusive accordion), not a radio.
+alert	alert	`alert-info`, `alert-error` and the rest become `data-type`, which the themes style. `role="alert"` is for messages the user must hear now.
+toast	toast;notification	A live region with your message; position the stack with CSS. Never the only copy of an error.
+badge	badge;tag	A badge is a count or status read with what it labels; a `tag` is a keyword. Colour never carries the meaning alone.
+status	status-light	A dot with a word: the word is required, so the status is not colour alone.
+tooltip	tooltip	daisyUI's tooltip is a `data-tip` pseudo-element, unread by screen readers. Lily's is a `role="tooltip"` element shown on hover and focus; the control keeps its own name.
+input	text-input;field;label;hint;error-message	A native input with a base class. A labelled field is `field` with `label`, `hint` and `error-message`, linked by ids.
+floating label, label	label	A real `label` element; a floating label is CSS on it.
+fieldset, legend	fieldset	A native `fieldset` whose legend names the group.
+textarea	text-area-input;text-area-input-with-character-counter	A native `textarea`; the counter variant announces the remaining count in your words.
+select	select;option	A native `select`; for a custom popup list, `listbox`.
+checkbox	checkbox-input;checkbox-group	A native checkbox named by its `label` prop; several are a `checkbox-group` fieldset.
+toggle	switch-button;checkbox-input	Changes a setting at once: `switch-button` (`role="switch"`). Waits for a submit: a checkbox.
+radio	radio-group;radio-input	A `fieldset` of native radios; arrow keys and form reset come from the browser.
+filter (radio buttons)	radio-group	Choice chips are a look: style the radio group's labels (the choice-chip pattern), keep the real inputs.
+range	range-input;slider	A native range input; a two-thumb range is `range-fieldset`.
+rating	five-star-rating-radio-group	A `fieldset` of five native radios; each star's name is your text.
+file-input	file-input;file-upload	A native file input; `file-upload` with `dropZone` also accepts dropped files, and the button still chooses them.
+validator	error-message;error-summary	The themes style `:user-invalid` and `aria-invalid="true"`; the message is an `error-message` linked by `aria-describedby`, and on submit an `error-summary`.
+calendar (Cally, Pikaday)	date-input;calendar-month-table	A native date input, or the `date-time-picker` helper for a typed field with a calendar dialog.
+progress	progress	A native `progress` with an accessible name.
+radial-progress	meter;progress	Radial is a look: a `meter` for a measurement in a range, `progress` for a task's progress, with the value in words.
+loading	loading	A status region for an unknown wait, with your text; the spinner is CSS.
+skeleton	skeleton	Placeholder blocks hidden from assistive technology; announce the wait with `loading`.
+avatar, avatar-group	avatar-image;avatar-group	An `img` with your alt text; a group is a labelled `role="group"`.
+indicator	badge	A badge placed on a corner by your CSS; its words say what it counts.
+stat, stats	statistic	One headline number with its title, unit and change, as a labelled group.
+table	table;table-head;table-body;table-row;table-th;table-td	The table elements with base classes; put a wide table in a `horizontal-scroller`. Sorting and paging: the `data-grid` helper.
+list	icon-list;description-list	Use plain `ul` or `ol` for simple lists; `description-list` for terms and values.
+timeline	timeline-list;timeline-list-item	An ordered list of events; times go in `time` elements.
+chat	chat-message;chat-list;chat-nav	One message is an `article` with author, time and text; a conversation is a chat list.
+countdown	timer	A `time` element showing a real countdown, read on demand; announce milestones ("one minute left") in a separate status region, never every tick.
+diff	diff	Two versions side by side; each side's label is yours.
+kbd	kbd;kbd-shortcut	A native `kbd`; a shortcut of several keys is `kbd-shortcut`.
+divider	separator	An `hr`, or `role="separator"` in a toolbar.
+carousel	carousel;grid;card	Lily discourages carousels: slides past the first are often missed. Prefer `card`s in a `grid`; if you keep one, it has pause and step controls.
+mockup-browser, mockup-window	mockup-browser;mockup-window	A drawing of a browser or window around your content.
+mockup-phone	mockup-phone-portrait;mockup-phone-landscape	A drawing of a phone, in either orientation.
+mockup-code	mockup-shell;code-block	A terminal drawing around commands, or a `pre` code block with line numbers.
+stack	flex-stack	A layout wrapper. daisyUI's stack overlaps items; Lily's lines them up with a gap, and overlap is your CSS.
+swap, theme-controller	toggle-button;theme-select	A swap is a `toggle-button` (`aria-pressed`) whose two looks are CSS. Choosing a theme is `theme-select`, or the `theme-picker` helper.

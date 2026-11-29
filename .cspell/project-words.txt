@@ -543,3 +543,6 @@ Naijá
 esbuild
 antiforgery
 Swipeable
+Cally
+Pikaday
+artboard

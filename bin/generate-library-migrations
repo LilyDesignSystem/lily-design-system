@@ -10,7 +10,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 
-const LIBRARIES = [{ id: "material-ui", name: "Material UI" }];
+const LIBRARIES = [
+    { id: "material-ui", name: "Material UI" },
+    { id: "daisyui", name: "daisyUI" },
+];
 
 const top = path.resolve(__dirname, "..");
 const check = process.argv.includes("--check");
