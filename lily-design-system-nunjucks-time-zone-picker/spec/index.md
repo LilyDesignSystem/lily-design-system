@@ -102,3 +102,8 @@ Each is asserted in `TimeZonePicker.test.ts` or `zones.test.ts`.
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## First visit (tasks.md P48-T14b)
+
+With `storageKey`, nothing is written to `localStorage` until the person chooses: the starting value (stored, detected or default) is
+not stored, as the theme picker. A stored choice is still restored.

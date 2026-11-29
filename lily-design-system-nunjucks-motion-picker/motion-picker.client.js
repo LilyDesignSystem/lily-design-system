@@ -253,6 +253,16 @@ export function initMotionPicker(root, opts = {}) {
     // Applying a motion preference
     // -----------------------------------------------------------------
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    let kept = "";
+
+    function keepChoice(choice) {
+        if (choice === kept) return;
+        kept = choice;
+        if (storageKey) safeStorageSet(storageKey, choice);
+    }
+
     // The motion the DOM currently carries. Applying is idempotent: a
     // motion already applied is a no-op, so `onChange` fires once per
     // changed value. `setMotion` on the returned api is this same
@@ -267,7 +277,7 @@ export function initMotionPicker(root, opts = {}) {
         current = slug;
         const target = opts.target || document.documentElement;
         target.setAttribute("data-motion", slug);
-        if (storageKey) safeStorageSet(storageKey, slug);
+        keepChoice(slug);
         // The hidden input carries the value into any enclosing form.
         if (input) input.value = slug;
         // Keep the listbox's selected state in sync with the applied motion.
@@ -437,6 +447,8 @@ export function initMotionPicker(root, opts = {}) {
 
     // 5. first option
     if (!initial && values.length > 0) initial = values[0];
+
+    kept = initial;
 
     if (initial) applyMotion(initial);
 

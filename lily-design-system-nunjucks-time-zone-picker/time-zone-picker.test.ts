@@ -299,6 +299,14 @@ describe("client: initial value", () => {
         expect(hidden().value).toBe("UTC");
     });
 
+    test("P48-T14b nothing is stored on a first visit, until a choice", () => {
+        mount({ storageKey: "tz", defaultValue: "UTC" });
+        expect(hidden().value).toBe("UTC");
+        expect(localStorage.getItem("tz")).toBeNull();
+        pick("Asia/Tokyo");
+        expect(localStorage.getItem("tz")).toBe("Asia/Tokyo");
+    });
+
     test("the choice is stored under storageKey; nothing is written without one", () => {
         mount({ storageKey: "tz", defaultValue: "UTC" });
         pick("Asia/Tokyo");

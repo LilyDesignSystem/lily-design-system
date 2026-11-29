@@ -659,3 +659,8 @@ above, so they continue the local sequence instead.
 ## Open state and disabled (2026-10-16)
 
 `open` (settable property; the `open` attribute is the initial state), `disabled` (property and attribute), the bubbling `openchange` event (`detail`: the new open state) and an `onOpenChange` property, ported from the Svelte canonical. `openchange` fires once for each change of the popup — the user's, a property or attribute set, or `disabled` closing it — and not for an initial `open` attribute. Setting `open` opens or closes the popup without moving focus; the keys and the pointer still do. `disabled` sets the native `disabled` on the button and closes an open popup. Tests: "open state and disabled".
+
+## First visit (tasks.md P48-T14b)
+
+With `storageKey`, nothing is written to `localStorage` until the person chooses: the starting value (stored, detected or default) is
+not stored, as the theme picker. A stored choice is still restored.

@@ -505,9 +505,26 @@ export class TimeZonePicker extends HTMLElement {
                 "";
         }
 
+        this.#keptValue = initial;
         if (initial && initial !== this.value) {
             // Set without triggering re-entry through the change callback.
             this.setAttribute("value", initial);
+        }
+    }
+
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    #keptValue = "";
+
+    #keepChoice(choice: string): void {
+        if (choice === this.#keptValue) return;
+        this.#keptValue = choice;
+        if (this.storageKey) {
+            try {
+                localStorage.setItem(this.storageKey, choice);
+            } catch {
+                /* ignore */
+            }
         }
     }
 
@@ -523,13 +540,7 @@ export class TimeZonePicker extends HTMLElement {
         if (slug === this.#appliedValue) return;
         this.#appliedValue = slug;
         (this.#target ?? document.documentElement).setAttribute("data-time-zone", slug);
-        if (this.storageKey) {
-            try {
-                localStorage.setItem(this.storageKey, slug);
-            } catch {
-                /* ignore */
-            }
-        }
+        this.#keepChoice(slug);
         this.dispatchEvent(
             new CustomEvent<TimeZonePickerChangeDetail>("timezonechange", {
                 detail: { zone: slug },

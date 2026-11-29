@@ -10,7 +10,7 @@
          expect(icon.closest("button")).toBe(button());
      });
 
-@@ -637,133 +637,131 @@
+@@ -650,133 +650,131 @@
 
  describe("<lily-text-size-picker> — tooltip (§7.25–§7.31)", () => {
      function setup() {

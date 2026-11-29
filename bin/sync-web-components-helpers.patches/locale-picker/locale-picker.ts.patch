@@ -177,7 +177,7 @@
          // A re-connected element must apply again: the document root it
          // returns to need not be the one it left.
          this.#appliedValue = "";
-@@ -588,7 +661,6 @@
+@@ -599,7 +672,6 @@
          // does not exist.
          this.#activeIndex =
              this.#locales.length === 0 ? -1 : (startIndex ?? (selected >= 0 ? selected : 0));
@@ -185,7 +185,7 @@
          this.#open = true;
          this.#emitOpenChange(true);
          this.#syncState();
-@@ -604,7 +676,6 @@
+@@ -615,7 +687,6 @@
          this.#open = false;
          this.#emitOpenChange(false);
          this.#activeIndex = -1;
@@ -193,7 +193,7 @@
          this.#syncState();
          if (refocus) this.#buttonEl?.focus({ preventScroll: true });
      }
-@@ -621,6 +692,49 @@
+@@ -632,6 +703,49 @@
          this.#optionEls[this.#activeIndex]?.scrollIntoView?.({ block: "nearest" });
      }
 
@@ -243,7 +243,7 @@
      #onButtonKeydown = (event: KeyboardEvent): void => {
          switch (event.key) {
              case "ArrowDown":
-@@ -636,6 +750,62 @@
+@@ -647,6 +761,62 @@
          }
      };
 
@@ -306,7 +306,7 @@
      #onRootFocusOut = (event: FocusEvent): void => {
          const next = event.relatedTarget as Node | null;
          if (next && this.#rootEl?.contains(next)) return;
-@@ -658,7 +828,7 @@
+@@ -669,7 +839,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -315,7 +315,7 @@
          const value = this.value;
 
          if (this.#inputEl) this.#inputEl.value = value;
-@@ -700,7 +870,6 @@
+@@ -711,7 +881,6 @@
          // so it closes first.
          this.#open = false;
          this.#activeIndex = -1;
@@ -323,7 +323,7 @@
 
          const extraClass = this.getAttribute("class") ?? "";
          const root = document.createElement("div");
-@@ -714,30 +883,84 @@
+@@ -725,30 +894,84 @@
          input.value = this.value;
          root.appendChild(input);
 
@@ -429,7 +429,7 @@
 
          const list = document.createElement("ul");
          list.className = "locale-picker-list";
-@@ -746,35 +969,7 @@
+@@ -757,35 +980,7 @@
          list.setAttribute("aria-label", this.label);
          list.setAttribute("tabindex", "-1");
          list.setAttribute("hidden", "");
@@ -466,7 +466,7 @@
 
          const optionEls: HTMLLIElement[] = [];
          this.#locales.forEach((locale, i) => {
-@@ -798,11 +993,14 @@
+@@ -809,11 +1004,14 @@
 
          this.#rootEl = root;
          this.#inputEl = input;
@@ -482,7 +482,7 @@
          this.#applyInitialOpen();
      }
  }
-@@ -827,105 +1025,3 @@
+@@ -838,105 +1036,3 @@
      }
      return {};
  }

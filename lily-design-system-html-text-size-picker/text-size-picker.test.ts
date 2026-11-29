@@ -231,6 +231,19 @@ describe("<text-size-picker> — application (§7.6–§7.11)", () => {
         expect(onChange).toHaveBeenLastCalledWith("x-large");
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const first = mount({
+            label: "Text size",
+            sizes: SIZES.join(","),
+            "storage-key": "lily-text-size",
+        });
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBeNull();
+        pick("large");
+        await flush();
+        expect(localStorage.getItem("lily-text-size")).toBe("large");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const first = mount({
             label: "Text size",

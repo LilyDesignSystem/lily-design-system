@@ -505,6 +505,14 @@ describe("MotionPicker — initial-value resolution (§7.26–§7.28)", () => {
         expect(document.documentElement.dataset.motion).toBe("standard");
     });
 
+    test("P48-T14b stores nothing on a first init, until a choice", () => {
+        const { controller } = setup({ storageKey: "lily-motion" });
+        expect(document.documentElement.dataset.motion).toBeTruthy();
+        expect(localStorage.getItem("lily-motion")).toBeNull();
+        controller.setMotion("reduce");
+        expect(localStorage.getItem("lily-motion")).toBe("reduce");
+    });
+
     test("§7.27 persists to localStorage and reads back on a fresh init", () => {
         const { controller } = setup({ storageKey: "lily-motion" });
         controller.setMotion("reduce");

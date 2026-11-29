@@ -3,6 +3,11 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
+  is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+
 ## 0.3.3 — 2026-11-06
 
 - Depends on `html-headless` ^0.10.0.

@@ -492,6 +492,14 @@ describe("TextSizePicker — initial-value resolution (§7.26–§7.28)", () => 
         expect(document.documentElement.dataset.textSize).toBe("sm");
     });
 
+    test("P48-T14b stores nothing on a first init, until a choice", () => {
+        const { controller } = setup({ storageKey: "lily-text-size" });
+        expect(document.documentElement.dataset.textSize).toBe("medium");
+        expect(localStorage.getItem("lily-text-size")).toBeNull();
+        controller.setSize("large");
+        expect(localStorage.getItem("lily-text-size")).toBe("large");
+    });
+
     test("§7.27 persists to localStorage and reads back on a fresh init", () => {
         const { controller } = setup({ storageKey: "lily-text-size" });
         controller.setSize("large");

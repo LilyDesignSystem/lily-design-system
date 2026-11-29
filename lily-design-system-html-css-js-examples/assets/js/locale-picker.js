@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-locale-picker: source d155c35f40b89bdb, text e6531081a76aefb9. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-locale-picker: source 66c4bf273a312f22, text d59e843c679534ef. Do not edit.
 // locales.ts
 var defaultLocaleLabels = {
     af_NA: "Afrikaans (Namibia)",
@@ -878,8 +878,21 @@ var LocalePicker = class extends HTMLElement {
             initial =
                 this.defaultValue || (this.#locales.includes("en") ? "en" : this.#locales[0]) || "";
         }
+        this.#keptValue = initial;
         if (initial && initial !== this.value) {
             this.setAttribute("value", initial);
+        }
+    }
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    #keptValue = "";
+    #keepChoice(choice) {
+        if (choice === this.#keptValue) return;
+        this.#keptValue = choice;
+        if (this.storageKey) {
+            try {
+                localStorage.setItem(this.storageKey, choice);
+            } catch {}
         }
     }
     // The locale the DOM currently carries. Applying is idempotent: a
@@ -897,11 +910,7 @@ var LocalePicker = class extends HTMLElement {
         if (this.applyDir) {
             root.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (this.storageKey) {
-            try {
-                localStorage.setItem(this.storageKey, code);
-            } catch {}
-        }
+        this.#keepChoice(code);
         this.dispatchEvent(
             new CustomEvent("localechange", {
                 detail: { locale: code },

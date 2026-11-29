@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-text-size-picker: source 0cbeac234785a630, text af07350b70d71b61. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-text-size-picker: source 1eaa23e5d1597b0d, text 6fec2aa9e45fa915. Do not edit.
 // text-size-picker.ts
 import { ListboxController } from "./listbox-controller.js";
 var SVG_NS = "http://www.w3.org/2000/svg";
@@ -287,8 +287,21 @@ var TextSizePicker = class extends HTMLElement {
                 (this.#sizes.includes("medium") ? "medium" : this.#sizes[0]) ||
                 "";
         }
+        this.#keptValue = initial;
         if (initial && initial !== this.value) {
             this.setAttribute("value", initial);
+        }
+    }
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    #keptValue = "";
+    #keepChoice(choice) {
+        if (choice === this.#keptValue) return;
+        this.#keptValue = choice;
+        if (this.storageKey) {
+            try {
+                localStorage.setItem(this.storageKey, choice);
+            } catch {}
         }
     }
     // The size the DOM currently carries. Applying is idempotent: a
@@ -302,11 +315,7 @@ var TextSizePicker = class extends HTMLElement {
         if (slug === this.#appliedValue) return;
         this.#appliedValue = slug;
         (this.#target ?? document.documentElement).setAttribute("data-text-size", slug);
-        if (this.storageKey) {
-            try {
-                localStorage.setItem(this.storageKey, slug);
-            } catch {}
-        }
+        this.#keepChoice(slug);
         this.dispatchEvent(
             new CustomEvent("textsizechange", {
                 detail: { size: slug },

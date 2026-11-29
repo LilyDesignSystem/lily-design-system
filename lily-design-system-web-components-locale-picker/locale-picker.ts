@@ -613,8 +613,25 @@ export class LocalePicker extends HTMLElement {
                 this.defaultValue || (this.#locales.includes("en") ? "en" : this.#locales[0]) || "";
         }
 
+        this.#keptValue = initial;
         if (initial && initial !== this.value) {
             this.setAttribute("value", initial);
+        }
+    }
+
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    #keptValue = "";
+
+    #keepChoice(choice: string): void {
+        if (choice === this.#keptValue) return;
+        this.#keptValue = choice;
+        if (this.storageKey) {
+            try {
+                localStorage.setItem(this.storageKey, choice);
+            } catch {
+                /* ignore */
+            }
         }
     }
 
@@ -634,13 +651,7 @@ export class LocalePicker extends HTMLElement {
         if (this.applyDir) {
             root.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (this.storageKey) {
-            try {
-                localStorage.setItem(this.storageKey, code);
-            } catch {
-                /* ignore */
-            }
-        }
+        this.#keepChoice(code);
         this.dispatchEvent(
             new CustomEvent<LocalePickerChangeDetail>("localechange", {
                 detail: { locale: code },

@@ -340,6 +340,16 @@ export function initLocalePicker(root, opts = {}) {
     // Applying a locale
     // -----------------------------------------------------------------
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    let kept = "";
+
+    function keepChoice(choice) {
+        if (choice === kept) return;
+        kept = choice;
+        if (storageKey) safeStorageSet(storageKey, choice);
+    }
+
     // The locale the DOM currently carries. Applying is idempotent: a
     // locale already applied is a no-op, so `onChange` fires once per
     // changed value. `setLocale` on the returned api is this same
@@ -357,7 +367,7 @@ export function initLocalePicker(root, opts = {}) {
         if (applyDir) {
             target.setAttribute("dir", isRtlLocale(code) ? "rtl" : "ltr");
         }
-        if (storageKey) safeStorageSet(storageKey, code);
+        keepChoice(code);
         // The hidden input carries the value into any enclosing form.
         if (input) input.value = code;
         // Keep the listbox's selected state in sync with the applied locale.
@@ -528,6 +538,8 @@ export function initLocalePicker(root, opts = {}) {
 
     // 6. first option
     if (!initial && values.length > 0) initial = values[0];
+
+    kept = initial;
 
     if (initial) applyLocale(initial);
 

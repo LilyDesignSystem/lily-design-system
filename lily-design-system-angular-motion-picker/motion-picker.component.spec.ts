@@ -461,6 +461,14 @@ describe("MotionPicker — motion application (§5, §7.6–§7.11)", () => {
         expect(q<HTMLInputElement>(fixture, 'input[type="hidden"]').value).toBe("reduce");
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const fixture = await mountSettled({ storageKey: "lily-motion" });
+        expect(localStorage.getItem("lily-motion")).toBeNull();
+        await pick(fixture, "reduce");
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBe("reduce");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const fixture = await mountSettled({ storageKey: "lily-motion" });
         await pick(fixture, "reduce");

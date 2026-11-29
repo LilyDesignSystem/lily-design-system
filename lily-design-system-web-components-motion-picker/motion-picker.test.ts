@@ -259,6 +259,19 @@ describe("<lily-motion-picker> — application (§7.6–§7.11)", () => {
         expect(onChange).toHaveBeenLastCalledWith("reduce");
     });
 
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const first = mount({
+            label: "Motion",
+            motions: MOTIONS.join(","),
+            "storage-key": "lily-motion",
+        });
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBeNull();
+        pick("reduce");
+        await flush();
+        expect(localStorage.getItem("lily-motion")).toBe("reduce");
+    });
+
     test("§7.9 persists to localStorage and reads back on a fresh mount", async () => {
         const first = mount({
             label: "Motion",

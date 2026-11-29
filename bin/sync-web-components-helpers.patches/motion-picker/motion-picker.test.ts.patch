@@ -16,7 +16,7 @@
          expect(icon.closest("button")).toBe(button());
      });
 
-@@ -651,133 +651,131 @@
+@@ -664,133 +664,131 @@
 
  describe("<lily-motion-picker> — tooltip (§7.19–§7.25)", () => {
      function setup() {

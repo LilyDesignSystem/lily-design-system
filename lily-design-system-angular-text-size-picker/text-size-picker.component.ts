@@ -289,6 +289,23 @@ export class TextSizePicker {
 
     private initialised = false;
 
+    // Stored only when the choice changes (tasks.md P48-T14b), as the theme picker: the starting value is not written, so a
+    // first visit stores nothing until the person chooses.
+    private keptValue = "";
+
+    private keepChoice(choice: string): void {
+        if (choice === this.keptValue) return;
+        this.keptValue = choice;
+        const sk = this.storageKey();
+        if (sk) {
+            try {
+                localStorage.setItem(sk, choice);
+            } catch {
+                // ignore quota / privacy errors
+            }
+        }
+    }
+
     constructor() {
         effect(() => {
             const current = this.value();
@@ -313,6 +330,8 @@ export class TextSizePicker {
                     const dv = this.defaultValue();
                     initial = dv || (sizes.includes("medium") ? "medium" : sizes[0]) || "";
                 }
+
+                this.keptValue = initial;
 
                 if (initial && initial !== current) {
                     this.value.set(initial);
@@ -456,14 +475,7 @@ export class TextSizePicker {
         if (typeof document === "undefined" || !slug) return;
         (this.target() ?? document.documentElement).setAttribute("data-text-size", slug);
 
-        const sk = this.storageKey();
-        if (sk) {
-            try {
-                localStorage.setItem(sk, slug);
-            } catch {
-                // ignore quota / privacy errors
-            }
-        }
+        this.keepChoice(slug);
         this.sizeChange.emit(slug);
     }
 }

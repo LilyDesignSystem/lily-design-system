@@ -16,7 +16,7 @@
          expect(icon.closest("button")).toBe(button());
      });
 
-@@ -776,133 +776,131 @@
+@@ -789,133 +789,131 @@
 
  describe("<lily-locale-picker> — tooltip (§7.37–§7.43)", () => {
      function setup() {

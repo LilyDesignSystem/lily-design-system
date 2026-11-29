@@ -3,6 +3,11 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
+## Unreleased
+
+- **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
+  is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+
 ## 0.3.1 — 2026-10-21
 
 - Wu Chinese (`wuu`) and Nigerian Pidgin (`pcm`) are named in their own languages, 吴语 and Naijá, not by an `Intl` fallback name.

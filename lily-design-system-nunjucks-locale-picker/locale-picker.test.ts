@@ -539,6 +539,14 @@ describe("LocalePicker — client.js lifecycle (§7.13–§7.17)", () => {
 });
 
 describe("LocalePicker — initial-value resolution (§7.18–§7.21, §7.26–§7.27)", () => {
+    test("P48-T14b stores nothing on a first init, until a choice", () => {
+        const { controller } = setup({ storageKey: "lily-locale" });
+        expect(document.documentElement.lang).toBeTruthy();
+        expect(localStorage.getItem("lily-locale")).toBeNull();
+        controller.setLocale("fr");
+        expect(localStorage.getItem("lily-locale")).toBe("fr");
+    });
+
     test("§7.18 persists to localStorage and reads back on a fresh init", () => {
         const { controller } = setup({ storageKey: "lily-locale" });
         controller.setLocale("fr");

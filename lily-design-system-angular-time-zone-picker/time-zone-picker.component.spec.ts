@@ -302,6 +302,14 @@ describe("initial value", () => {
 });
 
 describe("persistence", () => {
+    test("P48-T14b stores nothing on a first visit, until a choice", async () => {
+        const f = await mountSettled({ storageKey: "tz", defaultValue: "UTC" });
+        expect(localStorage.getItem("tz")).toBeNull();
+        await pick(f, "Asia/Tokyo");
+        await flush();
+        expect(localStorage.getItem("tz")).toBe("Asia/Tokyo");
+    });
+
     test("the choice is stored under storageKey, and restored", async () => {
         const f = await mountSettled({ storageKey: "tz", defaultValue: "UTC" });
         await pick(f, "Asia/Tokyo");
