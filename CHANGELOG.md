@@ -19,6 +19,9 @@ highlights.
 - **Added (Blazor headless):** `EmailLink` `Email`, `TelLink` `Phone` and `DigitalObjectIdentifierLink` `Doi` build the link and its text,
   as Svelte (`Href` is kept and wins, so existing callers are unchanged); `DownloadButton` `Download`; `AiLabel` `Text`; `Emoji`
   `EmojiText`; `Blockquote` `CitationText`; `ClampText` `Lines` (`data-lines` and `--clamp-text-lines`). Eight more gaps.
+- **Fixed (themes):** `clamp-text`'s `lines` prop now works with the reference themes. Every catalog writes it as `--clamp-text-lines`, but
+  all 65 themes clamped on `--lily-clamp-lines` alone (default 3), so `lines` did nothing; they now read `--clamp-text-lines` first.
+  `bin/check-theme` rule 20 keeps it so.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

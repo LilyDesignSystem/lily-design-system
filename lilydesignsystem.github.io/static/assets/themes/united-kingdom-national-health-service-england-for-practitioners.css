@@ -3456,11 +3456,11 @@
     :where(.character) {
         font-family: var(--lily-font-mono);
     }
-    /* Clamp-text — truncate to N lines (controlled by --lily-clamp-lines). */
+    /* Clamp-text — truncate to N lines: the component writes its lines prop as --clamp-text-lines; --lily-clamp-lines is a theme-wide default. */
     :where(.clamp-text) {
         display: -webkit-box;
-        -webkit-line-clamp: var(--lily-clamp-lines, 3);
-        line-clamp: var(--lily-clamp-lines, 3);
+        -webkit-line-clamp: var(--clamp-text-lines, var(--lily-clamp-lines, 3));
+        line-clamp: var(--clamp-text-lines, var(--lily-clamp-lines, 3));
         -webkit-box-orient: vertical;
         overflow: hidden;
     }

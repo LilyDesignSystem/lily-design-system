@@ -85,6 +85,11 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      visible grouping treatment; nested groups must not acquire a second,
      browser-dependent box or force narrow-page overflow.
 
+ 20. Clamp-text reads its own variable (tasks.md P49-T15). Every catalog's
+     clamp-text writes its `lines` prop as `--clamp-text-lines`; a theme's
+     line clamp must read it first. The themes read only `--lily-clamp-lines`
+     until 2026-11-29, so `lines` did nothing.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -743,6 +748,11 @@ def main() -> int:
         for prop in ("--lily-font-script", "--lily-line-height-body"):
             if prop + ":" not in css.replace(" :", ":"):
                 errors.append(f"{base}: no {prop} declaration (Writing systems section)")
+
+        # 20. clamp-text's line clamp reads the variable every catalog writes from its `lines` prop
+        for m in re.finditer(r"line-clamp\s*:\s*([^;]+);", css):
+            if not m.group(1).strip().startswith("var(--clamp-text-lines"):
+                errors.append(f"{base}: `line-clamp: {m.group(1).strip()}` does not read --clamp-text-lines, which clamp-text writes from its lines prop")
 
         # 16. an outline names its style (tasks.md P22-T10): `outline: var(--x)` with a colour alone resets the
         # style to none and draws no focus ring
