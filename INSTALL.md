@@ -21,6 +21,10 @@ tutorials are at **<https://lilydesignsystem.com/>**.
 | Svelte          | Svelte 5                                                       |
 | React           | React 18 or 19 (`react` and `react-dom` are peer dependencies) |
 | Vue             | Vue 3.4+                                                       |
+| Solid           | `solid-js` 2 and `@solidjs/web` 2                              |
+| Angular         | Angular 20, 21 or 22                                           |
+| Web Components  | a browser with custom elements (every current one)             |
+| Alpine.js       | Alpine.js 3.14+                                                |
 | Blazor          | .NET 8+                                                        |
 | Nunjucks        | Nunjucks 3+                                                    |
 
@@ -30,18 +34,19 @@ Be aware of this before you plan around it: every package is pre-1.0, so a
 minor version may break things (see the support policy in
 [MAINTAINERS.md](MAINTAINERS.md#support-policy)). Pin exact versions.
 
-| Package                                         | Registry    | Latest (2026-11-13)      |
-| ----------------------------------------------- | ----------- | ------------------------ |
-| `@lilydesignsystem/svelte-headless`             | npm         | **0.8.0**                |
-| `@lilydesignsystem/react-headless`              | npm         | **0.8.0**                |
-| `@lilydesignsystem/vue-headless`                | npm         | **0.8.0**                |
-| `@lilydesignsystem/html-headless`               | npm         | **0.10.0**               |
-| `@lilydesignsystem/angular-headless`            | npm         | **0.9.0**                |
-| `@lilydesignsystem/nunjucks-headless`           | npm         | **0.8.0**                |
-| `@lilydesignsystem/web-components-headless`     | npm         | **0.9.0**                |
-| `LilyDesignSystem.Blazor.Headless`              | NuGet       | **0.8.0**                |
-| `@lilydesignsystem/alpine-headless`             | npm         | not yet published        |
-| Helper packages (pickers, data grid, kanban, …) | npm / NuGet | each has its own version |
+| Package                                         | Registry    | Latest (2026-11-29)      | `next` tag |
+| ----------------------------------------------- | ----------- | ------------------------ | ---------- |
+| `@lilydesignsystem/svelte-headless`             | npm         | **0.13.1**               | 0.14.0     |
+| `@lilydesignsystem/react-headless`              | npm         | **0.13.1**               | 0.14.0     |
+| `@lilydesignsystem/vue-headless`                | npm         | **0.13.1**               | 0.14.0     |
+| `@lilydesignsystem/solid-headless`              | npm         | **0.4.1**                | 0.5.0      |
+| `@lilydesignsystem/angular-headless`            | npm         | **0.15.1**               | 0.16.0     |
+| `@lilydesignsystem/html-headless`               | npm         | **0.14.0**               | 0.15.0     |
+| `@lilydesignsystem/web-components-headless`     | npm         | **0.15.1**               | 0.16.0     |
+| `@lilydesignsystem/nunjucks-headless`           | npm         | **0.12.0**               | 0.13.0     |
+| `@lilydesignsystem/alpine-headless`             | npm         | **0.4.1**                | 0.5.0      |
+| `LilyDesignSystem.Blazor.Headless`              | NuGet       | **0.12.0**               | —          |
+| Helper packages (pickers, data grid, kanban, …) | npm / NuGet | each has its own version | —          |
 
 Each helper package is versioned on its own. `bin/verify-published` checks every
 one against its registry; on 2026-11-13, 161 of 163 were published, and the
@@ -172,12 +177,12 @@ npm install @lilydesignsystem/html-headless
 ```
 
 The payload is 473 annotated semantic-HTML snippet files (the identifiers are in
-`@lilydesignsystem/alpine-headless-identifiers`) under
+`@lilydesignsystem/html-headless-identifiers`) under
 `components/*.html` — copy them or template them; a small node helper
 (`componentsDir`, `readComponent(slug)`, `listComponents()`) locates them from
 build tooling.
 
-### Angular 22
+### Angular 20 to 22
 
 ```sh
 npm install @lilydesignsystem/angular-headless
@@ -194,6 +199,78 @@ npm install @lilydesignsystem/nunjucks-headless
 
 Add the exported `templatesDir` to your nunjucks `FileSystemLoader` search
 path, then `{% import "breadcrumb-nav/macro.njk" as c %}` inside templates.
+
+### Solid 2
+
+```sh
+npm install @lilydesignsystem/solid-headless
+```
+
+Needs `solid-js` 2 and `@solidjs/web` 2. Components take `class`, not `className`.
+
+```tsx
+import { createSignal } from "solid-js";
+import { Button, TextInput } from "@lilydesignsystem/solid-headless";
+
+export function Example() {
+  const [name, setName] = createSignal("");
+  return (
+    <form>
+      <TextInput
+        label="Name"
+        value={name()}
+        onChange={setName}
+      />
+      <Button type="submit">Save</Button>
+    </form>
+  );
+}
+```
+
+### Web Components
+
+```sh
+npm install @lilydesignsystem/web-components-headless
+```
+
+One import registers every `lily-*` element; no framework is needed. Each element renders its real `button`, `input`
+or `dialog` as a light-DOM child, so forms and `querySelector` work as on hand-written HTML.
+
+```html
+<script type="module">
+  import "@lilydesignsystem/web-components-headless";
+</script>
+
+<lily-text-input label="Your name"></lily-text-input>
+<lily-button label="Greet">Greet</lily-button>
+```
+
+### Alpine.js
+
+```sh
+npm install alpinejs @lilydesignsystem/alpine-headless
+```
+
+A component is a snippet you copy from `components/{slug}.html`; the plugin registers the behaviours the interactive
+ones use.
+
+```html
+<script type="module">
+  import Alpine from "alpinejs";
+  import lily from "@lilydesignsystem/alpine-headless/plugin";
+  Alpine.plugin(lily);
+  Alpine.start();
+</script>
+
+<button
+  class="switch-button"
+  x-data="lilySwitchButton(false)"
+  x-bind="button"
+  aria-label="Notifications"
+>
+  Notifications
+</button>
+```
 
 ### Blazor
 
