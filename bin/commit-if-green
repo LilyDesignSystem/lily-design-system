@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# bin/commit-if-green — commit only when the checks pass (tasks.md P48-T8).
+#
+# Runs bin/test, and bin/ci --job coverage-floor when a change touches the Svelte headless library, the Blazor headless
+# library or shared/ (CI fails above coverage-floor.tsv, and bin/test does not run it). Only if every check exits 0 does it
+# stage the paths given, and only those, and commit them. A failing check leaves no commit and nothing staged, so a shared
+# working tree with another session's edits is safe.
+#
+# Usage: bin/commit-if-green -m "message" [--push] [--no-coverage] -- path [path ...]
+#        bin/commit-if-green -F message-file [--push] -- path [path ...]
+set -euo pipefail
+
+top="$(git rev-parse --show-toplevel)"
+cd "$top"
+
+message="" message_file="" push=0 coverage=auto
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -m) message="$2"; shift 2 ;;
+        -F) message_file="$2"; shift 2 ;;
+        --push) push=1; shift ;;
+        --no-coverage) coverage=no; shift ;;
+        --) shift; break ;;
+        -h|--help) sed -n 2,12p "$0"; exit 0 ;;
+        *) echo "commit-if-green: unknown option $1 (paths go after --)" >&2; exit 2 ;;
+    esac
+done
+paths=("$@")
+if [ ${#paths[@]} -eq 0 ]; then echo "commit-if-green: name the paths to commit after --" >&2; exit 2; fi
+if [ -z "$message" ] && [ -z "$message_file" ]; then echo "commit-if-green: give -m or -F" >&2; exit 2; fi
+
+if [ "$coverage" = auto ]; then
+    coverage=no
+    changed="$(git status --porcelain -- "${paths[@]}" | cut -c4-)"
+    if printf '%s\n' "$changed" | grep -qE '^(lily-design-system-svelte-headless|lily-design-system-blazor-headless|shared)/'; then coverage=yes; fi
+fi
+
+echo "commit-if-green: bin/test"
+if ! "$top/bin/test"; then
+    echo "commit-if-green: bin/test failed; nothing committed" >&2
+    exit 1
+fi
+if [ "$coverage" = yes ]; then
+    echo "commit-if-green: bin/ci --job coverage-floor"
+    if ! "$top/bin/ci" --job coverage-floor; then
+        echo "commit-if-green: the coverage floor failed; nothing committed" >&2
+        exit 1
+    fi
+fi
+
+git add -- "${paths[@]}"
+if [ -n "$message_file" ]; then git commit -q -F "$message_file"; else git commit -q -m "$message"; fi
+git log --oneline -1
+if [ "$push" = 1 ]; then git push -q; fi

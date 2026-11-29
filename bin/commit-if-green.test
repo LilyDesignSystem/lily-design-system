@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# bin/commit-if-green.test — a failing bin/test leaves no commit, and a passing one commits only the paths named (P48-T8).
+# Runs in a scratch repository with a stand-in bin/test, so it is quick and touches nothing here.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+cd "$scratch"
+git init -q
+git config user.email test@example.com
+git config user.name test
+mkdir bin
+cp "$here/commit-if-green" bin/
+printf '#!/usr/bin/env bash\nexit "${FAKE_TEST_EXIT:-0}"\n' > bin/test
+chmod +x bin/test bin/commit-if-green
+echo base > a.txt
+git add -A
+git commit -q -m base
+fail() { echo "FAIL commit-if-green.test: $1" >&2; exit 1; }
+
+echo changed > a.txt
+echo other > b.txt
+if FAKE_TEST_EXIT=1 bin/commit-if-green -m "should not land" -- a.txt > /dev/null 2>&1; then fail "a failing bin/test exited 0"; fi
+[ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing bin/test made a commit"
+[ -z "$(git diff --cached --name-only)" ] || fail "a failing bin/test left something staged"
+
+FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.txt > /dev/null
+[ "$(git rev-list --count HEAD)" = 2 ] || fail "a passing bin/test made no commit"
+[ "$(git show --name-only --format= HEAD)" = a.txt ] || fail "the commit holds more than the named path"
+[ -n "$(git status --porcelain b.txt)" ] || fail "an unnamed file was touched"
+echo "commit-if-green.test: OK"

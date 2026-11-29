@@ -4673,7 +4673,7 @@ From [spec/quality-review](spec/quality-review/index.md); the numbers in bracket
       Verify: ten runs under load measure the same.
 - [ ] **P48-T8 A safe way to run and commit (6).** A `bin/` wrapper that runs `bin/test` and commits only on exit 0, for
       people and agents; CI cancels only a run whose job set a newer push repeats.
-      Verify: a failing `bin/test` leaves no commit.
+      Verify: a failing `bin/test` leaves no commit. _(2026-11-29: `bin/commit-if-green` runs `bin/test`, and the coverage floor when Svelte headless, Blazor headless or `shared/` changes, then commits only the paths named; `bin/commit-if-green.test` (in `bin/test`) shows a failing `bin/test` leaves no commit and nothing staged, and fails when the wrapper skips the check. Open: CI cancelling only a run whose jobs a newer push repeats.)_
 
 ### Code
 

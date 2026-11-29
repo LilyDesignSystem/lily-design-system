@@ -546,6 +546,8 @@ dry_before="$(git -C "$top" status --porcelain | cksum)"
     || check_err "bin/create-implementation-directory --dry-run failed"
 test "$dry_before" = "$(git -C "$top" status --porcelain | cksum)" \
     || err "a scaffolder --dry-run changed the working tree"
+"$top/bin/commit-if-green.test" >"$CHECKLOG" 2>&1 \
+    || check_err "bin/commit-if-green would commit past a failing bin/test, or commit more than the paths named; see bin/commit-if-green.test"
 "$top/bin/check-generated-files" >"$CHECKLOG" 2>&1 \
     || check_err "the Generated files table in AGENTS/lily.md disagrees with bin/; run bin/check-generated-files"
 "$top/bin/check-port-parity" --quiet >"$CHECKLOG" 2>&1 \
