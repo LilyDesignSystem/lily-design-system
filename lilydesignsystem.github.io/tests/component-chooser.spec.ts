@@ -6,6 +6,8 @@ import { LILY_COMPONENTS } from "../src/lib/components.js";
 // The component chooser (tasks.md P50-T13): every component is reachable by some pair of answers.
 test("every component is reachable from the chooser's answers", async ({ page }) => {
     await page.goto("/components/choose/");
+    // The questions work once the page's script has loaded; an answer checked before that is reset by hydration.
+    await page.waitForLoadState("networkidle");
     const reached = new Set<string>();
     const purposes = page.locator('input[name="purpose"]');
     const purposeCount = await purposes.count();
@@ -28,6 +30,8 @@ test("every component is reachable from the chooser's answers", async ({ page })
 
 test("the answers lead to the fitting components, and words narrow them", async ({ page }) => {
     await page.goto("/components/choose/");
+    // The questions work once the page's script has loaded; an answer checked before that is reset by hydration.
+    await page.waitForLoadState("networkidle");
     await expect(page.locator('input[name="kind"]')).toHaveCount(0);
     await page.getByLabel(/Collect input/).check();
     await page.getByLabel(/Form fields and choices/).check();
@@ -47,6 +51,8 @@ test("the answers lead to the fitting components, and words narrow them", async 
 test("the chooser passes axe and does not scroll sideways at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/components/choose/");
+    // The questions work once the page's script has loaded; an answer checked before that is reset by hydration.
+    await page.waitForLoadState("networkidle");
     await page.getByLabel(/Show information/).check();
     await page.getByLabel(/Tables/).check();
     const results = await new AxeBuilder({ page })
