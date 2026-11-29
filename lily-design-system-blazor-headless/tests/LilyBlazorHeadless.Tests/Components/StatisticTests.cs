@@ -94,4 +94,12 @@ public class StatisticTests : TestContext
         var none = RenderComponent<Statistic>(p => p.AddChildContent("12"));
         Assert.False(none.Find(".statistic").HasAttribute("aria-label"));
     }
+
+    [Fact]
+    public void Title_without_prefix_or_suffix_renders_neither()
+    {
+        var cut = RenderComponent<Statistic>(p => p.Add(x => x.Title, "Beds").Add(x => x.Value, "12"));
+        Assert.Empty(cut.FindAll(".statistic-prefix, .statistic-suffix"));
+        Assert.Equal("Beds: 12", cut.Find(".statistic").GetAttribute("aria-label"));
+    }
 }

@@ -5,10 +5,12 @@
     a container that the user can resize by dragging
 *@
 
-<div class="@($"resizable {CssClass}".Trim())" role="region" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"resizable {CssClass}".Trim())" role="region" aria-label="@Label" tabindex="0" data-resize="@Direction" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>Which way it resizes: both (the default, as Svelte), horizontal or vertical, as data-resize for the theme.</summary>
+    [Parameter] public string Direction { get; set; } = "both";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

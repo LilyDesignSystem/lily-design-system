@@ -1132,7 +1132,9 @@ public partial class DataGrid : ComponentBase
         if (column.ErrorOf?.Invoke(ctx.Row) is not null) attrs["data-error"] = "";
         if (IsMissing(ctx.Value) && column.Type is not (DataGridCellType.Rollup or DataGridCellType.Formula or DataGridCellType.File or DataGridCellType.Person)) attrs["data-empty"] = "";
         if (CellStyle(column) is { } style) attrs["style"] = style;
-        if (IsGrid) attrs["tabindex"] = ActiveRow == row && ActiveCol == ColOffset + colIndex ? "0" : "-1";
+        // A plain table (table mode) has no roving tab stop: null removes DataTableTD's own tabindex, as Svelte's
+        // { tabindex: undefined } does.
+        attrs["tabindex"] = IsGrid ? (ActiveRow == row && ActiveCol == ColOffset + colIndex ? "0" : "-1") : null!;
         if (column.RowHeader)
         {
             attrs["scope"] = "row";

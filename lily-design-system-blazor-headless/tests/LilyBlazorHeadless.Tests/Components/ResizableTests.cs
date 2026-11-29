@@ -34,4 +34,16 @@ public class ResizableTests : TestContext
         var root = cut.Find(".resizable");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // P49-T15: Svelte's direction, and the region takes focus so the keyboard can scroll it.
+    [Fact]
+    public void Direction_and_focus()
+    {
+        var cut = RenderComponent<Resizable>(p => p.Add(x => x.Label, "Notes").AddChildContent("x"));
+        var root = cut.Find(".resizable");
+        Assert.Equal("both", root.GetAttribute("data-resize"));
+        Assert.Equal("0", root.GetAttribute("tabindex"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Direction, "vertical"));
+        Assert.Equal("vertical", cut.Find(".resizable").GetAttribute("data-resize"));
+    }
 }

@@ -41,4 +41,18 @@ public class BylineTests : TestContext
         var cut = RenderComponent<Byline>();
         Assert.False(cut.Find(".byline").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's authors, published and updated parts.
+    [Fact]
+    public void Authors_published_and_updated_have_their_parts()
+    {
+        var cut = RenderComponent<Byline>(p => p
+            .AddChildContent("Sam Okoro")
+            .Add(x => x.Published, b => b.AddContent(0, "1 May"))
+            .Add(x => x.Updated, b => b.AddContent(0, "2 May")));
+        Assert.Equal("Sam Okoro", cut.Find(".byline > .byline-authors").TextContent);
+        Assert.Equal("1 May", cut.Find(".byline > .byline-published").TextContent);
+        Assert.Equal("2 May", cut.Find(".byline > .byline-updated").TextContent);
+        Assert.Empty(RenderComponent<Byline>(p => p.AddChildContent("x")).FindAll(".byline-published, .byline-updated"));
+    }
 }

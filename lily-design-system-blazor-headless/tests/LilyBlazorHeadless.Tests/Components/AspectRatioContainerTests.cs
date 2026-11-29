@@ -41,4 +41,14 @@ public class AspectRatioContainerTests : TestContext
         var cut = RenderComponent<AspectRatioContainer>();
         Assert.False(cut.Find(".aspect-ratio-container").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's ratio.
+    [Fact]
+    public void Ratio_is_style_and_data()
+    {
+        var cut = RenderComponent<AspectRatioContainer>(p => p.AddChildContent("x").Add(x => x.Ratio, 1.5));
+        var root = cut.Find(".aspect-ratio-container");
+        Assert.Equal("aspect-ratio: 1.5;", root.GetAttribute("style"));
+        Assert.Equal("1.5", root.GetAttribute("data-aspect-ratio-container"));
+    }
 }

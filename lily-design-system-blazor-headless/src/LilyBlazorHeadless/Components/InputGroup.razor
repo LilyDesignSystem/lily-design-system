@@ -5,10 +5,20 @@
     a group wrapping an input with prefix and suffix addons
 *@
 
-<div class="@($"input-group {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"input-group {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Prefix is not null)
+{
+    <span class="input-group-prefix">@Prefix</span>
+}@ChildContent@if (Suffix is not null)
+{
+    <span class="input-group-suffix">@Suffix</span>
+}</div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>Before the input, such as a currency sign: <c>span.input-group-prefix</c>.</summary>
+    [Parameter] public RenderFragment? Prefix { get; set; }
+    /// <summary>After the input, such as a unit: <c>span.input-group-suffix</c>.</summary>
+    [Parameter] public RenderFragment? Suffix { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

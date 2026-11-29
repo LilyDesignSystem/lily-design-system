@@ -5,10 +5,34 @@
     a styled heading introducing a major content section, with optional eyebrow and subtitle
 *@
 
-<header class="@($"section-heading {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</header>
+<header class="@($"section-heading {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Eyebrow))
+{
+    <p class="section-heading-eyebrow">@Eyebrow</p>
+}@if (Heading is not null)
+{
+    @switch (Level)
+    {
+        case 3: <h3 class="section-heading-heading">@Heading</h3> break;
+        case 4: <h4 class="section-heading-heading">@Heading</h4> break;
+        case 5: <h5 class="section-heading-heading">@Heading</h5> break;
+        case 6: <h6 class="section-heading-heading">@Heading</h6> break;
+        default: <h2 class="section-heading-heading">@Heading</h2> break;
+    }
+}@if (!string.IsNullOrEmpty(Subtitle))
+{
+    <p class="section-heading-subtitle">@Subtitle</p>
+}@ChildContent</header>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The heading text, as Svelte's <c>heading</c>: <c>.section-heading-heading</c> at <c>Level</c>.</summary>
+    [Parameter] public string? Heading { get; set; }
+    /// <summary>The heading level, 2 to 6 (2, as Svelte).</summary>
+    [Parameter] public int Level { get; set; } = 2;
+    /// <summary>A short line above the heading: <c>p.section-heading-eyebrow</c>.</summary>
+    [Parameter] public string? Eyebrow { get; set; }
+    /// <summary>A lead below the heading: <c>p.section-heading-subtitle</c>.</summary>
+    [Parameter] public string? Subtitle { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

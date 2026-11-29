@@ -5,10 +5,21 @@
     an author attribution with publish and update timestamps
 *@
 
-<div class="@($"byline {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"byline {CssClass}".Trim())" @attributes="AdditionalAttributes"><span class="byline-authors">@ChildContent</span>@if (Published is not null)
+{
+    <span class="byline-published">@Published</span>
+}@if (Updated is not null)
+{
+    <span class="byline-updated">@Updated</span>
+}</div>
 
 @code {
+    /// <summary>The authors, in <c>span.byline-authors</c>, as Svelte.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>When it was published, in <c>span.byline-published</c> (a <c>time</c> element is the caller's).</summary>
+    [Parameter] public RenderFragment? Published { get; set; }
+    /// <summary>When it was updated, in <c>span.byline-updated</c>.</summary>
+    [Parameter] public RenderFragment? Updated { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

@@ -29,6 +29,11 @@ highlights.
 - **Fixed (Blazor headless):** `FlexStack` writes the flex layout Svelte writes (it set no `display: flex` at all), with `Gap`, `Align` and
   `Justify`; `Masonry` its columns and `Gap`; `ContainerWithFixedWidth` `MaxWidth` (1200px). `Statistic` takes `Title`, `Value`, `Prefix`
   and `Suffix`, named `"{Title}: {Value}"` without a `Label`, as Svelte; `ChildContent` still works. Nine more gaps.
+- **Fixed (Blazor headless):** the grid cells take Svelte's roving tabindex: `DataTableTD`, `GanttTableTD` and `KanbanTableTD` `Active`,
+  `CalendarTableTD` `Selected` (with `aria-selected`) and `Today` (`aria-current="date"`); before, no cell was focusable from its own
+  props. `Resizable` is focusable (`tabindex="0"`) with `Direction`; `AspectRatioContainer` takes `Ratio`; `Byline` `Published` and
+  `Updated`; `SectionHeading` `Heading`, `Level`, `Eyebrow` and `Subtitle`; `TimelineListItem` `Datetime` and `Heading`; `InputGroup`
+  `Prefix` and `Suffix`. The Blazor data grid's table mode removes the cell tabindex explicitly. Seventeen more gaps.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

@@ -44,4 +44,12 @@ public class TelLinkTests : TestContext
         Assert.Equal("tel:+44 20 7946 0000", a.GetAttribute("href"));
         Assert.Equal("+44 20 7946 0000", a.TextContent);
     }
+
+    // A Label is the accessible name; without one no aria-label is written.
+    [Fact]
+    public void Label_is_written_only_when_given()
+    {
+        Assert.False(RenderComponent<TelLink>(p => p.Add(x => x.Phone, "+44 1")).Find(".tel-link").HasAttribute("aria-label"));
+        Assert.Equal("Name", RenderComponent<TelLink>(p => p.Add(x => x.Phone, "+44 1").Add(x => x.Label, "Name")).Find(".tel-link").GetAttribute("aria-label"));
+    }
 }

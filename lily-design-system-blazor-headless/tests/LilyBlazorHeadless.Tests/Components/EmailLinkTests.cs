@@ -45,4 +45,12 @@ public class EmailLinkTests : TestContext
         Assert.Equal("alice@example.com", a.TextContent);
         Assert.False(a.HasAttribute("aria-label"));
     }
+
+    // A Label is the accessible name; without one no aria-label is written.
+    [Fact]
+    public void Label_is_written_only_when_given()
+    {
+        Assert.False(RenderComponent<EmailLink>(p => p.Add(x => x.Email, "a@example.com")).Find(".email-link").HasAttribute("aria-label"));
+        Assert.Equal("Name", RenderComponent<EmailLink>(p => p.Add(x => x.Email, "a@example.com").Add(x => x.Label, "Name")).Find(".email-link").GetAttribute("aria-label"));
+    }
 }

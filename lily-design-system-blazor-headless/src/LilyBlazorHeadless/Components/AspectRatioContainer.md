@@ -8,6 +8,7 @@ See `components/aspect-ratio-container/index.md` for canonical documentation.
 
 - `CssClass`: string — extra CSS classes appended to `aspect-ratio-container`
 - `ChildContent`: RenderFragment — component content
+- `Ratio`: double (default `1`) — the inline `aspect-ratio` and `data-aspect-ratio-container`
 - `AdditionalAttributes`: catches unmatched HTML attributes
 
 ## Usage

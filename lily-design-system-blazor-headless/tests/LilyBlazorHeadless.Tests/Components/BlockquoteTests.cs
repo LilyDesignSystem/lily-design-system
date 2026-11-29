@@ -44,4 +44,12 @@ public class BlockquoteTests : TestContext
         Assert.Equal("Hamlet", footer.TextContent);
         Assert.Empty(RenderComponent<Blockquote>(p => p.AddChildContent("x")).FindAll(".blockquote-citation"));
     }
+
+    // A Label is the accessible name; without one no aria-label is written.
+    [Fact]
+    public void Label_is_written_only_when_given()
+    {
+        Assert.False(RenderComponent<Blockquote>(p => p.AddChildContent("x")).Find(".blockquote").HasAttribute("aria-label"));
+        Assert.Equal("Name", RenderComponent<Blockquote>(p => p.AddChildContent("x").Add(x => x.Label, "Name")).Find(".blockquote").GetAttribute("aria-label"));
+    }
 }

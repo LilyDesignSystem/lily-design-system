@@ -45,4 +45,12 @@ public class DigitalObjectIdentifierLinkTests : TestContext
         Assert.Equal("noopener noreferrer", a.GetAttribute("rel"));
         Assert.Equal("10.1000/xyz123", a.TextContent);
     }
+
+    // A Label is the accessible name; without one no aria-label is written.
+    [Fact]
+    public void Label_is_written_only_when_given()
+    {
+        Assert.False(RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x")).Find(".digital-object-identifier-link").HasAttribute("aria-label"));
+        Assert.Equal("Name", RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x").Add(x => x.Label, "Name")).Find(".digital-object-identifier-link").GetAttribute("aria-label"));
+    }
 }

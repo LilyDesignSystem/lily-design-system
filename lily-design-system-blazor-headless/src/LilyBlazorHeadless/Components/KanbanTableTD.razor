@@ -5,10 +5,12 @@
     kanban board table interactive grid data cell for organizing items by status <td>
 *@
 
-<td class="@($"kanban-table-td {CssClass}".Trim())" role="gridcell" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</td>
+<td class="@($"kanban-table-td {CssClass}".Trim())" role="gridcell" tabindex="@(Active ? 0 : -1)" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</td>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>The grid's active cell, as Svelte's <c>active</c>: tabindex 0, every other cell -1 (roving tabindex).</summary>
+    [Parameter] public bool Active { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

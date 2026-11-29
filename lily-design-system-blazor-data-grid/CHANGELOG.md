@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Table mode passes `tabindex` = null to each cell, so a plain table keeps no roving tab stop now that `DataTableTD` writes its own `tabindex` (P49-T15).
+
 ## 0.11.1 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.

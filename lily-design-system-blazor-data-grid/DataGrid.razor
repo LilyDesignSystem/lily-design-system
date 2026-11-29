@@ -430,7 +430,7 @@
                 @if (_pageEntries.Count == 0 && Empty is not null)
                 {
                     <DataTableRow CssClass="data-grid-empty-row">
-                        <DataTableTD CssClass="data-grid-empty" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")">@Empty</DataTableTD>
+                        <DataTableTD CssClass="data-grid-empty" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")" tabindex="@(IsGrid ? "-1" : null)">@Empty</DataTableTD>
                     </DataTableRow>
                 }
             </DataTableBody>
