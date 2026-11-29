@@ -41,4 +41,16 @@ public class ContainerWithFixedWidthTests : TestContext
         var cut = RenderComponent<ContainerWithFixedWidth>();
         Assert.False(cut.Find(".container-with-fixed-width").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's maxWidth.
+    [Fact]
+    public void MaxWidth_is_data_and_style()
+    {
+        var cut = RenderComponent<ContainerWithFixedWidth>(p => p.AddChildContent("x"));
+        var root = cut.Find(".container-with-fixed-width");
+        Assert.Equal("1200px", root.GetAttribute("data-max-width"));
+        Assert.Equal("max-width: 1200px; margin-inline: auto;", root.GetAttribute("style"));
+        cut.SetParametersAndRender(p => p.Add(x => x.MaxWidth, "60rem"));
+        Assert.Equal("60rem", cut.Find(".container-with-fixed-width").GetAttribute("data-max-width"));
+    }
 }

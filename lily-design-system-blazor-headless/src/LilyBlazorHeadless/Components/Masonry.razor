@@ -5,12 +5,14 @@
     a masonry layout container for variable-height items
 *@
 
-<div class="@($"masonry {CssClass}".Trim())" data-columns="@Columns" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"masonry {CssClass}".Trim())" data-columns="@Columns" style="@($"column-count: {Columns}; column-gap: {Gap};")" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>As data-columns, as in Svelte.</summary>
     [Parameter] public int Columns { get; set; } = 3;
+    /// <summary>The gap between columns, a CSS length (1rem, as Svelte).</summary>
+    [Parameter] public string Gap { get; set; } = "1rem";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

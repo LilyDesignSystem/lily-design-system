@@ -5,12 +5,28 @@
     a flex layout container for vertical or horizontal stacking with consistent gap
 *@
 
-<div class="@($"flex-stack {CssClass}".Trim())" data-direction="@Direction" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"flex-stack {CssClass}".Trim())" data-direction="@Direction" style="@StyleString" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>As data-direction, as in Svelte.</summary>
     [Parameter] public string Direction { get; set; } = "column";
+    /// <summary>The gap between items, a CSS length (1rem, as Svelte).</summary>
+    [Parameter] public string Gap { get; set; } = "1rem";
+    /// <summary>align-items, when set.</summary>
+    [Parameter] public string? Align { get; set; }
+    /// <summary>justify-content, when set.</summary>
+    [Parameter] public string? Justify { get; set; }
+
+    // The same inline style Svelte writes: the layout is the component's job, as its props say.
+    private string StyleString => string.Join("; ", new[]
+    {
+        "display: flex",
+        $"flex-direction: {Direction}",
+        $"gap: {Gap}",
+        string.IsNullOrEmpty(Align) ? "" : $"align-items: {Align}",
+        string.IsNullOrEmpty(Justify) ? "" : $"justify-content: {Justify}",
+    }.Where(s => s.Length > 0)) + ";";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

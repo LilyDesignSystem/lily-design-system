@@ -5,10 +5,12 @@
     a centered content wrapper with a fixed max-width breakpoint
 *@
 
-<div class="@($"container-with-fixed-width {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"container-with-fixed-width {CssClass}".Trim())" data-max-width="@MaxWidth" style="@($"max-width: {MaxWidth}; margin-inline: auto;")" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>The widest the content may be, a CSS length (1200px, as Svelte).</summary>
+    [Parameter] public string MaxWidth { get; set; } = "1200px";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

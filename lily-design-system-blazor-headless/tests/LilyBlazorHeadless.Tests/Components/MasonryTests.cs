@@ -41,4 +41,12 @@ public class MasonryTests : TestContext
         var cut = RenderComponent<Masonry>();
         Assert.False(cut.Find(".masonry").HasAttribute("aria-label"));
     }
+
+    // P49-T15: Svelte's column style and gap.
+    [Fact]
+    public void Writes_the_columns_and_gap()
+    {
+        var cut = RenderComponent<Masonry>(p => p.AddChildContent("x").Add(x => x.Columns, 2).Add(x => x.Gap, "0.5rem"));
+        Assert.Equal("column-count: 2; column-gap: 0.5rem;", cut.Find(".masonry").GetAttribute("style"));
+    }
 }

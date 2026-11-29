@@ -411,7 +411,7 @@ sparkline	automated evidence complete	no	no	no	yes	8	8	no	-
 split-button	key evidence incomplete	no	yes	yes	yes	3	8	no	-
 split-view	automated evidence complete	no	yes	yes	yes	8	8	no	-
 splitter	automated evidence complete	no	yes	yes	yes	8	8	no	-
-statistic	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+statistic	automated evidence complete	no	no	no	yes	1	8	no	-
 status-light	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
 status-tag	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 step-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-

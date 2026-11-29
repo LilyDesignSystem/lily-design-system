@@ -5,7 +5,17 @@
     a numeric value display with title, prefix, and suffix
 *@
 
-<div class="@($"statistic {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent@if (!string.IsNullOrEmpty(Change))
+<div class="@($"statistic {CssClass}".Trim())" role="group" aria-label="@AriaLabel" @attributes="AdditionalAttributes">@if (Title is not null)
+    {
+        <div class="statistic-title">@Title</div>
+        <div class="statistic-value">@if (Prefix is not null)
+            {
+                <span class="statistic-prefix">@Prefix</span>
+            }@Value@if (Suffix is not null)
+            {
+                <span class="statistic-suffix">@Suffix</span>
+            }</div>
+    }@ChildContent@if (!string.IsNullOrEmpty(Change))
     {
         <div class="statistic-change" data-trend="@Trend">@Change</div>
     }@if (!string.IsNullOrEmpty(AsOfLabel))
@@ -14,7 +24,18 @@
     }</div>
 
 @code {
+    /// <summary>The accessible name; without it, "{Title}: {Value}", as Svelte.</summary>
     [Parameter] public string Label { get; set; } = "";
+    /// <summary>What the number is, as Svelte's <c>title</c>: a <c>div.statistic-title</c>.</summary>
+    [Parameter] public string? Title { get; set; }
+    /// <summary>The number, already formatted for the locale: <c>div.statistic-value</c>, shown with <c>Title</c>.</summary>
+    [Parameter] public string? Value { get; set; }
+    /// <summary>Before the value, such as a currency sign: <c>span.statistic-prefix</c>.</summary>
+    [Parameter] public RenderFragment? Prefix { get; set; }
+    /// <summary>After the value, such as a unit: <c>span.statistic-suffix</c>.</summary>
+    [Parameter] public RenderFragment? Suffix { get; set; }
+
+    private string? AriaLabel => !string.IsNullOrEmpty(Label) ? Label : Title is null ? null : $"{Title}: {Value}";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>The change, in words that name what it is compared with ("0.5 more than October 2024").</summary>
     [Parameter] public string? Change { get; set; }

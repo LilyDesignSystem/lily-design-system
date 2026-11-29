@@ -22,6 +22,9 @@ highlights.
 - **Fixed (themes):** `clamp-text`'s `lines` prop now works with the reference themes. Every catalog writes it as `--clamp-text-lines`, but
   all 65 themes clamped on `--lily-clamp-lines` alone (default 3), so `lines` did nothing; they now read `--clamp-text-lines` first.
   `bin/check-theme` rule 20 keeps it so.
+- **Fixed (Blazor headless):** `FlexStack` writes the flex layout Svelte writes (it set no `display: flex` at all), with `Gap`, `Align` and
+  `Justify`; `Masonry` its columns and `Gap`; `ContainerWithFixedWidth` `MaxWidth` (1200px). `Statistic` takes `Title`, `Value`, `Prefix`
+  and `Suffix`, named `"{Title}: {Value}"` without a `Label`, as Svelte; `ChildContent` still works. Nine more gaps.
 
 - **Changed (Alpine helpers):** the six Alpine helpers move to TypeScript 7. Its native compiler has no JavaScript API, so tsup's
   `--dts` cannot run: each `build.js` now bundles the JavaScript with tsup and the declarations with rollup-plugin-dts, which uses

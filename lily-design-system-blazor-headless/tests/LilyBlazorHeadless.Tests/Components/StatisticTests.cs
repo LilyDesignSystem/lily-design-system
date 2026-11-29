@@ -67,4 +67,31 @@ public class StatisticTests : TestContext
         Assert.Empty(cut.FindAll(".statistic-change"));
         Assert.Empty(cut.FindAll("[data-trend]"));
     }
+
+    // P49-T15: Svelte's title, value, prefix and suffix, and the name built from them.
+    [Fact]
+    public void Title_and_value_render_and_name_the_group()
+    {
+        var cut = RenderComponent<Statistic>(p => p
+            .Add(x => x.Title, "Waiting")
+            .Add(x => x.Value, "42")
+            .Add(x => x.Prefix, b => b.AddContent(0, "~"))
+            .Add(x => x.Suffix, b => b.AddContent(0, "patients")));
+        var root = cut.Find(".statistic");
+        Assert.Equal("Waiting: 42", root.GetAttribute("aria-label"));
+        Assert.Equal("Waiting", cut.Find(".statistic-title").TextContent);
+        Assert.Equal("~", cut.Find(".statistic-value > .statistic-prefix").TextContent);
+        Assert.Equal("patients", cut.Find(".statistic-value > .statistic-suffix").TextContent);
+        Assert.Contains("42", cut.Find(".statistic-value").TextContent);
+    }
+
+    [Fact]
+    public void A_label_wins_and_no_title_renders_no_title_parts()
+    {
+        var cut = RenderComponent<Statistic>(p => p.Add(x => x.Label, "Beds free").AddChildContent("12"));
+        Assert.Equal("Beds free", cut.Find(".statistic").GetAttribute("aria-label"));
+        Assert.Empty(cut.FindAll(".statistic-title"));
+        var none = RenderComponent<Statistic>(p => p.AddChildContent("12"));
+        Assert.False(none.Find(".statistic").HasAttribute("aria-label"));
+    }
 }
