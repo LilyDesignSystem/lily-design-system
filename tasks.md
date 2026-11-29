@@ -4845,7 +4845,7 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
 ### From the Mistral audits: open
 
 - [ ] **P50-T12 A quick start per framework.** `INSTALL.md` is generic. Verify: an outside reader renders a component in five minutes.
-- [ ] **P50-T13 A component chooser.** Guided questions to a component, from the purpose facet (P46). Verify: every component is reachable.
+- [x] **P50-T13 A component chooser.** Guided questions to a component, from the purpose facet (P46). Verify: every component is reachable. _(Done 2026-11-29: `/components/choose/` on the docs site asks what it should do (the six purposes) and what kind of thing it is (its category, now in the site's `components.ts` from `bin/generate-registries`), skipping the second question when a purpose has one kind, then lists the components that fit, narrowed by optional words; linked from `/components/`. `tests/component-chooser.spec.ts` walks every pair of answers and finds all 661 components, and checks axe and 320px. The components layout now offers a Markdown copy only on a real component's page.)_
 - [ ] **P50-T14 A visual gallery.** Thumbnails from the example apps. Verify: generated, with a `--check`.
 - [ ] **P50-T15 More migration guides.** Bootstrap, GOV.UK and NHS UK exist; Material UI, Tailwind UI, Chakra UI, Ant Design, daisyUI do not.
 - [ ] **P50-T16 Help for adopters.** A searchable FAQ and troubleshooting page, a best-practices guide, and accessibility recipes.

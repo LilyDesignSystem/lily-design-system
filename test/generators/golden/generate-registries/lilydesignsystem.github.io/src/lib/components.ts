@@ -7,14 +7,16 @@ export type LilyComponent = {
   description: string;
   /** What it is for: collect, show, navigate, inform, act or structure (tasks.md P46-T3). */
   purpose: 'collect' | 'show' | 'navigate' | 'inform' | 'act' | 'structure';
+  /** Its kind, from components-categories.tsv: forms, tables, navigation, … (the component chooser's second question). */
+  category: string;
   /** Maturity: see the rubric in spec/components. */
   status: 'stable' | 'beta' | 'experimental' | 'deprecated' | 'discouraged';
 };
 
 export const LILY_COMPONENTS: LilyComponent[] = [
-  { name: "button", pascal: "Button", description: "a generic clickable button element", purpose: "act", status: "stable" },
-  { name: "check-list", pascal: "CheckList", description: "a list of checked items", purpose: "show", status: "stable" },
-  { name: "mark", pascal: "Mark", description: "a highlighted run of text", purpose: "show", status: "stable" },
+  { name: "button", pascal: "Button", description: "a generic clickable button element", purpose: "act", category: "buttons", status: "stable" },
+  { name: "check-list", pascal: "CheckList", description: "a list of checked items", purpose: "show", category: "lists", status: "stable" },
+  { name: "mark", pascal: "Mark", description: "a highlighted run of text", purpose: "show", category: "text", status: "stable" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

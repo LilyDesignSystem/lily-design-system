@@ -1,11 +1,18 @@
 <script lang="ts">
     import { page } from "$app/state";
     import { ClipboardCopyButton } from "@lilydesignsystem/svelte-headless";
+    import { LILY_COMPONENTS } from "#lib/components.js";
+
+    const SLUGS = new Set(LILY_COMPONENTS.map((c) => c.name));
 
     let { children } = $props();
 
-    // Only a component's own page (/components/{slug}/) offers its Markdown, never the index.
-    const slug = $derived(/^\/components\/([a-z0-9-]+)\/$/.exec(page.url.pathname)?.[1]);
+    // Only a component's own page (/components/{slug}/) offers its Markdown, never the index or the chooser
+    // (/components/choose/), which have none.
+    const slug = $derived.by(() => {
+        const found = /^\/components\/([a-z0-9-]+)\/$/.exec(page.url.pathname)?.[1];
+        return found && SLUGS.has(found) ? found : undefined;
+    });
     const publicMarkdownUrl = $derived(
         slug ? `https://lilydesignsystem.com/components/${slug}.md` : "",
     );

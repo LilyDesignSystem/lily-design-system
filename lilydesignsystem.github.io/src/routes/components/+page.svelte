@@ -40,6 +40,7 @@
 
 <section class="page-intro compact-intro">
     <h1>All Lily components</h1>
+    <p><a href="/components/choose/">Not sure which? Answer two questions.</a></p>
 </section>
 
 <section class="section">

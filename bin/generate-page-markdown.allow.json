@@ -12,6 +12,10 @@
     "reason": "The searchable catalog is dynamic; every component detail has its own /components/{slug}.md twin."
   },
   {
+    "pattern": "^/components/choose/$",
+    "reason": "The component chooser is a set of questions whose answers filter the catalog; every component it leads to has its own /components/{slug}.md twin."
+  },
+  {
     "pattern": "^/demo/svelte/$",
     "reason": "This is an interactive application demo, not a prose document."
   },

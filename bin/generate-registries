@@ -274,6 +274,8 @@ export type LilyComponent = {
   description: string;
   /** What it is for: collect, show, navigate, inform, act or structure (tasks.md P46-T3). */
   purpose: 'collect' | 'show' | 'navigate' | 'inform' | 'act' | 'structure';
+  /** Its kind, from components-categories.tsv: forms, tables, navigation, … (the component chooser's second question). */
+  category: string;
   /** Maturity: see the rubric in spec/components. */
   status: 'stable' | 'beta' | 'experimental' | 'deprecated' | 'discouraged';
 };
@@ -282,7 +284,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
 ${components
   .map(
     (c) =>
-      `  { name: ${jsStr(c.slug)}, pascal: ${jsStr(c.name)}, description: ${jsStr(c.description)}, purpose: ${jsStr(c.purpose)}, status: ${jsStr(statusOf(c.slug))} },`
+      `  { name: ${jsStr(c.slug)}, pascal: ${jsStr(c.name)}, description: ${jsStr(c.description)}, purpose: ${jsStr(c.purpose)}, category: ${jsStr(c.category)}, status: ${jsStr(statusOf(c.slug))} },`
   )
   .join("\n")}
 ];
