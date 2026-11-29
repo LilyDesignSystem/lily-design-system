@@ -1,0 +1,47 @@
+Tailwind UI component	Lily slugs	What changes
+Headless UI Menu	dropdown-menu;menu;menu-item	The APG menu pattern, opened by a `dropdown-menu` on the Popover API. Page links are navigation, not a menu.
+Headless UI Listbox	listbox;select	The APG listbox; a native `select` where its look is enough.
+Headless UI Combobox	combobox;multi-select	The APG combobox; several choices is `multi-select`. Filtering and fetching are yours.
+Headless UI Switch	switch-button	A `button` with `role="switch"`: changes a setting at once.
+Headless UI Disclosure	details	A native `details` and `summary`, with no script.
+Headless UI Dialog	dialog;alert-dialog	A real `dialog` opened with `showModal()`: the page behind is inert, Escape closes, focus returns. No portal is needed.
+Headless UI Popover	popover	The Popover API (`popover="auto"`): light dismiss and focus return from the browser.
+Headless UI RadioGroup	radio-group;radio-input	A `fieldset` of native radios; Tailwind UI's card-style radios are the choice-chip look on the same inputs.
+Headless UI Tabs	tab-bar;tab-bar-button;tab-panel	The APG tabs pattern: arrow keys between tabs, each panel labelled by its tab.
+Headless UI Checkbox, Field, Fieldset, Input, Label, Description	checkbox-input;field;fieldset;text-input;label;hint	The same parts: Description is `hint`, linked by `aria-describedby`.
+Application shells (stacked, sidebar, multi-column)	grail-layout;header;sidebar;navigation-menu;footer	A page of landmarks: `header`, a `sidebar` `aside`, `main` and `footer`; the mobile menu is a `drawer` or the `menu-picker` helper.
+Headings (page, card, section)	section-heading;headline	Use the right heading level; actions beside it are your buttons.
+Data display: description lists	description-list;summary-list	Terms and values; `summary-list` for a record with change links.
+Data display: stats	statistic	One headline number with its title, unit and change.
+Data display: calendars	calendar-month-table;calendar-week-table;calendar-day-table	Calendar grids with arrow keys; events are the `calendar` helper package.
+Lists: stacked lists, grid lists	icon-list;grid;card	Plain `ul` or `ol` with your markup; a grid of cards is `card` in a `grid`. A list of links needs its own labelled `nav`.
+Lists: tables	table;table-head;table-body;table-row;table-th;table-td	The table elements with base classes; a wide table goes in a `horizontal-scroller`. Sorting and paging: the `data-grid` helper.
+Lists: feeds	timeline-list;timeline-list-item;comment	An ordered list of events, times in `time` elements; a reply is a `comment`.
+Forms: form layouts	form;field;fieldset;label;hint;error-message;error-summary	A `form` of `field`s; validation is yours: set `aria-invalid`, and on submit move focus to an `error-summary`.
+Forms: input groups	input-group;text-input	An input with a prefix or suffix, such as a unit; the addon's text is yours.
+Forms: select menus	select;listbox	A native `select`, or the APG listbox for a custom list.
+Forms: sign-in and registration	form;email-input;password-input;button	Native inputs with `autocomplete` set; a show-password toggle is `password-input-or-text-input-div`.
+Forms: textareas	text-area-input;text-area-input-with-character-counter	A native `textarea`; the counter variant announces the remaining count in your words.
+Forms: radio groups, checkboxes, toggles	radio-group;checkbox-group;switch-button	Native inputs in `fieldset`s; a toggle is `switch-button`.
+Forms: action panels	card;button	A `card` with its heading, text and a `button`.
+Forms: comboboxes	combobox	The APG combobox.
+Feedback: alerts	alert;notification	`role="alert"` only for what must be heard now; a message that can wait is a `notification`. The colour is `data-type`, never the only signal.
+Feedback: empty states	empty-state;info-state	Why a list is empty and what to do next.
+Navigation: navbars	header;navigation-menu	A `header` landmark with a `navigation-menu` of real links; the current page has `aria-current="page"`.
+Navigation: pagination	pagination-nav;pagination-list;pagination-list-item	Real links in a labelled `nav`; each link's words are yours.
+Navigation: tabs (as links)	navigation-menu	Tabs that change the page are links in a `nav`, not the ARIA tabs pattern; use `tab-bar` only for panels on one page.
+Navigation: vertical navigation, sidebar navigation	navigation-menu;tree-nav	Real links in a labelled `nav`; nested sections are a `tree-nav`.
+Navigation: breadcrumbs	breadcrumb-nav;breadcrumb-list;breadcrumb-list-item	A labelled `nav` and ordered list; the current page has `aria-current="page"`.
+Navigation: progress bars (steps)	step-list;step-list-item	An ordered list; the current step has `aria-current="step"`.
+Navigation: command palettes	command	Find and run an action by typing its name.
+Overlays: modal dialogs	dialog;alert-dialog	A real `dialog` with `showModal()`; a confirmation is `alert-dialog`.
+Overlays: drawers (slide-overs)	drawer;sheet	A modal `dialog` placed at an edge by CSS.
+Overlays: notifications	toast;notification	A live region you render; never the only copy of an error.
+Elements: avatars	avatar-image;avatar-group	An `img` with your alt text; a group is a labelled `role="group"`.
+Elements: badges	badge;tag	A count or status read with what it labels, or a `tag` keyword; colour never alone.
+Elements: dropdowns	dropdown-menu	Actions from a trigger button, on the Popover API.
+Elements: buttons, button groups	button;icon-button;button-group	Native buttons; an icon-only button's `label` is required.
+Layout: containers, cards, dividers	container-with-fixed-width;card;separator	Width limits, containers and `hr`s; spacing is your CSS.
+Layout: media objects	flex-stack;image	An image beside text in a flex wrapper; the alt text is yours.
+Marketing: heroes, banners	hero;banner;announcement-banner	A `hero` for the page's main message; a site-wide notice is a labelled `banner`.
+Marketing: pricing, feature sections, testimonials	card;grid;blockquote	Your markup in `card`s and a `grid`; a testimonial is a `blockquote` with its citation.

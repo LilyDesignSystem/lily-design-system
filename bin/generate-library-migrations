@@ -15,6 +15,7 @@ const LIBRARIES = [
     { id: "daisyui", name: "daisyUI" },
     { id: "chakra-ui", name: "Chakra UI" },
     { id: "ant-design", name: "Ant Design" },
+    { id: "tailwind-ui", name: "Tailwind UI" },
 ];
 
 const top = path.resolve(__dirname, "..");
