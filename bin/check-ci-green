@@ -1,0 +1,26 @@
+#!/bin/sh
+# bin/check-ci-green [<sha>] — has CI (.github/workflows/ci.yml) passed for this commit? (tasks.md P50-T10)
+#
+# publish.yml runs a real publish only after this says yes, so a commit whose CI failed, or has not finished, or never ran,
+# is never published from GitHub: the publish scripts skip the local receipt when CI is set, and this is CI's equivalent.
+# It asks GitHub with gh (GH_TOKEN), one request, and exits 0 only when a completed ci.yml run for the commit succeeded.
+set -u
+sha="${1:-$(git rev-parse HEAD)}"
+runs="$(gh run list --workflow ci.yml --commit "$sha" --limit 20 --json status,conclusion,databaseId 2>&1)" || {
+    echo "check-ci-green: could not ask GitHub about $sha: $runs" >&2
+    exit 1
+}
+verdict="$(printf '%s' "$runs" | node -e '
+    const runs = JSON.parse(require("fs").readFileSync(0, "utf8") || "[]");
+    if (runs.some((r) => r.status === "completed" && r.conclusion === "success")) console.log("green");
+    else if (runs.some((r) => r.status !== "completed")) console.log("running");
+    else if (runs.length) console.log("red " + [...new Set(runs.map((r) => r.conclusion))].join(","));
+    else console.log("none");
+')"
+case "$verdict" in
+    green) echo "check-ci-green: CI passed for $sha"; exit 0 ;;
+    running) echo "check-ci-green: CI has not finished for $sha; publish once it passes" >&2 ;;
+    none) echo "check-ci-green: CI never ran for $sha (is it on main?); refusing to publish" >&2 ;;
+    *) echo "check-ci-green: CI did not pass for $sha ($verdict); refusing to publish" >&2 ;;
+esac
+exit 1

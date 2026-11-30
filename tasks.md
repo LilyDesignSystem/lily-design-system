@@ -4831,7 +4831,7 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       Verify: a value planted in each is found, or absent, as `PHI.md` says. _(A configured staging deployment needs an adopter.)_
 - [ ] **P50-T10 A real publish needs evidence for its commit, in CI too.** `publish.yml` runs a real publish with no dependency on a
       green CI run, and the scripts skip the receipt when `CI` is set. With P48-T15 and P49-T13: the smoke test covers the transitions,
-      and the release note links digest, rule, runtime, job and skips. Verify: a planted failed clinical check stops a publish.
+      and the release note links digest, rule, runtime, job and skips. Verify: a planted failed clinical check stops a publish. _(2026-11-30: `publish.yml` runs `bin/check-ci-green` before a real publish: it stops unless a completed `ci.yml` run for the commit succeeded, so a failed check (the planted failure in `bin/check-ci-green.test`), a run still going, no run, or GitHub not answering each stop it; the `only` input no longer reaches the shell as pasted text. Open: the smoke test over the transitions, and the release note's links.)_
 - [ ] **P50-T11 Clinical users and assistive technology on a change.** A clinician and an assistive-technology user review a corrected
       result and an alert, by keyboard only, at high zoom, with a long translated label. With P49-T9. _(Needs people.)_
       Verify: what was identified, announced and misunderstood, and the retest.

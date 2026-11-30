@@ -34,6 +34,7 @@ The `bin/` scripts and the Makefile, one line each. Part of the [AGENTS/lily.md]
 - [sync-special-files](../bin/sync-special-files): Sync the top-level special files (LICENSE, CONTRIBUTING, SECURITY, GOVERNANCE, …) into every subproject
 - [update](../bin/update): Start Claude Code with a standing "update, upgrade, fix, harmonize, audit, test" prompt over every subproject
 - [generate-storybook-stories.mjs](../bin/generate-storybook-stories.mjs): Generate Storybook stories
+- [check-ci-green](../bin/check-ci-green): Has `ci.yml` passed for a commit? One `gh run list`; exit 0 only for a completed, successful run. `publish.yml` runs it before a real publish (`bin/check-ci-green.test`, in bin/test)
 - [release](../bin/release): Publish the npm packages whose local version is not on npm yet, in dependency order, each with its own publish script's `--only`; `--plan` prints the order, the default is a dry run, `--publish` waits for the registry after each and refreshes its dependants' lockfiles; packages recorded as not yet published are held with their reason (`bin/release.test`, in bin/test)
 - [publish-helpers](../bin/publish-helpers): Build and publish every helper package (npm / NuGet); `--only <dir>` one, and an `--only` naming no package it publishes fails
 - [publish-headless](../bin/publish-headless): Build and publish the 7 full-catalog headless libraries, Web Components and Alpine (npm / NuGet); `--only <dir>` one, refused when it names no package or conflicts with `--npm-only` / `--nuget-only` (`bin/test-publish-tag` checks both scripts)

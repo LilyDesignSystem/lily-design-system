@@ -50,6 +50,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # bin/check-ci-green reads ci.yml's runs for this commit
   id-token: write # npm --provenance
 
 jobs:
@@ -77,6 +78,9 @@ jobs:
 
       - name: Decide mode
         id: mode
+        env:
+          # An input reaches the shell as a variable, never pasted into the script, so its text cannot run as a command.
+          ONLY_INPUT: ${{ inputs.only }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.real }}" = "true" ]; then
             echo "flag=" >> "$GITHUB_OUTPUT"; echo "mode=REAL" >> "$GITHUB_OUTPUT"
@@ -88,12 +92,22 @@ jobs:
           else
             echo "nuget_only=" >> "$GITHUB_OUTPUT"
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.only }}" ]; then
-            echo "only=--only ${{ inputs.only }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$ONLY_INPUT" ]; then
+            case "$ONLY_INPUT" in lily-design-system-*) ;; *) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
+            case "$ONLY_INPUT" in *[!a-z0-9-]*) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
+            echo "only=--only $ONLY_INPUT" >> "$GITHUB_OUTPUT"
           else
             echo "only=" >> "$GITHUB_OUTPUT"
           fi
           echo "publish mode: $(cat "$GITHUB_OUTPUT")"
+
+      - name: CI passed for this commit
+        # A real publish needs green CI on the commit it publishes (tasks.md P50-T10): the publish scripts skip the local
+        # receipt when CI is set, so this is the evidence instead. A failed check, a run still going or no run stops it here.
+        if: steps.mode.outputs.mode == 'REAL'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bin/check-ci-green "$GITHUB_SHA"
 
       - name: Log in to NuGet (Trusted Publishing)
         # Real runs only: a dry run never pushes, so it never needs a key,

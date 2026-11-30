@@ -1,0 +1,28 @@
+#!/bin/sh
+# bin/check-ci-green.test — a publish waits for green CI on its commit (tasks.md P50-T10). A stand-in gh answers each case.
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+FAKE="$(mktemp -d)"
+trap 'rm -rf "$FAKE"' EXIT
+failed=0
+check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$2], got [$3]"; failed=1; fi; }
+answer() { # what the stand-in gh prints, and its exit status
+    printf '#!/bin/sh\ncat <<"JSON"\n%s\nJSON\nexit %s\n' "$1" "$2" > "$FAKE/gh"
+    chmod +x "$FAKE/gh"
+}
+verdict() { PATH="$FAKE:$PATH" sh "$ROOT/bin/check-ci-green" abc123 >/dev/null 2>&1; echo "$?"; }
+
+answer '[{"status":"completed","conclusion":"success","databaseId":1}]' 0
+check "a green run lets the publish go" "0" "$(verdict)"
+# The planted failure: a clinical check fails, so CI is red, and the publish must stop.
+answer '[{"status":"completed","conclusion":"failure","databaseId":2}]' 0
+check "a red run stops the publish" "1" "$(verdict)"
+answer '[{"status":"in_progress","conclusion":"","databaseId":3}]' 0
+check "a run still going stops the publish" "1" "$(verdict)"
+answer '[]' 0
+check "no run for the commit stops the publish" "1" "$(verdict)"
+answer '[{"status":"completed","conclusion":"cancelled","databaseId":4},{"status":"completed","conclusion":"success","databaseId":5}]' 0
+check "a rerun that passed counts" "0" "$(verdict)"
+answer 'HTTP 401' 1
+check "GitHub not answering stops the publish" "1" "$(verdict)"
+[ "$failed" = 0 ] && echo "check-ci-green.test: OK" || { echo "check-ci-green.test: FAILED" >&2; exit 1; }
