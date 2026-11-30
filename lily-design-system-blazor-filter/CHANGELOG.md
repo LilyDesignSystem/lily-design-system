@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** undo for remove all (tasks.md P48-T11), as in the Svelte reference: `labels.undoClearAll` shows `button.filter-undo-clear-all` in the remove-all button's place after a remove all; it puts the filter back, announces `labels.allRestored` and returns focus to remove all. One level; the next edit, or a different filter from the app, ends it.
 - **Changed:** the partial-date conditions refuse what no output can write (tasks.md P48-T13): `PartialDateAtom` throws `FilterException` for a length other than 4, 7 or 10 or relations other than one of the six operators, `AnyCondition` and `AllCondition` for an empty list, and `PartialDateCondition` has no public constructor; the writers no longer fall back to `<>` for an unknown relation.
 
 ## 0.3.0 — 2026-11-24

@@ -518,6 +518,43 @@ public class FilterBuilderTests : TestContext
         Assert.Empty(empty.FindAll(".filter-clear-all"));
     }
 
+    // Undo remove all, one level (tasks.md P48-T11). A native button, so Enter and Space activate it.
+    private static readonly FilterLabels UndoLabels = SummaryLabels with { UndoClearAll = "Undo", AllRestored = "Conditions restored" };
+
+    [Fact]
+    public void Section_8_33_Undo_puts_back_the_same_filter_announces_it_and_returns_focus_to_Remove_all()
+    {
+        var changes = new List<FilterGroup>();
+        var before = Nested() with { Combinator = "or", Not = true };
+        var cut = Render(before, changes: changes, labels: UndoLabels);
+        ByText(cut, "Remove all conditions").Click();
+        Assert.Empty(FilterModel.RulesOf(changes.Last()));
+        ByText(cut, "Undo").Click();
+        Assert.Same(before, changes.Last());
+        Assert.Equal("Conditions restored", Status(cut));
+        Assert.Empty(cut.FindAll(".filter-undo-clear-all"));
+        Assert.Single(cut.FindAll(".filter-clear-all"));
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains(".filter-clear-all"));
+    }
+
+    [Fact]
+    public void Section_8_34_One_level_any_change_after_remove_all_takes_Undo_away()
+    {
+        var cut = Render(Nested(), labels: UndoLabels);
+        ByText(cut, "Remove all conditions").Click();
+        Assert.Single(cut.FindAll(".filter-undo-clear-all"));
+        ByText(cut, "Add condition").Click();
+        Assert.Empty(cut.FindAll(".filter-undo-clear-all"));
+    }
+
+    [Fact]
+    public void Section_8_35_Without_its_label_there_is_no_Undo()
+    {
+        var cut = Render(Nested(), labels: SummaryLabels);
+        ByText(cut, "Remove all conditions").Click();
+        Assert.Empty(cut.FindAll(".filter-undo-clear-all"));
+    }
+
     [Fact]
     public void ClearFilter_keeps_the_root_and_its_combinator_and_returns_an_empty_filter_unchanged()
     {

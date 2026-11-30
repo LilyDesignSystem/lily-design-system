@@ -61,6 +61,12 @@ public sealed record FilterLabels
 
     /// <summary>Announced after every condition is removed.</summary>
     public string? AllRemoved { get; init; }
+
+    /// <summary>The button that puts back what <see cref="ClearAll"/> removed, shown in its place until the next change. Gates the button.</summary>
+    public string? UndoClearAll { get; init; }
+
+    /// <summary>Announced after <see cref="UndoClearAll"/> puts the conditions back.</summary>
+    public string? AllRestored { get; init; }
 }
 
 public partial class FilterBuilder : ComponentBase
@@ -129,8 +135,21 @@ public partial class FilterBuilder : ComponentBase
         return numbers;
     }
 
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it and the emptied one it made. CommitAsync
+    // drops them, and so does a Value from the app that is not the emptied filter (@bind hands back the same object).
+    private FilterGroup? _beforeClear;
+    private FilterGroup? _clearedTo;
+
+    private bool CanUndoClear => Labels.UndoClearAll is not null && !Readonly && _beforeClear is not null;
+
+    protected override void OnParametersSet()
+    {
+        if (_clearedTo is not null && !ReferenceEquals(Value, _clearedTo)) _beforeClear = _clearedTo = null;
+    }
+
     private async Task CommitAsync(FilterGroup next)
     {
+        _beforeClear = _clearedTo = null;
         Value = next;
         await ValueChanged.InvokeAsync(next);
     }
@@ -192,10 +211,22 @@ public partial class FilterBuilder : ComponentBase
     private async Task ClearAllAsync()
     {
         if (Readonly) return;
-        var rootId = Value.Id;
-        await CommitAsync(FilterModel.ClearFilter(Value));
+        var before = Value;
+        var after = FilterModel.ClearFilter(before);
+        await CommitAsync(after);
+        _beforeClear = before;
+        _clearedTo = after;
         Announce(Labels.AllRemoved);
-        _focusSelector = $"[data-filter-add-rule=\"{rootId}\"]";
+        _focusSelector = $"[data-filter-add-rule=\"{before.Id}\"]";
+    }
+
+    /// <summary>Put back the filter "remove all" removed, then focus "remove all", which is back.</summary>
+    private async Task UndoClearAllAsync()
+    {
+        if (!CanUndoClear || _beforeClear is not { } before) return;
+        await CommitAsync(before);
+        Announce(Labels.AllRestored);
+        _focusSelector = ".filter-clear-all";
     }
 
     /// <summary>A number input's number (null when empty or unreadable), or the text of a text, date or select field: what the rule stores for what was typed.</summary>

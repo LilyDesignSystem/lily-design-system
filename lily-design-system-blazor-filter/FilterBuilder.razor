@@ -22,6 +22,10 @@
     {
         <button type="button" class="filter-clear-all" @onclick="ClearAllAsync">@clearAll</button>
     }
+    else if (CanUndoClear)
+    {
+        <button type="button" class="filter-undo-clear-all" @onclick="UndoClearAllAsync">@Labels.UndoClearAll</button>
+    }
     @GroupView(Value, 1, null, numbers, fieldById)
     @if (Format is { } format && Labels.Output is not null)
     {
