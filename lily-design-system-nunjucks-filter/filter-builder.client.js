@@ -131,7 +131,13 @@ export function initFilterBuilder(root, opts = {}) {
     let status = "";
     let focusKey = null;
 
-    function commit(next, rebuild = true) {
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next commit or a new
+    // value from setValue. `commit` takes it as its third argument, because it renders.
+    /** @type {FilterGroup | null} */
+    let beforeClear = null;
+
+    function commit(next, rebuild = true, keep = null) {
+        beforeClear = keep;
         value = next;
         if (typeof opts.onChange === "function") opts.onChange(next);
         root.dispatchEvent(new CustomEvent("filterchange", { detail: next, bubbles: true }));
@@ -190,7 +196,17 @@ export function initFilterBuilder(root, opts = {}) {
         if (readonly) return;
         focusKey = `${value.id}:add-rule`;
         status = labels.allRemoved ?? status;
-        commit(clearFilter(value));
+        const before = value;
+        commit(clearFilter(before), true, before);
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    function undoClearAll() {
+        const before = beforeClear;
+        if (readonly || !labels.undoClearAll || !before) return;
+        focusKey = "clear-all";
+        status = labels.allRestored ?? status;
+        commit(before);
     }
 
     function toggleOption(rule, optionId, checked) {
@@ -490,10 +506,17 @@ export function initFilterBuilder(root, opts = {}) {
         if (labels.clearAll && !readonly && (value.children.length > 0 || value.not)) {
             clearButton = el(
                 "button",
-                { type: "button", class: "filter-clear-all" },
+                { type: "button", class: "filter-clear-all", "data-focus-key": "clear-all" },
                 labels.clearAll,
             );
             clearButton.addEventListener("click", clearAll);
+        } else if (labels.undoClearAll && !readonly && beforeClear) {
+            clearButton = el(
+                "button",
+                { type: "button", class: "filter-undo-clear-all" },
+                labels.undoClearAll,
+            );
+            clearButton.addEventListener("click", undoClearAll);
         }
         // replaceChildren writes a null as the text "null", so the parts a filter does not have are left out first.
         root.replaceChildren(
@@ -550,6 +573,7 @@ export function initFilterBuilder(root, opts = {}) {
         setValue: (next) => {
             value = next && next.type === "group" ? next : EMPTY_FILTER();
             initial = value;
+            beforeClear = null;
             render();
         },
         destroy: () => {

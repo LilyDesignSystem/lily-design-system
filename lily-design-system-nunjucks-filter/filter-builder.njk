@@ -26,7 +26,8 @@
     classes  — extra class on the root. id / attributes — extra id / attributes.
     labels   — plain strings and templates; there are no English defaults:
        strings:   field, operator, value, valueFrom, valueTo, combinator, and, or, not, addRule, addGroup, choose?, empty?, output?,
-                  clearAll? (the "Remove all conditions" button), allRemoved? (announced after it)
+                  clearAll? (the "Remove all conditions" button), allRemoved? (announced after it),
+                  undoClearAll? (the one-level undo shown in its place after it), allRestored? (announced after the undo)
        templates: rule ("Condition {n}"), group ("Group, level {depth}"), removeRule ("... {n}"), removeGroup ("... {depth}"),
                   ruleAdded ({n}), ruleRemoved ({n}), groupAdded ({depth}), groupRemoved ({depth}),
                   summary? ("Conditions: {count}", a line above the builder)

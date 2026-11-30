@@ -73,6 +73,10 @@ export type FilterLabels = {
     clearAll?: string;
     /** Announced after every condition is removed. */
     allRemoved?: string;
+    /** The button that puts back what `clearAll` removed, shown in its place until the next change. Gates the button. */
+    undoClearAll?: string;
+    /** Announced after `undoClearAll` puts the conditions back. */
+    allRestored?: string;
 };
 
 /** A text field's value, a number input's number (undefined when empty), or a date: what the rule stores for what was typed. */
@@ -160,6 +164,7 @@ export class FilterBuilder extends HTMLElement {
     set value(v: FilterGroup) {
         this.#value = v ?? EMPTY_FILTER();
         this.#initial = this.#value;
+        this.#beforeClear = null;
         this.#render();
     }
 
@@ -246,7 +251,12 @@ export class FilterBuilder extends HTMLElement {
 
     // ---- Editing ----
 
-    #commit(next: FilterGroup, rebuild = true): void {
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next commit or a new
+    // `value` from the app. `#commit` takes it as its third argument, because it renders.
+    #beforeClear: FilterGroup | null = null;
+
+    #commit(next: FilterGroup, rebuild = true, beforeClear: FilterGroup | null = null): void {
+        this.#beforeClear = beforeClear;
         this.#value = next;
         this.#onChange?.(next);
         this.dispatchEvent(
@@ -314,7 +324,17 @@ export class FilterBuilder extends HTMLElement {
         if (this.readonly || !this.#labels) return;
         this.#focusKey = `${this.#value.id}:add-rule`;
         this.#status = this.#labels.allRemoved ?? this.#status;
-        this.#commit(clearFilter(this.#value));
+        const before = this.#value;
+        this.#commit(clearFilter(before), true, before);
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    #undoClearAll(): void {
+        const before = this.#beforeClear;
+        if (this.readonly || !this.#labels?.undoClearAll || !before) return;
+        this.#focusKey = "clear-all";
+        this.#status = this.#labels.allRestored ?? this.#status;
+        this.#commit(before);
     }
 
     #toggleOption(rule: FilterRule, optionId: string, checked: boolean): void {
@@ -629,8 +649,19 @@ export class FilterBuilder extends HTMLElement {
         const format = this.format;
         let clearAll: HTMLElement | null = null;
         if (labels.clearAll && !readonly && (this.#value.children.length > 0 || this.#value.not)) {
-            clearAll = el("button", { type: "button", class: "filter-clear-all" }, labels.clearAll);
+            clearAll = el(
+                "button",
+                { type: "button", class: "filter-clear-all", "data-focus-key": "clear-all" },
+                labels.clearAll,
+            );
             clearAll.addEventListener("click", () => this.#clearAll());
+        } else if (labels.undoClearAll && !readonly && this.#beforeClear) {
+            clearAll = el(
+                "button",
+                { type: "button", class: "filter-undo-clear-all" },
+                labels.undoClearAll,
+            );
+            clearAll.addEventListener("click", () => this.#undoClearAll());
         }
         const root = el(
             "div",

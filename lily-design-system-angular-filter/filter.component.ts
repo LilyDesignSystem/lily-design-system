@@ -6,6 +6,7 @@ import {
     Injector,
     afterNextRender,
     computed,
+    effect,
     forwardRef,
     inject,
     input,
@@ -64,6 +65,8 @@ function numberRules(root: FilterGroup): Map<string, number> {
       }
       @if (labels().clearAll && !readonly() && (value().children.length > 0 || value().not)) {
         <button type="button" class="filter-clear-all" (click)="clearAll()">{{ labels().clearAll }}</button>
+      } @else if (canUndoClear()) {
+        <button type="button" class="filter-undo-clear-all" (click)="undoClearAll()">{{ labels().undoClearAll }}</button>
       }
       @for (reset of [resets()]; track reset) {
         <lily-filter-group-view [group]="value()" [depth]="1" [parentId]="null" />
@@ -206,12 +209,37 @@ export class Filter extends FilterHost {
         this.announce(this.labels().groupRemoved?.(depth));
         this.focusLater(`[data-filter-add-rule="${parentId}"]`);
     }
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept while the filter still reads as the
+    // emptied one. Every edit sets `value` itself, so the effect ends the undo at the first change, from here or the app.
+    private readonly beforeClear = signal<{ before: FilterGroup; after: string } | null>(null);
+    readonly canUndoClear = computed(
+        () => !!this.labels().undoClearAll && !this.readonly() && this.beforeClear() !== null,
+    );
+    private readonly endUndoOnChange = effect(() => {
+        const now = JSON.stringify(this.value());
+        const kept = this.beforeClear();
+        if (kept && kept.after !== now) this.beforeClear.set(null);
+    });
+
     /** Remove every condition and group, then put focus on the filter's own "Add condition", since the button goes. */
     clearAll(): void {
         if (this.readonly()) return;
-        const rootId = this.value().id;
-        this.value.set(clearFilter(this.value()));
+        const before = this.value();
+        const rootId = before.id;
+        const after = clearFilter(before);
+        this.value.set(after);
+        this.beforeClear.set({ before, after: JSON.stringify(after) });
         this.announce(this.labels().allRemoved);
         this.focusLater(`[data-filter-add-rule="${rootId}"]`);
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    undoClearAll(): void {
+        const kept = this.beforeClear();
+        if (!this.canUndoClear() || !kept) return;
+        this.beforeClear.set(null);
+        this.value.set(kept.before);
+        this.announce(this.labels().allRestored);
+        this.focusLater(".filter-clear-all");
     }
 }
