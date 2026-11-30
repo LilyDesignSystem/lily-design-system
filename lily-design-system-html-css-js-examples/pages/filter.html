@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Filter builder — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="filter.html"
+              aria-current="page"
+              >Filter builder</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <h1>Filter builder</h1>
+      <p>
+        Find the appointments you want with conditions on their fields. Remove all conditions at
+        once, then undo that if it was a mistake. The filter is written out below as SQL.
+      </p>
+      <filter-builder
+        id="appointments-filter"
+        label="Filter appointments"
+        format="sql"
+      ></filter-builder>
+    </main>
+    <script
+      type="module"
+      src="/assets/js/pages/filter-page.js"
+    ></script>
+  </body>
+</html>

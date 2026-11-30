@@ -5113,3 +5113,94 @@
     --lily-duration-base: 0s;
     --lily-duration-slow: 0s;
 }
+
+/* ============================================================================
+ * Filter builder — shared verbatim by all themes (tasks.md P48-T12).
+ *
+ * The filter helper's hooks: each condition is a row of field, operator, value and
+ * remove, wrapping on a narrow screen rather than scrolling (a row is short, unlike a
+ * table); each nested group is indented with a rule on its start side, so depth reads
+ * without colour; the summary, remove-all and undo buttons sit above the builder. Every
+ * button keeps a >=24px target (WCAG 2.2 2.5.8). Logical properties throughout, so a
+ * right-to-left page mirrors it. :where() keeps specificity at zero.
+ * ========================================================================= */
+
+:where(.filter) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lily-space-sm);
+    max-inline-size: 100%;
+}
+
+:where(.filter-summary) {
+    margin: 0;
+    color: var(--lily-text-muted);
+}
+
+:where(.filter-clear-all, .filter-undo-clear-all) {
+    align-self: flex-start;
+}
+
+:where(.filter-group) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lily-space-sm);
+    padding: var(--lily-space-sm);
+    border: 1px solid var(--lily-border);
+    border-radius: var(--lily-radius-md);
+    background: var(--lily-surface);
+}
+
+:where(.filter-group .filter-group) {
+    border-inline-start-width: 4px;
+    background: var(--lily-surface-alt);
+}
+
+:where(.filter-group-header, .filter-group-actions, .filter-rule, .filter-choices) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--lily-space-sm);
+    align-items: center;
+}
+
+:where(.filter-rules) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lily-space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.filter-field, .filter-operator, .filter-value, .filter-combinator) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+:where(.filter-not, .filter-choice) {
+    display: inline-flex;
+    gap: var(--lily-space-xs);
+    align-items: center;
+}
+
+:where(.filter-empty) {
+    margin: 0;
+    color: var(--lily-text-muted);
+}
+
+:where(.filter button) {
+    min-block-size: 24px;
+    min-inline-size: 24px;
+}
+
+/* The written-out filter wraps rather than scrolling: a scrolling <pre> would need to be focusable to be read by
+   keyboard (axe scrollable-region-focusable), and a long condition is still one line of meaning. */
+:where(.filter-output-text) {
+    margin: 0;
+    padding: var(--lily-space-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--lily-font-mono);
+    background: var(--lily-surface-sunken);
+    border-radius: var(--lily-radius-sm);
+}

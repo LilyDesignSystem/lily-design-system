@@ -160,6 +160,7 @@ SHARED_SECTIONS = (
     "Forced colours and contrast preference",
     "Writing systems",
     "Timing scale",
+    "Filter builder",
 )
 
 COMPONENT_SCOPED_VARIABLES = {

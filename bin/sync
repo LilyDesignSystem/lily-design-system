@@ -56,7 +56,7 @@ def source(name):
     return package, short(digest)
 
 
-NAMES = ["listbox-controller", "theme-picker", "locale-picker", "text-size-picker"]
+NAMES = ["listbox-controller", "theme-picker", "locale-picker", "text-size-picker", "filter"]
 if mode == "stamp":
     for name in NAMES:
         file = vendored / f"{name}.js"
@@ -177,7 +177,8 @@ cp "$top/plan.md" "$top/lilydesignsystem.github.io/src/lib/content/plan.md"
 prettier="$top/node_modules/.bin/prettier"
 for need in "$prettier" "$top/lily-design-system-html-theme-picker/node_modules/.bin/tsup" \
     "$top/lily-design-system-html-locale-picker/node_modules/.bin/tsup" \
-    "$top/lily-design-system-html-text-size-picker/node_modules/.bin/tsup"; do
+    "$top/lily-design-system-html-text-size-picker/node_modules/.bin/tsup" \
+    "$top/lily-design-system-html-filter/node_modules/.bin/tsup"; do
     if [ ! -x "$need" ]; then
         echo "bin/sync: $need is missing (run pnpm install there); the vendored HTML example scripts are left as they were" >&2
         exit 1
@@ -185,11 +186,12 @@ for need in "$prettier" "$top/lily-design-system-html-theme-picker/node_modules/
 done
 mkdir -p "$vendored_dir"
 cp "$top/lily-design-system-html-headless/components/listbox-controller.js" "$vendored_dir/listbox-controller.js"
-for picker in theme-picker locale-picker text-size-picker; do
+# The filter builder (tasks.md P48-T12) is self-contained, so the rewrite below finds nothing to change in it.
+for picker in theme-picker locale-picker text-size-picker filter; do
     (cd "$top/lily-design-system-html-$picker" && node build.js >/dev/null)
     sed 's#"@lilydesignsystem/html-headless/components/listbox-controller.js"#"./listbox-controller.js"#' \
         "$top/lily-design-system-html-$picker/dist/index.js" > "$vendored_dir/$picker.js"
 done
 "$prettier" --log-level warn --write "$vendored_dir/listbox-controller.js" "$vendored_dir/theme-picker.js" \
-    "$vendored_dir/locale-picker.js" "$vendored_dir/text-size-picker.js"
+    "$vendored_dir/locale-picker.js" "$vendored_dir/text-size-picker.js" "$vendored_dir/filter.js"
 copies stamp
