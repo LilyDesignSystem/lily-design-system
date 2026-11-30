@@ -232,7 +232,9 @@
     "groupRemoved": "Kikundi, ngazi {depth}, kimeondolewa",
     "summary": "Masharti: {count}",
     "clearAll": "Ondoa masharti yote",
-    "allRemoved": "Masharti yote yameondolewa"
+    "allRemoved": "Masharti yote yameondolewa",
+    "undoClearAll": "Tendua",
+    "allRestored": "Masharti yamerejeshwa"
   },
   "text-size": {
     "largest": "kubwa kabisa",

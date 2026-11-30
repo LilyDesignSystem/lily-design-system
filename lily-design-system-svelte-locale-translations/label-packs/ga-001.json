@@ -276,7 +276,9 @@
     "groupRemoved": "Baineadh grúpa, leibhéal {depth}",
     "summary": "Coinníollacha: {count}",
     "clearAll": "Bain gach coinníoll",
-    "allRemoved": "Baineadh gach coinníoll"
+    "allRemoved": "Baineadh gach coinníoll",
+    "undoClearAll": "Cealaigh",
+    "allRestored": "Athchóiríodh na coinníollacha"
   },
   "text-size": {
     "largest": "is mó",

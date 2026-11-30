@@ -276,7 +276,9 @@
     "groupRemoved": "समूह, स्तर {depth}, हटाया गया",
     "summary": "शर्तें: {count}",
     "clearAll": "सभी शर्तें हटाएँ",
-    "allRemoved": "सभी शर्तें हटा दी गईं"
+    "allRemoved": "सभी शर्तें हटा दी गईं",
+    "undoClearAll": "पूर्ववत करें",
+    "allRestored": "शर्तें बहाल की गईं"
   },
   "text-size": {
     "largest": "सबसे बड़ा",

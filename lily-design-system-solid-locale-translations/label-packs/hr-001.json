@@ -276,7 +276,9 @@
     "groupRemoved": "Skupina, razina {depth}, uklonjena",
     "summary": "Uvjeti: {count}",
     "clearAll": "Ukloni sve uvjete",
-    "allRemoved": "Svi su uvjeti uklonjeni"
+    "allRemoved": "Svi su uvjeti uklonjeni",
+    "undoClearAll": "Poništi",
+    "allRestored": "Uvjeti su vraćeni"
   },
   "text-size": {
     "largest": "najveća",

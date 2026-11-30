@@ -18,6 +18,7 @@ public class FilterLabelPackTests
         Assert.Equal("does not contain", l.OperatorName("not-contains", Field));
         Assert.Equal("Remove condition 4", l.RemoveRule(4));
         Assert.Equal("Group, level 2, added", l.GroupAdded!(2));
+        Assert.Equal(("Undo", "Conditions restored"), (l.UndoClearAll, l.AllRestored));
     }
 
     [Fact]

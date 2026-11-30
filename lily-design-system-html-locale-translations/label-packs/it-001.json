@@ -276,7 +276,9 @@
     "groupRemoved": "Gruppo, livello {depth}, rimosso",
     "summary": "Condizioni: {count}",
     "clearAll": "Rimuovi tutte le condizioni",
-    "allRemoved": "Tutte le condizioni rimosse"
+    "allRemoved": "Tutte le condizioni rimosse",
+    "undoClearAll": "Annulla",
+    "allRestored": "Condizioni ripristinate"
   },
   "text-size": {
     "largest": "la più grande",

@@ -232,7 +232,9 @@
     "groupRemoved": "Grupp, Niveau {depth}, ewechgeholl",
     "summary": "Bedingungen: {count}",
     "clearAll": "All Bedingungen ewechhuelen",
-    "allRemoved": "All Bedingungen ewechgeholl"
+    "allRemoved": "All Bedingungen ewechgeholl",
+    "undoClearAll": "Réckgängeg",
+    "allRestored": "Bedingungen erëmhiergestallt"
   },
   "text-size": {
     "largest": "am gréissten",

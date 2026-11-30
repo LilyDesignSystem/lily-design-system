@@ -276,7 +276,9 @@
     "groupRemoved": "Grupul, nivelul {depth}, a fost eliminat",
     "summary": "Condiții: {count}",
     "clearAll": "Elimină toate condițiile",
-    "allRemoved": "Toate condițiile au fost eliminate"
+    "allRemoved": "Toate condițiile au fost eliminate",
+    "undoClearAll": "Anulează",
+    "allRestored": "Condițiile au fost restaurate"
   },
   "text-size": {
     "largest": "cea mai mare",

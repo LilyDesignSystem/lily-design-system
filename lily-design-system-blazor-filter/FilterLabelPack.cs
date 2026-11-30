@@ -45,6 +45,8 @@ public static class FilterLabelPack
             Summary = pack.Fn<int>(H, "summary", n => new[] { ("count", (object?)n) }),
             ClearAll = pack.Text(H, "clearAll"),
             AllRemoved = pack.Text(H, "allRemoved"),
+            UndoClearAll = pack.Text(H, "undoClearAll"),
+            AllRestored = pack.Text(H, "allRestored"),
         };
     }
 }

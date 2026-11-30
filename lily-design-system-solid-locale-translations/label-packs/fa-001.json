@@ -276,7 +276,9 @@
     "groupRemoved": "گروه، سطح {depth}، حذف شد",
     "summary": "شرط‌ها: {count}",
     "clearAll": "حذف همهٔ شرط‌ها",
-    "allRemoved": "همهٔ شرط‌ها حذف شدند"
+    "allRemoved": "همهٔ شرط‌ها حذف شدند",
+    "undoClearAll": "واگرد",
+    "allRestored": "شرط‌ها بازگردانده شدند"
   },
   "text-size": {
     "largest": "بزرگ‌ترین",

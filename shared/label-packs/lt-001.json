@@ -276,7 +276,9 @@
     "groupRemoved": "Grupė, {depth} lygis, pašalinta",
     "summary": "Sąlygos: {count}",
     "clearAll": "Pašalinti visas sąlygas",
-    "allRemoved": "Visos sąlygos pašalintos"
+    "allRemoved": "Visos sąlygos pašalintos",
+    "undoClearAll": "Anuliuoti",
+    "allRestored": "Sąlygos atkurtos"
   },
   "text-size": {
     "largest": "didžiausias",

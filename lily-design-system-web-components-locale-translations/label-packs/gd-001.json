@@ -232,7 +232,9 @@
     "groupRemoved": "Chaidh buidheann, ìre {depth}, a thoirt air falbh",
     "summary": "Cumhachan: {count}",
     "clearAll": "Thoir air falbh a h-uile cumha",
-    "allRemoved": "Chaidh a h-uile cumha a thoirt air falbh"
+    "allRemoved": "Chaidh a h-uile cumha a thoirt air falbh",
+    "undoClearAll": "Neo-dhèan",
+    "allRestored": "Chaidh na cumhachan aiseag"
   },
   "text-size": {
     "largest": "as motha",

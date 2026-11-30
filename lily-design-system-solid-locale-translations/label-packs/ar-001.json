@@ -276,7 +276,9 @@
     "groupRemoved": "أُزيلت المجموعة، المستوى {depth}",
     "summary": "الشروط: {count}",
     "clearAll": "إزالة كل الشروط",
-    "allRemoved": "أُزيلت كل الشروط"
+    "allRemoved": "أُزيلت كل الشروط",
+    "undoClearAll": "تراجع",
+    "allRestored": "أُعيدت الشروط"
   },
   "text-size": {
     "largest": "الأكبر",

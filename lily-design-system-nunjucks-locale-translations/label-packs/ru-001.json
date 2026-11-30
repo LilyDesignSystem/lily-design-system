@@ -276,7 +276,9 @@
     "groupRemoved": "Группа, уровень {depth}, удалена",
     "summary": "Условий: {count}",
     "clearAll": "Удалить все условия",
-    "allRemoved": "Все условия удалены"
+    "allRemoved": "Все условия удалены",
+    "undoClearAll": "Отменить",
+    "allRestored": "Условия восстановлены"
   },
   "text-size": {
     "largest": "самый большой",

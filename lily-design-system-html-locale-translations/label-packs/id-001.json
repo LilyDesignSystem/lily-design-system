@@ -276,7 +276,9 @@
     "groupRemoved": "Grup, tingkat {depth}, dihapus",
     "summary": "Kondisi: {count}",
     "clearAll": "Hapus semua kondisi",
-    "allRemoved": "Semua kondisi dihapus"
+    "allRemoved": "Semua kondisi dihapus",
+    "undoClearAll": "Urungkan",
+    "allRestored": "Kondisi dipulihkan"
   },
   "text-size": {
     "largest": "terbesar",

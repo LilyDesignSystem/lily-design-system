@@ -276,7 +276,9 @@
     "groupRemoved": "Gruppe, niveau {depth}, fjernet",
     "summary": "Betingelser: {count}",
     "clearAll": "Fjern alle betingelser",
-    "allRemoved": "Alle betingelser er fjernet"
+    "allRemoved": "Alle betingelser er fjernet",
+    "undoClearAll": "Fortryd",
+    "allRestored": "Betingelserne er gendannet"
   },
   "text-size": {
     "largest": "størst",

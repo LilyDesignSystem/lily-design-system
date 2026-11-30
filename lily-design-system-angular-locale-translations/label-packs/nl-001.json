@@ -276,7 +276,9 @@
     "groupRemoved": "Groep, niveau {depth}, verwijderd",
     "summary": "Voorwaarden: {count}",
     "clearAll": "Alle voorwaarden verwijderen",
-    "allRemoved": "Alle voorwaarden verwijderd"
+    "allRemoved": "Alle voorwaarden verwijderd",
+    "undoClearAll": "Ongedaan maken",
+    "allRestored": "Voorwaarden hersteld"
   },
   "text-size": {
     "largest": "grootst",

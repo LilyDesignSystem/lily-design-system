@@ -276,7 +276,9 @@
     "groupRemoved": "Grupa, {depth}. līmenis, noņemta",
     "summary": "Nosacījumi: {count}",
     "clearAll": "Noņemt visus nosacījumus",
-    "allRemoved": "Visi nosacījumi noņemti"
+    "allRemoved": "Visi nosacījumi noņemti",
+    "undoClearAll": "Atsaukt",
+    "allRestored": "Nosacījumi atjaunoti"
   },
   "text-size": {
     "largest": "lielākais",

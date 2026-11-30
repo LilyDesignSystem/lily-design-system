@@ -276,7 +276,9 @@
     "groupRemoved": "グループ、レベル {depth} を削除しました",
     "summary": "条件数: {count}",
     "clearAll": "すべての条件を削除",
-    "allRemoved": "すべての条件を削除しました"
+    "allRemoved": "すべての条件を削除しました",
+    "undoClearAll": "元に戻す",
+    "allRestored": "条件を元に戻しました"
   },
   "text-size": {
     "largest": "最大",

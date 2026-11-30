@@ -232,7 +232,9 @@
     "groupRemoved": "ເອົາກຸ່ມ, ລະດັບ {depth}, ອອກແລ້ວ",
     "summary": "ເງື່ອນໄຂ: {count}",
     "clearAll": "ເອົາເງື່ອນໄຂທັງໝົດອອກ",
-    "allRemoved": "ເອົາເງື່ອນໄຂທັງໝົດອອກແລ້ວ"
+    "allRemoved": "ເອົາເງື່ອນໄຂທັງໝົດອອກແລ້ວ",
+    "undoClearAll": "ຍົກເລີກ",
+    "allRestored": "ກູ້ຄືນເງື່ອນໄຂແລ້ວ"
   },
   "text-size": {
     "largest": "ໃຫຍ່ທີ່ສຸດ",

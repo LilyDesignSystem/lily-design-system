@@ -276,7 +276,9 @@
     "groupRemoved": "An cire rukuni, mataki na {depth}",
     "summary": "Sharuɗɗa: {count}",
     "clearAll": "Cire duk sharuɗɗa",
-    "allRemoved": "An cire duk sharuɗɗa"
+    "allRemoved": "An cire duk sharuɗɗa",
+    "undoClearAll": "Soke",
+    "allRestored": "An dawo da sharuɗɗa"
   },
   "text-size": {
     "largest": "mafi girma",

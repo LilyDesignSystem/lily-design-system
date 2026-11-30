@@ -276,7 +276,9 @@
     "groupRemoved": "જૂથ, સ્તર {depth}, દૂર કરાયું",
     "summary": "શરતો: {count}",
     "clearAll": "બધી શરતો દૂર કરો",
-    "allRemoved": "બધી શરતો દૂર કરી"
+    "allRemoved": "બધી શરતો દૂર કરી",
+    "undoClearAll": "પૂર્વવત્ કરો",
+    "allRestored": "શરતો પાછી લાવી"
   },
   "text-size": {
     "largest": "સૌથી મોટું",

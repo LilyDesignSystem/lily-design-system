@@ -276,7 +276,9 @@
     "groupRemoved": "ਸਮੂਹ, ਪੱਧਰ {depth}, ਹਟਾਇਆ ਗਿਆ",
     "summary": "ਸ਼ਰਤਾਂ: {count}",
     "clearAll": "ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਹਟਾਓ",
-    "allRemoved": "ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਹਟਾ ਦਿੱਤੀਆਂ"
+    "allRemoved": "ਸਾਰੀਆਂ ਸ਼ਰਤਾਂ ਹਟਾ ਦਿੱਤੀਆਂ",
+    "undoClearAll": "ਅਣਕੀਤਾ ਕਰੋ",
+    "allRestored": "ਸ਼ਰਤਾਂ ਮੁੜ ਬਹਾਲ ਕੀਤੀਆਂ"
   },
   "text-size": {
     "largest": "ਸਭ ਤੋਂ ਵੱਡਾ",

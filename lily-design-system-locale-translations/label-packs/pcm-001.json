@@ -232,7 +232,9 @@
     "groupRemoved": "Dem remove group, level {depth}",
     "summary": "Conditions: {count}",
     "clearAll": "Remove all di conditions",
-    "allRemoved": "All di conditions don comot"
+    "allRemoved": "All di conditions don comot",
+    "undoClearAll": "Undo am",
+    "allRestored": "Di conditions don come back"
   },
   "text-size": {
     "largest": "di biggest",

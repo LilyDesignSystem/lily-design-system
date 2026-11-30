@@ -276,7 +276,9 @@
     "groupRemoved": "गट, स्तर {depth}, काढला",
     "summary": "अटी: {count}",
     "clearAll": "सर्व अटी काढा",
-    "allRemoved": "सर्व अटी काढल्या"
+    "allRemoved": "सर्व अटी काढल्या",
+    "undoClearAll": "पूर्ववत करा",
+    "allRestored": "अटी पुनर्संचयित केल्या"
   },
   "text-size": {
     "largest": "सर्वात मोठा",

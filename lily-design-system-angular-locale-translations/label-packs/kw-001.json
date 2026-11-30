@@ -232,7 +232,9 @@
     "groupRemoved": "Bagas, gradh {depth}, dihenys",
     "summary": "Kondysyons: {count}",
     "clearAll": "Dihenna oll an kondysyons",
-    "allRemoved": "Oll an kondysyons dihenys"
+    "allRemoved": "Oll an kondysyons dihenys",
+    "undoClearAll": "Diswul",
+    "allRestored": "An kondysyons a veu dasweythys"
   },
   "text-size": {
     "largest": "an brassa",

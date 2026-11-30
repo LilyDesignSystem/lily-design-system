@@ -276,7 +276,9 @@
     "groupRemoved": "Gruppe, Ebene {depth}, entfernt",
     "summary": "Bedingungen: {count}",
     "clearAll": "Alle Bedingungen entfernen",
-    "allRemoved": "Alle Bedingungen entfernt"
+    "allRemoved": "Alle Bedingungen entfernt",
+    "undoClearAll": "Rückgängig",
+    "allRestored": "Bedingungen wiederhergestellt"
   },
   "text-size": {
     "largest": "am größten",

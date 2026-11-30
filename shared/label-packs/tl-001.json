@@ -232,7 +232,9 @@
     "groupRemoved": "Inalis ang grupo, antas {depth}",
     "summary": "Mga kondisyon: {count}",
     "clearAll": "Alisin ang lahat ng kondisyon",
-    "allRemoved": "Naalis na ang lahat ng kondisyon"
+    "allRemoved": "Naalis na ang lahat ng kondisyon",
+    "undoClearAll": "I-undo",
+    "allRestored": "Naibalik ang mga kondisyon"
   },
   "text-size": {
     "largest": "pinakamalaki",

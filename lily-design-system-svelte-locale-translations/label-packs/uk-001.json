@@ -232,7 +232,9 @@
     "groupRemoved": "Групу, рівень {depth}, видалено",
     "summary": "Умов: {count}",
     "clearAll": "Видалити всі умови",
-    "allRemoved": "Усі умови видалено"
+    "allRemoved": "Усі умови видалено",
+    "undoClearAll": "Скасувати",
+    "allRestored": "Умови відновлено"
   },
   "text-size": {
     "largest": "найбільший",

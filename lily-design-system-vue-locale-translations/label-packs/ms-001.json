@@ -232,7 +232,9 @@
     "groupRemoved": "Kumpulan, aras {depth}, dialih keluar",
     "summary": "Syarat: {count}",
     "clearAll": "Alih keluar semua syarat",
-    "allRemoved": "Semua syarat dialih keluar"
+    "allRemoved": "Semua syarat dialih keluar",
+    "undoClearAll": "Buat asal",
+    "allRestored": "Syarat dipulihkan"
   },
   "text-size": {
     "largest": "terbesar",

@@ -276,7 +276,9 @@
     "groupRemoved": "Ryhmä, taso {depth}, poistettu",
     "summary": "Ehtoja: {count}",
     "clearAll": "Poista kaikki ehdot",
-    "allRemoved": "Kaikki ehdot poistettu"
+    "allRemoved": "Kaikki ehdot poistettu",
+    "undoClearAll": "Kumoa",
+    "allRestored": "Ehdot palautettu"
   },
   "text-size": {
     "largest": "suurin",

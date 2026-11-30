@@ -276,7 +276,9 @@
     "groupRemoved": "Klompok, tingkat {depth}, wis dibusak",
     "summary": "Kondisi: {count}",
     "clearAll": "Busak kabeh kondisi",
-    "allRemoved": "Kabeh kondisi wis dibusak"
+    "allRemoved": "Kabeh kondisi wis dibusak",
+    "undoClearAll": "Wurungaké",
+    "allRestored": "Kondisi wis dibalèkaké"
   },
   "text-size": {
     "largest": "paling ageng",

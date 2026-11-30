@@ -276,7 +276,9 @@
     "groupRemoved": "Đã xóa nhóm, cấp {depth}",
     "summary": "Điều kiện: {count}",
     "clearAll": "Xóa tất cả điều kiện",
-    "allRemoved": "Đã xóa tất cả điều kiện"
+    "allRemoved": "Đã xóa tất cả điều kiện",
+    "undoClearAll": "Hoàn tác",
+    "allRestored": "Đã khôi phục các điều kiện"
   },
   "text-size": {
     "largest": "lớn nhất",

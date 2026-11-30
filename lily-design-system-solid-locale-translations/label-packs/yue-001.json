@@ -232,7 +232,9 @@
     "groupRemoved": "已移除群組,第 {depth} 層",
     "summary": "條件:{count}",
     "clearAll": "移除所有條件",
-    "allRemoved": "已移除所有條件"
+    "allRemoved": "已移除所有條件",
+    "undoClearAll": "復原",
+    "allRestored": "已還原條件"
   },
   "text-size": {
     "largest": "最大",

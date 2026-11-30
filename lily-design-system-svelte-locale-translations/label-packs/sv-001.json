@@ -276,7 +276,9 @@
     "groupRemoved": "Grupp, nivå {depth}, har tagits bort",
     "summary": "Villkor: {count}",
     "clearAll": "Ta bort alla villkor",
-    "allRemoved": "Alla villkor har tagits bort"
+    "allRemoved": "Alla villkor har tagits bort",
+    "undoClearAll": "Ångra",
+    "allRestored": "Villkoren har återställts"
   },
   "text-size": {
     "largest": "störst",

@@ -232,7 +232,9 @@
     "groupRemoved": "删脱分组,第 {depth} 层",
     "summary": "条件:{count}",
     "clearAll": "删脱全部条件",
-    "allRemoved": "全部条件删脱了"
+    "allRemoved": "全部条件删脱了",
+    "undoClearAll": "撤销",
+    "allRestored": "条件恢复了"
   },
   "text-size": {
     "largest": "顶大",

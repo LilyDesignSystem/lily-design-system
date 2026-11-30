@@ -276,7 +276,9 @@
     "groupRemoved": "Skupina, raven {depth}, odstranjena",
     "summary": "Pogoji: {count}",
     "clearAll": "Odstrani vse pogoje",
-    "allRemoved": "Vsi pogoji so odstranjeni"
+    "allRemoved": "Vsi pogoji so odstranjeni",
+    "undoClearAll": "Razveljavi",
+    "allRestored": "Pogoji so obnovljeni"
   },
   "text-size": {
     "largest": "največja",

@@ -276,7 +276,9 @@
     "groupRemoved": "Rühm, tase {depth}, eemaldatud",
     "summary": "Tingimusi: {count}",
     "clearAll": "Eemalda kõik tingimused",
-    "allRemoved": "Kõik tingimused on eemaldatud"
+    "allRemoved": "Kõik tingimused on eemaldatud",
+    "undoClearAll": "Võta tagasi",
+    "allRestored": "Tingimused on taastatud"
   },
   "text-size": {
     "largest": "suurim",

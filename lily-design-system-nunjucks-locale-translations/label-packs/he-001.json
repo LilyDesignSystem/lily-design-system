@@ -232,7 +232,9 @@
     "groupRemoved": "קבוצה, רמה {depth}, הוסרה",
     "summary": "תנאים: {count}",
     "clearAll": "הסרת כל התנאים",
-    "allRemoved": "כל התנאים הוסרו"
+    "allRemoved": "כל התנאים הוסרו",
+    "undoClearAll": "ביטול",
+    "allRestored": "התנאים שוחזרו"
   },
   "text-size": {
     "largest": "הגדול ביותר",

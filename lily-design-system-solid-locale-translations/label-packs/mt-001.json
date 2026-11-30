@@ -276,7 +276,9 @@
     "groupRemoved": "Il-grupp, livell {depth}, tneħħa",
     "summary": "Kundizzjonijiet: {count}",
     "clearAll": "Neħħi l-kundizzjonijiet kollha",
-    "allRemoved": "Il-kundizzjonijiet kollha tneħħew"
+    "allRemoved": "Il-kundizzjonijiet kollha tneħħew",
+    "undoClearAll": "Erġa' lura",
+    "allRestored": "Il-kundizzjonijiet ġew restawrati"
   },
   "text-size": {
     "largest": "l-akbar",

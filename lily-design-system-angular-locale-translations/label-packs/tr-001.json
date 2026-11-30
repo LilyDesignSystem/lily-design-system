@@ -276,7 +276,9 @@
     "groupRemoved": "Grup, düzey {depth}, kaldırıldı",
     "summary": "Koşullar: {count}",
     "clearAll": "Tüm koşulları kaldır",
-    "allRemoved": "Tüm koşullar kaldırıldı"
+    "allRemoved": "Tüm koşullar kaldırıldı",
+    "undoClearAll": "Geri al",
+    "allRestored": "Koşullar geri yüklendi"
   },
   "text-size": {
     "largest": "en büyük",

@@ -276,7 +276,9 @@
     "groupRemoved": "Skupina, úroveň {depth}, odebrána",
     "summary": "Podmínky: {count}",
     "clearAll": "Odebrat všechny podmínky",
-    "allRemoved": "Všechny podmínky byly odebrány"
+    "allRemoved": "Všechny podmínky byly odebrány",
+    "undoClearAll": "Zpět",
+    "allRestored": "Podmínky byly obnoveny"
   },
   "text-size": {
     "largest": "největší",

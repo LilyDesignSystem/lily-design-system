@@ -232,7 +232,9 @@
     "groupRemoved": "Hópur, stig {depth}, fjarlægður",
     "summary": "Skilyrði: {count}",
     "clearAll": "Fjarlægja öll skilyrði",
-    "allRemoved": "Öll skilyrði fjarlægð"
+    "allRemoved": "Öll skilyrði fjarlægð",
+    "undoClearAll": "Afturkalla",
+    "allRestored": "Skilyrði endurheimt"
   },
   "text-size": {
     "largest": "stærst",

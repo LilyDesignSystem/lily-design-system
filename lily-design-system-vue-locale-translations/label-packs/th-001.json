@@ -232,7 +232,9 @@
     "groupRemoved": "ลบกลุ่ม ระดับ {depth} แล้ว",
     "summary": "เงื่อนไข: {count}",
     "clearAll": "ลบเงื่อนไขทั้งหมด",
-    "allRemoved": "ลบเงื่อนไขทั้งหมดแล้ว"
+    "allRemoved": "ลบเงื่อนไขทั้งหมดแล้ว",
+    "undoClearAll": "เลิกทำ",
+    "allRestored": "คืนค่าเงื่อนไขแล้ว"
   },
   "text-size": {
     "largest": "ใหญ่ที่สุด",

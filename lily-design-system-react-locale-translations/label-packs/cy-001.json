@@ -276,7 +276,9 @@
     "groupRemoved": "Tynnwyd grŵp, lefel {depth}",
     "summary": "Amodau: {count}",
     "clearAll": "Tynnu pob amod",
-    "allRemoved": "Tynnwyd pob amod"
+    "allRemoved": "Tynnwyd pob amod",
+    "undoClearAll": "Dadwneud",
+    "allRestored": "Adferwyd yr amodau"
   },
   "text-size": {
     "largest": "mwyaf",

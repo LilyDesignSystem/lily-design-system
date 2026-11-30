@@ -276,7 +276,9 @@
     "groupRemoved": "그룹, {depth}단계를 삭제했습니다",
     "summary": "조건: {count}개",
     "clearAll": "모든 조건 삭제",
-    "allRemoved": "모든 조건을 삭제했습니다"
+    "allRemoved": "모든 조건을 삭제했습니다",
+    "undoClearAll": "실행 취소",
+    "allRestored": "조건을 복원했습니다"
   },
   "text-size": {
     "largest": "가장 크게",

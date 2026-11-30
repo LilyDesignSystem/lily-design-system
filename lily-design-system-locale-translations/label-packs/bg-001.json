@@ -276,7 +276,9 @@
     "groupRemoved": "Група, ниво {depth}, е премахната",
     "summary": "Условия: {count}",
     "clearAll": "Премахване на всички условия",
-    "allRemoved": "Всички условия са премахнати"
+    "allRemoved": "Всички условия са премахнати",
+    "undoClearAll": "Отмяна",
+    "allRestored": "Условията са възстановени"
   },
   "text-size": {
     "largest": "най-голям",

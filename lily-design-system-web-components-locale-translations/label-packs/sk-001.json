@@ -276,7 +276,9 @@
     "groupRemoved": "Skupina, úroveň {depth}, odstránená",
     "summary": "Podmienky: {count}",
     "clearAll": "Odstrániť všetky podmienky",
-    "allRemoved": "Všetky podmienky boli odstránené"
+    "allRemoved": "Všetky podmienky boli odstránené",
+    "undoClearAll": "Späť",
+    "allRestored": "Podmienky boli obnovené"
   },
   "text-size": {
     "largest": "najväčšia",

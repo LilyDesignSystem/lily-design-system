@@ -276,7 +276,9 @@
     "groupRemoved": "গোষ্ঠী, স্তর {depth}, সরানো হয়েছে",
     "summary": "শর্ত: {count}",
     "clearAll": "সব শর্ত সরান",
-    "allRemoved": "সব শর্ত সরানো হয়েছে"
+    "allRemoved": "সব শর্ত সরানো হয়েছে",
+    "undoClearAll": "পূর্বাবস্থায় ফেরান",
+    "allRestored": "শর্তগুলি ফিরিয়ে আনা হয়েছে"
   },
   "text-size": {
     "largest": "সবচেয়ে বড়",

@@ -276,7 +276,9 @@
     "groupRemoved": "Csoport, {depth}. szint, eltávolítva",
     "summary": "Feltételek: {count}",
     "clearAll": "Összes feltétel eltávolítása",
-    "allRemoved": "Az összes feltétel eltávolítva"
+    "allRemoved": "Az összes feltétel eltávolítva",
+    "undoClearAll": "Visszavonás",
+    "allRestored": "A feltételek visszaállítva"
   },
   "text-size": {
     "largest": "legnagyobb",

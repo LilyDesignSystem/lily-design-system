@@ -232,7 +232,9 @@
     "groupRemoved": "Group, level {depth}, remuived",
     "summary": "Conditions: {count}",
     "clearAll": "Remuive aw conditions",
-    "allRemoved": "Aw conditions remuived"
+    "allRemoved": "Aw conditions remuived",
+    "undoClearAll": "Undae",
+    "allRestored": "Conditions brocht back"
   },
   "text-size": {
     "largest": "biggest",

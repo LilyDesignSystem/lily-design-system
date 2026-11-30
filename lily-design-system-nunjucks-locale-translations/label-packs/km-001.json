@@ -232,7 +232,9 @@
     "groupRemoved": "បានដកក្រុមចេញ កម្រិត {depth}",
     "summary": "លក្ខខណ្ឌ៖ {count}",
     "clearAll": "ដកលក្ខខណ្ឌទាំងអស់ចេញ",
-    "allRemoved": "បានដកលក្ខខណ្ឌទាំងអស់ចេញ"
+    "allRemoved": "បានដកលក្ខខណ្ឌទាំងអស់ចេញ",
+    "undoClearAll": "មិនធ្វើវិញ",
+    "allRestored": "បានស្ដារលក្ខខណ្ឌវិញ"
   },
   "text-size": {
     "largest": "ធំបំផុត",

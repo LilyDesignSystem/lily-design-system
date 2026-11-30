@@ -276,7 +276,9 @@
     "groupRemoved": "گروپ، سطح {depth}، ہٹایا گیا",
     "summary": "شرائط: {count}",
     "clearAll": "تمام شرائط ہٹائیں",
-    "allRemoved": "تمام شرائط ہٹا دی گئیں"
+    "allRemoved": "تمام شرائط ہٹا دی گئیں",
+    "undoClearAll": "کالعدم کریں",
+    "allRestored": "شرائط بحال کر دی گئیں"
   },
   "text-size": {
     "largest": "سب سے بڑا",
