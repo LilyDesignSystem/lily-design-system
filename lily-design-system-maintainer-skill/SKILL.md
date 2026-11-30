@@ -14,22 +14,21 @@ the canonical monorepo with `spec/index.md` as the living specification and
 
 ## Repository shape
 
-- **192 implementation subprojects**: 9 headless libraries (HTML, Svelte, React, Vue, Angular,
-  Blazor and Nunjucks at 636/636, Web Components at 601/636, Alpine.js at 636/636), 8 example apps
-  (one per framework except Web Components) and 175 helper packages (21 per framework, 22 in
-  Nunjucks, 6 in Alpine), one top-level subproject each (`bin/list-helper-packages <framework>` lists a framework's, in build order). Packages
-  publish from this monorepo; the per-subproject subtree mirrors were deleted 2026-10-10 and only the docs
-  site is still pushed to its own repository (`make publish-github-pages`). Directory names all start with the
-  `lily-design-system-` prefix, which is exactly what `bin/list-implementations` and
-  `bin/sync-special-files` scope on. Beside them: 27 Claude Skills, `lily-design-system-themes`,
-  `lily-design-system-locale-translations` and `lilydesignsystem.github.io`
-  (`bin/list-implementations` prints the 213 `lily-design-system-*` directories).
-- **632 component directories** under `components/{slug}/`.
-- **Root canon**: `components.tsv` (the catalog), `css-style-sheet-template.css`
-  (one class hook per component), `AGENTS/*.md` (design-principle rules,
-  loaded into every subproject's own `AGENTS.md` via `@AGENTS/{file}.md`),
-  `themes/` (63 reference stylesheets), `spec/` (the specification, entered
-  via `spec/index.md`).
+- **225 implementation subprojects** per `spec/index.md` §3 (re-check with `bin/list-implementations` and `bin/list-helper-packages <framework>`):
+  8 full-catalog headless libraries (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), Web Components
+  at 626/661, Alpine.js at 661/661 as snippets, a `-headless-identifiers` add-on for each (the 164 national identifiers are
+  separate from the 473 core components), 9 example apps and about 196 helper packages (one top-level subproject
+  each), plus `kotlin`, `maui` and related subprojects. Packages publish from this monorepo; the per-subproject subtree mirrors were deleted
+  2026-10-10 and only the docs site (`lilydesignsystem.github.io`) is still pushed to its own repository (`make publish-github-pages`).
+  Directory names start with `lily-design-system-`, which is what `bin/list-implementations` and `bin/sync-special-files` scope on.
+- **Skills live at the repo root** as `lily-design-system-*-skill` directories (about 35; see `spec/agent-skills/index.md`), plus task playbooks
+  (`-install`, `-add-component`, `-theme`, `-migrate-from-bootstrap`). Each is a subproject, so `bin/sync-special-files` copies the 14 special
+  files into it; only its `SKILL.md` carries skill content.
+- **661 catalog entries** in `components.tsv` (one row per component, no header); one directory each under `components/{slug}/`.
+- **Root canon**: `components.tsv`, `components-categories.tsv`, `components-purposes.tsv`, `css-style-sheet-template.css`
+  (one class hook per component), `AGENTS/*.md` (design-principle rules loaded into every subproject's `AGENTS.md`),
+  `themes/` (65 reference stylesheets, DTCG tokens under `themes/tokens/`), `shared/` (single source for modules ports copy), `spec/`
+  (entered via `spec/index.md`), `docs/` (releasing, accessibility, FAQ, audits), `plan.md`, `tasks.md`, `GOVERNANCE.md`, `CHANGELOG.md`.
 
 ## Required files, and how to get them right the first time
 
@@ -60,7 +59,7 @@ directory.
 ## Adding a component to the catalog
 
 The fast path is `bin/new-component {slug} "description"`: it adds the `components.tsv` row, the
-docs directory, the CSS hook, a **placeholder** in the seven full-catalog headless libraries (plus
+docs directory, the CSS hook, a **placeholder** in the full-catalog headless libraries (plus
 tests and stories), the two example apps `bin/test` verifies, and the docs-site route, then runs
 `bin/generate-component-categories`, `bin/generate-registries`, `bin/generate-examples`,
 `bin/generate-site-pages` and `bin/generate-api-docs`. Then replace the placeholders:
@@ -69,7 +68,7 @@ tests and stories), the two example apps `bin/test` verifies, and the docs-site 
    standards (framework-agnostic guidance, a named Lily alternative in "When Not to Use",
    semantic-HTML + ARIA in the usage example, no hardcoded strings). `index.md`'s `## Usage` block
    is what the demonstration pages show, so make it a real example.
-2. Implement in all 9 headless libraries (Alpine is a snippet in `lily-design-system-alpine-headless/components/{slug}.html`), following [`AGENTS/headless.md`](../AGENTS/headless.md):
+2. Implement in every headless library (Alpine is a snippet in `lily-design-system-alpine-headless/components/{slug}.html`), following [`AGENTS/headless.md`](../AGENTS/headless.md):
    most-specific semantic element first, kebab-case base class + consumer class hook as the first
    root attribute, rest-props spread on the root, zero CSS, ARIA/keyboard baked in per the
    component's `AGENTS.md` contract. Svelte is canonical (`components/` in the headless library, plus the SvelteKit examples
@@ -81,7 +80,7 @@ tests and stories), the two example apps `bin/test` verifies, and the docs-site 
    `component-variants.json` where the component has meaningful ones (avoid element ids); re-run
    `bin/generate-registries`, `bin/generate-examples`, `bin/generate-site-pages`,
    `bin/generate-api-docs`.
-5. Style it in the 63 themes (one block before the tooltip marker, `:where(...)` selectors) if the
+5. Style it in the reference themes (one block before the tooltip marker, `:where(...)` selectors) if the
    component needs more than the browser default; `bin/check-theme` must stay green.
 6. Update the pinned counts that a new component moves: `bin/smoke-packages` (three), `spec/index.md`
    §5, the Web Components `index.test.ts`, and add a CHANGELOG entry.
@@ -104,7 +103,7 @@ tests and stories), the two example apps `bin/test` verifies, and the docs-site 
 | `generate-registries`                                                                                                                         | Regenerate every example app's component registry from `components.tsv` + the canonical demo map.                                                                                                                            |
 | `generate-storybook-stories.mjs`                                                                                                              | Generate Storybook stories for a headless library.                                                                                                                                                                           |
 | `check-links`                                                                                                                                 | Verify relative markdown links resolve.                                                                                                                                                                                      |
-| `check-theme`                                                                                                                                 | Conformance checks for the 63 reference themes (class hooks, zero specificity, tokens, data-theme guard, shared sections, provenance, no filled current-day cell).                                                           |
+| `check-theme`                                                                                                                                 | Conformance checks for the reference themes (class hooks, zero specificity, tokens, data-theme guard, shared sections, provenance, no filled current-day cell).                                                           |
 | `check-class-names`                                                                                                                           | Audit that every implementation in all 8 headless libraries carries its slug as the base class (first token of a class list); part of `bin/test`.                                                                            |
 | `check-helper-docs`                                                                                                                           | The Svelte grid-like helpers document every prop and list no shipped feature as a non-goal; part of `bin/test`.                                                                                                              |
 | `check-label-packs`                                                                                                                           | The 64 label packs in `shared/label-packs/` match the English pack, and the Svelte and TypeScript-port helpers still have every key they hold; part of `bin/test`.                                                           |
@@ -151,3 +150,28 @@ rely on memory, the rules are the binding source:
 
 `bin/test` from the repo root. It should exit 0; if it doesn't, the error
 lines name the exact file or check that failed.
+
+## Landing, releasing, governance
+
+- `bin/ci` is the maintainer's local gate (`bin/ci --list`, `--fast`, `--job <name>`, `--full`). `bin/commit-if-green -m "msg" [--push] -- path ...` runs `bin/test`
+  (plus the coverage-floor job when relevant), Prettier check and spell check, and only then stages exactly the named paths and commits, so a shared working tree
+  with another session's edits is safe; `bin/setup-hooks`
+  installs hooks; `bin/check-ci-green` confirms CI is green for a commit before a real publish. CI workflows live in `.github/workflows/`
+  (`ci.yml`, `publish.yml`, `security-audit.yml`, `dependency-review.yml`, `example-browser-suites.yml`).
+- Releasing: `docs/releasing.md` is the procedure (semver, first release is 0.1.0, CHANGELOG entry per package, dry-run and consumer-smoke gates).
+  `bin/release --plan` lists unpublished npm packages in dependency order; `bin/release` dry-runs each; `bin/release --publish` publishes for real and
+  waits for npm; `bin/verify-published` checks the registries. NuGet publishes only through `publish.yml` (tag-gated; dry-run unless a manual dispatch sets
+  `real: true`). `GOVERNANCE.md` § AI agent publish authority says what an agentic session may decide and do (readiness criteria 1 to 4, then the publish);
+  it does not cover anything beyond that section.
+- Work is tracked in `plan.md` and `tasks.md` (task ids `P{phase}-T{n}`: do the task's Verify step before ticking it; `bin/test` must exit 0 at the end of a session).
+  `CHANGELOG.md` has an Unreleased section; each helper package keeps its own changelog.
+- Per-subproject copies of `AGENTS.md`, `AGENTS/*.md` and the special files are generated by `bin/sync` and `bin/sync-special-files`: edit the root canon, then sync, never the copies.
+
+## Pitfalls
+
+- The monorepo is large (hundreds of subprojects, thousands of files); several sessions may share the checkout and leave uncommitted work. Check `git status` first; use a worktree for real changes.
+- Pinned counts move when a component is added (see "Adding a component" step 6); stale counts in prose are common (`spec/index.md`, `spec/frameworks`, older skill text still cite 608, 632 or 636). Trust `components.tsv` and run `bin/check-counts`.
+- Svelte is the canonical implementation; other frameworks must match its props, ARIA and keyboard contract (`bin/check-port-parity`, `bin/check-port-logic`).
+- No CSS, hex colours, `font-*`, breakpoints or hardcoded user-facing strings in headless code; `bin/test` enforces much of it.
+- Run each library's whole test suite after touching it, not only the new files.
+
