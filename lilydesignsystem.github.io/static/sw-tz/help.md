@@ -303,3 +303,5 @@ Miradi tofauti ina mahitaji tofauti ya leseni. BSD na MIT ni huru, Apache-2.0 in
 Ninaripotije hitilafu au kuomba kipengele?
 
 Fungua suala kwenye hifadhi ya GitHub, au tuma barua pepe kwa [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Maswali yote yanayoulizwa mara kwa mara (kwa Kiingereza)](https://lilydesignsystem.com/faq/)

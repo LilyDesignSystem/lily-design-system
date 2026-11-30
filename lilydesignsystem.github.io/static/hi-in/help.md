@@ -303,3 +303,5 @@ Lily उन पैटर्न को कवर करना चाहता ह
 मैं बग की रिपोर्ट या फ़ीचर का अनुरोध कैसे करूँ?
 
 GitHub रिपॉज़िटरी पर इश्यू खोलें, या [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) को ईमेल करें।
+
+[सभी अक्सर पूछे जाने वाले प्रश्न (अंग्रेज़ी में)](https://lilydesignsystem.com/faq/)

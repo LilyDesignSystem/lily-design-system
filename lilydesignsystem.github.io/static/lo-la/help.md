@@ -303,3 +303,5 @@ Lily ມີເປົ້າໝາຍກວມເອົາຮູບແບບທີ
 ຂ້ອຍລາຍງານບັກ ຫຼືຮ້ອງຂໍຄຸນສົມບັດແນວໃດ?
 
 ເປີດ issue ໃນຄັງ GitHub, ຫຼືສົ່ງອີເມວຫາ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[ຄຳຖາມທີ່ຖາມເລື້ອຍໆທັງໝົດ (ເປັນພາສາອັງກິດ)](https://lilydesignsystem.com/faq/)

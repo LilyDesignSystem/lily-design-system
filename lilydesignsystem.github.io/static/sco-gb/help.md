@@ -303,3 +303,5 @@ Different projects hae different licence needs. BSD an MIT are permissive, Apach
 Hoo dae I report a bug or request a feature?
 
 Open an issue on the GitHub repository, or email [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Aw the questions fowk aften speir (in English)](https://lilydesignsystem.com/faq/)

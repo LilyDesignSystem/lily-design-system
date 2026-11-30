@@ -303,3 +303,5 @@ Lily के मकसद ऊ पैटर्न कवर कइल ह जे �
 हम बग के रिपोर्ट भा सुविधा के अनुरोध कइसे करीं?
 
 GitHub रिपॉजिटरी में issue खोलीं, भा ईमेल करीं [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[सब अक्सर पूछल जाए वाला सवाल (अंगरेजी में)](https://lilydesignsystem.com/faq/)

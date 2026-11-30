@@ -303,3 +303,5 @@ Ulike prosjekter har ulike lisensbehov. BSD og MIT er permissive, Apache-2.0 har
 Hvordan rapporterer jeg en feil eller ber om en funksjon?
 
 Åpne en sak i GitHub-repoet, eller send e-post til [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Alle ofte stilte spørsmål (på engelsk)](https://lilydesignsystem.com/faq/)

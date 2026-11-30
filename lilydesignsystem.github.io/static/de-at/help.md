@@ -303,3 +303,5 @@ Verschiedene Projekte haben unterschiedliche Lizenzanforderungen. BSD und MIT si
 Wie melde ich einen Fehler oder wünsche ein Feature?
 
 Eröffnen Sie ein Issue im GitHub-Repository oder schreiben Sie an [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Alle häufig gestellten Fragen (auf Englisch)](https://lilydesignsystem.com/faq/)

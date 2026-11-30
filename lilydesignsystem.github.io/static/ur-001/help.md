@@ -303,3 +303,5 @@ Lily ان پیٹرنز کا احاطہ کرنا چاہتا ہے جن کی زیا
 میں خرابی کی رپورٹ یا فیچر کی درخواست کیسے کروں؟
 
 GitHub ریپو پر ایشو کھولیں، یا [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) کو ای میل کریں۔
+
+[تمام اکثر پوچھے جانے والے سوالات (انگریزی میں)](https://lilydesignsystem.com/faq/)

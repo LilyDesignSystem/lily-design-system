@@ -303,3 +303,5 @@ Různé projekty mají různé licenční potřeby. BSD a MIT jsou permisivní, 
 Jak nahlásit chybu nebo požádat o funkci?
 
 Otevřete issue v repozitáři GitHub, nebo pošlete e-mail na [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Všechny časté otázky (anglicky)](https://lilydesignsystem.com/faq/)

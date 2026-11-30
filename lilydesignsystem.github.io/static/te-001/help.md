@@ -303,3 +303,5 @@ npm ప్యాకేజీ ఉందా?
 నేను బగ్‌ను ఎలా నివేదించాలి లేదా ఫీచర్‌ను ఎలా అభ్యర్థించాలి?
 
 GitHub రిపాజిటరీలో issue తెరవండి, లేదా ఇమెయిల్ చేయండి [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[తరచుగా అడిగే అన్ని ప్రశ్నలు (ఆంగ్లంలో)](https://lilydesignsystem.com/faq/)

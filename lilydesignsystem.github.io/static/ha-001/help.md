@@ -303,3 +303,5 @@ Ayyuka daban-daban suna da buƙatun lasisi daban-daban. BSD da MIT masu ba da iz
 Ta yaya zan ba da rahoton kuskure ko neman fasali?
 
 Buɗe issue a ma’ajiyar GitHub, ko aika imel zuwa [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Duk tambayoyin da ake yawan yi (da Turanci)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Lily שואפת לכסות את התבניות שרוב האפליקציות ז�
 איך מדווחים על באג או מבקשים תכונה?
 
 פתחו issue במאגר GitHub, או שלחו מייל אל [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[כל השאלות הנפוצות (באנגלית)](https://lilydesignsystem.com/faq/)

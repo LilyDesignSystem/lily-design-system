@@ -303,3 +303,5 @@ Proġetti differenti għandhom bżonnijiet differenti ta’ liċenzjar. BSD u MI
 Kif nirrapporta bug jew nitlob karatteristika?
 
 Iftaħ issue fir-repożitorju GitHub, jew ibgħat email lil [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Il-mistoqsijiet kollha li jsiru spiss (bl-Ingliż)](https://lilydesignsystem.com/faq/)

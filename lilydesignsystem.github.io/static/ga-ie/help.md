@@ -303,3 +303,5 @@ Tá riachtanais ceadúnaithe éagsúla ag tionscadail éagsúla. Tá BSD agus MI
 Conas a thuairisciú fabht nó gné a iarraidh?
 
 Oscail issue ar thaisclann GitHub, nó seol r-phost chuig [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Na ceisteanna coitianta go léir (i mBéarla)](https://lilydesignsystem.com/faq/)

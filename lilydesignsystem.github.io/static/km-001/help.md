@@ -303,3 +303,5 @@ Lily មានគោលបំណងគ្របដណ្តប់លំនាំ
 តើខ្ញុំរាយការណ៍កំហុស ឬស្នើសុំមុខងារដោយរបៀបណា?
 
 បើក issue នៅលើឃ្លាំង GitHub ឬផ្ញើអ៊ីមែលទៅ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[សំណួរដែលសួរញឹកញាប់ទាំងអស់ (ជាភាសាអង់គ្លេស)](https://lilydesignsystem.com/faq/)

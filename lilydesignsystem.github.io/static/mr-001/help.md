@@ -303,3 +303,5 @@ npm पॅकेज आहे का?
 मी बगची तक्रार किंवा वैशिष्ट्याची विनंती कशी करू?
 
 GitHub रेपॉझिटरीवर issue उघडा, किंवा ईमेल करा [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[सर्व वारंवार विचारले जाणारे प्रश्न (इंग्रजीत)](https://lilydesignsystem.com/faq/)

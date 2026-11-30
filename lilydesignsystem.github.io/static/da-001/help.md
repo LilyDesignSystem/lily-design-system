@@ -303,3 +303,5 @@ Forskellige projekter har forskellige licensbehov. BSD og MIT er tilladende, Apa
 Hvordan rapporterer jeg en fejl eller anmoder om en funktion?
 
 Opret en issue i GitHub-repositoriet, eller skriv til [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Alle ofte stillede spørgsmål (på engelsk)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Progetti diversi hanno esigenze di licenza diverse. BSD e MIT sono permissive, A
 Come segnalo un bug o richiedo una funzionalità?
 
 Apri una issue sul repository GitHub oppure scrivi a [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Tutte le domande frequenti (in inglese)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Cada proyecto tiene necesidades de licencia distintas. BSD y MIT son permisivas,
 ¿Cómo informo de un error o solicito una función?
 
 Abre una incidencia en el repositorio de GitHub o escribe a [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Todas las preguntas frecuentes (en inglés)](https://lilydesignsystem.com/faq/)

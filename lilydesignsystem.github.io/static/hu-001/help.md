@@ -303,3 +303,5 @@ A különböző projektek különböző licencigényekkel rendelkeznek. A BSD é
 Hogyan jelentek hibát vagy kérek funkciót?
 
 Nyiss egy issue-t a GitHub-tárolóban, vagy írj e-mailt ide: [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Az összes gyakori kérdés (angolul)](https://lilydesignsystem.com/faq/)

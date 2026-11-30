@@ -303,3 +303,5 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 Πώς αναφέρω ένα σφάλμα ή ζητώ μια λειτουργία;
 
 Άνοιξε ένα issue στο αποθετήριο GitHub ή στείλε email στο [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Όλες οι συχνές ερωτήσεις (στα αγγλικά)](https://lilydesignsystem.com/faq/)

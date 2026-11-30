@@ -303,3 +303,5 @@ Projek berbeza mempunyai keperluan lesen berbeza. BSD dan MIT bersifat permisif,
 Bagaimana saya melaporkan pepijat atau meminta ciri?
 
 Buka isu di repositori GitHub, atau e-mel [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Semua soalan lazim (dalam bahasa Inggeris)](https://lilydesignsystem.com/faq/)

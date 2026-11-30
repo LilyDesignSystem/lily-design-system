@@ -303,3 +303,5 @@ Olika projekt har olika licensbehov. BSD och MIT är tillåtande, Apache-2.0 har
 Hur rapporterar jag en bugg eller begär en funktion?
 
 Öppna ett ärende i GitHub-repot, eller mejla [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Alla vanliga frågor (på engelska)](https://lilydesignsystem.com/faq/)

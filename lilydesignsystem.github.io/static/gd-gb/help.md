@@ -303,3 +303,5 @@ Tha feumalachdan ceadan eadar-dhealaichte aig pròiseactan eadar-dhealaichte. Th
 Ciamar a dh’aithriseas mi buga no a dh’iarras mi feart?
 
 Fosgail cùis air stòr GitHub, no cuir post-d gu [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Na ceistean cumanta uile (ann am Beurla)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Proiectele diferite au nevoi diferite de licențiere. BSD și MIT sunt permisive
 Cum raportez o eroare sau cer o funcționalitate?
 
 Deschide un issue în depozitul GitHub sau trimite un e-mail la [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Toate întrebările frecvente (în engleză)](https://lilydesignsystem.com/faq/)

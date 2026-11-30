@@ -303,3 +303,5 @@ Farklı projelerin lisans ihtiyaçları farklıdır. BSD ve MIT izin vericidir, 
 Bir hatayı nasıl bildirir veya özellik talep ederim?
 
 GitHub deposunda bir issue açın veya şu adrese e-posta gönderin: [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Tüm sık sorulan sorular (İngilizce)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Proiektu desberdinek lizentzia-behar desberdinak dituzte. BSD eta MIT permisiboa
 Nola jakinarazi akats bat edo eskatu ezaugarri bat?
 
 Ireki issue bat GitHub biltegian, edo idatzi hona: [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Ohiko galdera guztiak (ingelesez)](https://lilydesignsystem.com/faq/)

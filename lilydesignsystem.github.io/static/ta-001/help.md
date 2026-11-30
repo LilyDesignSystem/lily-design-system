@@ -303,3 +303,5 @@ npm தொகுப்பு உள்ளதா?
 பிழையைப் புகாரளிக்க அல்லது அம்சத்தைக் கோர எப்படி?
 
 GitHub களஞ்சியத்தில் issue திறக்கவும், அல்லது மின்னஞ்சல் செய்யுங்கள் [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[அடிக்கடி கேட்கப்படும் அனைத்துக் கேள்விகளும் (ஆங்கிலத்தில்)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Različni projekti imajo različne licenčne potrebe. BSD in MIT sta dovoljujoč
 Kako prijavim napako ali zaprosim za funkcijo?
 
 Odprite issue v repozitoriju GitHub ali pišite na [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Vsa pogosta vprašanja (v angleščini)](https://lilydesignsystem.com/faq/)

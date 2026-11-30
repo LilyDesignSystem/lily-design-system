@@ -303,3 +303,5 @@ Magkakaiba ang pangangailangan sa lisensya ng iba't ibang proyekto. Maluwag ang 
 Paano ako mag-uulat ng bug o hihiling ng feature?
 
 Magbukas ng issue sa GitHub repository, o mag-email sa [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Lahat ng madalas itanong (sa Ingles)](https://lilydesignsystem.com/faq/)

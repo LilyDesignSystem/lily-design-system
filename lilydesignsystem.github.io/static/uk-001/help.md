@@ -303,3 +303,5 @@ Lily прагне охопити шаблони, потрібні більшос
 Як повідомити про помилку або запросити функцію?
 
 Відкрийте issue в репозиторії GitHub або напишіть на [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Усі поширені запитання (англійською)](https://lilydesignsystem.com/faq/)

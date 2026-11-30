@@ -303,3 +303,5 @@ npm ಪ್ಯಾಕೇಜ್ ಇದೆಯೇ?
 ನಾನು ಬಗ್ ಅನ್ನು ಹೇಗೆ ವರದಿ ಮಾಡುವುದು ಅಥವಾ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಹೇಗೆ ವಿನಂತಿಸುವುದು?
 
 GitHub ರೆಪೊಸಿಟರಿಯಲ್ಲಿ ಇಷ್ಯೂ ತೆರೆಯಿರಿ, ಅಥವಾ ಇಮೇಲ್ ಮಾಡಿ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[ಎಲ್ಲಾ ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ)](https://lilydesignsystem.com/faq/)

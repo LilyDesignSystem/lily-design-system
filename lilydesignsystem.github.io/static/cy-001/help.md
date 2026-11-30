@@ -303,3 +303,5 @@ Mae gan wahanol brosiectau anghenion trwydded gwahanol. Mae BSD ac MIT yn ganiat
 Sut ydw i'n adrodd nam neu ofyn am nodwedd?
 
 Agorwch issue ar y repo GitHub, neu anfonwch e-bost i [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Pob cwestiwn cyffredin (yn Saesneg)](https://lilydesignsystem.com/faq/)

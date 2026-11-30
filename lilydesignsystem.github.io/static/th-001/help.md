@@ -303,3 +303,5 @@ Lily มุ่งครอบคลุมรูปแบบที่แอปส
 ฉันจะรายงานข้อบกพร่องหรือขอฟีเจอร์ได้อย่างไร?
 
 เปิด issue บนรีโพซิทอรี GitHub หรืออีเมลถึง [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[คำถามที่พบบ่อยทั้งหมด (ภาษาอังกฤษ)](https://lilydesignsystem.com/faq/)

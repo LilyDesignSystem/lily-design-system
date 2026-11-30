@@ -303,3 +303,5 @@ Chaque projet a des besoins de licence différents. BSD et MIT sont permissives,
 Comment signaler un bogue ou demander une fonctionnalité ?
 
 Ouvrez un ticket sur le dépôt GitHub, ou écrivez à [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Toutes les questions fréquentes (en anglais)](https://lilydesignsystem.com/faq/)

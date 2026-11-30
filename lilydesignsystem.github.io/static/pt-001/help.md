@@ -303,3 +303,5 @@ Projetos diferentes têm necessidades de licença diferentes. BSD e MIT são per
 Como relato um bug ou solicito um recurso?
 
 Abra uma issue no repositório GitHub ou escreva para [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Todas as perguntas frequentes (em inglês)](https://lilydesignsystem.com/faq/)

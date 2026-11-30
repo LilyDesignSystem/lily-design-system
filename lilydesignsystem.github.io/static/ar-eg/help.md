@@ -303,3 +303,5 @@ Lily فتيّ ويرحب بالتعاون. وأنفع المساهمات حال�
 كيف أبلغ عن خلل أو أطلب ميزة؟
 
 افتح مشكلة في مستودع GitHub، أو راسل [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[كل الأسئلة الشائعة (بالإنجليزية)](https://lilydesignsystem.com/faq/)

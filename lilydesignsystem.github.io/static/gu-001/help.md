@@ -303,3 +303,5 @@ Lily નો હેતુ મોટાભાગની એપ્સને જો�
 હું બગની જાણ કે સુવિધાની વિનંતી કેવી રીતે કરું?
 
 GitHub રિપોઝિટરી પર issue ખોલો, અથવા ઇમેઇલ કરો [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[બધા વારંવાર પૂછાતા પ્રશ્નો (અંગ્રેજીમાં)](https://lilydesignsystem.com/faq/)

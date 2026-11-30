@@ -303,3 +303,5 @@ Lily 旨在覆蓋大部分應用程式需要嘅模式,而唔使你由零開始�
 我點樣回報錯誤或者要求功能?
 
 喺 GitHub 倉庫開一個 issue,或者電郵至 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[所有常見問題（英文）](https://lilydesignsystem.com/faq/)

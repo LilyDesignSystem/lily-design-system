@@ -303,3 +303,5 @@ Erinevatel projektidel on erinevad litsentsivajadused. BSD ja MIT on lubavad, Ap
 Kuidas teatada veast või taotleda funktsiooni?
 
 Ava teema GitHubi hoidlas või saada e-kiri aadressile [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Kõik korduma kippuvad küsimused (inglise keeles)](https://lilydesignsystem.com/faq/)

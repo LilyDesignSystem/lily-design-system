@@ -303,3 +303,5 @@ Mismunandi verkefni hafa mismunandi leyfisþarfir. BSD og MIT eru frjálslynd, A
 Hvernig tilkynni ég villu eða óska eftir eiginleika?
 
 Opnaðu vandamál í GitHub-geymslunni, eða sendu tölvupóst til [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Allar algengar spurningar (á ensku)](https://lilydesignsystem.com/faq/)

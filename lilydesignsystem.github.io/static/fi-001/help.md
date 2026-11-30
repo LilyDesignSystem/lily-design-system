@@ -303,3 +303,5 @@ Eri projekteilla on erilaiset lisenssitarpeet. BSD ja MIT ovat salliavia, Apache
 Miten ilmoitan virheestä tai pyydän ominaisuutta?
 
 Avaa issue GitHub-repossa tai lähetä sähköpostia osoitteeseen [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Kaikki usein kysytyt kysymykset (englanniksi)](https://lilydesignsystem.com/faq/)

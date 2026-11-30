@@ -303,3 +303,5 @@ Raglenow dyffrans a'n jeves othomow kummyas dyffrans. BSD ha MIT yw leth, Apache
 Fatell dhrederevav gwall po govyn perthynas?
 
 Igorewgh mater war an gwithva GitHub, po danvonewgh ebost dhe [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Oll an govynnow menowgh govynnys (yn Sowsnek)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Lily стремится охватить паттерны, нужные боль
 Как сообщить об ошибке или предложить функцию?
 
 Откройте обращение в репозитории GitHub или напишите на [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Все частые вопросы (на английском)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Proyèk sing béda duwé kabutuhan lisènsi sing béda. BSD lan MIT iku permisif
 Kepriyé carané nglaporaké bug utawa njaluk fitur?
 
 Bukak issue ing repositori GitHub, utawa kirim email menyang [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Kabèh pitakonan sing kerep ditakokaké (basa Inggris)](https://lilydesignsystem.com/faq/)

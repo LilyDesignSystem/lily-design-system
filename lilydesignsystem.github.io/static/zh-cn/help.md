@@ -303,3 +303,5 @@ Lily 的目标是覆盖大多数应用所需的模式，而不强迫你从零构
 我该如何报告缺陷或请求新功能？
 
 在 GitHub 仓库提交议题，或发邮件至 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com)。
+
+[全部常见问题（英文）](https://lilydesignsystem.com/faq/)

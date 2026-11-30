@@ -303,3 +303,5 @@ npm 패키지가 있나요?
 버그를 보고하거나 기능을 요청하려면 어떻게 하나요?
 
 GitHub 저장소에서 이슈를 열거나 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com)으로 이메일을 보내 주세요.
+
+[자주 묻는 질문 전체(영어)](https://lilydesignsystem.com/faq/)

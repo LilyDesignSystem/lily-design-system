@@ -303,3 +303,5 @@ Các dự án khác nhau có nhu cầu giấy phép khác nhau. BSD và MIT cho 
 Làm sao để báo lỗi hoặc yêu cầu tính năng?
 
 Mở một issue trên kho GitHub, hoặc gửi email tới [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Tất cả câu hỏi thường gặp (bằng tiếng Anh)](https://lilydesignsystem.com/faq/)

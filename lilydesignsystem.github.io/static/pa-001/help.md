@@ -303,3 +303,5 @@ Lily ਦਾ ਉਦੇਸ਼ ਉਹ ਪੈਟਰਨ ਕਵਰ ਕਰਨਾ ਹੈ
 ਮੈਂ ਬੱਗ ਦੀ ਰਿਪੋਰਟ ਜਾਂ ਵਿਸ਼ੇਸ਼ਤਾ ਦੀ ਬੇਨਤੀ ਕਿਵੇਂ ਕਰਾਂ?
 
 GitHub ਰਿਪੋਜ਼ਟਰੀ ਉੱਤੇ issue ਖੋਲ੍ਹੋ, ਜਾਂ ਈਮੇਲ ਕਰੋ [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[ਸਾਰੇ ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ (ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ)](https://lilydesignsystem.com/faq/)

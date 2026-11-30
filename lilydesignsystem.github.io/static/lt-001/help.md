@@ -303,3 +303,5 @@ Skirtingi projektai turi skirtingus licencijavimo poreikius. BSD ir MIT yra leid
 Kaip pranešti apie klaidą ar paprašyti funkcijos?
 
 Atidarykite issue GitHub saugykloje arba rašykite el. paštu [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Visi dažnai užduodami klausimai (anglų kalba)](https://lilydesignsystem.com/faq/)

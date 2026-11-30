@@ -303,3 +303,5 @@ Dažādiem projektiem ir dažādas licencēšanas vajadzības. BSD un MIT ir pie
 Kā ziņot par kļūdu vai pieprasīt funkciju?
 
 Atveriet issue GitHub krātuvē vai rakstiet uz [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Visi bieži uzdotie jautājumi (angļu valodā)](https://lilydesignsystem.com/faq/)

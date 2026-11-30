@@ -303,3 +303,5 @@ Verschillende projecten hebben verschillende licentiebehoeften. BSD en MIT zijn 
 Hoe meld ik een bug of vraag ik een functie aan?
 
 Open een issue in de GitHub-repository, of mail naar [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Alle veelgestelde vragen (in het Engels)](https://lilydesignsystem.com/faq/)

@@ -517,4 +517,6 @@ cd lily-design-system/lily-design-system-svelte-theme-picker`}</code></pre>
       <a href="mailto:joel@joelparkerhenderson.com">joel@joelparkerhenderson.com</a>.
     </p>
   </details>
+
+  <p><a href="/faq/">All the frequently asked questions</a></p>
 </section>

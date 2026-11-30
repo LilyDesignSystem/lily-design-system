@@ -303,3 +303,5 @@ Różne projekty mają różne potrzeby licencyjne. BSD i MIT są liberalne, Apa
 Jak zgłosić błąd lub poprosić o funkcję?
 
 Otwórz zgłoszenie w repozytorium GitHub lub napisz na [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Wszystkie często zadawane pytania (po angielsku)](https://lilydesignsystem.com/faq/)

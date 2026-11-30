@@ -303,3 +303,5 @@ Različiti projekti imaju različite licencne potrebe. BSD i MIT su permisivne, 
 Kako prijaviti grešku ili zatražiti značajku?
 
 Otvorite issue u GitHub repozitoriju ili pošaljite e-poštu na [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Sva česta pitanja (na engleskom)](https://lilydesignsystem.com/faq/)

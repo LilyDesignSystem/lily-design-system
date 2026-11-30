@@ -303,3 +303,5 @@ Lily цели да покрие шаблоните, от които се нуж�
 Как да докладвам грешка или да поискам функция?
 
 Отворете issue в хранилището на GitHub или пишете на [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Всички често задавани въпроси (на английски)](https://lilydesignsystem.com/faq/)

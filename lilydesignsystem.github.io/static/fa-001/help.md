@@ -303,3 +303,5 @@ Lily می‌خواهد الگوهایی را که بیشتر برنامه‌ها
 چگونه اشکالی را گزارش یا قابلیتی را درخواست کنم؟
 
 یک issue در مخزن GitHub باز کنید، یا ایمیل بزنید به [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[همهٔ پرسش‌های متداول (به انگلیسی)](https://lilydesignsystem.com/faq/)

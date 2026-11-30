@@ -303,3 +303,5 @@ Rôzne projekty majú rôzne licenčné potreby. BSD a MIT sú permisívne, Apac
 Ako nahlásiť chybu alebo požiadať o funkciu?
 
 Otvorte issue v repozitári GitHub, alebo pošlite e-mail na [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Všetky časté otázky (v angličtine)](https://lilydesignsystem.com/faq/)

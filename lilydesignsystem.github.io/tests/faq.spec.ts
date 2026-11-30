@@ -36,3 +36,13 @@ test("Getting started links to the FAQ", async ({ page }) => {
     await page.getByRole("link", { name: "frequently asked questions" }).click();
     await expect(page).toHaveURL(/\/faq\/$/);
 });
+
+test("Help links to the FAQ, in English and in a translation", async ({ page }) => {
+    await page.goto("/help/");
+    await page.getByRole("link", { name: "All the frequently asked questions" }).click();
+    await expect(page).toHaveURL(/\/faq\/$/);
+    await page.goto("/de-001/help/");
+    await expect(
+        page.getByRole("link", { name: "Alle häufig gestellten Fragen (auf Englisch)" }),
+    ).toHaveAttribute("href", "/faq/");
+});

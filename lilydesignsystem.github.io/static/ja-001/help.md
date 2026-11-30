@@ -303,3 +303,5 @@ npm パッケージはありますか？
 バグを報告したり、機能を要望したりするには？
 
 GitHub リポジトリで issue を開くか、 [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com) にメールしてください。
+
+[よくある質問の一覧（英語）](https://lilydesignsystem.com/faq/)

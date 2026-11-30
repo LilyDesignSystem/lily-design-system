@@ -303,3 +303,5 @@ Proyek yang berbeda memiliki kebutuhan lisensi yang berbeda. BSD dan MIT bersifa
 Bagaimana cara melaporkan bug atau meminta fitur?
 
 Buka isu di repositori GitHub, atau kirim surel ke [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[Semua pertanyaan umum (dalam bahasa Inggris)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ npm প্যাকেজ আছে কি?
 আমি কীভাবে বাগ জানাব বা কোনো ফিচার চাইব?
 
 GitHub রিপোজিটরিতে একটি ইস্যু খুলুন, অথবা [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com)-এ ইমেল করুন।
+
+[সব প্রায়শই জিজ্ঞাসিত প্রশ্ন (ইংরেজিতে)](https://lilydesignsystem.com/faq/)

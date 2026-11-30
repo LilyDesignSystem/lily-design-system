@@ -303,3 +303,5 @@ Verschidde Projete hunn ënnerschiddlech Lizenzbedierfnesser. BSD a MIT si permi
 Wéi mellen ech e Feeler oder froen eng Funktioun un?
 
 Maacht en Issue am GitHub-Repository op, oder schéckt eng E-Mail un [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[All dacks gestallt Froen (op Englesch)](https://lilydesignsystem.com/faq/)

@@ -303,3 +303,5 @@ Different projects get different license needs. BSD and MIT dey permissive, Apac
 How I go report bug or request feature?
 
 Open issue for di GitHub repository, or email [joel@joelparkerhenderson.com](mailto:joel@joelparkerhenderson.com).
+
+[All di questions wey people dey ask well-well (for English)](https://lilydesignsystem.com/faq/)
