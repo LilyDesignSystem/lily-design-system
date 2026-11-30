@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// bin/check-lockfiles — every pnpm-lock.yaml agrees with the package.json files it locks (tasks.md P48-T15).
+//
+// A dependency added to package.json without a fresh install, or a range changed by hand, leaves the lockfile behind:
+// CI's frozen install then fails, or a release publishes against versions nobody tested. For each tracked
+// pnpm-lock.yaml, each importer (the lockfile's own directory is ".", a workspace member is its relative path) must
+// list exactly the dependencies, devDependencies and optionalDependencies of that directory's package.json, each with
+// the same specifier, or, where the lockfile's overrides pin that name (pnpm-workspace.yaml's overrides), the override,
+// which is what pnpm records. It reads the lockfile's overrides and importers sections as text, so it needs no install.
+//
+// Usage: bin/check-lockfiles   (in bin/test)
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const top = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+const SECTIONS = ["dependencies", "devDependencies", "optionalDependencies"];
+
+/** The importers of a v9 lockfile: { importerPath: { section: { name: specifier } } }. */
+function importers(text) {
+    const out = {};
+    const lines = text.split("\n");
+    let i = lines.findIndex((l) => l === "importers:");
+    if (i < 0) return out;
+    let importer = null,
+        section = null,
+        name = null;
+    for (i++; i < lines.length; i++) {
+        const line = lines[i];
+        if (line.trim() === "") continue;
+        if (!line.startsWith(" ")) break; // the next top-level key ends the section
+        const indent = line.length - line.trimStart().length;
+        const body = line.trim();
+        const unquote = (s) => s.replace(/^'(.*)'$/, "$1").replace(/^"(.*)"$/, "$1");
+        if (indent === 2) {
+            importer = unquote(body.replace(/:$/, ""));
+            out[importer] = {};
+            section = name = null;
+        } else if (indent === 4 && importer !== null) {
+            section = body.replace(/:$/, "");
+            out[importer][section] = {};
+            name = null;
+        } else if (indent === 6 && section) {
+            name = unquote(body.replace(/:$/, ""));
+            out[importer][section][name] = undefined;
+        } else if (indent === 8 && name && body.startsWith("specifier: ")) {
+            out[importer][section][name] = unquote(body.slice("specifier: ".length));
+        }
+    }
+    return out;
+}
+
+/** A lockfile's top-level overrides for a bare package name ("vite: 8.3.5"), not the scoped forms ("a@<2", "a>b"). */
+function overrides(text) {
+    const out = {};
+    const m = text.match(/\noverrides:\n((?:  .*\n)+)/);
+    if (!m) return out;
+    for (const line of m[1].split("\n")) {
+        const kv = line.match(/^  ('?)(@?[^@>:'\s]+)\1: (.+)$/);
+        if (kv) out[kv[2]] = kv[3].replace(/^'(.*)'$/, "$1");
+    }
+    return out;
+}
+
+const lockfiles = execFileSync("git", ["ls-files", "*pnpm-lock.yaml", "pnpm-lock.yaml"], {
+    cwd: top,
+    encoding: "utf8",
+})
+    .split("\n")
+    .filter(Boolean);
+const problems = [];
+let compared = 0;
+for (const lock of lockfiles) {
+    const dir = path.dirname(lock);
+    const text = fs.readFileSync(path.join(top, lock), "utf8");
+    const locked = importers(text);
+    const pinned = overrides(text);
+    for (const [importer, sections] of Object.entries(locked)) {
+        const pkgPath = path.join(top, dir, importer, "package.json");
+        const where = path.relative(top, pkgPath);
+        if (!fs.existsSync(pkgPath)) {
+            problems.push(`${lock}: importer ${importer} has no package.json`);
+            continue;
+        }
+        const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+        compared++;
+        for (const section of SECTIONS) {
+            const want = pkg[section] ?? {};
+            const have = sections[section] ?? {};
+            for (const [name, given] of Object.entries(want)) {
+                const spec = pinned[name] ?? given;
+                if (!(name in have))
+                    problems.push(`${where}: ${section}.${name} ${spec} is not in ${lock}`);
+                else if (have[name] !== spec)
+                    problems.push(
+                        `${where}: ${section}.${name} is ${spec}, ${lock} has ${have[name]}`,
+                    );
+            }
+            for (const name of Object.keys(have))
+                if (!(name in want))
+                    problems.push(
+                        `${where}: ${lock} locks ${section}.${name}, which package.json no longer has`,
+                    );
+        }
+    }
+}
+for (const p of problems.slice(0, 40)) console.log("FAIL " + p);
+if (problems.length > 40) console.log(`... and ${problems.length - 40} more`);
+if (problems.length) {
+    console.log(
+        `check-lockfiles: ${problems.length} problem(s); run pnpm install in each directory named`,
+    );
+    process.exit(1);
+}
+console.log(`check-lockfiles: OK (${lockfiles.length} lockfiles, ${compared} package.json files)`);
