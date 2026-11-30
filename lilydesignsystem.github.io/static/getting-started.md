@@ -14,6 +14,8 @@ A small sign-up form: a visible label tied to an email input, and a submit butto
 
 Every user-facing string, the label and the button text, is yours too, so the same code works in any language.
 
+New to Lily? The [frequently asked questions](https://lilydesignsystem.com/faq/) answer what people ask first: trying a component with nothing installed, which package to install, why a component looks unstyled, and where to get help.
+
 ## Pick your framework
 
 - [React](#react), [Vue](#vue), [Svelte](#svelte), [Solid](#solid), [Angular](#angular)

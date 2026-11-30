@@ -99,6 +99,7 @@ for f in {f for f in tree(site, "*.css") if len(f.parts) == 1} - set(css):
     problems.append(f"not in themes/: {(site / f).relative_to(top)}")
 for name in ("NEWS.md", "plan.md"):
     same(top / name, top / "lilydesignsystem.github.io/src/lib/content" / name)
+same(top / "docs/faq/index.md", top / "lilydesignsystem.github.io/src/lib/content/FAQ.md")
 for name in NAMES:
     file = vendored / f"{name}.js"
     text = file.read_text(encoding="utf-8") if file.is_file() else ""
@@ -160,6 +161,8 @@ rsync -a --delete --include='*.css' --exclude='*' "$top/themes/" "$top/lilydesig
 mkdir -p "$top/lilydesignsystem.github.io/src/lib/content"
 cp "$top/NEWS.md" "$top/lilydesignsystem.github.io/src/lib/content/NEWS.md"
 cp "$top/plan.md" "$top/lilydesignsystem.github.io/src/lib/content/plan.md"
+# The /faq route renders docs/faq/index.md the same way (tasks.md P53-T9).
+cp "$top/docs/faq/index.md" "$top/lilydesignsystem.github.io/src/lib/content/FAQ.md"
 
 # Preserve the docs site's standalone component documentation without allowing
 # its per-route hand-off copies to drift from the canonical component docs.

@@ -33,6 +33,11 @@
         Every user-facing string, the label and the button text, is yours too, so the same code
         works in any language.
     </p>
+    <p>
+        New to Lily? The <a href="/faq/">frequently asked questions</a> answer what people ask first:
+        trying a component with nothing installed, which package to install, why a component looks unstyled,
+        and where to get help.
+    </p>
 
     <h2>Pick your framework</h2>
     <ul>
