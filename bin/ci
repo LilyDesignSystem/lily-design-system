@@ -18,7 +18,8 @@
 # GitHub runs cannot drift: the YAML keeps only the setup (checkout, Node, pnpm, .NET, caches, Playwright browsers).
 #
 # Locally, `consumer-smoke` refuses to run unless CI is set or LILY_CI_ALLOW_CONSUMER_SMOKE=1: it runs `npm install` inside
-# pnpm projects and then deletes their node_modules, which would wreck a working checkout. Run it in a fresh worktree.
+# pnpm projects and then deletes their node_modules, which would wreck a working checkout. Run it in a fresh worktree; with
+# the override set, it still refuses a checkout where any of those projects already has node_modules (tasks.md P48-T15).
 # Playwright browsers are assumed installed (`pnpm exec playwright install chromium firefox webkit` in each app).
 
 set -uo pipefail
@@ -377,6 +378,13 @@ alpine_examples() {
 
 job_alpine_examples() { step "alpine-examples" alpine_examples; }
 
+# The directories consumer-smoke installs into and then empties, one per line.
+consumer_smoke_dirs() {
+    local dir framework
+    for dir in angular svelte react vue; do echo "lily-design-system-$dir-headless"; done
+    for framework in svelte react vue angular html nunjucks web-components; do bin/list-helper-packages "$framework"; done
+}
+
 consumer_smoke() {
     local dir framework d
     # npm, not the projects' pnpm, to install as a real consumer would. --legacy-peer-deps sidesteps an npm Arborist crash
@@ -404,6 +412,17 @@ job_consumer_smoke() {
         echo "worktree with LILY_CI_ALLOW_CONSUMER_SMOKE=1, or leave it to CI." >&2
         record "consumer-smoke" "skipped (local)" 0
         return 0
+    fi
+    # It deletes each target's node_modules when done, so a checkout that has installs there is refused, never emptied
+    # (tasks.md P48-T15). A fresh worktree has none; CI's checkout has none either, so the guard holds there too.
+    local installed
+    installed="$(consumer_smoke_dirs | while read -r d; do [ -d "$d/node_modules" ] && echo "$d"; done)"
+    if [ -n "$installed" ]; then
+        echo "consumer-smoke: refused. These already have node_modules, which it would delete; run it in a fresh worktree:" >&2
+        printf '%s\n' "$installed" | head -5 | sed 's/^/  /' >&2
+        [ "$(printf '%s\n' "$installed" | wc -l)" -gt 5 ] && echo "  and $(($(printf '%s\n' "$installed" | wc -l) - 5)) more" >&2
+        record "consumer-smoke" "refused (installs present)" 0
+        return 1
     fi
     # A pass is recorded for this commit in the git directory every worktree shares, so the publish gate of another checkout of
     # it can see it (tasks.md P48-T6). Only from a tree that was clean: the run itself leaves npm lockfiles behind.
