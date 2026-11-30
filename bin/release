@@ -94,8 +94,9 @@ const onNpm = (p) => {
     const r = spawnSync("npm", ["view", `${p.name}@${p.version}`, "version"], { encoding: "utf8" });
     return r.status === 0 && r.stdout.trim() === p.version;
 };
-// A package bin/check-package-metadata records as not yet published (the Alpine helpers, MAUI) is held back by decision, not
-// forgotten: it is listed with its reason and left out, until that record is removed with its first release.
+// A package bin/check-package-metadata records as not yet published (the six Alpine helpers, MAUI) has never been released
+// and no publish script covers it yet; the record gives no other reason. It is listed with that record and left out, so it
+// does not stop every other release, until its first release removes the record.
 const notYet = JSON.parse(
     fs.readFileSync(path.join(top, "bin/check-package-metadata.changelog-allow.json"), "utf8"),
 );
