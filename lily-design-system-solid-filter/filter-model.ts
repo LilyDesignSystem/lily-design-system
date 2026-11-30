@@ -411,16 +411,45 @@ type PartialLength = (typeof PARTIAL_LENGTHS)[number];
  */
 export type PartialDateAtom = {
     length: PartialLength;
-    relations: ("<" | "=" | ">")[];
+    relations: PartialDateRelations;
     key: string;
 };
 
-/** A condition on one row's text: an atom, a blank value, or `any` / `all` of other conditions (`any: []` never holds). */
+/** How a row's text stands to the cut date. */
+export type PartialDateRelation = "<" | "=" | ">";
+
+/**
+ * One or two relations, never none or all three: none is no text and all three is any text of that length, and no output
+ * needs to write either (tasks.md P48-T13). A writer given either throws `FilterError`.
+ */
+export type PartialDateRelations = [PartialDateRelation] | [PartialDateRelation, PartialDateRelation];
+
+/** A list with at least one member. */
+export type NonEmptyList<T> = [T, ...T[]];
+
+/**
+ * A condition on one row's text: an atom, a blank value, or `any` / `all` of other conditions. A list is never empty: an empty
+ * `any` or `all` has no clause an output could write, so a writer, or `partialDateHolds`, given one throws `FilterError`.
+ */
 export type PartialDateCondition =
     | { atom: PartialDateAtom }
     | { blank: true }
-    | { any: PartialDateCondition[] }
-    | { all: PartialDateCondition[] };
+    | { any: NonEmptyList<PartialDateCondition> }
+    | { all: NonEmptyList<PartialDateCondition> };
+
+/** The relations of an atom, refused unless there are one or two different ones (no fallback: the caller's value is wrong). */
+function checkedRelations(relations: readonly unknown[]): PartialDateRelations {
+    const known = relations.every((r) => r === "<" || r === "=" || r === ">");
+    if (!known || relations.length < 1 || relations.length > 2 || new Set(relations).size !== relations.length)
+        throw new FilterError(`a partial-date atom needs one or two different relations, not ${JSON.stringify(relations)}`);
+    return relations as PartialDateRelations;
+}
+
+/** The list of an `any` or `all` condition, refused when empty. */
+function checkedList(list: readonly PartialDateCondition[]): NonEmptyList<PartialDateCondition> {
+    if (list.length === 0) throw new FilterError("a partial-date `any` or `all` condition needs at least one condition");
+    return list as NonEmptyList<PartialDateCondition>;
+}
 
 /** When a partial-date rule is definitely true and when definitely false. A row in neither "cannot tell", and never matches. */
 export type PartialDateRails = { whenTrue: PartialDateCondition; whenFalse: PartialDateCondition };
@@ -444,8 +473,8 @@ function boundRails(op: Bound, date: string): PartialDateRails {
         const last =
             length === 10 ||
             (length === 7 ? day === lastDayOfMonth(year, month) : month === 12 && day === 31);
-        const t: ("<" | "=" | ">")[] = [];
-        const f: ("<" | "=" | ">")[] = [];
+        const t: PartialDateRelation[] = [];
+        const f: PartialDateRelation[] = [];
         switch (op) {
             case "lt": // true when every day of the row is before the date, false when none is
                 t.push("<");
@@ -472,11 +501,11 @@ function boundRails(op: Bound, date: string): PartialDateRails {
                 f.push("<", ">");
                 break;
         }
-        if (t.length) whenTrue.push({ atom: { length, relations: t, key } });
+        if (t.length) whenTrue.push({ atom: { length, relations: checkedRelations(t), key } });
         // Every operator rules out some row of every length, so f is never empty.
-        whenFalse.push({ atom: { length, relations: f, key } });
+        whenFalse.push({ atom: { length, relations: checkedRelations(f), key } });
     }
-    return { whenTrue: { any: whenTrue }, whenFalse: { any: whenFalse } };
+    return { whenTrue: { any: checkedList(whenTrue) }, whenFalse: { any: checkedList(whenFalse) } };
 }
 
 /** The two rails of a comparison rule on a `partial-date` field. Negation swaps them, so "cannot tell" stays "cannot tell". */
@@ -513,15 +542,16 @@ export function partialDateRails(rule: FilterRule): PartialDateRails {
     }
 }
 
-/** Whether a row's value satisfies a condition. */
+/** Whether a row's value satisfies a condition. Throws `FilterError` for an empty list or an atom without one or two relations. */
 export function partialDateHolds(condition: PartialDateCondition, raw: unknown): boolean {
     if ("blank" in condition) return isBlank(raw);
-    if ("any" in condition) return condition.any.some((c) => partialDateHolds(c, raw));
-    if ("all" in condition) return condition.all.every((c) => partialDateHolds(c, raw));
-    const { length, relations, key } = condition.atom;
+    if ("any" in condition) return checkedList(condition.any).some((c) => partialDateHolds(c, raw));
+    if ("all" in condition) return checkedList(condition.all).every((c) => partialDateHolds(c, raw));
+    const { length, key } = condition.atom;
+    const relations = checkedRelations(condition.atom.relations);
     if (!isPartialDate(raw) || raw.length !== length) return false;
     const relation = raw < key ? "<" : raw > key ? ">" : "=";
-    return relations.includes(relation);
+    return (relations as PartialDateRelation[]).includes(relation);
 }
 
 /** Whether a rule needs the three-valued rails: a comparison on a `partial-date` field. */
@@ -814,11 +844,12 @@ function writeRails<T>(
 }
 
 /**
- * The comparison a set of relations makes. `boundRails` gives an atom one or two relations, never all three, and every list
- * it builds has at least one member, so the writers below need no case for "any text of that length" or for an empty list.
+ * The comparison a set of relations makes. The types allow only one or two relations and non-empty lists, and the writers
+ * check both again (`checkedRelations`, `checkedList`), so a value the types rule out is refused, never written wrongly.
  */
-function relationOperator(relations: ("<" | "=" | ">")[]): "<" | "=" | ">" | "<=" | ">=" | "<>" {
-    const has = (r: "<" | "=" | ">") => relations.includes(r);
+function relationOperator(relations: PartialDateRelations): "<" | "=" | ">" | "<=" | ">=" | "<>" {
+    const checked = checkedRelations(relations) as PartialDateRelation[];
+    const has = (r: PartialDateRelation) => checked.includes(r);
     if (has("<") && has("=")) return "<=";
     if (has(">") && has("=")) return ">=";
     if (has("<") && has(">")) return "<>";
@@ -964,7 +995,7 @@ export function toSql(
             const shape = `${column} LIKE '${LENGTH_PATTERN[c.atom.length]}'`;
             return `(${shape} AND ${column} ${op} ${bind(c.atom.key)})`;
         }
-        const list = "any" in c ? c.any : c.all;
+        const list = checkedList("any" in c ? c.any : c.all);
         const parts = list.map((x) => condition(x, field));
         return parts.length === 1 ? parts[0] : `(${parts.join("any" in c ? " OR " : " AND ")})`;
     };
@@ -1066,7 +1097,7 @@ export function toMongo(
                 op === "=" ? { [key]: c.atom.key } : { [key]: { [MONGO_OP[op]]: c.atom.key } };
             return { $and: [shape, compare] };
         }
-        const list = "any" in c ? c.any : c.all;
+        const list = checkedList("any" in c ? c.any : c.all);
         const parts = list.map((x) => condition(x, field));
         return parts.length === 1 ? parts[0] : { ["any" in c ? "$or" : "$and"]: parts };
     };
@@ -1168,7 +1199,7 @@ export function toOData(group: FilterGroup, fields: readonly FilterField[]): str
             const shape = `length(${name}) eq ${c.atom.length}`;
             return `(${shape} and ${name} ${ODATA_OP[op]} ${odataString(c.atom.key)})`;
         }
-        const list = "any" in c ? c.any : c.all;
+        const list = checkedList("any" in c ? c.any : c.all);
         const parts = list.map((x) => condition(x, field));
         return parts.length === 1 ? parts[0] : `(${parts.join("any" in c ? " or " : " and ")})`;
     };

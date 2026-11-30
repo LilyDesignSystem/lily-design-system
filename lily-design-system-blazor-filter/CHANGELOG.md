@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Changed:** the partial-date conditions refuse what no output can write (tasks.md P48-T13): `PartialDateAtom` throws `FilterException` for a length other than 4, 7 or 10 or relations other than one of the six operators, `AnyCondition` and `AllCondition` for an empty list, and `PartialDateCondition` has no public constructor; the writers no longer fall back to `<>` for an unknown relation.
+
 ## 0.3.0 — 2026-11-24
 
 - **Added:** a summary line and a remove-all button (tasks.md P40-T10): `FilterLabels.Summary`, `ClearAll` and `AllRemoved`, from `ToFilterLabels()` too; `FilterModel.ClearFilter`.

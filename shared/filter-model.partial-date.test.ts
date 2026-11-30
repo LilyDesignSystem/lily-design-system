@@ -5,7 +5,9 @@ import fc from "fast-check";
 import { describe, expect, test } from "vitest";
 
 import {
+    FilterError,
     isPartialDate,
+    partialDateHolds,
     operatorsFor,
     partialDateRails,
     ruleIssue,
@@ -18,6 +20,7 @@ import {
     type FilterNode,
     type FilterOperator,
     type FilterRule,
+    type PartialDateCondition,
 } from "./filter-model";
 
 const PARTIAL: FilterField = { id: "onset", label: "Onset", type: "partial-date" };
@@ -439,5 +442,26 @@ describe("mixed with ordinary conditions", () => {
         expect(() => partialDateRails(rule("contains", "2019"))).toThrow(
             "not a comparison operator",
         );
+    });
+
+    // tasks.md P48-T13 (quality review finding 14): a condition the types rule out is refused, never written or read wrongly.
+    // The types reject both at compile time; these are what an untyped JavaScript caller gets.
+    test("a condition with an empty list or three relations is refused", () => {
+        const emptyAny = { any: [] } as unknown as PartialDateCondition;
+        const emptyAll = { all: [] } as unknown as PartialDateCondition;
+        const three = { atom: { length: 4, relations: ["<", "=", ">"], key: "2019" } } as unknown as PartialDateCondition;
+        const none = { atom: { length: 4, relations: [], key: "2019" } } as unknown as PartialDateCondition;
+        const twice = { atom: { length: 4, relations: ["<", "<"], key: "2019" } } as unknown as PartialDateCondition;
+        for (const c of [emptyAny, emptyAll, three, none, twice])
+            expect(() => partialDateHolds(c, "2019")).toThrow(FilterError);
+        expect(() => partialDateHolds({ any: [emptyAny] }, "2019")).toThrow(FilterError);
+    });
+
+    test("a well-formed condition still holds as before", () => {
+        const c: PartialDateCondition = { atom: { length: 4, relations: ["<", "="], key: "2019" } };
+        expect(partialDateHolds(c, "2018")).toBe(true);
+        expect(partialDateHolds(c, "2019")).toBe(true);
+        expect(partialDateHolds(c, "2020")).toBe(false);
+        expect(partialDateHolds({ any: [{ blank: true }] }, "")).toBe(true);
     });
 });

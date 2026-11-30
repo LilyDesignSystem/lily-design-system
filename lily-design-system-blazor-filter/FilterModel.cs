@@ -447,15 +447,46 @@ public static class FilterModel
     private static readonly int[] PartialLengths = { 4, 7, 10 };
 
     /// <summary>The row's text has <see cref="Length"/> characters and stands in one of <see cref="Relations"/> ('&lt;', '=', '&gt;')
-    /// to <see cref="Key"/>, the rule's date cut to that length.</summary>
-    public sealed record PartialDateAtom(int Length, string Relations, string Key);
+    /// to <see cref="Key"/>, the rule's date cut to that length.
+    /// A length other than 4, 7 or 10, or relations other than one of the six operators, throws <see cref="FilterException"/>:
+    /// no writer is left to write a value it cannot (tasks.md P48-T13).</summary>
+    public sealed record PartialDateAtom
+    {
+        public PartialDateAtom(int length, string relations, string key)
+        {
+            if (length is not (4 or 7 or 10)) throw new FilterException($"a partial-date atom's length is 4, 7 or 10, not {length}");
+            if (relations is not ("<" or "<=" or ">" or ">=" or "=" or "<>"))
+                throw new FilterException($"a partial-date atom needs one or two relations, not \"{relations}\"");
+            Length = length;
+            Relations = relations;
+            Key = key ?? throw new FilterException("a partial-date atom needs a key");
+        }
+        public int Length { get; }
+        public string Relations { get; }
+        public string Key { get; }
+    }
 
-    /// <summary>A condition on one row's text: an atom, a blank value, or any / all of other conditions.</summary>
-    public abstract record PartialDateCondition;
+    /// <summary>A condition on one row's text: an atom, a blank value, or any / all of other conditions. Only the four below
+    /// exist (the constructor is not public), and an empty any or all throws <see cref="FilterException"/>.</summary>
+    public abstract record PartialDateCondition
+    {
+        private protected PartialDateCondition() { }
+    }
     public sealed record AtomCondition(PartialDateAtom Atom) : PartialDateCondition;
     public sealed record BlankCondition : PartialDateCondition;
-    public sealed record AnyCondition(IReadOnlyList<PartialDateCondition> Items) : PartialDateCondition;
-    public sealed record AllCondition(IReadOnlyList<PartialDateCondition> Items) : PartialDateCondition;
+    public sealed record AnyCondition : PartialDateCondition
+    {
+        public AnyCondition(IReadOnlyList<PartialDateCondition> items) => Items = NonEmpty(items);
+        public IReadOnlyList<PartialDateCondition> Items { get; }
+    }
+    public sealed record AllCondition : PartialDateCondition
+    {
+        public AllCondition(IReadOnlyList<PartialDateCondition> items) => Items = NonEmpty(items);
+        public IReadOnlyList<PartialDateCondition> Items { get; }
+    }
+
+    private static IReadOnlyList<PartialDateCondition> NonEmpty(IReadOnlyList<PartialDateCondition> items)
+        => items is { Count: > 0 } ? items : throw new FilterException("a partial-date any or all condition needs at least one condition");
 
     /// <summary>When a partial-date rule is definitely true and when definitely false; a row in neither never matches.</summary>
     public sealed record PartialDateRailsResult(PartialDateCondition WhenTrue, PartialDateCondition WhenFalse);
@@ -516,7 +547,7 @@ public static class FilterModel
         AllCondition all => all.Items.All(c => Holds(c, raw)),
         AtomCondition { Atom: var a } => raw is string s && IsPartialDate(s) && s.Length == a.Length
             && RelationHolds(a.Relations, string.CompareOrdinal(s, a.Key)),
-        _ => false,
+        _ => throw new FilterException("not a partial-date condition"),
     };
 
     // The relations are written as an operator ("<", "<=", "<>", ...); the comparison's sign picks which hold.
@@ -528,7 +559,7 @@ public static class FilterModel
         ">=" => sign >= 0,
         "=" => sign == 0,
         "<>" => sign != 0,
-        _ => false,
+        _ => throw new FilterException("not a partial-date relation"),
     };
 
     private static bool IsPartialComparison(FilterRule rule, FilterField? field)
@@ -858,7 +889,7 @@ public static class FilterModel
                 case AtomCondition { Atom: var a }:
                     var shape = Obj(key, Obj("$regex", $"^.{{{a.Length}}}$"));
                     var compare = a.Relations == "=" ? Obj(key, a.Key)
-                        : Obj(key, Obj(a.Relations switch { "<" => "$lt", ">" => "$gt", "<=" => "$lte", ">=" => "$gte", _ => "$ne" }, a.Key));
+                        : Obj(key, Obj(a.Relations switch { "<" => "$lt", ">" => "$gt", "<=" => "$lte", ">=" => "$gte", "<>" => "$ne", _ => throw new FilterException("not a partial-date relation") }, a.Key));
                     return Obj("$and", new JsonArray(shape, compare));
                 default:
                     var any = c is AnyCondition;
@@ -929,7 +960,7 @@ public static class FilterModel
             {
                 case BlankCondition: return $"({name} eq null or {name} eq '')";
                 case AtomCondition { Atom: var a }:
-                    var op = a.Relations switch { "<" => "lt", ">" => "gt", "=" => "eq", "<=" => "le", ">=" => "ge", _ => "ne" };
+                    var op = a.Relations switch { "<" => "lt", ">" => "gt", "=" => "eq", "<=" => "le", ">=" => "ge", "<>" => "ne", _ => throw new FilterException("not a partial-date relation") };
                     return $"(length({name}) eq {a.Length} and {name} {op} {ODataString(a.Key)})";
                 default:
                     var any = c is AnyCondition;

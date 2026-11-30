@@ -112,4 +112,18 @@ public class FilterModelPartialDateTests
     {
         Assert.Equal("(\"onset\" IS NULL OR \"onset\" = '')", FilterModel.ToSql(One("is-empty"), Fields).Sql);
     }
+
+    // tasks.md P48-T13 (quality review finding 14): a condition no writer can write cannot be made, so none is written wrongly.
+    [Fact]
+    public void A_condition_no_writer_can_write_cannot_be_made()
+    {
+        Assert.Throws<FilterException>(() => new FilterModel.AnyCondition(new List<FilterModel.PartialDateCondition>()));
+        Assert.Throws<FilterException>(() => new FilterModel.AllCondition(new List<FilterModel.PartialDateCondition>()));
+        Assert.Throws<FilterException>(() => new FilterModel.PartialDateAtom(4, "<=>", "2019"));
+        Assert.Throws<FilterException>(() => new FilterModel.PartialDateAtom(4, "", "2019"));
+        Assert.Throws<FilterException>(() => new FilterModel.PartialDateAtom(5, "<", "20190"));
+        var atom = new FilterModel.PartialDateAtom(7, "<=", "2019-06");
+        Assert.Equal("<=", atom.Relations);
+        Assert.Single(new FilterModel.AnyCondition(new[] { new FilterModel.BlankCondition() }).Items);
+    }
 }
