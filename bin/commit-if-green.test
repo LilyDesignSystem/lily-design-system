@@ -15,7 +15,10 @@ printf '#!/usr/bin/env bash\nexit "${FAKE_TEST_EXIT:-0}"\n' > bin/test
 mkdir -p node_modules/.bin
 printf '#!/usr/bin/env bash\nexit "${FAKE_PRETTIER_EXIT:-0}"\n' > node_modules/.bin/prettier
 echo node_modules > .gitignore
-chmod +x bin/test bin/commit-if-green node_modules/.bin/prettier
+printf '#!/usr/bin/env bash\nexit "${FAKE_CSPELL_EXIT:-0}"\n' > fake-cspell
+echo fake-cspell >> .gitignore
+export COMMIT_IF_GREEN_CSPELL="$PWD/fake-cspell"
+chmod +x bin/test bin/commit-if-green node_modules/.bin/prettier fake-cspell
 echo base > a.md
 git add -A
 git commit -q -m base
@@ -36,6 +39,10 @@ echo changed > a.md
 if FAKE_PRETTIER_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/null 2>&1; then fail "a failing format check exited 0"; fi
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing format check made a commit"
 [ -z "$(git diff --cached --name-only)" ] || fail "a failing format check left something staged"
+
+if FAKE_CSPELL_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/null 2>&1; then fail "a failing spell check exited 0"; fi
+[ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing spell check made a commit"
+[ -z "$(git diff --cached --name-only)" ] || fail "a failing spell check left something staged"
 
 FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.md > /dev/null
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "a passing bin/test made no commit"

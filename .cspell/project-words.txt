@@ -549,3 +549,4 @@ artboard
 Sider
 textareas
 navbars
+afrigov
