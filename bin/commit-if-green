@@ -4,7 +4,8 @@
 # Runs bin/test, and bin/ci --job coverage-floor when a change touches the Svelte headless library, the Blazor headless
 # library or shared/ (CI fails above coverage-floor.tsv, and bin/test does not run it). Only if every check exits 0 does it
 # stage the paths given, and only those, and commit them. A failing check leaves no commit and nothing staged, so a shared
-# working tree with another session's edits is safe.
+# working tree with another session's edits is safe. First it runs the repository's Prettier in --check mode over the paths
+# given, because CI's lint job does and bin/test does not (2026-11-30: fb10a6154 went green here and red in CI on format).
 #
 # Usage: bin/commit-if-green -m "message" [--push] [--no-coverage] -- path [path ...]
 #        bin/commit-if-green -F message-file [--push] -- path [path ...]
@@ -33,6 +34,21 @@ if [ "$coverage" = auto ]; then
     coverage=no
     changed="$(git status --porcelain -- "${paths[@]}" | cut -c4-)"
     if printf '%s\n' "$changed" | grep -qE '^(lily-design-system-svelte-headless|lily-design-system-blazor-headless|shared)/'; then coverage=yes; fi
+fi
+
+prettier="$top/node_modules/.bin/prettier"
+if [ -x "$prettier" ]; then
+    existing=()
+    for p in "${paths[@]}"; do [ -e "$p" ] && existing+=("$p"); done
+    if [ ${#existing[@]} -gt 0 ]; then
+        echo "commit-if-green: prettier --check"
+        if ! "$prettier" --check --ignore-unknown --log-level warn -- "${existing[@]}"; then
+            echo "commit-if-green: not formatted (run prettier --write on the sources, then regenerate); nothing committed" >&2
+            exit 1
+        fi
+    fi
+else
+    echo "commit-if-green: no node_modules/.bin/prettier, so the format check is skipped (run pnpm install at the root)"
 fi
 
 echo "commit-if-green: bin/test"
