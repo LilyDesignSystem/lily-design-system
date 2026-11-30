@@ -39,7 +39,21 @@ fi
 prettier="$top/node_modules/.bin/prettier"
 if [ -x "$prettier" ]; then
     existing=()
-    for p in "${paths[@]}"; do [ -e "$p" ] && existing+=("$p"); done
+    # Only what CI's lint checks (package.json's format:check globs): a site page or a generated file outside them is never
+    # formatted there, and checking it here would refuse a commit CI accepts.
+    for p in "${paths[@]}"; do
+        # A deleted path has nothing to check; a symlink (a README.md pointing at index.md) is refused by Prettier when named.
+        [ -e "$p" ] && [ ! -L "$p" ] || continue
+        case "$p" in
+            lily-design-system-alpine-headless/components/*.html) ;;
+            lily-design-system-*/*.ts|lily-design-system-*/*.tsx|lily-design-system-*/*.js|lily-design-system-*/*.mjs) ;;
+            lily-design-system-*/*.cjs|lily-design-system-*/*.vue|lily-design-system-*/*.svelte|lily-design-system-*/*.css) ;;
+            lily-design-system-*/*.json|lily-design-system-*/*.yaml|lily-design-system-*/*.yml) ;;
+            *.md|shared/*.ts|shared/*.js|shared/*.mjs|shared/*.json|eslint.config.mjs|package.json|.prettierrc.json) ;;
+            *) continue ;;
+        esac
+        existing+=("$p")
+    done
     if [ ${#existing[@]} -gt 0 ]; then
         echo "commit-if-green: prettier --check"
         if ! "$prettier" --check --ignore-unknown --log-level warn -- "${existing[@]}"; then
