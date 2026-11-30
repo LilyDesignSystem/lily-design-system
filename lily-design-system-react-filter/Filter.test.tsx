@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import { Filter, type FilterLabels } from "./Filter";
@@ -627,6 +628,61 @@ describe("Filter — summary and remove all (P40-T10)", () => {
         second.unmount();
         render(<Filter {...{ ...base, labels, defaultValue: start() }} />);
         expect(document.querySelector(".filter-clear-all")).toBeNull();
+    });
+});
+
+// tasks.md P48-T11: one level of undo for "remove all", by keyboard, announced.
+describe("Filter — undo remove all (P48-T11)", () => {
+    const undoLabels: FilterLabels = {
+        ...LABELS,
+        clearAll: "Remove all conditions",
+        allRemoved: "All conditions removed",
+        undoClearAll: "Undo",
+        allRestored: "Conditions restored",
+    };
+    const filled = () =>
+        ({
+            ...start(rule("name", "contains", "a"), createGroup("or", [rule("age", "gt", 3)])),
+            combinator: "or",
+            not: true,
+        }) as FilterGroup;
+
+    test("§8.33 Enter on Undo puts back the same filter, announces it and returns focus to Remove all", async () => {
+        const user = userEvent.setup();
+        const onChange = vi.fn();
+        const before = filled();
+        render(<Filter {...{ ...base, labels: undoLabels, onChange, defaultValue: before }} />);
+        screen.getByText("Remove all conditions").focus();
+        await user.keyboard("{Enter}");
+        expect(rulesOf(onChange.mock.calls.at(-1)?.[0] as FilterGroup)).toHaveLength(0);
+        screen.getByText("Undo").focus();
+        await user.keyboard("{Enter}");
+        expect(onChange.mock.calls.at(-1)?.[0]).toEqual(before);
+        expect(status()).toBe("Conditions restored");
+        expect(screen.queryByText("Undo")).toBeNull();
+        expect(document.activeElement).toBe(screen.getByText("Remove all conditions"));
+    });
+
+    test("§8.34 one level: any change after remove all takes Undo away", async () => {
+        render(<Filter {...{ ...base, labels: undoLabels, defaultValue: filled() }} />);
+        await fireEvent.click(screen.getByText("Remove all conditions"));
+        expect(screen.getByText("Undo")).toBeTruthy();
+        await fireEvent.click(screen.getAllByText("Add condition")[0]);
+        expect(screen.queryByText("Undo")).toBeNull();
+    });
+
+    test("§8.35 without its label there is no Undo (readonly has no Remove all to undo)", async () => {
+        render(
+            <Filter
+                {...{
+                    ...base,
+                    labels: { ...undoLabels, undoClearAll: undefined },
+                    defaultValue: filled(),
+                }}
+            />,
+        );
+        await fireEvent.click(screen.getByText("Remove all conditions"));
+        expect(document.querySelector(".filter-undo-clear-all")).toBeNull();
     });
 });
 

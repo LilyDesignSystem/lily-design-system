@@ -73,6 +73,10 @@ export type FilterLabels = {
     clearAll?: string;
     /** Announced after every condition is removed. */
     allRemoved?: string;
+    /** The button that puts back what `clearAll` removed, shown in its place until the next change. Gates the button. */
+    undoClearAll?: string;
+    /** Announced after `undoClearAll` puts the conditions back. */
+    allRestored?: string;
 };
 
 export type FilterProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> & {
@@ -148,7 +152,24 @@ export function Filter(props: FilterProps): JSX.Element {
         root?.querySelector<HTMLElement>(selector)?.focus();
     }
 
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next edit (`commit`
+    // drops it). The emptied filter is kept as JSON, so a different `value` from the consumer also ends the undo.
+    const [beforeClear, setBeforeClear] = createSignal<{
+        before: FilterGroup;
+        after: string;
+    } | null>(null);
+    const canUndoClear = createMemo(() => {
+        const kept = beforeClear();
+        return (
+            !!props.labels.undoClearAll &&
+            !readonly() &&
+            kept !== null &&
+            kept.after === JSON.stringify(value())
+        );
+    });
+
     function commit(next: FilterGroup): void {
+        setBeforeClear(null);
         if (props.value === undefined) setInner(next);
         props.onChange?.(next);
     }
@@ -218,9 +239,20 @@ export function Filter(props: FilterProps): JSX.Element {
     function clearAll(): void {
         if (readonly()) return;
         const current = untrack(value);
-        commit(clearFilter(current));
+        const after = clearFilter(current);
+        commit(after);
+        setBeforeClear({ before: current, after: JSON.stringify(after) });
         announce(props.labels.allRemoved);
         focusAfter(`[data-filter-add-rule="${current.id}"]`);
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    function undoClearAll(): void {
+        const kept = untrack(beforeClear);
+        if (!untrack(canUndoClear) || !kept) return;
+        commit(kept.before);
+        announce(props.labels.allRestored);
+        focusAfter(".filter-clear-all");
     }
 
     const setRule = (ruleId: string, change: (rule: FilterRule) => FilterRule): void => {
@@ -570,6 +602,15 @@ export function Filter(props: FilterProps): JSX.Element {
                     onClick={clearAll}
                 >
                     {props.labels.clearAll}
+                </button>
+            </Show>
+            <Show when={canUndoClear() && !(value().children.length > 0 || value().not)}>
+                <button
+                    type="button"
+                    class="filter-undo-clear-all"
+                    onClick={undoClearAll}
+                >
+                    {props.labels.undoClearAll}
                 </button>
             </Show>
             {(() => {

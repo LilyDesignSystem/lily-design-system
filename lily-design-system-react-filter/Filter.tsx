@@ -70,6 +70,10 @@ export type FilterLabels = {
     clearAll?: string;
     /** Announced after every condition is removed. */
     allRemoved?: string;
+    /** The button that puts back what `clearAll` removed, shown in its place until the next change. Gates the button. */
+    undoClearAll?: string;
+    /** Announced after `undoClearAll` puts the conditions back. */
+    allRestored?: string;
 };
 
 export type FilterProps = Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> & {
@@ -138,7 +142,19 @@ export function Filter({
         rootRef.current?.querySelector<HTMLElement>(selector)?.focus();
     });
 
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next edit (`commit`
+    // drops it). The emptied filter is kept as JSON, so a different `value` from the consumer also ends the undo.
+    const [beforeClear, setBeforeClear] = useState<{ before: FilterGroup; after: string } | null>(
+        null,
+    );
+    const canUndoClear =
+        !!labels.undoClearAll &&
+        !readonly &&
+        beforeClear !== null &&
+        beforeClear.after === JSON.stringify(value);
+
     function commit(next: FilterGroup): void {
+        setBeforeClear(null);
         if (controlled === undefined) setInner(next);
         onChange?.(next);
     }
@@ -208,9 +224,19 @@ export function Filter({
     /** Remove every condition and group, then put focus on the filter's own "Add condition", since the button goes. */
     function clearAll(): void {
         if (readonly) return;
-        commit(clearFilter(value));
+        const after = clearFilter(value);
+        commit(after);
+        setBeforeClear({ before: value, after: JSON.stringify(after) });
         announce(labels.allRemoved);
         pendingFocus.current = `[data-filter-add-rule="${value.id}"]`;
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    function undoClearAll(): void {
+        if (!canUndoClear || !beforeClear) return;
+        commit(beforeClear.before);
+        announce(labels.allRestored);
+        pendingFocus.current = ".filter-clear-all";
     }
 
     const setRule = (ruleId: string, change: (rule: FilterRule) => FilterRule): void => {
@@ -505,6 +531,15 @@ export function Filter({
                     onClick={clearAll}
                 >
                     {labels.clearAll}
+                </button>
+            )}
+            {canUndoClear && !(value.children.length > 0 || value.not) && (
+                <button
+                    type="button"
+                    className="filter-undo-clear-all"
+                    onClick={undoClearAll}
+                >
+                    {labels.undoClearAll}
                 </button>
             )}
             {groupView(value, 1, null)}

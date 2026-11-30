@@ -22,7 +22,7 @@ export type Props = {
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref } from "vue";
+import { shallowRef, computed, nextTick, onBeforeUnmount, onMounted, provide, ref } from "vue";
 import FilterGroupView from "./FilterGroupView.vue";
 import { FILTER_CONTEXT } from "./filter-context";
 import {
@@ -74,7 +74,19 @@ function numberRules(root: FilterGroup): Map<string, number> {
 }
 const ruleNumbers = computed(() => numberRules(value.value));
 
+// One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next edit (`commit` drops
+// it). Vue proxies the filter, so both are kept as JSON: a different `value` from the consumer also ends the undo.
+const beforeClear = shallowRef<{ before: string; after: string } | null>(null);
+const canUndoClear = computed(
+    () =>
+        !!props.labels.undoClearAll &&
+        !props.readonly &&
+        beforeClear.value !== null &&
+        beforeClear.value.after === JSON.stringify(value.value),
+);
+
 function commit(next: FilterGroup): void {
+    beforeClear.value = null;
     value.value = next;
     emit("change", next);
 }
@@ -115,9 +127,21 @@ async function focusSelector(selector: string): Promise<void> {
 function clearAll(): void {
     if (props.readonly) return;
     const rootId = value.value.id;
-    commit(clearFilter(value.value));
+    const before = JSON.stringify(value.value);
+    const after = clearFilter(value.value);
+    commit(after);
+    beforeClear.value = { before, after: JSON.stringify(after) };
     announce(props.labels.allRemoved);
     void focusSelector(`[data-filter-add-rule="${rootId}"]`);
+}
+
+/** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+function undoClearAll(): void {
+    const kept = beforeClear.value;
+    if (!canUndoClear.value || !kept) return;
+    commit(JSON.parse(kept.before) as FilterGroup);
+    announce(props.labels.allRestored);
+    void focusSelector(".filter-clear-all");
 }
 
 provide(FILTER_CONTEXT, {
@@ -190,6 +214,14 @@ provide(FILTER_CONTEXT, {
             @click="clearAll"
         >
             {{ labels.clearAll }}
+        </button>
+        <button
+            v-else-if="canUndoClear"
+            type="button"
+            class="filter-undo-clear-all"
+            @click="undoClearAll"
+        >
+            {{ labels.undoClearAll }}
         </button>
         <FilterGroupView
             :group="value"

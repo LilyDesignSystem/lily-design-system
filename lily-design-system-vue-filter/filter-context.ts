@@ -42,6 +42,10 @@ export type FilterLabels = {
     clearAll?: string;
     /** Announced after every condition is removed. */
     allRemoved?: string;
+    /** The button that puts back what `clearAll` removed, shown in its place until the next change. Gates the button. */
+    undoClearAll?: string;
+    /** Announced after `undoClearAll` puts the conditions back. */
+    allRestored?: string;
 };
 
 /** What `Filter` shares with its recursive group view. */
