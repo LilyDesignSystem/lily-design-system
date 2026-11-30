@@ -14,6 +14,16 @@ is. This document is the procedure; it applies the same way regardless of
 who executes it, and the readiness criteria that section sets are exactly
 the steps below actually having been done, not a separate bar.
 
+## Releasing in dependency order
+
+`bin/release --plan` lists the npm packages whose local version is not yet on npm, in the order they must go: a package after
+every new package it depends on (`svelte-headless`, then `svelte-theme-picker`, then `svelte-picker-bar`), with the script
+that publishes each. `bin/release` runs each one's script with `--only` and `--dry-run`, in that order. `bin/release
+--publish` publishes for real, waits after each package until npm serves its version (npm can take minutes), then refreshes
+the lockfile of every package that depends on it and runs `bin/check-lockfiles`; commit those lockfiles. A package that
+`bin/check-package-metadata.changelog-allow.json` records as not yet published is held back with its reason. NuGet packages
+still go through `publish.yml`.
+
 ## Version lines
 
 There is no lockstep version. Each published package owns its line, and

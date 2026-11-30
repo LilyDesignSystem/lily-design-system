@@ -1,0 +1,25 @@
+#!/bin/sh
+# bin/release.test — bin/release orders a release by dependency and refuses what it cannot do (tasks.md P48-T15).
+# --plan --assume-new never asks the registry, so this runs offline and publishes nothing.
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+failed=0
+check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$2], got [$3]"; failed=1; fi; }
+code() { "$ROOT/bin/release" "$@" >/dev/null 2>&1; echo "$?"; }
+
+order="$("$ROOT/bin/release" --plan --assume-new \
+  --only lily-design-system-svelte-picker-bar,lily-design-system-svelte-theme-picker,lily-design-system-svelte-headless 2>&1 |
+  sed -n 's/^ *[0-9]*\. @lilydesignsystem\/\([a-z-]*\)@.*/\1/p' | tr '\n' ' ')"
+check "a package comes after the new packages it depends on" "svelte-headless svelte-theme-picker svelte-picker-bar " "$order"
+check "each package names the script that publishes it" "publish-headless publish-helpers publish-helpers " \
+  "$("$ROOT/bin/release" --plan --assume-new \
+    --only lily-design-system-svelte-picker-bar,lily-design-system-svelte-theme-picker,lily-design-system-svelte-headless 2>&1 |
+    sed -n 's/.*(\(publish-[a-z]*\)).*/\1/p' | tr '\n' ' ')"
+check "a package recorded as not yet published is held, not released" "1" \
+  "$("$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | grep -c '^  held: @lilydesignsystem/alpine-calendar')"
+check "--only naming no package is refused" "2" "$(code --plan --only lily-design-system-nope)"
+check "an unknown option is refused" "2" "$(code --plan --bogus)"
+check "--assume-new never publishes" "2" "$(code --publish --assume-new)"
+check "--plan with --publish is refused" "2" "$(code --plan --publish)"
+check "--only with no value is refused" "2" "$(code --plan --only)"
+[ "$failed" = 0 ] && echo "release.test: OK" || { echo "release.test: FAILED" >&2; exit 1; }

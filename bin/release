@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+// bin/release — publish the npm packages whose local version is not yet on the registry, in dependency order (tasks.md P48-T15).
+//
+// A release by hand has gone wrong in three ways: a dependant published before the version it needs was visible, a
+// dependant's lockfile left on the old version, and a publish script given a package it does not publish. This finds every
+// published @lilydesignsystem/* package in the monorepo, asks npm which local versions are new, orders those so that a
+// package comes after every new package it depends on, and runs the script that owns each (bin/publish-headless or
+// bin/publish-helpers) with --only, one package at a time.
+//
+//   bin/release --plan                 print what is new, in order, and which script publishes each; run nothing
+//   bin/release                        dry run (the default): each package's publish script with --dry-run, in order
+//   bin/release --publish              publish for real: after each package, wait until the registry serves its version,
+//                                      then refresh the lockfile of every package that depends on it (pnpm install
+//                                      --lockfile-only) and run bin/check-lockfiles
+//   --only <dir>[,<dir>...]            only these package directories
+//   --tag <name>                       passed on to the publish scripts (npm dist-tag, not latest)
+//   --wait <seconds>                   how long to wait for the registry per package (default 900)
+//   --assume-new                       with a dry run or --plan: treat every chosen package as new, to rehearse an order
+//
+// NuGet packages are not published here: they go through publish.yml (docs/releasing.md); bin/verify-published checks them.
+// A real publish outside CI still needs the receipt the publish scripts check (bin/ci --full).
+import { execFileSync, spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const top = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+const argv = process.argv.slice(2);
+const flag = (name) => argv.includes(name);
+const value = (name) => {
+    const i = argv.indexOf(name);
+    if (i < 0) return undefined;
+    const v = argv[i + 1];
+    if (v === undefined || v.startsWith("--")) fail(`${name} needs a value`, 2);
+    return v;
+};
+function fail(message, code = 1) {
+    console.error(`release: ${message}`);
+    process.exit(code);
+}
+const known = new Set(["--plan", "--publish", "--only", "--tag", "--wait", "--assume-new"]);
+for (let i = 0; i < argv.length; i++) {
+    if (!argv[i].startsWith("--")) continue;
+    if (!known.has(argv[i])) fail(`unknown option ${argv[i]}`, 2);
+    if (["--only", "--tag", "--wait"].includes(argv[i])) i++;
+}
+const plan = flag("--plan");
+const publish = flag("--publish");
+const assumeNew = flag("--assume-new");
+if (plan && publish) fail("--plan and --publish together make no sense", 2);
+if (assumeNew && publish) fail("--assume-new rehearses an order; it never publishes", 2);
+const tag = value("--tag");
+const waitSeconds = Number(value("--wait") ?? 900);
+const only = value("--only")?.split(",").filter(Boolean);
+
+// Which script publishes which directory: bin/publish-headless's list, and bin/publish-helpers's.
+const sh = (cmd, args) => execFileSync(cmd, args, { cwd: top, encoding: "utf8" });
+const headless = new Set(
+    `svelte-headless svelte-headless-identifiers react-headless react-headless-identifiers vue-headless vue-headless-identifiers
+    html-headless html-headless-identifiers nunjucks-headless nunjucks-headless-identifiers web-components-headless
+    web-components-headless-identifiers alpine-headless alpine-headless-identifiers solid-headless solid-headless-identifiers
+    angular-headless angular-headless-identifiers`
+        .split(/\s+/)
+        .map((s) => `lily-design-system-${s}`),
+);
+const helpers = new Set(
+    ["svelte", "react", "solid", "vue", "angular", "html", "web-components", "nunjucks"]
+        .flatMap((fw) => sh(path.join(top, "bin/list-helper-packages"), [fw]).split(/\s+/))
+        .filter(Boolean)
+        .concat(["lily-design-system-pattern-testers", "lily-design-system-locale-translations"]),
+);
+const scriptFor = (dir) =>
+    headless.has(dir) ? "publish-headless" : helpers.has(dir) ? "publish-helpers" : null;
+
+// Every published npm package at the top level, by directory.
+const all = new Map();
+for (const dir of fs
+    .readdirSync(top)
+    .filter((d) => d.startsWith("lily-design-system-"))
+    .sort()) {
+    const manifest = path.join(top, dir, "package.json");
+    if (!fs.existsSync(manifest)) continue;
+    const pkg = JSON.parse(fs.readFileSync(manifest, "utf8"));
+    if (pkg.private || !pkg.name?.startsWith("@lilydesignsystem/")) continue;
+    all.set(dir, { dir, name: pkg.name, version: pkg.version, pkg });
+}
+if (only)
+    for (const d of only)
+        if (!all.has(d)) fail(`--only ${d} is not a published npm package directory`, 2);
+const chosen = [...all.values()].filter((p) => !only || only.includes(p.dir));
+const unowned = chosen.filter((p) => !scriptFor(p.dir));
+
+// Which chosen versions are new on npm (the registry answers 404 for a version it does not have).
+const onNpm = (p) => {
+    const r = spawnSync("npm", ["view", `${p.name}@${p.version}`, "version"], { encoding: "utf8" });
+    return r.status === 0 && r.stdout.trim() === p.version;
+};
+// A package bin/check-package-metadata records as not yet published (the Alpine helpers, MAUI) is held back by decision, not
+// forgotten: it is listed with its reason and left out, until that record is removed with its first release.
+const notYet = JSON.parse(
+    fs.readFileSync(path.join(top, "bin/check-package-metadata.changelog-allow.json"), "utf8"),
+);
+const held = chosen.filter((p) => notYet[p.dir]);
+const candidates = chosen.filter((p) => !notYet[p.dir]);
+const fresh = assumeNew ? candidates : candidates.filter((p) => !onNpm(p));
+
+// Order: a package after every new package it depends on, in any dependency field.
+const byName = new Map(fresh.map((p) => [p.name, p]));
+const needs = (p) =>
+    [
+        ...new Set(
+            ["dependencies", "peerDependencies", "devDependencies", "optionalDependencies"].flatMap(
+                (f) => Object.keys(p.pkg[f] ?? {}),
+            ),
+        ),
+    ]
+        .filter((n) => byName.has(n) && n !== p.name)
+        .map((n) => byName.get(n));
+const order = [];
+const state = new Map();
+const visit = (p, trail) => {
+    if (state.get(p) === "done") return;
+    if (state.get(p) === "doing") fail(`dependency cycle: ${[...trail, p.dir].join(" -> ")}`);
+    state.set(p, "doing");
+    for (const q of needs(p)) visit(q, [...trail, p.dir]);
+    state.set(p, "done");
+    order.push(p);
+};
+for (const p of fresh.sort((a, b) => a.dir.localeCompare(b.dir))) visit(p, []);
+
+console.log(
+    `release: ${chosen.length} package(s) chosen, ${order.length} ${assumeNew ? "assumed" : ""} new on npm${tag ? `, dist-tag ${tag}` : ""}`.replace(
+        "  ",
+        " ",
+    ),
+);
+for (const p of held) console.log(`  held: ${p.name}@${p.version}, ${notYet[p.dir]}`);
+order.forEach((p, i) => {
+    const after = needs(p).map((q) => q.dir.replace("lily-design-system-", ""));
+    console.log(
+        `  ${String(i + 1).padStart(3)}. ${p.name}@${p.version}  (${scriptFor(p.dir) ?? "no script publishes it"})${after.length ? `  after ${after.join(", ")}` : ""}`,
+    );
+});
+const blocked = order.filter((p) => !scriptFor(p.dir));
+if (blocked.length)
+    fail(
+        `no script publishes ${blocked.map((p) => p.dir).join(", ")}; publish it by hand or add it to a publish script`,
+    );
+if (unowned.length && !order.length)
+    console.log(
+        `  (no script publishes ${unowned.map((p) => p.dir).join(", ")}, but no new version is waiting there)`,
+    );
+if (plan || !order.length) process.exit(0);
+
+const run = (cmd, args, options = {}) => {
+    console.log(`  $ ${path.relative(top, cmd) || cmd} ${args.join(" ")}`);
+    const r = spawnSync(cmd, args, { cwd: top, stdio: "inherit", ...options });
+    return r.status === 0;
+};
+const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const dependants = (p) =>
+    [...all.values()].filter((d) =>
+        ["dependencies", "peerDependencies", "devDependencies", "optionalDependencies"].some(
+            (f) => d.pkg[f]?.[p.name],
+        ),
+    );
+
+for (const [i, p] of order.entries()) {
+    console.log(`== ${i + 1}/${order.length} ${p.name}@${p.version}`);
+    const args = [
+        "--only",
+        p.dir,
+        ...(tag ? ["--tag", tag] : []),
+        ...(publish ? [] : ["--dry-run"]),
+    ];
+    if (!run(path.join(top, "bin", scriptFor(p.dir)), args))
+        fail(`${p.dir} failed to ${publish ? "publish" : "dry-run"}; stopped before the rest`);
+    if (!publish) continue;
+    // npm can take minutes to serve a version it accepted (bin/verify-published); a dependant installed before then fails.
+    const until = Date.now() + waitSeconds * 1000;
+    while (!onNpm(p)) {
+        if (Date.now() > until)
+            fail(
+                `${p.name}@${p.version} is not on npm after ${waitSeconds}s; stopped before its dependants`,
+            );
+        sleep(30000);
+    }
+    console.log(`  ${p.name}@${p.version} is on npm`);
+    for (const d of dependants(p)) {
+        if (!fs.existsSync(path.join(top, d.dir, "pnpm-lock.yaml"))) continue;
+        if (!run("pnpm", ["install", "--lockfile-only"], { cwd: path.join(top, d.dir) }))
+            fail(
+                `refreshing ${d.dir}'s lockfile failed (pnpm's minimum release age may hold the new version back; wait, do not bypass it)`,
+            );
+    }
+}
+if (publish && !run(path.join(top, "bin/check-lockfiles"), []))
+    fail("a lockfile still disagrees with its package.json after the release");
+console.log(
+    `release: ${publish ? "published" : "dry run of"} ${order.length} package(s)${publish ? "; commit the refreshed lockfiles" : ""}`,
+);
