@@ -33,8 +33,8 @@ The `bin/` scripts and the Makefile, one line each. Part of the [AGENTS/lily.md]
 - [sync-special-files](../bin/sync-special-files): Sync the top-level special files (LICENSE, CONTRIBUTING, SECURITY, GOVERNANCE, …) into every subproject
 - [update](../bin/update): Start Claude Code with a standing "update, upgrade, fix, harmonize, audit, test" prompt over every subproject
 - [generate-storybook-stories.mjs](../bin/generate-storybook-stories.mjs): Generate Storybook stories
-- [publish-helpers](../bin/publish-helpers): Build and publish every helper package (npm / NuGet)
-- [publish-headless](../bin/publish-headless): Build and publish the 7 full-catalog headless libraries, Web Components and Alpine (npm / NuGet)
+- [publish-helpers](../bin/publish-helpers): Build and publish every helper package (npm / NuGet); `--only <dir>` one, and an `--only` naming no package it publishes fails
+- [publish-headless](../bin/publish-headless): Build and publish the 7 full-catalog headless libraries, Web Components and Alpine (npm / NuGet); `--only <dir>` one, refused when it names no package or conflicts with `--npm-only` / `--nuget-only` (`bin/test-publish-tag` checks both scripts)
 - [publish-swift](../bin/publish-swift): Split `lily-design-system-swift/` and push it, with a never-moved semantic-version tag, to its read-only export repository (`make publish-swift TAG=0.1.0`); `--dry-run` splits only (SwiftPM needs `Package.swift` at a repository root)
 - [publish-kotlin](../bin/publish-kotlin): Build and sign the Kotlin libraries and upload them to Maven Central's Portal staging API; `--dry-run` builds every publication into `build/repo` and checks each POM, with no credentials
 - [generate-registries](../bin/generate-registries): Regenerate example-app catalog registries from components.tsv

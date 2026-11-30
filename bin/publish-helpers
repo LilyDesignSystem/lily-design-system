@@ -68,6 +68,18 @@ TAG_ARGS=""
 # one package does not re-run every other. The Blazor/NuGet section runs
 # only when no --only is given, or when it names a Blazor helper package.
 only_matches() { [ -z "$ONLY" ] || [ "$(basename "$1")" = "$ONLY" ]; }
+# An --only with no value, or one that names no package this script publishes, fails before anything is built or sent
+# (tasks.md P48-T15: `--only lily-design-system-themes` used to do nothing and exit 0). Alpine's helpers are listed by
+# bin/list-helper-packages but are not yet published, so they are refused too.
+if [ "$prev" = "--only" ]; then echo "--only needs a helper package directory" >&2; exit 2; fi
+if [ -n "$ONLY" ]; then
+  known="$(for fw in svelte react solid vue html web-components nunjucks angular blazor; do "$ROOT/bin/list-helper-packages" "$fw"; done
+    printf '%s\n' lily-design-system-pattern-testers lily-design-system-locale-translations)"
+  if ! printf '%s\n' "$known" | grep -qx -- "$ONLY"; then
+    echo "--only $ONLY names no package bin/publish-helpers publishes (bin/list-helper-packages <framework> lists them)" >&2
+    exit 2
+  fi
+fi
 
 # The receipt gate (tasks.md P24-T5): a real publish from the maintainer's machine needs `bin/ci --full` to have passed on
 # this commit from a clean tree (consumer-smoke, skipped there, must have passed elsewhere). --dry-run is not gated, and neither is CI

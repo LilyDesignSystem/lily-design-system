@@ -16,6 +16,7 @@
 #   bin/publish-headless --npm-only    # publish only the npm packages (real); NuGet goes through publish.yml
 #   bin/publish-headless               # publish everything for real
 #   bin/publish-headless --tag next    # publish the npm packages under the `next` dist-tag, not `latest` (docs/releasing.md)
+#   bin/publish-headless --only lily-design-system-svelte-headless --dry-run  # one package, by its directory
 #
 # A real publish (not --dry-run) outside CI needs a clean, green `bin/ci --full` receipt for HEAD (tasks.md P24-T5).
 #
@@ -44,13 +45,18 @@ NUGET_ONLY=""
 NPM_ONLY=""
 TAG=""
 TAG_GIVEN=""
+ONLY=""
 prev=""
 for arg in "$@"; do
-  case "$prev" in --tag) TAG="$arg"; prev=""; continue ;; esac
+  case "$prev" in
+    --tag) TAG="$arg"; prev=""; continue ;;
+    --only) ONLY="$arg"; prev=""; continue ;;
+  esac
   case "$arg" in
     --dry-run) DRY="--dry-run" ;;
     --nuget-only) NUGET_ONLY="1" ;;
     --npm-only) NPM_ONLY="1" ;;
+    --only) prev="--only" ;;
     --tag) prev="--tag"; TAG_GIVEN="1" ;;
     --tag=*) TAG="${arg#--tag=}"; TAG_GIVEN="1" ;;
   esac
@@ -66,6 +72,36 @@ if [ -n "$TAG_GIVEN" ]; then
 fi
 TAG_ARGS=""
 [ -n "$TAG" ] && TAG_ARGS="--tag $TAG"
+
+# --only <dir> publishes one package, named by its top-level directory (tasks.md P48-T15), so a release in dependency
+# order can publish a library, wait for the registry, then publish what depends on it. lily-design-system-maui names its
+# two NuGet packages, the core and the controls, which are released together. An --only with no value, or one naming
+# no package this script publishes, fails before anything is built.
+NPM_DIRS="svelte-headless svelte-headless-identifiers react-headless react-headless-identifiers vue-headless
+  vue-headless-identifiers html-headless html-headless-identifiers nunjucks-headless nunjucks-headless-identifiers
+  web-components-headless web-components-headless-identifiers alpine-headless alpine-headless-identifiers solid-headless
+  solid-headless-identifiers"
+ANGULAR_DIRS="angular-headless angular-headless-identifiers"
+NUGET_DIRS="blazor-headless blazor-headless-identifiers maui"
+if [ "$prev" = "--only" ]; then echo "--only needs a package directory" >&2; exit 2; fi
+if [ -n "$ONLY" ]; then
+  found=""
+  for short in $NPM_DIRS $ANGULAR_DIRS $NUGET_DIRS; do [ "$ONLY" = "lily-design-system-$short" ] && found=1; done
+  if [ -z "$found" ]; then
+    echo "--only $ONLY names no package bin/publish-headless publishes" >&2
+    exit 2
+  fi
+fi
+only_matches() { [ -z "$ONLY" ] || [ "$(basename "$1")" = "$ONLY" ]; }
+# Whether --only names an npm package; with --nuget-only (or a NuGet one with --npm-only) nothing would be published.
+ONLY_NPM=""
+for short in $NPM_DIRS $ANGULAR_DIRS; do [ "$ONLY" = "lily-design-system-$short" ] && ONLY_NPM=1; done
+if [ -n "$ONLY" ] && [ -n "$ONLY_NPM" ] && [ -n "$NUGET_ONLY" ]; then
+  echo "--only $ONLY is an npm package, and --nuget-only skips npm" >&2; exit 2
+fi
+if [ -n "$ONLY" ] && [ -z "$ONLY_NPM" ] && [ -n "$NPM_ONLY" ]; then
+  echo "--only $ONLY is a NuGet package, and --npm-only skips NuGet" >&2; exit 2
+fi
 
 # The receipt gate (tasks.md P24-T5): a real publish from the maintainer's machine needs `bin/ci --full` to have passed on
 # this commit from a clean tree (consumer-smoke, skipped there, must have passed elsewhere). --dry-run is not gated, and neither is CI
@@ -139,38 +175,31 @@ if [ -z "$NUGET_ONLY" ]; then
   # alpine-headless (added 2026-11-14) ships files as they are, the plugin and the snippets, with no build, like html.
   # solid-headless (added 2026-11-17) builds dist/ in its prepublishOnly, like svelte/react/vue; so does its
   # -headless-identifiers add-on (spec/headless-identifiers, 2026-11-18).
-  for d in "$ROOT"/lily-design-system-svelte-headless \
-           "$ROOT"/lily-design-system-svelte-headless-identifiers \
-           "$ROOT"/lily-design-system-react-headless \
-           "$ROOT"/lily-design-system-react-headless-identifiers \
-           "$ROOT"/lily-design-system-vue-headless \
-           "$ROOT"/lily-design-system-vue-headless-identifiers \
-           "$ROOT"/lily-design-system-html-headless \
-           "$ROOT"/lily-design-system-html-headless-identifiers \
-           "$ROOT"/lily-design-system-nunjucks-headless \
-           "$ROOT"/lily-design-system-nunjucks-headless-identifiers \
-           "$ROOT"/lily-design-system-web-components-headless \
-           "$ROOT"/lily-design-system-web-components-headless-identifiers \
-           "$ROOT"/lily-design-system-alpine-headless \
-           "$ROOT"/lily-design-system-alpine-headless-identifiers \
-           "$ROOT"/lily-design-system-solid-headless \
-           "$ROOT"/lily-design-system-solid-headless-identifiers; do
+  for short in $NPM_DIRS; do
+    d="$ROOT/lily-design-system-$short"
     [ -f "$d/package.json" ] || continue
+    only_matches "$d" || continue
     ensure_installed "$d"
     echo "--> $(basename "$d")"
     publish_npm_package "$d"
   done
 
-  ensure_installed "$ROOT/lily-design-system-angular-headless"
-  echo "--> building angular dist (ng-packagr)"
-  ( cd "$ROOT/lily-design-system-angular-headless" && npm run build )
-  echo "--> lily-design-system-angular-headless (from dist/)"
-  publish_npm_package "$ROOT/lily-design-system-angular-headless/dist"
-  # Its national identifiers add-on (spec/headless-identifiers) builds and publishes the same way.
-  ensure_installed "$ROOT/lily-design-system-angular-headless-identifiers"
-  ( cd "$ROOT/lily-design-system-angular-headless-identifiers" && npm run build )
-  echo "--> lily-design-system-angular-headless-identifiers (from dist/)"
-  publish_npm_package "$ROOT/lily-design-system-angular-headless-identifiers/dist"
+  # Angular builds with ng-packagr and publishes from dist/; its national identifiers add-on (spec/headless-identifiers)
+  # builds and publishes the same way, after it.
+  for short in $ANGULAR_DIRS; do
+    d="$ROOT/lily-design-system-$short"
+    only_matches "$d" || continue
+    ensure_installed "$d"
+    echo "--> building $short dist (ng-packagr)"
+    ( cd "$d" && npm run build )
+    echo "--> lily-design-system-$short (from dist/)"
+    publish_npm_package "$d/dist"
+  done
+fi
+
+if [ -n "$ONLY_NPM" ]; then
+  echo "done (--only $ONLY: NuGet skipped)"
+  exit 0
 fi
 
 if [ -n "$NPM_ONLY" ]; then
@@ -178,15 +207,23 @@ if [ -n "$NPM_ONLY" ]; then
   exit 0
 fi
 
-echo "== Blazor NuGet package =="
 NUPKG_OUT="$ROOT/dist-nuget"
+# Clean first: each push loop below pushes every matching .nupkg here, so a stale one from an earlier run, or one --only
+# did not ask for, would be pushed too (bin/publish-helpers does the same).
+rm -rf "$NUPKG_OUT"
 mkdir -p "$NUPKG_OUT"
+BLAZOR_PROJECTS=""
+only_matches "$ROOT/lily-design-system-blazor-headless" &&
+  BLAZOR_PROJECTS="$ROOT/lily-design-system-blazor-headless/src/LilyBlazorHeadless/LilyBlazorHeadless.csproj"
+only_matches "$ROOT/lily-design-system-blazor-headless-identifiers" &&
+  BLAZOR_PROJECTS="$BLAZOR_PROJECTS $ROOT/lily-design-system-blazor-headless-identifiers/src/LilyBlazorHeadless/LilyBlazorHeadless.Identifiers.csproj"
+if [ -n "$BLAZOR_PROJECTS" ]; then
+echo "== Blazor NuGet package =="
 # A build server left over from an earlier build can produce bogus Razor errors (seen 2026-10-16); start clean.
 dotnet build-server shutdown >/dev/null 2>&1 || true
 # The headless library, then its national identifiers add-on, which depends on it (spec/headless-identifiers). The
 # push glob below matches both; Headless.0.x sorts before Headless.Identifiers, so the dependency is pushed first.
-for proj in "$ROOT/lily-design-system-blazor-headless/src/LilyBlazorHeadless/LilyBlazorHeadless.csproj" \
-            "$ROOT/lily-design-system-blazor-headless-identifiers/src/LilyBlazorHeadless/LilyBlazorHeadless.Identifiers.csproj"; do
+for proj in $BLAZOR_PROJECTS; do
   echo "--> pack $(basename "$proj")"
   dotnet pack "$proj" -c Release -o "$NUPKG_OUT"
 done
@@ -199,6 +236,12 @@ if [ -z "$DRY" ]; then
 else
   echo "(dry run: NuGet pack validated, nothing pushed)"
 fi
+fi
+
+if ! only_matches "$ROOT/lily-design-system-maui"; then
+  echo "done (--only $ONLY: MAUI skipped)"
+  exit 0
+fi
 
 # .NET MAUI (spec/dotnet-maui, 2026-11-26): the core first, then the controls that depend on it.
 echo "== .NET MAUI NuGet packages =="
@@ -208,6 +251,7 @@ for proj in "$ROOT/lily-design-system-maui/src/LilyDesignSystem.Maui.Core/LilyDe
   dotnet pack "$proj" -c Release -o "$NUPKG_OUT"
 done
 if [ -z "$DRY" ]; then
+  : "${NUGET_API_KEY:?set NUGET_API_KEY to push to nuget.org}"
   for pkg in "$NUPKG_OUT"/LilyDesignSystem.Maui.Core.*.nupkg "$NUPKG_OUT"/LilyDesignSystem.Maui.[0-9]*.nupkg; do
     echo "--> push $(basename "$pkg")"
     dotnet nuget push "$pkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
