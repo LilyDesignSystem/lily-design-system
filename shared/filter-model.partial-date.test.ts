@@ -449,9 +449,15 @@ describe("mixed with ordinary conditions", () => {
     test("a condition with an empty list or three relations is refused", () => {
         const emptyAny = { any: [] } as unknown as PartialDateCondition;
         const emptyAll = { all: [] } as unknown as PartialDateCondition;
-        const three = { atom: { length: 4, relations: ["<", "=", ">"], key: "2019" } } as unknown as PartialDateCondition;
-        const none = { atom: { length: 4, relations: [], key: "2019" } } as unknown as PartialDateCondition;
-        const twice = { atom: { length: 4, relations: ["<", "<"], key: "2019" } } as unknown as PartialDateCondition;
+        const three = {
+            atom: { length: 4, relations: ["<", "=", ">"], key: "2019" },
+        } as unknown as PartialDateCondition;
+        const none = {
+            atom: { length: 4, relations: [], key: "2019" },
+        } as unknown as PartialDateCondition;
+        const twice = {
+            atom: { length: 4, relations: ["<", "<"], key: "2019" },
+        } as unknown as PartialDateCondition;
         for (const c of [emptyAny, emptyAll, three, none, twice])
             expect(() => partialDateHolds(c, "2019")).toThrow(FilterError);
         expect(() => partialDateHolds({ any: [emptyAny] }, "2019")).toThrow(FilterError);

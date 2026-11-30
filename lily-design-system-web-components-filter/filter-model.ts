@@ -422,7 +422,8 @@ export type PartialDateRelation = "<" | "=" | ">";
  * One or two relations, never none or all three: none is no text and all three is any text of that length, and no output
  * needs to write either (tasks.md P48-T13). A writer given either throws `FilterError`.
  */
-export type PartialDateRelations = [PartialDateRelation] | [PartialDateRelation, PartialDateRelation];
+export type PartialDateRelations =
+    [PartialDateRelation] | [PartialDateRelation, PartialDateRelation];
 
 /** A list with at least one member. */
 export type NonEmptyList<T> = [T, ...T[]];
@@ -440,14 +441,24 @@ export type PartialDateCondition =
 /** The relations of an atom, refused unless there are one or two different ones (no fallback: the caller's value is wrong). */
 function checkedRelations(relations: readonly unknown[]): PartialDateRelations {
     const known = relations.every((r) => r === "<" || r === "=" || r === ">");
-    if (!known || relations.length < 1 || relations.length > 2 || new Set(relations).size !== relations.length)
-        throw new FilterError(`a partial-date atom needs one or two different relations, not ${JSON.stringify(relations)}`);
+    if (
+        !known ||
+        relations.length < 1 ||
+        relations.length > 2 ||
+        new Set(relations).size !== relations.length
+    )
+        throw new FilterError(
+            `a partial-date atom needs one or two different relations, not ${JSON.stringify(relations)}`,
+        );
     return relations as PartialDateRelations;
 }
 
 /** The list of an `any` or `all` condition, refused when empty. */
 function checkedList(list: readonly PartialDateCondition[]): NonEmptyList<PartialDateCondition> {
-    if (list.length === 0) throw new FilterError("a partial-date `any` or `all` condition needs at least one condition");
+    if (list.length === 0)
+        throw new FilterError(
+            "a partial-date `any` or `all` condition needs at least one condition",
+        );
     return list as NonEmptyList<PartialDateCondition>;
 }
 
@@ -546,7 +557,8 @@ export function partialDateRails(rule: FilterRule): PartialDateRails {
 export function partialDateHolds(condition: PartialDateCondition, raw: unknown): boolean {
     if ("blank" in condition) return isBlank(raw);
     if ("any" in condition) return checkedList(condition.any).some((c) => partialDateHolds(c, raw));
-    if ("all" in condition) return checkedList(condition.all).every((c) => partialDateHolds(c, raw));
+    if ("all" in condition)
+        return checkedList(condition.all).every((c) => partialDateHolds(c, raw));
     const { length, key } = condition.atom;
     const relations = checkedRelations(condition.atom.relations);
     if (!isPartialDate(raw) || raw.length !== length) return false;
