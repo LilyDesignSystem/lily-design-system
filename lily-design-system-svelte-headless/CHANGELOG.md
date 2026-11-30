@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** `TabBar`'s arrow keys follow the page direction and orientation (tasks.md P50-T25): in right-to-left ArrowLeft moves to the next tab, a tab bar with `aria-orientation="vertical"` moves on ArrowDown and ArrowUp, and a disabled tab is passed over. The keys come from the shared `attachTabs` in `widget-keys`.
+
 ## 0.14.0 — 2026-11-25 (behaviour changes; published under `next`)
 
 - **Behaviour change:** a record list never says none are known beside an entry (HC-C17; it did since 0.9.0): the entry stays, and `conflictLabel`, your words for the conflict, replaces the status words as the item and the name; without it the status words go. `data-status` is then `conflict`. A refuted entry, or one entered in error, does not count.

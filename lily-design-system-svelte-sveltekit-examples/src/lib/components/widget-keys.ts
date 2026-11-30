@@ -5,6 +5,11 @@
 // vertical; Home and End jump; one tab stop that follows focus. An input keeps its own arrows, and what sits in a
 // popover is left alone. With `dismiss`, Escape clicks that button.
 //
+// attachTabs: the APG tabs keys, on a role="tablist" of role="tab" items (tasks.md P50-T25). Arrows move focus and wrap,
+// swapped in right-to-left, Up and Down when aria-orientation is vertical; Home and End jump; a disabled tab is passed
+// over. It writes no tabindex and selects nothing: the framework keeps the one tab stop on the selected tab, and a tab is
+// chosen with Enter, Space or a click, as with manual activation in the APG.
+//
 // attachRadioGroup: the APG radio group. Arrows move, check and wrap; Space and Enter check a segment that is not
 // natively a button; one tab stop, on the checked item. aria-checked is written here so the group stays right whether
 // or not a framework holds the state, and each change clicks the item, which is how the consumer hears of it.
@@ -66,6 +71,31 @@ function toolbarItems(root: HTMLElement): HTMLElement[] {
     return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
         (el) => enabled(el) && !el.closest(OVERLAY),
     );
+}
+
+export function attachTabs(root: HTMLElement): () => void {
+    function onKeydown(event: KeyboardEvent): void {
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target as HTMLElement;
+        if (target.getAttribute("role") !== "tab") return;
+        const items = [...root.querySelectorAll<HTMLElement>('[role="tab"]')].filter(enabled);
+        if (items.length === 0) return;
+        const vertical = root.getAttribute("aria-orientation") === "vertical";
+        const rtl = isRtl(root);
+        const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+        const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+        const index = items.indexOf(target);
+        let to: HTMLElement | undefined;
+        if (event.key === next) to = items[(index + 1) % items.length];
+        else if (event.key === prev) to = items[index > 0 ? index - 1 : items.length - 1];
+        else if (event.key === "Home") to = items[0];
+        else if (event.key === "End") to = items[items.length - 1];
+        if (!to) return;
+        event.preventDefault();
+        to.focus();
+    }
+    root.addEventListener("keydown", onKeydown);
+    return () => root.removeEventListener("keydown", onKeydown);
 }
 
 export function attachToolbar(root: HTMLElement, options: ToolbarOptions = {}): () => void {
@@ -758,6 +788,7 @@ export function attachGrid(root: HTMLElement, options: GridOptions = {}): () => 
 
 const ATTACH: Record<string, (el: HTMLElement, options?: never) => () => void> = {
     toolbar: attachToolbar as never,
+    tabs: attachTabs as never,
     grid: attachGrid as never,
     "radio-group": attachRadioGroup as never,
     splitter: attachSplitter as never,

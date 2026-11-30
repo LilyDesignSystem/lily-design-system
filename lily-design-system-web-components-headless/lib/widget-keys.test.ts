@@ -9,6 +9,7 @@ import {
     attachRadioGroup,
     attachSplitView,
     attachSplitter,
+    attachTabs,
     attachToolbar,
     attachTreePopup,
 } from "./widget-keys";
@@ -30,6 +31,90 @@ afterEach(() => {
 });
 
 const BAR = `<div role="toolbar"><button>One</button><button disabled>Off</button><button>Two</button></div>`;
+
+// Tabs (tasks.md P50-T25): the keys only; the framework keeps tabindex on the selected tab.
+const TABS = `<div role="tablist"><button role="tab" tabindex="0" aria-selected="true">One</button><button role="tab" tabindex="-1" disabled>Off</button><button role="tab" tabindex="-1">Two</button><button role="tab" tabindex="-1">Three</button></div>`;
+
+test("tabs: the arrows move and wrap past a disabled tab, Home and End jump, and no tabindex is written", () => {
+    const root = mount(TABS);
+    const detach = attachTabs(root);
+    const [one, , two, three] = root.querySelectorAll<HTMLElement>('[role="tab"]');
+    one.focus();
+    press(one, "ArrowRight");
+    expect(document.activeElement).toBe(two);
+    press(two, "End");
+    expect(document.activeElement).toBe(three);
+    press(three, "ArrowRight");
+    expect(document.activeElement).toBe(one);
+    press(one, "ArrowLeft");
+    expect(document.activeElement).toBe(three);
+    press(three, "Home");
+    expect(document.activeElement).toBe(one);
+    expect(stops(root)).toEqual(["One"]);
+    expect(one.getAttribute("aria-selected")).toBe("true");
+    detach();
+    press(one, "ArrowRight");
+    expect(document.activeElement).toBe(one);
+});
+
+test("tabs: right-to-left swaps the arrows, and a vertical tablist uses Up and Down", () => {
+    const rtl = mount(TABS.replace('role="tablist"', 'role="tablist" style="direction: rtl"'));
+    const detachRtl = attachTabs(rtl);
+    const [one, , two] = rtl.querySelectorAll<HTMLElement>('[role="tab"]');
+    one.focus();
+    press(one, "ArrowLeft");
+    expect(document.activeElement).toBe(two);
+    press(two, "ArrowRight");
+    expect(document.activeElement).toBe(one);
+    detachRtl();
+    const tall = mount(
+        TABS.replace('role="tablist"', 'role="tablist" aria-orientation="vertical"'),
+    );
+    const detachTall = attachTabs(tall);
+    const [a, , b] = tall.querySelectorAll<HTMLElement>('[role="tab"]');
+    a.focus();
+    expect(press(a, "ArrowRight").defaultPrevented).toBe(false);
+    press(a, "ArrowDown");
+    expect(document.activeElement).toBe(b);
+    press(b, "ArrowUp");
+    expect(document.activeElement).toBe(a);
+    detachTall();
+});
+
+test("tabs: keys on what is not a tab, and modified keys, are left alone", () => {
+    const root = mount(
+        `<div role="tablist"><button role="tab">One</button><button role="tab">Two</button><input /></div>`,
+    );
+    const detach = attachTabs(root);
+    const [one] = root.querySelectorAll<HTMLElement>('[role="tab"]');
+    const input = root.querySelector("input")!;
+    input.focus();
+    expect(press(input, "ArrowRight").defaultPrevented).toBe(false);
+    one.focus();
+    expect(press(one, "ArrowRight", { altKey: true }).defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(one);
+    detach();
+});
+
+test("tabs: composition, Ctrl or Cmd, a key that moves nothing, and a list of only disabled tabs move nothing", () => {
+    const root = mount(TABS);
+    const detach = attachTabs(root);
+    const [one] = root.querySelectorAll<HTMLElement>('[role="tab"]');
+    one.focus();
+    for (const init of [{ isComposing: true }, { ctrlKey: true }, { metaKey: true }])
+        expect(press(one, "ArrowRight", init).defaultPrevented).toBe(false);
+    expect(press(one, "Enter").defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(one);
+    detach();
+    const off = mount(
+        `<div role="tablist"><button role="tab" aria-disabled="true">Off</button></div>`,
+    );
+    const detachOff = attachTabs(off);
+    const only = off.querySelector<HTMLElement>('[role="tab"]')!;
+    only.focus();
+    expect(press(only, "ArrowRight").defaultPrevented).toBe(false);
+    detachOff();
+});
 
 test("a toolbar starts with one tab stop, on its first control", () => {
     const root = mount(BAR);
