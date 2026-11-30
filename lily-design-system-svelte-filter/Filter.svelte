@@ -59,6 +59,10 @@
         clearAll?: string;
         /** Announced after every condition is removed. */
         allRemoved?: string;
+        /** The button that puts back what `clearAll` removed, shown in its place until the next change. Gates the button. */
+        undoClearAll?: string;
+        /** Announced after `undoClearAll` puts the conditions back. */
+        allRestored?: string;
     };
 
     export type Props = {
@@ -125,6 +129,8 @@
     );
 
     function commit(next: FilterGroup): void {
+        // Any edit but "remove all" itself ends its undo (one level, tasks.md P48-T11).
+        beforeClear = null;
         value = next;
         onChange?.(next);
     }
@@ -214,12 +220,37 @@
         void focusButton(`[data-filter-add-rule="${parentId}"]`);
     }
 
+    // One level of undo for "remove all" (tasks.md P48-T11): the filter before it, kept until the next edit (`commit` drops
+    // it) or until the consumer sets a different filter (the effect below). Svelte proxies `value`, so this is not an
+    // identity test: the emptied filter is kept as JSON, and a value that no longer reads the same ends the undo.
+    let beforeClear: { before: FilterGroup; after: string } | null = $state.raw(null);
+    const canUndoClear = $derived(!!labels.undoClearAll && !readonly && beforeClear !== null);
+    $effect.pre(() => {
+        const now = JSON.stringify(value);
+        untrack(() => {
+            if (beforeClear && beforeClear.after !== now) beforeClear = null;
+        });
+    });
+
     /** Remove every condition and group, then put focus on the filter's own "Add condition", since the button goes. */
     function clearAll(): void {
         if (readonly) return;
-        commit(clearFilter(value));
+        const before = $state.snapshot(value) as FilterGroup;
+        const after = clearFilter(value);
+        commit(after);
+        beforeClear = { before, after: JSON.stringify(after) };
         announce(labels.allRemoved);
         void focusButton(`[data-filter-add-rule="${value.id}"]`);
+    }
+
+    /** Put back the filter "remove all" removed, then focus "remove all", which is back. */
+    function undoClearAll(): void {
+        if (!canUndoClear || !beforeClear) return;
+        const { before } = beforeClear;
+        beforeClear = null;
+        commit(before);
+        announce(labels.allRestored);
+        void focusButton(".filter-clear-all");
     }
 
     const setRule = (id: string, change: (rule: FilterRule) => FilterRule): void => {
@@ -478,6 +509,12 @@
             type="button"
             class="filter-clear-all"
             onclick={clearAll}>{labels.clearAll}</button
+        >
+    {:else if canUndoClear}
+        <button
+            type="button"
+            class="filter-undo-clear-all"
+            onclick={undoClearAll}>{labels.undoClearAll}</button
         >
     {/if}
     {#key resets}

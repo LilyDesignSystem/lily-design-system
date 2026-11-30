@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/svelte";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import Filter from "./Filter.svelte";
@@ -603,6 +604,64 @@ describe("Filter — summary and remove all (P40-T10)", () => {
         second.unmount();
         render(Filter, { props: { ...base, labels, value: start() } });
         expect(document.querySelector(".filter-clear-all")).toBeNull();
+    });
+});
+
+// tasks.md P48-T11: one level of undo for "remove all", by keyboard, announced.
+describe("Filter — undo remove all (P48-T11)", () => {
+    const labels: FilterLabels = {
+        ...LABELS,
+        clearAll: "Remove all conditions",
+        allRemoved: "All conditions removed",
+        undoClearAll: "Undo",
+        allRestored: "Conditions restored",
+    };
+    const nested = () =>
+        ({
+            ...start(rule("name", "contains", "a"), createGroup("or", [rule("age", "gt", 3)])),
+            combinator: "or",
+            not: true,
+        }) as FilterGroup;
+
+    test("§8.33 Enter on Undo puts back the same filter, announces it and returns focus to Remove all", async () => {
+        const user = userEvent.setup();
+        const onChange = vi.fn();
+        const before = nested();
+        render(Filter, { props: { ...base, labels, onChange, value: before } });
+        screen.getByRole("button", { name: "Remove all conditions" }).focus();
+        await user.keyboard("{Enter}");
+        await tick();
+        expect(rulesOf(onChange.mock.calls.at(-1)?.[0] as FilterGroup)).toHaveLength(0);
+        const undo = screen.getByRole("button", { name: "Undo" });
+        undo.focus();
+        await user.keyboard("{Enter}");
+        await tick();
+        expect(onChange.mock.calls.at(-1)?.[0]).toEqual(before);
+        expect(status()?.trim()).toBe("Conditions restored");
+        expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+        expect(document.activeElement).toBe(
+            screen.getByRole("button", { name: "Remove all conditions" }),
+        );
+    });
+
+    test("§8.34 one level: any change after remove all takes Undo away, and so does a second undo", async () => {
+        render(Filter, { props: { ...base, labels, value: nested() } });
+        await fireEvent.click(screen.getByRole("button", { name: "Remove all conditions" }));
+        await tick();
+        expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
+        await fireEvent.click(screen.getAllByRole("button", { name: "Add condition" })[0]);
+        await tick();
+        expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    });
+
+    test("§8.35 without its label there is no Undo (readonly has no Remove all to undo)", async () => {
+        const { unmount } = render(Filter, {
+            props: { ...base, labels: { ...labels, undoClearAll: undefined }, value: nested() },
+        });
+        await fireEvent.click(screen.getByRole("button", { name: "Remove all conditions" }));
+        await tick();
+        expect(document.querySelector(".filter-undo-clear-all")).toBeNull();
+        unmount();
     });
 });
 
