@@ -129,11 +129,7 @@ unless a receipt for the same SHA exists, clean and all green. This makes the ex
 needing CI. A receipt is self-asserted, so it proves discipline, not integrity. Check: a publish on a dirty tree or a
 different SHA refuses.
 
-_Built 2026-11-10 (tasks.md P24-T5), the maintainer's choice of gate._ `bin/ci --full` writes the receipt; `bin/ci
---verify-receipt` is the gate, which `bin/publish-helpers` and `bin/publish-headless` run before a real publish outside CI.
-It refuses unless the receipt is for HEAD, was written from a clean tree, the tree is still clean, and every step passed,
-except that `consumer-smoke` may be skipped: it never runs locally, and CI runs it. `LILY_PUBLISH_WITHOUT_RECEIPT=1` warns
-and lets the publish go ahead. `--dry-run` and `publish.yml` (where `CI` is set) are not gated.
+_2026-11-30 (P1-1):_ `LILY_PUBLISH_WITHOUT_RECEIPT` was removed so `bin/ci --verify-receipt` has no bypass, and real npm/NuGet publishes now run exclusively via `.github/workflows/publish.yml` inside the human-approved `production` environment with OIDC Trusted Publishing and `--provenance` (`bin/publish-headless`, `bin/publish-helpers`, and `bin/release --publish` refuse real pushes outside GitHub Actions; local use is `--dry-run` and `--plan`).
 _2026-11-25 (P48-T6):_ a `--full` run skips `consumer-smoke`, so the gate also needs its pass for the same commit: a local run of
 `LILY_CI_ALLOW_CONSUMER_SMOKE=1 bin/ci --job consumer-smoke` from a clean tree, recorded in the git directory all worktrees share,
 or GitHub's job succeeding (a skipped one does not count). It says which. A Markdown-only push skips the test matrices on GitHub

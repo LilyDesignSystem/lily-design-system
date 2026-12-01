@@ -1,29 +1,28 @@
 name: Publish
 
 # Monorepo publishing: every npm and NuGet package is built and published
-# from this repository (LilyDesignSystem/lily-design-system), whose
-# package.json files name it as `repository` (with `directory`) and whose
-# .csproj files name it as <RepositoryUrl>. (The per-subproject git subtree
-# mirrors were deleted 2026-10-10; this is the only source repository.) See
-# docs/releasing.md and spec/trusted-publishing/index.md.
+# exclusively from this workflow in LilyDesignSystem/lily-design-system
+# (see docs/releasing.md, GOVERNANCE.md, and spec/trusted-publishing/index.md).
 #
-# Tag-gated, dry-run by default. A v* tag (or a manual dispatch) runs
-# the publish scripts in --dry-run mode; publishing for real requires
-# the explicit `real` input on a manual dispatch — a tag alone never
-# ships bytes. npm publishes carry provenance (id-token: write).
+# Dry-run vs. real publish:
+#   - `dry-run` job: runs on `v*` tags or manual dispatch with `real: false`.
+#     Requires only `contents: read` and no approval; never touches registries.
+#   - `publish` job: runs ONLY on manual `workflow_dispatch` with `real: true`,
+#     inside the protected `production` GitHub Environment (requiring explicit
+#     human maintainer approval before any step executes).
 #
-# NuGet: OIDC Trusted Publishing (spec/trusted-publishing/index.md), not a
-# long-lived key. The NuGet/login step exchanges this job's GitHub OIDC
-# token (id-token: write, already below) for a 1-hour API key — request
-# it right before publishing, not earlier, since it expires in an hour.
-# Requires a trusted publishing policy on nuget.org matching this repo
-# (owner LilyDesignSystem, repo lily-design-system, workflow publish.yml,
-# no environment) — GitHub only; GitLab and Codeberg aren't covered yet,
-# so those two forges still can't publish to NuGet at all.
-#
-# Secrets required for a real run:
-#   NPM_TOKEN    npm automation token for the lily-design-system-* names
-#   NUGET_USER   username of the trusted-publishing policy CREATOR (not the owning org, not an email)
+# Credentials — OIDC Trusted Publishing for both registries (no long-lived API keys):
+#   - npm: native npm 11.5+ OIDC Trusted Publishing via `id-token: write` and
+#     `NPM_CONFIG_PROVENANCE: "true"` (no `NPM_TOKEN` secret; `setup-node` omits
+#     `registry-url` so `.npmrc` does not shadow OIDC with an empty `_authToken`).
+#     Requires npmjs.com Trusted Publisher policies bound to
+#     `LilyDesignSystem/lily-design-system`, workflow `publish.yml`, environment
+#     `production`.
+#   - NuGet: `NuGet/login@v1` exchanges the GitHub OIDC token for a 1-hour push
+#     key right before publishing. Requires `NUGET_USER` (username of the policy
+#     creator, not the org and not an email) and a nuget.org Trusted Publishing
+#     policy bound to `LilyDesignSystem/lily-design-system`, workflow `publish.yml`,
+#     environment `production`.
 
 on:
   push:
@@ -31,7 +30,7 @@ on:
   workflow_dispatch:
     inputs:
       real:
-        description: "Actually publish (default: dry run)"
+        description: "Actually publish (requires production environment approval; default: dry run)"
         type: boolean
         default: false
       target:
@@ -44,49 +43,44 @@ on:
         type: boolean
         default: false
       only:
-        description: "helpers only: restrict to one helper package directory (e.g. lily-design-system-svelte-theme-picker or lily-design-system-blazor-theme-picker)"
+        description: "Restrict to one package directory (e.g. lily-design-system-svelte-headless or lily-design-system-svelte-theme-picker)"
+        type: string
+        default: ""
+      dist_tag:
+        description: "Optional npm dist-tag for staged releases (e.g. next, beta; leave blank for default latest)"
         type: string
         default: ""
 
 permissions:
   contents: read
-  actions: read # bin/check-ci-green reads ci.yml's runs for this commit
-  id-token: write # npm --provenance
 
 jobs:
-  publish:
+  dry-run:
+    if: github.event_name != 'workflow_dispatch' || inputs.real != true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
-          version: 11 # matches ci.yml and this repo's own tooling (plan P7-T12)
+          version: 11
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          registry-url: "https://registry.npmjs.org"
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
 
       - name: Check every package names the monorepo as its source
-        # Packages publish from this monorepo, the only source repository.
-        # npm --provenance rejects a package whose
-        # repository.url is not the repository this workflow runs in, so
-        # fail before any registry is touched.
         run: bin/check-package-metadata
 
-      - name: Decide mode
-        id: mode
+      - name: Validate options
+        id: opts
         env:
-          # An input reaches the shell as a variable, never pasted into the script, so its text cannot run as a command.
           ONLY_INPUT: ${{ inputs.only }}
+          TAG_INPUT: ${{ inputs.dist_tag }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.real }}" = "true" ]; then
-            echo "flag=" >> "$GITHUB_OUTPUT"; echo "mode=REAL" >> "$GITHUB_OUTPUT"
-          else
-            echo "flag=--dry-run" >> "$GITHUB_OUTPUT"; echo "mode=dry-run" >> "$GITHUB_OUTPUT"
-          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.nuget_only }}" = "true" ]; then
             echo "nuget_only=--nuget-only" >> "$GITHUB_OUTPUT"
           else
@@ -99,38 +93,94 @@ jobs:
           else
             echo "only=" >> "$GITHUB_OUTPUT"
           fi
-          echo "publish mode: $(cat "$GITHUB_OUTPUT")"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$TAG_INPUT" ]; then
+            if [ "$TAG_INPUT" = "latest" ]; then echo "dist_tag cannot be latest (leave blank for default)" >&2; exit 2; fi
+            case "$TAG_INPUT" in [a-z]*) ;; *) echo "dist_tag must be lowercase: $TAG_INPUT" >&2; exit 2 ;; esac
+            case "$TAG_INPUT" in *[!a-z0-9-]*) echo "dist_tag must be lowercase letters/digits/hyphens: $TAG_INPUT" >&2; exit 2 ;; esac
+            echo "tag=--tag $TAG_INPUT" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: CI passed for this commit
-        # A real publish needs green CI on the commit it publishes (tasks.md P50-T10): the publish scripts skip the local
-        # receipt when CI is set, so this is the evidence instead. A failed check, a run still going or no run stops it here.
-        if: steps.mode.outputs.mode == 'REAL'
+      - name: Dry-run headless libraries
+        if: github.event_name != 'workflow_dispatch' || inputs.target != 'helpers'
+        run: bin/publish-headless --dry-run ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
+
+      - name: Dry-run helper packages
+        if: github.event_name != 'workflow_dispatch' || inputs.target != 'headless'
+        run: bin/publish-helpers --dry-run ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.real == true
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read # bin/check-ci-green reads ci.yml's runs and jobs for this commit
+      id-token: write # OIDC Trusted Publishing for npm (--provenance) and NuGet
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Check every package names the monorepo as its source
+        run: bin/check-package-metadata
+
+      - name: Validate options
+        id: opts
+        env:
+          ONLY_INPUT: ${{ inputs.only }}
+          TAG_INPUT: ${{ inputs.dist_tag }}
+        run: |
+          if [ "${{ inputs.nuget_only }}" = "true" ]; then
+            echo "nuget_only=--nuget-only" >> "$GITHUB_OUTPUT"
+          else
+            echo "nuget_only=" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$ONLY_INPUT" ]; then
+            case "$ONLY_INPUT" in lily-design-system-*) ;; *) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
+            case "$ONLY_INPUT" in *[!a-z0-9-]*) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
+            echo "only=--only $ONLY_INPUT" >> "$GITHUB_OUTPUT"
+          else
+            echo "only=" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$TAG_INPUT" ]; then
+            if [ "$TAG_INPUT" = "latest" ]; then echo "dist_tag cannot be latest (leave blank for default)" >&2; exit 2; fi
+            case "$TAG_INPUT" in [a-z]*) ;; *) echo "dist_tag must be lowercase: $TAG_INPUT" >&2; exit 2 ;; esac
+            case "$TAG_INPUT" in *[!a-z0-9-]*) echo "dist_tag must be lowercase letters/digits/hyphens: $TAG_INPUT" >&2; exit 2 ;; esac
+            echo "tag=--tag $TAG_INPUT" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Full CI passed for this commit (no skipped jobs)
         env:
           GH_TOKEN: ${{ github.token }}
         run: bin/check-ci-green "$GITHUB_SHA"
 
-      - name: Log in to NuGet (Trusted Publishing)
-        # Real runs only: a dry run never pushes, so it never needs a key,
-        # and the token is short-lived (1 hour) — request it right before
-        # the steps that spend it, not any earlier.
-        if: steps.mode.outputs.mode == 'REAL'
+      - name: Log in to NuGet (OIDC Trusted Publishing)
         id: nuget-login
         uses: NuGet/login@v1
         with:
           user: ${{ secrets.NUGET_USER }}
 
       - name: Publish headless libraries
-        if: github.event_name != 'workflow_dispatch' || inputs.target != 'helpers'
+        if: inputs.target != 'helpers'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-        run: bin/publish-headless ${{ steps.mode.outputs.flag }} ${{ steps.mode.outputs.nuget_only }}
+        run: bin/publish-headless ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
 
       - name: Publish helper packages
-        if: github.event_name != 'workflow_dispatch' || inputs.target != 'headless'
+        if: inputs.target != 'headless'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: "true"
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-        run: bin/publish-helpers ${{ steps.mode.outputs.flag }} ${{ steps.mode.outputs.nuget_only }} ${{ steps.mode.outputs.only }}
+        run: bin/publish-helpers ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}

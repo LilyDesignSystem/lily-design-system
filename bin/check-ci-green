@@ -12,13 +12,36 @@ runs="$(gh run list --workflow ci.yml --commit "$sha" --limit 20 --json status,c
 }
 verdict="$(printf '%s' "$runs" | node -e '
     const runs = JSON.parse(require("fs").readFileSync(0, "utf8") || "[]");
-    if (runs.some((r) => r.status === "completed" && r.conclusion === "success")) console.log("green");
+    const green = runs.find((r) => r.status === "completed" && r.conclusion === "success");
+    if (green) console.log("green " + green.databaseId);
     else if (runs.some((r) => r.status !== "completed")) console.log("running");
     else if (runs.length) console.log("red " + [...new Set(runs.map((r) => r.conclusion))].join(","));
     else console.log("none");
 ')"
 case "$verdict" in
-    green) echo "check-ci-green: CI passed for $sha"; exit 0 ;;
+    green\ *)
+        run_id="${verdict#green }"
+        jobs="$(gh run view "$run_id" --json jobs 2>&1)" || {
+            echo "check-ci-green: could not inspect jobs for CI run $run_id on $sha: $jobs" >&2
+            exit 1
+        }
+        job_verdict="$(printf '%s' "$jobs" | node -e '
+            const data = JSON.parse(require("fs").readFileSync(0, "utf8") || "{}");
+            const list = Array.isArray(data.jobs) ? data.jobs : [];
+            if (!list.length) { console.log("empty"); process.exit(0); }
+            const skipped = list.filter((j) => j.conclusion === "skipped").map((j) => j.name);
+            const bad = list.filter((j) => j.conclusion !== "success" && j.conclusion !== "skipped").map((j) => `${j.name}:${j.conclusion}`);
+            if (bad.length) console.log("bad " + bad.slice(0, 5).join(", "));
+            else if (skipped.length) console.log("skipped " + skipped.length + " (" + skipped.slice(0, 3).join(", ") + ")");
+            else console.log("ok " + list.length);
+        ')"
+        case "$job_verdict" in
+            ok\ *) echo "check-ci-green: CI passed for $sha (run $run_id, ${job_verdict#ok } jobs, none skipped)"; exit 0 ;;
+            empty) echo "check-ci-green: CI run $run_id for $sha reported no jobs; refusing to publish" >&2 ;;
+            skipped\ *) echo "check-ci-green: CI run $run_id for $sha skipped ${job_verdict#skipped }; refusing to publish from a partial run" >&2 ;;
+            *) echo "check-ci-green: CI run $run_id for $sha had non-passing jobs (${job_verdict#bad }); refusing to publish" >&2 ;;
+        esac
+        ;;
     running) echo "check-ci-green: CI has not finished for $sha; publish once it passes" >&2 ;;
     none) echo "check-ci-green: CI never ran for $sha (is it on main?); refusing to publish" >&2 ;;
     *) echo "check-ci-green: CI did not pass for $sha ($verdict); refusing to publish" >&2 ;;

@@ -14,9 +14,6 @@ component rows across 23 systems (`bin/generate-comparisons` writes the matrix a
 Comparing Lily's own frameworks with each other (package, versions, coverage, helpers): see
 [docs/framework-comparison.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/framework-comparison.md).
 
-Comparing Lily's own frameworks with each other (package, versions, coverage, helpers): see
-[docs/framework-comparison.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/framework-comparison.md).
-
 ## Read the matrix carefully
 
 The matrix answers one question per cell: _does this system ship a component that
@@ -59,10 +56,10 @@ same feedback.
 
 Four things, and only these four are worth claiming.
 
-**1. One catalog, eight frameworks, one class contract.**
+**1. One catalog, ten web frameworks, one class contract.**
 The same slug, the same PascalCase name, the same HTML element, the same ARIA and
 keyboard contract, and the same kebab-case class hook, in HTML, Svelte, React,
-Vue, Angular, Blazor, Nunjucks, and Web Components (plus Alpine.js as annotated
+Vue, Angular, Blazor, Nunjucks, Web Components, Solid, and Alpine.js (as annotated
 snippets and one plugin). An organisation running React on one product
 and Blazor on another can share a single stylesheet and a single set of component
 docs.
@@ -79,7 +76,8 @@ them. Nothing else in the table includes Blazor or Nunjucks.
 Most systems pick one side. Radix, Base UI, React Aria, Bits, Melt, and Ark ship behaviour and leave
 you the visuals. DaisyUI, Flowbite, Ant, Carbon, and Spectrum ship the visuals
 and their opinions with them. Lily ships an unstyled layer with zero CSS, plus
-seven complete styled applications and 65 theme stylesheets, so you can see the
+nine complete styled web applications (and native Swift and .NET MAUI examples)
+and 65 theme stylesheets, so you can see the
 end state before adopting the primitives.
 
 **3. Internationalisation as a hard rule, not a feature.**
@@ -91,30 +89,31 @@ defaults and a translation mechanism bolted on afterwards.
 **4. Public-sector reference coverage.**
 65 themes covering NHS England, Scotland and Wales in patient and practitioner
 variants, GOV.UK GDS, and USWDS, plus 188 national personal identifier components
-across 30+ countries with normalization and validation. Nothing else in the table
+across 77 countries with normalization and validation. Nothing else in the table
 addresses this, and it is the one area where Lily's breadth is not just breadth.
 
 ## Where the alternatives are stronger
 
 Written for someone deciding, not someone already convinced.
 
-| If you need                                          | Use                                                             | Because                                                                                                                                          |
-| ---------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Production-proven behaviour with years of edge cases | **Radix**, **Base UI**, **Ark UI**, **Bits UI**, **React Aria** | Lily is new. Their combobox has met more browsers, screen readers, and users than Lily's has                                                     |
-| To ship a good-looking app this week                 | **DaisyUI**, **Flowbite**, **shadcn/ui**, **Skeleton**          | They hand you the design. Lily deliberately does not                                                                                             |
-| A design language your team can adopt wholesale      | **IBM Carbon**, **Adobe Spectrum**, **Ant Design**              | Full token systems, Figma kits, and design guidance. Lily's `themes/` are references, not a language                                             |
-| Actual GOV.UK or NHS compliance                      | **govuk-frontend**, **nhsuk-frontend**                          | Those are the real thing, maintained by the organisations, and audited. Lily's themes take _visual reference_ from them and carry no endorsement |
-| A vendor relationship, SLA, or support contract      | any commercial system                                           | Lily is one unpaid person; see [MAINTAINERS.md](MAINTAINERS.md)                                                                                  |
-| An accessibility conformance statement or VPAT       | **Carbon**, **Spectrum**, **USWDS**                             | Lily _targets_ WCAG 2.2 AAA and runs automated AA checks. It has never been audited                                                              |
-| Copy-paste ownership of the source                   | **shadcn/ui**                                                   | Its model is deliberate and excellent. Lily supports copying too, but shadcn's tooling for it is better                                          |
+| If you need                                            | Use                                                             | Because                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Production-proven behaviour with years of edge cases   | **Radix**, **Base UI**, **Ark UI**, **Bits UI**, **React Aria** | Lily is new. Their combobox has met more browsers, screen readers, and users than Lily's has                                                                                                                                                                   |
+| To ship a good-looking app this week                   | **DaisyUI**, **Flowbite**, **shadcn/ui**, **Skeleton**          | They hand you the design. Lily deliberately does not                                                                                                                                                                                                           |
+| A design language your team can adopt wholesale        | **IBM Carbon**, **Adobe Spectrum**, **Ant Design**              | Full token systems, Figma kits, and design guidance. Lily's `themes/` are references, not a language                                                                                                                                                           |
+| Actual GOV.UK or NHS compliance                        | **govuk-frontend**, **nhsuk-frontend**                          | Those are the real thing, maintained by the organisations, and audited. Lily's themes take _visual reference_ from them and carry no endorsement                                                                                                               |
+| A vendor relationship, SLA, or support contract        | any commercial system                                           | Lily is one unpaid person; see [MAINTAINERS.md](MAINTAINERS.md)                                                                                                                                                                                                |
+| An audited accessibility conformance statement or VPAT | **Carbon**, **Spectrum**, **USWDS**                             | Lily _targets_ WCAG 2.2 AAA and publishes a self-assessed ACR ([docs/accessibility-conformance-report.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/accessibility-conformance-report.md)). It has never been independently audited |
+| Copy-paste ownership of the source                     | **shadcn/ui**                                                   | Its model is deliberate and excellent. Lily supports copying too, but shadcn's tooling for it is better                                                                                                                                                        |
 
 ## Honest limitations
 
 - **New, and one maintainer.** First commit 2025-08-09. See
   [MAINTAINERS.md](MAINTAINERS.md) for what that means in practice.
-- **Not every framework is on a registry yet.** See
-  [INSTALL.md](INSTALL.md).
-- **Breadth outruns depth.** 608 components is more surface than one person plus
+- **Not every helper or native package is on a registry yet** (all ten web
+  headless libraries are published on npm/NuGet; the six Alpine helpers and
+  .NET MAUI packages remain unpublished). See [INSTALL.md](INSTALL.md).
+- **Breadth outruns depth.** 661 components is more surface than one person plus
   machine gates can exercise the way production does. Point-in-time verification
   snapshots are labelled as such in [spec/index.md](spec/index.md) §11.4.
 - **No design tooling.** No Figma library, no token pipeline, no design-to-code
@@ -137,8 +136,8 @@ Written for someone deciding, not someone already convinced.
 
 - You need it to be proven. It is not yet.
 - You want the design decided for you.
-- You need a support contract, a VPAT, or a vendor.
-- You need Angular, Blazor, HTML, or Nunjucks from a registry today.
+- You need a support contract, an independently audited VPAT, or a vendor.
+- You need native-mobile (Swift, Kotlin, .NET MAUI) full-catalog parity today.
 
 ## Migrating from a specific system
 

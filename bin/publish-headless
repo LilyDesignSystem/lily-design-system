@@ -103,11 +103,12 @@ if [ -n "$ONLY" ] && [ -z "$ONLY_NPM" ] && [ -n "$NPM_ONLY" ]; then
   echo "--only $ONLY is a NuGet package, and --npm-only skips NuGet" >&2; exit 2
 fi
 
-# The receipt gate (tasks.md P24-T5): a real publish from the maintainer's machine needs `bin/ci --full` to have passed on
-# this commit from a clean tree (consumer-smoke, skipped there, must have passed elsewhere). --dry-run is not gated, and neither is CI
-# (publish.yml), which is its own clean room. LILY_PUBLISH_WITHOUT_RECEIPT=1 overrides, with a warning.
-if [ -z "$DRY" ] && [ -z "${CI:-}" ]; then
-  "$ROOT/bin/ci" --verify-receipt || exit 1
+# Real npm and NuGet publishes must run in GitHub Actions (.github/workflows/publish.yml) inside the
+# human-approved `production` environment so every release carries OIDC Trusted Publishing and npm
+# provenance (doc/audits/antigravity.md P1-1, 2026-11-30). Local runs are --dry-run only.
+if [ -z "$DRY" ] && [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+  echo "publish-headless: real publishes run only via .github/workflows/publish.yml (production environment with human approval and OIDC provenance). Use --dry-run locally." >&2
+  exit 1
 fi
 
 # Every npm headless package's prepublishOnly runs its build, which

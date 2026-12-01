@@ -8,8 +8,8 @@ Canonical component list: [components.tsv](../components.tsv) — 661 components
 
 ## Subprojects for headless components
 
-The seven framework pairs below are the canonical, full-catalog (661/661, with their national identifier add-ons)
-headless libraries. Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06. An 8th headless catalog joined 2026-09-03:
+The eight framework pairs below (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid, added 2026-11-17) are the canonical, full-catalog (661/661, with their national identifier add-ons)
+headless libraries. Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06. Another headless catalog joined 2026-09-03:
 [Lily Design System: Web Components headless](../lily-design-system-web-components-headless)
 ships its full achievable scope: 626 of the 661 (since `mutually-exclusive` was removed, 2026-11-09)
 components as native custom elements (no framework runtime). The other 35
@@ -20,7 +20,7 @@ backlog. See its own `spec/index.md` for the architecture decisions
 (autonomous custom elements over customized built-ins, light-DOM-only)
 and the exact scope.
 
-A 9th, [Lily Design System: Alpine.js headless](../lily-design-system-alpine-headless)
+A 10th web catalog, [Lily Design System: Alpine.js headless](../lily-design-system-alpine-headless)
 (added 2026-10-21; `@lilydesignsystem/alpine-headless`, first published 0.1.0 on 2026-11-14), covers all 661 components as annotated HTML
 snippets (`components/{slug}.html`) plus one Alpine plugin (`lily-alpine.js`)
 whose `Alpine.data` behaviours own state and keyboard for the interactive ones. Its example app is [`lily-design-system-alpine-examples`](../lily-design-system-alpine-examples); its six helpers are `lily-design-system-alpine-{data-grid,kanban-board,calendar,gantt-chart,markdown-editor,org-editor}` (`@lilydesignsystem/alpine-*`), each a subset of its Svelte reference. See its `spec/index.md`.
@@ -32,6 +32,7 @@ whose `Alpine.data` behaviours own state and keyboard for the interactive ones. 
 - [Lily Design System: Angular headless](../lily-design-system-angular-headless)
 - [Lily Design System: Blazor headless](../lily-design-system-blazor-headless)
 - [Lily Design System: Nunjucks headless](../lily-design-system-nunjucks-headless)
+- [Lily Design System: Solid headless](../lily-design-system-solid-headless)
 
 ## Subprojects for headless national identifiers
 
@@ -66,13 +67,13 @@ There is no Web Components example app.
 
 ## Subprojects for native apps
 
-- [Lily Design System: Swift](../lily-design-system-swift) — SwiftUI, iOS and iPadOS ([spec/apple-swift](../spec/apple-swift/index.md))
+- [Lily Design System: Swift](../lily-design-system-swift) — SwiftUI, iOS and iPadOS ([spec/apple-swift](../spec/apple-swift/index.md)); its example app is [`lily-design-system-swift-examples`](../lily-design-system-swift-examples)
 - [Lily Design System: Kotlin](../lily-design-system-kotlin) — Jetpack Compose, Android ([spec/android-kotlin](../spec/android-kotlin/index.md))
 - [Lily Design System: .NET MAUI](../lily-design-system-maui) — native controls for Android, iOS, macOS and Windows, and the full catalog through Blazor Hybrid ([spec/dotnet-maui](../spec/dotnet-maui/index.md)); its example app is [`lily-design-system-maui-examples`](../lily-design-system-maui-examples)
 
 ## Subprojects for framework helpers
 
-Each framework ships eleven `*-picker` helpers — theme-picker, locale-picker, text-size-picker, motion-picker, share-picker, search-picker (added 2026-10-02), link-picker (added 2026-10-07: a home icon opening the page links the app defines), menu-picker and settings-picker (added 2026-10-08: a hamburger / a cog opening a dropdown of whatever the app provides), time-zone-picker (added 2026-10-24: time zones by UTC offset, named by Unicode CLDR in 64 languages), date-time-picker. The first ten are an icon button that opens a popup (`theme-picker` also has an opt-in native `<select>` variant, `variant="select"`, in all eight catalogs since 2026-10-30). `date-time-picker` is the exception: a form control, so it pairs a typeable text field with its trigger and opens an APG date-picker dialog. Svelte is the canonical reference; the other seven are idiom ports. Every framework's helpers are one top-level subproject per package (below), since 2026-10-10. Besides the pickers and `picker-bar`, each of the eight frameworks ships `data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`, `markdown-editor`, `org-editor`, `color-picker` and `locale-translations` (21 packages per framework; Nunjucks 22): 196 helper packages with Alpine's six.
+Each framework ships eleven `*-picker` helpers — theme-picker, locale-picker, text-size-picker, motion-picker, share-picker, search-picker (added 2026-10-02), link-picker (added 2026-10-07: a home icon opening the page links the app defines), menu-picker and settings-picker (added 2026-10-08: a hamburger / a cog opening a dropdown of whatever the app provides), time-zone-picker (added 2026-10-24: time zones by UTC offset, named by Unicode CLDR in 64 languages), date-time-picker. The first ten are an icon button that opens a popup (`theme-picker` also has an opt-in native `<select>` variant, `variant="select"`, in all eight catalogs since 2026-10-30). `date-time-picker` is the exception: a form control, so it pairs a typeable text field with its trigger and opens an APG date-picker dialog. Svelte is the canonical reference; the other eight are idiom ports. Every framework's helpers are one top-level subproject per package (below), since 2026-10-10. Besides the pickers and `picker-bar`, each of the nine frameworks ships `data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`, `markdown-editor`, `org-editor`, `color-picker` and `locale-translations` (21 packages per framework; Nunjucks 22): 196 helper packages with Alpine's six.
 
 The Svelte helpers (canonical reference) are one top-level subproject per package, since 2026-10-10 (the data grid since 2026-10-09); the `lily-design-system-svelte-helpers` catalog that held them is gone. `bin/list-helper-packages svelte` lists them in build order:
 
@@ -98,11 +99,12 @@ The Svelte helpers (canonical reference) are one top-level subproject per packag
 - [`lily-design-system-svelte-gantt-chart`](../lily-design-system-svelte-gantt-chart) — `@lilydesignsystem/svelte-gantt-chart`
 - [`lily-design-system-svelte-picker-bar`](../lily-design-system-svelte-picker-bar) — `@lilydesignsystem/svelte-picker-bar`
 
-The other seven catalogs mirror the Svelte list one package per subproject, named `lily-design-system-<framework>-<package>` and published as `@lilydesignsystem/<framework>-<package>` (Blazor: `LilyDesignSystem.Blazor.<Package>` on NuGet). Do not hand-maintain per-framework lists here; ask the script, which prints them in dependency (build) order:
+The other eight catalogs mirror the Svelte list one package per subproject, named `lily-design-system-<framework>-<package>` and published as `@lilydesignsystem/<framework>-<package>` (Blazor: `LilyDesignSystem.Blazor.<Package>` on NuGet). Do not hand-maintain per-framework lists here; ask the script, which prints them in dependency (build) order:
 
 | Framework      | List its packages                         |
 | -------------- | ----------------------------------------- |
 | React          | `bin/list-helper-packages react`          |
+| Solid          | `bin/list-helper-packages solid`          |
 | Vue            | `bin/list-helper-packages vue`            |
 | Angular        | `bin/list-helper-packages angular`        |
 | HTML           | `bin/list-helper-packages html`           |
@@ -110,7 +112,7 @@ The other seven catalogs mirror the Svelte list one package per subproject, name
 | Nunjucks       | `bin/list-helper-packages nunjucks`       |
 | Blazor         | `bin/list-helper-packages blazor`         |
 
-Nunjucks also ships `nunjucks-listbox-behavior`. Alpine ships only `alpine-{data-grid,kanban-board,calendar,gantt-chart,markdown-editor,org-editor}` (`bin/list-helper-packages alpine`). Port gaps are allow-listed with reasons in `bin/check-port-parity.allow.json`. The framework-neutral `lily-design-system-locale-translations`, `lily-design-system-pattern-testers` and `lily-design-system-themes` are top-level packages too, outside the 185.
+Nunjucks also ships `nunjucks-listbox-behavior`. Alpine ships only `alpine-{data-grid,kanban-board,calendar,gantt-chart,markdown-editor,org-editor}` (`bin/list-helper-packages alpine`). Port gaps are allow-listed with reasons in `bin/check-port-parity.allow.json`. The framework-neutral `lily-design-system-locale-translations`, `lily-design-system-pattern-testers` and `lily-design-system-themes` are top-level packages too, outside the 196.
 
 ## Reference themes
 
@@ -148,7 +150,7 @@ exemptions.
 | each component's `## Usage` doc, `component-variants.json`                                                     | `bin/generate-examples`             | every app's `component-examples` data, `ComponentExamples.cs`, the `componentExamples` region in the HTML app's `assets/js/pages/component.js`, the Nunjucks app's generated examples regions                                                                     | none                                                                       |
 | `components/{slug}/index.md`, the demo map, the examples data                                                  | `bin/generate-site-pages`           | the docs site's `src/routes/components/{slug}/+page.svelte` (placeholder rebuild and the Example region)                                                                                                                                                          | none                                                                       |
 | `components/{slug}/{index.md,AGENTS.md,spec/index.md}`                                                         | `bin/sync-site-component-docs`      | the docs site's matching per-component Markdown hand-off copies                                                                                                                                                                                                   | `bin/sync-site-component-docs --check`                                     |
-| the HTML helper source and tests                                                                               | `bin/sync-web-components-helpers`   | all 20 matching Web Components helper source/test trees with package names and public tag prefixes transformed, plus explicit reviewed composition patches                                                                                                        | `bin/sync-web-components-helpers --check`                                  |
+| the HTML helper source and tests                                                                               | `bin/sync-web-components-helpers`   | all 21 matching Web Components helper source/test trees with package names and public tag prefixes transformed, plus explicit reviewed composition patches                                                                                                        | `bin/sync-web-components-helpers --check`                                  |
 | `components/{slug}/AGENTS.md`, the headless file layout                                                        | `bin/generate-api-docs`             | the canonical-contract region on each site page, `static/r/{slug}.json` and `static/r/index.json`, `static/components/{slug}.md`, the `/recipes/` route and `static/recipes.md` (from `recipes/`)                                                                 | `bin/generate-api-docs --check`                                            |
 | the test suites of `shared/`, Svelte headless and Blazor headless                                              | `bin/coverage-report`               | `docs/coverage.md`, `docs/coverage-badge.svg`                                                                                                                                                                                                                     | none (it runs three test suites; run it after test changes)                |
 | the headless packages' `package.json` / `.csproj`, their component files, `bin/list-helper-packages`           | `bin/generate-framework-matrix`     | `docs/framework-comparison.md`                                                                                                                                                                                                                                    | `bin/generate-framework-matrix --check`                                    |

@@ -1,6 +1,8 @@
 # Outreach
 
 > Lily Design System™ help doc. The living specification is the [spec index](../../spec/index.md).
+>
+> **Historical note (updated 2026-11-30):** This playbook was drafted in August 2026 (491 components, 7 frameworks, 35 helpers, 45 themes). Both **Gate 1** (`CC BY-NC-SA` license contradiction) and **Gate 2** (unpublished frameworks) are now **resolved**: all 7-way licenses use `CC-BY-SA-4.0`, and all 10 web headless libraries (661 components: 473 core + 188 national identifiers), 196 helpers, and 65 themes exist on npm/NuGet (see [INSTALL.md](../../INSTALL.md) and [LICENSE.md](../../LICENSE.md)). The primary remaining credibility gate is human assistive-technology proof ([docs/screen-reader-matrix.md](../../docs/screen-reader-matrix.md)).
 
 **Summary.** How Lily reaches working professionals — front-end engineers, design-system
 leads, accessibility specialists, and public-sector delivery teams — through owned

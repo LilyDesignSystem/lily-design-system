@@ -18,12 +18,13 @@
 //   --assume-new                       with a dry run or --plan: treat every chosen package as new, to rehearse an order
 //
 // NuGet packages are not published here: they go through publish.yml (docs/releasing.md); bin/verify-published checks them.
-// A real publish outside CI still needs the receipt the publish scripts check (bin/ci --full).
+// Real npm and NuGet publishes run only via .github/workflows/publish.yml (production environment with human approval).
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const top = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const value = (name) => {
@@ -48,6 +49,11 @@ const publish = flag("--publish");
 const assumeNew = flag("--assume-new");
 if (plan && publish) fail("--plan and --publish together make no sense", 2);
 if (assumeNew && publish) fail("--assume-new rehearses an order; it never publishes", 2);
+if (publish && process.env.GITHUB_ACTIONS !== "true")
+    fail(
+        "real publishes run only via .github/workflows/publish.yml (production environment with human approval and OIDC provenance); use --plan or dry-run locally",
+        1,
+    );
 const tag = value("--tag");
 const waitSeconds = Number(value("--wait") ?? 900);
 const only = value("--only")?.split(",").filter(Boolean);

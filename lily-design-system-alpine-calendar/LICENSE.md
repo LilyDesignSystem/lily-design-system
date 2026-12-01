@@ -70,10 +70,16 @@ way that suggests affiliation or endorsement. For any use beyond that, contact
 ## Third-party references
 
 Lily's example applications and `themes/` stylesheets take visual reference from
-public-sector design systems including NHS UK, GOV.UK, and USWDS. Lily is not
-affiliated with, endorsed by, or connected to any of those organisations. Their
-names and marks belong to them, and this license grants nothing in respect of
-them.
+public-sector design systems (including NHS England, NHS Scotland, NHS Wales,
+GOV.UK GDS, USWDS, GC Design System, Singapore SGDS, Digital Agency Japan,
+gov.br, European Commission ECL, and Australian Government AgDS) and from
+private-sector or community design systems and products (including Adobe
+Spectrum, Ant Design, Atlassian, GitHub Primer, IBM Carbon, Linear, Microsoft
+Excel and Fluent, Mozilla Protocol, Notion, Salesforce, SAP Fiori, and Vercel).
+Lily is an independent project and is not affiliated with, endorsed by, or
+connected to any of those organisations. Their names, trademarks, and trade
+dress belong to their respective owners, and this license grants nothing in
+respect of them.
 
 ## Full license texts
 

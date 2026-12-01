@@ -10,7 +10,6 @@ installs each under its own licence. A dependency is allowed when its licence is
 | npm | `@angular/core` | MIT | 2026-11-28 | 22 packages, from `@lilydesignsystem/angular-calendar` to `@lilydesignsystem/angular-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `@solidjs/web` | MIT | 2026-11-28 | 22 packages, from `@lilydesignsystem/solid-calendar` to `@lilydesignsystem/solid-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `alpinejs` | MIT | 2026-11-28 | 8 packages, from `@lilydesignsystem/alpine-calendar` to `@lilydesignsystem/alpine-org-editor` | framework peer, installed by the consumer |
-| npm | `aria-query` | Apache-2.0 | 2026-11-28 | `@lilydesignsystem/svelte-headless`, `@lilydesignsystem/svelte-headless-identifiers`, `@lilydesignsystem/vue-headless`, `@lilydesignsystem/vue-headless-identifiers` | a declared dependency since 2026-03-15 that no built file imports; a candidate for removal |
 | npm | `nunjucks` | BSD-2-Clause | 2026-11-28 | `@lilydesignsystem/nunjucks-headless`, `@lilydesignsystem/nunjucks-headless-identifiers` | the template engine of the Nunjucks packages |
 | npm | `react` | MIT | 2026-11-28 | 22 packages, from `@lilydesignsystem/react-calendar` to `@lilydesignsystem/react-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `react-dom` | MIT | 2026-11-28 | 22 packages, from `@lilydesignsystem/react-calendar` to `@lilydesignsystem/react-time-zone-picker` | framework peer, installed by the consumer |

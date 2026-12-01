@@ -40,7 +40,11 @@ drawing 1,000 rows in full took about 890 ms. These machine-local comparisons do
 
 ### Package size
 
-Measured from the npm registry on 2026-08-26. `unpackedSize` is the installed
+For current packed and unpacked byte counts across all 196 npm packages, see the
+checked-in table in [package-sizes.tsv](https://github.com/LilyDesignSystem/lily-design-system/blob/main/package-sizes.tsv) (enforced by
+`bin/check-package-sizes`). The historical snapshot below was measured from the
+npm registry on 2026-08-26 (`0.3.0`, 571-component catalog, before the
+`-headless-identifiers` split). `unpackedSize` is the installed
 footprint before any bundling; `sideEffects: false` means a bundler drops what you
 do not import, so the number that matters to your users is your bundle, not this
 table.
@@ -85,7 +89,7 @@ the website leads with it.
 
 The 65 stylesheets in [`themes/`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) are plain CSS, loaded one at a time.
 `theme-picker` swaps the `href` on a single managed `<link>`, so exactly one theme
-is ever fetched — switching costs one stylesheet request, not 57.
+is ever fetched — switching costs one stylesheet request, not 65.
 
 ### Test suite scale
 

@@ -39,7 +39,7 @@ Custom license terms are available by arrangement.
 ## SPDX expression
 
 ```
-MIT OR Apache-2.0 OR BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only OR OGL-UK-3.0 OR CC-BY-SA-4.0
+MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
 ```
 
 ## Notes on the two newer licenses
@@ -52,3 +52,7 @@ MIT OR Apache-2.0 OR BSD-3-Clause OR GPL-2.0-only OR GPL-3.0-only OR OGL-UK-3.0 
   non-commercial clause kept the offer from being open source and made nuget.org reject it. It
   is FSF-libre, not OSI-approved, and Creative Commons itself advises against it for software. It suits
   documentation and content more than code.
+
+---
+
+Lily™ and Lily Design System™ are trademarks.

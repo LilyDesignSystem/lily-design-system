@@ -89,33 +89,35 @@ gates above — and the limits of that substitution are stated in
 
 ## AI agent publish authority
 
-Claude Code is authorized to decide that a specific, already-prepared release is
-ready to ship, and to execute the publish for real, without asking again for that
-judgement or that action each time. This is standing authorization, recorded here
-so it does not have to be re-granted in every session; it holds until this section
-changes. (Revised 2026-09-02: the earlier text here reserved the readiness call
-for the maintainer and authorized only mechanical execution; readiness is
-authorized too now.)
+AI coding agents (including Claude Code) are **not** authorized to decide that a
+release is ready on their own or to push real packages to npm or NuGet.
+(Revised 2026-11-30; supersedes the 2026-09-02 standing publish authorization.)
 
-"Ready" is not a free judgement call. It means:
+An agent working in this repository is authorized to **prepare** a release:
 
-1. The change the release ships is already merged.
-2. `bin/test` and the relevant per-framework/e2e suites are green.
-3. The version follows `docs/releasing.md`'s discipline (semver, the "first
-   release is 0.1.0" rule) and has a written CHANGELOG entry.
-4. The dry-run and consumer-smoke gates in `docs/releasing.md` have actually
-   been run against this release, not assumed to still hold from a prior one.
-5. The publish itself: running `bin/publish-headless` and `bin/publish-helpers`
-   without `--dry-run`, and pushing the resulting packages to npm and to
-   nuget.org — or the equivalent through `publish.yml`, which stays tag-gated
-   and dry-run unless a manual dispatch sets `real: true`.
+1. Bump package versions and write CHANGELOG entries per
+   [docs/releasing.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/releasing.md).
+2. Run `bin/test`, `bin/ci`, `bin/release --plan`, `bin/publish-headless --dry-run`,
+   and `bin/publish-helpers --dry-run` to verify readiness.
+3. Open a pull request or present the dry-run evidence to the maintainer.
 
-An agent working in this repository may work through §§1–4 above, decide the
-release meets them, and carry out §5 itself — the maintainer no longer has to
-tick every box personally before the publish runs. This authorizes readiness and
-execution together; it still does not extend to choosing _what_ a release
-contains, a design-principle ruling, or a licensing or trademark decision — those
-stay the maintainer's alone, per [AI_STATEMENT.md](AI_STATEMENT.md) §5.
+**Real publishes require human approval and run only in CI.** Every real npm and
+NuGet publish executes exclusively via
+[`.github/workflows/publish.yml`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/.github/workflows/publish.yml) on a manual
+`workflow_dispatch` with `real: true`, gated by:
+
+- `bin/check-ci-green` confirming a full, unskipped green `CI` run for that
+  commit;
+- the protected **`production` GitHub Environment**, requiring explicit human
+  maintainer approval before any publish step runs; and
+- OIDC [Trusted Publishing](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/trusted-publishing/index.md) for both npm (with
+  `--provenance`) and NuGet (no long-lived registry API keys).
+
+Local invocations of `bin/publish-headless`, `bin/publish-helpers`, and
+`bin/release --publish` refuse to publish outside GitHub Actions; local use is
+restricted to `--dry-run` and `--plan`. What a release contains, readiness
+sign-off, design-principle rulings, and licensing or trademark decisions stay
+the maintainer's alone, per [AI_STATEMENT.md](AI_STATEMENT.md) §5.
 
 ## Cross-framework decisions
 

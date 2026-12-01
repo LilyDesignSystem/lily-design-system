@@ -76,10 +76,11 @@ publish-swift:
 	bin/publish-swift --tag $(TAG)
 
 ##
-# make test: Test everything.
+# make test: Run the repository verification suite.
 ##
 .PHONY: test
-test: test-github-discussions
+test:
+	./bin/test
 
 ##
 # make test-github-discussions: Test GitHub Discussions.

@@ -6,14 +6,35 @@ FAKE="$(mktemp -d)"
 trap 'rm -rf "$FAKE"' EXIT
 failed=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$2], got [$3]"; failed=1; fi; }
-answer() { # what the stand-in gh prints, and its exit status
-    printf '#!/bin/sh\ncat <<"JSON"\n%s\nJSON\nexit %s\n' "$1" "$2" > "$FAKE/gh"
+DEFAULT_JOBS='{"jobs":[{"name":"verify","conclusion":"success"},{"name":"consumer-smoke","conclusion":"success"}]}'
+answer() { # what the stand-in gh prints for `run list` and `run view`, and its exit status
+    list_json="$1"
+    list_rc="$2"
+    view_json="${3:-$DEFAULT_JOBS}"
+    view_rc="${4:-0}"
+    cat > "$FAKE/gh" <<EOF
+#!/bin/sh
+if [ "\$1 \$2" = "run view" ]; then
+    cat <<'VIEWJSON'
+$view_json
+VIEWJSON
+    exit $view_rc
+fi
+cat <<'LISTJSON'
+$list_json
+LISTJSON
+exit $list_rc
+EOF
     chmod +x "$FAKE/gh"
 }
 verdict() { PATH="$FAKE:$PATH" sh "$ROOT/bin/check-ci-green" abc123 >/dev/null 2>&1; echo "$?"; }
 
 answer '[{"status":"completed","conclusion":"success","databaseId":1}]' 0
 check "a green run lets the publish go" "0" "$(verdict)"
+answer '[{"status":"completed","conclusion":"success","databaseId":1}]' 0 '{"jobs":[{"name":"verify","conclusion":"success"},{"name":"consumer-smoke","conclusion":"skipped"}]}' 0
+check "a green run with skipped jobs stops the publish" "1" "$(verdict)"
+answer '[{"status":"completed","conclusion":"success","databaseId":1}]' 0 '{"jobs":[]}' 0
+check "a green run with no jobs stops the publish" "1" "$(verdict)"
 # The planted failure: a clinical check fails, so CI is red, and the publish must stop.
 answer '[{"status":"completed","conclusion":"failure","databaseId":2}]' 0
 check "a red run stops the publish" "1" "$(verdict)"

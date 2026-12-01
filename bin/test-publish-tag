@@ -55,4 +55,13 @@ one="$(PATH="$FAKE:$PATH" timeout 300 sh "$ROOT/bin/publish-headless" --dry-run 
 check "publish-headless --only publishes that package alone" "1" "$(printf '%s\n' "$one" | grep -c '^--> lily-design-system-')"
 check "publish-headless --only an npm package skips NuGet" "1" "$(printf '%s\n' "$one" | grep -c 'NuGet skipped')"
 
+# Real publishes outside GitHub Actions must be refused before npm/NuGet is touched (P1-1).
+for script in publish-helpers publish-headless; do
+  rc="$(env -u GITHUB_ACTIONS PATH="$FAKE:$PATH" timeout 30 sh "$ROOT/bin/$script" --only lily-design-system-svelte-headless >/dev/null 2>&1 </dev/null; echo $?)"
+  if [ "$script" = "publish-helpers" ]; then
+    rc="$(env -u GITHUB_ACTIONS PATH="$FAKE:$PATH" timeout 30 sh "$ROOT/bin/$script" --only lily-design-system-svelte-theme-picker >/dev/null 2>&1 </dev/null; echo $?)"
+  fi
+  check "$script refuses real publish outside GitHub Actions" "1" "$rc"
+done
+
 [ "$failed" = 0 ] && echo "test-publish-tag: OK" || { echo "test-publish-tag: FAILED" >&2; exit 1; }

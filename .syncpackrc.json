@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/syncpack@15/dist/schema.json",
+  "source": [
+    "package.json",
+    "shared/package.json",
+    "lily-design-system-*/package.json",
+    "lilydesignsystem.github.io/package.json"
+  ],
+  "versionGroups": [
+    {
+      "label": "Ignore local private packages without a version",
+      "dependencies": ["lily-design-system-tooling"],
+      "isIgnored": true
+    }
+  ]
+}

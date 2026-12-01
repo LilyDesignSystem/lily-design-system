@@ -583,7 +583,7 @@ write_receipt() {
 
 # The publish gate: exit 0 only for a receipt of HEAD, written from a clean tree that is still clean, with every step passing.
 # A --full run skips consumer-smoke, so the gate needs its pass for this commit from elsewhere, and says where (P48-T6).
-# LILY_PUBLISH_WITHOUT_RECEIPT=1 warns and lets the publish go ahead.
+# There is no environment-variable bypass (P1-1, 2026-11-30).
 check_receipt() {
     local problem skipped smoke=""
     skipped="$(node --input-type=module -e '
@@ -611,11 +611,7 @@ check_receipt() {
         echo "bin/ci: the receipt for $(git rev-parse --short HEAD) is clean and green${skipped:+; skipped here: $skipped (passed: $smoke)}"
         return 0
     fi
-    if [ -n "${LILY_PUBLISH_WITHOUT_RECEIPT:-}" ]; then
-        echo "bin/ci: WARNING: $problem; publishing anyway (LILY_PUBLISH_WITHOUT_RECEIPT is set)" >&2
-        return 0
-    fi
-    echo "bin/ci: no publish: $problem. (LILY_PUBLISH_WITHOUT_RECEIPT=1 overrides, with a warning.)" >&2
+    echo "bin/ci: no publish: $problem." >&2
     return 1
 }
 

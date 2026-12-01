@@ -25,7 +25,7 @@ tutorials are at **<https://lilydesignsystem.com/>**.
 | Angular         | Angular 20, 21 or 22                                           |
 | Web Components  | a browser with custom elements (every current one)             |
 | Alpine.js       | Alpine.js 3.14+                                                |
-| Blazor          | .NET 8+                                                        |
+| Blazor          | .NET 11.0                                                      |
 | Nunjucks        | Nunjucks 3+                                                    |
 
 ## What is actually published today

@@ -22,4 +22,5 @@ check "an unknown option is refused" "2" "$(code --plan --bogus)"
 check "--assume-new never publishes" "2" "$(code --publish --assume-new)"
 check "--plan with --publish is refused" "2" "$(code --plan --publish)"
 check "--only with no value is refused" "2" "$(code --plan --only)"
+check "--publish outside GitHub Actions is refused" "1" "$(env -u GITHUB_ACTIONS "$ROOT/bin/release" --publish >/dev/null 2>&1; echo "$?")"
 [ "$failed" = 0 ] && echo "release.test: OK" || { echo "release.test: FAILED" >&2; exit 1; }

@@ -7,38 +7,41 @@ are [`bin/publish-headless`](../bin/publish-headless) and
 
 **CI's job** is to prove the **clean-room** result for an outside observer and to hold the OIDC identity for publishing; the maintainer's gate is `bin/ci` (tasks.md P24-T10).
 
-Who may decide a release is ready and run this procedure — including an
-agentic Claude Code session, per [GOVERNANCE.md](../GOVERNANCE.md) § AI
-agent publish authority — is a separate question from what the procedure
-is. This document is the procedure; it applies the same way regardless of
-who executes it, and the readiness criteria that section sets are exactly
-the steps below actually having been done, not a separate bar.
+Who may decide a release is ready and trigger a real publish — the maintainer
+alone, via the human-approved `production` GitHub Environment in
+[`.github/workflows/publish.yml`](../.github/workflows/publish.yml), per
+[GOVERNANCE.md](../GOVERNANCE.md) § AI agent publish authority — is a separate
+question from what the procedure is. AI agents may prepare releases and run
+`--dry-run` checks, never push real packages.
 
 ## Releasing in dependency order
 
 `bin/release --plan` lists the npm packages whose local version is not yet on npm, in the order they must go: a package after
 every new package it depends on (`svelte-headless`, then `svelte-theme-picker`, then `svelte-picker-bar`), with the script
-that publishes each. `bin/release` runs each one's script with `--only` and `--dry-run`, in that order. `bin/release
---publish` publishes for real, waits after each package until npm serves its version (npm can take minutes), then refreshes
-the lockfile of every package that depends on it and runs `bin/check-lockfiles`; commit those lockfiles. A package that
-`bin/check-package-metadata.changelog-allow.json` records as not yet published is held back with its reason. NuGet packages
-still go through `publish.yml`.
+that publishes each. `bin/release` runs each one's script with `--only` and `--dry-run`, in that order. Real npm and NuGet
+publishes run exclusively through [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) (manual
+`workflow_dispatch` with `real: true` and human approval in the `production` environment, using OIDC Trusted Publishing and
+`--provenance`); `bin/release --publish`, `bin/publish-headless`, and `bin/publish-helpers` refuse real publishes outside
+GitHub Actions. After a batch lands on npm, refresh any dependant lockfiles (`pnpm install --lockfile-only`) and run
+`bin/check-lockfiles`. A package that `bin/check-package-metadata.changelog-allow.json` records as not yet published is held
+back with its reason.
 
 ## Version lines
 
 There is no lockstep version. Each published package owns its line, and
 the monorepo has its own (spec §14, currently 0.9.0, tagged `vX.Y.Z`).
 
-| Line                                                                         | Packages                                          | Current                                                                                                                                                                          |
-| ---------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Monorepo                                                                     | the canonical catalog + docs, tagged on this repo | 0.9.0                                                                                                                                                                            |
-| svelte/react/vue headless                                                    | npm                                               | svelte 0.6.1, react and vue 0.6.0 (0.6.0 released 2026-10-23; on npm, checked 2026-10-30); scoped `@lilydesignsystem/*`; the unscoped 0.3.1 line predates the 2026-09-16 rescope |
-| angular / web-components headless                                            | npm                                               | angular 0.7.1 (2026-10-25), web-components 0.7.0 (2026-10-23); on npm, checked 2026-10-30                                                                                        |
-| html headless                                                                | npm                                               | 0.8.0 (2026-10-23; on npm, checked 2026-10-30)                                                                                                                                   |
-| nunjucks headless                                                            | npm                                               | 0.6.0 (2026-10-23; on npm, checked 2026-10-30)                                                                                                                                   |
-| Blazor headless                                                              | NuGet (`LilyDesignSystem.Blazor.Headless`)        | 0.6.0 (2026-10-23; on nuget.org, checked 2026-10-30)                                                                                                                             |
-| Helper packages (20 per framework, 8 frameworks; `bin/list-helper-packages`) | npm / NuGet, one line each                        | each package's own `CHANGELOG.md` is the record; `bin/verify-published` compares local versions with the registries. The Alpine.js packages are not published                    |
-| `@lilydesignsystem/themes` (added 2026-09-28)                                | npm                                               | 0.6.0 (on npm, checked 2026-10-30)                                                                                                                                               |
+| Line                                                                            | Packages                                          | Current in tree (2026-11-30; run `bin/verify-published` for live registry)                                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo                                                                        | the canonical catalog + docs, tagged on this repo | 0.9.0                                                                                                                                              |
+| svelte / react / vue headless                                                   | npm                                               | 0.14.0 (`-headless-identifiers`: 0.3.0); see [INSTALL.md](../INSTALL.md) for latest vs `next`                                                      |
+| angular / web-components headless                                               | npm                                               | 0.16.0 (`-headless-identifiers`: angular 0.4.0, web-components 0.6.0)                                                                              |
+| html headless                                                                   | npm                                               | 0.15.0 (`-headless-identifiers`: 0.3.0)                                                                                                            |
+| nunjucks headless                                                               | npm                                               | 0.13.0 (`-headless-identifiers`: 0.3.0)                                                                                                            |
+| alpine / solid headless                                                         | npm                                               | 0.5.0 (`-headless-identifiers`: 0.3.0)                                                                                                             |
+| Blazor headless                                                                 | NuGet (`LilyDesignSystem.Blazor.Headless`)        | 0.13.0 (`LilyDesignSystem.Blazor.Headless.Identifiers`: 0.2.0)                                                                                     |
+| Helper packages (196 packages across 10 frameworks; `bin/list-helper-packages`) | npm / NuGet, one line each                        | each package's own `CHANGELOG.md` is the record; `bin/verify-published` compares local vs registries; the six Alpine helpers are not yet published |
+| `@lilydesignsystem/themes` (added 2026-09-28)                                   | npm                                               | 0.11.0                                                                                                                                             |
 
 **First releases are numbered 0.1.0**, whatever version number the tree
 carried internally. A first release numbered higher implies registry
@@ -147,20 +150,20 @@ identified release commits; earlier history has no tags.
    would. This is the gate that would have caught 0.2.0; it also runs
    in CI. Never publish a package whose packed tarball you have not
    imported.
-4. **Receipt**: from a clean tree, `bin/ci --full` (it writes `.ci/receipt.json`). A real publish from your machine
-   refuses unless the receipt is for HEAD, was written from a clean tree, the tree is still clean, and every job passed;
-   `consumer-smoke` may show as skipped, because it does not run locally and CI runs it. `bin/ci --verify-receipt` asks the
-   same question. `LILY_PUBLISH_WITHOUT_RECEIPT=1` publishes anyway, with a warning. Dry runs and `publish.yml` are not
-   gated.
-5. Publish: the scripts directly (npm login; NuGet via
-   [Trusted Publishing](../spec/trusted-publishing/index.md), which
-   only works inside the `publish` workflow's OIDC context — there is
-   no local `NUGET_API_KEY` any more), or the tag-gated
-   [`publish` workflow](../.github/workflows/publish.yml) — dry-run by
-   default, real publishing only via an explicit manual dispatch, npm
-   provenance enabled. Prefer the workflow for npm: only a publish from it
-   carries a provenance attestation (a local `npm publish` cannot), and no
-   release before 2026-10-10 has one.
+4. **Full CI green**: push the commit to `main` and wait for a complete, unskipped
+   `CI` run to succeed. `publish.yml` enforces this via `bin/check-ci-green`,
+   which rejects failed, incomplete, or partial/skipped-job runs. Locally,
+   `bin/ci --verify-receipt` verifies `.ci/receipt.json` with no environment-variable
+   override (`LILY_PUBLISH_WITHOUT_RECEIPT` was removed on 2026-11-30).
+5. **Publish via `publish.yml` only**: trigger a manual `workflow_dispatch` of
+   [`.github/workflows/publish.yml`](../.github/workflows/publish.yml) with
+   `real: true` (and optional `target`, `nuget_only`, `only`, or `dist_tag`), then
+   approve the deployment in the protected **`production` GitHub Environment**.
+   Both npm and NuGet authenticate through OIDC
+   [Trusted Publishing](../spec/trusted-publishing/index.md) with
+   `NPM_CONFIG_PROVENANCE=true` and zero long-lived registry API keys. Local
+   `bin/publish-headless`, `bin/publish-helpers`, and `bin/release --publish`
+   refuse real pushes outside GitHub Actions so no unattested package can ship.
 
 ## Which releases go to `next`
 
@@ -218,22 +221,14 @@ Each release:
 
 ## Credentials
 
-| Registry | Credential                                                                                                                                                                                                                                                                                                               | Where                                                                                                                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm      | maintainer login / `NPM_TOKEN` secret                                                                                                                                                                                                                                                                                    | local `npm login`; CI secret for the workflow                                                                                                 |
-| NuGet    | OIDC [Trusted Publishing](../spec/trusted-publishing/index.md) — a `NUGET_USER` secret (the nuget.org username of whoever _created_ the policy — not the organization that owns it, and not an email) plus a policy, owned by the `lilydesignsystem` organization, bound to this repo's `publish.yml`; no API key exists | the `NuGet/login@v1` step in [`publish.yml`](../.github/workflows/publish.yml); see [MAINTAINERS.md](../MAINTAINERS.md) for holder + recovery |
+| Registry | Credential                                                                                                                                                                                                                                                                                                                   | Where                                                                                                                                                             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm      | OIDC [Trusted Publishing](../spec/trusted-publishing/index.md) (adopted 2026-11-30) — bound on npmjs.com to `LilyDesignSystem/lily-design-system`, workflow `publish.yml`, environment `production`; `NPM_CONFIG_PROVENANCE=true` enforced; no long-lived `NPM_TOKEN` secret in CI                                           | [`publish.yml`](../.github/workflows/publish.yml) `publish` job (`environment: production`, `id-token: write`); see [MAINTAINERS.md](../MAINTAINERS.md)           |
+| NuGet    | OIDC [Trusted Publishing](../spec/trusted-publishing/index.md) (adopted 2026-09) — a `NUGET_USER` secret (the nuget.org username of whoever _created_ the policy — not the organization that owns it, and not an email) plus a policy, owned by the `lilydesignsystem` organization, bound to `publish.yml` and `production` | the `NuGet/login@v1` step in [`publish.yml`](../.github/workflows/publish.yml) `publish` job (`environment: production`); see [MAINTAINERS.md](../MAINTAINERS.md) |
 
 Maven Central (Kotlin) uses a Central Portal user token and a GPG signing key, held by the maintainer and passed as environment variables to `bin/publish-kotlin`; nothing is stored in CI.
 
-`NPM_TOKEN` is the remaining interim posture. The standing position
-([spec/trusted-publishing/](../spec/trusted-publishing/index.md)) is to
-replace it with OIDC Trusted Publishing once npm's fan-out gap closes —
-Codeberg has no supported OIDC provider yet. NuGet already made this
-switch (2026-09): GitLab and Codeberg were never able to publish to
-NuGet in the first place, so adopting Trusted Publishing for GitHub
-alone didn't demote either of them from anything they could do before.
-npm `--provenance` already runs today regardless, and composes with,
-rather than substitutes for, Trusted Publishing.
+Both npm and NuGet now publish exclusively via OIDC Trusted Publishing inside `publish.yml`'s human-approved `production` environment ([spec/trusted-publishing/](../spec/trusted-publishing/index.md)). One-time maintainer setup outside this repository: create the `production` GitHub Environment with Required Reviewers, configure npmjs.com Trusted Publisher policies for `@lilydesignsystem/*` bound to `publish.yml` / `production`, update the nuget.org Trusted Publishing policy to bind to environment `production`, and remove/revoke any retired `NPM_TOKEN`.
 
 ## A new version can be "not found" for a while
 
