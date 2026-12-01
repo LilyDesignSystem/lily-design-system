@@ -112,6 +112,12 @@
                 "Visits recorded offline, confirmed only by their own receipt; a clinic correction shown beside the original",
         },
         {
+            href: "/funding",
+            title: "Funding",
+            description:
+                "Pledges in their own currency, grant stages kept apart, and a modelled estimate with its uncertainty",
+        },
+        {
             href: "/immunization-coverage",
             title: "Immunization Coverage",
             description:
