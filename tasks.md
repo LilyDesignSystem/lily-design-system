@@ -5125,7 +5125,7 @@ with Lily’s booking and Eleventy examples. Start with the participant who aban
       use `PhaseBanner` to ask for made-up details before entry. Keep the notice and reset reachable through the journey.
       Reuse `startOver` behind a confirmation. **Verify** a keyboard user can cancel from review and recover focus and answers,
       or confirm and reach the start with answers, consent, errors and reference cleared.
-- [ ] **P57-T2 Write an Eleventy first-page recipe with two outcomes.** In the Nunjucks example README, show how to use the
+- [x] **P57-T2 Write an Eleventy first-page recipe with two outcomes.** _(2026-12-01: "Your first page: an enquiry with two outcomes" in the Eleventy app's README: a table of URL to editable file, how `layout`, `title`, `permalink` and a macro import turn a file into a page, and dev, build and test steps. The pages are `src/appointment-enquiry/index.njk`, `make.njk` and `change.njk`, using `backLink` and `insetText`, with plain links. `e2e/appointment-enquiry.spec.ts` follows both paths and their back links with JavaScript off, and runs axe on all three. Changing the make page's heading and rebuilding was checked by hand. Open: a first-time contributor following it, as P51-T5.)_ In the Nunjucks example README, show how to use the
       current layout and macros for an appointment enquiry, link to make or change an appointment, and return from either path.
       Give the editable filenames, URLs and dev/build commands. **Verify** a contributor can change a heading, rebuild and
       follow both paths and their back links from the generated site with JavaScript disabled.

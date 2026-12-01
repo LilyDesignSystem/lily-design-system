@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+title: Do you want to make an appointment or change one?
+description: An invented enquiry with two outcomes, from the README's first-page recipe (tasks.md P57-T2).
+---
+{% from "components/back-link/macro.njk" import backLink %}
+{% from "components/inset-text/macro.njk" import insetText %}
+
+{{ backLink({ href: "/", text: "Back to examples" }) }}
+
+<ul>
+  <li><a href="/appointment-enquiry/make/">Make a new appointment</a></li>
+  <li><a href="/appointment-enquiry/change/">Change or cancel an appointment you already have</a></li>
+</ul>
+
+{{ insetText({ text: "This is an example page. Nothing you choose here is sent anywhere." }) }}
