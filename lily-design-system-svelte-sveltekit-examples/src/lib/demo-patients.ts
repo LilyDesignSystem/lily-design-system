@@ -7,6 +7,12 @@
 // address bar, the browser history or a server log. A real service resolves its own record key, and authorizes every lookup.
 
 export type DemoAllergy = { substance: string; reaction: string; code: string };
+// An empty allergy list says nothing by itself, so each record says why it is empty (tasks.md P59-T1): "none-known" is a
+// clinician's confirmation that there are none, "not-recorded" means nobody has asked, and "unavailable" means the record could
+// not be read. Only the first may be shown as "No known allergies".
+export type DemoAllergies =
+    | { status: "known"; entries: [DemoAllergy, ...DemoAllergy[]] }
+    | { status: "none-known" | "not-recorded" | "unavailable"; entries: [] };
 export type DemoMedicine = {
     segments: { text: string; tallMan?: boolean }[];
     strength: number;
@@ -19,7 +25,7 @@ export type DemoPatient = {
     given: string;
     born: string;
     number: string;
-    allergies: DemoAllergy[];
+    allergies: DemoAllergies;
     medicines: DemoMedicine[];
     result: string;
 };
@@ -31,9 +37,12 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Alexandra",
         born: "1949-02-03",
         number: "943 476 5919",
-        allergies: [
-            { substance: "Penicillin", reaction: "Anaphylaxis", code: "SNOMED CT 373270004" },
-        ],
+        allergies: {
+            status: "known",
+            entries: [
+                { substance: "Penicillin", reaction: "Anaphylaxis", code: "SNOMED CT 373270004" },
+            ],
+        },
         medicines: [
             {
                 segments: [{ text: "metformin" }],
@@ -62,7 +71,7 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Alexander",
         born: "1979-02-03",
         number: "943 476 5870",
-        allergies: [],
+        allergies: { status: "none-known", entries: [] },
         medicines: [
             {
                 segments: [{ text: "amlodipine" }],
@@ -79,7 +88,10 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Mary",
         born: "1958-03-04",
         number: "943 476 5994",
-        allergies: [{ substance: "Latex", reaction: "Rash", code: "SNOMED CT 300916003" }],
+        allergies: {
+            status: "known",
+            entries: [{ substance: "Latex", reaction: "Rash", code: "SNOMED CT 300916003" }],
+        },
         medicines: [
             {
                 segments: [{ text: "ramipril" }],
@@ -96,7 +108,7 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Mary",
         born: "1958-03-04",
         number: "943 476 5927",
-        allergies: [],
+        allergies: { status: "not-recorded", entries: [] },
         medicines: [
             {
                 segments: [{ text: "atorvastatin" }],
@@ -113,7 +125,7 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Martin",
         born: "1949-11-21",
         number: "943 476 5889",
-        allergies: [],
+        allergies: { status: "unavailable", entries: [] },
         medicines: [
             {
                 segments: [{ text: "omeprazole" }],
@@ -130,7 +142,10 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         given: "Chidi",
         born: "1990-07-12",
         number: "943 476 5897",
-        allergies: [{ substance: "Peanut", reaction: "Hives", code: "SNOMED CT 91935009" }],
+        allergies: {
+            status: "known",
+            entries: [{ substance: "Peanut", reaction: "Hives", code: "SNOMED CT 91935009" }],
+        },
         medicines: [
             {
                 segments: [{ text: "salbutamol" }],

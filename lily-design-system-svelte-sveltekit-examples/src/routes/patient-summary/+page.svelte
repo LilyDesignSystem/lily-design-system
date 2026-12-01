@@ -111,6 +111,20 @@
         });
     });
 
+    // Each record says why its allergy list is empty (P59-T1), so "No known allergies" is said only when a clinician confirmed it;
+    // a list nobody filled in, or one the service could not read, says so instead.
+    const allergyWords = {
+        "none-known": "No known allergies",
+        "not-recorded": "Allergies not recorded",
+        unavailable: "Allergy record unavailable. This does not mean there are none.",
+    } as const;
+    const allergyStatus = $derived(patient.allergies.status);
+    const allergyLabel = $derived(
+        patient.allergies.status === "known"
+            ? "Known allergies"
+            : allergyWords[patient.allergies.status],
+    );
+
     const sections = [
         { key: "allergies", heading: "Allergies and intolerances" },
         { key: "medications", heading: "Medication summary" },
@@ -216,17 +230,15 @@
                 <InternationalPatientSummarySection
                     section="allergies"
                     heading="Allergies and intolerances"
-                    status={patient.allergies.length ? "known" : "none-known"}
-                    statusLabel={patient.allergies.length ? undefined : "No known allergies"}
+                    status={allergyStatus}
+                    statusLabel={allergyStatus === "known" ? undefined : allergyLabel}
                     statusPlacement="list"
                 >
                     <AllergyRecordList
-                        status={patient.allergies.length ? "known" : "none-known"}
-                        statusLabel={patient.allergies.length
-                            ? "Known allergies"
-                            : "No known allergies"}
+                        status={allergyStatus}
+                        statusLabel={allergyLabel}
                     >
-                        {#each patient.allergies as allergy (allergy.substance)}
+                        {#each patient.allergies.entries as allergy (allergy.substance)}
                             <AllergyRecordListItem
                                 substance={allergy.substance}
                                 reaction={allergy.reaction}

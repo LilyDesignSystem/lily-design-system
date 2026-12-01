@@ -252,6 +252,40 @@ test.describe("the patient summary is one patient's (P50-T8)", () => {
         expect(await article.innerHTML()).not.toMatch(ALEXANDRA);
     });
 
+    test("P59-T1: an empty allergy list says why, and only a confirmed one says none are known", async ({
+        page,
+    }) => {
+        await page.goto("/patient-summary");
+        const section = page.getByRole("region", { name: "Allergies and intolerances" });
+        const list = section.locator(".allergy-record-list");
+        await expect(list).toHaveAttribute("data-status", "known");
+        await expect(section).toContainText("Penicillin");
+        await expect(section).toContainText("Anaphylaxis");
+        const empty = [
+            ["q4m9", "none-known", "No known allergies"],
+            ["h2c6", "not-recorded", "Allergies not recorded"],
+            [
+                "m5p1",
+                "unavailable",
+                "Allergy record unavailable. This does not mean there are none.",
+            ],
+        ] as const;
+        for (const [key, status, words] of empty) {
+            await page.getByLabel("Patient", { exact: true }).selectOption(key);
+            await expect(list).toHaveAttribute("data-status", status);
+            await expect(section).toHaveAttribute("data-status", status);
+            await expect(list.locator("li")).toHaveText([words]);
+            await expect(page.getByRole("list", { name: words })).toBeVisible();
+            if (status !== "none-known")
+                await expect(section).not.toContainText("No known allergies");
+        }
+        // Back to a record with an entry: its reaction is shown, and no status words with it.
+        await page.getByLabel("Patient", { exact: true }).selectOption("t8w3");
+        await expect(list).toHaveAttribute("data-status", "known");
+        await expect(list.locator(".allergy-record-list-item")).toContainText("Rash");
+        await expect(section).not.toContainText("No known allergies");
+    });
+
     test("a late answer is never shown under another patient, and a retry is that patient's", async ({
         page,
     }) => {

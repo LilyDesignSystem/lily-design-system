@@ -5150,7 +5150,7 @@ theme and component work. The first task fixes a failure reproduced by rendering
 The [Single Record review](spec/lessons/dhcw-single-record-design-system/index.md) compares the clinical banner, patient search
 and synthetic records with Lily’s existing SvelteKit examples. Start with the clinical statement inferred from missing data.
 
-- [ ] **P59-T1 Give synthetic allergy records an explicit status.** Carry the status from `DemoPatient` to the patient
+- [x] **P59-T1 Give synthetic allergy records an explicit status.** _(2026-12-01: `DemoAllergies` in `src/lib/demo-patients.ts` is `known` with at least one entry, or `none-known`, `not-recorded` or `unavailable` with none, so an empty list cannot be written without a reason; the patient summary passes it to the section and the list. `e2e/healthcare-pages.spec.ts` "P59-T1" switches through the three empty records and two with entries, in three browsers.)_ Carry the status from `DemoPatient` to the patient
       summary’s section and list. **Verify** three empty lists render distinct confirmed-none, not-recorded and unavailable
       states when switching patients. Only the first says “No known allergies”. A populated record shows its reaction.
 - [ ] **P59-T2 Add exact NHS-number lookup to the patient search example.** Keep name search, reuse the identifier validator
