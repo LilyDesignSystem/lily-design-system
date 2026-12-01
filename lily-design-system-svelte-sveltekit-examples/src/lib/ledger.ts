@@ -36,6 +36,6 @@ export function balance(p: Pledge): { received: Money; outstanding: Money; overp
 /** An amount in its own currency, formatted for a locale; the currency's own number of decimals. */
 export function money(m: Money, locale: string): string {
     const format = new Intl.NumberFormat(locale, { style: "currency", currency: m.currency });
-    const digits = format.resolvedOptions().maximumFractionDigits ?? 2;
+    const digits = format.resolvedOptions().maximumFractionDigits as number;
     return format.format(m.minor / 10 ** digits);
 }

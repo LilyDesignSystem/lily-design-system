@@ -38,4 +38,21 @@ describe("coverage (P53-T4)", () => {
         expect(hills).toBe("Hills,suppressed,,,,");
         expect(toCsv(cells)).toContain("East,reported,80,125,census projection for 2026,64%");
     });
+
+    it("a total with nothing to count has no percent", () => {
+        expect(total([{ district: "West", kind: "missing" }]).percent).toBeUndefined();
+    });
+
+    it("a value with a comma or a quote is quoted in the export", () => {
+        const csv = toCsv([
+            {
+                district: 'North "upper", East',
+                kind: "coverage",
+                numerator: 1,
+                denominator: { value: 2, estimated: true, source: "a, b" },
+                percent: 0.5,
+            },
+        ]);
+        expect(csv).toContain('"North ""upper"", East",reported,1,2,"a, b",50%');
+    });
 });
