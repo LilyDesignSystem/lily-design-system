@@ -60,6 +60,7 @@ test.describe("find a patient", () => {
             page,
         }) => {
             await page.goto("/find-patient");
+            await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
             await page.getByLabel("Family name").fill(p.family);
             await page.getByLabel("Given name").fill(p.given);
             await page.getByRole("button", { name: "Search" }).click();
@@ -124,6 +125,7 @@ test.describe("find a patient", () => {
         ];
         for (const [family, given] of queries) {
             await page.goto("/find-patient");
+            await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
             await page.getByLabel("Family name").fill(family);
             await page.getByLabel("Given name").fill(given);
             await page.keyboard.press("Enter");
@@ -153,6 +155,7 @@ test.describe("find a patient", () => {
         const input = form.getByLabel("NHS number");
         const find = form.getByRole("button", { name: "Find by NHS number" });
         await page.goto("/find-patient");
+        await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
         for (const typed of ["943 476 5927", "9434765927"]) {
             await input.fill(typed);
             await find.press("Enter");
@@ -177,6 +180,7 @@ test.describe("find a patient", () => {
         const form = page.getByRole("search", { name: "Find by NHS number" });
         const input = form.getByLabel("NHS number");
         await page.goto("/find-patient");
+        await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
         const cases = [
             ["943 476 5928", "This is not a valid NHS number. Check each digit and try again"],
             ["943 476 592", "An NHS number is 10 digits long"],
@@ -202,6 +206,7 @@ test.describe("find a patient", () => {
 
     test("a single match is listed with two identifiers and not opened", async ({ page }) => {
         await page.goto("/find-patient");
+        await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
         await page.getByLabel("Family name").fill("Okafor");
         await page.keyboard.press("Enter");
         await expect(page.getByRole("heading", { name: "1 patient matches" })).toBeFocused();
@@ -215,6 +220,7 @@ test.describe("find a patient", () => {
         page,
     }) => {
         await page.goto("/find-patient");
+        await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
         await page.getByLabel("Family name").fill("Jones");
         await page.getByLabel("Given name").fill("Mary");
         await page.getByRole("button", { name: "Search" }).click();

@@ -5226,7 +5226,7 @@ its independent React implementation with Lily’s SvelteKit examples. Start wit
       its ward, effective date and time visible. **Verify** by keyboard that marking a bed free on the current board leaves
       the historical bed and its summary at their earlier values. The historical view offers no cleaning action. Returning
       restores the current count and focus to the control that opened the snapshot.
-- [ ] **P61-T3 Review an ambiguous dictated reading before confirming it.** Compose a local SvelteKit rehearsal with a
+- [x] **P61-T3 Review an ambiguous dictated reading before confirming it.** _(2026-12-01: "A dictated reading to review" on `/observations-chart`: a scripted transcript ("fifteen… fifty"), two unselected radio candidates that fill an editable "Rate to add, breaths/min" field, Cancel, and a separate Confirm named with the value, unit and time. Only Confirm adds a reading (one, at 19:00), shown in the line, the table and the headline, with the score "not yet scored" since only the host's validated code scores; the y scale now fits 5 to 55. "P61-T3" in `e2e/healthcare-pages.spec.ts`, by keyboard, three browsers.)_ Compose a local SvelteKit rehearsal with a
       scripted transcript, two labelled candidates, manual entry and a separate confirmation. **Verify** by keyboard that
       15 and 50 breaths/min start unselected, the user can type a correction, and choosing, editing or cancelling leaves the
       chart unchanged. Confirming adds exactly one reading with the reviewed value and unit. Use synthetic input throughout.

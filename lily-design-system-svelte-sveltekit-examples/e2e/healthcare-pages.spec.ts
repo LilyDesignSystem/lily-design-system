@@ -171,6 +171,7 @@ test("the observations chart plots elapsed time, and a revealed reading moves no
 
 test("P61-T2: a historical snapshot is read-only, unchanged by the current board, and returns focus", async ({
     page,
+    browserName,
 }) => {
     await page.goto("/ward-board");
     const finish = page.getByRole("button", { name: "Mark cleaning finished" });
@@ -195,12 +196,78 @@ test("P61-T2: a historical snapshot is read-only, unchanged by the current board
     await expect(
         page.locator("main").locator("[aria-live], [role=status], [role=alert]"),
     ).toHaveCount(0);
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("button", { name: "Return to the current board" })).toBeFocused();
+    // Tab passes the snapshot's scrollable table region, then reaches the way back. WebKit, like Safari, Tabs past buttons
+    // unless Alt is held.
+    const back = page.getByRole("button", { name: "Return to the current board" });
+    for (let i = 0; i < 3 && !(await back.evaluate((b) => b === document.activeElement)); i++)
+        await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(back).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(opener).toBeFocused();
     await expect(page.getByRole("status")).toHaveText("2 free, 0 being cleaned, of 4 beds");
     await expect(page.getByRole("row", { name: /Bed 3/ })).toContainText("Free");
+});
+
+test("P61-T3: a dictated reading is reviewed by keyboard, and only Confirm changes the chart, by one reading", async ({
+    page,
+}) => {
+    await page.goto("/observations-chart");
+    const rows = page.getByRole("table", { name: /Respiration rate/ }).locator("tbody tr");
+    const line = page.locator(".line-chart polyline");
+    await expect(rows).toHaveCount(5);
+    const before = await line.getAttribute("points");
+    const section = page.getByRole("region", { name: "A dictated reading to review" });
+    const fifteen = section.getByRole("radio", { name: "15 breaths/min" });
+    const fifty = section.getByRole("radio", { name: "50 breaths/min" });
+    const rate = section.getByRole("textbox", { name: "Rate to add, breaths/min" });
+    // Both candidates start unselected, and the field is empty.
+    await expect(fifteen).not.toBeChecked();
+    await expect(fifty).not.toBeChecked();
+    await expect(rate).toHaveValue("");
+    const unchanged = async () => {
+        await expect(rows).toHaveCount(5);
+        expect(await line.getAttribute("points")).toBe(before);
+    };
+    // Choosing fills the field; the chart does not change.
+    await fifteen.focus();
+    await page.keyboard.press("Space");
+    await expect(fifteen).toBeChecked();
+    await expect(rate).toHaveValue("15");
+    await unchanged();
+    // A typed correction replaces the choice; still nothing on the chart.
+    await rate.focus();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("18");
+    await expect(fifteen).not.toBeChecked();
+    await unchanged();
+    // Cancel discards it.
+    await section.getByRole("button", { name: "Cancel" }).press("Enter");
+    await expect(rate).toHaveValue("");
+    await expect(fifteen).not.toBeChecked();
+    await unchanged();
+    // Confirm with nothing reviewed adds nothing and says why.
+    await section.getByRole("button", { name: "Confirm the reading" }).press("Enter");
+    await expect(rate).toBeFocused();
+    await expect(rate).toHaveAttribute("aria-invalid", "true");
+    await unchanged();
+    // Choose 50 and confirm: exactly one reading, with that value, at the dictation time.
+    await fifty.focus();
+    await page.keyboard.press("Space");
+    await section.getByRole("button", { name: "Confirm 50 breaths/min at 19:00" }).press("Enter");
+    await expect(section.getByRole("status")).toHaveText("Added 50 breaths/min at 19:00");
+    await expect(rows).toHaveCount(6);
+    const added = rows.filter({ has: page.locator('time[datetime="19:00"]') });
+    await expect(added).toHaveCount(1);
+    await expect(added).toContainText("50");
+    await expect(added).toContainText("High");
+    expect((await line.getAttribute("points"))?.split(" ")).toHaveLength(6);
+    await expect(page.locator(".observation-view-value").first()).toHaveText("50");
+    await expect(page.locator(".observations-chart-unscored")).toHaveText(
+        "NEWS2: not yet scored for the 19:00 reading",
+    );
+    // A second Confirm with the field now empty adds nothing.
+    await section.getByRole("button", { name: "Confirm the reading" }).press("Enter");
+    await expect(rows).toHaveCount(6);
 });
 
 test("a corrected result keeps seen, acknowledged and follow-up apart", async ({ page }) => {

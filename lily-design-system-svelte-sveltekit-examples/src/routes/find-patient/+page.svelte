@@ -2,7 +2,7 @@
     // Find a patient (tasks.md P30-T4, spec/lessons/openemr item 4): a search of several fields; each result shows two
     // identifiers; no results is said in words; a single match is never opened by itself, so the person always confirms who
     // they mean; possible duplicates are shown side by side, never merged. e2e/find-patient.spec.ts checks it.
-    import { tick } from "svelte";
+    import { onMount, tick } from "svelte";
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
     import Button from "#lib/components/Button/Button.svelte";
@@ -25,6 +25,11 @@
     type Person = DemoPatient;
     const PEOPLE: Person[] = DEMO_PATIENTS;
     const bornLabel = (p: Person) => formatPartialDate(p.born, "en-GB", { month: "short" });
+
+    // A search before the page's script is ready would submit natively and reload the page, losing what was typed, so the
+    // buttons wait for it.
+    let ready = $state(false);
+    onMount(() => (ready = true));
 
     let family = $state("");
     let given = $state("");
@@ -124,7 +129,10 @@
             bind:value={given}
             autocomplete="off"
         />
-        <Button type="submit">Search</Button>
+        <Button
+            type="submit"
+            disabled={!ready}>Search</Button
+        >
     </form>
 
     <form
@@ -150,7 +158,10 @@
             aria-invalid={nhsError ? "true" : undefined}
             aria-describedby={nhsError ? "nhs-number-error" : undefined}
         />
-        <Button type="submit">Find by NHS number</Button>
+        <Button
+            type="submit"
+            disabled={!ready}>Find by NHS number</Button
+        >
     </form>
 
     {#if results !== null}

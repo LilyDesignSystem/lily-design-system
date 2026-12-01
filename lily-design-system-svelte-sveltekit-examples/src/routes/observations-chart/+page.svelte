@@ -16,10 +16,11 @@
         rate: number;
         code: string;
         flag?: string;
-        score: number;
-        band: string;
-        bandWords: string;
-        escalation: string;
+        // A reading added on this page has no score until the host's validated code computes one.
+        score?: number;
+        band?: string;
+        bandWords?: string;
+        escalation?: string;
     };
     const all: Reading[] = [
         {
@@ -80,7 +81,11 @@
         },
     ];
     let shown = $state(5);
-    const readings = $derived(all.slice(0, shown));
+    // A dictated reading the person confirmed (P61-T3). Nothing reaches this list before Confirm.
+    let added: Reading[] = $state([]);
+    const readings = $derived(
+        [...all.slice(0, shown), ...added].sort((a, b) => minutes(a.time) - minutes(b.time)),
+    );
     const first = $derived(readings[0]);
     const latest = $derived(readings[readings.length - 1]);
     // The time axis is elapsed time (GTAB-085, spec/lessons/giussepe198/common-user-interface; P61-T1): an hour is the same
@@ -94,7 +99,55 @@
     const periodEnd = minutes("22:00");
     const timeToX = (time: string) =>
         20 + ((minutes(time) - periodStart) / (periodEnd - periodStart)) * 180;
-    const rateToY = (rate: number) => 100 - (rate - 10) * 4;
+    // 5 to 55 breaths/min fills the height, so a dictated 50 is plotted, not drawn off the chart.
+    const rateToY = (rate: number) => 100 - (rate - 5) * 1.8;
+
+    // Reviewing a dictated reading (P61-T3, spec/lessons/giussepe198/common-user-interface). A scripted transcript stands in for
+    // the recogniser: it heard "fifteen" or "fifty", so both are offered and neither is chosen. Choosing fills the field, which the
+    // person can correct; nothing changes on the chart until Confirm, which adds exactly one reading with the reviewed value
+    // and its unit. Cancel discards the draft. All input is synthetic.
+    const DICTATED_AT = "19:00";
+    const CANDIDATES = ["15", "50"] as const;
+    let draft = $state("");
+    let draftError = $state("");
+    let dictationStatus = $state("");
+    let rateInput: HTMLInputElement | undefined = $state();
+    const reviewed = $derived(/^\d{1,3}$/.test(draft.trim()) ? Number(draft.trim()) : undefined);
+
+    function choose(value: string) {
+        draft = value;
+        draftError = "";
+    }
+
+    function cancelDictation() {
+        draft = "";
+        draftError = "";
+        dictationStatus = "Dictated reading discarded; the chart is unchanged";
+    }
+
+    function confirmDictation() {
+        if (reviewed === undefined || reviewed < 1) {
+            draftError =
+                "Choose what was said, or type the rate as a whole number of breaths per minute";
+            dictationStatus = "";
+            rateInput?.focus();
+            return;
+        }
+        const high = reviewed > 20;
+        const low = reviewed < 12;
+        added = [
+            ...added,
+            {
+                time: DICTATED_AT,
+                rate: reviewed,
+                code: high ? "H" : low ? "L" : "N",
+                flag: high ? "High" : low ? "Low" : undefined,
+            },
+        ];
+        dictationStatus = `Added ${reviewed} breaths/min at ${DICTATED_AT}`;
+        draft = "";
+        draftError = "";
+    }
     const points = $derived(readings.map((r) => `${timeToX(r.time)},${rateToY(r.rate)}`).join(" "));
 </script>
 
@@ -128,13 +181,19 @@
         />
     </p>
     <p>
-        <EarlyWarningScoreView
-            system="NEWS2"
-            score={latest.score}
-            band={latest.band}
-            bandLabel={latest.bandWords}
-            escalation={latest.escalation}
-        />
+        {#if latest.score !== undefined && latest.band && latest.bandWords}
+            <EarlyWarningScoreView
+                system="NEWS2"
+                score={latest.score}
+                band={latest.band}
+                bandLabel={latest.bandWords}
+                escalation={latest.escalation}
+            />
+        {:else}
+            <span class="observations-chart-unscored"
+                >NEWS2: not yet scored for the {latest.time} reading</span
+            >
+        {/if}
     </p>
 
     <p>
@@ -188,6 +247,74 @@
             </table>
         {/snippet}
     </LineChart>
+
+    <h2 id="dictated-heading">A dictated reading to review</h2>
+    <section
+        class="dictated-reading"
+        aria-labelledby="dictated-heading"
+    >
+        <p>
+            Dictated at <time datetime={DICTATED_AT}>{DICTATED_AT}</time> (a scripted, invented transcript):
+        </p>
+        <blockquote class="dictated-reading-transcript">
+            <p>“Respiration rate fifteen… fifty, breaths per minute.”</p>
+        </blockquote>
+        <fieldset class="radio-group">
+            <legend>Which rate was said?</legend>
+            {#each CANDIDATES as value (value)}
+                <label>
+                    <input
+                        type="radio"
+                        name="dictated-candidate"
+                        {value}
+                        checked={draft === value}
+                        onchange={() => choose(value)}
+                    />
+                    {value} breaths/min
+                </label>
+            {/each}
+        </fieldset>
+        <p>
+            <label for="dictated-rate">Rate to add, breaths/min</label>
+            {#if draftError}
+                <span
+                    id="dictated-rate-error"
+                    class="error-message">{draftError}</span
+                >
+            {/if}
+            <input
+                id="dictated-rate"
+                class="text-input"
+                inputmode="numeric"
+                autocomplete="off"
+                bind:this={rateInput}
+                bind:value={draft}
+                aria-invalid={draftError ? "true" : undefined}
+                aria-describedby={draftError ? "dictated-rate-error" : undefined}
+            />
+        </p>
+        <p>
+            <button
+                type="button"
+                class="button"
+                onclick={confirmDictation}
+                >{reviewed === undefined
+                    ? "Confirm the reading"
+                    : `Confirm ${reviewed} breaths/min at ${DICTATED_AT}`}</button
+            >
+            <button
+                type="button"
+                class="button"
+                onclick={cancelDictation}>Cancel</button
+            >
+        </p>
+        <p
+            class="dictated-reading-status"
+            role="status"
+        >
+            {dictationStatus}
+        </p>
+    </section>
 
     <h2>A corrected result</h2>
     <p>
