@@ -141,4 +141,16 @@ describe("TileMap rows", () => {
         map.dispatchEvent(down);
         expect(document.activeElement).toBe(map);
     });
+
+    test("keydown on a TileMap with no tiles does nothing", () => {
+        const { container } = render(Subject, { label: "Empty map", children: snippet("") });
+        const map = container.querySelector(".tile-map") as HTMLElement;
+        const event = new KeyboardEvent("keydown", {
+            key: "ArrowRight",
+            bubbles: true,
+            cancelable: true,
+        });
+        map.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(false);
+    });
 });

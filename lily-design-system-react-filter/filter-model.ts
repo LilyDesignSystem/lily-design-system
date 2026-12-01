@@ -201,7 +201,7 @@ export function createRule(fields: readonly FilterField[], fieldId?: string): Fi
         type: "rule",
         id: newId("r"),
         field: field?.id ?? "",
-        operator: operatorsFor(field)[0] ?? "contains",
+        operator: operatorsFor(field)[0],
     };
 }
 
@@ -268,9 +268,7 @@ export function changeField(
     return {
         ...rule,
         field: fieldId,
-        operator: operators.includes(rule.operator)
-            ? rule.operator
-            : (operators[0] ?? rule.operator),
+        operator: operators.includes(rule.operator) ? rule.operator : operators[0],
         value: undefined,
         value2: undefined,
     };
@@ -634,10 +632,9 @@ function ruleMatches(rule: FilterRule, field: FilterField, row: Record<string, u
             return left <= a;
         case "between":
             return left >= a && left <= b;
-        case "not-between":
-            return left < a || left > b;
         default:
-            return false;
+            // "not-between": normalise has already dropped every rule with an operator outside this list.
+            return left < a || left > b;
     }
 }
 
@@ -890,7 +887,6 @@ function quoteIdentifier(name: string, dialect: SqlDialect): string {
 const escapeLike = (text: string): string => text.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 function sqlLiteral(value: unknown): string {
-    if (value === null || value === undefined) return "NULL";
     if (typeof value === "number") return String(value);
     // Booleans are written 1/0 in every dialect (SQL Server has no `TRUE` literal). Inline text is for display only, so a PostgreSQL boolean column is not accommodated.
     if (typeof value === "boolean") return value ? "1" : "0";
@@ -1213,7 +1209,7 @@ export function toOData(group: FilterGroup, fields: readonly FilterField[]): str
         }
         const list = checkedList("any" in c ? c.any : c.all);
         const parts = list.map((x) => condition(x, field));
-        return parts.length === 1 ? parts[0] : `(${parts.join("any" in c ? " or " : " and ")})`;
+        return `(${parts.join("any" in c ? " or " : " and ")})`;
     };
     const rails = writeRails<string>(tree, byId, {
         plainRule: rule,

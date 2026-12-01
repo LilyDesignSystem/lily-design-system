@@ -173,7 +173,7 @@
             { activeIndex, typeahead: typeaheadState },
             event,
             {
-                labels: opts.map((option) => (option.textContent ?? "").trim()),
+                labels: opts.map((option) => option.textContent!.trim()),
                 focusedIndex: opts.indexOf(document.activeElement as HTMLElement),
                 now: Date.now(),
             },

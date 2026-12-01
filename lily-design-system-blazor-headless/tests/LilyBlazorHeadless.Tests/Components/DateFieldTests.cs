@@ -111,4 +111,24 @@ public class DateFieldTests : TestContext
         cut.Find(".date-field-year").Input("2019");
         Assert.Equal("2019", value);
     }
+
+    [Fact]
+    public void Null_or_mismatched_precision_value_and_null_input_clear_parts()
+    {
+        // Value with wrong precision (month for day precision) -> empty parts
+        var mismatch = Make(p => p.Add(x => x.Value, "2024-05"));
+        Assert.Equal("", mismatch.Find(".date-field-year").GetAttribute("value"));
+        Assert.Equal("", mismatch.Find(".date-field-month").GetAttribute("value"));
+        Assert.Equal("", mismatch.Find(".date-field-day").GetAttribute("value"));
+
+        // Null Value -> Split(null, ...)
+        var withNull = Make(p => p.Add(x => x.Value, null!));
+        Assert.Equal("", withNull.Find(".date-field-year").GetAttribute("value"));
+
+        // Null input event value -> treated as ""
+        string? reported = "init";
+        var cut = Make(p => p.Add(x => x.Value, "2024-05-06").Add(x => x.ValueChanged, v => reported = v));
+        cut.Find(".date-field-year").TriggerEvent("oninput", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", reported);
+    }
 }

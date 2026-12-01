@@ -72,7 +72,7 @@
 
     let barRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => (barRef ? attachToolbar(barRef) : undefined));
+    $effect(() => attachToolbar(barRef!));
 </script>
 
 <!-- TaskBar.svelte -->

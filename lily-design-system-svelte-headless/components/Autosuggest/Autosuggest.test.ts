@@ -199,4 +199,14 @@ describe("Autosuggest", () => {
         expect(press(input, "ArrowDown", { altKey: true }).defaultPrevented).toBe(false);
         expect(input.hasAttribute("aria-activedescendant")).toBe(false);
     });
+
+    test("Enter ignores a stale highlight index after suggestions shrink", async () => {
+        const onSelect = vi.fn();
+        const { input, rerender } = setup({ onSelect });
+        await fireEvent.keyDown(input, { key: "ArrowDown" });
+        await fireEvent.keyDown(input, { key: "End" });
+        await rerender({ label: "Fruit", suggestions: [fruit[0]], onSelect });
+        await fireEvent.keyDown(input, { key: "Enter" });
+        expect(onSelect).not.toHaveBeenCalled();
+    });
 });

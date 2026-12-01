@@ -76,7 +76,7 @@
     $effect(() => warnMissingName("KanbanTable", label, restProps["aria-labelledby"]));
 
     let rootEl = $state<HTMLElement>();
-    $effect(() => (rootEl ? attachGrid(rootEl) : undefined));
+    $effect(() => attachGrid(rootEl!));
 </script>
 
 <!-- KanbanTable.svelte -->

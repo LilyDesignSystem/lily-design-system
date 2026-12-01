@@ -48,4 +48,11 @@ describe("CurrencyInput", () => {
         await fireEvent.input(el, { target: { value: "  " } });
         expect(el.value).toBe("");
     });
+
+    test("non-numeric input clears the bound amount to undefined", async () => {
+        render(CurrencyInput, { props: { label: "Amount", currencyCode: "EUR", value: 5 } });
+        const el = screen.getByRole("textbox") as HTMLInputElement;
+        await fireEvent.input(el, { target: { value: "abc" } });
+        expect(el.value).toBe("");
+    });
 });

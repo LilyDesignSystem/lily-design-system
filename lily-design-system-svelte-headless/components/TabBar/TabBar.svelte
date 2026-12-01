@@ -77,7 +77,7 @@
 
     // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is
     // vertical, a disabled tab passed over. TabBarButton keeps tabindex on the selected tab.
-    $effect(() => (barRef ? attachTabs(barRef) : undefined));
+    $effect(() => attachTabs(barRef!));
 </script>
 
 <!-- TabBar.svelte -->

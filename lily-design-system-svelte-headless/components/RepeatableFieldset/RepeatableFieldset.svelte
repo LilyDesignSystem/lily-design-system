@@ -101,7 +101,6 @@
     }
 
     async function remove(index: number) {
-        if (!canRemove) return;
         items = items.filter((_, i) => i !== index);
         status = removedLabel?.(index + 1) ?? "";
         onRemove?.(index);

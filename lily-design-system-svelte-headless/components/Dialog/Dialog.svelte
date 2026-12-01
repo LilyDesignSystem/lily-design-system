@@ -46,7 +46,7 @@
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Uses $bindable() on open for two-way state binding
     //   - Dialog is removed from DOM entirely when open is false
-    //   - Uses open HTML attribute directly, not .showModal()
+    //   - Uses .showModal() via modalDialog when modal is true (falling back to open attribute when unavailable)
     //
     // References:
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/

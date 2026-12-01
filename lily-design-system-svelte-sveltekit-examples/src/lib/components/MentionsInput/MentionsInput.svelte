@@ -88,13 +88,11 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachMentions(rootEl, {
-                  onOpen: (open) => (expanded = open),
-                  onQuery: (query) => onQuery?.(query),
-                  onSelect: (mention) => onSelect?.(mention),
-              })
-            : undefined,
+        attachMentions(rootEl!, {
+            onOpen: (open) => (expanded = open),
+            onQuery: (query) => onQuery?.(query),
+            onSelect: (mention) => onSelect?.(mention),
+        }),
     );
 </script>
 
@@ -125,6 +123,6 @@
         popover="manual"
         use:popoverState={expanded}
     >
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
 </div>

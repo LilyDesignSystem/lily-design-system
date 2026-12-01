@@ -9,4 +9,9 @@ describe("CodeBlock", () => {
         expect(el).toBeTruthy();
         expect(el.getAttribute("class")).toContain("code-block");
     });
+
+    test("omits role when label is not provided", () => {
+        const { container } = render(CodeBlock, { props: {} as any });
+        expect(container.querySelector(".code-block")?.hasAttribute("role")).toBe(false);
+    });
 });

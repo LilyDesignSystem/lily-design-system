@@ -332,7 +332,6 @@ export function attachTreePopup(root             , options                   = {
         item.focus();
     }
     function setOpen(open         )       {
-        if (open === isOpen()) return;
         (trigger               ).setAttribute("aria-expanded", String(open));
         showPanel(panel               , open);
         options.onOpen?.(open);

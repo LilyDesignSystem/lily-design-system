@@ -74,7 +74,7 @@
 
     let barRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => (barRef ? attachMenu(barRef, "horizontal") : undefined));
+    $effect(() => attachMenu(barRef!, "horizontal"));
 </script>
 
 <!-- MenuBar.svelte -->

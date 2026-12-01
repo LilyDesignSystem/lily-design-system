@@ -59,8 +59,7 @@ export function requiredLabels(features: LabelFeatures): { key: string; kind: La
     const add = (table: Record<string, readonly string[]>, kind: LabelKind) => {
         for (const feature of Object.keys(table) as (keyof LabelFeatures)[]) {
             if (!features[feature]) continue;
-            for (const key of table[feature])
-                if (!out.some((o) => o.key === key)) out.push({ key, kind });
+            for (const key of table[feature]) out.push({ key, kind });
         }
     };
     add(CONTROL_LABELS, "control");

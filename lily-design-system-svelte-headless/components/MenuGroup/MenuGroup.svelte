@@ -59,6 +59,6 @@
         {label}
     </div>
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
 </div>

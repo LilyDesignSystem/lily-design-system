@@ -56,13 +56,13 @@
     // Always rendered, shown while `open`: as a real modal where the browser has one (see Dialog/modal.ts).
     let el: HTMLDialogElement | undefined = $state(undefined);
     $effect(() => {
-        if (!el) return;
-        if (open && !el.open) {
-            if (typeof el.showModal === "function") el.showModal();
-            else el.setAttribute("open", "");
-        } else if (!open && el.open) {
-            if (typeof el.close === "function") el.close();
-            else el.removeAttribute("open");
+        const dialog = el!;
+        if (open && !dialog.open) {
+            if (typeof dialog.showModal === "function") dialog.showModal();
+            else dialog.setAttribute("open", "");
+        } else if (!open && dialog.open) {
+            if (typeof dialog.close === "function") dialog.close();
+            else dialog.removeAttribute("open");
         }
     });
 </script>

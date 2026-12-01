@@ -98,4 +98,20 @@ public class QuantityInputDivTests : TestContext
         var cut = Make([]);
         Assert.Empty(cut.FindAll(".quantity-input-div-unit"));
     }
+
+    [Fact]
+    public void Multiple_units_with_name_and_null_event_values_normalize_to_empty()
+    {
+        string? mag = "initial";
+        string? unit = "initial";
+        var cut = Make(TwoUnits, p => p
+            .Add(x => x.Name, "weight")
+            .Add(x => x.MagnitudeChanged, v => mag = v)
+            .Add(x => x.UnitChanged, v => unit = v));
+        Assert.Equal("weight-unit", cut.Find("select").GetAttribute("name"));
+        cut.Find(".quantity-input-div-magnitude").TriggerEvent("oninput", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", mag);
+        cut.Find("select").TriggerEvent("onchange", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", unit);
+    }
 }

@@ -95,6 +95,13 @@ export default function ObservationView({
             statusLabel,
             "A result that is not final must say so in words; without them its value is not shown.",
         );
+    if (previousValue)
+        warnMissingProp(
+            "ObservationView",
+            "previousLabel",
+            previousLabel,
+            "a superseded value needs words saying it changed, since a screen reader may not announce <del>.",
+        );
     if (interpretation && interpretation !== "N")
         warnMissingProp(
             "ObservationView",

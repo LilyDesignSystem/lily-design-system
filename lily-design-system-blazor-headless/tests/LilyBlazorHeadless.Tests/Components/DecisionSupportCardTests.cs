@@ -137,4 +137,19 @@ public class DecisionSupportCardTests : TestContext
         kept.Find("form").Submit();
         Assert.Equal(new string?[] { "error" }, sent);
     }
+
+    [Fact]
+    public void Explicit_Label_non_recommended_suggestion_and_null_reason_change_are_handled()
+    {
+        var cut = Render(p => p
+            .Add(x => x.Label, "Custom alert label")
+            .Add(x => x.Suggestions, new[] { new DecisionSupportSuggestion("keep", "Keep current dose", false) })
+            .Add(x => x.DismissLabel, "Dismiss")
+            .Add(x => x.OverrideReasons, ReasonsA)
+            .Add(x => x.OverrideReasonLabel, "Reason"));
+        Assert.Equal("Custom alert label", cut.Find(".decision-support-card").GetAttribute("aria-label"));
+        Assert.Null(cut.Find("button.decision-support-card-suggestion").GetAttribute("data-recommended"));
+        cut.Find("select").TriggerEvent("onchange", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", cut.Find("select").GetAttribute("value") ?? "");
+    }
 }

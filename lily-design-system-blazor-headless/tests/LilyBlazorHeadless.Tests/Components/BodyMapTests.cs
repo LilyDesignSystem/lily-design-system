@@ -25,5 +25,8 @@ public class BodyMapTests : TestContext
         Assert.Equal(new[] { "head" }, chosen);
         Assert.True(cut.FindAll("input[type=checkbox]")[0].HasAttribute("checked"));
         Assert.Equal("head", cut.Find("svg").GetAttribute("data-chosen"));
+        cut.FindAll("input[type=checkbox]")[0].Change(false);
+        Assert.Empty(chosen!);
+        Assert.False(cut.FindAll("input[type=checkbox]")[0].HasAttribute("checked"));
     }
 }

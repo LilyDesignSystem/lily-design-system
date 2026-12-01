@@ -138,4 +138,18 @@ describe("ChatComposer", () => {
         expect(event.defaultPrevented).toBe(false);
         expect(onSend).not.toHaveBeenCalled();
     });
+
+    it("pressing stop while busy without an onStop callback does not throw", async () => {
+        const { container } = render(ChatComposer, {
+            props: { ...LABELS, busy: true, value: "x" },
+        });
+        await fireEvent.click(container.querySelector("button")!);
+        expect(container.querySelector("button")!.getAttribute("data-state")).toBe("stop");
+    });
+
+    it("clicking the send button when not busy submits without calling onStop", async () => {
+        const { container, onStop } = setup({ value: "hello" });
+        await fireEvent.click(container.querySelector("button")!);
+        expect(onStop).not.toHaveBeenCalled();
+    });
 });

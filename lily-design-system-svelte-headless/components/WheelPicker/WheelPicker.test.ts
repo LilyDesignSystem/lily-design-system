@@ -304,4 +304,12 @@ describe("WheelPicker", () => {
         expect(root.getAttribute("data-testid")).toBe("wp");
         expect(root.id).toBe("x");
     });
+
+    it("unmatched type-ahead keeps the current selection unchanged", async () => {
+        const onChange = vi.fn();
+        make({ value: "2", onChange });
+        await fireEvent.keyDown(list(), { key: "z" });
+        expect(selected()).toBe("February");
+        expect(onChange).not.toHaveBeenCalled();
+    });
 });

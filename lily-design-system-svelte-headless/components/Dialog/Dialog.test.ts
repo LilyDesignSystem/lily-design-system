@@ -1,8 +1,9 @@
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./Dialog.svelte";
+import { modalDialog } from "./modal";
 
 function textSnippet(text: string) {
     return (($$anchor: Comment) => {
@@ -66,5 +67,42 @@ describe("Dialog", () => {
             props: { label: "D", open: true, "data-testid": "dlg", children: textSnippet("C") },
         });
         expect(screen.getByTestId("dlg")).toBeTruthy();
+    });
+});
+
+describe("modalDialog action", () => {
+    test("update with the same modality is a no-op, and destroy when already closed is safe", () => {
+        const dialog = document.createElement("dialog");
+        document.body.appendChild(dialog);
+        const action = modalDialog(dialog, false);
+        expect(dialog.open).toBe(true);
+        action.update(false);
+        expect(dialog.open).toBe(true);
+        dialog.removeAttribute("open");
+        action.destroy();
+        expect(dialog.open).toBe(false);
+        dialog.remove();
+    });
+
+    test("handles environments where document is undefined", () => {
+        const fake = {
+            open: false,
+            setAttribute() {
+                fake.open = true;
+            },
+            removeAttribute() {
+                fake.open = false;
+            },
+        };
+        const dialog = fake as unknown as HTMLDialogElement;
+        vi.stubGlobal("document", undefined);
+        try {
+            const action = modalDialog(dialog, false);
+            expect(dialog.open).toBe(true);
+            action.destroy();
+            expect(dialog.open).toBe(false);
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 });

@@ -59,7 +59,7 @@
     $effect(() => warnMissingName("CalendarMonthTable", label, restProps["aria-labelledby"]));
 
     let rootEl = $state<HTMLElement>();
-    $effect(() => (rootEl ? attachGrid(rootEl) : undefined));
+    $effect(() => attachGrid(rootEl!));
 </script>
 
 <!-- CalendarMonthTable.svelte -->

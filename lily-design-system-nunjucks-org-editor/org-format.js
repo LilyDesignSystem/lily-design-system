@@ -120,10 +120,7 @@ function replaceLines(
     const block = nextLines.join("\n");
     const delta = block.length - (to - from);
     const first =
-        firstDelta ??
-        (nextLines.length
-            ? nextLines[0].length - text.slice(from, lineEndOf(text, from)).length
-            : 0);
+        firstDelta ?? nextLines[0].length - text.slice(from, lineEndOf(text, from)).length;
     return {
         text: text.slice(0, from) + block + text.slice(to),
         start: Math.max(from, start + first),

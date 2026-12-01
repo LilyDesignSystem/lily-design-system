@@ -83,14 +83,12 @@
     let separator = $state<HTMLElement>();
 
     $effect(() =>
-        separator
-            ? attachSplitter(separator, {
-                  onChange(next) {
-                      value = next;
-                      onChange?.(next);
-                  },
-              })
-            : undefined,
+        attachSplitter(separator!, {
+            onChange(next) {
+                value = next;
+                onChange?.(next);
+            },
+        }),
     );
 </script>
 

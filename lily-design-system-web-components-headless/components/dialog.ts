@@ -1,9 +1,10 @@
 // Dialog component
 //
-// A native <dialog>, shown/hidden via its own `open` attribute (not
-// `.showModal()` — that would additionally engage the browser's top-layer
-// and native focus trap, which the canonical contract leaves to the
-// consumer, matching every other framework's port).
+// A native <dialog>. When `modal` is true (default), calls `.showModal()`
+// via ModalDialogState for top-layer modality, native focus trapping, and
+// focus return to the opener (falling back to the `open` attribute when
+// `.showModal()` is unavailable, such as in jsdom). Non-modal dialogs use
+// the `open` attribute directly.
 //
 // Attributes:
 //   open — presence-based boolean; bindable (`el.toggleAttribute("open")`

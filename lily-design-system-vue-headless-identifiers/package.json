@@ -51,9 +51,6 @@
     "vue": "^3.5.45",
     "vue-tsc": "^3.3.14"
   },
-  "dependencies": {
-    "aria-query": "^5.3.2"
-  },
   "type": "module",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",

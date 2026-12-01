@@ -11,8 +11,10 @@ export default defineConfig({
             reporter: ["text", "json-summary"],
             reportsDirectory: "reports/coverage",
             thresholds: {
-                lines: 98,
-                functions: 98,
+                lines: 100,
+                branches: 100,
+                functions: 100,
+                statements: 100,
             },
         },
     },

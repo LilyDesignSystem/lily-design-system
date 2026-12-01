@@ -82,7 +82,7 @@
 
     let menuRef: HTMLElement | undefined = $state(undefined);
 
-    $effect(() => (menuRef ? attachMenu(menuRef, "vertical") : undefined));
+    $effect(() => attachMenu(menuRef!, "vertical"));
 </script>
 
 <!-- Menu.svelte -->

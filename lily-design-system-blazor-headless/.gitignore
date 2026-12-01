@@ -4,3 +4,7 @@
 *.user
 *.suo
 .vs/
+
+# Local NuGet and dotnet caches from sandboxed runs
+.nuget/
+.local/

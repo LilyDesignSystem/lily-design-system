@@ -97,7 +97,7 @@
 
     private async Task Choose(int index)
     {
-        if (index < 0 || index >= Suggestions.Count) return;
+        if ((uint)index >= (uint)Suggestions.Count) return;
         var value = Suggestions[index].Value;
         Value = value;
         Close();

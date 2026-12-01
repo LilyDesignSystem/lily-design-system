@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./FileTree.svelte";
 
@@ -268,5 +268,37 @@ describe("FileTree", () => {
         item("docs").focus();
         await user.keyboard("{ArrowLeft}");
         expect(document.activeElement).toBe(item("docs"));
+    });
+
+    test("focusin and keydown on the tree container outside any treeitem are ignored", () => {
+        const { container, item } = setup();
+        const tree = container.querySelector<HTMLElement>("[role='tree']")!;
+        tree.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        expect(press(tree, "ArrowDown").defaultPrevented).toBe(false);
+        expect(item("src").getAttribute("tabindex")).toBe("0");
+    });
+
+    test("ArrowRight on an expanded empty folder leaves focus unchanged", async () => {
+        const { user, item } = setup(
+            `<li role="treeitem" aria-expanded="true" data-id="empty">empty<ul role="group"></ul></li>`,
+        );
+        item("empty").focus();
+        await user.keyboard("{ArrowRight}");
+        expect(document.activeElement).toBe(item("empty"));
+    });
+
+    test("typeahead buffer resets after the idle timeout", () => {
+        vi.useFakeTimers();
+        try {
+            const { item } = setup();
+            item("src").focus();
+            press(item("src"), "a");
+            expect(document.activeElement).toBe(item("app"));
+            vi.advanceTimersByTime(600);
+            press(item("app"), "r");
+            expect(document.activeElement).toBe(item("readme"));
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

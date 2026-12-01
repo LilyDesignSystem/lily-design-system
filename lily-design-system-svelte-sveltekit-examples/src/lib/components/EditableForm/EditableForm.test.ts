@@ -84,4 +84,22 @@ describe("EditableForm", () => {
         });
         expect(screen.getByTestId("ef")).toBeTruthy();
     });
+
+    test("ignores non-Escape keys while editing", async () => {
+        const user: UserEvent = userEvent.setup();
+        const handleCancel = vi.fn();
+        render(Subject, {
+            props: {
+                label: "Edit",
+                editing: true,
+                oncancel: handleCancel,
+                children: textSnippet("Form"),
+            },
+        });
+
+        screen.getByRole("form").focus();
+        await user.keyboard("a");
+        expect(handleCancel).not.toHaveBeenCalled();
+        expect(screen.getByRole("form")).toBeTruthy();
+    });
 });

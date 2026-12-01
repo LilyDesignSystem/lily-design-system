@@ -163,8 +163,8 @@
                         onchange={() => (invalid = false)}
                     >
                         <option value="">{overrideReasonPlaceholder}</option>
-                        {#each overrideReasons as option (option.code)}<option value={option.code}
-                                >{option.display}</option
+                        {#each overrideReasons as option (option.code)}<option
+                                value={`${option.code}`}>{option.display}</option
                             >{/each}
                     </select></label
                 >

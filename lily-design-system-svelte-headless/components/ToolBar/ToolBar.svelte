@@ -73,7 +73,7 @@
     let toolbarRef: HTMLElement | undefined = $state(undefined);
 
     // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
-    $effect(() => (toolbarRef ? attachToolbar(toolbarRef) : undefined));
+    $effect(() => attachToolbar(toolbarRef!));
 </script>
 
 <!-- ToolBar.svelte -->

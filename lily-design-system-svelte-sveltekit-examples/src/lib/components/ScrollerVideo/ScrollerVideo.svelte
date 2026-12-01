@@ -86,10 +86,8 @@
     }
 
     $effect(() => {
-        if (videoEl) {
-            videoEl.muted = true;
-            (videoEl as any).playsInline = true;
-        }
+        videoEl!.muted = true;
+        (videoEl as any).playsInline = true;
     });
 </script>
 

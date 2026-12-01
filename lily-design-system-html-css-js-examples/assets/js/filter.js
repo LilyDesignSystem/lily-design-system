@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-filter: source b515948fc9283d5a, text 96b8a08c966c69f5. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-filter: source 1e8d56f418b533e2, text 55822225108c990a. Do not edit.
 // search-text.ts
 function foldText(text) {
     return text
@@ -141,7 +141,7 @@ function createRule(fields, fieldId) {
         type: "rule",
         id: newId("r"),
         field: field?.id ?? "",
-        operator: operatorsFor(field)[0] ?? "contains",
+        operator: operatorsFor(field)[0],
     };
 }
 var createGroup = (combinator = "and", children = []) => ({
@@ -185,9 +185,7 @@ function changeField(rule, fields, fieldId) {
     return {
         ...rule,
         field: fieldId,
-        operator: operators.includes(rule.operator)
-            ? rule.operator
-            : (operators[0] ?? rule.operator),
+        operator: operators.includes(rule.operator) ? rule.operator : operators[0],
         value: void 0,
         value2: void 0,
     };
@@ -444,10 +442,8 @@ function ruleMatches(rule, field, row) {
             return left <= a;
         case "between":
             return left >= a && left <= b;
-        case "not-between":
-            return left < a || left > b;
         default:
-            return false;
+            return left < a || left > b;
     }
 }
 function toPredicate(group, fields) {
@@ -610,7 +606,6 @@ function quoteIdentifier(name, dialect) {
 }
 var escapeLike = (text) => text.replace(/[\\%_]/g, (c) => `\\${c}`);
 function sqlLiteral(value) {
-    if (value === null || value === void 0) return "NULL";
     if (typeof value === "number") return String(value);
     if (typeof value === "boolean") return value ? "1" : "0";
     return `'${String(value).replace(/'/g, "''")}'`;
@@ -897,7 +892,7 @@ function toOData(group, fields) {
         }
         const list = checkedList("any" in c ? c.any : c.all);
         const parts = list.map((x) => condition(x, field));
-        return parts.length === 1 ? parts[0] : `(${parts.join("any" in c ? " or " : " and ")})`;
+        return `(${parts.join("any" in c ? " or " : " and ")})`;
     };
     const rails = writeRails(tree, byId, {
         plainRule: rule,

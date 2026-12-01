@@ -71,12 +71,10 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachCropper(rootEl, {
-                  crop: untrack(() => crop),
-                  onChange: (next) => onCropChange?.(next),
-              })
-            : undefined,
+        attachCropper(rootEl!, {
+            crop: untrack(() => crop),
+            onChange: (next) => onCropChange?.(next),
+        }),
     );
 </script>
 

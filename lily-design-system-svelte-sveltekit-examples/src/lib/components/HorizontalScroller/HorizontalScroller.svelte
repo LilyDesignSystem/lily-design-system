@@ -69,23 +69,20 @@
     let scrollerEl: HTMLDivElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
-        if (!scrollerEl) return;
+        const el = scrollerEl!;
         if (event.key === "ArrowRight") {
             event.preventDefault();
-            scrollerEl.scrollBy({ left: step, behavior: "smooth" });
+            el.scrollBy({ left: step, behavior: "smooth" });
         } else if (event.key === "ArrowLeft") {
             event.preventDefault();
-            scrollerEl.scrollBy({ left: -step, behavior: "smooth" });
+            el.scrollBy({ left: -step, behavior: "smooth" });
         } else if (event.key === "Home") {
             event.preventDefault();
-            scrollerEl.scrollTo({ left: 0, behavior: "smooth" });
+            el.scrollTo({ left: 0, behavior: "smooth" });
         } else if (event.key === "End") {
             event.preventDefault();
-            scrollerEl.scrollTo({
-                left:
-                    getComputedStyle(scrollerEl).direction === "rtl"
-                        ? -scrollerEl.scrollWidth
-                        : scrollerEl.scrollWidth,
+            el.scrollTo({
+                left: getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth,
                 behavior: "smooth",
             });
         }

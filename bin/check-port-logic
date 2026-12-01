@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// bin/check-port-logic — P23-T16 stage 7: no Angular or Blazor stub where Svelte has behaviour.
+// bin/check-port-logic — P23-T16 stage 7: no framework stub where Svelte has behaviour.
 //
 // A stub passes its tests, because a test that checks only the class name passes on a stub: that is how 100-odd Angular and
 // Blazor components came to render a root and nothing else (tasks.md P23-T16). For each component whose Svelte reference has
-// an interaction signal, this asks whether the port has any logic at all. A port with none fails, unless
-// bin/check-port-logic.allow.json names it with a reason. A listed port that has logic now also fails, so the list can only
-// shrink.
+// an interaction signal, this asks whether each stateful port (Angular, Blazor, React, Solid, Vue, Web Components) has any
+// logic at all. A port with none fails, unless bin/check-port-logic.allow.json names it with a reason. A listed port that
+// has logic now also fails, so the list can only shrink.
 //
 // It finds a port with NO logic. It does not prove a port with some logic is complete: one handler passes.
 //
@@ -63,6 +63,45 @@ const BLAZOR = [
   /\bnew RecordListEntries\(/, // the items register with their list (HC-C17)
   /\bnew SectionConflicts\(/, // the record lists tell their IPS section they are in conflict (HC-C17, P50-T29)
   /\bOnParametersSet(?:Async)?\b/, // reacting to a parameter change, such as a counter waiting for typing to pause
+];
+
+const REACT = [
+  /\bon[A-Z]\w+=/,
+  /\buse(?:State|Effect|Ref|Callback|Memo|Reducer|Context|Id|ModalDialog|PopoverState|RecordList|FormReset)\b/,
+  /\baddEventListener\(/,
+  /\battach\w+\(/,
+  /\brecordListShown\(/,
+];
+
+const SOLID = [
+  /\bon[A-Z]\w+=/,
+  /\bon:[a-z]+=/,
+  /\bcreate(?:Signal|Effect|Memo|UniqueId|Context)\b/,
+  /\bon(?:Mount|Cleanup)\b/,
+  /\buse(?:ModalDialog|PopoverState|RecordList|FormReset)\b/,
+  /\baddEventListener\(/,
+  /\battach\w+\(/,
+  /\brecordListShown\(/,
+];
+
+const VUE = [
+  /@[a-z]+(?:\.[a-z]+)*=/,
+  /\bv-on:/,
+  /\bv-model\b/,
+  /\b(?:ref|reactive|computed|watch|watchEffect|onMounted|onUnmounted|onBeforeUnmount|defineEmits|defineModel|provide|inject)\b/,
+  /\baddEventListener\(/,
+  /\battach\w+\(/,
+  /\brecordListShown\(/,
+];
+
+const WEB_COMPONENTS = [
+  /\baddEventListener\(/,
+  /\battach\w+\(/,
+  /\battributeChangedCallback\b/,
+  /\bconnectedCallback\b/,
+  /\bdispatchEvent\(/,
+  /\bwatch(?:Conflict|Entries)\(/,
+  /\brecordListShown\(/,
 ];
 
 // An effect whose body only calls development warnings (warnMissingName, warnMissingProp), each perhaps behind an `if`, is
@@ -224,8 +263,13 @@ for (const [slug, name] of rows) {
   const ports = [
     ["angular", tsCode(read("lily-design-system-angular-headless/components", `${name}.ts`)), ANGULAR],
     ["blazor", razorCode(read("lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components", `${name}.razor`)), BLAZOR],
+    ["react", tsCode(read("lily-design-system-react-headless/components", `${name}.tsx`)), REACT],
+    ["solid", tsCode(read("lily-design-system-solid-headless/components", `${name}.tsx`)), SOLID],
+    ["vue", tsCode(read("lily-design-system-vue-headless/components", `${name}.vue`)), VUE],
+    ["web-components", tsCode(read("lily-design-system-web-components-headless/components", `${slug}.ts`)), WEB_COMPONENTS],
   ];
   for (const [port, source, patterns] of ports) {
+    if (port === "web-components" && !source) continue; // Web Components excludes table sub-elements & interactive *ListItem families
     if (patterns.some((p) => p.test(source))) continue;
     const key = `${port} ${slug}`;
     gaps.add(key);
@@ -291,5 +335,5 @@ if (failures) {
 }
 if (!quiet)
   console.log(
-    `port logic: ${compared} components with behaviour in Svelte, ${propsCompared} Svelte props compared, ${gaps.size} allow-listed, no unlisted gaps`,
+    `port logic: ${compared} components with behaviour in Svelte across 6 frameworks, ${propsCompared} Svelte props compared, ${gaps.size} allow-listed, no unlisted gaps`,
   );

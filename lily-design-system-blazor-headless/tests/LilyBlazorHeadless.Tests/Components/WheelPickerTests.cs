@@ -341,4 +341,43 @@ public class WheelPickerTests : TestContext
         Assert.False(WheelPickerKeys.IsTypeaheadKey(" ", false, false, false));
         Assert.False(WheelPickerKeys.IsTypeaheadKey("Enter", false, false, false));
     }
+
+    [Fact]
+    public async Task OnWheelChoose_reset_disposal_and_no_match_typeahead_cover_guard_branches()
+    {
+        var changes = new List<string>();
+        var c = Render(changes: changes);
+        // Out-of-range indices
+        await c.InvokeAsync(() => c.Instance.OnWheelChoose(-1));
+        await c.InvokeAsync(() => c.Instance.OnWheelChoose(99));
+        // Reset when already at initial value -> no-op
+        await c.InvokeAsync(() => c.Instance.OnWheelReset());
+        // Typeahead with no match -> Select(-1) no-op
+        c.Find(".wheel-picker-list").KeyDown(new KeyboardEventArgs { Key = "z" });
+        Assert.Empty(changes);
+
+        // Disabled picker ignores OnWheelChoose
+        var disabled = Render(p => p.Add(x => x.Disabled, true), changes: changes);
+        await disabled.InvokeAsync(() => disabled.Instance.OnWheelChoose(0));
+        Assert.Empty(changes);
+
+        // Dispose before render covers _self?.Dispose() null branch
+        await new WheelPicker().DisposeAsync();
+    }
+
+    [Fact]
+    public void WheelPickerKeys_NextPrefix_timeout_and_empty_TypeaheadIndex_are_handled()
+    {
+        var first = WheelPickerKeys.NextPrefix(("", 0), "a", 100);
+        Assert.Equal(("a", 100), first);
+        var grown = WheelPickerKeys.NextPrefix(first, "b", 500);
+        Assert.Equal(("ab", 500), grown);
+        var reset = WheelPickerKeys.NextPrefix(grown, "c", 1500);
+        Assert.Equal(("c", 1500), reset);
+
+        Assert.Equal(-1, WheelPickerKeys.TypeaheadIndex([], -1, "a"));
+        Assert.Equal(-1, WheelPickerKeys.TypeaheadIndex(Months, -1, ""));
+        // Control character is rejected by IsTypeaheadKey
+        Assert.False(WheelPickerKeys.IsTypeaheadKey("\u0001", false, false, false));
+    }
 }

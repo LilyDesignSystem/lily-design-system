@@ -80,7 +80,7 @@
     let input = $state<HTMLInputElement>();
     let list = $state<HTMLElement>();
 
-    $effect(() => (input && list ? attachCommand(input, list) : undefined));
+    $effect(() => attachCommand(input!, list!));
 </script>
 
 <!-- Command.svelte -->

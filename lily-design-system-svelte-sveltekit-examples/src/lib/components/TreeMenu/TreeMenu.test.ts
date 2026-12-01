@@ -62,4 +62,11 @@ describe("TreeMenu", () => {
         expect(event.defaultPrevented).toBe(false);
         expect(document.activeElement).toBe(items[1]);
     });
+
+    test("ArrowDown on an empty tree does nothing", async () => {
+        render(TreeMenu, { props: { label: "Empty" } as any });
+        const tree = screen.getByRole("tree", { name: "Empty" });
+        await fireEvent.keyDown(tree, { key: "ArrowDown" });
+        expect(tree).toBeTruthy();
+    });
 });

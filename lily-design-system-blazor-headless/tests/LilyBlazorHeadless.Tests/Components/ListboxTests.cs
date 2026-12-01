@@ -355,4 +355,39 @@ public class ListboxTests : TestContext
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
         Assert.Empty(moves);
     }
+
+    [Fact]
+    public void ActiveDescendant_handles_out_of_range_index_null_OptionLabel_space_and_unselected_typeahead()
+    {
+        // ActiveIndex >= OptionCount -> aria-activedescendant is null
+        var cut = RenderComponent<Listbox>(p => p
+            .Add(x => x.Navigation, Listbox.ActiveDescendant)
+            .Add(x => x.OptionCount, 2)
+            .Add(x => x.OptionId, (int i) => $"opt-{i}")
+            .Add(x => x.ActiveIndex, 5)
+            .Add(x => x.Typeahead, true));
+        Assert.Null(cut.Find(".listbox").GetAttribute("aria-activedescendant"));
+
+        // OptionLabel is null -> typeahead does nothing
+        cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "a" });
+        Assert.Equal(5, cut.Instance.ActiveIndex);
+
+        // Space activates active option; ActiveIndex == -1 with typeahead anchors at 0
+        var activated = -1;
+        var moves = new List<int>();
+        var cut2 = RenderComponent<Listbox>(p => p
+            .Add(x => x.Navigation, Listbox.ActiveDescendant)
+            .Add(x => x.Typeahead, true)
+            .Add(x => x.OptionCount, 3)
+            .Add(x => x.OptionLabel, (int i) => i switch { 0 => "Apple", 1 => "Banana", _ => "Cherry" })
+            .Add(x => x.ActiveIndex, -1)
+            .Add(x => x.ActiveIndexChanged, EventCallback.Factory.Create<int>(this, i => moves.Add(i)))
+            .Add(x => x.OnActivate, EventCallback.Factory.Create<int>(this, i => activated = i)));
+        cut2.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = " " });
+        Assert.Equal(-1, activated);
+        cut2.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "b" });
+        Assert.Equal([1], moves);
+        cut2.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = " " });
+        Assert.Equal(1, activated);
+    }
 }

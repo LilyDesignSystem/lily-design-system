@@ -153,8 +153,7 @@
         _typeaheadAt = now;
 
         var lower = character.ToLowerInvariant();
-        var sameCharRun = _typeahead.Length == 0
-            || (lower.Length == 1 && _typeahead.All(c => c == lower[0]));
+        var sameCharRun = _typeahead.Length == 0 || _typeahead.All(c => c == lower[0]);
         _typeahead += lower;
 
         var query = sameCharRun ? lower : _typeahead;

@@ -133,4 +133,15 @@ describe("Card", () => {
             expect(link.getAttribute("href")).toBe("/x");
         },
     );
+
+    test("omits heading element when headingLevel is out of range", () => {
+        const { container } = render(Subject, {
+            props: {
+                heading: "Ignored",
+                headingLevel: 7 as any,
+                children: textSnippet("Body"),
+            },
+        });
+        expect(container.querySelector("h2, h3, h4, h5, h6")).toBeNull();
+    });
 });

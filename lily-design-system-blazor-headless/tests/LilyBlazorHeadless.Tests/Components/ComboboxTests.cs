@@ -190,5 +190,46 @@ public class ComboboxTests : TestContext
         cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "Escape" });
         Assert.Empty(changes);
     }
+
+    [Fact]
+    public async Task Lifecycle_callbacks_null_input_and_disposal_branches_are_handled()
+    {
+        // OnPopoverToggle is a no-op; OnComboboxOpen with same Open is a no-op; non-Escape keydown when open does nothing.
+        var openChanges = new List<bool>();
+        string? valueChanged = "init";
+        var cut = RenderComponent<Combobox>(p => p
+            .Add(x => x.Label, "Fruit")
+            .Add(x => x.Open, true)
+            .Add(x => x.Value, "a")
+            .Add(x => x.OpenChanged, v => openChanges.Add(v))
+            .Add(x => x.ValueChanged, v => valueChanged = v));
+
+        await cut.InvokeAsync(() => cut.Instance.OnPopoverToggle(true));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
+        Assert.Empty(openChanges);
+
+        cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "Enter" });
+        Assert.Empty(openChanges);
+
+        cut.Find("input").TriggerEvent("oninput", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", valueChanged);
+
+        // Dispose before render covers _self?.Dispose() null branch
+        await new Combobox().DisposeAsync();
+    }
+
+    [Fact]
+    public async Task DisposeAsync_ignores_JSDisconnectedException()
+    {
+        var popoverModule = JSInterop.SetupModule(Popover.ModulePath);
+        var popoverHandle = popoverModule.SetupModule("attach", _ => true);
+        popoverHandle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("gone"));
+        var keysModule = JSInterop.SetupModule(Combobox.ModulePath);
+        var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
+        keysHandle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("gone"));
+
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit"));
+        await cut.Instance.DisposeAsync();
+    }
 }
 

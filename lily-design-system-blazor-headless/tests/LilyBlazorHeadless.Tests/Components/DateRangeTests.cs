@@ -68,4 +68,18 @@ public class DateRangeTests : TestContext
         inputs[0].Change("2026-01-15");
         Assert.Equal("2026-01-15", start);
     }
+
+    [Fact]
+    public void Null_change_events_normalize_start_and_end_to_empty()
+    {
+        string? start = "init", end = "init";
+        var cut = Render(p => p
+            .Add(x => x.StartChanged, (string v) => { start = v; })
+            .Add(x => x.EndChanged, (string v) => { end = v; }));
+        var inputs = cut.FindAll("input");
+        inputs[0].TriggerEvent("onchange", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        inputs[1].TriggerEvent("onchange", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal("", start);
+        Assert.Equal("", end);
+    }
 }

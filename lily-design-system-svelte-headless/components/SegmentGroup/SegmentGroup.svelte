@@ -75,7 +75,7 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachRadioGroup(rootEl) : undefined));
+    $effect(() => attachRadioGroup(rootEl!));
 </script>
 
 <!-- SegmentGroup.svelte -->

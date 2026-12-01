@@ -76,7 +76,7 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachToolbar(rootEl) : undefined));
+    $effect(() => attachToolbar(rootEl!));
 </script>
 
 <!-- ActionGroup.svelte -->
@@ -88,7 +88,7 @@
     {...restProps}
 >
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
     {#if overflow}
         <button

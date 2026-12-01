@@ -97,4 +97,17 @@ describe("QuantityInputDiv", () => {
             expect.stringContaining("QuantityInputDiv has no unitLabel"),
         );
     });
+
+    test("updating unit labels keeps existing option values intact", async () => {
+        const { rerender } = render(Subject, { props: base });
+        await rerender({
+            ...base,
+            units: [
+                { ...units[0], label: "kg" },
+                { ...units[1], label: "lb" },
+            ],
+        });
+        const opts = [...(screen.getByLabelText("Unit") as HTMLSelectElement).options];
+        expect(opts.map((o) => o.textContent)).toEqual(["kg", "lb"]);
+    });
 });

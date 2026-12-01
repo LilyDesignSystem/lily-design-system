@@ -163,4 +163,26 @@ public class AutosuggestTests : TestContext
         Assert.Empty(_selected);
         Assert.Equal("true", Expanded(cut));
     }
+
+    [Fact]
+    public void Null_input_closed_enter_and_shrinking_suggestions_are_handled_safely()
+    {
+        var cut = Render();
+        // Enter while closed -> no-op
+        Press(cut, "Enter");
+        Assert.Empty(_selected);
+
+        // Null input value -> normalized to ""
+        cut.Find("input").TriggerEvent("oninput", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
+        Assert.Equal([""], _typed);
+
+        // Highlight index 2, then shrink suggestions to 1 item, then press Enter -> Choose ignores out-of-range index
+        Press(cut, "ArrowDown");
+        Press(cut, "ArrowDown");
+        Press(cut, "ArrowDown");
+        Assert.Equal(2, Active(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[0]]));
+        Press(cut, "Enter");
+        Assert.Empty(_selected);
+    }
 }

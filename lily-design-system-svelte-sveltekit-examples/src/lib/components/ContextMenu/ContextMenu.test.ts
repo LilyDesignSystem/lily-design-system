@@ -142,4 +142,25 @@ describe("ContextMenu", () => {
         ).toBe(menu);
         expect(menu.hasAttribute("aria-label")).toBe(false);
     });
+
+    test("ArrowUp wraps from first item to last item", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Actions", open: true, children: menuItemsSnippet() } });
+        const items = screen.getAllByRole("menuitem");
+        items[0].focus();
+        await user.keyboard("{ArrowUp}");
+        expect(document.activeElement).toBe(items[2]);
+    });
+
+    test("subjectLabel alone names the menu without requiring label", () => {
+        const { container } = render(Subject, {
+            props: {
+                open: true,
+                subjectLabel: "Record actions",
+                children: menuItemsSnippet(),
+            } as any,
+        });
+        const menu = container.querySelector("[role='menu']") as HTMLElement;
+        expect(screen.getByRole("menu", { hidden: true, name: "Record actions" })).toBe(menu);
+    });
 });

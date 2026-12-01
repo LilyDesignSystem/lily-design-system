@@ -138,4 +138,39 @@ public class RecordListConflictTests : TestContext
         cut.SetParametersAndRender(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
         cut.WaitForAssertion(() => Assert.Equal(None, cut.Find(".international-patient-summary-section-status").TextContent));
     }
+
+    [Fact]
+    public void Explicit_label_survives_conflict_unless_it_repeats_status_label_and_entered_in_error_withdraws_items()
+    {
+        // Non-null label distinct from StatusLabel is preserved in both normal and conflict states
+        var distinct = RenderComponent<RecordList>(p => p
+            .Add(x => x.Label, "Allergies")
+            .Add(x => x.Status, "none-known")
+            .Add(x => x.StatusLabel, None)
+            .Add(x => x.ConflictLabel, Conflict)
+            .Add(x => x.ChildContent, Item(typeof(RecordListItem))));
+        Assert.Equal("Allergies", distinct.Find("ul.record-list").GetAttribute("aria-label"));
+
+        // Non-null label identical to StatusLabel is replaced by ConflictLabel on conflict
+        var repeating = RenderComponent<RecordList>(p => p
+            .Add(x => x.Label, None)
+            .Add(x => x.Status, "none-known")
+            .Add(x => x.StatusLabel, None)
+            .Add(x => x.ConflictLabel, Conflict)
+            .Add(x => x.ChildContent, Item(typeof(RecordListItem))));
+        Assert.Equal(Conflict, repeating.Find("ul.record-list").GetAttribute("aria-label"));
+
+        // Non-null label when not in conflict is preserved
+        var noConflict = RenderComponent<RecordList>(p => p
+            .Add(x => x.Label, "Allergies")
+            .Add(x => x.Status, "known")
+            .Add(x => x.StatusLabel, "Known"));
+        Assert.Equal("Allergies", noConflict.Find("ul.record-list").GetAttribute("aria-label"));
+
+        // AllergyRecordListItem and ProblemRecordListItem also withdraw on "entered-in-error"
+        var allergy = Show(typeof(AllergyRecordList), "none-known", None, Conflict, Item(typeof(AllergyRecordListItem), "VerificationStatus", "entered-in-error"));
+        Assert.Equal("none-known", allergy.Find("ul.allergy-record-list").GetAttribute("data-status"));
+        var problem = Show(typeof(ProblemRecordList), "none-known", None, Conflict, Item(typeof(ProblemRecordListItem), "VerificationStatus", "entered-in-error"));
+        Assert.Equal("none-known", problem.Find("ul.problem-record-list").GetAttribute("data-status"));
+    }
 }

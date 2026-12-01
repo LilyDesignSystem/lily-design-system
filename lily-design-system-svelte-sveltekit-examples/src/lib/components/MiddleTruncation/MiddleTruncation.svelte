@@ -62,14 +62,14 @@
     let context: CanvasRenderingContext2D | null | undefined;
 
     function recalculate(): void {
-        if (!root) return;
-        const width = root.clientWidth;
+        const el = root!;
+        const width = el.clientWidth;
         if (context === undefined) context = document.createElement("canvas").getContext("2d");
         if (!context || width <= 0) {
             shown = null;
             return;
         }
-        const style = getComputedStyle(root);
+        const style = getComputedStyle(el);
         context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const ctx = context;
         const result = truncateMiddle(text, {

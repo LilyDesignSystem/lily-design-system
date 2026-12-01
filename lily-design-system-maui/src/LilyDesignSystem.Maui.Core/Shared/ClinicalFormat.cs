@@ -99,11 +99,10 @@ public static class ClinicalFormat
     public static MeterScaleResult? MeterScale(
         double? value, double? low = null, double? high = null, string? valueUnit = null, string? rangeUnit = null)
     {
-        static bool Finite(double? n) => n is { } d && double.IsFinite(d);
         if (value is null || (low is null && high is null)) return null;
-        if (!Finite(value)) throw new MeterScaleException("value", nameof(value), "the value is not a finite number");
-        if (low is not null && !Finite(low)) throw new MeterScaleException("range", nameof(low), "an end of the range is not a finite number");
-        if (high is not null && !Finite(high)) throw new MeterScaleException("range", nameof(high), "an end of the range is not a finite number");
+        if (!double.IsFinite(value.Value)) throw new MeterScaleException("value", nameof(value), "the value is not a finite number");
+        if (low is { } lv && !double.IsFinite(lv)) throw new MeterScaleException("range", nameof(low), "an end of the range is not a finite number");
+        if (high is { } hv && !double.IsFinite(hv)) throw new MeterScaleException("range", nameof(high), "an end of the range is not a finite number");
         if (!string.IsNullOrEmpty(valueUnit) && !string.IsNullOrEmpty(rangeUnit) && valueUnit != rangeUnit)
             throw new MeterScaleException("units", nameof(rangeUnit), "the value and the range are in different units");
 

@@ -125,6 +125,19 @@ describe("ObservationView", () => {
         expect(messages.some((m) => m.includes("has no statusLabel"))).toBe(true);
     });
 
+    test("warns when a superseded value has no words", () => {
+        const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
+        render(() => (
+            <Subject
+                value="4.8"
+                previousValue="5.1"
+            />
+        ));
+        expect(spy).toHaveBeenCalledWith(
+            expect.stringContaining("ObservationView has no previousLabel"),
+        );
+    });
+
     test("not-applicable replaces the value with the consumer's words", () => {
         const { container } = render(() => (
             <Subject

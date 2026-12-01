@@ -140,4 +140,20 @@ public class ChatComposerTests : TestContext
         c.Find("textarea").KeyDown(new KeyboardEventArgs { Key = "Enter", MetaKey = true });
         Assert.Equal(new[] { "hello" }, sent);
     }
+
+    [Fact]
+    public void Null_value_null_input_and_non_enter_keydown_are_handled()
+    {
+        string? seen = "init";
+        var sent = new List<string>();
+        var c = Render(p => p
+            .Add(x => x.Value, null!)
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => seen = v))
+            .Add(x => x.OnSend, EventCallback.Factory.Create<string>(this, v => sent.Add(v))));
+        Assert.Equal("1", c.Find("textarea").GetAttribute("rows"));
+        c.Find("textarea").KeyDown(new KeyboardEventArgs { Key = "a", CtrlKey = true });
+        Assert.Empty(sent);
+        c.Find("textarea").TriggerEvent("oninput", new ChangeEventArgs { Value = null });
+        Assert.Equal("", seen);
+    }
 }

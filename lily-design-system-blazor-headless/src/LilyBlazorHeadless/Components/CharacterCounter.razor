@@ -42,7 +42,7 @@
     protected override void OnParametersSet()
     {
         var now = (Count, Max);
-        if (_last is not null && _last != now)
+        if (_last is { } prev && prev != now)
             _debounce.Restart(AnnounceDelay, () => InvokeAsync(() => { _version++; StateHasChanged(); }));
         _last = now;
     }

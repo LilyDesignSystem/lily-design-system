@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -55,5 +55,13 @@ describe("ToggleButton", () => {
         btn.focus();
         await user.keyboard("{Enter}");
         expect(btn.getAttribute("aria-pressed")).toBe("true");
+    });
+
+    test("ignores click and Space keydown when disabled", async () => {
+        render(Subject, { props: { label: "ToggleButton", disabled: true } });
+        const btn = screen.getByRole("button");
+        await fireEvent.click(btn);
+        await fireEvent.keyDown(btn, { key: " " });
+        expect(btn.getAttribute("aria-pressed")).toBe("false");
     });
 });

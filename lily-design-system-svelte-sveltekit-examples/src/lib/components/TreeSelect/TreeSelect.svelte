@@ -78,12 +78,10 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachTreePopup(rootEl, {
-                  onOpen: (open) => (expanded = open),
-                  onSelect: (selection) => onSelect?.(selection),
-              })
-            : undefined,
+        attachTreePopup(rootEl!, {
+            onOpen: (open) => (expanded = open),
+            onSelect: (selection) => onSelect?.(selection),
+        }),
     );
 </script>
 
@@ -112,6 +110,6 @@
         popover="manual"
         use:popoverState={expanded}
     >
-        {#if children}{@render children?.()}{/if}
+        {#if children}{@render children()}{/if}
     </div>
 </div>

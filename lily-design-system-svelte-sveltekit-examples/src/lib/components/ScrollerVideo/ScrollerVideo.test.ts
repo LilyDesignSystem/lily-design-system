@@ -118,4 +118,32 @@ describe("ScrollerVideo", () => {
             vi.unstubAllGlobals();
         }
     });
+
+    test("omits role when label is omitted and leaves currentTime alone when duration is unavailable", () => {
+        class StubObserver {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+            takeRecords() {
+                return [];
+            }
+        }
+        vi.stubGlobal("IntersectionObserver", StubObserver);
+        try {
+            const { container } = render(Subject, {
+                props: {
+                    src: "/clip.mp4",
+                    alt: "A river",
+                    "aria-label": "River story",
+                    children: snippet("<p>Step</p>"),
+                } as any,
+            });
+            const root = container.querySelector(".scroller-video");
+            expect(root?.hasAttribute("role")).toBe(false);
+            const video = container.querySelector("video") as HTMLVideoElement;
+            expect(video.currentTime).toBe(0);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
 });

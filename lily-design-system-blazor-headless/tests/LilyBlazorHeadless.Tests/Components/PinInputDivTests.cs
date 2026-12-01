@@ -160,4 +160,21 @@ public class PinInputDivTests : TestContext
         Assert.Equal(1, Focused());
         Assert.Equal("1", _value);
     }
+
+    [Fact]
+    public void Updating_Value_and_clearing_or_pasting_multiple_chars_handles_all_input_branches()
+    {
+        var cut = Make("1234");
+        // Re-render with same length, different Value -> hits _digits.Length == Length && != Value, and _inputs.Length == Length
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, "5678"));
+        Assert.Equal(["5", "6", "7", "8"], Inputs(cut).Select(i => i.GetAttribute("value") ?? ""));
+
+        // Multi-char input refused
+        Inputs(cut)[0].Input("12");
+        Assert.Equal("5", Inputs(cut)[0].GetAttribute("value"));
+
+        // Null / empty input clears digit without moving focus
+        Inputs(cut)[0].TriggerEvent("oninput", new ChangeEventArgs { Value = null });
+        Assert.Equal("678", _value);
+    }
 }

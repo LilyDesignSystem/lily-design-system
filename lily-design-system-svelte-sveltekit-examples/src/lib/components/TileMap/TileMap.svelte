@@ -61,12 +61,11 @@
     let tileMapEl: HTMLDivElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
-        const root = tileMapEl;
-        if (!root) return;
+        const root = tileMapEl!;
         const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
         if (tiles.length === 0) return;
         const focused = document.activeElement as HTMLElement | null;
-        const idx = focused ? tiles.indexOf(focused) : -1;
+        const idx = tiles.indexOf(focused as HTMLElement);
 
         switch (event.key) {
             case "ArrowRight":

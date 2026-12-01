@@ -103,9 +103,8 @@
                           ? `${id}-max`
                           : undefined}
                     onchange={() => (value = String(step))}
-                />
-                {step}
-            </label>
+                />{` ${step}`}</label
+            >
         {/each}
     </span>
     {#if maxLabel}<span

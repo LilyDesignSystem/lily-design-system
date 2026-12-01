@@ -65,7 +65,7 @@ function toDay(iso: string | undefined): number | null {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
     if (!m) return null;
     const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    return Number.isNaN(t) ? null : Math.round(t / DAY);
+    return Math.round(t / DAY);
 }
 
 function fromDay(day: number): string {
@@ -175,7 +175,6 @@ export function criticalPath(
         const { start, dur } = nodes.get(id)!;
         let earliest = start;
         for (const e of incoming.get(id)!) {
-            if (!es.has(e.from)) continue;
             const p = es.get(e.from)!;
             const pd = nodes.get(e.from)!.dur;
             const bound =

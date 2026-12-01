@@ -75,7 +75,7 @@
 
     let rootEl = $state<HTMLElement>();
 
-    $effect(() => (rootEl ? attachToolbar(rootEl, { dismiss: ".action-bar-clear" }) : undefined));
+    $effect(() => attachToolbar(rootEl!, { dismiss: ".action-bar-clear" }));
 </script>
 
 <!-- ActionBar.svelte -->
@@ -89,7 +89,7 @@
 >
     <span class="action-bar-count">{selectedCountLabel}</span>
     {#if children}
-        {@render children?.()}
+        {@render children()}
     {/if}
     {#if showClear}
         <button

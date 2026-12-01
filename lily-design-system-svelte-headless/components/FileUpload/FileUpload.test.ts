@@ -140,4 +140,23 @@ describe("FileUpload", () => {
             vi.unstubAllGlobals();
         }
     });
+
+    test("ignores dragover when disabled or without files, empty drop, and null input.files", async () => {
+        const onchange = vi.fn();
+        const { container } = render(Subject, {
+            props: { label: "Upload", dropZone: true, onchange },
+        });
+        const root = container.querySelector(".file-upload") as HTMLElement;
+        await fireEvent.dragOver(root, { dataTransfer: { types: ["text/plain"], files: [] } });
+        expect(root.hasAttribute("data-drag-over")).toBe(false);
+
+        await fireEvent.drop(root, { dataTransfer: { types: ["Files"], files: [] } });
+        expect(onchange).not.toHaveBeenCalled();
+
+        const input = container.querySelector("input[type='file']") as HTMLInputElement;
+        Object.defineProperty(input, "files", { value: null, configurable: true });
+        await fireEvent.change(input);
+        expect(onchange).toHaveBeenCalledWith(null);
+        expect(container.querySelector("[aria-live]")!.getAttribute("data-file-count")).toBe("0");
+    });
 });

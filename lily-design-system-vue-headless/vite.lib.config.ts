@@ -15,6 +15,6 @@ export default defineConfig({
         },
         outDir: "dist",
         emptyOutDir: false,
-        rollupOptions: { external: ["vue", "aria-query"] },
+        rollupOptions: { external: ["vue"] },
     },
 });

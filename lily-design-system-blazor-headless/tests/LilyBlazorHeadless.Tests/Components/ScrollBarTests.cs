@@ -117,4 +117,19 @@ public class ScrollBarTests : TestContext
         Press(cut, "PageDown");
         Assert.Equal(30, reported);
     }
+
+    [Fact]
+    public void Unhandled_key_leaves_the_value_unchanged()
+    {
+        double? reported = null;
+        var cut = RenderComponent<ScrollBar>(p => p
+            .Add(x => x.Label, "Scroll")
+            .Add(x => x.Value, 20)
+            .Add(x => x.ValueChanged, (double v) => reported = v)
+            .AddChildContent("thumb"));
+        Press(cut, "Enter");
+        Press(cut, "a");
+        Assert.Null(reported);
+        Assert.Equal("20", Now(cut));
+    }
 }

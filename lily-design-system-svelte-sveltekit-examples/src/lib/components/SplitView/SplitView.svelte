@@ -65,14 +65,12 @@
     let rootEl = $state<HTMLElement>();
 
     $effect(() =>
-        rootEl
-            ? attachSplitView(rootEl, {
-                  onChange(next) {
-                      splitPercent = next;
-                      onSplitChange?.(next);
-                  },
-              })
-            : undefined,
+        attachSplitView(rootEl!, {
+            onChange(next) {
+                splitPercent = next;
+                onSplitChange?.(next);
+            },
+        }),
     );
 </script>
 

@@ -176,7 +176,7 @@
             >{/if}{#if range}{" "}<span class="observation-view-range">{range}</span
             >{/if}{#each ranges as named (named.label)}{" "}<span class="observation-view-range"
                 ><span class="observation-view-range-label">{named.label}</span
-                >{" "}{named.text}</span
+                >{` ${named.text}`}</span
             >{/each}{#if showMeter}{" "}<meter
                 class="observation-view-meter"
                 aria-hidden="true"

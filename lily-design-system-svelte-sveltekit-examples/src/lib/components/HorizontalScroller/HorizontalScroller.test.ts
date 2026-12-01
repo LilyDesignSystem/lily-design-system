@@ -80,4 +80,16 @@ describe("HorizontalScroller", () => {
         region.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
         expect(scrollTo).toHaveBeenCalledWith({ left: -1234, behavior: "smooth" });
     });
+
+    test("ignores keys other than arrow, Home, and End", () => {
+        const { container } = render(Subject, { label: "x", children: snippet("items") });
+        const region = container.querySelector(".horizontal-scroller") as HTMLDivElement;
+        const scrollBy = vi.fn();
+        const scrollTo = vi.fn();
+        Object.defineProperty(region, "scrollBy", { value: scrollBy, configurable: true });
+        Object.defineProperty(region, "scrollTo", { value: scrollTo, configurable: true });
+        region.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+        expect(scrollBy).not.toHaveBeenCalled();
+        expect(scrollTo).not.toHaveBeenCalled();
+    });
 });

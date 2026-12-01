@@ -220,14 +220,14 @@ async function runRoving(pattern: RovingPatternName, options: PatternOptions): P
         const at = (index: Index): number => (index === "last" ? all.length - 1 : index);
         if (all.length < 3) fail(step.name, `needs three items, found ${all.length}`);
         if (step.focus !== undefined) all[step.focus].focus();
-        else if (step.press !== undefined) {
+        else {
             const target = root.ownerDocument.activeElement;
             if (!target || !host.contains(target)) return fail(step.name, "focus left the widget");
-            if (options.press) await options.press(target, step.press);
+            if (options.press) await options.press(target, step.press!);
             else {
                 target.dispatchEvent(
                     new KeyboardEvent("keydown", {
-                        key: step.press,
+                        key: step.press!,
                         bubbles: true,
                         cancelable: true,
                     }),
@@ -282,12 +282,12 @@ async function runSubmenu(pattern: SubmenuPatternName, options: PatternOptions):
 
     for (const step of contract.steps) {
         if (step.focus !== undefined) item(step.focus).focus();
-        else if (step.press !== undefined) {
+        else {
             const target = root.ownerDocument.activeElement;
             if (!target || !host.contains(target)) return fail(step.name, "focus left the widget");
             await fire(
                 target,
-                new KeyboardEvent("keydown", { key: step.press, bubbles: true, cancelable: true }),
+                new KeyboardEvent("keydown", { key: step.press!, bubbles: true, cancelable: true }),
                 options,
             );
         }
@@ -760,11 +760,11 @@ async function runGrid(options: PatternOptions, pattern: "grid" | "grid-actions"
     );
     for (const [index, step] of steps.entries()) {
         if (index === 0) tabbable()[0]?.focus();
-        else if (step.press) {
+        else {
             const target = doc.activeElement;
             if (!target || !grid().contains(target)) return fail(step.name, "focus left the grid");
             const event = new KeyboardEvent("keydown", {
-                key: step.press,
+                key: step.press!,
                 ctrlKey: !!step.ctrl,
                 bubbles: true,
                 cancelable: true,
@@ -887,10 +887,10 @@ async function runTreeExpand(options: PatternOptions): Promise<void> {
 
     for (const step of contract.steps as TreeStep[]) {
         if (step.focus) part(step.focus)?.focus();
-        else if (step.press) {
+        else {
             const target = doc.activeElement;
             if (!target) return fail(step.name, "nothing has focus");
-            await fire(target, escape(step.press), options);
+            await fire(target, escape(step.press!), options);
         }
         const value = item().getAttribute("aria-expanded");
         if (value !== String(step.expect.expanded)) fail(step.name, `aria-expanded is ${value}`);
@@ -956,10 +956,10 @@ export async function runPattern(pattern: PatternName, options: PatternOptions):
         const at = (index: Index): number => (index === "last" ? options_().length - 1 : index);
 
         if (step.click) await click(part(step.click));
-        else if (step.press !== undefined) await press(part(step.on ?? "button"), step.press);
+        else if (step.press !== undefined) await press(part(step.on!), step.press);
         else if (step.pressFirstLetterOf !== undefined) {
-            const label = options_()[step.pressFirstLetterOf]?.textContent?.trim() ?? "";
-            await press(part(step.on ?? "button"), label.charAt(0).toLowerCase());
+            const label = options_()[step.pressFirstLetterOf].textContent!.trim();
+            await press(part(step.on!), label.charAt(0).toLowerCase());
         }
 
         const expected = step.expect;

@@ -68,5 +68,19 @@ describe("RepeatableFieldset", () => {
         await fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));
         expect(container.querySelectorAll(".repeatable-fieldset-item")).toHaveLength(2);
         expect(screen.queryByRole("status")).toBeNull();
+        await fireEvent.click(screen.getByRole("button", { name: "Remove medicine 2" }));
+        expect(container.querySelectorAll(".repeatable-fieldset-item")).toHaveLength(1);
+        expect(screen.queryByRole("status")).toBeNull();
+    });
+
+    test("clicking the disabled add button at max does not add an item", async () => {
+        const { container } = render(Host, {
+            props: { initial: [{ name: "Aspirin" }], min: 1, max: 1 },
+        });
+        const input = items()[0].querySelector("input") as HTMLInputElement;
+        await fireEvent.input(input, { target: { value: "Ibuprofen" } });
+        expect(screen.getByTestId("names").textContent).toBe("Ibuprofen");
+        await fireEvent.click(screen.getByRole("button", { name: "Add another medicine" }));
+        expect(container.querySelectorAll(".repeatable-fieldset-item")).toHaveLength(1);
     });
 });

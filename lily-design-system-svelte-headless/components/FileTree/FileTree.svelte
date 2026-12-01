@@ -55,9 +55,7 @@
 
     // Every treeitem in document order, including those inside closed folders (the DOM keeps them; only consumer CSS hides them).
     function allItems(): HTMLElement[] {
-        return treeRef
-            ? Array.from(treeRef.querySelectorAll<HTMLElement>("[role='treeitem']"))
-            : [];
+        return Array.from(treeRef!.querySelectorAll<HTMLElement>("[role='treeitem']"));
     }
 
     function parentItem(item: HTMLElement): HTMLElement | null {
@@ -87,7 +85,7 @@
                 (n as HTMLElement).getAttribute("role") === "group"
             )
                 return;
-            text += n.textContent ?? "";
+            text += n.textContent!;
         });
         return text.trim().toLowerCase();
     }
@@ -113,11 +111,10 @@
     }
 
     $effect(() => {
-        if (!treeRef) return;
         normalise();
         // Folders open and close by attribute, and the consumer adds and removes items, so the tab stop is re-checked on either.
         const observer = new MutationObserver(normalise);
-        observer.observe(treeRef, {
+        observer.observe(treeRef!, {
             subtree: true,
             childList: true,
             attributes: true,
@@ -197,7 +194,7 @@
             // Opens the closed folders at this level only; folders inside them stay as they are.
             case "*":
                 event.preventDefault();
-                for (const sibling of Array.from(item.parentElement?.children ?? [])) {
+                for (const sibling of Array.from(item.parentElement!.children)) {
                     if (
                         sibling.getAttribute("role") === "treeitem" &&
                         sibling.getAttribute("aria-expanded") === "false"

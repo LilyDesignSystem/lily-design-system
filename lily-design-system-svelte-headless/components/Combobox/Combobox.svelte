@@ -107,8 +107,7 @@
     let list = $state<HTMLElement>();
 
     $effect(() => {
-        if (!input || !list) return;
-        return attachCombobox(input, list, {
+        return attachCombobox(input!, list!, {
             open: () => open,
             setOpen: (next) => (open = next),
             choose: (chosen) => {

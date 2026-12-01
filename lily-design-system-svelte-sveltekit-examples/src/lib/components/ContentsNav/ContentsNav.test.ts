@@ -38,7 +38,7 @@ describe("ContentsNav", () => {
 // Scrollspy (spy)
 // =====================================================================
 
-import { activeSectionIndex } from "./ContentsNav.svelte";
+import { activeSectionIndex, contentsLinkId } from "./ContentsNav.svelte";
 
 function linksSnippet(ids: string[]) {
     return (($$anchor: Comment) => {
@@ -382,5 +382,105 @@ describe("ContentsNav — scrollspy edges", () => {
         window.dispatchEvent(new Event("scroll"));
         await settle();
         expect(onActiveChange).not.toHaveBeenCalled();
+    });
+
+    test("contentsLinkId returns empty string when href is absent", () => {
+        const a = document.createElement("a");
+        expect(contentsLinkId(a)).toBe("");
+    });
+
+    test("clearing the URL hash before scrolling falls back to scroll position on resize", async () => {
+        const tops = sections(IDS);
+        tops.intro = -400;
+        tops.usage = -20;
+        tops.api = 500;
+        window.location.hash = "#api";
+        render(Subject, { props: { label: "Contents", spy: true, children: linksSnippet(IDS) } });
+        await settle();
+        expect(activeLink()!.textContent).toBe("api");
+        window.location.hash = "";
+        window.dispatchEvent(new Event("resize"));
+        await settle();
+        expect(activeLink()!.textContent).toBe("usage");
+    });
+
+    test("root scroll container measures section tops relative to the root and detects bottom", async () => {
+        const tops = sections(IDS);
+        tops.intro = 50;
+        tops.usage = 150;
+        tops.api = 400;
+        const scroller = document.createElement("div");
+        scroller.getBoundingClientRect = () =>
+            ({
+                top: 100,
+                bottom: 500,
+                left: 0,
+                right: 0,
+                width: 400,
+                height: 400,
+                x: 0,
+                y: 100,
+                toJSON() {},
+            }) as DOMRect;
+        Object.defineProperty(scroller, "scrollTop", { value: 0, configurable: true });
+        Object.defineProperty(scroller, "clientHeight", { value: 400, configurable: true });
+        Object.defineProperty(scroller, "scrollHeight", { value: 2000, configurable: true });
+        document.body.appendChild(scroller);
+        render(Subject, {
+            props: { label: "Contents", spy: true, root: scroller, children: linksSnippet(IDS) },
+        });
+        await settle();
+        expect(activeLink()!.textContent).toBe("intro");
+
+        Object.defineProperty(scroller, "scrollTop", { value: 1600, configurable: true });
+        scroller.dispatchEvent(new Event("scroll"));
+        await settle();
+        expect(activeLink()!.textContent).toBe("api");
+    });
+
+    test("coalesces back-to-back scroll events and cancels pending frame on unmount", async () => {
+        const tops = sections(IDS);
+        tops.intro = 0;
+        tops.usage = 300;
+        tops.api = 600;
+        const cancelSpy = vi.spyOn(window, "cancelAnimationFrame");
+        const { unmount } = render(Subject, {
+            props: { label: "Contents", spy: true, children: linksSnippet(IDS) },
+        });
+        await settle();
+        window.dispatchEvent(new Event("scroll"));
+        window.dispatchEvent(new Event("scroll"));
+        unmount();
+        expect(cancelSpy).toHaveBeenCalled();
+        cancelSpy.mockRestore();
+    });
+
+    test("scrollend without a prior click lock updates cleanly", async () => {
+        const tops = sections(IDS);
+        tops.intro = -400;
+        tops.usage = -20;
+        tops.api = 500;
+        render(Subject, { props: { label: "Contents", spy: true, children: linksSnippet(IDS) } });
+        await settle();
+        window.dispatchEvent(new Event("scrollend"));
+        await settle();
+        expect(activeLink()!.textContent).toBe("usage");
+    });
+
+    test("works when MutationObserver is unavailable", async () => {
+        const tops = sections(IDS);
+        tops.intro = 0;
+        tops.usage = 300;
+        tops.api = 600;
+        vi.stubGlobal("MutationObserver", undefined);
+        try {
+            render(Subject, {
+                props: { label: "Contents", spy: true, children: linksSnippet(IDS) },
+            });
+            await settle();
+            expect(activeLink()!.textContent).toBe("intro");
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 });

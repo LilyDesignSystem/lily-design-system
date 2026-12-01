@@ -147,7 +147,7 @@
             {disabled}
         >
             {#each units as option (option.value)}
-                <option value={option.value}>{option.label}</option>
+                <option value={`${option.value}`}>{option.label}</option>
             {/each}
         </select>
     {:else if units.length === 1}

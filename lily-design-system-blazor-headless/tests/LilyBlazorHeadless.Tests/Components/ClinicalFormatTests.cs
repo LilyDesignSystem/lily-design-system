@@ -372,4 +372,45 @@ public class ClinicalFormatTests
         Assert.Equal(new HtmlDurationValue("PT1.5S", false), ClinicalFormat.HtmlDuration("PT1,5S"));
         Assert.Null(ClinicalFormat.HtmlDuration("PT1,S"));
     }
+
+    [Fact]
+    public void AgeParts_DateTimeOffset_refuses_at_before_birth()
+    {
+        var birth = new DateTimeOffset(2026, 2, 1, 0, 0, 0, TimeSpan.Zero);
+        var before = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        Assert.Throws<ArgumentOutOfRangeException>(() => ClinicalFormat.AgeParts(birth, before));
+    }
+
+    [Fact]
+    public void FormatPartialDate_refuses_year_zero_and_day_zero_and_supports_short_month()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => ClinicalFormat.FormatPartialDate("0000", En));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ClinicalFormat.FormatPartialDate("2026-01-00", En));
+        Assert.Equal("4 Mar 2019", ClinicalFormat.FormatPartialDate("2019-03-04", En, shortMonth: true));
+    }
+
+    private sealed class NoGregorianCulture : CultureInfo
+    {
+        public NoGregorianCulture() : base("fa-IR")
+        {
+            DateTimeFormat.Calendar = new PersianCalendar();
+        }
+        public override Calendar[] OptionalCalendars => [new PersianCalendar()];
+    }
+
+    [Fact]
+    public void FormatPartialDate_refuses_non_gregorian_culture_with_no_gregorian_optional_calendar()
+    {
+        Assert.Throws<ArgumentException>(() => ClinicalFormat.FormatPartialDate("2026-01", new NoGregorianCulture()));
+    }
+
+    [Fact]
+    public void FormatProportion_handles_unitary_error_decimal_percent_and_negative_or_sub_unit_integer_fractions()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => ClinicalFormat.FormatProportion(0.5m, 2, ProportionKind.Unitary, En));
+        Assert.Equal("45.5%", ClinicalFormat.FormatProportion(45.5m, 100, ProportionKind.Percent, En));
+        Assert.Equal("-1\u00a01/2", ClinicalFormat.FormatProportion(-3, 2, ProportionKind.IntegerFraction, En));
+        Assert.Equal("1/2", ClinicalFormat.FormatProportion(1, 2, ProportionKind.IntegerFraction, En));
+        Assert.Equal("-1/2", ClinicalFormat.FormatProportion(-1, 2, ProportionKind.IntegerFraction, En));
+    }
 }

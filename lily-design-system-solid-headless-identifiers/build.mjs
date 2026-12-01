@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build pipeline for @lilydesignsystem/solid-headless.
+// Build pipeline for @lilydesignsystem/solid-headless-identifiers.
 //
 //   1. Generate `index.ts`, the public barrel: every component in `components/` by name, with the prop types it
 //      declares (discovered, not assumed: GanttTableTD exports GanttTableTdProps), and the public pure modules.
@@ -83,7 +83,7 @@ await build({
     build: {
         outDir: "dist",
         emptyOutDir: false,
-        sourcemap: true,
+        sourcemap: false,
         minify: false,
         lib: { entry: path.join(root, "index.ts"), formats: ["es"], fileName: () => "index.js" },
         rolldownOptions: {

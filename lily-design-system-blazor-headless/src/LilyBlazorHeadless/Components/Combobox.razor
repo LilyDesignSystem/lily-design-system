@@ -79,8 +79,8 @@
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>How many options match the text, as the consumer counts them.</summary>
     [Parameter] public int? ResultCount { get; set; }
-    /// <summary>The count in the consumer's words ("4 matches"), in a polite status region. Blazor updates it as the
-    /// count changes, with no pause, since the other catalogs' delay needs a timer this component does not keep.</summary>
+    /// <summary>The count in the consumer's words ("4 matches"), in a polite status region.
+    /// Waits <see cref="StatusDelay"/> ms before announcing so a screen reader is not interrupted on every keystroke.</summary>
     [Parameter] public Func<int, string>? ResultsLabel { get; set; }
     /// <summary>The consumer's words when nothing matches, shown and announced.</summary>
     [Parameter] public string? NoResultsLabel { get; set; }

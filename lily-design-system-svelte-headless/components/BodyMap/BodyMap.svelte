@@ -61,7 +61,7 @@
     $effect(() => {
         if (!figure) return;
         for (const shape of figure.querySelectorAll("[data-region]")) {
-            if (selected.includes(shape.getAttribute("data-region") ?? ""))
+            if (selected.includes(shape.getAttribute("data-region")!))
                 shape.setAttribute("data-selected", "true");
             else shape.removeAttribute("data-selected");
         }
@@ -95,8 +95,7 @@
                         value={region.id}
                         checked={selected.includes(region.id)}
                         onchange={() => toggle(region.id)}
-                    />
-                    {region.label}</label
+                    />{` ${region.label}`}</label
                 >
             </li>
         {/each}

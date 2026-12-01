@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
 
@@ -153,5 +153,19 @@ describe("AlertDialog", () => {
 
         const dialog: HTMLElement = screen.getByTestId("custom-dialog");
         expect(dialog).toBeTruthy();
+    });
+
+    test("native close event closes the dialog", async () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Confirm",
+                children: textSnippet("Actions"),
+            },
+        });
+
+        const dialog: HTMLElement = screen.getByRole("alertdialog");
+        await fireEvent(dialog, new Event("close"));
+        expect(screen.queryByRole("alertdialog")).toBeNull();
     });
 });

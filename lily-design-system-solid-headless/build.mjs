@@ -90,7 +90,7 @@ await build({
     build: {
         outDir: "dist",
         emptyOutDir: false,
-        sourcemap: true,
+        sourcemap: false,
         minify: false,
         lib: { entry: path.join(root, "index.ts"), formats: ["es"], fileName: () => "index.js" },
         rolldownOptions: {
