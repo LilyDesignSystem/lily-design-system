@@ -33,15 +33,57 @@ nhsuk: https://service-manual.nhs.uk/design-system/components/error-summary
   ]
 }) }}
 
+<h2>With its fields</h2>
+<p>Each link goes to a field on this page, which repeats its error.</p>
+{{ errorSummary({
+  title: "There is a problem with your details",
+  titleId: "error-summary-fields-title",
+  errors: [
+    { text: "Enter your full name", href: "#full-name" },
+    { text: "Enter your date of birth, for example 27 3 2007", href: "#date-of-birth" }
+  ]
+}) }}
+<form method="post" novalidate>
+  <p>
+    <label for="full-name">Full name</label>
+    <span id="full-name-error">Enter your full name</span>
+    <input id="full-name" name="full-name" autocomplete="name"
+      aria-invalid="true" aria-describedby="full-name-error">
+  </p>
+  <p>
+    <label for="date-of-birth">Date of birth</label>
+    <span id="date-of-birth-error">Enter your date of birth, for example 27 3 2007</span>
+    <input id="date-of-birth" name="date-of-birth" autocomplete="bday"
+      aria-invalid="true" aria-describedby="date-of-birth-error">
+  </p>
+</form>
+
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;ErrorSummary heading="There is a problem"&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href="#date-of-birth"&gt;Enter your date of birth&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;
-      &lt;a href="#email"&gt;Enter an email address in the correct format, like name@example.com&lt;/a&gt;
-    &lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/ErrorSummary&gt;
+<pre tabindex="0"><code>{% raw %}{% from "components/error-summary/macro.njk" import errorSummary %}
+
+{{ errorSummary({
+  title: "There is a problem",
+  errors: [
+    { text: "Enter your full name", href: "#full-name" },
+    { text: "Enter your date of birth, for example 27 3 2007", href: "#date-of-birth" }
+  ]
+}) }}
+
+&lt;form method="post" novalidate&gt;
+  &lt;p&gt;
+    &lt;label for="full-name"&gt;Full name&lt;/label&gt;
+    &lt;span id="full-name-error"&gt;Enter your full name&lt;/span&gt;
+    &lt;input id="full-name" name="full-name" autocomplete="name"
+      aria-invalid="true" aria-describedby="full-name-error"&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    &lt;label for="date-of-birth"&gt;Date of birth&lt;/label&gt;
+    &lt;span id="date-of-birth-error"&gt;Enter your date of birth, for example 27 3 2007&lt;/span&gt;
+    &lt;input id="date-of-birth" name="date-of-birth" autocomplete="bday"
+      aria-invalid="true" aria-describedby="date-of-birth-error"&gt;
+  &lt;/p&gt;
+  &lt;button type="submit"&gt;Continue&lt;/button&gt;
+&lt;/form&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

@@ -5135,7 +5135,7 @@ with Lily’s booking and Eleventy examples. Start with the participant who aban
 The [November source review](spec/lessons/dhcw-design-system/index.md#source-review-2026-11-26) builds on the completed October
 theme and component work. The first task fixes a failure reproduced by rendering the documented sample.
 
-- [ ] **P58-T1 Make the Nunjucks error-summary example safe to copy.** Replace the empty macro call in its package usage
+- [x] **P58-T1 Make the Nunjucks error-summary example safe to copy.** _(2026-12-01: the package's `index.md` had an empty `errorSummary({ })` under "## Nunjucks usage", which `bin/generate-examples` does not read, so the Eleventy page fell back to the catalog's `<ErrorSummary>` tags. It is now "## Usage" with a runnable macro call, a title, two errors and the two labelled fields that repeat them; the generator puts it on the Eleventy page. `components/error-summary/usage.test.js` renders the block as published through the package's Nunjucks environment and checks the heading, each link's field, label and repeated error, and fails on a removed title, a missing field or the old empty call. The Eleventy page adds "With its fields", and `e2e/error-summary-copy.spec.ts`, with JavaScript off, checks the Usage block is the macro and that each link reaches its field.)_ Replace the empty macro call in its package usage
       and the framework-mismatched Usage block in the Eleventy demo through their owning sources. Show the title, errors and
       fields together. **Verify** the published snippet renders through Lily’s real macro environment, its accessible-name
       reference resolves, and activating each error link reaches its field. A removed heading or broken target must fail.

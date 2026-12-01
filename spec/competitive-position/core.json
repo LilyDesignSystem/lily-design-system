@@ -892,7 +892,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-nunjucks-headless/components/error-summary/keyboard.test.js",
-              "lily-design-system-nunjucks-headless/components/error-summary/macro.test.js"
+              "lily-design-system-nunjucks-headless/components/error-summary/macro.test.js",
+              "lily-design-system-nunjucks-headless/components/error-summary/usage.test.js"
             ],
             "keyEvent": "lily-design-system-nunjucks-headless/components/error-summary/keyboard.test.js",
             "ariaAssertion": "lily-design-system-nunjucks-headless/components/error-summary/keyboard.test.js"
@@ -922,6 +923,7 @@
           "lily-design-system-angular-examples/e2e/components/error-summary.spec.ts",
           "lily-design-system-html-css-js-examples/e2e/components/error-summary.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/core-candidates.spec.ts",
+          "lily-design-system-nunjucks-eleventy-examples/e2e/error-summary-copy.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/components/error-summary.spec.ts",
           "lilydesignsystem.github.io/tests/components/error-summary.spec.ts"
         ]
