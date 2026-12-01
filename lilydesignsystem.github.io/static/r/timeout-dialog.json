@@ -10,20 +10,18 @@
   "status": "beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows",
   "aria": [
     "`role=\"alertdialog\"` identifies this as an interruption requiring user attention",
-    "`aria-labelledby` references the heading element",
-    "`aria-describedby` references the body content"
+    "Named by `label` (`aria-label`), or by passing `aria-labelledby` (and `aria-describedby`) through the rest props to the consumer's heading and message",
+    "A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region"
   ],
   "keyboard": [
     "Tab / Shift+Tab cycles between focusable elements inside the dialog (focus trap)",
-    "Escape: triggers `cancel` (consumer typically wires this to \"Sign out\" or \"Stay signed in\")",
+    "Escape: closes the dialog (native `cancel`); the consumer decides what that means for the session, and never treats it as an extension",
     "Enter: activates the focused button (native browser behaviour)"
   ],
   "props": [
-    "`title`: string (required) (default: —) — Dialog heading",
-    "`open`: boolean (default: false) — Whether the dialog is open; bindable",
-    "`remainingSeconds`: number (required) (default: —) — Seconds remaining before timeout",
-    "`onExtend`: callback (default: —) — Fired when the user chooses to stay signed in",
-    "`onSignOut`: callback (default: —) — Fired when the user chooses to sign out now",
+    "`label`: string (optional) (default: —) — Accessible name, rendered as `aria-label`; or pass `aria-labelledby`",
+    "`open`: boolean (default: false) — Shows the modal while true; Escape closes the element without writing `open` back, so update it from a `close` handler",
+    "`children`: slot (required) (default: —) — The heading, warning, countdown and buttons",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`"
   ],
   "related": [

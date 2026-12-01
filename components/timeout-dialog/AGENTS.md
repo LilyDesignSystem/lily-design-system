@@ -13,32 +13,31 @@
 
 ## Key Behaviors
 
-- Renders a native `<dialog>` opened with `showModal()` so the dialog is modal and focus-trapped automatically
+- Renders a native `<dialog>` that is always in the DOM and is opened with `showModal()` while `open` is true, so the page behind is inert and focus stays inside
 - `role="alertdialog"` ensures assistive technology announces it as an interruption
-- Provides two slots: a body for the warning message (and remaining time) and a footer for action buttons
-- Common buttons are "Stay signed in" (extends the session) and "Sign out" (ends the session immediately)
-- Consumer drives the countdown clock; the component re-renders when `remainingSeconds` changes
-- Closes via `close()` on the dialog element, returning focus to the previously focused element
+- One slot (`children`) holds everything inside: the heading, the warning, the countdown and the buttons, all the consumer's
+- The consumer owns the clock, the countdown words, the renewal request and its outcome: the component starts, stops and announces nothing, and has no extend or sign-out callback (2026-12-01, P58-T2: the contract named `title`, `remainingSeconds`, `onExtend` and `onSignOut`, which no library implemented)
+- Common buttons are "Stay signed in" (asks the service to extend the session) and "Sign out"; show the session as extended only when the service says so
+- Closing (`open` false, or Escape) calls `close()`, and the browser returns focus to the element focused before it opened
+- Worked example: `/dialog-flow` in the SvelteKit app, with a controlled clock, a simulated renewal and `e2e/timeout-dialog.spec.ts`
 
 ## ARIA
 
 - `role="alertdialog"` identifies this as an interruption requiring user attention
-- `aria-labelledby` references the heading element
-- `aria-describedby` references the body content
+- Named by `label` (`aria-label`), or by passing `aria-labelledby` (and `aria-describedby`) through the rest props to the consumer's heading and message
+- A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region
 
 ## Keyboard
 
 - Tab / Shift+Tab cycles between focusable elements inside the dialog (focus trap)
-- Escape: triggers `cancel` (consumer typically wires this to "Sign out" or "Stay signed in")
+- Escape: closes the dialog (native `cancel`); the consumer decides what that means for the session, and never treats it as an extension
 - Enter: activates the focused button (native browser behaviour)
 
 ## Props
 
-- `title`: string (required) (default: —) — Dialog heading
-- `open`: boolean (default: false) — Whether the dialog is open; bindable
-- `remainingSeconds`: number (required) (default: —) — Seconds remaining before timeout
-- `onExtend`: callback (default: —) — Fired when the user chooses to stay signed in
-- `onSignOut`: callback (default: —) — Fired when the user chooses to sign out now
+- `label`: string (optional) (default: —) — Accessible name, rendered as `aria-label`; or pass `aria-labelledby`
+- `open`: boolean (default: false) — Shows the modal while true; Escape closes the element without writing `open` back, so update it from a `close` handler
+- `children`: slot (required) (default: —) — The heading, warning, countdown and buttons
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`
 
 ## Native platform

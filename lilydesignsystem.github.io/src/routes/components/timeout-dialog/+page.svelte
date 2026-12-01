@@ -84,22 +84,20 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="alertdialog"</code> identifies this as an interruption requiring user attention</li>
-      <li><code>aria-labelledby</code> references the heading element</li>
-      <li><code>aria-describedby</code> references the body content</li>
+      <li>Named by <code>label</code> (<code>aria-label</code>), or by passing <code>aria-labelledby</code> (and <code>aria-describedby</code>) through the rest props to the consumer's heading and message</li>
+      <li>A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
       <li>Tab / Shift+Tab cycles between focusable elements inside the dialog (focus trap)</li>
-      <li>Escape: triggers <code>cancel</code> (consumer typically wires this to "Sign out" or "Stay signed in")</li>
+      <li>Escape: closes the dialog (native <code>cancel</code>); the consumer decides what that means for the session, and never treats it as an extension</li>
       <li>Enter: activates the focused button (native browser behaviour)</li>
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>title</code>: string (required) (default: —) — Dialog heading</li>
-      <li><code>open</code>: boolean (default: false) — Whether the dialog is open; bindable</li>
-      <li><code>remainingSeconds</code>: number (required) (default: —) — Seconds remaining before timeout</li>
-      <li><code>onExtend</code>: callback (default: —) — Fired when the user chooses to stay signed in</li>
-      <li><code>onSignOut</code>: callback (default: —) — Fired when the user chooses to sign out now</li>
+      <li><code>label</code>: string (optional) (default: —) — Accessible name, rendered as <code>aria-label</code>; or pass <code>aria-labelledby</code></li>
+      <li><code>open</code>: boolean (default: false) — Shows the modal while true; Escape closes the element without writing <code>open</code> back, so update it from a <code>close</code> handler</li>
+      <li><code>children</code>: slot (required) (default: —) — The heading, warning, countdown and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;dialog&gt;</code></li>
     </ul>
 </section>

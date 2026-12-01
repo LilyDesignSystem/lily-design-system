@@ -14,12 +14,20 @@ description: a dialog warning about session timeout
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;TimeoutDialog
-  title="You are about to be signed out"
-  open="{isOpen}"
-  remainingSeconds="{120}"
-  onExtend="{extendSession}"
-  onSignOut="{signOutNow}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;!-- What every library renders; open it with showModal() while the warning is due. --&gt;
+&lt;dialog
+  class="timeout-dialog"
+  role="alertdialog"
+  aria-labelledby="timeout-title"
+  aria-describedby="timeout-message"
+&gt;
+  &lt;h2 id="timeout-title"&gt;You will be signed out soon&lt;/h2&gt;
+  &lt;p id="timeout-message"&gt;
+    You will be signed out in &lt;span&gt;0:45&lt;/span&gt;. Your notes will be kept if you stay.
+  &lt;/p&gt;
+  &lt;button type="button"&gt;Stay signed in&lt;/button&gt;
+  &lt;button type="button"&gt;Sign out&lt;/button&gt;
+  &lt;p role="status"&gt;You will be signed out in 1 minute&lt;/p&gt;
+&lt;/dialog&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

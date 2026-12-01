@@ -16,6 +16,8 @@
     import Header from "#lib/components/Header/Header.svelte";
     import Footer from "#lib/components/Footer/Footer.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
+    import TimeoutDialog from "#lib/components/TimeoutDialog/TimeoutDialog.svelte";
+    import { onMount } from "svelte";
 
     let showDialog = $state(false);
     let showAlert = $state(false);
@@ -27,6 +29,131 @@
     let showHoverCard = $state(false);
     let showTooltip = $state(false);
     let showFloating = $state(false);
+
+    // Session timeout (tasks.md P58-T2, spec/lessons/dhcw-design-system). TimeoutDialog only shows a modal while `open`; the
+    // clock, the words and the renewal are this page's. The clock is Date.now() read once a second, so a test can control it.
+    // The session is shown as extended only when the (simulated) service says so: a refusal keeps the warning with a reason,
+    // and once the session has ended a late answer changes nothing. The visible countdown changes every second; the polite
+    // live region speaks only at 60, 30 and 10 seconds left, and once for each outcome. All of it is synthetic.
+    const locale = "en-GB";
+    const SESSION_MS = 120_000;
+    const WARN_SECONDS = 60;
+    const ANNOUNCE_AT = [60, 30, 10];
+    const RESPONSES = {
+        accept: { ok: true, delayMs: 2_000 },
+        refuse: { ok: false, delayMs: 2_000 },
+        late: { ok: true, delayMs: 90_000 },
+    } as const;
+    // The words, per locale: an app adds its own languages here, or loads them; the component holds none.
+    const MESSAGES = {
+        "en-GB": {
+            title: "You will be signed out soon",
+            warning: "You will be signed out in",
+            stay: "Stay signed in",
+            signOut: "Sign out",
+            renewing: "Asking to extend your session…",
+            refused:
+                "Your session could not be extended. Copy your notes somewhere safe before the time runs out.",
+            endedTitle: "You have been signed out",
+            ended: (at: string) => `Your session ended at ${at}. Nothing was sent.`,
+            startAgain: "Start a new session",
+            extended: (until: string) => `Your session was extended until ${until}`,
+            timeLeft: (seconds: number) => {
+                const plural = new Intl.PluralRules(locale);
+                if (seconds >= 60) {
+                    const m = Math.round(seconds / 60);
+                    return `You will be signed out in ${m} ${plural.select(m) === "one" ? "minute" : "minutes"}`;
+                }
+                return `You will be signed out in ${seconds} ${plural.select(seconds) === "one" ? "second" : "seconds"}`;
+            },
+        },
+    } as const;
+    const t = MESSAGES[locale];
+    const clockTime = (ms: number) =>
+        new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }).format(ms);
+
+    let response: keyof typeof RESPONSES = $state("accept");
+    let notes = $state("");
+    let now = $state(0);
+    let sessionEnds = $state(0);
+    let sessionReady = $state(false);
+    let renewing = $state(false);
+    let refused = $state(false);
+    let ended: number | null = $state(null);
+    let announcement = $state("");
+    let pageStatus = $state("");
+    let announced = new Set<number>();
+    let request = 0;
+
+    const remaining = $derived(Math.max(0, Math.ceil((sessionEnds - now) / 1000)));
+    const countdown = $derived(
+        `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`,
+    );
+    const warningOpen = $derived(sessionReady && (ended !== null || remaining <= WARN_SECONDS));
+
+    function startSession() {
+        now = Date.now();
+        sessionEnds = now + SESSION_MS;
+        renewing = false;
+        refused = false;
+        ended = null;
+        announcement = "";
+        announced = new Set();
+        request++;
+    }
+
+    function tick() {
+        now = Date.now();
+        if (ended !== null) return;
+        if (remaining === 0) {
+            ended = sessionEnds;
+            renewing = false;
+            request++; // an answer still on its way belongs to a session that has ended
+            announcement = t.endedTitle;
+            return;
+        }
+        const due = ANNOUNCE_AT.find((s) => remaining <= s && !announced.has(s));
+        if (due !== undefined && remaining <= WARN_SECONDS) {
+            for (const s of ANNOUNCE_AT) if (s >= due) announced.add(s);
+            announcement = t.timeLeft(due);
+        }
+    }
+
+    function staySignedIn() {
+        renewing = true;
+        refused = false;
+        announcement = t.renewing;
+        const asked = ++request;
+        const { ok, delayMs } = RESPONSES[response];
+        setTimeout(() => {
+            if (asked !== request || ended !== null) return; // too late: the session ended first
+            renewing = false;
+            if (!ok) {
+                refused = true;
+                announcement = t.refused;
+                return;
+            }
+            now = Date.now();
+            sessionEnds = now + SESSION_MS;
+            announced = new Set();
+            announcement = "";
+            pageStatus = t.extended(clockTime(sessionEnds));
+        }, delayMs);
+    }
+
+    function signOut() {
+        ended = Date.now();
+        renewing = false;
+        request++;
+        announcement = t.endedTitle;
+    }
+
+    onMount(() => {
+        startSession();
+        sessionReady = true;
+        const id = setInterval(tick, 1000);
+        return () => clearInterval(id);
+    });
 </script>
 
 <Header label="Site header">
@@ -193,6 +320,84 @@
     <Expander label="Show advanced options">
         <p>Advanced configuration options would appear here.</p>
     </Expander>
+
+    <h2 id="session-timeout-heading">Session timeout</h2>
+    <section
+        class="session-timeout-example"
+        aria-labelledby="session-timeout-heading"
+        data-session-ready={sessionReady ? "" : undefined}
+    >
+        <p>
+            An invented session of two minutes. The warning opens with one minute left. Choose what
+            the simulated service answers when you ask to stay signed in.
+        </p>
+        <p>
+            <label for="session-response">The service will</label>
+            <select
+                id="session-response"
+                class="select"
+                bind:value={response}
+            >
+                <option value="accept">accept after 2 seconds</option>
+                <option value="refuse">refuse after 2 seconds</option>
+                <option value="late">accept after 90 seconds, too late</option>
+            </select>
+        </p>
+        <p>
+            <label for="session-notes">Notes</label>
+            <textarea
+                id="session-notes"
+                class="textarea"
+                rows="3"
+                bind:value={notes}></textarea>
+        </p>
+        <p
+            class="session-timeout-status"
+            role="status"
+        >
+            {pageStatus}
+        </p>
+    </section>
+
+    <TimeoutDialog
+        open={warningOpen}
+        aria-labelledby="session-timeout-title"
+        aria-describedby="session-timeout-message"
+        oncancel={(event: Event) => event.preventDefault()}
+    >
+        {#if ended === null}
+            <h2 id="session-timeout-title">{t.title}</h2>
+            <p id="session-timeout-message">
+                {t.warning} <span class="session-timeout-countdown">{countdown}</span>.
+                {#if refused}<strong class="session-timeout-refused">{t.refused}</strong>{/if}
+            </p>
+            <button
+                type="button"
+                class="button"
+                disabled={renewing}
+                onclick={staySignedIn}>{renewing ? t.renewing : t.stay}</button
+            >
+            <button
+                type="button"
+                class="button"
+                onclick={signOut}>{t.signOut}</button
+            >
+        {:else}
+            <h2 id="session-timeout-title">{t.endedTitle}</h2>
+            <p id="session-timeout-message">{t.ended(clockTime(ended))}</p>
+            <button
+                type="button"
+                class="button"
+                onclick={startSession}>{t.startAgain}</button
+            >
+        {/if}
+        <p
+            class="session-timeout-announcement"
+            role="status"
+        >
+            {announcement}
+        </p>
+    </TimeoutDialog>
 </main>
 
 <Footer label="Site footer">

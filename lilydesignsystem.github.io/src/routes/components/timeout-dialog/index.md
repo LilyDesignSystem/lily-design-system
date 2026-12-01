@@ -4,53 +4,62 @@ A modal dialog warning users before session timeout, giving them a clear chance 
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is built on the native `<dialog>` element opened via `showModal()` so that focus is trapped and the rest of the page becomes inert. It uses `role="alertdialog"` so screen readers announce the warning as an interruption that requires immediate attention. The consumer drives the countdown — the component takes a live `remainingSeconds` prop and re-renders the visible time, but does not start, stop, or reset any timer of its own.
+The component is built on the native `<dialog>` element opened via `showModal()` so that focus is trapped and the rest of the page becomes inert. It uses `role="alertdialog"` so screen readers announce the warning as an interruption that requires immediate attention. The consumer owns everything else: the clock, the countdown words, the renewal request and what its answer means. The component has no timer, no countdown prop and no extend or sign-out callback; it shows the consumer's content in a modal while `open` is true.
 
 Common in services that hold sensitive data (banking, government, healthcare) where automatic sign-out is a regulatory requirement, but where the user still deserves an opportunity to extend the session before being kicked out.
 
 ## Implementation Notes
 
-- Renders a native `<dialog>` opened with `showModal()` so the dialog is modal and focus-trapped automatically
+- Renders a native `<dialog>` that is always in the DOM and is opened with `showModal()` while `open` is true, so the page behind is inert and focus stays inside
 - `role="alertdialog"` ensures assistive technology announces it as an interruption
-- Provides two slots: a body for the warning message (and remaining time) and a footer for action buttons
-- Common buttons are "Stay signed in" (extends the session) and "Sign out" (ends the session immediately)
-- Consumer drives the countdown clock; the component re-renders when `remainingSeconds` changes
-- Closes via `close()` on the dialog element, returning focus to the previously focused element
+- One slot (`children`) holds everything inside: the heading, the warning, the countdown and the buttons, all the consumer's
+- The consumer owns the clock, the countdown words, the renewal request and its outcome: the component starts, stops and announces nothing, and has no extend or sign-out callback (2026-12-01, P58-T2: the contract named `title`, `remainingSeconds`, `onExtend` and `onSignOut`, which no library implemented)
+- Common buttons are "Stay signed in" (asks the service to extend the session) and "Sign out"; show the session as extended only when the service says so
+- Closing (`open` false, or Escape) calls `close()`, and the browser returns focus to the element focused before it opened
+- Worked example: `/dialog-flow` in the SvelteKit app, with a controlled clock, a simulated renewal and `e2e/timeout-dialog.spec.ts`
 
 ## Props
 
-| Prop               | Type              | Default | Description                                   |
-| ------------------ | ----------------- | ------- | --------------------------------------------- |
-| `title`            | string (required) | —       | Dialog heading                                |
-| `open`             | boolean           | false   | Whether the dialog is open; bindable          |
-| `remainingSeconds` | number (required) | —       | Seconds remaining before timeout              |
-| `onExtend`         | callback          | —       | Fired when the user chooses to stay signed in |
-| `onSignOut`        | callback          | —       | Fired when the user chooses to sign out now   |
-| `...restProps`     | HTML attributes   | —       | Spread onto the root `<dialog>`               |
+| Prop           | Type            | Default | Description                                                              |
+| -------------- | --------------- | ------- | ------------------------------------------------------------------------ |
+| `label`        | string          | —       | Accessible name (`aria-label`); or pass `aria-labelledby`                |
+| `open`         | boolean         | false   | Shows the modal while true; Escape closes it without writing `open` back |
+| `children`     | slot (required) | —       | The heading, warning, countdown and buttons                              |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<dialog>`                                          |
 
 ## Usage
 
 ```html
-<TimeoutDialog
-  title="You are about to be signed out"
-  open="{isOpen}"
-  remainingSeconds="{120}"
-  onExtend="{extendSession}"
-  onSignOut="{signOutNow}"
-/>
+<!-- What every library renders; open it with showModal() while the warning is due. -->
+<dialog
+  class="timeout-dialog"
+  role="alertdialog"
+  aria-labelledby="timeout-title"
+  aria-describedby="timeout-message"
+>
+  <h2 id="timeout-title">You will be signed out soon</h2>
+  <p id="timeout-message">
+    You will be signed out in <span>0:45</span>. Your notes will be kept if you stay.
+  </p>
+  <button type="button">Stay signed in</button>
+  <button type="button">Sign out</button>
+  <p role="status">You will be signed out in 1 minute</p>
+</dialog>
 ```
+
+In a library, pass `open` and put the same content in the component's children (`<TimeoutDialog open={warning} aria-labelledby="timeout-title">…</TimeoutDialog>`). The countdown, the buttons' actions and the live region's words are yours: update the visible time every second, and the status only at a few chosen moments. Close the dialog only when the service confirms the extension; on a refusal or once the session has ended, say so in the dialog. See `/dialog-flow` in the SvelteKit examples app.
 
 ## Keyboard Interactions
 
 - Tab / Shift+Tab cycles between focusable elements inside the dialog (focus trap)
-- Escape: triggers `cancel` (consumer typically wires this to "Sign out" or "Stay signed in")
+- Escape: closes the dialog (native `cancel`); the consumer decides what that means for the session, and never treats it as an extension
 - Enter: activates the focused button (native browser behaviour)
 
 ## ARIA
 
 - `role="alertdialog"` identifies this as an interruption requiring user attention
-- `aria-labelledby` references the heading element
-- `aria-describedby` references the body content
+- Named by `label` (`aria-label`), or by passing `aria-labelledby` (and `aria-describedby`) through the rest props to the consumer's heading and message
+- A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region
 
 ## When to Use
 
