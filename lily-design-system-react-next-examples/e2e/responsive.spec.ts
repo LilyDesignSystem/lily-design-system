@@ -27,6 +27,7 @@ const routes = [
     "/contact-form",
     "/dashboard",
     "/find-patient",
+    "/observations-chart",
     "/page-layout",
     "/patient-summary",
     "/rtl-demo",
