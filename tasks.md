@@ -5001,7 +5001,7 @@ advice for adopters; Lily can supply evidence records, not certification.
 - [ ] **P53-T11 Accurate views with different scopes.** From the audit's revision of 21:05 (WelshPAS and the NHS Wales App): a
       patient's empty appointments screen and a clerk's active wait can both be true when their scopes differ. Each list in the
       examples names its scope (health board, service, period) beside it. Verify: an empty list says what it covered.
-- [ ] **P53-T12 A booking that changes.** The appointment example with a patient view and a clerk view of one event: a request
+- [x] **P53-T12 A booking that changes.** _(2026-12-01: `/booking-change` in the SvelteKit app, one invented appointment with a patient view and a clerk view: a request to move with a Welsh interpreter; the first alternative taken before acceptance, so the rebooking fails and says the appointment has not changed; the second accepted, with the original kept as "Moved from"; every time with the clinic's zone in words; the interpreter's status in its own field, pending until the clerk records it; the clerk's history of every step. A patient view that cannot load says nothing has changed and offers Try again and a phone number, never "cancelled". `e2e/booking-change.spec.ts`, three browsers; it fails when a taken time is accepted.)_ The appointment example with a patient view and a clerk view of one event: a request
       to move with an interpreter, the first alternative taken before acceptance, the original kept visible, then the new time,
       the clinic's time zone and the interpreter's status shown apart. Verify: a failed rebooking, a pending interpreter, and a
       patient view that cannot load, which offers recovery and never says the visit was cancelled.

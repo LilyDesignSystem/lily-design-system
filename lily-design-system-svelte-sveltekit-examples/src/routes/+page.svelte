@@ -76,6 +76,12 @@
             description: "Navigation menus, toolbars, and pagination",
         },
         {
+            href: "/booking-change",
+            title: "A Booking That Changes",
+            description:
+                "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
+        },
+        {
             href: "/community-visits",
             title: "Community Visits",
             description:
