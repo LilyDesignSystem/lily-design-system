@@ -27,8 +27,9 @@
 //   </TabBar>
 //
 // Keyboard:
-//   - ArrowRight: move focus to next tab, wrapping from last to first
-//   - ArrowLeft: move focus to previous tab, wrapping from first to last
+//   - ArrowRight: move focus to next tab, wrapping from last to first (ArrowLeft in right-to-left)
+//   - ArrowLeft: move focus to previous tab, wrapping from first to last (ArrowRight in right-to-left)
+//   - ArrowDown / ArrowUp instead, when aria-orientation is vertical; a disabled tab is passed over
 //   - Home: move focus to the first tab
 //   - End: move focus to the last tab
 //
@@ -51,8 +52,9 @@
 // References:
 //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
-import { ref, useAttrs } from "vue";
+import { onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
+import { attachTabs } from "./widget-keys";
 
 const props = defineProps<{
     /** Accessible label. */
@@ -63,36 +65,12 @@ warnMissingName("TabBar", props.label, useAttrs()["aria-label"], useAttrs()["ari
 
 const barRef = ref<HTMLElement | undefined>(undefined);
 
-function onkeydown(event: KeyboardEvent) {
-    if (!barRef.value) return;
-    const items = Array.from(barRef.value.querySelectorAll<HTMLElement>("[role='tab']"));
-    const current = document.activeElement as HTMLElement;
-    const index = items.indexOf(current);
-    switch (event.key) {
-        case "ArrowRight": {
-            event.preventDefault();
-            const next = index < items.length - 1 ? index + 1 : 0;
-            items[next]?.focus();
-            break;
-        }
-        case "ArrowLeft": {
-            event.preventDefault();
-            const prev = index > 0 ? index - 1 : items.length - 1;
-            items[prev]?.focus();
-            break;
-        }
-        case "Home": {
-            event.preventDefault();
-            items[0]?.focus();
-            break;
-        }
-        case "End": {
-            event.preventDefault();
-            items[items.length - 1]?.focus();
-            break;
-        }
-    }
-}
+// The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is vertical, a disabled tab passed over.
+let detach: (() => void) | undefined;
+onMounted(() => {
+    detach = attachTabs(barRef.value!);
+});
+onBeforeUnmount(() => detach?.());
 </script>
 
 <template>
@@ -102,7 +80,6 @@ function onkeydown(event: KeyboardEvent) {
         role="tablist"
         :aria-label="label"
         ref="barRef"
-        @keydown="onkeydown"
     >
         <slot />
     </div>

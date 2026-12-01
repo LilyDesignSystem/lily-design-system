@@ -48,13 +48,19 @@ describe("TabBar", () => {
         const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
         tabs[0].focus();
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[1]);
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[2]);
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[0]);
     });
 
@@ -63,7 +69,9 @@ describe("TabBar", () => {
         const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
         tabs[0].focus();
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[2]);
     });
 
@@ -72,10 +80,14 @@ describe("TabBar", () => {
         const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
         tabs[1].focus();
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "End", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[2]);
 
-        host.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Home", bubbles: true }),
+        );
         expect(document.activeElement).toBe(tabs[0]);
     });
 
@@ -83,5 +95,44 @@ describe("TabBar", () => {
         const host = render('<lily-tab-bar label="Tabs" class="my-extra"></lily-tab-bar>');
 
         expect(host.className).toBe("tab-bar my-extra");
+    });
+});
+
+describe("TabBar — the shared tabs keys (P50-T25)", () => {
+    const press = (k: string) =>
+        (document.activeElement as HTMLElement).dispatchEvent(
+            new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }),
+        );
+    const three = (attrs = "", disabledMiddle = false) =>
+        `<lily-tab-bar label="Settings" ${attrs}><button role="tab">One</button><button role="tab"${disabledMiddle ? " disabled" : ""}>Two</button><button role="tab">Three</button></lily-tab-bar>`;
+
+    test("a disabled tab is passed over", () => {
+        const host = render(three("", true));
+        const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
+        tabs[0].focus();
+        press("ArrowRight");
+        expect(document.activeElement).toBe(tabs[2]);
+    });
+
+    test("right-to-left swaps the arrows", () => {
+        const host = render(three('style="direction: rtl"'));
+        const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
+        tabs[0].focus();
+        press("ArrowLeft");
+        expect(document.activeElement).toBe(tabs[1]);
+        press("ArrowRight");
+        expect(document.activeElement).toBe(tabs[0]);
+    });
+
+    test("a vertical tab bar moves on Up and Down, not Left and Right", () => {
+        const host = render(three('aria-orientation="vertical"'));
+        const tabs = host.querySelectorAll<HTMLElement>("[role='tab']");
+        tabs[0].focus();
+        press("ArrowRight");
+        expect(document.activeElement).toBe(tabs[0]);
+        press("ArrowDown");
+        expect(document.activeElement).toBe(tabs[1]);
+        press("ArrowUp");
+        expect(document.activeElement).toBe(tabs[0]);
     });
 });

@@ -10566,7 +10566,8 @@
       "description": "A group of tabs for switching between content panels.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/widget-keys-utils"
       ],
       "categories": [
         "navigation"

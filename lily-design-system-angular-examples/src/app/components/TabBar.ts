@@ -1,12 +1,15 @@
 import {
+    AfterViewInit,
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     input,
     ElementRef,
     OnInit,
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { attachTabs } from "./widget-keys";
 
 /**
  * TabBar — a group of tabs for switching between content panels
@@ -22,39 +25,23 @@ import { warnMissingName } from "./dev-warning";
     class="tab-bar {{ className() }}"
     role="tablist"
     [attr.aria-label]="label() || null"
-    (keydown)="onKeydown($event)"
+    [attr.aria-orientation]="orientation() ?? null"
   ><ng-content /></div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TabBar implements OnInit {
+export class TabBar implements OnInit, AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
+    private readonly keysDestroy = inject(DestroyRef);
 
     readonly label = input<string>("");
     readonly className = input<string>("");
+    /** "vertical" for a vertical tab bar: aria-orientation, and Up and Down move between tabs. */
+    readonly orientation = input<"horizontal" | "vertical" | undefined>(undefined);
 
-    /** Roving focus over the `role="tab"` descendants (left/right, wrapping; Home/End). */
-    protected onKeydown(event: KeyboardEvent): void {
-        const root = event.currentTarget as HTMLElement;
-        const items = Array.from(root.querySelectorAll<HTMLElement>("[role='tab']"));
-        const index = items.indexOf(document.activeElement as HTMLElement);
-        switch (event.key) {
-            case "ArrowRight":
-                event.preventDefault();
-                items[index < items.length - 1 ? index + 1 : 0]?.focus();
-                break;
-            case "ArrowLeft":
-                event.preventDefault();
-                items[index > 0 ? index - 1 : items.length - 1]?.focus();
-                break;
-            case "Home":
-                event.preventDefault();
-                items[0]?.focus();
-                break;
-            case "End":
-                event.preventDefault();
-                items[items.length - 1]?.focus();
-                break;
-        }
+    // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is vertical, a disabled tab passed over.
+    ngAfterViewInit(): void {
+        const root = this.lilyHost.nativeElement.querySelector(".tab-bar");
+        this.keysDestroy.onDestroy(attachTabs(root));
     }
 
     ngOnInit(): void {
