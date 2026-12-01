@@ -40,6 +40,12 @@ const examples = [
             "Statuses and an overdue wait in words, nothing animated, updated only on Refresh",
     },
     {
+        href: "/handover",
+        title: "Handover Rehearsal",
+        description:
+            "An SBAR handover that sends nothing and says so, with a draft kept per patient",
+    },
+    {
         href: "/navigation-and-menus",
         title: "Navigation and Menus",
         description: "NavigationMenu, MenuBar, ToolBar, HamburgerMenu",
