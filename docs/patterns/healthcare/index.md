@@ -185,7 +185,9 @@ locale, undefined, { precision: 2 })`, because "4.5" claims less precision than 
   through with "Entered in error": give `record-list-item` or `timeline-list-item` an `entryState` and an `entryStateLabel`. Never
   remove either silently, since a gap is read as "nothing happened".
 - A summary of what is withheld says how many, never which or of what kind: "2 entries are not shown to you", never "2 sexual
-  health entries are not shown to you", since the category is itself the private fact.
+  health entries are not shown to you", since the category is itself the private fact. Where a service must not reveal that any
+  entry exists (a protected address, a record sealed by a court), even the count is a disclosure: show neither the count nor a
+  placeholder, and say once, for the whole record, that some information may not be shown to everyone (P53-T5).
 - In a clinical note, mark each passage's source (typed, dictated, template, copied forward, generated) with `data-source` and
   visible words, so copied or generated text is never taken for today's examination.
 - A section that cannot load is `unavailable` in your words, with a retry button; a technical code, if shown at all, sits behind a

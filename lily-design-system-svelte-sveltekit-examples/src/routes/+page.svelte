@@ -94,6 +94,12 @@
                 "Applied, confirmed and waiting kept apart; two applicants for the last place; a safe public preview",
         },
         {
+            href: "/registration",
+            title: "Registration",
+            description:
+                "One name, a partial birth date and a provisional identity; acting for a dependent with whose record in view",
+        },
+        {
             href: "/report-a-streetlight",
             title: "Report a Streetlight",
             description:
