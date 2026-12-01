@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-// The keys live in TabBar.razor.js (bUnit runs no JavaScript); tests/js/tab-bar.test.mjs tests them.
+// The keys live in ActionBar.razor.js, generated from shared/widget-keys.ts (bUnit runs no JavaScript); tests/js/tab-bar.test.mjs tests them.
 public class TabBarTests : TestContext
 {
     public TabBarTests()
     {
-        var module = JSInterop.SetupModule(TabBar.ModulePath);
+        var module = JSInterop.SetupModule(KeyedComponentBase.ModulePath);
         module.SetupModule("attach", _ => true);
     }
 
@@ -46,7 +46,7 @@ public class TabBarTests : TestContext
     public void Attaches_the_keyboard_module_to_the_root()
     {
         RenderComponent<TabBar>(p => p.AddChildContent("body"));
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == TabBar.ModulePath);
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach");
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == KeyedComponentBase.ModulePath);
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach" && (string?)i.Arguments[0] == "tabs");
     }
 }

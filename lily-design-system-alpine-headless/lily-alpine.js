@@ -559,11 +559,25 @@ export default function lily(Alpine) {
             return Array.from(this.$el.querySelectorAll('[role="tab"]')).map((t) => t.dataset.tab);
         },
         tablist: {
+            // The rules of attachTabs in shared/widget-keys.ts (tasks.md P50-T25): the arrows swap in right-to-left, Up
+            // and Down move when aria-orientation is vertical, and a disabled tab is passed over.
             "@keydown"(event) {
-                const tabs = Array.from(this.$el.querySelectorAll('[role="tab"]'));
+                if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+                const root = event.currentTarget;
+                const tabs = Array.from(root.querySelectorAll('[role="tab"]')).filter(
+                    (t) => !t.disabled && t.getAttribute("aria-disabled") !== "true",
+                );
                 const index = tabs.indexOf(document.activeElement);
                 if (index < 0) return;
-                const next = rovingIndex(event.key, index, tabs.length);
+                const vertical = root.getAttribute("aria-orientation") === "vertical";
+                const rtl = getComputedStyle(root).direction === "rtl";
+                const forward = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+                const back = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+                let next = -1;
+                if (event.key === forward) next = (index + 1) % tabs.length;
+                else if (event.key === back) next = index > 0 ? index - 1 : tabs.length - 1;
+                else if (event.key === "Home") next = 0;
+                else if (event.key === "End") next = tabs.length - 1;
                 if (next < 0) return;
                 event.preventDefault();
                 tabs[next].focus();

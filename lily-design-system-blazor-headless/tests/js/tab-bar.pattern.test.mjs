@@ -1,4 +1,4 @@
-// The shared tabs contract against TabBar.razor.js. Run as tests/js/tab-bar.test.mjs is.
+// The shared tabs contract against attach("tabs") in ActionBar.razor.js. Run as tests/js/tab-bar.test.mjs is.
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
@@ -13,7 +13,9 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true 
 for (const k of ["window", "document", "HTMLElement", "Node", "KeyboardEvent"]) {
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
-const { attach } = await import("../../src/LilyBlazorHeadless/Components/TabBar.razor.js");
+const { attach: attachKind } =
+    await import("../../src/LilyBlazorHeadless/Components/ActionBar.razor.js");
+const attach = (root) => attachKind("tabs", root);
 const { runPattern } = await import("../../../shared/pattern-tester.ts");
 
 test("meets the tabs contract", async () => {

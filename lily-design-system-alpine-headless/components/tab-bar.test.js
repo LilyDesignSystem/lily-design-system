@@ -56,4 +56,38 @@ describe("TabBar", () => {
         await press("Home");
         expect(document.activeElement).toBe(tabs()[0]);
     });
+    // tasks.md P50-T25: the rules of the shared attachTabs, read at each key press.
+    const pressKey = async (key) => {
+        document.activeElement.dispatchEvent(
+            new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+        );
+        await tick();
+    };
+    it("a disabled tab is passed over", async () => {
+        await mount("tab-bar");
+        tabs()[1].disabled = true;
+        tabs()[0].focus();
+        await pressKey("ArrowRight");
+        expect(document.activeElement).toBe(tabs()[2]);
+    });
+    it("right-to-left swaps the arrows", async () => {
+        await mount("tab-bar");
+        el().style.direction = "rtl";
+        tabs()[0].focus();
+        await pressKey("ArrowLeft");
+        expect(document.activeElement).toBe(tabs()[1]);
+        await pressKey("ArrowRight");
+        expect(document.activeElement).toBe(tabs()[0]);
+    });
+    it("a vertical tab bar moves on Up and Down, not Left and Right", async () => {
+        await mount("tab-bar");
+        el().setAttribute("aria-orientation", "vertical");
+        tabs()[0].focus();
+        await pressKey("ArrowRight");
+        expect(document.activeElement).toBe(tabs()[0]);
+        await pressKey("ArrowDown");
+        expect(document.activeElement).toBe(tabs()[1]);
+        await pressKey("ArrowUp");
+        expect(document.activeElement).toBe(tabs()[0]);
+    });
 });

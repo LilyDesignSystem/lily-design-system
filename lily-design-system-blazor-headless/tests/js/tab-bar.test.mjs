@@ -1,4 +1,5 @@
-// Behaviour tests for src/LilyBlazorHeadless/Components/TabBar.razor.js
+// Behaviour tests for TabBar's keys: attach("tabs") in src/LilyBlazorHeadless/Components/ActionBar.razor.js, generated from
+// shared/widget-keys.ts
 // (mirrors the Svelte TabBar.test.ts key cases).
 // Run: JSDOM_PATH=/path/to/jsdom node --test tests/js/tab-bar.test.mjs
 // Needs the `jsdom` package (resolved normally, or via the JSDOM_PATH env var).
@@ -17,7 +18,9 @@ const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true 
 for (const k of ["window", "document", "HTMLElement", "Node", "KeyboardEvent"]) {
     globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
 }
-const { attach } = await import("../../src/LilyBlazorHeadless/Components/TabBar.razor.js");
+const { attach: attachKind } =
+    await import("../../src/LilyBlazorHeadless/Components/ActionBar.razor.js");
+const attach = (root) => attachKind("tabs", root);
 
 function mount() {
     document.body.innerHTML = `<div class="tab-bar" role="tablist" aria-label="Sections"><button role="tab">One</button><button role="tab">Two</button><button role="tab">Three</button></div>`;
@@ -85,4 +88,40 @@ test("dispose removes the listener", () => {
     item("One").focus();
     assert.equal(press("ArrowRight"), false);
     assert.equal(focused(), "One");
+});
+
+// tasks.md P50-T25: the shared tabs keys.
+function mountWith(attrs, disabledMiddle = false) {
+    document.body.innerHTML = `<div class="tab-bar" role="tablist" aria-label="Sections" ${attrs}><button role="tab">One</button><button role="tab"${disabledMiddle ? " disabled" : ""}>Two</button><button role="tab">Three</button></div>`;
+    return attach(document.body.firstElementChild);
+}
+
+test("a disabled tab is passed over", () => {
+    const handle = mountWith("", true);
+    item("One").focus();
+    press("ArrowRight");
+    assert.equal(focused(), "Three");
+    handle.dispose();
+});
+
+test("right-to-left swaps the arrows", () => {
+    const handle = mountWith('style="direction: rtl"');
+    item("One").focus();
+    press("ArrowLeft");
+    assert.equal(focused(), "Two");
+    press("ArrowRight");
+    assert.equal(focused(), "One");
+    handle.dispose();
+});
+
+test("a vertical tab bar moves on Up and Down, not Left and Right", () => {
+    const handle = mountWith('aria-orientation="vertical"');
+    item("One").focus();
+    assert.equal(press("ArrowRight"), false);
+    assert.equal(focused(), "One");
+    press("ArrowDown");
+    assert.equal(focused(), "Two");
+    press("ArrowUp");
+    assert.equal(focused(), "One");
+    handle.dispose();
 });

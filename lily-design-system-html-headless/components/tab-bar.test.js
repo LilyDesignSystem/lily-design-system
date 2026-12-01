@@ -79,6 +79,41 @@ describe("TabBar keyboard", function () {
         await browser.keys("Home");
         expect(await active()).toBe("a");
     });
+    // tasks.md P50-T25: the shared attachTabs, read at each key press.
+    async function setBar(name, value) {
+        await browser.execute(
+            (n, v) => document.querySelector(".tab-bar").setAttribute(n, v),
+            name,
+            value,
+        );
+    }
+    it("a disabled tab is passed over", async function () {
+        await load(ITEMS.replace('id="b" role="tab"', 'id="b" role="tab" disabled'));
+        await focus("a");
+        await browser.keys("ArrowRight");
+        expect(await active()).toBe("c");
+    });
+    it("right-to-left swaps the arrows", async function () {
+        await load(ITEMS);
+        await setBar("dir", "rtl");
+        await focus("a");
+        await browser.keys("ArrowLeft");
+        expect(await active()).toBe("b");
+        await browser.keys("ArrowRight");
+        expect(await active()).toBe("a");
+    });
+    it("a vertical tab bar moves on Up and Down, not Left and Right", async function () {
+        await load(ITEMS);
+        await setBar("aria-orientation", "vertical");
+        await focus("a");
+        await browser.keys("ArrowRight");
+        expect(await active()).toBe("a");
+        await browser.keys("ArrowDown");
+        expect(await active()).toBe("b");
+        await browser.keys("ArrowUp");
+        expect(await active()).toBe("a");
+    });
+
     it("ignores keys that are not part of its contract", async function () {
         await load(ITEMS);
         await focus("b");
