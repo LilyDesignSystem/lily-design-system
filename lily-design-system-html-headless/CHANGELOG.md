@@ -5,6 +5,11 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## 0.16.0 — 2026-12-01 (behaviour changes; published under `next`)
+
+- **Fixed:** The `tab-bar` snippet's arrow keys swap in right-to-left, move on Up and Down when `aria-orientation` is vertical, and pass over a disabled tab; the snippet inlines the shared `widget-keys` and calls `attachTabs` (tasks.md P50-T25).
+- The record-list snippets document the none-known conflict (P50-T29).
+
 ## 0.15.0 — 2026-11-25 (behaviour changes; published under `next`)
 
 - **Documented:** a record list never says none are known beside an entry: use `data-status="conflict"` and your own words (HC-C17).

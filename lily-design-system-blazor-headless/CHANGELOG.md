@@ -13,6 +13,14 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## 0.13.0 — 2026-12-01 (behaviour changes)
+
+- **Behaviour change:** `currency-input` takes an optional `locale` and reads the typed text with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5), refusing decimals the currency does not have (JPY). Text that cannot be read now stays on screen as typed, sets `Value` to null and sets `data-amount-invalid` ("not-a-number" or "decimals"), where it used to be emptied (tasks.md P54-T2). The reading is the new `AmountText`, read when the field changes.
+- `CurrencyInput` renders `inputmode="decimal"`, as every other catalog does.
+- **Fixed:** `TabBar`'s arrow keys swap in right-to-left, move on Up and Down when `aria-orientation` is vertical, and pass over a disabled tab; the keys are `attachTabs` in the generated `ActionBar.razor.js`, and `TabBar.razor.js` is gone (tasks.md P50-T25).
+- **Added:** props, parts and callbacks ported from Svelte across many components, among them `Card`'s heading and whole-card link, `Scroller`'s parts, `TransferList`'s parts, `RepeatableFieldset`'s callbacks and the value views' values; `MentionsInput` raises `OnQuery`, `ThemeProvider` applies its theme, `Meter` and `Progress` default `max` to 100 (P49-T15).
+- **Fixed:** the IPS section steps aside above a record list in conflict, so it never prints none known above an entry (P50-T29).
+
 ## 0.12.0 — 2026-11-25 (behaviour changes)
 
 - **Behaviour change:** `observation-view` shows only the words of an `entered-in-error` result; `showWithdrawn`, for an authorised history view, adds its former value struck through. A result that is not final and has no `statusLabel` shows no value. A withheld or withdrawn result renders no flag, range, meter or `data-interpretation`. `registered` and `unknown` are new.

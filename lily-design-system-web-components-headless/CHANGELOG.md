@@ -13,6 +13,13 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## 0.17.0 — 2026-12-01 (behaviour changes; published under `next`)
+
+- **Behaviour change:** `currency-input` takes an optional `locale` and reads the typed text with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5), refusing decimals the currency does not have (JPY). Text that cannot be read now stays on screen as typed, gives no value and sets `data-amount-invalid` ("not-a-number" or "decimals"), where `value` used to return `NaN` (tasks.md P54-T2). The reading is `readCurrencyText` in the new `amount-text` module.
+- **Fixed:** `TabBar`'s arrow keys swap in right-to-left, move on Up and Down when `aria-orientation` is vertical, and pass over a disabled tab; the keys come from the shared `attachTabs` (tasks.md P50-T25).
+- **Fixed:** every element shows a change to its attributes after it is connected (P50-T28).
+- **Fixed:** the IPS section steps aside above a record list in conflict, so it never prints none known above an entry (P50-T29).
+
 ## 0.16.0 — 2026-11-25 (behaviour changes; published under `next`)
 
 - **Behaviour change:** `observation-view` shows only the words of an `entered-in-error` result; `showWithdrawn`, for an authorised history view, adds its former value struck through. A result that is not final and has no `statusLabel` shows no value. A withheld or withdrawn result renders no flag, range, meter or `data-interpretation`. `registered` and `unknown` are new.

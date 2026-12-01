@@ -5,6 +5,14 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## 0.17.0 — 2026-12-01 (behaviour changes; published under `next`)
+
+- **Behaviour change:** `currency-input` takes an optional `locale` and reads the typed text with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5), refusing decimals the currency does not have (JPY). Text that cannot be read now stays on screen as typed, gives no `amount` and sets `data-amount-invalid` ("not-a-number" or "decimals"), where it used to be emptied (tasks.md P54-T2). The reading is `readCurrencyText` in the new `amount-text` module.
+- **Added:** `CurrencyInput`'s bindable `amount`, the text read as a number; `value` stays the text.
+- **Fixed:** `TabBar`'s arrow keys swap in right-to-left, move on Up and Down when `aria-orientation` is vertical, and pass over a disabled tab; the keys come from the shared `attachTabs` (tasks.md P50-T25).
+- **Added:** `TabBar`'s `orientation` input, rendered as `aria-orientation`.
+- **Fixed:** the IPS section steps aside above a record list in conflict, so it never prints none known above an entry (P50-T29).
+
 ## 0.16.0 — 2026-11-25 (behaviour changes; published under `next`)
 
 - **Behaviour change:** a record list never says none are known beside an entry (HC-C17; it did since 0.10.0): the entry stays, and `conflictLabel`, your words for the conflict, replaces the status words as the item and the name; without it the status words go. `data-status` is then `conflict`. A refuted entry, or one entered in error, does not count.

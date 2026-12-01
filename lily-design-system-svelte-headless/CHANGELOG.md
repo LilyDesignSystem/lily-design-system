@@ -3,8 +3,11 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.15.0 — 2026-12-01 (behaviour changes; published under `next`)
 
+- **Behaviour change:** `currency-input` takes an optional `locale` and reads the typed text with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5), refusing decimals the currency does not have (JPY). Text that cannot be read now stays on screen as typed, gives no value and sets `data-amount-invalid` ("not-a-number" or "decimals"), where it used to be emptied (tasks.md P54-T2). The reading is `readCurrencyText` in the new `amount-text` module.
+- **Fixed:** `government-banner` opens and closes itself, as in the other catalogs (P54-T1).
+- **Fixed:** the IPS section steps aside above a record list in conflict, so it never prints none known above an entry (P50-T29).
 - **Fixed:** `TabBar`'s arrow keys follow the page direction and orientation (tasks.md P50-T25): in right-to-left ArrowLeft moves to the next tab, a tab bar with `aria-orientation="vertical"` moves on ArrowDown and ArrowUp, and a disabled tab is passed over. The keys come from the shared `attachTabs` in `widget-keys`.
 
 ## 0.14.0 — 2026-11-25 (behaviour changes; published under `next`)
