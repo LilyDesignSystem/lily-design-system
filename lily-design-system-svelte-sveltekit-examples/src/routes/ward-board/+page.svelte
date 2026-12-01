@@ -2,7 +2,12 @@
     // Ward board (spec/healthcare-ui item 9, P27-T9): every bed's state is words, not colour, and live updates are summarised
     // in one polite status region rather than announced cell by cell, so the board stays usable with a screen reader.
     // e2e/healthcare-pages.spec.ts checks it.
-    import { onMount } from "svelte";
+    //
+    // A historical snapshot (P61-T2, spec/lessons/giussepe198/common-user-interface): an earlier, read-only copy of the board with
+    // its ward, date and time on screen. It is its own frozen data, so a change to the current board never reaches it; it has no
+    // cleaning action and no live region; returning shows the current board again and puts focus back on the control that
+    // opened the snapshot.
+    import { onMount, tick } from "svelte";
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
     import Button from "#lib/components/Button/Button.svelte";
@@ -32,9 +37,43 @@
         { bed: "Bed 4", state: "free", patient: "" },
     ]);
 
-    const free = $derived(beds.filter((b) => b.state === "free").length);
-    const cleaning = $derived(beds.filter((b) => b.state === "cleaning").length);
-    const summary = $derived(`${free} free, ${cleaning} being cleaned, of ${beds.length} beds`);
+    const summarise = (list: readonly Bed[]) =>
+        `${list.filter((b) => b.state === "free").length} free, ${list.filter((b) => b.state === "cleaning").length} being cleaned, of ${list.length} beds`;
+    const summary = $derived(summarise(beds));
+
+    // Invented. Frozen, so nothing on the current board can change it.
+    const SNAPSHOT = Object.freeze({
+        ward: "Ward 7",
+        at: "2026-11-14T06:00",
+        atWords: "14 November 2026, 06:00",
+        beds: Object.freeze([
+            { bed: "Bed 1", state: "occupied", patient: "JONES, Mary", score: 2, band: "low" },
+            { bed: "Bed 2", state: "occupied", patient: "OKAFOR, Chidi", score: 3, band: "low" },
+            { bed: "Bed 3", state: "cleaning", patient: "" },
+            {
+                bed: "Bed 4",
+                state: "occupied",
+                patient: "EXAMPLE, Alexander",
+                score: 0,
+                band: "low",
+            },
+        ] as const satisfies readonly Bed[]),
+    });
+    let view: "current" | "snapshot" = $state("current");
+    let snapshotOpener: HTMLButtonElement | undefined = $state();
+    let snapshotHeading: HTMLHeadingElement | undefined = $state();
+
+    async function openSnapshot() {
+        view = "snapshot";
+        await tick();
+        snapshotHeading?.focus();
+    }
+
+    async function closeSnapshot() {
+        view = "current";
+        await tick();
+        snapshotOpener?.focus();
+    }
 
     // A press before the page's script is ready would be lost without a word, so the button waits for it.
     let ready = $state(false);
@@ -63,49 +102,117 @@
         line instead of being announced one cell at a time.
     </p>
 
-    <p
-        class="ward-board-summary"
-        role="status"
-    >
-        {summary}
-    </p>
+    {#if view === "current"}
+        <p>
+            <button
+                type="button"
+                class="button"
+                bind:this={snapshotOpener}
+                disabled={!ready}
+                onclick={openSnapshot}>View the 06:00 snapshot</button
+            >
+        </p>
 
-    <HorizontalScroller label="Beds on Ward 7">
-        <Table label="Beds on Ward 7">
-            <TableHead>
-                <TableRow>
-                    <TableTH scope="col">Bed</TableTH>
-                    <TableTH scope="col">State</TableTH>
-                    <TableTH scope="col">Patient</TableTH>
-                    <TableTH scope="col">Early warning score</TableTH>
-                </TableRow>
-            </TableHead>
-            <TableBody>
-                {#each beds as bed (bed.bed)}
-                    <TableRow data-state={bed.state}>
-                        <TableTH scope="row">{bed.bed}</TableTH>
-                        <TableTD>{STATE_WORDS[bed.state]}</TableTD>
-                        <TableTD>{bed.patient || "None"}</TableTD>
-                        <TableTD>
-                            {#if bed.score !== undefined && bed.band}
-                                <EarlyWarningScoreView
-                                    system="NEWS2"
-                                    score={bed.score}
-                                    band={bed.band}
-                                    bandLabel={BAND_WORDS[bed.band]}
-                                />
-                            {:else}
-                                Not applicable
-                            {/if}
-                        </TableTD>
+        <p
+            class="ward-board-summary"
+            role="status"
+        >
+            {summary}
+        </p>
+
+        <HorizontalScroller label="Beds on Ward 7">
+            <Table label="Beds on Ward 7">
+                <TableHead>
+                    <TableRow>
+                        <TableTH scope="col">Bed</TableTH>
+                        <TableTH scope="col">State</TableTH>
+                        <TableTH scope="col">Patient</TableTH>
+                        <TableTH scope="col">Early warning score</TableTH>
                     </TableRow>
-                {/each}
-            </TableBody>
-        </Table>
-    </HorizontalScroller>
+                </TableHead>
+                <TableBody>
+                    {#each beds as bed (bed.bed)}
+                        <TableRow data-state={bed.state}>
+                            <TableTH scope="row">{bed.bed}</TableTH>
+                            <TableTD>{STATE_WORDS[bed.state]}</TableTD>
+                            <TableTD>{bed.patient || "None"}</TableTD>
+                            <TableTD>
+                                {#if bed.score !== undefined && bed.band}
+                                    <EarlyWarningScoreView
+                                        system="NEWS2"
+                                        score={bed.score}
+                                        band={bed.band}
+                                        bandLabel={BAND_WORDS[bed.band]}
+                                    />
+                                {:else}
+                                    Not applicable
+                                {/if}
+                            </TableTD>
+                        </TableRow>
+                    {/each}
+                </TableBody>
+            </Table>
+        </HorizontalScroller>
 
-    <Button
-        disabled={!ready}
-        onclick={finishCleaning}>Mark cleaning finished</Button
-    >
+        <Button
+            disabled={!ready}
+            onclick={finishCleaning}>Mark cleaning finished</Button
+        >
+    {:else}
+        <section
+            class="ward-board-snapshot"
+            aria-labelledby="ward-board-snapshot-heading"
+            data-read-only=""
+        >
+            <h2
+                id="ward-board-snapshot-heading"
+                tabindex="-1"
+                bind:this={snapshotHeading}
+            >
+                {SNAPSHOT.ward} as it was at <time datetime={SNAPSHOT.at}>{SNAPSHOT.atWords}</time>
+            </h2>
+            <p>A snapshot: read-only, and not the current state of the ward.</p>
+            <p class="ward-board-snapshot-summary">{summarise(SNAPSHOT.beds)}</p>
+            <HorizontalScroller label={`Beds on ${SNAPSHOT.ward} at ${SNAPSHOT.atWords}`}>
+                <Table label={`Beds on ${SNAPSHOT.ward} at ${SNAPSHOT.atWords}`}>
+                    <TableHead>
+                        <TableRow>
+                            <TableTH scope="col">Bed</TableTH>
+                            <TableTH scope="col">State</TableTH>
+                            <TableTH scope="col">Patient</TableTH>
+                            <TableTH scope="col">Early warning score</TableTH>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {#each SNAPSHOT.beds as bed (bed.bed)}
+                            <TableRow data-state={bed.state}>
+                                <TableTH scope="row">{bed.bed}</TableTH>
+                                <TableTD>{STATE_WORDS[bed.state]}</TableTD>
+                                <TableTD>{bed.patient || "None"}</TableTD>
+                                <TableTD>
+                                    {#if "score" in bed}
+                                        <EarlyWarningScoreView
+                                            system="NEWS2"
+                                            score={bed.score}
+                                            band={bed.band}
+                                            bandLabel={BAND_WORDS[bed.band]}
+                                        />
+                                    {:else}
+                                        Not applicable
+                                    {/if}
+                                </TableTD>
+                            </TableRow>
+                        {/each}
+                    </TableBody>
+                </Table>
+            </HorizontalScroller>
+            <p>
+                <button
+                    type="button"
+                    class="button"
+                    onclick={closeSnapshot}>Return to the current board</button
+                >
+            </p>
+        </section>
+    {/if}
 </main>

@@ -5222,7 +5222,7 @@ its independent React implementation with Lily’s SvelteKit examples. Start wit
       timestamp and include irregular intervals in the fixture. Cite GTAB-085 beside the browser test. **Verify** that
       06:00, 07:00 and 10:00 produce horizontal gaps in a 1:3 ratio, and revealing a later reading keeps the plotted
       positions, table times and latest-reading description consistent.
-- [ ] **P61-T2 Rehearse returning from a historical ward list.** Give `/ward-board` a read-only synthetic snapshot with
+- [x] **P61-T2 Rehearse returning from a historical ward list.** _(2026-12-01: `/ward-board` has "View the 06:00 snapshot": a frozen, invented Ward 7 at 14 November 2026, 06:00, with its ward, date and time in the heading, its own summary, no cleaning action and no live region. "Return to the current board" restores the current count and focus to the opener. "P61-T2" in `e2e/healthcare-pages.spec.ts` does it by keyboard after freeing Bed 3, in three browsers; the ward-board screenshots are re-baselined for the new button.)_ Give `/ward-board` a read-only synthetic snapshot with
       its ward, effective date and time visible. **Verify** by keyboard that marking a bed free on the current board leaves
       the historical bed and its summary at their earlier values. The historical view offers no cleaning action. Returning
       restores the current count and focus to the control that opened the snapshot.
