@@ -5187,7 +5187,7 @@ changes. Trial the dedicated agent and hook only where they help someone complet
       SvelteKit example. Send a genuine component gap through the existing proposal form. **Verify** a contributor can follow
       the playbook from the brief to the rendered validation, change-answer and confirmation states using synthetic data.
       [DHCW brief template](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/templates/brief.md)
-- [ ] **P60-T2 Trace each pilot scenario to evidence.** In the appointment pattern, give each scenario a stable name and
+- [x] **P60-T2 Trace each pilot scenario to evidence.** _(2026-12-01: "Scenarios and their evidence" in `docs/patterns/book-an-appointment.md`: BOOK-S1 focus after validation, BOOK-S2 the answer kept on "Change", BOOK-S3 no delivery claim (P54-T3), each a test named `[BOOK-Sn]` in `e2e/book-an-appointment.spec.ts` (S3 new); BOOK-S3a the email acceptance only the adopting service can show; BOOK-S4 the screen-reader check, outstanding. Each named test was shown to fail with its behaviour removed from the page and to pass when restored.)_ In the appointment pattern, give each scenario a stable name and
       link it to the exact Playwright test, a manual check with its result or outstanding status, or a responsibility of the
       adopting service. Start with focus after validation, values retained on “Change”, and the delivery claim from P54-T3.
       **Verify** one behavioural regression in a scratch copy fails the named test and restoring the behaviour passes it.

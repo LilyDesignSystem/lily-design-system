@@ -84,7 +84,9 @@ test.describe("book an appointment: happy path", () => {
 });
 
 test.describe("book an appointment: per-step validation", () => {
-    test("reason step blocks continuing with nothing selected", async ({ page }) => {
+    test("[BOOK-S1] reason step blocks continuing with nothing selected, and focus moves to the error summary", async ({
+        page,
+    }) => {
         await page.goto("/book-an-appointment");
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -257,7 +259,9 @@ test.describe("book an appointment: navigation", () => {
         await expect(page.getByLabel("Routine check-up")).toBeChecked();
     });
 
-    test('a "Change" link on check-your-answers jumps back to the right step', async ({ page }) => {
+    test('[BOOK-S2] a "Change" link on check-your-answers jumps back to the right step with the answer kept', async ({
+        page,
+    }) => {
         await page.goto("/book-an-appointment");
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
@@ -272,6 +276,29 @@ test.describe("book an appointment: navigation", () => {
         await page.getByRole("link", { name: /Change.*full name/i }).click();
         await expect(page.getByRole("heading", { level: 2, name: "Your details" })).toBeVisible();
         await expect(page.locator("#full-name")).toHaveValue("Ada Lovelace");
+    });
+
+    test("[BOOK-S3] the confirmation never claims a delivery the example did not make", async ({
+        page,
+    }) => {
+        await page.goto("/book-an-appointment");
+        await page.getByRole("button", { name: "Start now" }).click();
+        await page.getByLabel("Routine check-up").check();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.locator("#appointment-date").fill("2027-01-15");
+        await page.locator("#appointment-time").selectOption("morning");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.locator("#full-name").fill("Ada Lovelace");
+        await page.locator("#email").fill("ada@example.com");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.getByLabel("I confirm the information above is correct").check();
+        await page.getByRole("button", { name: "Confirm and book" }).click();
+        const main = page.locator("main");
+        await expect(main).toContainText("This example sends nothing");
+        await expect(main).toContainText("only once its email service has accepted it");
+        await expect(main).not.toContainText(
+            /we have sent|has been sent|we've sent|sent to ada@example\.com/i,
+        );
     });
 
     test('"Book another appointment" resets the whole flow', async ({ page }) => {

@@ -117,9 +117,24 @@ again" runs the same `startOver()` as "Book another appointment": every answer, 
 go, and focus moves to "Before you start". From DHCW's prototype kit
 ([spec/lessons/dhcw-prototype-kit](../../spec/lessons/dhcw-prototype-kit/index.md)). A real service drops the notice.
 
+## Scenarios and their evidence (P60-T2)
+
+Each scenario has a stable name. Its evidence is a named test, a manual check with its result, or something only the
+adopting service can show. Tests are in
+[`e2e/book-an-appointment.spec.ts`](../../lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts);
+run one with `npx playwright test e2e/book-an-appointment.spec.ts -g "BOOK-S1"`.
+
+| Scenario | What must hold                                                                                    | Evidence                                                                                                                                                                             |
+| -------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BOOK-S1  | A step that fails validation moves focus to the error summary, which names the problem            | Test `[BOOK-S1]`. Checked 2026-12-01: with `focusErrorSummary()` removed from `goNext`, the test fails; restored, it passes.                                                         |
+| BOOK-S2  | A "Change" link on check your answers returns to the right step with the earlier answer kept      | Test `[BOOK-S2]`. Checked 2026-12-01: with `goToStep` clearing the name, the test fails; restored, it passes.                                                                        |
+| BOOK-S3  | The confirmation never claims a delivery: the example says it sends nothing                       | Test `[BOOK-S3]`. Checked 2026-12-01: with "We have sent a confirmation to {email}" on the page, the test fails; restored, it passes. From P54-T3.                                   |
+| BOOK-S3a | A real service says a confirmation is on its way only after its email service has accepted it     | **The adopting service.** Lily cannot show this: the service needs its email provider's acceptance (a message id or status) logged against the booking before it shows the sentence. |
+| BOOK-S4  | A screen reader hears the error summary, then each field's error, then the step heading on change | **Manual, outstanding.** Not yet listened to with VoiceOver, NVDA or JAWS; follow [docs/screen-reader-session.md](../screen-reader-session.md) and record the result here.           |
+
 ## Verification
 
-- **9 dedicated end-to-end tests** in
+- **12 dedicated end-to-end tests** in
   [`e2e/book-an-appointment.spec.ts`](../../lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts):
   the full happy path through all five steps, one test per validation
   rule (reason required, "something else" requires detail, date must
