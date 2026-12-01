@@ -13,6 +13,12 @@
     import TableTH from "#lib/components/TableTH/TableTH.svelte";
     import TableTD from "#lib/components/TableTD/TableTD.svelte";
     import { formatPartialDate } from "#lib/components/clinical-format.ts";
+    import EnglandNationalHealthServiceNumberInput from "#lib/components/EnglandNationalHealthServiceNumberInput/EnglandNationalHealthServiceNumberInput.svelte";
+    import {
+        stripSeparators,
+        validateNhsNumber,
+        type IdentifierReason,
+    } from "#lib/components/national-identifiers.ts";
     import { DEMO_PATIENTS, searchKey, type DemoPatient } from "#lib/demo-patients.ts";
 
     // One list with the patient summary, so a result opens the person it names (P53-T1).
@@ -41,6 +47,43 @@
         resultsHeading?.focus();
     }
 
+    // Exact lookup by NHS number (P59-T2). The number is checked with the shared validator before any search: a number that
+    // fails is kept as typed, with the reason in words, and finds no one. A valid number matches only its own digits, with or
+    // without spaces. The form has no `name` and no address, so the number never reaches the URL or a server log.
+    let nhsNumber = $state("");
+    let nhsError = $state("");
+    let nhsInput: HTMLInputElement | null = null;
+    const nhsErrors: Record<IdentifierReason | "empty", string> = {
+        empty: "Enter an NHS number",
+        characters: "An NHS number has numbers only, with spaces if you like",
+        length: "An NHS number is 10 digits long",
+        checksum: "This is not a valid NHS number. Check each digit and try again",
+        date: "This is not a valid NHS number. Check each digit and try again",
+        structure: "This is not a valid NHS number. Check each digit and try again",
+    };
+
+    async function searchNumber(event: SubmitEvent) {
+        event.preventDefault();
+        const typed = nhsNumber.trim();
+        const check =
+            typed === ""
+                ? { valid: false as const, reason: "empty" as const }
+                : validateNhsNumber(typed);
+        if (!check.valid) {
+            nhsError = nhsErrors[check.reason];
+            results = null;
+            await tick();
+            nhsInput ??= document.getElementById("nhs-number") as HTMLInputElement | null;
+            nhsInput?.focus();
+            return;
+        }
+        nhsError = "";
+        const digits = stripSeparators(typed);
+        results = PEOPLE.filter((p) => stripSeparators(p.number) === digits);
+        await tick();
+        resultsHeading?.focus();
+    }
+
     const key = (p: Person) => `${p.family}|${p.given}|${p.born}`;
     const duplicates = (p: Person) => (results ?? []).filter((q) => key(q) === key(p)).length > 1;
 </script>
@@ -59,8 +102,9 @@
     <BackLink href="/">Back to examples</BackLink>
 
     <p>
-        Search by name. Every result shows a date of birth and an NHS number, a single match is
-        never opened for you, and records that may be the same person are shown side by side.
+        Search by name, or by an exact NHS number. Every result shows a date of birth and an NHS
+        number, a single match is never opened for you, and records that may be the same person are
+        shown side by side.
     </p>
 
     <form
@@ -81,6 +125,32 @@
             autocomplete="off"
         />
         <Button type="submit">Search</Button>
+    </form>
+
+    <form
+        role="search"
+        aria-label="Find by NHS number"
+        onsubmit={searchNumber}
+        novalidate
+    >
+        <label for="nhs-number">NHS number</label>
+        {#if nhsError}
+            <p
+                id="nhs-number-error"
+                class="error-message"
+            >
+                {nhsError}
+            </p>
+        {/if}
+        <EnglandNationalHealthServiceNumberInput
+            id="nhs-number"
+            label="NHS number"
+            inputmode="numeric"
+            bind:value={nhsNumber}
+            aria-invalid={nhsError ? "true" : undefined}
+            aria-describedby={nhsError ? "nhs-number-error" : undefined}
+        />
+        <Button type="submit">Find by NHS number</Button>
     </form>
 
     {#if results !== null}

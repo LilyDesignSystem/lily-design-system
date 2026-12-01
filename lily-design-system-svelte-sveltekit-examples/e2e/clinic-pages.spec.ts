@@ -146,6 +146,60 @@ test.describe("find a patient", () => {
         expect(await banner.locator("dd").first().textContent()).toBe("ap Gruffydd, Si\u00e2n");
     });
 
+    test("P59-T2: an exact NHS number finds one patient, grouped or not, and stays out of the address", async ({
+        page,
+    }) => {
+        const form = page.getByRole("search", { name: "Find by NHS number" });
+        const input = form.getByLabel("NHS number");
+        const find = form.getByRole("button", { name: "Find by NHS number" });
+        await page.goto("/find-patient");
+        for (const typed of ["943 476 5927", "9434765927"]) {
+            await input.fill(typed);
+            await find.press("Enter");
+            // Focus goes to the results, never into the record: one match still waits for a choice.
+            await expect(page.getByRole("heading", { name: "1 patient matches" })).toBeFocused();
+            await expect(page).toHaveURL(/\/find-patient$/);
+            const rows = page.getByRole("table", { name: "Matching patients" }).getByRole("row");
+            await expect(rows).toHaveCount(2);
+            // The second Mary Jones, not the first: the number tells two people with one name and birthday apart.
+            await expect(rows.nth(1)).toContainText("943 476 5927");
+            await expect(rows.nth(1)).not.toContainText("943 476 5994");
+            await expect(input).not.toHaveAttribute("aria-invalid");
+        }
+        await page.getByRole("link", { name: /NHS number 943 476 5927$/ }).click();
+        await expect(page).toHaveURL(/\/patient-summary\?patient=h2c6$/);
+        expect(page.url()).not.toContain("9434765927");
+    });
+
+    test("P59-T2: an invalid NHS number is kept as typed, explained and finds no one; an unknown valid one finds no one", async ({
+        page,
+    }) => {
+        const form = page.getByRole("search", { name: "Find by NHS number" });
+        const input = form.getByLabel("NHS number");
+        await page.goto("/find-patient");
+        const cases = [
+            ["943 476 5928", "This is not a valid NHS number. Check each digit and try again"],
+            ["943 476 592", "An NHS number is 10 digits long"],
+            ["943-476-59x7", "An NHS number has numbers only, with spaces if you like"],
+            ["", "Enter an NHS number"],
+        ];
+        for (const [typed, message] of cases) {
+            await input.fill(typed);
+            await form.getByRole("button", { name: "Find by NHS number" }).click();
+            await expect(input).toBeFocused();
+            await expect(input).toHaveValue(typed);
+            await expect(input).toHaveAttribute("aria-invalid", "true");
+            await expect(input).toHaveAccessibleDescription(message);
+            await expect(page.getByRole("table", { name: "Matching patients" })).toHaveCount(0);
+        }
+        // Valid, but nobody here has it.
+        await input.fill("943 476 5900");
+        await form.getByRole("button", { name: "Find by NHS number" }).click();
+        await expect(page.getByRole("heading", { name: "No patients match" })).toBeFocused();
+        await expect(input).not.toHaveAttribute("aria-invalid");
+        await expect(page).toHaveURL(/\/find-patient$/);
+    });
+
     test("a single match is listed with two identifiers and not opened", async ({ page }) => {
         await page.goto("/find-patient");
         await page.getByLabel("Family name").fill("Okafor");

@@ -196,6 +196,8 @@ EXTRA_TARGETS = {
         "lily-design-system-vue-headless-identifiers/components/national-identifiers.ts",
         "lily-design-system-angular-headless-identifiers/components/national-identifiers.ts",
         "lily-design-system-web-components-headless-identifiers/lib/national-identifiers.ts",
+        # The find-a-patient example's NHS-number lookup (tasks.md P59-T2).
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/national-identifiers.ts",
     ],
     "national-identifiers.test.ts": [
         "lily-design-system-svelte-headless-identifiers/components/national-identifiers.test.ts",
