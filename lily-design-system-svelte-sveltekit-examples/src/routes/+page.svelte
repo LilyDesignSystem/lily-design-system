@@ -94,6 +94,12 @@
                 "Applied, confirmed and waiting kept apart; two applicants for the last place; a safe public preview",
         },
         {
+            href: "/referral-pathway",
+            title: "Referral Pathway",
+            description:
+                "Who is responsible from referral to discharge, a declined transfer, and a result after discharge",
+        },
+        {
             href: "/registration",
             title: "Registration",
             description:
