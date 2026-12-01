@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ is a monorepo holding a canonical 661-component catalog and tools, plus 225 implementation subprojects — 10 headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 example apps and 196 helper packages (one top-level subproject each) — together with the `@lilydesignsystem/themes` package, the `lilydesignsystem.github.io` docs site, and 27 Claude Skill packages. Packages publish from this monorepo; only the docs site is pushed to its own repository.
+**Summary.** Lily™ is a monorepo holding a canonical 661-component catalog and tools, plus 268 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 196 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
 
 ## Scope
 
@@ -24,13 +24,14 @@ It does not cover the vision or scope split (see [overview](../overview/index.md
 lily-design-system/                              ← canonical catalog + tools
 ├── AGENTS.md, AGENTS/*.md                       ← modular reference docs (AGENTS.md is the single AI file; CLAUDE.md was retired 2026-09-19)
 ├── components.tsv                               ← canonical 661-component list
-├── components/{slug}/                           ← per-component docs (608 dirs: index.md, README.md → index.md, AGENTS.md, spec/index.md)
+├── components/{slug}/                           ← per-component docs (661 dirs: index.md, README.md → index.md, AGENTS.md, spec/index.md)
 ├── component-variants.json                      ← curated extra demo states (bin/generate-examples)
 ├── css-style-sheet-template.css                 ← class-hook stylesheet template
 ├── themes/                                      ← 65 reference theme stylesheets (+ tokens/)
 ├── bin/                                         ← scaffolding, listing, sync, generators, test, publish
 ├── spec/index.md, spec/{topic}/index.md         ← spec + modular topic docs
-├── lily-design-system-{framework}-headless/     ← 9 headless libraries: html, svelte, react, vue, angular, blazor, nunjucks, web-components, alpine
+├── lily-design-system-{framework}-headless/     ← 10 web headless libraries: html, svelte, react, vue, angular, blazor, nunjucks, web-components, alpine, solid
+├── lily-design-system-{framework}-headless-identifiers/ ← 10 national-identifier add-ons (188 components each)
 ├── lily-design-system-{framework}-{package}/    ← 196 helper packages, one subproject each (bin/list-helper-packages <framework>)
 ├── lily-design-system-html-css-js-examples/     ← examples: vanilla HTML+CSS+JS
 ├── lily-design-system-svelte-sveltekit-examples/ ← examples: SvelteKit
@@ -40,9 +41,12 @@ lily-design-system/                              ← canonical catalog + tools
 ├── lily-design-system-blazor-web-examples/      ← examples: Blazor Web
 ├── lily-design-system-nunjucks-eleventy-examples/ ← examples: Nunjucks + Eleventy
 ├── lily-design-system-alpine-examples/          ← examples: Alpine.js (static site)
+├── lily-design-system-solid-examples/           ← examples: Solid (Vite SPA)
+├── lily-design-system-{swift,kotlin,maui}/      ← 3 native mobile libraries (+ swift-examples, maui-examples)
 ├── lily-design-system-themes/                   ← @lilydesignsystem/themes (npm): packages the root themes/
 ├── lily-design-system-locale-translations/      ← @lilydesignsystem/locale-translations (npm): label packs, zone names, locale data
-├── lily-design-system-*-skill/                  ← 27 Claude Skill packages (see agent-skills)
+├── lily-design-system-pattern-testers/          ← @lilydesignsystem/pattern-testers (npm): APG pattern testers
+├── lily-design-system-*-skill/                  ← 35 Claude Skill packages & task playbooks (see agent-skills)
 └── lilydesignsystem.github.io/                  ← the docs site (SvelteKit, GitHub Pages)
 ```
 
@@ -62,7 +66,7 @@ lily-design-system/                              ← canonical catalog + tools
 
 Each headless library has a national identifiers add-on beside it, `lily-design-system-{framework}-headless-identifiers`
 (npm `@lilydesignsystem/{framework}-headless-identifiers`, NuGet `LilyDesignSystem.Blazor.Headless.Identifiers`), holding
-the 164 identifier components the headless library no longer ships (2026-11-18,
+the 188 national personal identifier components the headless library no longer ships (2026-11-18,
 [headless-identifiers](../headless-identifiers/index.md)).
 
 Headless libraries ship unstyled, accessible components; example apps demonstrate them with a full stylesheet and the three required routes (see [examples](../examples/index.md)).
@@ -74,18 +78,18 @@ A 9th headless library, `@lilydesignsystem/alpine-headless` (added 2026-10-21, f
 ## Helper packages
 
 Every framework's helpers are top-level subprojects, one per package (`lily-design-system-{framework}-{package}`). Each
-of the eight frameworks (Svelte, React, Vue, Angular, HTML, Web Components, Nunjucks, Blazor) ships the same 20 packages
-(2026-10-30, `bin/list-helper-packages <framework>`):
+of the nine full-helper frameworks (Svelte, React, Vue, Angular, HTML, Web Components, Nunjucks, Blazor, Solid) ships the same 21 packages
+(`bin/list-helper-packages <framework>`):
 
-- the eleven `*-picker` helpers: theme, locale, text-size, motion, share, search, link, menu, settings, time-zone and
-  date-time (88 packages in all);
+- the twelve `*-picker` helpers: theme, locale, text-size, motion, share, search, link, menu, settings, time-zone,
+  date-time, and color;
 - `picker-bar`, which composes link, search, theme, locale, the optional time-zone, text-size and share pickers;
 - the grid-like helpers `data-grid`, `kanban-board`, `calendar` and `gantt-chart`, and `filter` (a filter builder);
 - `markdown-editor` and `org-editor` (added 2026-10-24): a textarea with a toolbar that writes Markdown or Emacs Org text;
 - `locale-translations`: the label packs, CLDR zone names and locale data for that framework.
 
-That is 160 packages; Nunjucks adds `nunjucks-listbox-behavior` (161), and Alpine.js ships six (168). The
-framework-neutral `lily-design-system-locale-translations` and `lily-design-system-themes` packages are counted
+That is 189 packages; Nunjucks adds `nunjucks-listbox-behavior` (190), and Alpine.js ships six (196 helper packages in all). The
+framework-neutral `lily-design-system-locale-translations`, `lily-design-system-pattern-testers`, and `lily-design-system-themes` packages are counted
 separately. See [helpers](../helpers/index.md).
 
 Every framework's helpers are one top-level subproject per package instead of one catalog (Svelte first, the other seven the same day, 2026-10-10; see [helpers](../helpers/index.md#where-the-helpers-live)). For Svelte: `lily-design-system-svelte-data-grid` moved out of `lily-design-system-svelte-helpers` on 2026-10-09, the other fourteen on 2026-10-10, and the catalog was deleted ([list](../helpers/index.md#svelte-helper-packages)). Each has its own `package.json` devDependencies, `pnpm-lock.yaml`, vite/vitest config, `build.js` and `AGENTS/`; depends on `@lilydesignsystem/svelte-headless` and, for `picker-bar`, `gantt-chart` and `calendar`, on sibling packages, all resolved in local dev/test from their built `dist/`; is built in the order `bin/list-helper-packages svelte` prints; and is published by `bin/publish-helpers` and tested by the CI `helper-packages` job.
@@ -116,7 +120,7 @@ Packages are published from this repository to npm and NuGet; see [trusted-publi
 
 ## Required files per component directory
 
-Every `components/{slug}/` directory (608 of them) carries:
+Every `components/{slug}/` directory (661 of them) carries:
 
 | File            | Purpose                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------- |
@@ -127,10 +131,10 @@ Every `components/{slug}/` directory (608 of them) carries:
 
 ## Acceptance criteria
 
-- [x] All 10 headless libraries and 9 example apps exist at the documented paths.
+- [x] All 10 headless libraries and 9 web example apps exist at the documented paths.
 - [x] `@lilydesignsystem/web-components-headless` exists at the documented path and its `spec/index.md` states its final (2026-09-06: 456/491; 626/661 as of 2026-10-25 — the full achievable scope) accounting.
-- [x] Helper packages exist for all eight frameworks, one top-level subproject each (167 in all; the per-framework catalogs were dissolved into them 2026-10-10).
-- [x] All 608 component directories carry the required component files (`index.md`, `README.md` symlink, `AGENTS.md`, `spec/index.md`; `CLAUDE.md` was retired 2026-09-19).
+- [x] Helper packages exist across all ten web frameworks, one top-level subproject each (196 helper packages in all; the per-framework catalogs were dissolved into them 2026-10-10).
+- [x] All 661 component directories carry the required component files (`index.md`, `README.md` symlink, `AGENTS.md`, `spec/index.md`; `CLAUDE.md` was retired 2026-09-19).
 - [x] Every subproject carries `index.md`, `README.md` symlink, `AGENTS.md`, and spec/plan/tasks.
 - [x] `AGENTS.md` / `AGENTS/*.md` are canonical at the root and rsynced (not symlinked) into subprojects.
 - [x] Retired 2026-10-10: subprojects are no longer pushed to standalone repositories; the mirrors were deleted and `bin/git-subtree-push` removed. Only the docs site is still a subtree, pushed by `make publish-github-pages`.

@@ -1,4 +1,10 @@
-# Lily Design System™ — Improvement Plan
+# Lily Design System™ — Improvement Plan (Historical Snapshot)
+
+> **Historical document:** The current-state snapshot and phased initiative in
+> this file were last verified on **2026-10-25** and are preserved for context
+> only. For current catalog, theme, package, and conformance facts, see the
+> living specification in [spec/index.md](spec/index.md), the active task
+> checklist in [tasks.md](tasks.md), and [CHANGELOG.md](CHANGELOG.md).
 
 Plan for major improvements across capabilities, functionality, release
 engineering, accessibility assurance, documentation, and examples.

@@ -46,7 +46,6 @@ Say so in your own assurance record rather than assume.
 | No shipped software bill of materials           | Generate one from your own build (below).                                                             | P41-T5b                   |
 | Release provenance is not uniform across forges | Read what [SECURITY.md](../../SECURITY.md) states for each registry, and verify packages you install. | P41-T5b                   |
 | No penetration test                             | The threat model is a design document, not a test result.                                             |                           |
-| A known gap in stored-value checking            | Several pickers apply a stored value as written; the risk needs script on your own origin first.      | [P35-T6](../../tasks.md)  |
 | Machine-drafted translations                    | 63 of the 64 label packs are not reviewed by a native speaker. Do not ship one to users unreviewed.   | P41-T1                    |
 | One maintainer, no support contract             | Plan for continuity: pin versions, keep a copy, be ready to fork. The licences allow it.              |                           |
 

@@ -63,7 +63,7 @@ coding agents.
 - [special-files-for-public-repos](special-files-for-public-repos/index.md): The top-level files every subproject carries, copy-vs-generate, the sync tooling.
 - [dependabot](dependabot/index.md): Repo-level security updates: the grouped-weekly-PR `.github/dependabot.yml`, 44 entries.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
-- [agent-skills](agent-skills/index.md): The 30 Claude Skills: `lily-design-system-skill` (end-user), `lily-design-system-maintainer-skill` (maintainer), nine framework umbrellas, eighteen headless/helpers skills and the Alpine headless skill.
+- [agent-skills](agent-skills/index.md): The 35 Claude Skills: `lily-design-system-skill` (end-user), `lily-design-system-maintainer-skill` (maintainer), nine framework umbrellas, eighteen headless/helpers skills, the Alpine headless skill, the .NET MAUI skill, and four task playbooks.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
 - [lessons](lessons/index.md): What Lily took from reviews of other systems (coss ui, ShardsUI, Bootstrap, daisyUI, chanhdai, detent, Stephcraft, DHCW, a survey of 18 design systems, openEHR, OpenEMR, ZoBlocks, Magic UI, OpenMRS, Retool, commercial health records, Alla Kholmatova's book, openehr-rust), each a topic of planned work and what was declined.
 - [healthcare-ui](healthcare-ui/index.md): Planned work from research into clinical software (2026-11-13): `observation-view`, `allergy-record-list`, `medication-view`, `decision-support-card` (CDS Hooks), `early-warning-score-view`, `age-view`, a clinical formatting module, patient banner rules, five clinical example pages and an adopter guide; and what is declined (clinical logic, drug and terminology data, licensed scales).
@@ -109,7 +109,7 @@ committing.
 - **Internationalisable**: every user-facing string is supplied by the consumer.
 - **Worldwide, not national**: the target is every country, region and federation, not just the United States or the United Kingdom. Any standard, protocol, convention, locale or the like Lily adopts must offer equitable capabilities for countries, regions and federations worldwide. The NHS UK reference styling is a default visual reference, never a scope limit.
 - **Framework-plural**: same catalog implemented across HTML, Svelte, React, Vue,
-  Angular, Blazor, and Nunjucks.
+  Angular, Blazor, Nunjucks, Web Components, Alpine.js, and Solid (plus early-stage Swift, Kotlin, and .NET MAUI mobile libraries).
 - **CSS-strategy-agnostic**: works with semantic CSS, utility CSS (Tailwind), or
   no CSS at all.
 
@@ -118,19 +118,17 @@ committing.
 ### In scope
 
 - A canonical catalog of 661 components (`components.tsv`).
-- Seven full-catalog headless component libraries: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks (Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06) — plus an 8th, native-custom-element one (Web Components, added 2026-09-03) at its full achievable scope since 2026-09-06: 602 of 637, the remaining 35 permanently excluded by a real architectural limitation, not backlog.
-- Seven example applications: HTML+CSS+JS, SvelteKit, Next.js, Nuxt.js,
-  Angular Analog, Blazor Web, Nunjucks Eleventy — plus an eighth, the Alpine.js
-  example app (`lily-design-system-alpine-examples`, 2026-10-21).
+- Eight full-catalog headless component libraries: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid (Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06) — plus native custom elements (Web Components, added 2026-09-03) at its full achievable scope: 626 of 661, the remaining 35 permanently excluded by a real architectural limitation, not backlog, and Alpine.js headless (661/661 as snippets + plugin).
+- Nine web example applications: HTML+CSS+JS, SvelteKit, Next.js, Nuxt.js,
+  Angular Analog, Blazor Web, Nunjucks Eleventy, Alpine.js, and Solid (plus native Swift and .NET MAUI example apps).
 - A CSS style-sheet template (`css-style-sheet-template.css`) declaring every
   component class hook.
 - Component documentation per component (`components/{slug}/index.md`,
   `AGENTS.md`, `spec/index.md`).
-- Helper packages for all eight frameworks, one top-level subproject per
-  package (since 2026-10-10) — each framework shipping the
+- Helper packages across ten frameworks (196 helper packages in all), one top-level subproject per
+  package (since 2026-10-10) — each of the nine full-helper frameworks shipping the
   `theme-picker`, `locale-picker`, `text-size-picker`, `motion-picker`,
-  `share-picker`, `search-picker`, `link-picker`, `menu-picker`, `settings-picker`, `time-zone-picker`, and `date-time-picker` helper packages —
-  88 `*-picker` packages in all.
+  `share-picker`, `search-picker`, `link-picker`, `menu-picker`, `settings-picker`, `time-zone-picker`, `date-time-picker`, and `color-picker` helpers, plus `picker-bar`, `data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`, `markdown-editor`, `org-editor`, and `locale-translations` (Nunjucks adds `listbox-behavior`; Alpine ships six helpers).
 - A `themes/` directory of 65 ready-to-use reference theme stylesheets.
 - Tooling for listing, scaffolding, syncing, and testing components across
   subprojects (`bin/`).
@@ -154,9 +152,9 @@ The repository root holds the canonical catalog and tools
 8 full-catalog headless libraries (Solid since 2026-11-17), 1 headless library at its full
 achievable scope (Web Components, 626/661), 1 Alpine.js headless library
 (661/661 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
-473 core components while its 164 national identifiers are a separate add-on package (10
-`-headless-identifiers` subprojects; [spec/headless-identifiers](headless-identifiers/index.md)), 9 example apps (Solid
-since 2026-11-18) and 196 helper packages, one top-level
+473 core components while its 188 national personal identifier components are a separate add-on package (10
+`-headless-identifiers` subprojects; [spec/headless-identifiers](headless-identifiers/index.md)), 9 web example apps (Solid
+since 2026-11-18; plus Swift and .NET MAUI native example apps) and 196 helper packages, one top-level
 subproject each (the per-framework catalogs were dissolved into them 2026-10-10;
 `bin/list-helper-packages <framework>`). Packages publish from this
 monorepo; the per-subproject subtree mirrors were deleted 2026-10-10, and
@@ -166,17 +164,17 @@ multi-forge source hosting: [spec/architecture/](architecture/index.md).
 
 ### The three subproject layers
 
-- **Headless** (7 full-catalog subprojects + 1 at its full achievable
-  scope) — framework libraries mirroring the full 661-component catalog
-  (Web Components mirrors 597 of it): unstyled, accessible, zero CSS.
-- **Examples** (8 subprojects) — complete styled reference applications
+- **Headless** (9 full-catalog subprojects + 1 at its full achievable
+  scope, plus 10 `-headless-identifiers` add-ons) — framework libraries mirroring the full 661-component catalog
+  (Web Components mirrors 626 of it): unstyled, accessible, zero CSS.
+- **Examples** (9 web subprojects + 2 native mobile apps) — complete styled reference applications
   demonstrating every component with the NHS UK visual reference.
-- **Helpers** (168 top-level packages) — opinionated packages,
+- **Helpers** (196 helper packages) — opinionated packages,
   each owning one complete interaction end to end: `theme-picker`,
-  `locale-picker`, `text-size-picker`, `motion-picker` (icon button +
+  `locale-picker`, `text-size-picker`, `motion-picker`, `time-zone-picker` (icon button +
   APG listbox, own a user preference), `share-picker`, `search-picker`, `link-picker`, `menu-picker` and `settings-picker`
-  (actions), and `date-time-picker` (a form value) — 88 `*-picker`
-  packages, SSR-safe, Svelte canonical. See [spec/helpers/](helpers/index.md).
+  (actions), `date-time-picker` and `color-picker` (form values), `picker-bar`, the grid-like helpers, editors, and `locale-translations` —
+  SSR-safe, Svelte canonical. See [spec/helpers/](helpers/index.md).
 
 ### Required files
 
@@ -224,7 +222,7 @@ Themes live in example CSS and the optional `ThemeProvider` (flat token
 object → `--theme-{path}` custom properties; variants via `data-theme`).
 The headless layer bakes in no colour, spacing, typography, or
 breakpoints — the forbidden-literal list is in the AGENTS file. The
-root [`themes/`](../themes/) directory ships 63 ready-to-use reference
+root [`themes/`](../themes/) directory ships 65 ready-to-use reference theme
 stylesheets (NHS England/Scotland/Wales patient + practitioner
 variants, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and
 general-purpose themes) that the `theme-picker` helper loads at runtime
@@ -484,14 +482,10 @@ shapes and the exact viewport sizes: [spec/testing/index.md](testing/index.md).
 
 ### 11.7 Storybook coverage
 
-633 / 633 stories in svelte, react, vue, html, nunjucks, angular (6
-of 7 full-catalog headless libraries, and the Web Components
-catalog ships 602/602, its full achievable scope); Blazor deliberately
-has none — there is no
+661 / 661 stories in svelte, react, vue, html, nunjucks, angular (and 626 / 626 in Web Components, its full achievable scope); Solid and Blazor have none — there is no
 idiomatic `@storybook/blazor`, and bUnit + `dotnet watch` covers the
 same exploration use case. Angular uses the webpack-based
-`@storybook/angular` builder rather than Vite. Re-verified clean
-2026-09-02 by story-file presence. Full table:
+`@storybook/angular` builder rather than Vite. Full table:
 [spec/testing/index.md](testing/index.md).
 
 ### 11.8 Open backlog
@@ -513,9 +507,9 @@ The full release-by-release record lives in
 [CHANGELOG.md](../CHANGELOG.md) (and §14.1 highlights). Summary of the
 completed epochs:
 
-- **Catalog & infrastructure** — canonical list (now 633), CSS
-  class-hook template, `bin/` toolchain, modular AGENTS docs, all 7
-  headless + 7 example + 7 helper subprojects.
+- **Catalog & infrastructure** — canonical list (661 components), CSS
+  class-hook template, `bin/` toolchain, modular AGENTS docs, all 10
+  web headless libraries + 10 identifier add-ons + 9 web example apps + 196 helper packages.
 - **Per-component docs** — all components carry `index.md` with
   When-to-Use / When-Not-to-Use guidance (NHS-researched where an NHS
   equivalent exists), plus canonical `AGENTS.md` metadata and a
@@ -551,7 +545,7 @@ Long-term: versioned releases per subproject npm/NuGet package
 - Package: lily
 - Version: 0.9.0
 - Created: 2025-08-09
-- Updated: 2026-11-03
+- Updated: 2026-11-30
 - License: `MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0`
   (SPDX expression; or contact for other terms). See
   [LICENSE.md](../LICENSE.md) — it is the single source of truth, and every

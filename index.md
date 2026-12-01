@@ -19,9 +19,10 @@ example app's stylesheet and bare:
 Lily targets WCAG 2.2 AAA — and says precisely what that does and does not
 mean in the [accessibility statement](docs/accessibility-statement.md).
 
-Packages publish with npm provenance today; long-lived registry tokens are
-slated for replacement by [Trusted Publishing](spec/trusted-publishing/index.md)
-once it covers every forge and registry this project treats as a peer.
+Real npm and NuGet publishes run exclusively through GitHub Actions
+(`.github/workflows/publish.yml`) inside a human-approved `production`
+environment using OIDC [Trusted Publishing](spec/trusted-publishing/index.md)
+and npm provenance (no long-lived registry tokens in CI).
 
 The living specification is [spec/index.md](spec/index.md). The modular reference docs are in
 [AGENTS.md](AGENTS.md) and [AGENTS/](AGENTS/). For a topic-by-topic walkthrough,
@@ -32,26 +33,28 @@ labelled field and a button, and add a theme, in any of the ten frameworks.
 
 ## How the pieces fit
 
-Lily is a stack of layers, each owning one job: the **catalog** (661 named components, `components.tsv`), **headless** libraries (the catalog as unstyled, accessible components in nine frameworks), **helpers** (packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter), **themes** (65 stylesheets), **examples** (styled apps, one per framework) and **skills** (instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
+Lily is a stack of layers, each owning one job: the **catalog** (661 named components, `components.tsv` — 473 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (65 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
 
 ## AI agent support
 
-Thirty-four [Claude Skills](https://code.claude.com/docs/en/skills) give an AI
+Thirty-five [Claude Skills](https://code.claude.com/docs/en/skills) give an AI
 coding agent a curated entry point:
 [lily-design-system-skill](lily-design-system-skill) for people
 building _with_ Lily (concepts, naming, composition patterns),
 [lily-design-system-maintainer-skill](lily-design-system-maintainer-skill)
 for people working _on_ this monorepo (required files, `bin/` tooling,
-the spec-driven workflow), eight framework-umbrella skills
+the spec-driven workflow), nine framework-umbrella skills
 (`{framework}-skill`) that map a framework's headless/helpers/example-app
-subprojects and point down into the more specific skills, and sixteen
+subprojects and point down into the more specific skills, eighteen
 framework-specific skills — one `{framework}-headless-skill` and one
 `{framework}-helpers-skill` per framework family (angular, blazor, html,
-nunjucks, react, svelte, vue, web-components) — each scoped to exactly
-the one real subproject it covers, plus
+nunjucks, react, solid, svelte, vue, web-components) — each scoped to exactly
+the one real subproject it covers,
 [lily-design-system-alpine-headless-skill](lily-design-system-alpine-headless-skill)
-for the Alpine.js catalog, plus four task playbooks for installation, adding a
-component, theme authoring, and Bootstrap migration. All 34 live at this monorepo's root (their
+for the Alpine.js catalog,
+[lily-design-system-maui-skill](lily-design-system-maui-skill) for .NET MAUI,
+plus four task playbooks for installation, adding a
+component, theme authoring, and Bootstrap migration. All 35 live at this monorepo's root (their
 standalone mirror repositories were retired on 2026-10-10). See
 [spec/agent-skills/](spec/agent-skills/index.md) for the full list, or
 the docs site's [Lily + Claude Code](https://lilydesignsystem.com/skills/)
@@ -64,9 +67,9 @@ publishes its own pair at its own root with site-appropriate links. See
 [spec/llms-json-and-llms-txt/](spec/llms-json-and-llms-txt/index.md).
 
 How AI tools are actually used to build this project — disclosure, human
-oversight, quality controls, and the standing authorization for an agentic
-Claude Code session to decide a specific release is ready and publish it for
-real — is [AI_STATEMENT.md](AI_STATEMENT.md) and
+oversight, quality controls, and the rule that AI sessions may prepare
+releases and dry-runs but never push real packages without human approval —
+is in [AI_STATEMENT.md](AI_STATEMENT.md) and
 [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority, not this section.
 
 ## Examples
@@ -81,8 +84,10 @@ Batteries-included web examples that demonstrate components in real apps:
 - [Blazor Web examples](lily-design-system-blazor-web-examples)
 - [Nunjucks Eleventy examples](lily-design-system-nunjucks-eleventy-examples)
 - [Alpine.js examples](lily-design-system-alpine-examples)
+- [Solid examples](lily-design-system-solid-examples)
+- Native mobile examples: [Swift examples](lily-design-system-swift-examples), [.NET MAUI examples](lily-design-system-maui-examples)
 
-Headless versions if you want to use components with all your own styles:
+Headless versions if you want to use components with all your own styles (each ships the 473 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
 
 - [HTML headless](lily-design-system-html-headless)
 - [Svelte headless](lily-design-system-svelte-headless)
@@ -91,16 +96,18 @@ Headless versions if you want to use components with all your own styles:
 - [Angular headless](lily-design-system-angular-headless)
 - [Blazor headless](lily-design-system-blazor-headless)
 - [Nunjucks headless](lily-design-system-nunjucks-headless)
-- [Web Components headless](lily-design-system-web-components-headless) — an 8th catalog at its full achievable scope (626 of 661; the remaining 35 are permanently excluded, not backlog)
-- [Alpine.js headless](lily-design-system-alpine-headless) — a 9th catalog, added 2026-10-21: all 661 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`, not yet published), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
+- [Solid headless](lily-design-system-solid-headless)
+- [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (626 of 661; the remaining 35 are permanently excluded, not backlog)
+- [Alpine.js headless](lily-design-system-alpine-headless) — all 661 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
+- Native mobile libraries (early-stage clinical/core subset): [Swift](lily-design-system-swift), [Kotlin](lily-design-system-kotlin), [.NET MAUI](lily-design-system-maui)
 
 ## Helpers
 
 Small, opinionated helper packages for every framework, one top-level
 subproject each.
-Each of the eight frameworks ships eleven `*-picker` helpers — 88 packages in all — plus `picker-bar`, the grid-like `data-grid`, `kanban-board`,
-`gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, `color-picker`, and `locale-translations` (21 per framework; with
-`nunjucks-listbox-behavior` and the six Alpine.js packages, 175 helper packages in all), and each owns one complete interaction end to end:
+Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components, Solid) ships twelve `*-picker` helpers (including `color-picker`) plus `picker-bar`, the grid-like `data-grid`, `kanban-board`,
+`gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, and `locale-translations` (21 per framework; with
+`nunjucks-listbox-behavior` and the six Alpine.js packages, 196 helper packages in all), and each owns one complete interaction end to end:
 
 - **theme-picker**, **locale-picker**, **text-size-picker**, **motion-picker**
   and **time-zone-picker** own a user preference: selection, DOM application (`data-theme`,
@@ -302,7 +309,7 @@ Each of the eight frameworks ships eleven `*-picker` helpers — 88 packages in 
 
 ## Themes
 
-The [themes/](themes) directory ships 63 standalone reference theme
+The [themes/](themes) directory ships 65 standalone reference theme
 stylesheets that target the Lily™ class hooks — NHS England, NHS Scotland,
 and NHS Wales (patient and practitioner variants), GOV.UK GDS, USWDS,
 Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose light/dark themes.

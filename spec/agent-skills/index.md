@@ -33,17 +33,17 @@ full-subproject treatment — see "Naming-split retirement" and
   `lily-design-system-add-component`, `lily-design-system-theme`, and
   `lily-design-system-migrate-from-bootstrap`. These cut across framework
   tiers and lead an agent through one complete job.
-- Eight framework-umbrella skills, `lily-design-system-{framework}-skill`,
-  one per framework family — see "The eight framework-umbrella skills"
+- Nine framework-umbrella skills, `lily-design-system-{framework}-skill`,
+  one per framework family (including Solid) — see "The framework-umbrella skills"
   below. Each ties together the up-to-three real subprojects for that
   framework (headless library, helper packages, example app) and points
   down into the two more specific sibling skills below rather than
   duplicating them.
-- Sixteen framework-specific skills, `lily-design-system-{framework}-headless-skill`
-  and `lily-design-system-{framework}-helpers-skill` for each of the eight
-  framework families — see "The sixteen framework-specific skills" below —
-  plus `lily-design-system-alpine-headless-skill` for the ninth, Alpine.js
-  headless catalog (it also covers the four Alpine helpers and the example app; no separate helpers-skill yet).
+- Eighteen framework-specific skills, `lily-design-system-{framework}-headless-skill`
+  and `lily-design-system-{framework}-helpers-skill` for each of the nine
+  framework families (including Solid), plus `lily-design-system-alpine-headless-skill`
+  for the Alpine.js headless catalog (covering its six Alpine helpers and example app;
+  no separate helpers-skill yet) and `lily-design-system-maui-skill` for .NET MAUI.
 - Each skill's own `SKILL.md` (the Claude Skill entry point: YAML
   frontmatter with `name`/`description`/`license`, then Markdown
   instructions) and any `reference/*.md` files it loads on demand.
@@ -327,10 +327,9 @@ subproject's remote carries remains a maintainer step.
 - [x] (Retired 2026-10-10, repositories deleted.) A real `.git-subtree-push` remote was configured and the first push
       happened, GitHub-only, for all twenty-six skills (the original
       eighteen on 2026-09-04, the eight framework-umbrella ones on
-      2026-09-05).
-- [ ] GitLab and Codeberg remotes for any of the twenty-six skills — not
-      done for any of them; blocked on API tokens this environment does
-      not hold (`gh` covers GitHub only).
+      2026-09-05). Per-skill GitLab/Codeberg remotes were retired with the
+      standalone subtree repositories on 2026-10-10; the monorepo's `origin`
+      fans out to all three forges.
 
 ## Related topics
 
@@ -340,7 +339,7 @@ subproject's remote carries remains a maintainer step.
   other AI-guidance file pair from the same original work session.
 - [special-files-for-public-repos](../special-files-for-public-repos/index.md) —
   the 14-file contract every skill carries.
-- [helpers](../helpers/index.md) — the six `*-picker` contracts every
+- [helpers](../helpers/index.md) — the twelve `*-picker` and grid/editor helper contracts every
   helpers-skill points into.
 - [examples](../examples/index.md) — the required-routes contract every
   framework-umbrella skill's example-app section describes.

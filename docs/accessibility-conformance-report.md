@@ -6,9 +6,9 @@
 
 _Generated from [core.json](../spec/competitive-position/core.json); do not edit. Plan: [spec/competitive-position](../spec/competitive-position/index.md) item 7._
 
-**Name of Product/Version:** Lily Design System headless component libraries (Svelte, React, Vue, Angular, HTML, Web Components, Nunjucks, Blazor) and the five helper packages, at the commit this report was generated from; each package's version is in its own manifest.
+**Name of Product/Version:** Lily Design System headless component libraries (Svelte, React, Vue, Angular, HTML, Web Components, Nunjucks, Blazor, Alpine.js, Solid) and the helper packages, at the commit this report was generated from; each package's version is in its own manifest.
 
-**Report Date:** 2026-11-29
+**Report Date:** 2026-11-30
 
 **Product Description:** Headless (unstyled) UI components with a shared contract per component (`components/<slug>/AGENTS.md`). This report covers only the Lily Core candidates listed below, not the whole catalog.
 
@@ -22,7 +22,7 @@ _Generated from [core.json](../spec/competitive-position/core.json); do not edit
 - A cell reads "Supports" only when every candidate has the linked evidence for that criterion; it reads "Partially Supports" or "Does Not Support" only from a recorded screen-reader failure. Everything else reads "Not Evaluated", even where partial automated evidence exists, because automated tests evaluate a minority of any success criterion.
 - WCAG 2.2 removed 4.1.1 Parsing as obsolete, so it is not reported.
 
-**Evaluation Methods Used:** Automated only, so far. Per-library unit suites (keyboard and ARIA-state tests, found by the heuristic in [docs/core.md](core.md#entry-criteria)); Playwright e2e in the example apps (Chromium only); an axe-core sweep of every component demo page in the SvelteKit app (`e2e/axe-catalog.spec.ts`, WCAG 2.0/2.1 A+AA and 2.2 AA rule sets), which is not used as evidence for any cell below because an axe pass shows the absence of the defects axe detects, not conformance. The [screen-reader matrix](screen-reader-matrix.md) has no results recorded.
+**Evaluation Methods Used:** Automated only, so far. Per-library unit suites (keyboard and ARIA-state tests, found by the heuristic in [docs/core.md](core.md#entry-criteria)); Playwright e2e in the example apps (Chromium, Firefox, and WebKit for the cross-browser suites; see [docs/supported-browsers.md](supported-browsers.md)); an axe-core sweep of every component demo page in the SvelteKit app (`e2e/axe-catalog.spec.ts`, WCAG 2.0/2.1 A+AA and 2.2 AA rule sets), which is not used as evidence for any cell below because an axe pass shows the absence of the defects axe detects, not conformance. The [screen-reader matrix](screen-reader-matrix.md) has no results recorded.
 
 ## Applicable Standards/Guidelines
 

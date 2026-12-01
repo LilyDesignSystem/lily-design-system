@@ -1,6 +1,6 @@
 # WAI-ARIA assessment of the full catalog — Lily Design System™
 
-_Measured across all 608 components, with the tables generated from the tests ([P25](../tasks.md)). Per-component data: [aria-assessment.tsv](aria-assessment.tsv). Work
+_Measured across all 661 components, with the tables generated from the tests ([P25](../tasks.md)). Per-component data: [aria-assessment.tsv](aria-assessment.tsv). Work
 that follows from it: [tasks.md](../tasks.md) Phase 25._
 
 **Verdict: Lily is not WAI-ARIA compliant, and no component can yet be shown to be.** No screen reader has been used on any component, and most have incomplete keyboard or ARIA test evidence, per the tables below, which `bin/generate-core` keeps current. WAI-ARIA has no certification; this is a
@@ -8,7 +8,7 @@ self-assessment of evidence, not an audit.
 
 ## Result
 
-Each component is in the first band it falls into, so the bands add up to 608.
+Each component is in the first band it falls into, so the bands add up to 661.
 
 <!-- prettier-ignore-start -->
 <!-- BEGIN generated: bin/generate-core -->
@@ -88,7 +88,7 @@ Of the 86 custom-key widgets, these have a key test in at most one library.
 ## Reproduce
 
 `bin/generate-core` writes the tables above and `aria-assessment.tsv` from the tests, and `--check` (in `bin/test`) fails when they are stale. Band 1 comes from
-`lily-design-system-nunjucks-eleventy-examples/e2e/axe-sweep.allow.json`; that spec runs axe on all 608 pages, with popups forced open, and contrast in the default and dark themes.
+`lily-design-system-nunjucks-eleventy-examples/e2e/axe-sweep.allow.json`; that spec runs axe on all 661 pages, with popups forced open, and contrast in the default and dark themes.
 
 ---
 

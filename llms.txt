@@ -1,9 +1,9 @@
 # Lily Design System™
 
 > Free, open-source, headless design system: a canonical catalog of 661
-> accessible components implemented across seven frameworks (HTML, Svelte,
-> React, Vue, Angular, Blazor, Nunjucks) plus Web Components and Alpine.js catalogs, paired
-> with fully styled example apps that demonstrate the same catalog end to end.
+> accessible components implemented across ten web frameworks (HTML, Svelte,
+> React, Vue, Angular, Blazor, Nunjucks, Web Components, Alpine.js, Solid), paired
+> with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.
 
 This is the canonical monorepo. The living specification is `spec/`,
 entered via `spec/index.md`; binding design-principle rules for AI coding
@@ -18,11 +18,11 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   criteria, roadmap. Links out to one `spec/{topic}/index.md` per topic.
 - [spec/glossary/index.md](spec/glossary/index.md): the words Lily uses for its own parts, one sentence each.
 - [docs/building-your-design-system.md](docs/building-your-design-system.md): how to build your own design system on Lily, step by step.
-- [AGENTS.md](AGENTS.md): binding design-principle rules; loads every file
-  under `AGENTS/`.
+- [AGENTS.md](AGENTS.md): binding design-principle rules; loads `spec/index.md`
+  and the core `AGENTS/*.md` files.
 - [README.md](README.md): human-readable project overview.
 - [PHI.md](PHI.md): what Lily does with patient data, for a privacy or security review.
-- [components.tsv](components.tsv): the canonical 609-component catalog —
+- [components.tsv](components.tsv): the canonical 661-component catalog —
   one row per component: slug, PascalCase name, description.
 - [CHANGELOG.md](CHANGELOG.md): full change history, with the reasoning
   behind each change.
@@ -36,44 +36,43 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [AGENTS/internationalization.md](AGENTS/internationalization.md): no
   hardcoded user-facing strings, stable text-prop names.
 - [AGENTS/theme.md](AGENTS/theme.md): token shape, the headless
-  forbidden-literal list, the 63 reference theme stylesheets.
+  forbidden-literal list, the 65 reference theme stylesheets.
 - [AGENTS/responsive.md](AGENTS/responsive.md): mobile first, intrinsic
   sizing, `rem` breakpoints, reflow at 320px and 400% zoom.
 - [AGENTS/components.md](AGENTS/components.md): suffix-to-HTML-element
   mapping, compound name-family patterns, composition templates.
-- [AGENTS/helpers.md](AGENTS/helpers.md): the eleven picker helpers
-  (theme, locale, text-size, motion, share, search, link, menu, settings, time-zone, date-time), picker-bar,
+- [AGENTS/helpers.md](AGENTS/helpers.md): the twelve picker helpers
+  (theme, locale, text-size, motion, share, search, link, menu, settings, time-zone, date-time, color), picker-bar,
   the tooltip contract, the label packs and the grid-like helper rules.
 - [AGENTS/citations.md](AGENTS/citations.md): design systems and headless
   libraries Lily learns from.
-- [AGENTS/lily.md](AGENTS/lily.md): the full subproject list (9
-  headless, 8 example, 175 helper packages), the Generated files table and
+- [AGENTS/lily.md](AGENTS/lily.md): the full subproject list (10
+  headless, 10 identifier add-ons, 9 web + 2 native examples, 196 helper packages), the Generated files table and
   the `bin/` tool reference.
 
 ## Specification topics (spec/)
 
 - [spec/architecture/index.md](spec/architecture/index.md): monorepo
-  layout, the 192 implementation subprojects, required files per
+  layout, the implementation subprojects, required files per
   subproject/component.
-- [spec/components/index.md](spec/components/index.md): the 609-component
+- [spec/components/index.md](spec/components/index.md): the 661-component
   catalog in depth, per-component documentation requirements.
 - [spec/testing/index.md](spec/testing/index.md): per-framework test
   suites, Storybook coverage, Playwright e2e, axe, responsive sweep.
 - [spec/national-identifiers/index.md](spec/national-identifiers/index.md):
-  the 164 national personal identifier components, validation algorithms.
-- [spec/helpers/index.md](spec/helpers/index.md): the eleven `*-picker`
+  the 188 national personal identifier components, validation algorithms.
+- [spec/helpers/index.md](spec/helpers/index.md): the twelve `*-picker`
   helper contracts in full, picker-bar, the tooltip contract, and the data-grid,
   kanban-board, gantt-chart, calendar and filter contracts.
 - [spec/label-packs/index.md](spec/label-packs/index.md): the 64 per-locale
   `labels` packs (English plus 63 unreviewed drafts), their loaders for every
   catalog and the checks that keep them in step.
-- [spec/frameworks/index.md](spec/frameworks/index.md): the seven
-  framework pairs (and the unpaired Web Components catalog), per-framework
-  file shapes, the copy-pattern; Alpine.js is documented in its own
-  subproject's `spec/index.md`.
-- [spec/agent-skills/index.md](spec/agent-skills/index.md): the 30 Claude
+- [spec/frameworks/index.md](spec/frameworks/index.md): the framework
+  pairs (plus Web Components, Alpine.js, and Solid), per-framework
+  file shapes, and the copy-pattern.
+- [spec/agent-skills/index.md](spec/agent-skills/index.md): the 35 Claude
   Skills (end-user, maintainer, nine framework umbrellas, eighteen
-  headless/helpers skills, and the Alpine.js headless skill).
+  headless/helpers skills, Alpine headless, .NET MAUI, and four task playbooks).
 - [spec/examples/index.md](spec/examples/index.md): the example apps and the
   demonstration-page contract (live demo, variants, real usage example).
 - [spec/tooling/index.md](spec/tooling/index.md): the `bin/` scripts, sync
@@ -88,12 +87,12 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [lily-design-system-svelte-sveltekit-examples](lily-design-system-svelte-sveltekit-examples/index.md):
   fully styled reference app for the same catalog.
 - [Svelte helper packages](spec/helpers/index.md#svelte-helper-packages):
-  the canonical helpers, one top-level subproject each — the eleven pickers,
-  picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (20 packages).
+  the canonical helpers, one top-level subproject each — the twelve pickers,
+  picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages).
 - [@lilydesignsystem/alpine-headless](lily-design-system-alpine-headless/index.md):
   all 661 components as Alpine.js snippets plus one plugin.
-- The other headless, example and helper subprojects (184 in all, for
-  React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components and
+- The other headless, identifier, example, and helper subprojects (for
+  React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components, Solid, and
   Alpine.js) follow the same shape — see [AGENTS/lily.md](AGENTS/lily.md) for the full list.
 - [lily-design-system-skill](lily-design-system-skill/SKILL.md): general-purpose Claude Skill
   explaining Lily concepts and usage to people building *with* the system.
@@ -107,7 +106,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   HTML tag and category (content, forms, navigation, tables, …).
 - [css-style-sheet-template.css](css-style-sheet-template.css): one CSS
   class hook declared per catalog component.
-- [themes/](themes/): 63 ready-to-use reference theme stylesheets (NHS
+- [themes/](themes/): 65 ready-to-use reference theme stylesheets (NHS
   England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel).
 - [component-variants.json](component-variants.json): hand-curated extra demo
   states rendered on every demonstration page (`bin/generate-examples`).

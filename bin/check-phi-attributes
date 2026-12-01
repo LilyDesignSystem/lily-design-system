@@ -2,18 +2,19 @@
 """bin/check-phi-attributes — phi-attributes.tsv names every attribute of a healthcare component that a prop fills (P48-T1).
 
 PHI.md tells a privacy reviewer which attributes may hold patient data, because a session-replay or analytics tool may record
-attributes it would mask as text. This reads the markup of the Svelte components (canonical) whose index.md links the
-healthcare guide, and those already in the file, and fails when a bound attribute is missing from phi-attributes.tsv, or when a
-row names an attribute the component does not bind. Attributes that cannot hold a record's value (class, handlers, relations
-between elements) are skipped. It reads source, not a rendered page: a value reaching an attribute through a spread
-(consumer-given attributes) or a child component is not seen.
+attributes it would mask as text. This checks the Svelte components (canonical, including script setAttribute calls) for exact
+bidirectional parity with phi-attributes.tsv, and additionally scans the React, Solid, Vue, Angular, Blazor, and Web Components
+ports to ensure no port binds an undocumented PHI-bearing attribute missing from phi-attributes.tsv. Attributes that cannot
+hold a record's value (class, handlers, relations between elements) are skipped. It reads source, not a rendered page: a value
+reaching an attribute through a spread (consumer-given attributes) or a child component is not seen.
 """
 import os
 import re
 import sys
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = re.compile(r"^(class|this|id|on[a-z]+|aria-(controls|expanded|labelledby|describedby|invalid)|commandfor|popovertarget|tabindex|type|required|open|heading|section)$")
+SKIP = re.compile(r"^(class|className|this|id|key|ref|for|htmlFor|name|on[a-zA-Z]+|aria-(controls|expanded|haspopup|labelledby|describedby|invalid|hidden|live|atomic)|commandfor|popovertarget|tabindex|tabIndex|type|required|open|heading|section|style|slot|part|data-context|data-lily-.*)$")
+PHI_LIKE = r"(data-[a-z-]+|aria-[a-z-]+|datetime|value|min|max|low|high|optimum|title|lang|href|src|alt|placeholder)"
 
 
 def read(path):
@@ -34,13 +35,53 @@ for slug in sorted(slugs):
     if name is None or not os.path.exists(os.path.join(TOP, path)):
         errors.append(f"{slug}: no Svelte component")
         continue
-    markup = re.sub(r"<!--.*?-->|<script.*?</script>", "", read(path), flags=re.S)
+    src = read(path)
+    markup = re.sub(r"<!--.*?-->|<script.*?</script>", "", src, flags=re.S)
     attributes = set(re.findall(r'(?<![\w-])([a-z][a-z-]*)=(?:\{|"[^"]*\{)', markup))
+    attributes |= set(re.findall(r'setAttribute\(\s*["\']([a-z][a-z-]*)["\']', src))
     bound |= {(slug, a) for a in attributes if not SKIP.match(a)}
 errors += [f"{s}: {a} is filled from a prop but not in phi-attributes.tsv" for s, a in sorted(bound - listed)]
 errors += [f"{s}: {a} is in phi-attributes.tsv but the component does not bind it" for s, a in sorted(listed - bound)]
+
+# Cross-catalog port guard: no React, Solid, Vue, Angular, Blazor, or Web Components port may bind an undocumented PHI-like attribute.
+PORTS = [
+    ("react", "lily-design-system-react-headless/components/{name}/{name}.tsx", "jsx"),
+    ("solid", "lily-design-system-solid-headless/components/{name}/{name}.tsx", "jsx"),
+    ("vue", "lily-design-system-vue-headless/components/{name}/{name}.vue", "vue"),
+    ("angular", "lily-design-system-angular-headless/components/{name}/{name}.ts", "ng"),
+    ("blazor", "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/{name}.razor", "blazor"),
+    ("web-components", "lily-design-system-web-components-headless/components/{slug}.ts", "wc"),
+]
+for fw, tmpl, mode in PORTS:
+    for slug in sorted(slugs):
+        name = names.get(slug)
+        if not name:
+            continue
+        path = tmpl.format(name=name, slug=slug)
+        if not os.path.exists(os.path.join(TOP, path)):
+            continue
+        txt = read(path)
+        if mode == "jsx":
+            attrs = set(re.findall(rf"(?<![\w-]){PHI_LIKE}=\s*\{{", txt))
+        elif mode == "vue":
+            m = re.search(r"<template>(.*?)</template>", txt, re.S)
+            attrs = set(re.findall(rf":{PHI_LIKE}=", m.group(1) if m else ""))
+        elif mode == "ng":
+            m = re.search(r"template:\s*`(.*?)`", txt, re.S)
+            attrs = set(re.findall(rf"\[(?:attr\.)?{PHI_LIKE}\]", m.group(1) if m else ""))
+        elif mode == "blazor":
+            t = re.sub(r"@code\s*\{.*", "", txt, flags=re.S)
+            attrs = set(re.findall(rf'(?<![\w-]){PHI_LIKE}="@', t))
+        elif mode == "wc":
+            attrs = set(re.findall(rf'setAttribute\(\s*["\']{PHI_LIKE}["\']', txt))
+        else:
+            attrs = set()
+        for a in sorted(attrs):
+            if not SKIP.match(a) and (slug, a) not in listed:
+                errors.append(f"{fw}/{slug}: {a} is filled from a prop but not in phi-attributes.tsv")
+
 for e in errors:
     print(f"check-phi-attributes: {e}", file=sys.stderr)
 if not errors:
-    print(f"check-phi-attributes: {len(listed)} attributes of {len(slugs)} components: OK")
+    print(f"check-phi-attributes: {len(listed)} attributes of {len(slugs)} components across 7 catalogs: OK")
 sys.exit(1 if errors else 0)

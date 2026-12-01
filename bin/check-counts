@@ -29,16 +29,23 @@ const helpers = ["svelte", "react", "vue", "angular", "html", "web-components", 
     .reduce((a, b) => a + b, 0);
 
 const RULES = [
-    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component catalog)|catalog of (\d+) components/g },
+    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component catalog)|catalog of (\d+) components|"component_count":\s*(\d+)/g },
     { name: "core components", want: components - national, re: /(\d+) core components/g },
-    { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier components/g },
-    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?theme(?:s\b| stylesheets)|(\d+) `themes\/`/g },
+    { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)/g },
+    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) `themes\/`/g },
     { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
     { name: "helper packages", want: helpers, re: /(\d+) helper packages/g },
 ];
 
-const files = ["spec/index.md", ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f)];
-const DATED = /\b20\d\d-\d\d-\d\d\b/;
+const files = [
+    "spec/index.md",
+    "llms.txt",
+    "llms.json",
+    "lilydesignsystem.github.io/static/llms.txt",
+    "lilydesignsystem.github.io/static/llms.json",
+    ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
+];
+const DATED = /\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s–-]+20\d\d\b/i;
 const failures = [];
 for (const file of files) {
     read(file)
@@ -46,7 +53,7 @@ for (const file of files) {
         .forEach((line, i) => {
             for (const rule of RULES) {
                 for (const m of line.matchAll(rule.re)) {
-                    const n = Number(m[1] ?? m[2]);
+                    const n = Number(m[1] ?? m[2] ?? m[3]);
                     if (n === rule.want) continue;
                     // A count just after a date is a dated record of what was true then.
                     if (DATED.test(line.slice(Math.max(0, m.index - 90), m.index))) continue;

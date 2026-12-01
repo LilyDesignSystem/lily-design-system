@@ -32,7 +32,7 @@ page that shows a record. Corrected 2026-11-24: this page used to answer "No".
   theme styles: `datetime` (a date of birth, an onset), `data-duration` (an age), `data-interpretation`, `data-severity`, a
   `<meter>`'s value, an email address or telephone number in a link. The whole list for the components made for health records
   is [phi-attributes.tsv](phi-attributes.tsv), and `bin/check-phi-attributes` (in `bin/test`) fails when one is missing. It reads
-  the Svelte source, which the other catalogs follow; it does not see attributes you pass through yourself.
+  the Svelte, React, Solid, Vue, Angular, Blazor, and Web Components sources; it does not see attributes you pass through yourself.
 - **Form inputs.** A value you give an input may be in its `value` attribute, as in any HTML page, and always is when a server
   renders it: render identifier inputs empty, or mask them. The Web Components identifier inputs are the exception: they keep
   what they hold in no attribute, and still submit and reset (HC-I3).

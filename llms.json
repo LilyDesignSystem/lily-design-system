@@ -1,12 +1,12 @@
 {
   "name": "Lily Design System",
   "trademark": "Lily™ and Lily Design System™ are trademarks.",
-  "summary": "Free, open-source, headless design system: a canonical catalog of 607 accessible components implemented across seven frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks) plus Web Components and Alpine.js catalogs, paired with fully styled example apps that demonstrate the same catalog end to end.",
+  "summary": "Free, open-source, headless design system: a canonical catalog of 661 accessible components implemented across ten web frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components, Alpine.js, Solid), paired with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.",
   "description": "This is the canonical monorepo. The living specification is spec/, entered via spec/index.md; binding design-principle rules for AI coding agents live in AGENTS.md and AGENTS/*.md. Public documentation and the searchable component catalog are published at the documentation_site URL below.",
   "canonical_repository": "https://github.com/LilyDesignSystem/lily-design-system",
   "documentation_site": "https://lilydesignsystem.com/",
   "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0",
-  "component_count": 583,
+  "component_count": 661,
   "sections": [
     {
       "title": "Start here",
@@ -29,7 +29,7 @@
         {
           "title": "AGENTS.md",
           "url": "AGENTS.md",
-          "description": "Binding design-principle rules; loads every file under `AGENTS/`."
+          "description": "Binding design-principle rules; loads `spec/index.md` and the core `AGENTS/*.md` files."
         },
         {
           "title": "README.md",
@@ -39,12 +39,12 @@
         {
           "title": "PHI.md",
           "url": "PHI.md",
-          "description": "What Lily does with patient data, for a privacy or security review: no network requests, no telemetry, no values in errors or attributes."
+          "description": "What Lily does with patient data, for a privacy or security review: no network requests, no telemetry, no values in error messages, and the full list of DOM attributes that can carry patient data."
         },
         {
           "title": "components.tsv",
           "url": "components.tsv",
-          "description": "The canonical 607-component catalog — one row per component: slug, PascalCase name, description."
+          "description": "The canonical 661-component catalog — one row per component: slug, PascalCase name, description."
         },
         {
           "title": "CHANGELOG.md",
@@ -74,7 +74,7 @@
         {
           "title": "AGENTS/theme.md",
           "url": "AGENTS/theme.md",
-          "description": "Token shape, the headless forbidden-literal list, the 63 reference theme stylesheets."
+          "description": "Token shape, the headless forbidden-literal list, the 65 reference theme stylesheets."
         },
         {
           "title": "AGENTS/responsive.md",
@@ -89,7 +89,7 @@
         {
           "title": "AGENTS/helpers.md",
           "url": "AGENTS/helpers.md",
-          "description": "The eleven picker helpers (theme, locale, text-size, motion, share, search, link, menu, settings, time-zone, date-time), picker-bar, the tooltip contract, the label packs and the grid-like helper rules."
+          "description": "The twelve picker helpers (theme, locale, text-size, motion, share, search, link, menu, settings, time-zone, date-time, color), picker-bar, the tooltip contract, the label packs and the grid-like helper rules."
         },
         {
           "title": "AGENTS/citations.md",
@@ -99,7 +99,7 @@
         {
           "title": "AGENTS/lily.md",
           "url": "AGENTS/lily.md",
-          "description": "The full subproject list (9 headless, 8 example, 167 helper packages), the Generated files table and the `bin/` tool reference."
+          "description": "The full subproject list (10 headless, 10 identifier add-ons, 9 web + 2 native examples, 196 helper packages), the Generated files table and the `bin/` tool reference."
         }
       ]
     },
@@ -109,12 +109,12 @@
         {
           "title": "spec/architecture/index.md",
           "url": "spec/architecture/index.md",
-          "description": "Monorepo layout, the 184 implementation subprojects, required files per subproject/component."
+          "description": "Monorepo layout, the implementation subprojects, required files per subproject/component."
         },
         {
           "title": "spec/components/index.md",
           "url": "spec/components/index.md",
-          "description": "The 607-component catalog in depth, per-component documentation requirements."
+          "description": "The 661-component catalog in depth, per-component documentation requirements."
         },
         {
           "title": "spec/testing/index.md",
@@ -124,12 +124,12 @@
         {
           "title": "spec/national-identifiers/index.md",
           "url": "spec/national-identifiers/index.md",
-          "description": "The 164 national personal identifier components, validation algorithms."
+          "description": "The 188 national personal identifier components, validation algorithms."
         },
         {
           "title": "spec/helpers/index.md",
           "url": "spec/helpers/index.md",
-          "description": "The eleven `*-picker` helper contracts in full, picker-bar, the tooltip contract, and the data-grid, kanban-board, gantt-chart, calendar and filter contracts."
+          "description": "The twelve `*-picker` helper contracts in full, picker-bar, the tooltip contract, and the data-grid, kanban-board, gantt-chart, calendar and filter contracts."
         },
         {
           "title": "spec/label-packs/index.md",
@@ -139,12 +139,12 @@
         {
           "title": "spec/frameworks/index.md",
           "url": "spec/frameworks/index.md",
-          "description": "The seven framework pairs (and the unpaired Web Components catalog), per-framework file shapes, the copy-pattern; Alpine.js is documented in its own subproject's `spec/index.md`."
+          "description": "The framework pairs (plus Web Components, Alpine.js, and Solid), per-framework file shapes, and the copy-pattern."
         },
         {
           "title": "spec/agent-skills/index.md",
           "url": "spec/agent-skills/index.md",
-          "description": "The 30 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, and the Alpine.js headless skill)."
+          "description": "The 35 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, Alpine headless, .NET MAUI, and four task playbooks)."
         },
         {
           "title": "spec/examples/index.md",
@@ -179,12 +179,12 @@
         {
           "title": "Svelte helper packages",
           "url": "spec/helpers/index.md#svelte-helper-packages",
-          "description": "The canonical helpers, one top-level subproject each — the eleven pickers, picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (20 packages)."
+          "description": "The canonical helpers, one top-level subproject each — the twelve pickers, picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages)."
         },
         {
           "title": "@lilydesignsystem/alpine-headless",
           "url": "lily-design-system-alpine-headless/index.md",
-          "description": "All 607 components as Alpine.js snippets plus one plugin."
+          "description": "All 661 components as Alpine.js snippets plus one plugin."
         },
         {
           "title": "lily-design-system-skill",
@@ -197,7 +197,7 @@
           "description": "Technical Claude Skill for maintainers working on this monorepo."
         }
       ],
-      "note": "The other headless, example and helper subprojects (184 in all, for React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components and Alpine.js) follow the same shape — see AGENTS/lily.md for the full list."
+      "note": "The other headless, identifier, example, and helper subprojects (for React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components, Solid, and Alpine.js) follow the same shape — see AGENTS/lily.md for the full list."
     },
     {
       "title": "Optional",
@@ -220,7 +220,7 @@
         {
           "title": "themes/",
           "url": "themes/",
-          "description": "63 ready-to-use reference theme stylesheets (NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel)."
+          "description": "65 ready-to-use reference theme stylesheets (NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel)."
         },
         {
           "title": "component-variants.json",

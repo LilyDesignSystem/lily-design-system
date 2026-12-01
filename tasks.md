@@ -5090,54 +5090,6 @@ T6 are props the types accept that lose meaning in text. The order the audit giv
 - [ ] **P55-T7 One evidence account.** The ACR says Chromium only while Core counts cross-engine runs: generate both from the same
       evidence, configured apart from executed. Add T2 to T5 to the worked hazard log with an owner and the affected release.
 
-## Phase 56 — Lessons from the DHCW design system factory (2026-11-26)
-
-The [factory source review](spec/lessons/dhcw-design-system-factory/index.md) records the release used by the agents, the evidence
-available in the public checkout and how to evaluate these pilots in Lily.
-
-DHCW's proof of concept takes a service request through nine Claude Code roles. Each role names its inputs, its output and
-who uses it next. The accessibility reviewer records checks a person still owes. The tester starts from the agreed scenarios
-and checks whether a regression test fails on the baseline and passes on the change. The factory has agent definitions,
-templates and two tool hooks. It has no `SKILL.md` files. [Factory workflow at 44adb5c](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/AGENTS.md)
-
-Lily already has component contracts, a component proposal form, task-shaped skills (P22-T7) and an opt-in Git pre-push check
-(P24-T3). Start with one existing service example where a maintainer can compare the intended journey with observed behaviour.
-Nine sequential handoffs, a second wireframe renderer and a patch-only development workflow would add maintenance to routine
-changes. Trial the dedicated agent and hook only where they help someone complete a specific job.
-
-- [ ] **P56-T1 Pilot a skill for composing a service journey.** Add a `lily-design-system-compose-journey/SKILL.md` playbook
-      following [Lily's skill conventions](spec/agent-skills/index.md). Try it on [Book an appointment](docs/patterns/book-an-appointment.md).
-      Its brief should name the user's goal, why they might go back, failure and recovery states, who supplies the words in
-      each locale, and what the service can truthfully confirm. Map each state to existing catalog components and the
-      SvelteKit example. Send a genuine component gap through the existing proposal form. **Verify** a contributor can follow
-      the playbook from the brief to the rendered validation, change-answer and confirmation states using synthetic data.
-      [DHCW brief template](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/templates/brief.md)
-- [ ] **P56-T2 Trace each pilot scenario to evidence.** In the appointment pattern, give each scenario a stable name and
-      link it to the exact Playwright test, a manual check with its result or outstanding status, or a responsibility of the
-      adopting service. Start with focus after validation, values retained on “Change”, and the delivery claim from P54-T3.
-      **Verify** one behavioural regression in a scratch copy fails the named test and restoring the behaviour passes it.
-      A reviewer can also locate the outstanding screen-reader check and the service evidence needed for a delivery claim.
-      [DHCW tester instructions](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/agents/tesni-test.md)
-- [ ] **P56-T2a Review one booking error in English and Welsh.** Alongside T2, record the field label, inline error, summary link
-      and recovery action for one booking validation state. Identify the service or label pack that supplies each string.
-      **Verify** the summary and field give the same instruction and the link reaches the field. Record the Welsh reviewer's name
-      and review date, or mark the wording as awaiting review. P41-T1 tracks the reusable pack.
-- [ ] **P56-T3 Trial one read-only accessibility review agent.** After T2, try `.claude/agents/accessibility-reviewer.md`
-      as a thin entry point to a review procedure in the existing maintainer skill. Give it the component contract, changed
-      example, diff and test results. Ask for findings by file and state, observed keyboard and focus behaviour, and manual
-      checks still owed under Lily's accessibility guidance. **Verify** on paired good and deliberately regressed examples.
-      The reviewer should identify the broken focus transition, cite the evidence and leave the files untouched. Try the
-      same procedure directly from the skill before deciding whether a dedicated agent file earns its upkeep.
-      [DHCW accessibility reviewer](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/agents/ceri-contrast.md)
-- [ ] **P56-T4 Trial an opt-in hook for edits to generated copies.** DHCW attaches its hooks to the developer and tester
-      roles. Its path check covers file-editing tools and explicitly leaves shell writes outside its scope. Try a narrower
-      Lily use in `.claude/hooks/` during component maintenance. When an editor targets a generated docs-site component
-      Markdown copy, point to the canonical file and the generator in [Lily's generated-files table](AGENTS/lily.md#generated-files).
-      **Verify** with fixture edit events for the site's button contract, its source at `components/button/AGENTS.md`, and an
-      unrelated file. Only the site copy should prompt with the source path and `bin/sync-site-component-docs`. With the
-      hook disabled, make the copy stale in a scratch checkout and confirm `bin/sync-site-component-docs --check` catches it.
-      [DHCW write hook](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/hooks/restrict-writes.js) · [Hook tests](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/templates/dev/test-hooks.js)
-
 ## Phase 56 — .NET MAUI (2026-11-26)
 
 Requested by the maintainer: a .NET MAUI implementation "on par with Blazor, React, Vue". Topic and decisions:
@@ -5209,6 +5161,75 @@ and synthetic records with Lily’s existing SvelteKit examples. Start with the 
       name and a mixed-case surname particle to the shared fixture. Normalize the query and stored comparison keys together.
       **Verify** case variants and canonically equivalent Unicode spellings find the same record, and its row, accessible link
       name and summary preserve the original spelling. Keep the same-name fixtures and their identity checks.
+
+<a id="phase-56--lessons-from-the-dhcw-design-system-factory-2026-11-26"></a>
+
+## Phase 60 — Lessons from the DHCW design system factory (2026-11-26)
+
+The four original factory proposals moved here from Phase 56 when that number was also used for .NET MAUI.
+The [factory source review](spec/lessons/dhcw-design-system-factory/index.md) records the release used by the agents, the evidence
+available in the public checkout and how to evaluate these pilots in Lily.
+
+DHCW's proof of concept takes a service request through nine Claude Code roles. Each role names its inputs, its output and
+who uses it next. The accessibility reviewer records checks a person still owes. The tester starts from the agreed scenarios
+and checks whether a regression test fails on the baseline and passes on the change. The factory has agent definitions,
+templates and two tool hooks. It has no `SKILL.md` files. [Factory workflow at 44adb5c](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/AGENTS.md)
+
+Lily already has component contracts, a component proposal form, task-shaped skills (P22-T7) and an opt-in Git pre-push check
+(P24-T3). Start with one existing service example where a maintainer can compare the intended journey with observed behaviour.
+Nine sequential handoffs, a second wireframe renderer and a patch-only development workflow would add maintenance to routine
+changes. Trial the dedicated agent and hook only where they help someone complete a specific job.
+
+- [ ] **P60-T1 Pilot a skill for composing a service journey.** Add a `lily-design-system-compose-journey/SKILL.md` playbook
+      following [Lily's skill conventions](spec/agent-skills/index.md). Try it on [Book an appointment](docs/patterns/book-an-appointment.md).
+      Its brief should name the user's goal, why they might go back, failure and recovery states, who supplies the words in
+      each locale, and what the service can truthfully confirm. Map each state to existing catalog components and the
+      SvelteKit example. Send a genuine component gap through the existing proposal form. **Verify** a contributor can follow
+      the playbook from the brief to the rendered validation, change-answer and confirmation states using synthetic data.
+      [DHCW brief template](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/templates/brief.md)
+- [ ] **P60-T2 Trace each pilot scenario to evidence.** In the appointment pattern, give each scenario a stable name and
+      link it to the exact Playwright test, a manual check with its result or outstanding status, or a responsibility of the
+      adopting service. Start with focus after validation, values retained on “Change”, and the delivery claim from P54-T3.
+      **Verify** one behavioural regression in a scratch copy fails the named test and restoring the behaviour passes it.
+      A reviewer can also locate the outstanding screen-reader check and the service evidence needed for a delivery claim.
+      [DHCW tester instructions](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/agents/tesni-test.md)
+- [ ] **P60-T2a Review one booking error in English and Welsh.** Alongside T2, record the field label, inline error, summary link
+      and recovery action for one booking validation state. Identify the service or label pack that supplies each string.
+      **Verify** the summary and field give the same instruction and the link reaches the field. Record the Welsh reviewer's name
+      and review date, or mark the wording as awaiting review. P41-T1 tracks the reusable pack.
+- [ ] **P60-T3 Trial one read-only accessibility review agent.** After T2, try `.claude/agents/accessibility-reviewer.md`
+      as a thin entry point to a review procedure in the existing maintainer skill. Give it the component contract, changed
+      example, diff and test results. Ask for findings by file and state, observed keyboard and focus behaviour, and manual
+      checks still owed under Lily's accessibility guidance. **Verify** on paired good and deliberately regressed examples.
+      The reviewer should identify the broken focus transition, cite the evidence and leave the files untouched. Try the
+      same procedure directly from the skill before deciding whether a dedicated agent file earns its upkeep.
+      [DHCW accessibility reviewer](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/agents/ceri-contrast.md)
+- [ ] **P60-T4 Trial an opt-in hook for edits to generated copies.** DHCW attaches its hooks to the developer and tester
+      roles. Its path check covers file-editing tools and explicitly leaves shell writes outside its scope. Try a narrower
+      Lily use in `.claude/hooks/` during component maintenance. When an editor targets a generated docs-site component
+      Markdown copy, point to the canonical file and the generator in [Lily's generated-files table](AGENTS/lily.md#generated-files).
+      **Verify** with fixture edit events for the site's button contract, its source at `components/button/AGENTS.md`, and an
+      unrelated file. Only the site copy should prompt with the source path and `bin/sync-site-component-docs`. With the
+      hook disabled, make the copy stale in a scratch checkout and confirm `bin/sync-site-component-docs --check` catches it.
+      [DHCW write hook](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/.claude/hooks/restrict-writes.js) · [Hook tests](https://github.com/DHCW-Digital-Health-and-Care-Wales/dhcw-design-system-factory/blob/44adb5c848efd4060a75e41767cf95abaa892eb3/templates/dev/test-hooks.js)
+
+## Phase 61 — Lessons from the Common User Interface (2026-11-26)
+
+The [source review](spec/lessons/giussepe198/common-user-interface/index.md) compares archived NHS CUI guidance and
+its independent React implementation with Lily’s SvelteKit examples. Start with the time scale in the observations chart.
+
+- [ ] **P61-T1 Plot observations by elapsed time.** In `/observations-chart`, derive each x coordinate from the reading’s
+      timestamp and include irregular intervals in the fixture. Cite GTAB-085 beside the browser test. **Verify** that
+      06:00, 07:00 and 10:00 produce horizontal gaps in a 1:3 ratio, and revealing a later reading keeps the plotted
+      positions, table times and latest-reading description consistent.
+- [ ] **P61-T2 Rehearse returning from a historical ward list.** Give `/ward-board` a read-only synthetic snapshot with
+      its ward, effective date and time visible. **Verify** by keyboard that marking a bed free on the current board leaves
+      the historical bed and its summary at their earlier values. The historical view offers no cleaning action. Returning
+      restores the current count and focus to the control that opened the snapshot.
+- [ ] **P61-T3 Review an ambiguous dictated reading before confirming it.** Compose a local SvelteKit rehearsal with a
+      scripted transcript, two labelled candidates, manual entry and a separate confirmation. **Verify** by keyboard that
+      15 and 50 breaths/min start unselected, the user can type a correction, and choosing, editing or cancelling leaves the
+      chart unchanged. Confirming adds exactly one reading with the reviewed value and unit. Use synthetic input throughout.
 
 ## Phase 62 — A pre-operative assessment tutorial (2026-11-27)
 

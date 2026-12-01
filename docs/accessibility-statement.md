@@ -1,6 +1,6 @@
 # Accessibility statement — Lily Design System™
 
-_Last reviewed 2026-08-28. This statement changes in the same commit as
+_Last reviewed 2026-11-30. This statement changes in the same commit as
 the practice it describes._
 
 Lily **targets WCAG 2.2 AAA** and follows the WAI-ARIA Authoring
@@ -17,7 +17,7 @@ project's standing rule is that no artifact may claim WCAG
 | Every component renders its canonical semantic element, ARIA attributes, and class hooks | Per-framework unit suites asserting rendered DOM (15,000+ cases across seven frameworks; counts in [spec §11.4](../spec/index.md))                                                                                                                                                                                                                    | Continuous (CI)                                      |
 | Every component demo page is axe-clean in the SvelteKit app                              | The full-catalog sweep (`e2e/axe-catalog.spec.ts`), last run 2026-10-29 over 582 pages in Chromium, Firefox and WebKit: one failure in all three (`switch-button`, a demo-text contrast defect since fixed in the demo, not re-run); plus per-app axe baselines on home, catalog, and composed routes — rule sets WCAG 2.0 A+AA, 2.1 A+AA, **2.2 AA** | Baselined 2026-08-27; per-app suites in the e2e runs |
 | Keyboard contracts for interactive components                                            | Documented per component in `components/{slug}/AGENTS.md`; exercised by unit suites and, for the helpers, by real-browser Playwright specs                                                                                                                                                                                                            | Continuous                                           |
-| Touch targets meet WCAG 2.2 target-size (2.5.8) on themed pages                          | A shared floor in all 63 themes, checked by the axe 2.2 rule set in every sweep                                                                                                                                                                                                                                                                       | Continuous                                           |
+| Touch targets meet WCAG 2.2 target-size (2.5.8) on themed pages                          | A shared floor in all 65 themes, checked by the axe 2.2 rule set in every sweep                                                                                                                                                                                                                                                                       | Continuous                                           |
 | No hardcoded user-facing strings; `lang`/`dir` application                               | The i18n rules in [AGENTS/internationalization.md](../AGENTS/internationalization.md); locale-picker e2e asserts `lang` and the RTL flip in the seven original example apps                                                                                                                                                                           | Continuous                                           |
 | Skip-link, landmarks, no horizontal overflow at four viewports                           | Responsive sweeps per example app                                                                                                                                                                                                                                                                                                                     | Continuous                                           |
 
@@ -31,12 +31,14 @@ Stated because a statement without this section is marketing:
 - **AAA-specific criteria are not systematically tested.** The axe rule
   sets run A/AA. AAA criteria (enhanced contrast 1.4.6, no-timing,
   context-sensitive help, and others) are design intents, not verified
-  properties. There is no dedicated high-contrast theme yet
-  ([spec/theme](../spec/theme/index.md) records this gap).
+  properties. Dedicated high-contrast themes (`light-high-contrast` and
+  `dark-high-contrast`) meet AAA (7:1) across all measured token pairs,
+  but across all 65 reference themes 280 of 910 token pairs fall below
+  AAA ([docs/theme-contrast.md](theme-contrast.md)).
 - **Screen-reader behaviour is largely untested.** Unit suites assert
   ARIA attributes, not what VoiceOver, NVDA, or JAWS actually announce;
-  the [screen-reader matrix](screen-reader-matrix.md) has 0 of its 120
-  cells filled (2026-10-30), so [Lily Core](core.md) has no members.
+  the [screen-reader matrix](screen-reader-matrix.md) has 0 of its 222
+  cells filled (2026-11-30), so [Lily Core](core.md) has no members.
   This project has shipped green suites over real defects more than
   once — a picker frozen at `aria-expanded="true"`, radio buttons that
   were text inputs to AT — and each is written up in

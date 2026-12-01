@@ -8,6 +8,7 @@ allergy-record-list-item	data-severity	the severity of a reaction
 allergy-record-list-item	data-verification-status	whether a problem or allergy is confirmed
 allergy-record-list-item	datetime	the date, time or duration shown (a date of birth, an onset)
 body-map	checked	the answer chosen
+body-map	data-selected	whether an anatomical drawing shape is chosen
 body-map	value	the result, the option chosen or the region selected
 context-menu	aria-label	the app's own label, which may name the patient or the record
 date-time-view	aria-label	the app's own label, which may name the patient or the record
