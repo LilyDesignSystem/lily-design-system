@@ -39,7 +39,8 @@
     <BackLink href="/">Back to examples</BackLink>
 
     <Banner type="info">
-        <strong>System update:</strong> Scheduled maintenance tonight at 22:00.
+        <!-- One paragraph: the banner is a flex row, so a bare <strong> beside text would be its own squeezed item (P49-T19). -->
+        <p><strong>System update:</strong> Scheduled maintenance tonight at 22:00.</p>
     </Banner>
 
     <Notification label="New notification">

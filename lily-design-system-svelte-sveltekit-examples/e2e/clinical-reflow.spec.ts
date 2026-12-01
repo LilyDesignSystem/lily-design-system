@@ -4,6 +4,8 @@ import { test, expect } from "@playwright/test";
 // these pages scrolled sideways at 320px, and the flow board showed 09:00 as "09:0" over "0" at every width.
 
 const ROUTES = [
+    // Not clinical, but its banner split "System" at 320px until its text was one paragraph (P49-T19).
+    "/dashboard",
     "/find-patient",
     "/flow-board",
     "/handover",

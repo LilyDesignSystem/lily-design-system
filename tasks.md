@@ -4762,7 +4762,7 @@ and unreleased; T8 to T13 are open, and T9 to T12 need people.
       locally), and every browser spec weekly (`example-browser-suites.yml`). Neither has run on GitHub yet.)_
 - [x] **P49-T18 A clinical value split across lines; clinical pages that scroll sideways.** _(2026-11-25: themes, six pages, and
       `e2e/clinical-reflow.spec.ts` in three engines, which fails 9 ways on the old pages and 9 on the old themes. Its first run on Linux found Handover 43px too wide in WebKit: a plain select as wide as its longest name; fixed, with a long-name test.)_
-- [ ] **P49-T19 Words and numbers that still split at 320px.** _(2026-11-25: five `/search-and-filter` pages put their table in a
+- [x] **P49-T19 Words and numbers that still split at 320px.** _(2026-12-01: the last two were one cause: a `banner` is a flex row in every theme, so a bare `<strong>` or `<span>` beside text became its own squeezed flex item and broke mid-word. The SvelteKit, HTML and Nunjucks dashboards now put the banner's text in one `<p>`; React, Vue and Blazor had plain text, one item already. The clinical-reflow measure finds no broken word on the three dashboards at 320, 768 and 1280px, and `/dashboard` joins SvelteKit's `e2e/clinical-reflow.spec.ts`.)_ _(2026-11-25: five `/search-and-filter` pages put their table in a
       scroller, measured in three engines; the Nunjucks pages were right, once rebuilt.)_ Left: "System" in SvelteKit's dashboard
       banner, "remaining" in HTML's. Decided 2026-11-25: themes keep plain cells whole. At every width it made ordinary tables scroll a
       320px page sideways (HTML's data-table demo, with words 30 percent longer), so it applies from 48rem; below that, for the maintainer.
