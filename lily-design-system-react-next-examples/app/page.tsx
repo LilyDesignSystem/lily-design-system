@@ -34,6 +34,12 @@ const examples = [
             "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you",
     },
     {
+        href: "/flow-board",
+        title: "Clinic Flow Board",
+        description:
+            "Statuses and an overdue wait in words, nothing animated, updated only on Refresh",
+    },
+    {
         href: "/navigation-and-menus",
         title: "Navigation and Menus",
         description: "NavigationMenu, MenuBar, ToolBar, HamburgerMenu",

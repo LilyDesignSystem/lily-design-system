@@ -75,6 +75,7 @@ const composedPages = [
     "/dialog-flow",
     "/file-upload-form",
     "/find-patient",
+    "/flow-board",
     "/navigation-and-menus",
     "/observations-chart",
     "/page-layout",
