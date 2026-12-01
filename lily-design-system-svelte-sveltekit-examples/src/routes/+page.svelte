@@ -76,6 +76,12 @@
             description: "Navigation menus, toolbars, and pagination",
         },
         {
+            href: "/immunization-coverage",
+            title: "Immunization Coverage",
+            description:
+                "A district indicator with its denominator to inspect: zero, missing, not calculated and suppressed kept apart",
+        },
+        {
             href: "/observations-chart",
             title: "Observations Chart",
             description:
