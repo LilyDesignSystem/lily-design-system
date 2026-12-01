@@ -37,6 +37,12 @@
             description: "File inputs, drag-and-drop uploads, and progress",
         },
         {
+            href: "/election-information",
+            title: "Election Information",
+            description:
+                "Where to vote without a map or location, a practice ballot, results with no winner until declared",
+        },
+        {
             href: "/fieldwork",
             title: "Fieldwork",
             description:
