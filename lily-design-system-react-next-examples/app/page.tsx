@@ -85,6 +85,11 @@ const examples = [
         title: "Timeline and Cards",
         description: "TimelineList, Card, DateRange, ReviewDate, SummaryList",
     },
+    {
+        href: "/ward-board",
+        title: "Ward Board",
+        description: "Bed states in words, one status line for changes, and a read-only snapshot",
+    },
 ];
 
 export default function HomePage() {
