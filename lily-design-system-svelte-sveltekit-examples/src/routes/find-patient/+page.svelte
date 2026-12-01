@@ -13,7 +13,7 @@
     import TableTH from "#lib/components/TableTH/TableTH.svelte";
     import TableTD from "#lib/components/TableTD/TableTD.svelte";
     import { formatPartialDate } from "#lib/components/clinical-format.ts";
-    import { DEMO_PATIENTS, type DemoPatient } from "#lib/demo-patients.ts";
+    import { DEMO_PATIENTS, searchKey, type DemoPatient } from "#lib/demo-patients.ts";
 
     // One list with the patient summary, so a result opens the person it names (P53-T1).
     type Person = DemoPatient;
@@ -27,10 +27,14 @@
 
     async function search(event: SubmitEvent) {
         event.preventDefault();
-        const f = family.trim().toUpperCase();
-        const g = given.trim().toLowerCase();
+        // The query and the stored names are folded the same way (P59-T3), so "AP GRUFFYDD" and a decomposed "Siân" find the
+        // record; the results show the stored spelling.
+        const f = searchKey(family);
+        const g = searchKey(given);
         results = PEOPLE.filter(
-            (p) => (!f || p.family.startsWith(f)) && (!g || p.given.toLowerCase().startsWith(g)),
+            (p) =>
+                (!f || searchKey(p.family).startsWith(f)) &&
+                (!g || searchKey(p.given).startsWith(g)),
         );
         // Focus moves to the results heading, never into a record: even one match waits for the person to choose it.
         await tick();

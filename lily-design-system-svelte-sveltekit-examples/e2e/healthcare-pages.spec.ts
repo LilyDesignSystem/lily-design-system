@@ -70,7 +70,10 @@ test("the ward board summarises a change in one status line", async ({ page }) =
     await page.goto("/ward-board");
     const status = page.getByRole("status");
     await expect(status).toHaveText("1 free, 1 being cleaned, of 4 beds");
-    await page.getByRole("button", { name: "Mark cleaning finished" }).press("Enter");
+    // The button is disabled until the page's script is ready, and press() does not wait for it to be enabled.
+    const finish = page.getByRole("button", { name: "Mark cleaning finished" });
+    await expect(finish).toBeEnabled();
+    await finish.press("Enter");
     await expect(status).toHaveText("2 free, 0 being cleaned, of 4 beds");
     expect(
         await page.locator("main").locator("[aria-live], [role=status], [role=alert]").count(),

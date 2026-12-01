@@ -113,6 +113,39 @@ test.describe("find a patient", () => {
             page.getByRole("region", { name: "Patient details: OKAFOR, Chidi" }),
         ).toBeVisible();
     });
+    test("P59-T3: case and Unicode variants of a Welsh name find one record, shown in its own spelling", async ({
+        page,
+    }) => {
+        // The given name typed three ways: precomposed, decomposed (a and a combining circumflex) and upper case.
+        const queries = [
+            ["ap Gruffydd", "Siân"],
+            ["AP GRUFFYDD", "Sia\u0302n"],
+            ["Ap  gruffydd ", "SIÂN"],
+        ];
+        for (const [family, given] of queries) {
+            await page.goto("/find-patient");
+            await page.getByLabel("Family name").fill(family);
+            await page.getByLabel("Given name").fill(given);
+            await page.keyboard.press("Enter");
+            await expect(page.getByRole("heading", { name: "1 patient matches" })).toBeFocused();
+            const row = page
+                .getByRole("table", { name: "Matching patients" })
+                .getByRole("row")
+                .nth(1);
+            await expect(row.getByRole("rowheader")).toHaveText("ap Gruffydd, Siân");
+            await expect(row).toContainText("943 476 5935");
+        }
+        const link = page.getByRole("link", { name: /^Open record for Siân ap Gruffydd, / });
+        await expect(link).toHaveAccessibleName(
+            "Open record for Siân ap Gruffydd, 15 Jun 1984, NHS number 943 476 5935",
+        );
+        await link.click();
+        const banner = page.getByRole("region", { name: "Patient details: ap Gruffydd, Siân" });
+        await expect(banner.locator("dd").first()).toHaveText("ap Gruffydd, Siân");
+        // The page holds the precomposed spelling, as stored: never upper-cased, unaccented or decomposed.
+        expect(await banner.locator("dd").first().textContent()).toBe("ap Gruffydd, Si\u00e2n");
+    });
+
     test("a single match is listed with two identifiers and not opened", async ({ page }) => {
         await page.goto("/find-patient");
         await page.getByLabel("Family name").fill("Okafor");

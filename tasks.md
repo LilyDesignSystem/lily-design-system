@@ -5157,7 +5157,7 @@ and synthetic records with Lily’s existing SvelteKit examples. Start with the 
       and preserve the opaque record link from P53-T1. **Verify** grouped and ungrouped input find the same patient, an
       invalid number retains the input and explains the error, and a valid unmatched number gives an empty result. Keyboard
       focus reaches the results and even a single match requires an explicit choice. The number stays out of the URL.
-- [ ] **P59-T3 Preserve a Welsh patient’s spelling from search to summary.** Add an invented patient with an accented given
+- [x] **P59-T3 Preserve a Welsh patient’s spelling from search to summary.** _(2026-12-01: Siân ap Gruffydd, invented, in `src/lib/demo-patients.ts`; `searchKey` (NFC, lower case, single spaces) folds the query and the stored names alike in `/find-patient`. `e2e/clinic-pages.spec.ts` "P59-T3" searches precomposed, decomposed and upper-case spellings and checks the row, the link's accessible name and the summary banner keep the stored spelling; the per-patient find-and-open test now covers her too, and the same-name fixtures are unchanged. Also fixed the ward-board test's WebKit flake: `press()` hit the button before hydration enabled it.)_ Add an invented patient with an accented given
       name and a mixed-case surname particle to the shared fixture. Normalize the query and stored comparison keys together.
       **Verify** case variants and canonically equivalent Unicode spellings find the same record, and its row, accessible link
       name and summary preserve the original spelling. Keep the same-name fixtures and their identity checks.

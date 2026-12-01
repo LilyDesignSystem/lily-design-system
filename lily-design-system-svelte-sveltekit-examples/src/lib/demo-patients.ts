@@ -156,11 +156,38 @@ export const DEMO_PATIENTS: DemoPatient[] = [
         ],
         result: "Peak flow 480 L/min, 1 November 2026.",
     },
+    {
+        // A Welsh name, spelt as the person spells it (P59-T3): an accented given name and a lower-case patronymic particle.
+        // Search folds case and Unicode form on both sides; every page shows this spelling, never an upper-cased or
+        // unaccented copy.
+        key: "w3n8",
+        family: "ap Gruffydd",
+        given: "Siân",
+        born: "1984-06-15",
+        number: "943 476 5935",
+        allergies: { status: "none-known", entries: [] },
+        medicines: [
+            {
+                segments: [{ text: "sertraline" }],
+                strength: 50,
+                frequency: "once daily",
+                code: "ATC N06AB06",
+            },
+        ],
+        result: "Haemoglobin 128 g/L, 28 October 2026.",
+    },
 ];
 
 /** The patient a key names, or undefined: an unknown key never falls back to someone else. */
 export const demoPatient = (key: string | null): DemoPatient | undefined =>
     DEMO_PATIENTS.find((p) => p.key === key);
 
-/** The name as a record shows it: `FAMILY, Given`. */
+/** The name as a record shows it: `FAMILY, Given`, in the record's own spelling. */
 export const demoPatientName = (p: DemoPatient): string => `${p.family}, ${p.given}`;
+
+/**
+ * A name as search compares it: one Unicode form (NFC, so "â" typed as one character or as "a" and a combining circumflex is the
+ * same), lower case, and single spaces. Used for the query and the stored name alike; never shown.
+ */
+export const searchKey = (name: string): string =>
+    name.normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ");
