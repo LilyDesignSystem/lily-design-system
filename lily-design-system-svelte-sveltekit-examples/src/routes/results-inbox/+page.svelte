@@ -146,7 +146,8 @@
     </p>
 
     <p class="results-inbox-coverage">
-        {results.length} results received today, oldest first; {unreviewed} not yet reviewed.
+        Example General Practice (invented), results received today: {results.length}, oldest first;
+        {unreviewed} not yet reviewed. Results for other practices and earlier days are not in this list.
     </p>
 
     <div

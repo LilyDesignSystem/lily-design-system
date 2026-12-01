@@ -147,6 +147,9 @@
     </fieldset>
 
     <h2>Today's visits</h2>
+    <p class="community-visits-scope">
+        Nurse K Example's round (invented), 1 December 2026, on this device only.
+    </p>
     <ol class="community-visits-list">
         {#each visits as v (v.id)}
             <li

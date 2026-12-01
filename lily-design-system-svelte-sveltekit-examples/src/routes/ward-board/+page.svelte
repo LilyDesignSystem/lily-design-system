@@ -113,6 +113,10 @@
             >
         </p>
 
+        <p class="ward-board-scope">
+            Ward 7, Riverside Hospital (invented), now. Other wards are not shown.
+        </p>
+
         <p
             class="ward-board-summary"
             role="status"

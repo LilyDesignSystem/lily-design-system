@@ -120,9 +120,10 @@
         so, nothing blinks, and the board changes only when you ask it to.
     </p>
 
+    <!-- The list names its scope (P53-T11): a list that differs from another, or is empty, says what it covered. -->
     <p class="flow-board-coverage">
-        {appointments.length} appointments today, in time order; {waiting} waiting. Updated only when
-        you press Refresh.
+        Riverside Clinic outpatients (invented), today only: {appointments.length} appointments, in time
+        order; {waiting} waiting. Updated only when you press Refresh.
     </p>
 
     <Button onclick={refresh}>Refresh</Button>

@@ -204,6 +204,17 @@ test.describe("find a patient", () => {
         await expect(page).toHaveURL(/\/find-patient$/);
     });
 
+    test("P53-T11: an empty search says what it searched", async ({ page }) => {
+        await page.goto("/find-patient");
+        await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
+        await page.getByLabel("Family name").fill("NOBODY");
+        await page.keyboard.press("Enter");
+        await expect(page.getByRole("heading", { name: "No patients match" })).toBeFocused();
+        await expect(page.locator(".find-patient-scope")).toHaveText(
+            "Searched: this example's invented patients only, not a national or local register.",
+        );
+    });
+
     test("a single match is listed with two identifiers and not opened", async ({ page }) => {
         await page.goto("/find-patient");
         await expect(page.getByRole("button", { name: "Search", exact: true })).toBeEnabled();
@@ -303,3 +314,19 @@ test.describe("results inbox", () => {
         await expect(jones).toHaveAttribute("data-priority", "urgent");
     });
 });
+
+// P53-T11 (the WelshPAS and NHS Wales App audit): a patient's empty list and a clerk's full one can both be true when their
+// scopes differ, so each list names its place or service and its period beside it.
+for (const [path, scope] of [
+    ["/flow-board", /Riverside Clinic outpatients \(invented\), today only/],
+    ["/results-inbox", /Example General Practice \(invented\), results received today/],
+    ["/ward-board", /Ward 7, Riverside Hospital \(invented\), now\. Other wards are not shown\./],
+    [
+        "/community-visits",
+        /Nurse K Example's round \(invented\), 1 December 2026, on this device only\./,
+    ],
+] as const)
+    test(`P53-T11: ${path} names the scope of its list`, async ({ page }) => {
+        await page.goto(path);
+        await expect(page.locator("main")).toContainText(scope);
+    });

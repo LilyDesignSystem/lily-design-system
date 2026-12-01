@@ -175,6 +175,9 @@
                   ? "1 patient matches"
                   : `${results.length} patients match`}
         </h2>
+        <p class="find-patient-scope">
+            Searched: this example's invented patients only, not a national or local register.
+        </p>
         {#if results.length === 0}
             <p>Check the spelling, or search with fewer details.</p>
         {:else}
