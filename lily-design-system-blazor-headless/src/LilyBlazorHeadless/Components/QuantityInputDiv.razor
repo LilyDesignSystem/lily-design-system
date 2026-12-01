@@ -57,7 +57,7 @@
 
     private readonly string _generatedId = $"quantity-input-div-{Guid.NewGuid():N}";
     private string BaseId => Id ?? _generatedId;
-    private string CurrentUnit => string.IsNullOrEmpty(Unit) ? Units.FirstOrDefault()?.Value ?? "" : Unit;
+    private string CurrentUnit => string.IsNullOrEmpty(Unit) ? Units[0].Value ?? "" : Unit;
 
     private async Task SetMagnitudeAsync(string value)
     {

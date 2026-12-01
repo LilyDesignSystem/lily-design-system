@@ -43,20 +43,15 @@
     {
         var started = Stopwatch.StartNew();
         _timer = new PeriodicTimer(TimeSpan.FromMilliseconds(250));
-        try
+        while (!_fired && await _timer.WaitForNextTickAsync())
         {
-            while (!_fired && await _timer.WaitForNextTickAsync())
+            await InvokeAsync(async () =>
             {
-                await InvokeAsync(async () =>
-                {
-                    if (_fired) return;
-                    _remaining = Math.Max(0, Duration - (int)started.Elapsed.TotalSeconds);
-                    if (_remaining == 0) await FireAsync();
-                    StateHasChanged();
-                });
-            }
+                _remaining = Math.Max(0, Duration - (int)started.Elapsed.TotalSeconds);
+                if (_remaining == 0) await FireAsync();
+                StateHasChanged();
+            });
         }
-        catch (ObjectDisposedException) { }
     }
 
     // Not async: it returns OnClick's task, so the compiler writes no state machine. An async method's await counts as
