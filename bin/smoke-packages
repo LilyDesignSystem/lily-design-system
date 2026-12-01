@@ -1,11 +1,12 @@
 #!/bin/sh
 # Consumer smoke test for the published npm packages.
 #
-# Packs each headless library plus nine helper pickers
+# Packs every npm-published headless library (svelte, react, solid, vue,
+# angular, web-components, html, nunjucks, alpine), its `-headless-identifiers`
+# add-on, plus nine helper pickers
 # (theme-picker, locale-picker, text-size-picker, motion-picker,
-# link-picker, menu-picker, settings-picker, share-picker, date-time-picker) in each of the six npm-published
-# framework families (svelte, react, vue, angular, html, nunjucks — 54
-# packages), installs
+# link-picker, menu-picker, settings-picker, share-picker, date-time-picker)
+# across the npm-published framework families, installs
 # the tarballs into a scratch consumer project, and imports/renders
 # components the way a consumer would, in each framework's own idiom:
 # React/Vue via SSR (renderToStaticMarkup / renderToString), Svelte via
@@ -39,15 +40,18 @@ mkdir -p "$S/consumer"
 # Each headless package holds the core components; the national identifiers (category `national`) are in its
 # -headless-identifiers add-on since 2026-11-18 (spec/headless-identifiers).
 LILY_COUNT="$(awk -F'\t' 'NF && $3 != "national"' "$ROOT/components-categories.tsv" | wc -l | tr -d ' ')"
-export LILY_COUNT
+LILY_IDENTIFIERS_COUNT="$(awk -F'\t' 'NF && $3 == "national"' "$ROOT/components-categories.tsv" | wc -l | tr -d ' ')"
+export LILY_COUNT LILY_IDENTIFIERS_COUNT
 echo "scratch: $S"
 
 echo "== pack =="
-if [ -d "$ROOT/lily-design-system-svelte-headless/dist" ]; then
-  ( cd "$ROOT/lily-design-system-svelte-headless" && npm pack --pack-destination "$S" ) > /dev/null
-else
-  echo "svelte: dist/ missing — run its build first (cd lily-design-system-svelte-headless && node build.mjs)" >&2; exit 1
-fi
+for d in svelte solid web-components; do
+  if [ -d "$ROOT/lily-design-system-$d-headless/dist" ]; then
+    ( cd "$ROOT/lily-design-system-$d-headless" && npm pack --pack-destination "$S" ) > /dev/null
+  else
+    echo "$d: dist/ missing — run its build first (cd lily-design-system-$d-headless && node build.mjs)" >&2; exit 1
+  fi
+done
 for d in react vue html nunjucks alpine; do
   ( cd "$ROOT/lily-design-system-$d-headless" && npm pack --pack-destination "$S" ) > /dev/null
 done
@@ -55,6 +59,21 @@ if [ -d "$ROOT/lily-design-system-angular-headless/dist" ]; then
   ( cd "$ROOT/lily-design-system-angular-headless/dist" && npm pack --pack-destination "$S" ) > /dev/null
 else
   echo "angular: dist/ missing — run ng-packagr first" >&2; exit 1
+fi
+for d in svelte solid web-components; do
+  if [ -d "$ROOT/lily-design-system-$d-headless-identifiers/dist" ]; then
+    ( cd "$ROOT/lily-design-system-$d-headless-identifiers" && npm pack --pack-destination "$S" ) > /dev/null
+  else
+    echo "$d-identifiers: dist/ missing — run its build first" >&2; exit 1
+  fi
+done
+for d in react vue html nunjucks alpine; do
+  ( cd "$ROOT/lily-design-system-$d-headless-identifiers" && npm pack --pack-destination "$S" ) > /dev/null
+done
+if [ -d "$ROOT/lily-design-system-angular-headless-identifiers/dist" ]; then
+  ( cd "$ROOT/lily-design-system-angular-headless-identifiers/dist" && npm pack --pack-destination "$S" ) > /dev/null
+else
+  echo "angular-identifiers: dist/ missing — run ng-packagr first" >&2; exit 1
 fi
 for p in theme-picker locale-picker text-size-picker motion-picker link-picker menu-picker settings-picker share-picker date-time-picker; do
   d="$ROOT/lily-design-system-svelte-$p"
@@ -87,7 +106,7 @@ cd "$S/consumer"
 printf '{ "name": "lily-smoke", "private": true, "type": "module" }\n' > package.json
 # shellcheck disable=SC2046
 npm install --no-audit --no-fund $(ls ../*.tgz) \
-  react react-dom vue nunjucks svelte jsdom \
+  react react-dom solid-js @solidjs/web vue nunjucks svelte jsdom \
   @sveltejs/vite-plugin-svelte vite \
   @angular/core @angular/common @angular/compiler rxjs > /dev/null
 
@@ -96,6 +115,7 @@ node --input-type=module -e '
 import { renderToStaticMarkup } from "react-dom/server";
 import React from "react";
 import { Button, BreadcrumbNav, TextInput } from "@lilydesignsystem/react-headless";
+import { UnitedKingdomNationalHealthServiceNumberView } from "@lilydesignsystem/react-headless-identifiers";
 import ThemePicker from "@lilydesignsystem/react-theme-picker";
 import LocalePicker from "@lilydesignsystem/react-locale-picker";
 import TextSizePicker from "@lilydesignsystem/react-text-size-picker";
@@ -108,6 +128,8 @@ import DateTimePicker from "@lilydesignsystem/react-date-time-picker";
 const html = renderToStaticMarkup(React.createElement(Button, {}, "Go"));
 if (!html.includes(String.raw`class="button`)) throw new Error("react render: " + html);
 if (![BreadcrumbNav, TextInput].every(Boolean)) throw new Error("react exports missing");
+const idHtml = renderToStaticMarkup(React.createElement(UnitedKingdomNationalHealthServiceNumberView, { value: "943 476 5919" }));
+if (!idHtml.includes("943 476 5919")) throw new Error("react identifiers render: " + idHtml);
 const dtLabels = {
   previousYear: "Previous year", previousMonth: "Previous month",
   previousWeek: "Previous week", previousDay: "Previous day",
@@ -137,6 +159,7 @@ node --input-type=module -e '
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { Button, BreadcrumbNav, TextInput } from "@lilydesignsystem/vue-headless";
+import { UnitedKingdomNationalHealthServiceNumberView } from "@lilydesignsystem/vue-headless-identifiers";
 import ThemePicker from "@lilydesignsystem/vue-theme-picker";
 import LocalePicker from "@lilydesignsystem/vue-locale-picker";
 import TextSizePicker from "@lilydesignsystem/vue-text-size-picker";
@@ -149,6 +172,8 @@ import DateTimePicker from "@lilydesignsystem/vue-date-time-picker";
 const html = await renderToString(createSSRApp({ render: () => h(Button, {}, () => "Go") }));
 if (!html.includes(String.raw`class="button`)) throw new Error("vue render: " + html);
 if (![BreadcrumbNav, TextInput].every(Boolean)) throw new Error("vue exports missing");
+const idHtml = await renderToString(createSSRApp({ render: () => h(UnitedKingdomNationalHealthServiceNumberView, { value: "943 476 5919" }) }));
+if (!idHtml.includes("943 476 5919")) throw new Error("vue identifiers render: " + idHtml);
 const dtLabels = {
   previousYear: "Previous year", previousMonth: "Previous month",
   previousWeek: "Previous week", previousDay: "Previous day",
@@ -173,6 +198,26 @@ for (const [Component, props, cls] of pickers) {
 }
 console.log("vue OK");'
 
+echo "== solid (browser bundle under jsdom) =="
+node --conditions=browser --input-type=module -e '
+import { JSDOM } from "jsdom";
+const dom = new JSDOM("<!doctype html><html><body><div id=\"app\"></div></body></html>", { url: "https://example.org/" });
+globalThis.window = dom.window;
+globalThis.document = dom.window.document;
+globalThis.HTMLElement = dom.window.HTMLElement;
+globalThis.Node = dom.window.Node;
+const lib = await import("@lilydesignsystem/solid-headless");
+const ids = await import("@lilydesignsystem/solid-headless-identifiers");
+for (const n of ["Button", "BreadcrumbNav", "TextInput", "ObservationView"])
+  if (typeof lib[n] !== "function") throw new Error("solid missing export: " + n);
+if (Object.keys(lib).length < Number(process.env.LILY_COUNT))
+  throw new Error("solid: expected >=" + process.env.LILY_COUNT + " exports, got " + Object.keys(lib).length);
+for (const n of ["UnitedKingdomNationalHealthServiceNumberInput", "UnitedKingdomNationalHealthServiceNumberView"])
+  if (typeof ids[n] !== "function") throw new Error("solid identifiers missing export: " + n);
+if (Object.keys(ids).length < Number(process.env.LILY_IDENTIFIERS_COUNT))
+  throw new Error("solid identifiers: expected >=" + process.env.LILY_IDENTIFIERS_COUNT + " exports");
+console.log("solid OK");'
+
 echo "== html =="
 node -e '
 const lib = require("@lilydesignsystem/html-headless");
@@ -180,6 +225,9 @@ const n = lib.listComponents().length;
 const want = Number(process.env.LILY_COUNT);
 if (n !== want) throw new Error("html: expected " + want + " components, got " + n);
 if (!lib.readComponent("button").includes(String.raw`class="button"`)) throw new Error("html: bad snippet");
+const ids = require("@lilydesignsystem/html-headless-identifiers");
+const idWant = Number(process.env.LILY_IDENTIFIERS_COUNT);
+if (ids.listComponents().length !== idWant) throw new Error("html identifiers: expected " + idWant + " components, got " + ids.listComponents().length);
 console.log("html OK");'
 
 echo "== html helpers (jsdom; real custom elements need a DOM, unlike the headless snippets above) =="
@@ -269,11 +317,42 @@ for (const [pkg, tag, cls, attrs, props] of checks) {
 }
 console.log("web-components helpers OK");'
 
+echo "== web-components headless (jsdom) =="
+node --input-type=module -e '
+import { JSDOM } from "jsdom";
+const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/" });
+globalThis.window = dom.window;
+globalThis.document = dom.window.document;
+globalThis.HTMLElement = dom.window.HTMLElement;
+globalThis.customElements = dom.window.customElements;
+globalThis.CustomEvent = dom.window.CustomEvent;
+globalThis.Node = dom.window.Node;
+globalThis.MutationObserver = dom.window.MutationObserver;
+const wc = await import("@lilydesignsystem/web-components-headless");
+if (typeof wc.Button !== "function") throw new Error("web-components missing Button export");
+if (!customElements.get("lily-button")) throw new Error("web-components did not register <lily-button>");
+const btn = document.createElement("lily-button");
+btn.textContent = "Go";
+document.body.appendChild(btn);
+if (!btn.querySelector("button.button")) throw new Error("web-components button render: " + btn.outerHTML);
+const wcIds = await import("@lilydesignsystem/web-components-headless-identifiers");
+if (typeof wcIds.UnitedKingdomNationalHealthServiceNumberView !== "function")
+  throw new Error("web-components identifiers missing NHS view export");
+if (!customElements.get("lily-united-kingdom-national-health-service-number-view"))
+  throw new Error("web-components identifiers did not register NHS view");
+const nhs = document.createElement("lily-united-kingdom-national-health-service-number-view");
+nhs.setAttribute("value", "943 476 5919");
+document.body.appendChild(nhs);
+if (!nhs.textContent.includes("943 476 5919")) throw new Error("web-components identifiers render: " + nhs.outerHTML);
+console.log("web-components headless OK");'
+
 echo "== nunjucks =="
 node -e '
 const lily = require("@lilydesignsystem/nunjucks-headless");
 const nunjucks = require("nunjucks");
 if (lily.listComponents().length !== Number(process.env.LILY_COUNT)) throw new Error("nunjucks: expected " + process.env.LILY_COUNT);
+const lilyIds = require("@lilydesignsystem/nunjucks-headless-identifiers");
+if (lilyIds.listComponents().length !== Number(process.env.LILY_IDENTIFIERS_COUNT)) throw new Error("nunjucks identifiers: expected " + process.env.LILY_IDENTIFIERS_COUNT);
 const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(lily.templatesDir));
 const out = env.renderString(`{% import "` + lily.macroPath("breadcrumb-nav") + `" as c %}{{ c.breadcrumbNav({ label: "Breadcrumb" }) }}`);
 if (!out.includes(String.raw`class="breadcrumb-nav"`)) throw new Error("nunjucks render: " + out);
@@ -317,8 +396,11 @@ echo "== angular (JIT smoke; consumers link via the Angular CLI) =="
 node --input-type=module -e '
 import "@angular/compiler";
 import * as lib from "@lilydesignsystem/angular-headless";
+import * as idLib from "@lilydesignsystem/angular-headless-identifiers";
 for (const n of ["Button", "BreadcrumbNav", "TextInput", "ImageCropper"])
   if (typeof lib[n] !== "function") throw new Error("angular missing export: " + n);
+if (typeof idLib.UnitedKingdomNationalHealthServiceNumberView !== "function")
+  throw new Error("angular identifiers missing export: UnitedKingdomNationalHealthServiceNumberView");
 // Fixed 2026-09-26 (tasks.md P8-T16): generate-index.mjs now keeps
 // index.ts in sync with components/, closing the gap that used to leave
 // every national-identifier export out of the published package.
@@ -349,6 +431,7 @@ EOF
 cat > src/App.svelte <<'EOF'
 <script>
   import { Button, BreadcrumbNav, TextInput } from "@lilydesignsystem/svelte-headless";
+  import { UnitedKingdomNationalHealthServiceNumberView } from "@lilydesignsystem/svelte-headless-identifiers";
   import ThemePicker from "@lilydesignsystem/svelte-theme-picker";
   import LocalePicker from "@lilydesignsystem/svelte-locale-picker";
   import TextSizePicker from "@lilydesignsystem/svelte-text-size-picker";
@@ -367,6 +450,7 @@ cat > src/App.svelte <<'EOF'
   };
 </script>
 <Button>Go</Button>
+<UnitedKingdomNationalHealthServiceNumberView value="943 476 5919" />
 <ThemePicker label="Theme" themesUrl="/themes/" themes={["light", "dark"]} />
 <LocalePicker label="Language" locales={["en", "cy"]} />
 <TextSizePicker label="Text size" sizes={["small", "medium", "large"]} />
@@ -382,6 +466,7 @@ import { render } from "svelte/server";
 import App from "./App.svelte";
 const { body } = render(App);
 if (!body.includes('class="button')) throw new Error("svelte render: " + body);
+if (!body.includes('943 476 5919')) throw new Error("svelte identifiers render: " + body);
 if (!body.includes('class="theme-picker')) throw new Error("svelte theme-picker render: " + body);
 if (!body.includes('class="locale-picker')) throw new Error("svelte locale-picker render: " + body);
 if (!body.includes('class="text-size-picker')) throw new Error("svelte text-size-picker render: " + body);
@@ -407,6 +492,8 @@ if (typeof lily !== "function") throw new Error("alpine plugin: default export i
 const require = createRequire(import.meta.url);
 const snippet = readFileSync(require.resolve("@lilydesignsystem/alpine-headless/components/button.html"), "utf8");
 if (!snippet.includes(String.raw`class="button`)) throw new Error("alpine button snippet: " + snippet.slice(0, 200));
+const idSnippet = readFileSync(require.resolve("@lilydesignsystem/alpine-headless-identifiers/components/united-kingdom-national-health-service-number-view.html"), "utf8");
+if (!idSnippet.includes(String.raw`class="united-kingdom-national-health-service-number-view`)) throw new Error("alpine identifiers snippet: " + idSnippet.slice(0, 200));
 console.log("alpine OK");
 '
 
