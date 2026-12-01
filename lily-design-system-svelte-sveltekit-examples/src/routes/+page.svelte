@@ -37,6 +37,12 @@
             description: "File inputs, drag-and-drop uploads, and progress",
         },
         {
+            href: "/fieldwork",
+            title: "Fieldwork",
+            description:
+                "A fieldworker's offline queue in words, and a district report that counts only what was received",
+        },
+        {
             href: "/find-patient",
             title: "Find a Patient",
             description:

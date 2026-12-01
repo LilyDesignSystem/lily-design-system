@@ -2,8 +2,10 @@
 // anything is displayed, so a suppressed district has no numbers anywhere downstream: not in the table, the total, the
 // export or the drill-down. Every figure is invented.
 
+// `revised` is the date a denominator was revised, shown beside the figure it changed (P54-T5).
 export type Denominator =
-    { value: number; estimated: false } | { value: number; estimated: true; source: string };
+    | { value: number; estimated: false; revised?: string }
+    | { value: number; estimated: true; source: string; revised?: string };
 
 export type RawReport =
     | { district: string; received: true; numerator: number; denominator: Denominator }
