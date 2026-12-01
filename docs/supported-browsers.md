@@ -43,5 +43,5 @@ mobile device profile (Chrome on Android, Safari on iOS and iPadOS), and no olde
 - `lily-design-system-nunjucks-eleventy-examples`: `responsive`, `focus-obscured`, `accessibility`, `core-candidates`, `site-preferences`
 - `lily-design-system-react-next-examples`: `responsive`, `focus-obscured`, `accessibility`
 - `lily-design-system-solid-examples`: `responsive`, `accessibility`
-- `lily-design-system-svelte-sveltekit-examples`: `responsive`, `clinical-reflow`, `summary-list-pairing`, `table-cell-words`, `focus-obscured`, `accessibility`, `axe-catalog`, `overflow-navigation`, `wheel-picker-theme`, `time-wheels`, `patient-banner`, `healthcare-pages`, `clinic-pages`, `patient-dashboard`, `motion-recipes`, `visual-regression`, `timeout-dialog`, `immunization-coverage`
+- `lily-design-system-svelte-sveltekit-examples`: `responsive`, `clinical-reflow`, `summary-list-pairing`, `table-cell-words`, `focus-obscured`, `accessibility`, `axe-catalog`, `overflow-navigation`, `wheel-picker-theme`, `time-wheels`, `patient-banner`, `healthcare-pages`, `clinic-pages`, `patient-dashboard`, `motion-recipes`, `visual-regression`, `timeout-dialog`, `immunization-coverage`, `community-visits`
 - `lily-design-system-vue-nuxt-examples`: `responsive`, `focus-obscured`, `accessibility`

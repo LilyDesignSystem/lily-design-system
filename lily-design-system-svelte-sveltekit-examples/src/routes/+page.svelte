@@ -76,6 +76,12 @@
             description: "Navigation menus, toolbars, and pagination",
         },
         {
+            href: "/community-visits",
+            title: "Community Visits",
+            description:
+                "Visits recorded offline, confirmed only by their own receipt; a clinic correction shown beside the original",
+        },
+        {
             href: "/immunization-coverage",
             title: "Immunization Coverage",
             description:
