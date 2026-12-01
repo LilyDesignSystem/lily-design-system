@@ -76,6 +76,12 @@
             description: "Navigation menus, toolbars, and pagination",
         },
         {
+            href: "/report-a-streetlight",
+            title: "Report a Streetlight",
+            description:
+                "A resident's report, a receipt only once accepted, a public view without contact details, and a right of reply",
+        },
+        {
             href: "/booking-change",
             title: "A Booking That Changes",
             description:
