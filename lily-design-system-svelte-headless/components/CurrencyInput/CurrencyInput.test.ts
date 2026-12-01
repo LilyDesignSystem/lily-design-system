@@ -46,13 +46,16 @@ describe("CurrencyInput", () => {
         render(CurrencyInput, { props: { label: "Amount", currencyCode: "EUR", value: 5 } });
         const el = screen.getByRole("textbox") as HTMLInputElement;
         await fireEvent.input(el, { target: { value: "  " } });
-        expect(el.value).toBe("");
+        // No amount, and nothing wrong with an empty field; the text is left as typed (P54-T2).
+        expect(el.hasAttribute("data-amount-invalid")).toBe(false);
+        expect(el.value).toBe("  ");
     });
 
-    test("non-numeric input clears the bound amount to undefined", async () => {
+    test("non-numeric input leaves no amount, keeps the text and says why", async () => {
         render(CurrencyInput, { props: { label: "Amount", currencyCode: "EUR", value: 5 } });
         const el = screen.getByRole("textbox") as HTMLInputElement;
         await fireEvent.input(el, { target: { value: "abc" } });
-        expect(el.value).toBe("");
+        expect(el.value).toBe("abc");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });

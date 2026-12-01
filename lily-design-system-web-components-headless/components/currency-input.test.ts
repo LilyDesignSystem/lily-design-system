@@ -106,3 +106,50 @@ describe("CurrencyInput follows its attributes (P50-T28)", () => {
         expect(input.hasAttribute("data-currency-code")).toBe(false);
     });
 });
+
+describe("CurrencyInput locale (P54-T2)", () => {
+    function type(host: HTMLElement, text: string) {
+        const input = host.querySelector("input") as HTMLInputElement;
+        input.value = text;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return input;
+    }
+
+    test("fr-FR reads 12,50 as 12.5, a grouping space, zero and blank; the text stays as typed", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="EUR" locale="fr-FR"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        let input = type(host, "12,50");
+        expect(host.value).toBe(12.5);
+        expect(input.value).toBe("12,50");
+        expect(input.hasAttribute("data-amount-invalid")).toBe(false);
+        type(host, "1 234,5");
+        expect(host.value).toBe(1234.5);
+        type(host, "0");
+        expect(host.value).toBe(0);
+        input = type(host, "");
+        expect(host.value).toBeUndefined();
+        expect(input.hasAttribute("data-amount-invalid")).toBe(false);
+    });
+
+    test("a zero-decimal currency refuses decimals, keeps the text and says why", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="JPY" locale="ja-JP"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        type(host, "500");
+        expect(host.value).toBe(500);
+        const input = type(host, "12.5");
+        expect(host.value).toBeUndefined();
+        expect(input.value).toBe("12.5");
+        expect(input.getAttribute("data-amount-invalid")).toBe("decimals");
+    });
+
+    test("without a locale, 12,50 is undefined, never NaN, and says why", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="EUR"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        const input = type(host, "12,50");
+        expect(host.value).toBeUndefined();
+        expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+});

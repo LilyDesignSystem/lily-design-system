@@ -17,6 +17,7 @@
 //                  undefined if the input is empty / non-numeric.
 //   currencyCode — string, required, no default (the component never
 //                  assumes a currency). ISO 4217 currency code.
+//   locale       — string, optional. Reads the text with that locale's separators; see the prop's comment (P54-T2).
 //   min, max     — number, optional. Min/max allowed value (constraints,
 //                  not enforced clamping; consumer may layer that on).
 //   required     — boolean, default false.
@@ -36,7 +37,8 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import React from "react";
+import React, { useState } from "react";
+import { readCurrencyText } from "./amount-text";
 
 export interface CurrencyInputProps {
     className?: string;
@@ -48,6 +50,12 @@ export interface CurrencyInputProps {
     onChange?: (value: number | undefined) => void;
     /** ISO 4217 currency code (required; passed through for consumer formatting). */
     currencyCode: string;
+    /**
+     * BCP 47 locale (optional): the text is read with its separators ("12,50" in fr-FR is 12.5) and no more decimals than
+     * the currency has. Without it, the text is read as a JavaScript number. Unreadable text gives `undefined`, stays on
+     * screen as typed, and sets data-amount-invalid to "not-a-number" or "decimals" (tasks.md P54-T2).
+     */
+    locale?: string;
     /** Minimum allowed value. */
     min?: number;
     /** Maximum allowed value. */
@@ -65,20 +73,33 @@ export default function CurrencyInput({
     value = undefined,
     onChange = undefined,
     currencyCode,
+    locale = undefined,
     min,
     max,
     required = false,
     disabled = false,
     ...restProps
 }: CurrencyInputProps) {
+    // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
+    // changes from outside to something the text does not already say.
+    const [text, setText] = useState(value === undefined ? "" : String(value));
+    const [read, setRead] = useState<number | undefined>(value);
+    const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
+    // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
+    const [propAtInput, setPropAtInput] = useState<number | undefined>(value);
+    if (value !== read && value !== propAtInput) {
+        setRead(value);
+        setText(value === undefined ? "" : String(value));
+        setInvalid(undefined);
+    }
+
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const raw = event.target.value.trim();
-        if (raw === "") {
-            onChange?.(undefined);
-            return;
-        }
-        const parsed = Number(raw);
-        onChange?.(Number.isNaN(parsed) ? undefined : parsed);
+        const next = readCurrencyText(event.target.value, locale, currencyCode);
+        setText(event.target.value);
+        setPropAtInput(value);
+        setRead(next.value);
+        setInvalid(next.invalid);
+        onChange?.(next.value);
     };
 
     return (
@@ -88,7 +109,8 @@ export default function CurrencyInput({
             className={`currency-input ${className}`}
             aria-label={label}
             data-currency-code={currencyCode}
-            value={value === undefined ? "" : String(value)}
+            data-amount-invalid={invalid}
+            value={text}
             onChange={handleChange}
             min={min}
             max={max}

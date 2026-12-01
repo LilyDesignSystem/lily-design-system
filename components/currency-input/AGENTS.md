@@ -21,11 +21,15 @@
 - Spreads `restProps` onto the input for consumer customization (e.g., `id`, `name`, `placeholder`)
 - The `currencyCode` prop is required, with no default; it accepts ISO 4217 currency codes (e.g., "USD", "EUR", "GBP", "JPY")
 - Formatting is handled by the consumer or by using the Intl.NumberFormat API
+- With `locale`, the typed text is read with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5) and no more decimals than the currency has (none for JPY); without it, as a plain number ("12.50"). Shared logic: `shared/amount-text.ts` (`readCurrencyText`), `AmountText` in Blazor (tasks.md P54-T2)
+- Text that cannot be read gives no value (`undefined`, `null` in Blazor), stays on screen as typed, and sets `data-amount-invalid` to `not-a-number` or `decimals`, so the consumer can show its own error words beside it; it never passes for an empty field. A value set from outside replaces the text
+- Angular keeps `value` as the text and gives the read number as the bindable `amount`; Blazor reads on change (blur), the others on input
 - pattern: `two-way binding` for the value prop
 
 ## ARIA
 
 - `aria-label={label}` -- provides an accessible name describing the purpose of the currency input
+- `data-amount-invalid` is for the consumer's CSS and words; the consumer sets `aria-invalid` and links its error message with `aria-describedby`
 - `inputmode="decimal"` -- triggers a numeric keyboard with decimal point on mobile devices
 
 ## Keyboard
@@ -37,6 +41,7 @@
 - `label`: string (required) -- accessible name for the input via `aria-label`
 - `value`: number | undefined (default: `undefined`) -- current numeric value; bindable with two-way binding
 - `currencyCode`: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller
+- `locale`: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number
 - `min`: number (optional) -- minimum allowed value
 - `max`: number (optional) -- maximum allowed value
 - `required`: boolean (default: `false`) -- whether the input is required

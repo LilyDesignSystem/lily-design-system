@@ -1,3 +1,4 @@
+import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -132,5 +133,100 @@ describe("CurrencyInput", () => {
         );
         const input = screen.getByLabelText("Amount") as HTMLInputElement;
         expect(input.required).toBe(true);
+    });
+});
+
+describe("CurrencyInput locale (P54-T2)", () => {
+    function Controlled(props: {
+        locale?: string;
+        currencyCode: string;
+        seen: (v: number | undefined) => void;
+    }) {
+        const [value, setValue] = React.useState<number | undefined>(undefined);
+        return (
+            <Subject
+                label="Amount"
+                currencyCode={props.currencyCode}
+                locale={props.locale}
+                value={value}
+                onChange={(v) => {
+                    setValue(v);
+                    props.seen(v);
+                }}
+            />
+        );
+    }
+
+    test("fr-FR reads 12,50 as 12.5 and a grouping space; the text stays as typed", async () => {
+        const user: UserEvent = userEvent.setup();
+        const seen = vi.fn();
+        render(
+            <Controlled
+                locale="fr-FR"
+                currencyCode="EUR"
+                seen={seen}
+            />,
+        );
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(input, "12,50");
+        expect(seen).toHaveBeenLastCalledWith(12.5);
+        expect(input.value).toBe("12,50");
+        await user.clear(input);
+        await user.type(input, "1 234,5");
+        expect(seen).toHaveBeenLastCalledWith(1234.5);
+        await user.clear(input);
+        expect(seen).toHaveBeenLastCalledWith(undefined);
+        await user.type(input, "0");
+        expect(seen).toHaveBeenLastCalledWith(0);
+    });
+
+    test("a zero-decimal currency refuses decimals, keeps the text and says why", async () => {
+        const user: UserEvent = userEvent.setup();
+        const seen = vi.fn();
+        render(
+            <Controlled
+                locale="ja-JP"
+                currencyCode="JPY"
+                seen={seen}
+            />,
+        );
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(input, "12.5");
+        expect(seen).toHaveBeenLastCalledWith(undefined);
+        expect(input.value).toBe("12.5");
+        expect(input.getAttribute("data-amount-invalid")).toBe("decimals");
+    });
+
+    test("an app that only listens keeps the typed text", async () => {
+        const user: UserEvent = userEvent.setup();
+        const seen = vi.fn();
+        render(
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                locale="fr-FR"
+                onChange={seen}
+            />,
+        );
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(input, "12,5");
+        expect(seen).toHaveBeenLastCalledWith(12.5);
+        expect(input.value).toBe("12,5");
+    });
+
+    test("without a locale, 12,50 says it cannot be read rather than passing for empty", async () => {
+        const user: UserEvent = userEvent.setup();
+        const seen = vi.fn();
+        render(
+            <Controlled
+                currencyCode="EUR"
+                seen={seen}
+            />,
+        );
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(input, "12,50");
+        expect(seen).toHaveBeenLastCalledWith(undefined);
+        expect(input.value).toBe("12,50");
+        expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });

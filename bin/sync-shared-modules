@@ -189,6 +189,28 @@ EXTRA_TARGETS = {
     ],
     # Check-digit validators for the national personal identifiers (spec/national-identifiers, P43). Pure functions; each
     # identifiers package exports them from its barrel. Web Components keeps its shared modules in lib/.
+    # Reading a typed money amount in the person's locale; currency-input's optional `locale` (tasks.md P54-T2).
+    "amount-text.ts": [
+        "lily-design-system-svelte-headless/components/amount-text.ts",
+        "lily-design-system-react-headless/components/amount-text.ts",
+        "lily-design-system-solid-headless/components/amount-text.ts",
+        "lily-design-system-vue-headless/components/amount-text.ts",
+        "lily-design-system-angular-headless/components/amount-text.ts",
+        "lily-design-system-web-components-headless/lib/amount-text.ts",
+        # The example apps carry copies of the headless CurrencyInput (bin/sync-example-components), which imports it.
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/amount-text.ts",
+        "lily-design-system-react-next-examples/components/amount-text.ts",
+        "lily-design-system-vue-nuxt-examples/components/amount-text.ts",
+        "lily-design-system-angular-examples/src/app/components/amount-text.ts",
+    ],
+    "amount-text.test.ts": [
+        "lily-design-system-svelte-headless/components/amount-text.test.ts",
+        "lily-design-system-react-headless/components/amount-text.test.ts",
+        "lily-design-system-solid-headless/components/amount-text.test.ts",
+        "lily-design-system-vue-headless/components/amount-text.test.ts",
+        "lily-design-system-angular-headless/components/amount-text.spec.ts",  # Angular runs *.spec.ts
+        "lily-design-system-web-components-headless/lib/amount-text.test.ts",
+    ],
     "national-identifiers.ts": [
         "lily-design-system-svelte-headless-identifiers/components/national-identifiers.ts",
         "lily-design-system-react-headless-identifiers/components/national-identifiers.ts",

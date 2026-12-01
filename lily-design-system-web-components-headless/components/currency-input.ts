@@ -13,6 +13,10 @@
 //     property (undefined when empty) that proxies to the inner <input>.
 //   currency-code — REQUIRED ISO 4217 code, never defaulted; reflected as
 //     data-currency-code. When absent, no data-currency-code is rendered.
+//   locale — optional BCP 47 locale: the `value` property reads the text with its separators ("12,50" in fr-FR is
+//     12.5) and no more decimals than the currency has; without it, the text is read as a JavaScript number. Text that
+//     cannot be read gives undefined (never NaN), stays as typed, and sets data-amount-invalid on the input to
+//     "not-a-number" or "decimals" (tasks.md P54-T2).
 //   min, max — optional numeric constraints.
 //   required, disabled — presence-based booleans.
 //   ...rest — spread onto the <input> (id, name, placeholder, …).
@@ -24,8 +28,18 @@
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
+import { readCurrencyText } from "../lib/amount-text.js";
 
-const HANDLED = new Set(["label", "value", "currency-code", "min", "max", "required", "disabled"]);
+const HANDLED = new Set([
+    "label",
+    "value",
+    "currency-code",
+    "locale",
+    "min",
+    "max",
+    "required",
+    "disabled",
+]);
 
 export class CurrencyInput extends HTMLElement {
     #input: HTMLInputElement | null = null;
@@ -63,18 +77,32 @@ export class CurrencyInput extends HTMLElement {
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);
 
+        input.addEventListener("input", () => {
+            setOrRemove(input, "data-amount-invalid", this.#read().invalid ?? null);
+        });
+
         this.appendChild(input);
         this.#input = input;
     }
 
+    #read(): { value: number | undefined; invalid?: "not-a-number" | "decimals" } {
+        const text = this.#input?.value ?? this.getAttribute("value") ?? "";
+        return readCurrencyText(
+            text,
+            this.getAttribute("locale") ?? undefined,
+            this.getAttribute("currency-code") ?? "",
+        );
+    }
+
     get value(): number | undefined {
-        const v = this.#input?.value ?? this.getAttribute("value");
-        return v === null || v === undefined || v === "" ? undefined : Number(v);
+        return this.#read().value;
     }
 
     set value(v: number | undefined) {
         const str = v === undefined ? "" : String(v);
-        if (this.#input) this.#input.value = str;
-        else this.setAttribute("value", str);
+        if (this.#input) {
+            this.#input.value = str;
+            this.#input.removeAttribute("data-amount-invalid");
+        } else this.setAttribute("value", str);
     }
 }

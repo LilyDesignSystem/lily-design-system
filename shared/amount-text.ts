@@ -56,3 +56,26 @@ export function readAmount(text: string, locale: string, currencyCode: string): 
         return { kind: "invalid", reason: "decimals" };
     return { kind: "amount", value: Number(plain) };
 }
+
+/**
+ * What a currency input holds after the person types (tasks.md P54-T2): the value, or none, and why the text could not
+ * be read. With a `locale`, the text is read with that locale's separators (`readAmount`). Without one, it is read as
+ * JavaScript reads a number ("12.50"), as the input always has; "12,50" is then unreadable, and says so instead of
+ * passing for an empty field.
+ */
+export function readCurrencyText(
+    text: string,
+    locale: string | undefined,
+    currencyCode: string,
+): { value: number | undefined; invalid?: "not-a-number" | "decimals" } {
+    if (locale) {
+        const read = readAmount(text, locale, currencyCode);
+        if (read.kind === "amount") return { value: read.value };
+        if (read.kind === "empty") return { value: undefined };
+        return { value: undefined, invalid: read.reason };
+    }
+    const trimmed = text.trim();
+    if (trimmed === "") return { value: undefined };
+    const parsed = Number(trimmed);
+    return Number.isNaN(parsed) ? { value: undefined, invalid: "not-a-number" } : { value: parsed };
+}

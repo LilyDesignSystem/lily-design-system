@@ -15,6 +15,10 @@
       Label        — string, required. Accessible name via aria-label.
       Value        — number | undefined, bindable. Parsed numeric value.
       CurrencyCode — string, required, no default. ISO 4217 currency code.
+      Locale       — string, optional. A culture name: the text is read with its separators ("12,50" in fr-FR is 12.5)
+                     and no more decimals than the currency has; without it, as an invariant number. Text that cannot be
+                     read sets Value to null, stays as typed, and sets data-amount-invalid to "not-a-number" or
+                     "decimals" (tasks.md P54-T2). Read when the field changes.
       Min, max     — number, optional. Constraints, not enforced clamping.
       Required, disabled — boolean, default false.
       ...AdditionalAttributes — spread onto the <input>.
@@ -24,7 +28,7 @@
       - Never default currencyCode (AGENTS/internationalization.md)
 *@
 
-<input class="@($"currency-input {CssClass}".Trim())" type="text" aria-label="@Label" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" @bind:get="Value" @bind:set="SetValueAsync" @bind:culture="System.Globalization.CultureInfo.InvariantCulture" @attributes="AdditionalAttributes" />
+<input class="@($"currency-input {CssClass}".Trim())" type="text" inputmode="decimal" aria-label="@Label" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" data-amount-invalid="@_invalid" value="@_text" @onchange="OnChangeAsync" @attributes="AdditionalAttributes" />
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
@@ -36,8 +40,35 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
-    private async Task SetValueAsync(double? value)
+    /// <summary>The culture whose separators the text is read with; optional.</summary>
+    [Parameter] public string? Locale { get; set; }
+
+    // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when Value is set
+    // from outside to something the text does not already say. _propAtInput is Value as it stood at the last change, so a
+    // parent that does not pass Value back keeps the typed text.
+    private string _text = "";
+    private string? _invalid;
+    private double? _read;
+    private double? _propAtInput;
+    private bool _shown;
+
+    protected override void OnParametersSet()
     {
+        if (_shown && (Value == _read || Value == _propAtInput)) return;
+        _shown = true;
+        _read = Value;
+        _propAtInput = Value;
+        _text = Value?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
+        _invalid = null;
+    }
+
+    private async Task OnChangeAsync(ChangeEventArgs e)
+    {
+        _text = $"{e.Value}";
+        var (value, invalid) = AmountText.Read(_text, Locale, CurrencyCode);
+        _propAtInput = Value;
+        _read = value;
+        _invalid = invalid;
         Value = value;
         await ValueChanged.InvokeAsync(value);
     }

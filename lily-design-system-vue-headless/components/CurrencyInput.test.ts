@@ -66,3 +66,60 @@ describe("CurrencyInput", () => {
         expect(input.disabled).toBe(true);
     });
 });
+
+describe("CurrencyInput locale (P54-T2)", () => {
+    const last = (emitted: () => Record<string, unknown[][]>) => {
+        const events = emitted()["update:modelValue"] ?? [];
+        return events[events.length - 1]?.[0];
+    };
+
+    test("fr-FR reads 12,50 as 12.5, a grouping space, zero and blank; the text stays as typed", async () => {
+        const { emitted } = render(Subject, {
+            props: { label: "Amount", currencyCode: "EUR", locale: "fr-FR" },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await fireEvent.update(input, "12,50");
+        expect(last(emitted)).toBe(12.5);
+        expect(input.value).toBe("12,50");
+        await fireEvent.update(input, "1 234,5");
+        expect(last(emitted)).toBe(1234.5);
+        await fireEvent.update(input, "0");
+        expect(last(emitted)).toBe(0);
+        await fireEvent.update(input, "");
+        expect(last(emitted)).toBeUndefined();
+        expect(input.hasAttribute("data-amount-invalid")).toBe(false);
+    });
+
+    test("a zero-decimal currency refuses decimals, keeps the text and says why", async () => {
+        const { emitted } = render(Subject, {
+            props: { label: "Amount", currencyCode: "JPY", locale: "ja-JP" },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await fireEvent.update(input, "500");
+        expect(last(emitted)).toBe(500);
+        await fireEvent.update(input, "12.5");
+        expect(last(emitted)).toBeUndefined();
+        expect(input.value).toBe("12.5");
+        expect(input.getAttribute("data-amount-invalid")).toBe("decimals");
+    });
+
+    test("without a locale, 12,50 says it cannot be read rather than passing for empty", async () => {
+        const { emitted } = render(Subject, {
+            props: { label: "Amount", currencyCode: "EUR", modelValue: 5 },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await fireEvent.update(input, "12,50");
+        expect(last(emitted)).toBeUndefined();
+        expect(input.value).toBe("12,50");
+        expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+
+    test("a new modelValue from outside replaces the text", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Amount", currencyCode: "EUR", modelValue: 5 },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await rerender({ label: "Amount", currencyCode: "EUR", modelValue: 7.25 });
+        expect(input.value).toBe("7.25");
+    });
+});

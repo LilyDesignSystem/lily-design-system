@@ -84,6 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>aria-label=&#123;label&#125;</code> -- provides an accessible name describing the purpose of the currency input</li>
+      <li><code>data-amount-invalid</code> is for the consumer's CSS and words; the consumer sets <code>aria-invalid</code> and links its error message with <code>aria-describedby</code></li>
       <li><code>inputmode="decimal"</code> -- triggers a numeric keyboard with decimal point on mobile devices</li>
     </ul>
     <h3>Keyboard</h3>
@@ -95,6 +96,7 @@
       <li><code>label</code>: string (required) -- accessible name for the input via <code>aria-label</code></li>
       <li><code>value</code>: number | undefined (default: <code>undefined</code>) -- current numeric value; bindable with two-way binding</li>
       <li><code>currencyCode</code>: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller</li>
+      <li><code>locale</code>: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number</li>
       <li><code>min</code>: number (optional) -- minimum allowed value</li>
       <li><code>max</code>: number (optional) -- maximum allowed value</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the input is required</li>

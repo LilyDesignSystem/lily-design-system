@@ -52,3 +52,52 @@ describe("CurrencyInput", () => {
         expect(el.getAttribute("inputmode")).toBe("decimal");
     });
 });
+
+describe("CurrencyInput locale (P54-T2)", () => {
+    function type(fixture: ReturnType<typeof create>, text: string) {
+        const el = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+        el.value = text;
+        el.dispatchEvent(new Event("input"));
+        fixture.detectChanges();
+        return el;
+    }
+
+    test("fr-FR reads 12,50 as 12.5, a grouping space, zero and blank; the text stays as typed", () => {
+        const fixture = create("EUR");
+        fixture.componentRef.setInput("locale", "fr-FR");
+        fixture.detectChanges();
+        const c = fixture.componentInstance;
+        let el = type(fixture, "12,50");
+        expect(c.amount()).toBe(12.5);
+        expect(c.value()).toBe("12,50");
+        expect(el.hasAttribute("data-amount-invalid")).toBe(false);
+        type(fixture, "1 234,5");
+        expect(c.amount()).toBe(1234.5);
+        type(fixture, "0");
+        expect(c.amount()).toBe(0);
+        el = type(fixture, "");
+        expect(c.amount()).toBeUndefined();
+        expect(el.hasAttribute("data-amount-invalid")).toBe(false);
+    });
+
+    test("a zero-decimal currency refuses decimals, keeps the text and says why", () => {
+        const fixture = create("JPY");
+        fixture.componentRef.setInput("locale", "ja-JP");
+        fixture.detectChanges();
+        type(fixture, "500");
+        expect(fixture.componentInstance.amount()).toBe(500);
+        const el = type(fixture, "12.5");
+        expect(fixture.componentInstance.amount()).toBeUndefined();
+        expect(el.value).toBe("12.5");
+        expect(el.getAttribute("data-amount-invalid")).toBe("decimals");
+    });
+
+    test("without a locale, 12,50 says it cannot be read rather than passing for empty", () => {
+        const fixture = create("EUR");
+        fixture.detectChanges();
+        const el = type(fixture, "12,50");
+        expect(fixture.componentInstance.amount()).toBeUndefined();
+        expect(el.value).toBe("12,50");
+        expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
+    });
+});

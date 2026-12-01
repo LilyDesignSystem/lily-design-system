@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { currencyDecimals, readAmount } from "./amount-text";
+import { currencyDecimals, readAmount, readCurrencyText } from "./amount-text";
 
 describe("readAmount (tasks.md P54-T2)", () => {
     test("a decimal comma is a decimal in a locale that writes one", () => {
@@ -49,6 +49,34 @@ describe("readAmount (tasks.md P54-T2)", () => {
         expect(readAmount(String.fromCharCode(0x2212) + "5.25", "en-GB", "GBP")).toEqual({
             kind: "amount",
             value: -5.25,
+        });
+    });
+});
+
+describe("readCurrencyText (P54-T2)", () => {
+    test("with a locale: blank, zero, a decimal comma, a grouping separator and a zero-decimal currency", () => {
+        expect(readCurrencyText("", "fr-FR", "EUR")).toEqual({ value: undefined });
+        expect(readCurrencyText("0", "fr-FR", "EUR")).toEqual({ value: 0 });
+        expect(readCurrencyText("12,50", "fr-FR", "EUR")).toEqual({ value: 12.5 });
+        expect(readCurrencyText("1 234,5", "fr-FR", "EUR")).toEqual({ value: 1234.5 });
+        expect(readCurrencyText("1,234.5", "en-GB", "GBP")).toEqual({ value: 1234.5 });
+        expect(readCurrencyText("500", "ja-JP", "JPY")).toEqual({ value: 500 });
+        expect(readCurrencyText("12.5", "ja-JP", "JPY")).toEqual({
+            value: undefined,
+            invalid: "decimals",
+        });
+        expect(readCurrencyText("12.50", "fr-FR", "EUR")).toEqual({
+            value: undefined,
+            invalid: "not-a-number",
+        });
+    });
+
+    test("without a locale: read as a JavaScript number, and unreadable text says so", () => {
+        expect(readCurrencyText("12.50", undefined, "EUR")).toEqual({ value: 12.5 });
+        expect(readCurrencyText("  ", undefined, "EUR")).toEqual({ value: undefined });
+        expect(readCurrencyText("12,50", undefined, "EUR")).toEqual({
+            value: undefined,
+            invalid: "not-a-number",
         });
     });
 });

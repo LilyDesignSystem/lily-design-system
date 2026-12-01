@@ -13,6 +13,11 @@
     //   label        — string, required. Accessible name via aria-label.
     //   value        — number | undefined, bindable. Parsed numeric value.
     //   currencyCode — string, required, no default. ISO 4217 currency code.
+    //   locale       — string, optional. A BCP 47 locale: the text is read with its separators ("12,50" in fr-FR is 12.5,
+    //                  "1 234,5" is 1234.5) and no more decimals than the currency has. Without it, the text is read as a
+    //                  JavaScript number ("12.50"). Text that cannot be read sets value to undefined and
+    //                  data-amount-invalid to "not-a-number" or "decimals", so the consumer can show its own words beside
+    //                  the text, which stays as typed (tasks.md P54-T2).
     //   min, max     — number, optional. Constraints, not enforced clamping.
     //   required, disabled — boolean, default false.
     //   ...restProps — spread onto the <input>.
@@ -21,11 +26,14 @@
     //   - Headless: no CSS, no styles; no locale formatting baked in
     //   - Never default currencyCode (AGENTS/internationalization.md)
 
+    import { readCurrencyText } from "../amount-text";
+
     let {
         class: className = "",
         label,
         value = $bindable(undefined),
         currencyCode,
+        locale = undefined,
         min = undefined,
         max = undefined,
         required = false,
@@ -36,6 +44,7 @@
         label: string;
         value?: number | undefined;
         currencyCode: string;
+        locale?: string;
         min?: number;
         max?: number;
         required?: boolean;
@@ -43,14 +52,25 @@
         [key: string]: unknown;
     } = $props();
 
-    function oninput(event: Event) {
-        const raw = (event.currentTarget as HTMLInputElement).value.trim();
-        if (raw === "") {
-            value = undefined;
-            return;
+    let invalid: "not-a-number" | "decimals" | undefined = $state(undefined);
+    // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value` is
+    // set from outside to something the text does not already say.
+    let text = $state(value === undefined ? "" : String(value));
+    let lastRead: number | undefined = value;
+    $effect.pre(() => {
+        if (value !== lastRead) {
+            lastRead = value;
+            text = value === undefined ? "" : String(value);
+            invalid = undefined;
         }
-        const parsed = Number(raw);
-        value = Number.isNaN(parsed) ? undefined : parsed;
+    });
+
+    function oninput(event: Event) {
+        text = (event.currentTarget as HTMLInputElement).value;
+        const read = readCurrencyText(text, locale, currencyCode);
+        lastRead = read.value;
+        value = read.value;
+        invalid = read.invalid;
     }
 </script>
 
@@ -61,7 +81,8 @@
     inputmode="decimal"
     aria-label={label}
     data-currency-code={currencyCode}
-    value={value === undefined ? "" : String(value)}
+    data-amount-invalid={invalid}
+    value={text}
     {min}
     {max}
     {required}

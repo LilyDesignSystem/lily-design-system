@@ -29,7 +29,8 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - No locale formatting baked in — consumer chooses how to display
 
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { readCurrencyText } from "./amount-text";
 import { useFormResetToProp } from "./form-reset";
 
 const props = withDefaults(
@@ -40,6 +41,12 @@ const props = withDefaults(
         modelValue?: number;
         /** ISO 4217 currency code (required; never defaulted). */
         currencyCode: string;
+        /**
+         * BCP 47 locale (optional): the text is read with its separators ("12,50" in fr-FR is 12.5) and no more decimals
+         * than the currency has. Without it, the text is read as a JavaScript number. Unreadable text emits `undefined`,
+         * stays on screen as typed, and sets data-amount-invalid to "not-a-number" or "decimals" (tasks.md P54-T2).
+         */
+        locale?: string;
         /** Minimum allowed value. */
         min?: number;
         /** Maximum allowed value. */
@@ -51,6 +58,7 @@ const props = withDefaults(
     }>(),
     {
         modelValue: undefined,
+        locale: undefined,
         required: false,
         disabled: false,
     },
@@ -63,14 +71,30 @@ const emit = defineEmits<{
     (e: "update:modelValue", value: number | undefined): void;
 }>();
 
+// The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when modelValue
+// changes from outside to something the text does not already say.
+const text = ref(props.modelValue === undefined ? "" : String(props.modelValue));
+const invalid = ref<"not-a-number" | "decimals" | undefined>(undefined);
+let read: number | undefined = props.modelValue;
+let propAtInput: number | undefined = props.modelValue;
+watch(
+    () => props.modelValue,
+    (value) => {
+        if (value === read || value === propAtInput) return;
+        read = value;
+        text.value = value === undefined ? "" : String(value);
+        invalid.value = undefined;
+    },
+);
+
 function onInput(event: Event) {
-    const raw = (event.target as HTMLInputElement).value.trim();
-    if (raw === "") {
-        emit("update:modelValue", undefined);
-        return;
-    }
-    const parsed = Number(raw);
-    emit("update:modelValue", Number.isNaN(parsed) ? undefined : parsed);
+    const typed = (event.target as HTMLInputElement).value;
+    const next = readCurrencyText(typed, props.locale, props.currencyCode);
+    text.value = typed;
+    propAtInput = props.modelValue;
+    read = next.value;
+    invalid.value = next.invalid;
+    emit("update:modelValue", next.value);
 }
 </script>
 
@@ -82,8 +106,9 @@ function onInput(event: Event) {
         class="currency-input"
         :aria-label="label"
         :data-currency-code="currencyCode"
+        :data-amount-invalid="invalid"
         ref="field"
-        :value="modelValue === undefined ? '' : String(modelValue)"
+        :value="text"
         :min="min"
         :max="max"
         :required="required"

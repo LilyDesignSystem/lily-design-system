@@ -408,6 +408,20 @@
       ]
     },
     {
+      "name": "amount-text-utils",
+      "type": "registry:lib",
+      "title": "amount-text.ts",
+      "description": "Shared helper module amount-text.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/amount-text.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/amount-text.ts"
+        }
+      ]
+    },
+    {
       "name": "angle-slider-range-input",
       "type": "registry:component",
       "title": "AngleSliderRangeInput",
@@ -2734,6 +2748,9 @@
       "title": "CurrencyInput",
       "description": "A text input for a money amount in a stated currency; formatting and locale parsing are the consumer's.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/amount-text-utils"
+      ],
       "categories": [
         "forms"
       ],

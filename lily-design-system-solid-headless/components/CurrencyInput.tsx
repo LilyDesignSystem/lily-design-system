@@ -36,7 +36,8 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import { omit } from "solid-js";
+import { createSignal, omit } from "solid-js";
+import { readCurrencyText } from "./amount-text";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface CurrencyInputProps {
@@ -49,6 +50,12 @@ export interface CurrencyInputProps {
     onChange?: (value: number | undefined) => void;
     /** ISO 4217 currency code (required; passed through for consumer formatting). */
     currencyCode: string;
+    /**
+     * BCP 47 locale (optional): the text is read with its separators ("12,50" in fr-FR is 12.5) and no more decimals than
+     * the currency has. Without it, the text is read as a JavaScript number. Unreadable text gives `undefined`, stays on
+     * screen as typed, and sets data-amount-invalid to "not-a-number" or "decimals" (tasks.md P54-T2).
+     */
+    locale?: string;
     /** Minimum allowed value. */
     min?: number;
     /** Maximum allowed value. */
@@ -69,19 +76,28 @@ export default function CurrencyInput(props: CurrencyInputProps) {
         "value",
         "onChange",
         "currencyCode",
+        "locale",
         "min",
         "max",
         "required",
         "disabled",
     );
+    // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
+    // changes from outside to something the text does not already say.
+    const [text, setText] = createSignal(p.value === undefined ? "" : String(p.value));
+    const [read, setRead] = createSignal<number | undefined>(p.value);
+    const [invalid, setInvalid] = createSignal<"not-a-number" | "decimals" | undefined>(undefined);
+    // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
+    const [propAtInput, setPropAtInput] = createSignal<number | undefined>(p.value);
+    const fromOutside = () => p.value !== read() && p.value !== propAtInput();
+    const shown = () => (fromOutside() ? (p.value === undefined ? "" : String(p.value)) : text());
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
-        const raw = event.currentTarget.value.trim();
-        if (raw === "") {
-            p.onChange?.(undefined);
-            return;
-        }
-        const parsed = Number(raw);
-        p.onChange?.(Number.isNaN(parsed) ? undefined : parsed);
+        const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
+        setText(event.currentTarget.value);
+        setPropAtInput(p.value);
+        setRead(next.value);
+        setInvalid(next.invalid);
+        p.onChange?.(next.value);
     };
 
     return (
@@ -91,7 +107,8 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             class={`currency-input ${p.class}`}
             aria-label={p.label}
             data-currency-code={attr(p.currencyCode)}
-            value={p.value === undefined ? "" : String(p.value)}
+            data-amount-invalid={fromOutside() ? undefined : invalid()}
+            value={shown()}
             defaultValue={p.value === undefined ? "" : String(p.value)}
             onInput={handleChange}
             min={p.min}
