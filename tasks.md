@@ -5180,7 +5180,7 @@ Lily already has component contracts, a component proposal form, task-shaped ski
 Nine sequential handoffs, a second wireframe renderer and a patch-only development workflow would add maintenance to routine
 changes. Trial the dedicated agent and hook only where they help someone complete a specific job.
 
-- [ ] **P60-T1 Pilot a skill for composing a service journey.** Add a `lily-design-system-compose-journey/SKILL.md` playbook
+- [x] **P60-T1 Pilot a skill for composing a service journey.** _(2026-12-01: `lily-design-system-compose-journey`, the fifth task-shaped skill: the brief (goal, going back, failure and recovery, who supplies the words, what can truthfully be confirmed), a state-to-component table with focus on entry, the proposal form for a real gap with the maintainer's go-ahead, and named scenarios with tests shown to fail. `reference/book-an-appointment-brief.md` applies it to the booking: every state maps to existing components, so no gap went to the form; the open gaps are a booking label pack and the screen-reader check. Open: a contributor following it end to end.)_ Add a `lily-design-system-compose-journey/SKILL.md` playbook
       following [Lily's skill conventions](spec/agent-skills/index.md). Try it on [Book an appointment](docs/patterns/book-an-appointment.md).
       Its brief should name the user's goal, why they might go back, failure and recovery states, who supplies the words in
       each locale, and what the service can truthfully confirm. Map each state to existing catalog components and the

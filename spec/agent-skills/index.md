@@ -2,7 +2,7 @@
 
 ## Summary
 
-Thirty-five repository top-level [Claude Skill](https://code.claude.com/docs/en/skills)
+Thirty-six repository top-level [Claude Skill](https://code.claude.com/docs/en/skills)
 packages give AI coding agents a curated, loadable entry point into Lily
 Design System, in four groups: [`lily-design-system-skill`](../../lily-design-system-skill/)
 for people building _with_ the system in general and
@@ -13,7 +13,7 @@ and nineteen framework-specific skills, one headless-skill and one
 helpers-skill per framework, added 2026-09-04, plus
 `lily-design-system-alpine-headless-skill` (2026-10-21; it also covers the four Alpine helpers and the
 example app, so there is no separate helpers-skill or umbrella yet); and four
-task-shaped playbooks added 2026-11-19; and `lily-design-system-maui-skill` for .NET MAUI, added 2026-11-26. All thirty-five follow the
+task-shaped playbooks added 2026-11-19, a fifth (`lily-design-system-compose-journey`) on 2026-12-01; and `lily-design-system-maui-skill` for .NET MAUI, added 2026-11-26. All thirty-six follow the
 same `lily-design-system-` naming convention and get identical
 full-subproject treatment — see "Naming-split retirement" and
 "Framework-specific skills reversal" below for how each tier arrived.
@@ -29,9 +29,9 @@ full-subproject treatment — see "Naming-split retirement" and
   layout, the `bin/` tooling, the spec-driven workflow, and pointers into
   the binding `AGENTS/*.md` design-principle rules, for people maintaining
   this monorepo.
-- Four task-shaped skills: `lily-design-system-install`,
-  `lily-design-system-add-component`, `lily-design-system-theme`, and
-  `lily-design-system-migrate-from-bootstrap`. These cut across framework
+- Five task-shaped skills: `lily-design-system-install`,
+  `lily-design-system-add-component`, `lily-design-system-theme`,
+  `lily-design-system-migrate-from-bootstrap`, and `lily-design-system-compose-journey`. These cut across framework
   tiers and lead an agent through one complete job.
 - Nine framework-umbrella skills, `lily-design-system-{framework}-skill`,
   one per framework family (including Solid) — see "The framework-umbrella skills"
@@ -67,10 +67,10 @@ full-subproject treatment — see "Naming-split retirement" and
 
 ## Principles and rules
 
-- **Thirty-five skills, one naming convention.** `lily-design-system-skill`
+- **Thirty-six skills, one naming convention.** `lily-design-system-skill`
   is portable in spirit — useful in any project that consumes Lily Design
-  System, not just this monorepo — while the other thirty-four are bound
-  to this repository's own subprojects and conventions. All thirty-five
+  System, not just this monorepo — while the other thirty-five are bound
+  to this repository's own subprojects and conventions. All thirty-six
   nonetheless share the `lily-design-system-` prefix, because a
   directory's naming convention is a statement about repository plumbing
   (is it swept into `bin/list-implementations`/`bin/sync-special-files`?),
@@ -83,7 +83,7 @@ full-subproject treatment — see "Naming-split retirement" and
   `spec/index.md`, the 14 special files), per
   [architecture](../architecture/index.md) and
   [special-files-for-public-repos](../special-files-for-public-repos/index.md).
-  All thirty-five skills carry the full set.
+  All thirty-six skills carry the full set.
 - **Content, not code.** No skill folder ships components, tests, or a
   build step — a skill package is documentation for an AI agent, so
   `bin/test`'s per-framework checks (Storybook, vitest, Playwright) don't
@@ -129,7 +129,7 @@ the record of intent):
 
 ### File shape by skill
 
-Identical across all thirty-five skills:
+Identical across all thirty-six skills:
 
 | File                  | General/maintainer skills                                                                                    | Umbrella / framework-specific skills                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -226,16 +226,17 @@ covering exactly the one real subproject it is named after:
 | Vue            | [`lily-design-system-vue-headless-skill`](../../lily-design-system-vue-headless-skill/) → [`@lilydesignsystem/vue-headless`](../../lily-design-system-vue-headless/)                                                                                  | [`lily-design-system-vue-helpers-skill`](../../lily-design-system-vue-helpers-skill/) → [the Vue helper packages](../helpers/index.md#vue-helper-packages)                                                                                                              |
 | Web Components | [`lily-design-system-web-components-headless-skill`](../../lily-design-system-web-components-headless-skill/) → [`@lilydesignsystem/web-components-headless`](../../lily-design-system-web-components-headless/) (626/661, its full achievable scope) | [`lily-design-system-web-components-helpers-skill`](../../lily-design-system-web-components-helpers-skill/) → [the Web Components helper packages](../helpers/index.md#web-components-helper-packages) (an independent copy of the HTML helpers, `<lily-*>` tag prefix) |
 
-### The four task-shaped skills
+### The five task-shaped skills
 
-Added 2026-11-19 for jobs that cross framework and package boundaries:
+Added 2026-11-19 (the fifth 2026-12-01) for jobs that cross framework and package boundaries:
 
-| Skill                                                                                           | Complete job                                                                                                                  |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`lily-design-system-install`](../../lily-design-system-install/)                               | Choose the framework package and optional identifier, helper, and theme layers; install and smoke-test them.                  |
-| [`lily-design-system-add-component`](../../lily-design-system-add-component/)                   | Define a component contract, run `bin/new-component`, replace the generic scaffold across applicable catalogs, and verify it. |
-| [`lily-design-system-theme`](../../lily-design-system-theme/)                                   | Customize application CSS or author and validate a canonical DTCG-backed reference theme.                                     |
-| [`lily-design-system-migrate-from-bootstrap`](../../lily-design-system-migrate-from-bootstrap/) | Inventory and replace Bootstrap components, JavaScript, forms, layout, and utilities without losing accessibility.            |
+| Skill                                                                                           | Complete job                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`lily-design-system-install`](../../lily-design-system-install/)                               | Choose the framework package and optional identifier, helper, and theme layers; install and smoke-test them.                                                 |
+| [`lily-design-system-add-component`](../../lily-design-system-add-component/)                   | Define a component contract, run `bin/new-component`, replace the generic scaffold across applicable catalogs, and verify it.                                |
+| [`lily-design-system-theme`](../../lily-design-system-theme/)                                   | Customize application CSS or author and validate a canonical DTCG-backed reference theme.                                                                    |
+| [`lily-design-system-migrate-from-bootstrap`](../../lily-design-system-migrate-from-bootstrap/) | Inventory and replace Bootstrap components, JavaScript, forms, layout, and utilities without losing accessibility.                                           |
+| [`lily-design-system-compose-journey`](../../lily-design-system-compose-journey/)               | Write a service journey's brief, map every state to existing components, send a real gap through the proposal form, and prove the flow with named scenarios. |
 
 These local packages make no claim that a public skills registry or
 `npx skills add` route exists. Publication remains the maintainer decision in
@@ -305,14 +306,14 @@ subproject's remote carries remains a maintainer step.
 
 ## Acceptance criteria
 
-- [x] All thirty-five skill folders exist at the repository root, all
+- [x] All thirty-six skill folders exist at the repository root, all
       named under the `lily-design-system-` prefix.
 - [x] Each has a `SKILL.md` with `name` + `description` frontmatter
       naming concrete trigger phrases.
-- [x] All thirty-five skills carry the full required-files set
+- [x] All thirty-six skills carry the full required-files set
       (`index.md`, `README.md` symlink to `index.md`, `AGENTS.md`, `spec/index.md`, the 14 special
       files via `bin/sync-special-files`) and pass `bin/test`.
-- [x] `bin/sync-special-files`'s generated files for all thirty-five
+- [x] `bin/sync-special-files`'s generated files for all thirty-six
       skills (and for the two pre-existing `web-components-*`
       subprojects caught by the same classification fix) describe a
       Claude Skill or the correct real-subproject kind, not a
@@ -352,7 +353,7 @@ subproject's remote carries remains a maintainer step.
   in "The eight framework-umbrella skills" above.
 - The sixteen `lily-design-system-{framework}-{headless,helpers}-skill/SKILL.md`
   files listed in "The sixteen framework-specific skills" above.
-- The four task-shaped `SKILL.md` files listed in "The four task-shaped
+- The five task-shaped `SKILL.md` files listed in "The five task-shaped
   skills" above.
 - [`bin/list-implementations`](../../bin/list-implementations)
 - [`bin/sync-special-files`](../../bin/sync-special-files)
