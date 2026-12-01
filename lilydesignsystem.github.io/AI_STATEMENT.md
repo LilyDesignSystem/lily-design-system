@@ -6,8 +6,8 @@
 
 |                    |                                                                             |
 | ------------------ | --------------------------------------------------------------------------- |
-| Version            | 1.2.0                                                                       |
-| Effective date     | 2026-09-02                                                                  |
+| Version            | 1.3.0                                                                       |
+| Effective date     | 2026-11-30                                                                  |
 | Status             | Active                                                                      |
 | Author and owner   | Joel Parker Henderson, maintainer                                           |
 | Canonical location | `AI_STATEMENT.md` at the repository root                                    |
@@ -52,7 +52,9 @@ Stated plainly, because borrowed authority is worse than none:
   voluntary.
 - **No accessibility conformance body has reviewed this project.** Lily _targets_
   WCAG 2.2 AAA and follows the WAI-ARIA Authoring Practices. It has not been
-  audited by anyone, and no VPAT or conformance claim exists. See §12.
+  audited by anyone; the only VPAT is a self-assessed accessibility conformance
+  report ([docs/accessibility-conformance-report.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/accessibility-conformance-report.md))
+  and no independent conformance claim exists. See §12.
 - **ISO/IEC 42001 and the NIST AI RMF are used as vocabulary, not claimed as
   conformity.** No certification is claimed, no audit has occurred, and the words
   "certified", "audited", and "validated" appear in this document only inside
@@ -89,27 +91,25 @@ operated in sessions the maintainer directs, reviews, and merges. Levels below u
 the §3 vocabulary. Deliberately, no percentage appears anywhere in this document:
 no defensible method exists for measuring one.
 
-| Activity                                                                                                           | Level        | Notes                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Component implementations across the seven frameworks                                                              | ai-generated | written in directed sessions against the canonical per-component metadata in `components/{slug}/AGENTS.md`; reviewed and merged by the maintainer                                                                                                                                              |
-| The helper packages and their accessibility behaviour                                                              | ai-generated | held to the WAI-ARIA APG patterns cited in [AGENTS/accessibility.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS/accessibility.md); the Svelte catalog is canonical and the six ports are derived from it                                                                                                                           |
-| Tests, Storybook stories, Playwright specs                                                                         | ai-generated | held to the same authority as the code they test: expectations cite the spec clause, and §7's attribution rule governs failures                                                                                                                                                                |
-| Per-component documentation (608 × `index.md`)                                                                     | ai-generated | to the structure fixed in [spec/index.md](spec/index.md) §8                                                                                                                                                                                                                                    |
-| The specification under `spec/`, the `AGENTS/` rules, and this statement                                           | ai-generated | held to the repository's own prose rules; the maintainer sets the positions                                                                                                                                                                                                                    |
-| Catalog decisions — what a component is, what it is named, what element it maps to                                 | ai-assisted  | proposed in session, decided by the maintainer, recorded in `components.tsv` and [AGENTS/components.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS/components.md)                                                                                                                                                                  |
-| Design-principle rulings, license and trademark decisions, and what a release contains                             | none         | the maintainer's alone                                                                                                                                                                                                                                                                         |
-| Deciding a specific, already-prepared release is ready, and executing its publish (real `npm publish`, NuGet push) | ai-assisted  | authorized in an agentic session per [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority, against the readiness criteria written there — this is judgement plus execution on a release already scoped by the ordinary contribution process, not a decision about what to build or ship |
-| Contribution and review verdicts on others' work                                                                   | none         | prohibited use; see §11                                                                                                                                                                                                                                                                        |
+| Activity                                                                               | Level        | Notes                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component implementations across the seven frameworks                                  | ai-generated | written in directed sessions against the canonical per-component metadata in `components/{slug}/AGENTS.md`; reviewed and merged by the maintainer                                                                                              |
+| The helper packages and their accessibility behaviour                                  | ai-generated | held to the WAI-ARIA APG patterns cited in [AGENTS/accessibility.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS/accessibility.md); the Svelte catalog is canonical and the six ports are derived from it                                                                           |
+| Tests, Storybook stories, Playwright specs                                             | ai-generated | held to the same authority as the code they test: expectations cite the spec clause, and §7's attribution rule governs failures                                                                                                                |
+| Per-component documentation (608 × `index.md`)                                         | ai-generated | to the structure fixed in [spec/index.md](spec/index.md) §8                                                                                                                                                                                    |
+| The specification under `spec/`, the `AGENTS/` rules, and this statement               | ai-generated | held to the repository's own prose rules; the maintainer sets the positions                                                                                                                                                                    |
+| Catalog decisions — what a component is, what it is named, what element it maps to     | ai-assisted  | proposed in session, decided by the maintainer, recorded in `components.tsv` and [AGENTS/components.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS/components.md)                                                                                                                  |
+| Design-principle rulings, license and trademark decisions, and what a release contains | none         | the maintainer's alone                                                                                                                                                                                                                         |
+| Release preparation (version bumps, CHANGELOG drafts, `--dry-run` verification)        | ai-assisted  | agents may prepare release artifacts and run dry-run checks per [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority; they never push to registries                                                                                     |
+| Release readiness sign-off and real registry publishes (`npm publish`, NuGet push)     | none         | maintainer only, via [`.github/workflows/publish.yml`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/.github/workflows/publish.yml) inside the human-approved `production` GitHub Environment using OIDC Trusted Publishing; local publish scripts refuse real pushes outside GitHub Actions |
+| Contribution and review verdicts on others' work                                       | none         | prohibited use; see §11                                                                                                                                                                                                                        |
 
-**autonomous** appears in no row above because the vocabulary in §3 is about
-_content_ authorship, and none of these rows are unreviewed content. The
-publish-readiness-and-execution row is a different kind of exception worth
-naming plainly: it is the one place in this document where an agentic session
-acts — deciding a specific release is ready, and pushing it to a registry —
-without a human confirming that specific instance first. It is bounded by the
-written criteria in [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority
-and by the pipeline's own gates, not by a human in the loop at the moment of
-action; §12 names the residual risk that follows from that.
+**autonomous** appears in no row above: neither content authorship nor registry
+publishing happens autonomously without a human in the loop. The 2026-09-02
+standing publish-readiness-and-execution authorization was revoked on 2026-11-30
+in favour of a protected `production` GitHub Environment requiring explicit
+human approval before any real publish runs (see
+[GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority).
 
 ## 6. Human oversight
 
@@ -260,15 +260,12 @@ This section exists because a disclosure without one is marketing.
 - **This is a self-declaration.** No third party has audited it. The checkable
   artifacts in §7 are the counterweight: they can disagree with this document, and
   if they do, the document is wrong.
-- **Publish-readiness authority removes a human check at the moment of
-  publishing.** §5's readiness-and-execution row means a real, public,
-  effectively irreversible action (a package landing on npm or nuget.org) can
-  happen without a maintainer confirming that specific instance first. The
-  written readiness criteria and the pipeline's gates (§7) are the control in
-  place of that check, not a claim that they catch everything those gates have
-  ever missed — §12's other bullets, and the CHANGELOG incidents they cite,
-  are the evidence for how much weight to put on automated gates alone. A
-  wrongly-judged "ready" ships before anyone reviews the judgement, not after.
+- **Release approval is still one human.** Revoking autonomous AI publishing on
+  2026-11-30 restores a mandatory human approval gate in `publish.yml`'s
+  `production` environment before packages land on npm or nuget.org, and OIDC
+  Trusted Publishing removes long-lived registry tokens; however, the sole
+  maintainer remains both the sole reviewer and the sole approver
+  ([MAINTAINERS.md](MAINTAINERS.md)).
 
 ## 13. Review and change
 
@@ -314,6 +311,7 @@ Authoring Practices Guide 1.2.
 | 1.0.0   | 2026-08-26 | First issue.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 1.1.0   | 2026-09-02 | §4 reversed: a commit may carry a `Co-Authored-By:` trailer naming the AI tool — disclosure, not authorship or a sign-off; git's `Author`/`Committer` fields still always name the human. §10 updated to match: contributions should carry the trailer alongside the PR-description disclosure, not instead of commit trailers as the prior text required. §5's release-decisions row gained a carve-out: once a release is decided, executing the publish itself (real `npm publish`, NuGet push) is authorized in an agentic session per [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority — execution, not the release decision, which stays the maintainer's. |
 | 1.2.0   | 2026-09-02 | §5 revised further, same day: the 1.1.0 carve-out reserving "is this release ready" for the maintainer is lifted. Deciding a specific, already-prepared release is ready — against the written readiness criteria in [GOVERNANCE.md](GOVERNANCE.md) § AI agent publish authority (merged, tests green, versioned and changelogged per `docs/releasing.md`, dry-run and consumer-smoke already run) — and executing its publish are now authorized together in an agentic session. What a release _contains_, and every design-principle, licensing, and trademark decision, are unchanged: the maintainer's alone.                                                          |
+| 1.3.0   | 2026-11-30 | §5 and §12 revised: revoked the 2026-09-02 standing autonomous publish-readiness and publish-execution authorization. Real npm and NuGet publishes now require explicit human maintainer approval via the protected `production` GitHub Environment in `.github/workflows/publish.yml` with OIDC Trusted Publishing and full unskipped CI verification; local scripts refuse real pushes outside GitHub Actions. `autonomous-use: none` now holds without carve-outs.                                                                                                                                                                                                       |
 
 ## Annex B. Machine-readable summary
 
@@ -322,8 +320,8 @@ authoritative where the two could ever disagree.
 
 ```yaml
 ai-statement:
-  version: 1.2.0
-  last-updated: 2026-09-02
+  version: 1.3.0
+  last-updated: 2026-11-30
   vocabulary: w3c-ai-content-disclosure
   disclosure-default: ai-generated
   commit-trailer: "Co-Authored-By: <tool> -- disclosure only, not authorship or a sign-off; Author/Committer are always the human"
@@ -338,8 +336,9 @@ ai-statement:
     review: none
     design-principles: none
     release-contents: none # what a release contains -- the maintainer's alone
-    release-readiness: authorized # see GOVERNANCE.md § AI agent publish authority, and its written readiness criteria
-    publish-execution: authorized
+    release-preparation: ai-assisted # version bumps, changelogs, dry-runs only
+    release-readiness: none # maintainer sign-off required via publish.yml production environment
+    publish-execution: none # human-approved GitHub Actions production environment only
   ships-ai-system: false
   autonomous-use: none
 ```

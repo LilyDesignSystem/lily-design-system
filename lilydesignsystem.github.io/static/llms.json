@@ -1,18 +1,18 @@
 {
   "name": "Lily Design System",
   "trademark": "Lily™ and Lily Design System™ are trademarks.",
-  "summary": "Free, open-source, headless design system: a canonical catalog of 607 accessible components implemented across seven frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks), plus Web Components (572 of the 607) and Alpine.js markup snippets, paired with fully styled example apps that demonstrate the same catalog end to end.",
+  "summary": "Free, open-source, headless design system: a canonical catalog of 661 accessible components implemented across ten web frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components — 626 of 661, Alpine.js, and Solid), paired with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.",
   "description": "This is the public documentation site. Every link below is a page on this site unless marked otherwise; the github_repository links go to the canonical source monorepo, where the specification, design-principle rules, and every framework implementation actually live.",
   "site": "https://lilydesignsystem.com/",
   "github_repository": "https://github.com/LilyDesignSystem/lily-design-system",
-  "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-NC-SA-4.0",
-  "component_count": 583,
+  "license": "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0",
+  "component_count": 661,
   "sections": [
     {
       "title": "Start here",
       "links": [
         { "title": "Home", "url": "https://lilydesignsystem.com/", "description": "What Lily is, in brief, with the current component count and framework list." },
-        { "title": "Why Lily", "url": "https://lilydesignsystem.com/why/", "description": "The case for Lily: headless components you style yourself, WCAG 2.2 AAA accessibility built in, no hardcoded strings, seven frameworks, one catalog, free forever." },
+        { "title": "Why Lily", "url": "https://lilydesignsystem.com/why/", "description": "The case for Lily: headless components you style yourself, WCAG 2.2 AAA accessibility built in, no hardcoded strings, ten web frameworks, one catalog, free forever." },
         { "title": "About", "url": "https://lilydesignsystem.com/about/", "description": "What Lily is, the principles behind it, and the design systems it draws inspiration from." },
         { "title": "Help", "url": "https://lilydesignsystem.com/help/", "description": "Install the headless package for your framework, copy a component, style it, theme it, ship it. Troubleshooting, FAQ, and support." }
       ]
@@ -20,7 +20,7 @@
     {
       "title": "Components and examples",
       "links": [
-        { "title": "Components", "url": "https://lilydesignsystem.com/components/", "description": "The full searchable catalog of all 607 components, each linking to its own /components/{slug}/ detail page (description, usage, props, ARIA, keyboard, references)." },
+        { "title": "Components", "url": "https://lilydesignsystem.com/components/", "description": "The full searchable catalog of all 661 components, each linking to its own /components/{slug}/ detail page (description, usage, props, ARIA, keyboard, references)." },
         { "title": "Tutorials", "url": "https://lilydesignsystem.com/tutorials/", "description": "Step-by-step guides for HTML, Svelte, React, Vue, Angular, Blazor, and Nunjucks, each under /tutorials/{framework}/." },
         { "title": "International Patient Summary tutorial", "url": "https://lilydesignsystem.com/tutorials/international-patient-summary/", "description": "Build a viewer for HL7 FHIR International Patient Summary documents with SvelteKit and Lily." },
         { "title": "Electronic patient record tutorial", "url": "https://lilydesignsystem.com/tutorials/electronic-patient-record/", "description": "Build a small append-only, audited electronic patient record with SvelteKit and Lily." },
@@ -45,8 +45,8 @@
         { "title": "Markdown editor", "url": "https://lilydesignsystem.com/markdown-editor/", "description": "A textarea with a toolbar of rich-text buttons that write Markdown, in nine frameworks (not yet published)." },
         { "title": "Label packs", "url": "https://lilydesignsystem.com/label-packs/", "description": "Ready-made labels for the data grid, kanban board, calendar, Gantt chart and filter in 64 locales (63 are unreviewed drafts), and how to load one in every framework." },
         { "title": "Roadmap", "url": "https://lilydesignsystem.com/roadmap/", "description": "What the project is working on and planning next." },
-        { "title": "Lily + Figma", "url": "https://lilydesignsystem.com/lily-figma/", "description": "There is no maintained Lily Figma library or plugin; the 63 reference themes' design tokens are published in DTCG format and can be imported into Figma today with an existing community plugin." },
-        { "title": "Lily + Claude Code", "url": "https://lilydesignsystem.com/skills/", "description": "30 Claude Skills — general, per-framework umbrella, and per-subproject headless/helpers — give Claude Code a curated, loadable entry point into Lily; how to add one, and links to all 30." }
+        { "title": "Lily + Figma", "url": "https://lilydesignsystem.com/lily-figma/", "description": "There is no maintained Lily Figma library or plugin; the 65 reference themes' design tokens are published in DTCG format and can be imported into Figma today with an existing community plugin." },
+        { "title": "Lily + Claude Code", "url": "https://lilydesignsystem.com/skills/", "description": "35 Claude Skills — general, per-framework umbrella, per-subproject headless/helpers, .NET MAUI, and task playbooks — give Claude Code a curated, loadable entry point into Lily; how to add one, and links to all 35." }
       ]
     },
     {
@@ -54,8 +54,8 @@
       "links": [
         { "title": "spec/index.md", "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/index.md", "description": "The specification: vision, scope, architecture, naming conventions, composition patterns, acceptance criteria, roadmap." },
         { "title": "AGENTS.md", "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS.md", "description": "Binding design-principle rules for AI coding agents." },
-        { "title": "components.tsv", "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components.tsv", "description": "The canonical 607-component catalog (slug, PascalCase name, description)." },
-        { "title": "Canonical monorepo", "url": "https://github.com/LilyDesignSystem/lily-design-system", "description": "All 255 subprojects (225 implementation subprojects: 10 headless, their 10 national identifier add-ons, 9 example, 196 helper packages; plus 30 Claude Skills), the bin/ tooling, and full change history." }
+        { "title": "components.tsv", "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components.tsv", "description": "The canonical 661-component catalog (slug, PascalCase name, description)." },
+        { "title": "Canonical monorepo", "url": "https://github.com/LilyDesignSystem/lily-design-system", "description": "268 lily-design-system-* subprojects (10 web headless libraries, 10 national identifier add-ons, 9 web + 2 native example apps, 196 helper packages, 3 native mobile libraries, 3 framework-neutral packages, and 35 Claude Skills), the bin/ tooling, and full change history." }
       ]
     },
     {
