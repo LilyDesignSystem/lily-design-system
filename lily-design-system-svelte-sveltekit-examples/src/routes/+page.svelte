@@ -82,6 +82,12 @@
             description: "Navigation menus, toolbars, and pagination",
         },
         {
+            href: "/volunteering",
+            title: "Volunteering",
+            description:
+                "Applied, confirmed and waiting kept apart; two applicants for the last place; a safe public preview",
+        },
+        {
             href: "/report-a-streetlight",
             title: "Report a Streetlight",
             description:

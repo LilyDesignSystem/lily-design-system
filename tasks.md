@@ -5048,7 +5048,7 @@ Phase 53's healthcare pilots, which build the same receipt and denominator machi
       reason for a decline; an election information page (locality search, a text list of sites, hours, language and accessibility),
       a practice ballot labelled as practice to the end, and results with the authority's publication state. Verify: no winner label
       on a partial count; geolocation denied still works.
-- [ ] **P54-T7 Volunteer assignments and NGO casework.** Applied, confirmed and waiting as distinct states; open-ended work with no
+- [x] **P54-T7 Volunteer assignments and NGO casework.** _(2026-12-01: `/volunteering` in the SvelteKit app, an invented organisation with two applicants on one page, each with a list that can be out of date. Applied, confirmed and on the waiting list are three states in words; open-ended work has no shift. Both see the last place; the simulated server confirms the first, and tells the second the place went just before them, their waiting-list number, and the next shift with places left. A verification queue shows the checker the contact's details and a public preview without them, before and after publishing. `e2e/volunteering.spec.ts`, three browsers; it fails when the server confirms both.)_ Applied, confirmed and waiting as distinct states; open-ended work with no
       shift; a verification and publication queue with a safe public preview. Verify: two applicants for the last place see a
       confirmation and the real alternative.
 - [ ] **P54-T8 A funding ledger and a grant evidence page.** After T2: a pledge with original currency, schedule, received and
