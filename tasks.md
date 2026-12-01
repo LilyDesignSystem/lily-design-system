@@ -5218,7 +5218,7 @@ changes. Trial the dedicated agent and hook only where they help someone complet
 The [source review](spec/lessons/giussepe198/common-user-interface/index.md) compares archived NHS CUI guidance and
 its independent React implementation with Lily’s SvelteKit examples. Start with the time scale in the observations chart.
 
-- [ ] **P61-T1 Plot observations by elapsed time.** In `/observations-chart`, derive each x coordinate from the reading’s
+- [x] **P61-T1 Plot observations by elapsed time.** _(2026-12-01: `/observations-chart` maps each reading's time onto a fixed 06:00 to 22:00 period (`timeToX`), with a 07:00 reading added so the fixture's gaps are 1, 3, 4, 4 and 4 hours, and a marked point per reading. The GTAB-085 test in `e2e/healthcare-pages.spec.ts` checks the 1:3 ratio, that the line and the table agree with the marks, and that revealing 22:00 moves no plotted point; three browsers.)_ In `/observations-chart`, derive each x coordinate from the reading’s
       timestamp and include irregular intervals in the fixture. Cite GTAB-085 beside the browser test. **Verify** that
       06:00, 07:00 and 10:00 produce horizontal gaps in a 1:3 ratio, and revealing a later reading keeps the plotted
       positions, table times and latest-reading description consistent.

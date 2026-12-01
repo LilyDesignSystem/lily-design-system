@@ -122,13 +122,51 @@ test("the observations chart has one source: a new reading changes the headline,
         await expect(rows.last()).toContainText(flag);
         await expect(page.locator(".early-warning-score-view")).toHaveAttribute("data-band", band);
     };
-    await agree("26", "18:00", 4, "High", "medium");
+    await agree("26", "18:00", 5, "High", "medium");
     await expect(page.locator(".observation-view-flag").first()).toHaveText("High");
     await page.getByRole("button", { name: "Show the 22:00 reading" }).click();
-    await agree("16", "22:00", 5, "None", "low");
+    await agree("16", "22:00", 6, "None", "low");
     await expect(
         page.locator(".observation-view").first().locator(".observation-view-flag"),
     ).toHaveCount(0);
+});
+
+// GTAB-085 (archived NHS CUI graph guidance; spec/lessons/giussepe198/common-user-interface): an hour occupies the same
+// horizontal distance anywhere on the time axis. P61-T1.
+test("the observations chart plots elapsed time, and a revealed reading moves nothing already plotted", async ({
+    page,
+}) => {
+    await page.goto("/observations-chart");
+    const marks = page.locator(".line-chart circle[data-time]");
+    const xs = async () =>
+        Object.fromEntries(
+            await marks.evaluateAll((cs) =>
+                cs.map((c) => [c.getAttribute("data-time"), Number(c.getAttribute("cx"))]),
+            ),
+        ) as Record<string, number>;
+    const before = await xs();
+    // 06:00 to 07:00 is one hour, 07:00 to 10:00 is three: the gaps are 1 to 3.
+    expect((before["10:00"] - before["07:00"]) / (before["07:00"] - before["06:00"])).toBeCloseTo(
+        3,
+        6,
+    );
+    // The polyline goes through the same points as the marks.
+    const line = await page.locator(".line-chart polyline").getAttribute("points");
+    expect(line?.split(" ").map((p) => Number(p.split(",")[0]))).toEqual(Object.values(before));
+    // The table's times are the plotted times.
+    const rows = page.getByRole("table", { name: /Respiration rate/ }).locator("tbody th time");
+    await expect(rows).toHaveText(Object.keys(before));
+    await page.getByRole("button", { name: "Show the 22:00 reading" }).click();
+    await expect(marks).toHaveCount(6);
+    const after = await xs();
+    for (const [time, x] of Object.entries(before)) expect(after[time]).toBe(x);
+    // 18:00 to 22:00 is four hours: four times the first gap.
+    expect((after["22:00"] - after["18:00"]) / (before["07:00"] - before["06:00"])).toBeCloseTo(
+        4,
+        6,
+    );
+    await expect(rows).toHaveText(Object.keys(after));
+    await expect(page.getByRole("img", { name: /16 at 22:00$/ })).toBeVisible();
 });
 
 test("a corrected result keeps seen, acknowledged and follow-up apart", async ({ page }) => {

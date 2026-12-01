@@ -267,7 +267,7 @@ lietuva-asmens-kodas-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 lietuva-asmens-kodas-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 lietuva-pasas-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 lietuva-pasas-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
-line-chart	automated evidence complete	no	no	no	yes	8	8	no	-
+line-chart	automated evidence complete	no	no	no	yes	8	8	yes	-
 listbox	automated evidence complete	no	yes	yes	yes	8	8	no	-
 loading	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
 malta-national-identification-number-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-

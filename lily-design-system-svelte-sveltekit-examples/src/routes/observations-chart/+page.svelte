@@ -32,6 +32,15 @@
             escalation: "Routine monitoring",
         },
         {
+            time: "07:00",
+            rate: 19,
+            code: "N",
+            score: 0,
+            band: "low",
+            bandWords: "Low",
+            escalation: "Routine monitoring",
+        },
+        {
             time: "10:00",
             rate: 20,
             code: "N",
@@ -70,13 +79,23 @@
             escalation: "Ward-based response",
         },
     ];
-    let shown = $state(4);
+    let shown = $state(5);
     const readings = $derived(all.slice(0, shown));
     const first = $derived(readings[0]);
     const latest = $derived(readings[readings.length - 1]);
-    const points = $derived(
-        readings.map((r, i) => `${20 + i * 45},${100 - (r.rate - 10) * 4}`).join(" "),
-    );
+    // The time axis is elapsed time (GTAB-085, spec/lessons/giussepe198/common-user-interface; P61-T1): an hour is the same
+    // width anywhere on it, so readings taken at uneven intervals keep their real gaps. The displayed period is fixed, 06:00 to
+    // 22:00, so revealing a later reading never moves the ones already plotted.
+    const minutes = (time: string) => {
+        const [h, m] = time.split(":").map(Number);
+        return h * 60 + m;
+    };
+    const periodStart = minutes("06:00");
+    const periodEnd = minutes("22:00");
+    const timeToX = (time: string) =>
+        20 + ((minutes(time) - periodStart) / (periodEnd - periodStart)) * 180;
+    const rateToY = (rate: number) => 100 - (rate - 10) * 4;
+    const points = $derived(readings.map((r) => `${timeToX(r.time)},${rateToY(r.rate)}`).join(" "));
 </script>
 
 <svelte:head>
@@ -140,6 +159,15 @@
                 stroke="currentColor"
                 stroke-width="2"
             />
+            {#each readings as r (r.time)}
+                <circle
+                    cx={timeToX(r.time)}
+                    cy={rateToY(r.rate)}
+                    r="2.5"
+                    fill="currentColor"
+                    data-time={r.time}
+                />
+            {/each}
         </svg>
         {#snippet dataTable()}
             <table>
