@@ -108,6 +108,15 @@ pattern treats it as a link (open-in-new-tab and copy-link-address are
 reasonable things a user might want here, even though this demo's
 `href="#..."` placeholders don't carry a real destination).
 
+### Research prototype: made-up details and starting again (P57-T1)
+
+A `phase-banner` (a labelled region, "Prototype notice") at every step asks participants for made-up details. From the first
+question to the review, it holds a "Start again" button. That opens an `alert-dialog` ("Start again?"). "Keep my answers"
+closes it, and the browser returns focus to the button, on the same step with the same values. "Clear my answers and start
+again" runs the same `startOver()` as "Book another appointment": every answer, error, the consent tick and any reference
+go, and focus moves to "Before you start". From DHCW's prototype kit
+([spec/lessons/dhcw-prototype-kit](../../spec/lessons/dhcw-prototype-kit/index.md)). A real service drops the notice.
+
 ## Verification
 
 - **9 dedicated end-to-end tests** in

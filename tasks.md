@@ -5121,7 +5121,7 @@ Kotlin build) and the full catalog through Blazor Hybrid, where the Blazor headl
 The [prototype kit review](spec/lessons/dhcw-prototype-kit/index.md) compares DHCW’s editable question journey and reset flow
 with Lily’s booking and Eleventy examples. Start with the participant who abandons a booking halfway through.
 
-- [ ] **P57-T1 Mark the booking as a prototype and let a participant start over mid-journey.** In the SvelteKit booking,
+- [x] **P57-T1 Mark the booking as a prototype and let a participant start over mid-journey.** _(2026-12-01: `PhaseBanner` ("Prototype notice", a labelled region) above every step of `/book-an-appointment` asks for made-up details and, from the first question to the review, holds "Start again", which opens an `AlertDialog`. "Keep my answers" returns focus to the button on the same step with the same values; confirming runs `startOver()` and focuses "Before you start". "P57-T1" tests in `e2e/book-an-appointment.spec.ts` do it by keyboard from the review step with an error showing and consent ticked, then walk back through to show every value, the error and consent cleared; documented in `docs/patterns/book-an-appointment.md`.)_ In the SvelteKit booking,
       use `PhaseBanner` to ask for made-up details before entry. Keep the notice and reset reachable through the journey.
       Reuse `startOver` behind a confirmation. **Verify** a keyboard user can cancel from review and recover focus and answers,
       or confirm and reach the start with answers, consent, errors and reference cleared.
