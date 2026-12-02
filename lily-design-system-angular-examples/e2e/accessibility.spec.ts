@@ -77,6 +77,7 @@ const composedPages = [
     "/file-upload-form",
     "/find-patient",
     "/flow-board",
+    "/fieldwork",
     "/community-visits",
     "/booking-change",
     "/report-a-streetlight",
