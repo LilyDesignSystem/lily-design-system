@@ -37,6 +37,12 @@ const examples = [
         description: "SkipLink, Header, Footer, BreadcrumbNav, Sidebar",
     },
     {
+        href: "/patient-summary",
+        title: "Patient Summary",
+        description:
+            "An International Patient Summary: allergies, medicines and problems, never blank",
+    },
+    {
         href: "/rating-and-feedback",
         title: "Rating and Feedback",
         description:
