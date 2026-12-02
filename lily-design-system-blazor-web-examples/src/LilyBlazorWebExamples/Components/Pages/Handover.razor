@@ -1,0 +1,113 @@
+@page "/handover"
+<PageTitle>Handover rehearsal — Lily Blazor examples</PageTitle>
+
+@*
+    SBAR handover rehearsal (spec/healthcare-ui item 9, P27-T9; the audit of 2026-11-25, finding 3), ported from the SvelteKit
+    reference as in the React app. It sends nothing, and says so. The fields have no name and the fieldset is disabled until the page
+    is interactive, so the prerendered HTML cannot submit a narrative or put one in the URL. A draft belongs to its patient and is
+    never cleared by rehearsing. A draft is bound with @bind on input, which keeps keystrokes typed while a server round trip is
+    in flight (a plain value and oninput handler lost them). e2e/handover.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Handover rehearsal</h1>
+<p>
+    <strong>This page is a local rehearsal. It sends nothing to anyone.</strong> Use invented text, never a real person's details. It
+    shows a handover in the SBAR shape; every part is required.
+</p>
+
+<form method="post" aria-label="SBAR handover rehearsal" @onsubmit="Rehearse" @onsubmit:preventDefault="true">
+    <fieldset class="fieldset" disabled="@(!ready)">
+        <legend>Rehearse a handover</legend>
+        <p>
+            <label for="sbar-patient">Patient</label>
+            <select id="sbar-patient" class="select" value="@patient" @onchange="Choose">
+                @for (var i = 0; i < Patients.Length; i++)
+                {
+                    <option value="@i">@Patients[i]</option>
+                }
+            </select>
+        </p>
+        @* A closed select can clip a long name; this line wraps, so who it is for is always whole. *@
+        <p class="handover-patient">This handover is for: @Patients[patient]</p>
+        <p>Destination in this rehearsal: Ward 4B night team (invented)</p>
+        @foreach (var (id, label, hint) in Parts)
+        {
+            var key = id;
+            <p>
+                <label for="sbar-@id">@label</label>
+                <span id="sbar-@(id)-hint">@hint</span>
+                <textarea id="sbar-@id" aria-describedby="sbar-@(id)-hint" class="text-area-input" rows="3" required autocomplete="off"
+                          @bind="drafts[patient][key]" @bind:event="oninput"></textarea>
+            </p>
+        }
+        <button class="button" type="submit">Rehearse handover</button>
+    </fieldset>
+</form>
+
+<p class="handover-rehearsed" role="status">@message</p>
+
+<h2>What a service that delivers must say</h2>
+<p>
+    Write the destination into every message, keep the draft until delivery is confirmed, and use "delivered" or "accepted" only for
+    the event your service received. None of these states happens on this page.
+</p>
+<div class="horizontal-scroller" role="region" aria-label="Delivery states, with example words" tabindex="0">
+    <table>
+        <caption>Delivery states, with example words</caption>
+        <thead>
+            <tr><th scope="col">State</th><th scope="col">Example words</th><th scope="col">Draft</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (state, words, draft) in States)
+            {
+                <tr><th scope="row">@state</th><td>@words</td><td>@draft</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private static readonly (string Id, string Label, string Hint)[] Parts =
+    [
+        ("situation", "Situation", "What is happening now"),
+        ("background", "Background", "What led to it"),
+        ("assessment", "Assessment", "What you think the problem is"),
+        ("recommendation", "Recommendation", "What you need, and by when"),
+    ];
+    // Invented people: no record is anywhere in this repository.
+    private static readonly string[] Patients = ["Example, Alex (born 3 Feb 1949)", "Example, Alexis (born 3 Feb 1979)"];
+    private static readonly (string State, string Words, string Draft)[] States =
+    [
+        ("Not sent", "Not sent. Draft kept on this device.", "Kept, editable"),
+        ("Pending", "Sending to Ward 4B night team. Not delivered yet.", "Kept, locked while sending"),
+        ("Delivery confirmed", "Delivered to Ward 4B night team at 19:42. Not yet read.", "Kept as the sent copy"),
+        ("Failed", "Not delivered to Ward 4B night team. Try again, or telephone.", "Kept, editable, with a retry"),
+        ("Outcome unknown", "We do not know if Ward 4B night team has this. Telephone to check.", "Kept; a retry says it may arrive twice"),
+        ("Accepted", "Accepted by S. Okoro, Ward 4B, at 19:50.", "Kept as the sent copy"),
+    ];
+    private int patient;
+    private readonly Dictionary<string, string>[] drafts = Patients.Select(_ => Parts.ToDictionary(p => p.Id, _ => string.Empty)).ToArray();
+    private string message = string.Empty;
+
+    private void Choose(ChangeEventArgs e)
+    {
+        var next = int.Parse(e.Value?.ToString() ?? "0");
+        if (next != patient) message = string.Empty;
+        patient = next;
+    }
+
+    private void Rehearse() => message = $"Rehearsal only. Nothing was sent, and the text is still here, under {Patients[patient]}.";
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

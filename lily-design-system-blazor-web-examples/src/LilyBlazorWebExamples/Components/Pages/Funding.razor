@@ -1,0 +1,144 @@
+@page "/funding"
+@inject IJSRuntime JS
+<PageTitle>Funding — Lily Blazor examples</PageTitle>
+
+@*
+    A funding ledger and a grant evidence page (tasks.md P54-T8), ported from the SvelteKit reference as in the React app. An invented
+    charity. A pledge keeps its original currency; received and outstanding come from the payments. Grants recommended, awarded and
+    paid out are never added together. A modelled estimate carries its version, units and uncertainty in the chart's name, the table
+    and the download alike. e2e/funding.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Funding</h1>
+<p>An invented charity's funding. Amounts stay in the currency they were given in.</p>
+
+<h2>Pledges</h2>
+<div class="horizontal-scroller" role="region" aria-label="Pledges, scrolls sideways" tabindex="0">
+    <table class="funding-pledges">
+        <caption>Pledges, in their original currency</caption>
+        <thead>
+            <tr>
+                <th scope="col">Donor</th>
+                <th scope="col">Pledged</th>
+                <th scope="col">Schedule</th>
+                <th scope="col">Received</th>
+                <th scope="col">Outstanding</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Pledges)
+            {
+                var received = p.Payments.Sum();
+                var left = p.Pledged - received;
+                <tr>
+                    <th scope="row">@p.Donor</th>
+                    <td>@Money(p.Pledged, p.Currency)</td>
+                    <td>@p.Schedule</td>
+                    <td>@Money(received, p.Currency)</td>
+                    <td>@Money(Math.Max(left, 0), p.Currency)@(left < 0 ? $"; overpaid by {Money(-left, p.Currency)}" : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>Grants</h2>
+<p>Recommended, awarded and paid out are different stages, so they are never added together.</p>
+<div class="horizontal-scroller" role="region" aria-label="Grants, scrolls sideways" tabindex="0">
+    <table class="funding-grants">
+        <caption>Grants by stage</caption>
+        <thead>
+            <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Recommended</th>
+                <th scope="col">Awarded</th>
+                <th scope="col">Paid out</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Grants)
+            {
+                <tr>
+                    <th scope="row">@g.Project</th>
+                    <td>@Cell(g.Recommended, "Not recommended")</td>
+                    <td>@Cell(g.Awarded, "Not awarded yet")</td>
+                    <td>@Cell(g.Disbursed, "Nothing paid out yet")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>A modelled estimate</h2>
+<figure class="bar-chart">
+    <div class="bar-chart-graphic" role="img" aria-label="@EstimateWords">
+        <svg viewBox="0 0 300 60" width="100%" aria-hidden="true">
+            <rect x="10" y="20" width="@(X(Central) - 10)" height="16" fill="currentColor" opacity="0.4" />
+            <line x1="@X(Low)" x2="@X(High)" y1="28" y2="28" stroke="currentColor" stroke-width="2" />
+            <line x1="@X(Low)" x2="@X(Low)" y1="20" y2="36" stroke="currentColor" stroke-width="2" />
+            <line x1="@X(High)" x2="@X(High)" y1="20" y2="36" stroke="currentColor" stroke-width="2" />
+            <text x="10" y="54" font-size="10" fill="currentColor">Estimate, children; bar 80% interval</text>
+        </svg>
+    </div>
+    <div class="bar-chart-data-table">
+        <table class="funding-estimate">
+            <caption>@What: a modelled estimate, not a count</caption>
+            <tbody>
+                <tr><th scope="row">Central estimate</th><td>@N(Central) children</td></tr>
+                <tr><th scope="row">80% interval</th><td>@N(Low) to @N(High) children</td></tr>
+                <tr><th scope="row">Model</th><td>@Model</td></tr>
+            </tbody>
+        </table>
+    </div>
+</figure>
+<p>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="Download">Download the estimate as CSV</button>
+</p>
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    private record Pledge(string Donor, string Currency, long Pledged, string Schedule, long[] Payments);
+    private record Grant(string Project, long? Recommended = null, long? Awarded = null, long? Disbursed = null);
+    // Amounts in minor units of their own currency, never converted.
+    private static readonly Pledge[] Pledges =
+    [
+        new("A Foundation (invented)", "EUR", 10000, "Four quarterly payments of €25", [2500]),
+        new("B Trust (invented)", "GBP", 50000, "One payment", []),
+    ];
+    private static readonly Grant[] Grants =
+    [
+        new("Reading club (invented)", 300000, 300000, 150000),
+        new("Winter warm space (invented)", 200000),
+    ];
+    private static string Money(long minor, string currency) =>
+        (currency == "EUR" ? "€" : "£") + (minor / 100m).ToString("#,##0.00", Uk);
+    private static string Cell(long? minor, string none) => minor is { } m ? Money(m, "GBP") : none;
+
+    // A modelled estimate: never a count. Its version, units and interval travel with it.
+    private const string What = "Children reached by the reading club by the end of 2027";
+    private const string Model = "Reach model version 2.1 (invented), run 20 November 2026";
+    private const int Central = 1200, Low = 900, High = 1600;
+    private static string N(int v) => v.ToString("#,##0", Uk);
+    private static double X(int v) => 10 + v / 2000.0 * 280;
+    private static readonly string EstimateWords = $"{What}: an estimate of {N(Central)} children (80% interval {N(Low)} to {N(High)}), {Model}";
+
+    private async Task Download()
+    {
+        static string Quote(string v) => v.Contains('"') || v.Contains(',') ? "\"" + v.Replace("\"", "\"\"") + "\"" : v;
+        var row = string.Join(",", new[] { What, "children", Model, "1200", "900", "1600", "80% interval" }.Select(Quote));
+        await JS.InvokeVoidAsync("headlessInterop.download", "reading-club-estimate.csv", "text/csv", "measure,units,model,central,low,high,interval\n" + row + "\n");
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

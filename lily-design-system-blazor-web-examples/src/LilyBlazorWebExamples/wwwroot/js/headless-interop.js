@@ -41,4 +41,14 @@ window.headlessInterop = {
         var el = document.getElementById(id);
         if (el) el.focus();
     },
+
+    // A file the page made, handed to the browser to save (the composed pages' CSV downloads).
+    download: function (name, type, text) {
+        var url = URL.createObjectURL(new Blob([text], { type: type }));
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+    },
 };

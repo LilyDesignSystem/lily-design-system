@@ -122,6 +122,8 @@ const composedPages = [
     "/navigation-and-menus",
     "/page-layout",
     "/rating-and-feedback",
+    "/handover",
+    "/funding",
     "/rtl-demo",
     "/search-and-filter",
     "/settings-page",
