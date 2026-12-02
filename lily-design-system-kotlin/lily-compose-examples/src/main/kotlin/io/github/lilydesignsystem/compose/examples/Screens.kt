@@ -4,6 +4,8 @@ package io.github.lilydesignsystem.compose.examples
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -24,6 +26,11 @@ public class ExampleScreen(
 public object ExampleScreens {
     /** Every composed screen, in the web apps' home-page order (by slug). */
     public val all: List<ExampleScreen> = listOf(
+        ExampleScreen("flow-board", "Clinic flow board", "Statuses and an overdue wait in words, nothing animated, updated only on Refresh") { FlowBoardScreen() },
+        ExampleScreen("handover", "Handover rehearsal", "An SBAR handover that sends nothing and says so, with a draft kept per patient") { HandoverScreen() },
+        ExampleScreen("observations-chart", "Observations chart", "A vital sign over elapsed time with its readings, a dictated reading reviewed before it is added") { ObservationsChartScreen() },
+        ExampleScreen("results-inbox", "Results inbox", "Results to review with flags in words, a selection, and bulk actions") { ResultsInboxScreen() },
+        ExampleScreen("ward-board", "Ward board", "Bed states in words, one status line for changes, and a read-only snapshot") { WardBoardScreen() },
         ExampleScreen("find-patient", "Find a patient", "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you") { FindPatientScreen() },
         ExampleScreen("patient-summary", "Patient summary", "An International Patient Summary: allergies, medicines and problems, never blank") { PatientSummaryScreen() },
     ).sortedBy { it.slug }
@@ -42,11 +49,14 @@ public fun ScreenCatalog(title: String, selected: String?, onSelect: (String?) -
             BasicText(screen.title, Modifier.semantics { heading() })
             screen.content()
         } else {
-            BasicText(title, Modifier.semantics { heading() })
-            ExampleScreens.all.forEach { s ->
-                Column(Modifier.selectable(selected = false, role = Role.Button) { onSelect(s.slug) }) {
-                    BasicText(s.title)
-                    BasicText(s.summary)
+            // The list scrolls itself; a chosen screen scrolls its own content, so the two never nest.
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                BasicText(title, Modifier.semantics { heading() })
+                ExampleScreens.all.forEach { s ->
+                    Column(Modifier.selectable(selected = false, role = Role.Button) { onSelect(s.slug) }) {
+                        BasicText(s.title)
+                        BasicText(s.summary)
+                    }
                 }
             }
         }

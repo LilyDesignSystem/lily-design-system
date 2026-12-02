@@ -25,7 +25,7 @@ class ScreensTest {
         val slugs = ExampleScreens.all.map { it.slug }
         assertEquals(slugs.toSet().size, slugs.size)
         rule.setContent { ScreenCatalog("Pages", null, {}) }
-        ExampleScreens.all.forEach { rule.onAllNodesWithText(it.title).onFirst().assertIsDisplayed() }
+        ExampleScreens.all.forEach { rule.onAllNodesWithText(it.title).onFirst().assertExists() }
     }
 
     @Test fun thePatientSummaryComposes() {
@@ -87,5 +87,59 @@ class ScreensTest {
         val jones = FindPatientModel().apply { family = "Jones"; given = "Mary" }
         jones.search()
         assertTrue(jones.results!!.all(jones::isPossibleDuplicate))
+    }
+
+    @Test fun theWardBoardSummarisesAChangeAndTheSnapshotNeverChanges() {
+        val model = WardBoardModel()
+        assertEquals("1 free, 1 being cleaned, of 4 beds", model.summary)
+        model.finishCleaning()
+        assertEquals("2 free, 0 being cleaned, of 4 beds", model.summary)
+        assertEquals("0 free, 1 being cleaned, of 4 beds", WardBoardModel.summarise(WardBoardModel.snapshot))
+    }
+
+    @Test fun theChartPlotsElapsedTimeAndADictatedReadingIsAddedOnlyOnConfirmOnce() {
+        val model = ObservationsChartModel()
+        assertEquals(listOf(0, 60, 240, 480, 720), model.readings.map { ObservationsChartModel.elapsed(it.time) })
+        model.shown = ObservationsChartModel.ALL.size
+        assertEquals(960, ObservationsChartModel.elapsed(model.latest.time))
+        model.shown = 5
+        model.choose("15")
+        model.cancelDictation()
+        assertEquals(5, model.readings.size)
+        assertTrue(!model.confirmDictation())
+        model.choose("50")
+        assertEquals("Confirm 50 breaths/min at 19:00", model.confirmLabel)
+        assertTrue(model.confirmDictation())
+        assertEquals(listOf(50), model.readings.filter { it.time == "19:00" }.map { it.rate })
+        assertEquals("High", model.latest.flag)
+        assertNull(model.latest.score)
+        assertTrue(!model.confirmDictation())
+        assertEquals(6, model.readings.size)
+    }
+
+    @Test fun theFlowBoardChangesOnlyOnRefreshAndSaysSoOnce() {
+        val model = FlowBoardModel()
+        assertEquals(listOf("NGUYEN, Linh"), model.appointments.filter(FlowBoardModel::overdue).map { it.patient })
+        assertEquals("", model.summary)
+        model.refresh()
+        assertEquals("Updated: 2 waiting, 1 waiting over 20 minutes", model.summary)
+    }
+
+    @Test fun aBulkActionNeedsASelectionAndAHandoverDraftStaysWithItsPatient() {
+        val inbox = ResultsInboxModel()
+        inbox.markReviewed()
+        assertEquals("Select at least one result first.", inbox.summary)
+        inbox.selected = setOf("r3")
+        inbox.markReviewed()
+        assertEquals("Dr A. Rahman at 09:30", inbox.results.first { it.id == "r3" }.reviewedBy)
+        assertNull(inbox.results.first { it.id == "r1" }.reviewedBy)
+        val handover = HandoverModel()
+        handover.setDraft("situation", "About the first person")
+        handover.choose(1)
+        assertEquals("", handover.draft("situation"))
+        handover.choose(0)
+        handover.rehearse()
+        assertEquals("About the first person", handover.draft("situation"))
+        assertTrue(handover.message.startsWith("Rehearsal only. Nothing was sent"))
     }
 }
