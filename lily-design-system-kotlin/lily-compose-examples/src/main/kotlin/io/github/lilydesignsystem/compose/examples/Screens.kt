@@ -31,6 +31,11 @@ public object ExampleScreens {
         ExampleScreen("observations-chart", "Observations chart", "A vital sign over elapsed time with its readings, a dictated reading reviewed before it is added") { ObservationsChartScreen() },
         ExampleScreen("results-inbox", "Results inbox", "Results to review with flags in words, a selection, and bulk actions") { ResultsInboxScreen() },
         ExampleScreen("ward-board", "Ward board", "Bed states in words, one status line for changes, and a read-only snapshot") { WardBoardScreen() },
+        ExampleScreen("booking-change", "A booking that changes", "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart") { BookingChangeScreen() },
+        ExampleScreen("community-visits", "Community visits", "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them") { CommunityVisitsScreen() },
+        ExampleScreen("fieldwork", "Fieldwork", "An interview queue with each state in words, and a report that counts only what was received") { FieldworkScreen() },
+        ExampleScreen("immunization-coverage", "Immunization coverage", "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere") { ImmunizationCoverageScreen() },
+        ExampleScreen("volunteering", "Volunteering", "Two applicants for the last place: the server decides, a waiting list, and a real alternative") { VolunteeringScreen() },
         ExampleScreen("find-patient", "Find a patient", "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you") { FindPatientScreen() },
         ExampleScreen("patient-summary", "Patient summary", "An International Patient Summary: allergies, medicines and problems, never blank") { PatientSummaryScreen() },
     ).sortedBy { it.slug }

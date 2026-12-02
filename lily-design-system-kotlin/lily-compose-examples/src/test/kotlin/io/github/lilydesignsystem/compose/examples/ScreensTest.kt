@@ -142,4 +142,61 @@ class ScreensTest {
         assertEquals("About the first person", handover.draft("situation"))
         assertTrue(handover.message.startsWith("Rehearsal only. Nothing was sent"))
     }
+
+    @Test fun coverageIsPublishedAsTheWebAppsPublishItAndTheFollowUpListIsGuarded() {
+        val model = ImmunizationCoverageModel()
+        assertEquals(listOf("coverage", "coverage", "coverage", "missing", "zero-denominator", "suppressed"), model.cells.map { it.kind })
+        assertEquals("80% (80 of 100)", ImmunizationCoverageModel.words(model.cells[0]))
+        assertEquals("64% (80 of 125, estimated)", ImmunizationCoverageModel.words(model.cells[1]))
+        assertEquals(CoverageTotal(160, 315, 160.0 / 315, true, listOf("West", "Lakes", "Hills")), model.total)
+        val csv = CoverageFigures.csv(model.cells)
+        assertTrue(csv.contains("Hills,suppressed,,,,\n"))
+        assertTrue(csv.contains("East,reported,80,125,census projection for 2026,64%"))
+        assertEquals("Your role cannot see named follow-up lists for North.", model.followUp(model.cells[0]).second)
+        model.northNurse = true
+        assertEquals(2, model.followUp(model.cells[0]).first?.size)
+        assertEquals("Not shown: the figures for this district are suppressed.", model.followUp(model.cells[5]).second)
+        val field = FieldworkModel()
+        assertEquals(listOf("80%", "0%", "Unavailable: no report received"), field.cells.map(FieldworkModel::words))
+        field.revised = true
+        assertEquals("64%", FieldworkModel.words(field.cells[0]))
+    }
+
+    @Test fun aVisitIsConfirmedOnlyByItsOwnReceiptAndAFailedRebookingChangesNothing() {
+        val visits = CommunityVisitsModel()
+        visits.mode = "lose"
+        visits.send("visit-1")
+        visits.online = false
+        visits.send("visit-1")
+        assertEquals("offline", visits.visits[0].status)
+        visits.online = true
+        visits.mode = "hold"
+        visits.send("visit-1")
+        assertEquals(listOf("visit-1"), visits.serverCopies)
+        visits.deliverHeld()
+        assertEquals(listOf("confirmed", "saved"), visits.visits.map { it.status })
+        val booking = BookingChangeModel()
+        booking.requestMove()
+        booking.choice = "a"
+        booking.accept()
+        assertEquals("Tuesday 8 December at 10:30", booking.current)
+        assertNull(booking.movedFrom)
+        booking.choice = "b"
+        booking.accept()
+        assertEquals("Tuesday 8 December at 10:30", booking.movedFrom)
+    }
+
+    @Test fun theServerDecidesTheLastPlaceAndOffersARealAlternative() {
+        val model = VolunteeringModel()
+        model.apply("Applicant A", "pack-6")
+        assertEquals("Confirmed", model.outcomes["Applicant A"]?.first)
+        model.apply("Applicant B", "pack-6")
+        val b = model.outcomes["Applicant B"]!!
+        assertEquals("On the waiting list", b.first)
+        assertTrue(b.second.contains("waiting list, number 1"))
+        assertEquals("pack-13", b.third?.id)
+        assertEquals(1, model.views["Applicant B"]!!.first().places)
+        model.refresh("Applicant B")
+        assertEquals(0, model.views["Applicant B"]!!.first().places)
+    }
 }
