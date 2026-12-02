@@ -140,6 +140,12 @@ const examples = [
         description: "TimelineList, Card, DateRange, ReviewDate, SummaryList",
     },
     {
+        href: "/volunteering",
+        title: "Volunteering",
+        description:
+            "Two applicants for the last place: the server decides, a waiting list, and a real alternative",
+    },
+    {
         href: "/ward-board",
         title: "Ward Board",
         description: "Bed states in words, one status line for changes, and a read-only snapshot",
