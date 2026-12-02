@@ -19,6 +19,7 @@ const PAGES = [
     "/whole-card-link.html",
     "/navigation-and-menus.html",
     "/page-layout.html",
+    "/funding.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",

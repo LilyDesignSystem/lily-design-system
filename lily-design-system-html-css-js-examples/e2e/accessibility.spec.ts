@@ -109,6 +109,7 @@ const composedPages = [
     "/file-upload-form.html",
     "/navigation-and-menus.html",
     "/page-layout.html",
+    "/funding.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

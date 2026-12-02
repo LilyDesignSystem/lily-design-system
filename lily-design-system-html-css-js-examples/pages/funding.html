@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Funding — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Funding</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="funding.html"
+              aria-current="page"
+              >Funding</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>An invented charity's funding. Amounts stay in the currency they were given in.</p>
+
+      <h2>Pledges</h2>
+      <div
+        class="horizontal-scroller"
+        role="region"
+        aria-label="Pledges, scrolls sideways"
+        tabindex="0"
+      >
+        <table class="funding-pledges">
+          <caption>
+            Pledges, in their original currency
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Donor</th>
+              <th scope="col">Pledged</th>
+              <th scope="col">Schedule</th>
+              <th scope="col">Received</th>
+              <th scope="col">Outstanding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Received and outstanding come from the payments (shared/ledger.ts in the other apps): one EUR 25 payment of a
+              EUR 100 pledge, and none of the GBP 500. Each amount stays in its own currency. -->
+            <tr>
+              <th scope="row">A Foundation (invented)</th>
+              <td>€100.00</td>
+              <td>Four quarterly payments of €25</td>
+              <td>€25.00</td>
+              <td>€75.00</td>
+            </tr>
+            <tr>
+              <th scope="row">B Trust (invented)</th>
+              <td>£500.00</td>
+              <td>One payment</td>
+              <td>£0.00</td>
+              <td>£500.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Grants</h2>
+      <p>
+        Recommended, awarded and paid out are different stages, so they are never added together.
+      </p>
+      <div
+        class="horizontal-scroller"
+        role="region"
+        aria-label="Grants, scrolls sideways"
+        tabindex="0"
+      >
+        <table class="funding-grants">
+          <caption>
+            Grants by stage
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Recommended</th>
+              <th scope="col">Awarded</th>
+              <th scope="col">Paid out</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Reading club (invented)</th>
+              <td>£3,000.00</td>
+              <td>£3,000.00</td>
+              <td>£1,500.00</td>
+            </tr>
+            <tr>
+              <th scope="row">Winter warm space (invented)</th>
+              <td>£2,000.00</td>
+              <td>Not awarded yet</td>
+              <td>Nothing paid out yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>A modelled estimate</h2>
+      <!-- A modelled estimate: never a count. Its version, units and interval travel with it, in the chart's name, the table and
+        the download. -->
+      <figure class="bar-chart">
+        <div
+          class="bar-chart-graphic"
+          role="img"
+          aria-label="Children reached by the reading club by the end of 2027: an estimate of 1,200 children (80% interval 900 to 1,600), Reach model version 2.1 (invented), run 20 November 2026"
+        >
+          <svg
+            viewBox="0 0 300 60"
+            width="100%"
+            aria-hidden="true"
+          >
+            <rect
+              x="10"
+              y="20"
+              width="168"
+              height="16"
+              fill="currentColor"
+              opacity="0.4"
+            />
+            <line
+              x1="136"
+              x2="234"
+              y1="28"
+              y2="28"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <line
+              x1="136"
+              x2="136"
+              y1="20"
+              y2="36"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <line
+              x1="234"
+              x2="234"
+              y1="20"
+              y2="36"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <text
+              x="10"
+              y="54"
+              font-size="10"
+              fill="currentColor"
+            >
+              Estimate, children; bar 80% interval
+            </text>
+          </svg>
+        </div>
+        <div class="bar-chart-data-table">
+          <table class="funding-estimate">
+            <caption>
+              Children reached by the reading club by the end of 2027: a modelled estimate, not a
+              count
+            </caption>
+            <tbody>
+              <tr>
+                <th scope="row">Central estimate</th>
+                <td>1,200 children</td>
+              </tr>
+              <tr>
+                <th scope="row">80% interval</th>
+                <td>900 to 1,600 children</td>
+              </tr>
+              <tr>
+                <th scope="row">Model</th>
+                <td>Reach model version 2.1 (invented), run 20 November 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+      <p>
+        <button
+          type="button"
+          class="button"
+          id="funding-download"
+          disabled
+        >
+          Download the estimate as CSV
+        </button>
+      </p>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/funding.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>
