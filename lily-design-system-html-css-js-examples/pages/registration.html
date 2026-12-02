@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Registration — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Registration</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="registration.html"
+              aria-current="page"
+              >Registration</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>
+        An invented local register. Not everyone has a surname, a full birth date or a national
+        number.
+      </p>
+
+      <h2>Find someone on the register</h2>
+      <form
+        role="search"
+        aria-label="Find someone on the register"
+        id="registration-search"
+      >
+        <label for="reg-name">Any name</label>
+        <input
+          id="reg-name"
+          class="text-input"
+          autocomplete="off"
+        />
+        <label for="reg-year">Year of birth</label>
+        <input
+          id="reg-year"
+          class="text-input"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <button
+          type="submit"
+          class="button"
+          disabled
+        >
+          Search the register
+        </button>
+      </form>
+      <div id="registration-results"></div>
+
+      <h2>Acting for someone else</h2>
+      <p>
+        <label for="acting-for">Acting for</label>
+        <select
+          id="acting-for"
+          class="select"
+        >
+          <option value="self">Yourself, Kofi Example (invented)</option>
+          <option value="child">Ama Example (invented), your child</option>
+        </select>
+      </p>
+      <!-- A plain div, as in the SvelteKit app: as a labelled section, this block made Firefox crash there while axe scanned it
+        (tasks.md P53-T5a). The h3 still names it. -->
+      <div
+        class="registration-delegated"
+        data-acting-for="self"
+      >
+        <h3 id="delegated-heading">Your records</h3>
+        <dl class="registration-permission">
+          <div>
+            <dt>Who acts</dt>
+            <dd>Kofi Example (invented)</dd>
+          </div>
+          <div>
+            <dt>Whose records</dt>
+            <dd id="registration-whose">Kofi Example's</dd>
+          </div>
+          <div>
+            <dt>Recipient</dt>
+            <dd>School nurse, Riverside Primary (invented)</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>Immunization record only</dd>
+          </div>
+          <div>
+            <dt>Purpose</dt>
+            <dd>School entry</dd>
+          </div>
+          <div>
+            <dt>Dates</dt>
+            <dd>1 December 2026 to 31 January 2027</dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+          class="button"
+          id="registration-share"
+          disabled
+        >
+          Share your immunization record
+        </button>
+        <p
+          class="registration-shared"
+          role="status"
+        ></p>
+        <h4>Past access</h4>
+        <p class="registration-past">No one else has viewed your records.</p>
+        <h4>Future permission</h4>
+        <p class="registration-future">
+          Only what is shared above, until 31 January 2027. You can stop it at any time.
+        </p>
+      </div>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/registration.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>

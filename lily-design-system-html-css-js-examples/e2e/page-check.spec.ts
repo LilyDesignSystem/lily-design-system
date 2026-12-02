@@ -23,6 +23,7 @@ const COMPOSED = [
     "/funding.html",
     "/election-information.html",
     "/handover.html",
+    "/registration.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
