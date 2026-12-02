@@ -29,6 +29,7 @@ const COMPOSED = [
     "/booking-change.html",
     "/fieldwork.html",
     "/community-visits.html",
+    "/immunization-coverage.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
