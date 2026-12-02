@@ -110,6 +110,12 @@ const examples = [
             "FiveStarRatingRadioGroup, FiveFaceRatingRadioGroup, NetPromoterScoreRadioGroup",
     },
     {
+        href: "/referral-pathway",
+        title: "Referral Pathway",
+        description:
+            "Who is responsible from referral to discharge, a declined transfer that keeps the bed, and a follow-up owner",
+    },
+    {
         href: "/registration",
         title: "Registration",
         description:
