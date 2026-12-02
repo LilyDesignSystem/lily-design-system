@@ -45,6 +45,12 @@ const examples = [
             "An SBAR handover that sends nothing and says so, with a draft kept per patient",
     },
     {
+        href: "/immunization-coverage",
+        title: "Immunization Coverage",
+        description:
+            "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere",
+    },
+    {
         href: "/navigation-and-menus",
         title: "Navigation and Menus",
         description: "NavigationMenu, MenuBar, ToolBar, HamburgerMenu",
