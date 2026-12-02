@@ -197,18 +197,21 @@ EXTRA_TARGETS = {
         "lily-design-system-react-next-examples/lib/demo-patients.ts",
         "lily-design-system-vue-nuxt-examples/lib/demo-patients.ts",
         "lily-design-system-angular-examples/src/app/lib/demo-patients.ts",
+        "lily-design-system-solid-examples/src/lib/demo-patients.ts",
     ],
     "coverage.ts": [
         "lily-design-system-svelte-sveltekit-examples/src/lib/coverage.ts",
         "lily-design-system-react-next-examples/lib/coverage.ts",
         "lily-design-system-vue-nuxt-examples/lib/coverage.ts",
         "lily-design-system-angular-examples/src/app/lib/coverage.ts",
+        "lily-design-system-solid-examples/src/lib/coverage.ts",
     ],
     "ledger.ts": [
         "lily-design-system-svelte-sveltekit-examples/src/lib/ledger.ts",
         "lily-design-system-react-next-examples/lib/ledger.ts",
         "lily-design-system-vue-nuxt-examples/lib/ledger.ts",
         "lily-design-system-angular-examples/src/app/lib/ledger.ts",
+        "lily-design-system-solid-examples/src/lib/ledger.ts",
     ],
     # Reading a typed money amount in the person's locale; currency-input's optional `locale` (tasks.md P54-T2).
     "amount-text.ts": [

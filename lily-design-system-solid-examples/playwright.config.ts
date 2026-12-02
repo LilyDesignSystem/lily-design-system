@@ -3,8 +3,9 @@ import { E2E_HOST, e2ePort, e2eURL } from "./e2e-port";
 
 const port = e2ePort();
 
-// Specs that also run in Firefox and WebKit: the responsive sweep and the axe baseline.
-const crossEngineSpecs = /(responsive|accessibility)\.spec\.ts$/;
+// Specs that also run in Firefox and WebKit: the responsive sweep, the axe baseline, and the composed pages ported from the
+// SvelteKit app, which run in all three engines there and in the React app.
+const crossEngineSpecs = /(responsive|accessibility|funding)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",

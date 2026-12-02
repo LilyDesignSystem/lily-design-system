@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Components from "./pages/Components";
 import Component from "./pages/Component";
 import NotFound from "./pages/NotFound";
+import Funding from "./pages/Funding";
 
 // One router for the app (Solid Router 2.0): routes are config objects; links are plain <a> elements, which the router
 // intercepts and marks with aria-current.
@@ -11,6 +12,8 @@ export const Router = createRouter({
         { path: "/", component: Home },
         { path: "/components", component: Components },
         { path: "/components/:slug", component: Component },
+        // Composed pages, ported from the SvelteKit reference.
+        { path: "/funding", component: Funding },
         { path: "*404", component: NotFound },
     ],
 });

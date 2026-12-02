@@ -23,6 +23,16 @@ export default function Home(): JSX.Element {
                     </span>
                 </li>
             </ul>
+            <h2>Composed pages</h2>
+            <p>
+                Journeys that use several components together, ported from the SvelteKit examples
+                app.
+            </p>
+            <ul class="composed-pages">
+                <li>
+                    <a href="/funding">Funding</a>
+                </li>
+            </ul>
         </main>
     );
 }
