@@ -77,6 +77,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/page-layout").then((m) => m.default),
     },
     {
+        path: "patient-summary",
+        loadComponent: () => import("./views/patient-summary").then((m) => m.default),
+    },
+    {
         path: "rating-and-feedback",
         loadComponent: () => import("./views/rating-and-feedback").then((m) => m.default),
     },
