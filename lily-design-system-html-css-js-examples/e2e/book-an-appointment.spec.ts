@@ -159,6 +159,91 @@ test.describe("book an appointment: per-step validation", () => {
     });
 });
 
+test.describe("book an appointment: prototype notice and starting again (P57-T1)", () => {
+    async function toReview(page: import("@playwright/test").Page) {
+        await page.goto("/book-an-appointment.html");
+        await page.getByRole("button", { name: "Start now" }).click();
+        await page.getByLabel("Routine check-up").check();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.locator("#appointment-date").fill("2027-01-15");
+        await page.locator("#appointment-time").selectOption("morning");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.locator("#full-name").fill("Sam Example");
+        await page.locator("#email").fill("sam@example.com");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await expect(
+            page.getByRole("heading", { level: 2, name: "Check your answers" }),
+        ).toBeFocused();
+    }
+
+    test("the notice asks for made-up details at every step", async ({ page }) => {
+        await page.goto("/book-an-appointment.html");
+        const notice = page.getByRole("region", { name: "Prototype notice" });
+        await expect(notice).toContainText("Use made-up details only");
+        // Nothing to clear before the booking starts.
+        await expect(notice.getByRole("button", { name: "Start again" })).toHaveCount(0);
+        await page.getByRole("button", { name: "Start now" }).click();
+        await expect(notice).toContainText("Use made-up details only");
+        await expect(notice.getByRole("button", { name: "Start again" })).toBeVisible();
+    });
+
+    test("Keep my answers returns to the same step, values and focus; confirming clears everything", async ({
+        page,
+    }) => {
+        await toReview(page);
+        // An error on the review step, so we can see it cleared later.
+        await page.getByRole("button", { name: "Confirm and book" }).click();
+        await expect(page.locator("#booking-error-summary")).toBeFocused();
+        await page.getByLabel("I confirm the information above is correct").check();
+
+        const startAgain = page
+            .getByRole("region", { name: "Prototype notice" })
+            .getByRole("button", { name: "Start again" });
+        await startAgain.focus();
+        await page.keyboard.press("Enter");
+        const question = page.getByRole("alertdialog", { name: "Start again?" });
+        await expect(question).toBeVisible();
+        await expect(question).toContainText("Nothing has been sent");
+        await question.getByRole("button", { name: "Keep my answers" }).press("Enter");
+        await expect(question).toBeHidden();
+        await expect(startAgain).toBeFocused();
+        await expect(
+            page.getByRole("heading", { level: 2, name: "Check your answers" }),
+        ).toBeVisible();
+        await expect(page.locator(".summary-list")).toContainText("Sam Example");
+        await expect(page.getByLabel("I confirm the information above is correct")).toBeChecked();
+
+        await startAgain.press("Enter");
+        await question
+            .getByRole("button", { name: "Clear my answers and start again" })
+            .press("Enter");
+        await expect(question).toBeHidden();
+        await expect(
+            page.getByRole("heading", { level: 2, name: "Before you start" }),
+        ).toBeFocused();
+        // The error summary is a static, hidden element on this page.
+        await expect(page.locator("#booking-error-summary")).toBeHidden();
+        await expect(page.getByText(/APT-\d{6}/)).toHaveCount(0);
+        // The answers are gone: the reason is unselected, the details are empty, and consent must be given again.
+        await page.getByRole("button", { name: "Start now" }).click();
+        await expect(page.getByLabel("Routine check-up")).not.toBeChecked();
+        await page.getByLabel("Routine check-up").check();
+        await page.getByRole("button", { name: "Continue" }).click();
+        await page.locator("#appointment-date").fill("2027-01-15");
+        await page.locator("#appointment-time").selectOption("morning");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await expect(page.locator("#full-name")).toHaveValue("");
+        await expect(page.locator("#email")).toHaveValue("");
+        await page.locator("#full-name").fill("Sam Example");
+        await page.locator("#email").fill("sam@example.com");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await expect(
+            page.getByLabel("I confirm the information above is correct"),
+        ).not.toBeChecked();
+        await expectNoViolations(page, "check your answers after starting again");
+    });
+});
+
 test.describe("book an appointment: navigation", () => {
     test("Back buttons return to the previous step without losing answers", async ({ page }) => {
         await page.goto("/book-an-appointment.html");

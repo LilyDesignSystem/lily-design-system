@@ -61,6 +61,60 @@
         >Back to examples</a
       >
 
+      <!-- A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit): the notice asks for made-up details at every
+        step, and during the booking a participant can start again, behind a question. -->
+      <div
+        class="phase-banner"
+        role="region"
+        aria-label="Prototype notice"
+      >
+        <p>
+          <strong>Prototype</strong> This is not a real booking. Use made-up details only: not your
+          own name, email address or phone number.
+        </p>
+        <p
+          id="start-again-row"
+          hidden
+        >
+          <button
+            type="button"
+            class="button"
+            id="start-again"
+          >
+            Start again
+          </button>
+        </p>
+      </div>
+      <dialog
+        class="alert-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="start-again-title"
+        aria-describedby="start-again-description"
+        id="start-again-dialog"
+      >
+        <div>
+          <p id="start-again-title"><strong>Start again?</strong></p>
+          <p id="start-again-description">
+            This clears every answer you have given. Nothing has been sent.
+          </p>
+          <button
+            type="button"
+            class="button"
+            id="start-again-confirm"
+          >
+            Clear my answers and start again
+          </button>
+          <button
+            type="button"
+            class="button"
+            id="start-again-keep"
+          >
+            Keep my answers
+          </button>
+        </div>
+      </dialog>
+
       <ol
         class="step-list"
         aria-label="Booking progress"
@@ -697,7 +751,9 @@
         >
           <p>
             Your appointment reference number is
-            <strong id="reference-number"></strong>. This example sends nothing: a real service says a confirmation is on its way to <span id="confirmation-email"></span> only once its email service has accepted it.
+            <strong id="reference-number"></strong>. This example sends nothing: a real service says
+            a confirmation is on its way to <span id="confirmation-email"></span> only once its
+            email service has accepted it.
           </p>
         </div>
 

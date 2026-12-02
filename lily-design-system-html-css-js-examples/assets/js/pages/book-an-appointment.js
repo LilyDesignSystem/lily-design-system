@@ -198,6 +198,9 @@
             stepListEl.hidden = true;
         }
 
+        // Start again is offered only during the booking, never before it starts or after it is booked.
+        document.getElementById("start-again-row").hidden = !(n >= 1 && n <= 4);
+
         if (n === 4) renderSummary();
 
         var heading = document.getElementById("step-" + n + "-heading");
@@ -318,6 +321,22 @@
         clearErrors();
         showStep(0);
     }
+
+    // ---- Start again (tasks.md P57-T1) ----
+    // "Start again" asks first, in a modal dialog. Keeping the answers closes it, and the browser returns focus to the button, on
+    // the same step with the same values. Confirming runs startOver(): every answer, error and the consent tick go, and focus
+    // moves to the first heading.
+    var startAgainDialog = document.getElementById("start-again-dialog");
+    document.getElementById("start-again").addEventListener("click", function () {
+        startAgainDialog.showModal();
+    });
+    document.getElementById("start-again-keep").addEventListener("click", function () {
+        startAgainDialog.close();
+    });
+    document.getElementById("start-again-confirm").addEventListener("click", function () {
+        startAgainDialog.close();
+        startOver();
+    });
 
     // ---- Wire it all up ----
 
