@@ -1,6 +1,8 @@
 /// <reference types="vitest" />
 import { defineConfig } from "vite";
 import analog from "@analogjs/platform";
+import angular from "@analogjs/vite-plugin-angular";
+import nitro from "@analogjs/vite-plugin-nitro";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -80,7 +82,11 @@ export default defineConfig(() => ({
         noExternal: ["@analogjs/router"],
     },
     plugins: [
-        analog({
+        // Analog 3 splits the platform into three plugins: Analog's routing, the Angular compiler, and Nitro's build and prerender
+        // (https://analogjs.org/docs/guides/migrating-v2-to-v3). Without nitro() the build emits a client-only app and no pages.
+        analog(),
+        angular(),
+        nitro({
             prerender: {
                 routes: prerenderRoutes,
             },
