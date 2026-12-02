@@ -137,6 +137,17 @@ function submitBooking() {
     }
 }
 
+// A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit), as in the SvelteKit app: the banner asks for
+// made-up details at every step, and a participant can start again from an unfinished booking. "Start again" asks first;
+// keeping the answers closes the question and the browser returns focus to the button, on the same step with the same values.
+// Confirming runs startOver(): every answer, error, the consent tick and any reference go, and focus moves to the first heading.
+const confirmingStartAgain = ref(false);
+
+function confirmStartAgain() {
+    confirmingStartAgain.value = false;
+    startOver();
+}
+
 function startOver() {
     reason.value = "";
     reasonOther.value = "";
@@ -170,6 +181,46 @@ function statusFor(n: 1 | 2 | 3 | 4): "waiting" | "in-progress" | "finished" {
 
     <main class="page-wrapper">
         <BackLink href="/">Back to examples</BackLink>
+
+        <PhaseBanner
+            label="Prototype notice"
+            role="region"
+        >
+            <p>
+                <strong>Prototype</strong> This is not a real booking. Use made-up details only: not
+                your own name, email address or phone number.
+            </p>
+            <p v-if="step >= 1 && step <= 4">
+                <button
+                    type="button"
+                    class="button"
+                    @click="confirmingStartAgain = true"
+                >
+                    Start again
+                </button>
+            </p>
+        </PhaseBanner>
+
+        <AlertDialog
+            v-model:open="confirmingStartAgain"
+            title="Start again?"
+            description="This clears every answer you have given. Nothing has been sent."
+        >
+            <button
+                type="button"
+                class="button"
+                @click="confirmStartAgain"
+            >
+                Clear my answers and start again
+            </button>
+            <button
+                type="button"
+                class="button"
+                @click="confirmingStartAgain = false"
+            >
+                Keep my answers
+            </button>
+        </AlertDialog>
 
         <StepList
             v-if="step >= 1 && step <= 4"
