@@ -32,6 +32,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import BackLink from "@lily/BackLink";
+import PhaseBanner from "@lily/PhaseBanner";
+import AlertDialog from "@lily/AlertDialog";
 import WarningCallout from "@lily/WarningCallout";
 import InsetText from "@lily/InsetText";
 import Details from "@lily/Details";
@@ -188,6 +190,17 @@ export default function BookAnAppointmentPage() {
         }
     }
 
+    // A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit): the banner asks for made-up details at every
+    // step, and a participant can start again from an unfinished booking. "Start again" asks first; keeping the answers closes
+    // the question and the browser returns focus to the button, on the same step with the same values. Confirming runs
+    // startOver(): every answer, error, the consent tick and any reference go, and focus moves to the first heading.
+    const [confirmingStartAgain, setConfirmingStartAgain] = useState(false);
+
+    function confirmStartAgain() {
+        setConfirmingStartAgain(false);
+        startOver();
+    }
+
     function startOver() {
         setReason("");
         setReasonOther("");
@@ -208,6 +221,49 @@ export default function BookAnAppointmentPage() {
             <BackLink href="/">Back to examples</BackLink>
 
             <h1>Book an appointment</h1>
+
+            <PhaseBanner
+                label="Prototype notice"
+                role="region"
+            >
+                <p>
+                    <strong>Prototype</strong> This is not a real booking. Use made-up details only:
+                    not your own name, email address or phone number.
+                </p>
+                {step >= 1 && step <= 4 && (
+                    <p>
+                        <button
+                            type="button"
+                            className="button"
+                            onClick={() => setConfirmingStartAgain(true)}
+                        >
+                            Start again
+                        </button>
+                    </p>
+                )}
+            </PhaseBanner>
+
+            <AlertDialog
+                title="Start again?"
+                description="This clears every answer you have given. Nothing has been sent."
+                open={confirmingStartAgain}
+                onChange={setConfirmingStartAgain}
+            >
+                <button
+                    type="button"
+                    className="button"
+                    onClick={confirmStartAgain}
+                >
+                    Clear my answers and start again
+                </button>{" "}
+                <button
+                    type="button"
+                    className="button"
+                    onClick={() => setConfirmingStartAgain(false)}
+                >
+                    Keep my answers
+                </button>
+            </AlertDialog>
 
             {step >= 1 && step <= 4 && (
                 <StepList
