@@ -116,3 +116,49 @@ import Testing
     #expect(model.results?.filter(model.isPossibleDuplicate).count == 2)
     for p in DemoPatients.all { #expect(NhsNumberProblem.of(p.number) == nil, "\(p.number)") }
 }
+
+@MainActor @Test func theWardBoardSummarisesAChangeAndTheSnapshotNeverChanges() {
+    let model = WardBoardModel()
+    #expect(model.summary == "1 free, 1 being cleaned, of 4 beds")
+    model.finishCleaning()
+    #expect(model.summary == "2 free, 0 being cleaned, of 4 beds")
+    #expect(WardBoardModel.summarise(WardBoardModel.snapshot) == "0 free, 1 being cleaned, of 4 beds")
+    #expect(WardBoardModel.snapshot.first { $0.bed == "Bed 3" }?.stateWords == "Being cleaned")
+}
+
+@MainActor @Test func theChartPlotsElapsedTimeAndARevealedReadingMovesNothing() {
+    let model = ObservationsChartModel()
+    let before = model.readings.map { ObservationsChartModel.elapsed($0.time) }
+    #expect(before == [0, 60, 240, 480, 720])
+    #expect(model.latest.rate == 26)
+    model.shown = ObservationsChartModel.all.count
+    let after = model.readings.map { ObservationsChartModel.elapsed($0.time) }
+    #expect(Array(after.prefix(5)) == before)
+    #expect(after.last == 960)
+    #expect(model.latest.rate == 16)
+    #expect(model.latest.flag == nil)
+}
+
+@MainActor @Test func aDictatedReadingChangesTheChartOnlyOnConfirmAndByOneReading() {
+    let model = ObservationsChartModel()
+    model.choose("15")
+    #expect(model.draft == "15")
+    #expect(model.readings.count == 5)
+    model.draft = "18"
+    model.cancelDictation()
+    #expect(model.draft == "")
+    #expect(model.readings.count == 5)
+    #expect(!model.confirmDictation())
+    #expect(model.draftError.hasPrefix("Choose what was said"))
+    #expect(model.readings.count == 5)
+    model.choose("50")
+    #expect(model.confirmLabel == "Confirm 50 breaths/min at 19:00")
+    #expect(model.confirmDictation())
+    #expect(model.dictationStatus == "Added 50 breaths/min at 19:00")
+    #expect(model.readings.count == 6)
+    #expect(model.readings.filter { $0.time == "19:00" }.map(\.rate) == [50])
+    #expect(model.latest.flag == "High")
+    #expect(model.latest.score == nil)
+    #expect(!model.confirmDictation())
+    #expect(model.readings.count == 6)
+}

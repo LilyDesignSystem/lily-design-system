@@ -24,9 +24,17 @@ public enum ExampleScreens {
             summary: "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you",
             make: { AnyView(FindPatientScreen()) }),
         ExampleScreen(
+            slug: "observations-chart", title: "Observations chart",
+            summary: "A vital sign over elapsed time with its readings, a dictated reading reviewed before it is added",
+            make: { AnyView(ObservationsChartScreen()) }),
+        ExampleScreen(
             slug: "patient-summary", title: "Patient summary",
             summary: "An International Patient Summary: allergies, medicines and problems, never blank",
             make: { AnyView(PatientSummaryScreen()) }),
+        ExampleScreen(
+            slug: "ward-board", title: "Ward board",
+            summary: "Bed states in words, one status line for changes, and a read-only snapshot",
+            make: { AnyView(WardBoardScreen()) }),
     ]
 }
 
