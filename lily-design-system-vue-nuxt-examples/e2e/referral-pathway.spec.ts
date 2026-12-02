@@ -28,11 +28,12 @@ test("after a declined transfer the patient is still in the same bed, and the lo
     await page.getByRole("button", { name: "GP resends; Cardiology accepts" }).click();
     await page.getByRole("button", { name: "Admit to Ward 4" }).click();
     await page.getByRole("button", { name: "Request a transfer to Ward 7" }).click();
-    // Until the move is confirmed, the bed stays.
+    // The owner proves the request has rendered; only then is the location worth reading. Until the move is confirmed,
+    // the bed stays.
+    await expect(field(page, "owner")).toHaveText("Ward 7 nurse in charge (invented)");
     await expect(field(page, "location")).toHaveText(
         "Ward 4, bed 2, Riverside Hospital (invented)",
     );
-    await expect(field(page, "owner")).toHaveText("Ward 7 nurse in charge (invented)");
     await page.getByRole("button", { name: "Ward 7 declines" }).click();
     await page.getByRole("button", { name: "Refresh" }).click();
     await expect(page.getByRole("status")).toHaveText("Refreshed: the record is as shown.");
