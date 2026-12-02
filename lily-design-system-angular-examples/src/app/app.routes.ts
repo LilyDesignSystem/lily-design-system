@@ -77,6 +77,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/flow-board").then((m) => m.default),
     },
     {
+        path: "handover",
+        loadComponent: () => import("./views/handover").then((m) => m.default),
+    },
+    {
         path: "navigation-and-menus",
         loadComponent: () => import("./views/navigation-and-menus").then((m) => m.default),
     },
