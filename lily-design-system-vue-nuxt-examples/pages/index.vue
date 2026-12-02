@@ -27,6 +27,12 @@ const examples = [
         description: "FileUpload, Progress, Badge, Form, Field",
     },
     {
+        href: "/find-patient",
+        title: "Find a Patient",
+        description:
+            "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you",
+    },
+    {
         href: "/navigation-and-menus",
         title: "Navigation and Menus",
         description: "NavigationMenu, MenuBar, ToolBar, HamburgerMenu",

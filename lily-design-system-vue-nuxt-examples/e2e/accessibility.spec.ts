@@ -96,6 +96,7 @@ const composedPages = [
     "/dashboard",
     "/dialog-flow",
     "/file-upload-form",
+    "/find-patient",
     "/navigation-and-menus",
     "/page-layout",
     "/patient-summary",
