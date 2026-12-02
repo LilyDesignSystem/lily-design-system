@@ -234,3 +234,50 @@ import Testing
     if case let .coverage(_, _, d, _) = model.cells[0] { #expect(d.revised == "20 November 2026") } else { Issue.record("North") }
     #expect(model.cells[2].kind == "missing")
 }
+
+@MainActor @Test func aVisitIsConfirmedOnlyByItsOwnReceiptAndTheServerKeepsOneCopy() {
+    let model = CommunityVisitsModel()
+    model.mode = .lose
+    model.send("visit-1")
+    #expect(model.visits[0].status == .sent)
+    model.online = false
+    model.send("visit-1")
+    #expect(model.visits[0].status == .offline)
+    model.online = true
+    model.send("visit-1")
+    #expect(model.serverCopies == ["visit-1"])
+    model.mode = .hold
+    model.send("visit-1")
+    model.deliverHeld()
+    #expect(model.visits[0].status == .confirmed)
+    #expect(model.visits[1].status == .saved)
+}
+
+@MainActor @Test func aFailedRebookingLeavesTheAppointmentAsItWas() {
+    let model = BookingChangeModel()
+    model.requestMove()
+    model.choice = "a"
+    model.accept()
+    #expect(model.current == "Tuesday 8 December at 10:30")
+    #expect(model.movedFrom == nil)
+    #expect(model.outcome.hasSuffix("Your appointment has not changed: it is still Tuesday 8 December at 10:30, UK time."))
+    model.choice = "b"
+    model.accept()
+    #expect(model.current == "Friday 11 December at 14:00")
+    #expect(model.movedFrom == "Tuesday 8 December at 10:30")
+    #expect(model.history.count == 4)
+}
+
+@MainActor @Test func theServerDecidesTheLastPlaceAndOffersARealAlternative() {
+    let model = VolunteeringModel()
+    model.apply("Applicant A", "pack-6")
+    #expect(model.outcomes["Applicant A"]?.state == .confirmed)
+    model.apply("Applicant B", "pack-6")
+    let b = model.outcomes["Applicant B"]
+    #expect(b?.state == .waiting)
+    #expect(b?.words.contains("waiting list, number 1") == true)
+    #expect(b?.alternative?.id == "pack-13")
+    #expect(model.views["Applicant B"]?.first?.places == 1)
+    model.refresh("Applicant B")
+    #expect(model.views["Applicant B"]?.first?.places == 0)
+}

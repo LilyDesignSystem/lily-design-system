@@ -20,6 +20,14 @@ public enum ExampleScreens {
     /// Every composed screen, in the web apps' home-page order.
     @MainActor public static let all: [ExampleScreen] = [
         ExampleScreen(
+            slug: "booking-change", title: "A booking that changes",
+            summary: "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
+            make: { AnyView(BookingChangeScreen()) }),
+        ExampleScreen(
+            slug: "community-visits", title: "Community visits",
+            summary: "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them",
+            make: { AnyView(CommunityVisitsScreen()) }),
+        ExampleScreen(
             slug: "fieldwork", title: "Fieldwork",
             summary: "An interview queue with each state in words, and a report that counts only what was received",
             make: { AnyView(FieldworkScreen()) }),
@@ -51,6 +59,10 @@ public enum ExampleScreens {
             slug: "results-inbox", title: "Results inbox",
             summary: "Results to review with flags in words, a selection, and bulk actions",
             make: { AnyView(ResultsInboxScreen()) }),
+        ExampleScreen(
+            slug: "volunteering", title: "Volunteering",
+            summary: "Two applicants for the last place: the server decides, a waiting list, and a real alternative",
+            make: { AnyView(VolunteeringScreen()) }),
         ExampleScreen(
             slug: "ward-board", title: "Ward board",
             summary: "Bed states in words, one status line for changes, and a read-only snapshot",
