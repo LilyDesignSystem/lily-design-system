@@ -381,7 +381,8 @@ job_alpine_examples() { step "alpine-examples" alpine_examples; }
 # The directories consumer-smoke installs into and then empties, one per line.
 consumer_smoke_dirs() {
     local dir framework
-    for dir in angular svelte react vue; do echo "lily-design-system-$dir-headless"; done
+    for dir in angular svelte react vue solid web-components; do echo "lily-design-system-$dir-headless"; done
+    for dir in angular svelte react vue solid web-components; do echo "lily-design-system-$dir-headless-identifiers"; done
     for framework in svelte react vue angular html nunjucks web-components; do bin/list-helper-packages "$framework"; done
 }
 
@@ -390,10 +391,13 @@ consumer_smoke() {
     # npm, not the projects' pnpm, to install as a real consumer would. --legacy-peer-deps sidesteps an npm Arborist crash
     # ("Cannot read properties of null (reading 'edgesOut')") seen on every run since 2026-09-07. Each build removes its
     # node_modules once the dist exists: npm pack needs the dist and the manifest, and ten dependency trees crowd a runner.
-    for dir in angular svelte react vue; do
-        echo "-- lily-design-system-$dir-headless"
-        (cd "lily-design-system-$dir-headless" && npm install --no-audit --no-fund --legacy-peer-deps && npm run build &&
-            rm -rf node_modules)
+    # bin/smoke-packages packs these built: every headless package with a build, and its identifiers add-on (45ee4f62b added
+    # Solid, Web Components and the identifiers to the smoke without building them here, and the job failed).
+    for dir in angular svelte react vue solid web-components; do
+        for d in "lily-design-system-$dir-headless" "lily-design-system-$dir-headless-identifiers"; do
+            echo "-- $d"
+            (cd "$d" && npm install --no-audit --no-fund --legacy-peer-deps && npm run build && rm -rf node_modules)
+        done
     done
     for framework in svelte react vue angular html nunjucks web-components; do
         for d in $(bin/list-helper-packages "$framework"); do
