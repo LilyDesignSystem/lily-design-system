@@ -281,3 +281,61 @@ import Testing
     model.refresh("Applicant B")
     #expect(model.views["Applicant B"]?.first?.places == 0)
 }
+
+@MainActor @Test func aStreetlightReportGetsAReceiptOnlyOnceAcceptedAndThePublicNeverSeesTheReporter() {
+    let model = StreetlightReportModel()
+    model.check()
+    #expect(model.errors == ["Enter a street address, or describe a landmark near the light", "Choose what is wrong with the light"])
+    model.landmark = "the path behind the library, by the third bench"
+    model.problem = "out"
+    model.name = "Sam Example"
+    model.email = "sam@example.com"
+    model.check()
+    #expect(model.step == .check)
+    #expect(model.publicPreview == ["Near: the path behind the library, by the third bench", "The light is out"])
+    #expect(model.councilPreview.contains("Sam Example"))
+    model.serviceAccepts = false
+    model.submit()
+    #expect(model.reference.isEmpty && model.step == .check)
+    model.serviceAccepts = true
+    model.emailWorks = false
+    model.submit()
+    #expect(model.reference == "SL-20481")
+    #expect(model.emailWords == "We could not send the email. Your report is still open; keep your reference.")
+    model.transfer()
+    model.repaired()
+    #expect(!model.caseOpen)
+    model.notFixed()
+    #expect(model.caseOpen && model.timeline.count == 4)
+}
+
+@MainActor @Test func aPartialCountNamesNoWinnerAndThePracticeBallotSaysItIsPractice() {
+    let model = ElectionModel()
+    #expect(model.elected == nil)
+    #expect(model.publication == "Provisional: 12 of 30 counting areas reported. Not a result; no winner yet.")
+    model.declare()
+    #expect(model.elected == "B Candidate (invented)")
+    model.query = "riverside"
+    model.search()
+    #expect(model.found?.map(\.name) == ["Riverside Library (invented)"])
+    model.castPractice()
+    #expect(!model.practiceDone)
+    model.practiceChoice = "Pear"
+    model.castPractice()
+    #expect(model.practiceDone)
+}
+
+@Test func moneyStaysInItsOwnCurrencyAndAPledgeBalanceComesFromItsPayments() {
+    let a = FundingData.pledges[0].balance()
+    #expect(FundingData.pledges[0].pledged.formatted() == "€100.00")
+    #expect(a.received.formatted() == "€25.00" && a.outstanding.formatted() == "€75.00" && a.overpaid == nil)
+    let b = FundingData.pledges[1].balance()
+    #expect(b.received.formatted() == "£0.00" && b.outstanding.formatted() == "£500.00")
+    let over = Pledge(donor: "C", pledged: Money(currency: "GBP", minor: 100), schedule: "", payments: [Money(currency: "GBP", minor: 150)]).balance()
+    #expect(over.outstanding.minor == 0 && over.overpaid?.minor == 50)
+    #expect(FundingData.grants[1].awarded == nil)
+    let jpy: Int = Money.minorDigits("JPY"), gbp: Int = Money.minorDigits("GBP"), kwd: Int = Money.minorDigits("KWD")
+    #expect(jpy == 0)
+    #expect(gbp == 2)
+    #expect(kwd == 3)
+}

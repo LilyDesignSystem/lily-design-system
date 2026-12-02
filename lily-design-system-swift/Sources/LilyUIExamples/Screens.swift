@@ -28,6 +28,10 @@ public enum ExampleScreens {
             summary: "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them",
             make: { AnyView(CommunityVisitsScreen()) }),
         ExampleScreen(
+            slug: "election-information", title: "Election information",
+            summary: "Where to vote, a practice ballot that says so, and results that name no early winner",
+            make: { AnyView(ElectionInformationScreen()) }),
+        ExampleScreen(
             slug: "fieldwork", title: "Fieldwork",
             summary: "An interview queue with each state in words, and a report that counts only what was received",
             make: { AnyView(FieldworkScreen()) }),
@@ -39,6 +43,10 @@ public enum ExampleScreens {
             slug: "flow-board", title: "Clinic flow board",
             summary: "Statuses and an overdue wait in words, nothing animated, updated only on Refresh",
             make: { AnyView(FlowBoardScreen()) }),
+        ExampleScreen(
+            slug: "funding", title: "Funding",
+            summary: "Pledges in their own currency, grant stages never added together, and an estimate with its uncertainty",
+            make: { AnyView(FundingScreen()) }),
         ExampleScreen(
             slug: "handover", title: "Handover rehearsal",
             summary: "An SBAR handover that sends nothing and says so, with a draft kept per patient",
@@ -55,6 +63,10 @@ public enum ExampleScreens {
             slug: "patient-summary", title: "Patient summary",
             summary: "An International Patient Summary: allergies, medicines and problems, never blank",
             make: { AnyView(PatientSummaryScreen()) }),
+        ExampleScreen(
+            slug: "report-a-streetlight", title: "Report a streetlight",
+            summary: "A resident report with an address or a landmark, a receipt only once accepted, and a right of reply",
+            make: { AnyView(StreetlightReportScreen()) }),
         ExampleScreen(
             slug: "results-inbox", title: "Results inbox",
             summary: "Results to review with flags in words, a selection, and bulk actions",
