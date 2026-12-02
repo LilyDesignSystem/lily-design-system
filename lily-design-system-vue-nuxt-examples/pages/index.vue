@@ -7,6 +7,12 @@ const examples = [
             "Flagship multi-step wizard: reason, date and time, details, review, confirmation",
     },
     {
+        href: "/community-visits",
+        title: "Community Visits",
+        description:
+            "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them",
+    },
+    {
         href: "/contact-form",
         title: "Contact Form",
         description: "Form, Field, TextInput, EmailInput, TextAreaInput, Select, ErrorSummary",
