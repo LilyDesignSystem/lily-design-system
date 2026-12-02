@@ -6,7 +6,7 @@ const port = e2ePort();
 // Specs that also run in Firefox and WebKit: the responsive sweep, the axe baseline, and the composed pages ported from the
 // SvelteKit app, which run in all three engines there and in the React app.
 const crossEngineSpecs =
-    /(responsive|accessibility|funding|election-information|registration|volunteering|referral-pathway|booking-change|fieldwork|community-visits|immunization-coverage|report-a-streetlight|handover|ward-board|flow-board|results-inbox|observations-chart)\.spec\.ts$/;
+    /(responsive|accessibility|funding|election-information|registration|volunteering|referral-pathway|booking-change|fieldwork|community-visits|immunization-coverage|report-a-streetlight|handover|ward-board|flow-board|results-inbox|observations-chart|find-patient|patient-summary)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",

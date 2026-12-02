@@ -4,6 +4,8 @@ import Components from "./pages/Components";
 import Component from "./pages/Component";
 import NotFound from "./pages/NotFound";
 import Funding from "./pages/Funding";
+import PatientSummary from "./pages/PatientSummary";
+import FindPatient from "./pages/FindPatient";
 import ObservationsChart from "./pages/ObservationsChart";
 import ResultsInbox from "./pages/ResultsInbox";
 import FlowBoard from "./pages/FlowBoard";
@@ -28,6 +30,8 @@ export const Router = createRouter({
         { path: "/components/:slug", component: Component },
         // Composed pages, ported from the SvelteKit reference.
         { path: "/funding", component: Funding },
+        { path: "/patient-summary", component: PatientSummary },
+        { path: "/find-patient", component: FindPatient },
         { path: "/observations-chart", component: ObservationsChart },
         { path: "/results-inbox", component: ResultsInbox },
         { path: "/flow-board", component: FlowBoard },

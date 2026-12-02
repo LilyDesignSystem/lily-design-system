@@ -70,6 +70,8 @@ test.describe("accessibility: component-detail samples", () => {
 
 // The clinical composed pages, whose own specs have no axe check (the civic pages' specs carry one).
 const composedPages = [
+    "/find-patient",
+    "/patient-summary",
     "/flow-board",
     "/handover",
     "/observations-chart",
