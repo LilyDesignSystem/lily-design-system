@@ -115,6 +115,7 @@ const composedPages = [
     "/registration.html",
     "/volunteering.html",
     "/referral-pathway.html",
+    "/booking-change.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",
