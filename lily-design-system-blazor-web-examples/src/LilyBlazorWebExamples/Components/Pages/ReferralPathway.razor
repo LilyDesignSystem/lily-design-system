@@ -1,0 +1,168 @@
+@page "/referral-pathway"
+<PageTitle>Referral pathway — Lily Blazor examples</PageTitle>
+
+@*
+    Responsibility through referral, admission and discharge (tasks.md P53-T2), ported from the SvelteKit reference as in the React
+    app. At every step the page names where the patient is, which team is responsible, the next action, who owns it, when it is due
+    and when the status last changed; a handoff names the sending and the receiving service. The current bed stays until a move is
+    confirmed. A bulk review leaves an amended result's follow-up visible. e2e/referral-pathway.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Referral pathway</h1>
+<p>One invented patient, EXAMPLE, Alexandra, from a GP referral to discharge.</p>
+
+<h2>Where things stand</h2>
+<dl class="pathway-status">
+    <div><dt>Stage</dt><dd data-field="stage">@shown.Stage</dd></div>
+    <div><dt>Location</dt><dd data-field="location">@shown.Location</dd></div>
+    <div><dt>Responsible team</dt><dd data-field="team">@shown.Team</dd></div>
+    @if (shown.Handoff is { } handoff)
+    {
+        <div><dt>Handoff</dt><dd data-field="handoff">@handoff</dd></div>
+    }
+    <div><dt>Next action</dt><dd data-field="next">@shown.Next</dd></div>
+    <div><dt>Owner</dt><dd data-field="owner">@shown.Owner</dd></div>
+    <div><dt>Due</dt><dd data-field="due">@shown.Due</dd></div>
+    <div><dt>Status changed</dt><dd data-field="changed">@shown.Changed</dd></div>
+</dl>
+<p><button type="button" class="button" disabled="@(!ready)" @onclick="Refresh">Refresh</button></p>
+<p class="pathway-refreshed" role="status">@refreshed</p>
+
+<fieldset class="fieldset">
+    <legend>What happens next (simulated)</legend>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="Accept">GP resends; Cardiology accepts</button>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="Admit">Admit to Ward 4</button>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="RequestTransfer">Request a transfer to Ward 7</button>
+    @if (transferPending)
+    {
+        <button type="button" class="button" @onclick="Decline">Ward 7 declines</button>
+        <button type="button" class="button" @onclick="ConfirmMove">Ward 7 confirms the move</button>
+    }
+    <button type="button" class="button" disabled="@(!ready)" @onclick="Discharge">Discharge home</button>
+</fieldset>
+
+<h3>History</h3>
+<ol class="pathway-history">
+    @foreach (var h in history)
+    {
+        <li>@h</li>
+    }
+</ol>
+
+<h2>Results after discharge</h2>
+<p><button type="button" class="button" disabled="@(!ready)" @onclick="MarkReviewed">Mark all as reviewed</button></p>
+<ul class="pathway-results">
+    <li data-result="r1">
+        <strong>Full blood count</strong>: Normal (invented)<br /><span class="pathway-reviewed">@Reviewed</span>
+    </li>
+    <li data-result="r2">
+        <strong>Lipid panel</strong>: LDL 4.9 mmol/L (invented)<br /><span class="pathway-amended">Amended 13 December 2026: was 3.1 mmol/L before a laboratory correction</span><br /><span class="pathway-reviewed">@Reviewed</span><br /><span class="pathway-follow-up">Follow-up: Cardiology registrar (invented), due 16 December 2026. Outcome: Not yet: call the patient about starting a statin</span>
+    </li>
+</ul>
+
+<h2>Medicines reconciliation</h2>
+<div class="horizontal-scroller" role="region" aria-label="Medicines by source, scrolls sideways" tabindex="0">
+    <table class="pathway-medicines">
+        <caption>Medicines from three sources, each labelled</caption>
+        <thead>
+            <tr>
+                <th scope="col">Medicine</th>
+                <th scope="col">Before admission (GP record)</th>
+                <th scope="col">On the ward (inpatient chart)</th>
+                <th scope="col">At discharge (discharge list)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Apixaban 5 mg twice daily</th><td>Taking</td><td>Prescription active. 9 December, 08:00 dose omitted: held before a procedure</td><td>Continue</td></tr>
+            <tr><th scope="row">Ramipril 5 mg once daily</th><td>Taking</td><td>Stopped 8 December: low blood pressure</td><td>Stopped; the GP to review in 2 weeks</td></tr>
+            <tr><th scope="row">Atorvastatin 40 mg once daily</th><td>Not on the GP record</td><td>Started 10 December</td><td>New: continue</td></tr>
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private record Status(string Stage, string Location, string Team, string? Handoff, string Next, string Owner, string Due, string Changed);
+    // The (simulated) record held by the service; the page shows its last copy until Refresh.
+    private Status server = new("Referral returned for more information", "At home", "Example Practice (invented), the GP",
+        "From Cardiology, Riverside Hospital (invented) to Example Practice (invented)", "Send the recent blood pressure readings",
+        "Dr A Example, GP (invented)", "5 December 2026", "2 December 2026, 10:15");
+    private Status shown = null!;
+    private string refreshed = string.Empty;
+    private bool transferPending;
+    private string? reviewedBy;
+    private string Reviewed => reviewedBy is null ? "Not reviewed" : $"Reviewed by {reviewedBy}";
+    private readonly List<string> history = ["2 Dec 10:15: returned by Cardiology for more information"];
+
+    protected override void OnInitialized() => shown = server;
+
+    private void MarkReviewed() => reviewedBy = "Dr B Example (invented), 13 December 2026";
+
+    private void Set(Status next, string @event)
+    {
+        server = next;
+        shown = next;
+        history.Add(@event);
+    }
+
+    private void Refresh()
+    {
+        shown = server;
+        refreshed = "Refreshed: the record is as shown.";
+    }
+
+    private void Accept() => Set(new("Accepted, waiting for a bed", "At home", "Cardiology, Riverside Hospital (invented)",
+        "From Example Practice (invented) to Cardiology, Riverside Hospital (invented)", "Offer a bed", "Cardiology bed manager (invented)",
+        "8 December 2026", "4 December 2026, 09:00"), "4 Dec 09:00: resubmitted and accepted by Cardiology");
+
+    private void Admit() => Set(new("Admitted", "Ward 4, bed 2, Riverside Hospital (invented)", "Medical admissions, Ward 4 (invented)", null,
+        "Transfer to the cardiology ward when a bed is free", "Ward 4 nurse in charge (invented)", "9 December 2026", "8 December 2026, 14:30"),
+        "8 Dec 14:30: admitted to Ward 4, bed 2");
+
+    // Until the move is confirmed, the bed stays: the location is the server's current one.
+    private void RequestTransfer()
+    {
+        transferPending = true;
+        Set(server with
+        {
+            Stage = "Transfer requested; the patient stays in Ward 4, bed 2 until the move is confirmed",
+            Handoff = "From Medical admissions, Ward 4 (invented) to Cardiology, Ward 7 (invented)",
+            Next = "Ward 7 to accept or decline the transfer",
+            Owner = "Ward 7 nurse in charge (invented)",
+            Changed = "9 December 2026, 08:10",
+        }, "9 Dec 08:10: transfer to Ward 7 requested");
+    }
+
+    private void Decline()
+    {
+        transferPending = false;
+        Set(new("Transfer declined by Ward 7: no cardiology bed", "Ward 4, bed 2, Riverside Hospital (invented)", "Medical admissions, Ward 4 (invented)",
+            null, "Ask the bed manager for another cardiology bed", "Ward 4 nurse in charge (invented)", "9 December 2026, 12:00",
+            "9 December 2026, 09:05"), "9 Dec 09:05: Ward 7 declined the transfer; still in Ward 4, bed 2");
+    }
+
+    private void ConfirmMove()
+    {
+        transferPending = false;
+        Set(new("Moved", "Ward 7, bed 5, Riverside Hospital (invented)", "Cardiology, Ward 7 (invented)",
+            "From Medical admissions, Ward 4 (invented) to Cardiology, Ward 7 (invented)", "Plan discharge", "Cardiology registrar (invented)",
+            "11 December 2026", "9 December 2026, 16:40"), "9 Dec 16:40: moved to Ward 7, bed 5");
+    }
+
+    private void Discharge() => Set(new("Discharged home with a result outstanding", "At home",
+        "Cardiology, Riverside Hospital (invented), for the outstanding result", "From Cardiology, Ward 7 (invented) to Example Practice (invented)",
+        "Review the lipid result when it arrives", "Cardiology registrar (invented)", "15 December 2026", "11 December 2026, 11:20"),
+        "11 Dec 11:20: discharged home; lipid result outstanding");
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

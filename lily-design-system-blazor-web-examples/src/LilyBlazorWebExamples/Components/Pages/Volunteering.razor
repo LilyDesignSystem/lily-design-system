@@ -1,0 +1,121 @@
+@page "/volunteering"
+<PageTitle>Volunteering — Lily Blazor examples</PageTitle>
+
+@*
+    Volunteer assignments and NGO casework (tasks.md P54-T7), ported from the SvelteKit reference as in the React app. Two applicants
+    both see the last place on a shift; the organisation's (simulated) server decides, so the second is told the place went first, put
+    on the waiting list with their position and offered a real alternative. Open-ended work has no shift. The public preview of a
+    listing never shows the contact's details. e2e/volunteering.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Volunteering</h1>
+<p>An invented community organisation. Two applicants use it at the same time.</p>
+
+@foreach (var who in Applicants)
+{
+    var id = $"{who}-heading".Replace(" ", "-");
+    outcomes.TryGetValue(who, out var outcome);
+    <section class="volunteer-panel" aria-labelledby="@id" data-who="@who">
+        <h2 id="@id">@who</h2>
+        <ul class="volunteer-roles">
+            @foreach (var role in views[who])
+            {
+                <li>
+                    <strong>@role.Title</strong>, @(role.When ?? "open-ended, no shift")@(role.When is null ? "" : role.Places == 1 ? ": 1 place left" : $": {role.Places} places left")
+                    <button type="button" class="button" disabled="@(!ready || outcome is not null)" @onclick="() => Apply(who, role.Id)">
+                        Apply<span class="screen-reader-span">: @role.Title, @(role.When ?? "open-ended")</span>
+                    </button>
+                </li>
+            }
+        </ul>
+        <button type="button" class="button" disabled="@(!ready)" @onclick="() => views[who] = Copy(server)">Refresh the list</button>
+        <div class="volunteer-outcome" role="status" data-state="@outcome?.State">
+            @if (outcome is not null)
+            {
+                <p><strong>@StateWords[outcome.State].</strong> @outcome.Words</p>
+                @if (outcome.Alternative is { } alt)
+                {
+                    <p class="volunteer-alternative">Places are still open on @alt.When: @alt.Places left.</p>
+                }
+            }
+        </div>
+    </section>
+}
+
+<h2>Listings waiting to be checked</h2>
+<p>Partner groups send in opportunities. A checker sees the contact's details; the public preview never does.</p>
+@if (!published)
+{
+    <section class="volunteer-listing" aria-labelledby="L1-heading">
+        <h3 id="L1-heading">Help at a winter coat swap</h3>
+        <p class="volunteer-checker">For the checker: Pat Example, 07700 900123, Riverside Residents (invented).</p>
+        <h4>Public preview</h4>
+        <div class="volunteer-public-preview">
+            <p><strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents (invented). Apply through this page; we pass your details on.</p>
+        </div>
+        <button type="button" class="button" disabled="@(!ready)" @onclick="() => published = true">Checked: publish it</button>
+    </section>
+}
+else
+{
+    <p>No listings are waiting.</p>
+    <h2>Published</h2>
+    <ul class="volunteer-published">
+        <li><strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents (invented).</li>
+    </ul>
+}
+
+@code {
+    private record Role(string Id, string Title, string? When, int Places);
+    private record Outcome(string State, string Words, Role? Alternative = null);
+    private static readonly Dictionary<string, string> StateWords = new() { ["applied"] = "Applied", ["confirmed"] = "Confirmed", ["waiting"] = "On the waiting list" };
+    private static readonly string[] Applicants = ["Applicant A", "Applicant B"];
+    // The server's truth. Each applicant's panel shows a copy taken when it loaded, which can be out of date.
+    private static readonly Role[] Start =
+    [
+        new("pack-6", "Food bank packing", "Saturday 6 December, 10:00 to 13:00", 1),
+        new("pack-13", "Food bank packing", "Saturday 13 December, 10:00 to 13:00", 4),
+        new("reading", "Reading buddy at the library", null, 3),
+    ];
+    private static List<Role> Copy(IEnumerable<Role> roles) => roles.Select(r => r with { }).ToList();
+    private List<Role> server = Copy(Start);
+    private readonly Dictionary<string, List<Role>> views = Applicants.ToDictionary(a => a, _ => Copy(Start));
+    private readonly Dictionary<string, Outcome> outcomes = new();
+    private readonly Dictionary<string, List<string>> waiting = new();
+    private bool published;
+
+    private void Apply(string who, string roleId)
+    {
+        var role = server.First(r => r.Id == roleId);
+        if (role.When is null)
+        {
+            // Open-ended work: no shift and no place count to win; a coordinator replies.
+            outcomes[who] = new("applied", $"Applied for {role.Title}. A coordinator will contact you within a week; there is no shift to book.");
+            return;
+        }
+        // The server decides, whatever the applicant's copy of the list says.
+        if (role.Places > 0)
+        {
+            server = server.Select(r => r.Id == roleId ? r with { Places = r.Places - 1 } : r).ToList();
+            outcomes[who] = new("confirmed", $"Confirmed: {role.Title}, {role.When}.");
+            return;
+        }
+        if (!waiting.TryGetValue(roleId, out var queue)) waiting[roleId] = queue = new();
+        queue.Add(who);
+        var alternative = server.FirstOrDefault(r => r.Id != roleId && r.Title == role.Title && r.Places > 0);
+        outcomes[who] = new("waiting", $"The last place on {role.When} was taken just before you. You are on its waiting list, number {queue.Count}.", alternative);
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

@@ -1,0 +1,136 @@
+@page "/registration"
+@inject IJSRuntime JS
+<PageTitle>Registration — Lily Blazor examples</PageTitle>
+
+@*
+    Registration beyond a known national identity, and delegated access (tasks.md P53-T5), ported from the SvelteKit reference as in
+    the React app. An invented local register: one-name and year-only patients with nothing invented to fill a gap, each identifier
+    with its issuer and how it was checked, possible duplicates kept apart for a person to review. A representative acting for a
+    dependent sees whose record is open in the heading and every confirmation. e2e/registration.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Registration</h1>
+<p>An invented local register. Not everyone has a surname, a full birth date or a national number.</p>
+
+<h2>Find someone on the register</h2>
+<form role="search" aria-label="Find someone on the register" @onsubmit="Search" @onsubmit:preventDefault="true">
+    <label for="reg-name">Any name</label>
+    <input id="reg-name" class="text-input" autocomplete="off" @bind="name" @bind:event="oninput" />
+    <label for="reg-year">Year of birth</label>
+    <input id="reg-year" class="text-input" inputmode="numeric" autocomplete="off" @bind="year" @bind:event="oninput" />
+    <button type="submit" class="button" disabled="@(!ready)">Search the register</button>
+</form>
+
+@if (results is { } list)
+{
+    <h2 id="registration-results-heading" tabindex="-1">@(list.Count == 0 ? "No one matches" : list.Count == 1 ? "1 record matches" : $"{list.Count} records match")</h2>
+    <p>Searched: this example's invented local register only.</p>
+    @foreach (var p in list)
+    {
+        <section class="registration-record" aria-label="@($"{NameWords(p)}, born {BornWords(p)}")" data-key="@p.Key">
+            <h3 id="@($"{p.Key}-name")">@NameWords(p)</h3>
+            <dl>
+                <div><dt>Born</dt><dd>@BornWords(p)</dd></div>
+                <div><dt>Identity</dt><dd>@(p.Provisional ? "Provisional: not yet confirmed" : "Confirmed")</dd></div>
+                <div><dt>National number</dt><dd>None held</dd></div>
+                <div><dt>@p.IdKind</dt><dd>@p.IdValue, issued by @p.IdIssuer. @(p.IdCheck).</dd></div>
+            </dl>
+            @if (p.DuplicateOf is not null || Register.Any(q => q.DuplicateOf == p.Key))
+            {
+                <p class="registration-duplicate">
+                    <strong>Possible duplicate:</strong> another record may be the same person. Kept apart until a person reviews both.
+                </p>
+            }
+        </section>
+    }
+}
+
+<h2>Acting for someone else</h2>
+<p>
+    <label for="acting-for">Acting for</label>
+    <select id="acting-for" class="select" value="@actingFor" @onchange="ActFor">
+        <option value="self">Yourself, Kofi Example (invented)</option>
+        <option value="child">Ama Example (invented), your child</option>
+    </select>
+</p>
+@* A plain div, as in the SvelteKit app: as a labelled section, this block made Firefox crash there while axe scanned it
+   (tasks.md P53-T5a). The h3 still names it. *@
+<div class="registration-delegated" data-acting-for="@actingFor">
+    <h3 id="delegated-heading">@(Child ? "Records for Ama Example (you are acting for them)" : "Your records")</h3>
+    <dl class="registration-permission">
+        <div><dt>Who acts</dt><dd>Kofi Example (invented)</dd></div>
+        <div><dt>Whose records</dt><dd>@(Child ? "Ama Example's" : "Kofi Example's")</dd></div>
+        <div><dt>Recipient</dt><dd>School nurse, Riverside Primary (invented)</dd></div>
+        <div><dt>Scope</dt><dd>Immunization record only</dd></div>
+        <div><dt>Purpose</dt><dd>School entry</dd></div>
+        <div><dt>Dates</dt><dd>1 December 2026 to 31 January 2027</dd></div>
+    </dl>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="Share">Share @Whose immunization record</button>
+    <p class="registration-shared" role="status">@shared</p>
+    <h4>Past access</h4>
+    <p class="registration-past">
+        @(Child ? "Viewed by the school nurse on 3 November 2026, under an earlier permission that has ended." : "No one else has viewed your records.")
+    </p>
+    <h4>Future permission</h4>
+    <p class="registration-future">Only what is shared above, until 31 January 2027. You can stop it at any time.</p>
+</div>
+
+@code {
+    private record Person(string Key, string[] Names, int Year, int? Month, bool Provisional, string IdKind, string IdValue, string IdIssuer, string IdCheck, string? DuplicateOf = null);
+    private static readonly Person[] Register =
+    [
+        new("p1", ["Amara"], 1987, null, true, "Hospital number", "RH-004213", "Riverside Hospital (invented)", "Issued here at registration"),
+        new("p2", ["Amara"], 1987, 6, true, "Clinic number", "HC-118", "Hillfoot Clinic (invented)", "Not checked against a document", "p1"),
+        new("p3", ["João", "Silva"], 1990, 3, false, "Passport", "CB123456 (invented)", "Portugal", "Seen by the registrar"),
+    ];
+    private static readonly string[] Months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    private static string NameWords(Person p) => p.Names.Length == 1 ? $"{p.Names[0]} (one name)" : string.Join(" ", p.Names);
+    private static string BornWords(Person p) => p.Month is { } m ? $"{Months[m - 1]} {p.Year} (day not known)" : $"{p.Year} (year only)";
+
+    private string name = string.Empty;
+    private string year = string.Empty;
+    private List<Person>? results;
+    private string actingFor = "self";
+    private string shared = string.Empty;
+    private bool Child => actingFor == "child";
+    private string Whose => Child ? "Ama Example's" : "your";
+
+    private void Search()
+    {
+        var n = name.Trim().ToLowerInvariant();
+        var y = year.Trim();
+        results = Register.Where(p => (n.Length == 0 || p.Names.Any(x => x.ToLowerInvariant().StartsWith(n))) && (y.Length == 0 || p.Year.ToString() == y)).ToList();
+        // Focus moves to the count, so a screen reader hears how many matched.
+        pendingFocusId = "registration-results-heading";
+    }
+
+    private void ActFor(ChangeEventArgs e)
+    {
+        actingFor = e.Value?.ToString() ?? "self";
+        shared = string.Empty;
+    }
+
+    private void Share() =>
+        shared = $"Shared {Whose} immunization record with the school nurse (invented), for school entry, from 1 December 2026 to 31 January 2027.";
+
+    // Focus moves once the next render is on the page.
+    private string? pendingFocusId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        if (pendingFocusId is { } id)
+        {
+            pendingFocusId = null;
+            await JS.InvokeVoidAsync("headlessInterop.focusById", id);
+        }
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+}
