@@ -4,6 +4,8 @@ import Components from "./pages/Components";
 import Component from "./pages/Component";
 import NotFound from "./pages/NotFound";
 import Funding from "./pages/Funding";
+import ResultsInbox from "./pages/ResultsInbox";
+import FlowBoard from "./pages/FlowBoard";
 import WardBoard from "./pages/WardBoard";
 import Handover from "./pages/Handover";
 import ReportAStreetlight from "./pages/ReportAStreetlight";
@@ -25,6 +27,8 @@ export const Router = createRouter({
         { path: "/components/:slug", component: Component },
         // Composed pages, ported from the SvelteKit reference.
         { path: "/funding", component: Funding },
+        { path: "/results-inbox", component: ResultsInbox },
+        { path: "/flow-board", component: FlowBoard },
         { path: "/ward-board", component: WardBoard },
         { path: "/handover", component: Handover },
         { path: "/report-a-streetlight", component: ReportAStreetlight },
