@@ -29,6 +29,7 @@ const PAGES = [
     "/fieldwork.html",
     "/community-visits.html",
     "/immunization-coverage.html",
+    "/report-a-streetlight.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Report a streetlight — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Report a streetlight</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="report-a-streetlight.html"
+              aria-current="page"
+              >Report a streetlight</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>An invented council service. Use made-up details.</p>
+
+      <fieldset class="fieldset">
+        <legend>Simulate the service</legend>
+        <label
+          ><input
+            type="checkbox"
+            id="service-accepts"
+            checked
+          />
+          The service accepts reports</label
+        >
+        <label
+          ><input
+            type="checkbox"
+            id="email-works"
+            checked
+          />
+          Confirmation emails are delivered</label
+        >
+      </fieldset>
+
+      <section id="step-report">
+        <h2
+          class="step-heading"
+          tabindex="-1"
+        >
+          Where is the light, and what is wrong?
+        </h2>
+        <div
+          class="error-summary"
+          role="alert"
+          aria-labelledby="report-error-title"
+          tabindex="-1"
+          id="report-error-summary"
+          hidden
+        >
+          <h2 id="report-error-title">There is a problem</h2>
+          <ul></ul>
+        </div>
+        <form
+          novalidate
+          id="report-form"
+        >
+          <div
+            class="address-input"
+            role="group"
+            aria-label="Address near the light"
+          >
+            <p>
+              <label for="street">Street address</label>
+              <span
+                class="error-message"
+                id="street-error"
+                hidden
+              ></span>
+              <input
+                id="street"
+                class="text-input"
+                autocomplete="off"
+              />
+            </p>
+            <p>
+              <label for="town">Town</label>
+              <input
+                id="town"
+                class="text-input"
+                autocomplete="off"
+              />
+            </p>
+          </div>
+          <p>
+            <label for="landmark">Or describe a landmark near it</label>
+            <span
+              class="hint"
+              id="landmark-hint"
+              >For example: the path behind the library, by the third bench</span
+            >
+            <input
+              id="landmark"
+              class="text-input"
+              aria-describedby="landmark-hint"
+            />
+          </p>
+          <p>
+            <label for="problem">What is wrong</label>
+            <span
+              class="error-message"
+              id="problem-error"
+              hidden
+            ></span>
+            <select
+              id="problem"
+              class="select"
+            >
+              <option value="">Choose</option>
+              <option value="out">The light is out</option>
+              <option value="day-on">The light is on during the day</option>
+              <option value="damaged">The column is damaged</option>
+            </select>
+          </p>
+          <p>
+            <label for="name">Your name (only the council sees it)</label>
+            <input
+              id="name"
+              class="text-input"
+              autocomplete="name"
+            />
+          </p>
+          <p>
+            <label for="email">Email for your receipt (only the council sees it)</label>
+            <span
+              class="error-message"
+              id="email-error"
+              hidden
+            ></span>
+            <input
+              id="email"
+              type="email"
+              class="text-input"
+              autocomplete="email"
+            />
+          </p>
+          <button
+            type="submit"
+            class="button"
+            disabled
+          >
+            Continue
+          </button>
+        </form>
+      </section>
+
+      <section
+        id="step-check"
+        hidden
+      >
+        <h2
+          class="step-heading"
+          tabindex="-1"
+        >
+          Check your report
+        </h2>
+        <h3>What the public sees</h3>
+        <dl
+          class="summary-list report-public-preview"
+          aria-label="What the public sees"
+        >
+          <div>
+            <dt>Location</dt>
+            <dd data-show="location"></dd>
+          </div>
+          <div>
+            <dt>Problem</dt>
+            <dd data-show="problem"></dd>
+          </div>
+        </dl>
+        <h3>What the council receives</h3>
+        <dl
+          class="summary-list report-council-preview"
+          aria-label="What the council receives"
+        >
+          <div>
+            <dt>Location</dt>
+            <dd data-show="location"></dd>
+          </div>
+          <div>
+            <dt>Problem</dt>
+            <dd data-show="problem"></dd>
+          </div>
+          <div>
+            <dt>Name</dt>
+            <dd data-show="name"></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd data-show="email"></dd>
+          </div>
+        </dl>
+        <p
+          id="submit-error"
+          class="error-message"
+          tabindex="-1"
+          role="alert"
+          hidden
+        ></p>
+        <p>
+          <button
+            type="button"
+            class="button"
+            id="report-change"
+          >
+            Change your report
+          </button>
+          <button
+            type="button"
+            class="button"
+            id="report-send"
+          >
+            Send the report
+          </button>
+        </p>
+      </section>
+
+      <!-- The receipt and the case exist only once the service has accepted the report: a copy of this template is put in then. -->
+      <template id="case-template">
+        <section id="step-case">
+          <h2
+            class="step-heading"
+            tabindex="-1"
+          >
+            Report received
+          </h2>
+          <dl class="report-receipt">
+            <div>
+              <dt>Reference</dt>
+              <dd>SL-20481</dd>
+            </div>
+            <div>
+              <dt>Handled by</dt>
+              <dd>Highways office, Example Council (invented)</dd>
+            </div>
+            <div>
+              <dt>Next contact</dt>
+              <dd>We will tell you within 5 working days what will happen next.</dd>
+            </div>
+            <div>
+              <dt>Help</dt>
+              <dd>
+                Call 0300 000 0000, or ask at any library desk (invented), quoting your reference.
+              </dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd class="report-email"></dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd class="report-status">Open</dd>
+            </div>
+          </dl>
+          <p>
+            <label for="audience">Show the case as seen by</label>
+            <select
+              id="audience"
+              class="select"
+            >
+              <option value="public">the public</option>
+              <option value="council">the council</option>
+            </select>
+          </p>
+          <section
+            class="report-case"
+            aria-labelledby="case-heading"
+            data-audience="public"
+          >
+            <h3 id="case-heading">Case SL-20481</h3>
+            <p class="report-case-summary"></p>
+            <ol
+              class="timeline-list"
+              aria-label="History of case SL-20481"
+            ></ol>
+          </section>
+          <fieldset class="fieldset">
+            <legend>What happens next (simulated)</legend>
+            <button
+              type="button"
+              class="button"
+              id="case-transfer"
+            >
+              The council transfers it
+            </button>
+            <button
+              type="button"
+              class="button"
+              id="case-repaired"
+            >
+              The contractor marks it repaired
+            </button>
+            <button
+              type="button"
+              class="button"
+              id="case-not-fixed"
+              hidden
+            >
+              The light is still not working
+            </button>
+          </fieldset>
+        </section>
+      </template>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/report-a-streetlight.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>

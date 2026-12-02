@@ -119,6 +119,7 @@ const composedPages = [
     "/fieldwork.html",
     "/community-visits.html",
     "/immunization-coverage.html",
+    "/report-a-streetlight.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",
