@@ -69,6 +69,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/file-upload-form").then((m) => m.default),
     },
     {
+        path: "find-patient",
+        loadComponent: () => import("./views/find-patient").then((m) => m.default),
+    },
+    {
         path: "navigation-and-menus",
         loadComponent: () => import("./views/navigation-and-menus").then((m) => m.default),
     },

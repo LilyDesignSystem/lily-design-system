@@ -20,6 +20,7 @@ const routes = [
     "/book-an-appointment",
     "/contact-form",
     "/dashboard",
+    "/find-patient",
     "/page-layout",
     "/patient-summary",
     "/rtl-demo",
