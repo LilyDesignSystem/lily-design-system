@@ -35,6 +35,12 @@ const examples = [
         description: "Dialog, AlertDialog, Drawer, Popover, Tooltip",
     },
     {
+        href: "/election-information",
+        title: "Election Information",
+        description:
+            "Where to vote by typing or location, a practice ballot that says so, and results that name no early winner",
+    },
+    {
         href: "/fieldwork",
         title: "Fieldwork",
         description:
