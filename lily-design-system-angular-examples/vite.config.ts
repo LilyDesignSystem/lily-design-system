@@ -38,6 +38,7 @@ const composedPages = [
     "/tabbed-interface",
     "/task-management",
     "/timeline-and-cards",
+    "/ward-board",
 ];
 
 const prerenderRoutes = [

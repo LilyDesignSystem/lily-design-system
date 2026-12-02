@@ -109,4 +109,8 @@ export const routes: Routes = [
         path: "timeline-and-cards",
         loadComponent: () => import("./views/timeline-and-cards").then((m) => m.default),
     },
+    {
+        path: "ward-board",
+        loadComponent: () => import("./views/ward-board").then((m) => m.default),
+    },
 ];

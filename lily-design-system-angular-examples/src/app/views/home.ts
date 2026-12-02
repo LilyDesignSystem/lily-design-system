@@ -37,6 +37,7 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/tabbed-interface">Tabbed interface</a></li>
         <li><a routerLink="/task-management">Task management</a></li>
         <li><a routerLink="/timeline-and-cards">Timeline and cards</a></li>
+        <li><a routerLink="/ward-board">Ward board</a></li>
       </ul>
     </article>
   `,
