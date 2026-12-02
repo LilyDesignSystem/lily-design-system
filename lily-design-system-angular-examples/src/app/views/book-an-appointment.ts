@@ -31,6 +31,7 @@ import { StepList } from "../components/StepList";
 import { StepListItem } from "../components/StepListItem";
 import { SummaryList } from "../components/SummaryList";
 import { SummaryListItem } from "../components/SummaryListItem";
+import { AlertDialog } from "../components/AlertDialog";
 
 // Book an appointment -- Lily's flagship composed-page pattern (plan
 // P6-T2), ported to Angular (plan P6-T3). A multi-step GP-appointment
@@ -177,12 +178,34 @@ function todayIso(): string {
         StepListItem,
         SummaryList,
         SummaryListItem,
+        AlertDialog,
     ],
     template: `
     <article class="page-wrapper">
       <lily-back-link href="/">Back to examples</lily-back-link>
 
       <h1>Book an appointment</h1>
+
+      <!-- A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit). Plain phase-banner markup rather than
+        <lily-phase-banner>, whose inner element is a named group: Angular cannot pass role="region" through to it. -->
+      <div class="phase-banner" role="region" aria-label="Prototype notice">
+        <p>
+          <strong>Prototype</strong> This is not a real booking. Use made-up details only: not your own name, email address
+          or phone number.
+        </p>
+        @if (step() >= 1 && step() <= 4) {
+          <p><button type="button" class="button" (click)="confirmingStartAgain.set(true)">Start again</button></p>
+        }
+      </div>
+
+      <lily-alert-dialog
+        title="Start again?"
+        description="This clears every answer you have given. Nothing has been sent."
+        [(open)]="confirmingStartAgain"
+      >
+        <button type="button" class="button" (click)="confirmStartAgain()">Clear my answers and start again</button>
+        <button type="button" class="button" (click)="confirmingStartAgain.set(false)">Keep my answers</button>
+      </lily-alert-dialog>
 
       @if (step() >= 1 && step() <= 4) {
         <lily-step-list label="Booking progress">
@@ -710,6 +733,16 @@ export default class BookAnAppointmentPage {
         } else {
             this.focusErrorSummary();
         }
+    }
+
+    // "Start again" asks first; keeping the answers closes the question and the browser returns focus to the button, on the same
+    // step with the same values. Confirming runs startOver(): every answer, error, the consent tick and any reference go, and
+    // focus moves to the first heading.
+    protected readonly confirmingStartAgain = signal(false);
+
+    protected confirmStartAgain(): void {
+        this.confirmingStartAgain.set(false);
+        this.startOver();
     }
 
     protected startOver(): void {
