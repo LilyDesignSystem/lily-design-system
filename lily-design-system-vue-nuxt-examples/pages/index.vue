@@ -91,6 +91,12 @@ const examples = [
             "FiveStarRatingRadioGroup, FiveFaceRatingRadioGroup, NetPromoterScoreRadioGroup",
     },
     {
+        href: "/report-a-streetlight",
+        title: "Report a Streetlight",
+        description:
+            "A resident report with an address or a landmark, a receipt only once accepted, and a right of reply",
+    },
+    {
         href: "/results-inbox",
         title: "Results Inbox",
         description:
