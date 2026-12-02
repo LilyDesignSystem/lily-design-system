@@ -8,6 +8,12 @@ const examples = [
             "The flagship composed-page pattern: a 5-step GP-appointment wizard composing ~29 components (StepList, Form, RadioGroup, DateInput, SummaryList, SuccessPanel, and more)",
     },
     {
+        href: "/booking-change",
+        title: "A Booking That Changes",
+        description:
+            "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
+    },
+    {
         href: "/community-visits",
         title: "Community Visits",
         description:
