@@ -162,3 +162,40 @@ import Testing
     #expect(!model.confirmDictation())
     #expect(model.readings.count == 6)
 }
+
+@MainActor @Test func theFlowBoardChangesOnlyOnRefreshAndSaysSoOnce() {
+    let model = FlowBoardModel()
+    #expect(model.appointments.filter(FlowBoardModel.overdue).map(\.patient) == ["NGUYEN, Linh"])
+    #expect(model.coverage.hasPrefix("Riverside Clinic outpatients (invented), today only: 4 appointments"))
+    #expect(model.summary == "")
+    model.refresh()
+    #expect(model.summary == "Updated: 2 waiting, 1 waiting over 20 minutes")
+    #expect(model.appointments.last?.status == .arrived)
+}
+
+@MainActor @Test func aBulkActionNeedsASelectionAndSaysWhatItDidOnce() {
+    let model = ResultsInboxModel()
+    model.markReviewed()
+    #expect(model.summary == "Select at least one result first.")
+    model.selected = ["r3"]
+    model.markReviewed()
+    #expect(model.summary == "1 marked as reviewed.")
+    #expect(model.results.first { $0.id == "r3" }?.reviewedBy == "Dr A. Rahman at 09:30")
+    #expect(model.results.first { $0.id == "r1" }?.reviewedBy == nil)
+    #expect(model.unreviewed == 2)
+    #expect(model.selected.isEmpty)
+}
+
+@MainActor @Test func aHandoverDraftStaysWithItsPatientAndRehearsingSendsNothing() {
+    let model = HandoverModel()
+    model.setDraft("situation", "About the first person")
+    model.patient = 1
+    #expect(model.draft("situation") == "")
+    model.setDraft("situation", "About the second person")
+    model.patient = 0
+    #expect(model.draft("situation") == "About the first person")
+    model.rehearse()
+    model.rehearse()
+    #expect(model.message.hasPrefix("Rehearsal only. Nothing was sent"))
+    #expect(model.draft("situation") == "About the first person")
+}
