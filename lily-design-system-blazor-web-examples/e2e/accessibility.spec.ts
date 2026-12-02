@@ -122,6 +122,8 @@ const composedPages = [
     "/navigation-and-menus",
     "/page-layout",
     "/rating-and-feedback",
+    "/booking-change",
+    "/election-information",
     "/referral-pathway",
     "/volunteering",
     "/registration",

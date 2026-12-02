@@ -1,0 +1,180 @@
+@page "/election-information"
+@inject IJSRuntime JS
+<PageTitle>Election information — Lily Blazor examples</PageTitle>
+
+@*
+    Public participation and election information (tasks.md P54-T6), ported from the SvelteKit reference as in the React app. An
+    invented authority and election. Find where to vote by typing a locality, or by location when the browser allows it
+    (headlessInterop.locate): a denied or failed location says so and the typed search still works. Polling places are a text list
+    with hours, languages and access, not a map. The practice ballot says it is practice on every step, its confirmation included.
+    Results carry the authority's publication state; a partial count names no winner. Two proposals are followed from submission to
+    decision and delivery, a decline with its reason. e2e/election-information.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Election information</h1>
+<p>An invented authority and election. Nothing here is real.</p>
+
+<h2>Where to vote</h2>
+<form role="search" aria-label="Find where to vote" @onsubmit="Search" @onsubmit:preventDefault="true">
+    <label for="locality">Town or area</label>
+    <input id="locality" class="text-input" autocomplete="address-level2" @bind="query" @bind:event="oninput" />
+    <button type="submit" class="button" disabled="@(!ready)">Find</button>
+</form>
+<p><button type="button" class="button" disabled="@(!ready)" @onclick="UseLocation">Use my location</button></p>
+<p class="election-location-message" role="status">@locationMessage</p>
+@if (found is { } list)
+{
+    @if (list.Count == 0)
+    {
+        <p class="election-no-sites">No polling place found for "@query". Check the spelling, or call 0300 000 0001 (invented).</p>
+    }
+    else
+    {
+        <ul class="election-sites">
+            @foreach (var s in list)
+            {
+                <li><strong>@s.Name</strong>, @s.Locality. Open @s.Hours. Help in @s.Languages. @(s.Access).</li>
+            }
+        </ul>
+    }
+}
+
+<h2>Practice ballot</h2>
+<section class="election-practice" aria-labelledby="practice-heading" data-practice="">
+    <h3 id="practice-heading">Practice ballot: not a real vote</h3>
+    @if (!practiceDone)
+    {
+        <form novalidate @onsubmit="() => practiceDone = practiceChoice.Length > 0" @onsubmit:preventDefault="true">
+            <fieldset class="fieldset">
+                <legend>Practice only: choose one</legend>
+                @foreach (var value in new[] { "Apple", "Pear" })
+                {
+                    <label><input type="radio" name="practice" value="@value" checked="@(practiceChoice == value)" @onchange="() => practiceChoice = value" /> @value (practice)</label>
+                }
+            </fieldset>
+            <button type="submit" class="button" disabled="@(!ready)">Cast practice vote</button>
+        </form>
+    }
+    else
+    {
+        <p class="election-practice-done">
+            Practice finished: you chose @practiceChoice. This was practice. Nothing was recorded or sent, and you have not voted.
+        </p>
+    }
+</section>
+
+<h2>Results</h2>
+<section class="election-results" aria-labelledby="results-heading" data-declared="@(declared ? "" : null)">
+    <h3 id="results-heading">Riverside ward (invented)</h3>
+    <p class="election-publication">
+        @(declared ? "Declared by the returning officer (invented). This is the official result." : $"Provisional: {areasReported} of {AreasTotal} counting areas reported. Not a result; no winner yet.")
+    </p>
+    <table>
+        <caption>Votes counted so far</caption>
+        <thead>
+            <tr><th scope="col">Candidate</th><th scope="col">Votes</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (candidate, votes) in tallies)
+            {
+                <tr>
+                    <th scope="row">@candidate@if (declared && candidate == Leader) {<span class="election-winner">, elected</span>}</th>
+                    <td>@votes.ToString("#,##0", Uk)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (!declared)
+    {
+        <button type="button" class="button" disabled="@(!ready)" @onclick="Declare">Simulate the declaration</button>
+    }
+</section>
+
+<h2>Proposals from residents</h2>
+@foreach (var (title, steps) in Proposals)
+{
+    var id = System.Text.RegularExpressions.Regex.Replace(title, @"\W+", "-");
+    <section class="election-proposal" aria-labelledby="@id">
+        <h3 id="@id">@title</h3>
+        <ol>
+            @foreach (var (when, what) in steps)
+            {
+                <li><time datetime="@when">@DateTime.Parse(when, System.Globalization.CultureInfo.InvariantCulture).ToString("d MMMM yyyy", Uk)</time>: @what</li>
+            }
+        </ol>
+    </section>
+}
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    private record Site(string Locality, string Name, string Hours, string Languages, string Access, double Lat, double Lon);
+    private static readonly Site[] Sites =
+    [
+        new("Riverside", "Riverside Library (invented)", "07:00 to 22:00", "English, Welsh, Polish", "Step-free; a large-print ballot and a tactile voting device", 51.48, -3.18),
+        new("Hillfoot", "Hillfoot Community Hall (invented)", "07:00 to 22:00", "English, Welsh", "Ramp at the side door; seating while you wait", 51.52, -3.22),
+    ];
+    private static readonly (string Title, (string When, string What)[] Steps)[] Proposals =
+    [
+        ("Benches along the river path (invented)", [("2026-05-02", "Submitted by a resident"), ("2026-06-14", "Decision: approved by the parks committee"), ("2026-10-30", "Delivered: six benches installed")]),
+        ("Close Mill Lane to cars on Sundays (invented)", [("2026-05-09", "Submitted by a resident"), ("2026-07-01", "Decision: declined. The lane is the only route to the care home; the committee will look at a crossing instead.")]),
+    ];
+
+    private string query = string.Empty;
+    private List<Site>? found;
+    private string locationMessage = string.Empty;
+    private string practiceChoice = string.Empty;
+    private bool practiceDone;
+    private bool declared;
+    private int areasReported = 12;
+    private const int AreasTotal = 30;
+    private (string Candidate, int Votes)[] tallies = [("A Candidate (invented)", 4210), ("B Candidate (invented)", 3980)];
+    private string Leader => tallies.OrderByDescending(t => t.Votes).First().Candidate;
+
+    private void Search()
+    {
+        var q = query.Trim().ToLowerInvariant();
+        found = Sites.Where(s => q.Length > 0 && s.Locality.ToLowerInvariant().StartsWith(q)).ToList();
+    }
+
+    private record Located(string State, double Lat, double Lon);
+
+    private async Task UseLocation()
+    {
+        locationMessage = "Finding your location… You can also type your town or area.";
+        StateHasChanged();
+        var where = await JS.InvokeAsync<Located>("headlessInterop.locate");
+        if (where.State == "none")
+        {
+            locationMessage = "This browser cannot share your location. Type your town or area instead.";
+        }
+        else if (where.State == "denied")
+        {
+            locationMessage = "Your location was not shared. Type your town or area instead.";
+        }
+        else
+        {
+            found = Sites.OrderBy(s => Math.Sqrt(Math.Pow(s.Lat - where.Lat, 2) + Math.Pow(s.Lon - where.Lon, 2))).Take(1).ToList();
+            locationMessage = "Showing the polling place nearest your location.";
+        }
+    }
+
+    private void Declare()
+    {
+        declared = true;
+        areasReported = AreasTotal;
+        tallies = [("A Candidate (invented)", 10120), ("B Candidate (invented)", 10890)];
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

@@ -51,4 +51,31 @@ window.headlessInterop = {
         a.click();
         URL.revokeObjectURL(url);
     },
+
+    // The browser's location for a page that offers "Use my location": {state: "ok", lat, lon}, or {state: "none"} when the browser
+    // cannot share it, or {state: "denied"} when it was refused, failed or not answered within six seconds.
+    locate: function () {
+        return new Promise(function (resolve) {
+            if (!("geolocation" in navigator)) return resolve({ state: "none" });
+            var done = false;
+            var finish = function (value) {
+                if (done) return;
+                done = true;
+                clearTimeout(giveUp);
+                resolve(value);
+            };
+            var giveUp = setTimeout(function () {
+                finish({ state: "denied" });
+            }, 6000);
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    finish({ state: "ok", lat: pos.coords.latitude, lon: pos.coords.longitude });
+                },
+                function () {
+                    finish({ state: "denied" });
+                },
+                { timeout: 5000 },
+            );
+        });
+    },
 };

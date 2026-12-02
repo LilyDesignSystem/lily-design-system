@@ -1,0 +1,186 @@
+@page "/booking-change"
+@inject IJSRuntime JS
+<PageTitle>A booking that changes — Lily Blazor examples</PageTitle>
+
+@*
+    A booking that changes (tasks.md P53-T12, from the WelshPAS and NHS Wales App audit), ported from the SvelteKit reference as in the
+    React app. One invented appointment seen by the patient and by a clinic clerk. The patient asks to move it and needs a Welsh
+    interpreter. The first alternative is taken by someone else before they accept it, so that rebooking fails and the appointment
+    does not change; the second succeeds. The original stays visible as "moved from", the clinic's time zone is said beside every
+    time, and the interpreter's status is shown apart from the time, never folded into it. A patient view that cannot load offers a
+    way to recover and never says the visit was cancelled. e2e/booking-change.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>A booking that changes</h1>
+<p>One invented appointment, seen by the patient and by a clinic clerk.</p>
+
+<fieldset class="fieldset">
+    <legend>Simulate</legend>
+    <p>
+        <label for="booking-view">View as</label>
+        <select id="booking-view" class="select" value="@view" @onchange="SwitchView">
+            <option value="patient">The patient</option>
+            <option value="clerk">A clinic clerk</option>
+        </select>
+    </p>
+    <p>
+        <label><input type="checkbox" checked="@patientViewFails" @onchange="e => patientViewFails = e.Value is true" /> The patient's view fails to load</label>
+    </p>
+</fieldset>
+
+@if (view == "patient" && !loaded)
+{
+    <section class="booking-change-unavailable" aria-labelledby="booking-unavailable-heading">
+        <h2 id="booking-unavailable-heading">We could not load your appointment</h2>
+        <p>This does not mean anything has changed. Try again, or call the clinic on 029 2000 0000 (invented).</p>
+        <button type="button" class="button" disabled="@(!ready)" @onclick="() => loaded = !patientViewFails">Try again</button>
+    </section>
+}
+else
+{
+    <section class="booking-change-appointment" aria-labelledby="booking-heading">
+        <h2 id="booking-heading" tabindex="-1">@(view == "patient" ? "Your appointment" : "Appointment for JONES, Mary (invented)")</h2>
+        <dl>
+            <div>
+                <dt>When</dt>
+                <dd class="booking-change-when"><time datetime="@current">@Format(current)</time>, @ZoneWords (the clinic's time zone)</dd>
+            </div>
+            @if (movedFrom is { } from)
+            {
+                <div>
+                    <dt>Moved from</dt>
+                    <dd class="booking-change-moved-from"><del><time datetime="@from">@Format(from)</time></del>, @ZoneWords</dd>
+                </div>
+            }
+            <div><dt>Where</dt><dd>Riverside Clinic, Cardiff (invented)</dd></div>
+            <div>
+                <dt>Welsh interpreter</dt>
+                <dd class="booking-change-interpreter" data-status="@interpreter">@(interpreter == "confirmed" ? "Confirmed" : "Requested, not yet confirmed")</dd>
+            </div>
+        </dl>
+
+        @if (view == "clerk")
+        {
+            <p>
+                <label for="interpreter-status">Interpreter service</label>
+                <select id="interpreter-status" class="select" value="@interpreter" @onchange="SetInterpreter">
+                    <option value="requested">has not confirmed</option>
+                    <option value="confirmed">has confirmed</option>
+                </select>
+            </p>
+            <h3>History</h3>
+            <ol class="booking-change-history">
+                @foreach (var entry in history)
+                {
+                    <li>@entry</li>
+                }
+            </ol>
+        }
+        else if (!requested)
+        {
+            <button type="button" class="button" disabled="@(!ready)" @onclick="RequestMove">Ask to move this appointment</button>
+        }
+        else
+        {
+            <form novalidate @onsubmit="Accept" @onsubmit:preventDefault="true">
+                <fieldset class="fieldset">
+                    <legend>Choose a new time (@ZoneWords)</legend>
+                    @foreach (var slot in Alternatives)
+                    {
+                        <label><input type="radio" name="new-time" value="@slot.Id" checked="@(choice == slot.Id)" @onchange="() => choice = slot.Id" /> <time datetime="@slot.At">@Format(slot.At)</time></label>
+                    }
+                </fieldset>
+                <button type="submit" class="button" disabled="@(!ready)">Accept this time</button>
+            </form>
+        }
+    </section>
+}
+
+<p class="booking-change-outcome" role="status" data-error="@(outcomeIsError ? "" : null)">@outcome</p>
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    private static readonly TimeZoneInfo Zone = TimeZoneInfo.FindSystemTimeZoneById("Europe/London");
+    private const string ZoneWords = "UK time";
+    private static string Format(string iso) =>
+        TimeZoneInfo.ConvertTime(DateTimeOffset.Parse(iso, System.Globalization.CultureInfo.InvariantCulture), Zone).ToString("dddd d MMMM 'at' HH:mm", Uk);
+
+    private record Slot(string Id, string At, bool Available);
+    private const string Original = "2026-12-08T10:30:00Z";
+    // Alternative A is taken by another patient between being offered and being accepted (simulated).
+    private static readonly Slot[] Alternatives = [new("a", "2026-12-10T09:00:00Z", false), new("b", "2026-12-11T14:00:00Z", true)];
+
+    private string view = "patient";
+    private bool patientViewFails;
+    private bool loaded = true;
+    private string current = Original;
+    private string? movedFrom;
+    private bool requested;
+    private string choice = string.Empty;
+    private string interpreter = "requested";
+    private string outcome = string.Empty;
+    private bool outcomeIsError;
+    private readonly List<string> history = [$"Booked for {Format(Original)}"];
+
+    private void SwitchView(ChangeEventArgs e)
+    {
+        view = e.Value?.ToString() ?? "patient";
+        loaded = !(view == "patient" && patientViewFails);
+    }
+
+    private void SetInterpreter(ChangeEventArgs e) => interpreter = e.Value?.ToString() ?? "requested";
+
+    private void RequestMove()
+    {
+        requested = true;
+        history.Add("Patient asked to move it, with a Welsh interpreter");
+    }
+
+    private void Accept()
+    {
+        var slot = Alternatives.FirstOrDefault(s => s.Id == choice);
+        if (slot is null)
+        {
+            outcomeIsError = true;
+            outcome = "Choose a new time";
+            return;
+        }
+        if (!slot.Available)
+        {
+            outcomeIsError = true;
+            outcome = $"{Format(slot.At)} was taken before you accepted it. Your appointment has not changed: it is still {Format(current)}, {ZoneWords}.";
+            history.Add($"Move to {Format(slot.At)} failed: taken first");
+            choice = string.Empty;
+            return;
+        }
+        movedFrom = current;
+        current = slot.At;
+        requested = false;
+        outcomeIsError = false;
+        outcome = $"Moved to {Format(slot.At)}, {ZoneWords}";
+        history.Add($"Moved to {Format(slot.At)}");
+        // After a move, focus goes to the appointment's heading, which now says the new time.
+        pendingFocusId = "booking-heading";
+    }
+
+    // Focus moves once the next render is on the page.
+    private string? pendingFocusId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        if (pendingFocusId is { } id)
+        {
+            pendingFocusId = null;
+            await JS.InvokeVoidAsync("headlessInterop.focusById", id);
+        }
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+}
