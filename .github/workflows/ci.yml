@@ -291,13 +291,27 @@ jobs:
       - name: Install Playwright browsers (Chromium, Firefox, WebKit)
         working-directory: lily-design-system-svelte-sveltekit-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
+            echo "playwright install --with-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-svelte-sveltekit-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
+            echo "playwright install-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       # Accessibility, responsive, /components search, rtl-demo and book-an-appointment.
       - run: bin/ci --job example-smoke
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
@@ -384,13 +398,27 @@ jobs:
       - name: Install Playwright browsers
         working-directory: ${{ matrix.app }}
         if: steps.playwright-cache-accessibility.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
+            echo "playwright install --with-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       - name: Install Playwright OS deps only
         working-directory: ${{ matrix.app }}
         if: steps.playwright-cache-accessibility.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
+            echo "playwright install-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       - run: bin/ci --job accessibility-examples ${{ matrix.app }}
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
       - name: Upload Playwright report and traces
@@ -438,13 +466,27 @@ jobs:
       - name: Install Playwright browsers (Chromium, Firefox, WebKit)
         working-directory: lily-design-system-nunjucks-eleventy-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
+            echo "playwright install --with-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-nunjucks-eleventy-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install-deps chromium firefox webkit
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
+            echo "playwright install-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       # Builds the locale and date-time pickers the site serves, builds the site, and runs every Playwright spec.
       - run: bin/ci --job eleventy-example
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
@@ -491,13 +533,27 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: lily-design-system-alpine-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install --with-deps chromium
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install --with-deps chromium && exit 0
+            echo "playwright install --with-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-alpine-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: pnpm exec playwright install-deps chromium
+        timeout-minutes: 20
+        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
+        run: |
+          for try in 1 2 3; do
+            timeout 360 pnpm exec playwright install-deps chromium && exit 0
+            echo "playwright install-deps try $try failed or stalled"
+            sleep 15
+          done
+          exit 1
       # Build, unit-test (every demo mounted under Alpine), then axe on every page and the helpers' flows.
       - run: bin/ci --job alpine-examples
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
