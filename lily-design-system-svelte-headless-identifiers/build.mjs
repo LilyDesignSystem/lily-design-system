@@ -91,10 +91,29 @@ for (const file of fs.readdirSync(componentsDir)) {
 }
 
 try {
-    execFileSync("npx", ["--yes", "@sveltejs/package@2.5.8", "-i", stageDir, "-o", distDir], {
-        cwd: root,
-        stdio: "inherit",
-    });
+    // TypeScript and svelte2tsx are pinned with the packager, as in lily-design-system-svelte-headless/build.mjs: left to npx,
+    // svelte2tsx 0.7.64 (2026-12-01) takes TypeScript 7 as its peer and its own emitDts then refuses it.
+    execFileSync(
+        "npx",
+        [
+            "--yes",
+            "-p",
+            "typescript@6.0.3",
+            "-p",
+            "svelte2tsx@0.7.61",
+            "-p",
+            "@sveltejs/package@2.5.8",
+            "svelte-package",
+            "-i",
+            stageDir,
+            "-o",
+            distDir,
+        ],
+        {
+            cwd: root,
+            stdio: "inherit",
+        },
+    );
 } finally {
     fs.rmSync(stageDir, { recursive: true, force: true });
     // svelte-package leaves its d.ts temp dir next to cwd.
