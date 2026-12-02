@@ -28,6 +28,7 @@ const routes = [
     "/dashboard",
     "/find-patient",
     "/flow-board",
+    "/handover",
     "/observations-chart",
     "/page-layout",
     "/patient-summary",
