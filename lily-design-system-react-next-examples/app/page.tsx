@@ -35,6 +35,12 @@ const examples = [
         description: "Dialog, AlertDialog, Drawer, Popover, Tooltip",
     },
     {
+        href: "/fieldwork",
+        title: "Fieldwork",
+        description:
+            "An interview queue with each state in words, and a report that counts only what was received",
+    },
+    {
         href: "/file-upload-form",
         title: "File Upload Form",
         description: "FileUpload, Progress, Badge, Form, Field",
