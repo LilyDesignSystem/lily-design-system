@@ -34,6 +34,7 @@ const COMPOSED = [
     "/ward-board.html",
     "/flow-board.html",
     "/results-inbox.html",
+    "/observations-chart.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
