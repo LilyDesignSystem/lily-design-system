@@ -3,6 +3,24 @@ layout: layouts/page.njk
 title: Book an Appointment
 ---
 
+{# A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit): the notice asks for made-up details at every step, and
+   during the booking a participant can start again, behind a question. #}
+<div class="phase-banner" role="region" aria-label="Prototype notice">
+  <p>
+    <strong>Prototype</strong> This is not a real booking. Use made-up details only: not your own name, email address or phone
+    number.
+  </p>
+  <p id="start-again-row" hidden><button type="button" class="button" id="start-again">Start again</button></p>
+</div>
+<dialog class="alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="start-again-title" aria-describedby="start-again-description" id="start-again-dialog">
+  <div>
+    <p id="start-again-title"><strong>Start again?</strong></p>
+    <p id="start-again-description">This clears every answer you have given. Nothing has been sent.</p>
+    <button type="button" class="button" id="start-again-confirm">Clear my answers and start again</button>
+    <button type="button" class="button" id="start-again-keep">Keep my answers</button>
+  </div>
+</dialog>
+
 <div id="progress-wrapper" hidden>
   <ol class="step-list" aria-label="Booking progress" id="progress-list">
     <li class="step-list-item" data-status="waiting" id="progress-item-1">Reason</li>
@@ -425,6 +443,8 @@ title: Book an Appointment
       s.hidden = s.getAttribute('data-step') !== String(n);
     });
     progressWrapper.hidden = !(n >= 1 && n <= 4);
+    // Start again is offered only during the booking, never before it starts or after it is booked.
+    document.getElementById('start-again-row').hidden = !(n >= 1 && n <= 4);
     if (progressList) {
       progressList.setAttribute('data-current', String(n >= 5 ? 3 : Math.max(0, n - 1)));
     }
@@ -551,5 +571,19 @@ title: Book an Appointment
   });
 
   document.getElementById('start-over-button').addEventListener('click', startOver);
+
+  // "Start again" asks first, in a modal dialog. Keeping the answers closes it and the browser returns focus to the button, on
+  // the same step with the same values; confirming runs startOver(), which clears the answers and focuses the first heading.
+  var startAgainDialog = document.getElementById('start-again-dialog');
+  document.getElementById('start-again').addEventListener('click', function() {
+    startAgainDialog.showModal();
+  });
+  document.getElementById('start-again-keep').addEventListener('click', function() {
+    startAgainDialog.close();
+  });
+  document.getElementById('start-again-confirm').addEventListener('click', function() {
+    startAgainDialog.close();
+    startOver();
+  });
 })();
 </script>
