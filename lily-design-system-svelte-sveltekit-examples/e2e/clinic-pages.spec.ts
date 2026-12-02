@@ -279,12 +279,16 @@ test.describe("results inbox", () => {
         await page.goto("/results-inbox");
         const all = page.getByRole("checkbox", { name: "Select all results" });
         await page.getByRole("checkbox", { name: "Select Potassium for JONES, Mary" }).check();
-        expect(await all.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(true);
+        await expect
+            .poll(() => all.evaluate((el: HTMLInputElement) => el.indeterminate))
+            .toBe(true);
         await all.check();
         await expect(page.getByRole("checkbox", { name: /^Select .+ for / })).toHaveCount(3);
         for (const box of await page.getByRole("checkbox", { name: /^Select .+ for / }).all())
             await expect(box).toBeChecked();
-        expect(await all.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(false);
+        await expect
+            .poll(() => all.evaluate((el: HTMLInputElement) => el.indeterminate))
+            .toBe(false);
     });
 
     test("a bulk action says what it did once, in words per row, and focus stays on its button", async ({
