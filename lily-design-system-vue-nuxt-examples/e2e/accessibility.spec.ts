@@ -103,6 +103,7 @@ const composedPages = [
     "/page-layout",
     "/patient-summary",
     "/rating-and-feedback",
+    "/results-inbox",
     "/rtl-demo",
     "/search-and-filter",
     "/settings-page",

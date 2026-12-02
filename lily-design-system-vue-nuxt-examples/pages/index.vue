@@ -67,6 +67,12 @@ const examples = [
             "FiveStarRatingRadioGroup, FiveFaceRatingRadioGroup, NetPromoterScoreRadioGroup",
     },
     {
+        href: "/results-inbox",
+        title: "Results Inbox",
+        description:
+            "Results to review with flags in words, checkboxes with a mixed select-all, bulk actions",
+    },
+    {
         href: "/rtl-demo",
         title: "RTL Demo",
         description: 'A real dir="rtl" page in Arabic proving components mirror, not just localize',

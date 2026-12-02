@@ -31,6 +31,7 @@ const routes = [
     "/observations-chart",
     "/page-layout",
     "/patient-summary",
+    "/results-inbox",
     "/rtl-demo",
     "/task-management",
     "/timeline-and-cards",
