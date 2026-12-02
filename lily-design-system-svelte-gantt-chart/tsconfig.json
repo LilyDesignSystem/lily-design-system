@@ -15,7 +15,11 @@
       "@lilydesignsystem/svelte-date-time-picker": [
         "../lily-design-system-svelte-date-time-picker/dist/index.d.ts"
       ],
-      "@lilydesignsystem/svelte-headless": ["../lily-design-system-svelte-headless/dist/index.d.ts"]
+      "@lilydesignsystem/svelte-headless": [
+        "../lily-design-system-svelte-headless/dist/index.d.ts"
+      ],
+      "svelte": ["./node_modules/svelte"],
+      "svelte/*": ["./node_modules/svelte/*"]
     }
   },
   "exclude": [
