@@ -110,6 +110,7 @@ const composedPages = [
     "/navigation-and-menus.html",
     "/page-layout.html",
     "/funding.html",
+    "/election-information.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

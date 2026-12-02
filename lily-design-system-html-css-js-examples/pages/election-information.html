@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Election information — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Election information</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="election-information.html"
+              aria-current="page"
+              >Election information</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>An invented authority and election. Nothing here is real.</p>
+
+      <h2>Where to vote</h2>
+      <form
+        role="search"
+        aria-label="Find where to vote"
+        id="election-search"
+      >
+        <label for="locality">Town or area</label>
+        <input
+          id="locality"
+          class="text-input"
+          autocomplete="address-level2"
+        />
+        <button
+          type="submit"
+          class="button"
+          disabled
+        >
+          Find
+        </button>
+      </form>
+      <p>
+        <button
+          type="button"
+          class="button"
+          id="election-use-location"
+          disabled
+        >
+          Use my location
+        </button>
+      </p>
+      <p
+        class="election-location-message"
+        role="status"
+      ></p>
+      <div id="election-found"></div>
+
+      <h2>Practice ballot</h2>
+      <section
+        class="election-practice"
+        aria-labelledby="practice-heading"
+        data-practice=""
+      >
+        <h3 id="practice-heading">Practice ballot: not a real vote</h3>
+        <form
+          novalidate
+          id="election-practice-form"
+        >
+          <fieldset class="fieldset">
+            <legend>Practice only: choose one</legend>
+            <label
+              ><input
+                type="radio"
+                name="practice"
+                value="Apple"
+              />
+              Apple (practice)</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="practice"
+                value="Pear"
+              />
+              Pear (practice)</label
+            >
+          </fieldset>
+          <button
+            type="submit"
+            class="button"
+            disabled
+          >
+            Cast practice vote
+          </button>
+        </form>
+        <p
+          class="election-practice-done"
+          hidden
+        ></p>
+      </section>
+
+      <h2>Results</h2>
+      <section
+        class="election-results"
+        aria-labelledby="results-heading"
+      >
+        <h3 id="results-heading">Riverside ward (invented)</h3>
+        <p class="election-publication">
+          Provisional: 12 of 30 counting areas reported. Not a result; no winner yet.
+        </p>
+        <table>
+          <caption>
+            Votes counted so far
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Candidate</th>
+              <th scope="col">Votes</th>
+            </tr>
+          </thead>
+          <tbody id="election-tallies">
+            <tr>
+              <th scope="row">A Candidate (invented)</th>
+              <td>4,210</td>
+            </tr>
+            <tr>
+              <th scope="row">B Candidate (invented)</th>
+              <td>3,980</td>
+            </tr>
+          </tbody>
+        </table>
+        <button
+          type="button"
+          class="button"
+          id="election-declare"
+          disabled
+        >
+          Simulate the declaration
+        </button>
+      </section>
+
+      <h2>Proposals from residents</h2>
+      <section
+        class="election-proposal"
+        aria-labelledby="Benches-along-the-river-path-invented-"
+      >
+        <h3 id="Benches-along-the-river-path-invented-">Benches along the river path (invented)</h3>
+        <ol>
+          <li><time datetime="2026-05-02">2 May 2026</time>: Submitted by a resident</li>
+          <li>
+            <time datetime="2026-06-14">14 June 2026</time>: Decision: approved by the parks
+            committee
+          </li>
+          <li>
+            <time datetime="2026-10-30">30 October 2026</time>: Delivered: six benches installed
+          </li>
+        </ol>
+      </section>
+      <section
+        class="election-proposal"
+        aria-labelledby="Close-Mill-Lane-to-cars-on-Sundays-invented-"
+      >
+        <h3 id="Close-Mill-Lane-to-cars-on-Sundays-invented-">
+          Close Mill Lane to cars on Sundays (invented)
+        </h3>
+        <ol>
+          <li><time datetime="2026-05-09">9 May 2026</time>: Submitted by a resident</li>
+          <li>
+            <time datetime="2026-07-01">1 July 2026</time>: Decision: declined. The lane is the only
+            route to the care home; the committee will look at a crossing instead.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/election-information.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>

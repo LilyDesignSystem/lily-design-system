@@ -21,6 +21,7 @@ const COMPOSED = [
     "/navigation-and-menus.html",
     "/page-layout.html",
     "/funding.html",
+    "/election-information.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
