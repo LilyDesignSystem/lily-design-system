@@ -36,6 +36,12 @@ public object ExampleScreens {
         ExampleScreen("fieldwork", "Fieldwork", "An interview queue with each state in words, and a report that counts only what was received") { FieldworkScreen() },
         ExampleScreen("immunization-coverage", "Immunization coverage", "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere") { ImmunizationCoverageScreen() },
         ExampleScreen("volunteering", "Volunteering", "Two applicants for the last place: the server decides, a waiting list, and a real alternative") { VolunteeringScreen() },
+        ExampleScreen("election-information", "Election information", "Where to vote, a practice ballot that says so, and results that name no early winner") { ElectionInformationScreen() },
+        ExampleScreen("funding", "Funding", "Pledges in their own currency, grant stages never added together, and an estimate with its uncertainty") { FundingScreen() },
+        ExampleScreen("referral-pathway", "Referral pathway", "Who is responsible from referral to discharge, a declined transfer that keeps the bed") { ReferralPathwayScreen() },
+        ExampleScreen("registration", "Registration", "A register for one-name and year-only patients, duplicates kept apart, and acting for a dependent") { RegistrationScreen() },
+        ExampleScreen("report-a-streetlight", "Report a streetlight", "A resident report with an address or a landmark, a receipt only once accepted, and a right of reply") { StreetlightReportScreen() },
+        ExampleScreen("session-timeout", "Session timeout", "A session warning that speaks at 60, 30 and 10 seconds, and is extended only when the service says so") { SessionTimeoutScreen() },
         ExampleScreen("find-patient", "Find a patient", "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you") { FindPatientScreen() },
         ExampleScreen("patient-summary", "Patient summary", "An International Patient Summary: allergies, medicines and problems, never blank") { PatientSummaryScreen() },
     ).sortedBy { it.slug }

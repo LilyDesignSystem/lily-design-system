@@ -199,4 +199,73 @@ class ScreensTest {
         model.refresh("Applicant B")
         assertEquals(0, model.views["Applicant B"]!!.first().places)
     }
+
+    @Test fun aStreetlightReportGetsAReferenceOnlyOnceAcceptedAndTheElectionNamesNoEarlyWinner() {
+        val report = StreetlightReportModel()
+        report.check()
+        assertEquals(2, report.errors.size)
+        report.landmark = "the bus shelter"
+        report.problem = "out"
+        report.name = "R. Example"
+        report.check()
+        assertEquals("check", report.step)
+        assertEquals(listOf("Near: the bus shelter", "The light is out"), report.publicPreview)
+        report.serviceAccepts = false
+        report.submit()
+        assertEquals("", report.reference)
+        report.serviceAccepts = true
+        report.submit()
+        assertEquals("SL-20481", report.reference)
+        assertEquals("No email given, so no email was sent. Keep your reference.", report.emailWords)
+        report.repaired()
+        report.notFixed()
+        assertTrue(report.caseOpen)
+        val election = ElectionModel()
+        assertNull(election.elected)
+        election.declare()
+        assertEquals("B Candidate (invented)", election.elected)
+    }
+
+    @Test fun moneyKeepsItsOwnCurrencyAndARegisterKeepsDuplicatesApart() {
+        assertTrue(Money("JPY", 1000).formatted().endsWith("1,000"))
+        assertTrue(Money("KWD", 1234).formatted().endsWith("1.234"))
+        assertTrue(Money("GBP", 1234).formatted().endsWith("12.34"))
+        val over = Pledge("X", Money("EUR", 100), "", listOf(Money("EUR", 150))).balance()
+        assertEquals(Money("EUR", 0), over.second)
+        assertEquals(Money("EUR", 50), over.third)
+        val reg = RegistrationModel()
+        reg.name = "ama"
+        reg.search()
+        assertEquals(listOf("p1", "p2"), reg.results?.map { it.key })
+        assertTrue(reg.results!!.all(RegistrationModel::possibleDuplicate))
+        assertEquals("June 1987 (day not known)", reg.results!![1].bornWords)
+        reg.share()
+        reg.actFor(true)
+        assertEquals("", reg.shared)
+    }
+
+    @Test fun aDeclinedTransferKeepsTheBedAndALateAnswerNeverExtendsAnEndedSession() {
+        val path = ReferralPathwayModel()
+        path.admit()
+        path.requestTransfer()
+        path.decline()
+        assertEquals("Ward 4, bed 2, Riverside Hospital (invented)", path.shown.location)
+        val session = SessionTimeoutModel(0.0)
+        session.tick(59.0)
+        assertEquals("", session.announcement)
+        session.tick(61.0)
+        assertEquals("You will be signed out in 1 minute", session.announcement)
+        session.tick(95.0)
+        assertEquals("You will be signed out in 30 seconds", session.announcement)
+        session.response = "late"
+        val (asked, _) = session.staySignedIn()
+        session.tick(120.0)
+        assertEquals(120.0, session.ended)
+        session.answer(asked, 185.0)
+        assertNull(session.extendedUntil)
+        val ok = SessionTimeoutModel(0.0)
+        val (a2, _) = ok.staySignedIn()
+        ok.answer(a2, 70.0)
+        assertEquals(190.0, ok.extendedUntil)
+    }
 }
