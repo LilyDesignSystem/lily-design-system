@@ -29,6 +29,7 @@ const composedPages = [
     "/file-upload-form",
     "/find-patient",
     "/flow-board",
+    "/report-a-streetlight",
     "/volunteering",
     "/referral-pathway",
     "/registration",
