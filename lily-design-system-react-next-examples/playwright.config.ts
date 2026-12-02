@@ -6,7 +6,7 @@ const port = e2ePort();
 // Specs that also run in Firefox and WebKit (P18-T1).
 // The civic and healthcare journeys ported from the SvelteKit app run there in all three engines, and here too.
 const crossEngineSpecs =
-    /(responsive|focus-obscured|accessibility|immunization-coverage|community-visits|booking-change|report-a-streetlight|fieldwork|volunteering|election-information|funding)\.spec\.ts$/;
+    /(responsive|focus-obscured|accessibility|immunization-coverage|community-visits|booking-change|report-a-streetlight|fieldwork|volunteering|election-information|funding|registration)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",

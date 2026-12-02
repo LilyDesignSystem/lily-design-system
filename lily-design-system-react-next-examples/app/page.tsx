@@ -110,6 +110,12 @@ const examples = [
             "FiveStarRatingRadioGroup, FiveFaceRatingRadioGroup, NetPromoterScoreRadioGroup",
     },
     {
+        href: "/registration",
+        title: "Registration",
+        description:
+            "A register for one-name and year-only patients, duplicates kept apart, and acting for a dependent",
+    },
+    {
         href: "/report-a-streetlight",
         title: "Report a Streetlight",
         description:
