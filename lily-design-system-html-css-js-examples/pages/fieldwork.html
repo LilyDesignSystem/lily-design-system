@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Fieldwork — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Fieldwork</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="fieldwork.html"
+              aria-current="page"
+              >Fieldwork</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>
+        An invented household survey: one fieldworker's queue, and the district office's report.
+      </p>
+
+      <h2>Your interviews</h2>
+      <p class="fieldwork-scope">On this device, offline since 28 Nov, 17:05.</p>
+      <div
+        class="horizontal-scroller"
+        role="region"
+        aria-label="Interviews on this device, scrolls sideways"
+        tabindex="0"
+      >
+        <table class="fieldwork-queue">
+          <caption>
+            Interviews on this device
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Household</th>
+              <th scope="col">State</th>
+              <th scope="col">When</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-state="finalized">
+              <th scope="row">Household 101 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T09:05:00Z">1 Dec, 09:05</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 102 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T09:30:00Z">1 Dec, 09:30</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 103 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T10:05:00Z">1 Dec, 10:05</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 104 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T10:30:00Z">1 Dec, 10:30</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 105 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T11:05:00Z">1 Dec, 11:05</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 106 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T11:30:00Z">1 Dec, 11:30</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 107 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T12:05:00Z">1 Dec, 12:05</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 108 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T12:30:00Z">1 Dec, 12:30</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 109 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T13:05:00Z">1 Dec, 13:05</time></td>
+            </tr>
+            <tr data-state="finalized">
+              <th scope="row">Household 110 (invented)</th>
+              <td>Finalized on this device, not yet received</td>
+              <td><time datetime="2026-12-01T13:30:00Z">1 Dec, 13:30</time></td>
+            </tr>
+            <tr data-state="draft">
+              <th scope="row">Household 111 (invented)</th>
+              <td>Draft, not finished</td>
+              <td><time datetime="2026-12-01T14:20:00Z">1 Dec, 14:20</time></td>
+            </tr>
+            <tr data-state="returned">
+              <th scope="row">Household 87 (invented)</th>
+              <td>Returned for correction: Age of the youngest child is missing</td>
+              <td><time datetime="2026-11-30T16:45:00Z">30 Nov, 16:45</time></td>
+            </tr>
+            <tr data-state="received">
+              <th scope="row">Household 86 (invented)</th>
+              <td>Received by the district office</td>
+              <td><time datetime="2026-11-28T17:05:00Z">28 Nov, 17:05</time></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>District report</h2>
+      <dl class="fieldwork-definition">
+        <div>
+          <dt>Unit</dt>
+          <dd>Households</dd>
+        </div>
+        <div>
+          <dt>Indicator</dt>
+          <dd>Households with a bed net, of all households</dd>
+        </div>
+        <div>
+          <dt>Geography</dt>
+          <dd>Three districts of an invented region</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>November 2026</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd>Interviews received by the district office (invented)</dd>
+        </div>
+        <div>
+          <dt>Last synchronization</dt>
+          <dd>
+            <time datetime="2026-11-28T17:05:00Z">28 Nov, 17:05</time>; interviews finalized since
+            then are not counted
+          </dd>
+        </div>
+      </dl>
+      <p>
+        <label
+          ><input
+            type="checkbox"
+            id="fieldwork-revised"
+            disabled
+          />
+          Apply North's census revision (125 households)</label
+        >
+      </p>
+      <div
+        class="horizontal-scroller"
+        role="region"
+        aria-label="Bed nets by district, scrolls sideways"
+        tabindex="0"
+      >
+        <table class="fieldwork-report">
+          <caption>
+            Households with a bed net, by district, November 2026
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">District</th>
+              <th scope="col">With a bed net</th>
+              <th scope="col">Households</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Only what the office received is counted; unavailable stays apart from zero (shared/coverage.ts in the other
+              apps). -->
+            <tr
+              data-kind="coverage"
+              id="fieldwork-north"
+            >
+              <th scope="row">North</th>
+              <td>80</td>
+              <td class="fieldwork-north-households">100</td>
+              <td class="fieldwork-north-share">80%</td>
+            </tr>
+            <tr data-kind="coverage">
+              <th scope="row">East</th>
+              <td>0</td>
+              <td>60</td>
+              <td>0%</td>
+            </tr>
+            <tr data-kind="missing">
+              <th scope="row">South</th>
+              <td colspan="3">Unavailable: no report received</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p
+        class="fieldwork-north"
+        role="status"
+      >
+        North: 80%
+      </p>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/fieldwork.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>

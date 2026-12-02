@@ -27,6 +27,7 @@ const COMPOSED = [
     "/volunteering.html",
     "/referral-pathway.html",
     "/booking-change.html",
+    "/fieldwork.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
