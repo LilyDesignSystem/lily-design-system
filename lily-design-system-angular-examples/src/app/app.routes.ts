@@ -77,6 +77,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/flow-board").then((m) => m.default),
     },
     {
+        path: "referral-pathway",
+        loadComponent: () => import("./views/referral-pathway").then((m) => m.default),
+    },
+    {
         path: "registration",
         loadComponent: () => import("./views/registration").then((m) => m.default),
     },
