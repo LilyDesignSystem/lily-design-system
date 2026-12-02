@@ -30,6 +30,12 @@ export default function Home(): JSX.Element {
             </p>
             <ul class="composed-pages">
                 <li>
+                    <a href="/immunization-coverage">Immunization coverage</a>
+                </li>
+                <li>
+                    <a href="/community-visits">Community visits</a>
+                </li>
+                <li>
                     <a href="/fieldwork">Fieldwork</a>
                 </li>
                 <li>
