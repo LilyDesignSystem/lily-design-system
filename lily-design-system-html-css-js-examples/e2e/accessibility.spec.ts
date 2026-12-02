@@ -114,6 +114,7 @@ const composedPages = [
     "/handover.html",
     "/registration.html",
     "/volunteering.html",
+    "/referral-pathway.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",
