@@ -1,0 +1,92 @@
+---
+layout: layouts/page.njk
+title: Referral pathway
+---
+
+<a class="back-link" href="/">Back to examples</a>
+<p>One invented patient, EXAMPLE, Alexandra, from a GP referral to discharge.</p>
+
+<h2>Where things stand</h2>
+<dl class="pathway-status">
+  <div><dt>Stage</dt><dd data-field="stage">Referral returned for more information</dd></div>
+  <div><dt>Location</dt><dd data-field="location">At home</dd></div>
+  <div><dt>Responsible team</dt><dd data-field="team">Example Practice (invented), the GP</dd></div>
+  <div data-handoff-row>
+    <dt>Handoff</dt>
+    <dd data-field="handoff">From Cardiology, Riverside Hospital (invented) to Example Practice (invented)</dd>
+  </div>
+  <div><dt>Next action</dt><dd data-field="next">Send the recent blood pressure readings</dd></div>
+  <div><dt>Owner</dt><dd data-field="owner">Dr A Example, GP (invented)</dd></div>
+  <div><dt>Due</dt><dd data-field="due">5 December 2026</dd></div>
+  <div><dt>Status changed</dt><dd data-field="changed">2 December 2026, 10:15</dd></div>
+</dl>
+<p><button type="button" class="button" data-action="refresh" disabled>Refresh</button></p>
+<p class="pathway-refreshed" role="status"></p>
+
+<fieldset class="fieldset">
+  <legend>What happens next (simulated)</legend>
+  <button type="button" class="button" data-action="accept" disabled>GP resends; Cardiology accepts</button>
+  <button type="button" class="button" data-action="admit" disabled>Admit to Ward 4</button>
+  <button type="button" class="button" data-action="requestTransfer" disabled>Request a transfer to Ward 7</button>
+  <button type="button" class="button" data-action="decline" data-transfer hidden>Ward 7 declines</button>
+  <button type="button" class="button" data-action="confirmMove" data-transfer hidden>Ward 7 confirms the move</button>
+  <button type="button" class="button" data-action="discharge" disabled>Discharge home</button>
+</fieldset>
+
+<h3>History</h3>
+<ol class="pathway-history">
+  <li>2 Dec 10:15: returned by Cardiology for more information</li>
+</ol>
+
+<h2>Results after discharge</h2>
+<p><button type="button" class="button" data-action="reviewAll" disabled>Mark all as reviewed</button></p>
+<ul class="pathway-results">
+  <li data-result="r1">
+    <strong>Full blood count</strong>: Normal (invented)<br /><span class="pathway-reviewed">Not reviewed</span>
+  </li>
+  <li data-result="r2">
+    <strong>Lipid panel</strong>: LDL 4.9 mmol/L (invented)<br /><span class="pathway-amended"
+      >Amended 13 December 2026: was 3.1 mmol/L before a laboratory correction</span
+    ><br /><span class="pathway-reviewed">Not reviewed</span><br /><span class="pathway-follow-up"
+      >Follow-up: Cardiology registrar (invented), due 16 December 2026. Outcome: Not yet: call the patient about starting a
+      statin</span
+    >
+  </li>
+</ul>
+
+<h2>Medicines reconciliation</h2>
+<div class="horizontal-scroller" role="region" aria-label="Medicines by source, scrolls sideways" tabindex="0">
+  <table class="pathway-medicines">
+    <caption>Medicines from three sources, each labelled</caption>
+    <thead>
+      <tr>
+        <th scope="col">Medicine</th>
+        <th scope="col">Before admission (GP record)</th>
+        <th scope="col">On the ward (inpatient chart)</th>
+        <th scope="col">At discharge (discharge list)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Apixaban 5 mg twice daily</th>
+        <td>Taking</td>
+        <td>Prescription active. 9 December, 08:00 dose omitted: held before a procedure</td>
+        <td>Continue</td>
+      </tr>
+      <tr>
+        <th scope="row">Ramipril 5 mg once daily</th>
+        <td>Taking</td>
+        <td>Stopped 8 December: low blood pressure</td>
+        <td>Stopped; the GP to review in 2 weeks</td>
+      </tr>
+      <tr>
+        <th scope="row">Atorvastatin 40 mg once daily</th>
+        <td>Not on the GP record</td>
+        <td>Started 10 December</td>
+        <td>New: continue</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="/assets/js/pages/referral-pathway.js"></script>

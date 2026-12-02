@@ -1,0 +1,70 @@
+---
+layout: layouts/page.njk
+title: Results inbox
+---
+
+<a class="back-link" href="/">Back to examples</a>
+<p>
+  Results waiting for a clinician to review. Each flag, priority and review state is written in words; choose results with the
+  checkboxes and act on them together.
+</p>
+<p class="results-inbox-coverage">
+  Example General Practice (invented), results received today: 3, oldest first; <span class="results-inbox-unreviewed">3</span>
+  not yet reviewed. Results for other practices and earlier days are not in this list.
+</p>
+<div class="results-inbox-actions" role="group" aria-label="Actions on the selected results">
+  <button class="button" type="button" id="results-reviewed" disabled>Mark selected as reviewed</button>
+  <button class="button" type="button" id="results-urgent" disabled>Mark selected as urgent</button>
+</div>
+<p class="results-inbox-summary" role="status"></p>
+
+<div class="horizontal-scroller" role="region" aria-label="Results waiting for review" tabindex="0">
+  <table class="table" aria-label="Results waiting for review">
+    <thead class="table-head">
+      <tr class="table-row">
+        <th class="table-th" scope="col">
+          <input type="checkbox" id="results-select-all" aria-label="Select all results" disabled />
+        </th>
+        <th class="table-th" scope="col">Patient</th>
+        <th class="table-th" scope="col">Result</th>
+        <th class="table-th" scope="col">Received</th>
+        <th class="table-th" scope="col">Priority</th>
+        <th class="table-th" scope="col">Review</th>
+      </tr>
+    </thead>
+    <tbody class="table-body">
+      <tr class="table-row" data-id="r1" data-priority="urgent">
+        <td class="table-td">
+          <input type="checkbox" class="results-inbox-select" aria-label="Select Potassium for JONES, Mary" disabled />
+        </td>
+        <th class="table-th" scope="row">JONES, Mary<br />Born 4 Mar 1958, NHS number 943 476 5919</th>
+        <td class="table-td">Potassium: <span class="observation-view" data-interpretation="H" data-status="final"><span class="observation-view-value">5.9</span>&#160;<span class="observation-view-unit">mmol/L</span> <span class="observation-view-flag">High</span> <span class="observation-view-range">3.5–5.3</span></span></td>
+        <td class="table-td"><time datetime="2026-11-20T08:12">08:12</time></td>
+        <td class="table-td results-inbox-priority">Urgent</td>
+        <td class="table-td results-inbox-review">Not reviewed</td>
+      </tr>
+      <tr class="table-row" data-id="r2" data-priority="routine">
+        <td class="table-td">
+          <input type="checkbox" class="results-inbox-select" aria-label="Select Haemoglobin for OKAFOR, Chidi" disabled />
+        </td>
+        <th class="table-th" scope="row">OKAFOR, Chidi<br />Born 12 Jul 1990, NHS number 943 476 5870</th>
+        <td class="table-td">Haemoglobin: <span class="observation-view" data-interpretation="N" data-status="final"><span class="observation-view-value">131</span>&#160;<span class="observation-view-unit">g/L</span> <span class="observation-view-range">130–170</span></span></td>
+        <td class="table-td"><time datetime="2026-11-20T08:40">08:40</time></td>
+        <td class="table-td results-inbox-priority">Routine</td>
+        <td class="table-td results-inbox-review">Not reviewed</td>
+      </tr>
+      <tr class="table-row" data-id="r3" data-priority="routine">
+        <td class="table-td">
+          <input type="checkbox" class="results-inbox-select" aria-label="Select Sodium for NGUYEN, Linh" disabled />
+        </td>
+        <th class="table-th" scope="row">NGUYEN, Linh<br />Born 30 Sep 1977, NHS number 943 476 5900</th>
+        <td class="table-td">Sodium: <span class="observation-view" data-interpretation="L" data-status="final"><span class="observation-view-value">128</span>&#160;<span class="observation-view-unit">mmol/L</span> <span class="observation-view-flag">Low</span> <span class="observation-view-range">133–146</span></span></td>
+        <td class="table-td"><time datetime="2026-11-20T09:05">09:05</time></td>
+        <td class="table-td results-inbox-priority">Routine</td>
+        <td class="table-td results-inbox-review">Not reviewed</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="/assets/js/pages/results-inbox.js"></script>

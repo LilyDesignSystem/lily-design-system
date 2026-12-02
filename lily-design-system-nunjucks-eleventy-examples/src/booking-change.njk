@@ -1,0 +1,154 @@
+---
+layout: layouts/page.njk
+title: A booking that changes
+---
+
+      <a
+        class="back-link"
+        href="/"
+        >Back to examples</a
+      >
+      <p>One invented appointment, seen by the patient and by a clinic clerk.</p>
+
+      <fieldset class="fieldset">
+        <legend>Simulate</legend>
+        <p>
+          <label for="booking-view">View as</label>
+          <select
+            id="booking-view"
+            class="select"
+          >
+            <option value="patient">The patient</option>
+            <option value="clerk">A clinic clerk</option>
+          </select>
+        </p>
+        <p>
+          <label
+            ><input
+              type="checkbox"
+              id="booking-view-fails"
+            />
+            The patient's view fails to load</label
+          >
+        </p>
+      </fieldset>
+
+      <section
+        class="booking-change-unavailable"
+        aria-labelledby="booking-unavailable-heading"
+        hidden
+      >
+        <h2 id="booking-unavailable-heading">We could not load your appointment</h2>
+        <p>
+          This does not mean anything has changed. Try again, or call the clinic on 029 2000 0000
+          (invented).
+        </p>
+        <button
+          type="button"
+          class="button"
+          id="booking-try-again"
+          disabled
+        >
+          Try again
+        </button>
+      </section>
+
+      <section
+        class="booking-change-appointment"
+        aria-labelledby="booking-heading"
+      >
+        <h2
+          id="booking-heading"
+          tabindex="-1"
+        >
+          Your appointment
+        </h2>
+        <dl>
+          <div>
+            <dt>When</dt>
+            <dd class="booking-change-when">
+              <time datetime="2026-12-08T10:30:00Z">Tuesday 8 December at 10:30</time>, UK time (the
+              clinic's time zone)
+            </dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>Riverside Clinic, Cardiff (invented)</dd>
+          </div>
+          <div>
+            <dt>Welsh interpreter</dt>
+            <dd
+              class="booking-change-interpreter"
+              data-status="requested"
+            >
+              Requested, not yet confirmed
+            </dd>
+          </div>
+        </dl>
+
+        <div
+          id="booking-clerk"
+          hidden
+        >
+          <p>
+            <label for="interpreter-status">Interpreter service</label>
+            <select
+              id="interpreter-status"
+              class="select"
+            >
+              <option value="requested">has not confirmed</option>
+              <option value="confirmed">has confirmed</option>
+            </select>
+          </p>
+          <h3>History</h3>
+          <ol class="booking-change-history">
+            <li>Booked for Tuesday 8 December at 10:30</li>
+          </ol>
+        </div>
+        <button
+          type="button"
+          class="button"
+          id="booking-request"
+          disabled
+        >
+          Ask to move this appointment
+        </button>
+        <form
+          novalidate
+          id="booking-choose"
+          hidden
+        >
+          <fieldset class="fieldset">
+            <legend>Choose a new time (UK time)</legend>
+            <label
+              ><input
+                type="radio"
+                name="new-time"
+                value="a"
+              />
+              <time datetime="2026-12-10T09:00:00Z">Thursday 10 December at 09:00</time></label
+            >
+            <label
+              ><input
+                type="radio"
+                name="new-time"
+                value="b"
+              />
+              <time datetime="2026-12-11T14:00:00Z">Friday 11 December at 14:00</time></label
+            >
+          </fieldset>
+          <button
+            type="submit"
+            class="button"
+          >
+            Accept this time
+          </button>
+        </form>
+      </section>
+
+      <p
+        class="booking-change-outcome"
+        role="status"
+      ></p>
+    
+<script src="/assets/js/pages/booking-change.js"></script>

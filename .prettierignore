@@ -68,6 +68,9 @@ lily-design-system-alpine-headless/menu-keys.js
 lily-design-system-html-css-js-examples/assets/js/demo-patients.js
 lily-design-system-html-css-js-examples/assets/js/national-identifiers.js
 lily-design-system-html-css-js-examples/assets/js/clinical-format.js
+lily-design-system-nunjucks-eleventy-examples/src/assets/js/demo-patients.js
+lily-design-system-nunjucks-eleventy-examples/src/assets/js/national-identifiers.js
+lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js
 lily-design-system-alpine-headless/widget-keys.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ActionBar.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Command.razor.js

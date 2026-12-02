@@ -1,0 +1,68 @@
+---
+layout: layouts/page.njk
+title: Clinic flow board
+---
+
+<a class="back-link" href="/">Back to examples</a>
+<p>
+  Today's appointments in one clinic. Every status is written in words, an overdue wait says so, nothing blinks, and the board
+  changes only when you ask it to.
+</p>
+<!-- The list names its scope (P53-T11): a list that differs from another, or is empty, says what it covered. -->
+<p class="flow-board-coverage">
+  Riverside Clinic outpatients (invented), today only: 4 appointments, in time order; <span class="flow-board-waiting">1</span>
+  waiting. Updated only when you press Refresh.
+</p>
+<button class="button" type="button" id="flow-board-refresh" disabled>Refresh</button>
+<p class="flow-board-summary" role="status"></p>
+
+<div class="horizontal-scroller" role="region" aria-label="Today's appointments" tabindex="0">
+  <table class="table" aria-label="Today's appointments">
+    <thead class="table-head">
+      <tr class="table-row">
+        <th class="table-th" scope="col">Time</th>
+        <th class="table-th" scope="col">Patient</th>
+        <th class="table-th" scope="col">Status</th>
+        <th class="table-th" scope="col">Priority</th>
+        <th class="table-th" scope="col">Room</th>
+        <th class="table-th" scope="col">Time in status</th>
+      </tr>
+    </thead>
+    <tbody class="table-body">
+      <tr class="table-row" data-status="done" data-priority="routine">
+        <td class="table-td"><time datetime="2026-11-17T09:00">09:00</time></td>
+        <th class="table-th" scope="row">JONES, Mary<br />Born 4 Mar 1958, NHS number 943 476 5919</th>
+        <td class="table-td">Seen</td>
+        <td class="table-td">Routine</td>
+        <td class="table-td">Room 1</td>
+        <td class="table-td">Not applicable</td>
+      </tr>
+      <tr class="table-row" data-status="in-room" data-priority="urgent">
+        <td class="table-td"><time datetime="2026-11-17T09:20">09:20</time></td>
+        <th class="table-th" scope="row">OKAFOR, Chidi<br />Born 12 Jul 1990, NHS number 943 476 5870</th>
+        <td class="table-td">In the consulting room</td>
+        <td class="table-td">Urgent</td>
+        <td class="table-td">Room 2</td>
+        <td class="table-td"><time class="duration-view" datetime="PT12M">12 minutes</time></td>
+      </tr>
+      <tr class="table-row" data-status="arrived" data-priority="routine" data-overdue="">
+        <td class="table-td"><time datetime="2026-11-17T09:40">09:40</time></td>
+        <th class="table-th" scope="row">NGUYEN, Linh<br />Born 30 Jan 2001, NHS number 943 476 5845</th>
+        <td class="table-td">Arrived, waiting<br /><strong>Waiting over 20 minutes</strong></td>
+        <td class="table-td">Routine</td>
+        <td class="table-td">Not yet given</td>
+        <td class="table-td"><time class="duration-view" datetime="PT25M">25 minutes</time></td>
+      </tr>
+      <tr class="table-row" data-status="booked" data-priority="routine">
+        <td class="table-td"><time datetime="2026-11-17T10:00">10:00</time></td>
+        <th class="table-th" scope="row">SINGH, Harpreet<br />Born 18 Sep 1972, NHS number 943 476 5921</th>
+        <td class="table-td">Booked</td>
+        <td class="table-td">Routine</td>
+        <td class="table-td">Not yet given</td>
+        <td class="table-td">Not applicable</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="/assets/js/pages/flow-board.js"></script>

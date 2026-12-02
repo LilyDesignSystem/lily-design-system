@@ -1,0 +1,14 @@
+---
+layout: layouts/page.njk
+title: Patient summary
+---
+
+<a class="back-link" href="/">Back to examples</a>
+<p>
+  A patient summary in the shape of the International Patient Summary: allergies, medicines and problems, each always present,
+  with a reason when it has nothing to show.
+</p>
+<!-- Which patient is open comes from the address (?patient=key), so assets/js/pages/patient-summary.js renders the summary. -->
+<div id="patient-summary"></div>
+
+<script type="module" src="/assets/js/pages/patient-summary.js"></script>

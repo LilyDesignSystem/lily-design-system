@@ -118,6 +118,24 @@ const composedPages = [
     // Plan P6-T4: the RTL demo route. See e2e/rtl-demo.spec.ts for the
     // dedicated dir="rtl" / logical-property sweep.
     "rtl-demo",
+    // The composed pages ported from the SvelteKit app (tasks.md P53, P54, P59, P61).
+    "funding",
+    "election-information",
+    "handover",
+    "registration",
+    "volunteering",
+    "referral-pathway",
+    "booking-change",
+    "fieldwork",
+    "community-visits",
+    "immunization-coverage",
+    "report-a-streetlight",
+    "ward-board",
+    "flow-board",
+    "results-inbox",
+    "observations-chart",
+    "find-patient",
+    "patient-summary",
 ];
 
 test.describe("accessibility: composed-page demos", () => {
