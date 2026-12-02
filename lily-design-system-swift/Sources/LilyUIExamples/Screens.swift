@@ -64,6 +64,14 @@ public enum ExampleScreens {
             summary: "An International Patient Summary: allergies, medicines and problems, never blank",
             make: { AnyView(PatientSummaryScreen()) }),
         ExampleScreen(
+            slug: "referral-pathway", title: "Referral pathway",
+            summary: "Who is responsible from referral to discharge, a declined transfer that keeps the bed, and a follow-up owner",
+            make: { AnyView(ReferralPathwayScreen()) }),
+        ExampleScreen(
+            slug: "registration", title: "Registration",
+            summary: "A register for one-name and year-only patients, duplicates kept apart, and acting for a dependent",
+            make: { AnyView(RegistrationScreen()) }),
+        ExampleScreen(
             slug: "report-a-streetlight", title: "Report a streetlight",
             summary: "A resident report with an address or a landmark, a receipt only once accepted, and a right of reply",
             make: { AnyView(StreetlightReportScreen()) }),
@@ -71,6 +79,10 @@ public enum ExampleScreens {
             slug: "results-inbox", title: "Results inbox",
             summary: "Results to review with flags in words, a selection, and bulk actions",
             make: { AnyView(ResultsInboxScreen()) }),
+        ExampleScreen(
+            slug: "session-timeout", title: "Session timeout",
+            summary: "A session warning that speaks at 60, 30 and 10 seconds, and is extended only when the service says so",
+            make: { AnyView(SessionTimeoutScreen()) }),
         ExampleScreen(
             slug: "volunteering", title: "Volunteering",
             summary: "Two applicants for the last place: the server decides, a waiting list, and a real alternative",

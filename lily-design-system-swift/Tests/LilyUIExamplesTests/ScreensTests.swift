@@ -339,3 +339,70 @@ import Testing
     #expect(gbp == 2)
     #expect(kwd == 3)
 }
+
+@MainActor @Test func aRegistrationKeepsWhatIsKnownAndInventsNothing() {
+    let model = RegistrationModel()
+    model.name = "Amara"
+    model.year = "1987"
+    model.search()
+    #expect(model.results?.map(\.key) == ["p1", "p2"])
+    #expect(model.results?[0].nameWords == "Amara (one name)")
+    #expect(model.results?[0].bornWords == "1987 (year only)")
+    #expect(model.results?[1].bornWords == "June 1987 (day not known)")
+    #expect(model.results?.allSatisfy(RegistrationModel.possibleDuplicate) == true)
+    model.acting = .child
+    model.share()
+    #expect(model.shared.hasPrefix("Shared Ama Example's immunization record"))
+    model.acting = .yourself
+    #expect(model.shared == "")
+    #expect(model.heading == "Your records")
+}
+
+@MainActor @Test func aDeclinedTransferKeepsTheBedAndTheRecordSaysSoAfterARefresh() {
+    let model = ReferralPathwayModel()
+    #expect(model.shown.owner == "Dr A Example, GP (invented)")
+    model.admit()
+    model.requestTransfer()
+    #expect(model.shown.location == "Ward 4, bed 2, Riverside Hospital (invented)")
+    #expect(model.shown.owner == "Ward 7 nurse in charge (invented)")
+    model.decline()
+    model.refresh()
+    #expect(model.shown.location == "Ward 4, bed 2, Riverside Hospital (invented)")
+    #expect(model.shown.next == "Ask the bed manager for another cardiology bed")
+    #expect(model.history.last == "9 Dec 09:05: Ward 7 declined the transfer; still in Ward 4, bed 2")
+    model.reviewAll()
+    #expect(model.reviewedBy != nil)
+}
+
+@MainActor @Test func theSessionWarningSpeaksAt60_30And10AndALateAnswerChangesNothing() {
+    let model = SessionTimeoutModel(now: 0)
+    var spoken: [String] = []
+    for t in stride(from: 1.0, through: 115, by: 1) {
+        model.tick(t)
+        if spoken.last != model.announcement && !model.announcement.isEmpty { spoken.append(model.announcement) }
+    }
+    #expect(!model.warningOpen == false)
+    #expect(spoken == ["You will be signed out in 1 minute", "You will be signed out in 30 seconds", "You will be signed out in 10 seconds"])
+    #expect(model.countdown == "0:05")
+    model.response = .late
+    let asked = model.staySignedIn()
+    model.tick(121)
+    #expect(model.ended != nil)
+    model.answer(asked.request, at: 205)
+    #expect(model.ended != nil)
+    #expect(model.extendedUntil == nil)
+}
+
+@MainActor @Test func aRefusalKeepsTheWarningAndASuccessExtendsTheSession() {
+    let model = SessionTimeoutModel(now: 0)
+    model.tick(70)
+    model.response = .refuse
+    let refused = model.staySignedIn()
+    model.answer(refused.request, at: 72)
+    #expect(model.refused && model.warningOpen && model.extendedUntil == nil)
+    model.response = .accept
+    let ok = model.staySignedIn()
+    model.answer(ok.request, at: 74)
+    #expect(model.extendedUntil == 194)
+    #expect(!model.warningOpen)
+}
