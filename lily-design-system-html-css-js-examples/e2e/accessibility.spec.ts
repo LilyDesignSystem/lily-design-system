@@ -121,6 +121,8 @@ const composedPages = [
     "/immunization-coverage.html",
     "/report-a-streetlight.html",
     "/ward-board.html",
+    "/flow-board.html",
+    "/results-inbox.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",
