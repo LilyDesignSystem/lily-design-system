@@ -28,6 +28,7 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/file-upload-form">File upload form</a></li>
         <li><a routerLink="/find-patient">Find a patient</a></li>
         <li><a routerLink="/flow-board">Clinic flow board</a></li>
+        <li><a routerLink="/volunteering">Volunteering</a></li>
         <li><a routerLink="/referral-pathway">Referral pathway</a></li>
         <li><a routerLink="/registration">Registration</a></li>
         <li><a routerLink="/election-information">Election information</a></li>
