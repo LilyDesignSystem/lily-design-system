@@ -113,6 +113,7 @@ const composedPages = [
     "/election-information.html",
     "/handover.html",
     "/registration.html",
+    "/volunteering.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

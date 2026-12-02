@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Volunteering — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Volunteering</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="volunteering.html"
+              aria-current="page"
+              >Volunteering</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>An invented community organisation. Two applicants use it at the same time.</p>
+
+      <section
+        class="volunteer-panel"
+        aria-labelledby="Applicant-A-heading"
+        data-who="Applicant A"
+      >
+        <h2 id="Applicant-A-heading">Applicant A</h2>
+        <ul class="volunteer-roles"></ul>
+        <button
+          type="button"
+          class="button volunteer-refresh"
+          disabled
+        >
+          Refresh the list
+        </button>
+        <div
+          class="volunteer-outcome"
+          role="status"
+        ></div>
+      </section>
+      <section
+        class="volunteer-panel"
+        aria-labelledby="Applicant-B-heading"
+        data-who="Applicant B"
+      >
+        <h2 id="Applicant-B-heading">Applicant B</h2>
+        <ul class="volunteer-roles"></ul>
+        <button
+          type="button"
+          class="button volunteer-refresh"
+          disabled
+        >
+          Refresh the list
+        </button>
+        <div
+          class="volunteer-outcome"
+          role="status"
+        ></div>
+      </section>
+
+      <h2>Listings waiting to be checked</h2>
+      <p>
+        Partner groups send in opportunities. A checker sees the contact's details; the public
+        preview never does.
+      </p>
+      <section
+        class="volunteer-listing"
+        aria-labelledby="L1-heading"
+      >
+        <h3 id="L1-heading">Help at a winter coat swap</h3>
+        <p class="volunteer-checker">
+          For the checker: Pat Example, 07700 900123, Riverside Residents (invented).
+        </p>
+        <h4>Public preview</h4>
+        <div class="volunteer-public-preview">
+          <p>
+            <strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents
+            (invented). Apply through this page; we pass your details on.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="button"
+          id="volunteer-publish"
+          disabled
+        >
+          Checked: publish it
+        </button>
+      </section>
+      <p
+        id="volunteer-none-waiting"
+        hidden
+      >
+        No listings are waiting.
+      </p>
+      <div
+        id="volunteer-published-block"
+        hidden
+      >
+        <h2>Published</h2>
+        <ul class="volunteer-published">
+          <li>
+            <strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents
+            (invented).
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/volunteering.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>
