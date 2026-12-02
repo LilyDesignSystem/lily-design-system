@@ -64,6 +64,12 @@ const examples = [
             "Statuses and an overdue wait in words, nothing animated, updated only on Refresh",
     },
     {
+        href: "/funding",
+        title: "Funding",
+        description:
+            "Pledges in their own currency, grant stages never added together, and an estimate with its uncertainty",
+    },
+    {
         href: "/handover",
         title: "Handover Rehearsal",
         description:
