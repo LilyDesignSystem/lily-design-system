@@ -117,6 +117,7 @@ const composedPages = [
     "/referral-pathway.html",
     "/booking-change.html",
     "/fieldwork.html",
+    "/community-visits.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

@@ -27,6 +27,7 @@ const PAGES = [
     "/referral-pathway.html",
     "/booking-change.html",
     "/fieldwork.html",
+    "/community-visits.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",
