@@ -6,7 +6,7 @@
   },
   "description": "Lily Design System Angular 20 motion (reduced-motion) picker: an icon button opening an APG listbox that sets data-motion on the document, defaulting to the OS's own prefers-reduced-motion signal. Headless, SSR-safe, no CSS.",
   "dependencies": {
-    "@lilydesignsystem/angular-headless": "^0.10.0"
+    "@lilydesignsystem/angular-headless": "^0.15.1"
   },
   "peerDependencies": {
     "@angular/common": ">=20.0.0 <23.0.0",
@@ -21,8 +21,8 @@
     "prepublishOnly": "echo 'Publish from dist/: npm run build && cd dist && npm publish' >&2 && exit 1"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.7",
-    "@analogjs/vitest-angular": "^2.9.7",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
+    "@analogjs/vitest-angular": "^3.0.0",
     "@angular/build": "^22.2.7",
     "@angular/common": "^22.2.6",
     "@angular/compiler": "^22.2.6",
