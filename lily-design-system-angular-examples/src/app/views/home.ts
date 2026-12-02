@@ -27,10 +27,12 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/dialog-flow">Dialog flow</a></li>
         <li><a routerLink="/file-upload-form">File upload form</a></li>
         <li><a routerLink="/find-patient">Find a patient</a></li>
+        <li><a routerLink="/flow-board">Clinic flow board</a></li>
         <li><a routerLink="/navigation-and-menus">Navigation and menus</a></li>
         <li><a routerLink="/page-layout">Page layout</a></li>
         <li><a routerLink="/patient-summary">Patient summary</a></li>
         <li><a routerLink="/rating-and-feedback">Rating and feedback</a></li>
+        <li><a routerLink="/results-inbox">Results inbox</a></li>
         <li><a routerLink="/rtl-demo">RTL demo</a></li>
         <li><a routerLink="/search-and-filter">Search and filter</a></li>
         <li><a routerLink="/settings-page">Settings page</a></li>

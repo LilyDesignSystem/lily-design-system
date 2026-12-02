@@ -73,6 +73,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/find-patient").then((m) => m.default),
     },
     {
+        path: "flow-board",
+        loadComponent: () => import("./views/flow-board").then((m) => m.default),
+    },
+    {
         path: "navigation-and-menus",
         loadComponent: () => import("./views/navigation-and-menus").then((m) => m.default),
     },
@@ -87,6 +91,10 @@ export const routes: Routes = [
     {
         path: "rating-and-feedback",
         loadComponent: () => import("./views/rating-and-feedback").then((m) => m.default),
+    },
+    {
+        path: "results-inbox",
+        loadComponent: () => import("./views/results-inbox").then((m) => m.default),
     },
     { path: "rtl-demo", loadComponent: () => import("./views/rtl-demo").then((m) => m.default) },
     {
