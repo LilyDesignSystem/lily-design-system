@@ -199,3 +199,38 @@ import Testing
     #expect(model.message.hasPrefix("Rehearsal only. Nothing was sent"))
     #expect(model.draft("situation") == "About the first person")
 }
+
+@Test func coverageIsPublishedAsTheWebAppsPublishIt() {
+    let cells = Coverage.rawReports.map(Coverage.publish)
+    #expect(cells.map(\.kind) == ["coverage", "coverage", "coverage", "missing", "zero-denominator", "suppressed"])
+    #expect(ImmunizationCoverageModel.words(cells[0]) == "80% (80 of 100)")
+    #expect(ImmunizationCoverageModel.words(cells[1]) == "64% (80 of 125, estimated)")
+    #expect(ImmunizationCoverageModel.words(cells[2]) == "0% (0 of 90)")
+    #expect(ImmunizationCoverageModel.words(cells[5]) == "Suppressed: fewer than 5 children")
+    let total = Coverage.total(cells)
+    #expect(total.numerator == 160 && total.denominator == 315 && total.estimated)
+    #expect(total.excluded == ["West", "Lakes", "Hills"])
+    let csv = Coverage.csv(cells)
+    #expect(csv.contains("Hills,suppressed,,,,\n"))
+    #expect(csv.contains("East,reported,80,125,census projection for 2026,64%"))
+}
+
+@MainActor @Test func theFollowUpListIsShownOnlyToARoleAllowedToSeeTheDistrict() {
+    let model = ImmunizationCoverageModel()
+    let north = model.cells[0], east = model.cells[1], hills = model.cells[5]
+    #expect(model.followUp(for: north) == .failure(.notAllowed("North")))
+    model.role = .north
+    #expect((try? model.followUp(for: north).get())?.count == 2)
+    #expect(model.followUp(for: east) == .failure(.notAllowed("East")))
+    #expect(model.followUp(for: hills) == .failure(.suppressed))
+}
+
+@MainActor @Test func fieldworkCountsOnlyWhatWasReceivedAndARevisionShowsItsDate() {
+    let model = FieldworkModel()
+    #expect(FieldworkModel.queue.filter { $0.state == .finalized }.count == 10)
+    #expect(model.cells.map(FieldworkModel.words) == ["80%", "0%", "Unavailable: no report received"])
+    model.revised = true
+    #expect(FieldworkModel.words(model.cells[0]) == "64%")
+    if case let .coverage(_, _, d, _) = model.cells[0] { #expect(d.revised == "20 November 2026") } else { Issue.record("North") }
+    #expect(model.cells[2].kind == "missing")
+}
