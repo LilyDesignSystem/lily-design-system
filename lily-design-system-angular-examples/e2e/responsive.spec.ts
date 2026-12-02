@@ -22,6 +22,7 @@ const routes = [
     "/dashboard",
     "/find-patient",
     "/flow-board",
+    "/election-information",
     "/funding",
     "/handover",
     "/page-layout",
