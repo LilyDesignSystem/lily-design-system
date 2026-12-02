@@ -30,6 +30,7 @@ const PAGES = [
     "/community-visits.html",
     "/immunization-coverage.html",
     "/report-a-streetlight.html",
+    "/ward-board.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",

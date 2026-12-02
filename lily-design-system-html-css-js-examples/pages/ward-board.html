@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Ward board — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Ward board</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="ward-board.html"
+              aria-current="page"
+              >Ward board</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <a
+        class="back-link"
+        href="index.html"
+        >Back to examples</a
+      >
+      <p>
+        A ward board. Each bed's state is written in words, and changes are summarised in one status
+        line instead of being announced one cell at a time.
+      </p>
+
+      <div id="ward-board-current">
+        <p>
+          <button
+            type="button"
+            class="button"
+            id="ward-board-snapshot-open"
+            disabled
+          >
+            View the 06:00 snapshot
+          </button>
+        </p>
+        <p class="ward-board-scope">
+          Ward 7, Riverside Hospital (invented), now. Other wards are not shown.
+        </p>
+        <p
+          class="ward-board-summary"
+          role="status"
+        >
+          1 free, 1 being cleaned, of 4 beds
+        </p>
+        <div
+          class="horizontal-scroller"
+          role="region"
+          aria-label="Beds on Ward 7"
+          tabindex="0"
+        >
+          <table
+            class="table"
+            aria-label="Beds on Ward 7"
+          >
+            <thead class="table-head">
+              <tr class="table-row">
+                <th
+                  class="table-th"
+                  scope="col"
+                >
+                  Bed
+                </th>
+                <th
+                  class="table-th"
+                  scope="col"
+                >
+                  State
+                </th>
+                <th
+                  class="table-th"
+                  scope="col"
+                >
+                  Patient
+                </th>
+                <th
+                  class="table-th"
+                  scope="col"
+                >
+                  Early warning score
+                </th>
+              </tr>
+            </thead>
+            <tbody class="table-body">
+              <tr
+                class="table-row"
+                data-state="occupied"
+              >
+                <th
+                  class="table-th"
+                  scope="row"
+                >
+                  Bed 1
+                </th>
+                <td class="table-td">Occupied</td>
+                <td class="table-td">JONES, Mary</td>
+                <td class="table-td">
+                  <span
+                    class="early-warning-score-view"
+                    data-band="low"
+                    ><span class="early-warning-score-view-system">NEWS2</span>
+                    <span class="early-warning-score-view-score">1</span>
+                    <span class="early-warning-score-view-band">Low</span></span
+                  >
+                </td>
+              </tr>
+              <tr
+                class="table-row"
+                data-state="occupied"
+              >
+                <th
+                  class="table-th"
+                  scope="row"
+                >
+                  Bed 2
+                </th>
+                <td class="table-td">Occupied</td>
+                <td class="table-td">OKAFOR, Chidi</td>
+                <td class="table-td">
+                  <span
+                    class="early-warning-score-view"
+                    data-band="medium"
+                    ><span class="early-warning-score-view-system">NEWS2</span>
+                    <span class="early-warning-score-view-score">6</span>
+                    <span class="early-warning-score-view-band">Medium</span></span
+                  >
+                </td>
+              </tr>
+              <tr
+                class="table-row"
+                data-state="cleaning"
+              >
+                <th
+                  class="table-th"
+                  scope="row"
+                >
+                  Bed 3
+                </th>
+                <td class="table-td">Being cleaned</td>
+                <td class="table-td">None</td>
+                <td class="table-td">Not applicable</td>
+              </tr>
+              <tr
+                class="table-row"
+                data-state="free"
+              >
+                <th
+                  class="table-th"
+                  scope="row"
+                >
+                  Bed 4
+                </th>
+                <td class="table-td">Free</td>
+                <td class="table-td">None</td>
+                <td class="table-td">Not applicable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button
+          class="button"
+          type="button"
+          id="ward-board-finish"
+          disabled
+        >
+          Mark cleaning finished
+        </button>
+      </div>
+
+      <!-- A historical snapshot (P61-T2): an earlier, read-only copy of the board with its ward, date and time, its own frozen data,
+        no cleaning action and no live region. The script swaps it in for the current board, and back. -->
+      <template id="ward-board-snapshot">
+        <section
+          class="ward-board-snapshot"
+          aria-labelledby="ward-board-snapshot-heading"
+          data-read-only=""
+        >
+          <h2
+            id="ward-board-snapshot-heading"
+            tabindex="-1"
+          >
+            Ward 7 as it was at <time datetime="2026-11-14T06:00">14 November 2026, 06:00</time>
+          </h2>
+          <p>A snapshot: read-only, and not the current state of the ward.</p>
+          <p class="ward-board-snapshot-summary">0 free, 1 being cleaned, of 4 beds</p>
+          <div
+            class="horizontal-scroller"
+            role="region"
+            aria-label="Beds on Ward 7 at 14 November 2026, 06:00"
+            tabindex="0"
+          >
+            <table
+              class="table"
+              aria-label="Beds on Ward 7 at 14 November 2026, 06:00"
+            >
+              <thead class="table-head">
+                <tr class="table-row">
+                  <th
+                    class="table-th"
+                    scope="col"
+                  >
+                    Bed
+                  </th>
+                  <th
+                    class="table-th"
+                    scope="col"
+                  >
+                    State
+                  </th>
+                  <th
+                    class="table-th"
+                    scope="col"
+                  >
+                    Patient
+                  </th>
+                  <th
+                    class="table-th"
+                    scope="col"
+                  >
+                    Early warning score
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="table-body">
+                <tr
+                  class="table-row"
+                  data-state="occupied"
+                >
+                  <th
+                    class="table-th"
+                    scope="row"
+                  >
+                    Bed 1
+                  </th>
+                  <td class="table-td">Occupied</td>
+                  <td class="table-td">JONES, Mary</td>
+                  <td class="table-td">
+                    <span
+                      class="early-warning-score-view"
+                      data-band="low"
+                      ><span class="early-warning-score-view-system">NEWS2</span>
+                      <span class="early-warning-score-view-score">2</span>
+                      <span class="early-warning-score-view-band">Low</span></span
+                    >
+                  </td>
+                </tr>
+                <tr
+                  class="table-row"
+                  data-state="occupied"
+                >
+                  <th
+                    class="table-th"
+                    scope="row"
+                  >
+                    Bed 2
+                  </th>
+                  <td class="table-td">Occupied</td>
+                  <td class="table-td">OKAFOR, Chidi</td>
+                  <td class="table-td">
+                    <span
+                      class="early-warning-score-view"
+                      data-band="low"
+                      ><span class="early-warning-score-view-system">NEWS2</span>
+                      <span class="early-warning-score-view-score">3</span>
+                      <span class="early-warning-score-view-band">Low</span></span
+                    >
+                  </td>
+                </tr>
+                <tr
+                  class="table-row"
+                  data-state="cleaning"
+                >
+                  <th
+                    class="table-th"
+                    scope="row"
+                  >
+                    Bed 3
+                  </th>
+                  <td class="table-td">Being cleaned</td>
+                  <td class="table-td">None</td>
+                  <td class="table-td">Not applicable</td>
+                </tr>
+                <tr
+                  class="table-row"
+                  data-state="occupied"
+                >
+                  <th
+                    class="table-th"
+                    scope="row"
+                  >
+                    Bed 4
+                  </th>
+                  <td class="table-td">Occupied</td>
+                  <td class="table-td">EXAMPLE, Alexander</td>
+                  <td class="table-td">
+                    <span
+                      class="early-warning-score-view"
+                      data-band="low"
+                      ><span class="early-warning-score-view-system">NEWS2</span>
+                      <span class="early-warning-score-view-score">0</span>
+                      <span class="early-warning-score-view-band">Low</span></span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <button
+              type="button"
+              class="button"
+              id="ward-board-snapshot-close"
+            >
+              Return to the current board
+            </button>
+          </p>
+        </section>
+      </template>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/ward-board.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>
