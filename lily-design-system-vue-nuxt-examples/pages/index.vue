@@ -34,6 +34,18 @@ const examples = [
         description: "Dialog, AlertDialog, Drawer, Popover, Tooltip",
     },
     {
+        href: "/election-information",
+        title: "Election Information",
+        description:
+            "Where to vote by typing or location, a practice ballot that says so, and results that name no early winner",
+    },
+    {
+        href: "/fieldwork",
+        title: "Fieldwork",
+        description:
+            "An interview queue with each state in words, and a report that counts only what was received",
+    },
+    {
         href: "/file-upload-form",
         title: "File Upload Form",
         description: "FileUpload, Progress, Badge, Form, Field",
@@ -49,6 +61,12 @@ const examples = [
         title: "Clinic Flow Board",
         description:
             "Statuses and an overdue wait in words, nothing animated, updated only on Refresh",
+    },
+    {
+        href: "/funding",
+        title: "Funding",
+        description:
+            "Pledges in their own currency, grant stages never added together, and an estimate with its uncertainty",
     },
     {
         href: "/handover",
@@ -91,6 +109,18 @@ const examples = [
             "FiveStarRatingRadioGroup, FiveFaceRatingRadioGroup, NetPromoterScoreRadioGroup",
     },
     {
+        href: "/referral-pathway",
+        title: "Referral Pathway",
+        description:
+            "Who is responsible from referral to discharge, a declined transfer that keeps the bed, and a follow-up owner",
+    },
+    {
+        href: "/registration",
+        title: "Registration",
+        description:
+            "A register for one-name and year-only patients, duplicates kept apart, and acting for a dependent",
+    },
+    {
         href: "/report-a-streetlight",
         title: "Report a Streetlight",
         description:
@@ -131,6 +161,12 @@ const examples = [
         href: "/timeline-and-cards",
         title: "Timeline and Cards",
         description: "TimelineList, Card, DateRange, ReviewDate, SummaryList",
+    },
+    {
+        href: "/volunteering",
+        title: "Volunteering",
+        description:
+            "Two applicants for the last place: the server decides, a waiting list, and a real alternative",
     },
     {
         href: "/ward-board",
