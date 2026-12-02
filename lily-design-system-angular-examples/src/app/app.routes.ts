@@ -77,6 +77,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/flow-board").then((m) => m.default),
     },
     {
+        path: "observations-chart",
+        loadComponent: () => import("./views/observations-chart").then((m) => m.default),
+    },
+    {
         path: "immunization-coverage",
         loadComponent: () => import("./views/immunization-coverage").then((m) => m.default),
     },
