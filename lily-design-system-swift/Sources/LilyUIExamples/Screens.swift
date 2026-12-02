@@ -1,0 +1,50 @@
+// The composed example screens: the native form of the web apps' composed pages (tasks.md P53, P54, P59, P61), each a flow that
+// uses several components together, in the same invented data. ScreenCatalog lists them, as ExampleCatalog lists the
+// components.
+
+import SwiftUI
+
+/// One composed screen: its route-like slug, its title, a one-line summary and the view.
+public struct ExampleScreen: Identifiable, Sendable {
+    public let slug: String
+    public let title: String
+    public let summary: String
+    let make: @MainActor @Sendable () -> AnyView
+    public var id: String { slug }
+
+    /// The screen's live view.
+    @MainActor public var view: AnyView { make() }
+}
+
+public enum ExampleScreens {
+    /// Every composed screen, in the web apps' home-page order.
+    @MainActor public static let all: [ExampleScreen] = [
+        ExampleScreen(
+            slug: "patient-summary", title: "Patient summary",
+            summary: "An International Patient Summary: allergies, medicines and problems, never blank",
+            make: { AnyView(PatientSummaryScreen()) }),
+    ]
+}
+
+/// A list of the composed screens, each opening in place.
+public struct ScreenCatalog: View {
+    let title: String
+
+    public init(title: String) { self.title = title }
+
+    public var body: some View {
+        NavigationStack {
+            List(ExampleScreens.all) { screen in
+                NavigationLink {
+                    screen.view
+                } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: screen.title).font(.headline)
+                        Text(verbatim: screen.summary).font(.subheadline)
+                    }
+                }
+            }
+            .navigationTitle(title)
+        }
+    }
+}

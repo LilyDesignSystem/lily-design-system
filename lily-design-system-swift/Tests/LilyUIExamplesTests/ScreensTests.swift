@@ -1,0 +1,69 @@
+// The composed example screens' models (tasks.md P59, P53-T1): the same rules the web apps' end-to-end tests check, here on the
+// model that the screen draws, plus a render of each screen.
+
+import LilyCore
+import SwiftUI
+import Testing
+
+@testable import LilyUIExamples
+
+@MainActor @Test func everyScreenIsListedOnceAndTheListRenders() {
+    let slugs = ExampleScreens.all.map(\.slug)
+    #expect(Set(slugs).count == slugs.count)
+    #expect(ExampleScreens.all.allSatisfy { !$0.title.isEmpty && !$0.summary.isEmpty })
+    for screen in ExampleScreens.all {
+        #expect(ImageRenderer(content: screen.view.frame(width: 320, height: 900)).cgImage != nil, "\(screen.slug)")
+    }
+    #expect(ImageRenderer(content: ScreenCatalog(title: "Pages").frame(width: 320, height: 640)).cgImage != nil)
+}
+
+@MainActor @Test func thePatientSummaryRendersForEveryPatient() {
+    for patient in DemoPatients.all {
+        let screen = PatientSummaryScreen(model: PatientSummaryModel(patient: patient))
+        #expect(ImageRenderer(content: screen.frame(width: 320, height: 900)).cgImage != nil, "\(patient.key)")
+    }
+}
+
+@MainActor @Test func anEmptyAllergyListSaysWhyAndOnlyAConfirmedOneSaysNoneKnown() {
+    let words = DemoPatients.all.map { PatientSummaryModel(patient: $0).allergyLabel }
+    #expect(words == [
+        "Known allergies", "No known allergies", "Known allergies", "Allergies not recorded",
+        "Allergy record unavailable. This does not mean there are none.", "Known allergies", "No known allergies",
+    ])
+    for p in DemoPatients.all { #expect((p.allergies.status == .known) == !p.allergies.entries.isEmpty) }
+}
+
+@MainActor @Test func aRetryLoadsTheResultsOfThePatientItWasAskedFor() async {
+    let model = PatientSummaryModel(delay: .milliseconds(10))
+    await model.retryResults().value
+    #expect(model.results == .known(patient: "r7k2", text: "Potassium 4.6 mmol/L, 3 November 2026."))
+    #expect(model.resultsStatus == "Results loaded")
+}
+
+@MainActor @Test func aLateAnswerIsNeverShownUnderAnotherPatient() async {
+    let model = PatientSummaryModel(delay: .milliseconds(50))
+    let late = model.retryResults()
+    #expect(model.resultsStatus == "Loading results for EXAMPLE, Alexandra")
+    model.switchTo(DemoPatients.patient("q4m9")!)
+    await late.value
+    #expect(model.results == .unavailable)
+    #expect(model.resultsStatus == "")
+    #expect(model.switched == "Now showing EXAMPLE, Alexander, born 3 February 1979")
+    await model.retryResults().value
+    #expect(model.results == .known(patient: "q4m9", text: "Potassium 3.9 mmol/L, 5 November 2026."))
+}
+
+@Test func theDemoPatientsAreTheWebAppsAndAKeyNamesOneOrNone() {
+    #expect(DemoPatients.all.map(\.key) == ["r7k2", "q4m9", "t8w3", "h2c6", "m5p1", "c9d4", "w3n8"])
+    #expect(DemoPatients.patient("nobody") == nil)
+    #expect(DemoPatients.patient(nil) == nil)
+    #expect(DemoPatients.patient("w3n8")?.name == "ap Gruffydd, Si\u{00E2}n")
+    #expect(DemoPatients.searchKey("  AP   Gruffydd ") == "ap gruffydd")
+    #expect(DemoPatients.searchKey("Sia\u{0302}n") == DemoPatients.searchKey("Si\u{00E2}n"))
+}
+
+@Test func datesAndStrengthsAreWrittenAsTheWebAppsWriteThem() {
+    #expect(PatientSummaryModel.born("1949-02-03") == "3 February 1949")
+    #expect(PatientSummaryModel.strength(500) == "500 mg")
+    #expect(PatientSummaryModel.strength(0.05) == "0.05 mg")
+}
