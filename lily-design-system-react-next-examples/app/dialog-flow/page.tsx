@@ -7,6 +7,7 @@ import Drawer from "@lily/Drawer";
 import Button from "@lily/Button";
 import Popover from "@lily/Popover";
 import Tooltip from "@lily/Tooltip";
+import SessionTimeoutExample from "./session-timeout";
 
 export default function DialogFlowPage() {
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -89,6 +90,8 @@ export default function DialogFlowPage() {
             </div>
 
             {deleted && <p role="status">Account has been deleted.</p>}
+
+            <SessionTimeoutExample />
         </main>
     );
 }
