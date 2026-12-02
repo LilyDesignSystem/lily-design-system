@@ -146,6 +146,7 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/record-list-state.test.ts",
     ],
     "clinical-format.ts": [
+        "lily-design-system-html-css-js-examples/assets/js/clinical-format.js",
         "lily-design-system-svelte-headless/components/clinical-format.ts",
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/clinical-format.ts",
         "lily-design-system-react-headless/components/clinical-format.ts",
@@ -193,6 +194,7 @@ EXTRA_TARGETS = {
     # The example apps' invented data, one copy each so every app shows the same patients and figures (the clinical and
     # civic example pages; tasks.md P53, P54, P59).
     "demo-patients.ts": [
+        "lily-design-system-html-css-js-examples/assets/js/demo-patients.js",
         "lily-design-system-svelte-sveltekit-examples/src/lib/demo-patients.ts",
         "lily-design-system-react-next-examples/lib/demo-patients.ts",
         "lily-design-system-vue-nuxt-examples/lib/demo-patients.ts",
@@ -236,6 +238,7 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/amount-text.test.ts",
     ],
     "national-identifiers.ts": [
+        "lily-design-system-html-css-js-examples/assets/js/national-identifiers.js",
         "lily-design-system-svelte-headless-identifiers/components/national-identifiers.ts",
         "lily-design-system-react-headless-identifiers/components/national-identifiers.ts",
         "lily-design-system-solid-headless-identifiers/components/national-identifiers.ts",

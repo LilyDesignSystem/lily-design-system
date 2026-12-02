@@ -124,6 +124,8 @@ const composedPages = [
     "/flow-board.html",
     "/results-inbox.html",
     "/observations-chart.html",
+    "/find-patient.html",
+    "/patient-summary.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

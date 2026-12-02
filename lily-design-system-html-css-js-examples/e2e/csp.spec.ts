@@ -34,6 +34,8 @@ const PAGES = [
     "/flow-board.html",
     "/results-inbox.html",
     "/observations-chart.html",
+    "/find-patient.html",
+    "/patient-summary.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",

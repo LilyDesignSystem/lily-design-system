@@ -64,6 +64,10 @@ lily-design-system-html-css-js-examples/assets/js/pages/components-index.js
 lily-design-system-html-css-js-examples/assets/js/pages/component.js
 # Written from shared/*.ts by bin/sync-shared-modules
 lily-design-system-alpine-headless/menu-keys.js
+# The HTML examples app's copies of shared modules, written with their types stripped by bin/sync-shared-modules.
+lily-design-system-html-css-js-examples/assets/js/demo-patients.js
+lily-design-system-html-css-js-examples/assets/js/national-identifiers.js
+lily-design-system-html-css-js-examples/assets/js/clinical-format.js
 lily-design-system-alpine-headless/widget-keys.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ActionBar.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Command.razor.js

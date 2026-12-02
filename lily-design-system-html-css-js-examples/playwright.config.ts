@@ -5,7 +5,7 @@ const port = e2ePort();
 
 // Specs that also run in Firefox and WebKit (P18-T1).
 const crossEngineSpecs =
-    /(responsive|focus-obscured|accessibility|theme-select|whole-card-link|form-validation|table-word-break|funding|election-information|handover|registration|volunteering|referral-pathway|booking-change|fieldwork|community-visits|immunization-coverage|report-a-streetlight|ward-board|flow-board|results-inbox|observations-chart)\.spec\.ts$/;
+    /(responsive|focus-obscured|accessibility|theme-select|whole-card-link|form-validation|table-word-break|funding|election-information|handover|registration|volunteering|referral-pathway|booking-change|fieldwork|community-visits|immunization-coverage|report-a-streetlight|ward-board|flow-board|results-inbox|observations-chart|find-patient|patient-summary)\.spec\.ts$/;
 
 export default defineConfig({
     testDir: "./e2e",
