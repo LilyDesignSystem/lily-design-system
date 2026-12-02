@@ -61,7 +61,7 @@ const allergyWords = {
         EnglandNationalHealthServiceNumberView,
     ],
     template: `
-        <main class="page-wrapper">
+        <article class="page-wrapper">
             <lily-back-link href="/">Back to examples</lily-back-link>
             <h1>Patient summary</h1>
             <p>
@@ -213,7 +213,7 @@ const allergyWords = {
                     </lily-international-patient-summary>
                 }
             }
-        </main>
+        </article>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

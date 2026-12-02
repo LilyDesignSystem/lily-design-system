@@ -48,7 +48,7 @@ const key = (p: Person) => `${p.family}|${p.given}|${p.born}`;
     standalone: true,
     imports: [BackLink, Button, Table, TableHead, TableBody, TableRow, TableTH, TableTD],
     template: `
-        <main class="page-wrapper">
+        <article class="page-wrapper">
             <lily-back-link href="/">Back to examples</lily-back-link>
             <h1>Find a patient</h1>
             <p>
@@ -121,7 +121,7 @@ const key = (p: Person) => `${p.family}|${p.given}|${p.born}`;
                     </lily-table>
                 }
             }
-        </main>
+        </article>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
