@@ -38,6 +38,12 @@ const examples = [
         description: "NavigationMenu, MenuBar, ToolBar, HamburgerMenu",
     },
     {
+        href: "/observations-chart",
+        title: "Observations Chart",
+        description:
+            "A vital sign over elapsed time with its data table, a dictated reading reviewed before it is added",
+    },
+    {
         href: "/page-layout",
         title: "Page Layout",
         description: "SkipLink, Header, Footer, BreadcrumbNav, Sidebar",
