@@ -37,7 +37,7 @@ mobile device profile (Chrome on Android, Safari on iOS and iPadOS), and no olde
 
 ## Named specs in Firefox and WebKit
 
-- `lily-design-system-angular-examples`: `responsive`, `focus-obscured`, `accessibility`, `disclosures`, `modals`, `hydration`, `composed-inputs`, `actions`, `tree-and-overflow`
+- `lily-design-system-angular-examples`: `responsive`, `focus-obscured`, `accessibility`, `disclosures`, `modals`, `hydration`, `composed-inputs`, `actions`, `tree-and-overflow`, `timeout-dialog`
 - `lily-design-system-blazor-web-examples`: `responsive`, `focus-obscured`, `accessibility`, `overflow-navigation`, `menu-popover`, `dialog-modality`, `keyboard`, `widget-keys`, `controls`, `disclosures`, `composed-inputs`, `actions`
 - `lily-design-system-html-css-js-examples`: `responsive`, `focus-obscured`, `accessibility`, `theme-select`, `whole-card-link`, `form-validation`, `table-word-break`
 - `lily-design-system-nunjucks-eleventy-examples`: `responsive`, `focus-obscured`, `accessibility`, `core-candidates`, `site-preferences`

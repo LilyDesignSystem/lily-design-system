@@ -1,11 +1,12 @@
 import { Component, ChangeDetectionStrategy, signal } from "@angular/core";
 import { Button } from "../components/Button";
 import { Dialog } from "../components/Dialog";
+import { SessionTimeoutExample } from "./session-timeout";
 
 @Component({
     selector: "lily-dialog-flow",
     standalone: true,
-    imports: [Button, Dialog],
+    imports: [Button, Dialog, SessionTimeoutExample],
     template: `
     <article class="page-wrapper">
       <h1>Dialog flow</h1>
@@ -15,6 +16,8 @@ import { Dialog } from "../components/Dialog";
         <p>Are you sure you want to continue?</p>
         <lily-button (click)="open.set(false)">OK</lily-button>
       </lily-dialog>
+
+      <lily-session-timeout-example />
     </article>
   `,
     changeDetection: ChangeDetectionStrategy.OnPush,
