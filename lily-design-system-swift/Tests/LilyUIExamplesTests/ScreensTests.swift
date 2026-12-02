@@ -67,3 +67,52 @@ import Testing
     #expect(PatientSummaryModel.strength(500) == "500 mg")
     #expect(PatientSummaryModel.strength(0.05) == "0.05 mg")
 }
+
+@MainActor @Test func aCaseOrUnicodeVariantOfAWelshNameFindsOneRecordInItsOwnSpelling() {
+    for (family, given) in [("ap Gruffydd", "Si\u{00E2}n"), ("AP GRUFFYDD", "Sia\u{0302}n"), ("Ap  gruffydd ", "SI\u{00C2}N")] {
+        let model = FindPatientModel()
+        model.family = family
+        model.given = given
+        model.search()
+        #expect(model.results?.map(\.name) == ["ap Gruffydd, Si\u{00E2}n"])
+        #expect(model.heading == "1 patient matches")
+    }
+}
+
+@MainActor @Test func anExactNhsNumberFindsOnePatientGroupedOrNot() {
+    for typed in ["943 476 5927", "9434765927"] {
+        let model = FindPatientModel()
+        model.nhsNumber = typed
+        model.searchNumber()
+        #expect(model.results?.map(\.key) == ["h2c6"])
+        #expect(model.nhsProblem == nil)
+    }
+}
+
+@MainActor @Test func anInvalidNhsNumberIsKeptExplainedAndFindsNoOne() {
+    let cases: [(String, NhsNumberProblem)] = [
+        ("943 476 5928", .checksum), ("943 476 592", .length), ("943-476-59x7", .characters), ("", .empty),
+    ]
+    for (typed, problem) in cases {
+        let model = FindPatientModel()
+        model.nhsNumber = typed
+        model.searchNumber()
+        #expect(model.nhsProblem == problem)
+        #expect(model.nhsNumber == typed)
+        #expect(model.results == nil)
+    }
+    let model = FindPatientModel()
+    model.nhsNumber = "943 476 5900"
+    model.searchNumber()
+    #expect(model.results == [])
+    #expect(model.heading == "No patients match")
+}
+
+@MainActor @Test func possibleDuplicatesAreMarkedAndEveryDemoNumberIsValid() {
+    let model = FindPatientModel()
+    model.family = "Jones"
+    model.given = "Mary"
+    model.search()
+    #expect(model.results?.filter(model.isPossibleDuplicate).count == 2)
+    for p in DemoPatients.all { #expect(NhsNumberProblem.of(p.number) == nil, "\(p.number)") }
+}

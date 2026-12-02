@@ -20,6 +20,10 @@ public enum ExampleScreens {
     /// Every composed screen, in the web apps' home-page order.
     @MainActor public static let all: [ExampleScreen] = [
         ExampleScreen(
+            slug: "find-patient", title: "Find a patient",
+            summary: "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you",
+            make: { AnyView(FindPatientScreen()) }),
+        ExampleScreen(
             slug: "patient-summary", title: "Patient summary",
             summary: "An International Patient Summary: allergies, medicines and problems, never blank",
             make: { AnyView(PatientSummaryScreen()) }),
