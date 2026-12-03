@@ -91,6 +91,7 @@ test.describe("accessibility: component-detail samples", () => {
 });
 
 const composedPages = [
+    "/chat-interface",
     "/book-an-appointment",
     "/contact-form",
     "/dashboard",
