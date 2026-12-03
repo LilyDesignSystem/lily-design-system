@@ -169,4 +169,16 @@ export const PAGES = [
         title: "Tabbed interface",
         description: "Tabs on the WAI-ARIA pattern, each panel an accordion of notifications",
     },
+    {
+        slug: "task-management",
+        title: "Task management",
+        description:
+            "A task list with progress, an add form, a filter for completed tasks and a priority overview",
+    },
+    {
+        slug: "timeline-and-cards",
+        title: "Timeline and cards",
+        description:
+            "Milestones filtered by a date range, each a card with its status in words, and a summary",
+    },
 ];

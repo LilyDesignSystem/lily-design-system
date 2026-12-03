@@ -1,0 +1,40 @@
+<div x-data="lilyTaskManagement">
+  <p>
+    <span class="badge" data-type="success" x-text="done() + ' done'"></span>
+    <span class="badge" x-text="(tasks.length - done()) + ' remaining'"></span>
+  </p>
+  <progress class="progress" aria-label="Overall completion" max="100" :value="percent()" x-text="percent() + '%'"></progress>
+  <p><span x-text="percent()"></span>% complete</p>
+
+  <form class="section" aria-label="Add a task" @submit.prevent="add()">
+    <label for="new-task-input">New task</label>
+    <input class="text-input" type="text" id="new-task-input" autocomplete="off" x-model="title" />
+    <label for="new-task-priority">Priority</label>
+    <select class="select" id="new-task-priority" x-model="priority">
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button class="button" type="submit">Add task</button>
+  </form>
+  <p role="status" x-text="message"></p>
+
+  <p><label><input class="checkbox-input" type="checkbox" x-model="showCompleted" /> Show completed tasks</label></p>
+
+  <h2 id="tasks-heading">Project tasks</h2>
+  <ol class="task-list" aria-labelledby="tasks-heading">
+    <template x-for="t in visible()" :key="t.id">
+      <li class="task-list-item" :data-priority="t.priority" :data-done="String(t.done)">
+        <label><input class="checkbox-input" type="checkbox" x-model="t.done" @change="message = t.title + (t.done ? ' marked done.' : ' marked not done.')" /> <span x-text="t.title"></span></label>
+        <span class="badge" :data-type="badge[t.priority]" x-text="words[t.priority] + ' priority'"></span>
+      </li>
+    </template>
+  </ol>
+
+  <h2>Priority overview</h2>
+  <ul>
+    <template x-for="p in ['high', 'medium', 'low']" :key="p">
+      <li><span class="badge" :data-type="badge[p]" x-text="words[p] + ': ' + tasks.filter((t) => t.priority === p).length"></span></li>
+    </template>
+  </ul>
+</div>

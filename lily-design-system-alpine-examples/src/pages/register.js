@@ -27,6 +27,8 @@ import navigationAndMenus from "./navigation-and-menus.js";
 import ratingAndFeedback from "./rating-and-feedback.js";
 import searchAndFilter from "./search-and-filter.js";
 import tabbedInterface from "./tabbed-interface.js";
+import taskManagement from "./task-management.js";
+import timelineAndCards from "./timeline-and-cards.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -58,6 +60,8 @@ export default function registerPages(Alpine) {
         ratingAndFeedback,
         searchAndFilter,
         tabbedInterface,
+        taskManagement,
+        timelineAndCards,
     ])
         page(Alpine);
 }

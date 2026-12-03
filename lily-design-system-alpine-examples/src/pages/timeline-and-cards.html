@@ -1,0 +1,40 @@
+<div x-data="lilyTimeline">
+  <fieldset class="fieldset card">
+    <legend>Filter by date range</legend>
+    <div class="field">
+      <label class="label" for="filter-start">From</label>
+      <input class="date-input" type="date" id="filter-start" x-model="start" />
+    </div>
+    <div class="field">
+      <label class="label" for="filter-end">To</label>
+      <input class="date-input" type="date" id="filter-end" x-model="end" />
+    </div>
+  </fieldset>
+  <p role="status" x-text="countWords()"></p>
+  <p><em>Last updated <time datetime="2025-06-20" x-text="longDate('2025-06-20')"></time></em></p>
+
+  <h2 id="milestones-heading">Milestones</h2>
+  <ol class="timeline-list" aria-labelledby="milestones-heading">
+    <template x-for="m in shown()" :key="m.date">
+      <li class="timeline-list-item" :data-datetime="m.date">
+        <article class="card" :aria-labelledby="'milestone-' + m.date">
+          <h3 :id="'milestone-' + m.date" x-text="m.title"></h3>
+          <span class="badge" :data-type="m.status" x-text="statusWords[m.status]"></span>
+          <p x-text="m.description"></p>
+          <dl class="summary-list">
+            <div class="summary-list-item"><dt>Target date</dt><dd><time :datetime="m.date" x-text="longDate(m.date)"></time></dd></div>
+            <div class="summary-list-item"><dt>Status</dt><dd x-text="statusWords[m.status]"></dd></div>
+          </dl>
+        </article>
+      </li>
+    </template>
+  </ol>
+
+  <h2 id="summary-heading">Project summary</h2>
+  <dl class="summary-list" aria-labelledby="summary-heading">
+    <div class="summary-list-item"><dt>Total milestones</dt><dd x-text="milestones.length"></dd></div>
+    <template x-for="s in ['success', 'warning', 'default']" :key="s">
+      <div class="summary-list-item"><dt x-text="statusWords[s]"></dt><dd x-text="milestones.filter((m) => m.status === s).length"></dd></div>
+    </template>
+  </dl>
+</div>
