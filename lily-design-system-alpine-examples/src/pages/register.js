@@ -30,6 +30,7 @@ import tabbedInterface from "./tabbed-interface.js";
 import taskManagement from "./task-management.js";
 import timelineAndCards from "./timeline-and-cards.js";
 import rtlDemo from "./rtl-demo.js";
+import bookAnAppointment from "./book-an-appointment.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -64,6 +65,7 @@ export default function registerPages(Alpine) {
         taskManagement,
         timelineAndCards,
         rtlDemo,
+        bookAnAppointment,
     ])
         page(Alpine);
 }

@@ -1,0 +1,178 @@
+<div x-data="lilyBookAnAppointment">
+  <!-- A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit): the notice asks for made-up details at every step,
+       and during the booking a participant can start again, behind a question. -->
+  <div class="phase-banner" role="region" aria-label="Prototype notice">
+    <p><strong>Prototype</strong> This is not a real booking. Use made-up details only: not your own name, email address or phone number.</p>
+    <template x-if="step >= 1 && step <= 4">
+      <p><button type="button" class="button" id="start-again" @click="$refs.startAgain.showModal()">Start again</button></p>
+    </template>
+  </div>
+  <dialog class="alert-dialog" role="alertdialog" aria-labelledby="start-again-title" aria-describedby="start-again-description" x-ref="startAgain">
+    <p id="start-again-title"><strong>Start again?</strong></p>
+    <p id="start-again-description">This clears every answer you have given. Nothing has been sent.</p>
+    <button type="button" class="button" @click="$refs.startAgain.close(); startOver()">Clear my answers and start again</button>
+    <button type="button" class="button" @click="$refs.startAgain.close()">Keep my answers</button>
+  </dialog>
+
+  <template x-if="step >= 1 && step <= 4">
+    <ol class="step-list" aria-label="Booking progress">
+      <template x-for="(label, i) in stepLabels" :key="label">
+        <li class="step-list-item" :data-status="i + 1 < step ? 'finished' : i + 1 === step ? 'in-progress' : 'waiting'" :aria-current="i + 1 === step ? 'step' : null" x-text="label"></li>
+      </template>
+    </ol>
+  </template>
+
+  <!-- The GOV.UK and NHS error summary: it takes focus, and each line links to its field. -->
+  <div class="error-summary" id="booking-error-summary" role="alert" aria-labelledby="booking-error-summary-title" tabindex="-1" x-show="errors.length > 0">
+    <h2 class="error-summary-title" id="booking-error-summary-title">There is a problem</h2>
+    <ul class="error-summary-list">
+      <template x-for="e in errors" :key="e.id"><li><a :href="'#' + e.focusId" x-text="e.message"></a></li></template>
+    </ul>
+  </div>
+
+  <section class="section" x-show="step === 0">
+    <h2 class="step-heading" id="step-0-heading" tabindex="-1">Before you start</h2>
+    <div class="warning-callout" role="note" aria-labelledby="emergency-heading">
+      <h3 class="warning-callout-label" id="emergency-heading">Emergency notice</h3>
+      <p>If you have a medical emergency, call 999 or go to your nearest A&amp;E.</p>
+    </div>
+    <p>Use this service to book a routine appointment with your GP surgery online. It takes about 5 minutes.</p>
+    <div class="inset-text">Appointments are available Monday to Friday, 8am to 6pm. Most requests are confirmed within 2 working days.</div>
+    <details class="details">
+      <summary class="details-summary"><span class="details-summary-text">What happens at your appointment</span></summary>
+      <div class="details-text"><p>A clinician will review the reason you gave for the appointment and may ask follow-up questions. Bring a list of any medicines you are currently taking.</p></div>
+    </details>
+    <p><button class="button" type="button" @click="go(1)">Start now</button></p>
+  </section>
+
+  <section class="section" x-show="step === 1">
+    <h2 class="step-heading" id="step-1-heading" tabindex="-1">Reason for your appointment</h2>
+    <form class="form" aria-labelledby="step-1-heading" novalidate @submit.prevent="next(1)">
+      <fieldset class="radio-group" :aria-describedby="error('reason') ? 'reason-error' : null">
+        <legend>Why do you need an appointment?</legend>
+        <span class="error-message" id="reason-error" x-show="error('reason')"><span class="screen-reader-span">Error: </span><span x-text="error('reason')"></span></span>
+        <template x-for="(label, value) in reasons" :key="value">
+          <label class="label"><input class="radio-input" type="radio" name="reason" :id="'reason-' + value" :value="value" x-model="a.reason" /> <span x-text="label"></span></label>
+        </template>
+        <!-- The follow-up question sits straight after its answer, inside the group (the conditional question pattern). -->
+        <div class="field" x-show="a.reason === 'other'" :data-state="error('reason-other-detail') ? 'invalid' : 'valid'">
+          <label class="label" for="reason-other-detail">Tell us more</label>
+          <span class="error-message" id="reason-other-detail-error" x-show="error('reason-other-detail')"><span class="screen-reader-span">Error: </span><span x-text="error('reason-other-detail')"></span></span>
+          <textarea class="text-area-input" id="reason-other-detail" rows="4" maxlength="250" x-model="a.detail" :aria-invalid="error('reason-other-detail') ? 'true' : null" :aria-describedby="'reason-other-counter' + (error('reason-other-detail') ? ' reason-other-detail-error' : '')"></textarea>
+          <p class="character-counter" id="reason-other-counter" x-text="a.detail.length + ' of 250 characters'"></p>
+        </div>
+      </fieldset>
+      <p><button class="button" type="submit">Continue</button></p>
+    </form>
+  </section>
+
+  <section class="section" x-show="step === 2">
+    <h2 class="step-heading" id="step-2-heading" tabindex="-1">Choose a date and time</h2>
+    <div class="inset-text">Appointments are available Monday to Friday, 8am to 6pm.</div>
+    <form class="form" aria-labelledby="step-2-heading" novalidate @submit.prevent="next(2)">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Preferred date and time</legend>
+        <div class="field" :data-state="error('appointment-date') ? 'invalid' : 'valid'">
+          <label class="label" for="appointment-date">Preferred date</label>
+          <div class="hint" id="appointment-date-hint">We will try to match your preference, but availability may vary.</div>
+          <span class="error-message" id="appointment-date-error" x-show="error('appointment-date')"><span class="screen-reader-span">Error: </span><span x-text="error('appointment-date')"></span></span>
+          <input class="date-input" type="date" id="appointment-date" :min="today()" x-model="a.date" :aria-invalid="error('appointment-date') ? 'true' : null" :aria-describedby="'appointment-date-hint' + (error('appointment-date') ? ' appointment-date-error' : '')" />
+        </div>
+        <div class="field" :data-state="error('appointment-time') ? 'invalid' : 'valid'">
+          <label class="label" for="appointment-time">Preferred time of day</label>
+          <span class="error-message" id="appointment-time-error" x-show="error('appointment-time')"><span class="screen-reader-span">Error: </span><span x-text="error('appointment-time')"></span></span>
+          <select class="select" id="appointment-time" x-model="a.time" :aria-invalid="error('appointment-time') ? 'true' : null" :aria-describedby="(error('appointment-time') ? 'appointment-time-error' : '') || null">
+            <option value="">Select a time of day</option>
+            <template x-for="(label, value) in times" :key="value"><option :value="value" x-text="label"></option></template>
+          </select>
+        </div>
+      </fieldset>
+      <p><button class="button" type="button" @click="go(1)">Back</button> <button class="button" type="submit">Continue</button></p>
+    </form>
+  </section>
+
+  <section class="section" x-show="step === 3">
+    <h2 class="step-heading" id="step-3-heading" tabindex="-1">Your details</h2>
+    <form class="form" aria-labelledby="step-3-heading" novalidate @submit.prevent="next(3)">
+      <div class="field" :data-state="error('full-name') ? 'invalid' : 'valid'">
+        <label class="label" for="full-name">Full name</label>
+        <span class="error-message" id="full-name-error" x-show="error('full-name')"><span class="screen-reader-span">Error: </span><span x-text="error('full-name')"></span></span>
+        <input class="text-input" type="text" id="full-name" autocomplete="name" x-model="a.name" :aria-invalid="error('full-name') ? 'true' : null" :aria-describedby="(error('full-name') ? 'full-name-error' : '') || null" />
+      </div>
+      <div class="field" :data-state="error('email') ? 'invalid' : 'valid'">
+        <label class="label" for="email">Email address</label>
+        <div class="hint" id="email-hint">We will use this to send your confirmation.</div>
+        <span class="error-message" id="email-error" x-show="error('email')"><span class="screen-reader-span">Error: </span><span x-text="error('email')"></span></span>
+        <input class="email-input" type="email" id="email" autocomplete="email" x-model="a.email" :aria-invalid="error('email') ? 'true' : null" :aria-describedby="'email-hint' + (error('email') ? ' email-error' : '')" />
+      </div>
+      <div class="field">
+        <label class="label" for="phone">Phone number (optional)</label>
+        <div class="hint" id="phone-hint">Only needed if we must contact you about a change.</div>
+        <input class="tel-input" type="tel" id="phone" autocomplete="tel" aria-describedby="phone-hint" x-model="a.phone" />
+      </div>
+      <p><label class="label"><input class="checkbox-input" type="checkbox" x-model="a.support" /> I need an interpreter or additional support</label></p>
+      <p><button class="button" type="button" @click="go(2)">Back</button> <button class="button" type="submit">Continue</button></p>
+    </form>
+  </section>
+
+  <section class="section" x-show="step === 4">
+    <h2 class="step-heading" id="step-4-heading" tabindex="-1">Check your answers</h2>
+    <dl class="summary-list" aria-label="Your appointment details">
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Reason</dt>
+        <dd class="summary-list-item-value" x-text="reasonWords()"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-1-heading" @click.prevent="go(1)">Change<span class="screen-reader-span"> reason</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Date</dt>
+        <dd class="summary-list-item-value" x-text="a.date || 'Not answered'"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-2-heading" @click.prevent="go(2)">Change<span class="screen-reader-span"> date</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Time of day</dt>
+        <dd class="summary-list-item-value" x-text="a.time ? times[a.time] : 'Not answered'"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-2-heading" @click.prevent="go(2)">Change<span class="screen-reader-span"> time of day</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Full name</dt>
+        <dd class="summary-list-item-value" x-text="a.name.trim() || 'Not answered'"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-3-heading" @click.prevent="go(3)">Change<span class="screen-reader-span"> full name</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Email address</dt>
+        <dd class="summary-list-item-value" x-text="a.email.trim() || 'Not answered'"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-3-heading" @click.prevent="go(3)">Change<span class="screen-reader-span"> email address</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Phone number</dt>
+        <dd class="summary-list-item-value"><template x-if="a.phone.trim()"><span x-text="a.phone.trim()"></span></template><template x-if="!a.phone.trim()"><span class="status-tag">Not provided</span></template></dd>
+        <dd class="summary-list-item-actions"><a href="#step-3-heading" @click.prevent="go(3)">Change<span class="screen-reader-span"> phone number</span></a></dd>
+      </div>
+      <div class="summary-list-item">
+        <dt class="summary-list-item-key">Interpreter or additional support</dt>
+        <dd class="summary-list-item-value" x-text="a.support ? 'Yes' : 'No'"></dd>
+        <dd class="summary-list-item-actions"><a href="#step-3-heading" @click.prevent="go(3)">Change<span class="screen-reader-span"> interpreter or additional support</span></a></dd>
+      </div>
+    </dl>
+    <form class="form" aria-label="Confirm and book your appointment" novalidate @submit.prevent="book()">
+      <p>
+        <label class="label"><input class="checkbox-input" type="checkbox" id="confirmed-accurate" x-model="a.confirmed" :aria-invalid="error('confirmed-accurate') ? 'true' : null" :aria-describedby="(error('confirmed-accurate') ? 'confirmed-accurate-error' : '') || null" /> I confirm the information above is correct</label>
+        <span class="error-message" id="confirmed-accurate-error" x-show="error('confirmed-accurate')"><span class="screen-reader-span">Error: </span><span x-text="error('confirmed-accurate')"></span></span>
+      </p>
+      <p><button class="button" type="button" @click="go(3)">Back</button> <button class="button" type="submit">Confirm and book</button></p>
+    </form>
+  </section>
+
+  <template x-if="step === 5">
+    <section class="section">
+      <h2 class="step-heading" id="step-5-heading" tabindex="-1">Booking confirmed</h2>
+      <div class="success-panel" role="status" aria-label="Booking confirmed">
+        <p>Your appointment reference number is <strong x-text="reference"></strong>. This example sends nothing: a real service says a confirmation is on its way to <span x-text="a.email.trim()"></span> only once its email service has accepted it.</p>
+      </div>
+      <section class="panel" aria-label="What happens next">
+        <p x-text="'A member of the practice team will confirm your ' + times[a.time].toLowerCase() + ' appointment on ' + a.date + ' by email. Keep your reference number in case you need to change or cancel.'"></p>
+      </section>
+      <p><button class="button" type="button" @click="startOver()">Book another appointment</button></p>
+    </section>
+  </template>
+</div>

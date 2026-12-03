@@ -187,4 +187,10 @@ export const PAGES = [
         description:
             "A right-to-left page in Arabic: breadcrumb, table, pagination and a form, laid out by logical properties",
     },
+    {
+        slug: "book-an-appointment",
+        title: "Book an appointment",
+        description:
+            "A five-step booking with validation at every step, check your answers, and starting again behind a question",
+    },
 ];
