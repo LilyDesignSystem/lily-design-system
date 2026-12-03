@@ -58,6 +58,12 @@ const examples = [
             "Search by name or an exact NHS number; two identifiers on every result, nothing opened for you",
     },
     {
+        href: "/chat-interface",
+        title: "Chat Interface",
+        description:
+            "A scripted conversation: a failed tool call, a reply that streams and can be stopped",
+    },
+    {
         href: "/flow-board",
         title: "Clinic Flow Board",
         description:

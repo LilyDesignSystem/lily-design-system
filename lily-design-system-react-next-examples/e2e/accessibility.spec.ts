@@ -90,6 +90,7 @@ const composedPages = [
     "/task-management",
     "/timeline-and-cards",
     "/ward-board",
+    "/chat-interface",
 ];
 
 test.describe("accessibility: composed-page demos", () => {
