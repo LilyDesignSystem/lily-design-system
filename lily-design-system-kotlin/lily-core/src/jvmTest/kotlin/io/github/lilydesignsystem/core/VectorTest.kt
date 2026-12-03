@@ -180,6 +180,9 @@ class VectorTest {
         "validateNederlandBurgerservicenummer" -> identifierJson(validateNederlandBurgerservicenummer(str(args[0])))
         "validateAustraliaTaxFileNumber" -> identifierJson(validateAustraliaTaxFileNumber(str(args[0])))
         "validateBharatAadhaar" -> identifierJson(validateBharatAadhaar(str(args[0])))
+        "isCalendarYearMonthDay" -> isCalendarDate(num(args[0])!!.toInt(), num(args[1])!!.toInt(), num(args[2])!!.toInt())
+        "validateSverigePersonnummer" -> identifierJson(validateSverigePersonnummer(str(args[0])))
+        "validatePolskaPesel" -> identifierJson(validatePolskaPesel(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -269,6 +272,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 282)
+        assertTrue(count >= 315)
     }
 }

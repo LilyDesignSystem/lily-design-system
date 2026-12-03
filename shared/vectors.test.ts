@@ -29,6 +29,7 @@ import {
 import { logicalKey } from "./direction";
 import { historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
 import {
+    isCalendarDate as isCalendarYearMonthDay,
     luhnValid,
     stripSeparators,
     validateAustraliaTaxFileNumber,
@@ -36,6 +37,8 @@ import {
     validateCanadaSocialInsuranceNumber,
     validateNederlandBurgerservicenummer,
     validateNhsNumber,
+    validatePolskaPesel,
+    validateSverigePersonnummer,
     verhoeffValid,
 } from "./national-identifiers";
 import {
@@ -121,6 +124,9 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     validateNederlandBurgerservicenummer,
     validateAustraliaTaxFileNumber,
     validateBharatAadhaar,
+    isCalendarYearMonthDay,
+    validateSverigePersonnummer,
+    validatePolskaPesel,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

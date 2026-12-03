@@ -1,7 +1,7 @@
 // National identifier validation, ported from shared/national-identifiers.ts and proved equal by
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P44-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
-// Ported so far: the NHS number, and the Luhn, weighted-sum and Verhoeff families. The rest follow one family at a time.
+// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish and Polish identifiers. The rest follow one family at a time.
 
 /// Why a national identifier failed validation.
 public enum IdentifierReason: String, Sendable, Equatable {
@@ -93,6 +93,19 @@ public func verhoeffValid(_ digits: String) -> Bool {
     return c == 0
 }
 
+/// True when year, month and day (month 1 to 12) name a real calendar day; the year is a full year (proleptic Gregorian).
+public func isCalendarDate(_ year: Int, _ month: Int, _ day: Int) -> Bool {
+    guard (1...12).contains(month), day >= 1 else { return false }
+    // The same 400-year cycle as the TypeScript, so a negative year behaves identically.
+    let y = 2000 + year % 400
+    let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
+    let days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+    return day <= days
+}
+
+/// A two-digit number from `digits` starting at `at`.
+private func pair(_ d: [Int], _ at: Int) -> Int { d[at] * 10 + d[at + 1] }
+
 // MARK: - Identifiers
 
 /// Digits of a fixed length, or the reason they are not.
@@ -140,5 +153,38 @@ public func validateBharatAadhaar(_ value: String) -> IdentifierResult {
     case .success(let d):
         if d[0] < 2 { return .invalid(.structure) }
         return verhoeffValid(stripSeparators(value)) ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The Swedish personal identity number (personnummer): ten digits as YYMMDDNNNC, or twelve as YYYYMMDDNNNC, the last a Luhn
+/// check over the ten-digit form, and a real date (a day above 60 is a samordningsnummer, the real day plus 60). A plus sign,
+/// written for someone over 100, is a separator.
+public func validateSverigePersonnummer(_ value: String) -> IdentifierResult {
+    let s = stripSeparators(value.replacingOccurrences(of: "+", with: ""))
+    guard let all = asciiDigits(s) else { return .invalid(.characters) }
+    guard all.count == 10 || all.count == 12 else { return .invalid(.length) }
+    let d = all.count == 12 ? Array(all.dropFirst(2)) : all
+    let mm = pair(d, 2)
+    var dd = pair(d, 4)
+    if dd > 60 { dd -= 60 }
+    // Without a century only the month and the largest day of any year can be checked.
+    let dateOK = all.count == 12
+        ? isCalendarDate(pair(all, 0) * 100 + pair(all, 2), mm, dd)
+        : (1...12).contains(mm) && (1...31).contains(dd)
+    guard dateOK else { return .invalid(.date) }
+    return luhnValid(d.map(String.init).joined()) ? .valid : .invalid(.checksum)
+}
+
+/// The Polish PESEL: eleven digits, YYMMDD with the month carrying the century (+80 for 1800s, +20 for 2000s, +40 for 2100s,
+/// +60 for 2200s), a serial, and a check digit from weights 1 3 7 9 1 3 7 9 1 3.
+public func validatePolskaPesel(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 11) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        let monthField = pair(d, 2)
+        let century = [1900, 2000, 2100, 2200, 1800][monthField / 20]
+        guard isCalendarDate(century + pair(d, 0), monthField % 20, pair(d, 4)) else { return .invalid(.date) }
+        let check = (10 - weightedSum(d, [1, 3, 7, 9, 1, 3, 7, 9, 1, 3]) % 10) % 10
+        return check == d[10] ? .valid : .invalid(.checksum)
     }
 }

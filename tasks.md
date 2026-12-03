@@ -2253,6 +2253,11 @@ T3, then T4 and T5 together, then T6 to T8.
       35 new vector cases, their expected values the TypeScript module's own output (generated, not typed), replayed by all three
       runners (282 cases at least on Swift and Kotlin); each runner fails when Luhn doubles the wrong digits or Verhoeff's
       permutation is shifted. Inputs and views for these follow the NHS number's pattern.)_
+      _(2026-12-03, identifiers with a date in them begin: `isCalendarDate(year, month, day)` (proleptic Gregorian, the same 400-year
+      cycle as the TypeScript), the Swedish personnummer (ten or twelve digits, a coordination number's day above 60, a plus sign as a
+      separator) and the Polish PESEL (the century in the month) in Swift and Kotlin. 33 more vector cases, generated from the TypeScript;
+      the date function is `isCalendarYearMonthDay` in the vectors, because form-parts has an `isCalendarDate(iso)` and the runners
+      dispatch by name (the first attempt silently ran the form-parts one). A PESEL for 29 February 2000 catches a wrong century.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
