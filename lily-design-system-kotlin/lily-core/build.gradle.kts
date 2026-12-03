@@ -12,6 +12,8 @@ kotlin {
     jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
     sourceSets {
         commonTest.dependencies { implementation(kotlin("test")) }
+        // The label packs are JSON in the JVM resources (tasks.md P43-T6).
+        jvmMain.dependencies { implementation(libs.kotlinx.serialization.json) }
         jvmTest.dependencies { implementation(libs.kotlinx.serialization.json) }
     }
 }

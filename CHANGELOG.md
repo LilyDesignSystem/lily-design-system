@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added (Swift and Kotlin, P43-T6):** the 64 label packs ship inside `LilyCore` and `lily-core`, kept by `bin/sync-shared-modules`,
+  with a loader in each: `LabelPack.load("cy-001")` gives the pack or nothing, and `string("data-grid", "sortAscending")` gives the
+  word or nothing. A pack is never filled from another language, and a malformed locale name throws.
+
 - **Behaviour change (helpers in all nine catalogs, P48-T14b):** the text-size, locale, motion and time-zone pickers no longer write their starting
   value to `localStorage` on a first visit: with `storageKey`, nothing is stored until the person chooses, as the theme picker
   already does (decided by the maintainer 2026-11-29). A stored choice is still restored. Every catalog the same day, Blazor last.

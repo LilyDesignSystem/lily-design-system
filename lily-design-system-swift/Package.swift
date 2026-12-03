@@ -14,7 +14,7 @@ let package = Package(
         .library(name: "LilyThemes", targets: ["LilyThemes"]),
     ],
     targets: [
-        .target(name: "LilyCore"),
+        .target(name: "LilyCore", resources: [.copy("LabelPacks")]),
         .target(name: "LilyUI", dependencies: ["LilyCore"]),
         .target(name: "LilyUIExamples", dependencies: ["LilyUI", "LilyCore"]),
         .target(name: "LilyThemes", dependencies: ["LilyUI"]),

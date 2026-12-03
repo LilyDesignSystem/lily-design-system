@@ -2196,6 +2196,7 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       kept by `bin/sync-shared-modules`, with a loader in Swift and Kotlin; optionally generated `.xcstrings` and `strings.xml`.
       A key a pack lacks stays unset, never another language.
       Verify: `bin/sync-shared-modules --check` passes; `bin/check-label-packs` covers the mobile helpers' keys.
+      _(2026-12-03: the 64 packs are in Swift `LilyCore` (bundle resource `LabelPacks`) and Kotlin `lily-core` (JVM resources), kept by `bin/sync-shared-modules` (which also removes a pack that leaves `shared/`), with `LabelPack.load(locale)` and `string(path…)` in both: no pack or no key gives nil/null, never another language, and a malformed locale throws. Four tests in each language, each proved to fail without the locale check. Open: the optional `.xcstrings` and `strings.xml`, and the label-pack check over the mobile helpers' keys once there are mobile helpers.)_
 
 ## Phase 44 — Apple Swift (2026-11-22)
 
