@@ -1,8 +1,8 @@
 // National identifier validation, ported from shared/national-identifiers.ts and proved equal by
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P45-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
-// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian
-// and Finnish identifiers. The rest follow one family at a time.
+// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
+// Finnish, Czech and Slovak, Hungarian and Russian identifiers. The rest follow one family at a time.
 package io.github.lilydesignsystem.core
 
 /** Why a national identifier failed validation. */
@@ -237,4 +237,44 @@ public fun validateSuomiHenkilotunnus(value: String): IdentifierResult {
     if (serial !in 2..899) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
     val n = (s.substring(0, 6) + s.substring(7, 10)).toLong()
     return check(FINNISH_CHECK[(n % 31).toInt()] == s[10])
+}
+
+/**
+ * The Czech and Slovak birth number (rodne cislo), YYMMDD/SSSC: nine digits for someone born before 1954 (no check), or ten with
+ * the whole number divisible by 11 (a check of 0 stands for a remainder of 10 in the first nine, used up to 1985). The month
+ * carries the sex (+50 for women) and, from 2004, +20 when the serials of a day ran out.
+ */
+public fun validateRodneCislo(value: String): IdentifierResult {
+    val d = asciiDigits(stripSeparators(value)) ?: return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (d.size != 9 && d.size != 10) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    val yy = pair(d, 0)
+    var month = pair(d, 2)
+    if (d.size == 9 && yy >= 54) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    if (month > 50) month -= 50
+    if (month > 20) month -= 20
+    val year = if (d.size == 9) 1900 + yy else if (yy < 54) 2000 + yy else 1900 + yy
+    if (!isCalendarDate(year, month, pair(d, 4))) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    if (d.size == 9) return IdentifierResult.Valid
+    val first9 = d.take(9).fold(0L) { acc, digit -> acc * 10 + digit }
+    val whole = first9 * 10 + d[9]
+    return check(whole % 11 == 0L || (first9 % 11 == 10L && d[9] == 0))
+}
+
+/** The Hungarian social security (TAJ) number: nine digits, the ninth the sum of the first eight times 3 and 7 alternately, modulo 10. */
+public fun validateMagyarorszagTajSzam(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 9)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    return check(weightedSum(d, listOf(3, 7, 3, 7, 3, 7, 3, 7)) % 10 == d[8])
+}
+
+/**
+ * The Russian insurance number of individual ledger account (SNILS): eleven digits, the last two a check of the first nine times
+ * 9 down to 1: the sum itself under 100, 0 for 100 or 101, otherwise the sum modulo 101 (with 100 again giving 0).
+ */
+public fun validateRossiyaSnils(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val sum = weightedSum(d, listOf(9, 8, 7, 6, 5, 4, 3, 2, 1))
+    val checkNumber = if (sum < 100) sum else if (sum % 101 == 100) 0 else sum % 101
+    return check(checkNumber == pair(d, 9))
 }

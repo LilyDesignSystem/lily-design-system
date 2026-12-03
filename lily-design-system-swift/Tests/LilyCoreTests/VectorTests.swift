@@ -218,6 +218,9 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
     case "validateNorgeFodselsnummer": return identifierJSON(validateNorgeFodselsnummer(string(0)))
     case "validateEestiIsikukood": return identifierJSON(validateEestiIsikukood(string(0)))
     case "validateSuomiHenkilotunnus": return identifierJSON(validateSuomiHenkilotunnus(string(0)))
+    case "validateRodneCislo": return identifierJSON(validateRodneCislo(string(0)))
+    case "validateMagyarorszagTajSzam": return identifierJSON(validateMagyarorszagTajSzam(string(0)))
+    case "validateRossiyaSnils": return identifierJSON(validateRossiyaSnils(string(0)))
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
 }
@@ -288,5 +291,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 345)
+    #expect(count >= 367)
 }

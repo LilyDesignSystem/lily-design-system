@@ -2263,6 +2263,9 @@ T3, then T4 and T5 together, then T6 to T8.
       century sign, the newer U to Y and B to F signs, a check character) in Swift and Kotlin, 30 more vector cases, each family's
       trap with a case of its own. Swift fails without the D-number rule or with A read as the 1900s, Kotlin without Estonia's
       second weights.)_
+      _(2026-12-03, the Czech and Slovak birth number (nine digits before 1954, the +50 and +20 months, a check of 0 for a remainder
+      of 10), the Hungarian TAJ number and the Russian SNILS (a sum of 100 or 101 checked as 00) in Swift and Kotlin, 22 more
+      vector cases with one per trap. Swift fails without the remainder-of-10 rule, Kotlin without SNILS's 100.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);

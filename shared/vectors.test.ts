@@ -36,10 +36,13 @@ import {
     validateBharatAadhaar,
     validateCanadaSocialInsuranceNumber,
     validateEestiIsikukood,
+    validateMagyarorszagTajSzam,
     validateNederlandBurgerservicenummer,
     validateNhsNumber,
     validateNorgeFodselsnummer,
     validatePolskaPesel,
+    validateRodneCislo,
+    validateRossiyaSnils,
     validateSuomiHenkilotunnus,
     validateSverigePersonnummer,
     verhoeffValid,
@@ -133,6 +136,9 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     validateNorgeFodselsnummer,
     validateEestiIsikukood,
     validateSuomiHenkilotunnus,
+    validateRodneCislo,
+    validateMagyarorszagTajSzam,
+    validateRossiyaSnils,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
