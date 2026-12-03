@@ -18,7 +18,10 @@ echo node_modules > .gitignore
 printf '#!/usr/bin/env bash\nexit "${FAKE_CSPELL_EXIT:-0}"\n' > fake-cspell
 echo fake-cspell >> .gitignore
 export COMMIT_IF_GREEN_CSPELL="$PWD/fake-cspell"
-chmod +x bin/test bin/commit-if-green node_modules/.bin/prettier fake-cspell
+printf '#!/usr/bin/env bash\nexit "${FAKE_ESLINT_EXIT:-0}"\n' > fake-eslint
+echo fake-eslint >> .gitignore
+export COMMIT_IF_GREEN_ESLINT="$PWD/fake-eslint"
+chmod +x bin/test bin/commit-if-green node_modules/.bin/prettier fake-cspell fake-eslint
 echo base > a.md
 git add -A
 git commit -q -m base
@@ -44,7 +47,16 @@ if FAKE_CSPELL_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/nu
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing spell check made a commit"
 [ -z "$(git diff --cached --name-only)" ] || fail "a failing spell check left something staged"
 
-FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.md > /dev/null
+# A failing lint stops a file in its scope, and not one outside it.
+mkdir -p lily-design-system-x shared
+echo 'export const x = 1;' > lily-design-system-x/x.ts
+if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- lily-design-system-x/x.ts > /dev/null 2>&1; then fail "a failing lint exited 0"; fi
+[ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing lint made a commit"
+[ -z "$(git diff --cached --name-only)" ] || fail "a failing lint left something staged"
+echo 'export const y = 1;' > shared/y.ts
+if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- shared/y.ts > /dev/null 2>&1; then fail "a failing lint on shared/ exited 0"; fi
+rm -rf lily-design-system-x shared
+FAKE_ESLINT_EXIT=1 FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.md > /dev/null || fail "a Markdown file was linted"
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "a passing bin/test made no commit"
 [ "$(git show --name-only --format= HEAD)" = a.md ] || fail "the commit holds more than the named path"
 [ -n "$(git status --porcelain b.md)" ] || fail "an unnamed file was touched"

@@ -6,7 +6,8 @@
 # stage the paths given, and only those, and commit them. A failing check leaves no commit and nothing staged, so a shared
 # working tree with another session's edits is safe. First it runs the repository's Prettier in --check mode over the paths
 # given, because CI's lint job does and bin/test does not (2026-11-30: fb10a6154 went green here and red in CI on format),
-# and CI's spell check over the paths it covers (2026-11-30: 3b1f9fc63 went red in CI on one word).
+# and CI's spell check over the paths it covers (2026-11-30: 3b1f9fc63 went red in CI on one word), and ESLint over the paths
+# CI's eslint job covers (2026-12-03).
 #
 # Usage: bin/commit-if-green -m "message" [--push] [--no-coverage] -- path [path ...]
 #        bin/commit-if-green -F message-file [--push] -- path [path ...]
@@ -64,6 +65,31 @@ if [ -x "$prettier" ]; then
     fi
 else
     echo "commit-if-green: no node_modules/.bin/prettier, so the format check is skipped (run pnpm install at the root)"
+fi
+
+# ESLint over the paths in the root "lint" script's scope (package.json: lily-design-system-*/**/*.{js,mjs,cjs,ts,tsx,vue,svelte}
+# and shared/), errors only, as CI's eslint job fails only on errors (2026-12-03: twelve example-app commits went green here and
+# red in CI on no-unassigned-vars). COMMIT_IF_GREEN_ESLINT replaces the command, for bin/commit-if-green.test.
+linted=()
+for p in "${paths[@]}"; do
+    [ -e "$p" ] && [ ! -L "$p" ] || continue
+    case "$p" in
+        lily-design-system-*/*.js|lily-design-system-*/*.mjs|lily-design-system-*/*.cjs|lily-design-system-*/*.ts) linted+=("$p") ;;
+        lily-design-system-*/*.tsx|lily-design-system-*/*.vue|lily-design-system-*/*.svelte) linted+=("$p") ;;
+        shared/*.js|shared/*.mjs|shared/*.cjs|shared/*.ts|shared/*.tsx) linted+=("$p") ;;
+    esac
+done
+eslint="${COMMIT_IF_GREEN_ESLINT:-$top/node_modules/.bin/eslint}"
+if [ ${#linted[@]} -gt 0 ]; then
+    if [ -x "$eslint" ]; then
+        echo "commit-if-green: eslint"
+        if ! "$eslint" --quiet --no-warn-ignored -- "${linted[@]}"; then
+            echo "commit-if-green: eslint found an error; nothing committed" >&2
+            exit 1
+        fi
+    else
+        echo "commit-if-green: no node_modules/.bin/eslint, so the lint is skipped (run pnpm install at the root)"
+    fi
 fi
 
 # The spell check, over the paths CI's spell-check job covers (bin/ci's spell_check: the root and docs/ Markdown, help/, and
