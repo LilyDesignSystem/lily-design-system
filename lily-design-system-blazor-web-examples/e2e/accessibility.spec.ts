@@ -122,6 +122,7 @@ const composedPages = [
     "/navigation-and-menus",
     "/page-layout",
     "/rating-and-feedback",
+    "/report-a-streetlight",
     "/community-visits",
     "/immunization-coverage",
     "/fieldwork",

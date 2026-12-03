@@ -1,0 +1,270 @@
+@page "/report-a-streetlight"
+@inject IJSRuntime JS
+<PageTitle>Report a streetlight — Lily Blazor examples</PageTitle>
+
+@*
+    Report a streetlight (tasks.md P54-T4), ported from the SvelteKit reference as in the React app. An invented council service: a
+    location by address or a landmark, what is wrong, and optional contact details that only the council sees. The check step shows
+    what the public sees and what the council receives, apart. A refused submission gives no reference and keeps the report; a
+    failed confirmation email leaves the case open with its reference. The case's timeline shows a transfer and the resident's reply
+    that the repair did not work, which reopens it, and the public view never shows the resident's name or contact details.
+    e2e/report-a-streetlight.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Report a streetlight</h1>
+<p>An invented council service. Use made-up details.</p>
+
+<fieldset class="fieldset">
+    <legend>Simulate the service</legend>
+    <label><input type="checkbox" checked="@serviceAccepts" @onchange="e => serviceAccepts = e.Value is true" /> The service accepts reports</label>
+    <label><input type="checkbox" checked="@emailWorks" @onchange="e => emailWorks = e.Value is true" /> Confirmation emails are delivered</label>
+</fieldset>
+
+@if (step == "report")
+{
+    <h2 id="step-heading" tabindex="-1">Where is the light, and what is wrong?</h2>
+    @if (errors.Count > 0)
+    {
+        <div class="error-summary" role="alert" aria-labelledby="report-error-title" tabindex="-1" id="report-error-summary">
+            <h2 class="error-summary-title" id="report-error-title">There is a problem</h2>
+            <ul>
+                @foreach (var (field, message) in errors)
+                {
+                    <li><a href="@($"#{field}")">@message</a></li>
+                }
+            </ul>
+        </div>
+    }
+    <form novalidate @onsubmit="Check" @onsubmit:preventDefault="true">
+        <div class="address-input" role="group" aria-label="Address near the light">
+            <p>
+                <label for="street">Street address</label>
+                @if (errors.TryGetValue("street", out var streetError))
+                {
+                    <span class="error-message" id="street-error">@streetError</span>
+                }
+                <input id="street" class="text-input" autocomplete="off" @bind="street" @bind:event="oninput"
+                       aria-invalid="@(errors.ContainsKey("street") ? "true" : null)" aria-describedby="@(errors.ContainsKey("street") ? "street-error" : null)" />
+            </p>
+            <p>
+                <label for="town">Town</label>
+                <input id="town" class="text-input" autocomplete="off" @bind="town" @bind:event="oninput" />
+            </p>
+        </div>
+        <p>
+            <label for="landmark">Or describe a landmark near it</label>
+            <span class="hint" id="landmark-hint">For example: the path behind the library, by the third bench</span>
+            <input id="landmark" class="text-input" aria-describedby="landmark-hint" @bind="landmark" @bind:event="oninput" />
+        </p>
+        <p>
+            <label for="problem">What is wrong</label>
+            @if (errors.TryGetValue("problem", out var problemError))
+            {
+                <span class="error-message" id="problem-error">@problemError</span>
+            }
+            <select id="problem" class="select" @bind="problem"
+                    aria-invalid="@(errors.ContainsKey("problem") ? "true" : null)" aria-describedby="@(errors.ContainsKey("problem") ? "problem-error" : null)">
+                <option value="">Choose</option>
+                @foreach (var (value, words) in Problems)
+                {
+                    <option value="@value">@words</option>
+                }
+            </select>
+        </p>
+        <p>
+            <label for="name">Your name (only the council sees it)</label>
+            <input id="name" class="text-input" autocomplete="name" @bind="name" @bind:event="oninput" />
+        </p>
+        <p>
+            <label for="email">Email for your receipt (only the council sees it)</label>
+            @if (errors.TryGetValue("email", out var emailError))
+            {
+                <span class="error-message" id="email-error">@emailError</span>
+            }
+            <input id="email" type="email" class="text-input" autocomplete="email" @bind="email" @bind:event="oninput"
+                   aria-invalid="@(errors.ContainsKey("email") ? "true" : null)" aria-describedby="@(errors.ContainsKey("email") ? "email-error" : null)" />
+        </p>
+        <button type="submit" class="button" disabled="@(!ready)">Continue</button>
+    </form>
+}
+else if (step == "check")
+{
+    <h2 id="step-heading" tabindex="-1">Check your report</h2>
+    <h3>What the public sees</h3>
+    <dl class="summary-list report-public-preview" aria-label="What the public sees">
+        <div class="summary-list-item"><dt>Location</dt><dd>@Location</dd></div>
+        <div class="summary-list-item"><dt>Problem</dt><dd>@Problems[problem]</dd></div>
+    </dl>
+    <h3>What the council receives</h3>
+    <dl class="summary-list report-council-preview" aria-label="What the council receives">
+        <div class="summary-list-item"><dt>Location</dt><dd>@Location</dd></div>
+        <div class="summary-list-item"><dt>Problem</dt><dd>@Problems[problem]</dd></div>
+        <div class="summary-list-item"><dt>Name</dt><dd>@(name.Trim().Length > 0 ? name.Trim() : "Not given")</dd></div>
+        <div class="summary-list-item"><dt>Email</dt><dd>@(email.Trim().Length > 0 ? email.Trim() : "Not given: no receipt by email")</dd></div>
+    </dl>
+    @if (submitError.Length > 0)
+    {
+        <p id="submit-error" class="error-message" tabindex="-1" role="alert">@submitError</p>
+    }
+    <p>
+        <button type="button" class="button" @onclick="ChangeReport">Change your report</button>
+        <button type="button" class="button" disabled="@(!ready)" @onclick="Submit">Send the report</button>
+    </p>
+}
+else
+{
+    <h2 id="step-heading" tabindex="-1">Report received</h2>
+    <dl class="report-receipt">
+        <div><dt>Reference</dt><dd>@reference</dd></div>
+        <div><dt>Handled by</dt><dd>Highways office, Example Council (invented)</dd></div>
+        <div><dt>Next contact</dt><dd>We will tell you within 5 working days what will happen next.</dd></div>
+        <div><dt>Help</dt><dd>Call 0300 000 0000, or ask at any library desk (invented), quoting your reference.</dd></div>
+        <div>
+            <dt>Email</dt>
+            <dd class="report-email">
+                @(emailSent is null ? "No email given, so no email was sent. Keep your reference." : emailSent == true ? $"A copy was sent to {email.Trim()}." : "We could not send the email. Your report is still open; keep your reference.")
+            </dd>
+        </div>
+        <div><dt>Status</dt><dd class="report-status">@(caseOpen ? "Open" : "Marked repaired")</dd></div>
+    </dl>
+
+    <p>
+        <label for="audience">Show the case as seen by</label>
+        <select id="audience" class="select" @bind="audience">
+            <option value="public">the public</option>
+            <option value="council">the council</option>
+        </select>
+    </p>
+    <section class="report-case" aria-labelledby="case-heading" data-audience="@audience">
+        <h3 id="case-heading">Case @reference</h3>
+        <p>Location: @Location. Problem: @(Problems[problem]).</p>
+        @if (audience == "council")
+        {
+            <p class="report-private">Reported by @(name.Trim().Length > 0 ? name.Trim() : "a resident who gave no name")@(email.Trim().Length > 0 ? $", {email.Trim()}" : "")</p>
+        }
+        <ol class="timeline-list" aria-label="@($"History of case {reference}")">
+            @foreach (var (at, words) in timeline)
+            {
+                <li class="timeline-list-item"><time datetime="@at">@Stamp(at)</time> @words</li>
+            }
+        </ol>
+    </section>
+
+    <fieldset class="fieldset">
+        <legend>What happens next (simulated)</legend>
+        <button type="button" class="button" @onclick="Transfer">The council transfers it</button>
+        <button type="button" class="button" @onclick="Repaired">The contractor marks it repaired</button>
+        @if (!caseOpen)
+        {
+            <button type="button" class="button" @onclick="NotFixed">The light is still not working</button>
+        }
+    </fieldset>
+}
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    private static string Stamp(string iso) => DateTime.Parse(iso, System.Globalization.CultureInfo.InvariantCulture).ToString("d MMM, HH:mm", Uk);
+    private static readonly Dictionary<string, string> Problems = new()
+    {
+        ["out"] = "The light is out",
+        ["day-on"] = "The light is on during the day",
+        ["damaged"] = "The column is damaged",
+    };
+
+    private string step = "report";
+    private string street = string.Empty, town = string.Empty, landmark = string.Empty, problem = string.Empty, name = string.Empty, email = string.Empty;
+    private Dictionary<string, string> errors = new();
+    // Simulation of the service.
+    private bool serviceAccepts = true, emailWorks = true;
+    private string submitError = string.Empty;
+    private string reference = string.Empty;
+    private bool? emailSent;
+    private bool caseOpen = true;
+    private string audience = "public";
+    private readonly List<(string At, string Words)> timeline = [];
+
+    private string Location
+    {
+        get
+        {
+            var parts = new[] { street.Trim(), town.Trim() }.Where(s => s.Length > 0).ToArray();
+            return parts.Length > 0 ? string.Join(", ", parts) : $"Near: {landmark.Trim()}";
+        }
+    }
+
+    private void Check()
+    {
+        var e = new Dictionary<string, string>();
+        if (street.Trim().Length == 0 && landmark.Trim().Length == 0) e["street"] = "Enter a street address, or describe a landmark near the light";
+        if (problem.Length == 0) e["problem"] = "Choose what is wrong with the light";
+        if (email.Trim().Length > 0 && !email.Contains('@')) e["email"] = "Enter an email address in the correct format, like name@example.com";
+        errors = e;
+        if (e.Count > 0)
+        {
+            pendingFocusId = "report-error-summary";
+            return;
+        }
+        step = "check";
+        pendingFocusId = "step-heading";
+    }
+
+    private void ChangeReport()
+    {
+        step = "report";
+        pendingFocusId = "step-heading";
+    }
+
+    private void Submit()
+    {
+        submitError = string.Empty;
+        if (!serviceAccepts)
+        {
+            // Nothing was received, so there is no reference and no receipt.
+            submitError = "The council's service did not accept the report. Nothing has been sent. Try again, or call 0300 000 0000 (invented).";
+            pendingFocusId = "submit-error";
+            return;
+        }
+        reference = "SL-20481";
+        emailSent = email.Trim().Length > 0 ? emailWorks : null;
+        timeline.Clear();
+        timeline.Add(("2026-12-01T09:12", "Reported by a resident"));
+        caseOpen = true;
+        step = "case";
+        pendingFocusId = "step-heading";
+    }
+
+    private void Transfer() => timeline.Add(("2026-12-02T08:30", "Transferred from the Highways office to the street lighting contractor (invented)"));
+
+    private void Repaired()
+    {
+        timeline.Add(("2026-12-04T15:00", "Contractor marked it repaired"));
+        caseOpen = false;
+    }
+
+    private void NotFixed()
+    {
+        timeline.Add(("2026-12-05T19:40", "Resident replied: the light is still not working. Reopened."));
+        caseOpen = true;
+    }
+
+    // The element to focus once the next render is on screen.
+    private string? pendingFocusId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        if (pendingFocusId is { } id)
+        {
+            pendingFocusId = null;
+            await JS.InvokeVoidAsync("headlessInterop.focusById", id);
+        }
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+}
