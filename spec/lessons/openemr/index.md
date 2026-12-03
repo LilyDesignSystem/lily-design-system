@@ -12,7 +12,7 @@ alone, a blinking overdue entry, a board that refreshes itself every 20 seconds,
 systems where "not asked" and "denied" look the same. The proposals are four example pages, three rules for the healthcare
 guide, one checked audit of the calendar helper, and a tri-state answer pattern. Most of OpenEMR (billing, claims, US code sets,
 e-prescribing, access control) is declined: it is application logic, US-specific, or both. Nothing here is built yet; tasks are in
-[tasks.md](../../../tasks.md#phase-30--lessons-from-openemr-2026-11-16).
+[tasks-archive.md](../../../tasks-archive.md#phase-30--lessons-from-openemr-2026-11-16).
 
 ## Scope
 

@@ -420,7 +420,7 @@ build on; P24-T4 needs nothing and can go at any time. P24-T7 and T8 are trials;
 A review of [detent](https://github.com/hayderkg/detent) (React) and its Svelte 5 port
 [svelte-detent](https://github.com/orefalo/svelte-detent), two styled wheel pickers on their own physics engine. Full findings and
 what is declined: [spec/detent-lessons](spec/detent-lessons/index.md). Tasks:
-[tasks.md](tasks.md#phase-26--wheel-picker-lessons-from-detent-2026-11-10).
+[tasks-archive.md](tasks-archive.md#phase-26--wheel-picker-lessons-from-detent-2026-11-10).
 
 The finding: Lily's `wheel-picker` is a wheel in name only. Its roles and keys are right, but scrolling it by mouse wheel, trackpad or
 touch only moves the view, so the option in the centre is not the value. Fixing that (P26-T1) needs P26-T2 first, since without block
@@ -435,7 +435,7 @@ Status (2026-11-10): T1 to T10 are done.
 
 Research into clinical portal software, results and reporting, prescribing and medicines administration, decision support and
 hospital operations dashboards. Full findings, sources and what is declined: [spec/healthcare-ui](spec/healthcare-ui/index.md).
-Tasks: [tasks.md](tasks.md#phase-27--healthcare-user-interfaces-2026-11-13).
+Tasks: [tasks-archive.md](tasks-archive.md#phase-27--healthcare-user-interfaces-2026-11-13).
 
 The finding: Lily has the large clinical pieces (medical banner, care card, the patient banner composition, 164 national
 identifiers, the charts) but not the small display contracts that clinical screens repeat everywhere and where errors harm
@@ -460,7 +460,7 @@ verification status, a never-blank status for medications and problems (and a se
 comparator, the rest of FHIR's result statuses, a medicine's status and free-text dose, and a search picker that a client-side
 viewer can leave out. The healthcare components are also not yet published. Findings:
 [spec/healthcare-ui](spec/healthcare-ui/index.md#lessons-from-the-international-patient-summary-viewer-2026-11-14). Tasks:
-[tasks.md](tasks.md#phase-28--lessons-from-the-international-patient-summary-viewer-2026-11-14).
+[tasks-archive.md](tasks-archive.md#phase-28--lessons-from-the-international-patient-summary-viewer-2026-11-14).
 
 Status (2026-11-14): T1 to T9 done (catalog 629: the record lists, with `allergy-list` renamed `allergy-record-list`); released to npm and NuGet the same day.
 
@@ -483,7 +483,7 @@ its clinical screens need. It shows how those screens go wrong (status by colour
 refreshes itself, several patients open in tabs, a review of systems where "not asked" reads as "denied"), so the work is three
 example pages, safety rules and patterns for the healthcare guide, and an audit of the `calendar` helper. Billing, US code sets,
 e-prescribing and integrations are declined. Findings: [spec/lessons/openemr](spec/lessons/openemr/index.md). Tasks:
-[tasks.md](tasks.md#phase-30--lessons-from-openemr-2026-11-16).
+[tasks-archive.md](tasks-archive.md#phase-30--lessons-from-openemr-2026-11-16).
 
 Status (2026-11-16): researched; nothing built. T1 and T2 (guide rules) first; T5 after Phase 29's T4 and T9.
 
@@ -495,7 +495,7 @@ kept visible, a corrected result that keeps the superseded value, signature outc
 alternative, menus that name their subject first, and grid focus that follows the row. The last is a defect in Lily's data grid:
 focus is kept by row index, so a sort moves it to another patient. Declined: a `mixed` switch (not valid ARIA), English sentences
 built inside components, themed loaders. Findings: [spec/lessons/zoblocks](spec/lessons/zoblocks/index.md). Tasks:
-[tasks.md](tasks.md#phase-31--lessons-from-zoblocks-2026-11-16).
+[tasks-archive.md](tasks-archive.md#phase-31--lessons-from-zoblocks-2026-11-16).
 
 Status (2026-11-16): researched; nothing built. T1 (the data grid fix) first.
 
@@ -518,7 +518,7 @@ loading, is treated as "normal"; an abnormal value is colour and a `title`; ever
 load shows an HTTP status with no retry. The work is a never-normal test, guide rules for load failures, off-scale results, the
 session location, the active visit and banner flags, a non-modal workspace panel on the dashboard page, and a "saved on this
 device" provenance state. Findings: [spec/lessons/openmrs](spec/lessons/openmrs/index.md). Tasks:
-[tasks.md](tasks.md#phase-33--lessons-from-openmrs-2026-11-17).
+[tasks-archive.md](tasks-archive.md#phase-33--lessons-from-openmrs-2026-11-17).
 
 Status (2026-11-17): researched; nothing built. T1 first.
 
@@ -558,7 +558,7 @@ backwards, option groups in `listbox`, the name a patient wants used and their p
 columns, data freshness and derived scores, and a results inbox page. The screens also show what to avoid: colour-only flags,
 truncated icon-column headers, details shown only on hover, and unexplained scores. Declined: voice assistants, telehealth, maps,
 risk-adjustment scoring and any product look-alike theme. Findings: [spec/lessons/ehr-products](spec/lessons/ehr-products/index.md).
-Tasks: [tasks.md](tasks.md#phase-40--lessons-from-commercial-health-record-products-2026-11-20).
+Tasks: [tasks-archive.md](tasks-archive.md#phase-40--lessons-from-commercial-health-record-products-2026-11-20).
 
 Status (2026-11-20): T1 to T9 done (T8 mapped, T9 decided and deferred); T10, the filter summary with the next label-pack
 round, remains.
@@ -646,7 +646,7 @@ precision that a formatter drops, a duration's `,` decimal sign, leap seconds, p
 what a summary of withheld entries may say, a `PHI.md` for privacy reviews, and a coverage floor that only moves up.
 Persistence, the audit chain, access control and redaction are declined. Findings:
 [spec/lessons/openehr-rust](spec/lessons/openehr-rust/index.md). Tasks:
-[tasks.md](tasks.md#phase-47--lessons-from-openehr-rust-2026-11-24).
+[tasks-archive.md](tasks-archive.md#phase-47--lessons-from-openehr-rust-2026-11-24).
 
 Status (2026-11-24): done. T1 to T3, T5 to T8 and T11 built; T4 tested, and editing a leap second (T4b) declined; T9 and T10
 adopted by the maintainer and built. Limits found the same day are in Phase 48.

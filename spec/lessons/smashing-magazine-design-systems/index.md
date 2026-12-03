@@ -26,7 +26,7 @@ call to action and its element (`<a>` with `href`, else `<button>`). The book po
 The book's process for systemising styles (purpose, inventory, patterns, principles) also suggests a states grid and a
 timing scale for the themes. Adopters need a guide to building their own system on Lily, because Lily is a pattern library,
 and each adopter's system is their own. Nothing here is built yet; tasks are in
-[tasks.md](../../../tasks.md#phase-46--lessons-from-smashing-magazines-design-systems-2026-11-23).
+[tasks-archive.md](../../../tasks-archive.md#phase-46--lessons-from-smashing-magazines-design-systems-2026-11-23).
 
 ## Scope
 

@@ -9,7 +9,7 @@ the small, safety-critical display contracts that clinical software repeats on e
 and flag, an allergy status that is never blank, a medicine written the safe way, a decision-support card, a patient's age. This
 topic proposes seven components, one shared formatting module and five example pages, and declines everything that would put
 clinical logic in Lily. Items 1 to 12 were built on 2026-11-14; the rest are open acceptance criteria and tasks in
-[tasks.md](../../tasks.md#phase-27--healthcare-user-interfaces-2026-11-13).
+[tasks-archive.md](../../tasks-archive.md#phase-27--healthcare-user-interfaces-2026-11-13).
 
 ## Scope
 
@@ -143,7 +143,7 @@ clinical logic in Lily. Items 1 to 12 were built on 2026-11-14; the rest are ope
 The `international-patient-summary-ui-with-svelte` specification describes a read-only viewer for HL7 FHIR International Patient
 Summary documents (IPS 2.0.1, FHIR R4), built on Lily's Svelte packages. All 30 Lily components it maps exist; its version
 numbers are out of date (`svelte-headless` 0.2.0, now 0.8.0; `svelte-picker-bar` 0.1.0, now 0.5.3, which requires three search
-labels the specification does not supply). Its needs, against Phase 27 (tasks [Phase 28](../../tasks.md#phase-28--lessons-from-the-international-patient-summary-viewer-2026-11-14)):
+labels the specification does not supply). Its needs, against Phase 27 (tasks [Phase 28](../../tasks-archive.md#phase-28--lessons-from-the-international-patient-summary-viewer-2026-11-14)):
 
 | Item                                                  | Lily today                                                 | Decision                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

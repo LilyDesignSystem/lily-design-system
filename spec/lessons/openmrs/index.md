@@ -14,7 +14,7 @@ is marked by colour and an empty element with a `title`, every empty widget says
 reason, and a failed load shows "Error 404: Not Found" with no retry and no announcement. The proposals are a test that Lily
 never defaults to normal, guide rules for load failures, the session location and the active visit, a non-modal workspace panel
 pattern, a "saved on this device" state for offline work, and patient flags in the banner. Nothing here is built yet; tasks are
-in [tasks.md](../../../tasks.md#phase-33--lessons-from-openmrs-2026-11-17).
+in [tasks-archive.md](../../../tasks-archive.md#phase-33--lessons-from-openmrs-2026-11-17).
 
 ## Scope
 

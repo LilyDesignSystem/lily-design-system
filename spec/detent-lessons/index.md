@@ -15,7 +15,7 @@ from a review on 2026-11-10 of two wheel pickers:
 Both projects are styled libraries built on their own physics engine. The animation they ship is exactly what Lily's headless layer
 excludes, so most of their surface is declined below. Their input, form and accessibility handling is careful, though, and that
 part transfers. Nothing here is built yet: each item is an open acceptance criterion, and a task in
-[tasks.md](../../tasks.md#phase-26--wheel-picker-lessons-from-detent-2026-11-10).
+[tasks-archive.md](../../tasks-archive.md#phase-26--wheel-picker-lessons-from-detent-2026-11-10).
 
 ## Scope
 

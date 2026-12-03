@@ -13,7 +13,7 @@ value, **a corrected result that keeps the superseded value visible**, **signatu
 **names its subject first**, and **focus that follows the row, not its position, when a grid is sorted**. The last is a defect
 in Lily's data grid today. ZoBlocks also does a few things Lily should not copy: a tri-state switch with `aria-checked="mixed"`,
 which ARIA does not support, sentences built in English inside components, and decorative heartbeat loaders. Nothing here is
-built yet; tasks are in [tasks.md](../../../tasks.md#phase-31--lessons-from-zoblocks-2026-11-16).
+built yet; tasks are in [tasks-archive.md](../../../tasks-archive.md#phase-31--lessons-from-zoblocks-2026-11-16).
 
 ## Scope
 

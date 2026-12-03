@@ -1,6 +1,6 @@
 # Lessons from the DHCW prototype kit
 
-Ask participants to use made-up details before they start a Lily service example, and give them a way to abandon it before submitting. For someone building their first prototype, show how to edit one page and follow both paths of a small decision. Both ideas fit the existing example apps. [Lily backlog, Phase 57](../../../tasks.md#phase-57--lessons-from-the-dhcw-prototype-kit-2026-11-26)
+Ask participants to use made-up details before they start a Lily service example, and give them a way to abandon it before submitting. For someone building their first prototype, show how to edit one page and follow both paths of a small decision. Both ideas fit the existing example apps. [Lily backlog, Phase 57](../../../tasks-archive.md#phase-57--lessons-from-the-dhcw-prototype-kit-2026-11-26)
 
 ## What the kit contributes
 
