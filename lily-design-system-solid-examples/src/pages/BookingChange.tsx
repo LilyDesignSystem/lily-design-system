@@ -143,7 +143,7 @@ export default function BookingChange(): JSX.Element {
                     <h2
                         id="booking-heading"
                         tabindex="-1"
-                        ref={heading}
+                        ref={(el) => (heading = el)}
                     >
                         {view() === "patient"
                             ? "Your appointment"

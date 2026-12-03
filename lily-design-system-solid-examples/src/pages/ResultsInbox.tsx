@@ -167,7 +167,7 @@ export default function ResultsInbox(): JSX.Element {
                         <TableRow>
                             <TableTH scope="col">
                                 <input
-                                    ref={selectAll}
+                                    ref={(el) => (selectAll = el)}
                                     type="checkbox"
                                     aria-label="Select all results"
                                     checked={allSelected()}

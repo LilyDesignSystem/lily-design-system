@@ -169,7 +169,7 @@ export default function Registration(): JSX.Element {
                 {(list) => (
                     <>
                         <h2
-                            ref={resultsHeading}
+                            ref={(el) => (resultsHeading = el)}
                             tabindex="-1"
                         >
                             {list().length === 0

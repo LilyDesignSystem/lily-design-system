@@ -285,7 +285,7 @@ export default function ImmunizationCoverage(): JSX.Element {
                         <h2
                             id="coverage-detail-heading"
                             tabindex="-1"
-                            ref={detailHeading}
+                            ref={(el) => (detailHeading = el)}
                         >
                             {c().district}
                         </h2>

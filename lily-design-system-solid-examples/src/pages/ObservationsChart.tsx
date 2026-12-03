@@ -308,7 +308,7 @@ export default function ObservationsChart(): JSX.Element {
                         class="text-input"
                         inputmode="numeric"
                         autocomplete="off"
-                        ref={rateInput}
+                        ref={(el) => (rateInput = el)}
                         value={draft()}
                         defaultValue={draft()}
                         onInput={(e) => setDraft(e.currentTarget.value)}

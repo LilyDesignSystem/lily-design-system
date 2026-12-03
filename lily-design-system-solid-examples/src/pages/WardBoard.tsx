@@ -124,7 +124,7 @@ export default function WardBoard(): JSX.Element {
                         <h2
                             id="ward-board-snapshot-heading"
                             tabindex="-1"
-                            ref={snapshotHeading}
+                            ref={(el) => (snapshotHeading = el)}
                         >
                             {SNAPSHOT.ward} as it was at{" "}
                             <time datetime={SNAPSHOT.at}>{SNAPSHOT.atWords}</time>
@@ -151,7 +151,7 @@ export default function WardBoard(): JSX.Element {
                     <button
                         type="button"
                         class="button"
-                        ref={snapshotOpener}
+                        ref={(el) => (snapshotOpener = el)}
                         onClick={() => show("snapshot")}
                     >
                         View the 06:00 snapshot
