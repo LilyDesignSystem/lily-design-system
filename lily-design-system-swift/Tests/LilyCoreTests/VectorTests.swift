@@ -226,6 +226,11 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
     case "validateFranceNir": return identifierJSON(validateFranceNir(string(0)))
     case "validateTurkiyeTcKimlikNumarasi": return identifierJSON(validateTurkiyeTcKimlikNumarasi(string(0)))
     case "validateBulgariaEdinenGrazhdanskiNomer": return identifierJSON(validateBulgariaEdinenGrazhdanskiNomer(string(0)))
+    case "validatePortugalNumeroDeIdentificacaoFiscal": return identifierJSON(validatePortugalNumeroDeIdentificacaoFiscal(string(0)))
+    case "validateChileRolUnicoNacional": return identifierJSON(validateChileRolUnicoNacional(string(0)))
+    case "validateUruguayCedulaDeIdentidad": return identifierJSON(validateUruguayCedulaDeIdentidad(string(0)))
+    case "validateEcuadorCedulaDeIdentidad": return identifierJSON(validateEcuadorCedulaDeIdentidad(string(0)))
+    case "validateArgentinaCodigoUnicoDeIdentificacionLaboral": return identifierJSON(validateArgentinaCodigoUnicoDeIdentificacionLaboral(string(0)))
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
 }
@@ -296,5 +301,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 406)
+    #expect(count >= 441)
 }

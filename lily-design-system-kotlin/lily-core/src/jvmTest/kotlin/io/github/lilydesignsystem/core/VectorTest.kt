@@ -194,6 +194,11 @@ class VectorTest {
         "validateFranceNir" -> identifierJson(validateFranceNir(str(args[0])))
         "validateTurkiyeTcKimlikNumarasi" -> identifierJson(validateTurkiyeTcKimlikNumarasi(str(args[0])))
         "validateBulgariaEdinenGrazhdanskiNomer" -> identifierJson(validateBulgariaEdinenGrazhdanskiNomer(str(args[0])))
+        "validatePortugalNumeroDeIdentificacaoFiscal" -> identifierJson(validatePortugalNumeroDeIdentificacaoFiscal(str(args[0])))
+        "validateChileRolUnicoNacional" -> identifierJson(validateChileRolUnicoNacional(str(args[0])))
+        "validateUruguayCedulaDeIdentidad" -> identifierJson(validateUruguayCedulaDeIdentidad(str(args[0])))
+        "validateEcuadorCedulaDeIdentidad" -> identifierJson(validateEcuadorCedulaDeIdentidad(str(args[0])))
+        "validateArgentinaCodigoUnicoDeIdentificacionLaboral" -> identifierJson(validateArgentinaCodigoUnicoDeIdentificacionLaboral(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -283,6 +288,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 406)
+        assertTrue(count >= 441)
     }
 }

@@ -30,6 +30,11 @@ import { logicalKey } from "./direction";
 import { historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
 import {
     isCalendarDate as isCalendarYearMonthDay,
+    validatePortugalNumeroDeIdentificacaoFiscal,
+    validateChileRolUnicoNacional,
+    validateUruguayCedulaDeIdentidad,
+    validateEcuadorCedulaDeIdentidad,
+    validateArgentinaCodigoUnicoDeIdentificacionLaboral,
     validateBelgiqueRegistreNational,
     validateBulgariaEdinenGrazhdanskiNomer,
     validateFranceNir,
@@ -149,6 +154,11 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     validateFranceNir,
     validateTurkiyeTcKimlikNumarasi,
     validateBulgariaEdinenGrazhdanskiNomer,
+    validatePortugalNumeroDeIdentificacaoFiscal,
+    validateChileRolUnicoNacional,
+    validateUruguayCedulaDeIdentidad,
+    validateEcuadorCedulaDeIdentidad,
+    validateArgentinaCodigoUnicoDeIdentificacionLaboral,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

@@ -2270,6 +2270,10 @@ T3, then T4 and T5 together, then T6 to T8.
       French NIR (Corsica's 2A and 2B, upper-cased first as the TypeScript does), the Turkish TC Kimlik and the Bulgarian EGN (the
       century in the month) in Swift and Kotlin, 39 more vector cases. Swift fails without the 2000s check for Belgium, Kotlin
       when 2A is not read as 19.)_
+      _(2026-12-03, the Portuguese NIF, the Chilean RUT (a K or 0 check, any length from 2 to 9, a lower-case k refused), the Uruguayan
+      cedula (left-padded to seven), the Ecuadorian cedula (province and third digit) and the Argentine CUIL (type prefixes, a 10
+      never issued) in Swift and Kotlin, 35 more vector cases. Swift fails with K and 0 swapped, Kotlin without Uruguay's padding.
+      27 identifiers ported, 31 to go.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);

@@ -1,6 +1,6 @@
 {
   "module": "national-identifiers",
-  "description": "Validators from shared/national-identifiers.ts, as their ports reach them: stripSeparators, the NHS number, and the Luhn, weighted-sum and Verhoeff families (luhnValid, verhoeffValid, the Canadian SIN, the Dutch BSN, the Australian TFN and the Indian Aadhaar) and the first identifiers with a date in them (isCalendarDate, the Swedish personnummer, the Polish PESEL, the Norwegian fodselsnummer, the Estonian isikukood, the Finnish henkilotunnus, the Czech and Slovak rodne cislo), the Hungarian TAJ number, the Russian SNILS, the Belgian National Register Number, the Swiss AHV number, the French NIR, the Turkish TC Kimlik and the Bulgarian EGN. A result is {valid: true} or {valid: false, reason}. Only ASCII digits count as digits; full-width digits are characters the scheme does not allow. Expected values are the TypeScript module's own output. isCalendarYearMonthDay is this module's isCalendarDate(year, month, day), renamed in the vectors because form-parts has an isCalendarDate(iso) and the runners dispatch by name.",
+  "description": "Validators from shared/national-identifiers.ts, as their ports reach them: stripSeparators, the NHS number, and the Luhn, weighted-sum and Verhoeff families (luhnValid, verhoeffValid, the Canadian SIN, the Dutch BSN, the Australian TFN and the Indian Aadhaar) and the first identifiers with a date in them (isCalendarDate, the Swedish personnummer, the Polish PESEL, the Norwegian fodselsnummer, the Estonian isikukood, the Finnish henkilotunnus, the Czech and Slovak rodne cislo), the Hungarian TAJ number, the Russian SNILS, the Belgian National Register Number, the Swiss AHV number, the French NIR, the Turkish TC Kimlik, the Bulgarian EGN, the Portuguese NIF, the Chilean RUT, the Uruguayan and Ecuadorian cedulas and the Argentine CUIL. A result is {valid: true} or {valid: false, reason}. Only ASCII digits count as digits; full-width digits are characters the scheme does not allow. Expected values are the TypeScript module's own output. isCalendarYearMonthDay is this module's isCalendarDate(year, month, day), renamed in the vectors because form-parts has an isCalendarDate(iso) and the runners dispatch by name.",
   "cases": [
     {
       "fn": "stripSeparators",
@@ -1259,6 +1259,273 @@
       "expected": {
         "valid": false,
         "reason": "structure"
+      }
+    },
+    {
+      "fn": "validatePortugalNumeroDeIdentificacaoFiscal",
+      "args": ["123456789"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validatePortugalNumeroDeIdentificacaoFiscal",
+      "args": ["123456780"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validatePortugalNumeroDeIdentificacaoFiscal",
+      "args": ["12345678"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validatePortugalNumeroDeIdentificacaoFiscal",
+      "args": ["1234567X9"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validatePortugalNumeroDeIdentificacaoFiscal",
+      "args": ["100000010"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["12.345.678-5"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["12345678-5"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["12.345.678-4"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["1-9"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["12.345.678-k"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["1"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["123456789-0"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["1000005K"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateChileRolUnicoNacional",
+      "args": ["10000130"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["1234561"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["12345672"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["12345673"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["123456"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["123456789"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateUruguayCedulaDeIdentidad",
+      "args": ["1.234.567-X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["1712345675"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["3012345678"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["1712345676"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["2512345678"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["0012345678"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["1762345678"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["171234567"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateEcuadorCedulaDeIdentidad",
+      "args": ["17123456X8"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["20123456786"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["30712345671"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["20123456787"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["21123456789"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["2012345678"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["20-12345678-X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateArgentinaCodigoUnicoDeIdentificacionLaboral",
+      "args": ["20200000090"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
       }
     }
   ]

@@ -2,7 +2,8 @@
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P45-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
 // Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
-// Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish and Bulgarian identifiers. The rest follow one family at a time.
+// Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish, Bulgarian, Portuguese, Chilean, Uruguayan,
+// Ecuadorian and Argentine identifiers. The rest follow one family at a time.
 package io.github.lilydesignsystem.core
 
 /** Why a national identifier failed validation. */
@@ -350,4 +351,70 @@ public fun validateBulgariaEdinenGrazhdanskiNomer(value: String): IdentifierResu
         return IdentifierResult.Invalid(IdentifierReason.DATE)
     }
     return check(weightedSum(d, listOf(2, 4, 8, 5, 10, 9, 7, 3, 6)) % 11 % 10 == d[9])
+}
+
+/** The Portuguese tax number (NIF): nine digits, the ninth 11 minus the first eight (weights 9 to 2) modulo 11, 0 when that is 10 or 11. */
+public fun validatePortugalNumeroDeIdentificacaoFiscal(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 9)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val checkDigit = 11 - weightedSum(d, listOf(9, 8, 7, 6, 5, 4, 3, 2)) % 11
+    return check((if (checkDigit >= 10) 0 else checkDigit) == d[8])
+}
+
+private val RUT_SHAPE = Regex("^[0-9]*[0-9K]$")
+
+/**
+ * The Chilean RUT (rol unico nacional): one to eight digits and a check digit or K, weights 2 to 7 from the right, 11 minus the
+ * sum modulo 11 (11 is 0, 10 is K). A lower-case k is not re-cased.
+ */
+public fun validateChileRolUnicoNacional(value: String): IdentifierResult {
+    val s = stripSeparators(value)
+    if (!RUT_SHAPE.matches(s)) return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (s.length !in 2..9) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    val body = s.dropLast(1).map { it - '0' }.reversed()
+    val sum = body.withIndex().sumOf { (i, n) -> n * (2 + i % 6) }
+    val checkNumber = 11 - sum % 11
+    val expected = when (checkNumber) { 11 -> '0'; 10 -> 'K'; else -> '0' + checkNumber }
+    return check(expected == s.last())
+}
+
+/**
+ * The Uruguayan cedula de identidad: six or seven digits and a check digit, the digits (left-padded to seven) times
+ * 2 9 8 7 6 3 4, 10 minus the sum modulo 10.
+ */
+public fun validateUruguayCedulaDeIdentidad(value: String): IdentifierResult {
+    val d = asciiDigits(stripSeparators(value)) ?: return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (d.size != 7 && d.size != 8) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    val body = List(8 - d.size) { 0 } + d.dropLast(1)
+    val checkDigit = (10 - weightedSum(body, listOf(2, 9, 8, 7, 6, 3, 4)) % 10) % 10
+    return check(checkDigit == d.last())
+}
+
+/**
+ * The Ecuadorian cedula de identidad: ten digits, a province 01 to 24 or 30, a third digit under 6, and a check from weights
+ * 2 1 2 1 2 1 2 1 2 (a product over 9 loses 9).
+ */
+public fun validateEcuadorCedulaDeIdentidad(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 10)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val province = pair(d, 0)
+    if (!(province in 1..24 || province == 30) || d[2] > 5) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val sum = (0 until 9).sumOf { i ->
+        val product = d[i] * if (i % 2 == 0) 2 else 1
+        if (product > 9) product - 9 else product
+    }
+    return check((10 - sum % 10) % 10 == d[9])
+}
+
+/**
+ * The Argentine CUIL or CUIT: eleven digits, a type prefix (20, 23, 24, 27, 30, 33, 34), weights 5 4 3 2 7 6 5 4 3 2, 11 minus the
+ * sum modulo 11 (11 is 0; a 10 is never issued).
+ */
+public fun validateArgentinaCodigoUnicoDeIdentificacionLaboral(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    if (pair(d, 0) !in listOf(20, 23, 24, 27, 30, 33, 34)) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val checkNumber = 11 - weightedSum(d, listOf(5, 4, 3, 2, 7, 6, 5, 4, 3, 2)) % 11
+    val expected = if (checkNumber == 11) 0 else checkNumber
+    return check(expected != 10 && expected == d[10])
 }
