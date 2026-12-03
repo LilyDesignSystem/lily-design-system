@@ -2,7 +2,7 @@
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P45-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
 // Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
-// Finnish, Czech and Slovak, Hungarian and Russian identifiers. The rest follow one family at a time.
+// Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish and Bulgarian identifiers. The rest follow one family at a time.
 package io.github.lilydesignsystem.core
 
 /** Why a national identifier failed validation. */
@@ -277,4 +277,77 @@ public fun validateRossiyaSnils(value: String): IdentifierResult {
     val sum = weightedSum(d, listOf(9, 8, 7, 6, 5, 4, 3, 2, 1))
     val checkNumber = if (sum < 100) sum else if (sum % 101 == 100) 0 else sum % 101
     return check(checkNumber == pair(d, 9))
+}
+
+/**
+ * The Belgian National Register Number: eleven digits, YYMMDD, a three-digit serial, and a two-digit check equal to 97 minus the
+ * first nine digits modulo 97, computed with a leading 2 for someone born in 2000 or later. The century is not written, so both
+ * are tried. A month or day of 00 is allowed for an unknown birth date; a month with 20 or 40 added is a bis number.
+ */
+public fun validateBelgiqueRegistreNational(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val month = pair(d, 2)
+    if (month > 12 && month !in 20..32 && month !in 40..52) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    if (pair(d, 4) > 31) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    if (d[6] == 0 && d[7] == 0 && d[8] == 0) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val checkNumber = pair(d, 9).toLong()
+    val base = d.take(9).fold(0L) { acc, digit -> acc * 10 + digit }
+    fun expected(n: Long): Long = 97 - n % 97
+    return check(checkNumber == expected(base) || checkNumber == expected(2_000_000_000L + base))
+}
+
+/** The Swiss AHV (social security) number: thirteen digits starting 756, the last an EAN-13 check. */
+public fun validateSchweizAhvNummer(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 13)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    if (d[0] != 7 || d[1] != 5 || d[2] != 6) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val sum = (0 until 12).sumOf { d[it] * if (it % 2 == 0) 1 else 3 }
+    return check((10 - sum % 10) % 10 == d[12])
+}
+
+private val NIR_SHAPE = Regex("^[0-9]{5}(?:[0-9]{2}|2A|2B)[0-9]{8}$")
+
+/**
+ * The French NIR (social security number): 15 characters, a 13-character body (sex, birth year and month, department, commune,
+ * order; Corsica's department is 2A or 2B) and a two-digit key equal to 97 minus the body modulo 97, with 2A read as 19 and 2B as
+ * 18. Letters are upper-cased first, as the TypeScript does.
+ */
+public fun validateFranceNir(value: String): IdentifierResult {
+    val s = stripSeparators(value).uppercase()
+    if (s.isEmpty() || s.any { it !in '0'..'9' && it != 'A' && it != 'B' }) return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (s.length != 15) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    if (!NIR_SHAPE.matches(s)) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val body = s.substring(0, 13).replaceFirst("2A", "19").replaceFirst("2B", "18")
+    val r = body.fold(0) { acc, c -> (acc * 10 + (c - '0')) % 97 }
+    return check(97 - r == s.substring(13).toInt())
+}
+
+/** The Turkish citizen number (TC Kimlik): eleven digits, the first not 0, and two check digits. */
+public fun validateTurkiyeTcKimlikNumarasi(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    if (d[0] == 0) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val odd = d[0] + d[2] + d[4] + d[6] + d[8]
+    val even = d[1] + d[3] + d[5] + d[7]
+    val tenth = ((odd * 7 - even) % 10 + 10) % 10
+    if (tenth != d[9]) return IdentifierResult.Invalid(IdentifierReason.CHECKSUM)
+    return check(d.take(10).sum() % 10 == d[10])
+}
+
+/**
+ * The Bulgarian Uniform Civil Number (EGN): ten digits, YYMMDD with the century in the month (+20 for the 1800s, +40 for the
+ * 2000s), a three-digit serial and a check digit, the weighted sum 2 4 8 5 10 9 7 3 6 modulo 11 (a remainder of 10 gives 0).
+ */
+public fun validateBulgariaEdinenGrazhdanskiNomer(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 10)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val monthField = pair(d, 2)
+    val century = if (monthField > 40) 2000 else if (monthField > 20) 1800 else 1900
+    val month = monthField - if (century == 2000) 40 else if (century == 1800) 20 else 0
+    val day = pair(d, 4)
+    if (month !in 1..12 || day < 1 || !isCalendarDate(century + pair(d, 0), month, day)) {
+        return IdentifierResult.Invalid(IdentifierReason.DATE)
+    }
+    return check(weightedSum(d, listOf(2, 4, 8, 5, 10, 9, 7, 3, 6)) % 11 % 10 == d[9])
 }

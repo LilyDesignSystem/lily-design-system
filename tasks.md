@@ -2266,6 +2266,10 @@ T3, then T4 and T5 together, then T6 to T8.
       _(2026-12-03, the Czech and Slovak birth number (nine digits before 1954, the +50 and +20 months, a check of 0 for a remainder
       of 10), the Hungarian TAJ number and the Russian SNILS (a sum of 100 or 101 checked as 00) in Swift and Kotlin, 22 more
       vector cases with one per trap. Swift fails without the remainder-of-10 rule, Kotlin without SNILS's 100.)_
+      _(2026-12-03, the Belgian National Register Number (both centuries tried, bis months, unknown dates), the Swiss AHV number, the
+      French NIR (Corsica's 2A and 2B, upper-cased first as the TypeScript does), the Turkish TC Kimlik and the Bulgarian EGN (the
+      century in the month) in Swift and Kotlin, 39 more vector cases. Swift fails without the 2000s check for Belgium, Kotlin
+      when 2A is not read as 19.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);

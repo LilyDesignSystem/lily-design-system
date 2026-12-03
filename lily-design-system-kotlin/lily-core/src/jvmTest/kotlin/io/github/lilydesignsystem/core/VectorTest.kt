@@ -189,6 +189,11 @@ class VectorTest {
         "validateRodneCislo" -> identifierJson(validateRodneCislo(str(args[0])))
         "validateMagyarorszagTajSzam" -> identifierJson(validateMagyarorszagTajSzam(str(args[0])))
         "validateRossiyaSnils" -> identifierJson(validateRossiyaSnils(str(args[0])))
+        "validateBelgiqueRegistreNational" -> identifierJson(validateBelgiqueRegistreNational(str(args[0])))
+        "validateSchweizAhvNummer" -> identifierJson(validateSchweizAhvNummer(str(args[0])))
+        "validateFranceNir" -> identifierJson(validateFranceNir(str(args[0])))
+        "validateTurkiyeTcKimlikNumarasi" -> identifierJson(validateTurkiyeTcKimlikNumarasi(str(args[0])))
+        "validateBulgariaEdinenGrazhdanskiNomer" -> identifierJson(validateBulgariaEdinenGrazhdanskiNomer(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -278,6 +283,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 367)
+        assertTrue(count >= 406)
     }
 }

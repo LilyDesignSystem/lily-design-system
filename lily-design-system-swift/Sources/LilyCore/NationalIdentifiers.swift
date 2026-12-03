@@ -2,7 +2,7 @@
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P44-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
 // Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
-// Finnish, Czech and Slovak, Hungarian and Russian identifiers. The rest follow one family at a time.
+// Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish and Bulgarian identifiers. The rest follow one family at a time.
 
 /// Why a national identifier failed validation.
 public enum IdentifierReason: String, Sendable, Equatable {
@@ -299,5 +299,87 @@ public func validateRossiyaSnils(_ value: String) -> IdentifierResult {
         let sum = weightedSum(d, [9, 8, 7, 6, 5, 4, 3, 2, 1])
         let check = sum < 100 ? sum : sum % 101 == 100 ? 0 : sum % 101
         return check == pair(d, 9) ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The Belgian National Register Number: eleven digits, YYMMDD, a three-digit serial, and a two-digit check equal to 97 minus the
+/// first nine digits modulo 97, computed with a leading 2 for someone born in 2000 or later. The century is not written, so both
+/// are tried. A month or day of 00 is allowed for an unknown birth date; a month with 20 or 40 added is a bis number.
+public func validateBelgiqueRegistreNational(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 11) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        let month = pair(d, 2)
+        if month > 12 && !(20...32).contains(month) && !(40...52).contains(month) { return .invalid(.date) }
+        if pair(d, 4) > 31 { return .invalid(.date) }
+        if d[6] == 0 && d[7] == 0 && d[8] == 0 { return .invalid(.structure) }
+        let check = pair(d, 9)
+        let base = d.prefix(9).reduce(0) { $0 * 10 + $1 }
+        let expected = { (n: Int) in 97 - n % 97 }
+        return check == expected(base) || check == expected(2_000_000_000 + base) ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The Swiss AHV (social security) number: thirteen digits starting 756, the last an EAN-13 check.
+public func validateSchweizAhvNummer(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 13) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        guard d[0] == 7, d[1] == 5, d[2] == 6 else { return .invalid(.structure) }
+        let sum = d.prefix(12).enumerated().reduce(0) { $0 + $1.element * ($1.offset % 2 == 0 ? 1 : 3) }
+        return (10 - sum % 10) % 10 == d[12] ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The French NIR (social security number): 15 characters, a 13-character body (sex, birth year and month, department, commune,
+/// order; Corsica's department is 2A or 2B) and a two-digit key equal to 97 minus the body modulo 97, with 2A read as 19 and 2B as
+/// 18. Letters are upper-cased first, as the TypeScript does.
+public func validateFranceNir(_ value: String) -> IdentifierResult {
+    let c = Array(stripSeparators(value).uppercased().unicodeScalars)
+    let digit = { (u: Unicode.Scalar) in u.value >= 48 && u.value <= 57 }
+    guard !c.isEmpty, c.allSatisfy({ digit($0) || $0 == "A" || $0 == "B" }) else { return .invalid(.characters) }
+    guard c.count == 15 else { return .invalid(.length) }
+    let corsica = c[5] == "2" && (c[6] == "A" || c[6] == "B")
+    let shaped = c[0..<5].allSatisfy(digit) && (corsica || (digit(c[5]) && digit(c[6]))) && c[7..<15].allSatisfy(digit)
+    guard shaped else { return .invalid(.structure) }
+    // The body modulo 97, digit by digit, with 2A as 19 and 2B as 18.
+    var r = 0
+    for (i, u) in c.prefix(13).enumerated() {
+        let v: Int
+        if i == 6 && corsica { v = c[6] == "A" ? 9 : 8 }
+        else if i == 5 && corsica { v = 1 }
+        else { v = Int(u.value) - 48 }
+        r = (r * 10 + v) % 97
+    }
+    let key = (Int(c[13].value) - 48) * 10 + Int(c[14].value) - 48
+    return 97 - r == key ? .valid : .invalid(.checksum)
+}
+
+/// The Turkish citizen number (TC Kimlik): eleven digits, the first not 0, and two check digits.
+public func validateTurkiyeTcKimlikNumarasi(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 11) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        guard d[0] != 0 else { return .invalid(.structure) }
+        let odd = d[0] + d[2] + d[4] + d[6] + d[8]
+        let even = d[1] + d[3] + d[5] + d[7]
+        let tenth = ((odd * 7 - even) % 10 + 10) % 10
+        guard tenth == d[9] else { return .invalid(.checksum) }
+        return d.prefix(10).reduce(0, +) % 10 == d[10] ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The Bulgarian Uniform Civil Number (EGN): ten digits, YYMMDD with the century in the month (+20 for the 1800s, +40 for the
+/// 2000s), a three-digit serial and a check digit, the weighted sum 2 4 8 5 10 9 7 3 6 modulo 11 (a remainder of 10 gives 0).
+public func validateBulgariaEdinenGrazhdanskiNomer(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 10) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        let monthField = pair(d, 2)
+        let century = monthField > 40 ? 2000 : monthField > 20 ? 1800 : 1900
+        let month = monthField - (century == 2000 ? 40 : century == 1800 ? 20 : 0)
+        let day = pair(d, 4)
+        guard (1...12).contains(month), day >= 1, isCalendarDate(century + pair(d, 0), month, day) else { return .invalid(.date) }
+        return weightedSum(d, [2, 4, 8, 5, 10, 9, 7, 3, 6]) % 11 % 10 == d[9] ? .valid : .invalid(.checksum)
     }
 }

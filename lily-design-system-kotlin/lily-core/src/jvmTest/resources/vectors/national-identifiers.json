@@ -1,6 +1,6 @@
 {
   "module": "national-identifiers",
-  "description": "Validators from shared/national-identifiers.ts, as their ports reach them: stripSeparators, the NHS number, and the Luhn, weighted-sum and Verhoeff families (luhnValid, verhoeffValid, the Canadian SIN, the Dutch BSN, the Australian TFN and the Indian Aadhaar) and the first identifiers with a date in them (isCalendarDate, the Swedish personnummer, the Polish PESEL, the Norwegian fodselsnummer, the Estonian isikukood, the Finnish henkilotunnus, the Czech and Slovak rodne cislo), the Hungarian TAJ number and the Russian SNILS. A result is {valid: true} or {valid: false, reason}. Only ASCII digits count as digits; full-width digits are characters the scheme does not allow. Expected values are the TypeScript module's own output. isCalendarYearMonthDay is this module's isCalendarDate(year, month, day), renamed in the vectors because form-parts has an isCalendarDate(iso) and the runners dispatch by name.",
+  "description": "Validators from shared/national-identifiers.ts, as their ports reach them: stripSeparators, the NHS number, and the Luhn, weighted-sum and Verhoeff families (luhnValid, verhoeffValid, the Canadian SIN, the Dutch BSN, the Australian TFN and the Indian Aadhaar) and the first identifiers with a date in them (isCalendarDate, the Swedish personnummer, the Polish PESEL, the Norwegian fodselsnummer, the Estonian isikukood, the Finnish henkilotunnus, the Czech and Slovak rodne cislo), the Hungarian TAJ number, the Russian SNILS, the Belgian National Register Number, the Swiss AHV number, the French NIR, the Turkish TC Kimlik and the Bulgarian EGN. A result is {valid: true} or {valid: false, reason}. Only ASCII digits count as digits; full-width digits are characters the scheme does not allow. Expected values are the TypeScript module's own output. isCalendarYearMonthDay is this module's isCalendarDate(year, month, day), renamed in the vectors because form-parts has an isCalendarDate(iso) and the runners dispatch by name.",
   "cases": [
     {
       "fn": "stripSeparators",
@@ -961,6 +961,304 @@
       "expected": {
         "valid": false,
         "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85.07.30-033.28"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["01010112301"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85213012336"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85000012313"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85473012324"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85073003329"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85073000028"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85133003328"],
+      "expected": {
+        "valid": false,
+        "reason": "date"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["85073203328"],
+      "expected": {
+        "valid": false,
+        "reason": "date"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["8507300332"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateBelgiqueRegistreNational",
+      "args": ["8507300332X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateSchweizAhvNummer",
+      "args": ["756.1234.5678.97"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateSchweizAhvNummer",
+      "args": ["756.1234.5678.96"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateSchweizAhvNummer",
+      "args": ["757.1234.5678.97"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateSchweizAhvNummer",
+      "args": ["756.1234.5678.9"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateSchweizAhvNummer",
+      "args": ["756.1234.5678.9X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["184127645108946"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["284012A12345665"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["184122B12345627"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["284112a12345631"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["184127645108947"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["1841276451089"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["18412764510894X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["1841276C1089499"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["10000000146"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["10000000145"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["10000000156"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["00000000146"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["1000000014"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateTurkiyeTcKimlikNumarasi",
+      "args": ["1000000014X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["7523169263"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["0245123452"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["9922123456"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["7523169264"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["7513169263"],
+      "expected": {
+        "valid": false,
+        "reason": "date"
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["7502299263"],
+      "expected": {
+        "valid": false,
+        "reason": "date"
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["752316926"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateBulgariaEdinenGrazhdanskiNomer",
+      "args": ["752316926X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateFranceNir",
+      "args": ["18A127645108946"],
+      "expected": {
+        "valid": false,
+        "reason": "structure"
       }
     }
   ]
