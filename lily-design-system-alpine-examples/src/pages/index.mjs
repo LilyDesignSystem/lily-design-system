@@ -134,4 +134,16 @@ export const PAGES = [
         description:
             "Hints, inline errors and an error summary that takes focus, then a confirmation",
     },
+    {
+        slug: "dialog-flow",
+        title: "Dialog flow",
+        description:
+            "A confirm dialog, an alert dialog, a help drawer, and a session timeout that a late answer cannot undo",
+    },
+    {
+        slug: "file-upload-form",
+        title: "File upload form",
+        description:
+            "Choose files, remove any before sending, and a progress bar and confirmation for the upload",
+    },
 ];

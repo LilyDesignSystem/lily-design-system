@@ -1,0 +1,85 @@
+<div x-data="lilyDialogFlow">
+  <section class="section" aria-labelledby="delete-heading">
+    <h2 id="delete-heading">Delete an account</h2>
+    <!-- The tooltip shows on hover and on keyboard focus alike, and is the button's description either way. -->
+    <span class="tooltip-wrapper" @mouseenter="tip = true" @mouseleave="tip = false" @focusin="tip = true" @focusout="tip = false">
+      <button type="button" class="button" x-ref="deleteButton" aria-describedby="delete-tooltip" :disabled="deleted" @click="$refs.confirm.showModal()">Delete account</button>
+      <span class="tooltip" role="tooltip" id="delete-tooltip" x-show="tip">Opens a confirmation dialog</span>
+    </span>
+    <dialog class="dialog" aria-labelledby="confirm-title" x-ref="confirm">
+      <h3 id="confirm-title">Delete your account?</h3>
+      <p>This action cannot be undone. All your data will be permanently removed (not really: this is an example).</p>
+      <button type="button" class="button" @click="$refs.confirm.close()">Cancel</button>
+      <button type="button" class="button" @click="$refs.confirm.close(); deleted = true">Delete permanently</button>
+    </dialog>
+    <p role="status" x-text="deleted ? 'Account has been deleted.' : ''"></p>
+  </section>
+
+  <section class="section" aria-labelledby="warning-heading">
+    <h2 id="warning-heading">A warning that needs an answer</h2>
+    <button type="button" class="button" @click="$refs.alert.showModal()">Show session warning</button>
+    <dialog class="alert-dialog" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-message" x-ref="alert">
+      <h3 id="alert-title">Session expiring</h3>
+      <p id="alert-message">Your session will expire in 5 minutes. Save your work to avoid losing changes.</p>
+      <button type="button" class="button" @click="$refs.alert.close()">Dismiss</button>
+    </dialog>
+  </section>
+
+  <section class="section" aria-labelledby="help-heading">
+    <h2 id="help-heading">Help</h2>
+    <!-- A drawer is a modal <dialog> opened with showModal(): the page behind is inert and Escape closes it. -->
+    <button type="button" class="button" @click="$refs.drawer.showModal()">Open help panel</button>
+    <dialog class="drawer" aria-labelledby="drawer-title" x-ref="drawer">
+      <h3 id="drawer-title">Need help?</h3>
+      <ul>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#api">API reference</a></li>
+      </ul>
+      <button type="button" class="button" @click="$refs.drawer.close()">Close</button>
+    </dialog>
+  </section>
+
+  <h2 id="session-timeout-heading">Session timeout</h2>
+  <section class="session-timeout-example" aria-labelledby="session-timeout-heading" :data-session-ready="ready ? '' : null">
+    <p>
+      An invented session of two minutes. The warning opens with one minute left. Choose what the simulated service answers when
+      you ask to stay signed in.
+    </p>
+    <p>
+      <label for="session-response">The service will</label>
+      <select id="session-response" class="select" x-model="response">
+        <option value="accept">accept after 2 seconds</option>
+        <option value="refuse">refuse after 2 seconds</option>
+        <option value="late">accept after 90 seconds, too late</option>
+      </select>
+    </p>
+    <p>
+      <label for="session-notes">Notes</label>
+      <textarea id="session-notes" class="textarea" rows="3"></textarea>
+    </p>
+    <p class="session-timeout-status" role="status" x-text="extended"></p>
+  </section>
+
+  <!-- TimeoutDialog (tasks.md P58-T2): a modal alert dialog while the warning is open, named by whichever heading shows. This
+       component owns the clock, the words and the renewal, and stops Escape from dismissing it. -->
+  <dialog class="timeout-dialog" role="alertdialog" x-ref="timeout" @cancel.prevent
+    :aria-labelledby="ended === null ? 'session-timeout-title' : 'session-timeout-ended-title'"
+    :aria-describedby="ended === null ? 'session-timeout-message' : 'session-timeout-ended-message'">
+    <div class="session-timeout-warning" x-show="ended === null">
+      <h2 id="session-timeout-title">You will be signed out soon</h2>
+      <p id="session-timeout-message">
+        You will be signed out in <span class="session-timeout-countdown" x-text="countdown()"></span>.
+        <strong class="session-timeout-refused" x-show="refused">Your session could not be extended. Copy your notes somewhere safe before the time runs out.</strong>
+      </p>
+      <button type="button" class="button" :disabled="renewing" @click="stay()" x-text="renewing ? 'Asking to extend your session…' : 'Stay signed in'"></button>
+      <button type="button" class="button" @click="signOut()">Sign out</button>
+    </div>
+    <div class="session-timeout-ended" x-show="ended !== null">
+      <h2 id="session-timeout-ended-title">You have been signed out</h2>
+      <p id="session-timeout-ended-message" x-text="ended === null ? '' : 'Your session ended at ' + clock(ended) + '. Nothing was sent.'"></p>
+      <button type="button" class="button" @click="start()">Start a new session</button>
+    </div>
+    <p class="session-timeout-announcement" role="status" x-text="announcement"></p>
+  </dialog>
+</div>

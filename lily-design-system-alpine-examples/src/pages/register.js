@@ -21,6 +21,8 @@ import pageLayout from "./page-layout.js";
 import dashboard from "./dashboard.js";
 import settingsPage from "./settings-page.js";
 import contactForm from "./contact-form.js";
+import dialogFlow from "./dialog-flow.js";
+import fileUploadForm from "./file-upload-form.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -46,6 +48,8 @@ export default function registerPages(Alpine) {
         dashboard,
         settingsPage,
         contactForm,
+        dialogFlow,
+        fileUploadForm,
     ])
         page(Alpine);
 }

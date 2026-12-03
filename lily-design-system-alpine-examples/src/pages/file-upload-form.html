@@ -1,0 +1,32 @@
+<form class="form" aria-label="File upload" x-data="lilyFileUpload" @submit.prevent="upload()">
+  <div class="alert" role="alert" data-type="success" x-show="done">
+    <h2>Upload complete</h2>
+    <p x-text="uploadedWords()"></p>
+  </div>
+
+  <div class="field">
+    <label class="label" for="file-input">Select files</label>
+    <span class="hint" id="file-input-hint">PDF, Word or plain-text documents. Nothing leaves this page.</span>
+    <input class="file-input" type="file" id="file-input" aria-describedby="file-input-hint" accept=".pdf,.doc,.docx,.txt" multiple :disabled="uploading || done" @change="add($event.target)" />
+  </div>
+
+  <template x-if="files.length > 0">
+    <div>
+      <h2>Selected files</h2>
+      <ul>
+        <template x-for="(f, i) in files" :key="f.name + i">
+          <li>
+            <span x-text="f.name"></span> <span class="badge" x-text="size(f.size)"></span>
+            <template x-if="!uploading && !done">
+              <button type="button" class="button" @click="files.splice(i, 1)">Remove<span class="screen-reader-span" x-text="' ' + f.name"></span></button>
+            </template>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </template>
+
+  <progress class="progress" aria-label="Upload progress" max="100" :value="progress" x-show="uploading || done" x-text="progress + '%'"></progress>
+
+  <button class="button" type="submit" :disabled="files.length === 0 || uploading || done" x-text="uploading ? 'Uploading…' : 'Upload files'"></button>
+</form>
