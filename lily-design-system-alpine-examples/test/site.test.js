@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { buildSite, catalog } from "../build.mjs";
+import { PAGES } from "../src/pages/index.mjs";
 
 // One row per component in the canonical catalog.
 const components = readFileSync(new URL("../../components.tsv", import.meta.url), "utf8")
@@ -75,7 +76,15 @@ describe("every page", () => {
     });
 
     test("writes the page count it reports", () => {
-        expect(pages).toBe(1 + 1 + components + 1 + 4);
+        // Home, the components index, one page per component, the helpers index, four helper pages, and the composed pages.
+        expect(pages).toBe(1 + 1 + components + 1 + 4 + PAGES.length);
+    });
+
+    test("writes every composed page, with its title as the heading", () => {
+        for (const p of PAGES) {
+            const html = readFileSync(join(out, p.slug, "index.html"), "utf8");
+            expect(html).toContain(`<h1 id="page-heading">${p.title}</h1>`);
+        }
     });
 });
 
