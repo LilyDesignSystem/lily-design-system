@@ -7,6 +7,9 @@ allowBuilds:
 # below the 7.0.5 GHSA fix; the 7.x line has no breaking API change
 # relevant to mocha's usage, so overriding is safe.
 overrides:
+  # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
+  "glob@>=13.0.5 <14.0.6": "^14.0.6"
   "minimatch@10": "^11.0.1"
   serialize-javascript: "7.1.3"
   "basic-ftp": "^6.2.6"

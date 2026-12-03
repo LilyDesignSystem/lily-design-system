@@ -1,2 +1,5 @@
 overrides:
-  "minimatch@10": "^11.0.1"
+  # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
+  "minimatch@>=11.0.0 <11.0.8": "^11.0.10"
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
+  "minimatch@10": "^11.0.10"

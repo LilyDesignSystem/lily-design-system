@@ -9,5 +9,7 @@ allowBuilds:
 # (^0.27.0 || ^0.28.0) already accepts 0.28.x, so pinning everyone
 # to one patched version is safe.
 overrides:
+  # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
+  "glob@>=13.0.5 <14.0.6": "^14.0.6"
   "minimatch@10": "^11.0.1"
   esbuild: "0.28.2"

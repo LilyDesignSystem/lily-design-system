@@ -9,6 +9,9 @@ allowBuilds:
 # the only thing sockjs uses -- is stable across the 8-11 line, so
 # overriding straight to the patched major is safe.
 overrides:
+  # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
+  "terser@>=5.0.0 <5.51.3": "^5.51.4"
+  "http-proxy-middleware@>=4.0.0-beta.0 <4.2.1": "^4.2.1"
   "minimatch@<11.0.1": "^11.0.1"
   vite: "8.3.5"
   uuid: "11.1.1"

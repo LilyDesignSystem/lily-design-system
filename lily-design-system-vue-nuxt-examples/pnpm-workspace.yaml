@@ -9,6 +9,10 @@ minimumReleaseAgeExclude:
   - "@lilydesignsystem/vue-text-size-picker@0.1.2"
   - "@lilydesignsystem/vue-theme-picker@0.1.2 || 0.4.0"
 overrides:
+  # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
+  "node-forge@<1.4.4": "^1.4.4"
+  "terser@>=5.0.0 <5.51.3": "^5.51.4"
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
   # tar 7.x has high-severity symlink-escape advisories fixed only in 8.0.0 (GHSA-25mm-r35j-6hgm and
   # others, 2026-12-02); it arrives through @mapbox/node-pre-gyp under nitro's file tracing.
   "tar@<8": "^8.0.2"
