@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** `chat-composer`'s button stops a reply when `busy` turns on after the first render. Solid sets an event handler once, so the handler chosen by `busy` at render time never became Stop; the button now reads `busy` when it is pressed (tasks.md P22-T29).
+
 ## 0.6.0 — 2026-12-01 (behaviour changes; published under `next`)
 
 - **Behaviour change:** `currency-input` takes an optional `locale` and reads the typed text with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5), refusing decimals the currency does not have (JPY). Text that cannot be read now stays on screen as typed, gives no value and sets `data-amount-invalid` ("not-a-number" or "decimals"), where it used to be emptied (tasks.md P54-T2). The reading is `readCurrencyText` in the new `amount-text` module.

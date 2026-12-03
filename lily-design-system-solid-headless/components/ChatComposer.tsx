@@ -107,7 +107,11 @@ export default function ChatComposer(props: ChatComposerProps) {
                 type={p.busy ? "button" : "submit"}
                 data-state={attr(p.busy ? "stop" : "send")}
                 disabled={p.disabled || (!p.busy && empty())}
-                onClick={p.busy ? () => p.onStop?.() : undefined}
+                // Read busy when pressed: Solid sets an event handler once, so a handler chosen by busy at render time would
+                // never become Stop when a reply starts after the first render (found by the chat-interface example, P22-T29).
+                onClick={() => {
+                    if (p.busy) p.onStop?.();
+                }}
             >
                 <span class="chat-composer-button-label">{p.busy ? p.stopLabel : p.sendLabel}</span>
             </button>

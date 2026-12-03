@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { createSignal, flush } from "solid-js";
 import { render, screen, fireEvent } from "./test-utils";
 import ChatComposer from "./ChatComposer";
 
@@ -98,6 +99,33 @@ describe("ChatComposer", () => {
         expect(onStop).toHaveBeenCalledTimes(1);
         fireEvent.keyDown(ta, { key: "Enter" });
         expect(onSend).not.toHaveBeenCalled();
+    });
+
+    it("stop works when busy turns on after the first render, and the button sends again when it turns off", () => {
+        const [busy, setBusy] = createSignal(false);
+        const onSend = vi.fn();
+        const onStop = vi.fn();
+        const { container } = render(() => (
+            <ChatComposer
+                {...LABELS}
+                value="x"
+                busy={busy()}
+                onSend={onSend}
+                onStop={onStop}
+            />
+        ));
+        const b = container.querySelector("button")!;
+        setBusy(true);
+        flush();
+        expect(b.getAttribute("data-state")).toBe("stop");
+        fireEvent.click(b);
+        expect(onStop).toHaveBeenCalledTimes(1);
+        expect(onSend).not.toHaveBeenCalled();
+        setBusy(false);
+        flush();
+        fireEvent.click(b);
+        expect(onStop).toHaveBeenCalledTimes(1);
+        expect(onSend).toHaveBeenCalledWith("x");
     });
 
     it("rows follow the number of lines, clamped to minRows and maxRows", () => {
