@@ -1,0 +1,113 @@
+@page "/results-inbox"
+@inject IJSRuntime JS
+<PageTitle>Results inbox — Lily Blazor examples</PageTitle>
+
+@*
+    A results inbox (tasks.md P53-T1, P53-T11), ported from the SvelteKit reference as in the React app. Each flag, priority and review
+    state is in words; results are chosen with checkboxes and acted on together, and the select-all box shows "some" as its mixed
+    state (set through headlessInterop.setIndeterminate after each render). e2e/results-inbox.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Results inbox</h1>
+<p>
+    Results waiting for a clinician to review. Each flag, priority and review state is written in words; choose results with the
+    checkboxes and act on them together.
+</p>
+
+<p class="results-inbox-coverage">
+    Example General Practice (invented), results received today: @results.Count, oldest first; @results.Count(r => r.ReviewedBy is null) not yet reviewed. Results for other practices and earlier days are not in this list.
+</p>
+
+<div class="results-inbox-actions" role="group" aria-label="Actions on the selected results">
+    <button type="button" class="button" disabled="@(!ready)" @onclick="MarkReviewed">Mark selected as reviewed</button>
+    <button type="button" class="button" disabled="@(!ready)" @onclick="MarkUrgent">Mark selected as urgent</button>
+</div>
+<p class="results-inbox-summary" role="status">@summary</p>
+
+<div class="horizontal-scroller" role="region" aria-label="Results waiting for review" tabindex="0">
+    <table class="table" aria-label="Results waiting for review">
+        <thead>
+            <tr>
+                <th scope="col"><input id="results-select-all" type="checkbox" aria-label="Select all results" disabled="@(!ready)" checked="@AllSelected" @onchange="SelectAll" /></th>
+                <th scope="col">Patient</th>
+                <th scope="col">Result</th>
+                <th scope="col">Received</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Review</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in results)
+            {
+                <tr data-priority="@r.Priority" data-reviewed="@(r.ReviewedBy is null ? null : "")">
+                    <td><input type="checkbox" aria-label="@($"Select {r.Test} for {r.Patient}")" disabled="@(!ready)" checked="@selected.Contains(r.Id)" @onchange="e => Toggle(r.Id, e.Value is true)" /></td>
+                    <th scope="row">@r.Patient<br />Born @r.Born, NHS number @r.Number</th>
+                    <td>@(r.Test): <ObservationView Value="@r.Value" Unit="@r.Unit" Interpretation="@r.Interpretation" FlagLabel="@(r.FlagLabel.Length > 0 ? r.FlagLabel : null)" Range="@r.Range" /></td>
+                    <td><time datetime="@r.Received">@r.ReceivedLabel</time></td>
+                    <td>@PriorityWords[r.Priority]</td>
+                    <td>@(r.ReviewedBy is null ? "Not reviewed" : $"Reviewed by {r.ReviewedBy}")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private sealed record Result(string Id, string Patient, string Born, string Number, string Test, string Value, string Unit, string Interpretation,
+        string FlagLabel, string Range, string Received, string ReceivedLabel, string Priority, string? ReviewedBy = null);
+    private static readonly Dictionary<string, string> PriorityWords = new() { ["routine"] = "Routine", ["urgent"] = "Urgent" };
+    // The reviewer is the signed-in clinician; the time is when the button was pressed. Both are the application's.
+    private const string Reviewer = "Dr A. Rahman";
+
+    private List<Result> results =
+    [
+        new("r1", "JONES, Mary", "4 Mar 1958", "943 476 5919", "Potassium", "5.9", "mmol/L", "H", "High", "3.5–5.3", "2026-11-20T08:12", "08:12", "urgent"),
+        new("r2", "OKAFOR, Chidi", "12 Jul 1990", "943 476 5870", "Haemoglobin", "131", "g/L", "N", "", "130–170", "2026-11-20T08:40", "08:40", "routine"),
+        new("r3", "NGUYEN, Linh", "30 Sep 1977", "943 476 5900", "Sodium", "128", "mmol/L", "L", "Low", "133–146", "2026-11-20T09:05", "09:05", "routine"),
+    ];
+    private List<string> selected = [];
+    private string summary = string.Empty;
+    private bool AllSelected => selected.Count == results.Count;
+
+    private void Toggle(string id, bool on) => selected = on ? [.. selected, id] : selected.Where(x => x != id).ToList();
+    private void SelectAll(ChangeEventArgs e) => selected = e.Value is true ? results.Select(r => r.Id).ToList() : [];
+
+    private void MarkReviewed()
+    {
+        if (selected.Count == 0)
+        {
+            summary = "Select at least one result first.";
+            return;
+        }
+        const string at = "09:30";
+        results = results.Select(r => selected.Contains(r.Id) ? r with { ReviewedBy = $"{Reviewer} at {at}" } : r).ToList();
+        summary = $"{selected.Count} marked as reviewed.";
+        selected = [];
+    }
+
+    private void MarkUrgent()
+    {
+        if (selected.Count == 0)
+        {
+            summary = "Select at least one result first.";
+            return;
+        }
+        results = results.Select(r => selected.Contains(r.Id) ? r with { Priority = "urgent" } : r).ToList();
+        summary = $"{selected.Count} marked as urgent.";
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        // The select-all box shows "some" as its mixed state, which a screen reader announces as "mixed".
+        await JS.InvokeVoidAsync("headlessInterop.setIndeterminate", "results-select-all", selected.Count > 0 && !AllSelected);
+    }
+}

@@ -1,0 +1,114 @@
+@page "/flow-board"
+<PageTitle>Clinic flow board — Lily Blazor examples</PageTitle>
+
+@*
+    A clinic flow board (tasks.md P53-T1, P53-T11), ported from the SvelteKit reference as in the React app. Every status is in words,
+    an overdue wait says so, nothing blinks, and the board changes only when Refresh is pressed; the list names its scope.
+    e2e/flow-board.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Clinic flow board</h1>
+<p>
+    Today's appointments in one clinic. Every status is written in words, an overdue wait says so, nothing blinks, and the board
+    changes only when you ask it to.
+</p>
+
+@* The list names its scope (P53-T11): a list that differs from another, or is empty, says what it covered. *@
+<p class="flow-board-coverage">
+    Riverside Clinic outpatients (invented), today only: @appointments.Count appointments, in time order; @appointments.Count(a => a.Status == "arrived") waiting. Updated only when you press Refresh.
+</p>
+
+<button type="button" class="button" disabled="@(!ready)" @onclick="Refresh">Refresh</button>
+<p class="flow-board-summary" role="status">@summary</p>
+
+<div class="horizontal-scroller" role="region" aria-label="Today's appointments" tabindex="0">
+    <table class="table" aria-label="Today's appointments">
+        <thead>
+            <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Patient</th>
+                <th scope="col">Status</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Room</th>
+                <th scope="col">Time in status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in appointments)
+            {
+                <tr data-status="@a.Status" data-priority="@a.Priority" data-overdue="@(Overdue(a) ? "" : null)">
+                    <td><time datetime="@a.Time">@a.TimeLabel</time></td>
+                    <th scope="row">@a.Patient<br />Born @a.Born, NHS number @a.Number</th>
+                    <td>
+                        @StatusWords[a.Status]
+                        @if (Overdue(a))
+                        {
+                            <br /><strong>Waiting over @OverdueAfter minutes</strong>
+                        }
+                    </td>
+                    <td>@PriorityWords[a.Priority]</td>
+                    <td>@(a.Room.Length > 0 ? a.Room : "Not yet given")</td>
+                    <td>
+                        @if (a.Status is "arrived" or "in-room")
+                        {
+                            <DurationView Value="@($"{a.Minutes} minutes")" Duration="@($"PT{a.Minutes}M")" />
+                        }
+                        else
+                        {
+                            @("Not applicable")
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private sealed record Appointment(string Time, string TimeLabel, string Patient, string Born, string Number, string Status, string Priority, string Room, int Minutes);
+    private static readonly Dictionary<string, string> StatusWords = new()
+    {
+        ["booked"] = "Booked",
+        ["arrived"] = "Arrived, waiting",
+        ["in-room"] = "In the consulting room",
+        ["done"] = "Seen",
+    };
+    private static readonly Dictionary<string, string> PriorityWords = new() { ["routine"] = "Routine", ["urgent"] = "Urgent" };
+    // Waiting longer than this is overdue; the clinic sets the rule, the page only shows it.
+    private const int OverdueAfter = 20;
+    private static bool Overdue(Appointment a) => a.Status == "arrived" && a.Minutes > OverdueAfter;
+
+    private List<Appointment> appointments =
+    [
+        new("2026-11-17T09:00", "09:00", "JONES, Mary", "4 Mar 1958", "943 476 5919", "done", "routine", "Room 1", 0),
+        new("2026-11-17T09:20", "09:20", "OKAFOR, Chidi", "12 Jul 1990", "943 476 5870", "in-room", "urgent", "Room 2", 12),
+        new("2026-11-17T09:40", "09:40", "NGUYEN, Linh", "30 Jan 2001", "943 476 5845", "arrived", "routine", "", 25),
+        new("2026-11-17T10:00", "10:00", "SINGH, Harpreet", "18 Sep 1972", "943 476 5921", "booked", "routine", "", 0),
+    ];
+    private string summary = string.Empty;
+
+    // A refresh stands in for new data from the clinic system: it arrives when asked for, never on a timer.
+    private void Refresh()
+    {
+        appointments = appointments.Select(a => a.Status switch
+        {
+            "booked" => a with { Status = "arrived", Minutes = 1 },
+            "arrived" => a with { Minutes = a.Minutes + 5 },
+            _ => a,
+        }).ToList();
+        summary = $"Updated: {appointments.Count(a => a.Status == "arrived")} waiting, {appointments.Count(Overdue)} waiting over {OverdueAfter} minutes";
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

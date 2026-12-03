@@ -1,0 +1,125 @@
+@page "/ward-board"
+@inject IJSRuntime JS
+<PageTitle>Ward board — Lily Blazor examples</PageTitle>
+
+@*
+    A ward board (tasks.md P53-T1), ported from the SvelteKit reference as in the React app. Each bed's state is in words, and
+    changes are summarised in one status line instead of being announced one cell at a time. The 06:00 snapshot is a separate,
+    read-only view that nothing on the current board can change; focus moves to its heading and back to the button that opened it.
+    e2e/ward-board.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Ward board</h1>
+<p>
+    A ward board. Each bed's state is written in words, and changes are summarised in one status line instead of being announced one
+    cell at a time.
+</p>
+
+@if (view == "current")
+{
+    <p><button type="button" class="button" id="ward-board-snapshot-opener" disabled="@(!ready)" @onclick="@(() => Show("snapshot"))">View the 06:00 snapshot</button></p>
+    <p class="ward-board-scope">Ward 7, Riverside Hospital (invented), now. Other wards are not shown.</p>
+    <p class="ward-board-summary" role="status">@Summarise(beds)</p>
+    @BedTable("Beds on Ward 7", beds)
+    <button type="button" class="button" disabled="@(!ready)" @onclick="FinishCleaning">Mark cleaning finished</button>
+}
+else
+{
+    <section class="ward-board-snapshot" aria-labelledby="ward-board-snapshot-heading" data-read-only="">
+        <h2 id="ward-board-snapshot-heading" tabindex="-1">@SnapshotWard as it was at <time datetime="@SnapshotAt">@SnapshotAtWords</time></h2>
+        <p>A snapshot: read-only, and not the current state of the ward.</p>
+        <p class="ward-board-snapshot-summary">@Summarise(Snapshot)</p>
+        @BedTable($"Beds on {SnapshotWard} at {SnapshotAtWords}", Snapshot)
+        <p><button type="button" class="button" @onclick="@(() => Show("current"))">Return to the current board</button></p>
+    </section>
+}
+
+@code {
+    private sealed record Bed(string Name, string State, string Patient, int? Score = null, string? Band = null);
+    private static readonly Dictionary<string, string> StateWords = new() { ["occupied"] = "Occupied", ["free"] = "Free", ["cleaning"] = "Being cleaned" };
+    private static readonly Dictionary<string, string> BandWords = new() { ["low"] = "Low", ["medium"] = "Medium", ["high"] = "High" };
+    private static string Summarise(IReadOnlyList<Bed> list) =>
+        $"{list.Count(b => b.State == "free")} free, {list.Count(b => b.State == "cleaning")} being cleaned, of {list.Count} beds";
+
+    // Invented. Immutable records in a read-only list, so nothing on the current board can change it.
+    private const string SnapshotWard = "Ward 7", SnapshotAt = "2026-11-14T06:00", SnapshotAtWords = "14 November 2026, 06:00";
+    private static readonly IReadOnlyList<Bed> Snapshot = Array.AsReadOnly(new Bed[]
+    {
+        new("Bed 1", "occupied", "JONES, Mary", 2, "low"),
+        new("Bed 2", "occupied", "OKAFOR, Chidi", 3, "low"),
+        new("Bed 3", "cleaning", ""),
+        new("Bed 4", "occupied", "EXAMPLE, Alexander", 0, "low"),
+    });
+
+    private List<Bed> beds =
+    [
+        new("Bed 1", "occupied", "JONES, Mary", 1, "low"),
+        new("Bed 2", "occupied", "OKAFOR, Chidi", 6, "medium"),
+        new("Bed 3", "cleaning", ""),
+        new("Bed 4", "free", ""),
+    ];
+    private string view = "current";
+
+    private RenderFragment BedTable(string label, IReadOnlyList<Bed> list) => @<div class="horizontal-scroller" role="region" aria-label="@label" tabindex="0">
+        <table class="table" aria-label="@label">
+            <thead>
+                <tr>
+                    <th scope="col">Bed</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Patient</th>
+                    <th scope="col">Early warning score</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var bed in list)
+                {
+                    <tr data-state="@bed.State">
+                        <th scope="row">@bed.Name</th>
+                        <td>@StateWords[bed.State]</td>
+                        <td>@(bed.Patient.Length > 0 ? bed.Patient : "None")</td>
+                        <td>
+                            @if (bed.Score is { } score && bed.Band is { } band)
+                            {
+                                <EarlyWarningScoreView System="NEWS2" Score="@score.ToString()" Band="@band" BandLabel="@BandWords[band]" />
+                            }
+                            else
+                            {
+                                @("Not applicable")
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>;
+
+    // Focus follows a change of view the person asked for, never the first render.
+    private void Show(string next)
+    {
+        view = next;
+        pendingFocusId = next == "snapshot" ? "ward-board-snapshot-heading" : "ward-board-snapshot-opener";
+    }
+
+    private void FinishCleaning() => beds = beds.Select(b => b.State == "cleaning" ? b with { State = "free" } : b).ToList();
+
+    // Focus moves once the next render is on the page.
+    private string? pendingFocusId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        if (pendingFocusId is { } id)
+        {
+            pendingFocusId = null;
+            await JS.InvokeVoidAsync("headlessInterop.focusById", id);
+        }
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+}

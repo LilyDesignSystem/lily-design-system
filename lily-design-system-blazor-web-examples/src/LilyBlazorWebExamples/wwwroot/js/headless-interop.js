@@ -78,4 +78,10 @@ window.headlessInterop = {
             );
         });
     },
+
+    // A checkbox's mixed state ("some selected") is a property only script can set.
+    setIndeterminate: function (id, on) {
+        var el = document.getElementById(id);
+        if (el) el.indeterminate = on;
+    },
 };
