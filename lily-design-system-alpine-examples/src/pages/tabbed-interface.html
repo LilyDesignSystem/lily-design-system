@@ -1,0 +1,29 @@
+<div x-data="lilyTabbedInterface">
+  <!-- The WAI-ARIA tabs pattern with automatic activation: one tab in the Tab order; Left, Right, Home and End move and select. -->
+  <div class="tab-bar" role="tablist" aria-label="Notification filters" @keydown="tabKey($event)">
+    <template x-for="(t, i) in tabs" :key="t.id">
+      <button type="button" class="tab-bar-button" role="tab" :id="'tab-' + t.id" :aria-selected="String(i === selected)" :aria-controls="'panel-' + t.id" :tabindex="i === selected ? 0 : -1" @click="selected = i">
+        <span x-text="t.label"></span><template x-if="t.id === 'unread'"><span> <span class="badge" data-type="warning" x-text="unread().length"></span></span></template>
+      </button>
+    </template>
+  </div>
+  <template x-for="(t, i) in tabs" :key="t.id">
+    <div role="tabpanel" :id="'panel-' + t.id" :aria-labelledby="'tab-' + t.id" tabindex="0" x-show="i === selected">
+      <!-- An accordion on the WAI-ARIA pattern: each heading holds a button that shows or hides its own section. -->
+      <div class="accordion-list">
+        <template x-for="n in (t.id === 'unread' ? unread() : notes)" :key="t.id + n.id">
+          <div class="accordion-list-item">
+            <h3>
+              <button type="button" :id="t.id + '-' + n.id + '-button'" :aria-expanded="String(isOpen(t.id, n.id))" :aria-controls="t.id + '-' + n.id + '-section'" @click="toggle(t.id, n.id)">
+                <span x-text="n.title"></span><template x-if="n.unread"><span>, <span class="badge" data-type="info">new</span></span></template>, <span class="badge" :data-type="n.kind[0]" x-text="n.kind[1]"></span>
+              </button>
+            </h3>
+            <div role="region" :id="t.id + '-' + n.id + '-section'" :aria-labelledby="t.id + '-' + n.id + '-button'" x-show="isOpen(t.id, n.id)">
+              <p x-text="n.body"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+</div>

@@ -25,6 +25,8 @@ import dialogFlow from "./dialog-flow.js";
 import fileUploadForm from "./file-upload-form.js";
 import navigationAndMenus from "./navigation-and-menus.js";
 import ratingAndFeedback from "./rating-and-feedback.js";
+import searchAndFilter from "./search-and-filter.js";
+import tabbedInterface from "./tabbed-interface.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -54,6 +56,8 @@ export default function registerPages(Alpine) {
         fileUploadForm,
         navigationAndMenus,
         ratingAndFeedback,
+        searchAndFilter,
+        tabbedInterface,
     ])
         page(Alpine);
 }

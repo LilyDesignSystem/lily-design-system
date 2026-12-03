@@ -1,0 +1,47 @@
+<div x-data="lilySearchAndFilter">
+  <form role="search" aria-label="Products" @submit.prevent>
+    <label for="search-input">Search products by name</label>
+    <input class="search-input" type="search" id="search-input" autocomplete="off" x-model="query" />
+  </form>
+
+  <h2 id="filter-heading">Filter by category</h2>
+  <!-- The WAI-ARIA combobox pattern (list autocomplete): the input owns the listbox; Down and Up move the active option, which
+       stays in the input's focus (aria-activedescendant); Enter adds it as a filter; Escape closes the list. -->
+  <div class="combobox">
+    <label for="combo-input">Category</label>
+    <input class="text-input" type="text" id="combo-input" role="combobox" autocomplete="off" aria-autocomplete="list"
+      aria-controls="combo-listbox" :aria-expanded="String(listOpen())" :aria-activedescendant="listOpen() && activeOption >= 0 ? 'combo-option-' + activeOption : null"
+      x-model="typed" @input="activeOption = -1; dismissed = false" @keydown="comboKey($event)" @blur="dismissed = true" />
+    <ul role="listbox" id="combo-listbox" aria-label="Categories" x-show="listOpen()">
+      <template x-for="(c, i) in suggestions()" :key="c">
+        <li role="option" :id="'combo-option-' + i" :aria-selected="String(i === activeOption)" @mousedown.prevent="add(c)" x-text="c"></li>
+      </template>
+    </ul>
+  </div>
+
+  <div class="tag-group" role="group" aria-label="Active filters" x-show="tags.length > 0">
+    <template x-for="tag in tags" :key="tag">
+      <span class="tag"><span x-text="tag"></span> <button type="button" @click="remove(tag)">Remove<span class="screen-reader-span" x-text="' filter ' + tag"></span></button></span>
+    </template>
+  </div>
+
+  <h2 id="results-heading">Results</h2>
+  <p role="status" x-text="countWords()"></p>
+  <div class="horizontal-scroller" role="region" aria-label="Product catalogue, scrolls sideways" tabindex="0">
+    <table class="data-table" aria-label="Product catalogue">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th></tr>
+      </thead>
+      <tbody>
+        <template x-for="p in results()" :key="p.id">
+          <tr>
+            <th scope="row" x-text="p.name"></th>
+            <td x-text="p.category"></td>
+            <td x-text="price(p)"></td>
+            <td><span class="badge" :data-type="stock[p.status][0]" x-text="stock[p.status][1]"></span></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>

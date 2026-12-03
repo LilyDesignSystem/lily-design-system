@@ -158,4 +158,15 @@ export const PAGES = [
         description:
             "Star, face and recommendation ratings as native radio groups, and a summary of what was sent",
     },
+    {
+        slug: "search-and-filter",
+        title: "Search and filter",
+        description:
+            "A product search, a keyboard category combobox, removable filter tags and a counted result table",
+    },
+    {
+        slug: "tabbed-interface",
+        title: "Tabbed interface",
+        description: "Tabs on the WAI-ARIA pattern, each panel an accordion of notifications",
+    },
 ];
