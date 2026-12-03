@@ -4,7 +4,7 @@
 const SIZE = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
 
 export default (Alpine) =>
-    Alpine.data("lilyFileUpload", () => ({
+    Alpine.data("lilyFileUploadForm", () => ({
         files: [],
         uploading: false,
         done: false,

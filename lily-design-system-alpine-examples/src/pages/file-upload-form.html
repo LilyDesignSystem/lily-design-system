@@ -1,4 +1,4 @@
-<form class="form" aria-label="File upload" x-data="lilyFileUpload" @submit.prevent="upload()">
+<form class="form" aria-label="File upload" x-data="lilyFileUploadForm" @submit.prevent="upload()">
   <div class="alert" role="alert" data-type="success" x-show="done">
     <h2>Upload complete</h2>
     <p x-text="uploadedWords()"></p>
