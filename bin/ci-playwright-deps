@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# bin/ci-playwright-deps — install Playwright's browsers or their OS packages in CI, surviving a slow Ubuntu mirror.
+#
+# Usage (from an app directory, in a workflow step): bin/ci-playwright-deps install --with-deps chromium firefox webkit
+#                                                  bin/ci-playwright-deps install-deps chromium
+#
+# Each try gets 6 minutes. A slow mirror (2026-12-02 and 03: 152 MB at about 100 KB/s) used to fail the step, because a try killed
+# by timeout left its root apt-get downloading and holding the dpkg lock, so the next two tries only waited on that lock. Now a
+# stalled try's apt-get is stopped once nothing is unpacking (dpkg is never interrupted), apt keeps the packages it has already
+# fetched, and the next try resumes from them on Ubuntu's main archive instead of the runner's mirror.
+set -uo pipefail
+
+[ $# -gt 0 ] || { echo "usage: bin/ci-playwright-deps install --with-deps BROWSER... | install-deps BROWSER..." >&2; exit 2; }
+echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout > /dev/null
+
+for try in 1 2 3; do
+    timeout 360 pnpm exec playwright "$@" && exit 0
+    echo "bin/ci-playwright-deps: playwright $* try $try failed or stalled"
+    # Let an unpack finish, then stop the download the killed try left behind.
+    while pgrep -x dpkg > /dev/null; do sleep 5; done
+    sudo pkill -x apt-get || true
+    sleep 5
+    if [ "$try" = 1 ] && [ -f /etc/apt/apt-mirrors.txt ]; then
+        echo "bin/ci-playwright-deps: the next tries use http://archive.ubuntu.com/ubuntu/"
+        printf 'http://archive.ubuntu.com/ubuntu/\n' | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
+    fi
+done
+exit 1

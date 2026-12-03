@@ -292,30 +292,14 @@ jobs:
         working-directory: lily-design-system-svelte-sveltekit-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
-            echo "playwright install --with-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install --with-deps chromium firefox webkit'
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-svelte-sveltekit-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
-            echo "playwright install-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install-deps chromium firefox webkit'
       # Accessibility, responsive, /components search, rtl-demo and book-an-appointment.
       - run: bin/ci --job example-smoke
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
@@ -403,30 +387,14 @@ jobs:
         working-directory: ${{ matrix.app }}
         if: steps.playwright-cache-accessibility.outputs.cache-hit != 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
-            echo "playwright install --with-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install --with-deps chromium firefox webkit'
       - name: Install Playwright OS deps only
         working-directory: ${{ matrix.app }}
         if: steps.playwright-cache-accessibility.outputs.cache-hit == 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
-            echo "playwright install-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install-deps chromium firefox webkit'
       - run: bin/ci --job accessibility-examples ${{ matrix.app }}
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
       - name: Upload Playwright report and traces
@@ -475,30 +443,14 @@ jobs:
         working-directory: lily-design-system-nunjucks-eleventy-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install --with-deps chromium firefox webkit && exit 0
-            echo "playwright install --with-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install --with-deps chromium firefox webkit'
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-nunjucks-eleventy-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install-deps chromium firefox webkit && exit 0
-            echo "playwright install-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install-deps chromium firefox webkit'
       # Builds the locale and date-time pickers the site serves, builds the site, and runs every Playwright spec.
       - run: bin/ci --job eleventy-example
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
@@ -546,30 +498,14 @@ jobs:
         working-directory: lily-design-system-alpine-examples
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install --with-deps chromium && exit 0
-            echo "playwright install --with-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install --with-deps chromium'
       - name: Install Playwright OS deps only (browser cached)
         working-directory: lily-design-system-alpine-examples
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         timeout-minutes: 20
-        # A slow Ubuntu mirror can stall apt for the whole step: each try gets 6 minutes, and a stall is tried again (2026-12-02).
-        run: |
-          # A try killed by timeout leaves its root apt-get running and holding the dpkg lock; apt then waits for it, not fails.
-          echo 'DPkg::Lock::Timeout "900";' | sudo tee /etc/apt/apt.conf.d/99-lily-lock-timeout
-          for try in 1 2 3; do
-            timeout 360 pnpm exec playwright install-deps chromium && exit 0
-            echo "playwright install-deps try $try failed or stalled"
-            sleep 15
-          done
-          exit 1
+        # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
+        run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install-deps chromium'
       # Build, unit-test (every demo mounted under Alpine), then axe on every page and the helpers' flows.
       - run: bin/ci --job alpine-examples
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
