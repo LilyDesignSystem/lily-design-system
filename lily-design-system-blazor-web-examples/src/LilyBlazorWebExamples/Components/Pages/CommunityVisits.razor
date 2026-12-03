@@ -1,0 +1,165 @@
+@page "/community-visits"
+<PageTitle>Community visits — Lily Blazor examples</PageTitle>
+
+@*
+    Offline community visits (tasks.md P53-T3), ported from the SvelteKit reference as in the React app. An invented round recorded
+    on a device that can lose its connection. A visit is complete only when the server confirms that visit: a receipt completes the
+    visit it names and nothing else, a resend makes no second server copy, and a lost or late confirmation leaves the visit
+    unconfirmed until one arrives. RecordProvenanceView shows each visit's state in words. A clinic correction sits beside the
+    visit's own value; neither replaces the other. e2e/community-visits.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Community visits</h1>
+<p>
+    An invented day of home visits recorded on a device that can lose its connection. A visit is complete only when the server
+    confirms that visit.
+</p>
+
+<h2>Simulate the connection</h2>
+<fieldset class="fieldset">
+    <legend>Connection and server</legend>
+    <p><label><input type="checkbox" checked="@online" @onchange="e => online = e.Value is true" /> Online</label></p>
+    <p>
+        <label for="server-mode">When a visit arrives, the server</label>
+        <select id="server-mode" class="select" value="@mode" @onchange="SetMode">
+            <option value="confirm">confirms it at once</option>
+            <option value="lose">receives it, but its confirmation is lost</option>
+            <option value="hold">confirms it later</option>
+        </select>
+    </p>
+    <p><button type="button" class="button" disabled="@(!ready || held.Count == 0)" @onclick="DeliverHeld">Deliver late confirmations (@held.Count)</button></p>
+    <p class="community-visits-server">Copies held by the server: @serverCopies.Count</p>
+</fieldset>
+
+<h2>Today's visits</h2>
+<p class="community-visits-scope">Nurse K Example's round (invented), 1 December 2026, on this device only.</p>
+<ol class="community-visits-list">
+    @foreach (var v in visits)
+    {
+        <li class="community-visit" data-visit="@v.Id" data-status="@v.Status" aria-labelledby="@($"{v.Id}-name")">
+            <h3 id="@($"{v.Id}-name")">@VisitName(v)</h3>
+            @if (v.Status == "confirmed")
+            {
+                <RecordProvenanceView AuthorLabel="Nurse K Example (invented)" Observed="@v.Observed" ObservedLabel="@($"Seen at {Time(v.Observed)}")"
+                                      Recorded="@v.Recorded" RecordedLabel="@($"Recorded at {Time(v.Recorded)}")" />
+                <p class="community-visit-confirmed">Confirmed by the server at @v.ConfirmedAt</p>
+            }
+            else
+            {
+                <RecordProvenanceView Sync="@SyncWords[v.Status].Sync" SyncLabel="@SyncWords[v.Status].Words" AuthorLabel="Nurse K Example (invented)"
+                                      Observed="@v.Observed" ObservedLabel="@($"Seen at {Time(v.Observed)}")"
+                                      Recorded="@v.Recorded" RecordedLabel="@($"Recorded at {Time(v.Recorded)}")" />
+                <p class="community-visit-confirmed">Not confirmed by the server</p>
+                <button type="button" class="button" disabled="@(!ready)" @onclick="() => Send(v.Id)">
+                    @(v.Status == "saved" ? "Send" : "Send again")<span class="screen-reader-span">: @VisitName(v)</span>
+                </button>
+            }
+        </li>
+    }
+</ol>
+<p class="community-visits-status" role="status">@status</p>
+
+<h2>A clinic correction to visit 1</h2>
+<p>The clinic changed a value after the visit. Both are kept; neither replaces the other here.</p>
+<div class="horizontal-scroller" role="region" aria-label="Visit and clinic values, scrolls sideways" tabindex="0">
+    <table class="community-visits-comparison">
+        <caption>Blood pressure for visit 1, EXAMPLE, Alexandra</caption>
+        <thead>
+            <tr><th scope="col">Written by</th><th scope="col">When</th><th scope="col">Blood pressure</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Nurse K Example, on the visit</th>
+                <td><time datetime="2026-12-01T09:30">1 Dec 2026, 09:30</time></td>
+                <td>148/92 mmHg</td>
+            </tr>
+            <tr>
+                <th scope="row">Dr A Example, clinic correction</th>
+                <td><time datetime="2026-12-01T14:15">1 Dec 2026, 14:15</time></td>
+                <td>138/88 mmHg (repeated in clinic)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private sealed record Visit(string Id, string Patient, string Observed, string Recorded, string Status, string? ConfirmedAt = null);
+    private sealed record Receipt(string VisitId, string At);
+    private static string Time(string iso) => iso.Substring(11, 5);
+    private static string VisitName(Visit v) => $"Visit {v.Id.Split('-')[1]}, {v.Patient}";
+    private static readonly Dictionary<string, (string Sync, string Words)> SyncWords = new()
+    {
+        ["saved"] = ("pending", "Saved on this device, not sent"),
+        ["sent"] = ("pending", "Sent, no confirmation yet"),
+        ["offline"] = ("failed", "Not sent: no connection"),
+    };
+
+    private List<Visit> visits =
+    [
+        new("visit-1", "EXAMPLE, Alexandra", "2026-12-01T09:30", "2026-12-01T09:42", "saved"),
+        new("visit-2", "JONES, Mary", "2026-12-01T11:00", "2026-12-01T11:08", "saved"),
+    ];
+    private bool online = true;
+    private string mode = "confirm";
+    // The server's side: one copy per visit id, however often it is sent, and receipts it has not sent back yet.
+    private readonly HashSet<string> serverCopies = [];
+    private readonly List<Receipt> held = [];
+    private int minute;
+    private string status = string.Empty;
+
+    private string ServerTime() => $"10:{++minute:00}";
+    private void SetStatus(string id, string next) => visits = visits.Select(v => v.Id == id ? v with { Status = next, ConfirmedAt = null } : v).ToList();
+    private void SetMode(ChangeEventArgs e) => mode = e.Value?.ToString() ?? "confirm";
+
+    // A receipt completes the visit it names and nothing else; a receipt for a confirmed or unknown visit changes nothing. Returns
+    // the status words when it confirmed one.
+    private string? Receive(Receipt r)
+    {
+        var v = visits.FirstOrDefault(x => x.Id == r.VisitId);
+        if (v is null || v.Status == "confirmed") return null;
+        visits = visits.Select(x => x.Id == v.Id ? x with { Status = "confirmed", ConfirmedAt = r.At } : x).ToList();
+        return $"{VisitName(v)} confirmed by the server at {r.At}";
+    }
+
+    private void Send(string id)
+    {
+        var v = visits.First(x => x.Id == id);
+        if (!online)
+        {
+            SetStatus(id, "offline");
+            status = $"{VisitName(v)}: not sent, no connection";
+            return;
+        }
+        serverCopies.Add(id);
+        SetStatus(id, "sent");
+        var receipt = new Receipt(id, ServerTime());
+        if (mode == "confirm")
+        {
+            if (Receive(receipt) is { } words) status = words;
+            return;
+        }
+        if (mode == "hold") held.Add(receipt);
+        else status = $"{VisitName(v)}: sent, no confirmation yet"; // the acknowledgment is lost on the way back
+    }
+
+    private void DeliverHeld()
+    {
+        string? last = null;
+        foreach (var r in held) last = Receive(r) ?? last;
+        held.Clear();
+        if (last is not null) status = last;
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

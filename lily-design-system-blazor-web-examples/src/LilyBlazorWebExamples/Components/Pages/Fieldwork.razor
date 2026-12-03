@@ -1,0 +1,139 @@
+@page "/fieldwork"
+@using LilyBlazorWebExamples.Data
+<PageTitle>Fieldwork — Lily Blazor examples</PageTitle>
+
+@*
+    A fieldworker's queue and a district population report (tasks.md P54-T5), ported from the SvelteKit reference as in the React app.
+    The queue shows each interview's state in words with its time: a draft, finalized on this device, received by the office, or
+    returned for correction. The report counts only what the office has received, so interviews finalized offline leave it unchanged
+    until they arrive. It shares Data/Coverage.cs with /immunization-coverage (P53-T4): the same publish step, so unavailable stays
+    apart from zero, and a revised denominator shows its revision date. A table, no map tiles. Every figure is invented.
+    e2e/fieldwork.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Fieldwork</h1>
+<p>An invented household survey: one fieldworker's queue, and the district office's report.</p>
+
+<h2>Your interviews</h2>
+<p class="fieldwork-scope">On this device, offline since @At(LastSync).</p>
+<div class="horizontal-scroller" role="region" aria-label="Interviews on this device, scrolls sideways" tabindex="0">
+    <table class="fieldwork-queue">
+        <caption>Interviews on this device</caption>
+        <thead>
+            <tr><th scope="col">Household</th><th scope="col">State</th><th scope="col">When</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var q in Queue)
+            {
+                <tr data-state="@q.State">
+                    <th scope="row">@q.Household</th>
+                    <td>@StateWords[q.State]@(q.Note is null ? "" : $": {q.Note}")</td>
+                    <td><time datetime="@q.At">@At(q.At)</time></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>District report</h2>
+<dl class="fieldwork-definition">
+    <div><dt>Unit</dt><dd>Households</dd></div>
+    <div><dt>Indicator</dt><dd>Households with a bed net, of all households</dd></div>
+    <div><dt>Geography</dt><dd>Three districts of an invented region</dd></div>
+    <div><dt>Period</dt><dd>November 2026</dd></div>
+    <div><dt>Source</dt><dd>Interviews received by the district office (invented)</dd></div>
+    <div><dt>Last synchronization</dt><dd><time datetime="@LastSync">@At(LastSync)</time>; interviews finalized since then are not counted</dd></div>
+</dl>
+<p>
+    <label><input type="checkbox" checked="@revised" disabled="@(!ready)" @onchange="e => revised = e.Value is true" /> Apply North's census revision (125 households)</label>
+</p>
+<div class="horizontal-scroller" role="region" aria-label="Bed nets by district, scrolls sideways" tabindex="0">
+    <table class="fieldwork-report">
+        <caption>Households with a bed net, by district, November 2026</caption>
+        <thead>
+            <tr><th scope="col">District</th><th scope="col">With a bed net</th><th scope="col">Households</th><th scope="col">Share</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Cells)
+            {
+                <tr data-kind="@c.Kind.Word()">
+                    <th scope="row">@c.District</th>
+                    @if (c.Kind == CellKind.Coverage)
+                    {
+                        <td>@c.Numerator</td>
+                        <td>
+                            @c.Denominator!.Value
+                            @if (c.Denominator.Revised is { } when)
+                            {
+                                <br /><span class="fieldwork-revised">Revised @Day(when)</span>
+                            }
+                        </td>
+                        <td>@Words(c)</td>
+                    }
+                    else
+                    {
+                        <td colspan="3">@Words(c)</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p class="fieldwork-north" role="status">North: @Words(Cells[0])</p>
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    // Calendar days and clock times in UTC, the same on the server and in every browser.
+    private static DateTime Utc(string iso) => DateTime.Parse(iso, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal);
+    private static string Day(string iso) => Utc(iso).ToString("d MMMM yyyy", Uk);
+    private static string At(string iso) => Utc(iso).ToString("d MMM, HH:mm", Uk);
+
+    private record Interview(string Id, string Household, string State, string At, string? Note = null);
+    private static readonly Dictionary<string, string> StateWords = new()
+    {
+        ["draft"] = "Draft, not finished",
+        ["finalized"] = "Finalized on this device, not yet received",
+        ["received"] = "Received by the district office",
+        ["returned"] = "Returned for correction",
+    };
+    private static readonly Interview[] Queue =
+    [
+        .. Enumerable.Range(0, 10).Select(i => new Interview($"H-{101 + i}", $"Household {101 + i} (invented)", "finalized", $"2026-12-01T{9 + i / 2:00}:{(i % 2 == 1 ? "30" : "05")}:00Z")),
+        new("H-111", "Household 111 (invented)", "draft", "2026-12-01T14:20:00Z"),
+        new("H-087", "Household 87 (invented)", "returned", "2026-11-30T16:45:00Z", "Age of the youngest child is missing"),
+        new("H-086", "Household 86 (invented)", "received", "2026-11-28T17:05:00Z"),
+    ];
+    private const string LastSync = "2026-11-28T17:05:00Z";
+
+    // The office's figures: households with a bed net, of all households. North's census revision is applied on request.
+    private static RawReport[] ReportsFor(bool revised) =>
+    [
+        new("North", 80, revised ? new Denominator(125, Revised: "2026-11-20") : new Denominator(100)),
+        new("East", 0, new(60)),
+        new("South"),
+    ];
+
+    private static string Words(Cell c) => c.Kind switch
+    {
+        CellKind.Coverage => c.Percent.ToString("0%", Uk),
+        CellKind.Missing => "Unavailable: no report received",
+        CellKind.ZeroDenominator => "Not calculated: no households",
+        _ => "Suppressed",
+    };
+
+    private bool revised;
+    private Cell[] Cells => ReportsFor(revised).Select(Coverage.Publish).ToArray();
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}
