@@ -1,0 +1,52 @@
+<div x-data="lilyNavigationAndMenus">
+  <nav class="navigation-menu" aria-label="Demo navigation">
+    <ul>
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="menubar-heading">Application menu bar</h2>
+  <!-- The WAI-ARIA menu bar pattern: one item is in the Tab order; Left and Right move along the bar; Down, Enter or Space opens
+       a menu at its first item; Up and Down move in it; Escape closes it and returns to its menu bar item. Each menu is a popover,
+       so it sits in the top layer and a click outside closes it. -->
+  <div class="menu-bar" role="menubar" aria-labelledby="menubar-heading" @keydown="barKey($event)">
+    <template x-for="(m, i) in menus" :key="m.name">
+      <button type="button" class="menu-bar-button" role="menuitem" :id="'menubar-' + i" :tabindex="i === active ? 0 : -1"
+        :aria-haspopup="m.items ? 'menu' : null" :aria-expanded="m.items ? String(open === i) : null" :aria-controls="m.items ? 'menu-' + i : null"
+        @click="m.items ? toggle(i) : choose(m.name)" x-text="m.name"></button>
+    </template>
+  </div>
+  <template x-for="(m, i) in menus.filter((x) => x.items)" :key="m.name">
+    <ul class="dropdown-menu" role="menu" popover="auto" :id="'menu-' + menus.indexOf(m)" :aria-labelledby="'menubar-' + menus.indexOf(m)"
+      @toggle="syncToggle($event, menus.indexOf(m))" @keydown="menuKey($event, menus.indexOf(m))">
+      <template x-for="item in m.items" :key="item">
+        <li role="none"><button type="button" role="menuitem" tabindex="-1" @click="choose(item)" x-text="item"></button></li>
+      </template>
+    </ul>
+  </template>
+  <p role="status" x-text="chosen"></p>
+
+  <h2 id="toolbar-heading">Document toolbar</h2>
+  <!-- The WAI-ARIA toolbar pattern: one button in the Tab order, Left and Right (and Home and End) move between them.
+       Strikethrough is aria-disabled, so it stays reachable and is announced as unavailable. -->
+  <div class="tool-bar" role="toolbar" aria-labelledby="toolbar-heading" @keydown="toolKey($event)">
+    <template x-for="(t, i) in tools" :key="t.name">
+      <button type="button" class="tool-bar-button" :tabindex="i === tool ? 0 : -1" :aria-pressed="t.disabled ? null : String(isPressed(t))"
+        :aria-disabled="t.disabled ? 'true' : null" @click="press(t)" @focus="tool = i" x-text="t.name"></button>
+    </template>
+  </div>
+
+  <h2>Mobile navigation</h2>
+  <button type="button" class="button" :aria-expanded="String(mobileOpen)" aria-controls="mobile-nav" @click="mobileOpen = !mobileOpen">Menu</button>
+  <nav class="navigation-menu" aria-label="Mobile navigation" id="mobile-nav" x-show="mobileOpen">
+    <ul>
+      <template x-for="link in ['Home', 'Projects', 'Team', 'Reports', 'Settings', 'Profile', 'Log out']" :key="link">
+        <li><a :href="'#' + link.toLowerCase().replace(' ', '-')" x-text="link"></a></li>
+      </template>
+    </ul>
+  </nav>
+</div>

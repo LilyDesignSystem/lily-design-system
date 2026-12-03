@@ -1,0 +1,53 @@
+<div x-data="lilyRatingAndFeedback">
+  <template x-if="sent">
+    <div>
+      <div class="alert" role="alert" data-type="success">
+        <h2>Thank you</h2>
+        <p>Your feedback has been recorded (not really: this is an example).</p>
+      </div>
+      <p>Your product rating:</p>
+      <p class="five-star-rating-view" role="img" :aria-label="starsLabel()"><span aria-hidden="true" x-text="starsShown()"></span></p>
+    </div>
+  </template>
+  <template x-if="!sent">
+    <form class="form" aria-labelledby="feedback-heading" @submit.prevent="sent = true">
+      <h2 id="feedback-heading">We value your feedback</h2>
+      <!-- Each rating is a real radio group, named by its legend: the browser owns selection and the arrow keys. -->
+    <fieldset class="five-star-rating-radio-group" role="radiogroup">
+      <legend>Rate this product</legend>
+      <label><input class="five-star-rating-radio-input" type="radio" name="stars" value="1" x-model="answers.stars" /> 1 star</label>
+      <label><input class="five-star-rating-radio-input" type="radio" name="stars" value="2" x-model="answers.stars" /> 2 stars</label>
+      <label><input class="five-star-rating-radio-input" type="radio" name="stars" value="3" x-model="answers.stars" /> 3 stars</label>
+      <label><input class="five-star-rating-radio-input" type="radio" name="stars" value="4" x-model="answers.stars" /> 4 stars</label>
+      <label><input class="five-star-rating-radio-input" type="radio" name="stars" value="5" x-model="answers.stars" /> 5 stars</label>
+    </fieldset>
+    <fieldset class="five-face-rating-radio-group" role="radiogroup">
+      <legend>How satisfied are you with our service?</legend>
+      <label><input class="five-face-rating-radio-input" type="radio" name="satisfaction" value="1" x-model="answers.satisfaction" /> Very dissatisfied</label>
+      <label><input class="five-face-rating-radio-input" type="radio" name="satisfaction" value="2" x-model="answers.satisfaction" /> Dissatisfied</label>
+      <label><input class="five-face-rating-radio-input" type="radio" name="satisfaction" value="3" x-model="answers.satisfaction" /> Neutral</label>
+      <label><input class="five-face-rating-radio-input" type="radio" name="satisfaction" value="4" x-model="answers.satisfaction" /> Satisfied</label>
+      <label><input class="five-face-rating-radio-input" type="radio" name="satisfaction" value="5" x-model="answers.satisfaction" /> Very satisfied</label>
+    </fieldset>
+    <fieldset class="net-promoter-score-radio-group" role="radiogroup">
+      <legend>How likely are you to recommend us?</legend>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="0" x-model="answers.nps" /> 0, not at all likely</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="1" x-model="answers.nps" /> 1</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="2" x-model="answers.nps" /> 2</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="3" x-model="answers.nps" /> 3</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="4" x-model="answers.nps" /> 4</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="5" x-model="answers.nps" /> 5</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="6" x-model="answers.nps" /> 6</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="7" x-model="answers.nps" /> 7</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="8" x-model="answers.nps" /> 8</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="9" x-model="answers.nps" /> 9</label>
+      <label><input class="net-promoter-score-radio-input" type="radio" name="nps" value="10" x-model="answers.nps" /> 10, extremely likely</label>
+    </fieldset>
+      <p>
+        <label class="label" for="comments">Additional comments</label>
+        <textarea class="text-area-input" id="comments" rows="4" x-model="answers.comments"></textarea>
+      </p>
+      <button class="button" type="submit">Submit feedback</button>
+    </form>
+  </template>
+</div>

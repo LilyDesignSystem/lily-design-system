@@ -146,4 +146,16 @@ export const PAGES = [
         description:
             "Choose files, remove any before sending, and a progress bar and confirmation for the upload",
     },
+    {
+        slug: "navigation-and-menus",
+        title: "Navigation and menus",
+        description:
+            "A navigation menu, a keyboard menu bar with popover menus, a toolbar with roving focus, and a disclosed mobile menu",
+    },
+    {
+        slug: "rating-and-feedback",
+        title: "Rating and feedback",
+        description:
+            "Star, face and recommendation ratings as native radio groups, and a summary of what was sent",
+    },
 ];

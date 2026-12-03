@@ -23,6 +23,8 @@ import settingsPage from "./settings-page.js";
 import contactForm from "./contact-form.js";
 import dialogFlow from "./dialog-flow.js";
 import fileUploadForm from "./file-upload-form.js";
+import navigationAndMenus from "./navigation-and-menus.js";
+import ratingAndFeedback from "./rating-and-feedback.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -50,6 +52,8 @@ export default function registerPages(Alpine) {
         contactForm,
         dialogFlow,
         fileUploadForm,
+        navigationAndMenus,
+        ratingAndFeedback,
     ])
         page(Alpine);
 }
