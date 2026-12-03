@@ -2164,7 +2164,7 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       _(Decided 2026-11-22 by the maintainer: validate. Each input checks its format and, where the identifier has one, its
       check digit; an invalid number is an error the input reports, never a silent fix. Per identifier: the official algorithm
       source and test numbers first, then the validator with valid and invalid vectors.)_
-- [x] **P43-T6 Checked arithmetic in the shared modules: no fallback for invalid input (2026-11-22).** An input outside its valid
+- [x] **P43-T7 Checked arithmetic in the shared modules: no fallback for invalid input (2026-11-22).** _(Numbered P43-T6 until 2026-12-03, the same number as the label packs task; a "P43-T6" about checked arithmetic from before then means this task.)_ An input outside its valid
       range is invalid data, so it is an error. `truncateMiddle` (an `end` or `maxWidth` out of range), `findTypeaheadMatch` (a
       `from` that is not -1 or a row), the wheel-picker functions (`current`, `pageSize`, `middles`, `centre`) and
       `ipsSectionId` / `ipsContents` (an empty key, id or prefix, a missing required heading) no longer clamp, wrap, skip or
