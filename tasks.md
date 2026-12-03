@@ -2306,6 +2306,11 @@ Same order as Phase 44; the two can run side by side once P43 is done.
       `Canvas` meter and `LilyWarnings`; in the example catalog. `AgeView`, `DurationView`, `AllergyRecordList`, `MedicationView`, `EarlyWarningScoreView` and `DecisionSupportCard` (reasons as a radio group) and `RecordList` (a struck-through
       text style for records entered in error) and `InternationalPatientSummary` (with a new `Disclosure`, since foundation
       has none) followed. ATF not run yet.)_
+      _(2026-12-03, the identifiers begin, as on Swift: `EnglandNationalHealthServiceNumberInput` (a number keyboard, nothing corrected or
+      capitalised, no autofill content type; the options are `IdentifierInputs.digits`, a value the test asserts) and
+      `EnglandNationalHealthServiceNumberView`, whose spoken form `spokenIdentifier` gives each digit with a pause between the
+      groups ("9 4 3, 4 7 6, 5 9 1 9"), since Compose has no spell-out-characters setting. Neither validates; the app calls
+      lily-core's `validateNhsNumber`. Three Robolectric tests, failing when autocorrection is on. Next: the other validators.)_
 - [ ] **P45-T5 Example app.** `lily-design-system-android-examples`, adaptive (list-detail on wide windows), with the same
       screens as P44-T5.
       Verify: every screen at 320dp, font scale 1.0, 1.5 and 2.0 and a large resizable window shows no clipped text or lost
