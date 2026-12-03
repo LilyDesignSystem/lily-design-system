@@ -3,7 +3,7 @@
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
 // Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
 // Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish, Bulgarian, Portuguese, Chilean, Uruguayan,
-// Ecuadorian and Argentine identifiers. The rest follow one family at a time.
+// Ecuadorian, Argentine, Mexican, South African, Singaporean, Taiwanese and Japanese identifiers. The rest follow one family at a time.
 package io.github.lilydesignsystem.core
 
 /** Why a national identifier failed validation. */
@@ -417,4 +417,85 @@ public fun validateArgentinaCodigoUnicoDeIdentificacionLaboral(value: String): I
     val checkNumber = 11 - weightedSum(d, listOf(5, 4, 3, 2, 7, 6, 5, 4, 3, 2)) % 11
     val expected = if (checkNumber == 11) 0 else checkNumber
     return check(expected != 10 && expected == d[10])
+}
+
+/** The largest day any year gives [month]: February is 29, because the century of a two-digit year is not always known. */
+private fun maxDay(month: Int): Int = if (month == 2) 29 else if (month in listOf(4, 6, 9, 11)) 30 else 31
+
+private const val CURP_ALPHABET = "0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+private val CURP_CHARACTERS = Regex("^[0-9A-ZÑ]+$")
+private val CURP_SHAPE = Regex("^[A-Z]{4}[0-9]{6}[HMX][A-Z]{5}[0-9A-Z][0-9]$")
+
+/**
+ * The Mexican CURP: eighteen characters, YYMMDD, a sex letter (H, M or X), a state code, and a check digit from the
+ * position-weighted (18 down to 2) alphabet values, 10 minus the sum modulo 10. Nothing is a separator and nothing is re-cased.
+ */
+public fun validateMexicoClaveUnicaDeRegistroDePoblacion(value: String): IdentifierResult {
+    if (!CURP_CHARACTERS.matches(value)) return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (value.length != 18) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    if (!CURP_SHAPE.matches(value)) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val month = value.substring(6, 8).toInt()
+    val day = value.substring(8, 10).toInt()
+    if (month !in 1..12 || day < 1 || day > maxDay(month)) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    val sum = (0 until 17).sumOf { CURP_ALPHABET.indexOf(value[it]) * (18 - it) }
+    return check((10 - sum % 10) % 10 == value[17] - '0')
+}
+
+/** The South African identity number: thirteen digits, YYMMDD, a sequence, a citizenship digit (0 or 1), and a Luhn check. */
+public fun validateSouthAfricaIdentityNumber(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 13)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val month = pair(d, 2)
+    val day = pair(d, 4)
+    if (month !in 1..12 || day < 1 || day > maxDay(month)) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    if (d[10] > 1) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    return check(luhnValid(stripSeparators(value)))
+}
+
+private val UPPER_ALPHANUMERIC = Regex("^[A-Z0-9]+$")
+private val NRIC_SHAPE = Regex("^[STFG][0-9]{7}[A-Z]$")
+
+/**
+ * The Singapore NRIC or FIN: a prefix letter (S or T for citizens and permanent residents, F or G for foreigners), seven digits
+ * and a check letter, from the weights 2 7 6 5 4 3 2 (plus 4 for T and G) modulo 11 looked up in JZIHGFEDCBA (S, T) or
+ * XWUTRQPNMLK (F, G).
+ */
+public fun validateSingaporeNationalRegistrationIdentityCard(value: String): IdentifierResult {
+    val s = stripSeparators(value)
+    if (!UPPER_ALPHANUMERIC.matches(s)) return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (s.length != 9) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    if (!NRIC_SHAPE.matches(s)) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val sum = weightedSum(s.substring(1, 8).map { it - '0' }, listOf(2, 7, 6, 5, 4, 3, 2)) + if (s[0] == 'T' || s[0] == 'G') 4 else 0
+    val table = if (s[0] == 'S' || s[0] == 'T') "JZIHGFEDCBA" else "XWUTRQPNMLK"
+    return check(table[sum % 11] == s[8])
+}
+
+private const val TAIWAN_LETTERS = "ABCDEFGHJKLMNPQRSTUVXYWZIO"
+private val TAIWAN_SHAPE = Regex("^[A-Z][1289][0-9]{8}$")
+
+/**
+ * The Taiwanese national identification number: a letter (the issuing county, A to Z), a digit 1, 2, 8 or 9, eight digits, and a
+ * check making the weighted sum divisible by 10.
+ */
+public fun validateTaiwanGuominShenfenzhengTongyiBianhao(value: String): IdentifierResult {
+    val s = stripSeparators(value)
+    if (!UPPER_ALPHANUMERIC.matches(s)) return IdentifierResult.Invalid(IdentifierReason.CHARACTERS)
+    if (s.length != 10) return IdentifierResult.Invalid(IdentifierReason.LENGTH)
+    if (!TAIWAN_SHAPE.matches(s)) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val code = TAIWAN_LETTERS.indexOf(s[0]) + 10
+    val d = s.substring(1).map { it - '0' }
+    val sum = code / 10 + code % 10 * 9 + weightedSum(d, listOf(8, 7, 6, 5, 4, 3, 2, 1)) + d[8]
+    return check(sum % 10 == 0)
+}
+
+/**
+ * The Japanese Individual Number (My Number): twelve digits, the last a check of the first eleven weighted 2 to 7 then 2 to 6 from
+ * the right, 11 minus the sum modulo 11 (0 when the remainder is under 2).
+ */
+public fun validateNihonKojinBango(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 12)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    val sum = d.take(11).reversed().withIndex().sumOf { (i, n) -> n * if (i < 6) i + 2 else i - 4 }
+    val remainder = sum % 11
+    return check((if (remainder <= 1) 0 else 11 - remainder) == d[11])
 }

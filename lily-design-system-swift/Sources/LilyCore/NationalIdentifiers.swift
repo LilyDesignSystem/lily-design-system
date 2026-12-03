@@ -3,7 +3,7 @@
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
 // Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian,
 // Finnish, Czech and Slovak, Hungarian, Russian, Belgian, Swiss, French, Turkish, Bulgarian, Portuguese, Chilean, Uruguayan,
-// Ecuadorian and Argentine identifiers. The rest follow one family at a time.
+// Ecuadorian, Argentine, Mexican, South African, Singaporean, Taiwanese and Japanese identifiers. The rest follow one family at a time.
 
 /// Why a national identifier failed validation.
 public enum IdentifierReason: String, Sendable, Equatable {
@@ -446,5 +446,92 @@ public func validateArgentinaCodigoUnicoDeIdentificacionLaboral(_ value: String)
         let check = 11 - weightedSum(d, [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11
         let expected = check == 11 ? 0 : check
         return expected != 10 && expected == d[10] ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The largest day any year gives `month`: February is 29, because the century of a two-digit year is not always known.
+private func maxDay(_ month: Int) -> Int { month == 2 ? 29 : [4, 6, 9, 11].contains(month) ? 30 : 31 }
+
+private let curpAlphabet = Array("0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".unicodeScalars)
+
+/// The Mexican CURP: eighteen characters, YYMMDD, a sex letter (H, M or X), a state code, and a check digit from the
+/// position-weighted (18 down to 2) alphabet values, 10 minus the sum modulo 10. Nothing is a separator and nothing is re-cased.
+public func validateMexicoClaveUnicaDeRegistroDePoblacion(_ value: String) -> IdentifierResult {
+    let c = Array(value.unicodeScalars)
+    let digit = { (u: Unicode.Scalar) in u.value >= 48 && u.value <= 57 }
+    let upper = { (u: Unicode.Scalar) in u.value >= 65 && u.value <= 90 }
+    guard !c.isEmpty, c.allSatisfy({ digit($0) || upper($0) || $0 == "Ñ" }) else { return .invalid(.characters) }
+    guard value.utf16.count == 18 else { return .invalid(.length) }
+    let shaped = c[0..<4].allSatisfy(upper) && c[4..<10].allSatisfy(digit) && ["H", "M", "X"].contains(c[10])
+        && c[11..<16].allSatisfy(upper) && (digit(c[16]) || upper(c[16])) && digit(c[17])
+    guard shaped else { return .invalid(.structure) }
+    let n = { (i: Int) in Int(c[i].value) - 48 }
+    let month = n(6) * 10 + n(7)
+    let day = n(8) * 10 + n(9)
+    guard (1...12).contains(month), day >= 1, day <= maxDay(month) else { return .invalid(.date) }
+    let sum = (0..<17).reduce(0) { $0 + curpAlphabet.firstIndex(of: c[$1])! * (18 - $1) }
+    return (10 - sum % 10) % 10 == n(17) ? .valid : .invalid(.checksum)
+}
+
+/// The South African identity number: thirteen digits, YYMMDD, a sequence, a citizenship digit (0 or 1), and a Luhn check.
+public func validateSouthAfricaIdentityNumber(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 13) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        let month = pair(d, 2)
+        let day = pair(d, 4)
+        guard (1...12).contains(month), day >= 1, day <= maxDay(month) else { return .invalid(.date) }
+        guard d[10] <= 1 else { return .invalid(.structure) }
+        return luhnValid(stripSeparators(value)) ? .valid : .invalid(.checksum)
+    }
+}
+
+/// Upper-case ASCII letters and digits only.
+private func upperAlphanumeric(_ c: [Unicode.Scalar]) -> Bool {
+    !c.isEmpty && c.allSatisfy { ($0.value >= 48 && $0.value <= 57) || ($0.value >= 65 && $0.value <= 90) }
+}
+
+/// The Singapore NRIC or FIN: a prefix letter (S or T for citizens and permanent residents, F or G for foreigners), seven digits
+/// and a check letter, from the weights 2 7 6 5 4 3 2 (plus 4 for T and G) modulo 11 looked up in JZIHGFEDCBA (S, T) or
+/// XWUTRQPNMLK (F, G).
+public func validateSingaporeNationalRegistrationIdentityCard(_ value: String) -> IdentifierResult {
+    let c = Array(stripSeparators(value).unicodeScalars)
+    guard upperAlphanumeric(c) else { return .invalid(.characters) }
+    guard c.count == 9 else { return .invalid(.length) }
+    let digits = c[1..<8].map { Int($0.value) - 48 }
+    guard ["S", "T", "F", "G"].contains(c[0]), digits.allSatisfy({ (0...9).contains($0) }), c[8].value >= 65 else {
+        return .invalid(.structure)
+    }
+    let sum = weightedSum(digits, [2, 7, 6, 5, 4, 3, 2]) + (c[0] == "T" || c[0] == "G" ? 4 : 0)
+    let table = Array((c[0] == "S" || c[0] == "T" ? "JZIHGFEDCBA" : "XWUTRQPNMLK").unicodeScalars)
+    return table[sum % 11] == c[8] ? .valid : .invalid(.checksum)
+}
+
+private let taiwanLetters = Array("ABCDEFGHJKLMNPQRSTUVXYWZIO".unicodeScalars)
+
+/// The Taiwanese national identification number: a letter (the issuing county, A to Z), a digit 1, 2, 8 or 9, eight digits, and a
+/// check making the weighted sum divisible by 10.
+public func validateTaiwanGuominShenfenzhengTongyiBianhao(_ value: String) -> IdentifierResult {
+    let c = Array(stripSeparators(value).unicodeScalars)
+    guard upperAlphanumeric(c) else { return .invalid(.characters) }
+    guard c.count == 10 else { return .invalid(.length) }
+    let d = c[1...].map { Int($0.value) - 48 }
+    guard c[0].value >= 65, [1, 2, 8, 9].contains(d[0]), d.allSatisfy({ (0...9).contains($0) }) else {
+        return .invalid(.structure)
+    }
+    let code = taiwanLetters.firstIndex(of: c[0])! + 10
+    let sum = code / 10 + code % 10 * 9 + weightedSum(d, [8, 7, 6, 5, 4, 3, 2, 1]) + d[8]
+    return sum % 10 == 0 ? .valid : .invalid(.checksum)
+}
+
+/// The Japanese Individual Number (My Number): twelve digits, the last a check of the first eleven weighted 2 to 7 then 2 to 6 from
+/// the right, 11 minus the sum modulo 11 (0 when the remainder is under 2).
+public func validateNihonKojinBango(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 12) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        let sum = d.prefix(11).reversed().enumerated().reduce(0) { $0 + $1.element * ($1.offset < 6 ? $1.offset + 2 : $1.offset - 4) }
+        let remainder = sum % 11
+        return (remainder <= 1 ? 0 : 11 - remainder) == d[11] ? .valid : .invalid(.checksum)
     }
 }

@@ -2274,6 +2274,10 @@ T3, then T4 and T5 together, then T6 to T8.
       cedula (left-padded to seven), the Ecuadorian cedula (province and third digit) and the Argentine CUIL (type prefixes, a 10
       never issued) in Swift and Kotlin, 35 more vector cases. Swift fails with K and 0 swapped, Kotlin without Uruguay's padding.
       27 identifiers ported, 31 to go.)_
+      _(2026-12-03, the Mexican CURP (no separators, Ñ in its alphabet, a February of 29 days without a century), the South African
+      identity number, the Singapore NRIC (S, T, F, G and their tables), the Taiwanese number (the county letters' own order, I and
+      O last) and the Japanese My Number in Swift and Kotlin, 40 more vector cases. Swift fails with Taiwan's letters in A to Z
+      order, Kotlin without G's +4. 32 identifiers ported, 26 to go.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
