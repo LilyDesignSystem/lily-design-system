@@ -102,6 +102,7 @@ const composedPages = [
     "/motion-recipes",
     "/time-wheels",
     "/color-picker",
+    "/chat-interface",
 ];
 
 test.describe("accessibility: composed-page demos", () => {

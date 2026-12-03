@@ -72,7 +72,7 @@ character	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 character-counter	automated evidence complete	no	no	no	yes	8	8	no	-
 chat-list	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 chat-list-item	key evidence incomplete	no	yes	no	yes	1	7	no	-
-chat-message	ARIA evidence incomplete	no	no	no	yes	1	4	no	-
+chat-message	ARIA evidence incomplete	no	no	no	yes	1	4	yes	-
 chat-nav	key evidence incomplete	no	yes	no	yes	1	5	no	-
 check-list	ARIA evidence incomplete	no	no	no	yes	8	6	no	-
 check-list-item	key evidence incomplete	no	yes	no	yes	1	1	no	-
@@ -614,7 +614,7 @@ composed-chart	automated evidence complete	no	no	no	yes	8	8	no	-
 choropleth-chart	automated evidence complete	no	no	no	yes	8	8	no	-
 sunburst-chart	automated evidence complete	no	no	no	yes	8	8	no	-
 streaming-text	automated evidence complete	no	no	no	yes	8	8	no	-
-tool-call	key evidence incomplete	no	yes	no	yes	1	8	no	-
+tool-call	key evidence incomplete	no	yes	no	yes	1	8	yes	-
 tool-call-name	automated evidence complete	no	no	no	no	1	0	no	-
 tool-call-status	ARIA evidence incomplete	no	no	no	yes	1	0	no	-
 tool-call-input	automated evidence complete	no	no	no	yes	1	8	no	-

@@ -66,6 +66,12 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/chat-interface",
+            title: "Chat Interface",
+            description:
+                "A scripted conversation: a failed tool call, a reply that streams and can be stopped",
+        },
+        {
             href: "/handover",
             title: "Handover",
             description:
