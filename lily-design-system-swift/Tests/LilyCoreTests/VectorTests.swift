@@ -206,6 +206,12 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
             shift: e["shiftKey"] as? Bool ?? false, option: e["altKey"] as? Bool ?? false)?.rawValue as Any? ?? NSNull()
     case "stripSeparators": return stripSeparators(string(0))
     case "validateNhsNumber": return identifierJSON(validateNhsNumber(string(0)))
+    case "luhnValid": return luhnValid(string(0))
+    case "verhoeffValid": return verhoeffValid(string(0))
+    case "validateCanadaSocialInsuranceNumber": return identifierJSON(validateCanadaSocialInsuranceNumber(string(0)))
+    case "validateNederlandBurgerservicenummer": return identifierJSON(validateNederlandBurgerservicenummer(string(0)))
+    case "validateAustraliaTaxFileNumber": return identifierJSON(validateAustraliaTaxFileNumber(string(0)))
+    case "validateBharatAadhaar": return identifierJSON(validateBharatAadhaar(string(0)))
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
 }
@@ -276,5 +282,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 247)
+    #expect(count >= 282)
 }

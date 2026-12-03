@@ -174,6 +174,12 @@ class VectorTest {
         }
         "stripSeparators" -> stripSeparators(str(args[0]))
         "validateNhsNumber" -> identifierJson(validateNhsNumber(str(args[0])))
+        "luhnValid" -> luhnValid(str(args[0]))
+        "verhoeffValid" -> verhoeffValid(str(args[0]))
+        "validateCanadaSocialInsuranceNumber" -> identifierJson(validateCanadaSocialInsuranceNumber(str(args[0])))
+        "validateNederlandBurgerservicenummer" -> identifierJson(validateNederlandBurgerservicenummer(str(args[0])))
+        "validateAustraliaTaxFileNumber" -> identifierJson(validateAustraliaTaxFileNumber(str(args[0])))
+        "validateBharatAadhaar" -> identifierJson(validateBharatAadhaar(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -263,6 +269,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 247)
+        assertTrue(count >= 282)
     }
 }

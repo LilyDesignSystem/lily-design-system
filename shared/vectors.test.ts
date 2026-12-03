@@ -28,7 +28,16 @@ import {
 } from "./form-parts";
 import { logicalKey } from "./direction";
 import { historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
-import { stripSeparators, validateNhsNumber } from "./national-identifiers";
+import {
+    luhnValid,
+    stripSeparators,
+    validateAustraliaTaxFileNumber,
+    validateBharatAadhaar,
+    validateCanadaSocialInsuranceNumber,
+    validateNederlandBurgerservicenummer,
+    validateNhsNumber,
+    verhoeffValid,
+} from "./national-identifiers";
 import {
     ipsContents,
     ipsMissingRequired,
@@ -106,6 +115,12 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     historyKey,
     stripSeparators,
     validateNhsNumber,
+    luhnValid,
+    verhoeffValid,
+    validateCanadaSocialInsuranceNumber,
+    validateNederlandBurgerservicenummer,
+    validateAustraliaTaxFileNumber,
+    validateBharatAadhaar,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

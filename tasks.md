@@ -2248,6 +2248,11 @@ T3, then T4 and T5 together, then T6 to T8.
       sensitive; its `IdentifierInputTraits` asserted in a test) and `EnglandNationalHealthServiceNumberView` (spelled out a
       character at a time, its separators as pauses), neither validating; four tests, failing when autocorrection is on, and an
       iOS Simulator build. Next: the other validators and their inputs and views, family by family, and the same in Kotlin.)_
+      _(2026-12-03, the next family: `luhnValid` and `verhoeffValid`, and the four validators that need only them or a weighted
+      sum (the Canadian SIN, the Dutch BSN, the Australian TFN, the Indian Aadhaar), ported to Swift `LilyCore` and Kotlin `lily-core`.
+      35 new vector cases, their expected values the TypeScript module's own output (generated, not typed), replayed by all three
+      runners (282 cases at least on Swift and Kotlin); each runner fails when Luhn doubles the wrong digits or Verhoeff's
+      permutation is shifted. Inputs and views for these follow the NHS number's pattern.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
