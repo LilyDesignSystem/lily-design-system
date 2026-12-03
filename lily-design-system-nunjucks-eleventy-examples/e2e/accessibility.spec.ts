@@ -120,6 +120,7 @@ const composedPages = [
     "rtl-demo",
     // The composed pages ported from the SvelteKit app (tasks.md P53, P54, P59, P61).
     "funding",
+    "chat-interface",
     "election-information",
     "handover",
     "registration",

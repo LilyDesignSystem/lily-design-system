@@ -1,0 +1,100 @@
+---
+layout: layouts/page.njk
+title: Chat interface
+---
+
+      <p>
+        A scripted conversation with an invented assistant. Nothing you type is sent anywhere, and
+        the replies are fixed text.
+      </p>
+
+      <nav
+        class="chat-nav"
+        aria-label="Conversation"
+      >
+        <ol
+          class="chat-list"
+          aria-label="Messages"
+          id="chat-messages"
+        >
+          <li class="chat-list-item">
+            <article
+              class="chat-message"
+              aria-label="You"
+              data-author="you"
+            >
+              <h2 class="chat-message-author">You</h2>
+              <p class="chat-message-text">
+                When does the Riverside pharmacy (invented) open on Saturday?
+              </p>
+            </article>
+          </li>
+          <li class="chat-list-item">
+            <article
+              class="chat-message"
+              aria-label="Assistant (scripted)"
+              data-author="assistant"
+            >
+              <h2 class="chat-message-author">Assistant (scripted)</h2>
+              <!-- The tool call that failed, before the reply that explains it. -->
+              <details
+                class="tool-call"
+                data-status="error"
+                open
+              >
+                <summary class="tool-call-summary">
+                  <span class="tool-call-name">opening_hours</span>
+                  <span
+                    class="tool-call-status"
+                    data-status="error"
+                    >Failed</span
+                  >
+                </summary>
+                <div class="tool-call-content">
+                  <div
+                    class="tool-call-input"
+                    role="group"
+                    aria-label="Input"
+                  >
+                    {# The layout's styles let a <pre> scroll, so it is focusable, to be scrolled from the keyboard. #}
+                    <pre tabindex="0">{ "place": "Riverside pharmacy", "day": "Saturday" }</pre>
+                  </div>
+                  <div
+                    class="tool-call-error"
+                    role="alert"
+                  >
+                    The opening-hours service did not answer within 10 seconds.
+                  </div>
+                </div>
+              </details>
+              <p class="chat-message-text">
+                I tried to check the pharmacy's opening hours, but the opening-hours service did not
+                answer, so I cannot tell you. Please call the pharmacy, or try again later.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- ChatComposer: the markup is the catalog's; src/assets/js/pages/chat-interface.js adds the behaviour it leaves to the page. -->
+      <form
+        class="chat-composer"
+        id="chat-composer"
+      >
+        <textarea
+          class="chat-composer-input"
+          aria-label="Message"
+          rows="1"
+          disabled
+        ></textarea>
+        <button
+          class="chat-composer-button"
+          type="submit"
+          data-state="send"
+          disabled
+        >
+          <span class="chat-composer-button-label">Send</span>
+        </button>
+      </form>
+    
+<script src="/assets/js/pages/chat-interface.js"></script>
