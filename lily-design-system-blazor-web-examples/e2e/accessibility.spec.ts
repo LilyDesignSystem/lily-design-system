@@ -122,6 +122,7 @@ const composedPages = [
     "/navigation-and-menus",
     "/page-layout",
     "/rating-and-feedback",
+    "/observations-chart",
     "/results-inbox",
     "/flow-board",
     "/ward-board",
