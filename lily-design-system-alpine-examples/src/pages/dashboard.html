@@ -1,0 +1,44 @@
+<div x-data="lilyDashboard">
+  <!-- A labelled region, not role="banner": the page already has its banner, the site header. -->
+  <section class="banner" aria-label="Sprint status">
+    <p>Sprint 12 ends in 5 days. <span x-text="total() - done()"></span> tasks remaining.</p>
+  </section>
+
+  <div class="card-grid">
+    <section class="card" aria-labelledby="sprint-progress-heading">
+      <h2 id="sprint-progress-heading">Sprint progress</h2>
+      <progress class="progress" aria-label="Sprint completion" max="100" :value="percent()" x-text="percent() + '%'"></progress>
+      <p><span x-text="percent()"></span>%: <span x-text="done()"></span> of <span x-text="total()"></span> tasks complete</p>
+    </section>
+    <section class="card" aria-labelledby="build-status-heading">
+      <h2 id="build-status-heading">Build status</h2>
+      <span class="badge" data-type="success">Passing</span>
+      <progress class="progress" aria-label="Test coverage" max="100" value="87">87%</progress>
+      <p>87% test coverage</p>
+    </section>
+    <section class="card" aria-labelledby="velocity-heading">
+      <h2 id="velocity-heading">Team velocity</h2>
+      <p>12 story points completed this week</p>
+      <span class="badge" data-type="info">On track</span>
+    </section>
+  </div>
+
+  <h2>Task list</h2>
+  <div class="horizontal-scroller" role="region" aria-label="Sprint tasks, scrolls sideways" tabindex="0">
+    <table class="data-table" aria-label="Sprint tasks">
+      <thead>
+        <tr><th scope="col">Title</th><th scope="col">Assignee</th><th scope="col">Status</th><th scope="col">Priority</th></tr>
+      </thead>
+      <tbody>
+        <template x-for="t in tasks" :key="t.title">
+          <tr>
+            <th scope="row" x-text="t.title"></th>
+            <td x-text="t.assignee"></td>
+            <td><span class="badge" :data-type="badge[t.status]" x-text="words[t.status]"></span></td>
+            <td x-text="t.priority"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>

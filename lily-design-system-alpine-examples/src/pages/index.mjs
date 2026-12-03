@@ -112,4 +112,26 @@ export const PAGES = [
         description:
             "A scripted conversation: a failed tool call in words, a streaming reply announced once, and Stop",
     },
+    {
+        slug: "page-layout",
+        title: "Page layout",
+        description: "A breadcrumb trail and a grail layout with side navigation",
+    },
+    {
+        slug: "dashboard",
+        title: "Dashboard",
+        description: "Sprint progress, build status and a task table, counted from one task list",
+    },
+    {
+        slug: "settings-page",
+        title: "Settings page",
+        description:
+            "Switches, a language select and a radio group, saved with a confirmation that is announced",
+    },
+    {
+        slug: "contact-form",
+        title: "Contact form",
+        description:
+            "Hints, inline errors and an error summary that takes focus, then a confirmation",
+    },
 ];

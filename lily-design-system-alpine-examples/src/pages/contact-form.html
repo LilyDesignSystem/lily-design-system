@@ -1,0 +1,40 @@
+<div x-data="lilyContactForm">
+  <template x-if="sentTo">
+    <div role="status"><p x-text="'Thank you, ' + sentTo + '. Your message has been sent (not really: this is an example).'"></p></div>
+  </template>
+  <template x-if="!sentTo">
+    <div>
+      <div id="error-summary" class="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1" x-show="errors.length > 0">
+        <h2 id="error-summary-title">There is a problem</h2>
+        <ul>
+          <template x-for="e in errors" :key="e[0]"><li><a :href="'#' + e[0]" x-text="e[1]"></a></li></template>
+        </ul>
+      </div>
+      <form class="form" aria-label="Contact us" novalidate @submit.prevent="submit()">
+        <template x-for="f in fields" :key="f.id">
+          <div class="field">
+            <label class="label" :for="f.id" x-text="f.label"></label>
+            <span class="hint" :id="f.id + '-hint'" x-text="f.hint"></span>
+            <span class="error-message" :id="f.id + '-error'" x-show="error(f.id)" x-text="error(f.id)"></span>
+            <template x-if="f.id !== 'message'">
+              <input :class="f.id === 'email' ? 'email-input' : 'text-input'" :type="f.id === 'email' ? 'email' : 'text'" :id="f.id" :autocomplete="f.autocomplete" x-model="values[f.id]" :aria-invalid="error(f.id) ? 'true' : null" :aria-describedby="f.id + '-hint' + (error(f.id) ? ' ' + f.id + '-error' : '')" />
+            </template>
+            <template x-if="f.id === 'message'">
+              <textarea class="text-area-input" id="message" rows="5" x-model="values.message" :aria-invalid="error('message') ? 'true' : null" :aria-describedby="'message-hint' + (error('message') ? ' message-error' : '')"></textarea>
+            </template>
+          </div>
+        </template>
+        <div class="field">
+          <label class="label" for="subject">Subject</label>
+          <select class="select" id="subject" x-model="values.subject">
+            <option value="general">General inquiry</option>
+            <option value="support">Technical support</option>
+            <option value="billing">Billing question</option>
+            <option value="feedback">Feedback</option>
+          </select>
+        </div>
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </div>
+  </template>
+</div>

@@ -1,0 +1,41 @@
+<div x-data="lilySettings">
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Appearance</legend>
+    <div class="field">
+      <button type="button" class="switch-button" role="switch" :aria-checked="String(settings.dark)" @click="settings.dark = !settings.dark">Dark mode</button>
+    </div>
+    <hr class="separator" />
+    <div class="field">
+      <label class="label" for="language">Language</label>
+      <select class="select" id="language" x-model="settings.language">
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="ja">Japanese</option>
+      </select>
+    </div>
+    <hr class="separator" />
+    <fieldset class="radio-group">
+      <legend>Font size</legend>
+      <template x-for="size in ['Small', 'Medium', 'Large']" :key="size">
+        <label><input class="radio-input" type="radio" name="fontSize" :value="size.toLowerCase()" x-model="settings.fontSize" /> <span x-text="size"></span></label>
+      </template>
+    </fieldset>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">Notifications</legend>
+    <div class="field">
+      <button type="button" class="switch-button" role="switch" :aria-checked="String(settings.push)" @click="settings.push = !settings.push">Push notifications</button>
+    </div>
+    <hr class="separator" />
+    <div class="field">
+      <button type="button" class="switch-button" role="switch" :aria-checked="String(settings.digest)" @click="settings.digest = !settings.digest">Daily email digest</button>
+    </div>
+  </fieldset>
+
+  <button type="button" class="button" @click="save()">Save settings</button>
+  <!-- A status message, not a banner landmark: it is announced when the text arrives, and stays until the next change. -->
+  <p class="banner" data-type="success" role="status" x-text="saved"></p>
+</div>

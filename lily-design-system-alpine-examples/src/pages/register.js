@@ -17,6 +17,10 @@ import observationsChart from "./observations-chart.js";
 import findPatient from "./find-patient.js";
 import patientSummary from "./patient-summary.js";
 import chatInterface from "./chat-interface.js";
+import pageLayout from "./page-layout.js";
+import dashboard from "./dashboard.js";
+import settingsPage from "./settings-page.js";
+import contactForm from "./contact-form.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -38,6 +42,10 @@ export default function registerPages(Alpine) {
         findPatient,
         patientSummary,
         chatInterface,
+        pageLayout,
+        dashboard,
+        settingsPage,
+        contactForm,
     ])
         page(Alpine);
 }
