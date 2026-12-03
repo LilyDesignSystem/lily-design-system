@@ -2248,36 +2248,10 @@ T3, then T4 and T5 together, then T6 to T8.
       sensitive; its `IdentifierInputTraits` asserted in a test) and `EnglandNationalHealthServiceNumberView` (spelled out a
       character at a time, its separators as pauses), neither validating; four tests, failing when autocorrection is on, and an
       iOS Simulator build. Next: the other validators and their inputs and views, family by family, and the same in Kotlin.)_
-      _(2026-12-03, the next family: `luhnValid` and `verhoeffValid`, and the four validators that need only them or a weighted
-      sum (the Canadian SIN, the Dutch BSN, the Australian TFN, the Indian Aadhaar), ported to Swift `LilyCore` and Kotlin `lily-core`.
-      35 new vector cases, their expected values the TypeScript module's own output (generated, not typed), replayed by all three
-      runners (282 cases at least on Swift and Kotlin); each runner fails when Luhn doubles the wrong digits or Verhoeff's
-      permutation is shifted. Inputs and views for these follow the NHS number's pattern.)_
-      _(2026-12-03, identifiers with a date in them begin: `isCalendarDate(year, month, day)` (proleptic Gregorian, the same 400-year
-      cycle as the TypeScript), the Swedish personnummer (ten or twelve digits, a coordination number's day above 60, a plus sign as a
-      separator) and the Polish PESEL (the century in the month) in Swift and Kotlin. 33 more vector cases, generated from the TypeScript;
-      the date function is `isCalendarYearMonthDay` in the vectors, because form-parts has an `isCalendarDate(iso)` and the runners
-      dispatch by name (the first attempt silently ran the form-parts one). A PESEL for 29 February 2000 catches a wrong century.)_
-      _(2026-12-03, the Nordic and Baltic codes: the Norwegian fodselsnummer (D- and H-numbers, the century from the serial, two
-      check digits), the Estonian isikukood (the second weights when the first check is 10) and the Finnish henkilotunnus (the
-      century sign, the newer U to Y and B to F signs, a check character) in Swift and Kotlin, 30 more vector cases, each family's
-      trap with a case of its own. Swift fails without the D-number rule or with A read as the 1900s, Kotlin without Estonia's
-      second weights.)_
-      _(2026-12-03, the Czech and Slovak birth number (nine digits before 1954, the +50 and +20 months, a check of 0 for a remainder
-      of 10), the Hungarian TAJ number and the Russian SNILS (a sum of 100 or 101 checked as 00) in Swift and Kotlin, 22 more
-      vector cases with one per trap. Swift fails without the remainder-of-10 rule, Kotlin without SNILS's 100.)_
-      _(2026-12-03, the Belgian National Register Number (both centuries tried, bis months, unknown dates), the Swiss AHV number, the
-      French NIR (Corsica's 2A and 2B, upper-cased first as the TypeScript does), the Turkish TC Kimlik and the Bulgarian EGN (the
-      century in the month) in Swift and Kotlin, 39 more vector cases. Swift fails without the 2000s check for Belgium, Kotlin
-      when 2A is not read as 19.)_
-      _(2026-12-03, the Portuguese NIF, the Chilean RUT (a K or 0 check, any length from 2 to 9, a lower-case k refused), the Uruguayan
-      cedula (left-padded to seven), the Ecuadorian cedula (province and third digit) and the Argentine CUIL (type prefixes, a 10
-      never issued) in Swift and Kotlin, 35 more vector cases. Swift fails with K and 0 swapped, Kotlin without Uruguay's padding.
-      27 identifiers ported, 31 to go.)_
-      _(2026-12-03, the Mexican CURP (no separators, Ñ in its alphabet, a February of 29 days without a century), the South African
-      identity number, the Singapore NRIC (S, T, F, G and their tables), the Taiwanese number (the county letters' own order, I and
-      O last) and the Japanese My Number in Swift and Kotlin, 40 more vector cases. Swift fails with Taiwan's letters in A to Z
-      order, Kotlin without G's +4. 32 identifiers ported, 26 to go.)_
+      _(2026-12-03, the hand-ported validators were reverted: 32 further validators had been copied into Swift `LilyCore` and Kotlin
+      `lily-core`, but every national identifier is already a generated package in 15 languages, Swift and Kotlin included, in
+      publicprojects-io/identifiers, built from Lily's vectors. Lily keeps the NHS number validator and its input and view, and will
+      depend on those packages for the rest when the maintainer asks for the switch. The inputs and views remain Lily's work.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
