@@ -204,7 +204,16 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
         return historyKey(
             key: e["key"] as! String, control: e["ctrlKey"] as? Bool ?? false, command: e["metaKey"] as? Bool ?? false,
             shift: e["shiftKey"] as? Bool ?? false, option: e["altKey"] as? Bool ?? false)?.rawValue as Any? ?? NSNull()
+    case "stripSeparators": return stripSeparators(string(0))
+    case "validateNhsNumber": return identifierJSON(validateNhsNumber(string(0)))
     default: throw Unknown(description: "unknown vector function \(fn)")
+    }
+}
+
+private func identifierJSON(_ result: IdentifierResult) -> [String: Any] {
+    switch result {
+    case .valid: return ["valid": true]
+    case .invalid(let reason): return ["valid": false, "reason": reason.rawValue]
     }
 }
 
@@ -240,7 +249,7 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
 @Test func everyVectorFileIsReadAndPasses() throws {
     let files = try loadVectorFiles()
     #expect(Set(files.map(\.name)) == [
-        "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json",
+        "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json",
         "wheel-picker.json",
     ])
     var count = 0
@@ -267,5 +276,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 231)
+    #expect(count >= 247)
 }

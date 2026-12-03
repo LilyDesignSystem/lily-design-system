@@ -28,6 +28,7 @@ import {
 } from "./form-parts";
 import { logicalKey } from "./direction";
 import { historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
+import { stripSeparators, validateNhsNumber } from "./national-identifiers";
 import {
     ipsContents,
     ipsMissingRequired,
@@ -103,6 +104,8 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
         return { history: next, record: record ?? null };
     },
     historyKey,
+    stripSeparators,
+    validateNhsNumber,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

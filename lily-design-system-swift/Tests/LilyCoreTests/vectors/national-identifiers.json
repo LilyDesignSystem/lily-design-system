@@ -1,0 +1,117 @@
+{
+  "module": "national-identifiers",
+  "description": "Validators from shared/national-identifiers.ts, as their ports reach them: stripSeparators and validateNhsNumber so far. A result is {valid: true} or {valid: false, reason}. Only ASCII digits count as digits; full-width digits are characters the scheme does not allow.",
+  "cases": [
+    {
+      "fn": "stripSeparators",
+      "args": ["943 476 5919"],
+      "expected": "9434765919"
+    },
+    {
+      "fn": "stripSeparators",
+      "args": ["943-476.5919/"],
+      "expected": "9434765919"
+    },
+    {
+      "fn": "stripSeparators",
+      "args": ["  "],
+      "expected": ""
+    },
+    {
+      "fn": "stripSeparators",
+      "args": ["AB12 CD"],
+      "expected": "AB12 CD"
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 5919"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["9434765919"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943-476-5919"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 5900"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["999 999 9999"],
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 5918"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 5960"],
+      "expected": {
+        "valid": false,
+        "reason": "checksum"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 591"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 59190"],
+      "expected": {
+        "valid": false,
+        "reason": "length"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["943 476 591X"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": ["９４３４７６５９１９"],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    },
+    {
+      "fn": "validateNhsNumber",
+      "args": [""],
+      "expected": {
+        "valid": false,
+        "reason": "characters"
+      }
+    }
+  ]
+}

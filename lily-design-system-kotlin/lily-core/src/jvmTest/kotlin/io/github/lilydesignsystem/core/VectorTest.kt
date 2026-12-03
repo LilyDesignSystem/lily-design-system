@@ -172,6 +172,8 @@ class VectorTest {
             fun flag(name: String) = e[name]?.jsonPrimitive?.boolean ?: false
             historyKey(str(e["key"]!!), flag("ctrlKey"), flag("metaKey"), flag("shiftKey"), flag("altKey"))?.key
         }
+        "stripSeparators" -> stripSeparators(str(args[0]))
+        "validateNhsNumber" -> identifierJson(validateNhsNumber(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -189,6 +191,11 @@ class VectorTest {
     private fun wheelOptions(e: JsonElement): List<WheelOption> = e.jsonArray.map {
         val o = it.jsonObject
         WheelOption(str(o["value"]!!), str(o["label"]!!), o["disabled"]?.jsonPrimitive?.boolean ?: false)
+    }
+
+    private fun identifierJson(result: IdentifierResult): Map<String, Any?> = when (result) {
+        IdentifierResult.Valid -> json("valid" to true)
+        is IdentifierResult.Invalid -> json("valid" to false, "reason" to result.reason.key)
     }
 
     // Edit history values in the vectors are strings or null.
@@ -222,7 +229,7 @@ class VectorTest {
     fun everyVectorFileIsReadAndPasses() {
         val files = files()
         assertEquals(
-            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json", "wheel-picker.json"),
+            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json", "wheel-picker.json"),
             files.map { it.first },
         )
         val failures = mutableListOf<String>()
@@ -256,6 +263,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 231)
+        assertTrue(count >= 247)
     }
 }

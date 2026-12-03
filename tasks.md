@@ -2241,6 +2241,10 @@ T3, then T4 and T5 together, then T6 to T8.
       (a refused dismissal moves VoiceOver to the reasons), then `RecordList` and `RecordListItem` on `RecordRules`; the five
       specialised record lists are a pattern of these on mobile, then `InternationalPatientSummary` and its section on the
       ported IPS registry (contents call back to the app; missing required sections are added). Still to do: the identifiers.)_
+      _(2026-12-03, the identifiers begin: `shared/vectors/national-identifiers.json` (16 cases, `stripSeparators` and
+      `validateNhsNumber`, ASCII digits only) replayed against the TypeScript, and the NHS number validator ported to Swift `LilyCore`
+      and Kotlin `lily-core`, each vector runner failing when a full-width digit counts as a digit. Next: the NHS number input and
+      view in a `LilyIdentifiers` target, then the other validators family by family.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
