@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Every national identifier type is either validated, recorded as having no usable check (with the reason), or open
-// (tasks.md P43-T3, P43-T4). `shared/national-identifiers.tsv` is the list; this checks it against the catalog and the module.
+// (tasks.md P63-T3, P63-T4). `shared/national-identifiers.tsv` is the list; this checks it against the catalog and the module.
 
 const fs = require("fs");
 const path = require("path");

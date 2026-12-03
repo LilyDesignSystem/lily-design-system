@@ -303,15 +303,15 @@ From an audit of 2026-11-25. In these packages, and in the Swift and Kotlin libr
 
 - `bin/publish-swift` and `make publish-swift TAG=0.1.0` split `lily-design-system-swift/` (`git subtree split`) and push it, with a never-moved semantic-version tag, to the read-only export repository `LilyDesignSystem/lily-design-system-swift`, because SwiftPM resolves a package from a repository root. A real run needs a green `bin/ci --full` receipt. A fresh SwiftPM project resolved the 0.1.0 tag and built. `bin/test` allows links to this one export besides the docs site.
 
-## National identifier validation, sixth slice (2026-11-22, P43-T3)
+## National identifier validation, sixth slice (2026-11-22, P63-T3)
 
 - Four more validators, TypeScript and C#: the Spanish tax number as documented (eight digits and the mod-23 letter), and the Danish CPR, Malaysian MyKad and Indonesian NIK as date and structure rules, because their published rules have no usable check digit. Sri Lanka's identity card is recorded as having no usable check (its algorithm is not published). 58 of the 94 types are validated, 2 have no usable check.
 
-## National identifier validation, fifth slice (2026-11-22, P43-T3)
+## National identifier validation, fifth slice (2026-11-22, P63-T3)
 
 - Eight more validators, TypeScript and C#: the Australian IHI (prefix 800360, Luhn), the German KVNR, the Polish NIP, the Kazakhstan IIN, the Ukrainian RNOKPP and the Saudi ID, and, for two schemes with no check digit, the format rules only: the UK National Insurance number (letters, suffix, prefixes never issued) and the US Social Security number (area, group and serial never issued). 54 of the 94 types are now validated.
 
-## National identifier validation, fourth slice (2026-11-22, P43-T3)
+## National identifier validation, fourth slice (2026-11-22, P63-T3)
 
 - Ten more validators in `shared/national-identifiers.ts` and the C# `NationalIdentifiers`: Croatia OIB (ISO 7064 MOD 11,10), Slovenia EMSO, Romania CNP, Austria social security number, Iceland kennitala (a company's day has 40 added), Israel teudat zehut (nine digits, not padded), Iran kod-e melli, the UAE Emirates ID, the Hong Kong identity card (one or two letters, brackets ignored) and the Thai national ID. 46 of the 94 types are now validated (`shared/national-identifiers.tsv`).
 
@@ -319,15 +319,15 @@ From an audit of 2026-11-25. In these packages, and in the Swift and Kotlin libr
 
 - `/tutorials/swift/` and `/tutorials/kotlin/` (with `static/tutorials/swift.md` and `kotlin.md`): a contact form built with `Field`, `ErrorSummary` and `WarningText`, then themed with `LilyThemes` and `LilyTheme`, then the example catalog. Both say plainly that the packages are early and unreleased and are used from a copy of the monorepo; the code was compiled against the Swift package (`swift build`) and the Kotlin modules (`compileDebugKotlin`). Listed in the site map; `tests/mobile-tutorials.spec.ts` checks both.
 
-## National identifier validation, third slice (2026-11-22, P43-T3)
+## National identifier validation, third slice (2026-11-22, P63-T3)
 
 - Thirteen more validators in `shared/national-identifiers.ts` and the C# `NationalIdentifiers`: Portugal NIF, Chile RUT, Uruguay cedula, Ecuador cedula, Argentina CUIL and CUIT, Mexico CURP, South Africa ID, Singapore NRIC and FIN, Taiwan ID, Japan My Number, China resident ID, Latvia personal code (a code beginning 32 carries no check) and Lithuania asmens kodas. South Korea's resident registration number is not here: numbers issued since October 2020 have no valid check digit.
 
-## National identifier validation, second slice (2026-11-22, P43-T3)
+## National identifier validation, second slice (2026-11-22, P63-T3)
 
 - Eight more validators in `shared/national-identifiers.ts` and the C# `NationalIdentifiers`: Bulgaria EGN, Norway fodselsnummer, Estonia isikukood, the Czech and Slovak rodne cislo, Hungary TAJ, Russia SNILS, Finland henkilotunnus and Italy codice fiscale (the last two take upper case only and do not re-case). Same result type and rules as the first slice.
 
-## National identifier validation, first slice (2026-11-22, P43-T1)
+## National identifier validation, first slice (2026-11-22, P63-T1)
 
 - `shared/national-identifiers.ts`: pure validators with check-digit logic for the NHS number, Canada SIN, Netherlands BSN, Belgium NRN, Sweden personnummer, Poland PESEL, Australia TFN, India Aadhaar (Verhoeff), Switzerland AHV, France NIR and Turkey TC Kimlik, plus `luhnValid`, `verhoeffValid` and `isCalendarDate`. A result is `{ valid: true }` or `{ valid: false, reason }`; nothing is repaired. Exported from the six TypeScript `-headless-identifiers` packages (`export *` in each barrel) and, as `NationalIdentifiers`, from the Blazor one (P43-T2). Phase 43 in `tasks.md` lists the rest.
 

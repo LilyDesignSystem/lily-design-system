@@ -437,7 +437,7 @@ implemented_everywhere_or_err
 "$top/bin/check-component-guidance" >"$CHECKLOG" 2>&1 \
     || check_err "a component lacks its purpose, prominence or misuse guidance, or the purpose allow-list is stale; run bin/check-component-guidance"
 
-# Every national identifier type is validated, recorded as having no usable check (with the reason), or open (tasks.md P43-T4).
+# Every national identifier type is validated, recorded as having no usable check (with the reason), or open (tasks.md P63-T4).
 "$top/bin/check-identifier-validation" >"$CHECKLOG" 2>&1 \
     || check_err "shared/national-identifiers.tsv disagrees with the catalog or the validators; run bin/check-identifier-validation"
 # The SvelteKit, Next.js, Nuxt and Angular examples keep copies of their

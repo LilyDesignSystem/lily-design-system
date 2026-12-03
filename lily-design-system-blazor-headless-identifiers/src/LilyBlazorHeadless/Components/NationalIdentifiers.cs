@@ -235,7 +235,7 @@ public static class NationalIdentifiers
         return d.Take(10).Sum() % 10 == d[10] ? IdentifierResult.Ok : Fail(IdentifierReason.Checksum);
     }
 
-    // Modulus-11 and date-encoded identifiers (P43-T3, first family)
+    // Modulus-11 and date-encoded identifiers (P63-T3, first family)
 
     private static int MaxDay(int month) => month == 2 ? 29 : month is 4 or 6 or 9 or 11 ? 30 : 31;
 
@@ -378,7 +378,7 @@ public static class NationalIdentifiers
         return (char)('A' + sum % 26) == s[15] ? IdentifierResult.Ok : Fail(IdentifierReason.Checksum);
     }
 
-    // Latin American, Asian, African and further European identifiers (P43-T3, second family)
+    // Latin American, Asian, African and further European identifiers (P63-T3, second family)
 
     /// <summary>Portuguese NIF: nine digits, the ninth 11 minus the first eight (weights 9 to 2) modulo 11, 0 when that is 10 or 11.</summary>
     public static IdentifierResult ValidatePortugalNumeroDeIdentificacaoFiscal(string value)
@@ -554,7 +554,7 @@ public static class NationalIdentifiers
         return check == d[10] ? IdentifierResult.Ok : Fail(IdentifierReason.Checksum);
     }
 
-    // Further identifiers (P43-T3, third family)
+    // Further identifiers (P63-T3, third family)
 
     /// <summary>Croatian OIB: eleven digits, the last the ISO 7064 MOD 11,10 check of the first ten.</summary>
     public static IdentifierResult ValidateHrvatskaOsobniIdentifikacijskiBroj(string value)
@@ -698,7 +698,7 @@ public static class NationalIdentifiers
         return (11 - sum % 11) % 10 == d[12] ? IdentifierResult.Ok : Fail(IdentifierReason.Checksum);
     }
 
-    // Further identifiers (P43-T3, fourth family)
+    // Further identifiers (P63-T3, fourth family)
 
     /// <summary>Australian Individual Healthcare Identifier: sixteen digits beginning 800360 and a Luhn check.</summary>
     public static IdentifierResult ValidateAustraliaIndividualHealthcareIdentifier(string value)
@@ -791,7 +791,7 @@ public static class NationalIdentifiers
         return LuhnValid(s) ? IdentifierResult.Ok : Fail(IdentifierReason.Checksum);
     }
 
-    // Format rules for schemes whose published rules have no usable check digit (P43-T3, fifth family)
+    // Format rules for schemes whose published rules have no usable check digit (P63-T3, fifth family)
 
     /// <summary>Spanish tax identification number as documented: eight digits and a control letter, the number modulo 23 in TRWAGMYFPDXBNJZSQVHLCKE. Upper case.</summary>
     public static IdentifierResult ValidateEspanaCodigoDeIdentificacionFiscal(string value)

@@ -274,7 +274,7 @@ export function validateTurkiyeTcKimlikNumarasi(value: string): IdentifierResult
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Modulus-11 and date-encoded identifiers (P43-T3, first family)
+// Modulus-11 and date-encoded identifiers (P63-T3, first family)
 
 /** The largest day any year gives `month`: February is 29, because the century of a two-digit year is not always known. */
 function maxDay(month: number): number {
@@ -471,7 +471,7 @@ export function validateItaliaCodiceFiscale(value: string): IdentifierResult {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Latin American, Asian, African and further European identifiers (P43-T3, second family)
+// Latin American, Asian, African and further European identifiers (P63-T3, second family)
 
 /** The Portuguese tax number (NIF): nine digits, the ninth 11 minus the first eight (weights 9 to 2) modulo 11, 0 when that is 10 or 11. */
 export function validatePortugalNumeroDeIdentificacaoFiscal(value: string): IdentifierResult {
@@ -673,7 +673,7 @@ export function validateLietuvaAsmensKodas(value: string): IdentifierResult {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Further identifiers (P43-T3, third family)
+// Further identifiers (P63-T3, third family)
 
 /** The Croatian personal identification number (OIB): eleven digits, the last the ISO 7064 MOD 11,10 check of the first ten. */
 export function validateHrvatskaOsobniIdentifikacijskiBroj(value: string): IdentifierResult {
@@ -840,7 +840,7 @@ export function validatePrathetThaiLekPrajamTuaPrachachon(value: string): Identi
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Further identifiers (P43-T3, fourth family)
+// Further identifiers (P63-T3, fourth family)
 
 /** The Australian Individual Healthcare Identifier (IHI): sixteen digits beginning 800360 (the individual identifier prefix) and a Luhn check. */
 export function validateAustraliaIndividualHealthcareIdentifier(value: string): IdentifierResult {
@@ -964,7 +964,7 @@ export function validateAsSaudiyahRaqmAlHuwiyahAlWataniyah(value: string): Ident
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Format rules for schemes whose published rules have no usable check digit (P43-T3, fifth family)
+// Format rules for schemes whose published rules have no usable check digit (P63-T3, fifth family)
 
 /**
  * The Spanish tax identification number as the component documents it: eight digits and a control letter, the number modulo 23
