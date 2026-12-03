@@ -3,7 +3,19 @@ import funding from "./funding.js";
 import handover from "./handover.js";
 import registration from "./registration.js";
 import volunteering from "./volunteering.js";
+import referralPathway from "./referral-pathway.js";
+import electionInformation from "./election-information.js";
+import bookingChange from "./booking-change.js";
 
 export default function registerPages(Alpine) {
-    for (const page of [funding, handover, registration, volunteering]) page(Alpine);
+    for (const page of [
+        funding,
+        handover,
+        registration,
+        volunteering,
+        referralPathway,
+        electionInformation,
+        bookingChange,
+    ])
+        page(Alpine);
 }

@@ -28,4 +28,22 @@ export const PAGES = [
         description:
             "Two applicants for the last place: one confirmed, the other on a waiting list with a real alternative",
     },
+    {
+        slug: "referral-pathway",
+        title: "Referral pathway",
+        description:
+            "Who is responsible from referral to discharge, with the bed kept until a move is confirmed",
+    },
+    {
+        slug: "election-information",
+        title: "Election information",
+        description:
+            "Where to vote, a practice ballot that says so, and results that name no early winner",
+    },
+    {
+        slug: "booking-change",
+        title: "A booking that changes",
+        description:
+            "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
+    },
 ];

@@ -1,0 +1,79 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyElection">
+  <p>An invented authority and election. Nothing here is real.</p>
+
+  <h2>Where to vote</h2>
+  <form role="search" aria-label="Find where to vote" @submit.prevent="search()">
+    <label for="locality">Town or area</label>
+    <input id="locality" class="text-input" autocomplete="address-level2" x-model="query" />
+    <button type="submit" class="button" disabled :disabled="!ready">Find</button>
+  </form>
+  <p><button type="button" class="button" disabled :disabled="!ready" @click="useLocation()">Use my location</button></p>
+  <p class="election-location-message" role="status" x-text="locationMessage"></p>
+  <template x-if="found !== null && found.length === 0">
+    <p class="election-no-sites" x-text="'No polling place found for &quot;' + query + '&quot;. Check the spelling, or call 0300 000 0001 (invented).'"></p>
+  </template>
+  <template x-if="found !== null && found.length > 0">
+    <ul class="election-sites">
+      <template x-for="s in found" :key="s.name">
+        <li><strong x-text="s.name"></strong>, <span x-text="s.locality + '. Open ' + s.hours + '. Help in ' + s.languages + '. ' + s.access + '.'"></span></li>
+      </template>
+    </ul>
+  </template>
+
+  <h2>Practice ballot</h2>
+  <section class="election-practice" aria-labelledby="practice-heading" data-practice="">
+    <h3 id="practice-heading">Practice ballot: not a real vote</h3>
+    <template x-if="!practiceDone">
+      <form novalidate @submit.prevent="practiceDone = practiceChoice !== ''">
+        <fieldset class="fieldset">
+          <legend>Practice only: choose one</legend>
+          <template x-for="value in ['Apple', 'Pear']" :key="value">
+            <label><input type="radio" name="practice" :value="value" x-model="practiceChoice" /> <span x-text="value + ' (practice)'"></span></label>
+          </template>
+        </fieldset>
+        <button type="submit" class="button" disabled :disabled="!ready">Cast practice vote</button>
+      </form>
+    </template>
+    <template x-if="practiceDone">
+      <p class="election-practice-done" x-text="'Practice finished: you chose ' + practiceChoice + '. This was practice. Nothing was recorded or sent, and you have not voted.'"></p>
+    </template>
+  </section>
+
+  <h2>Results</h2>
+  <section class="election-results" aria-labelledby="results-heading" :data-declared="declared ? '' : null">
+    <h3 id="results-heading">Riverside ward (invented)</h3>
+    <p class="election-publication" x-text="declared ? 'Declared by the returning officer (invented). This is the official result.' : 'Provisional: ' + areasReported + ' of ' + areasTotal + ' counting areas reported. Not a result; no winner yet.'"></p>
+    <table>
+      <caption>Votes counted so far</caption>
+      <thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th></tr></thead>
+      <tbody>
+        <template x-for="t in tallies" :key="t.candidate">
+          <tr>
+            <!-- One span for the name and its suffix: a <template> between them would add a space to the row's name. -->
+            <th scope="row">
+              <template x-if="declared && t.candidate === leader()"><span><span x-text="t.candidate"></span><span class="election-winner">, elected</span></span></template>
+              <template x-if="!(declared && t.candidate === leader())"><span x-text="t.candidate"></span></template>
+            </th>
+            <td x-text="t.votes.toLocaleString('en-GB')"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+    <template x-if="!declared">
+      <button type="button" class="button" disabled :disabled="!ready" @click="declare()">Simulate the declaration</button>
+    </template>
+  </section>
+
+  <h2>Proposals from residents</h2>
+  <template x-for="p in proposals" :key="p.title">
+    <section class="election-proposal" :aria-labelledby="p.title.replace(/\W+/g, '-')">
+      <h3 :id="p.title.replace(/\W+/g, '-')" x-text="p.title"></h3>
+      <ol>
+        <template x-for="step in p.steps" :key="step[0]">
+          <li><time :datetime="step[0]" x-text="longDate(step[0])"></time>: <span x-text="step[1]"></span></li>
+        </template>
+      </ol>
+    </section>
+  </template>
+</div>
