@@ -12,16 +12,19 @@ let package = Package(
         .library(name: "LilyUI", targets: ["LilyUI"]),
         .library(name: "LilyUIExamples", targets: ["LilyUIExamples"]),
         .library(name: "LilyThemes", targets: ["LilyThemes"]),
+        .library(name: "LilyIdentifiers", targets: ["LilyIdentifiers"]),
     ],
     targets: [
         .target(name: "LilyCore", resources: [.copy("LabelPacks")]),
         .target(name: "LilyUI", dependencies: ["LilyCore"]),
         .target(name: "LilyUIExamples", dependencies: ["LilyUI", "LilyCore"]),
         .target(name: "LilyThemes", dependencies: ["LilyUI"]),
+        .target(name: "LilyIdentifiers", dependencies: ["LilyCore"]),
         .testTarget(name: "LilyCoreTests", dependencies: ["LilyCore"], resources: [.copy("vectors")]),
         .testTarget(name: "LilyUITests", dependencies: ["LilyUI", "LilyCore"]),
         .testTarget(name: "LilyUIExamplesTests", dependencies: ["LilyUIExamples"]),
         .testTarget(name: "LilyThemesTests", dependencies: ["LilyThemes", "LilyUI"]),
+        .testTarget(name: "LilyIdentifiersTests", dependencies: ["LilyIdentifiers", "LilyCore"]),
     ],
     swiftLanguageModes: [.v6]
 )

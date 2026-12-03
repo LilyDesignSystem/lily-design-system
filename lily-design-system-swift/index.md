@@ -13,7 +13,7 @@ Research, decisions and plan: [spec/apple-swift](../spec/apple-swift/index.md). 
 | `LilyThemes` | Generated tokens (`bin/generate-mobile-tokens`): `LilyTokens.light`, `.dark`, `.nhsEnglandPatients`, `.govUk`, `.uswds`, `.japanDigitalAgency`, each with the 20 colour roles in sRGB and the radii and border in points; and the themed `.lily` styles, applied together with `.lilyTheme(.light)`. | Light and dark pairs tested at 4.5:1; every component rendered in every theme. |
 | `LilyUIExamples` | A worked example of every `LilyUI` component (real words, its code beside it) and `ExampleCatalog`, a searchable list with a detail screen per component: the mobile form of the web apps' `/components` routes. | Every example renders in tests. |
 
-Planned: `LilyIdentifiers` (the national identifier inputs and views, after their validators move to `shared/`, P43-T4). Requirements: Swift 6 language mode, iOS 18 / iPadOS 18 or later (macOS 15 for
+`LilyIdentifiers` has begun: the national identifier inputs and views, a separate product as on the web, starting with England's NHS number (P44-T4); the validators are in `LilyCore`. Requirements: Swift 6 language mode, iOS 18 / iPadOS 18 or later (macOS 15 for
 tests), no third-party runtime dependency.
 
 ## Install

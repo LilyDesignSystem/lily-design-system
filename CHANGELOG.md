@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Added (Swift, P44-T4):** `LilyIdentifiers`, the national identifier inputs and views as their own product, starting with
+  England's NHS number: `EnglandNationalHealthServiceNumberInput` (number pad; autocorrection, capitalisation and autofill off;
+  privacy sensitive) and `EnglandNationalHealthServiceNumberView` (spoken a character at a time). Neither validates; the app calls
+  `validateNhsNumber` from `LilyCore`, ported the same day with the shared `national-identifiers` vectors.
+
 - **Added (Swift and Kotlin, P43-T6):** the 64 label packs ship inside `LilyCore` and `lily-core`, kept by `bin/sync-shared-modules`,
   with a loader in each: `LabelPack.load("cy-001")` gives the pack or nothing, and `string("data-grid", "sortAscending")` gives the
   word or nothing. A pack is never filled from another language, and a malformed locale name throws.

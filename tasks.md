@@ -2243,8 +2243,11 @@ T3, then T4 and T5 together, then T6 to T8.
       ported IPS registry (contents call back to the app; missing required sections are added). Still to do: the identifiers.)_
       _(2026-12-03, the identifiers begin: `shared/vectors/national-identifiers.json` (16 cases, `stripSeparators` and
       `validateNhsNumber`, ASCII digits only) replayed against the TypeScript, and the NHS number validator ported to Swift `LilyCore`
-      and Kotlin `lily-core`, each vector runner failing when a full-width digit counts as a digit. Next: the NHS number input and
-      view in a `LilyIdentifiers` target, then the other validators family by family.)_
+      and Kotlin `lily-core`, each vector runner failing when a full-width digit counts as a digit. Then the same day the `LilyIdentifiers`
+      product: `EnglandNationalHealthServiceNumberInput` (number pad; autocorrection, capitalisation and autofill off; privacy
+      sensitive; its `IdentifierInputTraits` asserted in a test) and `EnglandNationalHealthServiceNumberView` (spelled out a
+      character at a time, its separators as pauses), neither validating; four tests, failing when autocorrection is on, and an
+      iOS Simulator build. Next: the other validators and their inputs and views, family by family, and the same in Kotlin.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);
