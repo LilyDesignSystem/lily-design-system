@@ -1,0 +1,159 @@
+@page "/find-patient"
+@using LilyBlazorWebExamples.Data
+@inject IJSRuntime JS
+<PageTitle>Find a patient — Lily Blazor examples</PageTitle>
+
+@*
+    Find a patient (tasks.md P30-T4, spec/lessons/openemr item 4), ported from the SvelteKit reference as in the React app: a search
+    of several fields; each result shows two identifiers; no results is said in words; a single match is never opened by itself, so
+    the person always confirms who they mean; possible duplicates are shown side by side, never merged. Names are folded the same way
+    as the query (P59-T3); an exact NHS number is checked with NationalIdentifiers.ValidateNhsNumber before any search and never
+    reaches the address (P59-T2); the results say what was searched (P53-T11). e2e/find-patient.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Find a patient</h1>
+<p>
+    Search by name, or by an exact NHS number. Every result shows a date of birth and an NHS number, a single match is never opened
+    for you, and records that may be the same person are shown side by side.
+</p>
+
+<form role="search" aria-label="Find a patient" @onsubmit="Search" @onsubmit:preventDefault="true">
+    <label for="family">Family name</label>
+    <input id="family" @bind="family" @bind:event="oninput" autocomplete="off" />
+    <label for="given">Given name</label>
+    <input id="given" @bind="given" @bind:event="oninput" autocomplete="off" />
+    <button type="submit" class="button" disabled="@(!ready)">Search</button>
+</form>
+
+<form role="search" aria-label="Find by NHS number" novalidate @onsubmit="SearchNumber" @onsubmit:preventDefault="true">
+    <label for="nhs-number">NHS number</label>
+    @if (nhsError.Length > 0)
+    {
+        <p id="nhs-number-error" class="error-message">@nhsError</p>
+    }
+    <EnglandNationalHealthServiceNumberInput id="nhs-number" Label="NHS number" inputmode="numeric" @bind-Value="nhsNumber"
+                                             aria-invalid="@(nhsError.Length > 0 ? "true" : null)" aria-describedby="@(nhsError.Length > 0 ? "nhs-number-error" : null)" />
+    <button type="submit" class="button" disabled="@(!ready)">Find by NHS number</button>
+</form>
+
+@if (results is { } list)
+{
+    <h2 id="find-patient-results-heading" tabindex="-1">@(list.Count == 0 ? "No patients match" : list.Count == 1 ? "1 patient matches" : $"{list.Count} patients match")</h2>
+    <p class="find-patient-scope">Searched: this example's invented patients only, not a national or local register.</p>
+    @if (list.Count == 0)
+    {
+        <p>Check the spelling, or search with fewer details.</p>
+    }
+    else
+    {
+        <table class="table" aria-label="Matching patients">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Date of birth</th>
+                    <th scope="col">NHS number</th>
+                    <th scope="col">Record</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in list)
+                {
+                    var duplicate = Duplicate(p);
+                    <tr data-possible-duplicate="@(duplicate ? "" : null)">
+                        <th scope="row">
+                            @p.Family, @p.Given
+                            @if (duplicate)
+                            {
+                                <br /><strong>Possible duplicate record</strong>
+                            }
+                        </th>
+                        <td><time datetime="@p.Born">@BornLabel(p)</time></td>
+                        <td>@p.Number</td>
+                        <td><a href="@($"/patient-summary?patient={p.Key}")">Open record for @p.Given @p.Family, @BornLabel(p), NHS number @p.Number</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    // One list with the patient summary, so a result opens the person it names (P53-T1).
+    private static string BornLabel(DemoPatient p) => ClinicalFormat.FormatPartialDate(p.Born, Uk, shortMonth: true);
+    private static string PersonKey(DemoPatient p) => $"{p.Family}|{p.Given}|{p.Born}";
+
+    private static string NhsErrorFor(IdentifierReason? reason) => reason switch
+    {
+        IdentifierReason.Characters => "An NHS number has numbers only, with spaces if you like",
+        IdentifierReason.Length => "An NHS number is 10 digits long",
+        _ => "This is not a valid NHS number. Check each digit and try again",
+    };
+
+    private string family = string.Empty;
+    private string given = string.Empty;
+    private string nhsNumber = string.Empty;
+    private string nhsError = string.Empty;
+    private List<DemoPatient>? results;
+
+    private bool Duplicate(DemoPatient p) => (results ?? []).Count(q => PersonKey(q) == PersonKey(p)) > 1;
+
+    private void Search()
+    {
+        // The query and the stored names are folded the same way, so "AP GRUFFYDD" and a decomposed "Siân" find the record; the
+        // results show the stored spelling.
+        var f = DemoPatients.SearchKey(family);
+        var g = DemoPatients.SearchKey(given);
+        results = DemoPatients.All.Where(p => (f.Length == 0 || DemoPatients.SearchKey(p.Family).StartsWith(f)) && (g.Length == 0 || DemoPatients.SearchKey(p.Given).StartsWith(g))).ToList();
+        // Focus moves to the results heading, never into a record: even one match waits for the person to choose it.
+        pendingFocusId = "find-patient-results-heading";
+    }
+
+    // Exact lookup by NHS number. A number that fails the shared validator is kept as typed, with the reason in words, and finds
+    // no one. A valid number matches only its own digits, with or without spaces. The form has no name and no address, so the
+    // number never reaches the URL or a server log.
+    private void SearchNumber()
+    {
+        var typed = nhsNumber.Trim();
+        if (typed.Length == 0)
+        {
+            nhsError = "Enter an NHS number";
+            results = null;
+            pendingFocusId = "nhs-number";
+            return;
+        }
+        var check = NationalIdentifiers.ValidateNhsNumber(typed);
+        if (!check.Valid)
+        {
+            nhsError = NhsErrorFor(check.Reason);
+            results = null;
+            pendingFocusId = "nhs-number";
+            return;
+        }
+        nhsError = string.Empty;
+        var digits = NationalIdentifiers.StripSeparators(typed);
+        results = DemoPatients.All.Where(p => NationalIdentifiers.StripSeparators(p.Number) == digits).ToList();
+        pendingFocusId = "find-patient-results-heading";
+    }
+
+    // Focus moves once the next render is on the page.
+    private string? pendingFocusId;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+        if (pendingFocusId is { } id)
+        {
+            pendingFocusId = null;
+            await JS.InvokeVoidAsync("headlessInterop.focusById", id);
+        }
+    }
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+}

@@ -1,0 +1,231 @@
+@page "/patient-summary"
+@using LilyBlazorWebExamples.Data
+@implements IDisposable
+@inject NavigationManager Nav
+<PageTitle>Patient summary — Lily Blazor examples</PageTitle>
+
+@*
+    A patient summary in the shape of the International Patient Summary (tasks.md P29, P53-T1, P59-T1), ported from the SvelteKit
+    reference as in the React app. The page opens the patient its ?patient= key names; an unknown key, or an address from before the
+    keys (?nhs=), names no one and never falls back to the demo default. Allergies, medicines and problems are always present, with a
+    reason in words when one has nothing to show. Switching patients resets the results section and keeps the address in step; a
+    late results answer belongs to the patient it was asked for. e2e/patient-summary.spec.ts checks it.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Patient summary</h1>
+<p>
+    A patient summary in the shape of the International Patient Summary: allergies, medicines and problems, each always present, with
+    a reason when it has nothing to show.
+</p>
+
+@if (UnknownKey)
+{
+    <h2>No patient record</h2>
+    <p class="patient-summary-not-found">This link does not name a patient. <a href="/find-patient">Find a patient</a> and choose them from the results.</p>
+}
+else
+{
+    <p class="patient-summary-switch">
+        <label for="patient-summary-patient">Patient</label>
+        <select id="patient-summary-patient" class="select" value="@patient.Key" disabled="@(!ready)" @onchange="SwitchPatient">
+            @foreach (var p in DemoPatients.All)
+            {
+                <option value="@p.Key">@DemoPatients.Name(p), born @Born(p.Born)</option>
+            }
+        </select>
+    </p>
+    <p class="patient-summary-switched" role="status">@switched</p>
+
+    <ToggleButton Label="Show codes" @bind-Pressed="showCodes">Show codes</ToggleButton>
+
+    <InternationalPatientSummary @key="patient.Key" Label="Patient summary" ContentsLabel="Contents" OmittedLabel="Section missing from document"
+                                 RequiredHeadings="RequiredHeadings" Sections="Sections" lang="@DocumentLanguage">
+        <Banner>
+            <section class="patient-banner" aria-label="@($"Patient details: {DemoPatients.Name(patient)}")">
+                <dl>
+                    <div><dt>Name</dt><dd>@DemoPatients.Name(patient)</dd></div>
+                    <div>
+                        <dt>Born</dt>
+                        <dd><time datetime="@patient.Born">@Born(patient.Born)</time> (<AgeView Value="@AgeWords(patient.Born)" />)</dd>
+                    </div>
+                    <div>
+                        <dt>NHS No.</dt>
+                        <dd><EnglandNationalHealthServiceNumberView>@patient.Number</EnglandNationalHealthServiceNumberView></dd>
+                    </div>
+                </dl>
+            </section>
+        </Banner>
+        <Details>
+            <h2>About this document</h2>
+            <dl>
+                <dt>Date</dt>
+                <dd><time datetime="2026-11-03">3 November 2026</time></dd>
+                <dt>Author</dt>
+                <dd>Example General Practice</dd>
+                <dt>IPS version</dt>
+                <dd>2.0.1</dd>
+            </dl>
+        </Details>
+        <ChildContent>
+            <InternationalPatientSummarySection Section="allergies" Heading="Allergies and intolerances" Status="@AllergyStatus"
+                                                StatusLabel="@(AllergyStatus == "known" ? null : AllergyLabel)" StatusPlacement="list">
+                <AllergyRecordList Status="@AllergyStatus" StatusLabel="@AllergyLabel">
+                    @foreach (var allergy in patient.Allergies.Entries)
+                    {
+                        <AllergyRecordListItem Substance="@allergy.Substance" Reaction="@allergy.Reaction" Severity="severe" SeverityLabel="Severe"
+                                               Criticality="high" CriticalityLabel="High risk" VerificationStatus="confirmed" VerificationStatusLabel="Confirmed"
+                                               Updated="2026-11-03" UpdatedLabel="Updated 3 Nov 2026">
+                            <span class="patient-summary-code" hidden="@(!showCodes)"><code>@allergy.Code</code></span>
+                        </AllergyRecordListItem>
+                    }
+                </AllergyRecordList>
+            </InternationalPatientSummarySection>
+
+            <InternationalPatientSummarySection Section="medications" Heading="Medication summary">
+                <MedicationRecordList Status="known" StatusLabel="Current medicines">
+                    @foreach (var medicine in patient.Medicines)
+                    {
+                        <MedicationRecordListItem Status="active" StatusLabel="Active">
+                            <MedicationView NameSegments="@medicine.Segments.Select(s => new MedicationNameSegment(s.Text, s.TallMan)).ToList()"
+                                            Strength="@ClinicalFormat.FormatQuantity(medicine.Strength, "mg", Uk)" Form="tablet" Route="oral" Frequency="@medicine.Frequency" />
+                            <span class="patient-summary-code" hidden="@(!showCodes)"><code>@medicine.Code</code></span>
+                        </MedicationRecordListItem>
+                    }
+                </MedicationRecordList>
+            </InternationalPatientSummarySection>
+
+            <InternationalPatientSummarySection Section="problems" Heading="Problems" Status="not-recorded" StatusLabel="Not recorded"
+                                                NarrativeLabel="Narrative from the document" NarrativeOpen="true">
+                <Narrative><p>No problems were recorded at the last review.</p></Narrative>
+                <ChildContent>
+                    <ProblemRecordList Status="not-recorded" StatusLabel="No information about current problems is available" />
+                </ChildContent>
+            </InternationalPatientSummarySection>
+
+            <InternationalPatientSummarySection Section="results" Heading="Results" Status="@results" StatusLabel="@(results == "unavailable" ? "Unavailable" : null)">
+                @if (results == "unavailable")
+                {
+                    <p>The results service did not answer, so results cannot be shown. This does not mean there are none.</p>
+                    <button type="button" class="button" disabled="@(!ready)" @onclick="RetryResults">Try again</button>
+                }
+                else
+                {
+                    <p data-results-for="@resultsFor">@resultsText</p>
+                }
+                <p class="patient-summary-results-status" role="status">@resultsStatus</p>
+            </InternationalPatientSummarySection>
+        </ChildContent>
+    </InternationalPatientSummary>
+}
+
+@code {
+    private static readonly System.Globalization.CultureInfo Uk = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    // The document's own language, from Composition.language; it can differ from the interface's.
+    private const string DocumentLanguage = "en";
+    private const string Today = "2026-11-25";
+    private static string Born(string iso) => ClinicalFormat.FormatPartialDate(iso, Uk);
+    private static string AgeWords(string born) =>
+        string.Join(" ", ClinicalFormat.AgeParts(born, Today).Select(part => $"{part.Value} {part.Unit.ToString().ToLowerInvariant()}"));
+
+    private static readonly Dictionary<string, string> AllergyWords = new()
+    {
+        ["none-known"] = "No known allergies",
+        ["not-recorded"] = "Allergies not recorded",
+        ["unavailable"] = "Allergy record unavailable. This does not mean there are none.",
+    };
+    private static readonly IReadOnlyDictionary<string, string> RequiredHeadings = new Dictionary<string, string>
+    {
+        ["medications"] = "Medication summary",
+        ["allergies"] = "Allergies and intolerances",
+        ["problems"] = "Problems",
+    };
+    private static readonly IReadOnlyList<IpsSectionEntry> Sections =
+    [
+        new("allergies", "Allergies and intolerances"),
+        new("medications", "Medication summary"),
+        new("problems", "Problems", "not-recorded"),
+        new("results", "Results"),
+    ];
+
+    [SupplyParameterFromQuery(Name = "patient")] public string? RequestedKey { get; set; }
+    [SupplyParameterFromQuery(Name = "nhs")] public string? LegacyNhs { get; set; }
+
+    // An address from before the keys (?nhs=…) is treated as unknown too, never as the bare demo default.
+    private bool UnknownKey => LegacyNhs is not null || (RequestedKey is not null && DemoPatients.Find(RequestedKey) is null);
+
+    private DemoPatient patient = DemoPatients.All[0];
+    private bool showCodes;
+    private string switched = string.Empty;
+    private string AllergyStatus => patient.Allergies.Status;
+    private string AllergyLabel => AllergyStatus == "known" ? "Known allergies" : AllergyWords[AllergyStatus];
+
+    // A section the service could not load is "unavailable" in words, with a way to try again. The failure on page load is not
+    // announced; the outcome of a retry, which the person asked for, is.
+    private string results = "unavailable";
+    private string resultsFor = string.Empty, resultsText = string.Empty, resultsStatus = string.Empty;
+    private CancellationTokenSource? request;
+
+    // A new key in the address (a link, Back or Forward to another patient's page) opens that patient, with the same reset.
+    protected override void OnParametersSet()
+    {
+        if (DemoPatients.Find(RequestedKey) is { } wanted && wanted.Key != patient.Key)
+        {
+            ResetResults();
+            patient = wanted;
+        }
+    }
+
+    private void ResetResults()
+    {
+        request?.Cancel();
+        results = "unavailable";
+        resultsFor = resultsText = resultsStatus = string.Empty;
+    }
+
+    private async Task RetryResults()
+    {
+        // The answer belongs to the patient it was asked for, whoever is on screen when it comes.
+        var asked = patient;
+        resultsStatus = $"Loading results for {DemoPatients.Name(asked)}";
+        request?.Cancel();
+        var mine = request = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(600, mine.Token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        if (asked.Key != patient.Key) return;
+        results = "known";
+        resultsFor = asked.Key;
+        resultsText = asked.Result;
+        resultsStatus = "Results loaded";
+    }
+
+    private void SwitchPatient(ChangeEventArgs e)
+    {
+        var next = DemoPatients.Find(e.Value?.ToString()) ?? DemoPatients.All[0];
+        ResetResults();
+        patient = next;
+        switched = $"Now showing {DemoPatients.Name(next)}, born {Born(next.Born)}";
+        // The address follows the switch, so a reload or a shared link opens the patient on screen.
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("patient", next.Key), replace: true);
+    }
+
+    public void Dispose() => request?.Cancel();
+
+    // A press before the page is interactive would be lost without a word, so the controls wait for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}

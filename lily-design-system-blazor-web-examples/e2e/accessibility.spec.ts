@@ -122,6 +122,8 @@ const composedPages = [
     "/navigation-and-menus",
     "/page-layout",
     "/rating-and-feedback",
+    "/patient-summary",
+    "/find-patient",
     "/observations-chart",
     "/results-inbox",
     "/flow-board",
