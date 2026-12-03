@@ -36,6 +36,7 @@ const PAGES = [
     "/observations-chart.html",
     "/find-patient.html",
     "/patient-summary.html",
+    "/chat-interface.html",
     "/rating-and-feedback.html",
     "/rtl-demo.html",
     "/search-and-filter.html",

@@ -126,6 +126,7 @@ const composedPages = [
     "/observations-chart.html",
     "/find-patient.html",
     "/patient-summary.html",
+    "/chat-interface.html",
     "/rating-and-feedback.html",
     "/search-and-filter.html",
     "/settings-page.html",

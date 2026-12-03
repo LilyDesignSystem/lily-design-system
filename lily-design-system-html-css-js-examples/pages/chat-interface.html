@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Chat interface — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Choose a theme"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Choose a language"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text size"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Chat interface</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="chat-interface.html"
+              aria-current="page"
+              >Chat interface</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <p>
+        A scripted conversation with an invented assistant. Nothing you type is sent anywhere, and
+        the replies are fixed text.
+      </p>
+
+      <nav
+        class="chat-nav"
+        aria-label="Conversation"
+      >
+        <ol
+          class="chat-list"
+          aria-label="Messages"
+          id="chat-messages"
+        >
+          <li class="chat-list-item">
+            <article
+              class="chat-message"
+              aria-label="You"
+              data-author="you"
+            >
+              <h2 class="chat-message-author">You</h2>
+              <p class="chat-message-text">
+                When does the Riverside pharmacy (invented) open on Saturday?
+              </p>
+            </article>
+          </li>
+          <li class="chat-list-item">
+            <article
+              class="chat-message"
+              aria-label="Assistant (scripted)"
+              data-author="assistant"
+            >
+              <h2 class="chat-message-author">Assistant (scripted)</h2>
+              <!-- The tool call that failed, before the reply that explains it. -->
+              <details
+                class="tool-call"
+                data-status="error"
+                open
+              >
+                <summary class="tool-call-summary">
+                  <span class="tool-call-name">opening_hours</span>
+                  <span
+                    class="tool-call-status"
+                    data-status="error"
+                    >Failed</span
+                  >
+                </summary>
+                <div class="tool-call-content">
+                  <div
+                    class="tool-call-input"
+                    role="group"
+                    aria-label="Input"
+                  >
+                    <pre>{ "place": "Riverside pharmacy", "day": "Saturday" }</pre>
+                  </div>
+                  <div
+                    class="tool-call-error"
+                    role="alert"
+                  >
+                    The opening-hours service did not answer within 10 seconds.
+                  </div>
+                </div>
+              </details>
+              <p class="chat-message-text">
+                I tried to check the pharmacy's opening hours, but the opening-hours service did not
+                answer, so I cannot tell you. Please call the pharmacy, or try again later.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- ChatComposer: the markup is the catalog's; assets/js/pages/chat-interface.js adds the behaviour it leaves to the page. -->
+      <form
+        class="chat-composer"
+        id="chat-composer"
+      >
+        <textarea
+          class="chat-composer-input"
+          aria-label="Message"
+          rows="1"
+          disabled
+        ></textarea>
+        <button
+          class="chat-composer-button"
+          type="submit"
+          data-state="send"
+          disabled
+        >
+          <span class="chat-composer-button-label">Send</span>
+        </button>
+      </form>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/pages/chat-interface.js"></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>
