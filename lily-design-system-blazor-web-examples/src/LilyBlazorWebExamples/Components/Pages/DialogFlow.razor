@@ -1,4 +1,5 @@
 @page "/dialog-flow"
+@inject IJSRuntime JS
 <PageTitle>Dialog Flow — Lily Blazor examples</PageTitle>
 
 <h1>Dialog Flow</h1>
@@ -47,12 +48,111 @@
     </Drawer>
 </section>
 
+<section class="section">
+    <h2 id="session-timeout-heading">Session timeout</h2>
+    <section
+      class="session-timeout-example"
+      aria-labelledby="session-timeout-heading"
+    >
+      <p>
+        An invented session of two minutes. The warning opens with one minute left. Choose what the simulated service answers when
+        you ask to stay signed in.
+      </p>
+      <p>
+        <label for="session-response">The service will</label>
+        <select
+          id="session-response"
+          class="select"
+        >
+          <option value="accept">accept after 2 seconds</option>
+          <option value="refuse">refuse after 2 seconds</option>
+          <option value="late">accept after 90 seconds, too late</option>
+        </select>
+      </p>
+      <p>
+        <label for="session-notes">Notes</label>
+        <textarea
+          id="session-notes"
+          class="textarea"
+          rows="3"
+        ></textarea>
+      </p>
+      <p
+        class="session-timeout-status"
+        role="status"
+      ></p>
+    </section>
+
+    @* TimeoutDialog (tasks.md P58-T2): a modal alert dialog while the warning is open. wwwroot/js/session-timeout.js owns the clock,
+       the words and the renewal, and stops Escape from dismissing it. This markup has no Razor bindings, so a re-render of the
+       page never undoes what the script writes. *@
+    <dialog
+      class="timeout-dialog"
+      role="alertdialog"
+      aria-labelledby="session-timeout-title"
+      aria-describedby="session-timeout-message"
+      id="session-timeout-dialog"
+    >
+      <div class="session-timeout-warning">
+        <h2 id="session-timeout-title">You will be signed out soon</h2>
+        <p id="session-timeout-message">
+          You will be signed out in <span class="session-timeout-countdown">1:00</span>.
+          <strong
+            class="session-timeout-refused"
+            hidden
+            >Your session could not be extended. Copy your notes somewhere safe before the time runs out.</strong
+          >
+        </p>
+        <button
+          type="button"
+          class="button"
+          id="session-stay"
+        >
+          Stay signed in
+        </button>
+        <button
+          type="button"
+          class="button"
+          id="session-sign-out"
+        >
+          Sign out
+        </button>
+      </div>
+      <div
+        class="session-timeout-ended"
+        hidden
+      >
+        <h2 id="session-timeout-ended-title">You have been signed out</h2>
+        <p id="session-timeout-ended-message"></p>
+        <button
+          type="button"
+          class="button"
+          id="session-start"
+        >
+          Start a new session
+        </button>
+      </div>
+      <p
+        class="session-timeout-announcement"
+        role="status"
+      ></p>
+    </dialog>
+</section>
+
 @if (deleted)
 {
     <p role="status">Account has been deleted.</p>
 }
 
 @code {
+    // The session timeout runs in the browser: imported and started once the circuit is interactive.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/session-timeout.js");
+        await module.InvokeVoidAsync("start");
+    }
+
     private bool confirmOpen;
     private bool alertOpen;
     private bool drawerOpen;
