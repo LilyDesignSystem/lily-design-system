@@ -106,4 +106,10 @@ export const PAGES = [
         description:
             "The three IPS sections, each with a reason when empty, and one patient everywhere on the page",
     },
+    {
+        slug: "chat-interface",
+        title: "Chat interface",
+        description:
+            "A scripted conversation: a failed tool call in words, a streaming reply announced once, and Stop",
+    },
 ];

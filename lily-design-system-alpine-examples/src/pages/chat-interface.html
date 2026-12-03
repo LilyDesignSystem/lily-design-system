@@ -1,0 +1,63 @@
+<div x-data="lilyChatInterface">
+  <p>
+    A scripted conversation with an invented assistant. Nothing you type is sent anywhere, and the replies are fixed text.
+  </p>
+
+  <nav class="chat-nav" aria-label="Conversation">
+    <ol class="chat-list" aria-label="Messages">
+      <li class="chat-list-item">
+        <article class="chat-message" aria-label="You" data-author="you">
+          <h2 class="chat-message-author">You</h2>
+          <p class="chat-message-text">When does the Riverside pharmacy (invented) open on Saturday?</p>
+        </article>
+      </li>
+      <li class="chat-list-item">
+        <article class="chat-message" aria-label="Assistant (scripted)" data-author="assistant">
+          <h2 class="chat-message-author">Assistant (scripted)</h2>
+          <!-- The tool call that failed, before the reply that explains it. -->
+          <details class="tool-call" data-status="error" open>
+            <summary class="tool-call-summary">
+              <span class="tool-call-name">opening_hours</span>
+              <span class="tool-call-status" data-status="error">Failed</span>
+            </summary>
+            <div class="tool-call-content">
+              <div class="tool-call-input" role="group" aria-label="Input">
+                <!-- The layout's styles let a <pre> scroll, so it is focusable, to be scrolled from the keyboard. -->
+                <pre tabindex="0">{ "place": "Riverside pharmacy", "day": "Saturday" }</pre>
+              </div>
+              <div class="tool-call-error" role="alert">The opening-hours service did not answer within 10 seconds.</div>
+            </div>
+          </details>
+          <p class="chat-message-text">
+            I tried to check the pharmacy's opening hours, but the opening-hours service did not answer, so I cannot tell you. Please
+            call the pharmacy, or try again later.
+          </p>
+        </article>
+      </li>
+      <template x-for="m in messages" :key="m.id">
+        <li class="chat-list-item" :aria-current="m.streaming ? 'true' : null">
+          <article class="chat-message" :aria-label="m.name" :data-author="m.author">
+            <h2 class="chat-message-author" x-text="m.name"></h2>
+            <!-- While a reply streams it sits in a StreamingText live region, aria-busy while it moves, so it is announced once
+                 when it settles; the settled reply is plain text, so nothing more is announced. -->
+            <template x-if="m.streaming">
+              <div class="streaming-text" role="status" aria-live="polite" aria-atomic="true" aria-label="Reply" aria-busy="true" data-streaming="true">
+                <p class="chat-message-text" x-text="m.text"></p>
+              </div>
+            </template>
+            <template x-if="!m.streaming"><p class="chat-message-text" x-text="m.text"></p></template>
+            <template x-if="m.stopped"><p class="chat-message-stopped">Stopped before the reply was complete.</p></template>
+          </article>
+        </li>
+      </template>
+    </ol>
+  </nav>
+
+  <!-- ChatComposer: the markup is the catalog's; this component adds the behaviour it leaves to the page. -->
+  <form class="chat-composer" @submit.prevent="send()">
+    <textarea class="chat-composer-input" aria-label="Message" :rows="rows()" disabled :disabled="!ready" x-model="draft" @keydown.enter="enter($event)"></textarea>
+    <button class="chat-composer-button" :type="busy ? 'button' : 'submit'" :data-state="busy ? 'stop' : 'send'" disabled :disabled="!ready || (!busy && draft.trim() === '')" @click="if (busy) { $event.preventDefault(); finish(true); }">
+      <span class="chat-composer-button-label" x-text="busy ? 'Stop' : 'Send'"></span>
+    </button>
+  </form>
+</div>

@@ -16,6 +16,7 @@ import resultsInbox from "./results-inbox.js";
 import observationsChart from "./observations-chart.js";
 import findPatient from "./find-patient.js";
 import patientSummary from "./patient-summary.js";
+import chatInterface from "./chat-interface.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -36,6 +37,7 @@ export default function registerPages(Alpine) {
         observationsChart,
         findPatient,
         patientSummary,
+        chatInterface,
     ])
         page(Alpine);
 }
