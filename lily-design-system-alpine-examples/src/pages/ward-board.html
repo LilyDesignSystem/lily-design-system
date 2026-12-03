@@ -1,0 +1,83 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyWardBoard">
+  <p>
+    A ward board. Each bed's state is written in words, and changes are summarised in one status line instead of being announced one
+    cell at a time.
+  </p>
+
+  <template x-if="!snapshot">
+    <div id="ward-board-current">
+      <p><button type="button" class="button" id="ward-board-snapshot-open" disabled :disabled="!ready" @click="openSnapshot()">View the 06:00 snapshot</button></p>
+      <p class="ward-board-scope">Ward 7, Riverside Hospital (invented), now. Other wards are not shown.</p>
+      <p class="ward-board-summary" role="status" x-text="summary(beds)"></p>
+      <div class="horizontal-scroller" role="region" aria-label="Beds on Ward 7" tabindex="0">
+        <table class="table" aria-label="Beds on Ward 7">
+          <thead class="table-head">
+          <tr class="table-row">
+            <th class="table-th" scope="col">Bed</th>
+            <th class="table-th" scope="col">State</th>
+            <th class="table-th" scope="col">Patient</th>
+            <th class="table-th" scope="col">Early warning score</th>
+          </tr>
+        </thead>
+          <tbody class="table-body">
+          <template x-for="b in beds" :key="b.bed">
+            <tr class="table-row" :data-state="b.state">
+              <th class="table-th" scope="row" x-text="'Bed ' + b.bed"></th>
+              <td class="table-td" x-text="stateWords[b.state]"></td>
+              <td class="table-td" x-text="b.patient ?? 'None'"></td>
+              <td class="table-td">
+                <template x-if="b.score === undefined"><span>Not applicable</span></template>
+                <template x-if="b.score !== undefined">
+                  <span class="early-warning-score-view" :data-band="band(b.score).toLowerCase()"><span class="early-warning-score-view-system">NEWS2</span> <span class="early-warning-score-view-score" x-text="b.score"></span> <span class="early-warning-score-view-band" x-text="band(b.score)"></span></span>
+                </template>
+              </td>
+            </tr>
+          </template>
+          </tbody>
+        </table>
+      </div>
+      <button class="button" type="button" disabled :disabled="!ready" @click="finishCleaning()">Mark cleaning finished</button>
+    </div>
+  </template>
+
+  <!-- A historical snapshot (P61-T2): an earlier, read-only copy of the board with its ward, date and time, its own frozen data,
+    no cleaning action and no live region. It replaces the current board while shown. -->
+  <template x-if="snapshot">
+    <section class="ward-board-snapshot" aria-labelledby="ward-board-snapshot-heading" data-read-only="">
+      <h2 id="ward-board-snapshot-heading" tabindex="-1">
+        Ward 7 as it was at <time datetime="2026-11-14T06:00">14 November 2026, 06:00</time>
+      </h2>
+      <p>A snapshot: read-only, and not the current state of the ward.</p>
+      <p class="ward-board-snapshot-summary" x-text="summary(past)"></p>
+      <div class="horizontal-scroller" role="region" aria-label="Beds on Ward 7 at 14 November 2026, 06:00" tabindex="0">
+        <table class="table" aria-label="Beds on Ward 7 at 14 November 2026, 06:00">
+          <thead class="table-head">
+          <tr class="table-row">
+            <th class="table-th" scope="col">Bed</th>
+            <th class="table-th" scope="col">State</th>
+            <th class="table-th" scope="col">Patient</th>
+            <th class="table-th" scope="col">Early warning score</th>
+          </tr>
+        </thead>
+          <tbody class="table-body">
+          <template x-for="b in past" :key="b.bed">
+            <tr class="table-row" :data-state="b.state">
+              <th class="table-th" scope="row" x-text="'Bed ' + b.bed"></th>
+              <td class="table-td" x-text="stateWords[b.state]"></td>
+              <td class="table-td" x-text="b.patient ?? 'None'"></td>
+              <td class="table-td">
+                <template x-if="b.score === undefined"><span>Not applicable</span></template>
+                <template x-if="b.score !== undefined">
+                  <span class="early-warning-score-view" :data-band="band(b.score).toLowerCase()"><span class="early-warning-score-view-system">NEWS2</span> <span class="early-warning-score-view-score" x-text="b.score"></span> <span class="early-warning-score-view-band" x-text="band(b.score)"></span></span>
+                </template>
+              </td>
+            </tr>
+          </template>
+          </tbody>
+        </table>
+      </div>
+      <p><button type="button" class="button" @click="closeSnapshot()">Return to the current board</button></p>
+    </section>
+  </template>
+</div>

@@ -10,6 +10,8 @@ import fieldwork from "./fieldwork.js";
 import immunizationCoverage from "./immunization-coverage.js";
 import communityVisits from "./community-visits.js";
 import reportAStreetlight from "./report-a-streetlight.js";
+import wardBoard from "./ward-board.js";
+import flowBoard from "./flow-board.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -24,6 +26,8 @@ export default function registerPages(Alpine) {
         immunizationCoverage,
         communityVisits,
         reportAStreetlight,
+        wardBoard,
+        flowBoard,
     ])
         page(Alpine);
 }

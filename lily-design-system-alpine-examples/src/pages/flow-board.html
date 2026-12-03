@@ -1,0 +1,44 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyFlowBoard">
+  <p>
+    Today's appointments in one clinic. Every status is written in words, an overdue wait says so, nothing blinks, and the board
+    changes only when you ask it to.
+  </p>
+  <!-- The list names its scope (P53-T11): a list that differs from another, or is empty, says what it covered. -->
+  <p class="flow-board-coverage">
+    Riverside Clinic outpatients (invented), today only: 4 appointments, in time order; <span class="flow-board-waiting" x-text="waiting()"></span>
+    waiting. Updated only when you press Refresh.
+  </p>
+  <button class="button" type="button" disabled :disabled="!ready" @click="refresh()">Refresh</button>
+  <p class="flow-board-summary" role="status" x-text="summary"></p>
+
+  <div class="horizontal-scroller" role="region" aria-label="Today's appointments" tabindex="0">
+    <table class="table" aria-label="Today's appointments">
+      <thead class="table-head">
+        <tr class="table-row">
+          <th class="table-th" scope="col">Time</th>
+          <th class="table-th" scope="col">Patient</th>
+          <th class="table-th" scope="col">Status</th>
+          <th class="table-th" scope="col">Priority</th>
+          <th class="table-th" scope="col">Room</th>
+          <th class="table-th" scope="col">Time in status</th>
+        </tr>
+      </thead>
+      <tbody class="table-body">
+        <template x-for="a in appointments" :key="a.time">
+          <tr class="table-row" :data-status="a.status" :data-priority="a.priority" :data-overdue="overdue(a) ? '' : null">
+            <td class="table-td"><time :datetime="'2026-11-17T' + a.time" x-text="a.time"></time></td>
+            <th class="table-th" scope="row"><span x-text="a.name"></span><br /><span x-text="a.details"></span></th>
+            <td class="table-td"><span x-text="statusWords[a.status]"></span><template x-if="overdue(a)"><span><br /><strong x-text="'Waiting over ' + limit + ' minutes'"></strong></span></template></td>
+            <td class="table-td" x-text="a.priority === 'urgent' ? 'Urgent' : 'Routine'"></td>
+            <td class="table-td" x-text="a.room ?? 'Not yet given'"></td>
+            <td class="table-td">
+              <template x-if="a.minutes === null"><span>Not applicable</span></template>
+              <template x-if="a.minutes !== null"><time class="duration-view" :datetime="'PT' + a.minutes + 'M'" x-text="a.minutes + ' minutes'"></time></template>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>

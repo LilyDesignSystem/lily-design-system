@@ -70,4 +70,16 @@ export const PAGES = [
         description:
             "An address or a landmark, two previews, a receipt only once accepted, and a reply that reopens the case",
     },
+    {
+        slug: "ward-board",
+        title: "Ward board",
+        description:
+            "Bed states in words, one status line for changes, and a read-only historical snapshot",
+    },
+    {
+        slug: "flow-board",
+        title: "Clinic flow board",
+        description:
+            "Statuses in words, an overdue wait said, nothing blinking, and changes only on Refresh",
+    },
 ];
