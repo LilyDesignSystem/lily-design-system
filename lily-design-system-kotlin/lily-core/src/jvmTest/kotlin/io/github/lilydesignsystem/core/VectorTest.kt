@@ -183,6 +183,9 @@ class VectorTest {
         "isCalendarYearMonthDay" -> isCalendarDate(num(args[0])!!.toInt(), num(args[1])!!.toInt(), num(args[2])!!.toInt())
         "validateSverigePersonnummer" -> identifierJson(validateSverigePersonnummer(str(args[0])))
         "validatePolskaPesel" -> identifierJson(validatePolskaPesel(str(args[0])))
+        "validateNorgeFodselsnummer" -> identifierJson(validateNorgeFodselsnummer(str(args[0])))
+        "validateEestiIsikukood" -> identifierJson(validateEestiIsikukood(str(args[0])))
+        "validateSuomiHenkilotunnus" -> identifierJson(validateSuomiHenkilotunnus(str(args[0])))
         else -> fail("unknown vector function $fn")
     }
 
@@ -272,6 +275,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 315)
+        assertTrue(count >= 345)
     }
 }

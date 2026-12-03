@@ -35,9 +35,12 @@ import {
     validateAustraliaTaxFileNumber,
     validateBharatAadhaar,
     validateCanadaSocialInsuranceNumber,
+    validateEestiIsikukood,
     validateNederlandBurgerservicenummer,
     validateNhsNumber,
+    validateNorgeFodselsnummer,
     validatePolskaPesel,
+    validateSuomiHenkilotunnus,
     validateSverigePersonnummer,
     verhoeffValid,
 } from "./national-identifiers";
@@ -127,6 +130,9 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     isCalendarYearMonthDay,
     validateSverigePersonnummer,
     validatePolskaPesel,
+    validateNorgeFodselsnummer,
+    validateEestiIsikukood,
+    validateSuomiHenkilotunnus,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

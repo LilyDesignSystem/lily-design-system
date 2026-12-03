@@ -2258,6 +2258,11 @@ T3, then T4 and T5 together, then T6 to T8.
       separator) and the Polish PESEL (the century in the month) in Swift and Kotlin. 33 more vector cases, generated from the TypeScript;
       the date function is `isCalendarYearMonthDay` in the vectors, because form-parts has an `isCalendarDate(iso)` and the runners
       dispatch by name (the first attempt silently ran the form-parts one). A PESEL for 29 February 2000 catches a wrong century.)_
+      _(2026-12-03, the Nordic and Baltic codes: the Norwegian fodselsnummer (D- and H-numbers, the century from the serial, two
+      check digits), the Estonian isikukood (the second weights when the first check is 10) and the Finnish henkilotunnus (the
+      century sign, the newer U to Y and B to F signs, a check character) in Swift and Kotlin, 30 more vector cases, each family's
+      trap with a case of its own. Swift fails without the D-number rule or with A read as the 1900s, Kotlin without Estonia's
+      second weights.)_
 - [ ] **P44-T5 Example app.** `lily-design-system-swift-examples`: home, a searchable component list and a detail screen per
       shipped component (demo, code, variants), plus patient banner, vaccination record and contact form screens.
       Verify: `performAccessibilityAudit()` passes on every screen (ignores listed with reasons; the list may only shrink);

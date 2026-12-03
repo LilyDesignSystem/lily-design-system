@@ -1,7 +1,8 @@
 // National identifier validation, ported from shared/national-identifiers.ts and proved equal by
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P45-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
-// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish and Polish identifiers. The rest follow one family at a time.
+// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian
+// and Finnish identifiers. The rest follow one family at a time.
 package io.github.lilydesignsystem.core
 
 /** Why a national identifier failed validation. */
@@ -165,4 +166,75 @@ public fun validatePolskaPesel(value: String): IdentifierResult {
     if (!isCalendarDate(century + pair(d, 0), monthField % 20, pair(d, 4))) return IdentifierResult.Invalid(IdentifierReason.DATE)
     val checkDigit = (10 - weightedSum(d, listOf(1, 3, 7, 9, 1, 3, 7, 9, 1, 3)) % 10) % 10
     return check(checkDigit == d[10])
+}
+
+/**
+ * The Norwegian national identity number (fodselsnummer): eleven digits, DDMMYY, a three-digit individual number and two
+ * Modulus-11 check digits (weights 3 7 6 1 8 9 4 5 2, then 5 4 3 2 7 6 5 4 3 2); a check that would be 10 is never issued. A
+ * D-number adds 4 to the first digit of the day, an H-number adds 4 to the first digit of the month.
+ */
+public fun validateNorgeFodselsnummer(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    var day = pair(d, 0)
+    var month = pair(d, 2)
+    if (day > 40) day -= 40
+    if (month > 40) month -= 40
+    val yy = pair(d, 4)
+    val serial = d[6] * 100 + d[7] * 10 + d[8]
+    val century = when {
+        serial < 500 -> 1900
+        serial < 750 && yy >= 54 -> 1800
+        serial >= 900 && yy >= 40 -> 1900
+        yy < 40 -> 2000
+        else -> 0
+    }
+    if (century == 0 || !isCalendarDate(century + yy, month, day)) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    val first = 11 - weightedSum(d, listOf(3, 7, 6, 1, 8, 9, 4, 5, 2)) % 11
+    val k1 = if (first == 11) 0 else first
+    val second = 11 - weightedSum(d, listOf(5, 4, 3, 2, 7, 6, 5, 4, 3, 2)) % 11
+    val k2 = if (second == 11) 0 else second
+    return check(k1 == d[9] && k2 == d[10] && k1 != 10 && k2 != 10)
+}
+
+/**
+ * The Estonian personal identification code (isikukood): eleven digits, a century-and-sex digit (1 to 8), YYMMDD, a serial and a
+ * check digit from weights 1 2 3 4 5 6 7 8 9 1 modulo 11, or, when that is 10, weights 3 4 5 6 7 8 9 1 2 3 (and 0 if that is 10 too).
+ */
+public fun validateEestiIsikukood(value: String): IdentifierResult {
+    val (d, reason) = fixedDigits(value, 11)
+    if (d == null) return IdentifierResult.Invalid(reason!!)
+    if (d[0] !in 1..8) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val century = 1800 + (d[0] - 1) / 2 * 100
+    if (!isCalendarDate(century + pair(d, 1), pair(d, 3), pair(d, 5))) return IdentifierResult.Invalid(IdentifierReason.DATE)
+    var checkDigit = weightedSum(d, listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 1)) % 11
+    if (checkDigit == 10) {
+        checkDigit = weightedSum(d, listOf(3, 4, 5, 6, 7, 8, 9, 1, 2, 3)) % 11
+        if (checkDigit == 10) checkDigit = 0
+    }
+    return check(checkDigit == d[10])
+}
+
+private const val FINNISH_CHECK = "0123456789ABCDEFHJKLMNPRSTUVWXY"
+private val FINNISH_SHAPE = Regex("^[0-9]{6}[+\\-A-FU-Y][0-9]{3}[0-9A-Z]$")
+
+/**
+ * The Finnish personal identity code (henkilotunnus): DDMMYY, a century sign (+ for the 1800s; - and U to Y for the 1900s; A to F
+ * for the 2000s), a three-digit individual number (002 to 899) and a check character, the nine digits as a number modulo 31
+ * looked up in 0123456789ABCDEFHJKLMNPRSTUVWXY. Only spaces are separators here (the sign is a dash), and nothing is re-cased.
+ */
+public fun validateSuomiHenkilotunnus(value: String): IdentifierResult {
+    val s = value.replace(" ", "")
+    if (!FINNISH_SHAPE.matches(s)) {
+        return IdentifierResult.Invalid(if (s.length != 11) IdentifierReason.LENGTH else IdentifierReason.CHARACTERS)
+    }
+    val sign = s[6]
+    val century = if (sign == '+') 1800 else if (sign in 'A'..'F') 2000 else 1900
+    if (!isCalendarDate(century + s.substring(4, 6).toInt(), s.substring(2, 4).toInt(), s.substring(0, 2).toInt())) {
+        return IdentifierResult.Invalid(IdentifierReason.DATE)
+    }
+    val serial = s.substring(7, 10).toInt()
+    if (serial !in 2..899) return IdentifierResult.Invalid(IdentifierReason.STRUCTURE)
+    val n = (s.substring(0, 6) + s.substring(7, 10)).toLong()
+    return check(FINNISH_CHECK[(n % 31).toInt()] == s[10])
 }

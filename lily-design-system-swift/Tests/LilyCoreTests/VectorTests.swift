@@ -215,6 +215,9 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
     case "isCalendarYearMonthDay": return isCalendarDate(Int(double(args[0])), Int(double(args[1])), Int(double(args[2])))
     case "validateSverigePersonnummer": return identifierJSON(validateSverigePersonnummer(string(0)))
     case "validatePolskaPesel": return identifierJSON(validatePolskaPesel(string(0)))
+    case "validateNorgeFodselsnummer": return identifierJSON(validateNorgeFodselsnummer(string(0)))
+    case "validateEestiIsikukood": return identifierJSON(validateEestiIsikukood(string(0)))
+    case "validateSuomiHenkilotunnus": return identifierJSON(validateSuomiHenkilotunnus(string(0)))
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
 }
@@ -285,5 +288,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 315)
+    #expect(count >= 345)
 }

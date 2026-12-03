@@ -1,7 +1,8 @@
 // National identifier validation, ported from shared/national-identifiers.ts and proved equal by
 // shared/vectors/national-identifiers.json (tasks.md P43-T3, P44-T4, P63). Pure functions: separators (space, dot, dash, slash)
 // are ignored and nothing else is trimmed, padded, re-cased or defaulted. A bad value is reported with its reason, never repaired.
-// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish and Polish identifiers. The rest follow one family at a time.
+// Ported so far: the NHS number, the Luhn, weighted-sum and Verhoeff families, and the Swedish, Polish, Norwegian, Estonian
+// and Finnish identifiers. The rest follow one family at a time.
 
 /// Why a national identifier failed validation.
 public enum IdentifierReason: String, Sendable, Equatable {
@@ -187,4 +188,76 @@ public func validatePolskaPesel(_ value: String) -> IdentifierResult {
         let check = (10 - weightedSum(d, [1, 3, 7, 9, 1, 3, 7, 9, 1, 3]) % 10) % 10
         return check == d[10] ? .valid : .invalid(.checksum)
     }
+}
+
+/// The Norwegian national identity number (fodselsnummer): eleven digits, DDMMYY, a three-digit individual number and two
+/// Modulus-11 check digits (weights 3 7 6 1 8 9 4 5 2, then 5 4 3 2 7 6 5 4 3 2); a check that would be 10 is never issued. A
+/// D-number adds 4 to the first digit of the day, an H-number adds 4 to the first digit of the month.
+public func validateNorgeFodselsnummer(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 11) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        var day = pair(d, 0)
+        var month = pair(d, 2)
+        if day > 40 { day -= 40 }
+        if month > 40 { month -= 40 }
+        let yy = pair(d, 4)
+        let serial = d[6] * 100 + d[7] * 10 + d[8]
+        let century: Int
+        if serial < 500 { century = 1900 }
+        else if serial < 750 && yy >= 54 { century = 1800 }
+        else if serial >= 900 && yy >= 40 { century = 1900 }
+        else if yy < 40 { century = 2000 }
+        else { century = 0 }
+        guard century != 0, isCalendarDate(century + yy, month, day) else { return .invalid(.date) }
+        let first = 11 - weightedSum(d, [3, 7, 6, 1, 8, 9, 4, 5, 2]) % 11
+        let k1 = first == 11 ? 0 : first
+        let second = 11 - weightedSum(d, [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]) % 11
+        let k2 = second == 11 ? 0 : second
+        return k1 == d[9] && k2 == d[10] && k1 != 10 && k2 != 10 ? .valid : .invalid(.checksum)
+    }
+}
+
+/// The Estonian personal identification code (isikukood): eleven digits, a century-and-sex digit (1 to 8), YYMMDD, a serial and a
+/// check digit from weights 1 2 3 4 5 6 7 8 9 1 modulo 11, or, when that is 10, weights 3 4 5 6 7 8 9 1 2 3 (and 0 if that is 10
+/// too).
+public func validateEestiIsikukood(_ value: String) -> IdentifierResult {
+    switch fixedDigits(value, count: 11) {
+    case .failure(let reason): return .invalid(reason)
+    case .success(let d):
+        guard (1...8).contains(d[0]) else { return .invalid(.structure) }
+        let century = 1800 + (d[0] - 1) / 2 * 100
+        guard isCalendarDate(century + pair(d, 1), pair(d, 3), pair(d, 5)) else { return .invalid(.date) }
+        var check = weightedSum(d, [1, 2, 3, 4, 5, 6, 7, 8, 9, 1]) % 11
+        if check == 10 {
+            check = weightedSum(d, [3, 4, 5, 6, 7, 8, 9, 1, 2, 3]) % 11
+            if check == 10 { check = 0 }
+        }
+        return check == d[10] ? .valid : .invalid(.checksum)
+    }
+}
+
+private let finnishCheck = Array("0123456789ABCDEFHJKLMNPRSTUVWXY")
+
+/// The Finnish personal identity code (henkilotunnus): DDMMYY, a century sign (+ for the 1800s; - and U to Y for the 1900s; A to F
+/// for the 2000s), a three-digit individual number (002 to 899) and a check character, the nine digits as a number modulo 31
+/// looked up in 0123456789ABCDEFHJKLMNPRSTUVWXY. Only spaces are separators here (the sign is a dash), and nothing is re-cased.
+public func validateSuomiHenkilotunnus(_ value: String) -> IdentifierResult {
+    let s = value.replacingOccurrences(of: " ", with: "")
+    let c = Array(s.unicodeScalars)
+    let isDigit = { (u: Unicode.Scalar) in u.value >= 48 && u.value <= 57 }
+    let isUpper = { (u: Unicode.Scalar) in u.value >= 65 && u.value <= 90 }
+    let signOK = { (u: Unicode.Scalar) in u == "+" || u == "-" || ("A"..."F").contains(u) || ("U"..."Y").contains(u) }
+    let shaped = c.count == 11 && c[0..<6].allSatisfy(isDigit) && signOK(c[6]) && c[7..<10].allSatisfy(isDigit)
+        && (isDigit(c[10]) || isUpper(c[10]))
+    // Lengths are counted as UTF-16 code units, as the TypeScript counts them.
+    guard shaped else { return s.utf16.count != 11 ? .invalid(.length) : .invalid(.characters) }
+    let n = c.map { Int($0.value) - 48 }
+    let sign = c[6]
+    let century = sign == "+" ? 1800 : ("A"..."F").contains(sign) ? 2000 : 1900
+    guard isCalendarDate(century + n[4] * 10 + n[5], n[2] * 10 + n[3], n[0] * 10 + n[1]) else { return .invalid(.date) }
+    let serial = n[7] * 100 + n[8] * 10 + n[9]
+    guard (2...899).contains(serial) else { return .invalid(.structure) }
+    let number = (0..<6).reduce(0) { $0 * 10 + n[$1] } * 1000 + serial
+    return finnishCheck[number % 31] == Character(c[10]) ? .valid : .invalid(.checksum)
 }
