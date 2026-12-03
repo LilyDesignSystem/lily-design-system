@@ -1,0 +1,57 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyFindPatient">
+  <p>
+    Search by name, or by an exact NHS number. Every result shows a date of birth and an NHS number, a single match is never opened
+    for you, and records that may be the same person are shown side by side.
+  </p>
+
+  <form role="search" aria-label="Find a patient" @submit.prevent="byName()">
+    <label for="family">Family name</label>
+    <input id="family" autocomplete="off" x-model="family" />
+    <label for="given">Given name</label>
+    <input id="given" autocomplete="off" x-model="given" />
+    <button class="button" type="submit" disabled :disabled="!ready">Search</button>
+  </form>
+
+  <!-- The form has no name and no action, so the number never reaches the address or a server log. -->
+  <form role="search" aria-label="Find by NHS number" novalidate @submit.prevent="byNumber()">
+    <label for="nhs-number">NHS number</label>
+    <p id="nhs-number-error" class="error-message" x-show="nhsError" x-text="nhsError"></p>
+    <input id="nhs-number" class="england-national-health-service-number-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" x-model="nhs" :aria-invalid="nhsError ? 'true' : null" :aria-describedby="nhsError ? 'nhs-number-error' : null" />
+    <button class="button" type="submit" disabled :disabled="!ready">Find by NHS number</button>
+  </form>
+
+  <div id="find-patient-results">
+    <template x-if="results !== null">
+      <div>
+        <!-- Focus moves to the results heading, never into a record: even one match waits for the person to choose it. -->
+        <h2 id="find-patient-results-heading" tabindex="-1" x-text="countWords()"></h2>
+        <p class="find-patient-scope">Searched: this example's invented patients only, not a national or local register.</p>
+        <template x-if="results.length === 0"><p>Check the spelling, or search with fewer details.</p></template>
+        <template x-if="results.length > 0">
+          <table class="table" aria-label="Matching patients">
+            <thead class="table-head">
+              <tr class="table-row">
+                <th class="table-th" scope="col">Name</th>
+                <th class="table-th" scope="col">Date of birth</th>
+                <th class="table-th" scope="col">NHS number</th>
+                <th class="table-th" scope="col">Record</th>
+              </tr>
+            </thead>
+            <tbody class="table-body">
+              <template x-for="p in results" :key="p.key">
+                <tr class="table-row" :data-possible-duplicate="duplicate(p) ? '' : null">
+                  <th class="table-th" scope="row"><span x-text="p.family + ', ' + p.given"></span><template x-if="duplicate(p)"><span><br /><strong>Possible duplicate record</strong></span></template></th>
+                  <td class="table-td"><time :datetime="p.born" x-text="born(p)"></time></td>
+                  <td class="table-td" x-text="p.number"></td>
+                  <!-- A result links to an opaque demo record key, never to a health identifier. -->
+                  <td class="table-td"><a :href="'/patient-summary/?patient=' + p.key" x-text="'Open record for ' + p.given + ' ' + p.family + ', ' + born(p) + ', NHS number ' + p.number"></a></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+      </div>
+    </template>
+  </div>
+</div>

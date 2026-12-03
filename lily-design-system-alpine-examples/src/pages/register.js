@@ -14,6 +14,8 @@ import wardBoard from "./ward-board.js";
 import flowBoard from "./flow-board.js";
 import resultsInbox from "./results-inbox.js";
 import observationsChart from "./observations-chart.js";
+import findPatient from "./find-patient.js";
+import patientSummary from "./patient-summary.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -32,6 +34,8 @@ export default function registerPages(Alpine) {
         flowBoard,
         resultsInbox,
         observationsChart,
+        findPatient,
+        patientSummary,
     ])
         page(Alpine);
 }

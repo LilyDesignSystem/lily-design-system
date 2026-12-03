@@ -94,4 +94,16 @@ export const PAGES = [
         description:
             "One list of readings drives the headline, chart and table; a dictated reading added only on Confirm",
     },
+    {
+        slug: "find-patient",
+        title: "Find a patient",
+        description:
+            "Search by name or an exact NHS number; two identifiers on every result, and a single match never opened for you",
+    },
+    {
+        slug: "patient-summary",
+        title: "Patient summary",
+        description:
+            "The three IPS sections, each with a reason when empty, and one patient everywhere on the page",
+    },
 ];

@@ -1,0 +1,106 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyPatientSummary">
+  <p>
+    A patient summary in the shape of the International Patient Summary: allergies, medicines and problems, each always present,
+    with a reason when it has nothing to show.
+  </p>
+  <!-- Which patient is open comes from the address (?patient=key). An unknown key, or an old ?nhs= address, opens no one. -->
+  <template x-if="!patient">
+    <div>
+      <h2>No patient record</h2>
+      <p class="patient-summary-not-found">This link does not name a patient. <a href="/find-patient/">Find a patient</a> and choose them from the results.</p>
+    </div>
+  </template>
+  <template x-if="patient">
+    <div id="patient-summary">
+      <p class="patient-summary-switch">
+        <label for="patient-summary-patient">Patient</label>
+        <select id="patient-summary-patient" class="select" disabled :disabled="!ready" @change="switchTo($event.target.value)">
+          <template x-for="p in patients" :key="p.key">
+            <option :value="p.key" :selected="p.key === patient.key" x-text="nameOf(p) + ', born ' + longDate(p.born)"></option>
+          </template>
+        </select>
+      </p>
+      <p class="patient-summary-switched" role="status" x-text="switched"></p>
+      <button type="button" class="toggle-button" :aria-pressed="String(showCodes)" @click="showCodes = !showCodes">Show codes</button>
+
+      <article class="international-patient-summary" aria-label="Patient summary" lang="en">
+        <!-- The banner: two identifiers besides the name, on screen and in print. -->
+        <div class="international-patient-summary-banner">
+          <section class="patient-banner" :aria-label="'Patient details: ' + nameOf(patient)">
+            <dl>
+              <div><dt>Name</dt><dd x-text="nameOf(patient)"></dd></div>
+              <div><dt>Born</dt><dd><time :datetime="patient.born" x-text="longDate(patient.born)"></time> (<span class="age-view"><span class="screen-reader-span">Age </span><span x-text="age(patient.born)"></span></span>)</dd></div>
+              <div><dt>NHS No.</dt><dd><span class="england-national-health-service-number-view" x-text="patient.number"></span></dd></div>
+            </dl>
+          </section>
+        </div>
+        <nav class="international-patient-summary-contents" aria-label="Contents">
+          <ol>
+            <template x-for="s in sections" :key="s[0]">
+              <li :data-section="s[0]" :data-status="status(s[0])"><a :href="'#international-patient-summary-' + s[0]" x-text="s[1]"></a></li>
+            </template>
+          </ol>
+        </nav>
+        <div class="international-patient-summary-sections">
+          <!-- Allergies: an empty list says why it is empty, and only a confirmed one says none are known. -->
+          <section class="international-patient-summary-section" id="international-patient-summary-allergies" aria-labelledby="international-patient-summary-allergies-heading" data-section="allergies" data-code="48765-2" :data-status="patient.allergies.status">
+            <h2 id="international-patient-summary-allergies-heading" class="international-patient-summary-section-heading">Allergies and intolerances</h2>
+            <ul class="allergy-record-list" :data-status="patient.allergies.status" :aria-label="allergyLabel()">
+              <template x-if="patient.allergies.status !== 'known'"><li class="allergy-record-list-status" x-text="allergyLabel()"></li></template>
+              <template x-for="a in patient.allergies.status === 'known' ? patient.allergies.entries : []" :key="a.substance">
+                <li class="allergy-record-list-item" data-severity="severe" data-criticality="high" data-verification-status="confirmed"><span class="allergy-record-list-item-substance" x-text="a.substance"></span> <span class="allergy-record-list-item-reaction" x-text="a.reaction"></span> <span class="allergy-record-list-item-severity">Severe</span> <span class="allergy-record-list-item-criticality">High risk</span> <span class="allergy-record-list-item-verification-status">Confirmed</span> <time class="allergy-record-list-item-updated" datetime="2026-11-03">Updated 3 Nov 2026</time> <span class="patient-summary-code" :hidden="!showCodes"><code x-text="a.code"></code></span></li>
+              </template>
+            </ul>
+          </section>
+
+          <section class="international-patient-summary-section" id="international-patient-summary-medications" aria-labelledby="international-patient-summary-medications-heading" data-section="medications" data-code="10160-0" data-status="known">
+            <h2 id="international-patient-summary-medications-heading" class="international-patient-summary-section-heading">Medication summary</h2>
+            <ul class="medication-record-list" data-status="known" aria-label="Current medicines">
+              <template x-for="(m, i) in patient.medicines" :key="patient.key + i">
+                <li class="medication-record-list-item" data-status="active"><span class="medication-view"><span class="medication-view-name"><template x-for="(seg, j) in m.segments" :key="j"><span :class="seg.tallMan ? 'medication-view-tall-man' : null" x-text="seg.text"></span></template></span> <span class="medication-view-strength" x-text="quantity(m.strength)"></span> <span class="medication-view-form">tablet</span> <span class="medication-view-route">oral</span> <span class="medication-view-frequency" x-text="m.frequency"></span></span> <span class="medication-record-list-item-status">Active</span> <span class="patient-summary-code" :hidden="!showCodes"><code x-text="m.code"></code></span></li>
+              </template>
+            </ul>
+          </section>
+
+          <!-- Problems: required, not recorded, with the document's own narrative. -->
+          <section class="international-patient-summary-section" id="international-patient-summary-problems" aria-labelledby="international-patient-summary-problems-heading" data-section="problems" data-code="11450-4" data-status="not-recorded">
+            <h2 id="international-patient-summary-problems-heading" class="international-patient-summary-section-heading">Problems</h2>
+            <p class="international-patient-summary-section-status">Not recorded</p>
+            <details class="international-patient-summary-section-narrative" open>
+              <summary>Narrative from the document</summary>
+              <p>No problems were recorded at the last review.</p>
+            </details>
+            <ul class="problem-record-list" data-status="not-recorded" aria-label="No information about current problems is available">
+              <li class="problem-record-list-status">No information about current problems is available</li>
+            </ul>
+          </section>
+
+          <!-- Results: unavailable in words with a way to try again; only the outcome of a retry is announced. -->
+          <section class="international-patient-summary-section" id="international-patient-summary-results" aria-labelledby="international-patient-summary-results-heading" data-section="results" data-code="30954-2" :data-status="resultsLoaded ? 'known' : 'unavailable'">
+            <h2 id="international-patient-summary-results-heading" class="international-patient-summary-section-heading">Results</h2>
+            <template x-if="!resultsLoaded">
+              <div>
+                <p class="international-patient-summary-section-status">Unavailable</p>
+                <p>The results service did not answer, so results cannot be shown. This does not mean there are none.</p>
+                <button type="button" class="button" @click="retry()">Try again</button>
+              </div>
+            </template>
+            <template x-if="resultsLoaded">
+              <div><p :data-results-for="patient.key" x-text="patient.result"></p></div>
+            </template>
+            <p class="patient-summary-results-status" role="status" x-text="resultsStatus"></p>
+          </section>
+        </div>
+        <div class="international-patient-summary-details">
+          <h2>About this document</h2>
+          <dl>
+            <dt>Date</dt><dd>3 November 2026</dd>
+            <dt>Author</dt><dd>Example General Practice</dd>
+            <dt>IPS version</dt><dd>2.0.1</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </template>
+</div>
