@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@lilydesignsystem/vue-date-time-picker": "^0.2.0",
-    "@lilydesignsystem/vue-headless": "^0.12.0"
+    "@lilydesignsystem/vue-headless": "^0.13.1"
   },
   "peerDependencies": {
     "vue": "^3.0.0"
