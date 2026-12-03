@@ -1,0 +1,87 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyImmunizationCoverage">
+  <p>An invented district report. Every figure, place and child is made up.</p>
+
+  <h2>About this indicator</h2>
+  <dl class="coverage-definition">
+    <div><dt>Definition</dt><dd>Children aged 12 to 23 months who have had MMR dose 1, divided by all children aged 12 to 23 months</dd></div>
+    <div><dt>Source</dt><dd>District immunization registers (invented)</dd></div>
+    <div><dt>Period</dt><dd>1 July to 30 September 2026</dd></div>
+    <div><dt>Geography</dt><dd>Six districts of an invented region</dd></div>
+    <div><dt>Completeness</dt><dd>5 of 6 districts reported</dd></div>
+    <div><dt>Last update</dt><dd><time datetime="2026-11-28">28 November 2026</time></dd></div>
+  </dl>
+
+  <figure class="bar-chart">
+    <!-- The SVG is built as a string (chartSvg): Alpine's x-for cannot run inside an SVG, where <template> has no content. -->
+    <div class="bar-chart-graphic" role="img" :aria-label="chartLabel()" x-html="chartSvg()"></div>
+    <div class="bar-chart-data-table">
+      <div class="horizontal-scroller" role="region" aria-label="Coverage by district, scrolls sideways" tabindex="0">
+        <table>
+          <caption>MMR dose 1 coverage by district, July to September 2026</caption>
+          <thead>
+            <tr><th scope="col">District</th><th scope="col">Vaccinated</th><th scope="col">Target group</th><th scope="col">Coverage</th><th scope="col">Details</th></tr>
+          </thead>
+          <tbody>
+            <template x-for="c in cells" :key="c.district">
+              <tr :data-kind="c.kind">
+                <th scope="row" x-text="c.district"></th>
+                <template x-if="c.kind === 'coverage'"><td x-text="c.numerator"></td></template>
+                <template x-if="c.kind === 'coverage'">
+                  <td><span x-text="c.denominator.value"></span><template x-if="c.denominator.estimated"><span><br /><span class="coverage-estimate" x-text="'Estimated: ' + c.denominator.source"></span></span></template></td>
+                </template>
+                <template x-if="c.kind === 'coverage'"><td x-text="pct(c.percent)"></td></template>
+                <template x-if="c.kind !== 'coverage'"><td colspan="3" x-text="words(c)"></td></template>
+                <td><button type="button" class="button" disabled :disabled="!ready" @click="choose(c.district)" x-text="'Details for ' + c.district"></button></td>
+              </tr>
+            </template>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total of districts with a figure</th>
+              <td x-text="sum.numerator"></td>
+              <td><span x-text="sum.denominator"></span><template x-if="sum.estimated"><span><br /><span class="coverage-estimate">Includes an estimate</span></span></template></td>
+              <td x-text="sum.percent === undefined ? 'Not calculated' : pct(sum.percent)"></td>
+              <td x-text="'Leaves out ' + sum.excluded.join(', ')"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </figure>
+
+  <p><button type="button" class="button" disabled :disabled="!ready" @click="download()">Download the table as CSV</button></p>
+
+  <p>
+    <label for="coverage-role">Viewing as</label>
+    <select id="coverage-role" class="select" x-model="role">
+      <option value="analyst">Regional analyst</option>
+      <option value="north">North district nurse</option>
+    </select>
+  </p>
+
+  <template x-if="chosen()">
+    <section class="coverage-detail" aria-labelledby="coverage-detail-heading">
+      <h2 id="coverage-detail-heading" tabindex="-1" x-text="chosen().district"></h2>
+      <p class="coverage-detail-figure" x-text="words(chosen())"></p>
+      <template x-if="chosen().kind === 'coverage' && chosen().denominator.estimated">
+        <p x-text="'The target group is an estimate from the ' + chosen().denominator.source + ', not a register count.'"></p>
+      </template>
+      <h3>Children to follow up</h3>
+      <template x-if="chosen().kind === 'suppressed'"><p>Not shown: the figures for this district are suppressed.</p></template>
+      <template x-if="chosen().kind !== 'suppressed' && !roles[role].includes(chosen().district)">
+        <p x-text="'Your role cannot see named follow-up lists for ' + chosen().district + '.'"></p>
+      </template>
+      <template x-if="chosen().kind !== 'suppressed' && roles[role].includes(chosen().district)">
+        <div>
+          <template x-if="(followUp[chosen().district] ?? []).length === 0"><p>No children to follow up.</p></template>
+          <template x-if="(followUp[chosen().district] ?? []).length > 0">
+            <ul class="coverage-follow-up">
+              <template x-for="child in followUp[chosen().district]" :key="child"><li x-text="child"></li></template>
+            </ul>
+          </template>
+        </div>
+      </template>
+    </section>
+  </template>
+</div>

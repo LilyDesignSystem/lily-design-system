@@ -46,4 +46,16 @@ export const PAGES = [
         description:
             "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
     },
+    {
+        slug: "fieldwork",
+        title: "Fieldwork",
+        description:
+            "A fieldworker's offline queue and a district report that counts only what arrived",
+    },
+    {
+        slug: "immunization-coverage",
+        title: "Immunization coverage",
+        description:
+            "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere",
+    },
 ];

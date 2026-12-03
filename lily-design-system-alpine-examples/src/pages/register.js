@@ -6,6 +6,8 @@ import volunteering from "./volunteering.js";
 import referralPathway from "./referral-pathway.js";
 import electionInformation from "./election-information.js";
 import bookingChange from "./booking-change.js";
+import fieldwork from "./fieldwork.js";
+import immunizationCoverage from "./immunization-coverage.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -16,6 +18,8 @@ export default function registerPages(Alpine) {
         referralPathway,
         electionInformation,
         bookingChange,
+        fieldwork,
+        immunizationCoverage,
     ])
         page(Alpine);
 }

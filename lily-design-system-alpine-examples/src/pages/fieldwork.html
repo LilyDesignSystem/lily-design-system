@@ -1,0 +1,59 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyFieldwork">
+  <p>An invented household survey: one fieldworker's queue, and the district office's report.</p>
+
+  <h2>Your interviews</h2>
+  <p class="fieldwork-scope" x-text="'On this device, offline since ' + at(lastSync) + '.'"></p>
+  <div class="horizontal-scroller" role="region" aria-label="Interviews on this device, scrolls sideways" tabindex="0">
+    <table class="fieldwork-queue">
+      <caption>Interviews on this device</caption>
+      <thead><tr><th scope="col">Household</th><th scope="col">State</th><th scope="col">When</th></tr></thead>
+      <tbody>
+        <template x-for="q in queue" :key="q.id">
+          <tr :data-state="q.state">
+            <th scope="row" x-text="q.household"></th>
+            <td x-text="stateWords[q.state] + (q.note ? ': ' + q.note : '')"></td>
+            <td><time :datetime="q.at" x-text="at(q.at)"></time></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>District report</h2>
+  <dl class="fieldwork-definition">
+    <div><dt>Unit</dt><dd>Households</dd></div>
+    <div><dt>Indicator</dt><dd>Households with a bed net, of all households</dd></div>
+    <div><dt>Geography</dt><dd>Three districts of an invented region</dd></div>
+    <div><dt>Period</dt><dd>November 2026</dd></div>
+    <div><dt>Source</dt><dd>Interviews received by the district office (invented)</dd></div>
+    <div><dt>Last synchronization</dt><dd><time :datetime="lastSync" x-text="at(lastSync)"></time>; interviews finalized since then are not counted</dd></div>
+  </dl>
+  <p><label><input type="checkbox" disabled :disabled="!ready" x-model="revised" /> Apply North's census revision (125 households)</label></p>
+  <div class="horizontal-scroller" role="region" aria-label="Bed nets by district, scrolls sideways" tabindex="0">
+    <table class="fieldwork-report">
+      <caption>Households with a bed net, by district, November 2026</caption>
+      <thead><tr><th scope="col">District</th><th scope="col">With a bed net</th><th scope="col">Households</th><th scope="col">Share</th></tr></thead>
+      <tbody>
+        <template x-for="c in cells()" :key="c.district">
+          <tr :data-kind="c.kind">
+            <th scope="row" x-text="c.district"></th>
+            <template x-if="c.kind === 'coverage'">
+              <td x-text="c.numerator"></td>
+            </template>
+            <template x-if="c.kind === 'coverage'">
+              <td><span x-text="c.denominator.value"></span><template x-if="c.denominator.revised"><span><br /><span class="fieldwork-revised" x-text="'Revised ' + day(c.denominator.revised)"></span></span></template></td>
+            </template>
+            <template x-if="c.kind === 'coverage'">
+              <td x-text="words(c)"></td>
+            </template>
+            <template x-if="c.kind !== 'coverage'">
+              <td colspan="3" x-text="words(c)"></td>
+            </template>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+  <p class="fieldwork-north" role="status" x-text="'North: ' + words(cells()[0])"></p>
+</div>
