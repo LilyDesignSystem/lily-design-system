@@ -151,6 +151,7 @@ packages:
       '@angular/core': ^20.0.0 || ^21.0.0 || ^22.0.0
       '@angular/platform-server': ^20.0.0 || ^21.0.0 || ^22.0.0
       '@angular/router': ^20.0.0 || ^21.0.0 || ^22.0.0
+      '@standard-schema/spec': ^1.1.0
       '@tanstack/angular-query': ^5.108.0
       h3: ^1.13.0 || ^2.0.0-rc.0
       schema-dts: ^2.0.0
@@ -158,6 +159,8 @@ packages:
       '@analogjs/content':
         optional: true
       '@angular/platform-server':
+        optional: true
+      '@standard-schema/spec':
         optional: true
       '@tanstack/angular-query':
         optional: true
