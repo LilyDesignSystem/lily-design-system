@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+// Every task number in tasks.md and tasks-archive.md names one task, and every phase number one phase (tasks.md P48-T17: two
+// Phase 43s once gave P43-T1 to T4 two meanings, and the mobile phase had two P43-T6s). A task line is "- [ ] **P12-T3 ..." or
+// "- [x] **P12-T3 ...", in either file; a phase heading is "## Phase 12 — ...". Usage: bin/check-task-ids [file ...]
+
+const fs = require("fs");
+const path = require("path");
+
+const top = path.join(__dirname, "..");
+const files = process.argv.length > 2 ? process.argv.slice(2) : ["tasks.md", "tasks-archive.md"].map((f) => path.join(top, f));
+const tasks = new Map();
+const phases = new Map();
+const errors = [];
+
+for (const file of files) {
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, i) => {
+        const where = `${path.relative(top, file)}:${i + 1}`;
+        const task = line.match(/^\s*- \[[ x]\] \*\*(P\d+-T\d+[a-z]?)\b/);
+        if (task) {
+            if (tasks.has(task[1])) errors.push(`${task[1]} at ${where} is already the task at ${tasks.get(task[1])}`);
+            else tasks.set(task[1], where);
+        }
+        const phase = line.match(/^## Phase (\d+) —/);
+        if (phase) {
+            if (phases.has(phase[1])) errors.push(`Phase ${phase[1]} at ${where} is already the phase at ${phases.get(phase[1])}`);
+            else phases.set(phase[1], where);
+        }
+    });
+}
+
+if (tasks.size === 0) errors.push("no task lines found; has the task line format changed?");
+if (errors.length) {
+    for (const e of errors) console.error(`check-task-ids: ${e}`);
+    process.exit(1);
+}
+console.log(`check-task-ids: ${tasks.size} tasks and ${phases.size} phases, each number used once`);
