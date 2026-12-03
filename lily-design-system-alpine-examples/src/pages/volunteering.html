@@ -1,0 +1,54 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyVolunteering">
+  <p>An invented community organisation. Two applicants use it at the same time.</p>
+
+  <template x-for="who in applicants" :key="who">
+    <section class="volunteer-panel" :aria-labelledby="who.replace(' ', '-') + '-heading'" :data-who="who">
+      <h2 :id="who.replace(' ', '-') + '-heading'" x-text="who"></h2>
+      <ul class="volunteer-roles">
+        <template x-for="role in views[who]" :key="role.id">
+          <li>
+            <strong x-text="role.title"></strong>, <span x-text="roleWords(role)"></span>
+            <button type="button" class="button" disabled :disabled="!ready || outcomes[who] !== undefined" @click="apply(who, role.id)">
+              Apply<span class="screen-reader-span" x-text="': ' + role.title + ', ' + (role.when ?? 'open-ended')"></span>
+            </button>
+          </li>
+        </template>
+      </ul>
+      <button type="button" class="button" disabled :disabled="!ready" @click="refresh(who)">Refresh the list</button>
+      <div class="volunteer-outcome" role="status" :data-state="outcomes[who]?.state">
+        <template x-if="outcomes[who]">
+          <div>
+            <p><strong x-text="stateWords[outcomes[who].state] + '.'"></strong> <span x-text="outcomes[who].words"></span></p>
+            <template x-if="outcomes[who].alternative">
+              <p class="volunteer-alternative" x-text="'Places are still open on ' + outcomes[who].alternative.when + ': ' + outcomes[who].alternative.places + ' left.'"></p>
+            </template>
+          </div>
+        </template>
+      </div>
+    </section>
+  </template>
+
+  <h2>Listings waiting to be checked</h2>
+  <p>Partner groups send in opportunities. A checker sees the contact's details; the public preview never does.</p>
+  <template x-if="!published">
+    <section class="volunteer-listing" aria-labelledby="L1-heading">
+      <h3 id="L1-heading">Help at a winter coat swap</h3>
+      <p class="volunteer-checker">For the checker: Pat Example, 07700 900123, Riverside Residents (invented).</p>
+      <h4>Public preview</h4>
+      <div class="volunteer-public-preview">
+        <p><strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents (invented). Apply through this page; we pass your details on.</p>
+      </div>
+      <button type="button" class="button" disabled :disabled="!ready" @click="published = true">Checked: publish it</button>
+    </section>
+  </template>
+  <template x-if="published">
+    <div>
+      <p>No listings are waiting.</p>
+      <h2>Published</h2>
+      <ul class="volunteer-published">
+        <li><strong>Help at a winter coat swap</strong>, in Riverside, with Riverside Residents (invented).</li>
+      </ul>
+    </div>
+  </template>
+</div>

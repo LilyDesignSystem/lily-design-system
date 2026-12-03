@@ -1,0 +1,64 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyRegistration">
+  <p>An invented local register. Not everyone has a surname, a full birth date or a national number.</p>
+
+  <h2>Find someone on the register</h2>
+  <form role="search" aria-label="Find someone on the register" @submit.prevent="search()">
+    <label for="reg-name">Any name</label>
+    <input id="reg-name" class="text-input" autocomplete="off" x-model="name" />
+    <label for="reg-year">Year of birth</label>
+    <input id="reg-year" class="text-input" inputmode="numeric" autocomplete="off" x-model="year" />
+    <button type="submit" class="button" disabled :disabled="!ready">Search the register</button>
+  </form>
+
+  <template x-if="results !== null">
+    <div>
+      <h2 id="registration-results-heading" tabindex="-1" x-ref="resultsHeading" x-text="countWords()"></h2>
+      <p>Searched: this example's invented local register only.</p>
+      <template x-for="p in results" :key="p.key">
+        <section class="registration-record" :aria-label="nameWords(p) + ', born ' + bornWords(p)" :data-key="p.key">
+          <h3 :id="p.key + '-name'" x-text="nameWords(p)"></h3>
+          <dl>
+            <div><dt>Born</dt><dd x-text="bornWords(p)"></dd></div>
+            <div><dt>Identity</dt><dd x-text="p.provisional ? 'Provisional: not yet confirmed' : 'Confirmed'"></dd></div>
+            <div><dt>National number</dt><dd>None held</dd></div>
+            <div><dt x-text="p.id.kind"></dt><dd x-text="p.id.value + ', issued by ' + p.id.issuer + '. ' + p.id.check + '.'"></dd></div>
+          </dl>
+          <template x-if="hasDuplicate(p)">
+            <p class="registration-duplicate">
+              <strong>Possible duplicate:</strong> another record may be the same person. Kept apart until a person reviews both.
+            </p>
+          </template>
+        </section>
+      </template>
+    </div>
+  </template>
+
+  <h2>Acting for someone else</h2>
+  <p>
+    <label for="acting-for">Acting for</label>
+    <select id="acting-for" class="select" x-model="actingFor" @change="shared = ''">
+      <option value="self">Yourself, Kofi Example (invented)</option>
+      <option value="child">Ama Example (invented), your child</option>
+    </select>
+  </p>
+  <!-- A plain div, as in the SvelteKit app: as a labelled section, this block made Firefox crash there while axe scanned it
+       (tasks.md P53-T5a). The h3 still names it. -->
+  <div class="registration-delegated" :data-acting-for="actingFor">
+    <h3 id="delegated-heading" x-text="child() ? 'Records for Ama Example (you are acting for them)' : 'Your records'"></h3>
+    <dl class="registration-permission">
+      <div><dt>Who acts</dt><dd>Kofi Example (invented)</dd></div>
+      <div><dt>Whose records</dt><dd x-text="child() ? 'Ama Example\'s' : 'Kofi Example\'s'"></dd></div>
+      <div><dt>Recipient</dt><dd>School nurse, Riverside Primary (invented)</dd></div>
+      <div><dt>Scope</dt><dd>Immunization record only</dd></div>
+      <div><dt>Purpose</dt><dd>School entry</dd></div>
+      <div><dt>Dates</dt><dd>1 December 2026 to 31 January 2027</dd></div>
+    </dl>
+    <button type="button" class="button" disabled :disabled="!ready" @click="share()" x-text="'Share ' + whose() + ' immunization record'"></button>
+    <p class="registration-shared" role="status" x-text="shared"></p>
+    <h4>Past access</h4>
+    <p class="registration-past" x-text="child() ? 'Viewed by the school nurse on 3 November 2026, under an earlier permission that has ended.' : 'No one else has viewed your records.'"></p>
+    <h4>Future permission</h4>
+    <p class="registration-future">Only what is shared above, until 31 January 2027. You can stop it at any time.</p>
+  </div>
+</div>

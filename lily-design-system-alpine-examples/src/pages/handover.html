@@ -1,0 +1,55 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyHandover">
+  <p>
+    <strong>This page is a local rehearsal. It sends nothing to anyone.</strong> Use invented text, never a real person's details.
+    It shows a handover in the SBAR shape; every part is required.
+  </p>
+  <p>The rehearsal form switches on once the page's script has run; without JavaScript it stays switched off.</p>
+
+  <form method="post" aria-label="SBAR handover rehearsal" @submit.prevent="rehearse()">
+    <fieldset class="fieldset" disabled :disabled="!ready">
+      <legend>Rehearse a handover</legend>
+      <p>
+        <label for="sbar-patient">Patient</label>
+        <select id="sbar-patient" class="select" x-model.number="patient" @change="message = ''">
+          <template x-for="(name, i) in patients" :key="name">
+            <option :value="i" x-text="name"></option>
+          </template>
+        </select>
+      </p>
+      <!-- A closed select can clip a long name; this line wraps, so who it is for is always whole. -->
+      <p class="handover-patient" x-text="'This handover is for: ' + patients[patient]"></p>
+      <p>Destination in this rehearsal: Ward 4B night team (invented)</p>
+      <template x-for="part in parts" :key="part.id">
+        <p>
+          <label :for="'sbar-' + part.id" x-text="part.label"></label>
+          <span :id="'sbar-' + part.id + '-hint'" x-text="part.description"></span>
+          <textarea :id="'sbar-' + part.id" :aria-describedby="'sbar-' + part.id + '-hint'" class="text-area-input" rows="3"
+                    required autocomplete="off" x-model="drafts[patient][part.id]"></textarea>
+        </p>
+      </template>
+      <button class="button" type="submit">Rehearse handover</button>
+    </fieldset>
+  </form>
+
+  <p class="handover-rehearsed" role="status" x-text="message"></p>
+
+  <h2>What a service that delivers must say</h2>
+  <p>
+    Write the destination into every message, keep the draft until delivery is confirmed, and use "delivered" or "accepted" only
+    for the event your service received. None of these states happens on this page.
+  </p>
+  <div class="horizontal-scroller" role="region" aria-label="Delivery states, with example words" tabindex="0">
+    <table>
+      <caption>Delivery states, with example words</caption>
+      <thead>
+        <tr><th scope="col">State</th><th scope="col">Example words</th><th scope="col">Draft</th></tr>
+      </thead>
+      <tbody>
+        <template x-for="row in states" :key="row.state">
+          <tr><th scope="row" x-text="row.state"></th><td x-text="row.words"></td><td x-text="row.draft"></td></tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>

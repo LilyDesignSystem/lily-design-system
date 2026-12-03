@@ -59,11 +59,11 @@ function shell({ title, heading, main, description }) {
     </ul>
   </nav>
   <div class="site-header-pickers" x-data="lilyThemeSelect()">
-    <label>Theme
-      <select x-model="value" @change="choose()">
+    <!-- A label of its own: wrapped around the select, its name took in every option's text ("Theme Abyss Acid ..."). -->
+    <label for="site-theme-select">Theme</label>
+    <select id="site-theme-select" x-model="value" @change="choose()">
         <template x-for="t in themes" :key="t.slug"><option :value="t.slug" :selected="t.slug === value" x-text="t.label"></option></template>
-      </select>
-    </label>
+    </select>
   </div>
 </header>
 <main id="main-content" class="page-wrapper">

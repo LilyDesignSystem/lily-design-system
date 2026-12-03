@@ -10,4 +10,22 @@ export const PAGES = [
         description:
             "Pledges in their own currency, grant stages never added together, and an estimate with its uncertainty",
     },
+    {
+        slug: "handover",
+        title: "Handover rehearsal",
+        description:
+            "An SBAR handover that sends nothing and says so, with a draft kept per patient",
+    },
+    {
+        slug: "registration",
+        title: "Registration",
+        description:
+            "One-name and year-only patients, duplicates kept apart, and acting for a dependent",
+    },
+    {
+        slug: "volunteering",
+        title: "Volunteering",
+        description:
+            "Two applicants for the last place: one confirmed, the other on a waiting list with a real alternative",
+    },
 ];
