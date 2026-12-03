@@ -1,0 +1,48 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyResultsInbox">
+  <p>
+    Results waiting for a clinician to review. Each flag, priority and review state is written in words; choose results with the
+    checkboxes and act on them together.
+  </p>
+  <p class="results-inbox-coverage">
+    Example General Practice (invented), results received today: 3, oldest first; <span class="results-inbox-unreviewed" x-text="results.filter((r) => !r.reviewed).length"></span>
+    not yet reviewed. Results for other practices and earlier days are not in this list.
+  </p>
+  <div class="results-inbox-actions" role="group" aria-label="Actions on the selected results">
+    <button class="button" type="button" disabled :disabled="!ready" @click="markReviewed()">Mark selected as reviewed</button>
+    <button class="button" type="button" disabled :disabled="!ready" @click="markUrgent()">Mark selected as urgent</button>
+  </div>
+  <p class="results-inbox-summary" role="status" x-text="summary"></p>
+
+  <div class="horizontal-scroller" role="region" aria-label="Results waiting for review" tabindex="0">
+    <table class="table" aria-label="Results waiting for review">
+      <thead class="table-head">
+        <tr class="table-row">
+          <th class="table-th" scope="col">
+            <!-- indeterminate is a property with no attribute, so x-effect sets it whenever the selection changes. -->
+            <input type="checkbox" aria-label="Select all results" disabled :disabled="!ready" :checked="selected.length === results.length" x-effect="$el.indeterminate = selected.length > 0 && selected.length < results.length" @change="selected = $event.target.checked ? results.map((r) => r.id) : []" />
+          </th>
+          <th class="table-th" scope="col">Patient</th>
+          <th class="table-th" scope="col">Result</th>
+          <th class="table-th" scope="col">Received</th>
+          <th class="table-th" scope="col">Priority</th>
+          <th class="table-th" scope="col">Review</th>
+        </tr>
+      </thead>
+      <tbody class="table-body">
+        <template x-for="r in results" :key="r.id">
+          <tr class="table-row" :data-id="r.id" :data-priority="r.priority" :data-reviewed="r.reviewed ? '' : null">
+            <td class="table-td">
+              <input type="checkbox" class="results-inbox-select" :value="r.id" x-model="selected" :aria-label="'Select ' + r.test + ' for ' + r.name" disabled :disabled="!ready" />
+            </td>
+            <th class="table-th" scope="row"><span x-text="r.name"></span><br /><span x-text="r.details"></span></th>
+            <td class="table-td"><span x-text="r.test + ': '"></span><span class="observation-view" :data-interpretation="r.flag" data-status="final"><span class="observation-view-value" x-text="r.value"></span>&#160;<span class="observation-view-unit" x-text="r.unit"></span><template x-if="r.flag !== 'N'"><span> <span class="observation-view-flag" x-text="r.flag === 'H' ? 'High' : 'Low'"></span></span></template> <span class="observation-view-range" x-text="r.range"></span></span></td>
+            <td class="table-td"><time :datetime="'2026-11-20T' + r.at" x-text="r.at"></time></td>
+            <td class="table-td results-inbox-priority" x-text="r.priority === 'urgent' ? 'Urgent' : 'Routine'"></td>
+            <td class="table-td results-inbox-review" x-text="r.reviewed ? 'Reviewed by ' + reviewer + ' at 09:30' : 'Not reviewed'"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+</div>

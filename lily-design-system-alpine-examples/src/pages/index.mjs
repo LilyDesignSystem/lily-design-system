@@ -82,4 +82,16 @@ export const PAGES = [
         description:
             "Statuses in words, an overdue wait said, nothing blinking, and changes only on Refresh",
     },
+    {
+        slug: "results-inbox",
+        title: "Results inbox",
+        description:
+            "Real checkboxes with a mixed select-all, bulk actions said once, and flags in words",
+    },
+    {
+        slug: "observations-chart",
+        title: "Observations chart",
+        description:
+            "One list of readings drives the headline, chart and table; a dictated reading added only on Confirm",
+    },
 ];

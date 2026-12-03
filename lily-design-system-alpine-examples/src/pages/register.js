@@ -12,6 +12,8 @@ import communityVisits from "./community-visits.js";
 import reportAStreetlight from "./report-a-streetlight.js";
 import wardBoard from "./ward-board.js";
 import flowBoard from "./flow-board.js";
+import resultsInbox from "./results-inbox.js";
+import observationsChart from "./observations-chart.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -28,6 +30,8 @@ export default function registerPages(Alpine) {
         reportAStreetlight,
         wardBoard,
         flowBoard,
+        resultsInbox,
+        observationsChart,
     ])
         page(Alpine);
 }
