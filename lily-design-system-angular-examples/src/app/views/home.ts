@@ -39,6 +39,7 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/registration">Registration</a></li>
         <li><a routerLink="/election-information">Election information</a></li>
         <li><a routerLink="/funding">Funding</a></li>
+        <li><a routerLink="/chat-interface">Chat interface</a></li>
         <li><a routerLink="/handover">Handover rehearsal</a></li>
         <li><a routerLink="/navigation-and-menus">Navigation and menus</a></li>
         <li><a routerLink="/page-layout">Page layout</a></li>

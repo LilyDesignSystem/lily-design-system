@@ -42,6 +42,7 @@ const composedPages = [
     "/registration",
     "/election-information",
     "/funding",
+    "/chat-interface",
     "/handover",
     "/navigation-and-menus",
     "/page-layout",

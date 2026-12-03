@@ -121,6 +121,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/funding").then((m) => m.default),
     },
     {
+        path: "chat-interface",
+        loadComponent: () => import("./views/chat-interface").then((m) => m.default),
+    },
+    {
         path: "handover",
         loadComponent: () => import("./views/handover").then((m) => m.default),
     },
