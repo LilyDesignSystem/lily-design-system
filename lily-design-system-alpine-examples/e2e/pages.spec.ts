@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { PAGES as COMPOSED } from "../src/pages/index.mjs";
 
 /** The theme stylesheet arrives after first paint and its colour transitions would otherwise be measured half-way. */
 async function settled(page: Page) {
@@ -22,6 +23,7 @@ const PAGES = [
     "/helpers/kanban-board/",
     "/helpers/calendar/",
     "/helpers/gantt-chart/",
+    ...COMPOSED.map((p) => `/${p.slug}/`),
 ];
 
 for (const path of PAGES) {

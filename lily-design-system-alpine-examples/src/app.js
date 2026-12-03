@@ -7,12 +7,14 @@ import lilyDataGrid from "../../lily-design-system-alpine-data-grid/index.ts";
 import lilyKanbanBoard from "../../lily-design-system-alpine-kanban-board/index.ts";
 import lilyCalendarView from "../../lily-design-system-alpine-calendar/index.ts";
 import lilyGanttChart from "../../lily-design-system-alpine-gantt-chart/index.ts";
+import registerPages from "./pages/register.js";
 
 Alpine.plugin(lily);
 Alpine.plugin(lilyDataGrid);
 Alpine.plugin(lilyKanbanBoard);
 Alpine.plugin(lilyCalendarView);
 Alpine.plugin(lilyGanttChart);
+registerPages(Alpine);
 
 // A plain <select> over the reference themes: swaps the theme <link> and data-theme, and remembers the choice.
 // (A real theme-picker helper for Alpine does not exist yet.)

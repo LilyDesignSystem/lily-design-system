@@ -1,0 +1,85 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyFunding">
+  <p>An invented charity's funding. Amounts stay in the currency they were given in.</p>
+
+  <h2>Pledges</h2>
+  <div class="horizontal-scroller" role="region" aria-label="Pledges, scrolls sideways" tabindex="0">
+    <table class="funding-pledges">
+      <caption>Pledges, in their original currency</caption>
+      <thead>
+        <tr>
+          <th scope="col">Donor</th>
+          <th scope="col">Pledged</th>
+          <th scope="col">Schedule</th>
+          <th scope="col">Received</th>
+          <th scope="col">Outstanding</th>
+        </tr>
+      </thead>
+      <tbody>
+        <template x-for="p in pledges" :key="p.donor">
+          <tr>
+            <th scope="row" x-text="p.donor"></th>
+            <td x-text="money(p.pledged, p.currency)"></td>
+            <td x-text="p.schedule"></td>
+            <td x-text="money(received(p), p.currency)"></td>
+            <td x-text="outstanding(p)"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Grants</h2>
+  <p>Recommended, awarded and paid out are different stages, so they are never added together.</p>
+  <div class="horizontal-scroller" role="region" aria-label="Grants, scrolls sideways" tabindex="0">
+    <table class="funding-grants">
+      <caption>Grants by stage</caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Recommended</th>
+          <th scope="col">Awarded</th>
+          <th scope="col">Paid out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <template x-for="g in grants" :key="g.project">
+          <tr>
+            <th scope="row" x-text="g.project"></th>
+            <td x-text="stage(g.recommended, 'Not recommended')"></td>
+            <td x-text="stage(g.awarded, 'Not awarded yet')"></td>
+            <td x-text="stage(g.disbursed, 'Nothing paid out yet')"></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>A modelled estimate</h2>
+  <!-- A modelled estimate: never a count. Its version, units and interval travel with it, in the chart's name, the table and the
+       download. -->
+  <figure class="bar-chart">
+    <div class="bar-chart-graphic" role="img" :aria-label="estimateWords()">
+      <svg viewBox="0 0 300 60" width="100%" aria-hidden="true">
+        <rect x="10" y="20" :width="x(estimate.central) - 10" height="16" fill="currentColor" opacity="0.4" />
+        <line :x1="x(estimate.low)" :x2="x(estimate.high)" y1="28" y2="28" stroke="currentColor" stroke-width="2" />
+        <line :x1="x(estimate.low)" :x2="x(estimate.low)" y1="20" y2="36" stroke="currentColor" stroke-width="2" />
+        <line :x1="x(estimate.high)" :x2="x(estimate.high)" y1="20" y2="36" stroke="currentColor" stroke-width="2" />
+        <text x="10" y="54" font-size="10" fill="currentColor">Estimate, children; bar 80% interval</text>
+      </svg>
+    </div>
+    <div class="bar-chart-data-table">
+      <table class="funding-estimate">
+        <caption x-text="estimate.what + ': a modelled estimate, not a count'"></caption>
+        <tbody>
+          <tr><th scope="row">Central estimate</th><td x-text="count(estimate.central) + ' children'"></td></tr>
+          <tr><th scope="row">80% interval</th><td x-text="count(estimate.low) + ' to ' + count(estimate.high) + ' children'"></td></tr>
+          <tr><th scope="row">Model</th><td x-text="estimate.model"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
+  <p>
+    <button type="button" class="button" disabled :disabled="false" @click="download()">Download the estimate as CSV</button>
+  </p>
+</div>

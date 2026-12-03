@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { HELPERS } from "./src/helper-demos.mjs";
+import { PAGES } from "./src/pages/index.mjs";
 import {
     REPO,
     catalog,
@@ -94,7 +95,21 @@ function homePage(components) {
   <li><a href="/components/">Components</a> — every component in the catalog, searchable, each with a live demo and its markup.</li>
   <li><a href="/helpers/">Helpers</a> — a data grid, a kanban board, a calendar and a Gantt chart.</li>
 </ul>
+<h2>Composed pages</h2>
+<p>Journeys that use several components together, as Alpine components; every person, place and figure is invented.</p>
+<ul class="composed-pages">
+${PAGES.map((p) => `  <li><a href="/${p.slug}/">${esc(p.title)}</a> — ${esc(p.description)}</li>`).join("\n")}
+</ul>
 <p>The package is <a href="${REPO}/lily-design-system-alpine-headless"><code>@lilydesignsystem/alpine-headless</code></a>; its helpers are <code>alpine-data-grid</code>, <code>alpine-kanban-board</code>, <code>alpine-calendar</code> and <code>alpine-gantt-chart</code>.</p>`,
+    });
+}
+
+function composedPage(p) {
+    return shell({
+        title: p.title,
+        heading: p.title,
+        description: p.description,
+        main: readFileSync(join(here, "src", "pages", `${p.slug}.html`), "utf8"),
     });
 }
 
@@ -220,6 +235,7 @@ export async function buildSite(out = join(here, "dist")) {
             throw new Error(`no Alpine snippet for ${c.slug}`);
         put(`components/${c.slug}/index.html`, componentPage(c));
     }
+    for (const p of PAGES) put(`${p.slug}/index.html`, composedPage(p));
     put("helpers/index.html", helpersIndex());
     for (const [slug, h] of Object.entries(HELPERS))
         put(`helpers/${slug}/index.html`, helperPage(slug, h));
