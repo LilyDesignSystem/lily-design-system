@@ -188,8 +188,45 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
     case "stepStatus":
         return try stepStatus(index: whole(args[0], or: FormPartsError.index), current: whole(args[1], or: FormPartsError.index))
             .rawValue
+    case "recordEdit":
+        let next = args.count > 2
+            ? recordEdit(editHistory(args[0]), editRecord(args[1]), limit: (args[2] as! NSNumber).intValue)
+            : recordEdit(editHistory(args[0]), editRecord(args[1]))
+        return editHistoryJSON(next)
+    case "undoEdit":
+        let (history, record) = undoEdit(editHistory(args[0]))
+        return ["history": editHistoryJSON(history), "record": record.map(editRecordJSON) ?? NSNull()] as [String: Any]
+    case "redoEdit":
+        let (history, record) = redoEdit(editHistory(args[0]))
+        return ["history": editHistoryJSON(history), "record": record.map(editRecordJSON) ?? NSNull()] as [String: Any]
+    case "historyKey":
+        let e = args[0] as! [String: Any]
+        return historyKey(
+            key: e["key"] as! String, control: e["ctrlKey"] as? Bool ?? false, command: e["metaKey"] as? Bool ?? false,
+            shift: e["shiftKey"] as? Bool ?? false, option: e["altKey"] as? Bool ?? false)?.rawValue as Any? ?? NSNull()
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
+}
+
+/// Edit history values in the vectors are strings or null.
+private func editRecord(_ value: Any) -> EditRecord<String?> {
+    let r = value as! [String: Any]
+    return EditRecord(
+        ownerId: r["ownerId"] as! String, fieldId: r["fieldId"] as! String, value: r["value"] as? String,
+        previous: r["previous"] as? String)
+}
+
+private func editHistory(_ value: Any) -> EditHistory<String?> {
+    let h = value as! [String: Any]
+    return EditHistory(undo: (h["undo"] as! [Any]).map(editRecord), redo: (h["redo"] as! [Any]).map(editRecord))
+}
+
+private func editRecordJSON(_ r: EditRecord<String?>) -> [String: Any] {
+    ["ownerId": r.ownerId, "fieldId": r.fieldId, "value": r.value as Any? ?? NSNull(), "previous": r.previous as Any? ?? NSNull()]
+}
+
+private func editHistoryJSON(_ h: EditHistory<String?>) -> [String: Any] {
+    ["undo": h.undo.map(editRecordJSON), "redo": h.redo.map(editRecordJSON)]
 }
 
 /// JSON equality through a round trip, so numbers compare by value (2 and 2.0 alike) and dictionaries ignore order.
@@ -203,7 +240,7 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
 @Test func everyVectorFileIsReadAndPasses() throws {
     let files = try loadVectorFiles()
     #expect(Set(files.map(\.name)) == [
-        "clinical-format.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json",
+        "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json",
         "wheel-picker.json",
     ])
     var count = 0
@@ -230,5 +267,5 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
         }
     }
     #expect(count == files.reduce(0) { $0 + $1.cases.count })
-    #expect(count >= 211)
+    #expect(count >= 231)
 }

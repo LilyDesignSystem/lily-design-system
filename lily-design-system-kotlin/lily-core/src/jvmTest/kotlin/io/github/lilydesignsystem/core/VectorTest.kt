@@ -162,6 +162,16 @@ class VectorTest {
         }
         "wheelTypeaheadIndex" -> wheelTypeaheadIndex(
             wheelOptions(args[0]), whole(args[1]) { WheelPickerException("current", "not whole") }, str(args[2]))
+        "recordEdit" -> editHistoryJson(
+            if (args.size > 2) recordEdit(editHistory(args[0]), editRecord(args[1]), args[2].jsonPrimitive.int)
+            else recordEdit(editHistory(args[0]), editRecord(args[1])),
+        )
+        "undoEdit" -> undoEdit(editHistory(args[0])).let { json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson)) }
+        "redoEdit" -> redoEdit(editHistory(args[0])).let { json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson)) }
+        "historyKey" -> args[0].jsonObject.let { e ->
+            fun flag(name: String) = e[name]?.jsonPrimitive?.boolean ?: false
+            historyKey(str(e["key"]!!), flag("ctrlKey"), flag("metaKey"), flag("shiftKey"), flag("altKey"))?.key
+        }
         else -> fail("unknown vector function $fn")
     }
 
@@ -181,6 +191,21 @@ class VectorTest {
         WheelOption(str(o["value"]!!), str(o["label"]!!), o["disabled"]?.jsonPrimitive?.boolean ?: false)
     }
 
+    // Edit history values in the vectors are strings or null.
+    private fun editRecord(e: JsonElement): EditRecord<String?> = e.jsonObject.let {
+        EditRecord(str(it["ownerId"]!!), str(it["fieldId"]!!), optionalStr(it["value"]!!), optionalStr(it["previous"]!!))
+    }
+
+    private fun editHistory(e: JsonElement): EditHistory<String?> = e.jsonObject.let {
+        EditHistory(it["undo"]!!.jsonArray.map(::editRecord), it["redo"]!!.jsonArray.map(::editRecord))
+    }
+
+    private fun editRecordJson(r: EditRecord<String?>): Map<String, Any?> =
+        json("ownerId" to r.ownerId, "fieldId" to r.fieldId, "value" to r.value, "previous" to r.previous)
+
+    private fun editHistoryJson(h: EditHistory<String?>): Map<String, Any?> =
+        json("undo" to h.undo.map(::editRecordJson), "redo" to h.redo.map(::editRecordJson))
+
     /** JSON equality: numbers by value (2 and 2.0 alike), objects ignoring order. */
     private fun same(actual: Any?, expected: JsonElement): Boolean = when (expected) {
         is JsonNull -> actual == null
@@ -197,7 +222,7 @@ class VectorTest {
     fun everyVectorFileIsReadAndPasses() {
         val files = files()
         assertEquals(
-            listOf("clinical-format.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json", "wheel-picker.json"),
+            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "search-text.json", "typeahead.json", "wheel-picker.json"),
             files.map { it.first },
         )
         val failures = mutableListOf<String>()
@@ -231,6 +256,6 @@ class VectorTest {
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
         assertEquals(files.sumOf { it.second.size }, count)
-        assertTrue(count >= 211)
+        assertTrue(count >= 231)
     }
 }

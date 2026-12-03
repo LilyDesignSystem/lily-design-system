@@ -27,6 +27,7 @@ import {
     stepStatus,
 } from "./form-parts";
 import { logicalKey } from "./direction";
+import { historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
 import {
     ipsContents,
     ipsMissingRequired,
@@ -91,6 +92,17 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     canAddItem,
     canRemoveItem,
     stepStatus,
+    recordEdit,
+    // No record is undefined in TypeScript and null in the vectors.
+    undoEdit: (history) => {
+        const { history: next, record } = undoEdit(history);
+        return { history: next, record: record ?? null };
+    },
+    redoEdit: (history) => {
+        const { history: next, record } = redoEdit(history);
+        return { history: next, record: record ?? null };
+    },
+    historyKey,
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

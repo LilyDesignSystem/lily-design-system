@@ -2150,6 +2150,10 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       Android's `WheelPicker`; 211 vectors. The module folds with `toLocaleLowerCase`, so labels whose lower case depends on the
       locale (Turkish İ) are kept out of the vectors. Still to add: edit-history, filter-model, calendar-system, zones,
       intl-labels.)_
+      _(2026-12-03: `edit-history` added (20 cases: recording ends the redo chain and keeps the newest within the limit, undo and redo
+      move one record between the stacks or nothing, and which key presses are undo or redo), ported to Swift (`EditHistory`, generic
+      over the value) and Kotlin (commonMain); each runner fails with Shift+Ctrl+Y read as redo. 231 vectors. Still to add:
+      filter-model, calendar-system, zones, intl-labels.)_
 - [ ] **P43-T4 Identifier validation, written for the first time.** Corrected 2026-11-22: there
       are no validators to move. The 94 web identifier inputs validate nothing beyond the browser: 5 carry an HTML `pattern`
       (Ireland IHI, France NIR, UK NHS number, Northern Ireland H&C number, US SSN), the rest none, and no catalog computes a check
