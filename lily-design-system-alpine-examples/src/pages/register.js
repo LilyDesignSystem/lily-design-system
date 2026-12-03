@@ -8,6 +8,8 @@ import electionInformation from "./election-information.js";
 import bookingChange from "./booking-change.js";
 import fieldwork from "./fieldwork.js";
 import immunizationCoverage from "./immunization-coverage.js";
+import communityVisits from "./community-visits.js";
+import reportAStreetlight from "./report-a-streetlight.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -20,6 +22,8 @@ export default function registerPages(Alpine) {
         bookingChange,
         fieldwork,
         immunizationCoverage,
+        communityVisits,
+        reportAStreetlight,
     ])
         page(Alpine);
 }

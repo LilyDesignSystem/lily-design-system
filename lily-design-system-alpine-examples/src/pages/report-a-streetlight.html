@@ -1,0 +1,122 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyStreetlight">
+  <p>An invented council service. Use made-up details.</p>
+
+  <fieldset class="fieldset">
+    <legend>Simulate the service</legend>
+    <label><input type="checkbox" x-model="serviceAccepts" /> The service accepts reports</label>
+    <label><input type="checkbox" x-model="emailWorks" /> Confirmation emails are delivered</label>
+  </fieldset>
+
+  <section id="step-report" x-show="step === 'report'">
+    <h2 id="step-report-heading" class="step-heading" tabindex="-1">Where is the light, and what is wrong?</h2>
+    <div class="error-summary" role="alert" aria-labelledby="report-error-title" tabindex="-1" id="report-error-summary" x-show="errors.length > 0">
+      <h2 id="report-error-title">There is a problem</h2>
+      <ul>
+        <template x-for="e in errors" :key="e[0]"><li><a :href="'#' + e[0]" x-text="e[1]"></a></li></template>
+      </ul>
+    </div>
+    <form novalidate @submit.prevent="check()">
+      <div class="address-input" role="group" aria-label="Address near the light">
+        <p>
+          <label for="street">Street address</label>
+          <span class="error-message" id="street-error" x-show="error('street')" x-text="error('street')"></span>
+          <input id="street" class="text-input" autocomplete="off" x-model="street" :aria-invalid="error('street') ? 'true' : null" :aria-describedby="error('street') ? 'street-error' : null" />
+        </p>
+        <p>
+          <label for="town">Town</label>
+          <input id="town" class="text-input" autocomplete="off" x-model="town" />
+        </p>
+      </div>
+      <p>
+        <label for="landmark">Or describe a landmark near it</label>
+        <span class="hint" id="landmark-hint">For example: the path behind the library, by the third bench</span>
+        <input id="landmark" class="text-input" aria-describedby="landmark-hint" x-model="landmark" />
+      </p>
+      <p>
+        <label for="problem">What is wrong</label>
+        <span class="error-message" id="problem-error" x-show="error('problem')" x-text="error('problem')"></span>
+        <select id="problem" class="select" x-model="problem" :aria-invalid="error('problem') ? 'true' : null" :aria-describedby="error('problem') ? 'problem-error' : null">
+          <option value="">Choose</option>
+          <option value="out">The light is out</option>
+          <option value="day-on">The light is on during the day</option>
+          <option value="damaged">The column is damaged</option>
+        </select>
+      </p>
+      <p>
+        <label for="name">Your name (only the council sees it)</label>
+        <input id="name" class="text-input" autocomplete="name" x-model="name" />
+      </p>
+      <p>
+        <label for="email">Email for your receipt (only the council sees it)</label>
+        <span class="error-message" id="email-error" x-show="error('email')" x-text="error('email')"></span>
+        <input id="email" type="email" class="text-input" autocomplete="email" x-model="email" :aria-invalid="error('email') ? 'true' : null" :aria-describedby="error('email') ? 'email-error' : null" />
+      </p>
+      <button type="submit" class="button" disabled :disabled="!ready">Continue</button>
+    </form>
+  </section>
+
+  <section id="step-check" x-show="step === 'check'">
+    <h2 id="step-check-heading" class="step-heading" tabindex="-1">Check your report</h2>
+    <h3>What the public sees</h3>
+    <dl class="summary-list report-public-preview" aria-label="What the public sees">
+      <div><dt>Location</dt><dd x-text="where()"></dd></div>
+      <div><dt>Problem</dt><dd x-text="problems[problem]"></dd></div>
+    </dl>
+    <h3>What the council receives</h3>
+    <dl class="summary-list report-council-preview" aria-label="What the council receives">
+      <div><dt>Location</dt><dd x-text="where()"></dd></div>
+      <div><dt>Problem</dt><dd x-text="problems[problem]"></dd></div>
+      <div><dt>Name</dt><dd x-text="name.trim() || 'Not given'"></dd></div>
+      <div><dt>Email</dt><dd x-text="email.trim() || 'Not given: no receipt by email'"></dd></div>
+    </dl>
+    <p id="submit-error" class="error-message" tabindex="-1" role="alert" x-show="submitError" x-text="submitError"></p>
+    <p>
+      <button type="button" class="button" @click="go('report')">Change your report</button>
+      <button type="button" class="button" @click="send()">Send the report</button>
+    </p>
+  </section>
+
+  <!-- The receipt and the case exist only once the service has accepted the report. -->
+  <template x-if="step === 'case'">
+    <section id="step-case">
+      <h2 id="step-case-heading" class="step-heading" tabindex="-1">Report received</h2>
+      <dl class="report-receipt">
+        <div><dt>Reference</dt><dd>SL-20481</dd></div>
+        <div><dt>Handled by</dt><dd>Highways office, Example Council (invented)</dd></div>
+        <div><dt>Next contact</dt><dd>We will tell you within 5 working days what will happen next.</dd></div>
+        <div><dt>Help</dt><dd>Call 0300 000 0000, or ask at any library desk (invented), quoting your reference.</dd></div>
+        <div><dt>Email</dt><dd class="report-email" x-text="emailWords"></dd></div>
+        <div><dt>Status</dt><dd class="report-status" x-text="open ? 'Open' : 'Marked repaired'"></dd></div>
+      </dl>
+      <p>
+        <label for="audience">Show the case as seen by</label>
+        <select id="audience" class="select" x-model="audience">
+          <option value="public">the public</option>
+          <option value="council">the council</option>
+        </select>
+      </p>
+      <section class="report-case" aria-labelledby="case-heading" :data-audience="audience">
+        <h3 id="case-heading">Case SL-20481</h3>
+        <p class="report-case-summary" x-text="'Location: ' + where() + '. Problem: ' + problems[problem] + '.'"></p>
+        <!-- The resident's name and email are on the page only in the council's view. -->
+        <template x-if="audience === 'council'">
+          <p class="report-private" x-text="'Reported by ' + (name.trim() || 'a resident who gave no name') + (email.trim() ? ', ' + email.trim() : '')"></p>
+        </template>
+        <ol class="timeline-list" aria-label="History of case SL-20481">
+          <template x-for="(e, i) in timeline" :key="i">
+            <li><time :datetime="e[0]" x-text="stamp(e[0])"></time> <span x-text="e[1]"></span></li>
+          </template>
+        </ol>
+      </section>
+      <fieldset class="fieldset">
+        <legend>What happens next (simulated)</legend>
+        <button type="button" class="button" @click="timeline.push(['2026-12-02T08:30', 'Transferred from the Highways office to the street lighting contractor (invented)'])">The council transfers it</button>
+        <button type="button" class="button" @click="repaired()">The contractor marks it repaired</button>
+        <template x-if="!open">
+          <button type="button" class="button" @click="notFixed()">The light is still not working</button>
+        </template>
+      </fieldset>
+    </section>
+  </template>
+</div>

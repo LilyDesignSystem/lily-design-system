@@ -1,0 +1,68 @@
+<a class="back-link" href="/">Back to examples</a>
+<div x-data="lilyCommunityVisits">
+  <p>
+    An invented day of home visits recorded on a device that can lose its connection. A visit is complete only when the server
+    confirms that visit.
+  </p>
+
+  <h2>Simulate the connection</h2>
+  <fieldset class="fieldset">
+    <legend>Connection and server</legend>
+    <p><label><input type="checkbox" x-model="online" /> Online</label></p>
+    <p>
+      <label for="server-mode">When a visit arrives, the server</label>
+      <select id="server-mode" class="select" x-model="mode">
+        <option value="confirm">confirms it at once</option>
+        <option value="lose">receives it, but its confirmation is lost</option>
+        <option value="hold">confirms it later</option>
+      </select>
+    </p>
+    <p><button type="button" class="button" disabled :disabled="held.length === 0" @click="deliver()" x-text="'Deliver late confirmations (' + held.length + ')'"></button></p>
+    <p class="community-visits-server" x-text="'Copies held by the server: ' + serverCopies.length"></p>
+  </fieldset>
+
+  <h2>Today's visits</h2>
+  <p class="community-visits-scope">Nurse K Example's round (invented), 1 December 2026, on this device only.</p>
+  <ol class="community-visits-list">
+    <template x-for="v in visits" :key="v.id">
+      <li class="community-visit" :data-visit="v.id" :data-status="v.status" :aria-labelledby="v.id + '-name'">
+        <h3 :id="v.id + '-name'" x-text="name(v)"></h3>
+        <!-- record-provenance-view markup: the sync state, then who, when seen and when recorded. -->
+        <span class="record-provenance-view" :data-sync="v.status === 'confirmed' ? null : syncWords[v.status][0]">
+          <template x-if="v.status !== 'confirmed'"><span class="record-provenance-view-sync" x-text="syncWords[v.status][1]"></span></template>
+          <span class="record-provenance-view-author">Nurse K Example (invented)</span>
+          <time class="record-provenance-view-observed" :datetime="v.observed" x-text="'Seen at ' + v.observed.slice(11, 16)"></time>
+          <time class="record-provenance-view-recorded" :datetime="v.recorded" x-text="'Recorded at ' + v.recorded.slice(11, 16)"></time>
+        </span>
+        <p class="community-visit-confirmed" x-text="v.status === 'confirmed' ? 'Confirmed by the server at ' + v.confirmedAt : 'Not confirmed by the server'"></p>
+        <template x-if="v.status !== 'confirmed'">
+          <button type="button" class="button" disabled :disabled="!ready" @click="send(v.id)"><span x-text="v.status === 'saved' ? 'Send' : 'Send again'"></span><span class="screen-reader-span" x-text="': ' + name(v)"></span></button>
+        </template>
+      </li>
+    </template>
+  </ol>
+  <p class="community-visits-status" role="status" x-text="message"></p>
+
+  <h2>A clinic correction to visit 1</h2>
+  <p>The clinic changed a value after the visit. Both are kept; neither replaces the other here.</p>
+  <div class="horizontal-scroller" role="region" aria-label="Visit and clinic values, scrolls sideways" tabindex="0">
+    <table class="community-visits-comparison">
+      <caption>Blood pressure for visit 1, EXAMPLE, Alexandra</caption>
+      <thead>
+        <tr><th scope="col">Written by</th><th scope="col">When</th><th scope="col">Blood pressure</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Nurse K Example, on the visit</th>
+          <td><time datetime="2026-12-01T09:30">1 Dec 2026, 09:30</time></td>
+          <td>148/92 mmHg</td>
+        </tr>
+        <tr>
+          <th scope="row">Dr A Example, clinic correction</th>
+          <td><time datetime="2026-12-01T14:15">1 Dec 2026, 14:15</time></td>
+          <td>138/88 mmHg (repeated in clinic)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

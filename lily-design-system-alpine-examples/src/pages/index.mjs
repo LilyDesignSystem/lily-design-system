@@ -58,4 +58,16 @@ export const PAGES = [
         description:
             "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere",
     },
+    {
+        slug: "community-visits",
+        title: "Community visits",
+        description:
+            "A visit complete only when the server confirms that visit, through lost receipts and going offline",
+    },
+    {
+        slug: "report-a-streetlight",
+        title: "Report a streetlight",
+        description:
+            "An address or a landmark, two previews, a receipt only once accepted, and a reply that reopens the case",
+    },
 ];
