@@ -1,0 +1,150 @@
+@page "/chat-interface"
+@implements IDisposable
+<PageTitle>Chat interface — Lily Blazor examples</PageTitle>
+
+@*
+    A chat interface (tasks.md P22-T29, spec/coss-ui-lessons item 6), ported from the SvelteKit reference. Scripted content only:
+    nothing is sent to any service. The conversation is a ChatNav of ChatMessages; an earlier tool call failed and says so in
+    words, with its error as an alert; a reply streams in word by word inside StreamingText, busy while it moves and announced once
+    when it settles; and the ChatComposer sends on Enter and becomes Stop while a reply streams. Stopping keeps what had arrived
+    and says it was stopped. The stream runs on the server, a word every 120 ms, so e2e/chat-interface.spec.ts waits in real time
+    where the other apps' specs drive the browser's clock.
+*@
+
+<a class="back-link" href="/">Back to examples</a>
+<h1>Chat interface</h1>
+<p>A scripted conversation with an invented assistant. Nothing you type is sent anywhere, and the replies are fixed text.</p>
+
+<ChatNav Label="Conversation">
+    <ChatList Label="Messages">
+        @foreach (var message in messages)
+        {
+            <ChatListItem @key="message.Id">
+                <ChatMessage Label="@Author(message.Mine)" data-author="@(message.Mine ? "you" : "assistant")">
+                    <h2 class="chat-message-author">@Author(message.Mine)</h2>
+                    @if (message.Id == 2)
+                    {
+                        @* The tool call that failed, before the reply that explains it. *@
+                        <ToolCall Status="error" Open="true">
+                            <Summary>
+                                <ToolCallName>opening_hours</ToolCallName>
+                                <ToolCallStatus Status="error">Failed</ToolCallStatus>
+                            </Summary>
+                            <ChildContent>
+                                <ToolCallInput Label="Input"><pre>@ToolInput</pre></ToolCallInput>
+                                <ToolCallError>The opening-hours service did not answer within 10 seconds.</ToolCallError>
+                            </ChildContent>
+                        </ToolCall>
+                    }
+                    <p class="chat-message-text">@message.Text</p>
+                    @if (message.Stopped)
+                    {
+                        <p class="chat-message-stopped">Stopped before the reply was complete.</p>
+                    }
+                </ChatMessage>
+            </ChatListItem>
+        }
+        @if (streaming)
+        {
+            <ChatListItem Current="true">
+                <ChatMessage Label="@Author(false)" data-author="assistant">
+                    <h2 class="chat-message-author">@Author(false)</h2>
+                    <StreamingText Label="Reply" Streaming="streaming">
+                        <p class="chat-message-text">@streamed</p>
+                    </StreamingText>
+                </ChatMessage>
+            </ChatListItem>
+        }
+    </ChatList>
+</ChatNav>
+
+<ChatComposer Label="Message" SendLabel="Send" StopLabel="Stop" @bind-Value="draft" Busy="streaming" Disabled="!ready"
+              OnSend="Send" OnStop="() => Finish(true)" />
+
+@code {
+    private sealed record Message(int Id, bool Mine, string Text, bool Stopped = false);
+    private static string Author(bool mine) => mine ? "You" : "Assistant (scripted)";
+    private const string ToolInput = "{ \"place\": \"Riverside pharmacy\", \"day\": \"Saturday\" }";
+    // The scripted replies, used in turn. A real service supplies its own; this page invents nothing about the question asked.
+    private static readonly string[] Replies =
+    [
+        "This is a scripted example, so I cannot look anything up. In a real service, my answer would arrive here a few words at a time, and a screen reader would hear it once, when it is complete.",
+        "Still scripted. You can stop a reply while it streams: the words that have arrived stay, and the message says it was stopped.",
+        "One more scripted reply. Press Shift and Enter for a new line in your message; Enter on its own sends it.",
+    ];
+    // One word every so often; a real stream arrives at the network's pace.
+    private static readonly TimeSpan WordDelay = TimeSpan.FromMilliseconds(120);
+
+    private readonly List<Message> messages =
+    [
+        new(1, true, "When does the Riverside pharmacy (invented) open on Saturday?"),
+        new(2, false, "I tried to check the pharmacy's opening hours, but the opening-hours service did not answer, so I cannot tell you. Please call the pharmacy, or try again later."),
+    ];
+    private string draft = string.Empty;
+    private bool streaming;
+    private string streamed = string.Empty;
+    private int replyIndex;
+    private int nextId = 3;
+    private CancellationTokenSource? stream;
+
+    private void Finish(bool stopped)
+    {
+        stream?.Cancel();
+        if (!streaming) return;
+        messages.Add(new(nextId++, false, streamed, stopped));
+        streamed = string.Empty;
+        streaming = false;
+    }
+
+    private void Send(string text)
+    {
+        messages.Add(new(nextId++, true, text.Trim()));
+        draft = string.Empty;
+        var words = System.Text.RegularExpressions.Regex.Split(Replies[replyIndex++ % Replies.Length], "(?<= )");
+        streamed = string.Empty;
+        streaming = true;
+        var mine = stream = new CancellationTokenSource();
+        _ = StreamAsync(words, mine.Token);
+    }
+
+    private async Task StreamAsync(string[] words, CancellationToken token)
+    {
+        try
+        {
+            foreach (var word in words)
+            {
+                await Task.Delay(WordDelay, token);
+                await InvokeAsync(() =>
+                {
+                    if (token.IsCancellationRequested) return;
+                    streamed += word;
+                    StateHasChanged();
+                });
+            }
+            await InvokeAsync(() =>
+            {
+                if (token.IsCancellationRequested) return;
+                Finish(false);
+                StateHasChanged();
+            });
+        }
+        catch (TaskCanceledException)
+        {
+            // Stopped: Finish has already kept the words that arrived.
+        }
+    }
+
+    public void Dispose() => stream?.Cancel();
+
+    // A press before the page is interactive would be lost without a word, so the composer waits for the circuit.
+    private bool ready;
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            ready = true;
+            StateHasChanged();
+        }
+    }
+}
