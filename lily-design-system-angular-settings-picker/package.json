@@ -6,7 +6,7 @@
   },
   "description": "Lily Design System Angular settings picker: an icon button (a cog icon) opening a dropdown of whatever the app provides. Headless, SSR-safe, no CSS.",
   "dependencies": {
-    "@lilydesignsystem/angular-headless": "^0.10.0"
+    "@lilydesignsystem/angular-headless": "^0.15.1"
   },
   "peerDependencies": {
     "@angular/common": ">=20.0.0 <23.0.0",
@@ -21,8 +21,8 @@
     "prepublishOnly": "echo 'Publish from dist/: npm run build && cd dist && npm publish' >&2 && exit 1"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.4",
-    "@analogjs/vitest-angular": "^2.9.4",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
+    "@analogjs/vitest-angular": "^3.0.0",
     "@angular/build": "^22.2.5",
     "@angular/common": "^22.2.4",
     "@angular/compiler": "^22.2.4",
