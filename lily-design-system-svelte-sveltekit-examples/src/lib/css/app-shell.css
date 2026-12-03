@@ -90,23 +90,24 @@ pre {
   gap: 0.25rem;
 }
 
-.theme-picker,
-.locale-picker,
-.text-size-picker {
-  position: relative;
-}
+/* In a sublayer of the themes' own layer (lily), so a theme's own popup rules (anchored, flipping, capped to the room
+   beside the button) always win, whatever order the stylesheets load in (a sublayer ranks below its parent's own rules); these apply only when a theme omits them
+   (2026-12-03: as plain class rules they overrode every theme, so a long menu ran off a phone's screen). */
+@layer lily.app-fallback {
+  :where(.theme-picker, .locale-picker, .text-size-picker) {
+    position: relative;
+  }
 
-.theme-picker-list,
-.locale-picker-list,
-.text-size-picker-list {
-  position: absolute;
-  inset-inline-end: 0;
-  z-index: 10;
-  margin: 0;
-  padding: 0.25rem;
-  list-style: none;
-  max-height: 60vh;
-  overflow: auto;
+  :where(.theme-picker-list, .locale-picker-list, .text-size-picker-list) {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    max-height: 60vh;
+    overflow: auto;
+  }
 }
 
 /* WCAG 2.2 target-size floor for the app's own content links — list links

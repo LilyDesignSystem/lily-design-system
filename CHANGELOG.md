@@ -11,6 +11,13 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (all 65 themes and seven example apps):** a header picker's list on a phone. A long list (52 languages on a 390 px
+  phone, reported from electronic-patient-record.github.io) covered its own button and ran past the bottom of the screen. With
+  anchor positioning, a list now opens on the side with more room (`position-try-order: most-block-size`) and is never taller
+  than the room there (`max-height: min(60vh, calc(100% - 2 * var(--lily-space-xs)))`, border-box). The example apps' fallback
+  rules for these lists, plain class rules that beat every theme's, are now in the `lily.app-fallback` sublayer, so a theme's
+  rules always win. `e2e/picker-placement.spec.ts` in the SvelteKit app checks the theme and language lists at four heights.
+
 - **Added (Swift, P44-T4):** `LilyIdentifiers`, the national identifier inputs and views as their own product, starting with
   England's NHS number: `EnglandNationalHealthServiceNumberInput` (number pad; autocorrection, capitalisation and autofill off;
   privacy sensitive) and `EnglandNationalHealthServiceNumberView` (spoken a character at a time). Neither validates; the app calls
