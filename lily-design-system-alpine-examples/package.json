@@ -18,12 +18,12 @@
     "alpinejs": "^3.17.5"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "esbuild": "^0.28.2",
     "http-server": "^14.1.1",
     "jsdom": "^31.0.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "author": "Joel Parker Henderson <joel@joelparkerhenderson.com>",
   "repository": {
