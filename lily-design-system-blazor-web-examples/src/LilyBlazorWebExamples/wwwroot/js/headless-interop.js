@@ -84,4 +84,14 @@ window.headlessInterop = {
         var el = document.getElementById(id);
         if (el) el.indeterminate = on;
     },
+
+    // A native modal <dialog>: the page behind is inert, Tab stays inside, and on close the browser returns focus to the opener.
+    showModal: function (id) {
+        var el = document.getElementById(id);
+        if (el && !el.open) el.showModal();
+    },
+    closeDialog: function (id) {
+        var el = document.getElementById(id);
+        if (el && el.open) el.close();
+    },
 };

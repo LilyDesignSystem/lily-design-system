@@ -18,6 +18,24 @@
 
 <BackLink Href="/">Back to examples</BackLink>
 
+@* A research prototype (tasks.md P57-T1, spec/lessons/dhcw-prototype-kit): the notice asks for made-up details at every step and,
+   during the booking, a participant can start again, behind a question in a native modal dialog (headlessInterop.showModal). *@
+<div class="phase-banner" role="region" aria-label="Prototype notice">
+    <p><strong>Prototype</strong> This is not a real booking. Use made-up details only: not your own name, email address or phone number.</p>
+    @if (step >= 1 && step <= 4)
+    {
+        <p><button type="button" class="button" id="start-again" @onclick="AskStartAgain">Start again</button></p>
+    }
+</div>
+<dialog class="alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="start-again-title" aria-describedby="start-again-description" id="start-again-dialog">
+    <div>
+        <p id="start-again-title"><strong>Start again?</strong></p>
+        <p id="start-again-description">This clears every answer you have given. Nothing has been sent.</p>
+        <button type="button" class="button" @onclick="ConfirmStartAgain">Clear my answers and start again</button>
+        <button type="button" class="button" @onclick="KeepAnswers">Keep my answers</button>
+    </div>
+</dialog>
+
 @if (step >= 1 && step <= 4)
 {
     <StepList Label="Booking progress">
@@ -474,6 +492,18 @@ else if (step == 5)
         {
             pendingFocusId = "booking-error-summary";
         }
+    }
+
+    // "Start again" asks first. Keeping the answers closes the dialog and the browser returns focus to the button, on the same step
+    // with the same values; confirming runs StartOver(), which clears the answers and focuses the first heading.
+    private async Task AskStartAgain() => await JS.InvokeVoidAsync("headlessInterop.showModal", "start-again-dialog");
+
+    private async Task KeepAnswers() => await JS.InvokeVoidAsync("headlessInterop.closeDialog", "start-again-dialog");
+
+    private async Task ConfirmStartAgain()
+    {
+        await JS.InvokeVoidAsync("headlessInterop.closeDialog", "start-again-dialog");
+        StartOver();
     }
 
     private void StartOver()
