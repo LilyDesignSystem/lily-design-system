@@ -29,6 +29,7 @@ import searchAndFilter from "./search-and-filter.js";
 import tabbedInterface from "./tabbed-interface.js";
 import taskManagement from "./task-management.js";
 import timelineAndCards from "./timeline-and-cards.js";
+import rtlDemo from "./rtl-demo.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -62,6 +63,7 @@ export default function registerPages(Alpine) {
         tabbedInterface,
         taskManagement,
         timelineAndCards,
+        rtlDemo,
     ])
         page(Alpine);
 }

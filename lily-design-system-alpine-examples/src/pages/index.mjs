@@ -181,4 +181,10 @@ export const PAGES = [
         description:
             "Milestones filtered by a date range, each a card with its status in words, and a summary",
     },
+    {
+        slug: "rtl-demo",
+        title: "RTL demo",
+        description:
+            "A right-to-left page in Arabic: breadcrumb, table, pagination and a form, laid out by logical properties",
+    },
 ];

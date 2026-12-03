@@ -1,0 +1,60 @@
+<!-- The internationalization rule "components do not assume LTR layout in their structural HTML", on a real page: dir="rtl" with
+     Arabic content (from the SvelteKit reference), using the places a design system silently bakes in "left" instead of "start". -->
+<div dir="rtl" lang="ar">
+  <h2>عرض توضيحي للكتابة من اليمين إلى اليسار</h2>
+
+  <nav class="breadcrumb-nav" aria-label="مسار التصفح">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-list-item"><a class="breadcrumb-link" href="/">الرئيسية</a></li>
+      <li class="breadcrumb-list-item"><a class="breadcrumb-link" href="/components/">الإعدادات</a></li>
+      <li class="breadcrumb-list-item"><span aria-current="page">الملف الشخصي</span></li>
+    </ol>
+  </nav>
+
+  <div class="inset-text">
+    هذه صفحة تجريبية لاختبار الاتجاه من اليمين إلى اليسار. جميع المكوّنات هنا بلا تنسيق مسبق؛ التنسيق البصري كله من هذا التطبيق.
+  </div>
+
+  <h3 id="rtl-staff-heading">جدول الموظفين</h3>
+  <div class="horizontal-scroller" role="region" aria-labelledby="rtl-staff-heading" tabindex="0">
+    <table class="data-table" aria-labelledby="rtl-staff-heading">
+      <thead class="data-table-head">
+        <tr class="data-table-row">
+          <th class="data-table-th" scope="col">الاسم</th>
+          <th class="data-table-th" scope="col">القسم</th>
+          <th class="data-table-th" scope="col">الحالة</th>
+        </tr>
+      </thead>
+      <tbody class="data-table-body">
+        <tr class="data-table-row"><td class="data-table-td">سارة أحمد</td><td class="data-table-td">الموارد البشرية</td><td class="data-table-td">نشط</td></tr>
+        <tr class="data-table-row"><td class="data-table-td">محمد علي</td><td class="data-table-td">تقنية المعلومات</td><td class="data-table-td">نشط</td></tr>
+        <tr class="data-table-row"><td class="data-table-td">ليلى حسن</td><td class="data-table-td">المالية</td><td class="data-table-td">متوقف</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pagination-nav" aria-label="ترقيم صفحات النتائج">
+    <ol class="pagination-list">
+      <li class="pagination-list-item"><a href="#page-1">1</a></li>
+      <li class="pagination-list-item"><a href="#page-2" aria-current="page">2</a></li>
+      <li class="pagination-list-item"><a href="#page-3">3</a></li>
+      <li class="pagination-list-item"><a href="#page-4">4</a></li>
+      <li class="pagination-list-item"><a href="#page-5">5</a></li>
+    </ol>
+  </nav>
+
+  <h3 id="rtl-form-heading">نموذج التواصل</h3>
+  <form class="form" aria-labelledby="rtl-form-heading" novalidate @submit.prevent>
+    <div class="field">
+      <label class="label" for="rtl-name">الاسم الكامل</label>
+      <input class="text-input" type="text" id="rtl-name" name="rtl-name" autocomplete="name" />
+    </div>
+    <fieldset class="fieldset radio-group">
+      <legend class="fieldset-legend">طريقة التواصل المفضلة</legend>
+      <label class="label"><input class="radio-input" type="radio" name="rtl-contact-method" value="email" checked /> البريد الإلكتروني</label>
+      <label class="label"><input class="radio-input" type="radio" name="rtl-contact-method" value="phone" /> الهاتف</label>
+    </fieldset>
+    <p><label class="label"><input class="checkbox-input" type="checkbox" /> أوافق على الشروط</label></p>
+    <p><button class="button" type="submit">إرسال</button></p>
+  </form>
+</div>
