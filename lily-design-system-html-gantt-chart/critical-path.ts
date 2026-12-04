@@ -19,7 +19,7 @@
  *   Unscheduled tasks (no dates) and dependencies on unknown ids are ignored.
  * - Lag is in calendar days unless `options.lagUnit` is `"working-days"`: then a lag of N moves N working days, skipping
  *   `options.weekends` (weekday numbers, 0 = Sunday; **required**, never defaulted: weekends differ by country, and `[]` means none;
- *   omitting it throws a `RangeError`) and the dated `options.unavailable`
+ *   omitting it throws a `RangeError`, as does naming all seven days) and the dated `options.unavailable`
  *   ranges (holidays, time off; the chart's `unavailable` prop). Task spans stay as dated; only the gap between tasks changes.
  * - Slack is `latest start - earliest start` against the project's last finish. Critical means slack 0.
  * - A dependency cycle has no schedule: the tasks on or behind it are reported in `cycle` and left out of `tasks`.
@@ -86,6 +86,11 @@ function lagShifter(options: CriticalPathOptions | undefined): {
             'criticalPath: lagUnit "working-days" requires `weekends` (weekday numbers, 0 = Sunday … 6 = Saturday; [] for none). It is never defaulted: weekends differ by country.',
         );
     const weekend = new Set(options.weekends);
+    // With no working weekday a lag has nowhere to land and the walk below would never end. Dated closures do end.
+    if ([0, 1, 2, 3, 4, 5, 6].every((d) => weekend.has(d)))
+        throw new RangeError(
+            'criticalPath: `weekends` names every weekday, so lagUnit "working-days" has no day to count.',
+        );
     const closed = new Set<number>();
     for (const range of options.unavailable ?? []) {
         const a = toDay(range.start);

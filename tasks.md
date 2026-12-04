@@ -2950,13 +2950,16 @@ need a changelog entry; publishing waits for the maintainer.
       templates do the same kind of thing (check the other apps too). Put the facts on each entry of `shared/demo-patients.ts`
       and render an optional field only when present. Verify: two records with different verification states and one without
       severity, route or date; switching changes the visible text and the `data-*` attributes.
-- [ ] **P65-T3 (high) A calendar with no working weekday hangs `criticalPath`.** Reproduced: with all seven days in `weekends`
+- [x] **P65-T3 (high) A calendar with no working weekday hangs `criticalPath`.** Reproduced: with all seven days in `weekends`
       and `lagUnit: "working-days"`, both lag 0 and lag 1 never return (`shared/critical-path.ts`; nine Gantt packages). Throw a
       `RangeError`, as a missing `weekends` does; decide the same for `unavailable` ranges that close every day in reach.
       Verify: both lags, with a time limit; `weekends: []` still schedules.
-- [ ] **P65-T4 (high) `bin/commit-if-green` commits other staged files.** Read: it runs `git add -- paths` then commits the whole
+      Done 2026-12-04: both refuse an all-week `weekends` (TypeScript `RangeError`, Blazor `ArgumentException`, ported too);
+      `unavailable` ranges are dated and finite, so they are walked past, not refused. The old code ran over 10 minutes on the new test.
+- [x] **P65-T4 (high) `bin/commit-if-green` commits other staged files.** Read: it runs `git add -- paths` then commits the whole
       index. Commit only the named paths. Verify: the test starts with an unrelated staged change, which stays out of the commit and
       stays staged.
+      Done 2026-12-04: the commit names the paths; a merge or cherry-pick now has to be committed by hand (git refuses a partial commit).
 - [ ] **P65-T5 React `CurrencyInput` ignores a parent's reset.** Read: value 10, type 20, parent passes 20 then 10; the field keeps
       20\. Follow changes of the prop, not the prop at the last keystroke. Verify: edit, echo and undo, and the listener-only case; check
       the other ports for the same guard.
@@ -3001,7 +3004,8 @@ need a changelog entry; publishing waits for the maintainer.
       `components/currency-input`. Verify: at and just outside each limit, with a decimal comma.
 - [ ] **P65-T19 Escape does not close the dialog example's tooltip.** Read: no key handling in Alpine `dialog-flow`; check the other
       apps. Verify: dismissed with focus or hover still on the trigger, and shown again on a later visit.
-- [ ] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not
+- [x] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not
       set `commit.gpgsign false`. Check `bin/release.test` too. Verify: passes with global signing on and no usable key.
+      Done 2026-12-04: `commit.gpgsign false` in the scratch repository; it and `bin/release.test` pass with global signing on and a signer that fails.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.

@@ -108,6 +108,25 @@ public class CriticalPathTests
         Assert.Equal("2026-01-11", CriticalPath.Compute(Chain(1), noWeekends with { Weekends = new int[0] }).Finish);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(-1)]
+    public async Task A_calendar_with_no_working_weekday_is_refused(int lag)
+    {
+        var never = WorkingDays with { Weekends = new[] { 0, 1, 2, 3, 4, 5, 6 } };
+        // Bounded: the defect this pins was a loop that never ended.
+        var run = Task.Run(() => CriticalPath.Compute(Chain(lag), never));
+        await Assert.ThrowsAsync<ArgumentException>(() => run.WaitAsync(TimeSpan.FromSeconds(10)));
+    }
+
+    [Fact]
+    public void Closures_that_end_are_walked_past()
+    {
+        var closed = WorkingDays with { Unavailable = new[] { new CriticalPathClosure("2026-01-01", "2026-12-31") } };
+        Assert.Equal("2027-01-01", CriticalPath.Compute(Chain(1), closed).Finish);
+    }
+
     [Fact]
     public void Working_day_lag_with_friday_saturday_weekends()
     {

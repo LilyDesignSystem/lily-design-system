@@ -11,6 +11,13 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (Gantt chart helpers, P65-T3):** `criticalPath()` (and Blazor's `CriticalPath`) with working-day lag and no working
+  weekday in the week looped for ever. It now refuses the calendar (`RangeError`; `ArgumentException` in Blazor). Dated closures
+  are unchanged: they end, and the walk goes past them.
+
+- **Fixed (`bin/commit-if-green`, P65-T4 and T20):** it committed everything staged, not only the paths named. It now commits those
+  paths alone and leaves other staged changes staged. Its test no longer needs the developer's signing key.
+
 - **Fixed (all 65 themes and seven example apps):** a header picker's list on a phone. A long list (52 languages on a 390 px
   phone, reported from electronic-patient-record.github.io) covered its own button and ran past the bottom of the screen. With
   anchor positioning, a list now opens on the side with more room (`position-try-order: most-block-size`) and is never taller

@@ -127,6 +127,21 @@ describe("critical-path", () => {
             expect(() => criticalPath(chain(1), { lagUnit: "days" })).not.toThrow();
         });
 
+        it("refuses a calendar with no working weekday instead of looping for ever", () => {
+            const never = { ...wd, weekends: [0, 1, 2, 3, 4, 5, 6] };
+            for (const lag of [0, 1, -1]) {
+                expect(() => criticalPath(chain(lag), never)).toThrow(RangeError);
+                expect(() => criticalPath(chain(lag), never)).toThrow(/every weekday/);
+            }
+            // Repeats and numbers that are no weekday do not make up a missing day.
+            const six = { ...wd, weekends: [0, 0, 1, 2, 3, 4, 5, 7] };
+            // Only Saturday is worked: one working day after Saturday 01-10 is Saturday 01-17.
+            expect(criticalPath(chain(1), six).finish).toBe("2026-01-17");
+            // Closures are dated, so they end: the walk goes past them.
+            const closed = { ...wd, unavailable: [{ start: "2026-01-01", end: "2026-12-31" }] };
+            expect(criticalPath(chain(1), closed).finish).toBe("2027-01-01");
+        });
+
         it("Friday-Saturday weekends schedule correctly (Sunday is a working day)", () => {
             const fs = { lagUnit: "working-days" as const, weekends: [5, 6] };
             // a ends Fri 01-09 (itself a weekend day, dated as given); lag 1 working day -> Sun 01-11 (01-10 Sat off).
