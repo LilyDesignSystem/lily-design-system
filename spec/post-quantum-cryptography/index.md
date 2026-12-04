@@ -2,6 +2,8 @@
 
 Guidance for any typical coding project, in any typical programming language. Researched 2026-11-25 from public sources. **No cryptographer, security officer, lawyer or data protection officer has reviewed it.** It says which rules exist and how strong they are, which standards to use, how to find what is at risk, an order of work, and what to use in each language. It is not legal advice, and following it does not make a project compliant with anything.
 
+How it applies to this repository: [project.md](project.md).
+
 ## The short answer
 
 1. **The risk that grows today is recorded traffic.** Someone may record encrypted connections now and read them when a large quantum computer exists. So key exchange comes first, and signatures after, for any data that must stay secret for years.
@@ -12,47 +14,47 @@ Guidance for any typical coding project, in any typical programming language. Re
 
 ## Common claims, checked
 
-| Claim often made | Found | Verdict |
-|---|---|---|
-| The UK sets 2028 (inventories and plans) and 2035 (full transition) | Yes, and **2031** between them: the highest-priority migration done and the plan refined [NCSC25] | Right, incomplete |
-| These are "strict deadlines" and "mandates" | The UK page is guidance, calls the dates "indicative", and says organisations "should work towards these key dates". It is aimed mainly at large organisations, critical national infrastructure and bespoke IT [NCSC25] | Overstated for the UK |
-| The UK recommends ML-KEM-768 | Yes, and ML-DSA-65, "for most use cases" [NCSC24] | Right |
-| SLH-DSA, LMS or XMSS for software and firmware signing | Yes, "not suitable for general purpose use"; LMS and XMSS only where state can be managed in a trusted manner [NCSC24] | Right, with a condition left out |
-| Only AES-256 is quantum-safe | No. The UK says symmetric algorithms with at least 128-bit keys can continue, and NIST puts approved symmetric primitives of at least 128 bits in category 1 or above [NCSC24] [IR8547] | Narrower than the rule |
-| Hybrids are a temporary bridge | The UK: if a hybrid is chosen, as "an interim measure" [NCSC24]. NIST allows one when at least one part is approved [IR8547] | Right |
-| NIST deprecates RSA and ECC after 2030 and disallows them after 2035 | Yes. The report is **final since 27 October 2026**; the 2024 draft deprecated only the 112-bit ones [IR8547] | Right |
-| Executive Order 14412 "mandates" it for US federal contractors by late 2030 | The order (22 June 2026) tells the procurement council to **propose a rule** within 180 days that would require covered contractors to comply by 31 December 2030. Agencies: key establishment by 31 December 2030 and **signatures by 31 December 2031**, for high value assets and high impact systems [EO14412]. Whether the rule has been proposed was not checked | Overstated; the rule is not made |
-| EU: strategies by 2026, high-risk systems by 2030, all by 2035 | The Commission's page says Member States "should start" by the end of 2026 and high-risk use cases should move no later than the end of 2030; the roadmap is a set of recommendations aimed at Member States. **2035 is not on the two Commission pages read**; other sources give it for medium risk [EU] | Mostly right; not binding on a supplier |
-| DORA requires cryptographic agility, and critical infrastructure must move by 2030 | Two different things. DORA's technical standard, for **financial entities**, requires provisions for changing cryptography as cryptanalysis develops (Article 6(4)), and a recital names quantum threats. It names no post-quantum algorithm and no date [DORA]. The 2030 date is the roadmap's | Merged; corrected |
-| PCI DSS 4.0 requires inventories and "quantum readiness plans" | Requirement 12.3.3 asks for an inventory of cipher suites and protocols, a review at least every 12 months and a plan for changes. Two secondary sources agree that it does not name quantum; the standard itself was not read [PCI] | Half right; applies where cardholder data is held |
-| "Regulators expect" a privacy assessment that addresses quantum risk, vendor attestations and pilot results | No source was found that says so | Not supported; sensible as practice |
+| Claim often made                                                                                            | Found                                                                                                                                                                                                                                                                                                                                                                  | Verdict                                           |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| The UK sets 2028 (inventories and plans) and 2035 (full transition)                                         | Yes, and **2031** between them: the highest-priority migration done and the plan refined [NCSC25]                                                                                                                                                                                                                                                                      | Right, incomplete                                 |
+| These are "strict deadlines" and "mandates"                                                                 | The UK page is guidance, calls the dates "indicative", and says organisations "should work towards these key dates". It is aimed mainly at large organisations, critical national infrastructure and bespoke IT [NCSC25]                                                                                                                                               | Overstated for the UK                             |
+| The UK recommends ML-KEM-768                                                                                | Yes, and ML-DSA-65, "for most use cases" [NCSC24]                                                                                                                                                                                                                                                                                                                      | Right                                             |
+| SLH-DSA, LMS or XMSS for software and firmware signing                                                      | Yes, "not suitable for general purpose use"; LMS and XMSS only where state can be managed in a trusted manner [NCSC24]                                                                                                                                                                                                                                                 | Right, with a condition left out                  |
+| Only AES-256 is quantum-safe                                                                                | No. The UK says symmetric algorithms with at least 128-bit keys can continue, and NIST puts approved symmetric primitives of at least 128 bits in category 1 or above [NCSC24] [IR8547]                                                                                                                                                                                | Narrower than the rule                            |
+| Hybrids are a temporary bridge                                                                              | The UK: if a hybrid is chosen, as "an interim measure" [NCSC24]. NIST allows one when at least one part is approved [IR8547]                                                                                                                                                                                                                                           | Right                                             |
+| NIST deprecates RSA and ECC after 2030 and disallows them after 2035                                        | Yes. The report is **final since 27 October 2026**; the 2024 draft deprecated only the 112-bit ones [IR8547]                                                                                                                                                                                                                                                           | Right                                             |
+| Executive Order 14412 "mandates" it for US federal contractors by late 2030                                 | The order (22 June 2026) tells the procurement council to **propose a rule** within 180 days that would require covered contractors to comply by 31 December 2030. Agencies: key establishment by 31 December 2030 and **signatures by 31 December 2031**, for high value assets and high impact systems [EO14412]. Whether the rule has been proposed was not checked | Overstated; the rule is not made                  |
+| EU: strategies by 2026, high-risk systems by 2030, all by 2035                                              | The Commission's page says Member States "should start" by the end of 2026 and high-risk use cases should move no later than the end of 2030; the roadmap is a set of recommendations aimed at Member States. **2035 is not on the two Commission pages read**; other sources give it for medium risk [EU]                                                             | Mostly right; not binding on a supplier           |
+| DORA requires cryptographic agility, and critical infrastructure must move by 2030                          | Two different things. DORA's technical standard, for **financial entities**, requires provisions for changing cryptography as cryptanalysis develops (Article 6(4)), and a recital names quantum threats. It names no post-quantum algorithm and no date [DORA]. The 2030 date is the roadmap's                                                                        | Merged; corrected                                 |
+| PCI DSS 4.0 requires inventories and "quantum readiness plans"                                              | Requirement 12.3.3 asks for an inventory of cipher suites and protocols, a review at least every 12 months and a plan for changes. Two secondary sources agree that it does not name quantum; the standard itself was not read [PCI]                                                                                                                                   | Half right; applies where cardholder data is held |
+| "Regulators expect" a privacy assessment that addresses quantum risk, vendor attestations and pilot results | No source was found that says so                                                                                                                                                                                                                                                                                                                                       | Not supported; sensible as practice               |
 
 ## Rules, and what they mean for a project
 
-| Place | Who it binds | Dates | For a project |
-|---|---|---|---|
-| United Kingdom, NCSC [NCSC25] | Nobody by law; guidance to large organisations, critical infrastructure and those with bespoke software | 2028, 2031, 2035 | Customers in those groups may plan on it, and need an update or replacement of custom or specialised software on the same timetable |
-| United States, EO 14412 and IR 8547 [EO14412] [IR8547] | Federal agencies; covered contractors if the rule is made | 2030, 2031, 2035; TLS 1.3 for agencies by 2 January 2030 | If a federal agency uses it, directly or through a contractor |
-| European Union, roadmap [EU] | Member States, as recommendations | end 2026, end 2030, (2035) | A country's own plan decides. "High-risk use cases" are not defined on the pages read |
-| European Union, DORA [DORA] | Financial entities | In force; no post-quantum date | If a customer is one |
-| Payment cards, PCI DSS [PCI] | Those that hold cardholder data | In force; no post-quantum date | If it stores, processes or transmits cardholder data |
-| Sector law, for example health | Those it covers | None found | A 2026 review says HIPAA does not prescribe post-quantum algorithms and that covered entities should document quantum risk where records live long [FRONT] (read in part, through a summary) |
+| Place                                                  | Who it binds                                                                                            | Dates                                                    | For a project                                                                                                                                                                                |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| United Kingdom, NCSC [NCSC25]                          | Nobody by law; guidance to large organisations, critical infrastructure and those with bespoke software | 2028, 2031, 2035                                         | Customers in those groups may plan on it, and need an update or replacement of custom or specialised software on the same timetable                                                          |
+| United States, EO 14412 and IR 8547 [EO14412] [IR8547] | Federal agencies; covered contractors if the rule is made                                               | 2030, 2031, 2035; TLS 1.3 for agencies by 2 January 2030 | If a federal agency uses it, directly or through a contractor                                                                                                                                |
+| European Union, roadmap [EU]                           | Member States, as recommendations                                                                       | end 2026, end 2030, (2035)                               | A country's own plan decides. "High-risk use cases" are not defined on the pages read                                                                                                        |
+| European Union, DORA [DORA]                            | Financial entities                                                                                      | In force; no post-quantum date                           | If a customer is one                                                                                                                                                                         |
+| Payment cards, PCI DSS [PCI]                           | Those that hold cardholder data                                                                         | In force; no post-quantum date                           | If it stores, processes or transmits cardholder data                                                                                                                                         |
+| Sector law, for example health                         | Those it covers                                                                                         | None found                                               | A 2026 review says HIPAA does not prescribe post-quantum algorithms and that covered entities should document quantum risk where records live long [FRONT] (read in part, through a summary) |
 
 **Other countries and sectors have their own rules.** Ask the customer and the contract.
 
 ## Standards
 
-| Need | Standard | Notes |
-|---|---|---|
-| Key exchange | ML-KEM, FIPS 203 (13 August 2024); ML-KEM-768 as default [NCSC24] [IR8547] | Public key 1,184 bytes, ciphertext 1,088. HQC is selected by NIST as an alternative and not yet published |
-| Key exchange in TLS 1.3 | Hybrid `X25519MLKEM768`, RFC 10024 (August 2026, Proposed Standard, the one marked Recommended) [RFC10024] | TLS 1.2 has none |
-| Key exchange in SSH | `mlkem768x25519-sha256`, the default since OpenSSH 10.0 (April 2025) [OPENSSH] | OpenSSH 10.1 and later warn when a connection is not post-quantum |
-| Encrypting to a public key | HPKE with a hybrid KEM, `MLKEM768-X25519` (also known as X-Wing) | Use it in place of composing a KEM, a KDF and a cipher by hand. Not the same construction as the TLS group with the similar name |
-| Signatures | ML-DSA, FIPS 204; ML-DSA-65 as default [NCSC24] | Public key 1,952 bytes, signature 3,309, against 32 and 64 for Ed25519 [RFC9964] |
-| Signatures in tokens | RFC 9964 (May 2026, Proposed Standard): `ML-DSA-44`, `-65`, `-87`, key type `AKP` [RFC9964] | PASETO has no post-quantum version [PASETO] |
-| Signatures in web certificates | ML-DSA in X.509 | Browsers do not verify it yet; Chrome plans Merkle Tree Certificates instead [CF] |
-| Firmware and software signing | SLH-DSA (FIPS 205); LMS, XMSS (SP 800-208) | State must be managed for LMS and XMSS |
-| Symmetric, hash, MAC | AES with 128 bits or more, SHA-256 and up, HMAC | No change needed |
+| Need                           | Standard                                                                                                   | Notes                                                                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Key exchange                   | ML-KEM, FIPS 203 (13 August 2024); ML-KEM-768 as default [NCSC24] [IR8547]                                 | Public key 1,184 bytes, ciphertext 1,088. HQC is selected by NIST as an alternative and not yet published                        |
+| Key exchange in TLS 1.3        | Hybrid `X25519MLKEM768`, RFC 10024 (August 2026, Proposed Standard, the one marked Recommended) [RFC10024] | TLS 1.2 has none                                                                                                                 |
+| Key exchange in SSH            | `mlkem768x25519-sha256`, the default since OpenSSH 10.0 (April 2025) [OPENSSH]                             | OpenSSH 10.1 and later warn when a connection is not post-quantum                                                                |
+| Encrypting to a public key     | HPKE with a hybrid KEM, `MLKEM768-X25519` (also known as X-Wing)                                           | Use it in place of composing a KEM, a KDF and a cipher by hand. Not the same construction as the TLS group with the similar name |
+| Signatures                     | ML-DSA, FIPS 204; ML-DSA-65 as default [NCSC24]                                                            | Public key 1,952 bytes, signature 3,309, against 32 and 64 for Ed25519 [RFC9964]                                                 |
+| Signatures in tokens           | RFC 9964 (May 2026, Proposed Standard): `ML-DSA-44`, `-65`, `-87`, key type `AKP` [RFC9964]                | PASETO has no post-quantum version [PASETO]                                                                                      |
+| Signatures in web certificates | ML-DSA in X.509                                                                                            | Browsers do not verify it yet; Chrome plans Merkle Tree Certificates instead [CF]                                                |
+| Firmware and software signing  | SLH-DSA (FIPS 205); LMS, XMSS (SP 800-208)                                                                 | State must be managed for LMS and XMSS                                                                                           |
+| Symmetric, hash, MAC           | AES with 128 bits or more, SHA-256 and up, HMAC                                                            | No change needed                                                                                                                 |
 
 Do not use the names or formats from before the standards: Kyber, Dilithium, SPHINCS+ and `X25519Kyber768Draft00` do not interoperate with the final standards.
 
@@ -60,24 +62,24 @@ Do not use the names or formats from before the standards: Kyber, Dilithium, SPH
 
 Fill in one row for each use. "At risk" is risk from a quantum computer only. Record where each use is in the code, the library, its version, the algorithm, and who owns the other end. CycloneDX CBOM is a machine-readable format for this [CBOM].
 
-| Use | Usual algorithm | At risk | Harm if broken |
-|---|---|---|---|
-| Browser or client to service | TLS: X25519 or ECDHE | **Key exchange, now** | Recorded traffic is read later |
-| Service to service, queue, cache, webhook | TLS, mutual TLS | **Key exchange, now** | The same |
-| Service to database | TLS of the driver and of the server | **Key exchange, now** | All data in transit |
-| SSH, VPN, remote administration | Curve25519, ECDH, RSA | **Key exchange, now** | The same, and any secret typed or copied |
-| End-to-end or file encryption, email | RSA, ECDH, age, PGP | **Now** | Stored or intercepted content is read |
-| Data at rest, backups | AES | No, unless keys are wrapped with RSA or elliptic curves: then **now** | All stored data |
-| Key management service, hardware module | RSA or elliptic curve wrapping | **Now**, if it wraps long-lived keys | The same |
-| Sign-in tokens (JWT, PASETO, SAML) | RSA, ECDSA, Ed25519 | Later | Forged sign-in, once a machine exists. Not retrospective |
-| Certificates, client certificates, internal authority | RSA, ECDSA | Later; plan long-lived roots early | A false peer |
-| Code, package, container, commit and release signing | RSA, ECDSA, Ed25519 | Later; plan long-lived roots early | A forged build |
-| Long-lived signatures on documents and records | RSA, ECDSA, Ed25519 | Later; evidence may need renewal before then | A forged or deniable document |
-| Firmware and secure boot keys fixed in devices | RSA, ECDSA | Plan now, if the key cannot be replaced in the field | A forged update |
-| Passwords | Argon2id, bcrypt, scrypt | No | |
-| Random tokens, API keys stored as a hash | SHA-256 | No | |
-| Session cookies, audit chains, request signing | AES-GCM, HMAC-SHA-256 | No | |
-| Package registries, container images | Theirs | Theirs | |
+| Use                                                   | Usual algorithm                     | At risk                                                               | Harm if broken                                           |
+| ----------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| Browser or client to service                          | TLS: X25519 or ECDHE                | **Key exchange, now**                                                 | Recorded traffic is read later                           |
+| Service to service, queue, cache, webhook             | TLS, mutual TLS                     | **Key exchange, now**                                                 | The same                                                 |
+| Service to database                                   | TLS of the driver and of the server | **Key exchange, now**                                                 | All data in transit                                      |
+| SSH, VPN, remote administration                       | Curve25519, ECDH, RSA               | **Key exchange, now**                                                 | The same, and any secret typed or copied                 |
+| End-to-end or file encryption, email                  | RSA, ECDH, age, PGP                 | **Now**                                                               | Stored or intercepted content is read                    |
+| Data at rest, backups                                 | AES                                 | No, unless keys are wrapped with RSA or elliptic curves: then **now** | All stored data                                          |
+| Key management service, hardware module               | RSA or elliptic curve wrapping      | **Now**, if it wraps long-lived keys                                  | The same                                                 |
+| Sign-in tokens (JWT, PASETO, SAML)                    | RSA, ECDSA, Ed25519                 | Later                                                                 | Forged sign-in, once a machine exists. Not retrospective |
+| Certificates, client certificates, internal authority | RSA, ECDSA                          | Later; plan long-lived roots early                                    | A false peer                                             |
+| Code, package, container, commit and release signing  | RSA, ECDSA, Ed25519                 | Later; plan long-lived roots early                                    | A forged build                                           |
+| Long-lived signatures on documents and records        | RSA, ECDSA, Ed25519                 | Later; evidence may need renewal before then                          | A forged or deniable document                            |
+| Firmware and secure boot keys fixed in devices        | RSA, ECDSA                          | Plan now, if the key cannot be replaced in the field                  | A forged update                                          |
+| Passwords                                             | Argon2id, bcrypt, scrypt            | No                                                                    |                                                          |
+| Random tokens, API keys stored as a hash              | SHA-256                             | No                                                                    |                                                          |
+| Session cookies, audit chains, request signing        | AES-GCM, HMAC-SHA-256               | No                                                                    |                                                          |
+| Package registries, container images                  | Theirs                              | Theirs                                                                |                                                          |
 
 Three examples of what an inventory finds that a version check does not:
 
@@ -89,14 +91,14 @@ Three examples of what an inventory finds that a version check does not:
 
 A common rule of thumb (Mosca): if the years that data must stay secret, and the years a migration takes, together exceed the years until a machine exists, it is already late. The last number is not known, and this page does not guess it.
 
-| Data | Must stay secret for | Note |
-|---|---|---|
-| Health, genetics, identity, biometrics | A lifetime; genetics longer, for relatives | |
-| Legal, government, trade secrets, source code | Years to decades | |
-| Financial and personal records | As law and contract say, usually years | |
-| Root keys, backup keys, key-wrapping keys | As long as the data they protect | Often forgotten |
-| Tokens and sessions | Minutes to hours | Forging matters; reading an old one does not |
-| Signed releases and firmware | While anyone runs them | Integrity, not secrecy |
+| Data                                          | Must stay secret for                       | Note                                         |
+| --------------------------------------------- | ------------------------------------------ | -------------------------------------------- |
+| Health, genetics, identity, biometrics        | A lifetime; genetics longer, for relatives |                                              |
+| Legal, government, trade secrets, source code | Years to decades                           |                                              |
+| Financial and personal records                | As law and contract say, usually years     |                                              |
+| Root keys, backup keys, key-wrapping keys     | As long as the data they protect           | Often forgotten                              |
+| Tokens and sessions                           | Minutes to hours                           | Forging matters; reading an old one does not |
+| Signed releases and firmware                  | While anyone runs them                     | Integrity, not secrecy                       |
 
 ## Rules
 
@@ -136,30 +138,30 @@ It prints `Negotiated TLS1.3 group: X25519MLKEM768`, or the handshake fails. Thi
 
 Versions were read from each package registry on 2026-11-25. They are the state on that day, and not a minimum, except where a minimum is stated. A minimum says when a feature arrived: use the latest supported patch release.
 
-| Language | Hybrid TLS by default | ML-KEM | ML-DSA | Assessment |
-|---|---|---|---|---|
-| Go | 1.24 and later | Standard library, 1.24 | Standard library, 1.27 | Strongest: complete, and no dependency |
-| Java | 27; Oracle 25.0.5 | Standard library, 24 | Standard library, 24 | Strong: upgrade, no code |
-| JavaScript (Node.js) | 24.5, 22.20 | Built in, 24.7 | Built in, 24.7 | Strong on the server; browser code is early |
-| TypeScript | As JavaScript | As JavaScript | As JavaScript | As JavaScript; types help with agility |
-| Rust | `rustls` 0.23.27, `aws-lc-rs` provider only | `aws-lc-rs` | `aws-lc-rs` 1.19 | Strong, if no dependency selects `ring` |
-| C# | Set by the operating system | .NET 10 | .NET 10 | Good on Linux; uneven on Windows; absent on macOS |
-| Python | Set by the linked OpenSSL, 3.5 or later | `cryptography` 48 | `cryptography` 48 | Good; check the interpreter's OpenSSL |
+| Language             | Hybrid TLS by default                       | ML-KEM                 | ML-DSA                 | Assessment                                        |
+| -------------------- | ------------------------------------------- | ---------------------- | ---------------------- | ------------------------------------------------- |
+| Go                   | 1.24 and later                              | Standard library, 1.24 | Standard library, 1.27 | Strongest: complete, and no dependency            |
+| Java                 | 27; Oracle 25.0.5                           | Standard library, 24   | Standard library, 24   | Strong: upgrade, no code                          |
+| JavaScript (Node.js) | 24.5, 22.20                                 | Built in, 24.7         | Built in, 24.7         | Strong on the server; browser code is early       |
+| TypeScript           | As JavaScript                               | As JavaScript          | As JavaScript          | As JavaScript; types help with agility            |
+| Rust                 | `rustls` 0.23.27, `aws-lc-rs` provider only | `aws-lc-rs`            | `aws-lc-rs` 1.19       | Strong, if no dependency selects `ring`           |
+| C#                   | Set by the operating system                 | .NET 10                | .NET 10                | Good on Linux; uneven on Windows; absent on macOS |
+| Python               | Set by the linked OpenSSL, 3.5 or later     | `cryptography` 48      | `cryptography` 48      | Good; check the interpreter's OpenSSL             |
 
 ### Rust
 
 **Assessment.** Strong for TLS. `rustls` with the `aws-lc-rs` provider prefers `X25519MLKEM768` by default: `aws_lc_rs` and `prefer-post-quantum` are both default features [RUSTLS]. The `ring` provider has no post-quantum algorithm, and **a dependency that selects `ring` removes the hybrid without an error.** ML-DSA is stable in `aws-lc-rs`, and in `rustls` it is still experimental [RUSTLS-PQ].
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS | `rustls` 0.23 with `aws-lc-rs` | Keep default features. With `default-features = false`, add `aws_lc_rs` and `prefer-post-quantum` |
-| HTTP | `reqwest`, default `rustls` feature | 0.13.5 selects `aws-lc-rs` by default; check an older version. `native-tls` uses the operating system's library |
-| QUIC | `quinn` with `rustls-aws-lc-rs`, without `rustls-ring` | 0.11.12 selects `ring` by default |
-| PostgreSQL | `sqlx` with `tls-rustls-aws-lc-rs` | 0.9.1: plain `tls-rustls` means `ring` [SQLX] |
-| ML-KEM, ML-DSA | `aws-lc-rs` 1.19: `kem::ML_KEM_768`, `signature::ML_DSA_65` | Native code. ML-DSA has been moved out of the `unstable` module [AWSLCRS] |
-| FIPS 140 | `rustls` feature `fips`, `aws-lc-rs` feature `fips` | Check the certificate of the exact module; submitted is not validated |
-| OpenSSL already in use | `openssl` crate, linked to OpenSSL 3.5 or later | Control which OpenSSL is linked |
-| Tokens | Wait, or sign with `aws-lc-rs` behind an interface | `jsonwebtoken` 12 has no ML-DSA |
+| Need                   | Use                                                         | Notes                                                                                                           |
+| ---------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| TLS                    | `rustls` 0.23 with `aws-lc-rs`                              | Keep default features. With `default-features = false`, add `aws_lc_rs` and `prefer-post-quantum`               |
+| HTTP                   | `reqwest`, default `rustls` feature                         | 0.13.5 selects `aws-lc-rs` by default; check an older version. `native-tls` uses the operating system's library |
+| QUIC                   | `quinn` with `rustls-aws-lc-rs`, without `rustls-ring`      | 0.11.12 selects `ring` by default                                                                               |
+| PostgreSQL             | `sqlx` with `tls-rustls-aws-lc-rs`                          | 0.9.1: plain `tls-rustls` means `ring` [SQLX]                                                                   |
+| ML-KEM, ML-DSA         | `aws-lc-rs` 1.19: `kem::ML_KEM_768`, `signature::ML_DSA_65` | Native code. ML-DSA has been moved out of the `unstable` module [AWSLCRS]                                       |
+| FIPS 140               | `rustls` feature `fips`, `aws-lc-rs` feature `fips`         | Check the certificate of the exact module; submitted is not validated                                           |
+| OpenSSL already in use | `openssl` crate, linked to OpenSSL 3.5 or later             | Control which OpenSSL is linked                                                                                 |
+| Tokens                 | Wait, or sign with `aws-lc-rs` behind an interface          | `jsonwebtoken` 12 has no ML-DSA                                                                                 |
 
 **Avoid.** In production: `ml-kem` and `ml-dsa` (RustCrypto), whose pages say they have never been independently audited [RUSTCRYPTO], and `oqs`, whose library liboqs says not to rely on it in production [LIBOQS]. `libcrux-ml-kem` and `libcrux-ml-dsa` are formally verified in part and describe themselves as pre-release; ask the maintainers first [LIBCRUX]. `rustls-post-quantum` is no longer needed for key exchange.
 
@@ -180,14 +182,14 @@ Ban `ring` with a `cargo deny` rule, or allow it only where it does no key excha
 
 **Assessment.** Good, in two halves that are separate. **TLS uses the OpenSSL that the interpreter links**, and needs 3.5 or later; the version of Python does not say which. A Python 3.11 tested for this page linked OpenSSL 3.0.15, which has no hybrid. **The `cryptography` package carries its own OpenSSL**, so its ML-KEM works while TLS in the same process does not have it.
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS | Standard `ssl`, on an interpreter linked to OpenSSL 3.5 or later | Used by `urllib3`, `requests`, `httpx`, `aiohttp`. Python 3.15 adds `SSLContext.set_groups()`, `get_groups()` and `SSLSocket.group()` [PYSSL] |
-| Encrypt to a public key | `cryptography` HPKE, `KEM.MLKEM768_X25519` | Version 48 or later. The hybrid, as a complete protocol [PYCA] |
-| ML-KEM, ML-DSA | `cryptography` 48 or later (50.0.2 read) | In `hazmat`. 47 had them only on AWS-LC and BoringSSL, not in the wheels [PYCA] |
-| ML-DSA certificates | `cryptography` `x509`, 49 or later | Read the changelog for the release you use |
-| SLH-DSA | `pycryptodome` 4.6, with care | New in 4.6.0 (22 November 2026), and part of it is written in Python. `cryptography` lists none |
-| Tokens | Wait | `PyJWT` 2.15.1 has no ML-DSA; none was found in `joserfc` |
+| Need                    | Use                                                              | Notes                                                                                                                                         |
+| ----------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| TLS                     | Standard `ssl`, on an interpreter linked to OpenSSL 3.5 or later | Used by `urllib3`, `requests`, `httpx`, `aiohttp`. Python 3.15 adds `SSLContext.set_groups()`, `get_groups()` and `SSLSocket.group()` [PYSSL] |
+| Encrypt to a public key | `cryptography` HPKE, `KEM.MLKEM768_X25519`                       | Version 48 or later. The hybrid, as a complete protocol [PYCA]                                                                                |
+| ML-KEM, ML-DSA          | `cryptography` 48 or later (50.0.2 read)                         | In `hazmat`. 47 had them only on AWS-LC and BoringSSL, not in the wheels [PYCA]                                                               |
+| ML-DSA certificates     | `cryptography` `x509`, 49 or later                               | Read the changelog for the release you use                                                                                                    |
+| SLH-DSA                 | `pycryptodome` 4.6, with care                                    | New in 4.6.0 (22 November 2026), and part of it is written in Python. `cryptography` lists none                                               |
+| Tokens                  | Wait                                                             | `PyJWT` 2.15.1 has no ML-DSA; none was found in `joserfc`                                                                                     |
 
 **Avoid.** In production: `kyber-py` and `dilithium-py` (pure Python, for learning), `liboqs-python` (see liboqs [LIBOQS]), and `pqcrypto` or `quantcrypt` without a review. Do not install `oqs` from PyPI: it is **an unrelated package**. Do not call `set_ecdh_curve()`: it pins one group.
 
@@ -206,17 +208,17 @@ Run the assertion inside the production image and on each developer's interprete
 
 **Assessment.** Strong, by upgrade. JDK 27 prefers `X25519MLKEM768` in TLS 1.3 without code changes (JEP 527) [JEP527], and **Oracle's JDK 25.0.5 (October 2026) has it too** [JDK25]. OpenJDK 25.0.0 was tested for this page and does not have it: "Java 25" is not enough. Oracle's release notes for JDK 21 list ML-KEM and ML-DSA and no hybrid TLS [JDK21]. ML-KEM (JEP 496) and ML-DSA (JEP 497) are in the standard library since JDK 24, and ML-DSA is not integrated in the JDK's TLS [CF].
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS | JDK 27, or a JDK 25 update that has JEP 527, with `javax.net.ssl` | Check your vendor: only Oracle's notes were read for 25 |
-| TLS on an older JDK | Conscrypt 2.10.0 | Prefers the hybrid since 2.7.0. `Conscrypt.getGroupName()` since 2.9.0. 2.10.0 fixes CVE-2026-132784 [CONSCRYPT] |
-| TLS, alternative | Bouncy Castle `bctls-jdk18on` 1.87 | Hybrid support since 1.81; whether it is on by default was not established |
-| ML-KEM | `javax.crypto.KEM` with `ML-KEM-768` | JDK 24 and later |
-| ML-DSA | `java.security.Signature` with `ML-DSA-65` | JDK 24 and later |
-| SLH-DSA, composite signatures | Bouncy Castle, or Conscrypt | |
-| High-level API | Tink 1.24 | ML-DSA and SLH-DSA; it needs Conscrypt as provider [TINK] |
-| FIPS 140 | `bc-fips`, or your vendor's module | Check the certificate and that it covers the algorithm |
-| Tokens | Not established for `nimbus-jose-jwt` | Read its current notes before choosing |
+| Need                          | Use                                                               | Notes                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| TLS                           | JDK 27, or a JDK 25 update that has JEP 527, with `javax.net.ssl` | Check your vendor: only Oracle's notes were read for 25                                                          |
+| TLS on an older JDK           | Conscrypt 2.10.0                                                  | Prefers the hybrid since 2.7.0. `Conscrypt.getGroupName()` since 2.9.0. 2.10.0 fixes CVE-2026-132784 [CONSCRYPT] |
+| TLS, alternative              | Bouncy Castle `bctls-jdk18on` 1.87                                | Hybrid support since 1.81; whether it is on by default was not established                                       |
+| ML-KEM                        | `javax.crypto.KEM` with `ML-KEM-768`                              | JDK 24 and later                                                                                                 |
+| ML-DSA                        | `java.security.Signature` with `ML-DSA-65`                        | JDK 24 and later                                                                                                 |
+| SLH-DSA, composite signatures | Bouncy Castle, or Conscrypt                                       |                                                                                                                  |
+| High-level API                | Tink 1.24                                                         | ML-DSA and SLH-DSA; it needs Conscrypt as provider [TINK]                                                        |
+| FIPS 140                      | `bc-fips`, or your vendor's module                                | Check the certificate and that it covers the algorithm                                                           |
+| Tokens                        | Not established for `nimbus-jose-jwt`                             | Read its current notes before choosing                                                                           |
 
 **Avoid.** `jdk.tls.namedGroups` and `SSLParameters.setNamedGroups` with an old list: both replace the default, and so remove the hybrid. Application servers, and Netty with `tcnative`, may not use the JDK's TLS at all: check each.
 
@@ -234,15 +236,15 @@ assert groups.contains("X25519MLKEM768") : groups;   // run with -ea
 
 **Assessment.** Strong on the server, early in the browser. Node.js 24.5 and 22.20 and later bundle OpenSSL 3.5, and prefer the hybrid in TLS [CF]. Node.js has ML-KEM and ML-DSA in `node:crypto` since 24.7. Browser **TLS** needs no code: Chrome 131, Firefox 132 and Safari 26 and later prefer the hybrid [CF]. Browser **WebCrypto** is not ready: encapsulation is in Chrome 155, a preview in Firefox, and not in Safari [BCD].
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS, HTTPS, HTTP/2, `fetch` | Node.js 24 or 26 LTS, defaults | Official builds. A build that links another OpenSSL is as old as that library |
-| ML-KEM | `crypto.encapsulate()`, `crypto.decapsulate()` with `ml-kem-768` | 24.7 and later |
-| ML-DSA | `crypto.sign(null, …)`, `crypto.verify(null, …)` with `ml-dsa-65` | 24.7 and later |
-| Same, across runtimes | `crypto.subtle`, after `SubtleCrypto.supports()` | Stability 1.1, active development: it may change [NODE] |
-| Hybrid encryption | `crypto.subtle` `MLKEM768-X25519` on recent Node.js, or `@hpke/hybridkem-x-wing` | Pin versions; both are young |
-| Tokens | `jose` 6.2 | Lists ML-DSA for JOSE, RFC 9964. Feature-detect: it rests on the runtime |
-| Pure JavaScript, last resort | `@noble/post-quantum` 0.7 | Self-audited, **not independently audited, and makes no constant-time claim** [NOBLE]. Verifying with public data is the lowest-risk use |
+| Need                         | Use                                                                              | Notes                                                                                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| TLS, HTTPS, HTTP/2, `fetch`  | Node.js 24 or 26 LTS, defaults                                                   | Official builds. A build that links another OpenSSL is as old as that library                                                            |
+| ML-KEM                       | `crypto.encapsulate()`, `crypto.decapsulate()` with `ml-kem-768`                 | 24.7 and later                                                                                                                           |
+| ML-DSA                       | `crypto.sign(null, …)`, `crypto.verify(null, …)` with `ml-dsa-65`                | 24.7 and later                                                                                                                           |
+| Same, across runtimes        | `crypto.subtle`, after `SubtleCrypto.supports()`                                 | Stability 1.1, active development: it may change [NODE]                                                                                  |
+| Hybrid encryption            | `crypto.subtle` `MLKEM768-X25519` on recent Node.js, or `@hpke/hybridkem-x-wing` | Pin versions; both are young                                                                                                             |
+| Tokens                       | `jose` 6.2                                                                       | Lists ML-DSA for JOSE, RFC 9964. Feature-detect: it rests on the runtime                                                                 |
+| Pure JavaScript, last resort | `@noble/post-quantum` 0.7                                                        | Self-audited, **not independently audited, and makes no constant-time claim** [NOBLE]. Verifying with public data is the lowest-risk use |
 
 **Avoid.** `crypto-js`, `node-forge` and `jsrsasign` for new key exchange; `liboqs-node` (last release in 2021); pure-JavaScript signing or decapsulation on a server that an attacker can time; private keys in a web page when a server or the platform can hold them; `ecdhCurve` set to an old list, which removes the hybrid.
 
@@ -263,12 +265,12 @@ Deno, Bun, Electron and edge runtimes use other TLS libraries. Test each one tha
 
 **Assessment.** The runtime, the libraries and the risks are those of [JavaScript](#javascript). What TypeScript adds is types, which are good at cryptographic agility and prove nothing about the runtime.
 
-| Need | Use | Notes |
-|---|---|---|
-| Node.js types | `@types/node`, the same major version as the runtime | Version 26 types `encapsulate`, `encapsulateBits`, `ml-kem-*` and `ml-dsa-*` |
-| Browser types | `lib.dom`, checked | TypeScript 6's `lib.dom` has no `encapsulateBits`. Declare a narrow interface rather than using `any` |
-| Parsing at the boundary | A schema validator, for example `zod` or `valibot` | Algorithm names that arrive are `unknown`, whatever the type says |
-| Tokens, HPKE, pure TypeScript | `jose`, `@hpke/*`, `@noble/post-quantum` | Written in TypeScript; the cautions are the same |
+| Need                          | Use                                                  | Notes                                                                                                 |
+| ----------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Node.js types                 | `@types/node`, the same major version as the runtime | Version 26 types `encapsulate`, `encapsulateBits`, `ml-kem-*` and `ml-dsa-*`                          |
+| Browser types                 | `lib.dom`, checked                                   | TypeScript 6's `lib.dom` has no `encapsulateBits`. Declare a narrow interface rather than using `any` |
+| Parsing at the boundary       | A schema validator, for example `zod` or `valibot`   | Algorithm names that arrive are `unknown`, whatever the type says                                     |
+| Tokens, HPKE, pure TypeScript | `jose`, `@hpke/*`, `@noble/post-quantum`             | Written in TypeScript; the cautions are the same                                                      |
 
 **Practice.** Make the algorithm a closed union, make unhandled ones a compile error, and refuse unknown ones at run time:
 
@@ -284,9 +286,12 @@ function parseAlgorithm(value: unknown): SignatureAlgorithm {
 
 function signatureBytes(algorithm: SignatureAlgorithm): number {
   switch (algorithm) {
-    case "Ed25519": return 64;
-    case "ML-DSA-65": return 3309;
-    default: return algorithm satisfies never;
+    case "Ed25519":
+      return 64;
+    case "ML-DSA-65":
+      return 3309;
+    default:
+      return algorithm satisfies never;
   }
 }
 ```
@@ -301,20 +306,20 @@ Brand byte arrays by role, such as `EncapsulationKey`, `Ciphertext` and `SharedS
 
 **Assessment.** Good on Linux, uneven elsewhere. **.NET uses the operating system's cryptography**, so one program differs by platform. .NET 10 added `MLKem`, `MLDsa` and `SlhDsa`, and .NET Framework gets types through `Microsoft.Bcl.Cryptography` [NETX]. In .NET 11's source `MLKem` carries no experimental mark, `MLDsa` carries it on some members (pre-hash and external mu), and `SlhDsa` is still experimental (`SYSLIB5006`) [NETSRC].
 
-| Platform | Primitives | Hybrid TLS (`SslStream`, `HttpClient`, Kestrel) |
-|---|---|---|
-| Linux | OpenSSL 3.5 or later | From OpenSSL 3.5's defaults; reasoned, not tested here |
-| Windows | Documented for Windows 11 Insider builds; check current Windows | Schannel: documented for Insider builds and **disabled by default**; enable `x25519_mlkem768` by group policy or the TLS cmdlets [SCHANNEL] |
-| macOS and iOS | None. .NET 11 on macOS was tested: `IsSupported` is false | Not established |
+| Platform      | Primitives                                                      | Hybrid TLS (`SslStream`, `HttpClient`, Kestrel)                                                                                             |
+| ------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linux         | OpenSSL 3.5 or later                                            | From OpenSSL 3.5's defaults; reasoned, not tested here                                                                                      |
+| Windows       | Documented for Windows 11 Insider builds; check current Windows | Schannel: documented for Insider builds and **disabled by default**; enable `x25519_mlkem768` by group policy or the TLS cmdlets [SCHANNEL] |
+| macOS and iOS | None. .NET 11 on macOS was tested: `IsSupported` is false       | Not established                                                                                                                             |
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS | `SslStream`, `HttpClient`, Kestrel, on a platform that has the hybrid | Or end TLS at a proxy that has it |
-| ML-KEM | `System.Security.Cryptography.MLKem` | Program against the base class, and test `IsSupported` |
-| ML-DSA | `System.Security.Cryptography.MLDsa` | The same |
-| Hybrid encryption | `CompositeMLKem`, `Hpke` in .NET 11 | **Experimental** (`SYSLIB5006`, `SYSLIB5009`): not for data that must stay readable [NET11] |
-| Tokens | `Microsoft.IdentityModel.*` 8.19 or later | 8.19.0 added ML-DSA; 8.23.0 resolves `AKP` keys from a key set [MSID] |
-| Platforms without support | `BouncyCastle.Cryptography` 2.7, after a review | Its own page says its post-quantum algorithms are **experimental** [BCCS] |
+| Need                      | Use                                                                   | Notes                                                                                       |
+| ------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| TLS                       | `SslStream`, `HttpClient`, Kestrel, on a platform that has the hybrid | Or end TLS at a proxy that has it                                                           |
+| ML-KEM                    | `System.Security.Cryptography.MLKem`                                  | Program against the base class, and test `IsSupported`                                      |
+| ML-DSA                    | `System.Security.Cryptography.MLDsa`                                  | The same                                                                                    |
+| Hybrid encryption         | `CompositeMLKem`, `Hpke` in .NET 11                                   | **Experimental** (`SYSLIB5006`, `SYSLIB5009`): not for data that must stay readable [NET11] |
+| Tokens                    | `Microsoft.IdentityModel.*` 8.19 or later                             | 8.19.0 added ML-DSA; 8.23.0 resolves `AKP` keys from a key set [MSID]                       |
+| Platforms without support | `BouncyCastle.Cryptography` 2.7, after a review                       | Its own page says its post-quantum algorithms are **experimental** [BCCS]                   |
 
 **Avoid.** Suppressing `SYSLIB5006` or `SYSLIB5009` for a whole project: suppress at one call, with a reason. `CipherSuitesPolicy` as a way to choose key exchange: it sets cipher suites, which are not groups. Base images with OpenSSL before 3.5.
 
@@ -333,17 +338,17 @@ Use that only where the program calls the primitives. It says nothing about TLS:
 
 **Assessment.** The strongest of the seven: standard library only, with a FIPS 140-3 module. `crypto/tls` prefers `X25519MLKEM768` by default since Go 1.24, and adds `SecP256r1MLKEM768` and `SecP384r1MLKEM1024` since 1.26. `crypto/mlkem` came in 1.24, `crypto/hpke` in 1.26, and `crypto/mldsa`, with support in `crypto/x509` and TLS 1.3, in 1.27 [GO124] [GO126] [GO127].
 
-| Need | Use | Notes |
-|---|---|---|
-| TLS, HTTP, gRPC | `crypto/tls`, with `CurvePreferences` left `nil` | Go 1.24 or later |
-| Encrypt to a public key | `crypto/hpke` with `MLKEM768-X25519` | Go 1.26. The hybrid, as a complete protocol |
-| ML-KEM | `crypto/mlkem` | 768 and 1024. Prefer `crypto/hpke` |
-| ML-DSA | `crypto/mldsa` | Go 1.27 |
-| ML-DSA before Go 1.27 | `filippo.io/mldsa` | Drop-in, and a wrapper of the standard package on 1.27 |
-| SSH | `golang.org/x/crypto/ssh`, current | |
-| Tokens | `github.com/lestrrat-go/jwx/v4` | Documents ML-DSA [JWX]. `golang-jwt/jwt/v5` 5.3.1 does not have it; a change is open |
-| SLH-DSA and others | `github.com/cloudflare/circl` | Its page advises caution in production, as part is experimental [CIRCL] |
-| FIPS 140 | `GOFIPS140` at build | Check which module version has a certificate, and whether it has the algorithm [GOFIPS] |
+| Need                    | Use                                              | Notes                                                                                   |
+| ----------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| TLS, HTTP, gRPC         | `crypto/tls`, with `CurvePreferences` left `nil` | Go 1.24 or later                                                                        |
+| Encrypt to a public key | `crypto/hpke` with `MLKEM768-X25519`             | Go 1.26. The hybrid, as a complete protocol                                             |
+| ML-KEM                  | `crypto/mlkem`                                   | 768 and 1024. Prefer `crypto/hpke`                                                      |
+| ML-DSA                  | `crypto/mldsa`                                   | Go 1.27                                                                                 |
+| ML-DSA before Go 1.27   | `filippo.io/mldsa`                               | Drop-in, and a wrapper of the standard package on 1.27                                  |
+| SSH                     | `golang.org/x/crypto/ssh`, current               |                                                                                         |
+| Tokens                  | `github.com/lestrrat-go/jwx/v4`                  | Documents ML-DSA [JWX]. `golang-jwt/jwt/v5` 5.3.1 does not have it; a change is open    |
+| SLH-DSA and others      | `github.com/cloudflare/circl`                    | Its page advises caution in production, as part is experimental [CIRCL]                 |
+| FIPS 140                | `GOFIPS140` at build                             | Check which module version has a certificate, and whether it has the algorithm [GOFIPS] |
 
 **Avoid.** A `CurvePreferences` list written before 1.24: it removes the hybrid. `GODEBUG=tlsmlkem=0` left over from a workaround. **An old `go` line in `go.mod`**: compatibility settings follow that line and not only the toolchain, so a module that says `go 1.23`, built with Go 1.27.4, negotiated plain `X25519` when tested. `filippo.io/mlkem768` for new code, as the standard package replaces it. `liboqs-go` in production [LIBOQS].
 

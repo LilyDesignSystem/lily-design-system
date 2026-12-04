@@ -2908,3 +2908,100 @@ Decision (2026-11-22): pure shared functions, documented algorithms only. Compon
       instead of keeping their own. _(2026-12-04: on 2026-12-03, 32 validators were hand-ported into `LilyCore` and `lily-core` before
       this was noticed, then reverted in `259f73450`; the NHS number validator, input and view stay until the switch. The
       identifier inputs and views remain Lily's work, family by family, after the switch.)_
+
+## Phase 64 — Post-quantum cryptography (2026-12-04)
+
+Applying [spec/post-quantum-cryptography](spec/post-quantum-cryptography/index.md) to this repository. How it applies, and what
+was measured: [project.md](spec/post-quantum-cryptography/project.md). No PostgreSQL is used here, so the request to move a
+PostgreSQL older than 18 to 19 had nothing to change.
+
+- [x] **P64-T1 Inventory, and a check that keeps it.** _(Done 2026-12-04: `inventory.tsv`, 11 uses; `bin/check-crypto-inventory`
+      with its test in `bin/test`: unlisted API calls and dependencies, stale rows, pinned or weakened TLS, and claims.)_
+- [x] **P64-T2 Measure the hops.** _(Done 2026-12-04: `bin/check-pqc-hops`; npm and services.gradle.org negotiate TLS 1.2,
+      github.com and www.nuget.org TLS 1.3 without the hybrid; the others have a post-quantum hybrid.)_
+- [ ] **P64-T3 Upgrade the JDK.** Temurin 25+36 does not offer `X25519MLKEM768`. Maintainer's machine and any publishing runner:
+      a JDK with JEP 527 (JDK 27, or a 25 update that has it), once Gradle and the Android plugin support it.
+      Verify: `SSLParameters.getNamedGroups()` lists `X25519MLKEM768`, and the Kotlin build and tests pass.
+- [ ] **P64-T4 Measure where publishing runs.** Run `bin/check-pqc-hops` on the GitHub runner (a manual workflow or a step in the
+      publish dry run), and measure .NET's and the JDK's own handshakes. Verify: the results are in `project.md`.
+- [ ] **P64-T5 The Central Portal token and signing key** (maintainer). The token is long-lived and the signature is classical:
+      rotate the token yearly and record the OpenPGP key type in `inventory.tsv`. Verify: the row names the key type.
+- [ ] **P64-T6 Yearly review**, first by 2027-12-04: rerun `bin/check-pqc-hops`, reread the dated sources in the guidance, and
+      look again at npm, GitHub, NuGet and Gradle. Verify: `project.md` has the new date.
+
+## Phase 65 — Repository audit of 3 December 2026 (2026-12-04)
+
+An outside review (Codex) of commit `259f73450`, assessed 2026-12-04; the report file was removed after this phase was written.
+**Assessment:** sound and worth doing. No finding was found to be wrong. "Reproduced" below means run here on 2026-12-04;
+"read" means the source was read here and matches the report, which had run it.
+
+**Advice:** do P65-T1 to T4 first (a wrong amount, invented clinical facts, a hung page, an unintended commit). T13 has a date:
+those suites start to fail after 15 January 2027. Fix shared logic in `shared/` and run `bin/sync-shared-modules`; do Svelte first,
+then the ports (React, Swift and Kotlin early). Each fix gets a test that fails without it. Published packages that carry a fix
+need a changelog entry; publishing waits for the maintainer.
+
+- [ ] **P65-T1 (high) A misplaced separator changes an amount.** Reproduced: `readCurrencyText("12,50", "en-GB", "GBP")` and
+      `("12.50", "de-DE", "EUR")` both give 1250 (`shared/amount-text.ts`; six web headless packages carry copies). Also a
+      prefilled value is written with `String(value)`, so in `de-DE` appending 1 to 12.5 gives 1251. Check grouping positions in the
+      integer part before removing them; format outside values in the input's locale. Verify: both strings are refused;
+      `1,234.50` (en-GB) and `1,23,456.50` (en-IN) are read; editing a prefilled fraction keeps its size, in every port.
+- [ ] **P65-T2 (high) Patient summaries show clinical facts the record does not have.** Read: the HTML and Nunjucks scripts give
+      every allergy "Severe", "High risk", "Confirmed" and "Updated 3 Nov 2026", and medicines "tablet" and "oral"; Alpine and Svelte
+      templates do the same kind of thing (check the other apps too). Put the facts on each entry of `shared/demo-patients.ts`
+      and render an optional field only when present. Verify: two records with different verification states and one without
+      severity, route or date; switching changes the visible text and the `data-*` attributes.
+- [ ] **P65-T3 (high) A calendar with no working weekday hangs `criticalPath`.** Reproduced: with all seven days in `weekends`
+      and `lagUnit: "working-days"`, both lag 0 and lag 1 never return (`shared/critical-path.ts`; nine Gantt packages). Throw a
+      `RangeError`, as a missing `weekends` does; decide the same for `unavailable` ranges that close every day in reach.
+      Verify: both lags, with a time limit; `weekends: []` still schedules.
+- [ ] **P65-T4 (high) `bin/commit-if-green` commits other staged files.** Read: it runs `git add -- paths` then commits the whole
+      index. Commit only the named paths. Verify: the test starts with an unrelated staged change, which stays out of the commit and
+      stays staged.
+- [ ] **P65-T5 React `CurrencyInput` ignores a parent's reset.** Read: value 10, type 20, parent passes 20 then 10; the field keeps
+      20\. Follow changes of the prop, not the prop at the last keystroke. Verify: edit, echo and undo, and the listener-only case; check
+      the other ports for the same guard.
+- [ ] **P65-T6 Currency input refuses the locale's own digits.** Reproduced: `١٬٢٣٤٫٥` from `ar-EG-u-nu-arab` is `not-a-number`.
+      Map the locale's ten digits, taken from `Intl`, and its direction marks. Do with T1. Verify: round trips of the formatter's own
+      output, ungrouped and negative included, in several numbering systems.
+- [ ] **P65-T7 A disabled single-unit quantity still submits the unit.** Read: the hidden input lacks `disabled` in React, Svelte,
+      Vue and Solid; check the other catalogs. Verify: `new FormData` gets both entries when enabled and none when disabled, with one
+      and with two units.
+- [ ] **P65-T8 A Gantt task that depends on itself is not a cycle.** Reproduced: empty `cycle`, both tasks critical (the self edge
+      is dropped). Keep it. Verify: A (on itself) and B (on A) are in `cycle`, nothing is scheduled, `finish` is null; an independent
+      task still schedules.
+- [ ] **P65-T9 Gantt dates are changed instead of refused.** Reproduced: `2026-02-30` finishes `2026-03-02`; `0099-01-01` becomes
+      `1999-01-01`. Build the year with `setUTCFullYear` and require the parts to round-trip. Document what happens to a task with
+      such a date (no fallback date). Verify: an impossible day, a leap day, a year below 100.
+- [ ] **P65-T10 Retrying results twice throws, and the contents keep "unavailable".** Read: HTML and Nunjucks
+      `patient-summary.js` allow a second retry in flight; Alpine hardcodes the contents status. One request in flight per patient;
+      section and contents read one load state. Verify: two quick presses, a success, a patient switch mid-request; one result,
+      matching statuses, no uncaught error.
+- [ ] **P65-T11 A late timer lets an expired session be "extended".** Read: the reply handler in Alpine and Svelte `dialog-flow`
+      checks only whether a tick has ended the session. Compare the time with the session's deadline in the handler; check every app.
+      Verify: both orders of tick and reply at the boundary, with a controlled clock.
+- [ ] **P65-T12 Booking compares a local date with the UTC date.** Read: `toISOString().slice(0, 10)` in the Svelte, React, Vue,
+      Angular, Alpine, HTML and Nunjucks booking pages; check Blazor, Solid and the native apps. Choose the booking's time zone and use
+      its civil date for the minimum and the check; name the zone on the page if the clinic's date governs. Verify: near midnight on
+      both sides of UTC.
+- [ ] **P65-T13 (before 2027-01-15) Booking suites use a date that expires.** Read: eight `book-an-appointment.spec.ts` files (and
+      `form-validation.spec.ts` in the HTML app) name `2027-01-15`. Derive the date from the clock that validates, or freeze that
+      clock. Verify: the suites pass with the clock past that date; yesterday, today and tomorrow cases.
+- [ ] **P65-T14 `zonedUtcTime` is an hour out near a clock change.** Reproduced: 03:30 in New York on 2026-03-08 gives 08:30, not
+      07:30 (grid order and the UTC export column). Take the offset at the instant that round-trips to the wall time; say what a skipped
+      or repeated time does, and replace the code comment that accepts the error. Verify: both sides of each change.
+- [ ] **P65-T15 The copied MongoDB filter loses a "not contains" term.** Reproduced: `{"name":{"$not":{}}}` (a `RegExp` through
+      `JSON.stringify`). Use a form that survives JSON and keeps the case flag. Verify: from rule to copied text, with punctuation.
+- [ ] **P65-T16 SQL drops rows the local predicate keeps.** Reproduced: "name not equals" matches a null name in `toPredicate`,
+      and `toSql` writes only `LOWER("name") <> LOWER(?)`. One missing-value rule for negative comparisons and negated groups, in SQL,
+      Mongo and OData as well as the predicate. Verify: the same rows over null, empty and filled values (SQLite).
+- [ ] **P65-T17 A quotation mark in a sheet name breaks the workbook.** Read: `xmlEscape` in `shared/export-data.ts` does not escape
+      `"` and the name goes into an attribute. Verify: parse `xl/workbook.xml` and compare the decoded name.
+- [ ] **P65-T18 Currency `min` and `max` constrain nothing.** Read: they go on a `type="text"` input. Check the parsed number, give a
+      range error the consumer words, and join form validation (`setCustomValidity` with that text, or `aria-invalid`); update
+      `components/currency-input`. Verify: at and just outside each limit, with a decimal comma.
+- [ ] **P65-T19 Escape does not close the dialog example's tooltip.** Read: no key handling in Alpine `dialog-flow`; check the other
+      apps. Verify: dismissed with focus or hover still on the trigger, and shown again on a later visit.
+- [ ] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not
+      set `commit.gpgsign false`. Check `bin/release.test` too. Verify: passes with global signing on and no usable key.
+
+The report also listed what it did not cover: other browsers, assistive technology and native devices.

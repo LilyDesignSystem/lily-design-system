@@ -581,6 +581,11 @@ fi
 
 # Coverage drift across the 7 headless catalogs, including components with a keyboard contract whose test sends no
 # key (tasks.md P12-T5; today's gaps are listed in bin/check-coverage.keys-allow.json and may only shrink).
+"$top/bin/check-crypto-inventory.test" >"$CHECKLOG" 2>&1 \
+    || check_err "bin/check-crypto-inventory no longer refuses what it should; see bin/check-crypto-inventory.test"
+"$top/bin/check-crypto-inventory" >"$CHECKLOG" 2>&1 \
+    || check_err "a use of cryptography is missing from spec/post-quantum-cryptography/inventory.tsv, or TLS is pinned or weakened; run bin/check-crypto-inventory"
+
 "$top/bin/check-worldwide" --quiet >"$CHECKLOG" 2>&1 \
     || check_err "a single-region default (currency, weekend or English locale) is back in shipped code; run bin/check-worldwide"
 "$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \

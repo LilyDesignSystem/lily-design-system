@@ -63,6 +63,7 @@ coding agents.
 - [special-files-for-public-repos](special-files-for-public-repos/index.md): The top-level files every subproject carries, copy-vs-generate, the sync tooling.
 - [dependabot](dependabot/index.md): Repo-level security updates: the grouped-weekly-PR `.github/dependabot.yml`, 44 entries.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
+- [post-quantum-cryptography](post-quantum-cryptography/index.md): Guidance on post-quantum cryptography, and [how it applies here](post-quantum-cryptography/project.md): the inventory, `bin/check-crypto-inventory` and the measured connections.
 - [agent-skills](agent-skills/index.md): The 35 Claude Skills: `lily-design-system-skill` (end-user), `lily-design-system-maintainer-skill` (maintainer), nine framework umbrellas, eighteen headless/helpers skills, the Alpine headless skill, the .NET MAUI skill, and four task playbooks.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
 - [lessons](lessons/index.md): What Lily took from reviews of other systems (coss ui, ShardsUI, Bootstrap, daisyUI, chanhdai, detent, Stephcraft, DHCW, a survey of 18 design systems, openEHR, OpenEMR, ZoBlocks, Magic UI, OpenMRS, Retool, commercial health records, Alla Kholmatova's book, openehr-rust), each a topic of planned work and what was declined.

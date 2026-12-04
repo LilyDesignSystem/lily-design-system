@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""bin/check-crypto-inventory — the cryptography inventory cannot go stale (spec/post-quantum-cryptography, rule 11).
+
+It reads spec/post-quantum-cryptography/inventory.tsv and the repository's tracked and new files, and fails when:
+
+  * a source file calls a cryptographic API and no row's `paths` names it;
+  * a package manifest depends on a cryptographic package that no row's `dependencies` names;
+  * a row names a path or a dependency that is no longer there (the list stays honest);
+  * a row has the wrong columns, a repeated id, or an at_risk other than now, later, no or theirs;
+  * code or configuration pins a TLS or SSH key exchange, or caps or weakens TLS, which removes the hybrid (rule 4);
+  * a document claims the project is safe against quantum computers (rule 12).
+
+Usage: bin/check-crypto-inventory [repository-directory]
+"""
+import csv
+import fnmatch
+import os
+import re
+import subprocess
+import sys
+
+TOP = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INVENTORY = "spec/post-quantum-cryptography/inventory.tsv"
+COLUMNS = ["id", "use", "algorithm", "at_risk", "provider_or_owner", "paths", "dependencies", "action"]
+AT_RISK = {"now", "later", "no", "theirs"}
+
+# The topic, the task lists and this check name the very things they look for. Lockfiles list other people's
+# dependencies; a direct use is in a manifest.
+NOT_SCANNED = [":!spec/post-quantum-cryptography", ":!tasks*.md", ":!bin/check-crypto-inventory*",
+               ":!bin/check-pqc-hops", ":!*pnpm-lock.yaml", ":!*packages.lock.json",
+               # Component documentation rendered as pages: prose about an API, not a use of it.
+               ":!lilydesignsystem.github.io/src/routes/components"]
+CODE = ["*.ts", "*.tsx", "*.js", "*.mjs", "*.cjs", "*.svelte", "*.vue", "*.njk", "*.html", "*.cs", "*.razor", "*.swift",
+        "*.kt", "*.kts", "*.java", "*.py", "*.go", "*.rs", "*.sh", "bin/*", "*.yml", "*.yaml"]
+# The docs site's copies of tutorial code are Markdown.
+CODE_ALSO = ["lilydesignsystem.github.io/static/tutorials/*.md"]
+
+API = (
+    r"node:crypto|from [\"']crypto[\"']|crypto\.(subtle|randomBytes|createHash|createHmac)[.(]|\.(randomUUID|getRandomValues)\("
+    r"|createHash\(|createHmac\(|createSign\(|createVerify\("
+    r"|System\.Security\.Cryptography|import (CryptoKit|CommonCrypto|Crypto)$|javax\.crypto|java\.security\."
+    r"|^(import|from) (hashlib|hmac|ssl|secrets|cryptography)([ .]|$)"
+    r"|(^|[ |;(])(shasum|sha1sum|sha256sum|ssh-keygen|gpg) -|SIGNING_KEY"
+)
+PINNED = (
+    r"ecdhCurve|CurvePreferences|tlsmlkem|tlssecpmlkem|jdk\.tls\.namedGroups|setNamedGroups|set_ecdh_curve|ssl_groups"
+    r"|KexAlgorithms|maxVersion[\"']?[[:space:]]*[:=][[:space:]]*[\"']TLSv1\.[0-2]|secureProtocol"
+    r"|NODE_TLS_REJECT_UNAUTHORIZED|rejectUnauthorized[[:space:]]*:[[:space:]]*false|sslVerify[[:space:]=]+false"
+)
+CLAIM = r"quantum[- ](safe|ready|resistant|proof|secure)|post-quantum (compliant|secure)"
+MANIFESTS = ["*package.json", "*.csproj", "*Directory.Packages.props", "*.gradle.kts", "*libs.versions.toml",
+             "*Package.swift", "*Cargo.toml", "*pyproject.toml", "*requirements*.txt", "*go.mod"]
+PACKAGES = (
+    r"crypto-js|node-forge|jsrsasign|jsonwebtoken|jose|bcrypt[a-z]*|argon2[a-z-]*|tweetnacl|libsodium[a-z-]*|openpgp"
+    r"|elliptic|sjcl|@noble/[a-z-]+|@hpke/[a-z-]+|liboqs[a-z-]*|BouncyCastle[A-Za-z.]*|org\.bouncycastle[a-z.:-]*"
+    r"|System\.IdentityModel[A-Za-z.]*|Microsoft\.IdentityModel[A-Za-z.]*|swift-crypto|com\.google\.crypto\.tink[a-z:-]*"
+    r"|org\.conscrypt[a-z.:-]*|rustls|ring|openssl|aws-lc-rs|cryptography|pyjwt|golang\.org/x/crypto"
+)
+# A package name as a manifest writes it: quoted in JSON, TOML and Gradle, an Include="" in MSBuild.
+DEPENDENCY = re.compile(
+    rf"(?:Include=\"|[\"'])({PACKAGES})(?:[\"']\s*[:=]|\"\s+Version|:[\w.-]+[\"']|\"\s*/?>)|^\s*({PACKAGES})\s*(?:=|==|>=|~=)"
+)
+
+
+def git(*args):
+    done = subprocess.run(["git", "-C", TOP, *args], capture_output=True, text=True, errors="replace")
+    # git grep exits 1 for no match; anything above that is a failure of the check itself.
+    if done.returncode > (1 if args[0] == "grep" else 0):
+        sys.exit(f"git {' '.join(args)} failed: {done.stderr.strip()}")
+    return done.stdout.splitlines()
+
+
+def grep(pattern, paths, ignore_case=False):
+    """(file, line number, text) for every matching line of the tracked and new files."""
+    flags = ["-nIE"] + (["-i"] if ignore_case else [])
+    return [tuple(line.split(":", 2)) for line in git("grep", "--untracked", *flags, "-e", pattern, "--", *paths, *NOT_SCANNED)]
+
+
+def expand(pattern):
+    """A glob with {a,b} alternatives, as plain globs."""
+    found = re.search(r"\{([^{}]*)\}", pattern)
+    if not found:
+        return [pattern]
+    return [p for choice in found.group(1).split(",") for p in expand(pattern[: found.start()] + choice + pattern[found.end():])]
+
+
+def main():
+    errors = []
+    path = os.path.join(TOP, INVENTORY)
+    if not os.path.isfile(path):
+        sys.exit(f"{INVENTORY} is missing")
+    with open(path, encoding="utf-8", newline="") as handle:
+        table = list(csv.reader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+    if not table or table[0] != COLUMNS:
+        sys.exit(f"{INVENTORY}: the first line must be the columns {' '.join(COLUMNS)}")
+
+    ids, globs, dependencies = set(), [], set()
+    for number, cells in enumerate(table[1:], start=2):
+        where = f"{INVENTORY}:{number}"
+        if len(cells) != len(COLUMNS) or not all(cell.strip() for cell in cells):
+            errors.append(f"{where}: needs {len(COLUMNS)} non-empty columns ('-' for none)")
+            continue
+        row = dict(zip(COLUMNS, cells))
+        if row["id"] in ids:
+            errors.append(f"{where}: id {row['id']} is repeated")
+        ids.add(row["id"])
+        if row["at_risk"] not in AT_RISK:
+            errors.append(f"{where}: at_risk is {row['at_risk']!r}, not one of {', '.join(sorted(AT_RISK))}")
+        if row["paths"] != "-":
+            globs += [(where, g) for raw in row["paths"].split() for g in expand(raw)]
+        if row["dependencies"] != "-":
+            dependencies.update(row["dependencies"].split())
+
+    users = {}
+    for file, line, _ in grep(API, CODE + CODE_ALSO):
+        users.setdefault(file, line)
+    for file, line in sorted(users.items()):
+        if not any(fnmatch.fnmatchcase(file, g) for _, g in globs):
+            errors.append(f"{file}:{line}: uses a cryptographic API that no row of {INVENTORY} names")
+    for where, g in globs:
+        if not any(fnmatch.fnmatchcase(file, g) for file in users):
+            errors.append(f"{where}: {g} names no file that uses a cryptographic API")
+
+    present = set()
+    for file in git("ls-files", "--cached", "--others", "--exclude-standard", "--", *MANIFESTS):
+        full = os.path.join(TOP, file)
+        if not os.path.isfile(full):
+            continue
+        with open(full, encoding="utf-8", errors="replace") as handle:
+            for number, text in enumerate(handle, start=1):
+                for found in DEPENDENCY.finditer(text):
+                    name = found.group(1) or found.group(2)
+                    present.add(name)
+                    if name not in dependencies:
+                        errors.append(f"{file}:{number}: depends on {name}, which no row of {INVENTORY} names")
+    for name in sorted(dependencies - present):
+        errors.append(f"{INVENTORY}: lists the dependency {name}, which no manifest has")
+
+    for file, line, text in grep(PINNED, CODE):
+        errors.append(f"{file}:{line}: pins or weakens key exchange or TLS, which can remove the hybrid: {text.strip()[:120]}")
+    for file, line, text in grep(CLAIM, ["*.md", "*.svelte", "*.html", "*.txt", "*.json"], ignore_case=True):
+        errors.append(f"{file}:{line}: claims safety against quantum computers, which nothing here has shown: {text.strip()[:120]}")
+
+    for error in errors:
+        print(error, file=sys.stderr)
+    if errors:
+        sys.exit(1)
+    print(f"crypto inventory: {len(ids)} uses, {len(users)} files that call a cryptographic API, all named")
+
+
+if __name__ == "__main__":
+    main()

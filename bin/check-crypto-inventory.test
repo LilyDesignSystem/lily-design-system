@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# bin/check-crypto-inventory.test — each thing the check refuses, planted in a scratch repository. No commits are made.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+cd "$scratch"
+git init -q
+mkdir -p spec/post-quantum-cryptography src
+inventory=spec/post-quantum-cryptography/inventory.tsv
+reset() {
+    rm -rf src && mkdir src
+    printf 'import { createHash } from "node:crypto";\n' > src/hash.ts
+    printf '{ "dependencies": { "jose": "^6" } }\n' > src/package.json
+    printf 'id\tuse\talgorithm\tat_risk\tprovider_or_owner\tpaths\tdependencies\taction\n' > "$inventory"
+    printf 'a\tu\tSHA-256\tno\tus\tsrc/{hash,other}.ts\tjose\tnone\n' >> "$inventory"
+    printf 'import "node:crypto";\n' > src/other.ts
+}
+fail() { echo "FAIL check-crypto-inventory.test: $1" >&2; exit 1; }
+passes() { "$here/check-crypto-inventory" "$scratch" > out 2>&1 || { cat out >&2; fail "$1"; }; }
+refuses() {
+    if "$here/check-crypto-inventory" "$scratch" > out 2>&1; then fail "accepted $2"; fi
+    grep -qF -- "$1" out || { cat out >&2; fail "refused $2 without saying: $1"; }
+}
+
+reset; passes "a complete inventory was refused"
+reset; printf 'const x = crypto.subtle.digest("SHA-256", y);\n' > src/new.ts
+refuses "src/new.ts:1: uses a cryptographic API" "an unlisted API use"
+reset; printf 'using System.Security.Cryptography;\n' > src/New.cs
+refuses "src/New.cs:1: uses a cryptographic API" "an unlisted .NET use"
+reset; rm src/other.ts
+refuses "src/other.ts names no file" "a path that is gone"
+reset; printf '{ "dependencies": { "jose": "^6", "node-forge": "^1" } }\n' > src/package.json
+refuses "depends on node-forge" "an unlisted dependency"
+reset; printf '<PackageReference Include="BouncyCastle.Cryptography" Version="2.0.0" />\n' > src/a.csproj
+refuses "depends on BouncyCastle.Cryptography" "an unlisted NuGet dependency"
+reset; printf '{}\n' > src/package.json
+refuses "lists the dependency jose" "a dependency that is gone"
+reset; printf 'tls.connect({ ecdhCurve: "prime256v1" });\n' > src/pin.ts
+refuses "src/pin.ts:1: pins or weakens" "a pinned curve"
+reset; printf 'tls.connect({ maxVersion: "TLSv1.2" });\n' > src/cap.ts
+refuses "src/cap.ts:1: pins or weakens" "a TLS 1.2 cap"
+reset; printf 'Lily is quantum-safe.\n' > src/claim.md
+refuses "src/claim.md:1: claims safety" "a claim"
+reset; sed -i.bak 's/\tno\t/\tmaybe\t/' "$inventory"
+refuses "at_risk is 'maybe'" "an unknown at_risk"
+reset; printf 'a\tu\tx\tno\tus\t-\t-\tnone\n' >> "$inventory"
+refuses "id a is repeated" "a repeated id"
+reset; printf 'b\tu\n' >> "$inventory"
+refuses "non-empty columns" "a short row"
+echo "check-crypto-inventory.test: ok"
