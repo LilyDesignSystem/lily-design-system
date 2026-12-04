@@ -154,7 +154,7 @@ else if (step == 2)
 
     <InsetText>Appointments are available Monday to Friday, 8am to 6pm.</InsetText>
 
-    <Form Label="Choose a date and time" novalidate @onsubmit="@(() => GoNext(ValidateDateTime, 3))">
+    <Form Label="Choose a date and time" novalidate @onsubmit="ContinueFromDateTime">
         <Fieldset Label="Preferred date and time">
             <legend>Preferred date and time</legend>
 
@@ -162,7 +162,7 @@ else if (step == 2)
                 <Hint id="appointment-date-hint">We will try to match your preference, but availability may vary.</Hint>
                 <DateInput id="appointment-date" Label="Preferred date"
                            @bind-Value="appointmentDate"
-                           min="@TodayIso()" required aria-describedby="appointment-date-hint" />
+                           min="@todayIso" required aria-describedby="appointment-date-hint" />
                 @if (errors.TryGetValue("appointmentDate", out var dateFieldError))
                 {
                     <ErrorMessage>@dateFieldError</ErrorMessage>
@@ -396,12 +396,28 @@ else if (step == 5)
     private static readonly Dictionary<string, string> TimeLabels =
         TimeOptions.ToDictionary(o => o.Value, o => o.Text);
 
-    private static string TodayIso() => DateTime.Today.ToString("yyyy-MM-dd");
+    // Today where the person is, asked of the browser: the server's clock is in the server's time zone, not theirs.
+    private string todayIso = "";
+
+    private async Task RefreshToday() => todayIso = await JS.InvokeAsync<string>("headlessInterop.localToday");
+
+    private async Task ContinueFromDateTime()
+    {
+        // Asked again on submit, so a page left open past midnight does not accept yesterday.
+        await RefreshToday();
+        GoNext(ValidateDateTime, 3);
+    }
 
     private void SetReason(string value) => reason = value;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (firstRender)
+        {
+            await RefreshToday();
+            StateHasChanged();
+        }
+
         if (pendingFocusId is { } id)
         {
             pendingFocusId = null;
@@ -424,7 +440,7 @@ else if (step == 5)
         errors = new();
         if (string.IsNullOrEmpty(appointmentDate))
             errors["appointmentDate"] = "Enter your preferred date";
-        else if (string.CompareOrdinal(appointmentDate, TodayIso()) < 0)
+        else if (string.CompareOrdinal(appointmentDate, todayIso) < 0)
             errors["appointmentDate"] = "Enter a date that is today or in the future";
         if (string.IsNullOrEmpty(appointmentTime))
             errors["appointmentTime"] = "Select a preferred time of day";

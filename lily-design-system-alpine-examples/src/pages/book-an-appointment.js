@@ -15,7 +15,12 @@ const blank = () => ({
     support: false,
     confirmed: false,
 });
-const todayIso = () => new Date().toISOString().slice(0, 10);
+// The date where the person is. toISOString() would give the date in UTC, which is a day out around midnight.
+const todayIso = () => {
+    const now = new Date();
+    const two = (n) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+};
 
 export default (Alpine) =>
     Alpine.data("lilyBookAnAppointment", () => ({

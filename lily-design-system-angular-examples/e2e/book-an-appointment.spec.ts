@@ -36,6 +36,9 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
     }
 }
 
+// A date a month ahead of the clock the page validates against (P65-T13): a written-out date would expire.
+const APPOINTMENT_DATE = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+
 test.describe("book an appointment: happy path", () => {
     test("reason -> date and time -> your details -> check answers -> confirmation", async ({
         page,
@@ -60,7 +63,7 @@ test.describe("book an appointment: happy path", () => {
         ).toBeFocused();
         await expectNoViolations(page, "step 2: date and time (empty)");
 
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
 
@@ -76,7 +79,7 @@ test.describe("book an appointment: happy path", () => {
         ).toBeFocused();
         const summary = page.locator(".summary-list");
         await expect(summary).toContainText("Routine check-up");
-        await expect(summary).toContainText("2027-01-15");
+        await expect(summary).toContainText(APPOINTMENT_DATE);
         await expect(summary).toContainText("Ada Lovelace");
         await expect(summary).toContainText("ada@example.com");
         await expect(summary).toContainText("Not provided"); // optional phone number
@@ -137,7 +140,7 @@ test.describe("book an appointment: per-step validation", () => {
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
 
@@ -155,7 +158,7 @@ test.describe("book an appointment: per-step validation", () => {
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
         await page.getByLabel("Full name").fill("Ada Lovelace");
@@ -175,7 +178,7 @@ test.describe("book an appointment: prototype notice and starting again (P57-T1)
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
         await page.getByLabel("Full name").fill("Sam Example");
@@ -238,7 +241,7 @@ test.describe("book an appointment: prototype notice and starting again (P57-T1)
         await expect(page.getByLabel("Routine check-up")).not.toBeChecked();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
         await expect(page.getByLabel("Full name")).toHaveValue("");
@@ -272,7 +275,7 @@ test.describe("book an appointment: navigation", () => {
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
         await page.getByLabel("Full name").fill("Ada Lovelace");
@@ -289,7 +292,7 @@ test.describe("book an appointment: navigation", () => {
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
-        await page.getByLabel("Preferred date", { exact: true }).fill("2027-01-15");
+        await page.getByLabel("Preferred date", { exact: true }).fill(APPOINTMENT_DATE);
         await page.getByLabel("Preferred time of day").selectOption("morning");
         await page.getByRole("button", { name: "Continue" }).click();
         await page.getByLabel("Full name").fill("Ada Lovelace");
@@ -307,3 +310,39 @@ test.describe("book an appointment: navigation", () => {
         await expect(page.getByLabel("Routine check-up")).not.toBeChecked();
     });
 });
+
+// P65-T12: "today" is the date where the person is. At each instant below the date in UTC is a different one.
+for (const [zone, instant, yesterday, today, tomorrow] of [
+    ["Pacific/Auckland", "2027-03-10T11:30:00Z", "2027-03-10", "2027-03-11", "2027-03-12"],
+    ["America/Los_Angeles", "2027-03-11T01:30:00Z", "2027-03-09", "2027-03-10", "2027-03-11"],
+]) {
+    test.describe(`P65-T12: booking around midnight in ${zone}`, () => {
+        test.use({ timezoneId: zone });
+        for (const [day, date, accepted] of [
+            ["yesterday", yesterday, false],
+            ["today", today, true],
+            ["tomorrow", tomorrow, true],
+        ] as const) {
+            test(`${day} is ${accepted ? "accepted" : "refused"}`, async ({ page }) => {
+                await page.clock.setFixedTime(new Date(instant));
+                await page.goto("/book-an-appointment");
+                await page.getByRole("button", { name: "Start now" }).click();
+                await page.getByLabel("Routine check-up").check();
+                await page.getByRole("button", { name: "Continue" }).click();
+                const preferred = page.getByLabel("Preferred date", { exact: true });
+                await expect(preferred).toHaveAttribute("min", today);
+                await preferred.fill(date);
+                await page.getByLabel("Preferred time of day").selectOption("morning");
+                await page.getByRole("button", { name: "Continue" }).click();
+                if (accepted)
+                    await expect(
+                        page.getByRole("heading", { level: 2, name: "Your details" }),
+                    ).toBeVisible();
+                else
+                    await expect(page.locator("main")).toContainText(
+                        "Enter a date that is today or in the future",
+                    );
+            });
+        }
+    });
+}

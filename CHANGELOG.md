@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (booking examples, eight web apps, P65-T12):** the booking page took "today" from the date in UTC (Blazor: the server's
+  date), so around midnight it could refuse today or accept yesterday. It now uses the date where the person is. The Angular
+  example's date field also has that minimum now. The booking tests derive their date from the clock instead of naming 15 January
+  2027 (P65-T13).
+
 - **Fixed (patient summary examples, ten apps, P65-T2):** every allergy was shown as severe, high risk, confirmed and updated 3
   November 2026, and every medicine as an oral tablet, whatever the record held. Each fact is now on the demo record, and one that
   is missing is not shown. The records differ on purpose: one allergy is unconfirmed, one has no severity or date, one medicine has

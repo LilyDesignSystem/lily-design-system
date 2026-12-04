@@ -42,6 +42,13 @@ window.headlessInterop = {
         if (el) el.focus();
     },
 
+    // Today's date, yyyy-mm-dd, where the person is: not the server's date, and not the date in UTC.
+    localToday: function () {
+        const now = new Date();
+        const two = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    },
+
     // A file the page made, handed to the browser to save (the composed pages' CSV downloads).
     download: function (name, type, text) {
         var url = URL.createObjectURL(new Blob([text], { type: type }));

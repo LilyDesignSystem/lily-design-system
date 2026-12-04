@@ -73,7 +73,10 @@
     }
 
     function todayIso() {
-        return new Date().toISOString().slice(0, 10);
+        // The date where the person is. toISOString() would give the date in UTC, which is a day out around midnight.
+        const now = new Date();
+        const two = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
     }
     appointmentDateInput.min = todayIso();
 

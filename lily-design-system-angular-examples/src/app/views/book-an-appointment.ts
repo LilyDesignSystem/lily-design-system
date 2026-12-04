@@ -145,7 +145,10 @@ const FIELD_ORDER: readonly string[] = [
 ];
 
 function todayIso(): string {
-    return new Date().toISOString().slice(0, 10);
+    // The date where the person is. toISOString() would give the date in UTC, which is a day out around midnight.
+    const now = new Date();
+    const two = (n: number) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
 
 @Component({
@@ -370,7 +373,7 @@ function todayIso(): string {
               <lily-field>
                 <lily-label>Preferred date</lily-label>
                 <lily-hint>We will try to match your preference, but availability may vary.</lily-hint>
-                <lily-date-input id="appointmentDate" label="Preferred date" [(value)]="appointmentDate" [required]="true" />
+                <lily-date-input id="appointmentDate" label="Preferred date" [(value)]="appointmentDate" [min]="today()" [required]="true" />
               </lily-field>
               @if (errors()['appointmentDate']) {
                 <lily-error-message>{{ errors()['appointmentDate'] }}</lily-error-message>
@@ -570,7 +573,7 @@ export default class BookAnAppointmentPage {
 
     protected readonly reasonLabels = REASON_LABELS;
     protected readonly timeLabels = TIME_LABELS;
-    private readonly today = todayIso();
+    protected readonly today = todayIso;
 
     protected readonly step = signal<Step>(0);
 
@@ -660,7 +663,7 @@ export default class BookAnAppointmentPage {
     private validateDateTime(): boolean {
         const e: Record<string, string> = {};
         if (!this.appointmentDate()) e["appointmentDate"] = "Enter your preferred date";
-        else if (this.appointmentDate() < this.today)
+        else if (this.appointmentDate() < this.today())
             e["appointmentDate"] = "Enter a date that is today or in the future";
         if (!this.appointmentTime()) e["appointmentTime"] = "Select a preferred time of day";
         this.errors.set(e);

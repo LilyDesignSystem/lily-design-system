@@ -6,7 +6,9 @@ async function toDetails(page: Page) {
     await page.getByRole("button", { name: "Start now" }).click();
     await page.getByLabel("Routine check-up").check();
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.locator("#appointment-date").fill("2027-01-15");
+    // A month ahead of the clock the page validates against: a written-out date would expire (P65-T13).
+    const date = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    await page.locator("#appointment-date").fill(date);
     await page.locator("#appointment-time").selectOption("morning");
     await page.getByRole("button", { name: "Continue" }).click();
 }

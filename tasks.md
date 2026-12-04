@@ -2988,13 +2988,17 @@ need a changelog entry; publishing waits for the maintainer.
 - [ ] **P65-T11 A late timer lets an expired session be "extended".** Read: the reply handler in Alpine and Svelte `dialog-flow`
       checks only whether a tick has ended the session. Compare the time with the session's deadline in the handler; check every app.
       Verify: both orders of tick and reply at the boundary, with a controlled clock.
-- [ ] **P65-T12 Booking compares a local date with the UTC date.** Read: `toISOString().slice(0, 10)` in the Svelte, React, Vue,
+- [x] **P65-T12 Booking compares a local date with the UTC date.** Read: `toISOString().slice(0, 10)` in the Svelte, React, Vue,
       Angular, Alpine, HTML and Nunjucks booking pages; check Blazor, Solid and the native apps. Choose the booking's time zone and use
       its civil date for the minimum and the check; name the zone on the page if the clinic's date governs. Verify: near midnight on
       both sides of UTC.
-- [ ] **P65-T13 (before 2027-01-15) Booking suites use a date that expires.** Read: eight `book-an-appointment.spec.ts` files (and
+      Done 2026-12-04: the date where the person is (their device's zone), so no zone needs naming. Blazor asks the browser.
+      Solid has no booking page; the Swift, Kotlin and MAUI apps do not check a booking date.
+- [x] **P65-T13 (before 2027-01-15) Booking suites use a date that expires.** Read: eight `book-an-appointment.spec.ts` files (and
       `form-validation.spec.ts` in the HTML app) name `2027-01-15`. Derive the date from the clock that validates, or freeze that
       clock. Verify: the suites pass with the clock past that date; yesterday, today and tomorrow cases.
+      Done 2026-12-04: the suites take a date a month ahead of the clock; the P65-T12 cases freeze the browser clock and cover
+      yesterday, today and tomorrow in zones ahead of and behind UTC.
 - [ ] **P65-T14 `zonedUtcTime` is an hour out near a clock change.** Reproduced: 03:30 in New York on 2026-03-08 gives 08:30, not
       07:30 (grid order and the UTC export column). Take the offset at the instant that round-trips to the wall time; say what a skipped
       or repeated time does, and replace the code comment that accepts the error. Verify: both sides of each change.
