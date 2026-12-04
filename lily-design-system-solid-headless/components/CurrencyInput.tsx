@@ -37,7 +37,7 @@
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
 import { createSignal, omit } from "solid-js";
-import { readCurrencyText } from "./amount-text";
+import { formatAmountText, readCurrencyText } from "./amount-text";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface CurrencyInputProps {
@@ -84,13 +84,13 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     );
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
     // changes from outside to something the text does not already say.
-    const [text, setText] = createSignal(p.value === undefined ? "" : String(p.value));
+    const [text, setText] = createSignal(formatAmountText(p.value, p.locale));
     const [read, setRead] = createSignal<number | undefined>(p.value);
     const [invalid, setInvalid] = createSignal<"not-a-number" | "decimals" | undefined>(undefined);
     // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
     const [propAtInput, setPropAtInput] = createSignal<number | undefined>(p.value);
     const fromOutside = () => p.value !== read() && p.value !== propAtInput();
-    const shown = () => (fromOutside() ? (p.value === undefined ? "" : String(p.value)) : text());
+    const shown = () => (fromOutside() ? formatAmountText(p.value, p.locale) : text());
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
         const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
         setText(event.currentTarget.value);
@@ -109,7 +109,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             data-currency-code={attr(p.currencyCode)}
             data-amount-invalid={fromOutside() ? undefined : invalid()}
             value={shown()}
-            defaultValue={p.value === undefined ? "" : String(p.value)}
+            defaultValue={formatAmountText(p.value, p.locale)}
             onInput={handleChange}
             min={p.min}
             max={p.max}

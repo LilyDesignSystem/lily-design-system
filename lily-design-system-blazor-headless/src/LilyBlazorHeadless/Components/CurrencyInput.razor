@@ -58,7 +58,7 @@
         _shown = true;
         _read = Value;
         _propAtInput = Value;
-        _text = Value?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
+        _text = AmountText.Format(Value, Locale);
         _invalid = null;
     }
 

@@ -28,7 +28,7 @@
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
-import { readCurrencyText } from "../lib/amount-text.js";
+import { formatAmountText, readCurrencyText } from "../lib/amount-text.js";
 
 const HANDLED = new Set([
     "label",
@@ -53,6 +53,7 @@ export class CurrencyInput extends HTMLElement {
         const input = this.#input;
         if (!input) return;
         followInput(this, input, "currency-input", { range: true });
+        input.defaultValue = this.#shown(this.getAttribute("value"));
         setOrRemove(input, "data-currency-code", this.getAttribute("currency-code"));
     }
 
@@ -66,7 +67,7 @@ export class CurrencyInput extends HTMLElement {
         const label = this.getAttribute("label");
         if (label !== null) input.setAttribute("aria-label", label);
         const value = this.getAttribute("value");
-        if (value !== null) input.defaultValue = value;
+        if (value !== null) input.defaultValue = this.#shown(value);
         const currencyCode = this.getAttribute("currency-code");
         if (currencyCode !== null) input.setAttribute("data-currency-code", currencyCode);
         const min = this.getAttribute("min");
@@ -85,6 +86,16 @@ export class CurrencyInput extends HTMLElement {
         this.#input = input;
     }
 
+    // The `value` attribute is a number written as HTML writes one ("12.5"); with a locale the field shows it as a person of
+    // that locale would type it (tasks.md P65-T1). Anything else is text and is left alone.
+    #shown(value: string | null): string {
+        const locale = this.getAttribute("locale");
+        if (value === null) return "";
+        return locale && /^-?\d+(\.\d+)?$/.test(value)
+            ? formatAmountText(Number(value), locale)
+            : value;
+    }
+
     #read(): { value: number | undefined; invalid?: "not-a-number" | "decimals" } {
         const text = this.#input?.value ?? this.getAttribute("value") ?? "";
         return readCurrencyText(
@@ -99,10 +110,9 @@ export class CurrencyInput extends HTMLElement {
     }
 
     set value(v: number | undefined) {
-        const str = v === undefined ? "" : String(v);
         if (this.#input) {
-            this.#input.value = str;
+            this.#input.value = formatAmountText(v, this.getAttribute("locale") ?? undefined);
             this.#input.removeAttribute("data-amount-invalid");
-        } else this.setAttribute("value", str);
+        } else this.setAttribute("value", v === undefined ? "" : String(v));
     }
 }

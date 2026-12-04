@@ -123,3 +123,33 @@ describe("CurrencyInput locale (P54-T2)", () => {
         expect(input.value).toBe("7.25");
     });
 });
+
+describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
+    test("a prefilled fraction is written for the locale and keeps its size when edited", async () => {
+        const { emitted, rerender } = render(Subject, {
+            props: { label: "Amount", currencyCode: "EUR", locale: "de-DE", modelValue: 12.5 },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        expect(input.value).toBe("12,5");
+        await fireEvent.update(input, input.value + "1");
+        const events = emitted()["update:modelValue"] as unknown[][];
+        expect(events[events.length - 1]).toEqual([12.51]);
+        await rerender({ modelValue: 7.25 });
+        expect(input.value).toBe("7,25");
+    });
+
+    test("a form reset writes the value for the locale", async () => {
+        const form = document.createElement("form");
+        document.body.appendChild(form);
+        render(Subject, {
+            container: form,
+            props: { label: "Amount", currencyCode: "EUR", locale: "de-DE", modelValue: 12.5 },
+        });
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        input.value = "99";
+        form.reset();
+        await new Promise((done) => setTimeout(done, 5));
+        expect(input.value).toBe("12,5");
+        form.remove();
+    });
+});

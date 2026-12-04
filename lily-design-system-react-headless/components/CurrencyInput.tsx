@@ -38,7 +38,7 @@
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
 import React, { useState } from "react";
-import { readCurrencyText } from "./amount-text";
+import { formatAmountText, readCurrencyText } from "./amount-text";
 
 export interface CurrencyInputProps {
     className?: string;
@@ -82,14 +82,14 @@ export default function CurrencyInput({
 }: CurrencyInputProps) {
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
     // changes from outside to something the text does not already say.
-    const [text, setText] = useState(value === undefined ? "" : String(value));
+    const [text, setText] = useState(formatAmountText(value, locale));
     const [read, setRead] = useState<number | undefined>(value);
     const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
     // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
     const [propAtInput, setPropAtInput] = useState<number | undefined>(value);
     if (value !== read && value !== propAtInput) {
         setRead(value);
-        setText(value === undefined ? "" : String(value));
+        setText(formatAmountText(value, locale));
         setInvalid(undefined);
     }
 

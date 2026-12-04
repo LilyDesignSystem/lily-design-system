@@ -145,8 +145,64 @@ public class CurrencyInputTests : TestContext
     {
         var cut = Typed("fr-FR", "EUR", "abc", 5);
         cut.SetParametersAndRender(p => p.Add(x => x.Value, 7.25));
-        Assert.Equal("7.25", cut.Find("input").GetAttribute("value"));
+        Assert.Equal("7,25", cut.Find("input").GetAttribute("value"));
         Assert.Null(cut.Find("input").GetAttribute("data-amount-invalid"));
+    }
+
+    // tasks.md P65-T1: a separator where the culture does not put one is refused, never removed.
+    [Theory]
+    [InlineData("en-GB", "12,50")]
+    [InlineData("de-DE", "12.50")]
+    [InlineData("fr-FR", "12 50")]
+    [InlineData("en-GB", "0,500")]
+    [InlineData("en-GB", "1,,234")]
+    [InlineData("en-GB", "1.5,0")]
+    [InlineData("en-IN", "123,456")]
+    [InlineData("en-GB", "1,23,456")]
+    [InlineData("en-GB", "1.2.3")]
+    [InlineData("en-US-POSIX", "1,234")]
+    public void A_misplaced_separator_is_refused(string locale, string text) =>
+        Assert.Equal((null, "not-a-number"), AmountText.Read(text, locale, "EUR"));
+
+    [Theory]
+    [InlineData("en-GB", "1,234.50", 1234.5)]
+    [InlineData("en-IN", "1,23,456.50", 123456.5)]
+    public void Grouping_is_read_where_the_culture_puts_it(string locale, string text, double expected) =>
+        Assert.Equal(expected, AmountText.Read(text, locale, "EUR").Value);
+
+    // tasks.md P65-T6: what the culture's formatter writes is read back, and so are its own digits.
+    [Theory]
+    [InlineData("en-GB")]
+    [InlineData("de-DE")]
+    [InlineData("de-CH")]
+    [InlineData("en-IN")]
+    [InlineData("es-ES")]
+    [InlineData("fr-FR")]
+    [InlineData("ar-EG")]
+    [InlineData("fa-IR")]
+    [InlineData("bn-BD")]
+    [InlineData("th-TH")]
+    public void Formatter_output_and_native_digits_round_trip(string locale)
+    {
+        var culture = System.Globalization.CultureInfo.GetCultureInfo(locale);
+        foreach (var value in new[] { 0, 12.5, -0.25, 1234.5, -1234567.25, 100000 })
+        {
+            var grouped = value.ToString("N2", culture);
+            Assert.Equal(value, AmountText.Read(grouped, locale, "EUR").Value);
+            var plain = value.ToString(culture);
+            Assert.Equal(value, AmountText.Read(plain, locale, "EUR").Value);
+            var native = string.Concat(grouped.Select(c => char.IsAsciiDigit(c) ? culture.NumberFormat.NativeDigits[c - '0'] : c.ToString()));
+            Assert.Equal(value, AmountText.Read(native, locale, "EUR").Value);
+        }
+    }
+
+    [Fact]
+    public void A_prefilled_fraction_is_written_for_the_culture_and_keeps_its_size()
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Locale, "de-DE").Add(x => x.Value, 12.5));
+        Assert.Equal("12,5", cut.Find("input").GetAttribute("value"));
+        cut.Find("input").Change("12,51");
+        Assert.Equal(12.51, cut.Instance.Value);
     }
 
     [Fact]

@@ -10,37 +10,66 @@ namespace LilyBlazorHeadless.Components;
 /// </summary>
 public static class AmountText
 {
-    private static readonly Regex Plain = new(@"^-?\d+(\.\d+)?$", RegexOptions.CultureInvariant);
-    private static readonly Regex Spaces = new(@"\s", RegexOptions.CultureInvariant);
+    private static readonly Regex Plain = new(@"^-?[0-9]+(\.[0-9]+)?$", RegexOptions.CultureInvariant);
+    private static readonly Regex Digits = new("^[0-9]+$", RegexOptions.CultureInvariant);
+    private static readonly Regex Space = new(@"\s", RegexOptions.CultureInvariant);
+    // The direction marks a formatter writes around a minus sign (ar, fa, he).
+    private static readonly Regex Marks = new("[\u061c\u200e\u200f]", RegexOptions.CultureInvariant);
 
     /// <summary>The value, or null, and "not-a-number" or "decimals" when the text could not be read.</summary>
     public static (double? Value, string? Invalid) Read(string text, string? locale, string currencyCode)
     {
         var trimmed = text.Trim();
         if (trimmed.Length == 0) return (null, null);
-        var plain = locale is null ? trimmed : Delocalize(trimmed, CultureInfo.GetCultureInfo(locale).NumberFormat);
-        if (plain is null) return (null, "not-a-number");
-        plain = plain.Replace('\u2212', '-');
-        if (!Plain.IsMatch(plain)) return (null, "not-a-number");
+        var plain = locale is null
+            ? trimmed.Replace('\u2212', '-')
+            : PlainNumber(trimmed, CultureInfo.GetCultureInfo(locale).NumberFormat);
+        if (plain is null || !Plain.IsMatch(plain)) return (null, "not-a-number");
         var decimals = plain.Contains('.') ? plain.Split('.')[1].Length : 0;
         if (locale is not null && decimals > CurrencyDecimals(currencyCode)) return (null, "decimals");
         return (double.Parse(plain, CultureInfo.InvariantCulture), null);
     }
 
-    // The text with the culture's grouping removed and its decimal mark as "."; null when it holds a "." the culture does not
-    // use as its decimal mark.
-    private static string? Delocalize(string text, NumberFormatInfo format)
+    /// <summary>
+    /// A value set by the program, as the text a person of that culture would type: its decimal mark, no grouping
+    /// (tasks.md P65-T1). Without a locale, as an invariant number.
+    /// </summary>
+    public static string Format(double? value, string? locale) =>
+        value?.ToString(locale is null ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(locale)) ?? "";
+
+    // The number written plainly ("-1234.5"), or null when the text is not a number in the culture. A grouping separator is
+    // accepted only where the culture puts one: "12,50" in en-GB is refused, never read as 1250.
+    private static string? PlainNumber(string text, NumberFormatInfo format)
     {
-        var group = format.NumberGroupSeparator;
-        var plain = group.Trim().Length == 0 ? Spaces.Replace(text, "") : text.Replace(group, "");
-        var mark = format.NumberDecimalSeparator;
-        if (mark == ".") return plain;
-        return plain.Contains('.') ? null : plain.Replace(mark, ".");
+        var body = Marks.Replace(text, "");
+        // The culture's own digits (Arabic, Bengali, Thai, …) as ASCII ones; ASCII digits stay.
+        for (var i = 0; i < 10; i++) body = body.Replace(format.NativeDigits[i], i.ToString(CultureInfo.InvariantCulture));
+        var negative = body.StartsWith('-') || body.StartsWith('\u2212');
+        if (negative) body = body[1..];
+        var group = Marks.Replace(format.NumberGroupSeparator, "");
+        // Where the culture groups with a space, a person may type any space.
+        var spaced = group.Trim().Length == 0;
+        if (spaced) body = body.Trim();
+        var parts = body.Split(format.NumberDecimalSeparator);
+        if (parts.Length > 2 || (parts.Length == 2 && !Digits.IsMatch(parts[1]))) return null;
+        var groups = spaced ? Space.Split(parts[0]) : parts[0].Split(group);
+        if (!groups.All(Digits.IsMatch)) return null;
+        if (groups.Length > 1)
+        {
+            // Sizes count from the decimal mark; the last one given repeats (3 then 2 in en-IN).
+            var sizes = format.NumberGroupSizes;
+            var primary = sizes[0];
+            var secondary = sizes.Length > 1 ? sizes[1] : primary;
+            if (groups[0].StartsWith('0') || groups[0].Length > secondary || groups[^1].Length != primary) return null;
+            if (groups[1..^1].Any(g => g.Length != secondary)) return null;
+        }
+        var point = parts.Length == 2 ? "." + parts[1] : "";
+        return (negative ? "-" : "") + string.Concat(groups) + point;
     }
 
     // The currency's minor-unit digits, from the platform's culture data (JPY 0, EUR 2, KWD 3). A well-formed code the data
     // does not name gets 2, as Intl.NumberFormat gives it.
-    private static readonly Lazy<Dictionary<string, int>> Digits = new(() =>
+    private static readonly Lazy<Dictionary<string, int>> MinorUnits = new(() =>
         CultureInfo.GetCultures(CultureTypes.SpecificCultures)
             .Where(c => !c.Name.Any(char.IsDigit))
             .GroupBy(c => new RegionInfo(c.Name).ISOCurrencySymbol, StringComparer.OrdinalIgnoreCase)
@@ -48,5 +77,5 @@ public static class AmountText
 
     /// <summary>The most decimals the currency has.</summary>
     public static int CurrencyDecimals(string currencyCode) =>
-        Digits.Value.TryGetValue(currencyCode, out var digits) ? digits : 2;
+        MinorUnits.Value.TryGetValue(currencyCode, out var digits) ? digits : 2;
 }

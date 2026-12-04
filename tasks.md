@@ -2940,11 +2940,14 @@ those suites start to fail after 15 January 2027. Fix shared logic in `shared/` 
 then the ports (React, Swift and Kotlin early). Each fix gets a test that fails without it. Published packages that carry a fix
 need a changelog entry; publishing waits for the maintainer.
 
-- [ ] **P65-T1 (high) A misplaced separator changes an amount.** Reproduced: `readCurrencyText("12,50", "en-GB", "GBP")` and
+- [x] **P65-T1 (high) A misplaced separator changes an amount.** Reproduced: `readCurrencyText("12,50", "en-GB", "GBP")` and
       `("12.50", "de-DE", "EUR")` both give 1250 (`shared/amount-text.ts`; six web headless packages carry copies). Also a
       prefilled value is written with `String(value)`, so in `de-DE` appending 1 to 12.5 gives 1251. Check grouping positions in the
       integer part before removing them; format outside values in the input's locale. Verify: both strings are refused;
       `1,234.50` (en-GB) and `1,23,456.50` (en-IN) are read; editing a prefilled fraction keeps its size, in every port.
+      Done 2026-12-04: `shared/amount-text.ts` and `AmountText` in Blazor check grouping positions; `formatAmountText` writes outside
+      values in Svelte, React, Vue, Solid, Web Components and Blazor (Angular's `value` is the consumer's text). Swift and
+      Kotlin have no currency input. Not changed: `de-CH` still wants its typographic apostrophe, not the typed one.
 - [ ] **P65-T2 (high) Patient summaries show clinical facts the record does not have.** Read: the HTML and Nunjucks scripts give
       every allergy "Severe", "High risk", "Confirmed" and "Updated 3 Nov 2026", and medicines "tablet" and "oral"; Alpine and Svelte
       templates do the same kind of thing (check the other apps too). Put the facts on each entry of `shared/demo-patients.ts`
@@ -2963,9 +2966,10 @@ need a changelog entry; publishing waits for the maintainer.
 - [ ] **P65-T5 React `CurrencyInput` ignores a parent's reset.** Read: value 10, type 20, parent passes 20 then 10; the field keeps
       20\. Follow changes of the prop, not the prop at the last keystroke. Verify: edit, echo and undo, and the listener-only case; check
       the other ports for the same guard.
-- [ ] **P65-T6 Currency input refuses the locale's own digits.** Reproduced: `١٬٢٣٤٫٥` from `ar-EG-u-nu-arab` is `not-a-number`.
+- [x] **P65-T6 Currency input refuses the locale's own digits.** Reproduced: `١٬٢٣٤٫٥` from `ar-EG-u-nu-arab` is `not-a-number`.
       Map the locale's ten digits, taken from `Intl`, and its direction marks. Do with T1. Verify: round trips of the formatter's own
       output, ungrouped and negative included, in several numbering systems.
+      Done 2026-12-04: the locale's ten digits (from `Intl`; `NativeDigits` in Blazor) and the marks U+061C, U+200E and U+200F.
 - [ ] **P65-T7 A disabled single-unit quantity still submits the unit.** Read: the hidden input lacks `disabled` in React, Svelte,
       Vue and Solid; check the other catalogs. Verify: `new FormData` gets both entries when enabled and none when disabled, with one
       and with two units.

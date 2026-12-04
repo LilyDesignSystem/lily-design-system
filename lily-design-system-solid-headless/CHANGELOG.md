@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `currency-input` with a `locale` removed a grouping separator wherever it was, so "12,50" in en-GB (or "12.50" in de-DE) was read as 1250. It is now refused (`not-a-number`); grouping is read only where the locale puts it (tasks.md P65-T1).
+- **Behaviour change:** a value set from outside is now written with the locale's decimal mark and digits ("12,5" in de-DE), not as `String(value)`, which appending a digit turned into another amount.
+- **Fixed:** the locale's own digits (Arabic, Persian, Bengali, Thai and others) and direction marks are read.
 - **Fixed:** `chat-composer`'s button stops a reply when `busy` turns on after the first render. Solid sets an event handler once, so the handler chosen by `busy` at render time never became Stop; the button now reads `busy` when it is pressed (tasks.md P22-T29).
 
 ## 0.6.0 — 2026-12-01 (behaviour changes; published under `next`)

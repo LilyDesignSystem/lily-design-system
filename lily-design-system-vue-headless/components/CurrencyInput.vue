@@ -30,7 +30,7 @@
 //   - No locale formatting baked in — consumer chooses how to display
 
 import { ref, watch } from "vue";
-import { readCurrencyText } from "./amount-text";
+import { formatAmountText, readCurrencyText } from "./amount-text";
 import { useFormResetToProp } from "./form-reset";
 
 const props = withDefaults(
@@ -65,7 +65,7 @@ const props = withDefaults(
 );
 
 const field = ref<HTMLInputElement | null>(null);
-useFormResetToProp(field, () => props.modelValue);
+useFormResetToProp(field, () => formatAmountText(props.modelValue, props.locale));
 
 const emit = defineEmits<{
     (e: "update:modelValue", value: number | undefined): void;
@@ -73,7 +73,7 @@ const emit = defineEmits<{
 
 // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when modelValue
 // changes from outside to something the text does not already say.
-const text = ref(props.modelValue === undefined ? "" : String(props.modelValue));
+const text = ref(formatAmountText(props.modelValue, props.locale));
 const invalid = ref<"not-a-number" | "decimals" | undefined>(undefined);
 let read: number | undefined = props.modelValue;
 let propAtInput: number | undefined = props.modelValue;
@@ -82,7 +82,7 @@ watch(
     (value) => {
         if (value === read || value === propAtInput) return;
         read = value;
-        text.value = value === undefined ? "" : String(value);
+        text.value = formatAmountText(value, props.locale);
         invalid.value = undefined;
     },
 );

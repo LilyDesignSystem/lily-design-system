@@ -230,3 +230,26 @@ describe("CurrencyInput locale (P54-T2)", () => {
         expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });
+
+describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
+    test("a prefilled fraction is written for the locale and keeps its size when edited", async () => {
+        const user: UserEvent = userEvent.setup();
+        const seen = vi.fn();
+        const field = (value: number) => (
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                locale="de-DE"
+                value={value}
+                onChange={seen}
+            />
+        );
+        const { rerender } = render(field(12.5));
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        expect(input.value).toBe("12,5");
+        await user.type(input, "1");
+        expect(seen).toHaveBeenLastCalledWith(12.51);
+        rerender(field(7.25));
+        expect(input.value).toBe("7,25");
+    });
+});

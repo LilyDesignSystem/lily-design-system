@@ -153,3 +153,22 @@ describe("CurrencyInput locale (P54-T2)", () => {
         expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });
+
+describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
+    test("the value attribute and setter are numbers, shown as the locale writes them", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="EUR" locale="de-DE" value="12.5"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        const input = host.querySelector("input") as HTMLInputElement;
+        expect(input.value).toBe("12,5");
+        expect(host.value).toBe(12.5);
+        host.value = 7.25;
+        expect(input.value).toBe("7,25");
+        expect(host.value).toBe(7.25);
+        const next = render(
+            '<lily-currency-input label="Amount" currency-code="EUR" locale="de-DE"></lily-currency-input>',
+        );
+        next.setAttribute("value", "3.5");
+        expect(next.querySelector("input")!.value).toBe("3,5");
+    });
+});

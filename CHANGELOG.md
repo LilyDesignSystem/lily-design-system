@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (`currency-input` in seven catalogs, P65-T1 and T6):** with a `locale`, a separator in the wrong place was removed, so
+  "12,50" in `en-GB` was read as 1250. Grouping is now read only where the locale puts it; the locale's own digits and direction
+  marks are read; and a prefilled value is written the way the locale writes it (behaviour change), except in Angular, whose
+  `value` is the text.
+
 - **Fixed (Gantt chart helpers, P65-T3):** `criticalPath()` (and Blazor's `CriticalPath`) with working-day lag and no working
   weekday in the week looped for ever. It now refuses the calendar (`RangeError`; `ArgumentException` in Blazor). Dated closures
   are unchanged: they end, and the walk goes past them.

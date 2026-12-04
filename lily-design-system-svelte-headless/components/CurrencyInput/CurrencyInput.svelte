@@ -26,7 +26,8 @@
     //   - Headless: no CSS, no styles; no locale formatting baked in
     //   - Never default currencyCode (AGENTS/internationalization.md)
 
-    import { readCurrencyText } from "../amount-text";
+    import { untrack } from "svelte";
+    import { formatAmountText, readCurrencyText } from "../amount-text";
 
     let {
         class: className = "",
@@ -55,12 +56,13 @@
     let invalid: "not-a-number" | "decimals" | undefined = $state(undefined);
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value` is
     // set from outside to something the text does not already say.
-    let text = $state(value === undefined ? "" : String(value));
+    // The first text only; later changes of `value` are followed below.
+    let text = $state(untrack(() => formatAmountText(value, locale)));
     let lastRead: number | undefined = value;
     $effect.pre(() => {
         if (value !== lastRead) {
             lastRead = value;
-            text = value === undefined ? "" : String(value);
+            text = formatAmountText(value, locale);
             invalid = undefined;
         }
     });

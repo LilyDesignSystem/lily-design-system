@@ -1,6 +1,6 @@
 # Currency Input
 
-CurrencyInput is a headless text input for a money amount in a currency the consumer states (any ISO 4217 code). It does not format, show a currency symbol or add separators: it reads what is typed as a plain number, so `12.50` is 12.5, and a decimal comma (`12,50`) or a grouping separator is not understood and reads as no value, the same as an empty field. For a form in a language that writes a decimal comma, read the text yourself with the locale's separators and keep what was typed on screen beside an error when it cannot be read: [`shared/amount-text.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/shared/amount-text.ts) is a tested `readAmount(text, locale, currencyCode)` to copy, which reads `12,50` in `fr-FR` as 12.5, refuses a third decimal in GBP or any decimal in JPY, and tells empty from invalid.
+CurrencyInput is a headless text input for a money amount in a currency the consumer states (any ISO 4217 code). It shows no currency symbol and adds no separators, and the text stays as the person typed it. Give it the `locale` and it reads that text as that locale writes a number: its decimal mark, its digits, and grouping only where it puts grouping, so `12,50` is 12.5 in `fr-FR` and is refused in `en-GB`, never read as 1250. Without a `locale` it reads a plain number (`12.50`). Text it cannot read gives no value and says why.
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
@@ -18,6 +18,8 @@ Use CurrencyInput for payment forms, price fields, budget inputs, and any form f
 - Formatting is handled by the consumer or by using the Intl.NumberFormat API
 - With `locale`, the typed text is read with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5) and no more decimals than the currency has (none for JPY); without it, as a plain number ("12.50"). Shared logic: `shared/amount-text.ts` (`readCurrencyText`), `AmountText` in Blazor (tasks.md P54-T2)
 - Text that cannot be read gives no value (`undefined`, `null` in Blazor), stays on screen as typed, and sets `data-amount-invalid` to `not-a-number` or `decimals`, so the consumer can show its own error words beside it; it never passes for an empty field. A value set from outside replaces the text
+- A grouping separator is read only where the locale puts one, so another locale's decimal mark is refused, not removed. The locale's own digits and direction marks are read (tasks.md P65-T1, T6)
+- A value set from outside is written with the locale's decimal mark and digits, without grouping (`formatAmountText`; `AmountText.Format` in Blazor). In Web Components the `value` attribute is a number written as HTML writes one (`12.5`). Angular's `value` is the text, so the consumer writes it
 - Angular keeps `value` as the text and gives the read number as the bindable `amount`; Blazor reads on change (blur), the others on input
 - pattern: `two-way binding` for the value prop
 

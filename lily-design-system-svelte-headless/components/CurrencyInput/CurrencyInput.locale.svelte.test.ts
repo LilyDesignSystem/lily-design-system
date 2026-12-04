@@ -67,10 +67,21 @@ describe("CurrencyInput locale", () => {
         expect(input.getAttribute("data-amount-invalid")).toBe("not-a-number");
         props.value = 7.25;
         flushSync();
-        expect(input.value).toBe("7.25");
+        expect(input.value).toBe("7,25");
         expect(input.hasAttribute("data-amount-invalid")).toBe(false);
         props.value = undefined;
         flushSync();
         expect(input.value).toBe("");
+    });
+});
+
+describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
+    test("a prefilled fraction is written for the locale and keeps its size when edited", () => {
+        const { props, input, type } = setup("de-DE", "EUR");
+        props.value = 12.5;
+        flushSync();
+        expect(input.value).toBe("12,5");
+        type(input.value + "1");
+        expect(props.value).toBe(12.51);
     });
 });
