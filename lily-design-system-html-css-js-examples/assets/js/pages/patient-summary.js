@@ -174,23 +174,27 @@ function render(patient) {
     if (allergyStatus === "known") {
         patient.allergies.entries.forEach(function (a) {
             var li = el("li", "allergy-record-list-item");
-            li.setAttribute("data-severity", "severe");
-            li.setAttribute("data-criticality", "high");
-            li.setAttribute("data-verification-status", "confirmed");
+            // Only what the record holds: a missing fact is left out, never filled in (P65-T2).
+            if (a.severity) li.setAttribute("data-severity", a.severity.value);
+            if (a.criticality) li.setAttribute("data-criticality", a.criticality.value);
+            if (a.verification) li.setAttribute("data-verification-status", a.verification.value);
             [
                 ["substance", a.substance],
                 ["reaction", a.reaction],
-                ["severity", "Severe"],
-                ["criticality", "High risk"],
-                ["verification-status", "Confirmed"],
+                ["severity", a.severity?.label],
+                ["criticality", a.criticality?.label],
+                ["verification-status", a.verification?.label],
             ].forEach(function (part) {
+                if (!part[1]) return;
                 li.appendChild(el("span", "allergy-record-list-item-" + part[0], part[1]));
                 li.appendChild(document.createTextNode(" "));
             });
-            var updated = el("time", "allergy-record-list-item-updated", "Updated 3 Nov 2026");
-            updated.dateTime = "2026-11-03";
-            li.appendChild(updated);
-            li.appendChild(document.createTextNode(" "));
+            if (a.updated) {
+                var updated = el("time", "allergy-record-list-item-updated", a.updated.label);
+                updated.dateTime = a.updated.date;
+                li.appendChild(updated);
+                li.appendChild(document.createTextNode(" "));
+            }
             li.appendChild(code(a.code));
             aList.appendChild(li);
         });
@@ -217,10 +221,11 @@ function render(patient) {
         view.appendChild(nameSpan);
         [
             ["strength", formatQuantity(m.strength, "mg", locale)],
-            ["form", "tablet"],
-            ["route", "oral"],
+            ["form", m.form],
+            ["route", m.route],
             ["frequency", m.frequency],
         ].forEach(function (part) {
+            if (!part[1]) return;
             view.appendChild(document.createTextNode(" "));
             view.appendChild(el("span", "medication-view-" + part[0], part[1]));
         });

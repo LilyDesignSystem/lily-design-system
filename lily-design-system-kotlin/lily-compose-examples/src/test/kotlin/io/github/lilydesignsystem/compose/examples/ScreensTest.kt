@@ -53,6 +53,16 @@ class ScreensTest {
         assertEquals(listOf("500 mg", "0.05 mg"), listOf(ScreenFormat.strength(500.0), ScreenFormat.strength(0.05)))
     }
 
+    @Test fun eachRecordCarriesItsOwnClinicalFactsAndAMissingOneStaysMissing() {
+        fun allergy(key: String) = DemoPatients.patient(key)!!.allergies[0]
+        assertEquals("confirmed", allergy("r7k2").verification?.value)
+        assertEquals("unconfirmed", allergy("t8w3").verification?.value)
+        assertNull(allergy("c9d4").severity)
+        assertNull(allergy("c9d4").updated)
+        assertNull(DemoPatients.patient("c9d4")!!.medicines[0].route)
+        assertEquals("capsule", DemoPatients.patient("t8w3")!!.medicines[0].form)
+    }
+
     @Test fun aLateAnswerIsNeverShownUnderAnotherPatient() {
         val model = PatientSummaryModel()
         val late = model.retryResults()

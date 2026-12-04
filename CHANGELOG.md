@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (patient summary examples, ten apps, P65-T2):** every allergy was shown as severe, high risk, confirmed and updated 3
+  November 2026, and every medicine as an oral tablet, whatever the record held. Each fact is now on the demo record, and one that
+  is missing is not shown. The records differ on purpose: one allergy is unconfirmed, one has no severity or date, one medicine has
+  no route.
+
 - **Fixed (`currency-input` in seven catalogs, P65-T1 and T6):** with a `locale`, a separator in the wrong place was removed, so
   "12,50" in `en-GB` was read as 1250. Grouping is now read only where the locale puts it; the locale's own digits and direction
   marks are read; and a prefilled value is written the way the locale writes it (behaviour change), except in Angular, whose

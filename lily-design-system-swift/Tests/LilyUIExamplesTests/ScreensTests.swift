@@ -406,3 +406,13 @@ import Testing
     #expect(model.extendedUntil == 194)
     #expect(!model.warningOpen)
 }
+
+@Test func eachRecordCarriesItsOwnClinicalFactsAndAMissingOneStaysMissing() throws {
+    let allergy = { (key: String) in DemoPatients.patient(key)!.allergies.entries[0] }
+    #expect(allergy("r7k2").verification?.value == "confirmed")
+    #expect(allergy("t8w3").verification?.value == "unconfirmed")
+    #expect(allergy("c9d4").severity == nil)
+    #expect(allergy("c9d4").updated == nil)
+    #expect(DemoPatients.patient("c9d4")!.medicines[0].route == nil)
+    #expect(DemoPatients.patient("t8w3")!.medicines[0].form == "capsule")
+}

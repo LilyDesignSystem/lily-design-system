@@ -73,9 +73,10 @@ else
                 <AllergyRecordList Status="@AllergyStatus" StatusLabel="@AllergyLabel">
                     @foreach (var allergy in patient.Allergies.Entries)
                     {
-                        <AllergyRecordListItem Substance="@allergy.Substance" Reaction="@allergy.Reaction" Severity="severe" SeverityLabel="Severe"
-                                               Criticality="high" CriticalityLabel="High risk" VerificationStatus="confirmed" VerificationStatusLabel="Confirmed"
-                                               Updated="2026-11-03" UpdatedLabel="Updated 3 Nov 2026">
+                        <AllergyRecordListItem Substance="@allergy.Substance" Reaction="@allergy.Reaction" Severity="@allergy.Severity?.Value" SeverityLabel="@allergy.Severity?.Label"
+                                               Criticality="@allergy.Criticality?.Value" CriticalityLabel="@allergy.Criticality?.Label"
+                                               VerificationStatus="@allergy.Verification?.Value" VerificationStatusLabel="@allergy.Verification?.Label"
+                                               Updated="@allergy.Updated?.Date" UpdatedLabel="@allergy.Updated?.Label">
                             <span class="patient-summary-code" hidden="@(!showCodes)"><code>@allergy.Code</code></span>
                         </AllergyRecordListItem>
                     }
@@ -88,7 +89,7 @@ else
                     {
                         <MedicationRecordListItem Status="active" StatusLabel="Active">
                             <MedicationView NameSegments="@medicine.Segments.Select(s => new MedicationNameSegment(s.Text, s.TallMan)).ToList()"
-                                            Strength="@ClinicalFormat.FormatQuantity(medicine.Strength, "mg", Uk)" Form="tablet" Route="oral" Frequency="@medicine.Frequency" />
+                                            Strength="@ClinicalFormat.FormatQuantity(medicine.Strength, "mg", Uk)" Form="@medicine.Form" Route="@medicine.Route" Frequency="@medicine.Frequency" />
                             <span class="patient-summary-code" hidden="@(!showCodes)"><code>@medicine.Code</code></span>
                         </MedicationRecordListItem>
                     }

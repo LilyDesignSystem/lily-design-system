@@ -30,6 +30,7 @@ import io.github.lilydesignsystem.compose.InternationalPatientSummarySection
 import io.github.lilydesignsystem.compose.MedicationView
 import io.github.lilydesignsystem.compose.RecordList
 import io.github.lilydesignsystem.core.AllergyListStatus
+import io.github.lilydesignsystem.core.AllergyCodes
 import io.github.lilydesignsystem.core.AllergyWords
 import io.github.lilydesignsystem.core.IpsSectionEntry
 import io.github.lilydesignsystem.core.IpsSectionStatus
@@ -153,7 +154,15 @@ public fun PatientSummaryScreen(model: PatientSummaryModel = remember { PatientS
                 AllergyRecordList(p.allergyStatus, model.allergyLabel) {
                     p.allergies.forEach { allergy ->
                         AllergyRecordListItem(
-                            AllergyWords(allergy.substance, reaction = allergy.reaction, severity = "Severe", criticality = "High risk", verificationStatus = "Confirmed"),
+                            AllergyWords(
+                                allergy.substance, reaction = allergy.reaction, severity = allergy.severity?.label,
+                                criticality = allergy.criticality?.label, verificationStatus = allergy.verification?.label,
+                                updated = allergy.updated,
+                            ),
+                            codes = AllergyCodes(
+                                severity = allergy.severity?.value, criticality = allergy.criticality?.value,
+                                verificationStatus = allergy.verification?.value,
+                            ),
                         ) { if (model.showCodes) BasicText(allergy.code) }
                     }
                 }
@@ -161,7 +170,7 @@ public fun PatientSummaryScreen(model: PatientSummaryModel = remember { PatientS
             InternationalPatientSummarySection("medications", "Medication summary") {
                 Column {
                     p.medicines.forEach { m ->
-                        MedicationView(nameSegments = m.segments, strength = ScreenFormat.strength(m.strength), form = "tablet", route = "oral", frequency = m.frequency)
+                        MedicationView(nameSegments = m.segments, strength = ScreenFormat.strength(m.strength), form = m.form, route = m.route, frequency = m.frequency)
                         if (model.showCodes) BasicText(m.code)
                     }
                 }

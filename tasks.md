@@ -2948,11 +2948,13 @@ need a changelog entry; publishing waits for the maintainer.
       Done 2026-12-04: `shared/amount-text.ts` and `AmountText` in Blazor check grouping positions; `formatAmountText` writes outside
       values in Svelte, React, Vue, Solid, Web Components and Blazor (Angular's `value` is the consumer's text). Swift and
       Kotlin have no currency input. Not changed: `de-CH` still wants its typographic apostrophe, not the typed one.
-- [ ] **P65-T2 (high) Patient summaries show clinical facts the record does not have.** Read: the HTML and Nunjucks scripts give
+- [x] **P65-T2 (high) Patient summaries show clinical facts the record does not have.** Read: the HTML and Nunjucks scripts give
       every allergy "Severe", "High risk", "Confirmed" and "Updated 3 Nov 2026", and medicines "tablet" and "oral"; Alpine and Svelte
       templates do the same kind of thing (check the other apps too). Put the facts on each entry of `shared/demo-patients.ts`
       and render an optional field only when present. Verify: two records with different verification states and one without
       severity, route or date; switching changes the visible text and the `data-*` attributes.
+      Done 2026-12-04: Svelte, React, Vue, Angular, Solid, Alpine, HTML, Nunjucks, Blazor, Swift and Kotlin. Left as they are:
+      the `patient-banner` page and the MAUI control page, which each show one literal record of their own.
 - [x] **P65-T3 (high) A calendar with no working weekday hangs `criticalPath`.** Reproduced: with all seven days in `weekends`
       and `lagUnit: "working-days"`, both lag 0 and lag 1 never return (`shared/critical-path.ts`; nine Gantt packages). Throw a
       `RangeError`, as a missing `weekends` does; decide the same for `unavailable` ranges that close every day in reach.
@@ -3011,5 +3013,10 @@ need a changelog entry; publishing waits for the maintainer.
 - [x] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not
       set `commit.gpgsign false`. Check `bin/release.test` too. Verify: passes with global signing on and no usable key.
       Done 2026-12-04: `commit.gpgsign false` in the scratch repository; it and `bin/release.test` pass with global signing on and a signer that fails.
+
+- [ ] **P65-T21 Two Blazor tests fail now and then under the coverage run.** Not from the audit: on 2026-12-04
+      `TimerButtonTests.Pressing_fires_at_once_and_only_once` and `RangeFieldsetTests.The_lower_thumb_stops_at_the_upper_one`
+      failed once in `bin/ci --job coverage-floor`, then passed 5 times alone and 3 times in the full suite. Likely timing under
+      load (see `66a6215d4`). Verify: reproduce under load, then make each wait for what it asserts.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.

@@ -22,3 +22,20 @@ describe("demo patients (P53-T1, P59)", () => {
             expect(p.allergies.status === "known").toBe(p.allergies.entries.length > 0);
     });
 });
+
+describe("each record carries its own clinical facts (P65-T2)", () => {
+    const allergy = (key: string) => demoPatient(key)!.allergies.entries[0]!;
+
+    test("two records differ in verification, and one has no severity or date", () => {
+        expect(allergy("r7k2").verification?.value).toBe("confirmed");
+        expect(allergy("t8w3").verification?.value).toBe("unconfirmed");
+        expect(allergy("c9d4").severity).toBeUndefined();
+        expect(allergy("c9d4").updated).toBeUndefined();
+    });
+
+    test("a medicine has the form and route its record gives, or none", () => {
+        expect(demoPatient("c9d4")!.medicines[0].route).toBeUndefined();
+        expect(demoPatient("c9d4")!.medicines[0].form).toBe("inhaler");
+        expect(demoPatient("t8w3")!.medicines[0].form).toBe("capsule");
+    });
+});

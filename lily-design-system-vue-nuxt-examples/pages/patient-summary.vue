@@ -223,14 +223,14 @@ useHead({ title: "Patient summary — Lily Design System" });
                             :key="allergy.substance"
                             :substance="allergy.substance"
                             :reaction="allergy.reaction"
-                            severity="severe"
-                            severity-label="Severe"
-                            criticality="high"
-                            criticality-label="High risk"
-                            verification-status="confirmed"
-                            verification-status-label="Confirmed"
-                            updated="2026-11-03"
-                            updated-label="Updated 3 Nov 2026"
+                            :severity="allergy.severity?.value"
+                            :severity-label="allergy.severity?.label"
+                            :criticality="allergy.criticality?.value"
+                            :criticality-label="allergy.criticality?.label"
+                            :verification-status="allergy.verification?.value"
+                            :verification-status-label="allergy.verification?.label"
+                            :updated="allergy.updated?.date"
+                            :updated-label="allergy.updated?.label"
                         >
                             <span
                                 class="patient-summary-code"
@@ -258,8 +258,8 @@ useHead({ title: "Patient summary — Lily Design System" });
                             <MedicationView
                                 :name-segments="medicine.segments"
                                 :strength="formatQuantity(medicine.strength, 'mg', locale)"
-                                form="tablet"
-                                route="oral"
+                                :form="medicine.form"
+                                :route="medicine.route"
                                 :frequency="medicine.frequency"
                             />
                             <span

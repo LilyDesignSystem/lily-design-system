@@ -453,3 +453,35 @@ test.describe("the patient summary is one patient's (P50-T8)", () => {
         await expect(article).not.toContainText(ALEXANDER);
     });
 });
+
+test("P65-T2: a patient's page shows only the clinical facts the record holds", async ({
+    page,
+}) => {
+    await page.goto("/patient-summary");
+    const select = page.getByLabel("Patient", { exact: true });
+    await expect(select).toBeEnabled();
+    const item = page.locator(".allergy-record-list-item");
+    const form = page.locator(".medication-view-form");
+    await expect(item).toHaveAttribute("data-verification-status", "confirmed");
+    await expect(item).toContainText("Severe");
+
+    await select.selectOption("t8w3");
+    await expect(item).toContainText("Latex");
+    await expect(item).toHaveAttribute("data-verification-status", "unconfirmed");
+    await expect(item).toHaveAttribute("data-severity", "mild");
+    await expect(item).toHaveAttribute("data-criticality", "low");
+    await expect(item).toContainText("Unconfirmed");
+    await expect(item).toContainText("Updated 18 Sep 2026");
+    await expect(item).not.toContainText("Severe");
+    await expect(form).toHaveText(["capsule"]);
+
+    await select.selectOption("c9d4");
+    await expect(item).toContainText("Peanut");
+    await expect(item).toHaveAttribute("data-verification-status", "confirmed");
+    await expect(item).not.toHaveAttribute("data-severity");
+    await expect(item).not.toHaveAttribute("data-criticality");
+    for (const part of ["severity", "criticality", "updated"])
+        await expect(page.locator(`.allergy-record-list-item-${part}`)).toHaveCount(0);
+    await expect(form).toHaveText(["inhaler"]);
+    await expect(page.locator(".medication-view-route")).toHaveCount(0);
+});

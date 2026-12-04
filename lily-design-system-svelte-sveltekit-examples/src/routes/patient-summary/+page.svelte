@@ -242,14 +242,14 @@
                             <AllergyRecordListItem
                                 substance={allergy.substance}
                                 reaction={allergy.reaction}
-                                severity="severe"
-                                severityLabel="Severe"
-                                criticality="high"
-                                criticalityLabel="High risk"
-                                verificationStatus="confirmed"
-                                verificationStatusLabel="Confirmed"
-                                updated="2026-11-03"
-                                updatedLabel="Updated 3 Nov 2026"
+                                severity={allergy.severity?.value}
+                                severityLabel={allergy.severity?.label}
+                                criticality={allergy.criticality?.value}
+                                criticalityLabel={allergy.criticality?.label}
+                                verificationStatus={allergy.verification?.value}
+                                verificationStatusLabel={allergy.verification?.label}
+                                updated={allergy.updated?.date}
+                                updatedLabel={allergy.updated?.label}
                             >
                                 <span
                                     class="patient-summary-code"
@@ -276,8 +276,8 @@
                                 <MedicationView
                                     nameSegments={medicine.segments}
                                     strength={formatQuantity(medicine.strength, "mg", locale)}
-                                    form="tablet"
-                                    route="oral"
+                                    form={medicine.form}
+                                    route={medicine.route}
                                     frequency={medicine.frequency}
                                 />
                                 <span

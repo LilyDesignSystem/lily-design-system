@@ -142,8 +142,12 @@ public struct PatientSummaryScreen: View {
                     ForEach(p.allergies.entries, id: \.substance) { allergy in
                         AllergyRecordListItem(
                             AllergyWords(
-                                substance: allergy.substance, reaction: allergy.reaction, severity: "Severe",
-                                criticality: "High risk", verificationStatus: "Confirmed", updated: "Updated 3 Nov 2026")
+                                substance: allergy.substance, reaction: allergy.reaction, severity: allergy.severity?.label,
+                                criticality: allergy.criticality?.label, verificationStatus: allergy.verification?.label,
+                                updated: allergy.updated),
+                            codes: AllergyCodes(
+                                severity: allergy.severity?.value, criticality: allergy.criticality?.value,
+                                verificationStatus: allergy.verification?.value)
                         ) {
                             if model.showCodes { Text(verbatim: allergy.code).font(.caption.monospaced()) }
                         }
@@ -157,7 +161,7 @@ public struct PatientSummaryScreen: View {
                     ForEach(p.medicines, id: \.code) { medicine in
                         MedicationView(
                             nameSegments: medicine.segments, strength: PatientSummaryModel.strength(medicine.strength),
-                            form: "tablet", route: "oral", frequency: medicine.frequency)
+                            form: medicine.form, route: medicine.route, frequency: medicine.frequency)
                         if model.showCodes { Text(verbatim: medicine.code).font(.caption.monospaced()) }
                     }
                 }
