@@ -9,6 +9,7 @@ cd "$scratch"
 git init -q
 git config user.email test@example.com
 git config user.name test
+git config commit.gpgsign false
 mkdir bin
 cp "$here/commit-if-green" bin/
 printf '#!/usr/bin/env bash\nexit "${FAKE_TEST_EXIT:-0}"\n' > bin/test
@@ -29,9 +30,12 @@ fail() { echo "FAIL commit-if-green.test: $1" >&2; exit 1; }
 
 echo changed > a.md
 echo other > b.md
+# Something staged that the caller did not name (tasks.md P65-T4): it must stay out of the commit and stay staged.
+echo mine > staged.md
+git add staged.md
 if FAKE_TEST_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/null 2>&1; then fail "a failing bin/test exited 0"; fi
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing bin/test made a commit"
-[ -z "$(git diff --cached --name-only)" ] || fail "a failing bin/test left something staged"
+[ "$(git diff --cached --name-only)" = staged.md ] || fail "a failing bin/test changed what is staged"
 
 # A file CI's lint does not check (here a .txt) is not checked either.
 echo changed > c.txt
@@ -39,20 +43,22 @@ FAKE_PRETTIER_EXIT=1 FAKE_TEST_EXIT=0 bin/commit-if-green -m "c" -- c.txt > /dev
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "a file outside CI's format globs did not commit"
 git reset -q --hard HEAD~1
 echo changed > a.md
+echo mine > staged.md
+git add staged.md
 if FAKE_PRETTIER_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/null 2>&1; then fail "a failing format check exited 0"; fi
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing format check made a commit"
-[ -z "$(git diff --cached --name-only)" ] || fail "a failing format check left something staged"
+[ "$(git diff --cached --name-only)" = staged.md ] || fail "a failing format check changed what is staged"
 
 if FAKE_CSPELL_EXIT=1 bin/commit-if-green -m "should not land" -- a.md > /dev/null 2>&1; then fail "a failing spell check exited 0"; fi
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing spell check made a commit"
-[ -z "$(git diff --cached --name-only)" ] || fail "a failing spell check left something staged"
+[ "$(git diff --cached --name-only)" = staged.md ] || fail "a failing spell check changed what is staged"
 
 # A failing lint stops a file in its scope, and not one outside it.
 mkdir -p lily-design-system-x shared
 echo 'export const x = 1;' > lily-design-system-x/x.ts
 if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- lily-design-system-x/x.ts > /dev/null 2>&1; then fail "a failing lint exited 0"; fi
 [ "$(git rev-list --count HEAD)" = 1 ] || fail "a failing lint made a commit"
-[ -z "$(git diff --cached --name-only)" ] || fail "a failing lint left something staged"
+[ "$(git diff --cached --name-only)" = staged.md ] || fail "a failing lint changed what is staged"
 echo 'export const y = 1;' > shared/y.ts
 if FAKE_ESLINT_EXIT=1 bin/commit-if-green -m "should not land" -- shared/y.ts > /dev/null 2>&1; then fail "a failing lint on shared/ exited 0"; fi
 rm -rf lily-design-system-x shared
@@ -60,4 +66,5 @@ FAKE_ESLINT_EXIT=1 FAKE_TEST_EXIT=0 bin/commit-if-green -m "lands" -- a.md > /de
 [ "$(git rev-list --count HEAD)" = 2 ] || fail "a passing bin/test made no commit"
 [ "$(git show --name-only --format= HEAD)" = a.md ] || fail "the commit holds more than the named path"
 [ -n "$(git status --porcelain b.md)" ] || fail "an unnamed file was touched"
+[ "$(git diff --cached --name-only)" = staged.md ] || fail "an unnamed staged file did not stay staged"
 echo "commit-if-green.test: OK"
