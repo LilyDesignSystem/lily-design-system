@@ -118,6 +118,7 @@ const composedPages = [
     "/contact-form",
     "/dashboard",
     "/dialog-flow",
+    "/drill-nav",
     "/file-upload-form",
     "/navigation-and-menus",
     "/page-layout",

@@ -5,6 +5,11 @@
 
 export const PAGES = [
     {
+        slug: "drill-nav",
+        title: "Drill navigation",
+        description: "A drawer whose levels open one at a time, with a way back",
+    },
+    {
         slug: "funding",
         title: "Funding",
         description:

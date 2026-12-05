@@ -3122,7 +3122,7 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       the SvelteKit `/drill-nav` page in Chromium, both directions. Left: the same page and tests in the other example apps.
       2026-12-05: React, Vue and Angular have the page, with a browser test and axe. Solid waits: its example app installs the
       published `@lilydesignsystem/solid-headless` 0.1.1, which has no drill-nav, so add the page after the next publish.
-      Left: HTML, Nunjucks, Alpine, Blazor.
+      2026-12-05: HTML, Nunjucks, Alpine and Blazor have it too, with the same tests. Left: Solid only, after the next publish.
 - [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.

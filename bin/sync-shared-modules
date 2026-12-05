@@ -233,6 +233,7 @@ EXTRA_TARGETS = {
         "lily-design-system-alpine-headless/drill-nav.js",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillNav.razor.js",
         "lily-design-system-html-headless/components/drill-nav.html",
+        "lily-design-system-html-css-js-examples/assets/js/drill-nav.js",
     ],
     "drill-nav.test.ts": [
         "lily-design-system-svelte-headless/components/drill-nav.test.ts",

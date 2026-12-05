@@ -103,6 +103,7 @@ const composedPages = [
     "/contact-form.html",
     "/dashboard.html",
     "/dialog-flow.html",
+    "/drill-nav.html",
     "/logo-slot.html",
     "/filter.html",
     "/whole-card-link.html",

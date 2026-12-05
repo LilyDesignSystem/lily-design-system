@@ -72,6 +72,7 @@ lily-design-system-nunjucks-headless/components/drill-nav/drill-nav-controller.j
 lily-design-system-html-css-js-examples/assets/js/demo-patients.js
 lily-design-system-html-css-js-examples/assets/js/national-identifiers.js
 lily-design-system-html-css-js-examples/assets/js/clinical-format.js
+lily-design-system-html-css-js-examples/assets/js/drill-nav.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/demo-patients.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/national-identifiers.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js

@@ -63,6 +63,10 @@ export default function (eleventyConfig) {
         "../lily-design-system-nunjucks-date-time-picker/dist/index.js":
             "assets/js/date-time-picker.client.js",
         // The keyboard behaviour of the catalog's macros, so a demo page has the same keys a consumer gets.
+        "../lily-design-system-nunjucks-headless/components/drill-nav/drill-nav.js":
+            "assets/js/headless/drill-nav/drill-nav.js",
+        "../lily-design-system-nunjucks-headless/components/drill-nav/drill-nav-controller.js":
+            "assets/js/headless/drill-nav/drill-nav-controller.js",
         "../lily-design-system-nunjucks-headless/components/roving.js":
             "assets/js/headless/roving.js",
         "../lily-design-system-nunjucks-headless/components/tab-bar/tab-bar.js":
