@@ -1,6 +1,6 @@
 # A worked hazard log
 
-Three hazards of an assembled clinical screen, worked through, so a clinical safety lead can see where Lily's part ends. It is an
+Seven hazards of an assembled clinical screen, worked through, so a clinical safety lead can see where Lily's part ends. It is an
 **example to adapt, not a safety case**: no clinician has reviewed it, nothing here scores a likelihood or severity, and every
 owner is for your organisation to name. The people and records are invented.
 
@@ -71,6 +71,65 @@ included. It is evidence about an **example application**, not about your servic
 | Evidence            | `/handover` and its browser tests: nothing is announced as sent, and no field value reaches a URL, with and without its script.                                                                                    |
 | Residual risk       | Delivered is not read, and read is not acted on.                                                                                                                                                                   |
 | Owner               | Named by the deploying organisation                                                                                                                                                                                |
+
+## 4. A record list says "none known" beside an entry
+
+| Part                | Content                                                                                                                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hazardous situation | The status of an allergy, medicine or problem list is wrong or stale, the screen reads "none known", and an entry in it is missed.                                                                                                |
+| Lily control        | The entry stays, your words for the conflict replace the status words, and the list is marked `conflict` (HC-C17).                                                                                                                |
+| Host dependency     | Pass `conflictLabel`, translated; find out why the status and the entries disagree.                                                                                                                                               |
+| Evidence            | The tests the register cites. Server HTML does **not** meet the rule before its script runs in Svelte, React, Solid, Vue, Angular and Web Components. The decision to show both has not been confirmed by a clinical safety lead. |
+| Residual risk       | A reader sees the contradiction and still trusts the status, or reads the server HTML.                                                                                                                                            |
+| Affected releases   | Svelte, React, Vue and Nunjucks 0.9.0 to the fix, Angular and Web Components 0.10.0 on, Solid 0.1.0 on. Fixed in the releases below.                                                                                              |
+| Owner               | Named by the deploying organisation                                                                                                                                                                                               |
+
+## 5. An override reason is recorded against another alert
+
+| Part                | Content                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Hazardous situation | A clinician chooses a reason, the alert is replaced, and the reason is submitted for the new one.             |
+| Lily control        | `decision-support-card` never submits the reason chosen for another alert; `cardId` names the alert (HC-C15). |
+| Host dependency     | Give each alert its own `cardId`; check on the server that the reason is one that alert offers.               |
+| Evidence            | The tests the register cites.                                                                                 |
+| Residual risk       | A wrong but offered reason, chosen by habit.                                                                  |
+| Affected releases   | The same starting versions as hazard 4, Nunjucks apart.                                                       |
+| Owner               | Named by the deploying organisation                                                                           |
+
+## 6. A blank label hides that a result is preliminary
+
+| Part                | Content                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| Hazardous situation | A status label of spaces is treated as words, and a preliminary result shows with no warning. |
+| Lily control        | A label with no letter or number is not words, and the value is not shown (HC-C14).           |
+| Host dependency     | Supply real, translated words for every status.                                               |
+| Evidence            | The tests the register cites.                                                                 |
+| Residual risk       | Words that are there but wrong or misleading.                                                 |
+| Affected releases   | The same starting versions as hazard 4.                                                       |
+| Owner               | Named by the deploying organisation                                                           |
+
+## 7. A partial date is shown as another month or year
+
+| Part                | Content                                                                                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hazardous situation | In a locale with another calendar, "January 2026" is converted and read as a month that does not match the record.                                                                                                              |
+| Lily control        | `formatPartialDate` keeps the Gregorian calendar and names the era where a year or month falls in two of the locale's (HC-F9).                                                                                                  |
+| Host dependency     | Do not convert a partial date yourself; say which calendar a full date is in where it matters.                                                                                                                                  |
+| Evidence            | The tests the register cites; and from the published packages on 2026-12-05, `formatPartialDate("2026-01", "fa-IR")` gave the Persian month Dey 1404 in Svelte 0.13.1 and Solid 0.4.1, and January 2026 CE in 0.14.0 and 0.5.0. |
+| Residual risk       | A reader who expects their own calendar misreads the era.                                                                                                                                                                       |
+| Affected releases   | Svelte, React and Vue from 0.11.0, Angular from 0.12.0, Solid from 0.1.0.                                                                                                                                                       |
+| Owner               | Named by the deploying organisation                                                                                                                                                                                             |
+
+### Which releases hold the fixes for hazards 4 to 7
+
+First fixed: Svelte, React and Vue 0.14.0, Angular and Web Components 0.16.0, Nunjucks 0.13.0, Solid 0.5.0, and
+`LilyDesignSystem.Blazor.Headless` 0.12.0. On 2026-12-05 the published npm and NuGet packages were read: the fixed versions
+carry the new names (`conflictLabel`, `cardId`, the word test) and the versions before do not. Nunjucks has no `cardId`.
+That is a reading of the files, not a run, except for the date example above. React 0.13.1 and Web Components 0.15.1 were run
+with the faults on 2026-11-25. Alpine was not checked, and which Blazor version first had each fault was not established.
+
+**On 2026-12-05 npm's `latest` tag still named the affected versions** (Svelte, React and Vue 0.13.1, Angular and Web
+Components 0.15.1, Nunjucks 0.12.0, Solid 0.4.1): the fixes are under `next`. Ask for the version you need by number.
 
 ---
 

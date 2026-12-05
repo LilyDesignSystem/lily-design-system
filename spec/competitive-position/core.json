@@ -122,7 +122,7 @@
     "matrixRows": 40,
     "matrixCellsFilled": 0,
     "matrixCells": 222,
-    "e2eBrowsersRun": [
+    "e2eBrowsersConfigured": [
       "chromium",
       "firefox",
       "webkit"

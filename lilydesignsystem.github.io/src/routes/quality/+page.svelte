@@ -20,7 +20,7 @@
   </ol>
   <h2>Where the candidates stand</h2>
   <p>Keyboard and ARIA-state tests in all eight libraries: 40 of 40. End-to-end in all three browsers: 40 of 40. Screen-reader row filled: 0 of 40. All three: 0.</p>
-  <p>Why none has met them: the <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md">screen-reader matrix</a> has 0 of 222 cells filled, because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed. The end-to-end suites run in Chromium, Firefox, WebKit.</p>
+  <p>Why none has met them: the <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md">screen-reader matrix</a> has 0 of 222 cells filled, because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed. The end-to-end suites are configured to run in Chromium, Firefox, WebKit.</p>
 </section>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->

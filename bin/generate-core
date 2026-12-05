@@ -385,7 +385,7 @@ const counts = {
   matrixRows: candidates.filter((c) => c.screenReader.row !== null).length,
   matrixCellsFilled: Object.values(MATRIX_ROWS).reduce((n, r) => n + MATRIX_COLUMNS.filter((col) => r.cells[col]).length, 0),
   matrixCells: Object.keys(MATRIX_ROWS).length * MATRIX_COLUMNS.length,
-  e2eBrowsersRun: BROWSERS.filter((b) => APP_INFO.some((a) => a.browsers.includes(b))),
+  e2eBrowsersConfigured: BROWSERS.filter((b) => APP_INFO.some((a) => a.browsers.includes(b))),
 };
 
 // ---------- the Core-loss gate ----------
@@ -415,7 +415,7 @@ function whyNone() {
   const r = [];
   if (counts.matrixCellsFilled === 0) r.push("the screen-reader matrix has no recorded results, so criterion (c) fails for every candidate");
   else if (counts.screenReader === 0) r.push("no candidate has a full screen-reader row, so criterion (c) fails for every candidate");
-  const unrun = BROWSERS.filter((b) => !counts.e2eBrowsersRun.includes(b));
+  const unrun = BROWSERS.filter((b) => !counts.e2eBrowsersConfigured.includes(b));
   if (unrun.length) r.push(`no e2e suite runs in ${unrun.map((b) => BROWSER_LABEL[b]).join(" or ")}, so criterion (b) fails for every candidate`);
   else if (counts.e2e === 0) r.push("no candidate has e2e coverage in all three browsers");
   if (counts.keyboard === 0) r.push("no candidate has keyboard and ARIA-state tests in all eight libraries");
@@ -461,7 +461,7 @@ function renderCoreMd(date) {
   L.push("A candidate enters Core only when all three hold:");
   L.push("");
   L.push("- **(a) Keyboard and ARIA-state tests in all eight libraries** (" + LIBRARIES.map((l) => LIBRARY_LABEL[l]).join(", ") + "). Heuristic: the component's own test file(s) in that library send a key event (a `KeyboardEvent`, `fireEvent.keyDown`, `user.keyboard`, `trigger(\"keydown\")`, `browser.keys`, Playwright `press`, or bUnit `KeyDown`) **and** contain a line that names an `aria-*` attribute together with an assertion or query. In Blazor the key half is also waived for a component with no key handler or `.razor.js` of its own, because bUnit runs no browser, and for Nunjucks `dialog` and `alert-dialog`, which are bare native dialogs with no script. The ARIA half is waived when `AGENTS.md` says the native element needs none. The key half is waived when the component's `AGENTS.md` says it has no keyboard interactions. File level, not test level, so it is a floor, not proof.");
-  L.push("- **(b) e2e in Chromium, Firefox and WebKit.** A Playwright spec that covers the component (its `e2e/components/<slug>.spec.ts`, or a spec naming its route or class hook) runs in an app whose config has a project for each browser.");
+  L.push("- **(b) e2e configured for Chromium, Firefox and WebKit.** Configured, not executed: this reads the configs and specs, and records no run results. A Playwright spec that covers the component (its `e2e/components/<slug>.spec.ts`, or a spec naming its route or class hook) runs in an app whose config has a project for each browser.");
   L.push(`- **(c) Its row of the [screen-reader matrix](screen-reader-matrix.md) filled** with \`pass\` or \`minor\` in all six combinations: ${MATRIX_COLUMNS.join(", ")}. An empty cell, a \`fail\`, or no row fails (c).`);
   L.push("");
   L.push("## Counts");
@@ -469,13 +469,13 @@ function renderCoreMd(date) {
   L.push("| Criterion | Candidates meeting it |");
   L.push("| --- | --- |");
   L.push(`| (a) keyboard and ARIA-state tests, all eight libraries | ${counts.keyboard} of ${counts.candidates} |`);
-  L.push(`| (b) e2e in Chromium, Firefox and WebKit | ${counts.e2e} of ${counts.candidates} |`);
+  L.push(`| (b) e2e configured for Chromium, Firefox and WebKit | ${counts.e2e} of ${counts.candidates} |`);
   L.push(`| (c) screen-reader row filled, six combinations | ${counts.screenReader} of ${counts.candidates} |`);
   L.push(`| All three (Core) | ${counts.core} of ${counts.candidates} |`);
   L.push("");
   L.push("Per library, candidates meeting (a): " + LIBRARIES.map((l) => `${LIBRARY_LABEL[l]} ${counts.keyboardPerLibrary[l]}`).join(", ") + ".");
   L.push("");
-  L.push(`Browsers any e2e app runs: ${browserList(counts.e2eBrowsersRun)}. Screen-reader matrix cells with any result: ${counts.matrixCellsFilled} of ${counts.matrixCells}. Candidates with a matrix row: ${counts.matrixRows} of ${counts.candidates}.`);
+  L.push(`Browsers any e2e app is configured to run: ${browserList(counts.e2eBrowsersConfigured)}. Screen-reader matrix cells with any result: ${counts.matrixCellsFilled} of ${counts.matrixCells}. Candidates with a matrix row: ${counts.matrixRows} of ${counts.candidates}.`);
   L.push("");
   L.push("## Candidates");
   L.push("");
@@ -613,7 +613,7 @@ function renderAcr(date) {
   L.push("- A cell reads \"Supports\" only when every candidate has the linked evidence for that criterion; it reads \"Partially Supports\" or \"Does Not Support\" only from a recorded screen-reader failure. Everything else reads \"Not Evaluated\", even where partial automated evidence exists, because automated tests evaluate a minority of any success criterion.");
   L.push("- WCAG 2.2 removed 4.1.1 Parsing as obsolete, so it is not reported.");
   L.push("");
-  L.push("**Evaluation Methods Used:** Automated only, so far. Per-library unit suites (keyboard and ARIA-state tests, found by the heuristic in [docs/core.md](core.md#entry-criteria)); Playwright e2e in the example apps (Chromium, Firefox, and WebKit for the cross-browser suites; see [docs/supported-browsers.md](supported-browsers.md)); an axe-core sweep of every component demo page in the SvelteKit app (`e2e/axe-catalog.spec.ts`, WCAG 2.0/2.1 A+AA and 2.2 AA rule sets), which is not used as evidence for any cell below because an axe pass shows the absence of the defects axe detects, not conformance. The [screen-reader matrix](screen-reader-matrix.md) has no results recorded.");
+  L.push(`**Evaluation Methods Used:** Automated only, so far. Per-library unit suites (keyboard and ARIA-state tests, found by the heuristic in [docs/core.md](core.md#entry-criteria)); Playwright e2e in the example apps (configured for ${browserList(counts.e2eBrowsersConfigured)}, read from each app's Playwright config; this report records no run results, so a configured browser is not evidence that a suite ran or passed in it; see [docs/supported-browsers.md](supported-browsers.md)); an axe-core sweep of every component demo page in the SvelteKit app (\`e2e/axe-catalog.spec.ts\`, WCAG 2.0/2.1 A+AA and 2.2 AA rule sets), which is not used as evidence for any cell below because an axe pass shows the absence of the defects axe detects, not conformance. The [screen-reader matrix](screen-reader-matrix.md) has no results recorded.`);
   L.push("");
   L.push("## Applicable Standards/Guidelines");
   L.push("");
@@ -700,7 +700,7 @@ function renderPage() {
   L.push(`  <p>Keyboard and ARIA-state tests in all eight libraries: ${counts.keyboard} of ${counts.candidates}. End-to-end in all three browsers: ${counts.e2e} of ${counts.candidates}. Screen-reader row filled: ${counts.screenReader} of ${counts.candidates}. All three: ${counts.core}.</p>`);
   const srWhy = counts.matrixCellsFilled === 0 ? ", because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed" : "";
   const noRow = counts.matrixRows < counts.candidates ? ` ${counts.candidates - counts.matrixRows} candidates have no row in the matrix yet.` : "";
-  L.push(`  <p>${core.length ? "Screen-reader evidence" : "Why none has met them"}: the <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md">screen-reader matrix</a> has ${counts.matrixCellsFilled} of ${counts.matrixCells} cells filled${srWhy}.${noRow} The end-to-end suites run in ${h(browserList(counts.e2eBrowsersRun))}${counts.e2eBrowsersRun.length < BROWSERS.length ? " only" : ""}.</p>`);
+  L.push(`  <p>${core.length ? "Screen-reader evidence" : "Why none has met them"}: the <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md">screen-reader matrix</a> has ${counts.matrixCellsFilled} of ${counts.matrixCells} cells filled${srWhy}.${noRow} The end-to-end suites are configured to run in ${h(browserList(counts.e2eBrowsersConfigured))}${counts.e2eBrowsersConfigured.length < BROWSERS.length ? " only" : ""}.</p>`);
   L.push("</section>");
   L.push("");
   L.push("<!-- svelte-ignore a11y_no_noninteractive_tabindex -->");

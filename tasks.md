@@ -2534,13 +2534,17 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
 - [ ] **P50-T6 A shared table of state transitions.** Each rule's transitions and expected outcome, driven by each framework's own update,
       beginning with T1 to T4; published per runtime and package version. Add the conflicting list and the stale reason to the worked
       hazard log, and ids to `spec/healthcare-ui/requirements.md`. Verify: each planted defect fails in each runtime that has the part.
-- [ ] **P50-T7 Say which published versions are affected.** Check the distributed packages for T1 to T5, and record affected and fixed
+- [x] **P50-T7 Say which published versions are affected.** Check the distributed packages for T1 to T5, and record affected and fixed
       versions in the changelogs. Verify: from the registry tarballs.
       _(2026-11-25, from the registry's tarballs. Run in Chromium: React 0.13.1 (T2, T3, T4, T5) and Web Components 0.15.1 (T1, T3).
       Found in the code of the rest, not run: every version with the clinical components, so Svelte, React, Vue from 0.9.0, Angular and
       Web Components from 0.10.0, Nunjucks from 0.9.0 (T2, T4) and Solid from 0.1.0; T5 from Svelte, React, Vue 0.11.0, Angular 0.12.0
       and Solid 0.1.0. None of them has the withheld and withdrawn rules of P49-T2 either. Blazor and Alpine not checked. Left: the
       changelogs, with the fixed versions, at the release.)_
+      _(2026-12-05: the changelogs name affected and first versions since `faac44997`; the published packages were then
+      read: the fixed versions carry the changes and the ones before do not, Blazor 0.11.1 against 0.12.0 included, and the
+      partial-date fault was run from the Svelte and Solid tarballs. Alpine not checked. npm's `latest` still names the
+      affected versions: promoting is the maintainer's call.)_
 
 ### Examples, privacy and release
 
@@ -2768,8 +2772,11 @@ T6 are props the types accept that lose meaning in text. The order the audit giv
       history at the commit that deleted it) confirms the fix and asks to extend the regression to blank and valid tall-man segments.
 - [x] **P55-T6a The duration recipe throws on fractional seconds.** _(Done 2026-11-27: the guide's recipe splits fractional seconds into milliseconds and returns the sign apart; `shared/duration-recipe.test.ts` runs it as written with `PT1.5S`, `PT1,5S` and `-PT90M`.)_ `Intl.DurationFormat` takes integer fields: give the recipe
       `milliseconds` (and smaller) and an explicit sign. Verify: `PT1.5S`, a decimal comma, `-PT90M`, run as written.
-- [ ] **P55-T7 One evidence account.** The ACR says Chromium only while Core counts cross-engine runs: generate both from the same
+- [x] **P55-T7 One evidence account.** The ACR says Chromium only while Core counts cross-engine runs: generate both from the same
       evidence, configured apart from executed. Add T2 to T5 to the worked hazard log with an owner and the affected release.
+      _(2026-12-05: `bin/generate-core` now writes both the report's methods line and Core's counts from the Playwright
+      configs, and says that is what is configured, with no run recorded. Hazards 4 to 7 of the worked log are T2 to T5, with
+      owner and affected releases.)_
 
 ## Phase 56 — .NET MAUI (2026-11-26)
 

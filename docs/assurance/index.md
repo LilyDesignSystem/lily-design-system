@@ -58,7 +58,8 @@ registry's own tooling for NuGet. Keep it with the release it describes.
 ## Clinical safety support
 
 [A worked hazard log](hazard-log-example.md): a wrong-patient action, a withdrawn result read as current, and a handover believed
-delivered, each with Lily's control, what depends on you, the evidence and what is left.
+delivered, and four faults fixed in the 2026-11-27 release with the versions they affect, each with Lily's control, what
+depends on you, the evidence and what is left.
 
 If your service is health or care software, you probably have a clinical risk management process and a safety officer.
 Lily cannot do that work for you, but it can help you with the hazards that come from the interface. Put these in your

@@ -22,7 +22,7 @@ Core is drawn from the 40 interactive components an external audit would look at
 
 Keyboard and ARIA-state tests in all eight libraries: 40 of 40. End-to-end in all three browsers: 40 of 40. Screen-reader row filled: 0 of 40. All three: 0.
 
-Why none has met them: the [screen-reader matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) has 0 of 222 cells filled, because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed. The end-to-end suites run in Chromium, Firefox, WebKit.
+Why none has met them: the [screen-reader matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) has 0 of 222 cells filled, because no one has yet run the components with a screen reader and recorded the result, and this project does not record results it has not observed. The end-to-end suites are configured to run in Chromium, Firefox, WebKit.
 
 ## Candidates
 
