@@ -154,6 +154,13 @@ that Swift and Kotlin prove through the shared vectors (tasks.md P49-T14). HC-I2
 in Svelte and Web Components; it found that the Web Components views left the identifier in the host element's `value`
 attribute, now removed once read.
 
+**HC-C17 by rendering mode** (tasks.md P55-T4). Tested: the mounted page in Svelte, React, Solid, Vue, Angular and Web
+Components; the server output of Nunjucks; the component render of Blazor. **Not met in server HTML before its script runs**
+in Svelte, React, Solid, Vue, Angular and Web Components: they read the entries from the page, so a page that is still
+loading, has no script, or is printed without one shows the status as given, "none known" beside the entries included. A
+server-rendered app that may hold a conflict must decide it before rendering, and pass the words for the conflict as the
+status words. In HTML and Alpine the markup is the app's own.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
