@@ -8,16 +8,16 @@ This component manages keyboard navigation between tree items using ArrowDown, A
 
 - Renders a `<ul>` element with `role="tree"` for semantic tree structure
 - Uses `aria-label` for an accessible name describing the tree
-- Maintains a `treeRef` via `$state` and `bind:this` to query tree items for keyboard navigation
+- Maintains a `treeRef` via `ref()` and a template ref to query tree items for keyboard navigation
 - Handles keyboard navigation via an `onkeydown` handler that queries all `[role='treeitem']` elements
 - ArrowDown/ArrowUp navigate between items with wrapping; Home/End jump to first/last item
 - Spreads `restProps` onto the `<ul>` for consumer customization
-- Svelte 5 patterns: `$state` for the element reference
+- `ref()` for the element reference
 
 ## Props
 
 - `label`: string (required) -- accessible name for the tree via `aria-label`
-- `children`: Snippet (required) -- tree item elements with `role="treeitem"` to render inside the list
+- default slot (required) -- tree item elements with `role="treeitem"` to render inside the list
 - `...restProps`: unknown -- additional attributes spread onto the `<ul>` element
 
 ## Usage

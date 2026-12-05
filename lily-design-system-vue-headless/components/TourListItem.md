@@ -20,7 +20,7 @@ This component is designed to be placed inside a TourList container. The consume
 - `stepNumber`: number (optional) -- 1-based step number (e.g. 1, 2, 3)
 - `totalSteps`: number (optional) -- total number of steps in the tour
 - `stepTemplate`: string (optional) -- the step's whole name, e.g. `"{label} (Step {step} of {total})"`
-- `children`: Snippet (required) -- step content
+- default slot (required) -- step content
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`
 
 ## Usage

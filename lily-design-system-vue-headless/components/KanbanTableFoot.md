@@ -4,7 +4,7 @@ The footer section of a KanbanTable, rendered as a `<tfoot>` element. Contains K
 
 ## Props
 
-- `children`: Snippet (required) -- KanbanTableRow elements with footer cells
+- default slot (required) -- KanbanTableRow elements with footer cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tfoot>`
 
 ## Usage

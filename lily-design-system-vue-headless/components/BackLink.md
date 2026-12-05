@@ -16,7 +16,7 @@ Back links are especially important in mobile and multi-step interfaces, helping
 
 - `href`: string (required) -- the URL to navigate back to
 - `label`: string (optional, default: undefined) -- accessible label override via `aria-label`
-- `children`: Snippet (required) -- the link text/content
+- default slot (required) -- the link text/content
 - `...restProps`: Any additional HTML attributes spread onto the `<a>`
 
 ## Usage

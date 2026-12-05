@@ -8,7 +8,7 @@ The component supports bindable value state, required and disabled attributes, a
 
 - Renders a single `<input>` element with the specified `type` attribute.
 - Uses `aria-label` for accessible naming since there is no built-in visible `<label>` element.
-- The `value` prop uses `$bindable("")` for two-way binding of the input text.
+- Two-way binding of `value` with `v-model`
 - The `type` prop defaults to `"text"` but accepts any valid HTML input type string.
 - Supports native `required` and `disabled` attributes.
 - Spreads `restProps` onto the `<input>` for consumer customization (e.g., `placeholder`, `maxlength`, `pattern`).

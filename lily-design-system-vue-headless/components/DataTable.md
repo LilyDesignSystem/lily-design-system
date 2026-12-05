@@ -8,7 +8,7 @@ Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTa
 
 - `label`: string (required) -- accessible name describing the table content, applied via `aria-label`
 - `caption`: string (optional) -- visible caption text displayed above the table
-- `children`: Snippet (required) -- DataTableHead, DataTableBody, DataTableFoot elements
+- default slot (required) -- DataTableHead, DataTableBody, DataTableFoot elements
 - `...restProps`: unknown -- additional attributes spread onto the `<table>`
 
 ## Usage

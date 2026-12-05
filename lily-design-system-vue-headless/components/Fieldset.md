@@ -15,7 +15,7 @@ The component supports a `disabled` prop that disables all child form controls a
 
 - `legend`: string (required) -- text for the `<legend>` element describing the group
 - `disabled`: boolean (default: false) -- whether all controls in the fieldset are disabled
-- `children`: Snippet (required) -- grouped form controls
+- default slot (required) -- grouped form controls
 
 ## Usage
 

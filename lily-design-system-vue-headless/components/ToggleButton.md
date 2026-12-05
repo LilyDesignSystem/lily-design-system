@@ -7,7 +7,7 @@ Use it for an action that stays on, such as Bold, Italic, Mute or Favourite, oft
 ## Implementation Notes
 
 - Renders a `<button type="button">` element with `aria-pressed` for toggle button semantics (no `role`)
-- Uses `$bindable()` for the `pressed` prop enabling two-way data binding with `bind:pressed`
+- Two-way binding of `pressed` with `v-model:pressed`
 - Click handler toggles `pressed` when not disabled
 - Custom `onkeydown` handler processes the Space key to toggle state, with `preventDefault()` to avoid scrolling
 - The `type="button"` prevents accidental form submission
@@ -17,7 +17,7 @@ Use it for an action that stays on, such as Bold, Italic, Mute or Favourite, oft
 ## Props
 
 - `label`: string (required) -- accessible name applied via `aria-label`
-- `pressed`: boolean (default: false) -- whether the toggle is on, bindable with `bind:pressed`
+- `pressed`: boolean (default: false) -- whether the toggle is on, bindable with `v-model:pressed`
 - `disabled`: boolean (default: false) -- whether the toggle is disabled
 - `...restProps`: spread onto the `<button>` element
 

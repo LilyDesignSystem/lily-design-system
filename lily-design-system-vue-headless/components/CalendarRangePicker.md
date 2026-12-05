@@ -14,7 +14,7 @@ This headless component renders a `<div>` with `role="group"` and an accessible 
 ## Props
 
 - `label`: string (required) -- accessible name describing the picker purpose, applied via `aria-label`
-- `children`: Snippet (required) -- the calendar grid content including date cells and navigation controls
+- default slot (required) -- the calendar grid content including date cells and navigation controls
 
 ## Usage
 

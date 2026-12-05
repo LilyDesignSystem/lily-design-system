@@ -10,15 +10,15 @@ This component is useful for progressive disclosure patterns such as FAQ section
 - The button uses `aria-expanded` and `aria-controls` to communicate state to assistive technologies
 - The content region uses `role="region"` with `aria-label` matching the button label
 - A unique `contentId` is generated using `Math.random()` for the `aria-controls`/`id` link
-- Uses Svelte 5 `$bindable()` for two-way binding on the `expanded` prop
-- Content is conditionally rendered with `{#if expanded}`, removing it from the DOM when collapsed
-- Uses Svelte 5 Snippet for the `children` prop
+- Two-way binding of `expanded` with `v-model:expanded`
+- Content is conditionally rendered with `v-if="expanded"`, removing it from the DOM when collapsed
+- Takes the default slot
 
 ## Props
 
 - `label`: string (required) -- button text and accessible name for both the button and the content region
 - `expanded`: boolean (default: false) -- bindable boolean controlling whether the content is visible
-- `children`: Snippet (required) -- expandable content rendered when expanded is true
+- default slot (required) -- expandable content rendered when expanded is true
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
 
 ## Usage

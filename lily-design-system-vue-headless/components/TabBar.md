@@ -7,7 +7,7 @@ Compound component: use with TabBarButton.
 ## Props
 
 - `label`: string (required) -- accessible name applied via `aria-label`
-- `children`: Snippet (required) -- TabBarButton elements
+- default slot (required) -- TabBarButton elements
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 
 ## Usage

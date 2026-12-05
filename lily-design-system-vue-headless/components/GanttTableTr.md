@@ -4,7 +4,7 @@ A single row within a GanttTable grid. Renders as a `<tr>` containing GanttTable
 
 ## Props
 
-- `children`: Snippet (required) -- GanttTableTD cells and header cells for this row
+- default slot (required) -- GanttTableTD cells and header cells for this row
 - `...restProps`: unknown -- additional attributes spread onto the `<tr>`
 
 ## Usage

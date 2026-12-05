@@ -7,7 +7,7 @@ This component is useful in applications that need custom file operation interfa
 ## Implementation Notes
 
 - Conditionally renders a `<dialog open>` element only when `open` is true
-- Uses `$bindable()` on the `open` prop for two-way state binding
+- Two-way binding of `open` with `v-model:open`
 - Uses the native `<dialog>` HTML element with the `open` attribute
 - Sets `tabindex="-1"` to allow the dialog to receive focus programmatically
 - Escape key handler sets `open` to `false`
@@ -16,8 +16,8 @@ This component is useful in applications that need custom file operation interfa
 ## Props
 
 - `label`: string (required) -- accessible name for the dialog, applied as `aria-label`
-- `open`: boolean (default: false) -- whether the dialog is visible, bindable via `bind:open`
-- `children`: Snippet (required) -- dialog content
+- `open`: boolean (default: false) -- whether the dialog is visible, bindable via `v-model:open`
+- default slot (required) -- dialog content
 
 ## Usage
 

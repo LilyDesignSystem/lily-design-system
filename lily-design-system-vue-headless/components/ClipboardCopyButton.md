@@ -12,7 +12,7 @@ The component tracks a `copied` state that automatically resets after 2 seconds.
 | label        | string                   | required  | Accessible label for the copy button via aria-label |
 | onsuccess    | () => void               | undefined | Callback invoked after a successful copy            |
 | onerror      | (error: unknown) => void | undefined | Callback invoked if the copy fails                  |
-| children     | Snippet                  | undefined | Optional custom button content                      |
+| default slot | slot                     | undefined | Optional custom button content                      |
 | ...restProps | HTML attributes          | —         | Spread onto the `<button>`                          |
 
 ## Usage

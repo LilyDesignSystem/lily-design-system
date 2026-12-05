@@ -14,10 +14,10 @@ like 15 or 45 degrees.
 ## Implementation Notes
 
 - Built on native `<input type="range">` for inherent slider behavior
-- Uses `$bindable()` for two-way value binding
+- Two-way binding of the value with `v-model`
 - `aria-valuetext` provides human-readable angle text (e.g., "90") for screen readers
 - Customizable suffix via `valueTextSuffix` prop (default "°", can be " degrees" etc.)
-- `$derived()` computes valueText reactively from value and suffix
+- `computed()` computes valueText reactively from value and suffix
 
 ## Props
 

@@ -4,7 +4,7 @@ The header section of a CalendarTable, rendered as a `<thead>` element. Contains
 
 ## Props
 
-- `children`: Snippet (required) -- CalendarTableRow elements with header cells
+- default slot (required) -- CalendarTableRow elements with header cells
 - `...restProps`: unknown -- additional attributes spread onto the `<thead>`
 
 ## Usage

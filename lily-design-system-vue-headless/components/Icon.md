@@ -17,7 +17,7 @@ This component is useful in buttons, menus, toolbars, and navigation where visua
 
 - `label`: string (optional) -- accessible name announced by screen readers for meaningful icons
 - `decorative`: boolean (default: false) -- when true, hides the icon from assistive technology and removes the img role
-- `children`: Snippet (required) -- the icon content (text, SVG, or other markup)
+- default slot (required) -- the icon content (text, SVG, or other markup)
 - `...restProps`: unknown -- additional attributes spread onto the `<span>` element
 
 ## Usage

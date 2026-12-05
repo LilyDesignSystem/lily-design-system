@@ -6,7 +6,7 @@ A single day cell within a CalendarTable grid. Renders as a `<td>` with `role="g
 
 - `selected`: boolean (default: false) -- whether this day cell is selected
 - `today`: boolean (default: false) -- whether this day cell represents today's date
-- `children`: Snippet (required) -- day content, typically the day number
+- default slot (required) -- day content, typically the day number
 - `...restProps`: unknown -- additional attributes spread onto the `<td>`
 
 ## Usage

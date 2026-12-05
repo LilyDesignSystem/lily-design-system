@@ -6,7 +6,7 @@ A Kanban table data cell is a single cell within a KanbanTableRow, rendered as a
 
 - `active`: boolean (optional, default false) -- marks the cell as currently active/selected
 - `label`: string (optional) -- accessible name for the cell via `aria-label`
-- `children`: Snippet (optional) -- cell content such as task cards or text
+- default slot (optional) -- cell content such as task cards or text
 - `...restProps`: unknown -- additional attributes spread onto the `<td>`
 
 ## Usage

@@ -14,7 +14,7 @@ This is a compound component: use with AvatarImage for photo avatars and AvatarT
 ## Props
 
 - `alt`: string (required) -- accessible description of the person, used as `aria-label`
-- `children`: Snippet (required) -- AvatarImage and/or AvatarText elements
+- default slot (required) -- AvatarImage and/or AvatarText elements
 - `...restProps`: any -- additional HTML attributes spread onto the outer `<span>`
 
 ## Usage

@@ -7,7 +7,7 @@ The component renders as a `div` with `role="slider"` and full keyboard navigati
 ## Implementation Notes
 
 - Renders a `<div>` with `role="slider"` since there is no native dial HTML element
-- Uses `$bindable()` on the `value` prop for two-way binding with the parent
+- Two-way binding of `value` with `v-model`
 - Internal `clamp()` function ensures the value always stays within the `min`/`max` range
 - Keyboard handler supports both fine (arrow keys) and coarse (Shift+arrow) adjustment
 - Home and End keys jump directly to `min` and `max` bounds

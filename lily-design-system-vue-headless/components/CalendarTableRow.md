@@ -4,7 +4,7 @@ A single row within a CalendarTable grid. Renders as a `<tr>`, containing Calend
 
 ## Props
 
-- `children`: Snippet (required) -- CalendarTableTD cells for this row
+- default slot (required) -- CalendarTableTD cells for this row
 - `...restProps`: unknown -- additional attributes spread onto the `<tr>`
 
 ## Usage

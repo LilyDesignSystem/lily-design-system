@@ -13,7 +13,7 @@ A Gantt table data cell is a single cell within a GanttTableTr representing a ti
 ## Props
 
 - `active`: boolean (default: `false`) -- whether this cell represents an active time period for the task
-- `children`: Snippet (optional) -- cell content such as bar indicators or duration text
+- default slot (optional) -- cell content such as bar indicators or duration text
 - `...restProps`: unknown -- additional attributes spread onto the `<td>`
 
 ## Usage

@@ -2,14 +2,14 @@
 
 A theme select is a headless component that allows users to switch between different visual themes or color schemes using a native `<select>` dropdown. It is commonly used to offer light, dark, high-contrast, or other visual modes, enhancing personalization and accessibility by letting users adapt the interface to their preferences or environment.
 
-The consumer provides ThemeSelectOption elements as children to define the available themes. The component uses `aria-label` for accessible naming and supports two-way binding on the selected theme via Svelte 5 `$bindable()`.
+The consumer provides ThemeSelectOption elements as children to define the available themes. The component uses `aria-label` for accessible naming and supports two-way binding of the selected theme with `v-model`.
 
 ## Implementation Notes
 
 - Renders a single `<select>` element containing ThemeSelectOption children
 - Uses `aria-label` for accessible naming instead of a visible `<label>` element
-- Uses Svelte 5 `$bindable()` for two-way binding on the `value` prop
-- Uses Svelte 5 Snippet for the `children` prop to render ThemeSelectOption elements
+- Two-way binding of `value` with `v-model`
+- Takes the default slot to render ThemeSelectOption elements
 - The consumer is responsible for applying the selected theme value to the page (e.g., setting a CSS class or data attribute on the document)
 - Spreads `restProps` onto the select element for consumer extensibility
 - Compound component: pair with ThemeSelectOption for each theme choice
@@ -18,7 +18,7 @@ The consumer provides ThemeSelectOption elements as children to define the avail
 
 - `label`: string (required) -- accessible name applied via `aria-label`
 - `value`: string (default: "") -- bindable string representing the currently selected theme
-- `children`: Snippet (required) -- ThemeSelectOption elements representing available themes
+- default slot (required) -- ThemeSelectOption elements representing available themes
 - `...restProps`: unknown -- additional attributes spread onto the select element
 
 ## Usage

@@ -4,7 +4,7 @@ A Kanban table row is a single row within a KanbanTable grid. Renders as a `<tr>
 
 ## Props
 
-- `children`: Snippet (required) -- KanbanTableTD cells and header cells
+- default slot (required) -- KanbanTableTD cells and header cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tr>`
 
 ## Usage

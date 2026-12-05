@@ -9,7 +9,7 @@ Compound component: use with PaginationList and PaginationListItem.
 ## Props
 
 - `label`: string (required) -- accessible name for the navigation landmark
-- `children`: Snippet (required) -- PaginationList element
+- default slot (required) -- PaginationList element
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>`
 
 ## Usage

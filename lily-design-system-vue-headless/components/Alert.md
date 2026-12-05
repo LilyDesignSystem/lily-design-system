@@ -29,7 +29,7 @@ emphasis without assuming a heading level.
 - `heading`: string (optional) -- heading text for the alert
 - `role`: "alert" | "status" (default: "alert") -- ARIA role
 - `live`: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness
-- `children`: Snippet (required) -- the alert content
+- default slot (required) -- the alert content
 - `...restProps`: Any additional HTML attributes spread onto the `<div>`
 
 ## Usage

@@ -8,13 +8,13 @@ The semantic `<header>` element helps assistive technologies identify the header
 
 - Renders a single `<header>` element as a semantic landmark
 - Uses an optional `aria-label` to provide an accessible name, which is helpful when a page has multiple header regions
-- Uses Svelte 5 Snippet for the `children` prop
+- Takes the default slot
 - Spreads `restProps` onto the header element for consumer extensibility
 
 ## Props
 
 - `label`: string (default: undefined) -- optional accessible name applied via `aria-label`, useful for distinguishing multiple headers
-- `children`: Snippet (required) -- content rendered inside the header element
+- default slot (required) -- content rendered inside the header element
 - `...restProps`: unknown -- additional attributes spread onto the header element
 
 ## Usage

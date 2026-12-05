@@ -8,7 +8,7 @@ Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot, Ga
 
 - `label`: string (required) -- accessible name describing the Gantt table content, applied via `aria-label`
 - `caption`: string (optional) -- visible caption text displayed above the table
-- `children`: Snippet (required) -- GanttTableHead, GanttTableBody, GanttTableTfoot elements
+- default slot (required) -- GanttTableHead, GanttTableBody, GanttTableTfoot elements
 - `...restProps`: unknown -- additional attributes spread onto the `<table>`
 
 ## Usage

@@ -8,7 +8,6 @@ This headless table component renders a semantic `<table>` element with an acces
 
 - Renders as a semantic `<table>` element with `aria-label` for accessible naming
 - All content (thead, tbody, tfoot, caption, colgroup, etc.) is provided through the `children` snippet
-- Uses Svelte 5 `$props()` for prop destructuring with rest props spread
 - Consumers are responsible for proper `<th scope="col">` and `<th scope="row">` attributes
 - Consumers may add `<caption>` for a visible table title
 - No built-in sorting, filtering, or pagination; consumers implement these as needed
@@ -16,7 +15,7 @@ This headless table component renders a semantic `<table>` element with an acces
 ## Props
 
 - `label`: string (required) -- accessible label for the table via `aria-label`
-- `children`: Snippet (required) -- table content including thead, tbody, tfoot, etc.
+- default slot (required) -- table content including thead, tbody, tfoot, etc.
 - `...restProps`: any -- additional HTML attributes spread onto the `<table>` element
 
 ## Usage

@@ -22,7 +22,7 @@ import DontListItem from "./DontListItem.vue";
 
 | Prop           | Type            | Default  | Description                      |
 | -------------- | --------------- | -------- | -------------------------------- |
-| `children`     | `Snippet`       | required | The discouraged-practice content |
+| default slot   | slot            | required | The discouraged-practice content |
 | `...restProps` | HTML attributes | —        | Spread onto the `<li>` element   |
 
 ## Data attributes

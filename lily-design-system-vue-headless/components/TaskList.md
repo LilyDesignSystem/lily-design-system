@@ -26,7 +26,7 @@ task items as `<li>` children through the children snippet.
 ## Props
 
 - `label`: string (required) -- accessible label via aria-label
-- `children`: Snippet -- task items (should be `<li>` elements)
+- default slot -- task items (should be `<li>` elements)
 - `...restProps`: Any additional HTML attributes spread onto the `<ul>`
 
 ## Usage

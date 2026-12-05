@@ -15,7 +15,7 @@ Must be placed inside a BreadcrumbNav container, which provides the `<nav>` navi
 
 ## Props
 
-- `children`: Snippet (required) -- BreadcrumbListItem elements
+- default slot (required) -- BreadcrumbListItem elements
 - `...restProps`: unknown -- additional attributes spread onto the `<ol>`
 
 ## Usage

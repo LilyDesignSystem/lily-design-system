@@ -8,7 +8,7 @@ This component is useful for scheduling interfaces, event creation forms, appoin
 
 - Renders a single `<input type="datetime-local">` element with no wrapper
 - Uses `aria-label` for accessible naming instead of a visible `<label>` element
-- Uses Svelte 5 `$bindable()` for two-way binding on the `value` prop
+- Two-way binding of `value` with `v-model`
 - The browser provides the native datetime picker UI
 - Spreads `restProps` onto the input element for consumer extensibility
 

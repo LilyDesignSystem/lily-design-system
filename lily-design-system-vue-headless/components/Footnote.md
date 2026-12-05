@@ -8,13 +8,13 @@ This component renders as a semantic `<aside>` element with `role="note"`, givin
 
 - Renders as `<aside>` with `role="note"` for semantic supplementary content
 - The `id` prop serves double duty: it identifies the element for in-page linking and provides the `aria-label` value
-- Accepts a `children` Snippet for flexible footnote content (text, links, citations)
+- Accepts a default slot for flexible footnote content (text, links, citations)
 - Spreads `restProps` onto the `<aside>` element for consumer customization
 
 ## Props
 
 - `id`: string (required) -- unique footnote identifier, used for the element id and aria-label
-- `children`: Snippet (required) -- footnote content to render inside the aside
+- default slot (required) -- footnote content to render inside the aside
 
 ## Usage
 

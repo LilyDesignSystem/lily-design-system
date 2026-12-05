@@ -14,7 +14,7 @@ The component renders a `<ul>` with `role="list"` and delegates item rendering t
 ## Props
 
 - `label`: string (default: undefined) -- accessible name for the CheckList via `aria-label`
-- `children`: Snippet (required) -- list items to render inside the `<ul>`
+- default slot (required) -- list items to render inside the `<ul>`
 
 ## Usage
 

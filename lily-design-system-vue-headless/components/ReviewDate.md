@@ -16,7 +16,7 @@ The component is commonly used in dashboards, compliance tracking, audit logs, a
 
 - `label`: string (required) -- hidden text read before the date, in a `screen-reader-span`
 - `datetime`: string (required) -- ISO 8601 date/time string for machine readability
-- `children`: Snippet (required) -- human-readable display text for the date
+- default slot (required) -- human-readable display text for the date
 - `...restProps`: any -- additional HTML attributes spread onto the time element
 
 ## Usage

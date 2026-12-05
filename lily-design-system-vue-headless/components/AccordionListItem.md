@@ -9,7 +9,7 @@ The `open` prop is two-way bindable, allowing parent components to programmatica
 | Prop         | Type            | Default  | Description                             |
 | ------------ | --------------- | -------- | --------------------------------------- |
 | open         | boolean         | false    | Whether the item is expanded (bindable) |
-| children     | Snippet         | required | A `<summary>` and content elements      |
+| default slot | slot            | required | A `<summary>` and content elements      |
 | ...restProps | HTML attributes | —        | Spread onto the `<details>`             |
 
 ## Usage

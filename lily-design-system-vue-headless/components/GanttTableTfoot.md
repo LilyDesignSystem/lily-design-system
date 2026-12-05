@@ -4,7 +4,7 @@ The footer section of a GanttTable, rendered as a `<tfoot>` element. Contains Ga
 
 ## Props
 
-- `children`: Snippet (required) -- GanttTableTr elements with footer cells
+- default slot (required) -- GanttTableTr elements with footer cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tfoot>`
 
 ## Usage

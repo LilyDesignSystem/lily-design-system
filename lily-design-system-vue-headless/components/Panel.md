@@ -15,7 +15,7 @@ Panels are commonly used in dashboards, settings pages, sidebars, and multi-sect
 ## Props
 
 - `label`: string (required) -- accessible name for the panel region via `aria-label`
-- `children`: Snippet (required) -- the panel content
+- default slot (required) -- the panel content
 - `...restProps`: unknown -- additional attributes spread onto the `<section>` element
 
 ## Usage

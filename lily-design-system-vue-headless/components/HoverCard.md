@@ -8,16 +8,16 @@ This component is useful for user profile previews, link previews, contextual he
 
 - Conditionally renders a `<div>` with `role="tooltip"` when `open` is true
 - Uses `aria-label` for an accessible name describing the card content
-- Uses `$bindable(false)` for the `open` prop, enabling two-way binding
-- Accepts a `children` Snippet for flexible card content
+- Two-way binding of `open` with `v-model:open`
+- Accepts a default slot for flexible card content
 - Spreads `restProps` onto the container for consumer customization
 - The consumer is responsible for managing hover/focus events on the trigger element to toggle `open`
 
 ## Props
 
 - `label`: string (required) -- accessible name for the hover card via `aria-label`
-- `open`: boolean (default: `false`) -- whether the hover card is currently visible; bindable with `bind:open`
-- `children`: Snippet (required) -- content to display inside the hover card
+- `open`: boolean (default: `false`) -- whether the hover card is currently visible; bindable with `v-model:open`
+- default slot (required) -- content to display inside the hover card
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`
 
 ## Usage

@@ -8,8 +8,8 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 
 - The root is a `<div class="editable">`; display mode renders a native `<button type="button" class="editable-button">`, which is focusable and has Enter and Space of its own
 - Edit mode renders an `<input type="text" class="editable-input">` bound to an internal draft value; focus moves to it, and back to the button on confirm or cancel
-- Uses `$bindable()` for both `value` and `editing` props
-- Uses `$state()` for the internal draft value during editing
+- Two-way binding of `value` with `v-model`
+- Uses `ref()` for the internal draft value during editing
 - Enter key in edit mode calls `confirm()` which copies draft to value
 - Escape key in edit mode calls `cancel()` which restores draft from value
 - A click on the button (and so its own Enter and Space) starts editing

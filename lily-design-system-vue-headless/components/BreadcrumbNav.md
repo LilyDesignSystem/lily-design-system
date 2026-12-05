@@ -14,7 +14,7 @@ Breadcrumbs help users understand where they are in the site structure and allow
 ## Props
 
 - `label`: string (required) -- accessible name for the navigation landmark
-- `children`: Snippet (required) -- BreadcrumbList element
+- default slot (required) -- BreadcrumbList element
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>`
 
 ## Usage

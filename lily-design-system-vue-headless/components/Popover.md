@@ -2,12 +2,12 @@
 
 A popover is a UI component that displays contextual information or actions in an overlay that appears near the element that triggered it. The Popover component is a headless `popover="auto"` dialog that the browser's Popover API opens and closes, with proper dialog semantics for accessibility.
 
-Unlike tooltips, popovers can contain rich interactive content such as text, forms, buttons, or other controls. The component uses `$bindable()` for the `open` prop, allowing parent components to control visibility with two-way binding. The consumer provides the trigger: `<button command="toggle-popover" commandfor="{id}">` opens it with no script.
+Unlike tooltips, popovers can contain rich interactive content such as text, forms, buttons, or other controls. The component binds `open` with `v-model:open`, allowing parent components to control visibility with two-way binding. The consumer provides the trigger: `<button command="toggle-popover" commandfor="{id}">` opens it with no script.
 
 ## Implementation Notes
 
 - Always renders a `<div popover="auto" role="dialog">`: the native Popover API shows it in the top layer and closes it on Escape or a click outside (light dismiss); `open` follows the element's `toggle` event, with a `hidden` fallback where `showPopover` is missing
-- Uses `$bindable()` for the `open` prop, enabling two-way binding with `bind:open`
+- Two-way binding of `open` with `v-model:open`
 - The `label` prop provides the dialog's accessible name via `aria-label`
 - Rest props are spread onto the `<div>` element
 - The consumer provides the trigger: `command="toggle-popover" commandfor="{id}"` (plus `popovertarget` for older engines)
@@ -17,7 +17,7 @@ Unlike tooltips, popovers can contain rich interactive content such as text, for
 
 - `label`: string (required) -- accessible name for the popover dialog via `aria-label`
 - `open`: boolean (default: false, bindable) -- controls whether the popover is visible; supports two-way binding
-- `children`: Snippet (required) -- the popover content
+- default slot (required) -- the popover content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
 ## Usage

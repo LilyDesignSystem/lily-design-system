@@ -4,7 +4,7 @@ The header section of a DataTable, rendered as a `<thead>` element. Contains Dat
 
 ## Props
 
-- `children`: Snippet (required) -- DataTableRow elements with header cells
+- default slot (required) -- DataTableRow elements with header cells
 - `...restProps`: unknown -- additional attributes spread onto the `<thead>`
 
 ## Usage

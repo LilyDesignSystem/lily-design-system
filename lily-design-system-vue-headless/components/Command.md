@@ -9,7 +9,7 @@ The component renders a search region containing a text input and a listbox for 
 - Wraps content in a `<div>` with `role="search"` and `aria-label` for semantic search region
 - Contains an `<input type="search">` with `autocomplete="off"` to prevent browser autocomplete interference
 - Contains a `<div>` with `role="listbox"` for displaying filtered results
-- Uses `$bindable()` for the `value` prop, enabling two-way binding with the parent component
+- Two-way binding of `value` with `v-model`
 - Children snippet is rendered inside the listbox for consumer-controlled list items
 - Spreads `restProps` on the outer search container
 
@@ -17,8 +17,8 @@ The component renders a search region containing a text input and a listbox for 
 
 - `label`: string (required) -- accessible name for both the search region and the input
 - `placeholder`: string (default: `undefined`) -- placeholder text for the search input
-- `value`: string (default: `""`, bindable) -- current search text, supports two-way binding via `bind:value`
-- `children`: Snippet (required) -- listbox content, typically option or command items
+- `value`: string (default: `""`, bindable) -- current search text, supports two-way binding via `v-model`
+- default slot (required) -- listbox content, typically option or command items
 - `...restProps`: any additional HTML attributes spread onto the outer `<div>`
 
 ## Usage

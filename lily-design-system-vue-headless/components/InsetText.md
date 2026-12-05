@@ -14,7 +14,7 @@ The component renders its content within a semantic container that screen reader
 
 ## Props
 
-- `children`: Snippet (required) -- content to display inside the inset text block.
+- default slot (required) -- content to display inside the inset text block.
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`.
 
 ## Usage

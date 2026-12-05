@@ -14,7 +14,7 @@ The component serves as a semantic container that consumers populate with their 
 ## Props
 
 - `label`: string (required) -- accessible description of the crop region via `aria-label`
-- `children`: Snippet (required) -- crop surface (image, canvas, SVG overlay, or other mechanism)
+- default slot (required) -- crop surface (image, canvas, SVG overlay, or other mechanism)
 
 ## Usage
 

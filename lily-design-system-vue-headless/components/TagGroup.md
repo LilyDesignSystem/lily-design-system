@@ -8,14 +8,13 @@ This component is useful for displaying categories, skills, technologies, or any
 
 - Renders a `<div>` with `role="group"` to semantically group child tag elements
 - Uses `aria-label` for an accessible name describing the group
-- Accepts a `children` Snippet for rendering tag elements inside the group
+- Accepts a default slot for rendering tag elements inside the group
 - Spreads `restProps` onto the container for consumer customization
-- Svelte 5 pattern: standard `$props()` destructuring with typed props
 
 ## Props
 
 - `label`: string (required) -- accessible name for the group via `aria-label`
-- `children`: Snippet (required) -- tag elements to render inside the group
+- default slot (required) -- tag elements to render inside the group
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`
 
 ## Usage

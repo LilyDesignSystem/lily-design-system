@@ -4,7 +4,7 @@ The footer section of a CalendarTable, rendered as a `<tfoot>` element. Contains
 
 ## Props
 
-- `children`: Snippet (required) -- CalendarTableRow elements with footer cells
+- default slot (required) -- CalendarTableRow elements with footer cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tfoot>`
 
 ## Usage

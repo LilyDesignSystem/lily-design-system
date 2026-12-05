@@ -4,7 +4,7 @@ The header section of a GanttTable, rendered as a `<thead>` element. Contains Ga
 
 ## Props
 
-- `children`: Snippet (required) -- GanttTableTr elements with header cells
+- default slot (required) -- GanttTableTr elements with header cells
 - `...restProps`: unknown -- additional attributes spread onto the `<thead>`
 
 ## Usage

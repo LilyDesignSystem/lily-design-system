@@ -7,7 +7,7 @@ Compound component: use with TaskBarButton.
 ## Props
 
 - `label`: string (required) -- accessible name for the toolbar via `aria-label`
-- `children`: Snippet (required) -- TaskBarButton elements
+- default slot (required) -- TaskBarButton elements
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 
 ## Usage

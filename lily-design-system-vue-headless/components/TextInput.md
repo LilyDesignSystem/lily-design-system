@@ -8,8 +8,8 @@ This component is suitable for any form field requiring free-text entry. It supp
 
 - Renders a native `<input type="text">` element
 - Uses `aria-label` for accessible naming (no visible label element included; consumers can add their own)
-- Uses `$bindable()` for the `value` prop, enabling `bind:value` in the parent
-- Uses Svelte `bind:value` internally for reactive two-way binding
+- Two-way binding of `value` with `v-model`
+- Uses `v-model` internally for reactive two-way binding
 - Supports standard HTML form attributes: `required`, `disabled`
 - Spreads `restProps` for consumer customization (e.g., `placeholder`, `maxlength`, `pattern`)
 

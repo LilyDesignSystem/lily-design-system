@@ -11,7 +11,7 @@ This component is useful in custom-designed radio groups, card selection interfa
 - Supports `name` attribute for grouping radio buttons into a mutually exclusive set
 - Supports `value` attribute for identifying which option is selected
 - Supports `checked` and `disabled` states
-- Does not use `$bindable()` for checked state; consumers can use event handlers or bind directly
+- `checked` is a one-way prop with no `v-model`; listen with `@change`
 - Spreads `restProps` for consumer customization (e.g., `onchange`, `id`)
 
 ## Props

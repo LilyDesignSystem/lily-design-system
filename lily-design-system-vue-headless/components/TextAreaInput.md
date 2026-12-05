@@ -2,13 +2,13 @@
 
 A text-area-input is a headless component that wraps the native HTML `<textarea>` element, providing a multi-line text input area. It is commonly used in forms for comments, messages, descriptions, feedback, code input, and any scenario where users need to enter extended text content.
 
-Unlike a single-line text input, a text-area-input provides a larger, scrollable text area that supports multiple lines. The component uses `aria-label` for accessible naming and supports two-way binding on the value via Svelte 5 `$bindable()`.
+Unlike a single-line text input, a text-area-input provides a larger, scrollable text area that supports multiple lines. The component uses `aria-label` for accessible naming and supports two-way binding of the value with `v-model`.
 
 ## Implementation Notes
 
 - Renders a single `<textarea>` element with no wrapper
 - Uses `aria-label` for accessible naming instead of a visible `<label>` element
-- Uses Svelte 5 `$bindable()` for two-way binding on the `value` prop
+- Two-way binding of `value` with `v-model`
 - The `rows` prop controls the visible height of the text area
 - Spreads `restProps` onto the text-area-input element for consumer extensibility
 

@@ -4,7 +4,7 @@ The body section of a CalendarTable, rendered as a `<tbody>` element. Contains C
 
 ## Props
 
-- `children`: Snippet (required) -- CalendarTableRow elements with data cells
+- default slot (required) -- CalendarTableRow elements with data cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tbody>`
 
 ## Usage

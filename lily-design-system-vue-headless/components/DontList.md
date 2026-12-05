@@ -22,7 +22,7 @@ immediately usable without configuration.
 ## Props
 
 - `label`: string (required) -- accessible name for the list
-- `children`: Snippet (required) -- list items, each should be an `<li>` element
+- default slot (required) -- list items, each should be an `<li>` element
 - `...restProps`: any additional HTML attributes spread onto the `<ul>` element
 
 ## Usage

@@ -14,7 +14,7 @@ The component serves as a semantic container that consumers populate with their 
 ## Props
 
 - `label`: string (required) -- accessible description of the signature field via `aria-label`
-- `children`: Snippet (required) -- drawing surface (canvas, SVG, or other input mechanism)
+- default slot (required) -- drawing surface (canvas, SVG, or other input mechanism)
 
 ## Usage
 

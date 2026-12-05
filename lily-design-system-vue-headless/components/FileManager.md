@@ -15,7 +15,7 @@ This headless component renders a `<div>` with `role="region"` and an accessible
 ## Props
 
 - `label`: string (required) -- accessible name describing the file manager, applied via `aria-label`
-- `children`: Snippet (required) -- the file browser content
+- default slot (required) -- the file browser content
 
 ## Usage
 

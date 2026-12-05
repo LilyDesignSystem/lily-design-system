@@ -14,7 +14,7 @@ This headless component provides a semantic container with `role="img"` and an a
 ## Props
 
 - `label`: string (required) -- accessible name describing the sparkline data, applied via `aria-label`
-- `children`: Snippet (required) -- the visualization content to render inside the container
+- default slot (required) -- the visualization content to render inside the container
 
 ## Usage
 

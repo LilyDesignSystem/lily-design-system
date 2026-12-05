@@ -12,7 +12,7 @@ An avatar circle text is the initials/text fallback within an Avatar. It renders
 
 ## Props
 
-- `children`: Snippet (required) -- initials or short text (e.g., "JD")
+- default slot (required) -- initials or short text (e.g., "JD")
 - `...restProps`: any -- additional HTML attributes spread onto the `<span>`
 
 ## Usage

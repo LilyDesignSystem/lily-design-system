@@ -8,10 +8,9 @@ This component is useful in form contexts where the native input semantics are p
 
 - Wraps the native `<input type="button">` element for form-native button semantics
 - Label is the `value` attribute (plain text only, no rich content)
-- Distinguished from the Button component: Button uses `<button>` with children Snippets
-- Uses Svelte 5 `$props()` rune for prop destructuring
+- Distinguished from the Button component: Button uses `<button>` with children slots
 - Spreads `...restProps` on the `<input>` element for consumer extensibility
-- Supports `disabled`, `name`, and `onclick` for standard form interactions
+- Supports `disabled` and `name`, and `@click`, for standard form interactions
 - No hardcoded user-facing strings; label text comes through `value` and `label` props
 
 ## Props
@@ -20,7 +19,7 @@ This component is useful in form contexts where the native input semantics are p
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
 - `name`: string (optional) -- form field name for form submission
 - `label`: string (optional) -- accessible label override via `aria-label` for screen readers
-- `onclick`: `(event: MouseEvent) => void` (optional) -- click event handler
+- Clicks: listen with `@click`. There is no `onclick` prop
 - `...restProps`: any additional HTML attributes spread onto the `<input>` element
 
 ## Usage

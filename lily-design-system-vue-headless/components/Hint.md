@@ -14,7 +14,7 @@ This component is designed to work alongside form inputs where the consumer link
 ## Props
 
 - `id`: string (default: undefined) -- ID for linking via `aria-describedby` on the associated form control
-- `children`: Snippet (required) -- hint text content
+- default slot (required) -- hint text content
 
 ## Usage
 

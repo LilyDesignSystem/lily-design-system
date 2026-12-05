@@ -16,7 +16,7 @@ This component is commonly used at the top of documentation pages, articles, or 
 ## Props
 
 - `label`: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")
-- `children`: Snippet (required) -- list items, typically ContentsNavItem components or `<li>` elements with links
+- default slot (required) -- list items, typically ContentsNavItem components or `<li>` elements with links
 - `...restProps`: any additional HTML attributes spread onto the `<nav>` element
 
 ## Scrollspy

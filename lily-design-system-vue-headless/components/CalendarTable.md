@@ -8,7 +8,7 @@ Compound component: use with CalendarTableHead, CalendarTableBody, CalendarTable
 
 - `label`: string (required) -- accessible name describing the calendar period, applied via `aria-label`
 - `caption`: string (optional) -- visible caption text displayed above the table
-- `children`: Snippet (required) -- CalendarTableHead, CalendarTableBody, CalendarTableFoot elements
+- default slot (required) -- CalendarTableHead, CalendarTableBody, CalendarTableFoot elements
 - `...restProps`: unknown -- additional attributes spread onto the `<table>`
 
 ## Usage

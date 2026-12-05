@@ -12,12 +12,11 @@ Use SummaryListItem inside a SummaryList to present structured key-value informa
 - The `<div>` wrapper is valid inside `<dl>` per the HTML spec for grouping dt/dd pairs
 - The wrapper is transparent to assistive technology
 - Spreads `restProps` onto the wrapper `<div>` for consumer customization
-- Uses Svelte 5 `$props()` with TypeScript typing
 
 ## Props
 
 - `term`: string (required) -- the key/label text rendered in the `<dt>` element
-- `children`: Snippet (required) -- the value/description content rendered in the `<dd>` element
+- default slot (required) -- the value/description content rendered in the `<dd>` element
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>` element
 
 ## Usage

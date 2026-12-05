@@ -8,9 +8,9 @@ The component manages the input value and dropdown open state as bindable props,
 
 - Renders a wrapper `<div>` containing an `<input>` with `role="combobox"` and a conditionally rendered `<div>` with `role="listbox"`.
 - Generates a unique `listboxId` using random string for the `aria-controls` relationship between input and listbox.
-- The `value` prop uses `$bindable("")` for two-way binding of the input text.
-- The `open` prop uses `$bindable(false)` for two-way binding of dropdown visibility.
-- The listbox is conditionally rendered with `{#if open}` to hide it from the DOM when closed.
+- Two-way binding of `value` with `v-model`
+- Two-way binding of `open` with `v-model:open`
+- The listbox is conditionally rendered with `v-if="open"` to hide it from the DOM when closed.
 - `combobox-keys.ts` owns the keys, typing, blur and pointer.
 - Spreads `restProps` onto the outer wrapper `<div>`.
 
@@ -19,7 +19,7 @@ The component manages the input value and dropdown open state as bindable props,
 - `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
 - `value`: string (default: `""`) -- bindable current text input value.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
-- `children`: Snippet (required) -- option elements rendered inside the listbox dropdown.
+- default slot (required) -- option elements rendered inside the listbox dropdown.
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`.
 
 ## Usage

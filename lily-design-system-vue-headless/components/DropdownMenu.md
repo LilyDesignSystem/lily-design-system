@@ -7,9 +7,9 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 ## Implementation Notes
 
 - Renders a wrapper `<div>` containing a `<button>` trigger and a conditionally rendered menu `<div>`
-- Uses `$bindable()` on the `open` prop for two-way binding with the parent
-- Uses `$state()` to track the `menuRef` DOM reference for querying menu items
-- Uses `$effect()` to auto-focus the first `[role="menuitem"]` element when the menu opens
+- Two-way binding of `open` with `v-model:open`
+- Uses `ref()` to track the `menuRef` DOM reference for querying menu items
+- Uses a watcher to auto-focus the first `[role="menuitem"]` element when the menu opens
 - Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`
 - ArrowDown/ArrowUp navigation wraps around from last to first and first to last
 - Home and End keys jump to first and last menu items respectively
@@ -21,7 +21,7 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 
 - `label`: string (required) -- accessible name for the menu button, also displayed as button text
 - `open`: boolean (default: false) -- whether the menu is visible; bindable
-- `children`: Snippet (required) -- menu items, each should have `role="menuitem"` and `tabindex="-1"`
+- default slot (required) -- menu items, each should have `role="menuitem"` and `tabindex="-1"`
 
 ## Usage
 

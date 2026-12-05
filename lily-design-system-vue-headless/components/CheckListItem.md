@@ -8,7 +8,7 @@ A single item within a CheckList. Renders as an `<li>` containing a checkbox `<i
 | ------------ | --------------- | -------- | -------------------------------- |
 | checked      | boolean         | false    | Whether the checkbox is checked  |
 | disabled     | boolean         | false    | Whether the checkbox is disabled |
-| children     | Snippet         | required | Label content for this item      |
+| default slot | slot            | required | Label content for this item      |
 | ...restProps | HTML attributes | —        | Spread onto the `<li>`           |
 
 ## Usage

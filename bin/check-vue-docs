@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """check-vue-docs: type-check every `vue` block in the Vue component docs against the components (tasks.md P65-T28).
 
-A usage example that names a prop, model or event the component does not have misleads a reader, and a `svelte` block in
-a Vue doc is another framework's code. Each block becomes a .vue file under lily-design-system-vue-headless/.docs-check/
+A usage example that names a prop, model or event the component does not have misleads a reader, and a `svelte` block, or
+prose about Svelte's syntax, is another framework's documentation. Each block becomes a .vue file under lily-design-system-vue-headless/.docs-check/
 and vue-tsc checks them all with strictTemplates.
 
 A block with no <script> is markup: the components it names are imported for it, and the identifiers it leaves to the
@@ -29,6 +29,23 @@ PLACEHOLDERS = ("App", "Editor", "HeavyChart", "Placeholder")
 PASSED_THROUGH = r"(id|name|type|role|title|lang|dir|tabindex|for|autocomplete|required|readonly|disabled|placeholder|rows|cols|min|max|step|href|target|rel|src|alt|style|class|value|multiple|accept|maxlength|inputmode|pattern|autofocus|form|scope|colspan|rowspan|datetime|width|height)"
 
 
+# Svelte's own syntax and words in a doc's prose. A "Deviations from Svelte" section, or a "Deviation:" line, compares the
+# two on purpose.
+SVELTE_PROSE = re.compile(r"\$(bindable|state|props|derived|effect)\b|\{#(if|each|snippet)|\{@render|\bSnippets?\b|\bbind:[a-z]|\bSvelte\b")
+
+
+def svelte_prose(text):
+    """(line number, line) for each line of prose, outside code blocks, that describes Svelte."""
+    fence = deviations = False
+    for n, line in enumerate(text.split("\n"), 1):
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and line.startswith("## "):
+            deviations = line.startswith("## Deviations")
+        if not (fence or deviations or line.lstrip().startswith("- Deviation")) and SVELTE_PROSE.search(line):
+            yield n, line.strip()
+
+
 def block_file(name, code):
     """The .vue source for one block, and whether it is markup only."""
     if "<script" in code:
@@ -46,6 +63,7 @@ def main():
     findings, blocks = [], {}
     for doc in sorted(components.glob("*.md")):
         text = doc.read_text()
+        findings += [f"{doc.name}:{n}: describes Svelte: {line[:120]}" for n, line in svelte_prose(text)]
         for n, m in enumerate(FENCE.finditer(text)):
             lang, code = m.group(1), m.group(2)
             line = text[: m.start()].count("\n") + 1

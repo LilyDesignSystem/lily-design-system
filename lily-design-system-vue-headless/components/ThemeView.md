@@ -10,7 +10,6 @@ This component is commonly paired with ThemeSelect in an Input/View pattern. Whi
 - Uses `aria-label` to provide an accessible name for the displayed value
 - Both `label` and `value` are required props
 - Spreads `restProps` onto the span for consumer customization
-- Svelte 5 pattern: standard `$props()` destructuring with typed props
 
 ## Props
 

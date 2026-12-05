@@ -14,7 +14,7 @@ The component serves as a semantic container that consumers populate with their 
 ## Props
 
 - `label`: string (required) -- accessible description of the QR code content via `aria-label`
-- `children`: Snippet (required) -- QR code rendering (SVG, canvas, or other visual output)
+- default slot (required) -- QR code rendering (SVG, canvas, or other visual output)
 
 ## Usage
 

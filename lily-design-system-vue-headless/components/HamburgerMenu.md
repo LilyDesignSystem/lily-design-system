@@ -10,15 +10,15 @@ When activated, the button toggles the visibility of a navigation region contain
 - The button uses `aria-expanded` and `aria-controls` to communicate state to assistive technologies
 - The navigation region uses `role="navigation"` with `aria-label` for landmark identification
 - A unique `menuId` is generated using `Math.random()` for the `aria-controls`/`id` link
-- Uses Svelte 5 `$bindable()` for two-way binding on the `open` prop
-- Navigation content is conditionally rendered with `{#if open}`, removing it from the DOM when closed
-- Uses Svelte 5 Snippet for the `children` prop
+- Two-way binding of `open` with `v-model:open`
+- Navigation content is conditionally rendered with `v-if="open"`, removing it from the DOM when closed
+- Takes the default slot
 
 ## Props
 
 - `label`: string (required) -- accessible name for the toggle button and the navigation region
 - `open`: boolean (default: false) -- bindable boolean controlling whether the navigation panel is visible
-- `children`: Snippet (required) -- navigation content rendered when the menu is open
+- default slot (required) -- navigation content rendered when the menu is open
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
 
 ## Usage

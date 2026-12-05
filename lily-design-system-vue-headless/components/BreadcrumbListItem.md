@@ -15,7 +15,7 @@ Typically, each breadcrumb list item contains a link for navigable ancestor page
 ## Props
 
 - `current`: boolean (default: false) -- whether this item represents the current page
-- `children`: Snippet (required) -- breadcrumb content, typically a link or text
+- default slot (required) -- breadcrumb content, typically a link or text
 - `...restProps`: unknown -- additional attributes spread onto the `<li>`
 
 ## Usage

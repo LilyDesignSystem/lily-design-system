@@ -7,7 +7,7 @@ This headless component wraps a native `<input type="time">` element with an acc
 ## Implementation Notes
 
 - Uses a native `<input type="time">` element for built-in browser time selection behavior
-- Supports `$bindable()` for two-way binding of the `value` prop
+- Two-way binding of `value` with `v-model`
 - Native input handles 12-hour/24-hour format based on browser locale
 - Accepts `...restProps` for forwarding additional attributes to the input element
 

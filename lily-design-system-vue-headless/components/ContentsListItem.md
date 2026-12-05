@@ -20,7 +20,7 @@ can add `aria-current` attributes to indicate the currently active section.
 
 ## Props
 
-- `children`: Snippet (required) -- list item content, typically a link or nested list
+- default slot (required) -- list item content, typically a link or nested list
 - `...restProps`: Any additional HTML attributes spread onto the `<li>`
 
 ## Usage

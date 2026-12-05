@@ -4,7 +4,7 @@ The header section of a KanbanTable, rendered as a `<thead>` element. Contains K
 
 ## Props
 
-- `children`: Snippet (required) -- KanbanTableRow elements with header cells
+- default slot (required) -- KanbanTableRow elements with header cells
 - `...restProps`: unknown -- additional attributes spread onto the `<thead>`
 
 ## Usage

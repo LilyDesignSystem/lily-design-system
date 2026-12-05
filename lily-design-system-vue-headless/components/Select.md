@@ -2,14 +2,14 @@
 
 A select is a headless component that wraps the native HTML `<select>` element, providing a dropdown menu for choosing one option from a list. It is commonly used in forms for selecting a country, category, status, or any other value from a predefined set of choices.
 
-The consumer provides `<option>` elements as children, giving full control over the available choices. The component uses `aria-label` for accessible naming and supports two-way binding on the selected value via Svelte 5 `$bindable()`.
+The consumer provides `<option>` elements as children, giving full control over the available choices. The component uses `aria-label` for accessible naming and supports two-way binding of the selected value with `v-model`.
 
 ## Implementation Notes
 
 - Renders a single `<select>` element containing consumer-provided `<option>` children
 - Uses `aria-label` for accessible naming instead of a visible `<label>` element
-- Uses Svelte 5 `$bindable()` for two-way binding on the `value` prop
-- Uses Svelte 5 Snippet for the `children` prop to render `<option>` elements
+- Two-way binding of `value` with `v-model`
+- Takes the default slot to render `<option>` elements
 - Spreads `restProps` onto the select element for consumer extensibility
 
 ## Props
@@ -18,7 +18,7 @@ The consumer provides `<option>` elements as children, giving full control over 
 - `value`: string (default: "") -- bindable string representing the currently selected value
 - `required`: boolean (default: false) -- whether the select is required for form submission
 - `disabled`: boolean (default: false) -- whether the select is disabled
-- `children`: Snippet (required) -- `<option>` elements to render inside the select
+- default slot (required) -- `<option>` elements to render inside the select
 - `...restProps`: unknown -- additional attributes spread onto the select element
 
 ## Usage

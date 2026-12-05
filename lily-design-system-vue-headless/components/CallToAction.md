@@ -10,7 +10,7 @@ This component renders as an `<a>` element when an `href` is provided (for navig
 - Dual-mode: link for navigation CTAs, button for action CTAs
 - `disabled` only applies in button mode (links cannot be disabled natively)
 - Optional `aria-label` for screen reader text override when visible text is insufficient
-- Content is provided through the Svelte 5 `children` Snippet
+- Content is provided through the default slot
 - All user-facing text comes through props and children for internationalization
 
 ## Props
@@ -18,8 +18,8 @@ This component renders as an `<a>` element when an `href` is provided (for navig
 - `href`: string (optional) -- if provided, renders as a link
 - `label`: string (optional) -- `aria-label` override for screen readers
 - `disabled`: boolean (default: false) -- disables the button (button mode only)
-- `onclick`: (event: MouseEvent) => void (optional) -- click handler (button mode)
-- `children`: Snippet (required) -- the CTA content
+- Clicks: listen with `@click`. There is no `onclick` prop
+- default slot (required) -- the CTA content
 - `...restProps`: Any additional HTML attributes passed to the element
 
 ## Usage

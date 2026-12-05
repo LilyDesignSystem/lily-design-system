@@ -21,7 +21,7 @@ through the children snippet.
 ## Props
 
 - `label`: string (required) -- accessible label for screen readers
-- `children`: Snippet (required) -- formatted timer display content
+- default slot (required) -- formatted timer display content
 - `...restProps`: Any additional HTML attributes spread onto the `<time>` element
 
 ## Usage

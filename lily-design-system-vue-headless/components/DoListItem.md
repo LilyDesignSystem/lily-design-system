@@ -22,7 +22,7 @@ import DoListItem from "./DoListItem.vue";
 
 | Prop           | Type            | Default  | Description                    |
 | -------------- | --------------- | -------- | ------------------------------ |
-| `children`     | `Snippet`       | required | The recommendation content     |
+| default slot   | slot            | required | The recommendation content     |
 | `...restProps` | HTML attributes | —        | Spread onto the `<li>` element |
 
 ## Data attributes

@@ -13,7 +13,7 @@ The component uses the native `<footer>` element, which is automatically recogni
 ## Props
 
 - `label`: string (default: undefined) -- optional accessible name via `aria-label`, useful when multiple footers exist
-- `children`: Snippet (required) -- footer content
+- default slot (required) -- footer content
 
 ## Usage
 

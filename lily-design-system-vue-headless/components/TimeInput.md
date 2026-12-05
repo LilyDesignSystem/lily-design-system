@@ -8,8 +8,8 @@ This component is useful for scheduling interfaces, appointment forms, event pla
 
 - Renders a native `<input type="time">` element
 - Uses `aria-label` for accessible naming (no visible label element included; consumers can add their own)
-- Uses `$bindable()` for the `value` prop, enabling `bind:value` in the parent
-- Uses Svelte `bind:value` internally for reactive two-way binding
+- Two-way binding of `value` with `v-model`
+- Uses `v-model` internally for reactive two-way binding
 - Value format is HH:MM (24-hour time string, e.g., "14:30")
 - Supports standard HTML form attributes: `required`, `disabled`
 - Spreads `restProps` for consumer customization (e.g., `min`, `max`, `step`)

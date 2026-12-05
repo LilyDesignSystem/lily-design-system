@@ -8,7 +8,7 @@ This component is ideal when you need a bare checkbox that you will wrap in your
 
 - Renders a single `<input type="checkbox">` element with no wrapper
 - Uses `aria-label` for accessible naming instead of a wrapping `<label>` element
-- Uses Svelte 5 `$bindable()` for two-way binding on the `checked` prop
+- Two-way binding of `checked` with `v-model:checked`
 - Spreads `restProps` onto the input element for consumer extensibility
 
 ## Props

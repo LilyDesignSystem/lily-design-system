@@ -4,7 +4,7 @@ A single row within a DataTable. Renders as a `<tr>` containing DataTableTD cell
 
 ## Props
 
-- `children`: Snippet (required) -- DataTableTD cells or header cells for this row
+- default slot (required) -- DataTableTD cells or header cells for this row
 - `...restProps`: unknown -- additional attributes spread onto the `<tr>`
 
 ## Usage

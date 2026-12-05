@@ -9,13 +9,12 @@ Use Sidebar when you need a distinct region alongside main content that assistiv
 - Renders an `<aside>` element, which has an implicit `complementary` landmark role
 - The `aria-label` attribute provides an accessible name to distinguish this sidebar from other landmarks
 - Spreads `restProps` onto the aside for consumer customization
-- Uses Svelte 5 `$props()` with TypeScript typing
 - No internal state management; this is a purely structural component
 
 ## Props
 
 - `label`: string (required) -- accessible label for the sidebar region, applied via `aria-label`
-- `children`: Snippet (required) -- content to render inside the sidebar
+- default slot (required) -- content to render inside the sidebar
 - `...restProps`: unknown -- additional attributes spread onto the `<aside>` element
 
 ## Usage

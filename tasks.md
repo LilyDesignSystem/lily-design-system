@@ -3085,13 +3085,13 @@ need a changelog entry; publishing waits for the maintainer.
       does, so those pages show the demo's HTML markup, and `bin/test` fails when a React, Vue, Angular or Solid example
       app has Svelte usage (checked: it fails on the old data). The Vue `Button` header and doc no longer describe an
       `onclick` prop. The docs themselves are P65-T28.
-- [ ] **P65-T28 226 Vue component docs are written in Svelte.** `lily-design-system-vue-headless/components/*.md`: 361
-      `svelte` blocks, and prose naming `$bindable`, `{#if}` and `Snippet`. The published package ships them. Verify: a
-      check that fails on a Svelte block in a Vue doc.
-      2026-12-05: the code is done. All 539 usage blocks are `vue` and type-check against their components
-      (`bin/check-vue-docs`, in bin/test and the Vue headless CI job), which also found and corrected examples with
-      missing required props or components that do not exist. Left: Svelte wording in the prose of 231 docs
-      ("Implementation Notes", "Deviations from Svelte", `Snippet` in the prop lists).
+- [x] **P65-T28 The Vue component docs were written in Svelte.** Done 2026-12-05. All 539 usage blocks are `vue` and
+      type-check against their components, which also found and corrected examples with missing required props or
+      components that do not exist; the prose now describes slots, `v-model` and `@click`, with every binding claim
+      matched to a real `defineModel`, and two docs no longer claim an `onclick` prop. "Deviations from Svelte" sections
+      stay: they compare on purpose. `bin/check-vue-docs` (bin/test, and the Vue headless CI job) fails on a Svelte block,
+      Svelte wording outside those sections, or an example its component does not accept. The Vue source files' header
+      comments still use some Svelte wording.
 - [x] **P65-T29 Vue `password-input-or-text-input-div` showed code as its button's text.** Found and fixed 2026-12-05: the
       template put `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string was displayed; `aria-label` kept the
       accessible name right, which is why the tests passed. It shows the label now, as React and Svelte do, with a test of the

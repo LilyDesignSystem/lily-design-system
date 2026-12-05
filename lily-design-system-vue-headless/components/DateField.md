@@ -7,15 +7,15 @@ This component is ideal for forms that require date input with validation feedba
 ## Implementation Notes
 
 - Renders a `<div>` wrapper containing a `<label>`, `<input type="date">`, optional description `<p>`, and optional error `<p>`
-- Auto-generates a unique ID for the input if none is provided, using `$derived()` for reactivity
+- Auto-generates a unique ID for the input if none is provided, using `computed()` for reactivity
 - Derives `descriptionId` and `errorId` from the input ID for ARIA linking
-- Uses `$bindable()` for two-way binding on the `value` prop
+- Two-way binding of `value` with `v-model`
 - Error paragraph uses `role="alert"` for live announcement to screen readers
 
 ## Props
 
 - `label`: string (required) -- visible label text for the date field
-- `value`: string (default: "") -- current date value in YYYY-MM-DD format, bindable via `bind:value`
+- `value`: string (default: "") -- current date value in YYYY-MM-DD format, bindable via `v-model`
 - `description`: string (default: undefined) -- helper text displayed below the input
 - `error`: string (default: undefined) -- error message displayed when validation fails
 - `required`: boolean (default: false) -- whether the field is required

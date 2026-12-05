@@ -8,8 +8,8 @@ This component is useful for login forms, registration forms, account settings, 
 
 - Renders a wrapper `<div>` containing the password input and an optional toggle button
 - The input type dynamically switches between `"password"` and `"text"` based on the `visible` state
-- Uses `$state(false)` to track password visibility internally
-- Uses `$bindable("")` for the `value` prop, enabling two-way binding
+- Uses `ref()` to track password visibility internally
+- Two-way binding of `value` with `v-model`
 - The toggle button uses `aria-pressed` to indicate the current visibility state
 - Includes `autocomplete="current-password"` on the input for browser password manager support
 - Supports `required` and `disabled` boolean states on the input
@@ -18,7 +18,7 @@ This component is useful for login forms, registration forms, account settings, 
 ## Props
 
 - `label`: string (required) -- accessible name for the password input via `aria-label`
-- `value`: string (default: `""`) -- current password value; bindable with `bind:value`
+- `value`: string (default: `""`) -- current password value; bindable with `v-model`
 - `showToggle`: boolean (default: `true`) -- whether to render the show/hide toggle button
 - `toggleLabel`: string (required) -- accessible label for the toggle button
 - `required`: boolean (default: `false`) -- whether the input is required

@@ -17,7 +17,7 @@ This component uses `role="alert"` to ensure screen readers announce the error s
 ## Props
 
 - `title`: string (required) -- heading text for the error summary (e.g., "There is a problem")
-- `children`: Snippet (required) -- error list content, typically a `<ul>` with `<li>` items containing anchor links to error fields
+- default slot (required) -- error list content, typically a `<ul>` with `<li>` items containing anchor links to error fields
 - `...restProps`: any additional HTML attributes spread onto the outer `<div>`
 
 ## Usage

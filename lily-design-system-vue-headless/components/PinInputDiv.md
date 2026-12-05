@@ -17,7 +17,7 @@ position (e.g., "Digit 1 of 4") to support screen reader users.
 ## Implementation Notes
 
 - Renders as `<div role="group">` containing individual single-digit `<input>` elements
-- Uses `$state()` for internal digits array and `$bindable()` for combined value
+- Two-way binding of the value with `v-model`
 - Auto-focuses next input on digit entry
 - Backspace in empty input moves focus to previous input
 - ArrowLeft/ArrowRight navigate between inputs

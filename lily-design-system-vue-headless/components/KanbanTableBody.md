@@ -4,7 +4,7 @@ The body section of a KanbanTable, rendered as a `<tbody>` element. Contains Kan
 
 ## Props
 
-- `children`: Snippet (required) -- KanbanTableRow elements with data cells
+- default slot (required) -- KanbanTableRow elements with data cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tbody>`
 
 ## Usage

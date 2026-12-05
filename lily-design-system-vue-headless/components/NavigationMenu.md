@@ -17,7 +17,7 @@ This component is suitable for primary navigation bars, sidebar navigation, foot
 - `label`: string (required) -- accessible name applied via `aria-label` to distinguish this nav landmark.
 - `overflow`: boolean (optional, default `false`) -- overflow mode: renders `<ul class="navigation-menu-list">` (children must be `<li>` items) and a hidden "More" disclosure; a `ResizeObserver` moves the items that do not fit into it. Publishes `data-overflow="true"`. Without JavaScript the links wrap. Keep the item set static (change the `key` to change it). Canonical contract: `components/navigation-menu/index.md`.
 - `moreLabel`: string (required with `overflow`; Vue prop `more-label`) -- the More button's accessible name; no English default.
-- `children`: Snippet (required) -- navigation content to render inside the `<nav>` element.
+- default slot (required) -- navigation content to render inside the `<nav>` element.
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>` element.
 
 ## Usage

@@ -16,7 +16,7 @@ This component is commonly used in search results, product listings, and data ta
 ## Props
 
 - `label`: string (required) -- accessible name for the pagination navigation region via `aria-label`
-- `children`: Snippet (required) -- pagination list items, typically `<li>` elements containing links or buttons
+- default slot (required) -- pagination list items, typically `<li>` elements containing links or buttons
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>` element
 
 ## Usage

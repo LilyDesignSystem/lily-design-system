@@ -15,7 +15,7 @@ Properly associated labels are essential for form usability. When a user clicks 
 ## Props
 
 - `for`: string (optional) -- the `id` of the associated form control, rendered as the HTML `for` attribute
-- `children`: Snippet (required) -- the label text content
+- default slot (required) -- the label text content
 - `...restProps`: unknown -- additional attributes spread onto the `<label>` element
 
 ## Usage

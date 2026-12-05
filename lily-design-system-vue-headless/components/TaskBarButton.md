@@ -8,14 +8,14 @@ The component uses `<button type="button">` to avoid unintended form submissions
 
 - Renders as a `<button type="button">` element for native button semantics
 - Supports a `disabled` prop to disable the button
-- Content is provided through the Svelte 5 `children` Snippet
+- Content is provided through the default slot
 - Passes through all additional HTML attributes via `...restProps`
 - Designed to be placed inside a TaskBar container
 
 ## Props
 
 - `disabled`: boolean (default: false) -- whether the button is disabled
-- `children`: Snippet (required) -- button content
+- default slot (required) -- button content
 - `...restProps`: Any additional HTML attributes passed to the `<button>` element
 
 ## Usage

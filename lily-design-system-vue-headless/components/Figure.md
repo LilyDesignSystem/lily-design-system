@@ -15,7 +15,7 @@ This headless component renders a `<figure>` element with `role="img"` and an ac
 ## Props
 
 - `label`: string (required) -- accessible name describing what the figure represents, applied via `aria-label`
-- `children`: Snippet (required) -- the figure visualization content
+- default slot (required) -- the figure visualization content
 
 ## Usage
 

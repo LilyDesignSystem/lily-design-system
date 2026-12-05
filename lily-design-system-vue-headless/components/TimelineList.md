@@ -26,7 +26,7 @@ define individual timeline entries.
 ## Props
 
 - `label`: string (required) -- accessible label via aria-label
-- `children`: Snippet -- TimelineListItem elements
+- default slot -- TimelineListItem elements
 - `...restProps`: Any additional HTML attributes spread onto the `<ol>`
 
 ## Usage

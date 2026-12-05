@@ -6,7 +6,7 @@ Focus management is delegated to the parent MenuBar, which uses roving tabindex 
 
 ## Props
 
-- `children`: Snippet (required) -- content of the menu bar button
+- default slot (required) -- content of the menu bar button
 - `...restProps`: unknown -- additional attributes spread onto the `<button>`
 
 ## Usage

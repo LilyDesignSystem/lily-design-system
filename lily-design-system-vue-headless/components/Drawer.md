@@ -8,7 +8,7 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 
 - Conditionally renders a native `<dialog>` only when `open` is true
 - Opened with `showModal()`: the browser puts it in the top layer, makes the page behind it inert, traps Tab inside it and moves focus in; on close, focus returns to the element that opened it. Escape (keydown or the native `cancel` event) closes it. Where `showModal` is missing (jsdom) it falls back to the `open` attribute
-- Uses `$bindable()` on the `open` prop for two-way state binding
+- Two-way binding of `open` with `v-model:open`
 - Sets `aria-modal="true"`, which `showModal()` makes true
 - Exposes `data-side` attribute for consumer CSS positioning (left, right, top, bottom)
 - Sets `tabindex="-1"` to allow the drawer to receive focus programmatically
@@ -16,10 +16,10 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 
 ## Props
 
-- `open`: boolean (default: false) -- whether the drawer is visible, bindable via `bind:open`
+- `open`: boolean (default: false) -- whether the drawer is visible, bindable via `v-model:open`
 - `label`: string (required) -- accessible name for the drawer
 - `side`: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from
-- `children`: Snippet (required) -- drawer content
+- default slot (required) -- drawer content
 
 ## Usage
 

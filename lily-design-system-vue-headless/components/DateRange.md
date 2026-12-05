@@ -8,7 +8,7 @@ This headless component renders a `<fieldset>` containing two native `<input typ
 
 - Renders a `<fieldset>` to semantically group the paired date inputs
 - Uses two native `<input type="date">` elements for built-in browser date selection
-- Both `start` and `end` use `$bindable()` for two-way binding
+- Two-way binding of `start` with `v-model:start`
 - Each input has its own `aria-label` for individual identification
 - Accepts `...restProps` for forwarding additional attributes to the fieldset
 

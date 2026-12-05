@@ -5,7 +5,7 @@ A single data cell within a DataTableRow. Renders as a `<td>` with `role="gridce
 ## Props
 
 - `active`: boolean (default: false) -- whether this cell is active/selected
-- `children`: Snippet (required) -- cell content
+- default slot (required) -- cell content
 - `...restProps`: unknown -- additional attributes spread onto the `<td>`
 
 ## Usage

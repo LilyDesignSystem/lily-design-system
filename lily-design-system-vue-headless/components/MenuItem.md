@@ -24,7 +24,7 @@ Menu items should be placed within a container with `role="menu"` or
 
 ## Props
 
-- `children`: Snippet -- menu item content
+- default slot -- menu item content
 - `...restProps`: Any additional HTML attributes spread onto the `<div>`
 
 ## Usage

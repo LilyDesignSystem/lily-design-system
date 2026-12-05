@@ -16,8 +16,8 @@ critical error messages that require acknowledgment.
 
 - Uses native HTML `<dialog>` element with the `open` attribute for visibility
 - `role="alertdialog"` distinguishes from regular dialogs -- indicates critical content requiring acknowledgment
-- `$bindable()` open prop for two-way binding of dialog visibility
-- Conditionally rendered with `{#if open}` to remove from DOM when closed
+- Two-way binding of `open` with `v-model:open`
+- Conditionally rendered with `v-if="open"` to remove from DOM when closed
 - `aria-modal="true"` signals modal behavior to assistive technologies
 - Title rendered in a `<p><strong>` element, referenced by `aria-labelledby`
 - Description rendered in a `<p>` element, referenced by `aria-describedby` when present
@@ -28,7 +28,7 @@ critical error messages that require acknowledgment.
 - `open`: boolean (default: false, bindable) -- whether the dialog is visible
 - `title`: string (required) -- dialog heading, referenced by aria-labelledby
 - `description`: string (optional) -- dialog message, referenced by aria-describedby
-- `children`: Snippet -- action buttons and additional content
+- default slot -- action buttons and additional content
 - `...restProps`: Any additional HTML attributes
 
 ## Usage

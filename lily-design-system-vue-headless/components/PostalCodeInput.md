@@ -9,8 +9,8 @@ This component is useful in address forms, checkout flows, shipping calculators,
 - Renders a native `<input type="text">` element (not `type="number"`, since postal codes may contain letters or dashes)
 - Uses `autocomplete="postal-code"` to hint browser autofill for postal/ZIP code fields
 - Uses `aria-label` for accessible naming (no visible label element included; consumers can add their own)
-- Uses `$bindable()` for the `value` prop, enabling `bind:value` in the parent
-- Uses Svelte `bind:value` internally for reactive two-way binding
+- Two-way binding of `value` with `v-model`
+- Uses `v-model` internally for reactive two-way binding
 - Supports standard HTML form attributes: `required`, `disabled`
 - Spreads `restProps` for consumer customization (e.g., `placeholder`, `pattern`, `maxlength`)
 

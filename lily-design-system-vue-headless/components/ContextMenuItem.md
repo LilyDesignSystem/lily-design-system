@@ -14,7 +14,7 @@ This component renders as a div with `role="menuitem"` and `tabindex="-1"`, foll
 
 ## Props
 
-- `children`: Snippet (required) -- menu item content (text, icon, shortcut hint, etc.)
+- default slot (required) -- menu item content (text, icon, shortcut hint, etc.)
 - `...restProps`: any -- additional HTML attributes spread onto the div
 
 ## Usage

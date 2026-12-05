@@ -10,15 +10,15 @@ This component is useful for onboarding flows, feature tutorials, or contextual 
 - Uses `aria-label` for an accessible name describing the tour
 - Sets `tabindex="-1"` on the dialog to enable keyboard event capture
 - Handles Escape key via an `onkeydown` handler that sets `active` to false
-- Uses `$bindable(false)` for the `active` prop, enabling two-way binding
+- Two-way binding of `active` with `v-model:active`
 - Compound component: pair with TourListItem for each step
 - Spreads `restProps` onto the dialog container for consumer customization
 
 ## Props
 
 - `label`: string (required) -- accessible name for the tour dialog via `aria-label`
-- `active`: boolean (default: `false`) -- whether the tour is currently visible; bindable with `bind:active`
-- `children`: Snippet (required) -- TourListItem elements
+- `active`: boolean (default: `false`) -- whether the tour is currently visible; bindable with `v-model:active`
+- default slot (required) -- TourListItem elements
 - `...restProps`: unknown -- additional attributes spread onto the `<ol>`
 
 ## Usage

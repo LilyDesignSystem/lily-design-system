@@ -7,7 +7,7 @@ The component renders a visible count that is `aria-hidden` and a visually hidde
 ## Implementation Notes
 
 - Renders as a `<span>` holding `.character-counter-text` (`aria-hidden`) and `.character-counter-status` (a hidden `role="status"`, named by `label`, updated after `announceDelay` ms of quiet)
-- Uses `$derived()` to compute `remaining` count and `overLimit` boolean from `count` and `max` props
+- Uses `computed()` to compute `remaining` count and `overLimit` boolean from `count` and `max` props
 - Displays "count / max" when `max` is provided, otherwise displays just the count
 - Exposes data attributes for consumer CSS: `data-count`, `data-max`, `data-remaining`, `data-over-limit`
 - The `data-over-limit` attribute is only present when the count exceeds the max, enabling conditional styling

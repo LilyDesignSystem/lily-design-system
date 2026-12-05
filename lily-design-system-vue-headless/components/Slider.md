@@ -7,7 +7,7 @@ This headless component wraps a native `<input type="range">` element with confi
 ## Implementation Notes
 
 - Uses a native `<input type="range">` element for built-in browser slider behavior
-- Supports `$bindable()` for two-way binding of the `value` prop
+- Two-way binding of `value` with `v-model`
 - Accepts `...restProps` for forwarding additional attributes to the input element
 - No internal state management beyond the bindable value -- relies on native input behavior
 

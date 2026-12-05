@@ -17,7 +17,7 @@ Used for project milestones, activity feeds, order histories, or any chronologic
 
 - `datetime`: string (default: "") -- ISO date/time string for the `<time>` element
 - `heading`: string (default: "") -- visible date/time text inside the `<time>` element
-- `children`: Snippet (required) -- event description content
+- default slot (required) -- event description content
 - `...restProps`: Any additional HTML attributes spread onto the `<li>`
 
 ## Usage

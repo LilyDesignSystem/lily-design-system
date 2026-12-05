@@ -1,13 +1,13 @@
 # ThemeSelectOption
 
-A theme select option is a single `<option>` element for use inside a ThemeSelect dropdown. It represents one available theme choice such as light, dark, high-contrast, or system default. The component wraps the native HTML `<option>` element with Svelte 5 runes and accepts a value prop for the theme identifier and children for the visible label text.
+A theme select option is a single `<option>` element for use inside a ThemeSelect dropdown. It represents one available theme choice such as light, dark, high-contrast, or system default. The component wraps the native HTML `<option>` element and accepts a value prop for the theme identifier and children for the visible label text.
 
 Supports `selected` for pre-selecting a theme and `disabled` for preventing selection, both using native HTML attributes. All accessibility behavior is provided automatically by the browser's native `<option>` element within the parent `<select>`.
 
 ## Implementation Notes
 
-- Wraps native `<option>` element with Svelte 5 runes
-- Uses `children` Snippet for label text content
+- Wraps native `<option>` element
+- Uses default slot for label text content
 - Supports `selected` and `disabled` HTML attributes
 - Spreads `...restProps` on the root `<option>` element
 - Must be used inside a ThemeSelect component for proper semantics
@@ -18,7 +18,7 @@ Supports `selected` for pre-selecting a theme and `disabled` for preventing sele
 - `value`: string (required) -- the theme identifier submitted when selected
 - `selected`: boolean (default: false) -- whether this theme option is pre-selected
 - `disabled`: boolean (default: false) -- whether this theme option is disabled
-- `children`: Snippet (required) -- option label text
+- default slot (required) -- option label text
 - `...restProps`: Any additional HTML attributes passed to the `<option>` element
 
 ## Usage

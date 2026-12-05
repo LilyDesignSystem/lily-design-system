@@ -7,7 +7,7 @@ Compound component: use with MenuBarButton.
 ## Props
 
 - `label`: string (required) -- accessible name applied via `aria-label`
-- `children`: Snippet (required) -- MenuBarButton elements
+- default slot (required) -- MenuBarButton elements
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 
 ## Usage

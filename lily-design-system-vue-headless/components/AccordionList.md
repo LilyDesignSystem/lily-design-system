@@ -7,7 +7,7 @@ A grouping container for AccordionListItem elements within an AccordionNav. Rend
 | Prop         | Type            | Default  | Description                                           |
 | ------------ | --------------- | -------- | ----------------------------------------------------- |
 | label        | string          | ""       | Optional accessible name for the group via aria-label |
-| children     | Snippet         | required | AccordionListItem elements                            |
+| default slot | slot            | required | AccordionListItem elements                            |
 | ...restProps | HTML attributes | —        | Spread onto the `<div>`                               |
 
 ## Usage

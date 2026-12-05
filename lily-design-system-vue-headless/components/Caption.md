@@ -9,12 +9,12 @@ This headless component lets consumers control all visual presentation while ens
 - Renders as a semantic `<figcaption>` element
 - Designed for use within a `<figure>` parent element for proper semantic association
 - Can be referenced via `id` and `aria-describedby` from other elements
-- Uses Svelte 5 `Snippet` for children content
+- Takes its content in the default slot
 - Spreads `...restProps` on the root `<figcaption>` element for consumer customization
 
 ## Props
 
-- `children`: Snippet (required) -- the caption text or content to display
+- default slot (required) -- the caption text or content to display
 
 ## Usage
 

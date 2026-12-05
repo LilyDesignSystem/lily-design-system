@@ -7,8 +7,8 @@ Tooltips are used to clarify the function or meaning of an element without clutt
 ## Implementation Notes
 
 - Renders a `<div>` with `role="tooltip"` when visible, removed from the DOM when hidden
-- Uses `{#if visible}` for conditional rendering, so the tooltip is fully removed from the DOM when not shown
-- Uses Svelte 5 `$bindable()` for two-way binding on the `visible` prop
+- Uses `v-if="visible"` for conditional rendering, so the tooltip is fully removed from the DOM when not shown
+- Two-way binding of `visible` with `v-model:visible`
 - The consumer is responsible for managing visibility (e.g., on hover/focus of a trigger element)
 - The `id` prop enables linking the tooltip to its trigger element via `aria-describedby`
 - Spreads `restProps` onto the div element for consumer extensibility

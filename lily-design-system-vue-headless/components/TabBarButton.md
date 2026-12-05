@@ -8,7 +8,7 @@ Compound component: must be placed inside a TabBar container with `role="tablist
 
 - `selected`: boolean (default: false) -- whether this tab is currently active
 - `controls`: string (required) -- id of the associated tabpanel element
-- `children`: Snippet (required) -- tab label content
+- default slot (required) -- tab label content
 - `...restProps`: unknown -- additional attributes spread onto the `<button>`
 
 ## Usage

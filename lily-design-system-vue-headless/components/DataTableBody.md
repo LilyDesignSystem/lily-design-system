@@ -4,7 +4,7 @@ The body section of a DataTable, rendered as a `<tbody>` element. Contains DataT
 
 ## Props
 
-- `children`: Snippet (required) -- DataTableRow elements with data cells
+- default slot (required) -- DataTableRow elements with data cells
 - `...restProps`: unknown -- additional attributes spread onto the `<tbody>`
 
 ## Usage

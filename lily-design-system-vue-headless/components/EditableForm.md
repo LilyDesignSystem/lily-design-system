@@ -7,7 +7,7 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 ## Implementation Notes
 
 - Conditionally renders a `<form>` only when `editing` is true
-- Uses `$bindable()` on the `editing` prop for two-way state binding
+- Two-way binding of `editing` with `v-model:editing`
 - Calls `event.preventDefault()` on submit to allow consumer-controlled save logic
 - Sets `editing` to `false` on both submit and Escape key press
 - Sets `tabindex="-1"` on the form to allow programmatic focus management
@@ -16,10 +16,10 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 ## Props
 
 - `label`: string (required) -- accessible name for the form, applied as `aria-label`
-- `editing`: boolean (default: false) -- whether the form is in edit mode, bindable via `bind:editing`
+- `editing`: boolean (default: false) -- whether the form is in edit mode, bindable via `v-model:editing`
 - `onsubmit`: (event: SubmitEvent) => void (default: undefined) -- callback when the form is submitted
 - `oncancel`: () => void (default: undefined) -- callback when editing is cancelled
-- `children`: Snippet (required) -- form content (inputs, buttons, etc.)
+- default slot (required) -- form content (inputs, buttons, etc.)
 
 ## Usage
 

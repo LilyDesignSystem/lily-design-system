@@ -8,7 +8,7 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 - Uses `<input type="text">` with `aria-label` for accessible naming
 - A measurement system is a collection of units (e.g., "metric", "imperial", "SI")
-- Bindable `value` prop for two-way data binding via `$bindable()`
+- Two-way binding of `value` with `v-model`
 - Supports `required` and `disabled` HTML attributes
 - Spreads `...restProps` on the root `<input>` element
 - All text content comes through props for internationalization

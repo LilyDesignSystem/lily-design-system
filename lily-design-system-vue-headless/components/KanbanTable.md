@@ -8,7 +8,7 @@ Compound component: use with KanbanTableHead, KanbanTableBody, KanbanTableFoot, 
 
 - `label`: string (required) -- accessible name for the kanban board via `aria-label`
 - `caption`: string (optional) -- visible caption text displayed above the table
-- `children`: Snippet (required) -- KanbanTableHead, KanbanTableBody, KanbanTableFoot elements
+- default slot (required) -- KanbanTableHead, KanbanTableBody, KanbanTableFoot elements
 - `...restProps`: unknown -- additional attributes spread onto the `<table>`
 
 ## Usage

@@ -23,7 +23,7 @@ This component renders the structural markup and ARIA attributes for a custom sc
 - `pageStep`: number (default: 10) -- the Page Up / Page Down increment
 - `controls`: string (optional) -- the scrolled element's id, via `aria-controls`
 - `label`: string (required) -- accessible name for the scrollbar via `aria-label`
-- `children`: Snippet (required) -- scrollbar content, typically the draggable thumb element
+- default slot (required) -- scrollbar content, typically the draggable thumb element
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
 ## Usage

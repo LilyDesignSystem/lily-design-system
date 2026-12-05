@@ -17,7 +17,7 @@ The component uses `role="status"` with `aria-live="polite"` for standard notifi
 
 - `label`: string (optional) -- accessible name for the notification region via `aria-label`
 - `urgent`: boolean (default: false) -- when true, uses `role="alert"` and `aria-live="assertive"` instead of `role="status"` and `aria-live="polite"`
-- `children`: Snippet (required) -- the notification message content
+- default slot (required) -- the notification message content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
 ## Usage

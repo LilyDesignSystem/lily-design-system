@@ -9,7 +9,7 @@ The component supports two-way data binding through a bindable `value` prop, all
 - Renders as a single `<input type="tel">` element
 - Uses `aria-label` for accessible naming (no visible label element included; consumers can wrap with their own `<label>`)
 - `autocomplete="tel"` enables browser and password manager autofill for phone numbers
-- Bindable `value` prop uses Svelte 5 `$bindable()` for two-way data binding
+- Two-way binding of `value` with `v-model`
 - Supports `required` and `disabled` HTML attributes natively
 - Spreads `...restProps` onto the `<input>` for additional attributes like `placeholder`, `pattern`, `maxlength`, etc.
 

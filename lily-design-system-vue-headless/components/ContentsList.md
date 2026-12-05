@@ -6,7 +6,7 @@ An ordered list for a table of contents. Renders a semantic `<ol>` element conta
 
 | Prop         | Type            | Default  | Description                                    |
 | ------------ | --------------- | -------- | ---------------------------------------------- |
-| children     | Snippet         | required | ContentsListItem components or `<li>` elements |
+| default slot | slot            | required | ContentsListItem components or `<li>` elements |
 | ...restProps | HTML attributes | —        | Spread onto the `<ol>`                         |
 
 ## Usage

@@ -15,7 +15,7 @@ The consumer is responsible for providing the slide content as children and impl
 ## Props
 
 - `label`: string (required) -- accessible name for the carousel region, applied via `aria-label`.
-- `children`: Snippet (required) -- slide content to render inside the carousel container.
+- default slot (required) -- slide content to render inside the carousel container.
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`.
 
 ## Usage
