@@ -17,7 +17,8 @@
 //     12.5) and no more decimals than the currency has; without it, the text is read as a JavaScript number. Text that
 //     cannot be read gives undefined (never NaN), stays as typed, and sets data-amount-invalid on the input to
 //     "not-a-number" or "decimals" (tasks.md P54-T2).
-//   min, max — optional numeric constraints.
+//   min, max — optional limits, never clamping: an amount beyond one sets data-amount-out-of-range to "min" or "max".
+//   min-error, max-error — optional; your words for that. With them the input is invalid and the form does not submit.
 //   required, disabled — presence-based booleans.
 //   ...rest — spread onto the <input> (id, name, placeholder, …).
 //
@@ -28,7 +29,7 @@
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
-import { formatAmountText, readCurrencyText } from "../lib/amount-text.js";
+import { formatAmountText, readCurrencyText, watchAmountRange } from "../lib/amount-text.js";
 
 const HANDLED = new Set([
     "label",
@@ -37,12 +38,15 @@ const HANDLED = new Set([
     "locale",
     "min",
     "max",
+    "min-error",
+    "max-error",
     "required",
     "disabled",
 ]);
 
 export class CurrencyInput extends HTMLElement {
     #input: HTMLInputElement | null = null;
+    #stop: (() => void) | null = null;
 
     // A change to label, value (the default), currency-code, min, max, required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -55,10 +59,35 @@ export class CurrencyInput extends HTMLElement {
         followInput(this, input, "currency-input", { range: true });
         input.defaultValue = this.#shown(this.getAttribute("value"));
         setOrRemove(input, "data-currency-code", this.getAttribute("currency-code"));
+        this.#watch();
+    }
+
+    // Holds the field to min and max, with min-error and max-error as the consumer's words (tasks.md P65-T18).
+    #watch(): void {
+        this.#stop?.();
+        const limit = (name: string) => {
+            const text = this.getAttribute(name);
+            return text === null || text.trim() === "" ? undefined : Number(text);
+        };
+        this.#stop = watchAmountRange(this.#input!, {
+            locale: this.getAttribute("locale") ?? undefined,
+            min: limit("min"),
+            max: limit("max"),
+            minError: this.getAttribute("min-error") ?? undefined,
+            maxError: this.getAttribute("max-error") ?? undefined,
+        });
+    }
+
+    disconnectedCallback(): void {
+        this.#stop?.();
+        this.#stop = null;
     }
 
     connectedCallback(): void {
-        if (this.#input) return;
+        if (this.#input) {
+            this.#watch();
+            return;
+        }
 
         const input = document.createElement("input");
         input.type = "text";
@@ -84,6 +113,7 @@ export class CurrencyInput extends HTMLElement {
 
         this.appendChild(input);
         this.#input = input;
+        this.#watch();
     }
 
     // The `value` attribute is a number written as HTML writes one ("12.5"); with a locale the field shows it as a person of
@@ -113,6 +143,7 @@ export class CurrencyInput extends HTMLElement {
         if (this.#input) {
             this.#input.value = formatAmountText(v, this.getAttribute("locale") ?? undefined);
             this.#input.removeAttribute("data-amount-invalid");
+            this.#watch();
         } else this.setAttribute("value", v === undefined ? "" : String(v));
     }
 }

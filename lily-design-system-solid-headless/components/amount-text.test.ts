@@ -1,6 +1,14 @@
-import { describe, expect, test } from "vitest";
+// @vitest-environment jsdom
+import { describe, expect, test, vi } from "vitest";
 
-import { currencyDecimals, formatAmountText, readAmount, readCurrencyText } from "./amount-text";
+import {
+    amountRangeIssue,
+    currencyDecimals,
+    formatAmountText,
+    readAmount,
+    readCurrencyText,
+    watchAmountRange,
+} from "./amount-text";
 
 describe("readAmount (tasks.md P54-T2)", () => {
     test("a decimal comma is a decimal in a locale that writes one", () => {
@@ -149,5 +157,93 @@ describe("the locale's own digits and direction marks (P65-T6)", () => {
         expect(formatAmountText(0.1, "en-GB")).toBe("0.1");
         expect(formatAmountText(12.5, undefined)).toBe("12.5");
         expect(formatAmountText(undefined, "de-DE")).toBe("");
+    });
+});
+
+describe("limits (tasks.md P65-T18)", () => {
+    const range = { locale: "fr-FR", min: 1.5, max: 1000 };
+
+    test("at a limit is inside it, just outside is not, with a decimal comma", () => {
+        expect(amountRangeIssue("1,5", range)).toBeUndefined();
+        expect(amountRangeIssue("1,49", range)).toBe("min");
+        expect(amountRangeIssue("1 000", range)).toBeUndefined();
+        expect(amountRangeIssue("1 000,01", range)).toBe("max");
+    });
+
+    test("without a locale the text is read as JavaScript reads it", () => {
+        expect(amountRangeIssue("-0.01", { min: 0 })).toBe("min");
+        expect(amountRangeIssue("0", { min: 0, max: 0 })).toBeUndefined();
+    });
+
+    test("empty or unreadable text is beyond no limit, and no limit refuses nothing", () => {
+        for (const text of ["", "  ", "12.50", "abc", "1,"])
+            expect(amountRangeIssue(text, range)).toBeUndefined();
+        expect(amountRangeIssue("5", {})).toBeUndefined();
+    });
+
+    function field(value: string) {
+        document.body.innerHTML = '<form><input type="text"></form><form id="other"></form>';
+        const input = document.querySelector("input")!;
+        input.defaultValue = value;
+        return input;
+    }
+    const type = (input: HTMLInputElement, text: string) => {
+        input.value = text;
+        input.dispatchEvent(new Event("input"));
+    };
+
+    test("marks the input and joins form validation with the consumer's words", () => {
+        const input = field("2000");
+        const stop = watchAmountRange(input, {
+            max: 1000,
+            minError: "Too low",
+            maxError: "Too high",
+        });
+        expect(input.getAttribute("data-amount-out-of-range")).toBe("max");
+        expect(input.validationMessage).toBe("Too high");
+        expect(input.form!.checkValidity()).toBe(false);
+        type(input, "1000");
+        expect(input.hasAttribute("data-amount-out-of-range")).toBe(false);
+        expect(input.form!.checkValidity()).toBe(true);
+        stop();
+        type(input, "2000");
+        expect(input.hasAttribute("data-amount-out-of-range")).toBe(false);
+    });
+
+    test("without words it only marks, and leaves the consumer's own custom validity", () => {
+        const input = field("0");
+        input.setCustomValidity("Mine");
+        watchAmountRange(input, { min: 1 })();
+        expect(input.getAttribute("data-amount-out-of-range")).toBe("min");
+        expect(input.validationMessage).toBe("Mine");
+        watchAmountRange(input, {})();
+        expect(input.validationMessage).toBe("Mine");
+    });
+
+    test("words set earlier are cleared when the limit moves", () => {
+        const input = field("0");
+        watchAmountRange(input, { min: 1, minError: "Too low" })();
+        expect(input.validationMessage).toBe("Too low");
+        watchAmountRange(input, { min: 0, minError: "Too low" })();
+        expect(input.validationMessage).toBe("");
+    });
+
+    test("checks again after its own form is reset, and not after another's", () => {
+        vi.useFakeTimers();
+        const input = field("5");
+        const stop = watchAmountRange(input, { max: 10, maxError: "Too high" });
+        type(input, "11");
+        document.querySelector<HTMLFormElement>("#other")!.reset();
+        vi.runAllTimers();
+        expect(input.validationMessage).toBe("Too high");
+        input.form!.reset();
+        vi.runAllTimers();
+        expect(input.validationMessage).toBe("");
+        type(input, "11");
+        input.form!.reset();
+        stop();
+        vi.runAllTimers();
+        expect(input.validationMessage).toBe("Too high");
+        vi.useRealTimers();
     });
 });

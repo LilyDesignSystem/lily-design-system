@@ -19,7 +19,9 @@
                      and no more decimals than the currency has; without it, as an invariant number. Text that cannot be
                      read sets Value to null, stays as typed, and sets data-amount-invalid to "not-a-number" or
                      "decimals" (tasks.md P54-T2). Read when the field changes.
-      Min, max     — number, optional. Constraints, not enforced clamping.
+      Min, Max     — number, optional. Limits, never clamping: an amount beyond one keeps its value and sets
+                     data-amount-out-of-range to "min" or "max" and aria-invalid="true" (tasks.md P65-T18). The words for it,
+                     and holding back the form, are the consumer's.
       Required, disabled — boolean, default false.
       ...AdditionalAttributes — spread onto the <input>.
 
@@ -28,7 +30,7 @@
       - Never default currencyCode (AGENTS/internationalization.md)
 *@
 
-<input class="@($"currency-input {CssClass}".Trim())" type="text" inputmode="decimal" aria-label="@Label" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" data-amount-invalid="@_invalid" value="@_text" @onchange="OnChangeAsync" @attributes="AdditionalAttributes" />
+<input class="@($"currency-input {CssClass}".Trim())" type="text" inputmode="decimal" aria-label="@Label" data-currency-code="@(string.IsNullOrEmpty(CurrencyCode) ? null : CurrencyCode)" data-amount-invalid="@_invalid" data-amount-out-of-range="@OutOfRange" aria-invalid="@(OutOfRange is null ? null : "true")" min="@Min?.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="@Max?.ToString(System.Globalization.CultureInfo.InvariantCulture)" value="@_text" @onchange="OnChangeAsync" @attributes="AdditionalAttributes" />
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
@@ -39,6 +41,13 @@
     [Parameter] public EventCallback<double?> ValueChanged { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>The smallest amount.</summary>
+    [Parameter] public double? Min { get; set; }
+    /// <summary>The largest amount.</summary>
+    [Parameter] public double? Max { get; set; }
+
+    private string? OutOfRange => AmountText.RangeIssue(_text, Locale, Min, Max);
 
     /// <summary>The culture whose separators the text is read with; optional.</summary>
     [Parameter] public string? Locale { get; set; }

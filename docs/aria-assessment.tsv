@@ -105,7 +105,7 @@ contents-nav	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 context-menu	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 context-menu-item	key evidence incomplete	no	yes	yes	yes	1	7	no	-
 contextual-help	key evidence incomplete	no	yes	yes	yes	2	8	no	-
-currency-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
+currency-input	ARIA evidence incomplete	no	no	no	yes	8	4	no	-
 cymru-rhif-y-gwasanaeth-iechyd-gwladol-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
 cymru-rhif-y-gwasanaeth-iechyd-gwladol-view	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 kypros-national-passport-number-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-

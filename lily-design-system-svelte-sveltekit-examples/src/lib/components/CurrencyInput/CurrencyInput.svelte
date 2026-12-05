@@ -18,7 +18,10 @@
     //                  JavaScript number ("12.50"). Text that cannot be read sets value to undefined and
     //                  data-amount-invalid to "not-a-number" or "decimals", so the consumer can show its own words beside
     //                  the text, which stays as typed (tasks.md P54-T2).
-    //   min, max     — number, optional. Constraints, not enforced clamping.
+    //   min, max     — number, optional. Limits, never clamping: an amount beyond one sets data-amount-out-of-range to
+    //                  "min" or "max" and keeps its value (tasks.md P65-T18).
+    //   minError, maxError — string, optional. Your words for that; with them the input is invalid and the form does not
+    //                  submit.
     //   required, disabled — boolean, default false.
     //   ...restProps — spread onto the <input>.
     //
@@ -27,7 +30,7 @@
     //   - Never default currencyCode (AGENTS/internationalization.md)
 
     import { untrack } from "svelte";
-    import { formatAmountText, readCurrencyText } from "../amount-text";
+    import { formatAmountText, readCurrencyText, watchAmountRange } from "../amount-text";
 
     let {
         class: className = "",
@@ -37,6 +40,8 @@
         locale = undefined,
         min = undefined,
         max = undefined,
+        minError = undefined,
+        maxError = undefined,
         required = false,
         disabled = false,
         ...restProps
@@ -48,6 +53,8 @@
         locale?: string;
         min?: number;
         max?: number;
+        minError?: string;
+        maxError?: string;
         required?: boolean;
         disabled?: boolean;
         [key: string]: unknown;
@@ -67,6 +74,13 @@
         }
     });
 
+    let field: HTMLInputElement;
+    // After the DOM has the text, and again when it or a limit changes.
+    $effect(() => {
+        void text;
+        return watchAmountRange(field, { locale, min, max, minError, maxError });
+    });
+
     function oninput(event: Event) {
         text = (event.currentTarget as HTMLInputElement).value;
         const read = readCurrencyText(text, locale, currencyCode);
@@ -78,6 +92,7 @@
 
 <!-- CurrencyInput.svelte -->
 <input
+    bind:this={field}
     class={`currency-input ${className}`}
     type="text"
     inputmode="decimal"

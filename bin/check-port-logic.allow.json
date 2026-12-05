@@ -17,6 +17,8 @@
   "blazor prop action-group.onOverflowToggle": "Blazor's two-way binding: OverflowOpenChanged (EventCallback<bool>) is raised when the overflow trigger toggles.",
   "blazor prop avatar.alt": "The Blazor parameter is Label, the same aria-label.",
   "blazor prop button.type": "Decided 2026-11-25: Blazor's Button keeps the browser default (it submits a form); Svelte defaults to \"button\". Set type in AdditionalAttributes.",
+  "blazor prop currency-input.minError": "A Blazor input cannot take custom validity without a JS module. It marks data-amount-out-of-range and sets aria-invalid; the words are the consumer's (components/currency-input, Known limitations).",
+  "blazor prop currency-input.maxError": "As currency-input.minError.",
   "blazor prop contents-nav.offset": "Ported as SpyOffset, beside Spy, so the scroll-spy parameters read together.",
   "blazor prop contents-nav.root": "Ported as SpyRoot, a CSS selector: a Blazor parameter cannot hold the scrolling element Svelte's root does.",
   "blazor prop contents-nav.current": "Ported as SpyCurrent, the aria-current value for the active link.",

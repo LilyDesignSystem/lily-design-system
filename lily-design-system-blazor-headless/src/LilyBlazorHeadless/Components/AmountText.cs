@@ -31,6 +31,21 @@ public static class AmountText
     }
 
     /// <summary>
+    /// Which limit the typed text is beyond: "min", "max" or null (tasks.md P65-T18). Empty or unreadable text is beyond
+    /// neither; the limits themselves are inside.
+    /// </summary>
+    public static string? RangeIssue(string text, string? locale, double? min, double? max)
+    {
+        var trimmed = text.Trim();
+        var plain = trimmed.Length == 0 ? null
+            : locale is null ? trimmed.Replace('\u2212', '-')
+            : PlainNumber(trimmed, CultureInfo.GetCultureInfo(locale).NumberFormat);
+        if (plain is null || !Plain.IsMatch(plain)) return null;
+        var amount = double.Parse(plain, CultureInfo.InvariantCulture);
+        return amount < min ? "min" : amount > max ? "max" : null;
+    }
+
+    /// <summary>
     /// A value set by the program, as the text a person of that culture would type: its decimal mark, no grouping
     /// (tasks.md P65-T1). Without a locale, as an invariant number.
     /// </summary>

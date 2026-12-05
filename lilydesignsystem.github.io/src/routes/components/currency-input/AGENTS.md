@@ -16,7 +16,7 @@
 - Renders a native `<input>` element with `type="text"` and `inputmode="decimal"`
 - Uses `aria-label` for an accessible name describing the input purpose
 - The `value` prop uses two-way binding with an initial undefined state
-- Supports `min` and `max` value constraints
+- An amount beyond `min` or `max` keeps its value and sets `data-amount-out-of-range` to `min` or `max`; nothing is clamped, and the limits themselves are allowed. With `minError` / `maxError` (your words; `min-error` / `max-error` in Web Components, `options.minError` in Alpine) the input also takes that text as its custom validity, so the form does not submit. Blazor has no `minError`: it sets `aria-invalid="true"` instead, and the words and holding back the form are yours (tasks.md P65-T18)
 - Supports `required` and `disabled` boolean states
 - Spreads `restProps` onto the input for consumer customization (e.g., `id`, `name`, `placeholder`)
 - The `currencyCode` prop is required, with no default; it accepts ISO 4217 currency codes (e.g., "USD", "EUR", "GBP", "JPY")
@@ -44,8 +44,10 @@
 - `value`: number | undefined (default: `undefined`) -- current numeric value; bindable with two-way binding
 - `currencyCode`: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller
 - `locale`: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number
-- `min`: number (optional) -- minimum allowed value
-- `max`: number (optional) -- maximum allowed value
+- `min`: number (optional) -- the smallest amount allowed
+- `max`: number (optional) -- the largest amount allowed
+- `minError`: string (optional) -- your words for an amount below `min`; not in Blazor
+- `maxError`: string (optional) -- your words for an amount above `max`; not in Blazor
 - `required`: boolean (default: `false`) -- whether the input is required
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
 - `...restProps`: unknown -- additional attributes spread onto the `<input>` element
@@ -59,7 +61,8 @@
 
 ## Known limitations
 
-None known.
+- The HTML and Nunjucks versions are markup only: they check no limits.
+- Blazor's input does not take part in browser form validation for `min` and `max`.
 
 ## References
 

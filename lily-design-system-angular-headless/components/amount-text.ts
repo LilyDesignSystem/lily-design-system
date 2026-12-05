@@ -136,3 +136,60 @@ export function readCurrencyText(
     const parsed = Number(trimmed);
     return Number.isNaN(parsed) ? { value: undefined, invalid: "not-a-number" } : { value: parsed };
 }
+
+export type AmountRange = {
+    locale?: string;
+    min?: number;
+    max?: number;
+    /** The consumer's words for an amount below `min`; with them, the form does not submit. */
+    minError?: string;
+    /** The consumer's words for an amount above `max`. */
+    maxError?: string;
+};
+
+/** Which limit the typed text is beyond. Empty or unreadable text is beyond neither; the limits themselves are inside. */
+export function amountRangeIssue(text: string, range: AmountRange): "min" | "max" | undefined {
+    const { locale, min, max } = range;
+    const trimmed = text.trim();
+    const plain = trimmed === "" ? null : locale ? plainNumber(trimmed, locale) : trimmed;
+    const amount = plain === null ? NaN : Number(plain);
+    if (min !== undefined && amount < min) return "min";
+    if (max !== undefined && amount > max) return "max";
+    return undefined;
+}
+
+// The inputs whose custom validity is ours, so that one set by the consumer is left alone.
+const refused = new WeakSet<HTMLInputElement>();
+
+/**
+ * Holds a text input to its limits, which `min` and `max` attributes cannot do on `type="text"` (tasks.md P65-T18):
+ * sets data-amount-out-of-range to "min" or "max", and the matching error as the input's custom validity. Checks now, as
+ * the person types and after the form is reset; the returned function stops it. Call it again when the value or a limit
+ * changes.
+ */
+export function watchAmountRange(input: HTMLInputElement, range: AmountRange): () => void {
+    const check = () => {
+        const issue = amountRangeIssue(input.value, range);
+        if (issue) input.setAttribute("data-amount-out-of-range", issue);
+        else input.removeAttribute("data-amount-out-of-range");
+        const message = issue && (issue === "min" ? range.minError : range.maxError);
+        if (message) {
+            input.setCustomValidity(message);
+            refused.add(input);
+        } else if (refused.delete(input)) input.setCustomValidity("");
+    };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // Two turns: the browser resets the field, then a component may write its own value back.
+    const reset = (event: Event) => {
+        if (event.target === input.form) timer = setTimeout(() => (timer = setTimeout(check)));
+    };
+    const page = input.ownerDocument;
+    input.addEventListener("input", check);
+    page.addEventListener("reset", reset);
+    check();
+    return () => {
+        clearTimeout(timer);
+        input.removeEventListener("input", check);
+        page.removeEventListener("reset", reset);
+    };
+}

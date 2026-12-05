@@ -17,8 +17,10 @@
 //                  undefined if the input is empty / non-numeric.
 //   currencyCode — string, required, no default (the component never
 //                  assumes a currency). ISO 4217 currency code.
-//   min, max     — number, optional. Min/max allowed value (constraints,
-//                  not enforced clamping; consumer may layer that on).
+//   min, max     — number, optional. Limits, never clamping: an amount beyond one sets data-amount-out-of-range to
+//                  "min" or "max" and keeps its value (tasks.md P65-T18).
+//   minError, maxError — string, optional. Your words for that; with them the input is invalid and the form does not
+//                  submit.
 //   required     — boolean, default false.
 //   disabled     — boolean, default false.
 //   ...restProps — additional HTML attributes spread onto the <input>.
@@ -37,7 +39,7 @@
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
 import { createEffect, createSignal, omit } from "solid-js";
-import { formatAmountText, readCurrencyText } from "./amount-text";
+import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface CurrencyInputProps {
@@ -60,6 +62,13 @@ export interface CurrencyInputProps {
     min?: number;
     /** Maximum allowed value. */
     max?: number;
+    /**
+     * The consumer's words for an amount below `min`: with them, the form does not submit. Either way the input says
+     * data-amount-out-of-range="min" (tasks.md P65-T18).
+     */
+    minError?: string;
+    /** The same for an amount above `max`. */
+    maxError?: string;
     /** Whether the input is required. */
     required?: boolean;
     /** Whether the input is disabled. */
@@ -79,6 +88,9 @@ export default function CurrencyInput(props: CurrencyInputProps) {
         "locale",
         "min",
         "max",
+        "minError",
+        "maxError",
+        "ref",
         "required",
         "disabled",
     );
@@ -98,6 +110,20 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             setInvalid(undefined);
         },
     );
+    let field!: HTMLInputElement;
+    // After the DOM has the text, and again when it or a limit changes.
+    createEffect(
+        () => ({
+            text: text(),
+            locale: p.locale,
+            min: p.min,
+            max: p.max,
+            minError: p.minError,
+            maxError: p.maxError,
+        }),
+        (range) => watchAmountRange(field, range),
+    );
+
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
         const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
         setText(event.currentTarget.value);
@@ -122,6 +148,11 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             required={p.required}
             disabled={p.disabled}
             {...restProps}
+            ref={(el: HTMLInputElement) => {
+                field = el;
+                // The consumer's ref still reaches the input.
+                (p.ref as ((el: HTMLInputElement) => void) | undefined)?.(el);
+            }}
         />
     );
 }

@@ -48,6 +48,7 @@
   "files": [
     "index.js",
     "lily-alpine.js",
+    "amount-text.js",
     "drill-nav.js",
     "menu-keys.js",
     "widget-keys.js",

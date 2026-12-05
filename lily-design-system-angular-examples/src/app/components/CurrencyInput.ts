@@ -1,5 +1,14 @@
-import { ChangeDetectionStrategy, Component, input, model, signal } from "@angular/core";
-import { readCurrencyText } from "./amount-text";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    afterRenderEffect,
+    input,
+    model,
+    signal,
+    viewChild,
+} from "@angular/core";
+import { readCurrencyText, watchAmountRange } from "./amount-text";
 import { restoreOnFormReset } from "./form-reset";
 
 /**
@@ -21,7 +30,10 @@ import { restoreOnFormReset } from "./form-reset";
  *                  12.5) and no more decimals than the currency has. Without it, the text is read as a JavaScript number.
  *   amount       — number | undefined, bindable output. The text read as a number; undefined when empty or unreadable,
  *                  and then data-amount-invalid says "not-a-number" or "decimals" while `value` keeps the text (P54-T2).
- *   min, max     — number, optional. Constraints, not enforced clamping.
+ *   min, max     — number, optional. Limits, never clamping: an amount beyond one sets data-amount-out-of-range to
+ *                  "min" or "max" and keeps its value (tasks.md P65-T18).
+ *   minError, maxError — string, optional. Your words for that; with them the input is invalid and the form does not
+ *                  submit.
  *   required, disabled — boolean, default false.
  *   ...host-element attributes — spread onto the <input>.
  *
@@ -33,6 +45,7 @@ import { restoreOnFormReset } from "./form-reset";
     selector: "lily-currency-input",
     standalone: true,
     template: `<input
+      #field
       [attr.id]="id() ?? null"
       class="currency-input {{ className() }}"
       type="text"
@@ -64,6 +77,11 @@ export class CurrencyInput {
     readonly min = input<number | undefined>(undefined);
     /** Largest amount. */
     readonly max = input<number | undefined>(undefined);
+    /** The consumer's words for an amount below min; with them the form does not submit. */
+    readonly minError = input<string | undefined>(undefined);
+    /** The same for an amount above max. */
+    readonly maxError = input<string | undefined>(undefined);
+    private readonly field = viewChild.required<ElementRef<HTMLInputElement>>("field");
     /** Bindable input value: the text as typed. */
     readonly value = model<string>("");
     /** The locale whose separators the text is read with; optional (P54-T2). */
@@ -86,5 +104,17 @@ export class CurrencyInput {
 
     constructor() {
         restoreOnFormReset(this.value);
+        // After the DOM has the text, and again when it or a limit changes.
+        afterRenderEffect((onCleanup) => {
+            this.value();
+            const range = {
+                locale: this.locale(),
+                min: this.min(),
+                max: this.max(),
+                minError: this.minError(),
+                maxError: this.maxError(),
+            };
+            onCleanup(watchAmountRange(this.field().nativeElement, range));
+        });
     }
 }

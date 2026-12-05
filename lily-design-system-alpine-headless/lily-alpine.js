@@ -11,6 +11,7 @@
 //   Alpine.plugin(lily);
 //   Alpine.start();
 
+import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { drillController } from "./drill-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
@@ -1940,27 +1941,38 @@ export default function lily(Alpine) {
         },
     }));
 
-    // CurrencyInput: a decimal text field that keeps only digits and one ".",
-    // carries data-currency-code, and flags aria-invalid outside min / max.
-    // Formatting (Intl.NumberFormat, locale) stays the consumer's.
-    Alpine.data("lilyCurrencyInput", (currencyCode, min = null, max = null) => ({
-        input: {
-            type: "text",
-            inputmode: "decimal",
-            ":data-currency-code"() {
-                return currencyCode ?? null;
+    // CurrencyInput: a decimal text field. The text stays as typed and is read with options.locale's separators, never
+    // filtered: removing a decimal comma would turn 12,50 into 1250. data-currency-code carries the code; unreadable text
+    // sets data-amount-invalid; an amount beyond min or max sets data-amount-out-of-range, and options.minError or
+    // options.maxError as the custom validity (amount-text.js). aria-invalid marks either.
+    Alpine.data("lilyCurrencyInput", (currencyCode, min = null, max = null, options = {}) => {
+        const range = { ...options, min: min ?? undefined, max: max ?? undefined };
+        let stop;
+        return {
+            init() {
+                stop = watchAmountRange(this.$el, range);
             },
-            "@input"() {
-                const [whole, ...rest] = this.$el.value.replace(/[^\d.]/g, "").split(".");
-                this.$el.value = rest.length ? `${whole}.${rest.join("")}` : whole;
-                const n = Number(this.$el.value);
-                const bad =
-                    this.$el.value !== "" && ((min != null && n < min) || (max != null && n > max));
-                if (bad) this.$el.setAttribute("aria-invalid", "true");
-                else this.$el.removeAttribute("aria-invalid");
+            destroy() {
+                stop();
             },
-        },
-    }));
+            input: {
+                type: "text",
+                inputmode: "decimal",
+                ":data-currency-code"() {
+                    return currencyCode ?? null;
+                },
+                "@input"() {
+                    const text = this.$el.value;
+                    const { invalid } = readCurrencyText(text, options.locale, currencyCode);
+                    if (invalid) this.$el.setAttribute("data-amount-invalid", invalid);
+                    else this.$el.removeAttribute("data-amount-invalid");
+                    if (invalid || amountRangeIssue(text, range))
+                        this.$el.setAttribute("aria-invalid", "true");
+                    else this.$el.removeAttribute("aria-invalid");
+                },
+            },
+        };
+    });
 
     // TextInputWithSearch: Enter in the field or the button emits `lily:search`.
     Alpine.data("lilySearch", (value = "") => ({

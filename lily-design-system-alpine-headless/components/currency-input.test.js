@@ -29,10 +29,28 @@ describe("CurrencyInput", () => {
         expect(el().getAttribute("inputmode")).toBe("decimal");
         expect(el().getAttribute("data-currency-code")).toBe("GBP");
     });
-    it("keeps only digits and a single decimal point", async () => {
+    it("keeps what was typed and marks what it cannot read", async () => {
         await mount("currency-input");
-        await type(el(), "£1a2,3.4.5");
-        expect(el().value).toBe("123.45");
+        await type(el(), "12,50");
+        expect(el().value).toBe("12,50");
+        expect(el().getAttribute("data-amount-invalid")).toBe("not-a-number");
+        expect(el().getAttribute("aria-invalid")).toBe("true");
+        await type(el(), "12.50");
+        expect(el().hasAttribute("data-amount-invalid")).toBe(false);
+    });
+    it("reads a locale's decimal comma and holds the limits with the consumer's words", async () => {
+        await mount(
+            "currency-input",
+            "<form><input class=\"currency-input\" x-data=\"lilyCurrencyInput('EUR', 1.5, 100, { locale: 'fr-FR', maxError: 'Trop' })\" x-bind=\"input\" /></form>",
+        );
+        await type(el(), "100,00");
+        expect(el().validationMessage).toBe("");
+        await type(el(), "100,01");
+        expect(el().getAttribute("data-amount-out-of-range")).toBe("max");
+        expect(el().validationMessage).toBe("Trop");
+        await type(el(), "1,49");
+        expect(el().getAttribute("data-amount-out-of-range")).toBe("min");
+        expect(el().validationMessage).toBe("");
     });
     it("flags aria-invalid outside min and max", async () => {
         await mount("currency-input");

@@ -101,3 +101,33 @@ describe("CurrencyInput locale (P54-T2)", () => {
         expect(el.getAttribute("data-amount-invalid")).toBe("not-a-number");
     });
 });
+
+describe("CurrencyInput limits", () => {
+    test("min and max hold the amount, at and just outside each, with a decimal comma (tasks.md P65-T18)", () => {
+        const fixture = create("EUR");
+        const set = (name: string, value: unknown) => fixture.componentRef.setInput(name, value);
+        set("locale", "fr-FR");
+        set("min", 1.5);
+        set("max", 1000);
+        set("minError", "Peu");
+        set("maxError", "Trop");
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector("input") as HTMLInputElement;
+        for (const [text, issue, message] of [
+            ["1,50", null, ""],
+            ["1,49", "min", "Peu"],
+            ["1000", null, ""],
+            ["1000,01", "max", "Trop"],
+        ]) {
+            el.value = text!;
+            el.dispatchEvent(new Event("input"));
+            fixture.detectChanges();
+            expect(el.getAttribute("data-amount-out-of-range")).toBe(issue);
+            expect(el.validationMessage).toBe(message);
+        }
+        set("max", 2000);
+        fixture.detectChanges();
+        expect(el.hasAttribute("data-amount-out-of-range")).toBe(false);
+        expect(el.validationMessage).toBe("");
+    });
+});

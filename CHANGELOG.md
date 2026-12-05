@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `minError` / `maxError` the form does not submit; the value is kept, never clamped (tasks.md P65-T18).
 - New: drill navigation, `drill-nav`, `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
 - **Fixed (spreadsheet export in the data grid, kanban, Gantt and calendar packages, P65-T17):** a quotation mark in a sheet
   name made the `.xlsx` workbook malformed.

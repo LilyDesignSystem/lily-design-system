@@ -250,6 +250,7 @@ EXTRA_TARGETS = {
         "lily-design-system-vue-headless/components/amount-text.ts",
         "lily-design-system-angular-headless/components/amount-text.ts",
         "lily-design-system-web-components-headless/lib/amount-text.ts",
+        "lily-design-system-alpine-headless/amount-text.js",
         # The example apps carry copies of the headless CurrencyInput (bin/sync-example-components), which imports it.
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/amount-text.ts",
         "lily-design-system-react-next-examples/components/amount-text.ts",

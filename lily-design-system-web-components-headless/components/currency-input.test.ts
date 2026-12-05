@@ -172,3 +172,34 @@ describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
         expect(next.querySelector("input")!.value).toBe("3,5");
     });
 });
+
+describe("CurrencyInput limits", () => {
+    test("min and max hold the amount, at and just outside each, with a decimal comma (tasks.md P65-T18)", () => {
+        const host = render(
+            '<lily-currency-input label="Amount" currency-code="EUR" locale="fr-FR" min="1.5" max="1000" min-error="Peu" max-error="Trop"></lily-currency-input>',
+        ) as HTMLElement & { value: number | undefined };
+        const el = host.querySelector("input") as HTMLInputElement;
+        for (const [text, issue, message] of [
+            ["1,50", null, ""],
+            ["1,49", "min", "Peu"],
+            ["1000", null, ""],
+            ["1000,01", "max", "Trop"],
+        ]) {
+            el.value = text!;
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            expect(el.getAttribute("data-amount-out-of-range")).toBe(issue);
+            expect(el.validationMessage).toBe(message);
+        }
+        host.setAttribute("max", "2000");
+        expect(el.validationMessage).toBe("");
+        host.value = 3000;
+        expect(el.validationMessage).toBe("Trop");
+        host.setAttribute("max", " ");
+        expect(el.validationMessage).toBe("");
+        host.remove();
+        document.body.appendChild(host);
+        host.setAttribute("max", "10");
+        expect(el.validationMessage).toBe("Trop");
+        expect(host.querySelectorAll("input")).toHaveLength(1);
+    });
+});

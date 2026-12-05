@@ -18,8 +18,10 @@
 //   currencyCode — string, required, no default (the component never
 //                  assumes a currency). ISO 4217 currency code.
 //   locale       — string, optional. Reads the text with that locale's separators; see the prop's comment (P54-T2).
-//   min, max     — number, optional. Min/max allowed value (constraints,
-//                  not enforced clamping; consumer may layer that on).
+//   min, max     — number, optional. Limits, never clamping: an amount beyond one sets data-amount-out-of-range to
+//                  "min" or "max" and keeps its value (tasks.md P65-T18).
+//   minError, maxError — string, optional. Your words for that; with them the input is invalid and the form does not
+//                  submit.
 //   required     — boolean, default false.
 //   disabled     — boolean, default false.
 //   ...restProps — additional HTML attributes spread onto the <input>.
@@ -37,8 +39,8 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import React, { useState } from "react";
-import { formatAmountText, readCurrencyText } from "./amount-text";
+import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 
 export interface CurrencyInputProps {
     className?: string;
@@ -60,6 +62,13 @@ export interface CurrencyInputProps {
     min?: number;
     /** Maximum allowed value. */
     max?: number;
+    /**
+     * The consumer's words for an amount below `min`: with them, the form does not submit. Either way the input says
+     * data-amount-out-of-range="min" (tasks.md P65-T18).
+     */
+    minError?: string;
+    /** The same for an amount above `max`. */
+    maxError?: string;
     /** Whether the input is required. */
     required?: boolean;
     /** Whether the input is disabled. */
@@ -76,10 +85,15 @@ export default function CurrencyInput({
     locale = undefined,
     min,
     max,
+    minError,
+    maxError,
     required = false,
     disabled = false,
     ...restProps
 }: CurrencyInputProps) {
+    const field = useRef<HTMLInputElement>(null);
+    // The consumer's ref still reaches the input.
+    useImperativeHandle(restProps.ref as React.Ref<HTMLInputElement>, () => field.current!, []);
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value`
     // changes from outside to something the text does not already say.
     const [text, setText] = useState(formatAmountText(value, locale));
@@ -96,6 +110,11 @@ export default function CurrencyInput({
             setInvalid(undefined);
         }
     }
+
+    useEffect(
+        () => watchAmountRange(field.current!, { locale, min, max, minError, maxError }),
+        [text, locale, min, max, minError, maxError],
+    );
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const next = readCurrencyText(event.target.value, locale, currencyCode);
@@ -120,6 +139,7 @@ export default function CurrencyInput({
             required={required}
             disabled={disabled}
             {...restProps}
+            ref={field}
         />
     );
 }

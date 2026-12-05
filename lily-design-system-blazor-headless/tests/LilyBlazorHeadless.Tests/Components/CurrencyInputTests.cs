@@ -213,6 +213,34 @@ public class CurrencyInputTests : TestContext
         Assert.Equal(2, AmountText.CurrencyDecimals("ZZZ"));
     }
 
+    // tasks.md P65-T18: min and max, at and just outside each, with a decimal comma.
+    [Theory]
+    [InlineData("1,50", null)]
+    [InlineData("1,49", "min")]
+    [InlineData("1000", null)]
+    [InlineData("1000,01", "max")]
+    [InlineData("", null)]
+    [InlineData("abc", null)]
+    public void An_amount_beyond_a_limit_says_which_and_keeps_its_value(string text, string? issue)
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Locale, "fr-FR")
+            .Add(x => x.Min, 1.5).Add(x => x.Max, 1000));
+        cut.Find("input").Change(text);
+        var input = cut.Find("input");
+        Assert.Equal(issue, input.GetAttribute("data-amount-out-of-range"));
+        Assert.Equal(issue is null ? null : "true", input.GetAttribute("aria-invalid"));
+        Assert.Equal("1.5", input.GetAttribute("min"));
+        Assert.Equal("1000", input.GetAttribute("max"));
+        if (issue is not null) Assert.NotNull(cut.Instance.Value);
+    }
+
+    [Fact]
+    public void Without_a_locale_a_value_from_outside_is_held_to_the_limits_too()
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Min, 0).Add(x => x.Value, -0.5));
+        Assert.Equal("min", cut.Find("input").GetAttribute("data-amount-out-of-range"));
+    }
+
     // tasks.md P65-T5.
     [Fact]
     public void An_edit_its_echo_then_an_undo_shows_the_earlier_value()

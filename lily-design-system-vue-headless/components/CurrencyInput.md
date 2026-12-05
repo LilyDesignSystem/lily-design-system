@@ -9,6 +9,7 @@ A locale-aware currency input rendered as `<input type="text" inputmode="decimal
 - `currencyCode`: string (required, no default) -- ISO 4217 currency code, exposed as `data-currency-code` for consumer formatting
 - `min`: number (optional) -- minimum allowed value
 - `max`: number (optional) -- maximum allowed value
+- `minError`, `maxError`: string (optional) -- your words for an amount beyond `min` or `max`; with them the form does not submit
 - `required`: boolean (default false)
 - `disabled`: boolean (default false)
 

@@ -3027,9 +3027,14 @@ need a changelog entry; publishing waits for the maintainer.
 - [x] **P65-T17 A quotation mark in a sheet name breaks the workbook.** Read: `xmlEscape` in `shared/export-data.ts` does not escape
       `"` and the name goes into an attribute. Verify: parse `xl/workbook.xml` and compare the decoded name.
       Done 2026-12-05: `shared/export-data.ts` and Blazor `ExportData.cs`; the workbook is parsed and the name compared.
-- [ ] **P65-T18 Currency `min` and `max` constrain nothing.** Read: they go on a `type="text"` input. Check the parsed number, give a
+- [x] **P65-T18 Currency `min` and `max` constrain nothing.** Read: they go on a `type="text"` input. Check the parsed number, give a
       range error the consumer words, and join form validation (`setCustomValidity` with that text, or `aria-invalid`); update
       `components/currency-input`. Verify: at and just outside each limit, with a decimal comma.
+      Done 2026-12-05: Svelte, React, Vue, Angular, Solid and Web Components mark the input `data-amount-out-of-range` and
+      take `minError` / `maxError` as custom validity (`watchAmountRange` in `shared/amount-text.ts`). Alpine does the same and
+      no longer strips a decimal comma (it read "12,50" as 1250, missed by P65-T1). Blazor marks and sets `aria-invalid`,
+      with no form validation. HTML and Nunjucks are markup only and check nothing. Tested in jsdom and bUnit, not in a
+      browser.
 - [ ] **P65-T19 Escape does not close the dialog example's tooltip.** Read: no key handling in Alpine `dialog-flow`; check the other
       apps. Verify: dismissed with focus or hover still on the trigger, and shown again on a later visit.
 - [x] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not

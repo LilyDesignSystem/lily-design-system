@@ -178,3 +178,33 @@ describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
         expect(input.value).toBe("105");
     });
 });
+
+describe("CurrencyInput limits", () => {
+    test("min and max hold the amount, at and just outside each, with a decimal comma (tasks.md P65-T18)", async () => {
+        const props = {
+            label: "Amount",
+            currencyCode: "EUR",
+            locale: "fr-FR",
+            min: 1.5,
+            max: 1000,
+            minError: "Peu",
+            maxError: "Trop",
+        };
+        const { rerender } = render(Subject, { props });
+        const el = screen.getByLabelText("Amount") as HTMLInputElement;
+        for (const [text, issue, message] of [
+            ["1,50", null, ""],
+            ["1,49", "min", "Peu"],
+            ["1000", null, ""],
+            ["1000,01", "max", "Trop"],
+        ]) {
+            await fireEvent.update(el, text!);
+            expect(el.getAttribute("data-amount-out-of-range")).toBe(issue);
+            expect(el.validationMessage).toBe(message);
+            expect(el.value).toBe(text);
+        }
+        await rerender({ ...props, max: 2000 });
+        expect(el.hasAttribute("data-amount-out-of-range")).toBe(false);
+        expect(el.validationMessage).toBe("");
+    });
+});

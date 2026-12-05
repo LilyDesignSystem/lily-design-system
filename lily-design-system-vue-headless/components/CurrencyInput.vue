@@ -13,7 +13,10 @@
 //   label        — string, required. Accessible name via aria-label.
 //   modelValue   — number | undefined. Current numeric value (v-model).
 //   currencyCode — string, required, no default. ISO 4217 currency code.
-//   min, max     — number, optional. Constraints; not enforced clamping.
+//   min, max     — number, optional. Limits, never clamping: an amount beyond one sets data-amount-out-of-range to
+//                  "min" or "max" and keeps its value (tasks.md P65-T18).
+//   minError, maxError — string, optional. Your words for that; with them the input is invalid and the form does not
+//                  submit.
 //   required     — boolean, default false.
 //   disabled     — boolean, default false.
 //
@@ -29,8 +32,8 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - No locale formatting baked in — consumer chooses how to display
 
-import { ref, watch } from "vue";
-import { formatAmountText, readCurrencyText } from "./amount-text";
+import { ref, watch, watchEffect } from "vue";
+import { formatAmountText, readCurrencyText, watchAmountRange } from "./amount-text";
 import { useFormResetToProp } from "./form-reset";
 
 const props = withDefaults(
@@ -51,6 +54,13 @@ const props = withDefaults(
         min?: number;
         /** Maximum allowed value. */
         max?: number;
+        /**
+         * The consumer's words for an amount below `min`: with them, the form does not submit. Either way the input says
+         * data-amount-out-of-range="min" (tasks.md P65-T18).
+         */
+        minError?: string;
+        /** The same for an amount above `max`. */
+        maxError?: string;
         /** Whether the input is required. */
         required?: boolean;
         /** Whether the input is disabled. */
@@ -59,6 +69,10 @@ const props = withDefaults(
     {
         modelValue: undefined,
         locale: undefined,
+        min: undefined,
+        max: undefined,
+        minError: undefined,
+        maxError: undefined,
         required: false,
         disabled: false,
     },
@@ -86,6 +100,17 @@ watch(
         text.value = formatAmountText(value, props.locale);
         invalid.value = undefined;
     },
+);
+
+// After the DOM has the text, and again when it or a limit changes.
+watchEffect(
+    (cleanup) => {
+        void text.value;
+        const { locale, min, max, minError, maxError } = props;
+        if (field.value)
+            cleanup(watchAmountRange(field.value, { locale, min, max, minError, maxError }));
+    },
+    { flush: "post" },
 );
 
 function onInput(event: Event) {

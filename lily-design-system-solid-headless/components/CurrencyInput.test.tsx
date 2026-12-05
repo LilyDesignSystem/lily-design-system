@@ -295,3 +295,58 @@ describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
         expect(input.value).toBe("105");
     });
 });
+
+describe("CurrencyInput limits", () => {
+    test("min and max hold the amount, at and just outside each, with a decimal comma (tasks.md P65-T18)", async () => {
+        const user = userEvent.setup();
+        const [max, setMax] = createSignal(1000);
+        let given: HTMLInputElement | undefined;
+        render(() => (
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                locale="fr-FR"
+                min={1.5}
+                max={max()}
+                minError="Peu"
+                maxError="Trop"
+                ref={(el: HTMLInputElement) => (given = el)}
+            />
+        ));
+        flush();
+        const el = screen.getByLabelText("Amount") as HTMLInputElement;
+        expect(given).toBe(el);
+        for (const [text, issue, message] of [
+            ["1,50", null, ""],
+            ["1,49", "min", "Peu"],
+            ["1000", null, ""],
+            ["1000,01", "max", "Trop"],
+        ]) {
+            await user.clear(el);
+            await user.type(el, text!);
+            flush();
+            expect(el.getAttribute("data-amount-out-of-range")).toBe(issue);
+            expect(el.validationMessage).toBe(message);
+            expect(el.value).toBe(text);
+        }
+        setMax(2000);
+        flush();
+        expect(el.hasAttribute("data-amount-out-of-range")).toBe(false);
+        expect(el.validationMessage).toBe("");
+    });
+
+    test("without a ref of the consumer's, the limits still hold", () => {
+        render(() => (
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                value={11}
+                max={10}
+            />
+        ));
+        flush();
+        expect(screen.getByLabelText("Amount").getAttribute("data-amount-out-of-range")).toBe(
+            "max",
+        );
+    });
+});

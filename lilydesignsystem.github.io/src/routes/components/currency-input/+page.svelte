@@ -97,8 +97,10 @@
       <li><code>value</code>: number | undefined (default: <code>undefined</code>) -- current numeric value; bindable with two-way binding</li>
       <li><code>currencyCode</code>: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller</li>
       <li><code>locale</code>: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number</li>
-      <li><code>min</code>: number (optional) -- minimum allowed value</li>
-      <li><code>max</code>: number (optional) -- maximum allowed value</li>
+      <li><code>min</code>: number (optional) -- the smallest amount allowed</li>
+      <li><code>max</code>: number (optional) -- the largest amount allowed</li>
+      <li><code>minError</code>: string (optional) -- your words for an amount below <code>min</code>; not in Blazor</li>
+      <li><code>maxError</code>: string (optional) -- your words for an amount above <code>max</code>; not in Blazor</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the input is required</li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the input is disabled</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;input&gt;</code> element</li>
