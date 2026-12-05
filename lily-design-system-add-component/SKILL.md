@@ -24,14 +24,15 @@ to use an existing component in an application.
 ## 2. Preview and run the scaffolder
 
 ```sh
-bin/new-component --dry-run example-widget "short plain description"
-bin/new-component example-widget "short plain description"
+bin/new-component --dry-run --purpose show example-widget "short plain description"
+bin/new-component --purpose show example-widget "short plain description"
 ```
 
-The description must not contain a backtick or dollar sign. The command creates
+`--purpose` is `act`, `collect`, `inform`, `navigate`, `show` or `structure`; ask the maintainer rather than guess. The
+description must not contain a backtick or dollar sign. The command creates
 an **experimental generic `<div>` placeholder**; its output is not a finished
-component. `bin/new-component --revert example-widget` is only safe immediately
-after a scratch run when nobody else changed its shared generated files.
+component. `bin/new-component --revert example-widget` restores the files the run changed,
+keeping edits made before it; edits made to those files afterwards are lost.
 
 ## 3. Replace every placeholder
 

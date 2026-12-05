@@ -3123,6 +3123,10 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       files, counts, generic names (HTML, Blazor), the Angular prerender, coverage and the Alpine generator; and `--revert`
       leaves `INSTALL.md`, `CITATION.cff`, Solid data and shadcn registry files changed. Several need a person's words, so
       "passes `bin/test`" may need to become "lists what is left to write".
+      2026-12-05: it takes the purpose as a required `--purpose` (no default) and writes the row, so it runs to the end;
+      `--revert` restores exactly what the run changed, keeping earlier edits, even after a run that stopped part way
+      (`bin/new-component.test`, in bin/test); the run ends by listing what is left to write. Left: scaffold Solid, Web
+      Components and Alpine, and the `<div>` placeholders stay by design until a person writes the component.
 - [x] **P66-T7 The drill-nav demonstration pages were stale and nothing noticed.** Done 2026-12-05: regenerated (the docs
       site showed a placeholder usage example and no Known limitations); `generate-examples` and `generate-site-pages`
       have `--check`, run by `bin/test` where the docs site is installed.

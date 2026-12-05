@@ -22,21 +22,23 @@ set -euf
 ## tag" line + the CSS hook comment) once the real design is known.
 ##
 ## Usage:
-##   bin/new-component [--dry-run] <slug> ["description"]
+##   bin/new-component [--dry-run] --purpose <purpose> <slug> ["description"]
 ##   bin/new-component --revert <slug>
 ##
 ## <slug> is kebab-case (e.g. "example-widget"); the PascalCase name is
 ## derived automatically ("ExampleWidget"). description defaults to a
 ## generic placeholder if omitted.
 ##
+## --purpose is required: act, collect, inform, navigate, show or structure (components-purposes.tsv). A person
+## chooses it; there is no default.
+##
 ## --dry-run validates the slug and lists every path that would be created or modified, then exits
 ## without writing anything.
 ##
-## --revert undoes exactly what a prior run created or modified for
-## <slug>: new files/dirs are removed, the shared registries this
-## script's own generators touch are `git checkout --`'d back to HEAD.
-## Only safe if nothing else has modified those same shared files
-## since the run being reverted -- this is a scratch/testing tool, not
+## --revert undoes what a prior run created or modified for <slug>. The
+## run snapshots the working tree first (git stash create) and records every
+## file it changes, so edits you had before the run survive. Edits made to
+## those files after the run are lost -- this is a scratch/testing tool, not
 ## a merge-aware undo.
 ##
 ## Verify (plan P7-T3's own criterion): run this on a scratch slug,
@@ -47,7 +49,7 @@ top="$(git rev-parse --show-toplevel)"
 cd "$top"
 
 usage() {
-    sed -n '2,40p' "$0" | sed 's/^## \{0,1\}//'
+    sed -n '/^## bin\/new-component/,/^$/p' "$0" | sed 's/^## \{0,1\}//'
 }
 
 # ---------- shared registries this script's generators touch ----------
@@ -129,20 +131,24 @@ new_files_for() (
 if [ "${1:-}" = "--revert" ]; then
     slug="${2:-}"
     test -n "$slug" || { echo "usage: bin/new-component --revert <slug>" >&2; exit 1; }
-    pascal="$(printf '%s' "$slug" | awk -F'-' '{o="";for(i=1;i<=NF;i++){w=$i;o=o toupper(substr(w,1,1)) substr(w,2)}print o}')"
-
-    echo "Reverting scaffold for '$slug' ($pascal)..."
-    new_dirs_for "$slug" "$pascal" | while IFS= read -r d; do
-        test -e "$d" && { echo "  rm -rf $d"; rm -rf "$d"; } || true
+    record="$(git rev-parse --git-path "new-component-$slug")"
+    test -f "$record" || { echo "no record of a run for '$slug' ($record)" >&2; exit 1; }
+    snapshot="$(sed -n '1p' "$record")"
+    echo "Reverting scaffold for '$slug'..."
+    sed -n '2,$p' "$record" | while read -r kind f; do
+        if [ "$kind" = "M" ]; then
+            echo "  restore $f"
+            git restore --source="$snapshot" --worktree -- "$f"
+        else
+            echo "  rm $f"
+            rm -f "$f"
+            # then any directory this leaves empty
+            d="$(dirname "$f")"
+            while [ "$d" != "." ] && rmdir "$d" 2>/dev/null; do d="$(dirname "$d")"; done
+        fi
     done
-    new_files_for "$slug" "$pascal" | while IFS= read -r f; do
-        test -e "$f" && { echo "  rm -f $f"; rm -f "$f"; } || true
-    done
-    echo "$SHARED_FILES" | while IFS= read -r f; do
-        test -z "$f" && continue
-        git diff --quiet -- "$f" 2>/dev/null || { echo "  git checkout -- $f"; git checkout -- "$f"; }
-    done
-    echo "Reverted. Run 'git status' to confirm the tree is clean."
+    rm -f "$record"
+    echo "Reverted. Run 'git status' to confirm."
     exit 0
 fi
 
@@ -158,6 +164,17 @@ if [ -n "$dry_run" ]; then
         if [ "$a" != "--dry-run" ]; then set -- "$@" "$a"; fi
     done
 fi
+
+purpose=
+n=$#
+while [ "$n" -gt 0 ]; do
+    a="$1"; shift; n=$((n - 1))
+    if [ "$a" = "--purpose" ] && [ "$n" -gt 0 ]; then
+        purpose="$1"; shift; n=$((n - 1))
+    else
+        set -- "$@" "$a"
+    fi
+done
 
 slug="${1:-}"
 if [ -z "$slug" ]; then
@@ -183,6 +200,11 @@ if grep -q "^$slug	" components.tsv; then
 fi
 
 pascal="$(printf '%s' "$slug" | awk -F'-' '{o="";for(i=1;i<=NF;i++){w=$i;o=o toupper(substr(w,1,1)) substr(w,2)}print o}')"
+
+case "$purpose" in
+    act|collect|inform|navigate|show|structure) ;;
+    *) echo "--purpose must be one of act, collect, inform, navigate, show, structure; got: '$purpose'" >&2; exit 1 ;;
+esac
 
 # $description is interpolated directly into UNQUOTED heredocs below
 # (so it can flow through sentences naturally), which means the shell
@@ -216,14 +238,33 @@ if [ -n "$dry_run" ]; then
         test -z "$f" && continue
         echo "would modify:       $f"
     done
+    echo "would modify:       components-purposes.tsv"
     echo "would regenerate:   components-categories.tsv, the example-app registries and examples, the docs-site page, the canonical-contract sections and the example components"
     exit 0
 fi
 
 echo "Scaffolding '$slug' ($pascal): $description"
 
+# ---------- 0. record what this run changes, for --revert, even if it stops part way ----------
+record="$(git rev-parse --git-path "new-component-$slug")"
+test ! -e "$record" || { echo "a run for '$slug' is already recorded; run --revert $slug first ($record)" >&2; exit 1; }
+snapshot="$(git stash create)"
+test -n "$snapshot" || snapshot="$(git rev-parse HEAD)"
+untracked_before="$(mktemp)"
+git ls-files --others --exclude-standard >"$untracked_before"
+write_record() {
+    {
+        echo "$snapshot"
+        git diff --name-only "$snapshot" -- | sed 's/^/M /'
+        git ls-files --others --exclude-standard | grep -vxF -f "$untracked_before" | sed 's/^/A /' || true
+    } >"$record"
+    rm -f "$untracked_before"
+}
+trap write_record EXIT
+
 # ---------- 1. catalog row ----------
 printf '%s\t%s\t%s\n' "$slug" "$pascal" "$description" >> components.tsv
+printf '%s\t%s\n' "$slug" "$purpose" >> components-purposes.tsv
 
 # ---------- 2. docs dir (components/{slug}/) ----------
 mkdir -p "components/$slug/spec"
@@ -991,4 +1032,11 @@ echo "Copying the new component into the example apps' component copies..."
 python3 bin/sync-example-components > /dev/null
 
 echo
-echo "Done. Run 'bin/test' to verify, and 'bin/new-component --revert $slug' to undo."
+cat <<LEFTEOF
+Done, but not finished: bin/test fails until a person has written what the scaffold cannot. Left to do:
+  - the real HTML tag, ARIA, keyboard and class names in every catalog, and the placeholders they replace
+  - the Solid, Web Components and Alpine implementations (not scaffolded)
+  - Known limitations, component guidance, and the framework matrix, Core and ARIA assessment rows
+  - the mobile catalog row, special files, stated counts, and coverage
+Run 'bin/test' to see each one, or 'bin/new-component --revert $slug' to undo this run.
+LEFTEOF

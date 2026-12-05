@@ -541,8 +541,10 @@ fi
     || check_err "example-app registries or the shadcn registry (static/r/react/) are stale; run bin/generate-registries"
 # --dry-run must write nothing: the working tree is identical before and after.
 dry_before="$(git -C "$top" status --porcelain | cksum)"
-"$top/bin/new-component" --dry-run bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
+"$top/bin/new-component" --dry-run --purpose show bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
     || check_err "bin/new-component --dry-run failed"
+"$top/bin/new-component.test" >"$CHECKLOG" 2>&1 \
+    || check_err "bin/new-component.test failed: a refusal or --revert is broken"
 "$top/bin/create-component-directory" --dry-run bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
     || check_err "bin/create-component-directory --dry-run failed"
 "$top/bin/create-implementation-directory" --dry-run lily-design-system-bin-test-dry-run-probe >"$CHECKLOG" 2>&1 \
