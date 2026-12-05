@@ -3024,8 +3024,9 @@ need a changelog entry; publishing waits for the maintainer.
       Done 2026-12-05: SQL run in SQLite over null, empty (text) and filled rows; MongoDB checked against a model of its
       query language and OData by exact text, neither against a server. Number, date, select and boolean columns: only
       NULL is missing.
-- [ ] **P65-T17 A quotation mark in a sheet name breaks the workbook.** Read: `xmlEscape` in `shared/export-data.ts` does not escape
+- [x] **P65-T17 A quotation mark in a sheet name breaks the workbook.** Read: `xmlEscape` in `shared/export-data.ts` does not escape
       `"` and the name goes into an attribute. Verify: parse `xl/workbook.xml` and compare the decoded name.
+      Done 2026-12-05: `shared/export-data.ts` and Blazor `ExportData.cs`; the workbook is parsed and the name compared.
 - [ ] **P65-T18 Currency `min` and `max` constrain nothing.** Read: they go on a `type="text"` input. Check the parsed number, give a
       range error the consumer words, and join form validation (`setCustomValidity` with that text, or `aria-invalid`); update
       `components/currency-input`. Verify: at and just outside each limit, with a decimal comma.
@@ -3048,5 +3049,7 @@ need a changelog entry; publishing waits for the maintainer.
       gives 07:30 UTC, an hour after 01:30; London 01:30 on 2026-03-29 gives 00:30, which is 00:30 GMT). By the checked-arithmetic
       rule this is bad input and no result should be invented: decide whether it is invalid in the cell, blank in the UTC column,
       or something else.
+- [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
+      begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.

@@ -148,4 +148,17 @@ public class ExportDataTests
         Assert.Matches("<c r=\"E2\" s=\"1\"><f>DATE\\(2026,10,16\\)</f><v>\\d+</v></c>", sheet);
         Assert.Equal("Sum,Text,Flag,Empty,Date\r\n3,a<b>,TRUE,,2026-10-16\r\n", ExportData.ToCsv(table));
     }
+
+    // P65-T17: the name is an XML attribute, so a quotation mark in it must be escaped.
+    [Theory]
+    [InlineData("Ward \"A\"")]
+    [InlineData("\"quoted\"")]
+    [InlineData("Tom's <\"R&D\"> ward")]
+    public void The_Sheet_Name_Is_Read_Back_From_A_Well_Formed_Workbook(string name)
+    {
+        var table = new ExportTable(new[] { "A" }, System.Array.Empty<object?[]>());
+        var xml = Unzip(ExportData.ToXlsx(table, name))["xl/workbook.xml"];
+        var sheet = System.Linq.Enumerable.Single(System.Xml.Linq.XDocument.Parse(xml).Descendants(), e => e.Name.LocalName == "sheet");
+        Assert.Equal(name, sheet.Attribute("name")!.Value);
+    }
 }

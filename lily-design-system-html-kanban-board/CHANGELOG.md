@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
+
 ## 0.8.3 — 2026-11-06
 
 - Depends on `html-headless` ^0.10.0.

@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (spreadsheet export in the data grid, kanban, Gantt and calendar packages, P65-T17):** a quotation mark in a sheet
+  name made the `.xlsx` workbook malformed.
+
 - **Fixed (filter, all nine packages, P65-T16):** SQL, MongoDB and OData output now keeps the same rows with missing values as
   the local predicate, for negative conditions and negated groups. The generated text changes.
 

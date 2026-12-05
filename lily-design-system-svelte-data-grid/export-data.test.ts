@@ -146,6 +146,17 @@ describe("Excel .xlsx (§8.61–§8.65)", () => {
         expect(sheet).toContain(">ab<");
     });
 
+    // P65-T17: the name is an XML attribute, so a quotation mark in it must be escaped.
+    test.each(['Ward "A"', '"quoted"', 'Tom\'s <"R&D"> ward'])(
+        "the sheet name %s is read back from a well-formed workbook",
+        (sheetName) => {
+            const xml = unzip(toXlsx(TABLE, { sheetName }))["xl/workbook.xml"];
+            const doc = new DOMParser().parseFromString(xml, "application/xml");
+            expect(doc.getElementsByTagName("parsererror")).toHaveLength(0);
+            expect(doc.getElementsByTagName("sheet")[0].getAttribute("name")).toBe(sheetName);
+        },
+    );
+
     test("§8.65 the sheet name is cleaned and cut to 31 characters; the output is reproducible", () => {
         const a = toXlsx(TABLE, {
             sheetName: "Q4: sales/2026 [final] with a very long name indeed",

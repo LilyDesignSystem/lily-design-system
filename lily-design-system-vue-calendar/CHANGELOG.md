@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
 - **Fixed:** with no `day` slot, the week, four-week and month grids drew no events while the agenda listed them (tasks.md
   P51-T7). Each event is now a `calendar-view-event` button in its day that opens it (`onEventClick`), as in the Angular, HTML,
   Nunjucks, Blazor and Alpine calendars.

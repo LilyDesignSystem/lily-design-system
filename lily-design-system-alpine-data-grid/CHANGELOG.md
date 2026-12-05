@@ -12,3 +12,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Unreleased
+
+- Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
