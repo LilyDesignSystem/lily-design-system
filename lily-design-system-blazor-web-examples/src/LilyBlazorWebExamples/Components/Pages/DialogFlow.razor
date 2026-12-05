@@ -6,12 +6,14 @@
 
 <section class="section">
     <h2>Confirmation Dialog</h2>
-    <span style="anchor-name: --delete-account" @onmouseenter="() => tooltipVisible = true" @onmouseleave="() => tooltipVisible = false"
-          @onfocusin="() => tooltipVisible = true" @onfocusout="() => tooltipVisible = false">
+    @* The tooltip is inside, so the pointer can move onto it. data-escape-dismiss: js/headless-interop.js passes Escape
+       on while the pointer is here and focus is elsewhere (WCAG 1.4.13, tasks.md P65-T19). *@
+    <span style="anchor-name: --delete-account" data-escape-dismiss @onmouseenter="() => tooltipVisible = true" @onmouseleave="() => tooltipVisible = false"
+          @onfocusin="() => tooltipVisible = true" @onfocusout="() => tooltipVisible = false" @onkeydown="DismissTooltip">
         <Button @onclick="() => confirmOpen = true" Disabled="@deleted"
                 aria-describedby="delete-tip">Delete Account</Button>
+        <Tooltip Id="delete-tip" Label="Opens a confirmation dialog" Visible="@tooltipVisible" style="position-anchor: --delete-account" />
     </span>
-    <Tooltip Id="delete-tip" Label="Opens a confirmation dialog" Visible="@tooltipVisible" style="position-anchor: --delete-account" />
 
     <Dialog Open="@confirmOpen" OpenChanged="v => confirmOpen = v" Label="Confirm account deletion" Modal="true">
         <h2>Are you sure?</h2>
@@ -158,6 +160,11 @@
     private bool drawerOpen;
     private bool deleted;
     private bool tooltipVisible;
+
+    private void DismissTooltip(Microsoft.AspNetCore.Components.Web.KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape") tooltipVisible = false;
+    }
 
     private void HandleDelete()
     {

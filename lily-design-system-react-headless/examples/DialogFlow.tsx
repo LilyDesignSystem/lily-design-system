@@ -2,7 +2,7 @@
 //
 // Demonstrates: Dialog, AlertDialog, Drawer, Button, Popover, Tooltip
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Dialog from "../components/Dialog";
 import AlertDialog from "../components/AlertDialog";
 import Drawer from "../components/Drawer";
@@ -15,6 +15,17 @@ export default function DialogFlow() {
     const [alertOpen, setAlertOpen] = useState(false);
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [deleted, setDeleted] = useState(false);
+    const [tip, setTip] = useState(false);
+
+    // WCAG 1.4.13: Escape dismisses the tooltip while focus or the pointer stays on the button.
+    useEffect(() => {
+        if (!tip) return;
+        const dismiss = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setTip(false);
+        };
+        document.addEventListener("keydown", dismiss);
+        return () => document.removeEventListener("keydown", dismiss);
+    }, [tip]);
 
     function handleDelete() {
         setDeleted(true);
@@ -27,14 +38,26 @@ export default function DialogFlow() {
 
             {/* Confirmation dialog */}
             <div>
-                <Tooltip label="Opens a confirmation dialog">
+                {/* Tooltip renders only its label: the button sits beside it and names it with aria-describedby. */}
+                <span
+                    onMouseEnter={() => setTip(true)}
+                    onMouseLeave={() => setTip(false)}
+                    onFocus={() => setTip(true)}
+                    onBlur={() => setTip(false)}
+                >
                     <Button
+                        aria-describedby="delete-tip"
                         onClick={() => setConfirmOpen(true)}
                         disabled={deleted}
                     >
                         Delete Account
                     </Button>
-                </Tooltip>
+                    <Tooltip
+                        id="delete-tip"
+                        label="Opens a confirmation dialog"
+                        visible={tip}
+                    />
+                </span>
 
                 <Dialog
                     open={confirmOpen}

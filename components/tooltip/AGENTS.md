@@ -16,6 +16,7 @@
 - Renders a `<div popover="manual">` with `role="tooltip"`, always in the DOM; `display: none` while not visible
 - Shown and hidden with the Popover API (the `hidden` attribute where it is missing)
 - Supports two-way binding on the `visible` prop
+- It renders its `label` and no children: put the trigger beside it, not inside it, and give the trigger `aria-describedby`
 - The consumer is responsible for managing visibility (e.g., on hover/focus of a trigger element)
 - The `id` prop enables linking the tooltip to its trigger element via `aria-describedby`
 - Spreads `restProps` onto the div element for consumer extensibility

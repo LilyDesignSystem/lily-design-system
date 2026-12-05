@@ -241,6 +241,7 @@ example_smoke() {
         e2e/responsive.spec.ts \
         e2e/components-index.spec.ts \
         e2e/rtl-demo.spec.ts \
+        e2e/dialog-flow.spec.ts \
         e2e/clinical-reflow.spec.ts \
         e2e/summary-list-pairing.spec.ts \
         e2e/table-cell-words.spec.ts \
@@ -267,6 +268,10 @@ accessibility_examples() {
     cd "$app"
     pnpm install --frozen-lockfile
     pnpm exec playwright test e2e/accessibility.spec.ts
+    # The dialog page's controls: React's and Vue's delete button was missing and axe could not see that (P65-T19).
+    if [ -f e2e/dialog-flow.spec.ts ]; then
+        pnpm exec playwright test e2e/dialog-flow.spec.ts --project chromium
+    fi
 }
 
 job_accessibility_examples() {

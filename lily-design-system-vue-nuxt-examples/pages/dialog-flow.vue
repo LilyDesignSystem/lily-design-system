@@ -5,6 +5,14 @@ const confirmOpen = ref(false);
 const alertOpen = ref(false);
 const drawerOpen = ref(false);
 const deleted = ref(false);
+const tip = ref(false);
+
+// WCAG 1.4.13: Escape dismisses the tooltip while focus or the pointer stays on the button (tasks.md P65-T19).
+function dismissTip(event: KeyboardEvent) {
+    if (event.key === "Escape") tip.value = false;
+}
+onMounted(() => document.addEventListener("keydown", dismissTip));
+onUnmounted(() => document.removeEventListener("keydown", dismissTip));
 
 function handleDelete() {
     deleted.value = true;
@@ -147,14 +155,28 @@ onUnmounted(() => clearInterval(clock));
         <h1>Dialog Examples</h1>
 
         <section class="section">
-            <Tooltip label="Opens a confirmation dialog">
+            <!-- Shown on hover and focus alike; the tooltip is inside, so the pointer can move onto it. -->
+            <span
+                style="anchor-name: --delete-account"
+                @mouseenter="tip = true"
+                @mouseleave="tip = false"
+                @focusin="tip = true"
+                @focusout="tip = false"
+            >
                 <Button
+                    aria-describedby="delete-tip"
                     @click="confirmOpen = true"
                     :disabled="deleted"
                 >
                     Delete Account
                 </Button>
-            </Tooltip>
+                <Tooltip
+                    id="delete-tip"
+                    label="Opens a confirmation dialog"
+                    v-model:visible="tip"
+                    style="position-anchor: --delete-account"
+                />
+            </span>
 
             <Dialog
                 v-if="confirmOpen"

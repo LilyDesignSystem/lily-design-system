@@ -81,6 +81,9 @@ Tooltip for a toolbar action:
 />
 ```
 
+The tooltip renders its `label` and no children. Put the trigger beside it, not inside it, and give the trigger
+`aria-describedby` with the tooltip's `id`.
+
 ## Keyboard Interactions
 
 - Escape: The consumer should hide the tooltip when Escape is pressed (not built into the component; must be handled by the consumer)

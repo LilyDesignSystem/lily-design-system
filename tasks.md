@@ -3035,11 +3035,19 @@ need a changelog entry; publishing waits for the maintainer.
       no longer strips a decimal comma (it read "12,50" as 1250, missed by P65-T1). Blazor marks and sets `aria-invalid`,
       with no form validation. HTML and Nunjucks are markup only and check nothing. Tested in jsdom and bUnit, not in a
       browser.
-- [ ] **P65-T19 Escape does not close the dialog example's tooltip.** Read: no key handling in Alpine `dialog-flow`; check the other
+- [x] **P65-T19 Escape does not close the dialog example's tooltip.** Read: no key handling in Alpine `dialog-flow`; check the other
       apps. Verify: dismissed with focus or hover still on the trigger, and shown again on a later visit.
+      Done 2026-12-05: Alpine, Blazor, HTML, Nunjucks, React, Vue and Svelte, each with `e2e/dialog-flow.spec.ts` passing in
+      Chromium; Angular's and Solid's apps have no such tooltip. Also found: React's and Vue's pages had no "Delete Account"
+      button at all (it was passed as children of `Tooltip`, which renders none), and the HTML and Nunjucks tooltips never
+      hid. `bin/ci` now runs the dialog spec.
 - [x] **P65-T20 `bin/test` needs the developer's signing key.** Read: the scratch repository in `bin/commit-if-green.test` does not
       set `commit.gpgsign false`. Check `bin/release.test` too. Verify: passes with global signing on and no usable key.
       Done 2026-12-04: `commit.gpgsign false` in the scratch repository; it and `bin/release.test` pass with global signing on and a signer that fails.
+
+- [ ] **P65-T25 Find other children that are silently dropped.** The React and Vue dialog pages passed a button to
+      `Tooltip`, which renders none, and nothing failed. Check the example apps and doc examples for content passed to
+      components that render no children or slot. Verify: a check that fails on the old `dialog-flow` page.
 
 - [ ] **P65-T21 Two Blazor tests fail now and then under the coverage run.** Not from the audit: on 2026-12-04
       `TimerButtonTests.Pressing_fires_at_once_and_only_once` and `RangeFieldsetTests.The_lower_thumb_stops_at_the_upper_one`

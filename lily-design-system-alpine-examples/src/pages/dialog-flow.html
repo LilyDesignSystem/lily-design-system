@@ -1,8 +1,9 @@
 <div x-data="lilyDialogFlow">
   <section class="section" aria-labelledby="delete-heading">
     <h2 id="delete-heading">Delete an account</h2>
-    <!-- The tooltip shows on hover and on keyboard focus alike, and is the button's description either way. -->
-    <span class="tooltip-wrapper" @mouseenter="tip = true" @mouseleave="tip = false" @focusin="tip = true" @focusout="tip = false">
+    <!-- The tooltip shows on hover and on keyboard focus alike, and is the button's description either way; Escape
+         dismisses it (WCAG 1.4.13). -->
+    <span class="tooltip-wrapper" @mouseenter="tip = true" @mouseleave="tip = false" @focusin="tip = true" @focusout="tip = false" @keydown.escape.window="tip = false">
       <button type="button" class="button" x-ref="deleteButton" aria-describedby="delete-tooltip" :disabled="deleted" @click="$refs.confirm.showModal()">Delete account</button>
       <span class="tooltip" role="tooltip" id="delete-tooltip" x-show="tip">Opens a confirmation dialog</span>
     </span>

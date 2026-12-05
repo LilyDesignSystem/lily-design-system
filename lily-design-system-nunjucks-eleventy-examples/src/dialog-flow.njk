@@ -8,7 +8,7 @@ title: Dialog Flow
         <button class="button" aria-label="Delete Account" id="delete-btn" aria-describedby="delete-tooltip">
           Delete Account
         </button>
-        <div class="tooltip" role="tooltip" id="delete-tooltip" aria-label="Delete tooltip" aria-hidden="true">
+        <div class="tooltip" role="tooltip" id="delete-tooltip" hidden>
           Opens a confirmation dialog
         </div>
       </div>
@@ -65,10 +65,22 @@ title: Dialog Flow
       var tooltipWrapper = document.querySelector('.tooltip-wrapper');
       var tooltip = document.getElementById('delete-tooltip');
       if (tooltipWrapper && tooltip) {
-        tooltipWrapper.addEventListener('mouseenter', function() { tooltip.setAttribute('aria-hidden', 'false'); });
-        tooltipWrapper.addEventListener('mouseleave', function() { tooltip.setAttribute('aria-hidden', 'true'); });
-        tooltipWrapper.addEventListener('focusin', function() { tooltip.setAttribute('aria-hidden', 'false'); });
-        tooltipWrapper.addEventListener('focusout', function() { tooltip.setAttribute('aria-hidden', 'true'); });
+          tooltipWrapper.addEventListener('mouseenter', function () {
+              tooltip.hidden = false;
+          });
+          tooltipWrapper.addEventListener('mouseleave', function () {
+              tooltip.hidden = true;
+          });
+          tooltipWrapper.addEventListener('focusin', function () {
+              tooltip.hidden = false;
+          });
+          tooltipWrapper.addEventListener('focusout', function () {
+              tooltip.hidden = true;
+          });
+          // WCAG 1.4.13: Escape dismisses it while focus or the pointer stays on the button (tasks.md P65-T19).
+          document.addEventListener('keydown', function (event) {
+              if (event.key === 'Escape') tooltip.hidden = true;
+          });
       }
 
       // Confirm dialog

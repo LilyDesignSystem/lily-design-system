@@ -102,3 +102,13 @@ window.headlessInterop = {
         if (el && el.open) el.close();
     },
 };
+
+// WCAG 1.4.13 (tasks.md P65-T19): a hovered [data-escape-dismiss] hears Escape even when focus is elsewhere, as a keydown of
+// its own, which its Blazor @onkeydown handles.
+document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !e.isTrusted) return;
+    document.querySelectorAll("[data-escape-dismiss]:hover").forEach(function (el) {
+        if (!el.contains(e.target))
+            el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    });
+});

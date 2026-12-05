@@ -12,16 +12,20 @@
     var tooltip = document.getElementById("delete-tooltip");
     if (tooltipWrapper && tooltip) {
         tooltipWrapper.addEventListener("mouseenter", function () {
-            tooltip.setAttribute("aria-hidden", "false");
+            tooltip.hidden = false;
         });
         tooltipWrapper.addEventListener("mouseleave", function () {
-            tooltip.setAttribute("aria-hidden", "true");
+            tooltip.hidden = true;
         });
         tooltipWrapper.addEventListener("focusin", function () {
-            tooltip.setAttribute("aria-hidden", "false");
+            tooltip.hidden = false;
         });
         tooltipWrapper.addEventListener("focusout", function () {
-            tooltip.setAttribute("aria-hidden", "true");
+            tooltip.hidden = true;
+        });
+        // WCAG 1.4.13: Escape dismisses it while focus or the pointer stays on the button (tasks.md P65-T19).
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") tooltip.hidden = true;
         });
     }
 

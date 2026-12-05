@@ -158,6 +158,13 @@
     });
 </script>
 
+<!-- WCAG 1.4.13 (tasks.md P65-T19) -->
+<svelte:window
+    onkeydown={(event) => {
+        if (event.key === "Escape") showTooltip = false;
+    }}
+/>
+
 <Header label="Site header">
     <div class="page-wrapper">
         <h1>Dialog Flow</h1>
@@ -264,15 +271,20 @@
             </HoverCard>
         </div>
 
+        <!-- Shown on hover and focus alike; Escape dismisses it (svelte:window below). -->
         <div
-            style="position: relative; display: inline-block;"
+            style="position: relative; display: inline-block; anchor-name: --save-progress;"
             role="group"
             onmouseenter={() => (showTooltip = true)}
             onmouseleave={() => (showTooltip = false)}
+            onfocusin={() => (showTooltip = true)}
+            onfocusout={() => (showTooltip = false)}
         >
-            <Button>Hover for Tooltip</Button>
+            <Button aria-describedby="save-tip">Hover for Tooltip</Button>
             <Tooltip
+                id="save-tip"
                 label="This button saves your progress"
+                style="position-anchor: --save-progress;"
                 bind:visible={showTooltip}
             />
         </div>
