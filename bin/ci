@@ -242,6 +242,8 @@ example_smoke() {
         e2e/components-index.spec.ts \
         e2e/rtl-demo.spec.ts \
         e2e/dialog-flow.spec.ts \
+        e2e/drill-nav.spec.ts \
+        e2e/drill-nav-theme.spec.ts \
         e2e/clinical-reflow.spec.ts \
         e2e/summary-list-pairing.spec.ts \
         e2e/table-cell-words.spec.ts \

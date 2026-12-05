@@ -4351,6 +4351,114 @@
 }
 
 /* ============================================================================
+ * Drill navigation — shared verbatim by all themes (tasks.md P66-T3).
+ *
+ * One level of a hierarchy at a time. The component hides the other levels and
+ * says which list is shown (data-current) and which way the last press went
+ * (data-direction); the theme draws the rows and slides the new level in. The
+ * slide comes from the end side going deeper and from the start side going
+ * back, mirrored for right-to-left, and there is none for reduced motion.
+ * Rows are styled only while shown, so [hidden] keeps working.
+ * ========================================================================== */
+
+@layer lily {
+    /* The clip stops a sliding level from scrolling the page; the padding leaves room for the focus ring. */
+    :where(.drill-nav) {
+        --lily-drill-side: 1;
+        overflow-x: clip;
+        padding-inline: 0.25rem;
+    }
+
+    :where(.drill-nav:dir(rtl)) {
+        --lily-drill-side: -1;
+    }
+
+    :where(.drill-list) {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    :where(.drill-list-item > a, .drill-button, .drill-back-button):not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        box-sizing: border-box;
+        inline-size: 100%;
+        padding-block: 0.5rem;
+        padding-inline: 0;
+        min-block-size: 1.5rem;
+        font: inherit;
+        text-align: start;
+    }
+
+    :where(.drill-list-item > a) {
+        color: var(--lily-link);
+    }
+
+    :where(.drill-button, .drill-back-button) {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    :where(.drill-back-button):not([hidden]) {
+        justify-content: flex-start;
+        font-weight: bold;
+    }
+
+    /* The arrows are borders, not characters, so nothing extra is read aloud. */
+    :where(.drill-button)::after,
+    :where(.drill-back-button)::before {
+        content: "";
+        flex: none;
+        inline-size: 0.5em;
+        block-size: 0.5em;
+        border-block-start: 2px solid currentcolor;
+        rotate: calc(var(--lily-drill-side, 1) * 45deg);
+    }
+
+    :where(.drill-button)::after {
+        border-inline-end: 2px solid currentcolor;
+    }
+
+    :where(.drill-back-button)::before {
+        border-inline-start: 2px solid currentcolor;
+        rotate: calc(var(--lily-drill-side, 1) * -45deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(.drill-nav[data-direction="forward"] .drill-list[data-current]) {
+            animation: lily-drill-forward var(--lily-drill-duration, 200ms) ease-out;
+        }
+
+        :where(.drill-nav[data-direction="back"] .drill-list[data-current]) {
+            animation: lily-drill-back var(--lily-drill-duration, 200ms) ease-out;
+        }
+    }
+
+    @keyframes lily-drill-forward {
+        from {
+            translate: calc(var(--lily-drill-side, 1) * 100%) 0;
+        }
+    }
+
+    @keyframes lily-drill-back {
+        from {
+            translate: calc(var(--lily-drill-side, 1) * -100%) 0;
+        }
+    }
+}
+
+@media (pointer: coarse) {
+    :where(.drill-list-item > a):not([hidden]) {
+        min-block-size: 44px;
+    }
+}
+
+/* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *
  * The adopter's logo link carries data-lily-logo: an <a href="/"> holding the
