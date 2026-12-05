@@ -1,3 +1,6 @@
+// Some packages that copy this file have no @types/node; vitest runs it in Node, so the import is real.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, test } from "vitest";
 import {
@@ -571,7 +574,7 @@ describe("missing values", () => {
                 const found = db
                     .prepare(`SELECT id FROM t WHERE ${sql} ORDER BY id`)
                     .all(...(params as string[]))
-                    .map((r) => (r as { id: number }).id);
+                    .map((r: unknown) => (r as { id: number }).id);
                 if (found.join() !== expected(g).join()) wrong.push(text(g));
             }
             expect(wrong).toEqual([]);
