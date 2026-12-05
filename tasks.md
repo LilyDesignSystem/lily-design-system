@@ -3111,12 +3111,21 @@ need a changelog entry; publishing waits for the maintainer.
       template put `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string was displayed; `aria-label` kept the
       accessible name right, which is why the tests passed. It shows the label now, as React and Svelte do, with a test of the
       button's text that failed first. No other Vue template has the slip. In the published package until the next release.
-- [ ] **P65-T30 Two banners document a dismiss button most catalogs do not have (maintainer decision).** Found 2026-12-05 by
-      P22-T25. `components/announcement-banner/AGENTS.md` lists `live`, `dismissible`, `dismissLabel` (default "Dismiss",
-      an English default the i18n rules forbid) and `onDismiss`; Svelte, React, Vue and Angular declare none, and HTML,
-      Nunjucks and Blazor have no button (Solid and Web Components not read). `super-banner` lists `dismissable` and
-      an `onDismiss` handler; React and Vue render a dismiss button, Svelte and Angular do not. Decide per banner: build it everywhere,
-      or remove it from the contract (and from React and Vue). Verify: a check that a documented prop exists in each catalog.
+- [ ] **P65-T30 Contracts document props that are not there (maintainer decision).** Found 2026-12-05 by P22-T25 and then
+      measured: 39 props of 21 components are listed under Props in `components/{slug}/AGENTS.md` (and usually
+      `index.md`) but never named by the Svelte reference. `bin/check-documented-props` (in bin/test) now stops new ones;
+      the known ones are in `bin/check-documented-props.allow.json`. For each: build it, or take it out of the contract.
+      In no catalog read (React, Vue, Angular, Solid, Blazor, Nunjucks): `announcement-banner` (`live`, `dismissible`,
+      `dismissLabel` with an English default the i18n rules forbid, `onDismiss`), the five charts (`description`,
+      `series` or `categories`), `avatar` (`src`, `initials`), `check-list-item` (`onchange`), `code-block`
+      (`lineNumbers`, `highlightLines`), `related-content` and `success-panel` (`title`, `headingLevel`, `reference`),
+      `section-link` (`current`), `share-page` (`url`, `title`, `services`), `task-list-item` (it has `label` and
+      `checked`, not `children` and `completed`), `tile` (`interactive`, `onclick`). In some catalogs only:
+      `accordion-list-item` `summary`, `contents-list` `label`, `contents-link` `current`, `phase-banner` `phase`,
+      `tile-map` `data`, and `super-banner`'s dismiss button (React, Vue, Solid, Web Components; not Svelte, Angular,
+      Blazor or Nunjucks). Recommended: remove the ones in no catalog where the headless rules already put the content in
+      the consumer's hands (charts, avatar, headings, code lines), and correct `task-list-item`. Verify: the allow list
+      empties.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

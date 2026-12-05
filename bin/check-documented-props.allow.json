@@ -1,0 +1,26 @@
+{
+  "note": "Documented but not in the Svelte reference, found 2026-12-05. Remove an entry when the prop is built or its documentation removed (tasks.md P65-T30).",
+  "missing": {
+    "accordion-list-item": ["summary"],
+    "announcement-banner": ["live", "dismissible", "dismissLabel", "onDismiss"],
+    "area-chart": ["description", "series"],
+    "avatar": ["src", "initials"],
+    "bar-chart": ["description", "categories"],
+    "check-list-item": ["onchange"],
+    "code-block": ["lineNumbers", "highlightLines"],
+    "column-chart": ["description", "categories"],
+    "contents-link": ["current"],
+    "contents-list": ["label"],
+    "line-chart": ["description", "series"],
+    "phase-banner": ["phase"],
+    "related-content": ["title", "headingLevel"],
+    "scatter-chart": ["description", "series"],
+    "section-link": ["current"],
+    "share-page": ["url", "title", "services"],
+    "success-panel": ["title", "headingLevel", "reference"],
+    "super-banner": ["dismissable", "ondismiss"],
+    "task-list-item": ["completed", "children"],
+    "tile": ["interactive", "onclick"],
+    "tile-map": ["data"]
+  }
+}

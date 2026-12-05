@@ -99,7 +99,7 @@
       <li><code>ondismiss</code>: callback (optional) -- handler called when dismissed</li>
       <li><code>children</code>: slot (required) -- banner content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
-      <li>Closing (fixed): only React and Vue render a dismiss button; elsewhere nothing closes it (tasks.md P65-T30).</li>
+      <li>Closing (fixed): the React, Vue, Solid and Web Components versions render a dismiss button; in the others nothing closes it (tasks.md P65-T30).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->
