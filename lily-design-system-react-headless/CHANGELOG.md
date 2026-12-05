@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `currency-input` kept the typed text when the parent set the value back to what it was before the edit (10, type 20, then an undo or reset to 10 left 20 on screen). Any change of the value is now followed (tasks.md P65-T5).
 - **Fixed:** `currency-input` with a `locale` removed a grouping separator wherever it was, so "12,50" in en-GB (or "12.50" in de-DE) was read as 1250. It is now refused (`not-a-number`); grouping is read only where the locale puts it (tasks.md P65-T1).
 - **Behaviour change:** a value set from outside is now written with the locale's decimal mark and digits ("12,5" in de-DE), not as `String(value)`, which appending a digit turned into another amount.
 - **Fixed:** the locale's own digits (Arabic, Persian, Bengali, Thai and others) and direction marks are read.

@@ -44,20 +44,23 @@
     [Parameter] public string? Locale { get; set; }
 
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when Value is set
-    // from outside to something the text does not already say. _propAtInput is Value as it stood at the last change, so a
-    // parent that does not pass Value back keeps the typed text.
+    // from outside to something the text does not already say. _seen is the Value the parent last passed: only a change of it
+    // is followed, so a parent that does not pass Value back keeps the typed text, and a change back to an earlier value,
+    // such as an undo, is followed (tasks.md P65-T5).
     private string _text = "";
     private string? _invalid;
     private double? _read;
-    private double? _propAtInput;
+    private double? _seen;
     private bool _shown;
 
     protected override void OnParametersSet()
     {
-        if (_shown && (Value == _read || Value == _propAtInput)) return;
+        // Equals, not ==, so that NaN passed again is not taken for a change.
+        if (_shown && Nullable.Equals(Value, _seen)) return;
+        _seen = Value;
+        if (_shown && Nullable.Equals(Value, _read)) return;
         _shown = true;
         _read = Value;
-        _propAtInput = Value;
         _text = AmountText.Format(Value, Locale);
         _invalid = null;
     }
@@ -66,7 +69,6 @@
     {
         _text = $"{e.Value}";
         var (value, invalid) = AmountText.Read(_text, Locale, CurrencyCode);
-        _propAtInput = Value;
         _read = value;
         _invalid = invalid;
         Value = value;

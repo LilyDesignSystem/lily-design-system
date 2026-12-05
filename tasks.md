@@ -2965,9 +2965,11 @@ need a changelog entry; publishing waits for the maintainer.
       index. Commit only the named paths. Verify: the test starts with an unrelated staged change, which stays out of the commit and
       stays staged.
       Done 2026-12-04: the commit names the paths; a merge or cherry-pick now has to be committed by hand (git refuses a partial commit).
-- [ ] **P65-T5 React `CurrencyInput` ignores a parent's reset.** Read: value 10, type 20, parent passes 20 then 10; the field keeps
+- [x] **P65-T5 React `CurrencyInput` ignores a parent's reset.** Read: value 10, type 20, parent passes 20 then 10; the field keeps
       20\. Follow changes of the prop, not the prop at the last keystroke. Verify: edit, echo and undo, and the listener-only case; check
       the other ports for the same guard.
+      Done 2026-12-05: the same guard was in Vue, Solid and Blazor and is fixed there too. Svelte was right. Angular's value is
+      the text itself, and Web Components has no echo of a prop.
 - [x] **P65-T6 Currency input refuses the locale's own digits.** Reproduced: `١٬٢٣٤٫٥` from `ar-EG-u-nu-arab` is `not-a-number`.
       Map the locale's ten digits, taken from `Intl`, and its direction marks. Do with T1. Verify: round trips of the formatter's own
       output, ungrouped and negative included, in several numbering systems.

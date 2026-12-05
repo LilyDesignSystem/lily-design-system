@@ -153,3 +153,28 @@ describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
         form.remove();
     });
 });
+
+describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
+    const setup = () => {
+        const view = render(Subject, {
+            props: { label: "Amount", currencyCode: "EUR", modelValue: 10 },
+        });
+        return { ...view, input: screen.getByLabelText("Amount") as HTMLInputElement };
+    };
+
+    test("an edit, its echo, then an undo shows the earlier value", async () => {
+        const { input, rerender } = setup();
+        await fireEvent.update(input, "20");
+        await rerender({ modelValue: 20 });
+        expect(input.value).toBe("20");
+        await rerender({ modelValue: 10 });
+        expect(input.value).toBe("10");
+    });
+
+    test("a parent that never passes the value back keeps the typed text", async () => {
+        const { input, rerender } = setup();
+        await fireEvent.update(input, "105");
+        await rerender({ modelValue: 10, label: "Amount" });
+        expect(input.value).toBe("105");
+    });
+});

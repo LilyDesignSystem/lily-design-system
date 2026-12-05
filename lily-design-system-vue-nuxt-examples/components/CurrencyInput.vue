@@ -76,11 +76,12 @@ const emit = defineEmits<{
 const text = ref(formatAmountText(props.modelValue, props.locale));
 const invalid = ref<"not-a-number" | "decimals" | undefined>(undefined);
 let read: number | undefined = props.modelValue;
-let propAtInput: number | undefined = props.modelValue;
 watch(
     () => props.modelValue,
     (value) => {
-        if (value === read || value === propAtInput) return;
+        // Runs only when modelValue changes, so an app that does not pass it back keeps the typed text, and a change back to
+        // an earlier value, such as an undo, is followed (tasks.md P65-T5).
+        if (Object.is(value, read)) return;
         read = value;
         text.value = formatAmountText(value, props.locale);
         invalid.value = undefined;
@@ -91,7 +92,6 @@ function onInput(event: Event) {
     const typed = (event.target as HTMLInputElement).value;
     const next = readCurrencyText(typed, props.locale, props.currencyCode);
     text.value = typed;
-    propAtInput = props.modelValue;
     read = next.value;
     invalid.value = next.invalid;
     emit("update:modelValue", next.value);

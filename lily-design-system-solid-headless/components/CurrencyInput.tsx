@@ -36,7 +36,7 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import { createSignal, omit } from "solid-js";
+import { createEffect, createSignal, omit } from "solid-js";
 import { formatAmountText, readCurrencyText } from "./amount-text";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -87,14 +87,20 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     const [text, setText] = createSignal(formatAmountText(p.value, p.locale));
     const [read, setRead] = createSignal<number | undefined>(p.value);
     const [invalid, setInvalid] = createSignal<"not-a-number" | "decimals" | undefined>(undefined);
-    // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
-    const [propAtInput, setPropAtInput] = createSignal<number | undefined>(p.value);
-    const fromOutside = () => p.value !== read() && p.value !== propAtInput();
-    const shown = () => (fromOutside() ? formatAmountText(p.value, p.locale) : text());
+    // Only a change of the prop is followed (an app that does not pass `value` back keeps the typed text), and a change back
+    // to an earlier value, such as an undo, is one (tasks.md P65-T5).
+    createEffect(
+        () => p.value,
+        (value) => {
+            if (Object.is(value, read())) return;
+            setRead(value);
+            setText(formatAmountText(value, p.locale));
+            setInvalid(undefined);
+        },
+    );
     const handleChange = (event: Event & { currentTarget: HTMLInputElement }) => {
         const next = readCurrencyText(event.currentTarget.value, p.locale, p.currencyCode);
         setText(event.currentTarget.value);
-        setPropAtInput(p.value);
         setRead(next.value);
         setInvalid(next.invalid);
         p.onChange?.(next.value);
@@ -107,8 +113,8 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             class={`currency-input ${p.class}`}
             aria-label={p.label}
             data-currency-code={attr(p.currencyCode)}
-            data-amount-invalid={fromOutside() ? undefined : invalid()}
-            value={shown()}
+            data-amount-invalid={invalid()}
+            value={text()}
             defaultValue={formatAmountText(p.value, p.locale)}
             onInput={handleChange}
             min={p.min}

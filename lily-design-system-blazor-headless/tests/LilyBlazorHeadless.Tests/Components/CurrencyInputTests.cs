@@ -212,4 +212,25 @@ public class CurrencyInputTests : TestContext
         Assert.Equal(2, AmountText.CurrencyDecimals("EUR"));
         Assert.Equal(2, AmountText.CurrencyDecimals("ZZZ"));
     }
+
+    // tasks.md P65-T5.
+    [Fact]
+    public void An_edit_its_echo_then_an_undo_shows_the_earlier_value()
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Value, 10));
+        cut.Find("input").Change("20");
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 20));
+        Assert.Equal("20", cut.Find("input").GetAttribute("value"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 10));
+        Assert.Equal("10", cut.Find("input").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void A_parent_that_never_passes_the_value_back_keeps_the_typed_text()
+    {
+        var cut = RenderComponent<CurrencyInput>(p => p.Add(x => x.CurrencyCode, "EUR").Add(x => x.Value, 10));
+        cut.Find("input").Change("105");
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 10));
+        Assert.Equal("105", cut.Find("input").GetAttribute("value"));
+    }
 }

@@ -85,3 +85,18 @@ describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
         expect(props.value).toBe(12.51);
     });
 });
+
+describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
+    test("an edit, its echo, then an undo shows the earlier value", () => {
+        const { props, input, type } = setup(undefined, "EUR");
+        props.value = 10;
+        flushSync();
+        type("20");
+        props.value = 20;
+        flushSync();
+        expect(input.value).toBe("20");
+        props.value = 10;
+        flushSync();
+        expect(input.value).toBe("10");
+    });
+});

@@ -85,18 +85,21 @@ export default function CurrencyInput({
     const [text, setText] = useState(formatAmountText(value, locale));
     const [read, setRead] = useState<number | undefined>(value);
     const [invalid, setInvalid] = useState<"not-a-number" | "decimals" | undefined>(undefined);
-    // The prop as it stood at the last keystroke: an app that does not pass `value` back keeps the typed text.
-    const [propAtInput, setPropAtInput] = useState<number | undefined>(value);
-    if (value !== read && value !== propAtInput) {
-        setRead(value);
-        setText(formatAmountText(value, locale));
-        setInvalid(undefined);
+    // The prop as last seen. Only a change of it is followed (an app that does not pass `value` back keeps the typed text),
+    // and a change back to an earlier value, such as an undo, is one (tasks.md P65-T5).
+    const [seen, setSeen] = useState<number | undefined>(value);
+    if (!Object.is(value, seen)) {
+        setSeen(value);
+        if (!Object.is(value, read)) {
+            setRead(value);
+            setText(formatAmountText(value, locale));
+            setInvalid(undefined);
+        }
     }
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const next = readCurrencyText(event.target.value, locale, currencyCode);
         setText(event.target.value);
-        setPropAtInput(value);
         setRead(next.value);
         setInvalid(next.invalid);
         onChange?.(next.value);

@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { render, screen } from "@solidjs/testing-library";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -249,5 +249,49 @@ describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
         expect(input.defaultValue).toBe("12,5");
         await user.type(input, "1");
         expect(seen).toHaveBeenLastCalledWith(12.51);
+    });
+});
+
+describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
+    const setup = () => {
+        const [value, setValue] = createSignal(10);
+        const [other, setOther] = createSignal("");
+        render(() => (
+            <Subject
+                label="Amount"
+                currencyCode="EUR"
+                value={value()}
+                title={other()}
+            />
+        ));
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        const set = (next: number) => {
+            setValue(next);
+            flush();
+        };
+        const touch = () => {
+            setOther("again");
+            flush();
+        };
+        return { input, set, touch };
+    };
+
+    test("an edit, its echo, then an undo shows the earlier value", async () => {
+        const user = userEvent.setup();
+        const { input, set } = setup();
+        await user.clear(input);
+        await user.type(input, "20");
+        set(20);
+        expect(input.value).toBe("20");
+        set(10);
+        expect(input.value).toBe("10");
+    });
+
+    test("a parent that never passes the value back keeps the typed text", async () => {
+        const user = userEvent.setup();
+        const { input, touch } = setup();
+        await user.type(input, "5");
+        touch();
+        expect(input.value).toBe("105");
     });
 });

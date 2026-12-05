@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (`currency-input` in React, Vue, Solid and Blazor, P65-T5):** after an edit, a parent that set the value back to what it
+  was before (an undo or a reset) was ignored, and the field kept the typed amount. Svelte was already right; it has a test now.
+
 - **Fixed (booking examples, eight web apps, P65-T12):** the booking page took "today" from the date in UTC (Blazor: the server's
   date), so around midnight it could refuse today or accept yesterday. It now uses the date where the person is. The Angular
   example's date field also has that minimum now. The booking tests derive their date from the clock instead of naming 15 January

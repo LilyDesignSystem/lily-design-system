@@ -253,3 +253,36 @@ describe("CurrencyInput outside values (tasks.md P65-T1)", () => {
         expect(input.value).toBe("7,25");
     });
 });
+
+describe("CurrencyInput follows its parent (tasks.md P65-T5)", () => {
+    const field = (value: number) => (
+        <Subject
+            label="Amount"
+            currencyCode="EUR"
+            value={value}
+            onChange={() => {}}
+        />
+    );
+
+    test("an edit, its echo, then an undo shows the earlier value", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { rerender } = render(field(10));
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.clear(input);
+        rerender(field(10));
+        await user.type(input, "20");
+        rerender(field(20));
+        expect(input.value).toBe("20");
+        rerender(field(10));
+        expect(input.value).toBe("10");
+    });
+
+    test("a parent that never passes the value back keeps the typed text", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { rerender } = render(field(10));
+        const input = screen.getByLabelText("Amount") as HTMLInputElement;
+        await user.type(input, "5");
+        rerender(field(10));
+        expect(input.value).toBe("105");
+    });
+});
