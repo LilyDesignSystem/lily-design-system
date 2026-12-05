@@ -5296,6 +5296,46 @@ export const components: Component[] = [
       category: "forms",
       purpose: "collect",
   },
+  {
+      slug: "drill-nav",
+      name: "DrillNav",
+      description: "a navigation area that shows one level of a hierarchy at a time, with a way back",
+      tag: "nav",
+      category: "navigation",
+      purpose: "navigate",
+  },
+  {
+      slug: "drill-list",
+      name: "DrillList",
+      description: "one level of a drill navigation, as an ordered list",
+      tag: "ol",
+      category: "lists",
+      purpose: "show",
+  },
+  {
+      slug: "drill-list-item",
+      name: "DrillListItem",
+      description: "one row of a drill list, holding a link, or a drill button and the list it opens",
+      tag: "li",
+      category: "lists",
+      purpose: "show",
+  },
+  {
+      slug: "drill-button",
+      name: "DrillButton",
+      description: "a button that moves a drill navigation one level deeper",
+      tag: "button",
+      category: "buttons",
+      purpose: "navigate",
+  },
+  {
+      slug: "drill-back-button",
+      name: "DrillBackButton",
+      description: "a button that moves a drill navigation one level back",
+      tag: "button",
+      category: "buttons",
+      purpose: "navigate",
+  },
 ];
 
 /** Category id → display label (plan P6-T5's category filter). */

@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"timeout-dialog\" aria-label=\"a modal dialog warning users before session timeout\">TimeoutDialog</div>";
   const svelteSource: string = "// In your Svelte component:\nimport TimeoutDialog from \"lily-design-system-svelte-headless/components/TimeoutDialog/TimeoutDialog.svelte\";\n\n<TimeoutDialog label=\"Dialog\" open>\n  <!-- dialog content -->\n</TimeoutDialog>\n";
-  const usageCode: string = "<TimeoutDialog\n  title=\"You are about to be signed out\"\n  open=\"{isOpen}\"\n  remainingSeconds=\"{120}\"\n  onExtend=\"{extendSession}\"\n  onSignOut=\"{signOutNow}\"\n/>\n";
+  const usageCode: string = "<!-- What every library renders; open it with showModal() while the warning is due. -->\n<dialog\n  class=\"timeout-dialog\"\n  role=\"alertdialog\"\n  aria-labelledby=\"timeout-title\"\n  aria-describedby=\"timeout-message\"\n>\n  <h2 id=\"timeout-title\">You will be signed out soon</h2>\n  <p id=\"timeout-message\">\n    You will be signed out in <span>0:45</span>. Your notes will be kept if you stay.\n  </p>\n  <button type=\"button\">Stay signed in</button>\n  <button type=\"button\">Sign out</button>\n  <p role=\"status\">You will be signed out in 1 minute</p>\n</dialog>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

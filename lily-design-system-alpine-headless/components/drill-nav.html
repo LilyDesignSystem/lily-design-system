@@ -1,0 +1,45 @@
+<!-- drill-nav.html -->
+<!-- DrillNav component (Alpine.js) -->
+<!--
+  Description: a navigation area that shows one level of a hierarchy at a time, with a way back
+  HTML tag: <nav>
+  CSS class: drill-nav
+  Keyboard: Tab through the level shown; Enter or Space on a drill-button or drill-back-button
+  Accessibility: aria-label; aria-expanded and aria-controls on each drill-button; the other levels are hidden and focus follows the level
+  Requires: Alpine.js with the Lily plugin (lily-alpine.js)
+-->
+
+<nav
+  class="drill-nav"
+  aria-label=""
+  x-data="lilyDrillNav([])"
+>
+  <ol class="drill-list">
+    <li class="drill-list-item"><a href="#one">One</a></li>
+    <li
+      class="drill-list-item"
+      data-value="two"
+    >
+      <button
+        class="drill-button"
+        type="button"
+      >
+        Two
+      </button>
+      <ol
+        class="drill-list"
+        aria-label="Two"
+      >
+        <li class="drill-list-item">
+          <button
+            class="drill-back-button"
+            type="button"
+          >
+            Back
+          </button>
+        </li>
+        <li class="drill-list-item"><a href="#two-a">Two A</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>

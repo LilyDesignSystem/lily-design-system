@@ -660,3 +660,8 @@ quantity-input-div	lily	QuantityInput	lily	QuantityInput	Lily's contract (semant
 record-provenance-view	lily		lily		Clinical display contract (status in words, ranges, provenance); see spec/healthcare-ui.
 repeatable-fieldset	lily	RepeatableFieldset	lily	RepeatableFieldset	Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
 range-fieldset	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
+drill-nav	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+drill-list	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+drill-list-item	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+drill-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+drill-back-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).

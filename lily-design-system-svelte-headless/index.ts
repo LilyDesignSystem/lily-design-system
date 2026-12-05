@@ -149,6 +149,11 @@ export { default as DontListItem } from "./components/DontListItem/DontListItem.
 export { default as DownloadButton } from "./components/DownloadButton/DownloadButton.svelte";
 export { default as Draft } from "./components/Draft/Draft.svelte";
 export { default as Drawer } from "./components/Drawer/Drawer.svelte";
+export { default as DrillBackButton } from "./components/DrillBackButton/DrillBackButton.svelte";
+export { default as DrillButton } from "./components/DrillButton/DrillButton.svelte";
+export { default as DrillList } from "./components/DrillList/DrillList.svelte";
+export { default as DrillListItem } from "./components/DrillListItem/DrillListItem.svelte";
+export { default as DrillNav } from "./components/DrillNav/DrillNav.svelte";
 export { default as DropdownMenu } from "./components/DropdownMenu/DropdownMenu.svelte";
 export { default as DurationView } from "./components/DurationView/DurationView.svelte";
 export { default as EarlyWarningScoreView } from "./components/EarlyWarningScoreView/EarlyWarningScoreView.svelte";

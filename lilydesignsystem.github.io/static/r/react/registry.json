@@ -3504,6 +3504,109 @@
       ]
     },
     {
+      "name": "drill-back-button",
+      "type": "registry:component",
+      "title": "DrillBackButton",
+      "description": "A button that moves a drill navigation one level back.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "categories": [
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/DrillBackButton.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/DrillBackButton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-button",
+      "type": "registry:component",
+      "title": "DrillButton",
+      "description": "A button that moves a drill navigation one level deeper.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "categories": [
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/DrillButton.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/DrillButton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-list",
+      "type": "registry:component",
+      "title": "DrillList",
+      "description": "One level of a drill navigation, as an ordered list.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "categories": [
+        "lists"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/DrillList.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/DrillList.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-list-item",
+      "type": "registry:component",
+      "title": "DrillListItem",
+      "description": "One row of a drill list, holding a link, or a drill button and the list it opens.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "categories": [
+        "lists"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/DrillListItem.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/DrillListItem.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-nav",
+      "type": "registry:component",
+      "title": "DrillNav",
+      "description": "A navigation area that shows one level of a hierarchy at a time, with a way back.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils",
+        "@lily/drill-nav-utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/DrillNav.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/DrillNav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drill-nav-utils",
+      "type": "registry:lib",
+      "title": "drill-nav.ts",
+      "description": "Shared helper module drill-nav.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/drill-nav.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/drill-nav.ts"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "DropdownMenu",

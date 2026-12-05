@@ -3053,3 +3053,27 @@ need a changelog entry; publishing waits for the maintainer.
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.
+
+## Phase 66 — Drill navigation (2026-12-05)
+
+The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer, built as five components, `drill-nav`,
+`drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`. The contract is each component's `AGENTS.md`.
+
+- [x] **P66-T1 Svelte first.** Implement the five components in `lily-design-system-svelte-headless` with tests and stories.
+      Verify: only the open level can be seen and reached; focus after going deeper and back; in a real browser inside a modal
+      `drawer`.
+      Done 2026-12-05: components, tests, stories and the shared controller `shared/drill-nav.ts`; SvelteKit page `/drill-nav`
+      with `e2e/drill-nav.spec.ts` passing in Chromium. The levels do not slide yet (P66-T3), and no screen reader has been
+      tried (P66-T5). Nothing is published.
+- [x] **P66-T2 The other web libraries.** React, Vue, Angular, Solid and Web Components, then HTML, Nunjucks, Alpine and Blazor,
+      replacing `bin/new-component`'s placeholders. Verify: each library's tests and `bin/test`.
+      Done 2026-12-05: the drill tests pass in all of them, and the HTML snippet's browser tests passed in Chrome.
+- [ ] **P66-T6 `bin/new-component` is out of date.** It stops with a Node error for want of a `components-purposes.tsv` row,
+      skips Solid, Web Components and Alpine, and leaves `<div>` placeholders. Verify: scaffold a trial component and run
+      `bin/test`.
+- [ ] **P66-T3 Update the examples to use the new drill-nav.** Where an example app has a drawer or deep navigation, show it
+      built with `drill-nav` (the SvelteKit app first, then the others), with the themes sliding the levels (mirrored for
+      right-to-left, immediate with reduced motion). Verify: each app's tests, and an end-to-end test of the drawer.
+- [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
+      they get components of these names.
+- [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.

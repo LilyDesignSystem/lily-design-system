@@ -3309,3 +3309,23 @@
 /* range-fieldset-maximum: sub-element of range-fieldset */
 .range-fieldset-maximum {
 }
+
+/* drill-nav: a navigation area that shows one level of a hierarchy at a time, with a way back */
+.drill-nav {
+}
+
+/* drill-list: one level of a drill navigation, as an ordered list */
+.drill-list {
+}
+
+/* drill-list-item: one row of a drill list, holding a link, or a drill button and the list it opens */
+.drill-list-item {
+}
+
+/* drill-button: a button that moves a drill navigation one level deeper */
+.drill-button {
+}
+
+/* drill-back-button: a button that moves a drill navigation one level back */
+.drill-back-button {
+}

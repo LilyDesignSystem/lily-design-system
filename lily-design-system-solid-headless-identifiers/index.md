@@ -3,7 +3,7 @@
 `@lilydesignsystem/solid-headless-identifiers`: the 188 national personal identifier components of the Lily Design
 System catalog for Solid 2.0, an `-input` and a `-view` for each of 94 identifier types across more than 50 countries
 (health numbers, national identity numbers, tax numbers, passports). It is the add-on to
-[`@lilydesignsystem/solid-headless`](../lily-design-system-solid-headless/), which has the other 473 components.
+[`@lilydesignsystem/solid-headless`](../lily-design-system-solid-headless/), which has the other 478 components.
 
 ```sh
 pnpm add @lilydesignsystem/solid-headless-identifiers

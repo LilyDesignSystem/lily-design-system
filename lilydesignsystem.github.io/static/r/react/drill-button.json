@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drill-button",
+  "type": "registry:component",
+  "title": "DrillButton",
+  "description": "A button that moves a drill navigation one level deeper.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/DrillButton.tsx",
+      "content": "import React from \"react\";\n\n// DrillButton component\n//\n// Opens the DrillList in its row; DrillNav sets aria-expanded and aria-controls.\n//\n// Props:\n//   className -- string, optional. CSS class name.\n//   children  -- ReactNode, required.\n//   ...restProps -- spread onto the <button>.\n\nexport interface DrillButtonProps {\n    className?: string;\n    children: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function DrillButton({ className = \"\", children, ...restProps }: DrillButtonProps) {\n    return (\n        <button\n            type=\"button\"\n            className={`drill-button ${className}`}\n            {...restProps}\n        >\n            {children}\n        </button>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/DrillButton.tsx"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/drill-button/"
+}

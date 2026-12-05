@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- New: drill navigation, `drill-nav`, `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
 - **Fixed (spreadsheet export in the data grid, kanban, Gantt and calendar packages, P65-T17):** a quotation mark in a sheet
   name made the `.xlsx` workbook malformed.
 

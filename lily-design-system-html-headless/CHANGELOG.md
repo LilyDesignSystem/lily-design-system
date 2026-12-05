@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## Unreleased
+
+- New: drill navigation, `drill-nav`, `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
+
 ## 0.16.0 — 2026-12-01 (behaviour changes; published under `next`)
 
 - **Fixed:** The `tab-bar` snippet's arrow keys swap in right-to-left, move on Up and Down when `aria-orientation` is vertical, and pass over a disabled tab; the snippet inlines the shared `widget-keys` and calls `attachTabs` (tasks.md P50-T25).

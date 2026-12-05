@@ -1,6 +1,6 @@
 # Lily Design System™
 
-> Free, open-source, headless design system: a canonical catalog of 661
+> Free, open-source, headless design system: a canonical catalog of 666
 > accessible components implemented across ten web frameworks (HTML, Svelte,
 > React, Vue, Angular, Blazor, Nunjucks, Web Components, Alpine.js, Solid), paired
 > with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.
@@ -22,7 +22,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   and the core `AGENTS/*.md` files.
 - [README.md](README.md): human-readable project overview.
 - [PHI.md](PHI.md): what Lily does with patient data, for a privacy or security review.
-- [components.tsv](components.tsv): the canonical 661-component catalog —
+- [components.tsv](components.tsv): the canonical 666-component catalog —
   one row per component: slug, PascalCase name, description.
 - [CHANGELOG.md](CHANGELOG.md): full change history, with the reasoning
   behind each change.
@@ -55,7 +55,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [spec/architecture/index.md](spec/architecture/index.md): monorepo
   layout, the implementation subprojects, required files per
   subproject/component.
-- [spec/components/index.md](spec/components/index.md): the 661-component
+- [spec/components/index.md](spec/components/index.md): the 666-component
   catalog in depth, per-component documentation requirements.
 - [spec/testing/index.md](spec/testing/index.md): per-framework test
   suites, Storybook coverage, Playwright e2e, axe, responsive sweep.
@@ -90,7 +90,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   the canonical helpers, one top-level subproject each — the twelve pickers,
   picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages).
 - [@lilydesignsystem/alpine-headless](lily-design-system-alpine-headless/index.md):
-  all 661 components as Alpine.js snippets plus one plugin.
+  all 666 components as Alpine.js snippets plus one plugin.
 - The other headless, identifier, example, and helper subprojects (for
   React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components, Solid, and
   Alpine.js) follow the same shape — see [AGENTS/lily.md](AGENTS/lily.md) for the full list.

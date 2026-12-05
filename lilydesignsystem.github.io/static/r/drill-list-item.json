@@ -1,0 +1,37 @@
+{
+  "slug": "drill-list-item",
+  "name": "DrillListItem",
+  "description": "one row of a drill list, holding a link, or a drill button and the list it opens",
+  "htmlTag": "li",
+  "category": "lists",
+  "baseClass": ".drill-list-item",
+  "subClasses": [],
+  "interactive": false,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "None of its own"
+  ],
+  "keyboard": [
+    "None of its own"
+  ],
+  "props": [
+    "`value`: string (optional) -- the row's name in `path`",
+    "`children`: slot (required) -- a link, a `drill-back-button`, or a `drill-button` followed by a `drill-list`",
+    "`...restProps`: unknown -- additional attributes spread onto the `<li>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/drill-list-item.html",
+    "svelte": "lily-design-system-svelte-headless/components/DrillListItem/DrillListItem.svelte",
+    "react": "lily-design-system-react-headless/components/DrillListItem.tsx",
+    "vue": "lily-design-system-vue-headless/components/DrillListItem.vue",
+    "angular": "lily-design-system-angular-headless/components/DrillListItem.ts",
+    "web-components": "lily-design-system-web-components-headless/components/drill-list-item.ts",
+    "alpine": "lily-design-system-alpine-headless/components/drill-list-item.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/drill-list-item/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillListItem.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/drill-list-item/",
+  "markdown": "https://lilydesignsystem.com/components/drill-list-item.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/drill-list-item/AGENTS.md"
+}

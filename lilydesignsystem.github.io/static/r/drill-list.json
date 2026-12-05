@@ -1,0 +1,38 @@
+{
+  "slug": "drill-list",
+  "name": "DrillList",
+  "description": "one level of a drill navigation, as an ordered list",
+  "htmlTag": "ol",
+  "category": "lists",
+  "baseClass": ".drill-list",
+  "subClasses": [],
+  "interactive": false,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "`aria-label={label}` when given -- names a deeper level",
+    "`id` -- generated for a nested list, so its `drill-button` can point at it with `aria-controls`"
+  ],
+  "keyboard": [
+    "None of its own"
+  ],
+  "props": [
+    "`label`: string (optional) -- accessible name of this level",
+    "`children`: slot (required) -- the rows",
+    "`...restProps`: unknown -- additional attributes spread onto the `<ol>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/drill-list.html",
+    "svelte": "lily-design-system-svelte-headless/components/DrillList/DrillList.svelte",
+    "react": "lily-design-system-react-headless/components/DrillList.tsx",
+    "vue": "lily-design-system-vue-headless/components/DrillList.vue",
+    "angular": "lily-design-system-angular-headless/components/DrillList.ts",
+    "web-components": "lily-design-system-web-components-headless/components/drill-list.ts",
+    "alpine": "lily-design-system-alpine-headless/components/drill-list.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/drill-list/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillList.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/drill-list/",
+  "markdown": "https://lilydesignsystem.com/components/drill-list.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/drill-list/AGENTS.md"
+}

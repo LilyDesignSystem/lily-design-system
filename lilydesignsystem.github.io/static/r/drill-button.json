@@ -1,0 +1,37 @@
+{
+  "slug": "drill-button",
+  "name": "DrillButton",
+  "description": "a button that moves a drill navigation one level deeper",
+  "htmlTag": "button",
+  "category": "buttons",
+  "baseClass": ".drill-button",
+  "subClasses": [],
+  "interactive": true,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "`aria-expanded` -- whether its list is open",
+    "`aria-controls` -- the id of its list"
+  ],
+  "keyboard": [
+    "Enter / Space: open the level (native button)"
+  ],
+  "props": [
+    "`children`: slot (required) -- the visible name, the consumer's words",
+    "`...restProps`: unknown -- additional attributes spread onto the `<button>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/drill-button.html",
+    "svelte": "lily-design-system-svelte-headless/components/DrillButton/DrillButton.svelte",
+    "react": "lily-design-system-react-headless/components/DrillButton.tsx",
+    "vue": "lily-design-system-vue-headless/components/DrillButton.vue",
+    "angular": "lily-design-system-angular-headless/components/DrillButton.ts",
+    "web-components": "lily-design-system-web-components-headless/components/drill-button.ts",
+    "alpine": "lily-design-system-alpine-headless/components/drill-button.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/drill-button/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillButton.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/drill-button/",
+  "markdown": "https://lilydesignsystem.com/components/drill-button.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/drill-button/AGENTS.md"
+}

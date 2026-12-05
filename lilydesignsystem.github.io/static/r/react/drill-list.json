@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drill-list",
+  "type": "registry:component",
+  "title": "DrillList",
+  "description": "One level of a drill navigation, as an ordered list.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/DrillList.tsx",
+      "content": "import React from \"react\";\n\n// DrillList component\n//\n// One level of a DrillNav.\n//\n// Props:\n//   className -- string, optional. CSS class name.\n//   label     -- string, optional. Accessible name of this level.\n//   children  -- ReactNode, required.\n//   ...restProps -- spread onto the <ol>.\n\nexport interface DrillListProps {\n    className?: string;\n    /** Accessible name of this level. */\n    label?: string;\n    children: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function DrillList({\n    className = \"\",\n    label = undefined,\n    children,\n    ...restProps\n}: DrillListProps) {\n    return (\n        <ol\n            className={`drill-list ${className}`}\n            aria-label={label}\n            {...restProps}\n        >\n            {children}\n        </ol>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/DrillList.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/drill-list/"
+}

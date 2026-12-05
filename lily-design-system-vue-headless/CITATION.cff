@@ -20,9 +20,9 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is the Vue 3 headless component library: the 473 core catalog components, unstyled and accessible.
+  This is the Vue 3 headless component library: the 478 core catalog components, unstyled and accessible.
   It is one subproject of Lily Design System, a free open-source headless
-  design system whose canonical catalog of 661 components is implemented
+  design system whose canonical catalog of 666 components is implemented
   across ten frameworks. Its source is the lily-design-system-vue-headless directory
   of the canonical monorepo at https://github.com/LilyDesignSystem/lily-design-system.
 keywords:

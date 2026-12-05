@@ -1,5 +1,5 @@
 {
-  "count": 661,
+  "count": 666,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -1330,6 +1330,41 @@
       "description": "a panel that slides in from the edge of the screen",
       "manifest": "https://lilydesignsystem.com/r/drawer.json",
       "markdown": "https://lilydesignsystem.com/components/drawer.md"
+    },
+    {
+      "slug": "drill-back-button",
+      "name": "DrillBackButton",
+      "description": "a button that moves a drill navigation one level back",
+      "manifest": "https://lilydesignsystem.com/r/drill-back-button.json",
+      "markdown": "https://lilydesignsystem.com/components/drill-back-button.md"
+    },
+    {
+      "slug": "drill-button",
+      "name": "DrillButton",
+      "description": "a button that moves a drill navigation one level deeper",
+      "manifest": "https://lilydesignsystem.com/r/drill-button.json",
+      "markdown": "https://lilydesignsystem.com/components/drill-button.md"
+    },
+    {
+      "slug": "drill-list",
+      "name": "DrillList",
+      "description": "one level of a drill navigation, as an ordered list",
+      "manifest": "https://lilydesignsystem.com/r/drill-list.json",
+      "markdown": "https://lilydesignsystem.com/components/drill-list.md"
+    },
+    {
+      "slug": "drill-list-item",
+      "name": "DrillListItem",
+      "description": "one row of a drill list, holding a link, or a drill button and the list it opens",
+      "manifest": "https://lilydesignsystem.com/r/drill-list-item.json",
+      "markdown": "https://lilydesignsystem.com/components/drill-list-item.md"
+    },
+    {
+      "slug": "drill-nav",
+      "name": "DrillNav",
+      "description": "a navigation area that shows one level of a hierarchy at a time, with a way back",
+      "manifest": "https://lilydesignsystem.com/r/drill-nav.json",
+      "markdown": "https://lilydesignsystem.com/components/drill-nav.md"
     },
     {
       "slug": "dropdown-menu",

@@ -11,6 +11,7 @@
 //   Alpine.plugin(lily);
 //   Alpine.start();
 
+import { drillController } from "./drill-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { truncateMiddle } from "./middle-truncation.js";
@@ -274,6 +275,21 @@ export default function lily(Alpine) {
     Alpine.directive("lily-toolbar", (el, { expression }, { cleanup }) => {
         cleanup(attachToolbar(el, expression ? { dismiss: expression } : {}));
     });
+
+    // DrillNav: x-data="lilyDrillNav([])" on the <nav>; `path` holds the open rows and may be set or watched. The
+    // behaviour is drill-nav.js (shared/drill-nav.ts).
+    Alpine.data("lilyDrillNav", (path = []) => ({
+        path,
+        controller: null,
+        init() {
+            this.controller = drillController(this.$el, { onChange: (next) => (this.path = next) });
+            this.controller.update([...this.path]);
+            this.$watch("path", (next) => this.controller.update([...next]));
+        },
+        destroy() {
+            this.controller.destroy();
+        },
+    }));
 
     // ToggleButton: <button aria-pressed>
     Alpine.data("lilyToggleButton", (pressed = false) => ({

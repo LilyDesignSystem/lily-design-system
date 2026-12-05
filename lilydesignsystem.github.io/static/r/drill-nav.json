@@ -1,0 +1,40 @@
+{
+  "slug": "drill-nav",
+  "name": "DrillNav",
+  "description": "a navigation area that shows one level of a hierarchy at a time, with a way back",
+  "htmlTag": "nav",
+  "category": "navigation",
+  "baseClass": ".drill-nav",
+  "subClasses": [],
+  "interactive": true,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "`aria-label={label}` -- names the navigation landmark",
+    "No `role=\"menu\"` and no `role=\"tree\"`: these are ordinary links and disclosure buttons"
+  ],
+  "keyboard": [
+    "Tab / Shift+Tab: move through the links and buttons of the level shown",
+    "Enter / Space: press a `drill-button` or `drill-back-button` (native buttons)"
+  ],
+  "props": [
+    "`label`: string (required) -- accessible name of the navigation",
+    "`path`: string[] (default: `[]`) -- the open rows, top level first; bindable",
+    "`children`: slot (required) -- the top-level `drill-list`",
+    "`...restProps`: unknown -- additional attributes spread onto the `<nav>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/drill-nav.html",
+    "svelte": "lily-design-system-svelte-headless/components/DrillNav/DrillNav.svelte",
+    "react": "lily-design-system-react-headless/components/DrillNav.tsx",
+    "vue": "lily-design-system-vue-headless/components/DrillNav.vue",
+    "angular": "lily-design-system-angular-headless/components/DrillNav.ts",
+    "web-components": "lily-design-system-web-components-headless/components/drill-nav.ts",
+    "alpine": "lily-design-system-alpine-headless/components/drill-nav.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/drill-nav/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillNav.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/drill-nav/",
+  "markdown": "https://lilydesignsystem.com/components/drill-nav.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/drill-nav/AGENTS.md"
+}

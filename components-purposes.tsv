@@ -660,3 +660,8 @@ quantity-input-div	collect
 record-provenance-view	show
 repeatable-fieldset	collect
 range-fieldset	collect
+drill-nav	navigate
+drill-list	show
+drill-list-item	show
+drill-button	navigate
+drill-back-button	navigate

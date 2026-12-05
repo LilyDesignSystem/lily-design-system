@@ -675,6 +675,11 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "record-provenance-view", pascal: "RecordProvenanceView", description: "who recorded a record, where it came from and whether it is signed, in the consumer's words", purpose: "show", category: "content", status: "experimental" },
   { name: "repeatable-fieldset", pascal: "RepeatableFieldset", description: "a group of identical fieldsets that a person adds to and removes from (\"add another\")", purpose: "collect", category: "forms", status: "experimental" },
   { name: "range-fieldset", pascal: "RangeFieldset", description: "a fieldset of two range inputs for a minimum and a maximum that cannot cross", purpose: "collect", category: "forms", status: "experimental" },
+  { name: "drill-nav", pascal: "DrillNav", description: "a navigation area that shows one level of a hierarchy at a time, with a way back", purpose: "navigate", category: "navigation", status: "experimental" },
+  { name: "drill-list", pascal: "DrillList", description: "one level of a drill navigation, as an ordered list", purpose: "show", category: "lists", status: "experimental" },
+  { name: "drill-list-item", pascal: "DrillListItem", description: "one row of a drill list, holding a link, or a drill button and the list it opens", purpose: "show", category: "lists", status: "experimental" },
+  { name: "drill-button", pascal: "DrillButton", description: "a button that moves a drill navigation one level deeper", purpose: "navigate", category: "buttons", status: "experimental" },
+  { name: "drill-back-button", pascal: "DrillBackButton", description: "a button that moves a drill navigation one level back", purpose: "navigate", category: "buttons", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

@@ -1,0 +1,16 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    DrillListItem component
+    one row of a drill list: a link, or a drill button and the list it opens
+*@
+
+<li class="@($"drill-list-item {CssClass}".Trim())" data-value="@Value" @attributes="AdditionalAttributes">@ChildContent</li>
+
+@code {
+    /// <summary>The row's name in DrillNav's Path.</summary>
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

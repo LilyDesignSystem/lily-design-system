@@ -33,7 +33,7 @@ labelled field and a button, and add a theme, in any of the ten frameworks.
 
 ## How the pieces fit
 
-Lily is a stack of layers, each owning one job: the **catalog** (661 named components, `components.tsv` — 473 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (65 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
+Lily is a stack of layers, each owning one job: the **catalog** (666 named components, `components.tsv` — 478 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (65 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
 
 ## AI agent support
 
@@ -87,7 +87,7 @@ Batteries-included web examples that demonstrate components in real apps:
 - [Solid examples](lily-design-system-solid-examples)
 - Native mobile examples: [Swift examples](lily-design-system-swift-examples), [.NET MAUI examples](lily-design-system-maui-examples)
 
-Headless versions if you want to use components with all your own styles (each ships the 473 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
+Headless versions if you want to use components with all your own styles (each ships the 478 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
 
 - [HTML headless](lily-design-system-html-headless)
 - [Svelte headless](lily-design-system-svelte-headless)
@@ -97,8 +97,8 @@ Headless versions if you want to use components with all your own styles (each s
 - [Blazor headless](lily-design-system-blazor-headless)
 - [Nunjucks headless](lily-design-system-nunjucks-headless)
 - [Solid headless](lily-design-system-solid-headless)
-- [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (626 of 661; the remaining 35 are permanently excluded, not backlog)
-- [Alpine.js headless](lily-design-system-alpine-headless) — all 661 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
+- [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (631 of 666; the remaining 35 are permanently excluded, not backlog)
+- [Alpine.js headless](lily-design-system-alpine-headless) — all 666 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
 - Native mobile libraries (early-stage clinical/core subset): [Swift](lily-design-system-swift), [Kotlin](lily-design-system-kotlin), [.NET MAUI](lily-design-system-maui)
 
 ## Helpers
@@ -317,7 +317,7 @@ The theme-picker helper loads them at runtime.
 
 ## Components
 
-The canonical catalog is [components.tsv](components.tsv) — 661 components. Each
+The canonical catalog is [components.tsv](components.tsv) — 666 components. Each
 slug below links to the per-component documentation.
 
 - [accordion-checkbox](components/accordion-checkbox): a checkbox option that reveals an accordion panel when checked
@@ -793,6 +793,11 @@ slug below links to the per-component documentation.
 - [record-provenance-view](components/record-provenance-view): who recorded a record, where it came from and whether it is signed, in the consumer's words
 - [repeatable-fieldset](components/repeatable-fieldset): a group of identical fieldsets that a person adds to and removes from ("add another")
 - [range-fieldset](components/range-fieldset): a fieldset of two range inputs for a minimum and a maximum that cannot cross
+- [drill-nav](components/drill-nav): a navigation area that shows one level of a hierarchy at a time, with a way back
+- [drill-list](components/drill-list): one level of a drill navigation, as an ordered list
+- [drill-list-item](components/drill-list-item): one row of a drill list, holding a link, or a drill button and the list it opens
+- [drill-button](components/drill-button): a button that moves a drill navigation one level deeper
+- [drill-back-button](components/drill-back-button): a button that moves a drill navigation one level back
 
 ## Special-Purpose Identifiers
 

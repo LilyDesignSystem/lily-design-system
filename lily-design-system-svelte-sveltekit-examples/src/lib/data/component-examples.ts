@@ -674,4 +674,9 @@ export const componentExamples: Record<string, ComponentExample> = {
   "record-provenance-view": {"usage":{"lang":"svelte","code":"<RecordProvenanceView\n  attestation=\"pending\"\n  attestationLabel=\"Awaiting signature\"\n  authorLabel=\"Dr A Patel\"\n/>\n"}},
   "repeatable-fieldset": {"usage":{"lang":"svelte","code":"<RepeatableFieldset\n  legend=\"Medicines\"\n  bind:items\n  newItem={() => ({ name: \"\" })}\n  itemLegend={(n) => `Medicine ${n}`}\n  addLabel=\"Add another medicine\"\n  removeLabel={(n) => `Remove medicine ${n}`}\n  >{#snippet item(medicine, index)}…{/snippet}</RepeatableFieldset\n>\n"}},
   "range-fieldset": {"usage":{"lang":"html","code":"<RangeFieldset\n  legend=\"Price\"\n  minimumLabel=\"Lowest price\"\n  maximumLabel=\"Highest price\"\n  minimum=\"{20}\"\n  maximum=\"{80}\"\n  minimumName=\"price-min\"\n  maximumName=\"price-max\"\n/>\n"}},
+  "drill-nav": {"usage":{"lang":"html","code":"<DrillNav label=\"DrillNav example\">Content</DrillNav>\n"}},
+  "drill-list": {"usage":{"lang":"html","code":"<DrillList label=\"DrillList example\">Content</DrillList>\n"}},
+  "drill-list-item": {"usage":{"lang":"html","code":"<DrillListItem label=\"DrillListItem example\">Content</DrillListItem>\n"}},
+  "drill-button": {"usage":{"lang":"html","code":"<DrillButton label=\"DrillButton example\">Content</DrillButton>\n"}},
+  "drill-back-button": {"usage":{"lang":"html","code":"<DrillBackButton label=\"DrillBackButton example\">Content</DrillBackButton>\n"}},
 };

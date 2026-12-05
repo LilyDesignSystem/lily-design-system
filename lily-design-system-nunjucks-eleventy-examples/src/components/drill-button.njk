@@ -1,0 +1,25 @@
+---
+layout: layouts/component-demo.njk
+title: DrillButton
+description: a button that moves a drill navigation one level deeper
+---
+
+{% from "components/drill-nav/macro.njk" import drillNav %}
+{% from "components/drill-list/macro.njk" import drillList %}
+{% from "components/drill-list-item/macro.njk" import drillListItem %}
+{% from "components/drill-button/macro.njk" import drillButton %}
+{% from "components/drill-back-button/macro.njk" import drillBackButton %}
+
+<h2>Default</h2>
+{% call drillNav({ label: "Services" }) %}
+  {% call drillList({}) %}
+    {% call drillListItem({}) %}<a href="#urgent-care">Urgent care</a>{% endcall %}
+    {% call drillListItem({ value: "appointments" }) %}
+      {{ drillButton({ text: "Appointments" }) }}
+      {% call drillList({ label: "Appointments" }) %}
+        {% call drillListItem({}) %}{{ drillBackButton({ text: "All services", label: "Back to all services" }) }}{% endcall %}
+        {% call drillListItem({}) %}<a href="#clinics">Clinics</a>{% endcall %}
+      {% endcall %}
+    {% endcall %}
+  {% endcall %}
+{% endcall %}

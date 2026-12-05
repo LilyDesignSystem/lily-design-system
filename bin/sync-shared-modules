@@ -217,6 +217,31 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/lib/ledger.ts",
         "lily-design-system-solid-examples/src/lib/ledger.ts",
     ],
+    # Drill navigation's behaviour, on the DOM (tasks.md P66).
+    "drill-nav.ts": [
+        "lily-design-system-svelte-headless/components/drill-nav.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/drill-nav.ts",
+        "lily-design-system-react-headless/components/drill-nav.ts",
+        "lily-design-system-solid-headless/components/drill-nav.ts",
+        "lily-design-system-react-next-examples/components/drill-nav.ts",
+        "lily-design-system-vue-headless/components/drill-nav.ts",
+        "lily-design-system-vue-nuxt-examples/components/drill-nav.ts",
+        "lily-design-system-angular-headless/components/drill-nav.ts",
+        "lily-design-system-angular-examples/src/app/components/drill-nav.ts",
+        "lily-design-system-web-components-headless/lib/drill-nav.ts",
+        "lily-design-system-nunjucks-headless/components/drill-nav/drill-nav-controller.js",
+        "lily-design-system-alpine-headless/drill-nav.js",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/DrillNav.razor.js",
+        "lily-design-system-html-headless/components/drill-nav.html",
+    ],
+    "drill-nav.test.ts": [
+        "lily-design-system-svelte-headless/components/drill-nav.test.ts",
+        "lily-design-system-react-headless/components/drill-nav.test.ts",
+        "lily-design-system-solid-headless/components/drill-nav.test.ts",
+        "lily-design-system-vue-headless/components/drill-nav.test.ts",
+        "lily-design-system-angular-headless/components/drill-nav.spec.ts",  # Angular runs *.spec.ts
+        "lily-design-system-web-components-headless/lib/drill-nav.test.ts",
+    ],
     # Reading a typed money amount in the person's locale; currency-input's optional `locale` (tasks.md P54-T2).
     "amount-text.ts": [
         "lily-design-system-svelte-headless/components/amount-text.ts",
