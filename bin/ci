@@ -138,6 +138,8 @@ job_verify() {
     step "verify: install the root" root_install || return 1
     step "verify: install the docs site" docs_install || return 1
     step "verify: bin/test" bin/test || failed=1
+    # About two minutes (a worktree of the whole repository), so here and not in bin/test.
+    step "verify: bin/new-component.test" bin/new-component.test || failed=1
     step "verify: bin/check-links" bin/check-links || failed=1
     step "verify: registries are freshly generated" bin/generate-registries --check || failed=1
     step "verify: bin/check-coverage" bin/check-coverage --quiet || failed=1
