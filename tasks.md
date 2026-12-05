@@ -2167,6 +2167,8 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       half and three-quarter hour offsets, Lord Howe's half-hour daylight time, Dublin and an unknown id), ported to Swift
       (`Zones.swift`) and Kotlin (`Zones.kt`, platform lookups in `jvmMain`); both runners fail when the daylight comparison
       is reversed. 405 vectors in all. Still to add: filter-model, calendar-system, intl-labels.)_
+      _(2026-12-05: `filter-model`, `calendar-system` and `intl-labels` still have no vectors, and no Swift or Kotlin
+      source uses them or an equivalent. This task is for modules a mobile package uses, so add each with its first port.)_
 - [ ] **P43-T4 Identifier validation, written for the first time.** Corrected 2026-11-22: there
       are no validators to move. The 94 web identifier inputs validate nothing beyond the browser: 5 carry an HTML `pattern`
       (Ireland IHI, France NIR, UK NHS number, Northern Ireland H&C number, US SSN), the rest none, and no catalog computes a check
@@ -3236,3 +3238,16 @@ when this was written) should point here once these exist.
       three components that needed no JavaScript before, so a strict bUnit test that presses those keys must set the module up.
 - [ ] **P68-T2 `dial` (maintainer decision).** Only the Nunjucks `dial` reverses its arrows in right-to-left. A rotary
       control need not mirror; decide which way, then make the ten libraries agree. `tile-map` stays physical, as its docs say.
+
+## Phase 69 — Modified arrow keys belong to the browser (2026-12-05)
+
+With Alt, Ctrl or Meta held, an arrow key is a browser or system shortcut (Alt+Left and Meta+Left are Back). A component
+that acts on it and calls `preventDefault` takes the shortcut away while it has focus. Found under P50-T25.
+
+- [x] **P69-T1 The shared key modules leave them alone.** Toolbar, radio group, splitter, grid, tree popup, cropper
+      (Alt is its own resize key) and menu / menubar. Verify: a test per module that fails without the fix.
+      **Done 2026-12-05:** `shared/widget-keys.ts` and `shared/menu-keys.ts`; seven tests. The grid keeps Ctrl and Meta
+      with Home and End.
+- [ ] **P69-T2 The components' own handlers, and `gridMove`.** Such as `slider-button`, `scroll-bar`, `pin-input-div`,
+      `tile-map`, `dial` and `horizontal-scroller` in each of the ten libraries, and `shared/grid-navigation.ts` with the
+      helpers that call it. Verify: a test per handler.

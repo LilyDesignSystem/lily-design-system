@@ -84,7 +84,8 @@ function setSubmenu(item             , open         )       {
 
 /** One key press on a menu or menubar, or anywhere in its submenus. */
 export function menuKeydown(event               , orientation                 )       {
-    if (event.isComposing) return;
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target           ;
     // The key may be sent to the container while an item has focus.
     const focused = target.ownerDocument.activeElement;

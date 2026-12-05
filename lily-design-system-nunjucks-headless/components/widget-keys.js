@@ -100,7 +100,8 @@ export function attachToolbar(root             , options                 = {})  
     };
 
     function onKeydown(event               )       {
-        if (event.isComposing) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T1).
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const target = event.target               ;
         if (target.closest(OVERLAY)) return;
         if (event.key === "Escape") {
@@ -159,7 +160,7 @@ export function attachRadioGroup(root             )             {
         radios().find((el) => el.getAttribute("aria-checked") === "true");
 
     function onKeydown(event               )       {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const items = radios().filter(enabled);
         const active = root.ownerDocument.activeElement               ;
         const index = items.indexOf(active);
@@ -215,6 +216,7 @@ export function attachSplitter(separator             , options                  
     }
 
     function onKeydown(event               )       {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
         const rtl = vertical && isRtl(separator);
         const up = vertical ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
@@ -271,8 +273,8 @@ function typeahead(
     name                             ,
 ) {
     const key = event.key.normalize("NFC");
-    if (!/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key) || event.isComposing) return undefined;
-    if (event.ctrlKey || event.metaKey || event.altKey) return undefined;
+    // A composing or modified key never gets here: the caller has returned.
+    if (!/^[^\p{Cc}\p{Cf}\p{Cs} ]$/u.test(key)) return undefined;
     const letter = key.toLocaleLowerCase();
     return [...items.slice(from + 1), ...items.slice(0, from + 1)].find((el) =>
         name(el).normalize("NFC").toLocaleLowerCase().startsWith(letter),
@@ -392,7 +394,7 @@ export function attachTreePopup(root             , options                   = {
         }
     }
     function onPanelKeydown(event               )       {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const item = (event.target           ).closest             (TREE_ITEM);
         if (!item) return;
         const shown = visible();
@@ -610,7 +612,7 @@ export function attachCropper(root             , options                 = {})  
     }
     function onKeydown(event               )       {
         // A control inside it keeps its keys.
-        if (event.target !== root) return;
+        if (event.target !== root || event.ctrlKey || event.metaKey) return;
         const by = event.shiftKey ? 10 : 1;
         const delta                                   = {
             ArrowLeft: [-by, 0],
@@ -670,6 +672,7 @@ export function attachGrid(root             , options              = {})        
 
     function onKeydown(event               )       {
         if (event.isComposing || event.altKey || event.shiftKey) return;
+        if ((event.ctrlKey || event.metaKey) && event.key !== "Home" && event.key !== "End") return;
         const target = event.target               ;
         const cell = target.closest             (GRID_CELL);
         if (!cell || !root.contains(cell)) return;

@@ -396,3 +396,19 @@ test("treeItemKey activates and type-aheads, and skips a key already handled", (
     items[0].dispatchEvent(handled);
     expect(focused().id).toBe("apple");
 });
+
+test("with Alt, Ctrl or Meta held the arrows are the browser's, not the menubar's (P69-T1)", () => {
+    bar();
+    const detach = attachMenu(document.getElementById("bar")!, "horizontal");
+    const first = document.getElementById("file")!;
+    first.focus();
+    for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+        for (const k of ["ArrowLeft", "ArrowRight"]) {
+            expect(press(first, k, { [modifier]: true }).defaultPrevented, `${modifier} ${k}`).toBe(
+                false,
+            );
+            expect(focused()).toBe(first);
+        }
+    }
+    detach();
+});

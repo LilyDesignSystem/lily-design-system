@@ -586,3 +586,82 @@ describe("attachGrid", () => {
         expect(press(cell("A1"), "ArrowRight")).toBe(true);
     });
 });
+
+// tasks.md P69-T1: with Alt, Ctrl or Meta held the arrows are the browser's (Alt+Left and Meta+Left are Back).
+describe("modified arrows are left to the browser", () => {
+    const MODIFIERS = ["altKey", "ctrlKey", "metaKey"] as const;
+    const untouched = (
+        el: HTMLElement,
+        keys = ["ArrowLeft", "ArrowRight"],
+        modifiers = MODIFIERS as readonly string[],
+    ) => {
+        el.focus();
+        for (const modifier of modifiers) {
+            for (const key of keys) {
+                expect(
+                    press(el, key, { [modifier]: true }).defaultPrevented,
+                    `${modifier} ${key}`,
+                ).toBe(false);
+                expect(document.activeElement).toBe(el);
+            }
+        }
+    };
+
+    test("toolbar", () => {
+        const root = mount(BAR);
+        const detach = attachToolbar(root);
+        untouched(root.querySelector("button")!);
+        detach();
+    });
+
+    test("radio group", () => {
+        const root = mount(
+            `<div role="radiogroup"><button role="radio" aria-checked="true">A</button><button role="radio" aria-checked="false">B</button></div>`,
+        );
+        const detach = attachRadioGroup(root);
+        untouched(root.querySelector("button")!);
+        expect(root.querySelector("button")!.getAttribute("aria-checked")).toBe("true");
+        detach();
+    });
+
+    test("splitter", () => {
+        const separator = mount(`<div role="separator" tabindex="0" aria-valuenow="50"></div>`);
+        const detach = attachSplitter(separator);
+        untouched(separator);
+        expect(separator.getAttribute("aria-valuenow")).toBe("50");
+        detach();
+    });
+
+    test("cropper: Ctrl and Meta are left alone; Alt still resizes", () => {
+        const root = mount(`<div></div>`);
+        const detach = attachCropper(root);
+        untouched(root, ["ArrowLeft", "ArrowRight"], ["ctrlKey", "metaKey"]);
+        expect(press(root, "ArrowLeft", { altKey: true }).defaultPrevented).toBe(true);
+        detach();
+    });
+
+    test("grid: Ctrl and Meta arrows are left alone; Ctrl+End still goes to the last cell", () => {
+        const root = mount(
+            `<table role="grid"><tbody><tr><td>A</td><td>B</td></tr><tr><td>C</td><td>D</td></tr></tbody></table>`,
+        );
+        const detach = attachGrid(root);
+        const cells = root.querySelectorAll("td");
+        untouched(cells[0]);
+        press(cells[0], "End", { ctrlKey: true });
+        expect(document.activeElement).toBe(cells[3]);
+        detach();
+    });
+});
+
+test("tree popup: modified arrows in the panel are the browser's (P69-T1)", () => {
+    const root = mount(POPUP());
+    const detach = attachTreePopup(root);
+    root.querySelector("button")!.click();
+    const fruit = item(root, "Fruit");
+    expect(document.activeElement).toBe(fruit);
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+        expect(press(fruit, "ArrowRight", init).defaultPrevented).toBe(false);
+        expect(fruit.getAttribute("aria-expanded")).toBe("false");
+    }
+    detach();
+});
