@@ -3014,8 +3014,10 @@ need a changelog entry; publishing waits for the maintainer.
       or repeated time does, and replace the code comment that accepts the error. Verify: both sides of each change.
       Done 2026-12-05: `shared/cell-types.ts` and Blazor `CellTypes.cs`. A repeated time is the first of the two. A skipped time
       is left as it was, and is P65-T23.
-- [ ] **P65-T15 The copied MongoDB filter loses a "not contains" term.** Reproduced: `{"name":{"$not":{}}}` (a `RegExp` through
+- [x] **P65-T15 The copied MongoDB filter loses a "not contains" term.** Reproduced: `{"name":{"$not":{}}}` (a `RegExp` through
       `JSON.stringify`). Use a form that survives JSON and keeps the case flag. Verify: from rule to copied text, with punctuation.
+      Done 2026-12-05: the TypeScript ports now write the form Blazor already wrote. Not run against a MongoDB server; the
+      form is the one its manual documents.
 - [ ] **P65-T16 SQL drops rows the local predicate keeps.** Reproduced: "name not equals" matches a null name in `toPredicate`,
       and `toSql` writes only `LOWER("name") <> LOWER(?)`. One missing-value rule for negative comparisons and negated groups, in SQL,
       Mongo and OData as well as the predicate. Verify: the same rows over null, empty and filled values (SQLite).

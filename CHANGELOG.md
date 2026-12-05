@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (filter, eight TypeScript packages and the HTML example app, P65-T15):** a "not contains" rule was lost from the copied
+  MongoDB query (`{ "$not": {} }`). It is now written as `$regex` and `$options` inside `$not`, as the Blazor package already did.
+
 - **Fixed (data grid, all nine packages, P65-T14):** a `time-zone` value near a clock change was ordered, and exported as UTC,
   an hour out. The offset is now the one in force at that instant, and a time the clocks showed twice is the first of the two.
 

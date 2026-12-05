@@ -1044,9 +1044,9 @@ export function toMongo(
         switch (r.operator) {
             case "contains":
                 return { [key]: regex(escapeRegex(String(v))) };
-            // `$not` wraps an operator expression or a RegExp, not the `$regex` / `$options` pair, so the case-insensitive flag goes on a RegExp here.
+            // Not a RegExp: the document is copied as JSON, which writes a RegExp as `{}`. MongoDB 4.0.7 and later takes `$regex` in `$not`.
             case "not-contains":
-                return { [key]: { $not: new RegExp(escapeRegex(String(v)), "i") } };
+                return { [key]: { $not: regex(escapeRegex(String(v))) } };
             case "starts-with":
                 return { [key]: regex(`^${escapeRegex(String(v))}`) };
             case "ends-with":

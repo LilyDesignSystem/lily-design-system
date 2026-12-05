@@ -42,7 +42,7 @@ Pure and immutable: `createRule(fields, fieldId?)`, `createGroup(combinator, chi
 
 ## 8. MongoDB
 
-`toMongo` → a query document: `$and` / `$or` of the parts (a lone part is not wrapped), `$nor: [body]` for a negated group, `{ $regex, $options: "i" }` for text (value regex-escaped), `$gte`/`$lte` for between, `$in`/`$nin`, `null` / `""` for empty. `{}` when empty. `column` names the key.
+`toMongo` → a query document: `$and` / `$or` of the parts (a lone part is not wrapped), `$nor: [body]` for a negated group, `{ $regex, $options: "i" }` for text (value regex-escaped; inside `$not` for "not contains", never a `RegExp`, which JSON loses), `$gte`/`$lte` for between, `$in`/`$nin`, `null` / `""` for empty. `{}` when empty. `column` names the key.
 
 ## 9. OData and predicate
 

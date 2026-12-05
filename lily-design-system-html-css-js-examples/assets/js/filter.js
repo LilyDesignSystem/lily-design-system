@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-filter: source 1e8d56f418b533e2, text 55822225108c990a. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-filter: source 4321b82fcd05cede, text e3a8778ad3e85ab4. Do not edit.
 // search-text.ts
 function foldText(text) {
     return text
@@ -737,9 +737,9 @@ function toMongo(group, fields) {
         switch (r.operator) {
             case "contains":
                 return { [key]: regex(escapeRegex(String(v))) };
-            // `$not` wraps an operator expression or a RegExp, not the `$regex` / `$options` pair, so the case-insensitive flag goes on a RegExp here.
+            // Not a RegExp: the document is copied as JSON, which writes a RegExp as `{}`. MongoDB 4.0.7 and later takes `$regex` in `$not`.
             case "not-contains":
-                return { [key]: { $not: new RegExp(escapeRegex(String(v)), "i") } };
+                return { [key]: { $not: regex(escapeRegex(String(v))) } };
             case "starts-with":
                 return { [key]: regex(`^${escapeRegex(String(v))}`) };
             case "ends-with":

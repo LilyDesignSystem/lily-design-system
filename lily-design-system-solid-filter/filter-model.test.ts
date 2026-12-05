@@ -424,7 +424,9 @@ describe("MongoDB", () => {
         expect(m(rule("name", "ends-with", "a"))).toEqual({
             name: { $regex: "a$", $options: "i" },
         });
-        expect(m(rule("name", "not-contains", "a"))).toEqual({ name: { $not: /a/i } });
+        expect(m(rule("name", "not-contains", "a"))).toEqual({
+            name: { $not: { $regex: "a", $options: "i" } },
+        });
         expect(m(rule("name", "is-empty"))).toEqual({ $or: [{ name: null }, { name: "" }] });
         expect(m(rule("age", "is-empty"))).toEqual({ age: null });
         expect(m(rule("age", "not-between", 1, 5))).toEqual({
@@ -469,6 +471,16 @@ describe("OData", () => {
 });
 
 describe("formatFilter", () => {
+    // P65-T15: a RegExp becomes {} in JSON, so the copied query lost the term.
+    test("a copied MongoDB filter keeps a not-contains term, its punctuation and its case flag", () => {
+        const g = group("and", rule("name", "not-contains", 'a.b (c)/d "e"'));
+        const copied = JSON.parse(formatFilter(g, FIELDS, "mongo"));
+        expect(copied).toEqual({
+            name: { $not: { $regex: 'a\\.b \\(c\\)/d "e"', $options: "i" } },
+        });
+        expect(new RegExp(copied.name.$not.$regex, "i").test('X A.B (C)/D "E" y')).toBe(true);
+        expect(new RegExp(copied.name.$not.$regex, "i").test('axb (c)/d "e"')).toBe(false);
+    });
     const g = group("and", rule("name", "contains", "a"));
     test("each format", () => {
         expect(formatFilter(g, FIELDS, "json")).toContain('"operator": "contains"');
