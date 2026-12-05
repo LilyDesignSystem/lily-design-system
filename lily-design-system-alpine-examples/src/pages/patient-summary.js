@@ -35,7 +35,8 @@ export default (Alpine) =>
         showCodes: false,
         resultsLoaded: false,
         resultsStatus: "",
-        request: 0,
+        // The one results request still running, if any; a switch cancels it (tasks.md P65-T10).
+        request: undefined,
         ready: false,
         init() {
             this.ready = true;
@@ -52,7 +53,7 @@ export default (Alpine) =>
                 allergies: this.patient.allergies.status,
                 medications: "known",
                 problems: "not-recorded",
-                results: "unavailable",
+                results: this.resultsLoaded ? "known" : "unavailable",
             }[key];
         },
         allergyLabel() {
@@ -61,7 +62,7 @@ export default (Alpine) =>
         },
         switchTo(key) {
             const next = demoPatient(key);
-            this.request += 1; // a request still running belongs to the patient before
+            clearTimeout(this.request); // a request still running belongs to the patient before
             this.patient = next;
             this.resultsLoaded = false;
             this.resultsStatus = "";
@@ -72,11 +73,10 @@ export default (Alpine) =>
             this.switched = `Now showing ${demoPatientName(next)}, born ${formatPartialDate(next.born, LOCALE)}`;
         },
         retry() {
-            // The answer belongs to the patient it was asked for, whoever is on screen when it comes.
-            const asked = this.request;
+            // One request at a time: a second press asks again instead of adding an answer.
+            clearTimeout(this.request);
             this.resultsStatus = `Loading results for ${demoPatientName(this.patient)}`;
-            setTimeout(() => {
-                if (asked !== this.request) return;
+            this.request = setTimeout(() => {
                 this.resultsLoaded = true;
                 this.resultsStatus = "Results loaded";
             }, 600);

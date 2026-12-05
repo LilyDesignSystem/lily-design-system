@@ -209,3 +209,33 @@ test("P65-T2: a patient's page shows only the clinical facts the record holds", 
     await expect(form).toHaveText(["inhaler"]);
     await expect(page.locator(".medication-view-route")).toHaveCount(0);
 });
+
+test("P65-T10: pressing retry twice gives one result, and the contents and the section agree", async ({
+    page,
+}) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await open(page);
+    const results = page.getByRole("region", { name: "Results" });
+    const entry = page.locator(
+        '.international-patient-summary-contents li[data-section="results"]',
+    );
+    const retry = results.getByRole("button", { name: "Try again" });
+    await expect(entry).toHaveAttribute("data-status", "unavailable");
+    await retry.click();
+    await retry.click();
+    await expect(results).toHaveAttribute("data-status", "known");
+    await page.waitForTimeout(900); // long enough for a second request, had one been left running
+    await expect(results.locator("[data-results-for]")).toHaveCount(1);
+    await expect(entry).toHaveAttribute("data-status", "known");
+
+    // A switch while a request is running: both say unavailable for the next patient, and stay so.
+    await patientSelect(page).selectOption("q4m9");
+    await expect(entry).toHaveAttribute("data-status", "unavailable");
+    await retry.click();
+    await patientSelect(page).selectOption("t8w3");
+    await page.waitForTimeout(900);
+    await expect(results).toHaveAttribute("data-status", "unavailable");
+    await expect(entry).toHaveAttribute("data-status", "unavailable");
+    expect(errors).toEqual([]);
+});

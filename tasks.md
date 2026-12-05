@@ -2988,10 +2988,12 @@ need a changelog entry; publishing waits for the maintainer.
       such a date (no fallback date). Verify: an impossible day, a leap day, a year below 100.
       Done 2026-12-05: the task is unscheduled, as with any unreadable date; Blazor already did that. The chart components are
       P65-T22.
-- [ ] **P65-T10 Retrying results twice throws, and the contents keep "unavailable".** Read: HTML and Nunjucks
+- [x] **P65-T10 Retrying results twice throws, and the contents keep "unavailable".** Read: HTML and Nunjucks
       `patient-summary.js` allow a second retry in flight; Alpine hardcodes the contents status. One request in flight per patient;
       section and contents read one load state. Verify: two quick presses, a success, a patient switch mid-request; one result,
       matching statuses, no uncaught error.
+      Done 2026-12-05: HTML, Nunjucks and Alpine. The other six web apps already cancel the request before asking again, and
+      their contents list gives no status for results.
 - [ ] **P65-T11 A late timer lets an expired session be "extended".** Read: the reply handler in Alpine and Svelte `dialog-flow`
       checks only whether a tick has ended the session. Compare the time with the session's deadline in the handler; check every app.
       Verify: both orders of tick and reply at the boundary, with a controlled clock.

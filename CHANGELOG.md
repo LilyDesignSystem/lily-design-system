@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (patient summary examples in HTML, Nunjucks and Alpine, P65-T10):** the contents list kept saying "unavailable" after
+  the results loaded. In HTML and Nunjucks a second press of "Try again" also started a second request, whose answer threw an
+  error. One request now runs at a time, and the contents list says what the section says.
+
 - **Fixed (`gantt-chart` helpers, P65-T9):** `criticalPath()` in the TypeScript catalogs read an impossible date as another day
   (30 February finished on 2 March) and a year below 100 as 19xx. Such a date is now unscheduled, with no date put in its
   place, and early years are kept. Blazor already did this and has a test now.

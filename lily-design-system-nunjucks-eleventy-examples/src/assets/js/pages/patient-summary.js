@@ -22,7 +22,8 @@ var SECTIONS = [
 var root = document.getElementById("patient-summary");
 var params = new URLSearchParams(window.location.search);
 var showCodes = false;
-var request = 0;
+// The one results request still running, if any. It is the patient on screen's: a switch cancels it (tasks.md P65-T10).
+var request;
 
 function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -58,7 +59,7 @@ function section(key, heading, loinc, status) {
 }
 
 function render(patient) {
-    request += 1; // a request still running belongs to the patient before
+    clearTimeout(request); // a request still running belongs to the patient before
     root.textContent = "";
     var name = demoPatientName(patient);
 
@@ -279,12 +280,13 @@ function render(patient) {
     resultsStatus.setAttribute("role", "status");
     results.appendChild(resultsStatus);
     retry.addEventListener("click", function () {
-        // The answer belongs to the patient it was asked for, whoever is on screen when it comes.
-        var asked = request;
+        // One request at a time: a second press asks again instead of adding an answer.
+        clearTimeout(request);
         resultsStatus.textContent = "Loading results for " + name;
-        setTimeout(function () {
-            if (asked !== request) return;
+        request = setTimeout(function () {
             results.setAttribute("data-status", "known");
+            // The contents list says what the section says.
+            ol.querySelector('li[data-section="results"]').setAttribute("data-status", "known");
             results.querySelector(".international-patient-summary-section-status").remove();
             body.textContent = "";
             var p = el("p", undefined, patient.result);
