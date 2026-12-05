@@ -11,10 +11,9 @@ const uploading = ref(false);
 const progress = ref(0);
 const done = ref(false);
 
-function handleFilesChange(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files) {
-        const newFiles = Array.from(input.files).map((f) => ({
+function handleFilesChange(fileList: FileList | null) {
+    if (fileList) {
+        const newFiles = Array.from(fileList).map((f) => ({
             name: f.name,
             size: f.size,
         }));
@@ -65,14 +64,13 @@ function handleSubmit() {
             </Alert>
 
             <Field label="Select files">
-                <FileUpload label="Choose files to upload">
-                    <FileInput
-                        label="Choose files"
-                        accept=".pdf,.doc,.docx,.txt"
-                        :disabled="uploading"
-                        @change="handleFilesChange"
-                    />
-                </FileUpload>
+                <FileUpload
+                    label="Choose files to upload"
+                    accept=".pdf,.doc,.docx,.txt"
+                    multiple
+                    :disabled="uploading"
+                    :onchange="handleFilesChange"
+                />
             </Field>
 
             <div v-if="files.length > 0">

@@ -87,12 +87,10 @@ function toggleTask(id: number) {
             <TaskListItem
                 v-for="task in visibleTasks"
                 :key="task.id"
-                :label="task.title"
+                :label="`${task.title} (${task.priority})`"
                 :checked="task.done"
                 @change="toggleTask(task.id)"
-            >
-                <Badge :type="priorityBadgeType(task.priority)">{{ task.priority }}</Badge>
-            </TaskListItem>
+            />
         </TaskList>
 
         <h2>Priority Overview</h2>

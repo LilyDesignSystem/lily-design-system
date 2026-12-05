@@ -355,9 +355,11 @@ function todayIso(): string {
               @if (errors()['reasonOther']) {
                 <lily-error-message>{{ errors()['reasonOther'] }}</lily-error-message>
               }
-              <lily-character-counter aria-live="polite">
-                {{ reasonOther().length }}/250 characters used
-              </lily-character-counter>
+              <lily-character-counter
+                [count]="reasonOther().length"
+                [max]="250"
+                label="Characters used"
+              />
             }
 
             <p><lily-button (click)="submitReason($event)">Continue</lily-button></p>

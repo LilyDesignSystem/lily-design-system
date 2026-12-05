@@ -588,6 +588,8 @@ fi
 
 "$top/bin/check-worldwide" --quiet >"$CHECKLOG" 2>&1 \
     || check_err "a single-region default (currency, weekend or English locale) is back in shipped code; run bin/check-worldwide"
+"$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \
+    || check_err "content is passed to a component that renders none; run bin/check-dropped-children"
 "$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \
     || check_err "headless coverage drifted (a missing file, or a keyboard contract without a key test); run bin/check-coverage"
 "$top/bin/check-links" >"$CHECKLOG" 2>&1 \

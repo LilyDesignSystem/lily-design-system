@@ -213,7 +213,11 @@
             aria-label="Clinical notes"
             bind:value={noteText}
             maxlength="200"></textarea>
-        <CharacterCounter>{noteText.length}/200 characters</CharacterCounter>
+        <CharacterCounter
+            count={noteText.length}
+            max={200}
+            label="Characters used"
+        />
     </div>
 
     <Footnote id="footnote-1">

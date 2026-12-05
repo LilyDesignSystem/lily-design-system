@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Content passed to a component that renders none is silently dropped (tasks.md P65-T25).
+
+The React and Vue dialog pages passed a button to Tooltip, which renders only its label, so the button never appeared and
+nothing failed. This reads the example apps, the headless examples and the component docs for content passed to a component
+that has no children, slot, ng-content or caller to render it.
+
+Usage:
+  bin/check-dropped-children              report and exit 1 on a finding
+  bin/check-dropped-children --root DIR   check another tree (used to prove the check bites)
+"""
+import pathlib
+import re
+import sys
+
+args = sys.argv[1:]
+top = pathlib.Path(args[args.index("--root") + 1] if "--root" in args else __file__).resolve()
+if "--root" not in args:
+    top = top.parent.parent
+
+SKIP = {"node_modules", "dist", "build", "_site", ".next", ".nuxt", ".output", ".svelte-kit", ".angular", "test-results", "coverage"}
+COMMENTS = re.compile(r"/\*.*?\*/|<!--.*?-->|\{#.*?#\}|(?m:^[ \t]*//[^\n]*$)", re.S)
+
+
+def code(path):
+    return COMMENTS.sub("", path.read_text(encoding="utf-8"))
+
+
+def files(directory, suffixes):
+    if not directory.is_dir():
+        return
+    for path in sorted(directory.rglob("*")):
+        relative = path.relative_to(directory)
+        if SKIP.intersection(relative.parts) or not path.is_file() or path.suffix not in suffixes:
+            continue
+        if re.search(r"\.(test|spec|stories)\.", path.name):
+            continue
+        yield path
+
+
+def spreads_onto_empty_element(source):
+    """React and Solid: {...rest} on a self-closing element renders rest.children."""
+    for match in re.finditer(r"\{\.\.\.(?:restProps|rest|others|props)\}", source):
+        end = tag_end(source, source.rfind("<", 0, match.start()))
+        if end and source[end - 1] == "/":
+            return True
+    return False
+
+
+def tag_end(source, start):
+    """The index of the `>` that closes the opening tag at `start`, past quotes and braces."""
+    depth, quote = 0, ""
+    for index in range(start + 1, len(source)):
+        char = source[index]
+        if quote:
+            if char == quote:
+                quote = ""
+        elif char in "\"'`":
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+        elif char == ">" and depth == 0:
+            return index
+    return None
+
+
+def childless(catalog):
+    """tag name -> True for each component of the catalog that renders no content."""
+    base = top / f"lily-design-system-{catalog}-headless" / "components"
+    out = {}
+    if catalog in ("react", "solid"):
+        for path in base.glob("*.tsx"):
+            if path.stem[0].isupper() and "." not in path.stem:
+                source = code(path)
+                if not re.search(r"\bchildren\b", source) and not spreads_onto_empty_element(source):
+                    out[path.stem] = True
+    elif catalog == "svelte":
+        for path in base.glob("*/*.svelte"):
+            if path.stem == path.parent.name and not re.search(r"\bchildren\b|<slot", code(path)):
+                out[path.stem] = True
+    elif catalog == "vue":
+        for path in base.glob("*.vue"):
+            if not re.search(r"<slot|slots\.default", code(path)):
+                out[path.stem] = True
+    elif catalog == "angular":
+        for path in base.glob("*.ts"):
+            source = code(path)
+            selector = re.search(r"selector:\s*[\"'`]([\w-]+)[\"'`]", source)
+            # ng-content renders what is inside; contentChild takes an ng-template from inside it.
+            if selector and not re.search(r"<ng-content|\b[cC]ontentChild(ren)?\b", source):
+                out[selector.group(1)] = True
+    return out
+
+
+SNIPPETS = re.compile(r"\{#snippet\b.*?\{/snippet\}", re.S)
+
+
+def uses_with_content(source, names):
+    for match in re.finditer(r"<([A-Za-z][\w-]*)(?=[\s/>])", source):
+        name = match.group(1)
+        if name not in names:
+            continue
+        end = tag_end(source, match.start())
+        if end is None or source[end - 1] == "/":
+            continue
+        # A Svelte {#snippet} between the tags is a prop, not content.
+        rest = SNIPPETS.sub("", source[end + 1 :]).lstrip()
+        if not rest.startswith(f"</{name}"):
+            yield name, source.count("\n", 0, match.start()) + 1
+
+
+PLACES = {
+    "react": (["lily-design-system-react-next-examples", "lily-design-system-react-headless/examples"], {".tsx", ".jsx"}),
+    "solid": (["lily-design-system-solid-examples"], {".tsx", ".jsx"}),
+    "svelte": (["lily-design-system-svelte-sveltekit-examples/src", "lily-design-system-svelte-headless/examples"], {".svelte"}),
+    "vue": (["lily-design-system-vue-nuxt-examples", "lily-design-system-vue-headless/examples"], {".vue"}),
+    "angular": (["lily-design-system-angular-examples/src"], {".ts", ".html"}),
+}
+FENCES = re.compile(r"^```(?:tsx|jsx|svelte|vue|html)\n(.*?)^```", re.S | re.M)
+
+findings = []
+counted = 0
+for catalog, (places, suffixes) in PLACES.items():
+    names = childless(catalog)
+    for place in places:
+        for path in files(top / place, suffixes):
+            source = path.read_text(encoding="utf-8")
+            counted += 1
+            own = names
+            if catalog in ("react", "solid", "svelte"):
+                # A component of the app's own that happens to share a name is not Lily's.
+                own = {n for n in names if re.search(rf"import[^;]*\b{n}\b[^;]*from\s+[\"'][^\"']*(headless|components|@lily/)", source, re.S)}
+            for name, line in uses_with_content(COMMENTS.sub(lambda m: "\n" * m.group(0).count("\n"), source), own):
+                findings.append(f"{path.relative_to(top)}:{line}: <{name}> renders no content; what is inside it is dropped")
+    docs = top / f"lily-design-system-{catalog}-headless" / "components"
+    for path in files(docs, {".md"}):
+        counted += 1
+        source = path.read_text(encoding="utf-8")
+        for fence in FENCES.finditer(source):
+            for name, line in uses_with_content(COMMENTS.sub("", fence.group(1)), names):
+                at = source.count("\n", 0, fence.start(1)) + line
+                findings.append(f"{path.relative_to(top)}:{at}: <{name}> renders no content; what is inside it is dropped")
+
+# Nunjucks: a {% call %} body reaches only a macro that calls caller().
+macros = {}
+for path in (top / "lily-design-system-nunjucks-headless" / "components").glob("*/macro.njk"):
+    source = code(path)
+    for macro in re.finditer(r"\{%-?\s*macro\s+(\w+)(.*?)endmacro", source, re.S):
+        macros[macro.group(1)] = "caller" in macro.group(2)
+for place in ["lily-design-system-nunjucks-eleventy-examples/src", "lily-design-system-nunjucks-headless/components"]:
+    for path in files(top / place, {".njk", ".md"}):
+        source = path.read_text(encoding="utf-8")
+        counted += 1
+        for call in re.finditer(r"\{%-?\s*call\s+(\w+)\s*\(", source):
+            if macros.get(call.group(1)) is False:
+                line = source.count("\n", 0, call.start()) + 1
+                findings.append(f"{path.relative_to(top)}:{line}: {call.group(1)}() never calls caller(); the call body is dropped")
+
+for finding in findings:
+    print(finding)
+print(f"check-dropped-children: {counted} files, {len(findings)} dropped")
+sys.exit(1 if findings or counted == 0 else 0)

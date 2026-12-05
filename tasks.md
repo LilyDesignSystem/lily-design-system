@@ -3045,9 +3045,13 @@ need a changelog entry; publishing waits for the maintainer.
       set `commit.gpgsign false`. Check `bin/release.test` too. Verify: passes with global signing on and no usable key.
       Done 2026-12-04: `commit.gpgsign false` in the scratch repository; it and `bin/release.test` pass with global signing on and a signer that fails.
 
-- [ ] **P65-T25 Find other children that are silently dropped.** The React and Vue dialog pages passed a button to
+- [x] **P65-T25 Find other children that are silently dropped.** The React and Vue dialog pages passed a button to
       `Tooltip`, which renders none, and nothing failed. Check the example apps and doc examples for content passed to
       components that render no children or slot. Verify: a check that fails on the old `dialog-flow` page.
+      Done 2026-12-05: `bin/check-dropped-children` (in `bin/test`) fails on the old React and Vue dialog pages. It found
+      four more: the Vue file upload page listed no chosen file (reproduced), the Vue task page showed no priorities
+      (reproduced), and the Svelte timeline and Angular booking pages lost their character-count text (read, not run). All
+      fixed. HTML, Web Components and Alpine pages are not covered: their content is ordinary markup.
 
 - [x] **P65-T21 Two Blazor tests fail now and then under the coverage run.** Not from the audit: on 2026-12-04
       `TimerButtonTests.Pressing_fires_at_once_and_only_once` and `RangeFieldsetTests.The_lower_thumb_stops_at_the_upper_one`

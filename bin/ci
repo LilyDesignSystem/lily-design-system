@@ -268,10 +268,14 @@ accessibility_examples() {
     cd "$app"
     pnpm install --frozen-lockfile
     pnpm exec playwright test e2e/accessibility.spec.ts
-    # The dialog page's controls: React's and Vue's delete button was missing and axe could not see that (P65-T19).
-    if [ -f e2e/dialog-flow.spec.ts ]; then
-        pnpm exec playwright test e2e/dialog-flow.spec.ts --project chromium
-    fi
+    # Controls that were missing or dead and that axe could not see: the dialog page's delete button (P65-T19) and the file
+    # upload page's file list (P65-T25).
+    local spec
+    for spec in e2e/dialog-flow.spec.ts e2e/file-upload-form.spec.ts; do
+        if [ -f "$spec" ]; then
+            pnpm exec playwright test "$spec" --project chromium
+        fi
+    done
 }
 
 job_accessibility_examples() {
