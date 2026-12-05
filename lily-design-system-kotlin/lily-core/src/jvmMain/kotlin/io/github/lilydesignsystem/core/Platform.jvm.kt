@@ -2,6 +2,11 @@ package io.github.lilydesignsystem.core
 
 import java.text.BreakIterator
 import java.text.Normalizer
+import java.time.DateTimeException
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 internal actual fun canonicalDecomposition(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD)
 
@@ -32,4 +37,17 @@ internal actual fun graphemeClusters(text: String): List<String> {
         end = iterator.next()
     }
     return out
+}
+
+internal actual fun zoneOffsetSeconds(zone: String, epochMilliseconds: Long): Int? =
+    try {
+        ZoneId.of(zone).rules.getOffset(Instant.ofEpochMilli(epochMilliseconds)).totalSeconds
+    } catch (_: DateTimeException) {
+        null
+    }
+
+internal actual fun januaryAndJulyNoons(epochMilliseconds: Long): Pair<Long, Long> {
+    val year = Instant.ofEpochMilli(epochMilliseconds).atOffset(ZoneOffset.UTC).year
+    fun noonOnFirst(month: Int) = LocalDateTime.of(year, month, 1, 12, 0).toInstant(ZoneOffset.UTC).toEpochMilli()
+    return noonOnFirst(1) to noonOnFirst(7)
 }

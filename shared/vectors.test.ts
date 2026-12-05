@@ -45,6 +45,7 @@ import {
     wheelMoveKey,
     wheelTypeaheadIndex,
 } from "./wheel-picker";
+import { formatOffset, isDaylightTime, offsetMinutes } from "./zones";
 
 // `throws` is the reason every platform's error must carry (the module's RangeError subclass, or its equivalent), or `true`
 // for a module whose error has no reason yet.
@@ -106,6 +107,10 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
     historyKey,
     stripSeparators,
     validateNhsNumber,
+    formatOffset,
+    // The vectors carry instants as ISO 8601 text.
+    offsetMinutes: (zone, instant) => offsetMinutes(zone, new Date(instant)),
+    isDaylightTime: (zone, instant) => isDaylightTime(zone, new Date(instant)),
 };
 /* eslint-enable @typescript-eslint/no-explicit-any */
 

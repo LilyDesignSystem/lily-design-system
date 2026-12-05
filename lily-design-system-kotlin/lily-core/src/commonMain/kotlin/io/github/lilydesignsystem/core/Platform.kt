@@ -14,3 +14,9 @@ internal expect fun canonicalComposition(text: String): String
 
 /** True for a control (Cc), format (Cf) or surrogate (Cs) code point. */
 internal expect fun isControlFormatOrSurrogate(codePoint: Int): Boolean
+
+/** The offset from UTC, in seconds, of an IANA zone at an instant; null for an id the platform does not know. */
+internal expect fun zoneOffsetSeconds(zone: String, epochMilliseconds: Long): Int?
+
+/** Noon UTC on 1 January and on 1 July of the instant's UTC year. */
+internal expect fun januaryAndJulyNoons(epochMilliseconds: Long): Pair<Long, Long>

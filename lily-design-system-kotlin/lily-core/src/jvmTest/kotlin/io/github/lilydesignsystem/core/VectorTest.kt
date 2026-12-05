@@ -174,6 +174,9 @@ class VectorTest {
         }
         "stripSeparators" -> stripSeparators(str(args[0]))
         "validateNhsNumber" -> identifierJson(validateNhsNumber(str(args[0])))
+        "formatOffset" -> formatOffset(args[0].jsonPrimitive.int)
+        "offsetMinutes" -> offsetMinutes(str(args[0]), millis(args[1]))
+        "isDaylightTime" -> isDaylightTime(str(args[0]), millis(args[1]))
         else -> fail("unknown vector function $fn")
     }
 
@@ -229,7 +232,7 @@ class VectorTest {
     fun everyVectorFileIsReadAndPasses() {
         val files = files()
         assertEquals(
-            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json", "wheel-picker.json"),
+            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json", "wheel-picker.json", "zones.json"),
             files.map { it.first },
         )
         val failures = mutableListOf<String>()

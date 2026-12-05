@@ -206,6 +206,9 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
             shift: e["shiftKey"] as? Bool ?? false, option: e["altKey"] as? Bool ?? false)?.rawValue as Any? ?? NSNull()
     case "stripSeparators": return stripSeparators(string(0))
     case "validateNhsNumber": return identifierJSON(validateNhsNumber(string(0)))
+    case "formatOffset": return formatOffset((args[0] as! NSNumber).intValue)
+    case "offsetMinutes": return offsetMinutes(string(0), at: try date(args[1])) as Any? ?? NSNull()
+    case "isDaylightTime": return isDaylightTime(string(0), at: try date(args[1]))
     default: throw Unknown(description: "unknown vector function \(fn)")
     }
 }
@@ -250,7 +253,7 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
     let files = try loadVectorFiles()
     #expect(Set(files.map(\.name)) == [
         "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json",
-        "wheel-picker.json",
+        "wheel-picker.json", "zones.json",
     ])
     var count = 0
     for file in files {

@@ -2159,6 +2159,10 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       move one record between the stacks or nothing, and which key presses are undo or redo), ported to Swift (`EditHistory`, generic
       over the value) and Kotlin (commonMain); each runner fails with Shift+Ctrl+Y read as redo. 231 vectors. Still to add:
       filter-model, calendar-system, zones, intl-labels.)_
+      _(2026-12-05: `zones`' locale-independent half added (43 cases: `formatOffset`, `offsetMinutes`, `isDaylightTime`, with
+      half and three-quarter hour offsets, Lord Howe's half-hour daylight time, Dublin and an unknown id), ported to Swift
+      (`Zones.swift`) and Kotlin (`Zones.kt`, platform lookups in `jvmMain`); both runners fail when the daylight comparison
+      is reversed. 405 vectors in all. Still to add: filter-model, calendar-system, intl-labels.)_
 - [ ] **P43-T4 Identifier validation, written for the first time.** Corrected 2026-11-22: there
       are no validators to move. The 94 web identifier inputs validate nothing beyond the browser: 5 carry an HTML `pattern`
       (Ireland IHI, France NIR, UK NHS number, Northern Ireland H&C number, US SSN), the rest none, and no catalog computes a check

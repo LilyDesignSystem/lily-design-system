@@ -1,0 +1,221 @@
+{
+  "module": "zones",
+  "description": "formatOffset, offsetMinutes and isDaylightTime from shared/zones.ts: the locale-independent half. Instants are ISO 8601 strings; an unknown zone id has no offset (null) and no daylight time. Zone names come from each platform and are not here.",
+  "cases": [
+    {
+      "fn": "formatOffset",
+      "args": [0],
+      "expected": "UTC+00:00"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [60],
+      "expected": "UTC+01:00"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [-210],
+      "expected": "UTC-03:30"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [330],
+      "expected": "UTC+05:30"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [345],
+      "expected": "UTC+05:45"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [525],
+      "expected": "UTC+08:45"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [765],
+      "expected": "UTC+12:45"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [840],
+      "expected": "UTC+14:00"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [-660],
+      "expected": "UTC-11:00"
+    },
+    {
+      "fn": "formatOffset",
+      "args": [-1],
+      "expected": "UTC-00:01"
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["UTC", "2026-01-15T12:00:00Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/London", "2026-01-15T12:00:00Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/London", "2026-07-15T12:00:00Z"],
+      "expected": 60
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/London", "2026-03-29T00:59:59Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/London", "2026-03-29T01:00:00Z"],
+      "expected": 60
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/St_Johns", "2026-01-15T12:00:00Z"],
+      "expected": -210
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["America/St_Johns", "2026-07-15T12:00:00Z"],
+      "expected": -150
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Asia/Kolkata", "2026-07-15T12:00:00Z"],
+      "expected": 330
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Asia/Kathmandu", "2026-01-15T12:00:00Z"],
+      "expected": 345
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Eucla", "2026-01-15T12:00:00Z"],
+      "expected": 525
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Lord_Howe", "2026-01-15T12:00:00Z"],
+      "expected": 660
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Lord_Howe", "2026-07-15T12:00:00Z"],
+      "expected": 630
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Pacific/Chatham", "2026-01-15T12:00:00Z"],
+      "expected": 825
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Pacific/Chatham", "2026-07-15T12:00:00Z"],
+      "expected": 765
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Pacific/Kiritimati", "2026-01-15T12:00:00Z"],
+      "expected": 840
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Pacific/Pago_Pago", "2026-01-15T12:00:00Z"],
+      "expected": -660
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Sydney", "2026-01-15T12:00:00Z"],
+      "expected": 660
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Australia/Sydney", "2026-07-15T12:00:00Z"],
+      "expected": 600
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/Dublin", "2026-01-15T12:00:00Z"],
+      "expected": 0
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Europe/Dublin", "2026-07-15T12:00:00Z"],
+      "expected": 60
+    },
+    {
+      "fn": "offsetMinutes",
+      "args": ["Not/AZone", "2026-01-15T12:00:00Z"],
+      "expected": null
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Europe/London", "2026-01-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Europe/London", "2026-07-15T12:00:00Z"],
+      "expected": true
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Australia/Sydney", "2026-01-15T12:00:00Z"],
+      "expected": true
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Australia/Sydney", "2026-07-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Australia/Lord_Howe", "2026-01-15T12:00:00Z"],
+      "expected": true
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Europe/Dublin", "2026-01-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Europe/Dublin", "2026-07-15T12:00:00Z"],
+      "expected": true
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Asia/Kolkata", "2026-07-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Pacific/Chatham", "2026-01-15T12:00:00Z"],
+      "expected": true
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["UTC", "2026-07-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["Not/AZone", "2026-01-15T12:00:00Z"],
+      "expected": false
+    },
+    {
+      "fn": "isDaylightTime",
+      "args": ["America/New_York", "2026-12-31T23:30:00Z"],
+      "expected": false
+    }
+  ]
+}

@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Swift and Kotlin: time zone offsets, daylight time and offset text (`offsetMinutes`, `isDaylightTime`, `formatOffset`), proved equal to the TypeScript by shared vectors (tasks.md P43-T3).
 - Tools: `bin/new-component` takes a required `--purpose` and runs to the end again, and `--revert` restores everything the run changed (tasks.md P66-T6).
 - Vue: the password show/hide button displayed code instead of its label (tasks.md P65-T29).
 - Vue docs: the 361 Svelte usage blocks are now Vue, and `bin/check-vue-docs` type-checks every block against its component; the prose describes Vue too (tasks.md P65-T28).
