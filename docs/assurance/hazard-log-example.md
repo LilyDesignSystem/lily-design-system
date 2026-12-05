@@ -25,6 +25,31 @@ the test, and check that it ran against the package version you install.
 | Residual risk       | A person can read the banner and still act on habit. Limiting how many records are open has not been shown to help (HC-X2).                                                                          |
 | Owner               | Named by the deploying organisation                                                                                                                                                                  |
 
+### Evidence record: choosing a patient from a search
+
+One recorded run of the part of hazard 1 where a person is picked from a list, two with the same name and date of birth
+included. It is evidence about an **example application**, not about your service or about a published package.
+
+| Field         | Record                                                                                                                                                                                          |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Journey       | `/find-patient`, search, open a result, reload, go back; then `/patient-summary`, in the SvelteKit examples                                                                                     |
+| Control       | Each result's link names the person and their NHS number and carries an opaque key; the summary resolves the key before it shows anything, and a key that names no one shows no patient         |
+| Commit        | The control: `5c5cd7d4d` (2026-11-26). The run: `58eb47f4b`                                                                                                                                     |
+| Test          | `lily-design-system-svelte-sveltekit-examples/e2e/clinic-pages.spec.ts`, "find a patient": one test for each result row; with the switching and late-answer tests in `healthcare-pages.spec.ts` |
+| Date          | 2026-12-05                                                                                                                                                                                      |
+| Browsers      | Playwright 1.65.1: Chromium 159.0.8154.6, Firefox 159.0, WebKit 27.2, on macOS 27.2.1                                                                                                           |
+| Locale        | Playwright's default, `en-US`; the pages are in English                                                                                                                                         |
+| Result        | Passed in all three                                                                                                                                                                             |
+| Planted fault | The summary made to open the first patient whatever the key: six of the seven result tests failed in Chromium on the NHS number (the seventh is the first patient)                              |
+| Not covered   | Other example applications, other locales and right-to-left, a real record system, and any action taken after the record is open                                                                |
+
+**By hand, recorded separately.**
+
+| Who                                                     | Observation      |
+| ------------------------------------------------------- | ---------------- |
+| A registrar telling two people with one name apart      | Not yet observed |
+| A screen-reader user choosing between the same two rows | Not yet observed |
+
 ## 2. A withdrawn result is read as current
 
 | Part                | Content                                                                                                                                                                                                                      |

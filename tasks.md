@@ -2672,9 +2672,11 @@ advice for adopters; Lily can supply evidence records, not certification.
       resolves the key before any banner or section, and an unknown key shows a link back to the search and no patient content. The
       switcher's late-result protection stays. Verify: a browser test follows every result row, the two same-name rows included, and
       compares the destination's name, date of birth, number and one clinical entry with the row; then reload and Back.
-- [ ] **P53-T1a An evidence record for T1.** The worked wrong-patient hazard linked to the journey, the control, the commit, the test and
+- [x] **P53-T1a An evidence record for T1.** The worked wrong-patient hazard linked to the journey, the control, the commit, the test and
       its date, browser and locale; a manual duplicate-name result by a registrar and a screen-reader user recorded separately, or
-      recorded as not yet observed.
+      recorded as not yet observed. _(2026-12-05: recorded under hazard 1 of
+      [docs/assurance/hazard-log-example](docs/assurance/hazard-log-example.md): the tests run in Chromium, Firefox and
+      WebKit, and a planted fault failed them. Both manual results are recorded as not yet observed.)_
 
 ### Workflow examples (SvelteKit example app, synthetic data, no new package)
 
