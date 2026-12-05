@@ -102,6 +102,8 @@
 
     // Keyboard navigation within the menu.
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const items = Array.from(menuRef!.querySelectorAll<HTMLElement>("[role='menuitem']"));
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);

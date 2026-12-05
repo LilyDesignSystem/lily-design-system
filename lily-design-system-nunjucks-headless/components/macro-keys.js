@@ -31,6 +31,8 @@ const emit = (el, name, detail) => {
  * ends. The value is aria-valuenow, mirrored to data-value and to a hidden input, then "input" and "change" bubble. */
 export function attachDial(dial) {
     return listen(dial, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (dial.getAttribute("aria-disabled") === "true") return;
         const min = number(dial, "aria-valuemin", 0);
         const max = number(dial, "aria-valuemax", 100);
@@ -73,6 +75,8 @@ export function attachExpander(root) {
 /** The arrows slide the thumb, Home goes back, and End, Enter or Space confirms at once: a bubbling "confirm". */
 export function attachSliderButton(button) {
     return listen(button, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
         let key = event.key;
         if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(button))
@@ -113,6 +117,8 @@ export function attachPinInput(root) {
             publish();
         }),
         listen(root, "keydown", (event) => {
+            // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
             // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
             let key = event.key;
             if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(event.target))
@@ -137,6 +143,8 @@ export function attachPinInput(root) {
 /** role="scrollbar": moves aria-valuenow and reports a bubbling "change". What scrolls is the consumer's. */
 export function attachScrollBar(root) {
     return listen(root, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
         let key = event.key;
         if (
@@ -168,6 +176,8 @@ export function attachScrollBar(root) {
 /** Tiles are the consumer's [data-tile] elements. Left and right go in source order, up and down by position on screen. */
 export function attachTileMap(root) {
     return listen(root, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const tiles = [...root.querySelectorAll("[data-tile]")];
         if (tiles.length === 0) return;
         const focused = root.ownerDocument.activeElement;
@@ -268,6 +278,8 @@ export function attachWheelPicker(root) {
     const stops = [
         listen(list, "keydown", (event) => {
             if (list.getAttribute("aria-disabled") === "true") return;
+            // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
             const key = wheelMoveKey(event.key, orientation, isWheelRtl(list));
             if (key) {
                 event.preventDefault();
@@ -355,6 +367,8 @@ export function attachCountedTextarea(root) {
 /** A focusable scrolling region: the arrows scroll by data-step, default 100, and Home and End go to the ends. */
 export function attachHorizontalScroller(root) {
     return listen(root, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const step = number(root, "data-step", 100);
         const rtl = isRtl(root);
         if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -444,6 +458,8 @@ export function attachListbox(root) {
     const all = options();
     rove(all.find((el) => el.getAttribute("aria-selected") === "true") ?? all[0]);
     return listen(root, "keydown", (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const items = options();
         if (items.length === 0) return;
         const last = items.length - 1;

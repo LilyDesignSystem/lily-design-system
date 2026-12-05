@@ -148,6 +148,8 @@ export class PinInputDiv extends HTMLElement {
     }
 
     #onKeydown(index: number, event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const input = event.target as HTMLInputElement;
 
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).

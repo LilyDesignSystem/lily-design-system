@@ -227,3 +227,18 @@ describe("PinInputDiv in right-to-left", () => {
         expect(document.activeElement).toBe(inputs[0]);
     });
 });
+
+describe("PinInputDiv and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, { props: { label: "L" } });
+        const [first, second] = container.querySelectorAll("input");
+        first.focus();
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            fireEvent.keyDown(first, { key: "ArrowRight", [modifier]: true });
+            expect(document.activeElement).toBe(first);
+        }
+        fireEvent.keyDown(first, { key: "ArrowRight" });
+        expect(document.activeElement).toBe(second);
+    });
+});

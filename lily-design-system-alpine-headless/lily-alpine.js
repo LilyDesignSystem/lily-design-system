@@ -1096,6 +1096,8 @@ export default function lily(Alpine) {
                 this.open = event.newState === "open";
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (event.key === "Escape") return this.close();
                 if (event.key === "Tab") return this.close(false);
                 const items = this.items();
@@ -1187,6 +1189,8 @@ export default function lily(Alpine) {
                     this.open = false;
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (event.key === "Escape") return this.close();
                 if (event.key === "Tab") return this.close(false);
                 const items = this.items();
@@ -1239,6 +1243,8 @@ export default function lily(Alpine) {
                 return this.multiple ? "true" : null;
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 const options = Array.from(this.$el.querySelectorAll('[role="option"]'));
                 const target = menuTarget(
                     event.key,
@@ -1288,6 +1294,8 @@ export default function lily(Alpine) {
         },
         group: {
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 const items = Array.from(this.$el.querySelectorAll('[role="radio"]'));
                 const from = items.indexOf(document.activeElement);
                 if (from < 0) return;
@@ -1396,7 +1404,9 @@ export default function lily(Alpine) {
                 this.$dispatch("lily:input", { value: this.value });
             },
             "@keydown"(event) {
-                if (event.isComposing) return;
+                if (event.isComposing || event.ctrlKey || event.metaKey) return;
+                // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+                if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                 const count = this.count;
                 const open = this.open;
                 switch (event.key) {
@@ -1506,7 +1516,9 @@ export default function lily(Alpine) {
                 this.active = "";
             },
             "@keydown"(event) {
-                if (event.isComposing) return;
+                if (event.isComposing || event.ctrlKey || event.metaKey) return;
+                // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+                if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
                 const close = () => {
                     event.preventDefault();
                     this.open = false;
@@ -1609,6 +1621,8 @@ export default function lily(Alpine) {
                 this.active = "";
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (event.isComposing) return;
                 const options = this.visible().filter(
                     (o) => o.getAttribute("aria-disabled") !== "true",
@@ -1909,6 +1923,8 @@ export default function lily(Alpine) {
                     );
                 },
                 "@keydown"(event) {
+                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
                     const boxes = this.boxes();
                     // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
                     let key = event.key;
@@ -2070,6 +2086,8 @@ export default function lily(Alpine) {
                 this.scan(event.target.value);
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (event.isComposing || !this.open) return;
                 if (event.key === "Escape") {
                     event.preventDefault();
@@ -2343,6 +2361,8 @@ export default function lily(Alpine) {
                 return String(this.value);
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (this.disabled) return;
                 const next = sliderKey(event, this.value, this);
                 if (next === null) return;
@@ -2377,6 +2397,8 @@ export default function lily(Alpine) {
                 return String(this.max);
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
                 let key = event.key;
                 if (
@@ -2421,6 +2443,8 @@ export default function lily(Alpine) {
                 return String(this.position);
             },
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (this.$el.disabled) return;
                 // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
                 let key = event.key;
@@ -2490,6 +2514,8 @@ export default function lily(Alpine) {
     Alpine.data("lilyTileMap", () => ({
         map: {
             "@keydown"(event) {
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 const tiles = Array.from(this.$el.querySelectorAll("[data-tile]"));
                 const focused = document.activeElement;
                 const index = tiles.indexOf(focused);
@@ -2566,6 +2592,10 @@ export default function lily(Alpine) {
                     return { "--splitter-position": `${this.value}%` };
                 },
                 "@keydown"(event) {
+                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
+                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
                     const sideBySide = this.orientation === "vertical";
                     const keys = sideBySide
                         ? ["ArrowLeft", "ArrowRight"]
@@ -2944,6 +2974,8 @@ export default function lily(Alpine) {
             },
             "@keydown"(event) {
                 if (this.disabled) return;
+                // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
                 const move = wheelMoveKey(event.key, this.orientation, isWheelRtl(this.$refs.list));
                 if (move) {
                     event.preventDefault();

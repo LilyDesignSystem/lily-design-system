@@ -49,6 +49,15 @@ describe("gridMove", () => {
         );
     });
 
+    test("Alt, and Ctrl or Cmd with an arrow or a page key, are left to the browser (P69-T2)", () => {
+        for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "Home"])
+            expect(gridMove({ key, altKey: true }, at, NAV)).toBeNull();
+        for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageDown"]) {
+            expect(gridMove({ key, ctrlKey: true }, at, NAV)).toBeNull();
+            expect(gridMove({ key, metaKey: true }, at, NAV)).toBeNull();
+        }
+    });
+
     test("a header row at -1 is reachable when firstRow is -1", () => {
         expect(gridMove({ key: "Home", ctrlKey: true }, at, { ...NAV, firstRow: -1 })).toEqual({
             row: -1,

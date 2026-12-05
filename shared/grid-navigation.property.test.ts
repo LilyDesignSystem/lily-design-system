@@ -44,6 +44,11 @@ describe("grid-navigation (properties)", () => {
         fc.assert(
             fc.property(withPosition, ({ nav, at, key, ctrlKey }) => {
                 const to = gridMove({ key, ctrlKey }, at, nav)!;
+                // Ctrl with anything but Home and End is the browser's (tasks.md P69-T2).
+                if (ctrlKey && key !== "Home" && key !== "End") {
+                    expect(to).toBeNull();
+                    return;
+                }
                 expect(to).not.toBeNull();
                 expect(to.row).toBeGreaterThanOrEqual(nav.firstRow);
                 expect(to.row).toBeLessThanOrEqual(nav.lastRow);

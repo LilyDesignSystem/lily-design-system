@@ -3,6 +3,8 @@
 
 export function attach(node) {
     const onKeydown = (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const step = Number(node.dataset.step);
         if (event.key === "ArrowRight") node.scrollBy({ left: step, behavior: "smooth" });
         else if (event.key === "ArrowLeft") node.scrollBy({ left: -step, behavior: "smooth" });

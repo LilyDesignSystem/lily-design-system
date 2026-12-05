@@ -26,6 +26,8 @@
     let root: HTMLUListElement | undefined = $state();
 
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!root || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
         const items = Array.from(root.querySelectorAll<HTMLElement>('[role="treeitem"]'));
         if (items.length === 0) return;

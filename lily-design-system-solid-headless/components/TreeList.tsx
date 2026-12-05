@@ -66,6 +66,8 @@ export default function TreeList(props: TreeListProps) {
     const treeRef: { current: HTMLOListElement | null } = { current: null };
 
     function handleKeyDown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!treeRef.current) return;
         const items = Array.from(
             treeRef.current.querySelectorAll<HTMLElement>("[role='treeitem']"),

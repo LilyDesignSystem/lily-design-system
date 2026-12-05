@@ -665,3 +665,27 @@ test("tree popup: modified arrows in the panel are the browser's (P69-T1)", () =
     }
     detach();
 });
+
+test("tree popup trigger: Ctrl and Meta with ArrowDown are the browser's; Alt+ArrowDown opens (P69-T2)", () => {
+    const root = mount(POPUP());
+    const detach = attachTreePopup(root);
+    const trigger = root.querySelector("button")!;
+    for (const init of [{ ctrlKey: true }, { metaKey: true }])
+        expect(press(trigger, "ArrowDown", init).defaultPrevented).toBe(false);
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    press(trigger, "ArrowDown", { altKey: true });
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    detach();
+});
+
+test("mentions: modified arrows stay the text field's (P69-T2)", () => {
+    const root = mount(MENTIONS());
+    const detach = attachMentions(root);
+    const input = root.querySelector("input")!;
+    type(input, "@");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }])
+        expect(press(input, "ArrowDown", init).defaultPrevented).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    detach();
+});

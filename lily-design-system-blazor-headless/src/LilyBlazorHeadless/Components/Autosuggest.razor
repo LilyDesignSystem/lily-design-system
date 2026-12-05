@@ -116,6 +116,8 @@
 
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
+        // Ctrl and Meta are the browser's, and Alt means something only with ArrowDown and ArrowUp (tasks.md P69-T2).
+        if (e.CtrlKey || e.MetaKey || (e.AltKey && e.Key is not ("ArrowDown" or "ArrowUp"))) return;
         var count = Suggestions.Count;
         var open = Open;
         switch (e.Key)

@@ -82,6 +82,8 @@
 
     private async Task OnKeyDown(int index, KeyboardEventArgs e)
     {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
         switch (await _direction.KeyAsync(JS, _root, e.Key))
         {
             case "Backspace":

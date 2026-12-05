@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/svelte";
 
 import Autosuggest from "./Autosuggest.svelte";
+import { flushSync } from "svelte";
 
 const fruit = [
     { value: "apple", label: "Apple" },
@@ -208,5 +209,31 @@ describe("Autosuggest", () => {
         await rerender({ label: "Fruit", suggestions: [fruit[0]], onSelect });
         await fireEvent.keyDown(input, { key: "Enter" });
         expect(onSelect).not.toHaveBeenCalled();
+    });
+});
+
+describe("Autosuggest and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Autosuggest, {
+            props: { label: "L", suggestions: [{ value: "a", label: "A" }] },
+        });
+        const el = container.querySelector("input")!;
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
+        flushSync();
+        expect(press("Home", { altKey: true })).toBe(false);
+        expect(press("Home")).toBe(true);
     });
 });

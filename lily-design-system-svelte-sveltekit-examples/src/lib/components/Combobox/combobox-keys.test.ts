@@ -133,3 +133,14 @@ test("the cleanup removes every listener", () => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     expect(state.open).toBe(false);
 });
+
+test("Ctrl and Meta are the browser's, and Alt means something only with the up and down arrows (P69-T2)", () => {
+    const { press, input, state } = mount(THREE);
+    for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"])
+        for (const init of [{ ctrlKey: true }, { metaKey: true }])
+            expect(press(key, init).defaultPrevented).toBe(false);
+    for (const key of ["Home", "End", "Enter", "Escape"])
+        expect(press(key, { altKey: true }).defaultPrevented).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(state.open).toBe(true);
+});

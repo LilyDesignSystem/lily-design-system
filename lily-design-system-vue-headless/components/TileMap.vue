@@ -30,6 +30,8 @@ warnMissingName("TileMap", props.label, useAttrs()["aria-label"], useAttrs()["ar
 const tileMapEl = ref<HTMLDivElement | null>(null);
 
 function onKeyDown(event: KeyboardEvent) {
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const root = tileMapEl.value;
     if (!root) return;
     const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));

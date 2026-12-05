@@ -42,7 +42,9 @@ export function attach(input, list, host) {
     };
 
     function onKeydown(event) {
-        if (event.isComposing) return;
+        if (event.isComposing || event.ctrlKey || event.metaKey) return;
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const open = isOpen(input);
         const options = usable(list);
         const index = options.findIndex(

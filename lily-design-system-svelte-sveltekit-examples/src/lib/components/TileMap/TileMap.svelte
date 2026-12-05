@@ -61,6 +61,8 @@
     let tileMapEl: HTMLDivElement | undefined = $state(undefined);
 
     function onkeydown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const root = tileMapEl!;
         const tiles = Array.from(root.querySelectorAll<HTMLElement>("[data-tile]"));
         if (tiles.length === 0) return;

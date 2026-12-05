@@ -9,6 +9,8 @@ const KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
 
 export function attach(tree) {
     function onkeydown(event) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!KEYS.includes(event.key)) return;
         const items = Array.from(tree.querySelectorAll("[role='treeitem']"));
         if (items.length === 0) return;

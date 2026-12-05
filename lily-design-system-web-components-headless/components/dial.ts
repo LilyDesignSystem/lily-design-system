@@ -110,6 +110,8 @@ export class Dial extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (this.hasAttribute("disabled")) return;
         const amount = this.#step * (event.shiftKey ? 10 : 1);
         let changed = true;

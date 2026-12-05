@@ -9,6 +9,8 @@ const usable = (root, selector) =>
 /** `keys()` returns `{ next, prev }`, read per press, so direction can follow the page. Returns a handle with `dispose()`. */
 export function initRoving(root, { selector, keys }) {
     function onKeydown(event) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const items = usable(root, selector);
         if (items.length === 0) return;
         const index = items.indexOf(root.ownerDocument.activeElement);

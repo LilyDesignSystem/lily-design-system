@@ -38,12 +38,14 @@ const clamp = (value: number, low: number, high: number): number =>
 
 /** The position the key moves to, kept inside the grid, or `null` when the key is not a movement key. */
 export function gridMove(
-    event: { key: string; ctrlKey?: boolean; metaKey?: boolean },
+    event: { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean },
     at: GridPosition,
     nav: GridNavigation,
 ): GridPosition | null {
     const key = logicalKey(event.key, nav.rtl ?? false);
     const corner = !!(event.ctrlKey || event.metaKey);
+    // Alt, and Ctrl or Meta with any key but Home and End, are the browser's (tasks.md P69-T2).
+    if (event.altKey || (corner && key !== "Home" && key !== "End")) return null;
     let row = at.row;
     let col = at.col;
     switch (key) {

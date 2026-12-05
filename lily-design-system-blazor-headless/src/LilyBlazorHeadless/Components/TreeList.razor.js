@@ -13,6 +13,8 @@ const KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
 
 export function attach(root) {
     function expandKey(event) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const item = event.target;
         if (!item.matches?.(SELECTOR) || item !== document.activeElement) return;
         const rtl = item.ownerDocument.defaultView.getComputedStyle(item).direction === "rtl";
@@ -28,6 +30,8 @@ export function attach(root) {
     }
 
     function onkeydown(event) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowRight" || event.key === "ArrowLeft") return expandKey(event);
         const items = Array.from(root.querySelectorAll(SELECTOR)).filter(
             (el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"),

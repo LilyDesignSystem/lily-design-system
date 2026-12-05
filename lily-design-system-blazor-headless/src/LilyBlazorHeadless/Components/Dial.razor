@@ -41,6 +41,8 @@
 
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
         if (Disabled) return;
         var step = Step * (e.ShiftKey ? 10 : 1);
         double next;

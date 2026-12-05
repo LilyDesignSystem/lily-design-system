@@ -161,6 +161,8 @@ export default function PinInputDiv(props: PinInputDivProps) {
         index: number,
         event: KeyboardEvent & { currentTarget: HTMLInputElement },
     ): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const target = event.currentTarget;
 
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).

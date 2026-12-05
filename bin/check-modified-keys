@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// bin/check-modified-keys — a key handler that acts on arrow keys, Home or End leaves Alt, Ctrl and Meta to the browser
+// (tasks.md P69): Alt+Left and Meta+Left are Back. For each source file of the headless libraries and shared/, every
+// function that takes a keyboard event and names one of those keys must also name `altKey` (Blazor: `AltKey`), unless
+// the file is listed in ALLOW with a reason. This reads text, not behaviour: the tests prove what a handler does.
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const DIRS = [
+    "shared",
+    ...["svelte", "react", "vue", "solid", "angular", "web-components", "html", "nunjucks"].map(
+        (f) => `lily-design-system-${f}-headless/components`,
+    ),
+    "lily-design-system-alpine-headless/lily-alpine.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components",
+];
+// Handlers that need no check of their own, by file name and the text of the signature's line.
+const ALLOW = {
+    // Called only by #onKeydown, which has already returned for a modified key.
+    "tree-list.ts": "#expandKey",
+};
+
+const SIGNATURE =
+    /\([^()]*\bKeyboardEventArgs\s+\w+[^()]*\)|\([^()]*\b(?:event|e|ev)\b\s*:?[^()]*(?:KeyboardEvent|KeyboardEventArgs)[^()]*\)|["']keydown["'],\s*(?:function\s*)?\(?\s*(?:event|e|ev)\s*\)?\s*(?:=>\s*)?(?=\{)|"@keydown[.\w]*"\((?:event|e)\)|\b(?:function\s+\w*[Kk]ey\w*|const\s+\w*[Kk]ey\w*\s*=)\s*\(\s*(?:event|e|ev)\s*\)/g;
+const KEYS = /["'](?:Arrow(?:Left|Right|Up|Down)|Home|End)["']|\bArrow(?:Left|Right|Up|Down):|\b(?:wheelMoveKey|WheelPickerKeys\.MoveKey)\(/;
+
+function files(dir) {
+    const full = path.join(top, dir);
+    if (fs.statSync(full).isFile()) return [dir];
+    return fs
+        .readdirSync(full, { withFileTypes: true })
+        .filter((d) => d.name !== "node_modules")
+        .flatMap((d) => (d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]))
+        .filter((f) => /\.(svelte|tsx|ts|vue|html|js|razor)$/.test(f))
+        .filter((f) => !/\.(test|spec|stories|bench)\.|\.d\.ts$|\.contract\./.test(f));
+}
+
+/** The brace block that starts at or after `from`, or "" when the signature has none (a type, an interface). */
+function block(text, from) {
+    const start = text.indexOf("{", from);
+    if (start < 0 || text.slice(from, start).includes(";")) return "";
+    let depth = 0;
+    for (let i = start; i < text.length; i++) {
+        if (text[i] === "{") depth++;
+        else if (text[i] === "}" && --depth === 0) return text.slice(start, i + 1);
+    }
+    return "";
+}
+
+const problems = [];
+let handlers = 0;
+const used = new Set();
+for (const file of DIRS.flatMap(files)) {
+    // Comments describe keys; only code is read.
+    const text = fs.readFileSync(path.join(top, file), "utf-8").replace(/^\s*(\/\/|\*|\/\*|<!--|@\*).*$/gm, "");
+    for (const match of text.matchAll(SIGNATURE)) {
+        const body = block(text, match.index + match[0].length);
+        if (!KEYS.test(body)) continue;
+        handlers++;
+        if (/\b[mM]etaKey\b/.test(body)) continue;
+        const lines = text.slice(0, match.index + match[0].length).split("\n");
+        const name = path.basename(file);
+        if (ALLOW[name] && lines.at(-1).includes(ALLOW[name])) used.add(name);
+        else problems.push(`${file}:${lines.length}: acts on arrow keys, Home or End without reading the modifiers`);
+    }
+}
+for (const name of Object.keys(ALLOW)) if (!used.has(name)) problems.push(`ALLOW lists ${name}, which needs no exception`);
+
+if (problems.length) {
+    console.error([...new Set(problems)].join("\n"));
+    console.error(`check-modified-keys: ${problems.length} problem(s)`);
+    process.exit(1);
+}
+console.log(`check-modified-keys: ${handlers} handlers read the modifiers or are listed`);

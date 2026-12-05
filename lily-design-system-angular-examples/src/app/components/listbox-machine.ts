@@ -205,6 +205,8 @@ export function listboxKeydown(
     context: ListboxContext,
     config: ListboxConfig = {},
 ): ListboxTransition {
+    // A key with Alt, Ctrl or Meta is the browser's: Alt+ArrowLeft is Back (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return { state, preventDefault: false };
     if ((config.navigation ?? "roving-focus") === "active-descendant") {
         return activeDescendantKeydown(state, event, context, config);
     }

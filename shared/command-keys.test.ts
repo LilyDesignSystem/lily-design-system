@@ -69,3 +69,11 @@ test("attach wires the same behaviour and disposes it", () => {
     list.firstElementChild!.dispatchEvent(down);
     expect(down.defaultPrevented).toBe(false);
 });
+
+test("with Alt, Ctrl or Meta held the keys are the browser's and the caret's (P69-T2)", () => {
+    const { input, list, press } = mount();
+    attachCommand(input, list);
+    for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+        expect(press("ArrowDown", { [modifier]: true }).defaultPrevented).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+});

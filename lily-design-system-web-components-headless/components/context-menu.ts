@@ -111,6 +111,8 @@ export class ContextMenu extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const items = this.#items();
         const current = document.activeElement as HTMLElement | null;
         const index = current ? items.indexOf(current) : -1;

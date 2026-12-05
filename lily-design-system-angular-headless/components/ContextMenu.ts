@@ -78,6 +78,8 @@ export class ContextMenu implements OnInit {
 
     /** Roving focus over the `role="menuitem"` descendants (WAI-ARIA APG menu pattern). */
     protected onKeydown(event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const root = event.currentTarget as HTMLElement;
         const items = Array.from(root.querySelectorAll<HTMLElement>("[role='menuitem']"));
         const index = items.indexOf(document.activeElement as HTMLElement);

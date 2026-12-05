@@ -408,6 +408,8 @@ export function attachTreePopup(root: HTMLElement, options: TreePopupOptions = {
         else open();
     }
     function onTriggerKeydown(event: KeyboardEvent): void {
+        // Alt+ArrowDown opens too; Ctrl and Meta are the browser's (tasks.md P69-T2).
+        if (event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowDown" && !isOpen() && !(trigger as HTMLButtonElement).disabled) {
             event.preventDefault();
             open();
@@ -565,7 +567,8 @@ export function attachMentions(root: HTMLElement, options: MentionsOptions = {})
         if (found) options.onQuery?.(found.query);
     }
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing || !isOpen()) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !isOpen())
+            return;
         const options_ = shown();
         const id = input!.getAttribute("aria-activedescendant");
         const index = id ? options_.findIndex((o) => o.id === id) : -1;

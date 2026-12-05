@@ -54,6 +54,8 @@ export function attach(node, dotnet, open, trigger, options) {
         opened(next);
     };
     const onKeydown = (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const list = items(node);
         const index = list.indexOf(document.activeElement);
         let next = -1;

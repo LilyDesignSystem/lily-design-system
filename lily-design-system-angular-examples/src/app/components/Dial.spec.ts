@@ -84,3 +84,25 @@ describe("Dial — slider semantics and keys", () => {
         expect(fixture.componentInstance.value()).toBe(3);
     });
 });
+
+describe("Dial and modifier keys", () => {
+    test("leaves Alt, Ctrl and Meta to the browser", async () => {
+        const fixture = TestBed.createComponent(Dial);
+        fixture.detectChanges();
+        // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2).
+        const el = document.querySelector<HTMLElement>(".dial")!;
+        const before = el.getAttribute("aria-valuenow");
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            const event = new KeyboardEvent("keydown", {
+                key: "ArrowUp",
+                bubbles: true,
+                cancelable: true,
+                [modifier]: true,
+            });
+            el.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(el.getAttribute("aria-valuenow")).toBe(before);
+    });
+});

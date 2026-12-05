@@ -138,7 +138,9 @@ export default function Autosuggest(props: AutosuggestProps) {
     }
 
     function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLInputElement }) {
-        if (event.isComposing) return; // The key belongs to the IME.
+        if (event.isComposing || event.ctrlKey || event.metaKey) return; // The key is the IME's or the browser's.
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const count = p.suggestions.length;
         switch (event.key) {
             case "ArrowDown":

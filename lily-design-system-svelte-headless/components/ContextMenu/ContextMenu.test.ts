@@ -164,3 +164,28 @@ describe("ContextMenu", () => {
         expect(screen.getByRole("menu", { hidden: true, name: "Record actions" })).toBe(menu);
     });
 });
+
+describe("ContextMenu and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, { props: { label: "L", open: true } });
+        const el = container.querySelector<HTMLElement>('[role="menu"]')!;
+        el.insertAdjacentHTML(
+            "beforeend",
+            '<button role="menuitem">A</button><button role="menuitem">B</button>',
+        );
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
+    });
+});

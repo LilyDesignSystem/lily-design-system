@@ -25,6 +25,8 @@ export class TreeList {
 
     /** Focus moves over the `role="treeitem"` descendants (up/down, wrapping; Home/End). */
     protected onKeydown(event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const root = event.currentTarget as HTMLElement;
         const items = Array.from(root.querySelectorAll<HTMLElement>("[role='treeitem']")).filter(
             (el) => !el.parentElement?.closest("[role='treeitem'][aria-expanded='false']"),

@@ -121,6 +121,8 @@
 
     function onkeydown(event: KeyboardEvent): void {
         if (disabled) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, orientation, isWheelRtl(list!));
         if (move) {
             event.preventDefault();

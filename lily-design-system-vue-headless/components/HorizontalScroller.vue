@@ -42,6 +42,8 @@ warnMissingName(
 const scrollerEl = ref<HTMLDivElement | null>(null);
 
 function onKeyDown(event: KeyboardEvent) {
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const el = scrollerEl.value;
     if (!el) return;
     if (event.key === "ArrowRight") {

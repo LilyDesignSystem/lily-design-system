@@ -11,6 +11,8 @@ const WHILE_OPEN = ["Home", "End", "Enter", "Escape"];
 
 export function attach(input) {
     function onkeydown(event) {
+        // Modified keys are the browser's (tasks.md P69-T2).
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
         const open = input.getAttribute("aria-expanded") === "true";
         if (ALWAYS.includes(event.key) || (open && WHILE_OPEN.includes(event.key)))
             event.preventDefault();

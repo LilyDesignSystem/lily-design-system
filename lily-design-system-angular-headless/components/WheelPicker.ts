@@ -132,6 +132,8 @@ export class WheelPicker implements OnInit {
     protected onKeydown(event: KeyboardEvent): void {
         if (this.disabled()) return;
         const el = this.list()?.nativeElement;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, this.orientation(), el ? isWheelRtl(el) : false);
         if (move) {
             event.preventDefault();

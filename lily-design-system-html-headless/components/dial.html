@@ -43,6 +43,8 @@
         return isNaN(n) ? fallback : n;
       }
       el.addEventListener('keydown', function(e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         if (el.getAttribute('aria-disabled') === 'true') return;
         var min = num('aria-valuemin', 0);
         var max = num('aria-valuemax', 100);

@@ -73,3 +73,25 @@ describe("scroll-bar in right-to-left", () => {
         expect(el.getAttribute("aria-valuenow")).toBe("50");
     });
 });
+
+describe("scroll-bar and modifier keys", () => {
+    it("leaves Alt, Ctrl and Meta to the browser", async () => {
+        const { document } = render("scroll-bar", { label: "L" });
+        autoInit(document);
+        // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2).
+        const el = document.querySelector(".scroll-bar");
+        const before = el.getAttribute("aria-valuenow");
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            const event = new document.defaultView.KeyboardEvent("keydown", {
+                key: "ArrowDown",
+                bubbles: true,
+                cancelable: true,
+                [modifier]: true,
+            });
+            el.dispatchEvent(event);
+            expect(event.defaultPrevented).toBe(false);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(el.getAttribute("aria-valuenow")).toBe(before);
+    });
+});

@@ -3248,6 +3248,12 @@ that acts on it and calls `preventDefault` takes the shortcut away while it has 
       (Alt is its own resize key) and menu / menubar. Verify: a test per module that fails without the fix.
       **Done 2026-12-05:** `shared/widget-keys.ts` and `shared/menu-keys.ts`; seven tests. The grid keeps Ctrl and Meta
       with Home and End.
-- [ ] **P69-T2 The components' own handlers, and `gridMove`.** Such as `slider-button`, `scroll-bar`, `pin-input-div`,
+- [x] **P69-T2 The components' own handlers, and `gridMove`.** Such as `slider-button`, `scroll-bar`, `pin-input-div`,
       `tile-map`, `dial` and `horizontal-scroller` in each of the ten libraries, and `shared/grid-navigation.ts` with the
       helpers that call it. Verify: a test per handler.
+      **Done 2026-12-05:** menus, trees, the command palette, mentions, combobox, autosuggest, listbox and `wheel-picker`
+      too. In a text field with a list, Alt+ArrowDown and Alt+ArrowUp still open and close it (APG). Behaviour tests cover
+      the shared modules, every Svelte and Blazor component with a guard of its own, and `slider-button`, `scroll-bar` and
+      `dial` in the other web catalogs but HTML and Alpine. Their remaining handlers are held by `bin/check-modified-keys`
+      (in `bin/test`), which reads the source, not the behaviour, and cannot see a handler that passes the event to
+      another module.

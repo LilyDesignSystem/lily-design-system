@@ -95,6 +95,8 @@
         });
       }
       menu.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var list = items();
         var index = list.indexOf(document.activeElement);
         if (e.key === "ArrowDown") {

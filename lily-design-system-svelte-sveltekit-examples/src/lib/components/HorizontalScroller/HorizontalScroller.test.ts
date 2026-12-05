@@ -93,3 +93,25 @@ describe("HorizontalScroller", () => {
         expect(scrollTo).not.toHaveBeenCalled();
     });
 });
+
+describe("HorizontalScroller and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    test("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(Subject, { props: { label: "L" } });
+        const el = container.querySelector<HTMLElement>('[role="region"]')!;
+        el.scrollBy = () => {};
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowRight", { [modifier]: true })).toBe(false);
+        expect(press("ArrowRight")).toBe(true);
+    });
+});

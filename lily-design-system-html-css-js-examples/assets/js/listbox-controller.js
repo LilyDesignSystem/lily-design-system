@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source 7af9bcb3ea63509b, text bf709048620838b1. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-headless/components/listbox-controller.js: source b8a4f35f8b1ad97e, text b9b7b4e934b83e79. Do not edit.
 /**
  * ListboxController — shared WAI-ARIA APG listbox keyboard behaviour.
  *
@@ -302,6 +302,8 @@ function activeDescendantKeydown(state, event, context, config) {
 
 /** The transition for one key press. Never mutates `state`. */
 function listboxKeydown(state, event, context, config = {}) {
+    // A key with Alt, Ctrl or Meta is the browser's: Alt+ArrowLeft is Back (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return { state, preventDefault: false };
     if ((config.navigation ?? "roving-focus") === "active-descendant") {
         return activeDescendantKeydown(state, event, context, config);
     }

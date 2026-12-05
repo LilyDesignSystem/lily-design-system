@@ -52,6 +52,8 @@ export default function HorizontalScroller({
     const ref = useRef<HTMLDivElement>(null);
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowRight") {
             event.preventDefault();
             ref.current?.scrollBy({ left: step, behavior: "smooth" });

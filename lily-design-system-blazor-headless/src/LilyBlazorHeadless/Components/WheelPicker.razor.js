@@ -29,6 +29,8 @@ export function attach(list, dotnet, state) {
         else list.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
     };
     const onKeydown = (event) => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!current.disabled && wheelMoveKey(event.key, current.orientation, isWheelRtl(list)))
             event.preventDefault();
     };

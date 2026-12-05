@@ -65,7 +65,9 @@ export function attachCombobox(
     };
 
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing) return;
+        if (event.isComposing || event.ctrlKey || event.metaKey) return;
+        // Alt means something only with ArrowDown and ArrowUp (APG; tasks.md P69-T2).
+        if (event.altKey && event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         const open = host.open();
         const options = usable(list);
         const index = options.findIndex(

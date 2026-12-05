@@ -66,6 +66,8 @@ function fireIfComplete(next: number) {
 }
 
 function onKeyDown(event: KeyboardEvent) {
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (props.disabled) return;
     // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
     let key = event.key;

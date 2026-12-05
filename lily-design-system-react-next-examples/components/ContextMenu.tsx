@@ -93,6 +93,8 @@ export default function ContextMenu({
     usePopoverState(menuRef, open, onChange);
 
     function handleKeyDown(event: React.KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!menuRef.current) return;
         const items = Array.from(
             menuRef.current.querySelectorAll<HTMLElement>("[role='menuitem']"),

@@ -36,6 +36,8 @@ export default function TreeMenu({ className = "", label, children, ...restProps
     warnMissingName("TreeMenu", label, restProps["aria-label"], restProps["aria-labelledby"]);
     // ArrowDown / ArrowUp move between the consumer's [role="treeitem"] items, wrapping; Home / End jump.
     function handleKeyDown(event: React.KeyboardEvent<HTMLUListElement>) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         (restProps.onKeyDown as ((e: React.KeyboardEvent<HTMLUListElement>) => void) | undefined)?.(
             event,
         );

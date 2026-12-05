@@ -313,3 +313,32 @@ describe("WheelPicker", () => {
         expect(onChange).not.toHaveBeenCalled();
     });
 });
+
+describe("WheelPicker and modifier keys", () => {
+    // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
+    it("leaves Alt, Ctrl and Meta to the browser", () => {
+        const { container } = render(WheelPicker, {
+            props: {
+                label: "L",
+                options: [
+                    { value: "a", label: "A" },
+                    { value: "b", label: "B" },
+                ],
+            },
+        });
+        const el = container.querySelector<HTMLElement>('[role="listbox"]')!;
+        const press = (key: string, init: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {
+                key,
+                bubbles: true,
+                cancelable: true,
+                ...init,
+            });
+            el.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"])
+            expect(press("ArrowDown", { [modifier]: true })).toBe(false);
+        expect(press("ArrowDown")).toBe(true);
+    });
+});

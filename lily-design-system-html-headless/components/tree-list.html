@@ -250,6 +250,8 @@ function attach(
 
     document.querySelectorAll('.tree-list').forEach(function(tree) {
       tree.addEventListener('keydown', function(e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         var items = Array.from(tree.querySelectorAll("[role='treeitem']")).filter(function(el) {
           return !(el.parentElement && el.parentElement.closest("[role='treeitem'][aria-expanded='false']"));
         });

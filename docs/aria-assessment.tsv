@@ -477,7 +477,7 @@ transfer-list	automated evidence complete	no	no	no	yes	1	8	no	-
 tree-link	key evidence incomplete	no	yes	no	yes	1	6	no	-
 tree-list	automated evidence complete	no	yes	yes	yes	8	8	no	-
 tree-list-item	key evidence incomplete	no	yes	yes	yes	5	7	no	-
-tree-menu	ARIA evidence incomplete	no	yes	yes	yes	8	7	no	-
+tree-menu	automated evidence complete	no	yes	yes	yes	8	8	no	-
 tree-nav	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 tree-select	automated evidence complete	no	yes	yes	yes	8	8	no	-
 united-kingdom-national-health-service-number-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-

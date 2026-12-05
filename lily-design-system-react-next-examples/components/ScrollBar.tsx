@@ -118,6 +118,8 @@ export default function ScrollBar({
     }
 
     function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         let next: number;
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
         let key = event.key;

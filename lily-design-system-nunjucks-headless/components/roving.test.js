@@ -5,6 +5,7 @@ import { afterEach, expect, test } from "vitest";
 import { initMenu } from "./menu/menu.js";
 import { initMenuBar } from "./menu-bar/menu-bar.js";
 import { initTabBar } from "./tab-bar/tab-bar.js";
+import { initTreeList } from "./tree-list/tree.js";
 
 const press = (el, key, init = {}) => {
     const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
@@ -19,6 +20,31 @@ const MENU = `<ul class="menu" role="menu"><li><button role="menuitem">Apple</bu
 
 afterEach(() => {
     document.body.innerHTML = "";
+});
+
+test("modified arrows are the browser's on a tab bar and a tree (P69-T2)", () => {
+    for (const [html, init, item] of [
+        [
+            '<div role="tablist"><button role="tab">A</button><button role="tab">B</button></div>',
+            initTabBar,
+            "[role='tab']",
+        ],
+        [
+            '<ul role="tree"><li role="treeitem" tabindex="0">A</li><li role="treeitem" tabindex="-1">B</li></ul>',
+            initTreeList,
+            "[role='treeitem']",
+        ],
+    ]) {
+        const root = mount(html);
+        init(root);
+        const first = root.querySelector(item);
+        first.focus();
+        for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+            for (const key of ["ArrowDown", "ArrowRight", "End"])
+                expect(press(first, key, { [modifier]: true }).defaultPrevented).toBe(false);
+            expect(document.activeElement).toBe(first);
+        }
+    }
 });
 
 test("a menu is one tab stop, and the stop follows focus", () => {

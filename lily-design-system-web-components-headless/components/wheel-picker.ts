@@ -249,6 +249,8 @@ export class WheelPicker extends HTMLElement {
 
     #onKeydown = (event: KeyboardEvent): void => {
         if (this.#isDisabled) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(event.key, this.#orientation, isWheelRtl(this));
         if (move) {
             event.preventDefault();

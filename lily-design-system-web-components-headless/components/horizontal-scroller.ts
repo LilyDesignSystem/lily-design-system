@@ -49,6 +49,8 @@ export class HorizontalScroller extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowRight") {
             event.preventDefault();
             this.scrollLeft += SCROLL_STEP;

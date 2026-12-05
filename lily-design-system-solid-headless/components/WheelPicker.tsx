@@ -120,6 +120,8 @@ export default function WheelPicker(props: WheelPickerProps) {
 
     const onKeyDown = (event: KeyboardEvent): void => {
         if (p.disabled) return;
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const move = wheelMoveKey(
             event.key,
             p.orientation,

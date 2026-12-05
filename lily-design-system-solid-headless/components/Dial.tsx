@@ -99,6 +99,8 @@ export default function Dial(props: DialProps) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (p.disabled) return;
         const multiplier = event.shiftKey ? 10 : 1;
         let newValue = value();

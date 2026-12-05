@@ -44,6 +44,8 @@ export default function TreeListItem({
     // ArrowRight/ArrowLeft (WAI-ARIA tree pattern). Only for the focused item itself, not a
     // nested one the event bubbled up from. Swapped in right-to-left layouts.
     function handleKeyDown(event: React.KeyboardEvent<HTMLLIElement>) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         (restProps.onKeyDown as ((e: React.KeyboardEvent<HTMLLIElement>) => void) | undefined)?.(
             event,
         );

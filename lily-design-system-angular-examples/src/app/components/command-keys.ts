@@ -31,7 +31,7 @@ function highlight(input: HTMLElement, list: HTMLElement, option: HTMLElement | 
 /** Wire the keys and typing. Returns the cleanup. */
 export function attachCommand(input: HTMLInputElement, list: HTMLElement): () => void {
     function onKeydown(event: KeyboardEvent): void {
-        if (event.isComposing) return;
+        if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
         const options = usable(list);
         const id = input.getAttribute("aria-activedescendant");
         const index = id ? options.findIndex((o) => o.id === id) : -1;

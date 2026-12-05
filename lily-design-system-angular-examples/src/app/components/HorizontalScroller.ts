@@ -72,6 +72,8 @@ export class HorizontalScroller implements OnInit {
     readonly className = input<string>("");
 
     protected onKeydown(event: KeyboardEvent): void {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const el = event.currentTarget as HTMLElement;
         switch (event.key) {
             case "ArrowRight":

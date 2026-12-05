@@ -25,6 +25,8 @@ export function initTreeList(tree) {
     }
 
     function onKeydown(event) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const items = visibleItems(tree);
         const active = tree.ownerDocument.activeElement;
         const index = items.indexOf(active);

@@ -30,6 +30,8 @@ const TREE_KEYS = ["ArrowDown", "ArrowUp", "Home", "End"];
 
 // ArrowDown / ArrowUp move between the consumer's [role="treeitem"] items, wrapping; Home / End jump.
 function onKeydown(event: KeyboardEvent) {
+    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!TREE_KEYS.includes(event.key)) return;
     const root = event.currentTarget as HTMLElement;
     const items = Array.from(root.querySelectorAll<HTMLElement>('[role="treeitem"]'));

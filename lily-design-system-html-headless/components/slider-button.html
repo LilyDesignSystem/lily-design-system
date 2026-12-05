@@ -29,6 +29,8 @@
     "use strict";
     document.querySelectorAll(".slider-button").forEach(function (el) {
       el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
         if (el.disabled) return;
         var position = parseFloat(el.getAttribute("aria-valuenow")) || 0;
         var step = parseFloat(el.getAttribute("data-step"));
