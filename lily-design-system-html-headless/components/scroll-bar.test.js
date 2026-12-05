@@ -76,3 +76,21 @@ describe("ScrollBar keyboard", function () {
         expect(await attr("aria-valuenow")).toBe("-20");
     });
 });
+
+// The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+describe("ScrollBar in right-to-left", function () {
+    it("swaps the left and right arrows", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "scroll-bar.html"));
+        await browser.execute(() => {
+            document.documentElement.dir = "rtl";
+            const el = document.querySelector(".scroll-bar");
+            el.setAttribute("aria-orientation", "horizontal");
+            el.setAttribute("aria-valuenow", "50");
+            el.focus();
+        });
+        await browser.keys("ArrowLeft");
+        expect(await (await $(".scroll-bar")).getAttribute("aria-valuenow")).toBe("51");
+        await browser.keys("ArrowRight");
+        expect(await (await $(".scroll-bar")).getAttribute("aria-valuenow")).toBe("50");
+    });
+});

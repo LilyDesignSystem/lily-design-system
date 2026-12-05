@@ -93,6 +93,7 @@
       <li>Backspace: clears current or moves to previous input</li>
       <li>ArrowLeft: focuses previous input</li>
       <li>ArrowRight: focuses next input</li>
+      <li>Right-to-left (the computed <code>direction</code>): ArrowLeft and ArrowRight swap</li>
       <li>Tab: standard tab navigation in/out of the group</li>
     </ul>
     <h3>Props</h3>

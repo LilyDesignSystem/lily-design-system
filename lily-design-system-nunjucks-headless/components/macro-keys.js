@@ -73,12 +73,16 @@ export function attachExpander(root) {
 /** The arrows slide the thumb, Home goes back, and End, Enter or Space confirms at once: a bubbling "confirm". */
 export function attachSliderButton(button) {
     return listen(button, "keydown", (event) => {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(button))
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (button.disabled) return;
         const position = number(button, "aria-valuenow", 0);
         const step = number(button, "data-step", 10);
         let next;
-        if (event.key === "ArrowRight") next = position + step;
-        else if (event.key === "ArrowLeft") next = position - step;
+        if (key === "ArrowRight") next = position + step;
+        else if (key === "ArrowLeft") next = position - step;
         else if (event.key === "Home") next = 0;
         else if (event.key === "End" || event.key === "Enter" || event.key === " ") next = 100;
         else return;
@@ -109,6 +113,10 @@ export function attachPinInput(root) {
             publish();
         }),
         listen(root, "keydown", (event) => {
+            // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+            let key = event.key;
+            if ((key === "ArrowLeft" || key === "ArrowRight") && isRtl(event.target))
+                key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
             const all = inputs();
             const index = all.indexOf(event.target);
             if (index < 0) return;
@@ -119,8 +127,8 @@ export function attachPinInput(root) {
                     all[index - 1].focus();
                 } else event.target.value = "";
                 publish();
-            } else if (event.key === "ArrowLeft" && index > 0) all[index - 1].focus();
-            else if (event.key === "ArrowRight" && index < all.length - 1) all[index + 1].focus();
+            } else if (key === "ArrowLeft" && index > 0) all[index - 1].focus();
+            else if (key === "ArrowRight" && index < all.length - 1) all[index + 1].focus();
         }),
     ];
     return () => stops.forEach((stop) => stop());
@@ -129,14 +137,22 @@ export function attachPinInput(root) {
 /** role="scrollbar": moves aria-valuenow and reports a bubbling "change". What scrolls is the consumer's. */
 export function attachScrollBar(root) {
     return listen(root, "keydown", (event) => {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            root.getAttribute("aria-orientation") === "horizontal" &&
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            isRtl(root)
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         const min = number(root, "aria-valuemin", 0);
         const max = number(root, "aria-valuemax", 100);
         const step = number(root, "data-step", 1);
         const pageStep = number(root, "data-page-step", 10);
         const value = number(root, "aria-valuenow", min);
         let next;
-        if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = value - step;
-        else if (event.key === "ArrowDown" || event.key === "ArrowRight") next = value + step;
+        if (event.key === "ArrowUp" || key === "ArrowLeft") next = value - step;
+        else if (event.key === "ArrowDown" || key === "ArrowRight") next = value + step;
         else if (event.key === "PageUp") next = value - pageStep;
         else if (event.key === "PageDown") next = value + pageStep;
         else if (event.key === "Home") next = min;

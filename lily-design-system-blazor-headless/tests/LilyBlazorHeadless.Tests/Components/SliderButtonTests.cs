@@ -7,6 +7,9 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class SliderButtonTests : TestContext
 {
+    // The first left or right arrow imports the direction module.
+    public SliderButtonTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {
@@ -106,6 +109,18 @@ public class SliderButtonTests : TestContext
         Press(cut, "End");
         Press(cut, "ArrowRight");
         Assert.Equal(0, _confirms);
+        Assert.Equal("0", Now(cut));
+    }
+
+    [Fact]
+    public void Right_to_left_swaps_the_left_and_right_arrows()
+    {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.Headless/direction.js").Setup<bool>("isRtl", _ => true).SetResult(true);
+        var cut = Make();
+        Press(cut, "ArrowLeft");
+        Assert.Equal("10", Now(cut));
+        Press(cut, "ArrowRight");
         Assert.Equal("0", Now(cut));
     }
 }

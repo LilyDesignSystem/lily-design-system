@@ -1,3 +1,4 @@
+import { fireEvent } from "@testing-library/svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -300,5 +301,19 @@ describe("FileTree", () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+});
+
+describe("FileTree in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        const { item } = setup();
+        const docs = item("docs");
+        docs.style.direction = "rtl";
+        docs.focus();
+        await fireEvent.keyDown(docs, { key: "ArrowLeft" });
+        expect(docs.getAttribute("aria-expanded")).toBe("true");
+        await fireEvent.keyDown(docs, { key: "ArrowRight" });
+        expect(docs.getAttribute("aria-expanded")).toBe("false");
     });
 });

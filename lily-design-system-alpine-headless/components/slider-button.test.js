@@ -19,6 +19,15 @@ describe("SliderButton", () => {
         expect(el().classList.contains("slider-button")).toBe(true);
     });
 
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    it("swaps the left and right arrows in right-to-left", async () => {
+        await mount("slider-button");
+        el().style.direction = "rtl";
+        await press(el(), "ArrowLeft");
+        expect(now()).toBe("10");
+        await press(el(), "ArrowRight");
+        expect(now()).toBe("0");
+    });
     it("is a button with role slider at 0 of 100", async () => {
         await mount("slider-button");
         expect(el().getAttribute("type")).toBe("button");

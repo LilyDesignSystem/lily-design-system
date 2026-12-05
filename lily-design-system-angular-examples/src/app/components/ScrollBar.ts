@@ -60,7 +60,15 @@ export class ScrollBar implements OnInit {
     }
 
     protected onKeydown(event: KeyboardEvent): void {
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            this.orientation() === "horizontal" &&
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowUp":
             case "ArrowLeft":
                 this.value.set(this.clamp(this.value() - this.step()));

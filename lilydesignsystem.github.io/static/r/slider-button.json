@@ -17,6 +17,7 @@
     "Tab: Focus the slider button",
     "Arrow Right: Move slider toward completion",
     "Arrow Left: Move slider toward start",
+    "Right-to-left (the computed `direction`): Arrow Left and Arrow Right swap",
     "Enter: Activate immediately (accessibility fallback)"
   ],
   "props": [

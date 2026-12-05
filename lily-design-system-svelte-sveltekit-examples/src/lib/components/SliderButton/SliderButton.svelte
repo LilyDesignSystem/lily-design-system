@@ -87,7 +87,14 @@
 
     function onkeydown(event: KeyboardEvent) {
         if (disabled) return;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
                 moveTo(position + step);
                 break;

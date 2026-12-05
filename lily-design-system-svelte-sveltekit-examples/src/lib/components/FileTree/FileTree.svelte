@@ -146,7 +146,14 @@
         const index = visible.indexOf(item);
         const expanded = item.getAttribute("aria-expanded");
 
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(item).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowDown":
                 event.preventDefault();
                 focusItem(visible[Math.min(index + 1, visible.length - 1)]);

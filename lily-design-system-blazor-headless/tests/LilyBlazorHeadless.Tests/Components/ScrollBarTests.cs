@@ -7,6 +7,9 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class ScrollBarTests : TestContext
 {
+    // The first left or right arrow imports the direction module.
+    public ScrollBarTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {
@@ -131,5 +134,23 @@ public class ScrollBarTests : TestContext
         Press(cut, "a");
         Assert.Null(reported);
         Assert.Equal("20", Now(cut));
+    }
+
+    [Fact]
+    public void Right_to_left_swaps_the_arrows_of_a_horizontal_bar_only()
+    {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.Headless/direction.js").Setup<bool>("isRtl", _ => true).SetResult(true);
+        var cut = RenderComponent<ScrollBar>(p => p
+            .Add(x => x.Label, "Scroll")
+            .Add(x => x.Value, 20)
+            .Add(x => x.Orientation, "horizontal"));
+        Press(cut, "ArrowLeft");
+        Assert.Equal("21", Now(cut));
+        Press(cut, "ArrowRight");
+        Assert.Equal("20", Now(cut));
+        var vertical = Bar(20);
+        Press(vertical, "ArrowLeft");
+        Assert.Equal("19", Now(vertical));
     }
 }

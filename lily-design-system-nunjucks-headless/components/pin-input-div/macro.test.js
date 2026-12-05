@@ -78,3 +78,17 @@ describe("pin-input-div keys", () => {
         expect(document.activeElement).toBe(one);
     });
 });
+
+describe("pin-input-div in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    it("swaps the left and right arrows", () => {
+        const { document } = render("pin-input-div", { label: "Code", length: 3 });
+        autoInit(document);
+        const [one, two] = document.querySelectorAll("input");
+        one.style.direction = two.style.direction = "rtl";
+        on(one).press("ArrowLeft");
+        expect(document.activeElement).toBe(two);
+        on(two).press("ArrowRight");
+        expect(document.activeElement).toBe(one);
+    });
+});

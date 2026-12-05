@@ -84,3 +84,24 @@ describe("ScrollBar — scrollbar semantics and keys", () => {
         expect(press("a").defaultPrevented).toBe(false);
     });
 });
+
+describe("ScrollBar in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", () => {
+        const fire = (el: Element, key: string) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+            );
+        const fixture = TestBed.createComponent(ScrollBar);
+        fixture.componentRef.setInput("orientation", "horizontal");
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector("div.scroll-bar") as HTMLElement;
+        el.style.direction = "rtl";
+        fire(el, "ArrowLeft");
+        fixture.detectChanges();
+        expect(el.getAttribute("aria-valuenow")).toBe("1");
+        fire(el, "ArrowRight");
+        fixture.detectChanges();
+        expect(el.getAttribute("aria-valuenow")).toBe("0");
+    });
+});

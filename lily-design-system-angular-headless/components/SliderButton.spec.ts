@@ -91,3 +91,23 @@ describe("SliderButton keyboard", () => {
         expect(now()).toBe("0");
     });
 });
+
+describe("SliderButton in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", () => {
+        const fire = (el: Element, key: string) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+            );
+        const fixture = TestBed.createComponent(SliderButton);
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector("button.slider-button") as HTMLElement;
+        el.style.direction = "rtl";
+        fire(el, "ArrowLeft");
+        fixture.detectChanges();
+        expect(el.getAttribute("aria-valuenow")).toBe("10");
+        fire(el, "ArrowRight");
+        fixture.detectChanges();
+        expect(el.getAttribute("aria-valuenow")).toBe("0");
+    });
+});

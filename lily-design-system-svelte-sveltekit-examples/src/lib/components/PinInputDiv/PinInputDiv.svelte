@@ -164,6 +164,13 @@
     function handleKeydown(index: number, event: KeyboardEvent): void {
         const target = event.target as HTMLInputElement;
 
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.target as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (event.key === "Backspace") {
             if (!target.value && index > 0) {
                 // If current input is empty, move focus to previous and clear it
@@ -173,10 +180,10 @@
                 // Clear current input
                 digits[index] = "";
             }
-        } else if (event.key === "ArrowLeft" && index > 0) {
+        } else if (key === "ArrowLeft" && index > 0) {
             // Navigate to previous input
             inputRefs[index - 1]?.focus();
-        } else if (event.key === "ArrowRight" && index < length - 1) {
+        } else if (key === "ArrowRight" && index < length - 1) {
             // Navigate to next input
             inputRefs[index + 1]?.focus();
         }

@@ -29,6 +29,16 @@ describe("PinInputDiv", () => {
         expect(el().classList.contains("pin-input-div")).toBe(true);
     });
 
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    it("swaps the left and right arrows in right-to-left", async () => {
+        await mount("pin-input-div");
+        for (const box of boxes()) box.style.direction = "rtl";
+        boxes()[0].focus();
+        await press(boxes()[0], "ArrowLeft");
+        expect(document.activeElement).toBe(boxes()[1]);
+        await press(boxes()[1], "ArrowRight");
+        expect(document.activeElement).toBe(boxes()[0]);
+    });
     it("is a group of numeric single-character inputs", async () => {
         await mount("pin-input-div");
         expect(el().getAttribute("role")).toBe("group");

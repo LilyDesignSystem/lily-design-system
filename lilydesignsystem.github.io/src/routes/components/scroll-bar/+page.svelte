@@ -96,6 +96,7 @@
     <ul>
       <li>Arrow Up / Arrow Left: Scroll backward (decrease value) by <code>step</code></li>
       <li>Arrow Down / Arrow Right: Scroll forward (increase value) by <code>step</code></li>
+      <li>Right-to-left (the computed <code>direction</code>), horizontal only: Arrow Left and Arrow Right swap</li>
       <li>Page Up: Scroll backward by <code>pageStep</code></li>
       <li>Page Down: Scroll forward by <code>pageStep</code></li>
       <li>Home: Scroll to the beginning (minimum value)</li>

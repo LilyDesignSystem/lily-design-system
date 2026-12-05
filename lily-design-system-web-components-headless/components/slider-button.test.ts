@@ -113,3 +113,22 @@ describe("SliderButton follows its attributes (P50-T28)", () => {
         expect(button.disabled).toBe(false);
     });
 });
+
+describe("SliderButton in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", () => {
+        const fire = (el: Element, key: string) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+            );
+        document.body.innerHTML = '<lily-slider-button label="Confirm"></lily-slider-button>';
+        const el = document.querySelector("button") as HTMLElement;
+        el.style.direction = "rtl";
+        const start = Number(el.getAttribute("aria-valuenow"));
+        fire(el, "ArrowLeft");
+        const left = Number(el.getAttribute("aria-valuenow"));
+        expect(left).toBeGreaterThan(start);
+        fire(el, "ArrowRight");
+        expect(Number(el.getAttribute("aria-valuenow"))).toBe(start);
+    });
+});

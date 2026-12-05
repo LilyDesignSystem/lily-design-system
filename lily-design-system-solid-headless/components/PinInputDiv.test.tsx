@@ -213,3 +213,17 @@ describe("no English default", () => {
         expect(inputs[0].value).toBe("");
     });
 });
+
+describe("PinInputDiv in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(() => <Subject label="PIN" />);
+        const inputs = [...document.querySelectorAll<HTMLInputElement>(".pin-input-div input")];
+        for (const input of inputs) input.style.direction = "rtl";
+        inputs[0].focus();
+        await fireEvent.keyDown(inputs[0], { key: "ArrowLeft" });
+        expect(document.activeElement).toBe(inputs[1]);
+        await fireEvent.keyDown(inputs[1], { key: "ArrowRight" });
+        expect(document.activeElement).toBe(inputs[0]);
+    });
+});

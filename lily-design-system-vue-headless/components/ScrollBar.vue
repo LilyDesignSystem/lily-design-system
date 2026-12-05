@@ -101,7 +101,15 @@ function clamp(v: number): number {
 }
 
 function onkeydown(event: KeyboardEvent) {
-    switch (event.key) {
+    // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+    let key = event.key;
+    if (
+        props.orientation === "horizontal" &&
+        (key === "ArrowLeft" || key === "ArrowRight") &&
+        getComputedStyle(event.currentTarget as Element).direction === "rtl"
+    )
+        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+    switch (key) {
         case "ArrowUp":
         case "ArrowLeft":
             modelValue.value = clamp(modelValue.value - props.step);

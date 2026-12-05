@@ -117,3 +117,18 @@ describe("ScrollBar", () => {
         expect(handled.defaultPrevented).toBe(true);
     });
 });
+
+describe("ScrollBar in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(Subject, {
+            props: { label: "Scroll", orientation: "horizontal", children: textSnippet("thumb") },
+        });
+        const bar = screen.getByRole("scrollbar");
+        bar.style.direction = "rtl";
+        await fireEvent.keyDown(bar, { key: "ArrowLeft" });
+        expect(bar.getAttribute("aria-valuenow")).toBe("1");
+        await fireEvent.keyDown(bar, { key: "ArrowRight" });
+        expect(bar.getAttribute("aria-valuenow")).toBe("0");
+    });
+});

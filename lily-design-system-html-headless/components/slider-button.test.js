@@ -93,3 +93,19 @@ describe("SliderButton keyboard", function () {
         expect(await now()).toBe("0");
     });
 });
+
+// The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+describe("SliderButton in right-to-left", function () {
+    it("swaps the left and right arrows", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "slider-button.html"));
+        await browser.execute(() => {
+            document.documentElement.dir = "rtl";
+            const el = document.querySelector(".slider-button");
+            el.focus();
+        });
+        await browser.keys("ArrowLeft");
+        expect(await (await $(".slider-button")).getAttribute("aria-valuenow")).toBe("10");
+        await browser.keys("ArrowRight");
+        expect(await (await $(".slider-button")).getAttribute("aria-valuenow")).toBe("0");
+    });
+});

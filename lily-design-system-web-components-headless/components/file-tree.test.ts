@@ -233,3 +233,22 @@ describe("FileTree", () => {
         expect(stops[0]).not.toBe(item("index"));
     });
 });
+
+describe("FileTree in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", () => {
+        const fire = (el: Element, key: string) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+            );
+        setup();
+        const item = (id: string) => document.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
+        const docs = item("docs");
+        docs.style.direction = "rtl";
+        docs.focus();
+        fire(docs, "ArrowLeft");
+        expect(docs.getAttribute("aria-expanded")).toBe("true");
+        fire(docs, "ArrowRight");
+        expect(docs.getAttribute("aria-expanded")).toBe("false");
+    });
+});

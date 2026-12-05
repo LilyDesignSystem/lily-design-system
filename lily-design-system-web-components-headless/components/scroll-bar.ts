@@ -118,7 +118,15 @@ export class ScrollBar extends HTMLElement {
 
     #onKeydown = (event: KeyboardEvent): void => {
         let next: number;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            this.getAttribute("aria-orientation") === "horizontal" &&
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(this).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowUp":
             case "ArrowLeft":
                 next = this.#value - this.#step;

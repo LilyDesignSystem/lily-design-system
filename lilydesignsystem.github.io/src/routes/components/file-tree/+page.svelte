@@ -93,6 +93,7 @@
       <li>ArrowDown / ArrowUp: next / previous visible item (no wrap)</li>
       <li>ArrowRight: on a closed folder opens it; on an open folder moves to its first child</li>
       <li>ArrowLeft: on an open folder closes it; otherwise moves to the parent folder</li>
+      <li>Right-to-left (the computed <code>direction</code>): ArrowLeft and ArrowRight swap</li>
       <li>Home / End: first / last visible item</li>
       <li><code>*</code>: expands all closed sibling folders at the focused level</li>
       <li>Printable characters: typeahead to the next visible item whose text starts with the typed characters</li>

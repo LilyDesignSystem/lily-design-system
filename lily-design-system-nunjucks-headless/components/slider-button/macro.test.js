@@ -46,3 +46,17 @@ describe("slider-button keys", () => {
         expect(confirmed).toBe(1);
     });
 });
+
+describe("slider-button in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    it("swaps the left and right arrows", () => {
+        const { document } = render("slider-button", { label: "Confirm" });
+        autoInit(document);
+        const el = document.querySelector(".slider-button");
+        el.style.direction = "rtl";
+        on(el).press("ArrowLeft");
+        expect(el.getAttribute("aria-valuenow")).toBe("10");
+        on(el).press("ArrowRight");
+        expect(el.getAttribute("aria-valuenow")).toBe("0");
+    });
+});

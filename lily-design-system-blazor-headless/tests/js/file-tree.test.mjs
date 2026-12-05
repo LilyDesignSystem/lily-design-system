@@ -183,3 +183,14 @@ test("dispose removes listeners", () => {
     key(item("src"), "ArrowDown");
     assert.equal(document.activeElement, item("src"));
 });
+
+// The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+test("right-to-left swaps the left and right arrows", () => {
+    const { item, focus, key } = setup();
+    item("docs").style.direction = "rtl";
+    focus(item("docs"));
+    key(item("docs"), "ArrowLeft");
+    assert.equal(item("docs").getAttribute("aria-expanded"), "true");
+    key(item("docs"), "ArrowRight");
+    assert.equal(item("docs").getAttribute("aria-expanded"), "false");
+});

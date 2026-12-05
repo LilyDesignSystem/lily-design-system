@@ -123,6 +123,13 @@ export class PinInputDiv implements OnInit {
     protected onKeydown(index: number, event: KeyboardEvent): void {
         const target = event.target as HTMLInputElement;
         const refs = this.inputs();
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.target as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (event.key === "Backspace") {
             if (!target.value && index > 0) {
                 refs[index - 1]?.nativeElement.focus();
@@ -130,9 +137,9 @@ export class PinInputDiv implements OnInit {
             } else {
                 this.digits.update((d) => d.map((c, i) => (i === index ? "" : c)));
             }
-        } else if (event.key === "ArrowLeft" && index > 0) {
+        } else if (key === "ArrowLeft" && index > 0) {
             refs[index - 1]?.nativeElement.focus();
-        } else if (event.key === "ArrowRight" && index < this.length() - 1) {
+        } else if (key === "ArrowRight" && index < this.length() - 1) {
             refs[index + 1]?.nativeElement.focus();
         }
     }

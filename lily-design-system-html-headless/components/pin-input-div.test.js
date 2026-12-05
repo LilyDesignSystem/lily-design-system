@@ -103,3 +103,25 @@ describe("PinInputDiv keyboard", function () {
         expect(await vals()).toEqual(["", "", "", ""]);
     });
 });
+
+// The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+describe("PinInputDiv in right-to-left", function () {
+    it("swaps the left and right arrows", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "pin-input-div.html"));
+        await browser.execute(() => {
+            document.documentElement.dir = "rtl";
+            const el = document.querySelector(".pin-input-div input");
+            el.focus();
+        });
+        const focused = () =>
+            browser.execute(() =>
+                [...document.querySelectorAll(".pin-input-div input")].indexOf(
+                    document.activeElement,
+                ),
+            );
+        await browser.keys("ArrowLeft");
+        expect(await focused()).toBe(1);
+        await browser.keys("ArrowRight");
+        expect(await focused()).toBe(0);
+    });
+});

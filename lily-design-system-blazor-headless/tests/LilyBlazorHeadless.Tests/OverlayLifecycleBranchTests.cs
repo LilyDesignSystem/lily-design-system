@@ -241,6 +241,41 @@ public class OverlayLifecycleBranchTests : TestContext
         Assert.True(dialogNested);
     }
 
+    // A module whose own disposal finds the circuit gone, as the direction module's can.
+    private sealed class GoneModule : IJSObjectReference
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) => ValueTask.FromResult(default(TValue)!);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            ValueTask.FromResult(default(TValue)!);
+
+        public ValueTask DisposeAsync() => throw new JSDisconnectedException("disconnected");
+    }
+
+#pragma warning disable BL0016
+    private sealed class GoneJsRuntime : IJSRuntime
+    {
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
+            ValueTask.FromResult((TValue)(object)new GoneModule());
+    }
+#pragma warning restore BL0016
+
+    [Fact]
+    public async Task A_direction_module_is_dropped_quietly_when_the_circuit_has_gone()
+    {
+        using var ctx = new TestContext();
+        ctx.Services.AddSingleton<IJSRuntime>(new GoneJsRuntime());
+        var bar = ctx.RenderComponent<ScrollBar>(p => p.Add(x => x.Label, "Scroll").Add(x => x.Orientation, "horizontal"));
+
+        // The first right-to-left question asks isRtl of this runtime's module, which answers false.
+        var asked = bar.Find(".scroll-bar").KeyDownAsync(new Microsoft.AspNetCore.Components.Web.KeyboardEventArgs { Key = "ArrowLeft" });
+        await asked;
+        await bar.Instance.DisposeAsync();
+    }
+
     [Fact]
     public async Task Disconnecting_JSRuntime_is_ignored_on_dispose_across_components()
     {

@@ -92,6 +92,7 @@
       <li>Tab: Focus the slider button</li>
       <li>Arrow Right: Move slider toward completion</li>
       <li>Arrow Left: Move slider toward start</li>
+      <li>Right-to-left (the computed <code>direction</code>): Arrow Left and Arrow Right swap</li>
       <li>Enter: Activate immediately (accessibility fallback)</li>
     </ul>
     <h3>Props</h3>

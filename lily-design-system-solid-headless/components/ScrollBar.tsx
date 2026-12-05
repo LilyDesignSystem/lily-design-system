@@ -135,7 +135,15 @@ export default function ScrollBar(props: ScrollBarProps) {
 
     function handleKeyDown(event: KeyboardEvent & { currentTarget: HTMLDivElement }) {
         let next: number;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            p.orientation === "horizontal" &&
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowUp":
             case "ArrowLeft":
                 next = clamp(value() - p.step);

@@ -179,3 +179,21 @@ describe("PinInputDiv follows its attributes (P50-T28)", () => {
         expect(inputs().every((i) => i.disabled)).toBe(true);
     });
 });
+
+describe("PinInputDiv in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", () => {
+        const fire = (el: Element, key: string) =>
+            el.dispatchEvent(
+                new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+            );
+        document.body.innerHTML = '<lily-pin-input-div label="PIN"></lily-pin-input-div>';
+        const inputs = [...document.querySelectorAll<HTMLInputElement>("input")];
+        for (const input of inputs) input.style.direction = "rtl";
+        inputs[0].focus();
+        fire(inputs[0], "ArrowLeft");
+        expect(document.activeElement).toBe(inputs[1]);
+        fire(inputs[1], "ArrowRight");
+        expect(document.activeElement).toBe(inputs[0]);
+    });
+});

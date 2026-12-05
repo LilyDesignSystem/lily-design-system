@@ -214,3 +214,20 @@ describe("FileTree", function () {
         expect(stops[0]).not.toBe("index");
     });
 });
+
+// The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+describe("FileTree in right-to-left", function () {
+    it("swaps the left and right arrows", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "file-tree.html"));
+        await browser.execute(() => {
+            document.documentElement.dir = "rtl";
+            const el = document.querySelector('[data-id="docs"]');
+            el.focus();
+        });
+        const docs = await $('[data-id="docs"]');
+        await browser.keys("ArrowLeft");
+        expect(await docs.getAttribute("aria-expanded")).toBe("true");
+        await browser.keys("ArrowRight");
+        expect(await docs.getAttribute("aria-expanded")).toBe("false");
+    });
+});

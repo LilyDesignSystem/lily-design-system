@@ -1,3 +1,4 @@
+import { fireEvent } from "./test-utils";
 import { render, screen } from "@solidjs/testing-library";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
@@ -121,5 +122,18 @@ describe("SliderButton", () => {
         await user.keyboard("{ArrowRight}{End}");
         expect(slider.getAttribute("aria-valuenow")).toBe("0");
         expect(onConfirm).not.toHaveBeenCalled();
+    });
+});
+
+describe("SliderButton in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(() => <Subject label="Confirm" />);
+        const slider = screen.getByRole("slider");
+        slider.style.direction = "rtl";
+        await fireEvent.keyDown(slider, { key: "ArrowLeft" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("10");
+        await fireEvent.keyDown(slider, { key: "ArrowRight" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("0");
     });
 });

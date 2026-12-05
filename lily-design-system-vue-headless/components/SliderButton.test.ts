@@ -82,3 +82,16 @@ describe("SliderButton", () => {
         expect(emitted().confirm).toBeUndefined();
     });
 });
+
+describe("SliderButton in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        render(Subject, { props: { label: "Confirm" } });
+        const slider = screen.getByRole("slider");
+        slider.style.direction = "rtl";
+        await fireEvent.keyDown(slider, { key: "ArrowLeft" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("10");
+        await fireEvent.keyDown(slider, { key: "ArrowRight" });
+        expect(slider.getAttribute("aria-valuenow")).toBe("0");
+    });
+});

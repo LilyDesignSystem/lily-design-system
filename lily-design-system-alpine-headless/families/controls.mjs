@@ -208,6 +208,15 @@ export default {
         extra: `${press}
 const now = () => el().getAttribute("aria-valuenow");`,
         test: `
+  // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+  it("swaps the left and right arrows in right-to-left", async () => {
+    await mount("slider-button");
+    el().style.direction = "rtl";
+    await press(el(), "ArrowLeft");
+    expect(now()).toBe("10");
+    await press(el(), "ArrowRight");
+    expect(now()).toBe("0");
+  });
   it("is a button with role slider at 0 of 100", async () => {
     await mount("slider-button");
     expect(el().getAttribute("type")).toBe("button");
@@ -419,6 +428,15 @@ const focused = () => document.activeElement.textContent;`,
         sel: "div.scroll-bar",
         extra: `import { snippet } from "../test/mount.js";\n${press}`,
         test: `
+  // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+  it("swaps the left and right arrows in right-to-left", async () => {
+    await mount("scroll-bar", snippet("scroll-bar").replace('aria-orientation="vertical"', 'aria-orientation="horizontal"'));
+    el().style.direction = "rtl";
+    await press(el(), "ArrowLeft");
+    expect(el().getAttribute("aria-valuenow")).toBe("51");
+    await press(el(), "ArrowRight");
+    expect(el().getAttribute("aria-valuenow")).toBe("50");
+  });
   it('is a focusable role="scrollbar" reporting value and bounds', async () => {
     await mount("scroll-bar");
     expect(el().getAttribute("role")).toBe("scrollbar");

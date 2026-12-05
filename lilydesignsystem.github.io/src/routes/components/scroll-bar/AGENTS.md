@@ -38,6 +38,7 @@
 
 - Arrow Up / Arrow Left: Scroll backward (decrease value) by `step`
 - Arrow Down / Arrow Right: Scroll forward (increase value) by `step`
+- Right-to-left (the computed `direction`), horizontal only: Arrow Left and Arrow Right swap
 - Page Up: Scroll backward by `pageStep`
 - Page Down: Scroll forward by `pageStep`
 - Home: Scroll to the beginning (minimum value)

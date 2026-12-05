@@ -150,6 +150,13 @@ export class PinInputDiv extends HTMLElement {
     #onKeydown(index: number, event: KeyboardEvent): void {
         const input = event.target as HTMLInputElement;
 
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(input).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         if (event.key === "Backspace") {
             if (!input.value && index > 0) {
                 const previous = this.#inputs[index - 1];
@@ -158,9 +165,9 @@ export class PinInputDiv extends HTMLElement {
             } else {
                 input.value = "";
             }
-        } else if (event.key === "ArrowLeft" && index > 0) {
+        } else if (key === "ArrowLeft" && index > 0) {
             this.#inputs[index - 1]?.focus();
-        } else if (event.key === "ArrowRight" && index < this.#inputs.length - 1) {
+        } else if (key === "ArrowRight" && index < this.#inputs.length - 1) {
             this.#inputs[index + 1]?.focus();
         }
     }

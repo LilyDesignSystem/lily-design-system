@@ -67,7 +67,14 @@ export default function SliderButton(props: SliderButtonProps) {
 
     const handleKeyDown = (event: KeyboardEvent & { currentTarget: HTMLButtonElement }) => {
         if (p.disabled) return;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
                 event.preventDefault();
                 fireIfComplete(Math.min(100, position() + p.step));

@@ -9,6 +9,9 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class PinInputDivTests : TestContext
 {
+    // The first left or right arrow imports the direction module.
+    public PinInputDivTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
     private string? _value;
 
     private IRenderedComponent<PinInputDiv> Make(string value = "", int length = 4, bool disabled = false, Func<int, int, string>? digitLabel = null)
@@ -136,10 +139,12 @@ public class PinInputDivTests : TestContext
         Assert.Equal(2, Focused());
         Inputs(cut)[2].KeyDown(new KeyboardEventArgs { Key = "ArrowLeft" });
         Assert.Equal(1, Focused());
-        var before = JSInterop.Invocations.Count;
+        // Only the focus moves count: a left or right arrow also asks for the direction.
+        int Moves() => JSInterop.Invocations.Count(i => i.Identifier == "Blazor._internal.domWrapper.focus");
+        var before = Moves();
         Inputs(cut)[0].KeyDown(new KeyboardEventArgs { Key = "ArrowLeft" });
         Inputs(cut)[3].KeyDown(new KeyboardEventArgs { Key = "ArrowRight" });
-        Assert.Equal(before, JSInterop.Invocations.Count);
+        Assert.Equal(before, Moves());
     }
 
     [Fact]
@@ -176,5 +181,17 @@ public class PinInputDivTests : TestContext
         // Null / empty input clears digit without moving focus
         Inputs(cut)[0].TriggerEvent("oninput", new ChangeEventArgs { Value = null });
         Assert.Equal("678", _value);
+    }
+
+    [Fact]
+    public void Right_to_left_swaps_the_left_and_right_arrows()
+    {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.Headless/direction.js").Setup<bool>("isRtl", _ => true).SetResult(true);
+        var cut = Make();
+        Inputs(cut)[0].KeyDown("ArrowLeft");
+        Assert.Equal(1, Focused());
+        Inputs(cut)[1].KeyDown("ArrowRight");
+        Assert.Equal(0, Focused());
     }
 }

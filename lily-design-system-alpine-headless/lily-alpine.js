@@ -146,7 +146,14 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
                 event.preventDefault();
                 this.focusItem(to);
             };
-            switch (event.key) {
+            // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+            let key = event.key;
+            if (
+                (key === "ArrowLeft" || key === "ArrowRight") &&
+                getComputedStyle(item).direction === "rtl"
+            )
+                key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+            switch (key) {
                 case "ArrowDown":
                     return go(
                         visible[
@@ -1903,15 +1910,22 @@ export default function lily(Alpine) {
                 },
                 "@keydown"(event) {
                     const boxes = this.boxes();
+                    // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+                    let key = event.key;
+                    if (
+                        (key === "ArrowLeft" || key === "ArrowRight") &&
+                        getComputedStyle(event.target).direction === "rtl"
+                    )
+                        key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
                     if (event.key === "Backspace" && !event.target.value && i > 0) {
                         event.preventDefault();
                         boxes[i - 1].value = "";
                         boxes[i - 1].focus();
                         this.sync();
-                    } else if (event.key === "ArrowLeft" && i > 0) {
+                    } else if (key === "ArrowLeft" && i > 0) {
                         event.preventDefault();
                         boxes[i - 1].focus();
-                    } else if (event.key === "ArrowRight" && i < boxes.length - 1) {
+                    } else if (key === "ArrowRight" && i < boxes.length - 1) {
                         event.preventDefault();
                         boxes[i + 1].focus();
                     }
@@ -2363,6 +2377,14 @@ export default function lily(Alpine) {
                 return String(this.max);
             },
             "@keydown"(event) {
+                // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+                let key = event.key;
+                if (
+                    this.$el.getAttribute("aria-orientation") === "horizontal" &&
+                    (key === "ArrowLeft" || key === "ArrowRight") &&
+                    getComputedStyle(this.$el).direction === "rtl"
+                )
+                    key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
                 const moves = {
                     ArrowUp: this.value - this.step,
                     ArrowLeft: this.value - this.step,
@@ -2373,9 +2395,9 @@ export default function lily(Alpine) {
                     Home: this.min,
                     End: this.max,
                 };
-                if (!(event.key in moves)) return;
+                if (!(key in moves)) return;
                 event.preventDefault();
-                const next = Math.min(this.max, Math.max(this.min, moves[event.key]));
+                const next = Math.min(this.max, Math.max(this.min, moves[key]));
                 if (next === this.value) return;
                 this.value = next;
                 this.$dispatch("lily:change", { value: next });
@@ -2400,6 +2422,13 @@ export default function lily(Alpine) {
             },
             "@keydown"(event) {
                 if (this.$el.disabled) return;
+                // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+                let key = event.key;
+                if (
+                    (key === "ArrowLeft" || key === "ArrowRight") &&
+                    getComputedStyle(this.$el).direction === "rtl"
+                )
+                    key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
                 const targets = {
                     ArrowRight: this.position + this.step,
                     ArrowLeft: this.position - this.step,
@@ -2408,9 +2437,9 @@ export default function lily(Alpine) {
                     Enter: 100,
                     " ": 100,
                 };
-                if (!(event.key in targets)) return;
+                if (!(key in targets)) return;
                 event.preventDefault();
-                const next = targets[event.key];
+                const next = targets[key];
                 if (next >= 100) {
                     this.position = 0;
                     this.$dispatch("lily:confirm");

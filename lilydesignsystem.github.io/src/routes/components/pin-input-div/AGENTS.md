@@ -34,6 +34,7 @@
 - Backspace: clears current or moves to previous input
 - ArrowLeft: focuses previous input
 - ArrowRight: focuses next input
+- Right-to-left (the computed `direction`): ArrowLeft and ArrowRight swap
 - Tab: standard tab navigation in/out of the group
 
 ## Props

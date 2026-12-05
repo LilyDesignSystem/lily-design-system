@@ -66,10 +66,17 @@ export class SliderButton extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key === "ArrowRight") {
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.target as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (key === "ArrowRight") {
             event.preventDefault();
             this.#setValue(Math.min(100, this.#value + 10));
-        } else if (event.key === "ArrowLeft") {
+        } else if (key === "ArrowLeft") {
             event.preventDefault();
             this.#setValue(Math.max(0, this.#value - 10));
         } else if (event.key === "Enter") {

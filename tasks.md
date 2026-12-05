@@ -3226,3 +3226,13 @@ when this was written) should point here once these exist.
       "Rail navigation" section in the 65 themes, pinned by `bin/check-theme`. Not yet seen in a browser with a theme: P67-T5
       does that. Found on the way: `bin/new-component` skipped four barrels (fixed; `bin/check-barrels`).
 - [ ] **P67-T7 Screen readers (needs a person).**
+
+## Phase 68 — Right-to-left arrow keys (2026-12-05)
+
+- [x] **P68-T1 The left and right arrows follow the text direction.** In right-to-left, `file-tree`, `slider-button`,
+      `pin-input-div` and a horizontal `scroll-bar` (and the Web Components `slider`) moved the wrong way in most libraries.
+      They now swap where the element's computed `direction` is `rtl`. Verify: a right-to-left test in each library.
+      **Done 2026-12-05:** the ten web catalogs. Blazor imports `wwwroot/direction.js` on the first left or right arrow of
+      three components that needed no JavaScript before, so a strict bUnit test that presses those keys must set the module up.
+- [ ] **P68-T2 `dial` (maintainer decision).** Only the Nunjucks `dial` reverses its arrows in right-to-left. A rotary
+      control need not mirror; decide which way, then make the ten libraries agree. `tile-map` stays physical, as its docs say.

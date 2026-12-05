@@ -1,3 +1,4 @@
+import { fireEvent } from "@testing-library/vue";
 import { render, screen } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -214,5 +215,19 @@ describe("FileTree", () => {
         const stops = container.querySelectorAll("[role=treeitem][tabindex='0']");
         expect(stops).toHaveLength(1);
         expect(stops[0]).not.toBe(item("index"));
+    });
+});
+
+describe("FileTree in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    test("swaps the left and right arrows", async () => {
+        const { item } = setup();
+        const docs = item("docs");
+        docs.style.direction = "rtl";
+        docs.focus();
+        await fireEvent.keyDown(docs, { key: "ArrowLeft" });
+        expect(docs.getAttribute("aria-expanded")).toBe("true");
+        await fireEvent.keyDown(docs, { key: "ArrowRight" });
+        expect(docs.getAttribute("aria-expanded")).toBe("false");
     });
 });

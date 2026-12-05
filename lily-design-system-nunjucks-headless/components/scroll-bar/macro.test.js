@@ -55,3 +55,21 @@ describe("scroll-bar keys", () => {
         expect(seen).toEqual([55, 35, 0, 0, 100]);
     });
 });
+
+describe("scroll-bar in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl (tasks.md P68-T1).
+    it("swaps the left and right arrows", () => {
+        const { document } = render("scroll-bar", {
+            label: "Scroll",
+            orientation: "horizontal",
+            value: 50,
+        });
+        autoInit(document);
+        const el = document.querySelector(".scroll-bar");
+        el.style.direction = "rtl";
+        on(el).press("ArrowLeft");
+        expect(el.getAttribute("aria-valuenow")).toBe("51");
+        on(el).press("ArrowRight");
+        expect(el.getAttribute("aria-valuenow")).toBe("50");
+    });
+});
