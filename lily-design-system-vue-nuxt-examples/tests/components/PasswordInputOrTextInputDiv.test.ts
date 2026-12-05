@@ -16,6 +16,12 @@ describe("PasswordInputOrTextInputDiv", () => {
         expect(screen.getByRole("button", { name: "Show password" })).toBeTruthy();
     });
 
+    // aria-label kept the name right while the button showed the template's own code (tasks.md P65-T29).
+    test("the toggle button shows its label as its text", () => {
+        render(Subject, { props: { label: "Password", toggleLabel: "Show password" } });
+        expect(screen.getByRole("button").textContent?.trim()).toBe("Show password");
+    });
+
     test("toggle reveals password", async () => {
         const user: UserEvent = userEvent.setup();
         render(Subject, { props: { label: "Password" } });

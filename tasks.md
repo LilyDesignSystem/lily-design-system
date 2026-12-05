@@ -3092,10 +3092,10 @@ need a changelog entry; publishing waits for the maintainer.
       (`bin/check-vue-docs`, in bin/test and the Vue headless CI job), which also found and corrected examples with
       missing required props or components that do not exist. Left: Svelte wording in the prose of 231 docs
       ("Implementation Notes", "Deviations from Svelte", `Snippet` in the prop lists).
-- [ ] **P65-T29 Vue `password-input-or-text-input-div` shows code as its button's text.** Found 2026-12-05: the template
-      puts `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string is what the button displays (read, not
-      yet run). Check what the other catalogs show, fix, and look for the same slip in other Vue templates. Verify: a test
-      of the button's text that fails without the fix.
+- [x] **P65-T29 Vue `password-input-or-text-input-div` showed code as its button's text.** Found and fixed 2026-12-05: the
+      template put `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string was displayed; `aria-label` kept the
+      accessible name right, which is why the tests passed. It shows the label now, as React and Svelte do, with a test of the
+      button's text that failed first. No other Vue template has the slip. In the published package until the next release.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

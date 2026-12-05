@@ -105,7 +105,7 @@ const visible = ref(false);
             :aria-pressed="visible"
             @click="visible = !visible"
         >
-            :toggleLabel="toggleLabel"
+            {{ toggleLabel }}
         </button>
     </div>
 </template>

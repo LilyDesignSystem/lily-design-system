@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Vue: the password show/hide button displayed code instead of its label (tasks.md P65-T29).
 - Vue docs: the 361 Svelte usage blocks are now Vue, and `bin/check-vue-docs` type-checks every block against its component (tasks.md P65-T28; some prose still describes Svelte).
 - Examples: the Vue app no longer shows Svelte code as a component's usage (182 pages show the demo markup instead); the Vue `Button` doc no longer lists an `onclick` prop it does not have (tasks.md P65-T27; the Vue docs themselves are P65-T28).
 - Examples: the React, Vue, Angular, HTML, Nunjucks, Alpine and Blazor apps have a `/drill-nav` page, a drawer with levels, as the SvelteKit app does (tasks.md P66-T3).
