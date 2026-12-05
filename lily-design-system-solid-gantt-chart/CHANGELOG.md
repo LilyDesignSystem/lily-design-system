@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- Fixed: `criticalPath()` read an impossible date as another day (30 February finished on 2 March) and a year below 100 as 19xx. Such a date is now unscheduled, with no date put in its place, and early years are kept (tasks.md P65-T9).
 - Fixed: `criticalPath()` dropped a task's dependency on itself, so it was scheduled as critical; it is now reported in `cycle`, with whatever follows it (tasks.md P65-T8).
 - Fixed: `criticalPath()` with `lagUnit: "working-days"` and all seven days in `weekends` never returned; it now throws a `RangeError`.
 

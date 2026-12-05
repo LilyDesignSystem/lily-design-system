@@ -256,6 +256,23 @@ describe("critical-path", () => {
         expect(other.finish).toBe("2026-01-05");
     });
 
+    // tasks.md P65-T9.
+    it("an impossible day is not read as another one: the task is left out", () => {
+        const r = criticalPath([
+            t("a", "2026-02-27", "2026-02-30"),
+            t("b", "2026-02-29", "2026-03-02", { dependsOn: ["a"] }),
+            t("c", "2028-02-28", "2028-02-29", { dependsOn: ["a"] }),
+        ]);
+        expect([...r.tasks.keys()]).toEqual(["c"]);
+        expect(r.finish).toBe("2028-02-29");
+        expect(r.cycle).toEqual([]);
+    });
+
+    it("a year below 100 stays that year", () => {
+        const r = criticalPath([t("a", "0099-01-01", "0099-01-03")]);
+        expect(r.finish).toBe("0099-01-03");
+    });
+
     it("nothing scheduled: no result", () => {
         expect(criticalPath([])).toEqual({ tasks: new Map(), cycle: [], finish: null });
     });

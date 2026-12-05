@@ -2983,9 +2983,11 @@ need a changelog entry; publishing waits for the maintainer.
       is dropped). Keep it. Verify: A (on itself) and B (on A) are in `cycle`, nothing is scheduled, `finish` is null; an independent
       task still schedules.
       Done 2026-12-05: in `shared/critical-path.ts` and its copies, and in Blazor.
-- [ ] **P65-T9 Gantt dates are changed instead of refused.** Reproduced: `2026-02-30` finishes `2026-03-02`; `0099-01-01` becomes
+- [x] **P65-T9 Gantt dates are changed instead of refused.** Reproduced: `2026-02-30` finishes `2026-03-02`; `0099-01-01` becomes
       `1999-01-01`. Build the year with `setUTCFullYear` and require the parts to round-trip. Document what happens to a task with
       such a date (no fallback date). Verify: an impossible day, a leap day, a year below 100.
+      Done 2026-12-05: the task is unscheduled, as with any unreadable date; Blazor already did that. The chart components are
+      P65-T22.
 - [ ] **P65-T10 Retrying results twice throws, and the contents keep "unavailable".** Read: HTML and Nunjucks
       `patient-summary.js` allow a second retry in flight; Alpine hardcodes the contents status. One request in flight per patient;
       section and contents read one load state. Verify: two quick presses, a success, a patient switch mid-request; one result,
@@ -3027,5 +3029,9 @@ need a changelog entry; publishing waits for the maintainer.
       `TimerButtonTests.Pressing_fires_at_once_and_only_once` and `RangeFieldsetTests.The_lower_thumb_stops_at_the_upper_one`
       failed once in `bin/ci --job coverage-floor`, then passed 5 times alone and 3 times in the full suite. Likely timing under
       load (see `66a6215d4`). Verify: reproduce under load, then make each wait for what it asserts.
+
+- [ ] **P65-T22 The Gantt chart components also roll an impossible date over.** Not from the audit; read, not reproduced:
+      found while doing T9. `parseISOToEpochDay` in `GanttChart.svelte` (and its ports) uses `Date.UTC` unchecked for moves,
+      resizes, weekend shading and baseline variance. Verify: what each does with `2026-02-30` and with a year below 100.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.

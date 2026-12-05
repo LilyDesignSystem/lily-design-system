@@ -223,6 +223,21 @@ public class CriticalPathTests
         Assert.Equal("2026-01-05", other.Finish);
     }
 
+    // tasks.md P65-T9.
+    [Fact]
+    public void An_impossible_day_is_left_out_and_a_year_below_100_stays_that_year()
+    {
+        var r = CriticalPath.Compute(new[]
+        {
+            T("a", "2026-02-27", "2026-02-30"),
+            T("b", "2026-02-29", "2026-03-02", dependsOn: new[] { "a" }),
+            T("c", "2028-02-28", "2028-02-29", dependsOn: new[] { "a" }),
+        });
+        Assert.Equal(new[] { "c" }, r.Tasks.Keys.ToArray());
+        Assert.Equal("2028-02-29", r.Finish);
+        Assert.Equal("0099-01-03", CriticalPath.Compute(new[] { T("a", "0099-01-01", "0099-01-03") }).Finish);
+    }
+
     [Fact]
     public void Nothing_scheduled_gives_no_result()
     {

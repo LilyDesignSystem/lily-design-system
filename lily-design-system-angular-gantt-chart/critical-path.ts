@@ -16,7 +16,9 @@
  * - A task's own `start` is a "not earlier than" floor, so a task with no predecessors starts where it is
  *   planned and a dependency can only push a task later, never earlier.
  * - Summary rows (a task some other task names as `parentId`) take no part: only leaf tasks are scheduled.
- *   Unscheduled tasks (no dates) and dependencies on unknown ids are ignored.
+ *   Unscheduled tasks (no dates) and dependencies on unknown ids are ignored. A task whose date is not a real day
+ *   (`2026-02-30`, or text that is not `YYYY-MM-DD`) is unscheduled in the same way: no other date is put in its place,
+ *   and it has no entry in `tasks`. A closure in `unavailable` with such a date is ignored.
  * - Lag is in calendar days unless `options.lagUnit` is `"working-days"`: then a lag of N moves N working days, skipping
  *   `options.weekends` (weekday numbers, 0 = Sunday; **required**, never defaulted: weekends differ by country, and `[]` means none;
  *   omitting it throws a `RangeError`, as does naming all seven days) and the dated `options.unavailable`
@@ -60,12 +62,19 @@ export type CriticalPathResult = {
 
 const DAY = 86_400_000;
 
+/** Days since 1970-01-01, or null when `iso` is not a real calendar day written `YYYY-MM-DD`. */
 function toDay(iso: string | undefined): number | null {
     if (!iso) return null;
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
     if (!m) return null;
-    const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    return Math.round(t / DAY);
+    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    // Not Date.UTC, which reads the year 99 as 1999. An impossible day rolls over (30 February becomes 2 March), so the
+    // parts must come back as written.
+    const date = new Date(0);
+    date.setUTCFullYear(y, mo - 1, d);
+    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d)
+        return null;
+    return date.getTime() / DAY;
 }
 
 function fromDay(day: number): string {

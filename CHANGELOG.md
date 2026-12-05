@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (`gantt-chart` helpers, P65-T9):** `criticalPath()` in the TypeScript catalogs read an impossible date as another day
+  (30 February finished on 2 March) and a year below 100 as 19xx. Such a date is now unscheduled, with no date put in its
+  place, and early years are kept. Blazor already did this and has a test now.
+
 - **Fixed (`gantt-chart` helpers, all ten, P65-T8):** a task that depends on itself was not reported as a cycle: the dependency
   was dropped and the task scheduled as critical. It is now in `cycle`, with whatever follows it.
 
