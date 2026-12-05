@@ -24,7 +24,7 @@ accessibility and keyboard support. It supports toggle button semantics via the
 - `disabled`: boolean (default: false)
 - `pressed`: boolean | undefined (default: undefined) -- toggle button state
 - `label`: string (optional) -- accessible label override
-- `onclick`: callback (optional) -- click handler
+- Clicks: listen with `@click`. There is no `onclick` prop, and `:onclick` on a server-rendered page is never attached
 - `children`: Snippet -- button content
 - `...restProps`: Any additional HTML attributes
 

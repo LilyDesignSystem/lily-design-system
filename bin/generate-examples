@@ -132,6 +132,8 @@ function solidUsage(u) {
 
 function exampleFor(app, c) {
   let usage = usageFrom(libDoc[app](c));
+  // A library's own doc can hold another framework's code (the Vue docs have Svelte, tasks.md P65-T27): never show it.
+  if (usage && !fitsApp[app].includes(usage.lang)) usage = null;
   if (app === "solid") usage = solidUsage(usage);
   const cat = usageFrom(catalogDoc(c));
   if (trivial(usage) && cat && !trivial(cat) && fitsApp[app].includes(cat.lang)) usage = cat;

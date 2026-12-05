@@ -12,7 +12,7 @@
 //   disabled — boolean, default false. Whether the button is disabled.
 //   pressed — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
 //   label — string, optional. Accessible label override via aria-label.
-//   onclick — (event: MouseEvent) => void, optional. Click event handler.
+//   Clicks: listen with @click. There is no onclick prop, and :onclick on a server-rendered page is never attached.
 //   default slot. The button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
@@ -21,13 +21,13 @@
 //
 // Examples:
 //   <!-- Submit button in a form -->
-//   <Button type="submit" disabled={isSubmitting}>Submit</Button>
+//   <Button type="submit" :disabled="isSubmitting">Submit</Button>
 //
 //   <!-- Toggle button with pressed state -->
-//   <Button pressed={isBold} onclick={() => isBold = !isBold}>Bold</Button>
+//   <Button :pressed="isBold" @click="isBold = !isBold">Bold</Button>
 //
 //   <!-- Button with accessible label override -->
-//   <Button label="Close dialog" onclick={handleClose}>X</Button>
+//   <Button label="Close dialog" @click="handleClose">X</Button>
 //
 // Keyboard:
 //   - Tab: Focus the button

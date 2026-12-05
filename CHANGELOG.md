@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Examples: the Vue app no longer shows Svelte code as a component's usage (182 pages show the demo markup instead); the Vue `Button` doc no longer lists an `onclick` prop it does not have (tasks.md P65-T27; the Vue docs themselves are P65-T28).
 - Examples: the React, Vue, Angular, HTML, Nunjucks, Alpine and Blazor apps have a `/drill-nav` page, a drawer with levels, as the SvelteKit app does (tasks.md P66-T3).
 - Themes: all 65 style drill navigation: rows, arrows, link colour, and a level that slides in (mirrored for right-to-left, immediate with reduced motion) (tasks.md P66-T3).
 - Fixed: the drill navigation demonstration pages were stale (a placeholder usage example); `bin/test` now checks the generated example and docs-site pages (tasks.md P66-T7).

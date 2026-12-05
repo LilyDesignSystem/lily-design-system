@@ -3079,12 +3079,17 @@ need a changelog entry; publishing waits for the maintainer.
       variance 0; a chart range starting there skips 1 and 2 March. Blazor's moves fall back to `default` (year 1), read, not
       run. By the checked-arithmetic rule no value should be invented: choose between throwing, and treating the task as
       unscheduled with no move, as `criticalPath()` already does (P65-T9; confirm that choice too).
-- [ ] **P65-T27 The Vue example app shows Svelte code as Vue usage.** Found 2026-12-05: 182 entries in
-      `lily-design-system-vue-nuxt-examples/data/component-examples.ts` have `"lang":"svelte"` usage (`bind:open`,
-      `$state`), which a Vue reader cannot use. Find where `bin/generate-examples` takes them from (the Vue component docs,
-      probably copied from Svelte) and write Vue usage. Also check the Vue `Button` header, which documents an `onclick`
-      prop: it has none, and `:onclick` on a server-rendered page is never attached (use `@click`). Verify: a check that
-      fails when a Vue usage example is Svelte.
+- [x] **P65-T27 The Vue example app shows Svelte code as Vue usage.** Found and done 2026-12-05: 182 entries in
+      `lily-design-system-vue-nuxt-examples/data/component-examples.ts` were Svelte. The cause is the Vue component docs
+      themselves; `bin/generate-examples` filtered the shared catalog docs by language but not each library's own. It now
+      does, so those pages show the demo's HTML markup, and `bin/test` fails when a React, Vue, Angular or Solid example
+      app has Svelte usage (checked: it fails on the old data). The Vue `Button` header and doc no longer describe an
+      `onclick` prop. The docs themselves are P65-T28.
+- [ ] **P65-T28 226 Vue component docs are written in Svelte.** `lily-design-system-vue-headless/components/*.md`: 361
+      `svelte` blocks (106 files' worth use `bind:`, 26 blocks have a `<script>`), and prose naming `$bindable`,
+      `{#if}` and `Snippet`. The published package ships them. Rewrite as Vue (`v-model`, `:prop`, `@event`, slots), and
+      verify every block against its component's real props by type-checking it, so a converted example cannot name a prop
+      that is not there. Verify: a check that fails on a Svelte block in a Vue doc.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

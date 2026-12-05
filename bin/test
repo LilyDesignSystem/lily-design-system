@@ -588,6 +588,14 @@ fi
 
 "$top/bin/check-worldwide" --quiet >"$CHECKLOG" 2>&1 \
     || check_err "a single-region default (currency, weekend or English locale) is back in shipped code; run bin/check-worldwide"
+# No example app but SvelteKit's shows Svelte as its usage (tasks.md P65-T27). Every file is named: a pattern that
+# also matched no file would make grep fail even where it found one.
+grep -l '"usage":{"lang":"svelte"' \
+    "$top/lily-design-system-react-next-examples/app/data/component-examples.ts" \
+    "$top/lily-design-system-vue-nuxt-examples/data/component-examples.ts" \
+    "$top/lily-design-system-angular-examples/src/app/component-examples.ts" \
+    "$top/lily-design-system-solid-examples/src/data/component-examples.ts" >"$CHECKLOG" \
+    && check_err "an example app shows Svelte code as its own usage; run bin/generate-examples"
 "$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \
     || check_err "content is passed to a component that renders none; run bin/check-dropped-children"
 "$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \
