@@ -444,6 +444,8 @@ public class SessionTimeoutModel(now: Double) {
 
     public fun answer(asked: Int, time: Double) {
         if (asked != request || ended != null) return
+        // The deadline decides, not the tick: an answer can arrive before the tick that says the session has ended.
+        if (time >= ends) return tick(time)
         renewing = false
         if (response == "refuse") {
             refused = true

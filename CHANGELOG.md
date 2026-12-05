@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (session timeout examples, eight web apps, Swift and Kotlin, P65-T11):** an answer to "Stay signed in" that arrived
+  after the session's deadline, but before the next one-second tick, extended the expired session. The answer now compares
+  the time with the deadline and ends the session.
+
 - **Fixed (patient summary examples in HTML, Nunjucks and Alpine, P65-T10):** the contents list kept saying "unavailable" after
   the results loaded. In HTML and Nunjucks a second press of "Try again" also started a second request, whose answer threw an
   error. One request now runs at a time, and the contents list says what the section says.

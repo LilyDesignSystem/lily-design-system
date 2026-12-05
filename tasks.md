@@ -2994,9 +2994,10 @@ need a changelog entry; publishing waits for the maintainer.
       matching statuses, no uncaught error.
       Done 2026-12-05: HTML, Nunjucks and Alpine. The other six web apps already cancel the request before asking again, and
       their contents list gives no status for results.
-- [ ] **P65-T11 A late timer lets an expired session be "extended".** Read: the reply handler in Alpine and Svelte `dialog-flow`
+- [x] **P65-T11 A late timer lets an expired session be "extended".** Read: the reply handler in Alpine and Svelte `dialog-flow`
       checks only whether a tick has ended the session. Compare the time with the session's deadline in the handler; check every app.
       Verify: both orders of tick and reply at the boundary, with a controlled clock.
+      Done 2026-12-05: eight web apps and the Swift and Kotlin examples. Solid and MAUI have no session timeout.
 - [x] **P65-T12 Booking compares a local date with the UTC date.** Read: `toISOString().slice(0, 10)` in the Svelte, React, Vue,
       Angular, Alpine, HTML and Nunjucks booking pages; check Blazor, Solid and the native apps. Choose the booking's time zone and use
       its civil date for the minimum and the check; name the zone on the page if the clinic's date governs. Verify: near midnight on

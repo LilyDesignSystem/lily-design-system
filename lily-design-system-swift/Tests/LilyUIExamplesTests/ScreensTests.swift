@@ -393,6 +393,16 @@ import Testing
     #expect(model.extendedUntil == nil)
 }
 
+@MainActor @Test func anAnswerAfterTheDeadlineDoesNotExtendEvenBeforeATickSaysSo() {
+    let model = SessionTimeoutModel(now: 0)
+    model.tick(70)
+    let asked = model.staySignedIn()
+    // P65-T11: the deadline is 120, and no tick has run since 70.
+    model.answer(asked.request, at: 121)
+    #expect(model.ended == 120)
+    #expect(model.extendedUntil == nil)
+}
+
 @MainActor @Test func aRefusalKeepsTheWarningAndASuccessExtendsTheSession() {
     let model = SessionTimeoutModel(now: 0)
     model.tick(70)

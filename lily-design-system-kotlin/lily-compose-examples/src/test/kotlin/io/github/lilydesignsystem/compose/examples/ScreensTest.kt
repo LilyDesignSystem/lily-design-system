@@ -277,5 +277,11 @@ class ScreensTest {
         val (a2, _) = ok.staySignedIn()
         ok.answer(a2, 70.0)
         assertEquals(190.0, ok.extendedUntil)
+        // P65-T11: an answer at the deadline or after it, with no tick having said so, ends the session instead.
+        val late = SessionTimeoutModel(0.0)
+        val (a3, _) = late.staySignedIn()
+        late.answer(a3, 121.0)
+        assertEquals(120.0, late.ended)
+        assertNull(late.extendedUntil)
     }
 }

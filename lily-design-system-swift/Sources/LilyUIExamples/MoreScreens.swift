@@ -277,6 +277,8 @@ public struct ReferralPathwayScreen: View {
 
     public func answer(_ asked: Int, at time: Double) {
         guard asked == request, ended == nil else { return }
+        // The deadline decides, not the tick: an answer can arrive before the tick that says the session has ended.
+        guard time < ends else { return tick(time) }
         renewing = false
         if response == .refuse {
             refused = true

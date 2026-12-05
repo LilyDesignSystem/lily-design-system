@@ -127,6 +127,8 @@
         const { ok, delayMs } = RESPONSES[response];
         setTimeout(() => {
             if (asked !== request || ended !== null) return; // too late: the session ended first
+            // The deadline decides, not the tick: a late or throttled tab can run this answer before the tick that says so.
+            if (Date.now() >= sessionEnds) return tick();
             renewing = false;
             if (!ok) {
                 refused = true;

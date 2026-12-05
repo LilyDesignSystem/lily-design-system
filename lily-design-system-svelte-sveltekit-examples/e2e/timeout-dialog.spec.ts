@@ -110,3 +110,54 @@ test("Sign out ends the session at once", async ({ page }) => {
     await dialog.getByRole("button", { name: "Sign out" }).press("Enter");
     await expect(page.getByRole("alertdialog", { name: "You have been signed out" })).toBeVisible();
 });
+
+// P65-T11: a reply can arrive after the deadline and before the tick that would say so (a busy or throttled tab). Both
+// orders are run here: the page's one-second tick and the service's two-second reply are held and called by hand, and the
+// clock is moved past the deadline without calling either. Playwright's clock cannot do this: it runs the tick first.
+for (const order of [
+    ["reply", "tick"],
+    ["tick", "reply"],
+] as const) {
+    test(`P65-T11: after the deadline, ${order[0]} then ${order[1]} does not extend the session`, async ({
+        page,
+    }) => {
+        await page.addInitScript(() => {
+            let skew = 0;
+            const now = Date.now.bind(Date);
+            Date.now = () => now() + skew;
+            const ticks: (() => void)[] = [];
+            const replies: (() => void)[] = [];
+            const timeout = window.setTimeout.bind(window);
+            const interval = window.setInterval.bind(window);
+            window.setTimeout = ((fn: () => void, ms?: number, ...rest: unknown[]) =>
+                ms === 2000 ? replies.push(fn) : timeout(fn, ms, ...rest)) as typeof setTimeout;
+            window.setInterval = ((fn: () => void, ms?: number, ...rest: unknown[]) =>
+                ms === 1000 ? ticks.push(fn) : interval(fn, ms, ...rest)) as typeof setInterval;
+            Object.assign(window, {
+                held: {
+                    advance: (ms: number) => (skew += ms),
+                    forget: () => replies.splice(0),
+                    reply: () => replies.splice(0).forEach((f) => f()),
+                    tick: () => ticks.forEach((f) => f()),
+                },
+            });
+        });
+        const held = (call: string) => page.evaluate(`window.held.${call}`);
+        await page.goto("/dialog-flow");
+        await expect(page.locator("[data-session-ready]")).toBeAttached();
+        await page.getByLabel("The service will").selectOption("accept");
+        await held("advance(61000)");
+        await held("tick()");
+        const warning = page.getByRole("alertdialog", { name: "You will be signed out soon" });
+        await expect(warning).toBeVisible();
+        await held("forget()");
+        await warning.getByRole("button", { name: "Stay signed in" }).press("Enter");
+        await held("advance(60000)"); // the deadline has passed and nothing has noticed yet
+        for (const step of order) await held(`${step}()`);
+        await expect(
+            page.getByRole("alertdialog", { name: "You have been signed out" }),
+        ).toBeVisible();
+        await expect(warning).toHaveCount(0);
+        await expect(page.locator(".session-timeout-status")).toHaveText("");
+    });
+}

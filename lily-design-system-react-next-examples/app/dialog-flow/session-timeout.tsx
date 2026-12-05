@@ -126,6 +126,8 @@ export default function SessionTimeoutExample() {
         const { ok, delayMs } = RESPONSES[s.response];
         setTimeout(() => {
             if (asked !== s.request || s.ended !== null) return; // too late: the session ended first
+            // The deadline decides, not the tick: a late or throttled tab can run this answer before the tick that says so.
+            if (Date.now() >= s.sessionEnds) return tick();
             if (!ok) return update({ renewing: false, refused: true, announcement: t.refused });
             const now = Date.now();
             update({

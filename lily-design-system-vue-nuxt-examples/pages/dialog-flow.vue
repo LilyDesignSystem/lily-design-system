@@ -110,6 +110,8 @@ function staySignedIn() {
     const { ok, delayMs } = RESPONSES[response.value];
     setTimeout(() => {
         if (asked !== request || ended.value !== null) return; // too late: the session ended first
+        // The deadline decides, not the tick: a late or throttled tab can run this answer before the tick that says so.
+        if (Date.now() >= sessionEnds.value) return tick();
         renewing.value = false;
         if (!ok) {
             refused.value = true;

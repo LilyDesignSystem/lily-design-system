@@ -89,6 +89,8 @@ export default (Alpine) =>
             const [accepted, after] = RESPONSES[this.response];
             setTimeout(() => {
                 if (asked !== this.request || this.ended !== null) return; // too late: the session ended first
+                // The deadline decides, not the tick: a late or throttled tab can run this answer before the tick that says so.
+                if (Date.now() >= this.ends) return this.tick();
                 this.renewing = false;
                 if (!accepted) {
                     this.refused = true;
