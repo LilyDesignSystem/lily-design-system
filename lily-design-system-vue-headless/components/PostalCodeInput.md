@@ -24,27 +24,16 @@ This component is useful in address forms, checkout flows, shipping calculators,
 
 ## Usage
 
-```svelte
-<PostalCodeInput
-  label="Postal code"
-  bind:value
-/>
+```vue
+<PostalCodeInput label="Postal code" v-model="value" />
 ```
 
-```svelte
-<PostalCodeInput
-  label="ZIP code"
-  bind:value={zipCode}
-  required={true}
-/>
+```vue
+<PostalCodeInput label="ZIP code" v-model="zipCode" :required="true" />
 ```
 
-```svelte
-<PostalCodeInput
-  label="Postcode"
-  bind:value={postcode}
-  placeholder="SW1A 1AA"
-/>
+```vue
+<PostalCodeInput label="Postcode" v-model="postcode" placeholder="SW1A 1AA" />
 ```
 
 ## Keyboard Interactions

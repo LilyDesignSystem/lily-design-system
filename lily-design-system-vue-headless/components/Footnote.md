@@ -18,11 +18,11 @@ This component renders as a semantic `<aside>` element with `role="note"`, givin
 
 ## Usage
 
-```svelte
+```vue
 <Footnote id="fn1">Source: Example et al., 2024</Footnote>
 ```
 
-```svelte
+```vue
 <!-- In-page link from main content to footnote -->
 <p>This claim is supported by research.<a href="#fn1"><sup>1</sup></a></p>
 

@@ -21,18 +21,12 @@ The component renders as a `<span>` element with an accessible label, making the
 
 ## Usage
 
-```svelte
-<RedAmberGreenView
-  label="Project status"
-  value="green"
-/>
+```vue
+<RedAmberGreenView label="Project status" value="green" />
 ```
 
-```svelte
-<RedAmberGreenView
-  label="Health check"
-  value={status}
-/>
+```vue
+<RedAmberGreenView label="Health check" :value="status" />
 ```
 
 ## Keyboard Interactions

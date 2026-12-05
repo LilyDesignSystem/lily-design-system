@@ -22,13 +22,13 @@ This headless component renders a `<fieldset>` containing two native `<input typ
 
 ## Usage
 
-```svelte
+```vue
 <DateRange
   label="Trip dates"
-  startLabel="Departure"
-  endLabel="Return"
-  bind:start
-  bind:end
+  start-label="Departure"
+  end-label="Return"
+  v-model:start="start"
+  v-model:end="end"
 />
 ```
 

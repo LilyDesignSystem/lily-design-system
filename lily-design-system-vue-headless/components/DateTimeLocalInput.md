@@ -24,29 +24,21 @@ This component is useful for scheduling interfaces, event creation forms, appoin
 
 ## Usage
 
-```svelte
-<DateTimeLocalInput
-  label="Event start"
-  bind:value
-/>
+```vue
+<DateTimeLocalInput label="Event start" v-model="value" />
 ```
 
-```svelte
+```vue
 <DateTimeLocalInput
   label="Appointment"
-  bind:value
+  v-model="value"
   min="2024-01-01T08:00"
   max="2024-12-31T18:00"
 />
 ```
 
-```svelte
-<DateTimeLocalInput
-  label="Departure time"
-  bind:value
-  required
-  disabled={isLocked}
-/>
+```vue
+<DateTimeLocalInput label="Departure time" v-model="value" required :disabled="isLocked" />
 ```
 
 ## Keyboard Interactions

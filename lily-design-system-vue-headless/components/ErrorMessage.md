@@ -17,14 +17,14 @@ The component renders a `<p>` element with `role="alert"`, making it an assertiv
 
 ## Usage
 
-```svelte
+```vue
 <ErrorMessage>Password is required</ErrorMessage>
 ```
 
-```svelte
-{#if error}
-  <ErrorMessage>{error}</ErrorMessage>
-{/if}
+```vue
+<template v-if="error">
+  <ErrorMessage>{{ error }}</ErrorMessage>
+</template>
 ```
 
 ## Keyboard Interactions

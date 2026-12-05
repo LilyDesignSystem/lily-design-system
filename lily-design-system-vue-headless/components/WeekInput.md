@@ -23,19 +23,12 @@ Week inputs are useful for scheduling applications, time tracking systems, repor
 
 ## Usage
 
-```svelte
-<WeekInput
-  label="Select week"
-  bind:value
-/>
+```vue
+<WeekInput label="Select week" v-model="value" />
 ```
 
-```svelte
-<WeekInput
-  label="Report week"
-  bind:value={selectedWeek}
-  required
-/>
+```vue
+<WeekInput label="Report week" v-model="selectedWeek" required />
 ```
 
 ## Keyboard Interactions

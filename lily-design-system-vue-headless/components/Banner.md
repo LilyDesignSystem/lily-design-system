@@ -27,17 +27,12 @@ Banners may be persistent or dismissible, depending on the message's importance.
 
 ## Usage
 
-```svelte
+```vue
 <Banner>Important announcement here.</Banner>
 ```
 
-```svelte
-<Banner
-  type="warning"
-  dismissible
-  closeLabel="Dismiss"
-  onclose={handleDismiss}
->
+```vue
+<Banner type="warning" dismissible close-label="Dismiss" :onclose="handleDismiss">
   Your session will expire soon.
 </Banner>
 ```

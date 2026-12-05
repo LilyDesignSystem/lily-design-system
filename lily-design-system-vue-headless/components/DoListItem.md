@@ -4,16 +4,18 @@ A single recommended-practice item within a "Do" list. Renders a semantic `<li>`
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  import DoListItem from "./DoListItem.svelte";
+```vue
+<script setup lang="ts">
+import DoListItem from "./DoListItem.vue";
 </script>
 
-<ul aria-label="Recommended practices">
-  <DoListItem>Use descriptive alt text for images</DoListItem>
-  <DoListItem>Provide visible focus indicators</DoListItem>
-  <DoListItem>Use sufficient color contrast</DoListItem>
-</ul>
+<template>
+  <ul aria-label="Recommended practices">
+    <DoListItem>Use descriptive alt text for images</DoListItem>
+    <DoListItem>Provide visible focus indicators</DoListItem>
+    <DoListItem>Use sufficient color contrast</DoListItem>
+  </ul>
+</template>
 ```
 
 ## Props

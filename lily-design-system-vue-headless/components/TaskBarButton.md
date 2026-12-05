@@ -20,7 +20,7 @@ The component uses `<button type="button">` to avoid unintended form submissions
 
 ## Usage
 
-```svelte
+```vue
 <TaskBarButton>New Task</TaskBarButton>
 ```
 

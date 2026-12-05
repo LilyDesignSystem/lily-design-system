@@ -25,12 +25,8 @@ This component is commonly used alongside TagGroup to build tag management inter
 
 ## Usage
 
-```svelte
-<TagInputDiv
-  label="Add tag"
-  bind:value
-  onadd={(tag) => tags.push(tag)}
-/>
+```vue
+<TagInputDiv label="Add tag" v-model="value" @add="(tag) => tags.push(tag)" />
 ```
 
 ## Keyboard Interactions

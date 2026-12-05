@@ -29,42 +29,41 @@ Menu items should be placed within a container with `role="menu"` or
 
 ## Usage
 
-```svelte
-<script>
-  import MenuItem from "./MenuItem.svelte";
+```vue
+<script setup lang="ts">
+import MenuItem from "./MenuItem.vue";
 </script>
 
-<div role="menu">
-  <MenuItem>New File</MenuItem>
-  <MenuItem>Open File</MenuItem>
-  <MenuItem>Save</MenuItem>
-  <MenuItem>Exit</MenuItem>
-</div>
+<template>
+  <div role="menu">
+    <MenuItem>New File</MenuItem>
+    <MenuItem>Open File</MenuItem>
+    <MenuItem>Save</MenuItem>
+    <MenuItem>Exit</MenuItem>
+  </div>
+</template>
 ```
 
 With click handlers:
 
-```svelte
+```vue
 <div role="menu">
-  <MenuItem onclick={() => handleNew()}>New File</MenuItem>
-  <MenuItem onclick={() => handleOpen()}>Open File</MenuItem>
-  <MenuItem onclick={() => handleSave()}>Save</MenuItem>
+  <MenuItem @click="handleNew()">New File</MenuItem>
+  <MenuItem @click="handleOpen()">Open File</MenuItem>
+  <MenuItem @click="handleSave()">Save</MenuItem>
 </div>
 ```
 
 Disabled menu item:
 
-```svelte
+```vue
 <MenuItem aria-disabled="true">Paste</MenuItem>
 ```
 
 Submenu trigger:
 
-```svelte
-<MenuItem
-  aria-haspopup="true"
-  aria-expanded={submenuOpen}>Recent Files</MenuItem
->
+```vue
+<MenuItem aria-haspopup="true" :aria-expanded="submenuOpen">Recent Files</MenuItem>
 ```
 
 ## Keyboard Interactions

@@ -3086,10 +3086,16 @@ need a changelog entry; publishing waits for the maintainer.
       app has Svelte usage (checked: it fails on the old data). The Vue `Button` header and doc no longer describe an
       `onclick` prop. The docs themselves are P65-T28.
 - [ ] **P65-T28 226 Vue component docs are written in Svelte.** `lily-design-system-vue-headless/components/*.md`: 361
-      `svelte` blocks (106 files' worth use `bind:`, 26 blocks have a `<script>`), and prose naming `$bindable`,
-      `{#if}` and `Snippet`. The published package ships them. Rewrite as Vue (`v-model`, `:prop`, `@event`, slots), and
-      verify every block against its component's real props by type-checking it, so a converted example cannot name a prop
-      that is not there. Verify: a check that fails on a Svelte block in a Vue doc.
+      `svelte` blocks, and prose naming `$bindable`, `{#if}` and `Snippet`. The published package ships them. Verify: a
+      check that fails on a Svelte block in a Vue doc.
+      2026-12-05: the code is done. All 539 usage blocks are `vue` and type-check against their components
+      (`bin/check-vue-docs`, in bin/test and the Vue headless CI job), which also found and corrected examples with
+      missing required props or components that do not exist. Left: Svelte wording in the prose of 231 docs
+      ("Implementation Notes", "Deviations from Svelte", `Snippet` in the prop lists).
+- [ ] **P65-T29 Vue `password-input-or-text-input-div` shows code as its button's text.** Found 2026-12-05: the template
+      puts `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string is what the button displays (read, not
+      yet run). Check what the other catalogs show, fix, and look for the same slip in other Vue templates. Verify: a test
+      of the button's text that fails without the fix.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

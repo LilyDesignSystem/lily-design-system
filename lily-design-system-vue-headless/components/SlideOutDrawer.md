@@ -32,52 +32,56 @@ closes the drawer.
 
 ## Usage
 
-```svelte
-<script>
-  import SlideOutDrawer from "./SlideOutDrawer.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import SlideOutDrawer from "./SlideOutDrawer.vue";
 
-  let isOpen = $state(false);
+const isOpen = ref(false);
 </script>
 
-<button onclick={() => (isOpen = true)}>Open menu</button>
+<template>
+  <button @click="isOpen = true">Open menu</button>
 
-<SlideOutDrawer
-  label="Navigation menu"
-  bind:open={isOpen}
->
-  <nav>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-  </nav>
-  <button onclick={() => (isOpen = false)}>Close</button>
-</SlideOutDrawer>
+  <SlideOutDrawer
+    label="Navigation menu"
+    v-model:open="isOpen"
+  >
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button @click="isOpen = false">Close</button>
+  </SlideOutDrawer>
+</template>
 ```
 
 Settings panel:
 
-```svelte
-<script>
-  import SlideOutDrawer from "./SlideOutDrawer.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import SlideOutDrawer from "./SlideOutDrawer.vue";
 
-  let settingsOpen = $state(false);
+const settingsOpen = ref(false);
 </script>
 
-<button onclick={() => (settingsOpen = true)}>Settings</button>
+<template>
+  <button @click="settingsOpen = true">Settings</button>
 
-<SlideOutDrawer
-  label="Settings panel"
-  bind:open={settingsOpen}
->
-  <h2>Settings</h2>
-  <form>
-    <label>
-      <input type="checkbox" /> Enable notifications
-    </label>
-  </form>
-</SlideOutDrawer>
+  <SlideOutDrawer
+    label="Settings panel"
+    v-model:open="settingsOpen"
+  >
+    <h2>Settings</h2>
+    <form>
+      <label> <input type="checkbox" /> Enable notifications </label>
+    </form>
+  </SlideOutDrawer>
+</template>
 ```
 
 ## Keyboard Interactions

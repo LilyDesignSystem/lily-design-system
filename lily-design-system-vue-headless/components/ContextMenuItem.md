@@ -19,7 +19,7 @@ This component renders as a div with `role="menuitem"` and `tabindex="-1"`, foll
 
 ## Usage
 
-```svelte
+```vue
 <ContextMenuItem>Cut</ContextMenuItem>
 <ContextMenuItem>Copy</ContextMenuItem>
 <ContextMenuItem>Paste</ContextMenuItem>

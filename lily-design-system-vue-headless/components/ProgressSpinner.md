@@ -18,7 +18,7 @@ A progress spinner indicates an ongoing loading or processing state where the co
 
 ## Usage
 
-```svelte
+```vue
 <ProgressSpinner label="Loading data" />
 ```
 

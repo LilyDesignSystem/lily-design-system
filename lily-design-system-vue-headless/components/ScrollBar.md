@@ -28,22 +28,14 @@ This component renders the structural markup and ARIA attributes for a custom sc
 
 ## Usage
 
-```svelte
+```vue
 <!-- Vertical scrollbar -->
-<ScrollBar
-  v-model="position"
-  orientation="vertical"
-  label="Page scroll"
-  controls="page-content"
->
+<ScrollBar v-model="position" orientation="vertical" label="Page scroll" controls="page-content">
   <div><!-- thumb element --></div>
 </ScrollBar>
 
 <!-- Horizontal scrollbar -->
-<ScrollBar
-  orientation="horizontal"
-  label="Timeline scroll"
->
+<ScrollBar orientation="horizontal" label="Timeline scroll">
   <div><!-- thumb element --></div>
 </ScrollBar>
 ```

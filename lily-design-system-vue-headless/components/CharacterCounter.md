@@ -21,12 +21,8 @@ The component renders a visible count that is `aria-hidden` and a visually hidde
 
 ## Usage
 
-```svelte
-<CharacterCounter
-  count={text.length}
-  max={280}
-  label="Characters"
-/>
+```vue
+<CharacterCounter :count="text.length" :max="280" label="Characters" />
 ```
 
 ## Keyboard Interactions

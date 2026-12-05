@@ -16,11 +16,11 @@ A skeleton is a loading placeholder that indicates content is in the process of 
 
 ## Usage
 
-```svelte
+```vue
 <Skeleton />
 ```
 
-```svelte
+```vue
 <Skeleton>
   <div class="skeleton-line"></div>
 </Skeleton>

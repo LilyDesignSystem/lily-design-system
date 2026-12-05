@@ -20,11 +20,8 @@ This component is commonly paired with ThemeSelect in an Input/View pattern. Whi
 
 ## Usage
 
-```svelte
-<ThemeView
-  label="Current theme"
-  value="dark"
-/>
+```vue
+<ThemeView label="Current theme" value="dark" />
 ```
 
 ## Keyboard Interactions

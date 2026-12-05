@@ -22,11 +22,8 @@ Use Resizable when you need a panel, pane, or content area that users can resize
 
 ## Usage
 
-```svelte
-<Resizable
-  label="Resizable panel"
-  direction="both"
->
+```vue
+<Resizable label="Resizable panel" direction="both">
   <p>Content</p>
 </Resizable>
 ```

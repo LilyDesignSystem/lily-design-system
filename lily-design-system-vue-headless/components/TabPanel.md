@@ -19,10 +19,15 @@ A content panel associated with a tab in a tab bar.
 ## Usage
 
 ```vue
-<TabBar>
-    <TabBarButton id="tab-details" :selected="active === 'details'">Details</TabBarButton>
+<TabBar label="Sections">
+    <TabBarButton id="tab-details" controls="panel-details" :selected="active === 'details'">Details</TabBarButton>
 </TabBar>
-<TabPanel label="Details" labelled-by="tab-details" :selected="active === 'details'">
+<TabPanel
+  id="panel-details"
+  label="Details"
+  labelled-by="tab-details"
+  :selected="active === 'details'"
+>
     <p>Details content here</p>
 </TabPanel>
 ```

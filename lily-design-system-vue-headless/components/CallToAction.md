@@ -24,9 +24,9 @@ This component renders as an `<a>` element when an `href` is provided (for navig
 
 ## Usage
 
-```svelte
+```vue
 <CallToAction href="/signup">Sign Up Now</CallToAction>
-<CallToAction onclick={handleAction}>Get Started</CallToAction>
+<CallToAction @click="handleAction">Get Started</CallToAction>
 ```
 
 ## Keyboard Interactions

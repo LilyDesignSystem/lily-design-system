@@ -37,53 +37,52 @@ position (e.g., "Digit 1 of 4") to support screen reader users.
 
 Basic 4-digit PIN input:
 
-```svelte
-<script lang="ts">
-  import PinInputDiv from "./PinInputDiv.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import PinInputDiv from "./PinInputDiv.vue";
 
-  let pin = $state("");
+const pin = ref("");
 </script>
 
-<PinInputDiv
-  label="Enter PIN"
-  bind:value={pin}
-/>
-<p>Entered PIN: {pin}</p>
+<template>
+  <PinInputDiv
+    label="Enter PIN"
+    v-model="pin"
+  />
+  <p>Entered PIN: {{ pin }}</p>
+</template>
 ```
 
 6-digit verification code:
 
-```svelte
-<script lang="ts">
-  import PinInputDiv from "./PinInputDiv.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import PinInputDiv from "./PinInputDiv.vue";
 
-  let code = $state("");
+const code = ref("");
 </script>
 
-<PinInputDiv
-  label="Verification Code"
-  length={6}
-  bind:value={code}
-/>
+<template>
+  <PinInputDiv
+    label="Verification Code"
+    :length="6"
+    v-model="code"
+  />
+</template>
 ```
 
 Disabled state:
 
-```svelte
-<PinInputDiv
-  label="Locked PIN"
-  disabled
-/>
+```vue
+<PinInputDiv label="Locked PIN" disabled />
 ```
 
 With additional HTML attributes:
 
-```svelte
-<PinInputDiv
-  label="OTP"
-  bind:value={otp}
-  data-form="login"
-/>
+```vue
+<PinInputDiv label="OTP" v-model="otp" data-form="login" />
 ```
 
 ## Keyboard Interactions

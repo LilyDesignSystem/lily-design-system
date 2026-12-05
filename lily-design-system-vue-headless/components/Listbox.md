@@ -21,7 +21,7 @@ The component manages focus movement between options via arrow keys, with Home a
 
 ## Usage
 
-```svelte
+```vue
 <Listbox label="Fruits">
   <div
     role="option"
@@ -38,18 +38,18 @@ The component manages focus movement between options via arrow keys, with Home a
 </Listbox>
 ```
 
-```svelte
+```vue
 <Listbox label="Select a color">
-  {#each colors as color}
+  <template v-for="color in colors">
     <div
       role="option"
       tabindex="-1"
-      aria-selected={selected === color}
-      onclick={() => (selected = color)}
+      :aria-selected="selected === color"
+      @click="selected = color"
     >
-      {color}
+      {{ color }}
     </div>
-  {/each}
+  </template>
 </Listbox>
 ```
 

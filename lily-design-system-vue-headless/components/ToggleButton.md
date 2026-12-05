@@ -23,19 +23,12 @@ Use it for an action that stays on, such as Bold, Italic, Mute or Favourite, oft
 
 ## Usage
 
-```svelte
-<ToggleButton
-  label="Dark mode"
-  bind:pressed
-/>
+```vue
+<ToggleButton label="Dark mode" v-model:pressed="pressed" />
 ```
 
-```svelte
-<ToggleButton
-  label="Mute audio"
-  bind:pressed={muted}
-  disabled={locked}
-/>
+```vue
+<ToggleButton label="Mute audio" v-model:pressed="muted" :disabled="locked" />
 ```
 
 ## Keyboard Interactions

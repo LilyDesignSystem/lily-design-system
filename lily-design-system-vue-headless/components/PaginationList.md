@@ -21,7 +21,7 @@ This component is commonly used in search results, product listings, and data ta
 
 ## Usage
 
-```svelte
+```vue
 <PaginationList label="Pagination">
   <li><a href="/page/1">1</a></li>
   <li>

@@ -20,7 +20,7 @@ Typically, each breadcrumb list item contains a link for navigable ancestor page
 
 ## Usage
 
-```svelte
+```vue
 <BreadcrumbListItem><a href="/">Home</a></BreadcrumbListItem>
 <BreadcrumbListItem current>About</BreadcrumbListItem>
 ```

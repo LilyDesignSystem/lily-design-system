@@ -10,7 +10,7 @@ A single data cell within a DataTableRow. Renders as a `<td>` with `role="gridce
 
 ## Usage
 
-```svelte
+```vue
 <DataTableRow>
   <DataTableTD>Alice</DataTableTD>
   <DataTableTD active>Bob</DataTableTD>

@@ -25,39 +25,22 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```svelte
-<RedAmberGreenRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+```vue
+<RedAmberGreenRadioInput label="Option A" name="choice" value="a" />
 ```
 
-```svelte
-<RedAmberGreenRadioInput
-  label="Small"
-  name="size"
-  value="small"
-  checked={true}
-/>
-<RedAmberGreenRadioInput
-  label="Medium"
-  name="size"
-  value="medium"
-/>
-<RedAmberGreenRadioInput
-  label="Large"
-  name="size"
-  value="large"
-/>
+```vue
+<RedAmberGreenRadioInput label="Small" name="size" value="small" :checked="true" />
+<RedAmberGreenRadioInput label="Medium" name="size" value="medium" />
+<RedAmberGreenRadioInput label="Large" name="size" value="large" />
 ```
 
-```svelte
+```vue
 <RedAmberGreenRadioInput
   label="Unavailable option"
   name="plan"
   value="enterprise"
-  disabled={true}
+  :disabled="true"
 />
 ```
 

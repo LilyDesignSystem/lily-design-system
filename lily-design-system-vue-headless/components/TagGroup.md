@@ -20,10 +20,10 @@ This component is useful for displaying categories, skills, technologies, or any
 
 ## Usage
 
-```svelte
+```vue
 <TagGroup label="Technologies">
-  <Tag>Svelte</Tag>
-  <Tag>TypeScript</Tag>
+  <Tag label="Vue">Vue</Tag>
+  <Tag label="TypeScript">TypeScript</Tag>
 </TagGroup>
 ```
 

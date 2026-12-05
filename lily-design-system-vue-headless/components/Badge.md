@@ -21,7 +21,7 @@ The component renders as a `<span>` with `role="status"`, creating an ARIA live 
 
 ## Usage
 
-```svelte
+```vue
 <Badge>New</Badge>
 <Badge label="3 unread messages">3</Badge>
 <Badge type="warning">Alert</Badge>

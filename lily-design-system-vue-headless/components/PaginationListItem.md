@@ -17,7 +17,7 @@ Consumers are responsible for adding `aria-current="page"` on the active page li
 
 ## Usage
 
-```svelte
+```vue
 <PaginationListItem><a href="/page/1">1</a></PaginationListItem>
 ```
 

@@ -31,7 +31,7 @@ define individual timeline entries.
 
 ## Usage
 
-```svelte
+```vue
 <TimelineList label="Project milestones">
   <TimelineListItem
     datetime="2024-01"
@@ -54,7 +54,7 @@ define individual timeline entries.
 
 With semantic `<time>` elements:
 
-```svelte
+```vue
 <TimelineList label="Order history">
   <TimelineListItem
     datetime="2024-01-15"

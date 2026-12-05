@@ -23,12 +23,8 @@ A file upload component provides a button-triggered file picker for uploading fi
 
 ## Usage
 
-```svelte
-<FileUpload
-  label="Upload files"
-  accept=".pdf"
-  onchange={handleFiles}
-/>
+```vue
+<FileUpload label="Upload files" accept=".pdf" :onchange="handleFiles" />
 ```
 
 ## Keyboard Interactions

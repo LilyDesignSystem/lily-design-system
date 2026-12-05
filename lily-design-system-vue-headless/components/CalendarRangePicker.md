@@ -18,7 +18,7 @@ This headless component renders a `<div>` with `role="group"` and an accessible 
 
 ## Usage
 
-```svelte
+```vue
 <CalendarRangePicker label="Select travel dates">
   <!-- calendar grid with date cells -->
 </CalendarRangePicker>

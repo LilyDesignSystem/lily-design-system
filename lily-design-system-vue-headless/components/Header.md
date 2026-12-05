@@ -19,13 +19,13 @@ The semantic `<header>` element helps assistive technologies identify the header
 
 ## Usage
 
-```svelte
+```vue
 <Header label="Site header">
   <h1>My Site</h1>
 </Header>
 ```
 
-```svelte
+```vue
 <Header>
   <h1>Page Title</h1>
   <nav>
@@ -35,7 +35,7 @@ The semantic `<header>` element helps assistive technologies identify the header
 </Header>
 ```
 
-```svelte
+```vue
 <Header label="Article header">
   <h2>Article Title</h2>
   <p>Published on 2024-01-15</p>

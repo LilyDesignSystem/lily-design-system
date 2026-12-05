@@ -22,7 +22,7 @@ The component queries focusable children via `button`, `[role='button']`, and `[
 
 ## Usage
 
-```svelte
+```vue
 <ToolBar label="Editor tools">
   <button>Bold</button>
   <button>Italic</button>

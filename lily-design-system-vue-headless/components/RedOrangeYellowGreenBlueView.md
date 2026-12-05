@@ -22,18 +22,12 @@ The component renders as a `<span>` element with an accessible label, making the
 
 ## Usage
 
-```svelte
-<RedOrangeYellowGreenBlueView
-  label="Risk level"
-  value="yellow"
-/>
+```vue
+<RedOrangeYellowGreenBlueView label="Risk level" value="yellow" />
 ```
 
-```svelte
-<RedOrangeYellowGreenBlueView
-  label="Alert status"
-  value={level}
-/>
+```vue
+<RedOrangeYellowGreenBlueView label="Alert status" :value="level" />
 ```
 
 ## Keyboard Interactions

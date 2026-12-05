@@ -19,16 +19,16 @@ This component pairs with PostalCodeInput to form an Input/View pattern: PostalC
 
 ## Usage
 
-```svelte
+```vue
 <PostalCodeView text="90210" />
 ```
 
-```svelte
+```vue
 <PostalCodeView text="SW1A 1AA" />
 ```
 
-```svelte
-<p>Your postal code: <PostalCodeView text={postalCode} /></p>
+```vue
+<p>Your postal code: <PostalCodeView :text="postalCode" /></p>
 ```
 
 ## Keyboard Interactions

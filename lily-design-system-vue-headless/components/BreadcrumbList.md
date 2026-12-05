@@ -20,7 +20,7 @@ Must be placed inside a BreadcrumbNav container, which provides the `<nav>` navi
 
 ## Usage
 
-```svelte
+```vue
 <BreadcrumbNav label="Breadcrumb">
   <BreadcrumbList>
     <BreadcrumbListItem><a href="/">Home</a></BreadcrumbListItem>

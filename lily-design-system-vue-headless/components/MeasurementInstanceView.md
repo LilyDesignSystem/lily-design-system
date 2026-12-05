@@ -20,12 +20,9 @@ The component supports an optional `aria-label` for additional accessible contex
 
 ## Usage
 
-```svelte
+```vue
 <MeasurementInstanceView value="72 kg" />
-<MeasurementInstanceView
-  value="98.6 F"
-  label="Body temperature"
-/>
+<MeasurementInstanceView value="98.6 F" label="Body temperature" />
 ```
 
 ## Keyboard Interactions

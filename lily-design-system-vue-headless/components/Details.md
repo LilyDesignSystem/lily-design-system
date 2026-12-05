@@ -21,27 +21,31 @@ The native `<details>` element provides built-in accessibility support without r
 
 ## Usage
 
-```svelte
+```vue
 <Details summary="More information">
   <p>Additional details shown when expanded.</p>
 </Details>
 ```
 
-```svelte
-<script lang="ts">
-  let showAdvanced = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Details from "./Details.vue";
+const showAdvanced = ref(false);
 </script>
 
-<Details
-  summary="Advanced options"
-  bind:open={showAdvanced}
->
-  <p>Configure advanced settings here.</p>
-</Details>
+<template>
+  <Details
+    summary="Advanced options"
+    v-model:open="showAdvanced"
+  >
+    <p>Configure advanced settings here.</p>
+  </Details>
 
-{#if showAdvanced}
-  <p>Advanced options are currently visible.</p>
-{/if}
+  <template v-if="showAdvanced">
+    <p>Advanced options are currently visible.</p>
+  </template>
+</template>
 ```
 
 ## Keyboard Interactions

@@ -25,39 +25,22 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```svelte
-<NetPromoterScoreRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+```vue
+<NetPromoterScoreRadioInput label="Option A" name="choice" value="a" />
 ```
 
-```svelte
-<NetPromoterScoreRadioInput
-  label="Small"
-  name="size"
-  value="small"
-  checked={true}
-/>
-<NetPromoterScoreRadioInput
-  label="Medium"
-  name="size"
-  value="medium"
-/>
-<NetPromoterScoreRadioInput
-  label="Large"
-  name="size"
-  value="large"
-/>
+```vue
+<NetPromoterScoreRadioInput label="Small" name="size" value="small" :checked="true" />
+<NetPromoterScoreRadioInput label="Medium" name="size" value="medium" />
+<NetPromoterScoreRadioInput label="Large" name="size" value="large" />
 ```
 
-```svelte
+```vue
 <NetPromoterScoreRadioInput
   label="Unavailable option"
   name="plan"
   value="enterprise"
-  disabled={true}
+  :disabled="true"
 />
 ```
 

@@ -20,19 +20,12 @@ This headless component wraps a native `<input type="time">` element with an acc
 
 ## Usage
 
-```svelte
-<TimePickerInput
-  label="Appointment time"
-  bind:value
-/>
+```vue
+<TimePickerInput label="Appointment time" v-model="value" />
 ```
 
-```svelte
-<TimePickerInput
-  label="Departure time"
-  bind:value
-  required
-/>
+```vue
+<TimePickerInput label="Departure time" v-model="value" required />
 ```
 
 ## Keyboard Interactions

@@ -18,7 +18,7 @@ A Gantt table data cell is a single cell within a GanttTableTr representing a ti
 
 ## Usage
 
-```svelte
+```vue
 <!-- Active time period with bar content -->
 <GanttTableTD active>---</GanttTableTD>
 

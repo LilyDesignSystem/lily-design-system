@@ -21,19 +21,16 @@ Submit inputs provide a simple, semantic way to add form submission capability t
 
 ## Usage
 
-```svelte
+```vue
 <SubmitInput />
 ```
 
-```svelte
+```vue
 <SubmitInput value="Send" />
 ```
 
-```svelte
-<SubmitInput
-  value="Save changes"
-  disabled={!formValid}
-/>
+```vue
+<SubmitInput value="Save changes" :disabled="!formValid" />
 ```
 
 ## Keyboard Interactions

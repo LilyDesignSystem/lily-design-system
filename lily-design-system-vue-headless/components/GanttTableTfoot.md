@@ -9,7 +9,7 @@ The footer section of a GanttTable, rendered as a `<tfoot>` element. Contains Ga
 
 ## Usage
 
-```svelte
+```vue
 <GanttTableTfoot>
   <GanttTableTr>
     <GanttTableTD>Total: 12 tasks</GanttTableTD>

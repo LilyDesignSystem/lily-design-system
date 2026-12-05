@@ -27,14 +27,14 @@ immediately usable without configuration.
 
 ## Usage
 
-```svelte
-<DontList>
+```vue
+<DontList label="Do not">
   <li>Skip alt text</li>
   <li>Use only color for meaning</li>
 </DontList>
 ```
 
-```svelte
+```vue
 <DontList label="Avoid">
   <li>Hard-code user-facing strings</li>
   <li>Rely on placeholder text as labels</li>

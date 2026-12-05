@@ -21,7 +21,7 @@ Use RadioGroup when you need a set of mutually exclusive options, such as select
 
 ## Usage
 
-```svelte
+```vue
 <RadioGroup label="Size">
   <label
     ><input

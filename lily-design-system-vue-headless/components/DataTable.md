@@ -13,7 +13,7 @@ Compound component: use with DataTableHead, DataTableBody, DataTableFoot, DataTa
 
 ## Usage
 
-```svelte
+```vue
 <DataTable label="User accounts">
   <DataTableHead>
     <DataTableRow><th scope="col">Name</th><th scope="col">Email</th></DataTableRow>

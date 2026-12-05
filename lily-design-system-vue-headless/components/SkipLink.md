@@ -23,15 +23,12 @@ Use SkipLink as the very first focusable element on a page. When a keyboard user
 
 ## Usage
 
-```svelte
-<SkipLink />
+```vue
+<SkipLink label="Skip to main content" />
 ```
 
-```svelte
-<SkipLink
-  href="#main"
-  label="Skip to main content"
-/>
+```vue
+<SkipLink href="#main" label="Skip to main content" />
 ```
 
 ## Keyboard Interactions

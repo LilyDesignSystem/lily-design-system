@@ -9,7 +9,7 @@ The header section of a KanbanTable, rendered as a `<thead>` element. Contains K
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTableHead>
   <KanbanTableRow><th>To Do</th><th>In Progress</th><th>Done</th></KanbanTableRow>
 </KanbanTableHead>

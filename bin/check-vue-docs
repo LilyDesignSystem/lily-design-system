@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""check-vue-docs: type-check every `vue` block in the Vue component docs against the components (tasks.md P65-T28).
+
+A usage example that names a prop, model or event the component does not have misleads a reader, and a `svelte` block in
+a Vue doc is another framework's code. Each block becomes a .vue file under lily-design-system-vue-headless/.docs-check/
+and vue-tsc checks them all with strictTemplates.
+
+A block with no <script> is markup: the components it names are imported for it, and the identifiers it leaves to the
+reader (`@click="onSave"`) are not errors. A block with a <script> must be complete.
+
+    bin/check-vue-docs            check; exit 1 on any finding
+    bin/check-vue-docs --keep     leave the generated files for inspection
+"""
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+top = pathlib.Path(__file__).resolve().parent.parent
+package = top / "lily-design-system-vue-headless"
+components = package / "components"
+work = package / ".docs-check"
+FENCE = re.compile(r"^```([\w-]*)\n(.*?)^```", re.M | re.S)
+TAG = re.compile(r"<([A-Z][A-Za-z0-9]*)")
+# Components an example leaves to the reader's own app.
+PLACEHOLDERS = ("App", "Editor", "HeavyChart", "Placeholder")
+# Attributes a component passes to its root element, which strictTemplates does not know a component to accept.
+PASSED_THROUGH = r"(id|name|type|role|title|lang|dir|tabindex|for|autocomplete|required|readonly|disabled|placeholder|rows|cols|min|max|step|href|target|rel|src|alt|style|class|value|multiple|accept|maxlength|inputmode|pattern|autofocus|form|scope|colspan|rowspan|datetime|width|height)"
+
+
+def block_file(name, code):
+    """The .vue source for one block, and whether it is markup only."""
+    if "<script" in code:
+        return code.replace('from "./', 'from "../components/'), False
+    names = sorted({t for t in TAG.findall(code) if (components / f"{t}.vue").exists()})
+    imports = "".join(f'import {t} from "../components/{t}.vue";\n' for t in names)
+    template = code if code.lstrip().startswith("<template") else f"<template>\n{code}</template>\n"
+    return f'<script setup lang="ts">\n{imports}</script>\n\n{template}', True
+
+
+def main():
+    vue_tsc = package / "node_modules/.bin/vue-tsc"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir()
+    findings, blocks = [], {}
+    for doc in sorted(components.glob("*.md")):
+        text = doc.read_text()
+        for n, m in enumerate(FENCE.finditer(text)):
+            lang, code = m.group(1), m.group(2)
+            line = text[: m.start()].count("\n") + 1
+            if lang == "svelte":
+                findings.append(f"{doc.name}:{line}: a svelte block in a Vue doc")
+            if lang != "vue":
+                continue
+            source, markup = block_file(doc.stem, code)
+            name = f"{doc.stem}-{n}.vue"
+            (work / name).write_text(source)
+            blocks[name] = (f"{doc.name}:{line}", markup)
+    (work / "tsconfig.json").write_text(
+        '{ "extends": "../tsconfig.types.json", "include": ["*.vue"], '
+        '"vueCompilerOptions": { "strictTemplates": true, "fallthroughAttributes": true, "dataAttributes": ["data-*", "aria-*"] } }\n'
+    )
+    if vue_tsc.exists():
+        run = subprocess.run(
+            [str(vue_tsc), "--noEmit", "--pretty", "false", "-p", str(work / "tsconfig.json")],
+            cwd=package, capture_output=True, text=True,
+        )
+    else:  # the language check above still holds; CI's Vue job installs the package and checks the types
+        print("check-vue-docs: vue-tsc is not installed, types not checked")
+        run = subprocess.CompletedProcess([], 0, "", "")
+    seen = 0
+    for entry in re.split(r"\n(?=\S)", run.stdout.strip()):
+        m = re.match(r"(?:\.docs-check/)?([\w-]+\.vue)\((\d+),\d+\): error (TS\d+): (.*)", entry, re.S)
+        if not m:
+            continue
+        seen += 1
+        name, _, code, message = m.groups()
+        where, markup = blocks.get(name, (name, False))
+        if markup and code in ("TS2339", "TS2551") and "on type 'ComponentPublicInstance<" in message:
+            continue
+        if re.search(rf"'\"?{PASSED_THROUGH}\"?' does not exist in type", message):
+            continue
+        if markup and code == "TS2339" and re.match(rf"Property '({'|'.join(PLACEHOLDERS)})' does not exist", message):
+            continue
+        findings.append(f"{where}: {code} {' '.join(message.split())[:220]}")
+    if run.returncode and not seen:
+        findings.append("vue-tsc failed:\n" + (run.stdout + run.stderr)[-2000:])
+    if "--keep" not in sys.argv:
+        shutil.rmtree(work)
+    for f in findings:
+        print("Error:", f)
+    print(f"check-vue-docs: {len(blocks)} vue blocks, {len(findings)} finding(s)")
+    sys.exit(1 if findings else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -23,11 +23,8 @@ This component is useful for date-related forms where the user needs to select a
 
 ## Usage
 
-```svelte
-<MonthInput
-  label="Start month"
-  bind:value
-/>
+```vue
+<MonthInput label="Start month" v-model="value" />
 ```
 
 ## Keyboard Interactions

@@ -13,14 +13,14 @@ Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot, Ga
 
 ## Usage
 
-```svelte
+```vue
 <GanttTable label="Project Alpha timeline">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Task</th><th>Week 1</th><th>Week 2</th><th>Week 3</th>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Design</th>
       <GanttTableTD active>---</GanttTableTD>
@@ -33,7 +33,7 @@ Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot, Ga
       <GanttTableTD active>---</GanttTableTD>
       <GanttTableTD active>---</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 

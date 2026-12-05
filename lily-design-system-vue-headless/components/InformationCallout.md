@@ -20,7 +20,7 @@ This component is useful for displaying notices, tips, warnings, beta feature an
 
 ## Usage
 
-```svelte
+```vue
 <InformationCallout label="Note">
   <p>This feature is in beta.</p>
 </InformationCallout>

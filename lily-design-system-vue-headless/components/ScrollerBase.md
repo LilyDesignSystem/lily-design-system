@@ -21,6 +21,7 @@ A low-level scroll-position tracking primitive for scrollytelling. Renders a `<d
 ```vue
 <script setup>
 import { ref } from "vue";
+import ScrollerBase from "./ScrollerBase.vue";
 const step = ref(0);
 </script>
 

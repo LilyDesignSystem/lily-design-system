@@ -20,7 +20,7 @@ The component uses `<button type="button">` to avoid unintended form submissions
 
 ## Usage
 
-```svelte
+```vue
 <ToolBar label="Editor tools">
   <ToolBarButton>Bold</ToolBarButton>
   <ToolBarButton>Italic</ToolBarButton>

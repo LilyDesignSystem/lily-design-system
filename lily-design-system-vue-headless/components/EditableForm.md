@@ -23,35 +23,26 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 
 ## Usage
 
-```svelte
-<EditableForm
-  label="Edit profile"
-  bind:editing
-  onsubmit={save}
->
+```vue
+<EditableForm label="Edit profile" v-model:editing="editing" :onsubmit="save">
   <input
     name="name"
-    value={name}
+    :value="name"
   />
   <button type="submit">Save</button>
 </EditableForm>
 ```
 
-```svelte
-<EditableForm
-  label="Rename item"
-  bind:editing
-  onsubmit={rename}
-  oncancel={revert}
->
+```vue
+<EditableForm label="Rename item" v-model:editing="editing" :onsubmit="rename" :oncancel="revert">
   <input
     name="title"
-    value={title}
+    :value="title"
   />
   <button type="submit">OK</button>
   <button
     type="button"
-    onclick={() => (editing = false)}>Cancel</button
+    @click="editing = false">Cancel</button
   >
 </EditableForm>
 ```

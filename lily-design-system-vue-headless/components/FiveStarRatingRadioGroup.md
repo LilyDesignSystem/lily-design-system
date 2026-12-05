@@ -21,7 +21,7 @@ Use FiveStarRatingRadioGroup when you need a set of mutually exclusive options, 
 
 ## Usage
 
-```svelte
+```vue
 <FiveStarRatingRadioGroup label="Size">
   <label
     ><input

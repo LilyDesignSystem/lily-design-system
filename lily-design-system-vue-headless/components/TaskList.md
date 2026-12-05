@@ -31,21 +31,23 @@ task items as `<li>` children through the children snippet.
 
 ## Usage
 
-```svelte
-<script>
-  import TaskList from "./TaskList.svelte";
+```vue
+<script setup lang="ts">
+import TaskList from "./TaskList.vue";
 </script>
 
-<TaskList label="Today's tasks">
-  <li>Review pull requests</li>
-  <li>Update documentation</li>
-  <li>Deploy to staging</li>
-</TaskList>
+<template>
+  <TaskList label="Today's tasks">
+    <li>Review pull requests</li>
+    <li>Update documentation</li>
+    <li>Deploy to staging</li>
+  </TaskList>
+</template>
 ```
 
 With checkboxes for completable tasks:
 
-```svelte
+```vue
 <TaskList label="Onboarding CheckList">
   <li>
     <label>

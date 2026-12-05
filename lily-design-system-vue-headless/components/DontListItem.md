@@ -4,16 +4,18 @@ A single discouraged-practice item within a "Don't" list. Renders a semantic `<l
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  import DontListItem from "./DontListItem.svelte";
+```vue
+<script setup lang="ts">
+import DontListItem from "./DontListItem.vue";
 </script>
 
-<ul aria-label="Practices to avoid">
-  <DontListItem>Use color alone to convey meaning</DontListItem>
-  <DontListItem>Remove focus outlines without replacement</DontListItem>
-  <DontListItem>Rely solely on placeholder text as labels</DontListItem>
-</ul>
+<template>
+  <ul aria-label="Practices to avoid">
+    <DontListItem>Use color alone to convey meaning</DontListItem>
+    <DontListItem>Remove focus outlines without replacement</DontListItem>
+    <DontListItem>Rely solely on placeholder text as labels</DontListItem>
+  </ul>
+</template>
 ```
 
 ## Props

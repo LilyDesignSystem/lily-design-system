@@ -25,11 +25,8 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 
 ## Usage
 
-```svelte
-<DropdownMenu
-  label="Options"
-  bind:open
->
+```vue
+<DropdownMenu label="Options" v-model:open="open">
   <li
     role="menuitem"
     tabindex="-1"
@@ -51,35 +48,39 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 </DropdownMenu>
 ```
 
-```svelte
-<script lang="ts">
-  let menuOpen = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import DropdownMenu from "./DropdownMenu.vue";
+const menuOpen = ref(false);
 
-  function handleAction(action: string) {
-    console.log(action);
-    menuOpen = false;
-  }
+function handleAction(action: string) {
+  console.log(action);
+  menuOpen.value = false;
+}
 </script>
 
-<DropdownMenu
-  label="Actions"
-  bind:open={menuOpen}
->
-  <li
-    role="menuitem"
-    tabindex="-1"
-    onclick={() => handleAction("edit")}
+<template>
+  <DropdownMenu
+    label="Actions"
+    v-model:open="menuOpen"
   >
-    Edit
-  </li>
-  <li
-    role="menuitem"
-    tabindex="-1"
-    onclick={() => handleAction("delete")}
-  >
-    Delete
-  </li>
-</DropdownMenu>
+    <li
+      role="menuitem"
+      tabindex="-1"
+      @click="handleAction('edit')"
+    >
+      Edit
+    </li>
+    <li
+      role="menuitem"
+      tabindex="-1"
+      @click="handleAction('delete')"
+    >
+      Delete
+    </li>
+  </DropdownMenu>
+</template>
 ```
 
 ## Keyboard Interactions

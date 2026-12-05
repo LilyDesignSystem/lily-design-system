@@ -21,39 +21,36 @@ A tour guide is an outer container for a guided walkthrough experience, such as 
 
 ## Usage
 
-```svelte
-<Tour
-  label="Onboarding tour"
-  bind:active
->
+```vue
+<Tour label="Onboarding tour" v-model:active="active">
   <TourList label="Tour steps">
     <TourListItem
       label="Welcome"
-      current={step === 0}
-      stepNumber={1}
-      totalSteps={3}
+      :current="step === 0"
+      :step-number="1"
+      :total-steps="3"
     >
       <p>Welcome to the app!</p>
-      <button onclick={() => step++}>Next</button>
+      <button @click="step++">Next</button>
     </TourListItem>
     <TourListItem
       label="Features"
-      current={step === 1}
-      stepNumber={2}
-      totalSteps={3}
+      :current="step === 1"
+      :step-number="2"
+      :total-steps="3"
     >
       <p>Here are the features.</p>
-      <button onclick={() => step--}>Back</button>
-      <button onclick={() => step++}>Next</button>
+      <button @click="step--">Back</button>
+      <button @click="step++">Next</button>
     </TourListItem>
     <TourListItem
       label="Finish"
-      current={step === 2}
-      stepNumber={3}
-      totalSteps={3}
+      :current="step === 2"
+      :step-number="3"
+      :total-steps="3"
     >
       <p>You're all set!</p>
-      <button onclick={() => (active = false)}>Done</button>
+      <button @click="active = false">Done</button>
     </TourListItem>
   </TourList>
 </Tour>

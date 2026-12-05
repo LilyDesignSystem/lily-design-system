@@ -27,14 +27,14 @@ without configuration.
 
 ## Usage
 
-```svelte
-<DoList>
+```vue
+<DoList label="Do">
   <li>Write clear labels</li>
   <li>Use semantic HTML</li>
 </DoList>
 ```
 
-```svelte
+```vue
 <DoList label="Recommended">
   <li>Provide alt text for images</li>
   <li>Use sufficient color contrast</li>

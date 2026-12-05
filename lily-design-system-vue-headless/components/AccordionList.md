@@ -12,7 +12,7 @@ A grouping container for AccordionListItem elements within an AccordionNav. Rend
 
 ## Usage
 
-```svelte
+```vue
 <AccordionNav label="FAQ">
   <AccordionList label="Questions">
     <AccordionListItem>

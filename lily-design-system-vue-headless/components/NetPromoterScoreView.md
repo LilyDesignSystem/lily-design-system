@@ -22,18 +22,12 @@ This headless component renders as a `<span>` element with an accessible label, 
 
 ## Usage
 
-```svelte
-<NetPromoterScoreView
-  label="NPS Score"
-  value="8"
-/>
+```vue
+<NetPromoterScoreView label="NPS Score" value="8" />
 ```
 
-```svelte
-<NetPromoterScoreView
-  label="Customer rating"
-  value={score}
-/>
+```vue
+<NetPromoterScoreView label="Customer rating" :value="score" />
 ```
 
 ## Keyboard Interactions

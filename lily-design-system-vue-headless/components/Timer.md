@@ -26,43 +26,46 @@ through the children snippet.
 
 ## Usage
 
-```svelte
-<script>
-  import Timer from "./Timer.svelte";
+```vue
+<script setup lang="ts">
+import Timer from "./Timer.vue";
 </script>
 
-<Timer label="Countdown">05:30</Timer>
+<template>
+  <Timer label="Countdown">05:30</Timer>
+</template>
 ```
 
 With dynamic elapsed time:
 
-```svelte
-<script>
-  import Timer from "./Timer.svelte";
+```vue
+<script setup lang="ts">
+import { computed, ref, watchEffect } from "vue";
+import Timer from "./Timer.vue";
 
-  let elapsed = $state(0);
-  let formatted = $derived(
-    `${Math.floor(elapsed / 60)
+const elapsed = ref(0);
+const formatted = computed(
+  () =>
+    `${Math.floor(elapsed.value / 60)
       .toString()
-      .padStart(2, "0")}:${(elapsed % 60).toString().padStart(2, "0")}`,
-  );
+      .padStart(2, "0")}:${(elapsed.value % 60).toString().padStart(2, "0")}`,
+);
 
-  $effect(() => {
-    const interval = setInterval(() => elapsed++, 1000);
-    return () => clearInterval(interval);
-  });
+watchEffect(() => {
+  const interval = setInterval(() => elapsed.value++, 1000);
+  return () => clearInterval(interval);
+});
 </script>
 
-<Timer label="Elapsed time">{formatted}</Timer>
+<template>
+  <Timer label="Elapsed time">{{ formatted }}</Timer>
+</template>
 ```
 
 With machine-readable datetime attribute:
 
-```svelte
-<Timer
-  label="Session timeout"
-  datetime="PT5M30S">5:30</Timer
->
+```vue
+<Timer label="Session timeout" datetime="PT5M30S">5:30</Timer>
 ```
 
 ## Keyboard Interactions

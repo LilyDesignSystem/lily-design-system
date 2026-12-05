@@ -9,7 +9,7 @@ The body section of a CalendarTable, rendered as a `<tbody>` element. Contains C
 
 ## Usage
 
-```svelte
+```vue
 <CalendarTableBody>
   <CalendarTableRow>
     <CalendarTableTD>1</CalendarTableTD>

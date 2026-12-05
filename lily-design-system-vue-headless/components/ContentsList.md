@@ -11,7 +11,7 @@ An ordered list for a table of contents. Renders a semantic `<ol>` element conta
 
 ## Usage
 
-```svelte
+```vue
 <ContentsNav label="On this page">
   <ContentsList>
     <ContentsListItem><a href="#introduction">Introduction</a></ContentsListItem>

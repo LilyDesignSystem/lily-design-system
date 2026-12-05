@@ -9,7 +9,7 @@ The footer section of a DataTable, rendered as a `<tfoot>` element. Contains Dat
 
 ## Usage
 
-```svelte
+```vue
 <DataTableFoot>
   <DataTableRow>
     <DataTableTD>Total</DataTableTD>

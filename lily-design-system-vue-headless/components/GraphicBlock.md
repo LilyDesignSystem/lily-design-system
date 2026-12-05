@@ -24,7 +24,9 @@ When any of `title` / `description` / `notes` is provided they are rendered toge
   description="Year-over-year growth across all regions"
   notes="Source: Internal sales reports, 2026"
 >
-  <BarChart label="Q3 sales" :categories="data" />
+  <BarChart label="Q3 sales">
+    <svg viewBox="0 0 100 50"><rect width="20" height="40" y="10" /></svg>
+  </BarChart>
 </GraphicBlock>
 ```
 

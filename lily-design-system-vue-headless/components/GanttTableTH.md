@@ -14,13 +14,13 @@ A column header cell within a GanttTable, rendered as a `<th scope="col">` eleme
 
 ```vue
 <GanttTable label="Project timeline">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <GanttTableTH>Task</GanttTableTH>
       <GanttTableTH>W1</GanttTableTH>
       <GanttTableTH>W2</GanttTableTH>
     </GanttTableTr>
-  </GanttTableHead>
+  </GanttTableThead>
   ...
 </GanttTable>
 ```

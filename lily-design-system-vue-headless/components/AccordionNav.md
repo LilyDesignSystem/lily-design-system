@@ -14,7 +14,7 @@ Compound component: use with AccordionList and AccordionListItem.
 
 ## Usage
 
-```svelte
+```vue
 <AccordionNav label="Frequently Asked Questions">
   <AccordionList>
     <AccordionListItem>

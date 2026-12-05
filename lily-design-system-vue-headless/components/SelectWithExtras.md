@@ -26,12 +26,9 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 
 ## Usage
 
-```svelte
-<SelectWithExtras
-  label="Country"
-  bind:value
->
-  {#snippet before()}<span>Flag:</span>{/snippet}
+```vue
+<SelectWithExtras label="Country" v-model="value">
+  <template #before><span>Flag:</span></template>
   <option value="us">USA</option>
   <option value="uk">United Kingdom</option>
 </SelectWithExtras>

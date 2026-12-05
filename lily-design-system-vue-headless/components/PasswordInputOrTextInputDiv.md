@@ -27,11 +27,8 @@ This component is useful for login forms, registration forms, account settings, 
 
 ## Usage
 
-```svelte
-<PasswordInputOrTextInputDiv
-  label="Password"
-  bind:value
-/>
+```vue
+<PasswordInputOrTextInputDiv label="Password" toggle-label="Show password" v-model="value" />
 ```
 
 ## Keyboard Interactions

@@ -9,11 +9,11 @@ The footer section of a KanbanTable, rendered as a `<tfoot>` element. Contains K
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTableFoot>
   <KanbanTableRow>
-    <KanbanTableTD>Total: 3</KanbanTableTD>
-    <KanbanTableTD>Total: 5</KanbanTableTD>
+    <KanbanTableTD label="Total: 3">Total: 3</KanbanTableTD>
+    <KanbanTableTD label="Total: 5">Total: 5</KanbanTableTD>
   </KanbanTableRow>
 </KanbanTableFoot>
 ```

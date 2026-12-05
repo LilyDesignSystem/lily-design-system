@@ -28,6 +28,7 @@ A scrollytelling container with a sticky `background` slot that updates as the f
 ```vue
 <script setup>
 import { ref } from "vue";
+import Scroller from "./Scroller.vue";
 const step = ref(0);
 </script>
 

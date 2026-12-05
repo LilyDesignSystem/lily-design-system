@@ -17,19 +17,12 @@ The component tracks a `copied` state that automatically resets after 2 seconds.
 
 ## Usage
 
-```svelte
-<ClipboardCopyButton
-  text="https://example.com"
-  label="Copy link"
-/>
+```vue
+<ClipboardCopyButton text="https://example.com" label="Copy link" />
 ```
 
-```svelte
-<ClipboardCopyButton
-  text={code}
-  label="Copy code"
-  onsuccess={handleCopied}
->
+```vue
+<ClipboardCopyButton :text="code" label="Copy code" @success="handleCopied">
   Copy to clipboard
 </ClipboardCopyButton>
 ```

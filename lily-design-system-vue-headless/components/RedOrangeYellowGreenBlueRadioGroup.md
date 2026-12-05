@@ -21,7 +21,7 @@ Use RedOrangeYellowGreenBlueRadioGroup when you need a set of mutually exclusive
 
 ## Usage
 
-```svelte
+```vue
 <RedOrangeYellowGreenBlueRadioGroup label="Size">
   <label
     ><input

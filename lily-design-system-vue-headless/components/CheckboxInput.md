@@ -24,29 +24,16 @@ This component is ideal when you need a bare checkbox that you will wrap in your
 
 ## Usage
 
-```svelte
-<CheckboxInput
-  label="Accept terms"
-  bind:checked
-/>
+```vue
+<CheckboxInput label="Accept terms" v-model:checked="checked" />
 ```
 
-```svelte
-<CheckboxInput
-  label="Subscribe to newsletter"
-  bind:checked={subscribed}
-  disabled={!hasEmail}
-/>
+```vue
+<CheckboxInput label="Subscribe to newsletter" v-model:checked="subscribed" :disabled="!hasEmail" />
 ```
 
-```svelte
-<CheckboxInput
-  label="Required field"
-  bind:checked
-  required
-  name="agree"
-  value="yes"
-/>
+```vue
+<CheckboxInput label="Required field" v-model:checked="checked" required name="agree" value="yes" />
 ```
 
 ## Keyboard Interactions

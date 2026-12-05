@@ -22,6 +22,7 @@ A locale-aware currency input rendered as `<input type="text" inputmode="decimal
 ```vue
 <script setup>
 import { ref } from "vue";
+import CurrencyInput from "./CurrencyInput.vue";
 const amount = (ref < number) | (undefined > undefined);
 </script>
 

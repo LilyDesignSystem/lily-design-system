@@ -25,35 +25,42 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  let showDialog = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Dialog from "./Dialog.vue";
+const showDialog = ref(false);
+const showNotice = ref(true);
+
+function handleConfirm() {
+  // perform the action
+}
 </script>
 
-<button onclick={() => (showDialog = true)}>Open Dialog</button>
+<template>
+  <button @click="showDialog = true">Open Dialog</button>
 
-<Dialog
-  label="Confirm action"
-  bind:open={showDialog}
->
-  <p>Are you sure you want to proceed?</p>
-  <button onclick={() => (showDialog = false)}>Cancel</button>
-  <button
-    onclick={() => {
-      handleConfirm();
-      showDialog = false;
-    }}>Confirm</button
+  <Dialog
+    label="Confirm action"
+    v-model:open="showDialog"
   >
-</Dialog>
+    <p>Are you sure you want to proceed?</p>
+    <button @click="showDialog = false">Cancel</button>
+    <button
+      @click="
+        handleConfirm();
+        showDialog = false;
+      "
+    >
+      Confirm
+    </button>
+  </Dialog>
+</template>
 ```
 
-```svelte
+```vue
 <!-- Non-modal dialog -->
-<Dialog
-  label="Notification"
-  bind:open={showNotice}
-  modal={false}
->
+<Dialog label="Notification" v-model:open="showNotice" :modal="false">
   <p>Your file has been saved.</p>
 </Dialog>
 ```

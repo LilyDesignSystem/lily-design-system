@@ -21,7 +21,7 @@ Use RedAmberGreenRadioGroup when you need a set of mutually exclusive options, s
 
 ## Usage
 
-```svelte
+```vue
 <RedAmberGreenRadioGroup label="Size">
   <label
     ><input

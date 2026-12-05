@@ -17,13 +17,13 @@ The component uses the native `<footer>` element, which is automatically recogni
 
 ## Usage
 
-```svelte
+```vue
 <Footer label="Site footer">
   <p>Copyright 2024</p>
 </Footer>
 ```
 
-```svelte
+```vue
 <Footer>
   <nav aria-label="Footer navigation">
     <a href="/privacy">Privacy</a>

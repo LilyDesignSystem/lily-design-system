@@ -20,19 +20,16 @@ Reset inputs are useful in forms where users may want to clear all entered data 
 
 ## Usage
 
-```svelte
+```vue
 <ResetInput />
 ```
 
-```svelte
+```vue
 <ResetInput value="Clear form" />
 ```
 
-```svelte
-<ResetInput
-  value="Start over"
-  disabled={!formDirty}
-/>
+```vue
+<ResetInput value="Start over" :disabled="!formDirty" />
 ```
 
 ## Keyboard Interactions

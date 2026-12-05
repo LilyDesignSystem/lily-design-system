@@ -23,22 +23,14 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 
 ## Usage
 
-```svelte
-<Drawer
-  label="Navigation"
-  bind:open
-  side="left"
->
+```vue
+<Drawer label="Navigation" v-model:open="open" side="left">
   <nav>...</nav>
 </Drawer>
 ```
 
-```svelte
-<Drawer
-  label="Filters"
-  bind:open={showFilters}
-  side="right"
->
+```vue
+<Drawer label="Filters" v-model:open="showFilters" side="right">
   <form>...</form>
 </Drawer>
 ```

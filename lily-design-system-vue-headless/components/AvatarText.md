@@ -17,13 +17,13 @@ An avatar circle text is the initials/text fallback within an Avatar. It renders
 
 ## Usage
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarText>JD</AvatarText>
 </Avatar>
 ```
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarImage
     src="/photo.jpg"

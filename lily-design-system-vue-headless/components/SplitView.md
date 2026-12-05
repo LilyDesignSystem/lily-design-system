@@ -26,7 +26,7 @@ A two-panel resizable layout container with a draggable divider between them.
 ```vue
 <SplitView label="Editor" orientation="horizontal" :split-percent="60">
     <template #primary>
-        <FileTree />
+        <FileTree label="Files" />
     </template>
     <template #secondary>
         <Editor />

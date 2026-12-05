@@ -22,7 +22,7 @@ This component uses `role="alert"` to ensure screen readers announce the error s
 
 ## Usage
 
-```svelte
+```vue
 <ErrorSummary title="There is a problem">
   <ul>
     <li><a href="#name">Enter your name</a></li>
@@ -31,7 +31,7 @@ This component uses `role="alert"` to ensure screen readers announce the error s
 </ErrorSummary>
 ```
 
-```svelte
+```vue
 <ErrorSummary title="Please fix the following errors">
   <ul>
     <li><a href="#password">Password must be at least 8 characters</a></li>

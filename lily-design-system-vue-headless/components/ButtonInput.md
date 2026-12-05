@@ -25,26 +25,16 @@ This component is useful in form contexts where the native input semantics are p
 
 ## Usage
 
-```svelte
-<ButtonInput
-  value="Click me"
-  onclick={handleClick}
-/>
+```vue
+<ButtonInput value="Click me" @click="handleClick" />
 ```
 
-```svelte
-<ButtonInput
-  value="Submit"
-  disabled
-/>
+```vue
+<ButtonInput value="Submit" disabled />
 ```
 
-```svelte
-<ButtonInput
-  value="Save"
-  name="action"
-  label="Save changes"
-/>
+```vue
+<ButtonInput value="Save" name="action" label="Save changes" />
 ```
 
 ## Keyboard Interactions

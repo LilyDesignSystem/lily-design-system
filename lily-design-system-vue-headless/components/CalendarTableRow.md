@@ -9,7 +9,7 @@ A single row within a CalendarTable grid. Renders as a `<tr>`, containing Calend
 
 ## Usage
 
-```svelte
+```vue
 <CalendarTable label="January 2025">
   <CalendarTableBody>
     <CalendarTableRow>

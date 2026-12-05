@@ -20,7 +20,7 @@ This headless component renders a `<ul>` with `role="tree"` and provides keyboar
 
 ## Usage
 
-```svelte
+```vue
 <TreeNav label="Navigation">
   <li
     role="treeitem"

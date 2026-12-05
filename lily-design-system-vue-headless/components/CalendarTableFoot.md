@@ -9,7 +9,7 @@ The footer section of a CalendarTable, rendered as a `<tfoot>` element. Contains
 
 ## Usage
 
-```svelte
+```vue
 <CalendarTableFoot>
   <CalendarTableRow>
     <CalendarTableTD>Week Total: 5</CalendarTableTD>

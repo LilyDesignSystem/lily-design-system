@@ -17,7 +17,7 @@ An avatar circle image is the profile photo element within an Avatar. It renders
 
 ## Usage
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarImage
     src="/photos/jane.jpg"

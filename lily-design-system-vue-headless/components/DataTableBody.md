@@ -9,7 +9,7 @@ The body section of a DataTable, rendered as a `<tbody>` element. Contains DataT
 
 ## Usage
 
-```svelte
+```vue
 <DataTableBody>
   <DataTableRow>
     <DataTableTD>Alice</DataTableTD>

@@ -19,11 +19,8 @@ A floating panel is a container that overlays page content, typically used for t
 
 ## Usage
 
-```svelte
-<FloatingPanel
-  open={showPanel}
-  label="Options"
->
+```vue
+<FloatingPanel :open="showPanel" label="Options">
   <p>Panel content</p>
 </FloatingPanel>
 ```

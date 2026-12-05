@@ -20,7 +20,7 @@ Use Sidebar when you need a distinct region alongside main content that assistiv
 
 ## Usage
 
-```svelte
+```vue
 <Sidebar label="Navigation">
   <nav>...</nav>
 </Sidebar>

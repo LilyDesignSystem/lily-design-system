@@ -23,21 +23,15 @@ The consumer provides ThemeSelectOption elements as children to define the avail
 
 ## Usage
 
-```svelte
-<ThemeSelect
-  label="Theme"
-  bind:value
->
+```vue
+<ThemeSelect label="Theme" v-model="value">
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
 </ThemeSelect>
 ```
 
-```svelte
-<ThemeSelect
-  label="Color scheme"
-  bind:value={theme}
->
+```vue
+<ThemeSelect label="Color scheme" v-model="theme">
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
   <ThemeSelectOption value="high-contrast">High Contrast</ThemeSelectOption>

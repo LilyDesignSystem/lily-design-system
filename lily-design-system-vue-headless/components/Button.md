@@ -32,57 +32,64 @@ accessibility and keyboard support. It supports toggle button semantics via the
 
 Basic action button:
 
-```svelte
-<script lang="ts">
-  import Button from "./Button.svelte";
+```vue
+<script setup lang="ts">
+import Button from "./Button.vue";
 
-  function handleClick() {
-    console.log("clicked");
-  }
+function handleClick() {
+  console.log("clicked");
+}
 </script>
 
-<Button onclick={handleClick}>Click me</Button>
+<template>
+  <Button @click="handleClick">Click me</Button>
+</template>
 ```
 
 Submit button in a form:
 
-```svelte
-<script lang="ts">
-  import Button from "./Button.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Button from "./Button.vue";
 
-  let isSubmitting = $state(false);
+const isSubmitting = ref(false);
 </script>
 
-<form>
-  <Button
-    type="submit"
-    disabled={isSubmitting}>Submit</Button
-  >
-</form>
+<template>
+  <form>
+    <Button
+      type="submit"
+      :disabled="isSubmitting"
+      >Submit</Button
+    >
+  </form>
+</template>
 ```
 
 Toggle button with pressed state:
 
-```svelte
-<script lang="ts">
-  import Button from "./Button.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Button from "./Button.vue";
 
-  let isBold = $state(false);
+const isBold = ref(false);
 </script>
 
-<Button
-  pressed={isBold}
-  onclick={() => (isBold = !isBold)}>Bold</Button
->
+<template>
+  <Button
+    :pressed="isBold"
+    @click="isBold = !isBold"
+    >Bold</Button
+  >
+</template>
 ```
 
 With accessible label override:
 
-```svelte
-<Button
-  label="Close dialog"
-  onclick={handleClose}>X</Button
->
+```vue
+<Button label="Close dialog" @click="handleClose">X</Button>
 ```
 
 ## Keyboard Interactions

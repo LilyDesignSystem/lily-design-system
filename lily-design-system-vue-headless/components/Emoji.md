@@ -18,18 +18,12 @@ The component renders a `<span>` with `role="img"` and a required `aria-label`, 
 
 ## Usage
 
-```svelte
-<Emoji
-  emoji="👍"
-  label="Thumbs up"
-/>
+```vue
+<Emoji emoji="👍" label="Thumbs up" />
 ```
 
-```svelte
-<Emoji
-  emoji="⚠️"
-  label="Warning"
-/>
+```vue
+<Emoji emoji="⚠️" label="Warning" />
 ```
 
 ## Keyboard Interactions

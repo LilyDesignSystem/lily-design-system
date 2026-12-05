@@ -19,13 +19,13 @@ This headless component renders a `<figure>` element with `role="img"` and an ac
 
 ## Usage
 
-```svelte
+```vue
 <Figure label="Monthly revenue for 2024">
   <svg><!-- bar figure SVG here --></svg>
 </Figure>
 ```
 
-```svelte
+```vue
 <Figure label="User growth trend">
   <canvas><!-- canvas figure here --></canvas>
 </Figure>

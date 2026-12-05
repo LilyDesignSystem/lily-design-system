@@ -20,7 +20,7 @@ This component is useful for text formatting toolbars (bold, italic, underline),
 
 ## Usage
 
-```svelte
+```vue
 <ToggleGroup label="Text formatting">
   <button aria-pressed="true">Bold</button>
   <button aria-pressed="false">Italic</button>

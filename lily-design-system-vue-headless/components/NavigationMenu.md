@@ -22,14 +22,14 @@ This component is suitable for primary navigation bars, sidebar navigation, foot
 
 ## Usage
 
-```svelte
+```vue
 <NavigationMenu label="Main navigation">
   <a href="/">Home</a>
   <a href="/about">About</a>
 </NavigationMenu>
 ```
 
-```svelte
+```vue
 <NavigationMenu label="Footer navigation">
   <ul>
     <li><a href="/privacy">Privacy Policy</a></li>

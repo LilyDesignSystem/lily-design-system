@@ -16,9 +16,9 @@ A column header cell within a KanbanTable, rendered as a `<th scope="col">` elem
 <KanbanTable label="Board">
   <KanbanTableHead>
     <KanbanTableRow>
-      <KanbanTableTD>To do</KanbanTableTD>
-      <KanbanTableTD>In progress</KanbanTableTD>
-      <KanbanTableTD>Done</KanbanTableTD>
+      <KanbanTableTD label="To do">To do</KanbanTableTD>
+      <KanbanTableTD label="In progress">In progress</KanbanTableTD>
+      <KanbanTableTD label="Done">Done</KanbanTableTD>
     </KanbanTableRow>
   </KanbanTableHead>
   ...

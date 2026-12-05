@@ -24,30 +24,16 @@ The component supports bindable value state, required and disabled attributes, a
 
 ## Usage
 
-```svelte
-<Input
-  label="Search"
-  bind:value
-/>
+```vue
+<Input label="Search" v-model="value" />
 ```
 
-```svelte
-<Input
-  label="Name"
-  bind:value
-  type="text"
-  required
-/>
+```vue
+<Input label="Name" v-model="value" type="text" required />
 ```
 
-```svelte
-<Input
-  label="Email address"
-  bind:value
-  type="email"
-  required
-  disabled={isSubmitting}
-/>
+```vue
+<Input label="Email address" v-model="value" type="email" required :disabled="isSubmitting" />
 ```
 
 ## Keyboard Interactions

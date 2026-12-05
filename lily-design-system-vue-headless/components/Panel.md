@@ -20,7 +20,7 @@ Panels are commonly used in dashboards, settings pages, sidebars, and multi-sect
 
 ## Usage
 
-```svelte
+```vue
 <!-- Basic panel with labeled region -->
 <Panel label="Settings">
   <p>Adjust your preferences below.</p>

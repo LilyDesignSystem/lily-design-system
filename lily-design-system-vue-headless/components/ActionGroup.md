@@ -33,7 +33,7 @@ A group of action buttons that can collapse to an overflow menu when space is co
     <Button>One</Button>
     <Button>Two</Button>
     <template #overflow>
-        <Menu>
+        <Menu label="More actions">
             <MenuItem>Three</MenuItem>
             <MenuItem>Four</MenuItem>
         </Menu>

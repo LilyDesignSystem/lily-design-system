@@ -19,7 +19,7 @@ This is a compound component: use with AvatarImage for photo avatars and AvatarT
 
 ## Usage
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarImage
     src="/photo.jpg"
@@ -28,13 +28,13 @@ This is a compound component: use with AvatarImage for photo avatars and AvatarT
 </Avatar>
 ```
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarText>JD</AvatarText>
 </Avatar>
 ```
 
-```svelte
+```vue
 <Avatar alt="Jane Doe">
   <AvatarImage
     src="/photo.jpg"

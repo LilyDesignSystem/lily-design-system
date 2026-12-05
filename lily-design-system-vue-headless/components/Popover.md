@@ -22,19 +22,23 @@ Unlike tooltips, popovers can contain rich interactive content such as text, for
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  let showPopover = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Popover from "./Popover.vue";
+const showPopover = ref(false);
 </script>
 
-<button onclick={() => (showPopover = !showPopover)}>Toggle info</button>
-<Popover
-  label="Additional information"
-  bind:open={showPopover}
->
-  <p>Here is some contextual information.</p>
-  <button onclick={() => (showPopover = false)}>Close</button>
-</Popover>
+<template>
+  <button @click="showPopover = !showPopover">Toggle info</button>
+  <Popover
+    label="Additional information"
+    v-model:open="showPopover"
+  >
+    <p>Here is some contextual information.</p>
+    <button @click="showPopover = false">Close</button>
+  </Popover>
+</template>
 ```
 
 ## Keyboard Interactions

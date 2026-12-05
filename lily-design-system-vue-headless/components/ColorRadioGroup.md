@@ -21,7 +21,7 @@ Use ColorRadioGroup when you need a set of mutually exclusive options, such as s
 
 ## Usage
 
-```svelte
+```vue
 <ColorRadioGroup label="Size">
   <label
     ><input

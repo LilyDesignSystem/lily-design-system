@@ -21,7 +21,7 @@ Use EmojiCharacterRadioGroup when you need a set of mutually exclusive options, 
 
 ## Usage
 
-```svelte
+```vue
 <EmojiCharacterRadioGroup label="Size">
   <label
     ><input

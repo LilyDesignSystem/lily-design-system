@@ -21,7 +21,7 @@ This headless table component renders a semantic `<table>` element with an acces
 
 ## Usage
 
-```svelte
+```vue
 <Table label="User accounts">
   <thead><tr><th scope="col">Name</th><th scope="col">Email</th></tr></thead>
   <tbody><tr><td>Alice</td><td>alice@example.com</td></tr></tbody>

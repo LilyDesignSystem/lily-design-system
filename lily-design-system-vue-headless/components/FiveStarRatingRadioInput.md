@@ -25,39 +25,22 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```svelte
-<FiveStarRatingRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+```vue
+<FiveStarRatingRadioInput label="Option A" name="choice" value="a" />
 ```
 
-```svelte
-<FiveStarRatingRadioInput
-  label="Small"
-  name="size"
-  value="small"
-  checked={true}
-/>
-<FiveStarRatingRadioInput
-  label="Medium"
-  name="size"
-  value="medium"
-/>
-<FiveStarRatingRadioInput
-  label="Large"
-  name="size"
-  value="large"
-/>
+```vue
+<FiveStarRatingRadioInput label="Small" name="size" value="small" :checked="true" />
+<FiveStarRatingRadioInput label="Medium" name="size" value="medium" />
+<FiveStarRatingRadioInput label="Large" name="size" value="large" />
 ```
 
-```svelte
+```vue
 <FiveStarRatingRadioInput
   label="Unavailable option"
   name="plan"
   value="enterprise"
-  disabled={true}
+  :disabled="true"
 />
 ```
 

@@ -24,26 +24,35 @@ This component is ideal for forms that require date input with validation feedba
 
 ## Usage
 
-```svelte
+```vue
 <DateField
   label="Start date"
-  bind:value
+  day-label="Day"
+  month-label="Month"
+  year-label="Year"
+  v-model="value"
 />
 ```
 
-```svelte
+```vue
 <DateField
   label="End date"
-  bind:value
+  day-label="Day"
+  month-label="Month"
+  year-label="Year"
+  v-model="value"
   error="Required"
   required
 />
 ```
 
-```svelte
+```vue
 <DateField
   label="Birthday"
-  bind:value
+  day-label="Day"
+  month-label="Month"
+  year-label="Year"
+  v-model="value"
   description="Format: YYYY-MM-DD"
 />
 ```

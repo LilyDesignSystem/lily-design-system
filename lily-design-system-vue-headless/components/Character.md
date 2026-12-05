@@ -20,7 +20,7 @@ This component is useful for initials, status indicators, rating symbols, decora
 
 ## Usage
 
-```svelte
+```vue
 <Character label="Check mark">✓</Character>
 <Character label="Warning symbol">⚠</Character>
 <Character decorative>★</Character>

@@ -18,13 +18,13 @@ This headless component renders an `<aside>` element with `role="alert"`, which 
 
 ## Usage
 
-```svelte
+```vue
 <WarningCallout label="Warning">
   <p>Your session is about to expire.</p>
 </WarningCallout>
 ```
 
-```svelte
+```vue
 <WarningCallout>
   <p>Unsaved changes will be lost.</p>
 </WarningCallout>

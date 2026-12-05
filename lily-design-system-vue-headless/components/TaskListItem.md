@@ -4,29 +4,32 @@ A single task item within a task list, rendering a semantic `<li>` element conta
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  import TaskListItem from "./TaskListItem.svelte";
-  let termsAccepted = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import TaskListItem from "./TaskListItem.vue";
+const termsAccepted = ref(false);
 </script>
 
-<ul
-  aria-label="Today's tasks"
-  role="list"
->
-  <TaskListItem label="Review pull request" />
-  <TaskListItem
-    label="Update documentation"
-    checked
-  />
-  <TaskListItem label="Deploy to staging" />
-</ul>
+<template>
+  <ul
+    aria-label="Today's tasks"
+    role="list"
+  >
+    <TaskListItem label="Review pull request" />
+    <TaskListItem
+      label="Update documentation"
+      checked
+    />
+    <TaskListItem label="Deploy to staging" />
+  </ul>
 
-<!-- Bindable checked state -->
-<TaskListItem
-  label="Accept terms"
-  bind:checked={termsAccepted}
-/>
+  <!-- Bindable checked state -->
+  <TaskListItem
+    label="Accept terms"
+    v-model:checked="termsAccepted"
+  />
+</template>
 ```
 
 ## Props

@@ -22,7 +22,7 @@ The component manages vertical focus movement between menu items via arrow keys,
 
 ## Usage
 
-```svelte
+```vue
 <Menu label="Actions">
   <div
     role="menuitem"
@@ -39,17 +39,17 @@ The component manages vertical focus movement between menu items via arrow keys,
 </Menu>
 ```
 
-```svelte
+```vue
 <Menu label="File actions">
-  {#each actions as action}
+  <template v-for="action in actions">
     <div
       role="menuitem"
       tabindex="-1"
-      onclick={() => handleAction(action)}
+      @click="handleAction(action)"
     >
-      {action.label}
+      {{ action.label }}
     </div>
-  {/each}
+  </template>
 </Menu>
 ```
 

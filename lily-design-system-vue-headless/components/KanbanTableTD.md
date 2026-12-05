@@ -11,14 +11,14 @@ A Kanban table data cell is a single cell within a KanbanTableRow, rendered as a
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTableRow>
   <KanbanTableTD
     active
     label="Fix login bug">Fix login bug</KanbanTableTD
   >
-  <KanbanTableTD />
-  <KanbanTableTD />
+  <KanbanTableTD label="Empty" />
+  <KanbanTableTD label="Empty" />
 </KanbanTableRow>
 ```
 

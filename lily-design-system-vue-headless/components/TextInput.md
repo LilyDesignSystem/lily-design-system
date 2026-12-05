@@ -23,27 +23,16 @@ This component is suitable for any form field requiring free-text entry. It supp
 
 ## Usage
 
-```svelte
-<TextInput
-  label="Full name"
-  bind:value
-/>
+```vue
+<TextInput label="Full name" v-model="value" />
 ```
 
-```svelte
-<TextInput
-  label="Email"
-  bind:value={email}
-  required={true}
-/>
+```vue
+<TextInput label="Email" v-model="email" :required="true" />
 ```
 
-```svelte
-<TextInput
-  label="Notes"
-  bind:value={notes}
-  disabled={true}
-/>
+```vue
+<TextInput label="Notes" v-model="notes" :disabled="true" />
 ```
 
 ## Keyboard Interactions

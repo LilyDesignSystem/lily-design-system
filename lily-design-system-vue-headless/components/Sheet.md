@@ -25,12 +25,8 @@ Use Sheet when you need a temporary panel that slides in from the top, right, bo
 
 ## Usage
 
-```svelte
-<Sheet
-  label="Settings"
-  bind:open
-  side="right"
->
+```vue
+<Sheet label="Settings" v-model:open="open" side="right">
   <p>Sheet content</p>
 </Sheet>
 ```

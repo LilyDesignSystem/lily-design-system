@@ -12,7 +12,7 @@ Compound component: use with MenuBarButton.
 
 ## Usage
 
-```svelte
+```vue
 <MenuBar label="Main menu">
   <MenuBarButton>File</MenuBarButton>
   <MenuBarButton>Edit</MenuBarButton>

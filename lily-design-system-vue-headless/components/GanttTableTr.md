@@ -9,7 +9,7 @@ A single row within a GanttTable grid. Renders as a `<tr>` containing GanttTable
 
 ## Usage
 
-```svelte
+```vue
 <!-- Task row with active time periods -->
 <GanttTableTr>
   <th>Development</th>

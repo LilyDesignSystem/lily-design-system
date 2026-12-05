@@ -18,11 +18,11 @@ By default the flair is treated as decorative (`aria-hidden="true"`), meaning sc
 
 ## Usage
 
-```svelte
+```vue
 <Flair>New</Flair>
 ```
 
-```svelte
+```vue
 <Flair label="Status: new">New</Flair>
 ```
 

@@ -22,19 +22,12 @@ Search inputs are commonly used for site-wide search bars, filtering lists, and 
 
 ## Usage
 
-```svelte
-<SearchInput
-  label="Search"
-  bind:value
-/>
+```vue
+<SearchInput label="Search" v-model="value" />
 ```
 
-```svelte
-<SearchInput
-  label="Filter products"
-  bind:value={query}
-  required
-/>
+```vue
+<SearchInput label="Filter products" v-model="query" required />
 ```
 
 ## Keyboard Interactions

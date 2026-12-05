@@ -24,29 +24,16 @@ This component is useful in forms where users need to enter a calendar date. The
 
 ## Usage
 
-```svelte
-<DateInput
-  label="Birth date"
-  bind:value
-/>
+```vue
+<DateInput label="Birth date" v-model="value" />
 ```
 
-```svelte
-<DateInput
-  label="Deadline"
-  bind:value
-  min="2024-01-01"
-  max="2024-12-31"
-/>
+```vue
+<DateInput label="Deadline" v-model="value" min="2024-01-01" max="2024-12-31" />
 ```
 
-```svelte
-<DateInput
-  label="Start date"
-  bind:value
-  required
-  disabled={isLocked}
-/>
+```vue
+<DateInput label="Start date" v-model="value" required :disabled="isLocked" />
 ```
 
 ## Keyboard Interactions

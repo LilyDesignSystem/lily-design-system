@@ -35,49 +35,55 @@ critical error messages that require acknowledgment.
 
 Basic confirmation dialog:
 
-```svelte
-<script lang="ts">
-  import AlertDialog from "./AlertDialog.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import AlertDialog from "./AlertDialog.vue";
 
-  let showDialog = $state(false);
+const showDialog = ref(false);
 
-  function handleConfirm() {
-    // perform action
-    showDialog = false;
-  }
+function handleConfirm() {
+  // perform action
+  showDialog.value = false;
+}
 
-  function handleCancel() {
-    showDialog = false;
-  }
+function handleCancel() {
+  showDialog.value = false;
+}
 </script>
 
-<button onclick={() => (showDialog = true)}>Delete item</button>
+<template>
+  <button @click="showDialog = true">Delete item</button>
 
-<AlertDialog
-  bind:open={showDialog}
-  title="Confirm Deletion"
-  description="Are you sure you want to delete this item? This action cannot be undone."
->
-  <button onclick={handleConfirm}>Yes, delete</button>
-  <button onclick={handleCancel}>Cancel</button>
-</AlertDialog>
+  <AlertDialog
+    v-model:open="showDialog"
+    title="Confirm Deletion"
+    description="Are you sure you want to delete this item? This action cannot be undone."
+  >
+    <button @click="handleConfirm">Yes, delete</button>
+    <button @click="handleCancel">Cancel</button>
+  </AlertDialog>
+</template>
 ```
 
 Simple acknowledgment dialog without description:
 
-```svelte
-<script lang="ts">
-  import AlertDialog from "./AlertDialog.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import AlertDialog from "./AlertDialog.vue";
 
-  let showAlert = $state(false);
+const showAlert = ref(false);
 </script>
 
-<AlertDialog
-  bind:open={showAlert}
-  title="Session Expired"
->
-  <button onclick={() => (showAlert = false)}>OK</button>
-</AlertDialog>
+<template>
+  <AlertDialog
+    v-model:open="showAlert"
+    title="Session Expired"
+  >
+    <button @click="showAlert = false">OK</button>
+  </AlertDialog>
+</template>
 ```
 
 ## Keyboard Interactions

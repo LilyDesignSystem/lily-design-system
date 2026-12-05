@@ -19,7 +19,7 @@ Breadcrumbs help users understand where they are in the site structure and allow
 
 ## Usage
 
-```svelte
+```vue
 <BreadcrumbNav label="Breadcrumb">
   <BreadcrumbList>
     <BreadcrumbListItem><a href="/">Home</a></BreadcrumbListItem>

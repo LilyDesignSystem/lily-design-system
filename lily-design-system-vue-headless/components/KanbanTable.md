@@ -13,16 +13,16 @@ Compound component: use with KanbanTableHead, KanbanTableBody, KanbanTableFoot, 
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTable label="Sprint 5 board">
   <KanbanTableHead>
     <KanbanTableRow><th>To Do</th><th>In Progress</th><th>Done</th></KanbanTableRow>
   </KanbanTableHead>
   <KanbanTableBody>
     <KanbanTableRow>
-      <KanbanTableTD>Task A</KanbanTableTD>
-      <KanbanTableTD>Task B</KanbanTableTD>
-      <KanbanTableTD>Task C</KanbanTableTD>
+      <KanbanTableTD label="Task A">Task A</KanbanTableTD>
+      <KanbanTableTD label="Task B">Task B</KanbanTableTD>
+      <KanbanTableTD label="Task C">Task C</KanbanTableTD>
     </KanbanTableRow>
   </KanbanTableBody>
 </KanbanTable>

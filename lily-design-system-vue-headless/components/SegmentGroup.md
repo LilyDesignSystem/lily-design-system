@@ -21,7 +21,7 @@ Use SegmentGroup when you need a set of visually distinct toggle buttons where o
 
 ## Usage
 
-```svelte
+```vue
 <SegmentGroup label="View">
   <button
     role="radio"

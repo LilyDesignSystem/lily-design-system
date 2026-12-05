@@ -16,9 +16,9 @@ AiLabel is a headless inline indicator that communicates the presence of AI-gene
 ## Usage
 
 ```vue
-<AiLabel />
+<AiLabel text="AI" />
 <AiLabel text="AI generated" label="AI generated content" />
-<p>This summary was created by <AiLabel /> based on your documents.</p>
+<p>This summary was created by <AiLabel text="AI" /> based on your documents.</p>
 ```
 
 ## ARIA

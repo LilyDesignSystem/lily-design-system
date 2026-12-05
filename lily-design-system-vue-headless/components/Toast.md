@@ -23,18 +23,15 @@ Toasts are similar to notifications but are generally more ephemeral and less in
 
 ## Usage
 
-```svelte
+```vue
 <Toast label="Success">Your changes have been saved.</Toast>
 ```
 
-```svelte
-<Toast
-  label="Error"
-  urgent>Something went wrong.</Toast
->
+```vue
+<Toast label="Error" urgent>Something went wrong.</Toast>
 ```
 
-```svelte
+```vue
 <Toast label="Info">
   <p>3 new messages in your inbox.</p>
 </Toast>

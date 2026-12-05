@@ -23,11 +23,8 @@ Use Splitter between two adjacent panels to provide a visual and interactive han
 
 ## Usage
 
-```svelte
-<Splitter
-  label="Resize panels"
-  orientation="vertical"
-/>
+```vue
+<Splitter label="Resize panels" orientation="vertical" />
 ```
 
 ## Keyboard Interactions

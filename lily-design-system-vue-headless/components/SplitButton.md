@@ -36,7 +36,7 @@ A button with a primary action and a dropdown trigger for related actions. Rende
   @primary-click="onSave"
   @menu-toggle="onToggle"
 >
-    <Menu>
+    <Menu label="More actions">
         <MenuItem>Save and close</MenuItem>
         <MenuItem>Save as draft</MenuItem>
     </Menu>

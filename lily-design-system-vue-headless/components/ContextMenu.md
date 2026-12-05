@@ -21,11 +21,8 @@ This component manages menu visibility, keyboard navigation, and focus. When ope
 
 ## Usage
 
-```svelte
-<ContextMenu
-  label="Actions"
-  bind:open
->
+```vue
+<ContextMenu label="Actions" v-model:open="open">
   <li
     role="menuitem"
     tabindex="-1"

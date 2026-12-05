@@ -13,7 +13,7 @@ A single item within a CheckList. Renders as an `<li>` containing a checkbox `<i
 
 ## Usage
 
-```svelte
+```vue
 <CheckList label="Onboarding tasks">
   <CheckListItem checked>Create account</CheckListItem>
   <CheckListItem>Set up profile</CheckListItem>

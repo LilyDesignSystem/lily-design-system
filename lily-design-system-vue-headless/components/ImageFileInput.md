@@ -22,16 +22,12 @@ The consumer can override the accepted file types, control required/disabled sta
 
 ## Usage
 
-```svelte
+```vue
 <ImageFileInput label="Upload profile photo" />
 ```
 
-```svelte
-<ImageFileInput
-  label="Upload document scan"
-  accept="image/png, image/jpeg"
-  required
-/>
+```vue
+<ImageFileInput label="Upload document scan" accept="image/png, image/jpeg" required />
 ```
 
 ## Keyboard Interactions

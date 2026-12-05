@@ -9,10 +9,10 @@ A Kanban table row is a single row within a KanbanTable grid. Renders as a `<tr>
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTableRow>
-  <KanbanTableTD>Task A</KanbanTableTD>
-  <KanbanTableTD>Task B</KanbanTableTD>
+  <KanbanTableTD label="Task A">Task A</KanbanTableTD>
+  <KanbanTableTD label="Task B">Task B</KanbanTableTD>
 </KanbanTableRow>
 ```
 

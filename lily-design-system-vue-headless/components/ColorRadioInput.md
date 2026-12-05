@@ -25,39 +25,23 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```svelte
-<ColorRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+```vue
+<ColorRadioInput label="Option A" color="#005eb8" name="choice" value="a" />
 ```
 
-```svelte
-<ColorRadioInput
-  label="Small"
-  name="size"
-  value="small"
-  checked={true}
-/>
-<ColorRadioInput
-  label="Medium"
-  name="size"
-  value="medium"
-/>
-<ColorRadioInput
-  label="Large"
-  name="size"
-  value="large"
-/>
+```vue
+<ColorRadioInput label="Small" color="#16a34a" name="size" value="small" :checked="true" />
+<ColorRadioInput label="Medium" color="#f59e0b" name="size" value="medium" />
+<ColorRadioInput label="Large" color="#dc2626" name="size" value="large" />
 ```
 
-```svelte
+```vue
 <ColorRadioInput
   label="Unavailable option"
+  color="#6b7280"
   name="plan"
   value="enterprise"
-  disabled={true}
+  :disabled="true"
 />
 ```
 

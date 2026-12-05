@@ -24,19 +24,19 @@ Use SegmentGroupItem inside a SegmentGroup to build custom segmented controls su
 
 ## Usage
 
-```svelte
+```vue
 <SegmentGroup label="View">
   <SegmentGroupItem
-    checked={mode === "grid"}
+    :checked="mode === 'grid'"
     value="grid"
-    onclick={() => (mode = "grid")}
+    @click="mode = 'grid'"
   >
     Grid
   </SegmentGroupItem>
   <SegmentGroupItem
-    checked={mode === "list"}
+    :checked="mode === 'list'"
     value="list"
-    onclick={() => (mode = "list")}
+    @click="mode = 'list'"
   >
     List
   </SegmentGroupItem>

@@ -19,15 +19,15 @@ Separators help organize content into logical groups and improve visual hierarch
 
 ## Usage
 
-```svelte
+```vue
 <Separator />
 ```
 
-```svelte
+```vue
 <Separator label="Section break" />
 ```
 
-```svelte
+```vue
 <h2>Introduction</h2>
 <p>...</p>
 <Separator label="End of introduction" />

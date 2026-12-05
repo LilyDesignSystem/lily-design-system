@@ -13,7 +13,7 @@ Compound component: use with CalendarTableHead, CalendarTableBody, CalendarTable
 
 ## Usage
 
-```svelte
+```vue
 <CalendarTable label="January 2025">
   <CalendarTableHead>
     <CalendarTableRow

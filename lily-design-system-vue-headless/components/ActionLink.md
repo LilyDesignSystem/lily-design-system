@@ -20,7 +20,7 @@ Action links are useful when you want to draw attention to a key navigational st
 
 ## Usage
 
-```svelte
+```vue
 <ActionLink href="/next-step">Continue to next step</ActionLink>
 ```
 

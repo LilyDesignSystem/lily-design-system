@@ -9,13 +9,13 @@ The body section of a GanttTable, rendered as a `<tbody>` element. Contains Gant
 
 ## Usage
 
-```svelte
-<GanttTableBody>
+```vue
+<GanttTableTbody>
   <GanttTableTr>
     <GanttTableTD>Design</GanttTableTD>
     <GanttTableTD>Jan 1</GanttTableTD>
   </GanttTableTr>
-</GanttTableBody>
+</GanttTableTbody>
 ```
 
 ## References

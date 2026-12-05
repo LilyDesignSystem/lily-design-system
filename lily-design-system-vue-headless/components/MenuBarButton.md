@@ -11,7 +11,7 @@ Focus management is delegated to the parent MenuBar, which uses roving tabindex 
 
 ## Usage
 
-```svelte
+```vue
 <MenuBar label="Main menu">
   <MenuBarButton>File</MenuBarButton>
   <MenuBarButton>Edit</MenuBarButton>

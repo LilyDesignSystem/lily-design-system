@@ -22,20 +22,24 @@ The component is similar to Popover but is designed as a general-purpose overlay
 
 ## Usage
 
-```svelte
-<script lang="ts">
-  let showPopup = $state(false);
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import Popup from "./Popup.vue";
+const showPopup = ref(false);
 </script>
 
-<button onclick={() => (showPopup = !showPopup)}>Open popup</button>
-<Popup
-  label="Confirmation"
-  bind:open={showPopup}
->
-  <p>Are you sure you want to proceed?</p>
-  <button onclick={() => (showPopup = false)}>Yes</button>
-  <button onclick={() => (showPopup = false)}>No</button>
-</Popup>
+<template>
+  <button @click="showPopup = !showPopup">Open popup</button>
+  <Popup
+    label="Confirmation"
+    v-model:open="showPopup"
+  >
+    <p>Are you sure you want to proceed?</p>
+    <button @click="showPopup = false">Yes</button>
+    <button @click="showPopup = false">No</button>
+  </Popup>
+</template>
 ```
 
 ## Keyboard Interactions

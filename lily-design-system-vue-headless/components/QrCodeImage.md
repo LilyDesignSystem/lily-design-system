@@ -18,7 +18,7 @@ The component serves as a semantic container that consumers populate with their 
 
 ## Usage
 
-```svelte
+```vue
 <QrCodeImage label="Scan to visit example.com">
   <svg><!-- QR code SVG paths --></svg>
 </QrCodeImage>

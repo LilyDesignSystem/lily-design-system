@@ -25,19 +25,12 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 
 ## Usage
 
-```svelte
-<Editable
-  label="Name"
-  bind:value
-/>
+```vue
+<Editable label="Name" v-model="value" />
 ```
 
-```svelte
-<Editable
-  label="Title"
-  bind:value
-  bind:editing
-/>
+```vue
+<Editable label="Title" v-model="value" v-model:editing="editing" />
 ```
 
 ## Keyboard Interactions

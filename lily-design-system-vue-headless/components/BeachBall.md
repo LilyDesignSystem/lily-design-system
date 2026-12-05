@@ -21,15 +21,12 @@ This headless component renders a `<div>` with `role="status"` and `aria-live="p
 
 ## Usage
 
-```svelte
+```vue
 <BeachBall label="Loading content" />
 ```
 
-```svelte
-<BeachBall
-  label="Processing request"
-  active={isLoading}
-/>
+```vue
+<BeachBall label="Processing request" :active="isLoading" />
 ```
 
 ## Keyboard Interactions

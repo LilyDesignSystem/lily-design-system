@@ -20,7 +20,7 @@ The consumer is responsible for providing the slide content as children and impl
 
 ## Usage
 
-```svelte
+```vue
 <Carousel label="Photo gallery">
   <div
     role="group"
@@ -31,17 +31,17 @@ The consumer is responsible for providing the slide content as children and impl
 </Carousel>
 ```
 
-```svelte
+```vue
 <Carousel label="Featured products">
-  {#each slides as slide, i}
+  <template v-for="(slide, i) in slides">
     <div
       role="group"
       aria-roledescription="slide"
-      aria-label="Slide {i + 1} of {slides.length}"
+      :aria-label="`Slide ${i + 1} of ${slides.length}`"
     >
-      {slide.content}
+      {{ slide.content }}
     </div>
-  {/each}
+  </template>
 </Carousel>
 ```
 

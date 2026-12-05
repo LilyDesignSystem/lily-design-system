@@ -22,19 +22,16 @@ This component is useful for user profile previews, link previews, contextual he
 
 ## Usage
 
-```svelte
+```vue
 <button
-  onmouseenter={() => (open = true)}
-  onmouseleave={() => (open = false)}
-  onfocus={() => (open = true)}
-  onblur={() => (open = false)}
+  @mouseenter="open = true"
+  @mouseleave="open = false"
+  @focus="open = true"
+  @blur="open = false"
 >
   Hover me
 </button>
-<HoverCard
-  label="User info"
-  bind:open
->
+<HoverCard label="User info" v-model:open="open">
   <p>Profile details here</p>
 </HoverCard>
 ```

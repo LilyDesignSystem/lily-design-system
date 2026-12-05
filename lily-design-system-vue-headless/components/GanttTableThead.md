@@ -9,10 +9,10 @@ The header section of a GanttTable, rendered as a `<thead>` element. Contains Ga
 
 ## Usage
 
-```svelte
-<GanttTableHead>
+```vue
+<GanttTableThead>
   <GanttTableTr><th>Task</th><th>Start</th><th>End</th></GanttTableTr>
-</GanttTableHead>
+</GanttTableThead>
 ```
 
 ## References

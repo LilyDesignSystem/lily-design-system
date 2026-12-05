@@ -23,15 +23,11 @@ The component renders a search region containing a text input and a listbox for 
 
 ## Usage
 
-```svelte
-<Command
-  label="Command palette"
-  placeholder="Search commands..."
-  bind:value={query}
->
-  {#each filteredCommands as cmd}
-    <div role="option">{cmd.name}</div>
-  {/each}
+```vue
+<Command label="Command palette" placeholder="Search commands..." v-model="query">
+  <template v-for="cmd in filteredCommands">
+    <div role="option">{{ cmd.name }}</div>
+  </template>
 </Command>
 ```
 

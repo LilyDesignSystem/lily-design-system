@@ -22,19 +22,12 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 
 ## Usage
 
-```svelte
-<SwitchButton
-  label="Enable notifications"
-  bind:checked
-/>
+```vue
+<SwitchButton label="Enable notifications" v-model:checked="checked" />
 ```
 
-```svelte
-<SwitchButton
-  label="Dark mode"
-  bind:checked={darkMode}
-  disabled={locked}
-/>
+```vue
+<SwitchButton label="Dark mode" v-model:checked="darkMode" :disabled="locked" />
 ```
 
 ## Keyboard Interactions

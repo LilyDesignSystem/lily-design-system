@@ -13,17 +13,17 @@ Compound component: must be placed inside a TabBar container with `role="tablist
 
 ## Usage
 
-```svelte
+```vue
 <TabBar label="Settings">
   <TabBarButton
-    selected={activeTab === "general"}
+    :selected="activeTab === 'general'"
     controls="panel-general"
-    onclick={() => (activeTab = "general")}>General</TabBarButton
+    @click="activeTab = 'general'">General</TabBarButton
   >
   <TabBarButton
-    selected={activeTab === "advanced"}
+    :selected="activeTab === 'advanced'"
     controls="panel-advanced"
-    onclick={() => (activeTab = "advanced")}>Advanced</TabBarButton
+    @click="activeTab = 'advanced'">Advanced</TabBarButton
   >
 </TabBar>
 ```

@@ -21,11 +21,8 @@ A color input wraps the native HTML `<input type="color">` element, providing a 
 
 ## Usage
 
-```svelte
-<ColorInput
-  label="Background color"
-  bind:value={color}
-/>
+```vue
+<ColorInput label="Background color" v-model="color" />
 ```
 
 ## Keyboard Interactions

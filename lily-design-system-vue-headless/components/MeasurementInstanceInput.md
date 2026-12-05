@@ -23,16 +23,9 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 ## Usage
 
-```svelte
-<MeasurementInstanceInput
-  label="Weight"
-  bind:value
-/>
-<MeasurementInstanceInput
-  label="Temperature"
-  bind:value
-  required
-/>
+```vue
+<MeasurementInstanceInput label="Weight" v-model="value" />
+<MeasurementInstanceInput label="Temperature" v-model="value" required />
 ```
 
 ## Keyboard Interactions

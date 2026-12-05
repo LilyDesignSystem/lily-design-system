@@ -22,19 +22,12 @@ URL inputs are commonly used in profile forms, link submission pages, and any co
 
 ## Usage
 
-```svelte
-<UrlInput
-  label="Website URL"
-  bind:value
-/>
+```vue
+<UrlInput label="Website URL" v-model="value" />
 ```
 
-```svelte
-<UrlInput
-  label="Portfolio link"
-  bind:value={portfolioUrl}
-  required
-/>
+```vue
+<UrlInput label="Portfolio link" v-model="portfolioUrl" required />
 ```
 
 ## Keyboard Interactions

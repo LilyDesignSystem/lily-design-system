@@ -25,7 +25,7 @@ can add `aria-current` attributes to indicate the currently active section.
 
 ## Usage
 
-```svelte
+```vue
 <ContentsListItem><a href="#section-1">Introduction</a></ContentsListItem>
 <ContentsListItem><a href="#section-2">Methods</a></ContentsListItem>
 <ContentsListItem>

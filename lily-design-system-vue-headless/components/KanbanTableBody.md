@@ -9,11 +9,11 @@ The body section of a KanbanTable, rendered as a `<tbody>` element. Contains Kan
 
 ## Usage
 
-```svelte
+```vue
 <KanbanTableBody>
   <KanbanTableRow>
-    <KanbanTableTD>Task A</KanbanTableTD>
-    <KanbanTableTD>Task B</KanbanTableTD>
+    <KanbanTableTD label="Task A">Task A</KanbanTableTD>
+    <KanbanTableTD label="Task B">Task B</KanbanTableTD>
   </KanbanTableRow>
 </KanbanTableBody>
 ```

@@ -23,11 +23,8 @@ When activated, the button toggles the visibility of a navigation region contain
 
 ## Usage
 
-```svelte
-<HamburgerMenu
-  label="Main menu"
-  bind:open
->
+```vue
+<HamburgerMenu label="Main menu" v-model:open="open">
   <nav>
     <ul>
       <li><a href="/">Home</a></li>
@@ -37,8 +34,8 @@ When activated, the button toggles the visibility of a navigation region contain
 </HamburgerMenu>
 ```
 
-```svelte
-<HamburgerMenu bind:open={menuOpen}>
+```vue
+<HamburgerMenu label="Site menu" v-model:open="menuOpen">
   <ul>
     <li><a href="/dashboard">Dashboard</a></li>
     <li><a href="/settings">Settings</a></li>

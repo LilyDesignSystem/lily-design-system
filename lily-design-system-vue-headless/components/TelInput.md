@@ -23,19 +23,12 @@ The component supports two-way data binding through a bindable `value` prop, all
 
 ## Usage
 
-```svelte
-<TelInput
-  label="Phone number"
-  bind:value
-/>
+```vue
+<TelInput label="Phone number" v-model="value" />
 ```
 
-```svelte
-<TelInput
-  label="Mobile"
-  bind:value
-  required
-/>
+```vue
+<TelInput label="Mobile" v-model="value" required />
 ```
 
 ## Keyboard Interactions

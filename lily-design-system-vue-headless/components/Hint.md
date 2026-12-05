@@ -18,17 +18,14 @@ This component is designed to work alongside form inputs where the consumer link
 
 ## Usage
 
-```svelte
+```vue
 <Hint id="email-hint">Enter your work email</Hint>
 <input aria-describedby="email-hint" />
 ```
 
-```svelte
+```vue
 <Hint id="password-hint">Must be at least 8 characters</Hint>
-<input
-  type="password"
-  aria-describedby="password-hint"
-/>
+<input type="password" aria-describedby="password-hint" />
 ```
 
 ## Keyboard Interactions

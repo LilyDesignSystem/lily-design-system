@@ -22,7 +22,7 @@ Use SummaryListItem inside a SummaryList to present structured key-value informa
 
 ## Usage
 
-```svelte
+```vue
 <SummaryList label="Order summary">
   <SummaryListItem term="Product">Widget</SummaryListItem>
   <SummaryListItem term="Quantity">3</SummaryListItem>

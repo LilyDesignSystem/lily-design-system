@@ -20,7 +20,7 @@ Unlike modal dialogs that interrupt workflow, toast notifications communicate fe
 
 ## Usage
 
-```svelte
+```vue
 <Sonner label="Notifications">
   <div role="status">File saved successfully.</div>
 </Sonner>

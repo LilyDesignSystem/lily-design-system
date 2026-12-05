@@ -23,28 +23,16 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 
 ## Usage
 
-```svelte
-<TextAreaInput
-  label="Comments"
-  bind:value
-  rows={5}
-/>
+```vue
+<TextAreaInput label="Comments" v-model="value" :rows="5" />
 ```
 
-```svelte
-<TextAreaInput
-  label="Description"
-  bind:value={description}
-  required
-/>
+```vue
+<TextAreaInput label="Description" v-model="description" required />
 ```
 
-```svelte
-<TextAreaInput
-  label="Notes"
-  bind:value
-  disabled={isReadOnly}
-/>
+```vue
+<TextAreaInput label="Notes" v-model="value" :disabled="isReadOnly" />
 ```
 
 ## Keyboard Interactions

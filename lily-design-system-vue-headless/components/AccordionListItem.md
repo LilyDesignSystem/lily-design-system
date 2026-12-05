@@ -14,15 +14,15 @@ The `open` prop is two-way bindable, allowing parent components to programmatica
 
 ## Usage
 
-```svelte
+```vue
 <AccordionListItem>
   <summary>Question</summary>
   <p>Answer</p>
 </AccordionListItem>
 ```
 
-```svelte
-<AccordionListItem bind:open={isOpen}>
+```vue
+<AccordionListItem v-model:open="isOpen">
   <summary>Details</summary>
   <p>Expanded content here.</p>
 </AccordionListItem>

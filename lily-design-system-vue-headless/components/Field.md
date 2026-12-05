@@ -25,21 +25,14 @@ The component auto-generates IDs for linking the label to its input and for asso
 
 ## Usage
 
-```svelte
-<Field
-  label="Name"
-  description="Enter full name"
->
+```vue
+<Field label="Name" description="Enter full name">
   <input id="name-input" />
 </Field>
 ```
 
-```svelte
-<Field
-  label="Email"
-  required
-  error="Email is required"
->
+```vue
+<Field label="Email" required error="Email is required">
   <input
     id="email-input"
     type="email"

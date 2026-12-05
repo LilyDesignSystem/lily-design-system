@@ -19,18 +19,15 @@ The component supports a `disabled` prop that disables all child form controls a
 
 ## Usage
 
-```svelte
+```vue
 <Fieldset legend="Contact info">
   <label>Email <input type="email" /></label>
   <label>Phone <input type="tel" /></label>
 </Fieldset>
 ```
 
-```svelte
-<Fieldset
-  legend="Shipping address"
-  disabled={usesBillingAddress}
->
+```vue
+<Fieldset legend="Shipping address" :disabled="usesBillingAddress">
   <label>Street <input type="text" /></label>
   <label>City <input type="text" /></label>
 </Fieldset>

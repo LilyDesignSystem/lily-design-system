@@ -36,65 +36,67 @@ like 15 or 45 degrees.
 
 Basic angle slider range input:
 
-```svelte
-<script lang="ts">
-  import AngleSliderRangeInput from "./AngleSliderRangeInput.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import AngleSliderRangeInput from "./AngleSliderRangeInput.vue";
 
-  let angle = $state(0);
+const angle = ref(0);
 </script>
 
-<AngleSliderRangeInput
-  label="Rotation"
-  bind:value={angle}
-/>
-<p>Angle: {angle} degrees</p>
+<template>
+  <AngleSliderRangeInput
+    label="Rotation"
+    v-model="angle"
+  />
+  <p>Angle: {{ angle }} degrees</p>
+</template>
 ```
 
 With step snapping (every 15 degrees):
 
-```svelte
-<script lang="ts">
-  import AngleSliderRangeInput from "./AngleSliderRangeInput.svelte";
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import AngleSliderRangeInput from "./AngleSliderRangeInput.vue";
 
-  let direction = $state(90);
+const direction = ref(90);
 </script>
 
-<AngleSliderRangeInput
-  label="Direction"
-  bind:value={direction}
-  step={15}
-/>
+<template>
+  <AngleSliderRangeInput
+    label="Direction"
+    v-model="direction"
+    :step="15"
+  />
+</template>
 ```
 
 Custom range and suffix:
 
-```svelte
+```vue
 <AngleSliderRangeInput
   label="Tilt"
-  bind:value={tilt}
-  min={-90}
-  max={90}
-  valueTextSuffix=" degrees"
+  v-model="tilt"
+  :min="-90"
+  :max="90"
+  value-text-suffix=" degrees"
 />
 ```
 
 Disabled slider:
 
-```svelte
-<AngleSliderRangeInput
-  label="Locked rotation"
-  value={45}
-  disabled
-/>
+```vue
+<AngleSliderRangeInput label="Locked rotation" :value="45" disabled />
 ```
 
 Within a form:
 
-```svelte
+```vue
 <form>
   <AngleSliderRangeInput
     label="Gradient angle"
-    bind:value={angle}
+    v-model="angle"
     name="gradient-angle"
     id="gradient"
   />

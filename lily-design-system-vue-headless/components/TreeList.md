@@ -22,7 +22,7 @@ This component manages keyboard navigation between tree items using ArrowDown, A
 
 ## Usage
 
-```svelte
+```vue
 <TreeList label="File browser">
   <li
     role="treeitem"

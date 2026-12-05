@@ -12,7 +12,7 @@ Compound component: use with TaskBarButton.
 
 ## Usage
 
-```svelte
+```vue
 <TaskBar label="Tasks">
   <TaskBarButton>New</TaskBarButton>
   <TaskBarButton>Open</TaskBarButton>

@@ -9,7 +9,7 @@ A single row within a DataTable. Renders as a `<tr>` containing DataTableTD cell
 
 ## Usage
 
-```svelte
+```vue
 <DataTableBody>
   <DataTableRow>
     <DataTableTD>Alice</DataTableTD>

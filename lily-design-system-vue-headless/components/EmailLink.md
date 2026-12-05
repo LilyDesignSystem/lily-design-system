@@ -17,7 +17,7 @@ An email address view displays an email as a clickable mailto link. When clicked
 
 ## Usage
 
-```svelte
+```vue
 <EmailLink email="alice@example.com" />
 ```
 

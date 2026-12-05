@@ -19,17 +19,14 @@ The summary text is always visible and acts as the toggle trigger. The content b
 
 ## Usage
 
-```svelte
+```vue
 <Collapsible summary="More info">
   <p>Hidden content revealed on expand.</p>
 </Collapsible>
 ```
 
-```svelte
-<Collapsible
-  summary="Advanced settings"
-  bind:open={showAdvanced}
->
+```vue
+<Collapsible summary="Advanced settings" v-model:open="showAdvanced">
   <p>Advanced configuration options here.</p>
 </Collapsible>
 ```

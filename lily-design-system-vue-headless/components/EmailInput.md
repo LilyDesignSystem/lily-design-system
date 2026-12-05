@@ -14,19 +14,12 @@ An email input wraps a native `<input type="email">` with accessible labeling. P
 
 ## Usage
 
-```svelte
-<EmailInput
-  label="Your email"
-  bind:value
-/>
+```vue
+<EmailInput label="Your email" v-model="value" />
 ```
 
-```svelte
-<EmailInput
-  label="Contact email"
-  bind:value
-  required
-/>
+```vue
+<EmailInput label="Contact email" v-model="value" required />
 ```
 
 ## Keyboard

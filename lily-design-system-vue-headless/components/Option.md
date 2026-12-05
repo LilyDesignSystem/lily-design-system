@@ -22,7 +22,7 @@ The component supports `selected` for pre-selecting an option and `disabled` for
 
 ## Usage
 
-```svelte
+```vue
 <select>
   <Option value="us">United States</Option>
   <Option value="uk">United Kingdom</Option>

@@ -22,7 +22,7 @@ Used for project milestones, activity feeds, order histories, or any chronologic
 
 ## Usage
 
-```svelte
+```vue
 <TimelineList label="Order history">
   <TimelineListItem
     datetime="2024-01-15"
@@ -47,7 +47,7 @@ Used for project milestones, activity feeds, order histories, or any chronologic
 
 Without dates:
 
-```svelte
+```vue
 <TimelineList label="Status updates">
   <TimelineListItem>Pending review</TimelineListItem>
   <TimelineListItem>Approved</TimelineListItem>

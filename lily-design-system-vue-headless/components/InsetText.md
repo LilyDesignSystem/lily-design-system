@@ -19,11 +19,11 @@ The component renders its content within a semantic container that screen reader
 
 ## Usage
 
-```svelte
+```vue
 <InsetText>It can take up to 8 weeks to process.</InsetText>
 ```
 
-```svelte
+```vue
 <InsetText>
   <p>You must apply before the deadline. Late applications will not be accepted.</p>
 </InsetText>

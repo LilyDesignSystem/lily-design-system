@@ -25,39 +25,22 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```svelte
-<EmojiCharacterRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
-/>
+```vue
+<EmojiCharacterRadioInput label="Option A" name="choice" value="a" />
 ```
 
-```svelte
-<EmojiCharacterRadioInput
-  label="Small"
-  name="size"
-  value="small"
-  checked={true}
-/>
-<EmojiCharacterRadioInput
-  label="Medium"
-  name="size"
-  value="medium"
-/>
-<EmojiCharacterRadioInput
-  label="Large"
-  name="size"
-  value="large"
-/>
+```vue
+<EmojiCharacterRadioInput label="Small" name="size" value="small" :checked="true" />
+<EmojiCharacterRadioInput label="Medium" name="size" value="medium" />
+<EmojiCharacterRadioInput label="Large" name="size" value="large" />
 ```
 
-```svelte
+```vue
 <EmojiCharacterRadioInput
   label="Unavailable option"
   name="plan"
   value="enterprise"
-  disabled={true}
+  :disabled="true"
 />
 ```
 

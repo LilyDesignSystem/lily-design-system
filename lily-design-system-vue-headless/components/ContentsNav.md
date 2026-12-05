@@ -44,7 +44,7 @@ Props: `spy`, `offset` (px, default 0), `root` (element, default the viewport), 
 
 ## Usage
 
-```svelte
+```vue
 <ContentsNav label="Contents">
   <li><a href="#introduction">Introduction</a></li>
   <li><a href="#usage">Usage</a></li>

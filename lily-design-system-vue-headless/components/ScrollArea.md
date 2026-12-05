@@ -20,7 +20,7 @@ Use ScrollArea when you have content that may overflow its container, such as lo
 
 ## Usage
 
-```svelte
+```vue
 <ScrollArea label="Scrollable content">
   <p>Long content...</p>
 </ScrollArea>

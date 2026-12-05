@@ -23,22 +23,15 @@ The consumer provides `<option>` elements as children, giving full control over 
 
 ## Usage
 
-```svelte
-<Select
-  label="Country"
-  bind:value
->
+```vue
+<Select label="Country" v-model="value">
   <option value="us">United States</option>
   <option value="uk">United Kingdom</option>
 </Select>
 ```
 
-```svelte
-<Select
-  label="Priority"
-  bind:value={priority}
-  required
->
+```vue
+<Select label="Priority" v-model="priority" required>
   <option value="">Select priority...</option>
   <option value="low">Low</option>
   <option value="medium">Medium</option>
@@ -46,12 +39,8 @@ The consumer provides `<option>` elements as children, giving full control over 
 </Select>
 ```
 
-```svelte
-<Select
-  label="Status"
-  bind:value
-  disabled={isReadOnly}
->
+```vue
+<Select label="Status" v-model="value" :disabled="isReadOnly">
   <option value="active">Active</option>
   <option value="inactive">Inactive</option>
 </Select>

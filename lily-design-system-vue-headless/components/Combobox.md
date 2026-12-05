@@ -24,12 +24,8 @@ The component manages the input value and dropdown open state as bindable props,
 
 ## Usage
 
-```svelte
-<Combobox
-  label="Search"
-  bind:value
-  bind:open
->
+```vue
+<Combobox label="Search" v-model="value" v-model:open="open">
   <div
     role="option"
     tabindex="-1"
@@ -39,32 +35,38 @@ The component manages the input value and dropdown open state as bindable props,
 </Combobox>
 ```
 
-```svelte
-<script lang="ts">
-  let value = $state("");
-  let open = $state(false);
-  let options = ["Apple", "Banana", "Cherry"];
-  let filtered = $derived(options.filter((o) => o.toLowerCase().includes(value.toLowerCase())));
+```vue
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import Combobox from "./Combobox.vue";
+const value = ref("");
+const open = ref(false);
+let options = ["Apple", "Banana", "Cherry"];
+const filtered = computed(() =>
+  options.filter((o) => o.toLowerCase().includes(value.value.toLowerCase())),
+);
 </script>
 
-<Combobox
-  label="Select a fruit"
-  bind:value
-  bind:open
->
-  {#each filtered as option}
-    <div
-      role="option"
-      tabindex="-1"
-      onclick={() => {
-        value = option;
-        open = false;
-      }}
-    >
-      {option}
-    </div>
-  {/each}
-</Combobox>
+<template>
+  <Combobox
+    label="Select a fruit"
+    v-model="value"
+    v-model:open="open"
+  >
+    <template v-for="option in filtered">
+      <div
+        role="option"
+        tabindex="-1"
+        @click="
+          value = option;
+          open = false;
+        "
+      >
+        {{ option }}
+      </div>
+    </template>
+  </Combobox>
+</template>
 ```
 
 ## Keyboard Interactions

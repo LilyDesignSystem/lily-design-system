@@ -24,28 +24,16 @@ This component is useful for scheduling interfaces, appointment forms, event pla
 
 ## Usage
 
-```svelte
-<TimeInput
-  label="Start time"
-  bind:value
-/>
+```vue
+<TimeInput label="Start time" v-model="value" />
 ```
 
-```svelte
-<TimeInput
-  label="Meeting time"
-  bind:value={meetingTime}
-  required={true}
-/>
+```vue
+<TimeInput label="Meeting time" v-model="meetingTime" :required="true" />
 ```
 
-```svelte
-<TimeInput
-  label="Deadline"
-  bind:value={deadline}
-  min="09:00"
-  max="17:00"
-/>
+```vue
+<TimeInput label="Deadline" v-model="deadline" min="09:00" max="17:00" />
 ```
 
 ## Keyboard Interactions

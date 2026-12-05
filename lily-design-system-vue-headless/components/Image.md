@@ -22,26 +22,21 @@ When a caption is provided, the component renders a `<figure>` containing the `<
 
 ## Usage
 
-```svelte
+```vue
 <!-- Basic image with alt text -->
-<Image
-  src="/photo.jpg"
-  alt="A sunset over the ocean"
-/>
+<Image src="/photo.jpg" alt="A sunset over the ocean" />
 
-<!-- Image with caption wrapped in figure/figcaption -->
-<Image
-  src="/photo.jpg"
-  alt="A sunset over the ocean"
-  caption="Photo by Jane Doe"
-/>
+<!-- Image with a caption: wrap it in your own figure -->
+<figure>
+  <Image
+    src="/photo.jpg"
+    alt="A sunset over the ocean"
+  />
+  <figcaption>Photo by Jane Doe</figcaption>
+</figure>
 
 <!-- Lazy-loaded image -->
-<Image
-  src="/large-photo.jpg"
-  alt="Landscape"
-  loading="lazy"
-/>
+<Image src="/large-photo.jpg" alt="Landscape" loading="lazy" />
 ```
 
 ## Keyboard Interactions

@@ -18,7 +18,7 @@ This headless component lets consumers control all visual presentation while ens
 
 ## Usage
 
-```svelte
+```vue
 <Caption>Photo of a sunset over the ocean.</Caption>
 <Caption id="chart-caption">Figure 1: Revenue growth over time.</Caption>
 ```

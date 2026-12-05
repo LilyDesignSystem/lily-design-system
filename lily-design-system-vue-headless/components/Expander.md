@@ -23,20 +23,14 @@ This component is useful for progressive disclosure patterns such as FAQ section
 
 ## Usage
 
-```svelte
-<Expander
-  label="Show details"
-  bind:expanded
->
+```vue
+<Expander label="Show details" v-model:expanded="expanded">
   <p>Details here...</p>
 </Expander>
 ```
 
-```svelte
-<Expander
-  label="Advanced settings"
-  bind:expanded={showAdvanced}
->
+```vue
+<Expander label="Advanced settings" v-model:expanded="showAdvanced">
   <form>...</form>
 </Expander>
 ```

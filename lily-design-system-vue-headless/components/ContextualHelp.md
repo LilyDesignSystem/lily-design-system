@@ -24,7 +24,7 @@ A help button that opens a popover with explanatory content.
 ## Usage
 
 ```vue
-<ContextualHelp label="Help" :expanded="open" @click="open = !open">
+<ContextualHelp label="Help with this field" trigger-label="Help" v-model:expanded="open">
     <p>Explanatory help text here.</p>
 </ContextualHelp>
 ```

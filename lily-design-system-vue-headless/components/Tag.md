@@ -20,15 +20,15 @@ Tags help users quickly scan and identify relevant information, and are presente
 
 ## Usage
 
-```svelte
+```vue
 <Tag label="Category">Design</Tag>
 ```
 
-```svelte
+```vue
 <Tag label="Status">Active</Tag>
 ```
 
-```svelte
+```vue
 <Tag label="Priority: High">High</Tag>
 ```
 

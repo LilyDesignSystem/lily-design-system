@@ -34,35 +34,31 @@ emphasis without assuming a heading level.
 
 ## Usage
 
-```svelte
-<script>
-  import Alert from "./Alert.svelte";
+```vue
+<script setup lang="ts">
+import Alert from "./Alert.vue";
 </script>
 
-<Alert>Something happened.</Alert>
+<template>
+  <Alert>Something happened.</Alert>
+</template>
 ```
 
 With heading and error type:
 
-```svelte
-<Alert
-  type="error"
-  heading="Error">Something went wrong. Please try again.</Alert
->
+```vue
+<Alert type="error" heading="Error">Something went wrong. Please try again.</Alert>
 ```
 
 Success notification:
 
-```svelte
-<Alert
-  type="success"
-  heading="Saved">Your changes have been saved successfully.</Alert
->
+```vue
+<Alert type="success" heading="Saved">Your changes have been saved successfully.</Alert>
 ```
 
 Polite status message using role="status":
 
-```svelte
+```vue
 <Alert role="status">Loading complete.</Alert>
 ```
 
