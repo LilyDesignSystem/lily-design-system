@@ -3,8 +3,23 @@
 # Runs in a scratch repository with a stand-in bin/test, so it is quick and touches nothing here.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
+# Inside a hook (git push from a linked worktree) GIT_DIR points at the real repository, and "git init" and "git config"
+# here would write to it. They did on 2026-12-05: core.bare, user.name, user.email and commit.gpgsign. Drop those variables.
+unset $(git rev-parse --local-env-vars)
 scratch="$(mktemp -d)"
-trap 'rm -rf "$scratch"' EXIT
+elsewhere="$(mktemp -d)"
+trap 'rm -rf "$scratch" "$elsewhere"' EXIT
+# Prove it: run this test again with GIT_DIR pointing at a decoy, which must come out untouched.
+if [ -z "${LILY_DECOY_RUN:-}" ]; then
+    decoy="$elsewhere/decoy"
+    git init -q "$decoy"
+    cp "$decoy/.git/config" "$elsewhere/decoy.config"
+    LILY_DECOY_RUN=1 GIT_DIR="$decoy/.git" "$here/commit-if-green.test" >"$elsewhere/decoy.log" 2>&1 || true
+    if ! cmp -s "$decoy/.git/config" "$elsewhere/decoy.config" || GIT_DIR="$decoy/.git" git rev-parse -q --verify HEAD >/dev/null; then
+        echo "FAIL commit-if-green.test: with GIT_DIR set, it wrote to that repository" >&2
+        exit 1
+    fi
+fi
 cd "$scratch"
 git init -q
 git config user.email test@example.com

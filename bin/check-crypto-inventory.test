@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # bin/check-crypto-inventory.test — each thing the check refuses, planted in a scratch repository. No commits are made.
 set -euo pipefail
+# Inside a hook (git push from a linked worktree) GIT_DIR points at the real repository, and "git init" and "git config"
+# here would write to it. They did on 2026-12-05: core.bare, user.name, user.email and commit.gpgsign. Drop those variables.
+unset $(git rev-parse --local-env-vars)
 here="$(cd "$(dirname "$0")" && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT

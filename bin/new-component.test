@@ -2,6 +2,9 @@
 ## bin/new-component's refusals and its --revert, in a throwaway worktree (tasks.md P66-T6). The worktree has no
 ## installed packages, so the run stops at the docs-site generator: --revert must undo a part-way run too.
 set -eu
+# Inside a hook (git push from a linked worktree) GIT_DIR points at the real repository, and "git init" and "git config"
+# here would write to it. They did on 2026-12-05: core.bare, user.name, user.email and commit.gpgsign. Drop those variables.
+unset $(git rev-parse --local-env-vars)
 
 top="$(git rev-parse --show-toplevel)"
 tmp="$(mktemp -d)"

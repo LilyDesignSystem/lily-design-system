@@ -3173,6 +3173,11 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
 - [x] **P66-T7 The drill-nav demonstration pages were stale and nothing noticed.** Done 2026-12-05: regenerated (the docs
       site showed a placeholder usage example and no Known limitations); `generate-examples` and `generate-site-pages`
       have `--check`, run by `bin/test` where the docs site is installed.
+- [x] **P66-T8 A push from a worktree rewrote the repository's git config.** Done 2026-12-05. `git push` from a linked
+      worktree ran the pre-push hook with `GIT_DIR` set, so `bin/commit-if-green.test`'s `git init` and `git config` wrote
+      to the real repository (`core.bare`, a test `user.name` and `user.email`, `commit.gpgsign` off). The config was
+      restored; the hook and the three tests that make repositories now drop git's local variables, and
+      `commit-if-green.test` runs itself against a decoy to prove it.
 - [ ] **P66-T3 Update the examples to use the new drill-nav.** Where an example app has a drawer or deep navigation, show it
       built with `drill-nav` (the SvelteKit app first, then the others), with the themes sliding the levels (mirrored for
       right-to-left, immediate with reduced motion). Verify: each app's tests, and an end-to-end test of the drawer.

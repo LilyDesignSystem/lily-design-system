@@ -8,6 +8,9 @@
 
 top="$(git rev-parse --show-toplevel)" || exit 1
 cd "$top" || exit 1
+# A push from a linked worktree sets GIT_DIR for the hook; a check that makes a scratch repository would then write to
+# the real one (tasks.md P66-T8). Every check finds the repository from its directory instead.
+unset $(git rev-parse --local-env-vars)
 
 # Pushing nothing but a branch deletion needs no checks.
 deleting_only=1
