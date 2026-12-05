@@ -68,3 +68,20 @@ describe("QuantityInputDiv", () => {
         );
     });
 });
+
+test("P65-T7: a disabled quantity submits neither the number nor the unit", () => {
+    for (const [list, disabled] of [
+        [[units[0]], false],
+        [[units[0]], true],
+        [units, false],
+        [units, true],
+    ] as const) {
+        const fixture = make({ units: [...list], name: "weight", disabled });
+        const form = document.body.appendChild(document.createElement("form"));
+        form.appendChild(fixture.nativeElement);
+        expect([...new FormData(form).keys()]).toEqual(
+            disabled ? [] : ["weight-magnitude", "weight-unit"],
+        );
+        form.remove();
+    }
+});

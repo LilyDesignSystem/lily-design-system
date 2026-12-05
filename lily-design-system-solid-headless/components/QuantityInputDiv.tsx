@@ -179,6 +179,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                             type="hidden"
                             name={`${p.name}-unit`}
                             value={p.units[0].value}
+                            disabled={p.disabled}
                         />
                     ) : null}
                 </>

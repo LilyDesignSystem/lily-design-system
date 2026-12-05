@@ -114,4 +114,18 @@ public class QuantityInputDivTests : TestContext
         cut.Find("select").TriggerEvent("onchange", new Microsoft.AspNetCore.Components.ChangeEventArgs { Value = null });
         Assert.Equal("", unit);
     }
+
+    // tasks.md P65-T7: a disabled quantity submits neither the number nor the unit.
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(1, true)]
+    [InlineData(2, false)]
+    [InlineData(2, true)]
+    public void Every_named_field_is_disabled_with_the_group(int units, bool disabled)
+    {
+        var cut = Make(TwoUnits[..units], p => p.Add(x => x.Name, "weight").Add(x => x.Disabled, disabled));
+        var fields = cut.FindAll("[name]");
+        Assert.Equal(2, fields.Count);
+        Assert.All(fields, field => Assert.Equal(disabled, field.HasAttribute("disabled")));
+    }
 }

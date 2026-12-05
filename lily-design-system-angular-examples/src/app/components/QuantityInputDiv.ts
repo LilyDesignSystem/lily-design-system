@@ -64,7 +64,7 @@ export interface QuantityUnit {
         } @else if (units().length === 1) {
             <span class="quantity-input-div-unit" [id]="baseId() + '-unit'">{{ units()[0].label }}</span>
             @if (name()) {
-                <input type="hidden" [attr.name]="name() + '-unit'" [value]="units()[0].value" />
+                <input type="hidden" [attr.name]="name() + '-unit'" [value]="units()[0].value" [disabled]="disabled()" />
             }
         }
     </div>`,

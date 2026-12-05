@@ -29,7 +29,7 @@
         <span class="quantity-input-div-unit" id="@($"{BaseId}-unit")">@Units[0].Label</span>
         @if (!string.IsNullOrEmpty(Name))
         {
-            <input type="hidden" name="@($"{Name}-unit")" value="@Units[0].Value" />
+            <input type="hidden" name="@($"{Name}-unit")" value="@Units[0].Value" disabled="@Disabled" />
         }
     }
 </div>

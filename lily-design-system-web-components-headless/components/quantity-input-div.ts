@@ -143,6 +143,7 @@ export class QuantityInputDiv extends HTMLElement {
                 hidden.type = "hidden";
                 hidden.name = `${name}-unit`;
                 hidden.value = units[0].value;
+                hidden.disabled = disabled;
                 root.append(hidden);
             }
         }

@@ -159,6 +159,7 @@
                 type="hidden"
                 name={`${name}-unit`}
                 value={units[0].value}
+                {disabled}
             />{/if}
     {/if}
 </div>

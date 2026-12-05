@@ -2974,9 +2974,11 @@ need a changelog entry; publishing waits for the maintainer.
       Map the locale's ten digits, taken from `Intl`, and its direction marks. Do with T1. Verify: round trips of the formatter's own
       output, ungrouped and negative included, in several numbering systems.
       Done 2026-12-04: the locale's ten digits (from `Intl`; `NativeDigits` in Blazor) and the marks U+061C, U+200E and U+200F.
-- [ ] **P65-T7 A disabled single-unit quantity still submits the unit.** Read: the hidden input lacks `disabled` in React, Svelte,
+- [x] **P65-T7 A disabled single-unit quantity still submits the unit.** Read: the hidden input lacks `disabled` in React, Svelte,
       Vue and Solid; check the other catalogs. Verify: `new FormData` gets both entries when enabled and none when disabled, with one
       and with two units.
+      Done 2026-12-05: the same field in Angular, Blazor, Web Components and Nunjucks too, all fixed. The HTML and Alpine markup
+      has no hidden field, and the Swift, Kotlin and MAUI controls submit no form.
 - [ ] **P65-T8 A Gantt task that depends on itself is not a cycle.** Reproduced: empty `cycle`, both tasks critical (the self edge
       is dropped). Keep it. Verify: A (on itself) and B (on A) are in `cycle`, nothing is scheduled, `finish` is null; an independent
       task still schedules.

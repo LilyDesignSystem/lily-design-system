@@ -72,7 +72,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-10-11 (labels and contracts)
 
-`pinInputDiv` takes `digitLabel`; the star, face and NPS macros no longer build English labels; `radioGroup` and `checkboxGroup` render a `<fieldset>`; `tag` is a `<span>` (was `<strong>`), not a live region unless `live` is set. See the repository CHANGELOG (2026-10-11).
+- **Fixed:** a disabled `quantity-input-div` with one unit still submitted `{name}-unit`: the hidden field was not disabled (tasks.md P65-T7).
+  `pinInputDiv` takes `digitLabel`; the star, face and NPS macros no longer build English labels; `radioGroup` and `checkboxGroup` render a `<fieldset>`; `tag` is a `<span>` (was `<strong>`), not a live region unless `live` is set. See the repository CHANGELOG (2026-10-11).
 
 ## 0.4.0 — 2026-10-06
 

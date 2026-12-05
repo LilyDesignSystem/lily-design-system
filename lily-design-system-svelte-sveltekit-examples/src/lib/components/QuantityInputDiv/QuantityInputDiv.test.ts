@@ -111,3 +111,23 @@ describe("QuantityInputDiv", () => {
         expect(opts.map((o) => o.textContent)).toEqual(["kg", "lb"]);
     });
 });
+
+test("P65-T7: a disabled quantity submits neither the number nor the unit", () => {
+    for (const [list, disabled] of [
+        [[units[0]], false],
+        [[units[0]], true],
+        [units, false],
+        [units, true],
+    ] as const) {
+        const form = document.body.appendChild(document.createElement("form"));
+        const view = render(Subject, {
+            target: form,
+            props: { ...base, units: [...list], name: "weight", disabled },
+        });
+        expect([...new FormData(form).keys()]).toEqual(
+            disabled ? [] : ["weight-magnitude", "weight-unit"],
+        );
+        view.unmount();
+        form.remove();
+    }
+});

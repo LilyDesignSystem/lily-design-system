@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (`quantity-input-div` in eight catalogs, P65-T7):** a disabled quantity with a single unit still submitted
+  `{name}-unit`, so a form sent a unit with no number. The hidden field is now disabled with the rest.
+
 - **Fixed (`currency-input` in React, Vue, Solid and Blazor, P65-T5):** after an edit, a parent that set the value back to what it
   was before (an undo or a reset) was ignored, and the field kept the typed amount. Svelte was already right; it has a test now.
 

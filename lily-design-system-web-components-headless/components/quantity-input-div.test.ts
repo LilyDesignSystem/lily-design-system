@@ -82,3 +82,19 @@ describe("QuantityInputDiv follows its attributes (P50-T28)", () => {
         expect(number().max).toBe("1000");
     });
 });
+
+test("P65-T7: a disabled quantity submits neither the number nor the unit", () => {
+    const all = JSON.parse(UNITS) as unknown[];
+    for (const [list, disabled] of [
+        [[all[0]], false],
+        [[all[0]], true],
+        [all, false],
+        [all, true],
+    ] as const) {
+        document.body.innerHTML = `<form><lily-quantity-input-div label="Weight" magnitude-label="Amount" unit-label="Unit" units='${JSON.stringify(list)}' name="weight"${disabled ? " disabled" : ""}></lily-quantity-input-div></form>`;
+        const form = document.querySelector("form")!;
+        expect([...new FormData(form).keys()]).toEqual(
+            disabled ? [] : ["weight-magnitude", "weight-unit"],
+        );
+    }
+});

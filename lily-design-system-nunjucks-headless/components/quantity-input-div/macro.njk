@@ -46,7 +46,7 @@
   </select>
   {%- elif units | length == 1 %}
   <span class="quantity-input-div-unit" id="{{ baseId }}-unit">{{ units[0].label }}</span>
-  {%- if p.name %}<input type="hidden" name="{{ p.name }}-unit" value="{{ units[0].value }}">{% endif %}
+  {%- if p.name %}<input type="hidden" name="{{ p.name }}-unit" value="{{ units[0].value }}"{% if p.disabled %} disabled{% endif %}>{% endif %}
   {%- endif %}
 </div>
 {%- endmacro -%}
