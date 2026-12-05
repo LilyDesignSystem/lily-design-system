@@ -190,3 +190,44 @@ test("at 320px the same list is in a drawer, with full labels", async ({ page })
     await expect(drawer).toBeHidden();
     await expect(page).toHaveURL(/#feedback$/);
 });
+
+// The themes' "Rail navigation" section (P67-T4): mirrored for right-to-left, and no width slide for reduced motion.
+for (const rtl of [false, true]) {
+    test(`folded ${rtl ? "right-to-left" : "left-to-right"}: the chevron and the label take the page's side`, async ({
+        page,
+    }) => {
+        await open(page);
+        if (rtl) await page.evaluate(() => (document.documentElement.dir = "rtl"));
+        const chevron = () =>
+            rail(page)
+                .locator(".rail-nav-toggle")
+                .evaluate((b) => getComputedStyle(b, "::before").rotate);
+        expect(await chevron()).toBe(rtl ? "45deg" : "-45deg");
+        await rail(page).locator(".rail-nav-toggle").click();
+        await page.waitForFunction(() =>
+            document.getAnimations().every((a) => a.playState !== "running"),
+        );
+        expect(await chevron()).toBe(rtl ? "-135deg" : "135deg");
+
+        await page.mouse.move(640, 700);
+        const link = rail(page).getByRole("link", { name: "Releases" });
+        await link.hover();
+        await expect(tip(page, "Releases")).toBeVisible();
+        const [l, t] = [(await link.boundingBox())!, (await tip(page, "Releases").boundingBox())!];
+        if (rtl) expect(t.x + t.width).toBeLessThanOrEqual(l.x + 1);
+        else expect(t.x).toBeGreaterThanOrEqual(l.x + l.width - 1);
+    });
+}
+
+test("the rail's width slides only when motion is welcome", async ({ page }) => {
+    const slide = () =>
+        rail(page).evaluate((n) => [
+            getComputedStyle(n).transitionProperty,
+            getComputedStyle(n).transitionDuration,
+        ]);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await open(page);
+    expect(await slide()).toEqual(["inline-size", "0.2s"]);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect((await slide())[1]).toBe("0s");
+});
