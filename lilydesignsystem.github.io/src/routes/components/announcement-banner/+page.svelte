@@ -102,6 +102,7 @@
       <li><code>onDismiss</code>: callback (default: —) — Fired when the user dismisses the banner</li>
       <li><code>children</code>: slot (required) (default: —) — Banner content</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
+      <li>Closing (fixed): the component renders no dismiss button and closes nothing, whatever the dismiss props above say (tasks.md P65-T30).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

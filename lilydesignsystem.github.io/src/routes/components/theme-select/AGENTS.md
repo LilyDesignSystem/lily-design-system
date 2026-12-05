@@ -44,6 +44,8 @@
 | `children`     | `slot`          | (required) | `<option>` elements representing available themes         |
 | `...restProps` | HTML attributes |            | Additional attributes spread onto the `<select>` element  |
 
+- Closing (fixed): the browser closes the list; the component adds nothing.
+
 ## Native platform
 
 - Decision: native

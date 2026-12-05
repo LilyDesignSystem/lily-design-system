@@ -36,6 +36,7 @@
 - `open`: boolean (default: false) -- whether the details section is expanded; bindable
 - `printOpen`: boolean (default: true) -- a printed page cannot open a closed disclosure, so on `beforeprint` a closed one is opened and on `afterprint` it is closed again (one the reader had opened stays open); pass false for content that should not print. Svelte, React, Solid, Vue, Angular, Web Components (`print-open="false"`) and Blazor (`PrintOpen`) (2026-11-21, P42-T9)
 - `children`: slot (required) -- content revealed when expanded
+- Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not.
 
 ## Native platform
 

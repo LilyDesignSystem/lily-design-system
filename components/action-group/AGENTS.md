@@ -44,6 +44,8 @@
 - `children`: slot -- visible action buttons
 - `overflow`: slot/snippet/ReactNode (optional) -- overflow menu content
 - `...restProps`: any additional HTML attributes
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
+- Closing (fixed): Escape and a click outside close the overflow menu (`popover="auto"`).
 
 ## Native platform
 

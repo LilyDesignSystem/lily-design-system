@@ -108,6 +108,8 @@
       <li><code>oninput</code> / <code>onInput</code>: callback (optional)</li>
       <li><code>children</code>: slot — suggestions content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.</li>
+      <li>Closing (fixed): Escape, writing a mention and leaving the input close the list.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

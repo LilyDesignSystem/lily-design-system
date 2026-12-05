@@ -42,6 +42,7 @@
 - `description`: string (optional) -- dialog message, referenced by aria-describedby
 - `children`: slot -- action buttons and additional content
 - `...restProps`: Any additional HTML attributes
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
 
 ## Native platform
 

@@ -45,6 +45,7 @@ The highlighted option is `aria-activedescendant` on the input, with `aria-selec
 - `value`: string (default: `""`, bindable) -- current search text, supports two-way binding via two-way `value` binding
 - `children`: slot (required) -- listbox content, typically option or command items
 - `...restProps`: any additional HTML attributes spread onto the outer `<div>`
+- Wrapping (fixed): ArrowDown and ArrowUp wrap through the options.
 
 ## Native platform
 

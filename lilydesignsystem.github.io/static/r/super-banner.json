@@ -22,7 +22,8 @@
     "`dismissable`: boolean (default: false) -- whether the banner can be dismissed",
     "`ondismiss`: callback (optional) -- handler called when dismissed",
     "`children`: slot (required) -- banner content",
-    "`...restProps`: Any additional HTML attributes"
+    "`...restProps`: Any additional HTML attributes",
+    "Closing (fixed): only React and Vue render a dismiss button; elsewhere nothing closes it (tasks.md P65-T30)."
   ],
   "related": [
     "announcement-banner",

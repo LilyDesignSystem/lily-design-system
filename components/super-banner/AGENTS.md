@@ -35,6 +35,7 @@
 - `ondismiss`: callback (optional) -- handler called when dismissed
 - `children`: slot (required) -- banner content
 - `...restProps`: Any additional HTML attributes
+- Closing (fixed): only React and Vue render a dismiss button; elsewhere nothing closes it (tasks.md P65-T30).
 
 ## Acceptance Criteria
 

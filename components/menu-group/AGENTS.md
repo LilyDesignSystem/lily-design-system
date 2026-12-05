@@ -33,6 +33,7 @@
 - `label`: string (REQUIRED) -- section heading text and aria-label
 - `children`: slot -- menu-item children
 - `...restProps`: any additional HTML attributes
+- Closing (fixed): the group closes nothing; the menu around it does.
 
 ## Native platform
 

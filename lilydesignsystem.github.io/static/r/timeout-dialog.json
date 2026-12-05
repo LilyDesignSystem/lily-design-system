@@ -22,7 +22,8 @@
     "`label`: string (optional) (default: —) — Accessible name, rendered as `aria-label`; or pass `aria-labelledby`",
     "`open`: boolean (default: false) — Shows the modal while true; Escape closes the element without writing `open` back, so update it from a `close` handler",
     "`children`: slot (required) (default: —) — The heading, warning, countdown and buttons",
-    "`...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`"
+    "`...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`",
+    "Closing (fixed): Escape closes the element without writing `open` back; nothing closes it on a timer."
   ],
   "related": [
     "dialog",

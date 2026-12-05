@@ -26,7 +26,8 @@
     "`expanded`: boolean (default false, bindable)",
     "`onClick` / `onclick`: callback (optional)",
     "`children`: slot -- popover content",
-    "`...restProps`: any additional HTML attributes"
+    "`...restProps`: any additional HTML attributes",
+    "Closing (fixed): Escape and a click outside close it (`popover=\"auto\"`)."
   ],
   "related": [
     "tooltip",

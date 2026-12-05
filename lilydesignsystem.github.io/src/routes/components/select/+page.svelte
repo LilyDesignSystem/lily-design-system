@@ -103,6 +103,7 @@
       <li><code>disabled</code>: boolean (default: false) -- whether the select is disabled</li>
       <li><code>children</code>: slot (required) -- <code>&lt;option&gt;</code> elements to render inside the select</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the select element</li>
+      <li>Closing (fixed): the browser closes the list; the component adds nothing.</li>
     </ul>
     <h3>Recipes</h3>
     <ul>

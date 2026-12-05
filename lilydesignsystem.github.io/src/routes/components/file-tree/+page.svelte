@@ -104,6 +104,9 @@
       <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
       <li><code>children</code>: slot -- the tree items</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;ul&gt;</code></li>
+      <li>Wrapping (fixed): the arrow keys stop at the first and last item.</li>
+      <li>Closing (fixed): ArrowLeft closes an open folder.</li>
+      <li>Delay (fixed): the type-ahead text clears after 500 ms.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

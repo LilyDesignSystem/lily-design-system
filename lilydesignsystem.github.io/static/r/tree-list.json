@@ -21,7 +21,9 @@
     "A typed letter: moves to the next visible item whose name starts with it; repeating it cycles",
     "Enter, Space: activate the item with a click; which item is selected is the consumer's, from that click"
   ],
-  "props": [],
+  "props": [
+    "Wrapping (fixed): the arrow keys wrap from either end to the other."
+  ],
   "related": [
     "tree-nav",
     "tree-list-item",

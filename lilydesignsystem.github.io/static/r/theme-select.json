@@ -17,7 +17,9 @@
     "Arrow Up/Down: Navigates through theme options (native browser behavior)",
     "Escape: Closes the dropdown list (native browser behavior)"
   ],
-  "props": [],
+  "props": [
+    "Closing (fixed): the browser closes the list; the component adds nothing."
+  ],
   "related": [
     "theme-select-option"
   ],

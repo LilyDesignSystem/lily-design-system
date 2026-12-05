@@ -98,5 +98,8 @@
     <p>| <code>active</code>       | <code>boolean</code>       | <code>false</code>    | Whether the tour is currently visible; bindable with two-way <code>active</code> binding |</p>
     <p>| <code>children</code>     | <code>slot</code>          | (required) | Tour step content, navigation controls, and any additional UI                 |</p>
     <p>| <code>...restProps</code> | HTML attributes |            | Additional attributes spread onto the <code>&lt;ol&gt;</code>                                  |</p>
+    <ul>
+      <li>Closing (fixed): Escape closes the tour and sets <code>active</code> to false.</li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

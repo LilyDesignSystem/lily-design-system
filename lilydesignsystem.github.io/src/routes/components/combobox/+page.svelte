@@ -113,6 +113,9 @@
       <li><code>onSelect</code>: function, optional -- called with the chosen option's value (<code>selected</code> output in Angular, <code>select</code> event in Vue, <code>OnSelect</code> in Blazor, <code>lily-change</code> in Web Components, <code>lily:select</code> in Alpine, <code>combobox-select</code> in HTML and Nunjucks).</li>
       <li><code>children</code>: slot (required) -- <code>role="option"</code> elements rendered inside the listbox dropdown.</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the wrapper <code>&lt;div&gt;</code>.</li>
+      <li>Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.</li>
+      <li>Closing (fixed): Escape, Alt+ArrowUp, choosing an option and leaving the input close the list.</li>
+      <li>Delay (<code>statusDelay</code>, default 500): how long typing must pause, in milliseconds, before the result count is announced.</li>
     </ul>
     <h3>Recipes</h3>
     <ul>

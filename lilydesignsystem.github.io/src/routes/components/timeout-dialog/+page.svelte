@@ -99,6 +99,7 @@
       <li><code>open</code>: boolean (default: false) — Shows the modal while true; Escape closes the element without writing <code>open</code> back, so update it from a <code>close</code> handler</li>
       <li><code>children</code>: slot (required) (default: —) — The heading, warning, countdown and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;dialog&gt;</code></li>
+      <li>Closing (fixed): Escape closes the element without writing <code>open</code> back; nothing closes it on a timer.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

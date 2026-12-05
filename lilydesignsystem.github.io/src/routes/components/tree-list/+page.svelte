@@ -102,5 +102,8 @@
     <p>| <code>label</code>        | <code>string</code>        | (required) | Accessible name for the tree via <code>aria-label</code>                       |</p>
     <p>| <code>children</code>     | <code>slot</code>          | (required) | Tree item elements with <code>role="treeitem"</code> to render inside the list |</p>
     <p>| <code>...restProps</code> | HTML attributes |            | Additional attributes spread onto the <code>&lt;ul&gt;</code> element                |</p>
+    <ul>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -46,6 +46,7 @@
 - `label`: string (required) -- accessible name for the toolbar via `aria-label`
 - `children`: slot (required) -- toolbar item elements
 - `...restProps`: Any additional HTML attributes passed to the `<div>` element
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
 
 ## Acceptance Criteria
 

@@ -46,6 +46,7 @@
 - `label`: string (required) -- accessible label for the tab list, applied via `aria-label`
 - `children`: slot (required) -- tab button elements to render inside the tablist
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
 
 ## Acceptance Criteria
 

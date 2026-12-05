@@ -104,6 +104,7 @@
       <li><code>onconfirm</code> / <code>onConfirm</code>: callback (optional)</li>
       <li><code>oncancel</code> / <code>onCancel</code>: callback (optional)</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Closing (fixed): the component never closes itself: its buttons call <code>onconfirm</code> and <code>oncancel</code>, and the consumer sets <code>open</code>. Escape is not handled.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

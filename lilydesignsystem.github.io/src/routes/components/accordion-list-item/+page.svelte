@@ -99,5 +99,8 @@
     <p>| <code>open</code>         | <code>boolean</code>       | <code>false</code>    | Whether the item is expanded; bindable with two-way <code>open</code> binding |</p>
     <p>| <code>children</code>     | <code>slot</code>          | (required) | Detail content rendered when expanded                              |</p>
     <p>| <code>...restProps</code> | HTML attributes |            | Additional attributes passed to the <code>&lt;li&gt;</code> element                 |</p>
+    <ul>
+      <li>Closing (fixed): only the summary (or the consumer's <code>open</code>) closes it; Escape and a click outside do not.</li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -107,6 +107,7 @@
       <li><code>onMenuToggle</code> / <code>onmenutoggle</code>: callback</li>
       <li><code>children</code>: slot -- menu content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

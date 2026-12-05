@@ -104,6 +104,7 @@
       <li><code>dismissLabel</code>: string (REQUIRED)</li>
       <li><code>onDismiss</code> / <code>ondismiss</code>: callback (optional)</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Closing (fixed): the component never closes itself: the dismiss button calls <code>onDismiss</code>, and the consumer sets <code>open</code>. Escape is not handled.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -32,7 +32,9 @@
     "`value`: string (optional)",
     "`onclick` / `onClick`: callback (optional)",
     "`children`: slot — panel content",
-    "`...restProps`: any additional HTML attributes"
+    "`...restProps`: any additional HTML attributes",
+    "Wrapping (fixed): ArrowDown and ArrowUp wrap through the visible items.",
+    "Closing (fixed): Escape, a single choice and focus leaving the component close the panel; a `multiple` tree stays open after a choice."
   ],
   "related": [
     "combobox",

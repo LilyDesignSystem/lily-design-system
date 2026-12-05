@@ -100,6 +100,7 @@
       <li><code>expanded</code>: boolean (default: false) -- bindable boolean controlling whether the content is visible</li>
       <li><code>children</code>: slot (required) -- expandable content rendered when expanded is true</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the outer <code>&lt;div&gt;</code> wrapper</li>
+      <li>Closing (fixed): only its button (or the consumer's <code>expanded</code>) closes it; Escape and a click outside do not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

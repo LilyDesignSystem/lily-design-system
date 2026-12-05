@@ -111,6 +111,7 @@
       <li><code>form</code>: string -- the id of the form the hidden input belongs to</li>
       <li><code>onChange</code>: <code>(value: string) =&gt; void</code> -- once per change (React, Svelte); <code>change</code> event in Web Components, Alpine and HTML</li>
       <li><code>...restProps</code>: HTML attributes -- spread onto the root <code>&lt;div&gt;</code></li>
+      <li>Wrapping (<code>loop</code>, default false): arrows stop at the ends unless <code>loop</code> is true.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

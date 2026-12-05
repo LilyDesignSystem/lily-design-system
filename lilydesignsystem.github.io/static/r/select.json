@@ -26,7 +26,8 @@
     "`required`: boolean (default: false) -- whether the select is required for form submission",
     "`disabled`: boolean (default: false) -- whether the select is disabled",
     "`children`: slot (required) -- `<option>` elements to render inside the select",
-    "`...restProps`: unknown -- additional attributes spread onto the select element"
+    "`...restProps`: unknown -- additional attributes spread onto the select element",
+    "Closing (fixed): the browser closes the list; the component adds nothing."
   ],
   "related": [
     "select-with-extras",

@@ -47,6 +47,7 @@
 - `onSuggestion`: callback (optional) — called with the chosen suggestion's id
 - `onDismiss`: callback (optional) — called with the chosen reason's code, or none when no reasons are offered
 - `...restProps`: any — additional HTML attributes spread onto the root
+- Closing (fixed): the component never removes itself: dismissing calls `onDismiss` (refused without an offered override reason), and the consumer removes the card.
 
 ## Mobile
 

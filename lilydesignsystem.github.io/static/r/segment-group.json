@@ -20,7 +20,8 @@
   "props": [
     "`label`: string (required) -- accessible label for the segment group, applied via `aria-label`",
     "`children`: slot (required) -- segment button elements to render inside the group",
-    "`...restProps`: unknown -- additional attributes spread onto the `<div>` element"
+    "`...restProps`: unknown -- additional attributes spread onto the `<div>` element",
+    "Wrapping (fixed): the arrow keys wrap from either end to the other."
   ],
   "related": [
     "segment-group-item"

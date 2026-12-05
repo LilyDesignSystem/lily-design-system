@@ -90,7 +90,7 @@ The `bin/` scripts and the Makefile, one line each. Part of the [AGENTS/lily.md]
 - [generate-theme-tokens](../bin/generate-theme-tokens): DTCG token source under themes/tokens/ — extract, generate, drift-check
 - [generate-component-categories](../bin/generate-component-categories): Regenerate components-categories.tsv (per-component HTML tag + category) from components.tsv
 - [generate-page-markdown](../bin/generate-page-markdown): Localized `.md` twins for every site text page, plus a route audit whose reasoned exceptions may not go stale (`--check` in `bin/test`)
-- [generate-api-docs](../bin/generate-api-docs): Canonical-contract sections on the site's component pages, generated from components/*/AGENTS.md — drift-checked
+- [generate-api-docs](../bin/generate-api-docs): Canonical-contract sections on the site's component pages, generated from components/*/AGENTS.md — drift-checked; fails when a Keyboard section mentions wrapping, closing or delay and Props has no `- Wrapping|Closing|Delay (fixed): …` or `(`prop`, default …)` line
 - [new-component](../bin/new-component): End-to-end scaffolder — one new placeholder component across every layer bin/test verifies; `--purpose` is required, `--revert` restores what the run changed (`bin/new-component.test`, in the CI verify job); it still leaves work a person must write
 - [generate-examples](../bin/generate-examples): Usage examples (from the docs) and rendered variants (component-variants.json) for every demonstration page (`--check` in bin/test)
 - [extract-site-pages](../bin/extract-site-pages): The docs site's eight main English pages, and the further pages in `src/lib/extra-pages.json`, as translation sources (`src/lib/pages/*/en.html`)

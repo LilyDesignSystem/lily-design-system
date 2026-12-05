@@ -94,6 +94,7 @@
       <li><code>summary</code>: string (required) -- the clickable summary text shown as the toggle trigger</li>
       <li><code>open</code>: boolean (default: false) -- whether the content is expanded; bindable for two-way control</li>
       <li><code>children</code>: slot (required) -- the collapsible content revealed when expanded</li>
+      <li>Closing (fixed): only the summary (or the consumer's <code>open</code>) closes it; Escape and a click outside do not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

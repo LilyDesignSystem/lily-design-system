@@ -105,6 +105,7 @@
       <li><code>value</code>: string (default: <code>""</code>, bindable) -- current search text, supports two-way binding via two-way <code>value</code> binding</li>
       <li><code>children</code>: slot (required) -- listbox content, typically option or command items</li>
       <li><code>...restProps</code>: any additional HTML attributes spread onto the outer <code>&lt;div&gt;</code></li>
+      <li>Wrapping (fixed): ArrowDown and ArrowUp wrap through the options.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

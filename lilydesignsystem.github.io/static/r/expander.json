@@ -23,7 +23,8 @@
     "`label`: string (required) -- button text and accessible name for both the button and the content region",
     "`expanded`: boolean (default: false) -- bindable boolean controlling whether the content is visible",
     "`children`: slot (required) -- expandable content rendered when expanded is true",
-    "`...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper"
+    "`...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper",
+    "Closing (fixed): only its button (or the consumer's `expanded`) closes it; Escape and a click outside do not."
   ],
   "related": [
     "details",

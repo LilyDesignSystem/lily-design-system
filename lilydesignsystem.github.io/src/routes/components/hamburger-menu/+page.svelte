@@ -101,6 +101,7 @@
       <li><code>open</code>: boolean (default: false) -- bindable boolean controlling whether the navigation panel is visible</li>
       <li><code>children</code>: slot (required) -- navigation content rendered when the menu is open</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the outer <code>&lt;div&gt;</code> wrapper</li>
+      <li>Closing (fixed): only its button (or the consumer's <code>open</code>) closes it; Escape and a click outside do not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

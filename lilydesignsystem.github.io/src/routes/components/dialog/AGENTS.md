@@ -40,6 +40,7 @@
 - `label`: string (required) -- accessible name for the dialog
 - `modal`: boolean (default: true) -- whether the dialog behaves as a modal
 - `children`: slot (required) -- dialog body content
+- Closing (fixed): Escape closes it and sets `open` to false, unless something inside already handled the key.
 
 ## Styles
 

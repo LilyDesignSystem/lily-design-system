@@ -99,6 +99,7 @@
       <li><code>open</code>: boolean (default: false) -- whether the drawer is visible, bindable</li>
       <li><code>children</code>: slot (required) -- drawer content</li>
       <li><code>...restProps</code>: Any additional HTML attributes spread onto the <code>&lt;dialog&gt;</code></li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

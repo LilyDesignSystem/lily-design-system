@@ -43,6 +43,7 @@
 - `onClearSelection` / `onclearselection`: callback (optional)
 - `children`: slot -- bulk action buttons
 - `...restProps`: any additional HTML attributes
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
 
 ## Acceptance Criteria
 

@@ -44,6 +44,7 @@
 - `closeLabel`: string (optional) -- accessible label for the dismiss button via `aria-label`
 - `children`: slot (required) -- the banner content
 - `...restProps`: unknown -- additional attributes spread onto the root `<div>` element
+- Closing (`dismissible`, default false): the dismiss button hides the banner and calls `onclose`; without it nothing closes.
 
 ## Patient banner (composition)
 

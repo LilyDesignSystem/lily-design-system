@@ -50,6 +50,8 @@
 - `placeholder`: string (default: —) — Placeholder text
 - `name`: string (default: —) — Form field name of the input
 - `...restProps`: HTML attributes (default: —) — Spread onto the wrapper `<div>`
+- Wrapping (fixed): Down and Up wrap through the suggestions.
+- Closing (fixed): Escape, Alt+ArrowUp, choosing an option and leaving the input close the list.
 
 ## Native platform
 

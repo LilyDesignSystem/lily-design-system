@@ -101,6 +101,7 @@
       <li><code>label</code>: string (required) -- accessible label for the tab list, applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- tab button elements to render inside the tablist</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

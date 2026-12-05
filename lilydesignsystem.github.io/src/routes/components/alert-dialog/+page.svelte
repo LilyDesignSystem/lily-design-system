@@ -100,6 +100,7 @@
       <li><code>description</code>: string (optional) -- dialog message, referenced by aria-describedby</li>
       <li><code>children</code>: slot -- action buttons and additional content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -16,7 +16,9 @@
     "Tab: Focus the summary element",
     "Enter / Space: Toggle open/close (browser default for `<details>`)"
   ],
-  "props": [],
+  "props": [
+    "Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not."
+  ],
   "related": [
     "accordion-nav",
     "accordion-list",

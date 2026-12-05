@@ -52,6 +52,8 @@ A submenu is the consumer's markup, read from the DOM: an item with `aria-haspop
 - `label`: string (required) -- accessible name applied via `aria-label`.
 - `children`: slot (required) -- menu item elements to render inside the menu (should have `role="menuitem"` and `tabindex="-1"`).
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`.
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
+- Closing (fixed): ArrowLeft or Escape closes a submenu; the menu itself is the consumer's to close.
 
 ## Native platform
 

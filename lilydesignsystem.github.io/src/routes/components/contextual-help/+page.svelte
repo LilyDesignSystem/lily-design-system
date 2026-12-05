@@ -100,6 +100,7 @@
       <li><code>onClick</code> / <code>onclick</code>: callback (optional)</li>
       <li><code>children</code>: slot -- popover content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

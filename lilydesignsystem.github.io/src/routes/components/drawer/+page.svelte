@@ -100,6 +100,7 @@
       <li><code>label</code>: string (required) -- accessible name for the drawer</li>
       <li><code>side</code>: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from</li>
       <li><code>children</code>: slot (required) -- drawer content</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

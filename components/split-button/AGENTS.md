@@ -46,6 +46,7 @@
 - `onMenuToggle` / `onmenutoggle`: callback
 - `children`: slot -- menu content
 - `...restProps`: any additional HTML attributes
+- Closing (fixed): Escape and a click outside close it (`popover="auto"`).
 
 ## Native platform
 

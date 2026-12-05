@@ -49,6 +49,7 @@
 - `onTabOut`: (event: KeyboardEvent) => void -- Tab pressed, before focus moves; Tab is never prevented (active-descendant mode).
 - `ref`: HTMLElement (bindable) -- the rendered root element.
 - `...restProps`: unknown -- additional attributes spread onto the root element.
+- Wrapping (`clamp`, default false): arrows wrap; with `clamp` they stop at the ends (active-descendant navigation).
 
 ## Option groups
 

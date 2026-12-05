@@ -57,6 +57,9 @@ This is the APG combobox with list autocomplete and manual selection, in every c
 - `onSelect`: function, optional -- called with the chosen option's value (`selected` output in Angular, `select` event in Vue, `OnSelect` in Blazor, `lily-change` in Web Components, `lily:select` in Alpine, `combobox-select` in HTML and Nunjucks).
 - `children`: slot (required) -- `role="option"` elements rendered inside the listbox dropdown.
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`.
+- Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.
+- Closing (fixed): Escape, Alt+ArrowUp, choosing an option and leaving the input close the list.
+- Delay (`statusDelay`, default 500): how long typing must pause, in milliseconds, before the result count is announced.
 
 ## Native platform
 

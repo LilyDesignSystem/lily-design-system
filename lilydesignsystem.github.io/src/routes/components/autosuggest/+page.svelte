@@ -109,6 +109,8 @@
       <li><code>placeholder</code>: string (default: —) — Placeholder text</li>
       <li><code>name</code>: string (default: —) — Form field name of the input</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the wrapper <code>&lt;div&gt;</code></li>
+      <li>Wrapping (fixed): Down and Up wrap through the suggestions.</li>
+      <li>Closing (fixed): Escape, Alt+ArrowUp, choosing an option and leaving the input close the list.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

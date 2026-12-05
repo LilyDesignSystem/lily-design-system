@@ -42,6 +42,8 @@
 | `children`     | `slot`          | (required) | Detail content rendered when expanded                              |
 | `...restProps` | HTML attributes |            | Additional attributes passed to the `<li>` element                 |
 
+- Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not.
+
 ## Native platform
 
 - Decision: native

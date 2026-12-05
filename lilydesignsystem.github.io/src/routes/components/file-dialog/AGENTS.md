@@ -36,6 +36,7 @@
 - `label`: string (required) -- accessible name for the dialog, applied as `aria-label`
 - `open`: boolean (default: false) -- whether the dialog is visible, two-way bindable via `open`
 - `children`: slot (required) -- dialog content
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
 
 ## Native platform
 

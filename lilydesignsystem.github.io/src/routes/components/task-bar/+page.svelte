@@ -96,6 +96,7 @@
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the toolbar via aria-label</li>
       <li><code>children</code>: slot (required) -- task bar item elements</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

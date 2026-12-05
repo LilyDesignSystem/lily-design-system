@@ -367,6 +367,43 @@ def recipes_index(mode):
     return differ
 
 
+# Behaviour a keyboard section mentions, and the Props line that must then state it (tasks.md P22-T25).
+BEHAVIOURS = {
+    "Wrapping": r"\bwrap(s|ping)?\b(?!per)",
+    "Closing": r"\b(close[sd]?|closing|dismiss\w*)\b",
+    "Delay": r"\b(delay|timeout)",
+}
+
+
+def behaviour_entries(slugs):
+    """Each behaviour named under Keyboard needs `- Name (fixed): …` or `- Name (`prop`, default …): …` under Props."""
+
+    def section(text, name):
+        m = re.search(r"^## " + name + r"[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        return m.group(1) if m else ""
+
+    missing = 0
+    for slug in slugs:
+        path = os.path.join(TOP, "components", slug, "AGENTS.md")
+        if not os.path.exists(path):
+            continue
+        text = open(path).read()
+        keyboard, props = section(text, "Keyboard"), section(text, "Props")
+        for name, pattern in BEHAVIOURS.items():
+            if not re.search(pattern, keyboard, re.I):
+                continue
+            entry = re.search(r"^- " + name + r" \((fixed|`(\w+)`[^)]*)\): ", props, re.M)
+            problem = None
+            if not entry:
+                problem = f"its Keyboard section mentions it and Props has no \"- {name} (fixed): …\" or prop line"
+            elif entry.group(2) and not re.search(r"^[-|] *`" + entry.group(2) + r"`", props, re.M):
+                problem = f"it names the prop `{entry.group(2)}`, which Props does not list"
+            if problem:
+                print(f"Error: components/{slug}/AGENTS.md, {name}: {problem}", file=sys.stderr)
+                missing += 1
+    return missing
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "generate"
     slugs = sorted(
@@ -397,6 +434,8 @@ def main():
     drift += manifests(mode)
     drift += markdown_copies(mode)
     drift += recipes_index(mode)
+    missing = behaviour_entries(slugs)
+    drift += missing
     if mode == "--check":
         if drift:
             print(f"generate-api-docs: FAILED ({drift} drifting)", file=sys.stderr)
@@ -404,7 +443,7 @@ def main():
         print(f"generate-api-docs: OK ({len(slugs)} pages)")
     else:
         print(f"generate-api-docs: {changed} updated, {len(slugs) - changed} current")
-    return 0
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":

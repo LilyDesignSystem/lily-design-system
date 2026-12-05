@@ -41,6 +41,7 @@
 - `open`: boolean (default: false) -- bindable boolean controlling whether the navigation panel is visible
 - `children`: slot (required) -- navigation content rendered when the menu is open
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
+- Closing (fixed): only its button (or the consumer's `open`) closes it; Escape and a click outside do not.
 
 ## Native platform
 

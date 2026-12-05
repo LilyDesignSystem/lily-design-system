@@ -105,6 +105,7 @@
       <li><code>onClearSelection</code> / <code>onclearselection</code>: callback (optional)</li>
       <li><code>children</code>: slot -- bulk action buttons</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

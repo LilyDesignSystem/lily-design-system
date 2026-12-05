@@ -42,6 +42,7 @@
 - `id`: string (rest prop) -- lets a trigger name it with `commandfor` / `popovertarget`
 - `children`: slot (required) -- the popover content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
+- Closing (fixed): Escape and a click outside close it (`popover="auto"`).
 
 ## Native platform
 

@@ -98,6 +98,7 @@
       <li><code>label</code>: string (required) -- accessible name for the dialog</li>
       <li><code>modal</code>: boolean (default: true) -- whether the dialog behaves as a modal</li>
       <li><code>children</code>: slot (required) -- dialog body content</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false, unless something inside already handled the key.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

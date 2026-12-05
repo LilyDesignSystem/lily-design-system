@@ -43,6 +43,7 @@
 - `onClick` / `onclick`: callback (optional)
 - `children`: slot -- popover content
 - `...restProps`: any additional HTML attributes
+- Closing (fixed): Escape and a click outside close it (`popover="auto"`).
 
 ## Native platform
 

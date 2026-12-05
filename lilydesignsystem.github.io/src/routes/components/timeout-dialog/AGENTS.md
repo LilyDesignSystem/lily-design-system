@@ -39,6 +39,7 @@
 - `open`: boolean (default: false) — Shows the modal while true; Escape closes the element without writing `open` back, so update it from a `close` handler
 - `children`: slot (required) (default: —) — The heading, warning, countdown and buttons
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`
+- Closing (fixed): Escape closes the element without writing `open` back; nothing closes it on a timer.
 
 ## Native platform
 

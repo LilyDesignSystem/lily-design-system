@@ -1518,8 +1518,12 @@ Plan: [plan.md § Phase 22](plan.md#phase-22--lessons-topics-triaged-into-tasks-
       Verify: `bin/check-data-attributes` fails an attribute outside the vocabulary.
 - [ ] **P22-T24 Missing menu parts (maintainer decision).** ShardsUI 2. `menu-checkbox-item`, `menu-radio-group`, `menu-radio-item`, `menu-group-label`, `menu-link-item`, `menu-separator`: six catalog additions in eight libraries plus the Alpine plugin; the catalog count and every hard-coded 607 move, so decide first.
       Verify: A recorded decision; if adopted, the standard coverage matrix is green.
-- [ ] **P22-T25 Document behaviour defaults as props.** ShardsUI 3. Every behavioural option and its default, or "fixed", in each interactive component's `AGENTS.md`.
+- [x] **P22-T25 Document behaviour defaults as props.** ShardsUI 3. Every behavioural option and its default, or "fixed", in each interactive component's `AGENTS.md`.
       Verify: `bin/generate-api-docs` fails when a keyboard section mentions wrapping, closing or delay without a Props entry.
+      _(2026-12-05: done for the 51 components whose Keyboard section mentions wrapping, closing or delay: each has a
+      `Wrapping`, `Closing` or `Delay` line under Props, saying "fixed" or naming the prop and its default, read from the
+      Svelte source; `bin/generate-api-docs` fails without one (tried by removing one, and by naming a prop that does not
+      exist). Type-ahead reset times that no Keyboard section mentions are listed only for `file-tree`. It found P65-T30.)_
 - [ ] **P22-T26 Published positioning variables.** ShardsUI 4. Custom properties per popup component, only where the component already computes the value.
       Verify: A test per component reads the documented properties.
 - [x] **P22-T27 Recipes layer.** coss 1. `recipes/{slug}/{name}.html` with front matter; the 15 "Field with X" patterns first (also P22-T9); a Recipes section per component page and a `/recipes` index.
@@ -3107,6 +3111,12 @@ need a changelog entry; publishing waits for the maintainer.
       template put `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string was displayed; `aria-label` kept the
       accessible name right, which is why the tests passed. It shows the label now, as React and Svelte do, with a test of the
       button's text that failed first. No other Vue template has the slip. In the published package until the next release.
+- [ ] **P65-T30 Two banners document a dismiss button most catalogs do not have (maintainer decision).** Found 2026-12-05 by
+      P22-T25. `components/announcement-banner/AGENTS.md` lists `live`, `dismissible`, `dismissLabel` (default "Dismiss",
+      an English default the i18n rules forbid) and `onDismiss`; Svelte, React, Vue and Angular declare none, and HTML,
+      Nunjucks and Blazor have no button (Solid and Web Components not read). `super-banner` lists `dismissable` and
+      an `onDismiss` handler; React and Vue render a dismiss button, Svelte and Angular do not. Decide per banner: build it everywhere,
+      or remove it from the contract (and from React and Vue). Verify: a check that a documented prop exists in each catalog.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

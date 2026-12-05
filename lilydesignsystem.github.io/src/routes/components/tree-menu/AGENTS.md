@@ -36,6 +36,7 @@
 
 - `label`: string (required) -- accessible name applied via `aria-label`
 - `children`: slot (required) -- tree item elements, expected to be `<li role="treeitem">` elements
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
 
 ## Acceptance Criteria
 

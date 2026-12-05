@@ -97,6 +97,7 @@
       <li><code>label</code>: string (REQUIRED) -- section heading text and aria-label</li>
       <li><code>children</code>: slot -- menu-item children</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Closing (fixed): the group closes nothing; the menu around it does.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

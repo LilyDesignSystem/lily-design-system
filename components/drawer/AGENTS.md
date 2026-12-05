@@ -41,6 +41,7 @@
 - `label`: string (required) -- accessible name for the drawer
 - `side`: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from
 - `children`: slot (required) -- drawer content
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
 
 ## Modality
 

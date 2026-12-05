@@ -101,6 +101,7 @@
       <li><code>side</code>: <code>"left" | "right" | "top" | "bottom"</code> (default: <code>"right"</code>) -- which edge the sheet appears from</li>
       <li><code>children</code>: slot (required) -- content to render inside the sheet</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;dialog&gt;</code> element</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

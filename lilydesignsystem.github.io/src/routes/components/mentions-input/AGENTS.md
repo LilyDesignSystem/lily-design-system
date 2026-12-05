@@ -49,6 +49,8 @@ Filtering is the consumer's, from the query it is told. From `shared/widget-keys
 - `oninput` / `onInput`: callback (optional)
 - `children`: slot — suggestions content
 - `...restProps`: any additional HTML attributes
+- Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.
+- Closing (fixed): Escape, writing a mention and leaving the input close the list.
 
 ## Native platform
 

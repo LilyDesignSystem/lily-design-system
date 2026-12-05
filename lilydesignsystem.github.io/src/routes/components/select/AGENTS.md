@@ -41,6 +41,7 @@
 - `disabled`: boolean (default: false) -- whether the select is disabled
 - `children`: slot (required) -- `<option>` elements to render inside the select
 - `...restProps`: unknown -- additional attributes spread onto the select element
+- Closing (fixed): the browser closes the list; the component adds nothing.
 
 ## Native platform
 

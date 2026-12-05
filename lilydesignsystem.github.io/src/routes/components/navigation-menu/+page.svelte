@@ -98,6 +98,7 @@
       <li><code>moreLabel</code>: string (required with <code>overflow</code>) -- the More button's accessible name; no English default (Web Components <code>more-label</code>, Blazor <code>MoreLabel</code>).</li>
       <li><code>children</code>: slot (required) -- navigation content to render inside the <code>&lt;nav&gt;</code> element.</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;nav&gt;</code> element.</li>
+      <li>Closing (fixed): in overflow mode (<code>overflow</code>), Escape and a click outside close the More list.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

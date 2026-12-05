@@ -45,6 +45,8 @@
 | `children`     | `slot`          | (required) | Tour step content, navigation controls, and any additional UI                 |
 | `...restProps` | HTML attributes |            | Additional attributes spread onto the `<ol>`                                  |
 
+- Closing (fixed): Escape closes the tour and sets `active` to false.
+
 ## Modality
 
 - Decision (P18-T6): **not a dialog**. TourList is the ordered list of steps inside `tour`. `role="dialog"` on the `<ol>` removed its list semantics, and with `aria-modal="true"` it double-declared a (false) modal dialog inside `tour`. Both are removed. Any dialog semantics belong to `tour`, which is non-modal.

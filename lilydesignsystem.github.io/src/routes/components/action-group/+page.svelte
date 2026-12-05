@@ -105,6 +105,8 @@
       <li><code>children</code>: slot -- visible action buttons</li>
       <li><code>overflow</code>: slot/snippet/ReactNode (optional) -- overflow menu content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
+      <li>Closing (fixed): Escape and a click outside close the overflow menu (<code>popover="auto"</code>).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

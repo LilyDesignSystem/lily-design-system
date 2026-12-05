@@ -16,7 +16,9 @@
   "keyboard": [
     "Escape: Closes the tour by setting `active` to false"
   ],
-  "props": [],
+  "props": [
+    "Closing (fixed): Escape closes the tour and sets `active` to false."
+  ],
   "related": [
     "tour-list-item"
   ],

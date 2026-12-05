@@ -44,6 +44,7 @@
 - `onconfirm` / `onConfirm`: callback (optional)
 - `oncancel` / `onCancel`: callback (optional)
 - `...restProps`: any additional HTML attributes
+- Closing (fixed): the component never closes itself: its buttons call `onconfirm` and `oncancel`, and the consumer sets `open`. Escape is not handled.
 
 ## Native platform
 

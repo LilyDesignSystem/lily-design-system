@@ -48,6 +48,8 @@
 | `children`     | `slot`          | (required) | Tree item elements with `role="treeitem"` to render inside the list |
 | `...restProps` | HTML attributes |            | Additional attributes spread onto the `<ul>` element                |
 
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
+
 ## Acceptance Criteria
 
 - [ ] Renders <ol> element with class="tree-list"

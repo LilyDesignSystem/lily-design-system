@@ -42,6 +42,7 @@
 - `side`: `"left" | "right" | "top" | "bottom"` (default: `"right"`) -- which edge the sheet appears from
 - `children`: slot (required) -- content to render inside the sheet
 - `...restProps`: unknown -- additional attributes spread onto the `<dialog>` element
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
 
 ## Modality
 

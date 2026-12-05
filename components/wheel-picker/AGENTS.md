@@ -54,6 +54,7 @@
 - `form`: string -- the id of the form the hidden input belongs to
 - `onChange`: `(value: string) => void` -- once per change (React, Svelte); `change` event in Web Components, Alpine and HTML
 - `...restProps`: HTML attributes -- spread onto the root `<div>`
+- Wrapping (`loop`, default false): arrows stop at the ends unless `loop` is true.
 
 ## Native platform
 

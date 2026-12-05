@@ -96,6 +96,7 @@
       <li><code>label</code>: string (required) -- accessible name for the dialog, applied as <code>aria-label</code></li>
       <li><code>open</code>: boolean (default: false) -- whether the dialog is visible, two-way bindable via <code>open</code></li>
       <li><code>children</code>: slot (required) -- dialog content</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

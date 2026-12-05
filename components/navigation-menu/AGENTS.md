@@ -37,6 +37,7 @@
 - `moreLabel`: string (required with `overflow`) -- the More button's accessible name; no English default (Web Components `more-label`, Blazor `MoreLabel`).
 - `children`: slot (required) -- navigation content to render inside the `<nav>` element.
 - `...restProps`: unknown -- additional attributes spread onto the `<nav>` element.
+- Closing (fixed): in overflow mode (`overflow`), Escape and a click outside close the More list.
 
 ## Native platform
 

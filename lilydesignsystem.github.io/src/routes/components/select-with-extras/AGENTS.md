@@ -41,6 +41,7 @@
 - `before`: slot (optional) -- content rendered before the select element
 - `after`: slot (optional) -- content rendered after the select element
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>` element
+- Closing (fixed): the browser closes the list; the component adds nothing.
 
 ## Acceptance Criteria
 

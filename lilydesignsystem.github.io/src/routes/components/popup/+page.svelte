@@ -100,6 +100,7 @@
       <li><code>id</code>: string (rest prop) -- lets a trigger name it with <code>commandfor</code> / <code>popovertarget</code></li>
       <li><code>children</code>: slot (required) -- the popup content</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
+      <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

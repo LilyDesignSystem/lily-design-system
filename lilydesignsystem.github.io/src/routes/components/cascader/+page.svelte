@@ -107,6 +107,8 @@
       <li><code>onclick</code> / <code>onClick</code>: callback (optional)</li>
       <li><code>children</code>: slot — panel content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+      <li>Wrapping (fixed): ArrowDown and ArrowUp wrap through the visible items.</li>
+      <li>Closing (fixed): Escape, a single choice and focus leaving the component close the panel; a <code>multiple</code> tree stays open after a choice.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

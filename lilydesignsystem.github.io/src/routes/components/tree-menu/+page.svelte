@@ -98,6 +98,7 @@
     <ul>
       <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- tree item elements, expected to be <code>&lt;li role="treeitem"&gt;</code> elements</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

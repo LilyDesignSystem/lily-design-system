@@ -40,6 +40,7 @@
 
 - `label`: string (required) -- accessible name for the toolbar via aria-label
 - `children`: slot (required) -- task bar item elements
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
 
 ## Acceptance Criteria
 

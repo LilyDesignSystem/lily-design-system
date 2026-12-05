@@ -50,6 +50,8 @@ Project a `role="tree"` into the panel. A single choice closes it; a multiple on
 - `onclick` / `onClick`: callback (optional)
 - `children`: slot — tree content
 - `...restProps`: any additional HTML attributes
+- Wrapping (fixed): ArrowDown and ArrowUp wrap through the visible items.
+- Closing (`multiple`, default false): a single choice closes the panel, a multiple one stays open; Escape and focus leaving the component always close it.
 
 ## Native platform
 

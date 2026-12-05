@@ -33,7 +33,9 @@
     "`disabled`: boolean (default: false)",
     "`oninput` / `onInput`: callback (optional)",
     "`children`: slot — suggestions content",
-    "`...restProps`: any additional HTML attributes"
+    "`...restProps`: any additional HTML attributes",
+    "Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.",
+    "Closing (fixed): Escape, writing a mention and leaving the input close the list."
   ],
   "related": [
     "text-input"

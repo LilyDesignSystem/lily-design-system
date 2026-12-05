@@ -51,6 +51,8 @@ The arrows swap in right-to-left. A submenu's markup is as in [Menu](../menu/). 
 - `label`: string (required) -- accessible name applied via `aria-label`.
 - `children`: slot (required) -- menu bar item elements to render (should have `role="menuitem"` and `tabindex="-1"`).
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`.
+- Wrapping (fixed): the arrow keys wrap from either end to the other.
+- Closing (fixed): Escape, ArrowLeft or ArrowRight closes an open submenu.
 
 ## Native platform
 

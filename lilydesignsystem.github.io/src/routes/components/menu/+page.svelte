@@ -105,6 +105,8 @@
       <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code>.</li>
       <li><code>children</code>: slot (required) -- menu item elements to render inside the menu (should have <code>role="menuitem"</code> and <code>tabindex="-1"</code>).</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the container <code>&lt;div&gt;</code>.</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
+      <li>Closing (fixed): ArrowLeft or Escape closes a submenu; the menu itself is the consumer's to close.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

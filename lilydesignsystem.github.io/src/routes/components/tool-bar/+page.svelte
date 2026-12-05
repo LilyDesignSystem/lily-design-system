@@ -101,6 +101,7 @@
       <li><code>label</code>: string (required) -- accessible name for the toolbar via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- toolbar item elements</li>
       <li><code>...restProps</code>: Any additional HTML attributes passed to the <code>&lt;div&gt;</code> element</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

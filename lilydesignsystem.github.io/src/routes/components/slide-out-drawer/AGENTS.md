@@ -39,6 +39,7 @@
 - `open`: boolean (default: false) -- whether the drawer is visible, bindable
 - `children`: slot (required) -- drawer content
 - `...restProps`: Any additional HTML attributes spread onto the `<dialog>`
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
 
 ## Modality
 

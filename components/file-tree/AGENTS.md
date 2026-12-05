@@ -40,6 +40,9 @@
 - `label`: string (required) -- accessible name via `aria-label`
 - `children`: slot -- the tree items
 - `...restProps`: unknown -- additional attributes spread onto the `<ul>`
+- Wrapping (fixed): the arrow keys stop at the first and last item.
+- Closing (fixed): ArrowLeft closes an open folder.
+- Delay (fixed): the type-ahead text clears after 500 ms.
 
 ## Acceptance Criteria
 

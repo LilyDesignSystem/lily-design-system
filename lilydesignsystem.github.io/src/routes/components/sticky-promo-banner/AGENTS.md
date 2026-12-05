@@ -45,6 +45,7 @@
 - `onDismiss` / `ondismiss`: callback (optional)
 - `children`: slot -- banner content
 - `...restProps`: any additional HTML attributes
+- Closing (fixed): the component never closes itself: the dismiss button calls `onDismiss`, and the consumer sets `open`. Escape is not handled.
 
 ## Acceptance Criteria
 

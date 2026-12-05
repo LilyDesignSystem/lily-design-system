@@ -20,7 +20,8 @@
   "props": [
     "`summary`: string (required) -- the clickable summary text shown as the toggle trigger",
     "`open`: boolean (default: false) -- whether the content is expanded; bindable for two-way control",
-    "`children`: slot (required) -- the collapsible content revealed when expanded"
+    "`children`: slot (required) -- the collapsible content revealed when expanded",
+    "Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not."
   ],
   "related": [
     "details",

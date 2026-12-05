@@ -102,6 +102,7 @@
       <li><code>before</code>: slot (optional) -- content rendered before the select element</li>
       <li><code>after</code>: slot (optional) -- content rendered after the select element</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the wrapper <code>&lt;div&gt;</code> element</li>
+      <li>Closing (fixed): the browser closes the list; the component adds nothing.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

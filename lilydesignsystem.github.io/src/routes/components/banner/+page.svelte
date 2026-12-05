@@ -100,6 +100,7 @@
       <li><code>closeLabel</code>: string (optional) -- accessible label for the dismiss button via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- the banner content</li>
       <li><code>...restProps</code>: any additional HTML attributes spread onto the root <code>&lt;div&gt;</code> element</li>
+      <li>Closing (<code>dismissible</code>, default false): the dismiss button hides the banner and calls <code>onclose</code>; without it nothing closes.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

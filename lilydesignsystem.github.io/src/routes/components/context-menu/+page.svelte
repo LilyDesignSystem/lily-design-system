@@ -100,6 +100,8 @@
       <li><code>subjectLabel</code>: string (optional) -- whose record or what the menu acts on, in the consumer's words ("Ada Lovelace, blood pressure 3 Nov"). Rendered as a non-interactive first part, <code>&lt;div class="context-menu-subject" role="none"&gt;</code>, which names the menu through <code>aria-labelledby</code> in place of <code>label</code> (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)</li>
       <li><code>open</code>: boolean (default: false) -- whether the menu is visible; bindable for two-way control</li>
       <li><code>children</code>: slot (required) -- menu item content (should include <code>role="menuitem"</code> elements)</li>
+      <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
+      <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->
