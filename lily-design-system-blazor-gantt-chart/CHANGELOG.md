@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: `criticalPath()` dropped a task's dependency on itself, so it was scheduled as critical; it is now reported in `cycle`, with whatever follows it (tasks.md P65-T8).
 - Fixed: `CriticalPath` with `LagUnit` `WorkingDays` and all seven days in `Weekends` never returned; it now throws `ArgumentException`.
 
 ## 0.8.1 — 2026-11-24

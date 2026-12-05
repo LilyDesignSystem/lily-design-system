@@ -241,6 +241,21 @@ describe("critical-path", () => {
         expect([...r.tasks.keys()]).toEqual(["c"]);
     });
 
+    // tasks.md P65-T8.
+    it("a task that depends on itself is a cycle, and so is what follows it", () => {
+        const tasks = [
+            t("a", "2026-01-01", "2026-01-02", { dependsOn: ["a"] }),
+            t("b", "2026-01-03", "2026-01-04", { dependsOn: ["a"] }),
+        ];
+        const r = criticalPath(tasks);
+        expect(r.cycle.sort()).toEqual(["a", "b"]);
+        expect(r.tasks.size).toBe(0);
+        expect(r.finish).toBeNull();
+        const other = criticalPath([...tasks, t("c", "2026-01-05", "2026-01-05")]);
+        expect([...other.tasks.keys()]).toEqual(["c"]);
+        expect(other.finish).toBe("2026-01-05");
+    });
+
     it("nothing scheduled: no result", () => {
         expect(criticalPath([])).toEqual({ tasks: new Map(), cycle: [], finish: null });
     });

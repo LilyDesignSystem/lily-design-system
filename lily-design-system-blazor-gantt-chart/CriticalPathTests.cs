@@ -205,6 +205,24 @@ public class CriticalPathTests
         Assert.Equal(new[] { "c" }, r.Tasks.Keys.ToArray());
     }
 
+    // tasks.md P65-T8.
+    [Fact]
+    public void A_task_that_depends_on_itself_is_a_cycle_and_so_is_what_follows_it()
+    {
+        var tasks = new[]
+        {
+            T("a", "2026-01-01", "2026-01-02", dependsOn: new[] { "a" }),
+            T("b", "2026-01-03", "2026-01-04", dependsOn: new[] { "a" }),
+        };
+        var r = CriticalPath.Compute(tasks);
+        Assert.Equal(new[] { "a", "b" }, r.Cycle.OrderBy(x => x).ToArray());
+        Assert.Empty(r.Tasks);
+        Assert.Null(r.Finish);
+        var other = CriticalPath.Compute(tasks.Append(T("c", "2026-01-05", "2026-01-05")).ToArray());
+        Assert.Equal(new[] { "c" }, other.Tasks.Keys.ToArray());
+        Assert.Equal("2026-01-05", other.Finish);
+    }
+
     [Fact]
     public void Nothing_scheduled_gives_no_result()
     {

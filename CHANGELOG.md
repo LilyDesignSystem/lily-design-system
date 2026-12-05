@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (`gantt-chart` helpers, all ten, P65-T8):** a task that depends on itself was not reported as a cycle: the dependency
+  was dropped and the task scheduled as critical. It is now in `cycle`, with whatever follows it.
+
 - **Fixed (`quantity-input-div` in eight catalogs, P65-T7):** a disabled quantity with a single unit still submitted
   `{name}-unit`, so a form sent a unit with no number. The hidden field is now disabled with the rest.
 

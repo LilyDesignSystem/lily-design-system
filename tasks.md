@@ -2979,9 +2979,10 @@ need a changelog entry; publishing waits for the maintainer.
       and with two units.
       Done 2026-12-05: the same field in Angular, Blazor, Web Components and Nunjucks too, all fixed. The HTML and Alpine markup
       has no hidden field, and the Swift, Kotlin and MAUI controls submit no form.
-- [ ] **P65-T8 A Gantt task that depends on itself is not a cycle.** Reproduced: empty `cycle`, both tasks critical (the self edge
+- [x] **P65-T8 A Gantt task that depends on itself is not a cycle.** Reproduced: empty `cycle`, both tasks critical (the self edge
       is dropped). Keep it. Verify: A (on itself) and B (on A) are in `cycle`, nothing is scheduled, `finish` is null; an independent
       task still schedules.
+      Done 2026-12-05: in `shared/critical-path.ts` and its copies, and in Blazor.
 - [ ] **P65-T9 Gantt dates are changed instead of refused.** Reproduced: `2026-02-30` finishes `2026-03-02`; `0099-01-01` becomes
       `1999-01-01`. Build the year with `setUTCFullYear` and require the parts to round-trip. Document what happens to a task with
       such a date (no fallback date). Verify: an impossible day, a leap day, a year below 100.

@@ -134,7 +134,8 @@ public static class CriticalPath
             if (!nodes.ContainsKey(t.Id)) continue;
             foreach (var dep in DependenciesOf(t))
             {
-                if (!nodes.ContainsKey(dep.Id) || dep.Id == t.Id) continue;
+                // A task that waits for itself is kept: it is a cycle, and the pass below reports it.
+                if (!nodes.ContainsKey(dep.Id)) continue;
                 edges.Add(new Edge(dep.Id, t.Id, dep.Type ?? "e2s", dep.Lag));
             }
         }

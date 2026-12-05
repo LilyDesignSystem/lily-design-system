@@ -145,7 +145,8 @@ export function criticalPath(
         if (!nodes.has(t.id)) continue;
         for (const dep of t.dependsOn ?? []) {
             const d = typeof dep === "string" ? { id: dep } : dep;
-            if (!nodes.has(d.id) || d.id === t.id) continue;
+            // A task that waits for itself is kept: it is a cycle, and the pass below reports it.
+            if (!nodes.has(d.id)) continue;
             edges.push({ from: d.id, to: t.id, type: d.type ?? "e2s", lag: d.lag ?? 0 });
         }
     }
