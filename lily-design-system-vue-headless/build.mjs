@@ -62,6 +62,8 @@ fs.writeFileSync(
         "\n",
 );
 console.log(`generated index.ts (${files.length} components)`);
+// --barrel: write index.ts only, as bin/new-component does (tasks.md P67-T6).
+if (process.argv.includes("--barrel")) process.exit(0);
 
 // Clean first: vite runs with `emptyOutDir: false` (vue-tsc writes into
 // the same dist afterwards and must not be wiped by the second step), so

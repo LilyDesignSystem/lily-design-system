@@ -3204,17 +3204,21 @@ when this was written) should point here once these exist.
       **Done 2026-12-05:** `shared/tooltip-trigger.ts`, optional `triggerId` in the ten web catalogs; unit tests in each library
       but HTML, and a browser run of the HTML snippet inside a modal `<dialog>` in Chromium, Firefox and WebKit (not a
       committed test). Alpine's `lilyTooltip` now uses it, so its hide has the 100 ms grace and its Escape stops there.
-- [ ] **P67-T2 `rail-nav`.** A named `<nav>`, expanded or compact, with a fold button that keeps focus, consumer-supplied
+- [x] **P67-T2 `rail-nav`.** A named `<nav>`, expanded or compact, with a fold button that keeps focus, consumer-supplied
       "Expand navigation" and "Collapse navigation" words, the state exposed to theme CSS, and an `expanded` the application
       can control. Verify: focus stays on the button; the application can set the state.
-- [ ] **P67-T3 `rail-link`.** One native link in both states (so open-in-new-tab works), `href`, full label, icon or
+- [x] **P67-T3 `rail-link`.** One native link in both states (so open-in-new-tab works), `href`, full label, icon or
       initials, current flag. Compact: the full accessible name stays and the label shows on hover or focus. Verify: name and
       role in both states; `aria-current`.
-- [ ] **P67-T4 Themes.** A shared rail section in the 65 themes, right-to-left and reduced motion included, with
+- [x] **P67-T4 Themes.** A shared rail section in the 65 themes, right-to-left and reduced motion included, with
       `bin/check-theme` holding it.
 - [ ] **P67-T5 One responsive example** (SvelteKit first): one destination list as sidebar, rail and, narrow, inside
       `drawer`; a search icon that expands the rail and puts the caret in the search field in one action. Verify: a browser
       test of the whole trip, keyboard included, at desktop and 320px, with axe.
-- [ ] **P67-T6 The other web libraries.** React, Vue, Angular, Solid, Web Components, HTML, Nunjucks, Alpine, Blazor.
+- [x] **P67-T6 The other web libraries.** React, Vue, Angular, Solid, Web Components, HTML, Nunjucks, Alpine, Blazor.
       Verify: each library's tests and `bin/test`.
+      **Done 2026-12-05 (P67-T2, T3, T4, T6):** `rail-nav` and `rail-link` in the ten web catalogs, with unit tests (the HTML
+      snippet's browser tests are written but not run); the reveal is `revealWhenCompact` in `shared/tooltip-trigger.ts`; a
+      "Rail navigation" section in the 65 themes, pinned by `bin/check-theme`. Not yet seen in a browser with a theme: P67-T5
+      does that. Found on the way: `bin/new-component` skipped four barrels (fixed; `bin/check-barrels`).
 - [ ] **P67-T7 Screen readers (needs a person).**

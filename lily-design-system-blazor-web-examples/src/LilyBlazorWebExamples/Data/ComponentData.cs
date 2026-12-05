@@ -699,5 +699,7 @@ public static class ComponentData
         new("drill-list-item", "DrillListItem", "one row of a drill list, holding a link, or a drill button and the list it opens", "li", "lists", "show", "<ol class=\"drill-list\" aria-label=\"Services\"><li class=\"drill-list-item\"><a href=\"#urgent-care\">Urgent care</a></li></ol>"),
         new("drill-button", "DrillButton", "a button that moves a drill navigation one level deeper", "button", "buttons", "navigate", "<button class=\"drill-button\" type=\"button\" aria-expanded=\"false\">Appointments</button>"),
         new("drill-back-button", "DrillBackButton", "a button that moves a drill navigation one level back", "button", "buttons", "navigate", "<button class=\"drill-back-button\" type=\"button\" aria-label=\"Back to all services\">All services</button>"),
+        new("rail-nav", "RailNav", "a named navigation rail that folds to icons and expands again", "div", "content", "navigate", "<div class=\"rail-nav\" aria-label=\"a named navigation rail that folds to icons and expands again\">RailNav</div>"),
+        new("rail-link", "RailLink", "a link in a navigation rail: an icon or initials with its label, one native link in both states", "div", "content", "navigate", "<div class=\"rail-link\" aria-label=\"a link in a navigation rail: an icon or initials with its label, one native link in both states\">RailLink</div>"),
     };
 }

@@ -5330,6 +5330,22 @@
                         category: "buttons",
                         purpose: "navigate",
                     },
+                    {
+                        slug: "rail-nav",
+                        name: "RailNav",
+                        description: "a named navigation rail that folds to icons and expands again",
+                        tag: "div",
+                        category: "content",
+                        purpose: "navigate",
+                    },
+                    {
+                        slug: "rail-link",
+                        name: "RailLink",
+                        description: "a link in a navigation rail: an icon or initials with its label, one native link in both states",
+                        tag: "div",
+                        category: "content",
+                        purpose: "navigate",
+                    },
                 ];
 
                 function escapeHtml(text) {
@@ -6009,6 +6025,8 @@
                 'drill-list-item': '<ol class="drill-list" aria-label="Services"><li class="drill-list-item"><a href="#urgent-care">Urgent care</a></li></ol>',
                 'drill-button': '<button class="drill-button" type="button" aria-expanded="false">Appointments</button>',
                 'drill-back-button': '<button class="drill-back-button" type="button" aria-label="Back to all services">All services</button>',
+                'rail-nav': '<div class="rail-nav" aria-label="a named navigation rail that folds to icons and expands again">RailNav</div>',
+                'rail-link': '<div class="rail-link" aria-label="a link in a navigation rail: an icon or initials with its label, one native link in both states">RailLink</div>',
             };
 
             var componentExamples = {
@@ -6678,6 +6696,8 @@
                 "drill-list-item": {"usage":{"lang":"html","code":"<DrillNav label=\"Departments\">\n  <DrillList>\n    <DrillListItem><a href=\"/gift-cards\">Gift cards</a></DrillListItem>\n    <DrillListItem value=\"electronics\">\n      <DrillButton>Electronics</DrillButton>\n      <DrillList label=\"Electronics\">\n        <DrillListItem><DrillBackButton>All departments</DrillBackButton></DrillListItem>\n        <DrillListItem><a href=\"/electronics\">All electronics</a></DrillListItem>\n        <DrillListItem><a href=\"/electronics/cameras\">Cameras</a></DrillListItem>\n      </DrillList>\n    </DrillListItem>\n  </DrillList>\n</DrillNav>\n"}},
                 "drill-button": {"usage":{"lang":"html","code":"<DrillNav label=\"Departments\">\n  <DrillList>\n    <DrillListItem><a href=\"/gift-cards\">Gift cards</a></DrillListItem>\n    <DrillListItem value=\"electronics\">\n      <DrillButton>Electronics</DrillButton>\n      <DrillList label=\"Electronics\">\n        <DrillListItem><DrillBackButton>All departments</DrillBackButton></DrillListItem>\n        <DrillListItem><a href=\"/electronics\">All electronics</a></DrillListItem>\n        <DrillListItem><a href=\"/electronics/cameras\">Cameras</a></DrillListItem>\n      </DrillList>\n    </DrillListItem>\n  </DrillList>\n</DrillNav>\n"}},
                 "drill-back-button": {"usage":{"lang":"html","code":"<DrillNav label=\"Departments\">\n  <DrillList>\n    <DrillListItem><a href=\"/gift-cards\">Gift cards</a></DrillListItem>\n    <DrillListItem value=\"electronics\">\n      <DrillButton>Electronics</DrillButton>\n      <DrillList label=\"Electronics\">\n        <DrillListItem><DrillBackButton>All departments</DrillBackButton></DrillListItem>\n        <DrillListItem><a href=\"/electronics\">All electronics</a></DrillListItem>\n        <DrillListItem><a href=\"/electronics/cameras\">Cameras</a></DrillListItem>\n      </DrillList>\n    </DrillListItem>\n  </DrillList>\n</DrillNav>\n"}},
+                "rail-nav": {"usage":{"lang":"html","code":"<div class=\"rail-nav\" aria-label=\"a named navigation rail that folds to icons and expands again\">RailNav</div>\n"}},
+                "rail-link": {"usage":{"lang":"html","code":"<div class=\"rail-link\" aria-label=\"a link in a navigation rail: an icon or initials with its label, one native link in both states\">RailLink</div>\n"}},
 /* END componentExamples */};
 
                 // Demo markup may hold style attributes, which a strict Content Security Policy blocks when parsed. Rename

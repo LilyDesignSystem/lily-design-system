@@ -15,7 +15,7 @@ import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-t
 import { drillController } from "./drill-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
-import { tooltipTrigger } from "./tooltip-trigger.js";
+import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -515,6 +515,21 @@ export default function lily(Alpine) {
             ":hidden"() {
                 return !this.visible;
             },
+        },
+    }));
+
+    // RailNav: x-data="lilyRailNav()" on the <nav>; `expanded` may be set or watched. The behaviour is
+    // tooltip-trigger.js (shared/tooltip-trigger.ts).
+    Alpine.data("lilyRailNav", (expanded = true) => ({
+        expanded,
+        rail: null,
+        init() {
+            this.$el.setAttribute("data-state", this.expanded ? "expanded" : "compact");
+            this.rail = railController(this.$el, { onChange: (next) => (this.expanded = next) });
+            this.$watch("expanded", (next) => this.rail.setExpanded(next));
+        },
+        destroy() {
+            this.rail?.destroy();
         },
     }));
 

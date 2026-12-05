@@ -5330,6 +5330,22 @@
                         category: "buttons",
                         purpose: "navigate",
                     },
+                    {
+                        slug: "rail-nav",
+                        name: "RailNav",
+                        description: "a named navigation rail that folds to icons and expands again",
+                        tag: "div",
+                        category: "content",
+                        purpose: "navigate",
+                    },
+                    {
+                        slug: "rail-link",
+                        name: "RailLink",
+                        description: "a link in a navigation rail: an icon or initials with its label, one native link in both states",
+                        tag: "div",
+                        category: "content",
+                        purpose: "navigate",
+                    },
                 ];
 
                 // Plan P6-T5: category + suffix-pattern filters alongside

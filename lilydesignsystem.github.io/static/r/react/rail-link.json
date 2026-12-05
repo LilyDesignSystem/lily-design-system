@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rail-link",
+  "type": "registry:component",
+  "title": "RailLink",
+  "description": "A link in a navigation rail: an icon or initials with its label, one native link in both states.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils",
+    "@lily/tooltip-trigger-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/RailLink.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { warnMissingName } from \"./dev-warning\";\nimport { revealWhenCompact } from \"./tooltip-trigger\";\n\nexport interface RailLinkProps {\n    className?: string;\n    /** Where the link goes. */\n    href: string;\n    /** The destination's full name. */\n    label: string;\n    /** Short text shown as the icon when there is no icon. Decorative. */\n    initials?: string;\n    /** This is the current page. */\n    current?: boolean;\n    /** Icon. Decorative. */\n    icon?: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function RailLink({\n    className = \"\",\n    href,\n    label,\n    initials = undefined,\n    current = false,\n    icon = undefined,\n    ...restProps\n}: RailLinkProps) {\n    warnMissingName(\"RailLink\", label);\n    const link = React.useRef<HTMLAnchorElement>(null);\n    const tip = React.useRef<HTMLDivElement>(null);\n    React.useEffect(() => {\n        if (!link.current || !tip.current) return;\n        const wired = revealWhenCompact(link.current, tip.current);\n        return () => wired.destroy();\n    }, []);\n\n    return (\n        <>\n            <a\n                ref={link}\n                className={`rail-link ${className}`}\n                href={href}\n                aria-current={current ? \"page\" : undefined}\n                {...restProps}\n            >\n                <span\n                    className=\"rail-link-icon\"\n                    aria-hidden=\"true\"\n                >\n                    {icon ?? initials}\n                </span>\n                <span className=\"rail-link-label\">{label}</span>\n            </a>\n            <div\n                ref={tip}\n                className=\"tooltip rail-link-tooltip\"\n                popover=\"manual\"\n                aria-hidden=\"true\"\n            >\n                {label}\n            </div>\n        </>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/RailLink.tsx"
+    }
+  ],
+  "categories": [
+    "content"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/rail-link/"
+}

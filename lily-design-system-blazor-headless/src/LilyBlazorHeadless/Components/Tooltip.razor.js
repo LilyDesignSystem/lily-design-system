@@ -24,10 +24,11 @@ function keyboardFocus(element         )          {
 }
 
 /** Show or hide a tooltip element that no framework renders: a popover where it is one, else `hidden`. */
-function showElement(tooltip             , visible         )       {
+function showElement(tooltip             , visible         , announce = true)       {
     const popover = tooltip.hasAttribute("popover") && typeof tooltip.showPopover === "function";
     tooltip.toggleAttribute("hidden", !popover && !visible);
-    if (tooltip.hasAttribute("aria-hidden")) tooltip.setAttribute("aria-hidden", String(!visible));
+    if (announce && tooltip.hasAttribute("aria-hidden"))
+        tooltip.setAttribute("aria-hidden", String(!visible));
     if (!popover) return;
     try {
         if (visible) tooltip.showPopover();
@@ -59,6 +60,84 @@ export function autoInit(root             = document)                        {
     return Array.from(root.querySelectorAll             ("[data-lily-tooltip-trigger]"), (node) =>
         attach(node, node.getAttribute("data-lily-tooltip-trigger") ),
     );
+}
+
+/**
+ * The label a folded rail reveals (rail-nav, rail-link; tasks.md P67): shows `tooltip` on the trigger's hover and focus
+ * only while the surrounding `.rail-nav` has data-state="compact". The tooltip repeats the trigger's own name, so it
+ * stays hidden from assistive technology.
+ */
+export function revealWhenCompact(
+    trigger             ,
+    tooltip             ,
+)                                       {
+    // Looked up when needed: a custom element moves its children after they connect.
+    let rail                 = null;
+    showElement(tooltip, false, false);
+    const controller                           = tooltipTrigger(trigger, tooltip, {
+        onChange: (visible) => showElement(tooltip, visible, false),
+        enabled: () => {
+            const now = trigger.closest(".rail-nav");
+            if (now !== rail) {
+                observer.disconnect();
+                rail = now;
+                if (rail)
+                    observer.observe(rail, { attributes: true, attributeFilter: ["data-state"] });
+            }
+            return rail?.getAttribute("data-state") === "compact";
+        },
+    });
+    const observer = new MutationObserver(() => controller.refresh());
+    const destroy = () => {
+        observer.disconnect();
+        controller.destroy();
+    };
+    return { destroy, dispose: destroy };
+}
+
+/**
+ * rail-nav in plain markup (HTML, Nunjucks, Alpine): the fold button, and the label each compact link reveals. The button
+ * carries its two names in data-expand-label and data-collapse-label.
+ */
+export function railController(
+    nav             ,
+    options                                             = {},
+)                 {
+    const toggle = nav.querySelector             (".rail-nav-toggle");
+    const revealed = Array.from(
+        nav.querySelectorAll             (".rail-nav-toggle, .rail-link"),
+    ).flatMap((trigger) => {
+        const tooltip = trigger.nextElementSibling                      ;
+        return tooltip?.matches(".rail-nav-tooltip, .rail-link-tooltip")
+            ? [revealWhenCompact(trigger, tooltip)]
+            : [];
+    });
+
+    function setExpanded(expanded         )       {
+        nav.setAttribute("data-state", expanded ? "expanded" : "compact");
+        const text = toggle?.getAttribute(expanded ? "data-collapse-label" : "data-expand-label");
+        if (!toggle || !text) return;
+        const label = toggle.querySelector(".rail-nav-toggle-label");
+        if (label) label.textContent = text;
+        const tooltip = toggle.nextElementSibling;
+        if (tooltip?.matches(".rail-nav-tooltip, .rail-link-tooltip")) tooltip.textContent = text;
+    }
+
+    function click()       {
+        const expanded = nav.getAttribute("data-state") === "compact";
+        setExpanded(expanded);
+        options.onChange?.(expanded);
+    }
+
+    setExpanded(nav.getAttribute("data-state") !== "compact");
+    toggle?.addEventListener("click", click);
+    return {
+        setExpanded,
+        destroy() {
+            toggle?.removeEventListener("click", click);
+            for (const one of revealed) one.destroy();
+        },
+    };
 }
 
 export function tooltipTrigger(

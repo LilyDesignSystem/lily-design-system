@@ -665,3 +665,5 @@ drill-list	none		none		The platform's navigation stack moves through levels and 
 drill-list-item	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
 drill-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
 drill-back-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+rail-nav	native	NavigationSplitView / sidebar	native	NavigationRail (Material 3)	Use the platform sidebar or navigation rail.
+rail-link	native	NavigationLink	native	NavigationRailItem (Material 3)	Use the platform rail item; its label stays its accessible name.

@@ -8940,6 +8940,48 @@
       ]
     },
     {
+      "name": "rail-link",
+      "type": "registry:component",
+      "title": "RailLink",
+      "description": "A link in a navigation rail: an icon or initials with its label, one native link in both states.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils",
+        "@lily/tooltip-trigger-utils"
+      ],
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/RailLink.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/RailLink.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rail-nav",
+      "type": "registry:component",
+      "title": "RailNav",
+      "description": "A named navigation rail that folds to icons and expands again.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils",
+        "@lily/tooltip-trigger-utils"
+      ],
+      "categories": [
+        "content"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/RailNav.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/RailNav.tsx"
+        }
+      ]
+    },
+    {
       "name": "range-fieldset",
       "type": "registry:component",
       "title": "RangeFieldset",

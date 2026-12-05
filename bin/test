@@ -596,6 +596,8 @@ grep -l '"usage":{"lang":"svelte"' \
     "$top/lily-design-system-angular-examples/src/app/component-examples.ts" \
     "$top/lily-design-system-solid-examples/src/data/component-examples.ts" >"$CHECKLOG" \
     && check_err "an example app shows Svelte code as its own usage; run bin/generate-examples"
+"$top/bin/check-barrels" >"$CHECKLOG" 2>&1 \
+    || check_err "a headless library's index.ts does not export one of its components; run bin/check-barrels"
 "$top/bin/check-documented-props" >"$CHECKLOG" 2>&1 \
     || check_err "a component contract documents a prop the component does not have; run bin/check-documented-props"
 "$top/bin/check-vue-docs" >"$CHECKLOG" 2>&1 \

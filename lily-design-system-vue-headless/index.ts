@@ -344,6 +344,8 @@ export { default as Question } from "./components/Question.vue";
 export { default as RadarChart } from "./components/RadarChart.vue";
 export { default as RadioGroup } from "./components/RadioGroup.vue";
 export { default as RadioInput } from "./components/RadioInput.vue";
+export { default as RailLink } from "./components/RailLink.vue";
+export { default as RailNav } from "./components/RailNav.vue";
 export { default as RangeFieldset } from "./components/RangeFieldset.vue";
 export { default as RangeInput } from "./components/RangeInput.vue";
 export { default as RecordList } from "./components/RecordList.vue";

@@ -1178,9 +1178,11 @@ node bin/generate-examples > /dev/null
 echo "Regenerating the docs-site component pages (replaces the placeholder route)..."
 node bin/generate-site-pages > /dev/null
 node bin/generate-sitemap > /dev/null
-echo "Writing the Solid and Web Components barrels..."
-node lily-design-system-solid-headless/build.mjs --barrel > /dev/null
-node lily-design-system-web-components-headless/build.mjs --barrel > /dev/null
+echo "Writing the barrels (index.ts)..."
+for lib in svelte react vue solid web-components; do
+    node "lily-design-system-$lib-headless/build.mjs" --barrel > /dev/null
+done
+node lily-design-system-angular-headless/generate-index.mjs > /dev/null
 echo "Generating the Alpine component from the HTML snippet..."
 node lily-design-system-alpine-headless/generate-components.mjs > /dev/null
 # The line lengths depend on the name, so these hand-written sources are formatted after the fact.

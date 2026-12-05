@@ -78,6 +78,7 @@ const SOLID = [
   /\bon:[a-z]+=/,
   /\bcreate(?:Signal|Effect|Memo|UniqueId|Context)\b/,
   /\bon(?:Mount|Cleanup)\b/,
+  /\bonSettled\(/, // Solid 2's mount hook
   /\buse(?:ModalDialog|PopoverState|RecordList|FormReset)\b/,
   /\baddEventListener\(/,
   /\battach\w+\(/,

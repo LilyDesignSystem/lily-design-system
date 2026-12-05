@@ -1,0 +1,20 @@
+---
+layout: layouts/component-demo.njk
+title: RailNav
+description: a named navigation rail that folds to icons and expands again
+---
+
+{% from "components/rail-nav/macro.njk" import railNav %}
+
+<h2>Default</h2>
+<p>{{ railNav({ text: "RailNav example", label: "RailNav example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "components/rail-nav/macro.njk" import railNav %}
+{% from "components/rail-link/macro.njk" import railLink %}
+{% call railNav({ label: "Main", expandLabel: "Expand navigation", collapseLabel: "Collapse navigation" }) %}
+  &lt;ul&gt;&lt;li&gt;{{ railLink({ href: "/roadmaps", label: "Roadmaps", initials: "Ro", current: true }) }}&lt;/li&gt;&lt;/ul&gt;
+{% endcall %}
+{% endraw %}</code></pre>
+{# END generated: examples #}

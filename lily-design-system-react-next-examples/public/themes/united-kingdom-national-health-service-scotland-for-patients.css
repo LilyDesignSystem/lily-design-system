@@ -4373,6 +4373,124 @@
 }
 
 /* ============================================================================
+ * Rail navigation — shared verbatim by all themes (tasks.md P67-T4).
+ *
+ * rail-nav is a column of destinations, expanded or folded to icons
+ * (data-state). Folded, each label stays in the page for assistive technology
+ * and is only hidden from sight, never with display:none; the component reveals
+ * a copy beside the icon on hover and focus. The fold button draws a chevron
+ * when the application gives it no icon.
+ * ========================================================================== */
+
+@layer lily {
+    :where(.rail-nav) {
+        --lily-rail-side: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        box-sizing: border-box;
+        inline-size: var(--lily-rail-inline-size, 14rem);
+        max-inline-size: 100%;
+        padding: 0.25rem;
+    }
+
+    :where(.rail-nav:dir(rtl)) {
+        --lily-rail-side: -1;
+    }
+
+    :where(.rail-nav[data-state="compact"]) {
+        inline-size: var(--lily-rail-compact-inline-size, 3.75rem);
+    }
+
+    :where(.rail-nav ul, .rail-nav ol) {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    :where(.rail-nav-toggle, .rail-link) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-sizing: border-box;
+        inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding-block: 0.25rem;
+        padding-inline: 0.25rem;
+        border: 0;
+        border-inline-start: 0.25rem solid transparent;
+        border-radius: var(--lily-radius-sm);
+        background: transparent;
+        color: var(--color-base-content);
+        font: inherit;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    :where(.rail-nav-toggle:hover, .rail-link:hover) {
+        background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+    }
+
+    :where(.rail-link[aria-current="page"]) {
+        border-inline-start-color: var(--color-primary);
+        background: color-mix(in oklch, var(--color-base-content) 12%, transparent);
+        font-weight: 700;
+    }
+
+    :where(.rail-link-icon, .rail-nav-toggle-icon:not(:empty)) {
+        display: inline-flex;
+        flex: 0 0 2rem;
+        justify-content: center;
+    }
+
+    :where(.rail-nav-toggle:not(:has(.rail-nav-toggle-icon:not(:empty))))::before {
+        content: "";
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        margin-inline: 0.75rem;
+        border-block-start: 2px solid currentColor;
+        border-inline-start: 2px solid currentColor;
+        rotate: calc(var(--lily-rail-side, 1) * -45deg);
+    }
+
+    :where(.rail-nav[data-state="compact"] .rail-nav-toggle:not(:has(.rail-nav-toggle-icon:not(:empty))))::before {
+        rotate: calc(var(--lily-rail-side, 1) * 135deg);
+    }
+
+    :where(.rail-nav[data-state="compact"] .rail-link-label, .rail-nav[data-state="compact"] .rail-nav-toggle-label) {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* The revealed label sits beside its icon, on the end side. */
+    @supports (position-area: block-end) {
+        :where(.rail-nav-tooltip, .rail-link-tooltip)[popover] {
+            inset: auto;
+            inset-block-start: anchor(center);
+            inset-inline-start: anchor(end);
+            translate: 0 -50%;
+            margin-inline-start: 0.25rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :where(.rail-nav) {
+            transition: inline-size var(--lily-rail-duration, 200ms) ease-out;
+        }
+    }
+}
+
+/* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *
  * The adopter's logo link carries data-lily-logo: an <a href="/"> holding the

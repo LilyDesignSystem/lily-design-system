@@ -1,0 +1,57 @@
+{
+  "slug": "rail-nav",
+  "name": "RailNav",
+  "description": "a named navigation rail that folds to icons and expands again",
+  "htmlTag": "div",
+  "category": "content",
+  "baseClass": ".rail-nav",
+  "subClasses": [
+    "rail-nav-toggle",
+    "rail-nav-toggle-label",
+    "rail-nav-tooltip"
+  ],
+  "interactive": true,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "`aria-label={label}` -- names the navigation landmark",
+    "The fold button's name is its visible-or-visually-hidden text; no `aria-expanded`, because folding hides no content",
+    "The revealed copy of a label is `aria-hidden=\"true\"`: it repeats the name"
+  ],
+  "keyboard": [
+    "Tab / Shift+Tab: the fold button, then each link",
+    "Enter / Space: fold or expand; focus stays on the button",
+    "Escape: hide a revealed label, without closing a surrounding dialog or drawer"
+  ],
+  "props": [
+    "`label`: string (required) -- accessible name of the navigation",
+    "`expanded`: boolean (default: true) -- bindable. React and Solid: `expanded` with `onExpandedChange`, or `defaultExpanded`. Web Components: the `compact` attribute and a `lily-change` event. Blazor: `Expanded` with `ExpandedChanged`. Nunjucks and Alpine: see their docs",
+    "`collapsible`: boolean (default: true) -- false renders no fold button, for a rail inside a `drawer`",
+    "`expandLabel`: string (required while collapsible) -- the fold button's text while compact",
+    "`collapseLabel`: string (required while collapsible) -- the fold button's text while expanded",
+    "`icon`: slot (optional) -- the fold button's icon, decorative",
+    "`children`: slot -- the list of rail links",
+    "`...restProps`: unknown -- additional attributes spread onto the `<nav>`",
+    "Closing (fixed): Escape, or the pointer and focus leaving, hides a revealed label",
+    "Delay: a revealed label shows at once and hides 100 ms after the pointer leaves; both are fixed"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/rail-nav.html",
+    "svelte": "lily-design-system-svelte-headless/components/RailNav/RailNav.svelte",
+    "react": "lily-design-system-react-headless/components/RailNav.tsx",
+    "vue": "lily-design-system-vue-headless/components/RailNav.vue",
+    "angular": "lily-design-system-angular-headless/components/RailNav.ts",
+    "web-components": "lily-design-system-web-components-headless/components/rail-nav.ts",
+    "alpine": "lily-design-system-alpine-headless/components/rail-nav.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/rail-nav/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/RailNav.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/rail-nav/",
+  "markdown": "https://lilydesignsystem.com/components/rail-nav.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/rail-nav/AGENTS.md",
+  "nativePlatform": {
+    "decision": "native",
+    "uses": "nav, button; the revealed label is a popover=\"manual\" element",
+    "could_use": "popover=\"hint\" and interestfor later; CSS anchor positioning for placement"
+  }
+}

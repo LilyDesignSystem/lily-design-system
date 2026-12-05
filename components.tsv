@@ -664,3 +664,5 @@ drill-list	DrillList	one level of a drill navigation, as an ordered list
 drill-list-item	DrillListItem	one row of a drill list, holding a link, or a drill button and the list it opens
 drill-button	DrillButton	a button that moves a drill navigation one level deeper
 drill-back-button	DrillBackButton	a button that moves a drill navigation one level back
+rail-nav	RailNav	a named navigation rail that folds to icons and expands again
+rail-link	RailLink	a link in a navigation rail: an icon or initials with its label, one native link in both states

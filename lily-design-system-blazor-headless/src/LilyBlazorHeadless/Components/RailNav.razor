@@ -1,0 +1,95 @@
+@namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@*
+    RailNav component
+    a named navigation rail that folds to icons and expands again
+
+    The state is data-state for theme CSS. The label each compact control reveals is wired by Tooltip.razor.js (generated
+    from shared/tooltip-trigger.ts).
+
+    Keyboard: Tab to the fold button, then each link; Enter / Space on the button folds or expands and keeps focus.
+
+    Parameters: Label (required), Expanded (two-way bindable), Collapsible, ExpandLabel, CollapseLabel, Icon,
+    ChildContent, CssClass, AdditionalAttributes.
+*@
+
+<nav class="@($"rail-nav {CssClass}".Trim())" aria-label="@Label" data-state="@(_expanded ? "expanded" : "compact")" @attributes="AdditionalAttributes">
+    @if (Collapsible)
+    {
+        <button @ref="_button" type="button" class="rail-nav-toggle" @onclick="Toggle">
+            @if (Icon is not null)
+            {
+                <span class="rail-nav-toggle-icon" aria-hidden="true">@Icon</span>
+            }
+            <span class="rail-nav-toggle-label">@ToggleText</span>
+        </button>
+        <div @ref="_tip" class="tooltip rail-nav-tooltip" popover="manual" aria-hidden="true">@ToggleText</div>
+    }
+    @ChildContent
+</nav>
+
+@code {
+    /// <summary>Accessible name of the navigation.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>Labels shown beside the icons. Two-way bindable.</summary>
+    [Parameter] public bool Expanded { get; set; } = true;
+    [Parameter] public EventCallback<bool> ExpandedChanged { get; set; }
+    /// <summary>Whether to render the fold button. False where the rail never folds, such as inside a drawer.</summary>
+    [Parameter] public bool Collapsible { get; set; } = true;
+    /// <summary>The fold button's text while compact.</summary>
+    [Parameter] public string? ExpandLabel { get; set; }
+    /// <summary>The fold button's text while expanded.</summary>
+    [Parameter] public string? CollapseLabel { get; set; }
+    /// <summary>Icon for the fold button. Decorative.</summary>
+    [Parameter] public RenderFragment? Icon { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _button;
+    private ElementReference _tip;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _handle;
+    private bool _expanded = true;
+    // The Expanded parameter last seen: a parent that re-renders with the same one must not undo a press.
+    private bool? _seen;
+
+    private string? ToggleText => _expanded ? CollapseLabel : ExpandLabel;
+
+    protected override void OnParametersSet()
+    {
+        if (_seen == Expanded) return;
+        _seen = Expanded;
+        _expanded = Expanded;
+    }
+
+    private Task Toggle()
+    {
+        _expanded = !_expanded;
+        return ExpandedChanged.InvokeAsync(_expanded);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !Collapsible) return;
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", Tooltip.ModulePath);
+        _handle = await _module.InvokeAsync<IJSObjectReference>("revealWhenCompact", _button, _tip);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_handle is not null)
+            {
+                await _handle.InvokeVoidAsync("dispose");
+                await _handle.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

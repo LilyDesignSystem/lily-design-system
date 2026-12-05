@@ -3329,3 +3329,11 @@
 /* drill-back-button: a button that moves a drill navigation one level back */
 .drill-back-button {
 }
+
+/* rail-nav: a named navigation rail that folds to icons and expands again */
+.rail-nav {
+}
+
+/* rail-link: a link in a navigation rail: an icon or initials with its label, one native link in both states */
+.rail-link {
+}

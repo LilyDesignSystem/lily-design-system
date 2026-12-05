@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rail-nav",
+  "type": "registry:component",
+  "title": "RailNav",
+  "description": "A named navigation rail that folds to icons and expands again.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils",
+    "@lily/tooltip-trigger-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/RailNav.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { warnMissingName, warnMissingProp } from \"./dev-warning\";\nimport { revealWhenCompact } from \"./tooltip-trigger\";\n\nexport interface RailNavProps {\n    className?: string;\n    /** Accessible name of the navigation. */\n    label: string;\n    /** Labels shown beside the icons. Leave unset to let the component keep the state. */\n    expanded?: boolean;\n    defaultExpanded?: boolean;\n    onExpandedChange?: (expanded: boolean) => void;\n    /** Whether to render the fold button. Set false where the rail never folds, such as inside a drawer. */\n    collapsible?: boolean;\n    /** The fold button's text while compact. */\n    expandLabel?: string;\n    /** The fold button's text while expanded. */\n    collapseLabel?: string;\n    /** Icon for the fold button. Decorative. */\n    icon?: React.ReactNode;\n    children?: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function RailNav({\n    className = \"\",\n    label,\n    expanded = undefined,\n    defaultExpanded = true,\n    onExpandedChange = undefined,\n    collapsible = true,\n    expandLabel = undefined,\n    collapseLabel = undefined,\n    icon = undefined,\n    children,\n    ...restProps\n}: RailNavProps) {\n    warnMissingName(\"RailNav\", label, restProps[\"aria-labelledby\"]);\n    if (collapsible) {\n        const why = \"The fold button has no name in that state (WCAG 4.1.2).\";\n        warnMissingProp(\"RailNav\", \"expandLabel\", expandLabel, why);\n        warnMissingProp(\"RailNav\", \"collapseLabel\", collapseLabel, why);\n    }\n    const [own, setOwn] = React.useState(defaultExpanded);\n    const open = expanded ?? own;\n    const button = React.useRef<HTMLButtonElement>(null);\n    const tip = React.useRef<HTMLDivElement>(null);\n    React.useEffect(() => {\n        if (!button.current || !tip.current) return;\n        const wired = revealWhenCompact(button.current, tip.current);\n        return () => wired.destroy();\n    }, [collapsible]);\n    const toggleLabel = open ? collapseLabel : expandLabel;\n\n    return (\n        <nav\n            className={`rail-nav ${className}`}\n            aria-label={label}\n            data-state={open ? \"expanded\" : \"compact\"}\n            {...restProps}\n        >\n            {collapsible && (\n                <>\n                    <button\n                        ref={button}\n                        type=\"button\"\n                        className=\"rail-nav-toggle\"\n                        onClick={() => {\n                            setOwn(!open);\n                            onExpandedChange?.(!open);\n                        }}\n                    >\n                        {icon && (\n                            <span\n                                className=\"rail-nav-toggle-icon\"\n                                aria-hidden=\"true\"\n                            >\n                                {icon}\n                            </span>\n                        )}\n                        <span className=\"rail-nav-toggle-label\">{toggleLabel}</span>\n                    </button>\n                    <div\n                        ref={tip}\n                        className=\"tooltip rail-nav-tooltip\"\n                        popover=\"manual\"\n                        aria-hidden=\"true\"\n                    >\n                        {toggleLabel}\n                    </div>\n                </>\n            )}\n            {children}\n        </nav>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/RailNav.tsx"
+    }
+  ],
+  "categories": [
+    "content"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/rail-nav/"
+}

@@ -128,3 +128,4 @@ lily-design-system-alpine-headless/tooltip-trigger.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Tooltip.razor.js
 lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js
 lily-design-system-html-headless/components/tooltip.html
+lily-design-system-html-headless/components/rail-nav.html

@@ -798,6 +798,8 @@ slug below links to the per-component documentation.
 - [drill-list-item](components/drill-list-item): one row of a drill list, holding a link, or a drill button and the list it opens
 - [drill-button](components/drill-button): a button that moves a drill navigation one level deeper
 - [drill-back-button](components/drill-back-button): a button that moves a drill navigation one level back
+- [rail-nav](components/rail-nav): a named navigation rail that folds to icons and expands again
+- [rail-link](components/rail-link): a link in a navigation rail: an icon or initials with its label, one native link in both states
 
 ## Special-Purpose Identifiers
 

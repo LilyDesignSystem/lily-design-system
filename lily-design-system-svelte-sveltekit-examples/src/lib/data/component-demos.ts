@@ -665,4 +665,6 @@ export const componentDemos: Record<string, string> = {
   'drill-list-item': '<ol class="drill-list" aria-label="Services"><li class="drill-list-item"><a href="#urgent-care">Urgent care</a></li></ol>',
   'drill-button': '<button class="drill-button" type="button" aria-expanded="false">Appointments</button>',
   'drill-back-button': '<button class="drill-back-button" type="button" aria-label="Back to all services">All services</button>',
+  'rail-nav': '<div class="rail-nav" aria-label="a named navigation rail that folds to icons and expands again">RailNav</div>',
+  'rail-link': '<div class="rail-link" aria-label="a link in a navigation rail: an icon or initials with its label, one native link in both states">RailLink</div>',
 };

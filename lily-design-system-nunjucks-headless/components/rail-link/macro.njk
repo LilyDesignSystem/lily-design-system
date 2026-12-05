@@ -1,0 +1,25 @@
+{#
+  rail-link — one native link in a rail-nav: an icon or initials with its label.
+
+  Params:
+    href       string   REQUIRED.
+    label      string   REQUIRED. The destination's full name.
+    initials   string   Shown as the icon without iconHtml. Decorative.
+    iconHtml   string   Icon (rendered via | safe). Decorative.
+    current    boolean  This is the current page.
+    id, classes, attributes (on the <a>)
+
+  Usage:
+    {% from "components/rail-link/macro.njk" import railLink %}
+    {{ railLink({ href: "/roadmaps", label: "Roadmaps", initials: "Ro", current: true }) }}
+#}
+{%- macro railLink(params) -%}
+<a
+  class="rail-link{% if params.classes %} {{ params.classes }}{% endif %}"
+  href="{{ params.href }}"
+  {%- if params.id %} id="{{ params.id }}"{% endif %}
+  {%- if params.current %} aria-current="page"{% endif %}
+  {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+><span class="rail-link-icon" aria-hidden="true">{% if params.iconHtml %}{{ params.iconHtml | safe }}{% else %}{{ params.initials }}{% endif %}</span> <span class="rail-link-label">{{ params.label }}</span></a>
+<div class="tooltip rail-link-tooltip" popover="manual" aria-hidden="true">{{ params.label }}</div>
+{%- endmacro -%}

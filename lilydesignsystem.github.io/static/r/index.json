@@ -1,5 +1,5 @@
 {
-  "count": 666,
+  "count": 668,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -3381,6 +3381,20 @@
       "description": "a single radio button input <input type=\"radio\">",
       "manifest": "https://lilydesignsystem.com/r/radio-input.json",
       "markdown": "https://lilydesignsystem.com/components/radio-input.md"
+    },
+    {
+      "slug": "rail-link",
+      "name": "RailLink",
+      "description": "a link in a navigation rail: an icon or initials with its label, one native link in both states",
+      "manifest": "https://lilydesignsystem.com/r/rail-link.json",
+      "markdown": "https://lilydesignsystem.com/components/rail-link.md"
+    },
+    {
+      "slug": "rail-nav",
+      "name": "RailNav",
+      "description": "a named navigation rail that folds to icons and expands again",
+      "manifest": "https://lilydesignsystem.com/r/rail-nav.json",
+      "markdown": "https://lilydesignsystem.com/components/rail-nav.md"
     },
     {
       "slug": "range-fieldset",

@@ -680,6 +680,8 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "drill-list-item", pascal: "DrillListItem", description: "one row of a drill list, holding a link, or a drill button and the list it opens", purpose: "show", category: "lists", status: "experimental" },
   { name: "drill-button", pascal: "DrillButton", description: "a button that moves a drill navigation one level deeper", purpose: "navigate", category: "buttons", status: "experimental" },
   { name: "drill-back-button", pascal: "DrillBackButton", description: "a button that moves a drill navigation one level back", purpose: "navigate", category: "buttons", status: "experimental" },
+  { name: "rail-nav", pascal: "RailNav", description: "a named navigation rail that folds to icons and expands again", purpose: "navigate", category: "content", status: "experimental" },
+  { name: "rail-link", pascal: "RailLink", description: "a link in a navigation rail: an icon or initials with its label, one native link in both states", purpose: "navigate", category: "content", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

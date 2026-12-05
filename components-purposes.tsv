@@ -665,3 +665,5 @@ drill-list	show
 drill-list-item	show
 drill-button	navigate
 drill-back-button	navigate
+rail-nav	navigate
+rail-link	navigate

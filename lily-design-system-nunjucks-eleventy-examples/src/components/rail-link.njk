@@ -1,0 +1,17 @@
+---
+layout: layouts/component-demo.njk
+title: RailLink
+description: a link in a navigation rail: an icon or initials with its label, one native link in both states
+---
+
+{% from "components/rail-link/macro.njk" import railLink %}
+
+<h2>Default</h2>
+<p>{{ railLink({ text: "RailLink example", label: "RailLink example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "components/rail-link/macro.njk" import railLink %}
+{{ railLink({ href: "/roadmaps", label: "Roadmaps", initials: "Ro", current: true }) }}
+{% endraw %}</code></pre>
+{# END generated: examples #}

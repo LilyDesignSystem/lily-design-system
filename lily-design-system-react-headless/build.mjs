@@ -93,6 +93,8 @@ fs.writeFileSync(
         "\n",
 );
 console.log(`generated index.ts (${files.length} components)`);
+// --barrel: write index.ts only, as bin/new-component does (tasks.md P67-T6).
+if (process.argv.includes("--barrel")) process.exit(0);
 
 // Clean first. With `"type": "module"` tsup emits `.js`; without it the
 // same command emitted `.mjs`. A dist holding both leaves `exports`

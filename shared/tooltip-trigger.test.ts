@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { attach, autoInit, TOOLTIP_LEAVE_MS, tooltipTrigger } from "./tooltip-trigger.js";
+import {
+    attach,
+    autoInit,
+    railController,
+    revealWhenCompact,
+    TOOLTIP_LEAVE_MS,
+    tooltipTrigger,
+} from "./tooltip-trigger.js";
 
 let trigger: HTMLButtonElement;
 let tooltip: HTMLDivElement;
@@ -190,5 +197,116 @@ describe("edges", () => {
             wired.dispose();
         }).not.toThrow();
         warn.mockRestore();
+    });
+});
+
+describe("revealWhenCompact", () => {
+    test("reveals only while the rail is compact, and never to assistive technology", async () => {
+        document.body.innerHTML =
+            '<nav class="rail-nav" data-state="expanded"><a href="/x">X</a><div aria-hidden="true">X</div></nav>';
+        const link = document.querySelector("a")!;
+        const tip = document.querySelector<HTMLElement>("nav > div")!;
+        const nav = document.querySelector("nav")!;
+        const wired = revealWhenCompact(link, tip);
+        // jsdom decides :focus-visible from the last interaction, and releases differ: say it was the keyboard.
+        document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+        link.focus();
+        expect(tip.hidden).toBe(true);
+        nav.setAttribute("data-state", "compact");
+        await Promise.resolve();
+        expect(tip.hidden).toBe(false);
+        expect(tip.getAttribute("aria-hidden")).toBe("true");
+        nav.setAttribute("data-state", "expanded");
+        await Promise.resolve();
+        expect(tip.hidden).toBe(true);
+        wired.destroy();
+    });
+
+    test("outside a rail it stays hidden", () => {
+        document.body.innerHTML = '<a href="/x">X</a><div>X</div>';
+        const tip = document.querySelector<HTMLElement>("div")!;
+        const wired = revealWhenCompact(document.querySelector("a")!, tip);
+        document.querySelector("a")!.focus();
+        expect(tip.hidden).toBe(true);
+        wired.destroy();
+    });
+});
+
+describe("railController", () => {
+    const markup = (state: string) =>
+        `<nav class="rail-nav" data-state="${state}"><button class="rail-nav-toggle" data-expand-label="Expand" data-collapse-label="Collapse"><span class="rail-nav-toggle-label"></span></button><div class="tooltip rail-nav-tooltip" aria-hidden="true"></div><a class="rail-link" href="/x">X</a><div class="tooltip rail-link-tooltip" aria-hidden="true">X</div></nav>`;
+
+    test("the button folds and expands, renames itself and reports it; links reveal when compact", async () => {
+        document.body.innerHTML = markup("expanded");
+        const nav = document.querySelector("nav")!;
+        const button = document.querySelector("button")!;
+        const link = document.querySelector("a")!;
+        const tip = link.nextElementSibling as HTMLElement;
+        const changes: boolean[] = [];
+        const rail = railController(nav, { onChange: (expanded) => changes.push(expanded) });
+        expect(button.textContent).toBe("Collapse");
+        button.click();
+        expect(nav.getAttribute("data-state")).toBe("compact");
+        expect(button.textContent).toBe("Expand");
+        expect(button.nextElementSibling!.textContent).toBe("Expand");
+        // jsdom decides :focus-visible from the last interaction, and releases differ: say it was the keyboard.
+        document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+        link.focus();
+        expect(tip.hidden).toBe(false);
+        rail.setExpanded(true);
+        await Promise.resolve();
+        expect(tip.hidden).toBe(true);
+        expect(changes).toEqual([false]);
+        rail.destroy();
+        button.click();
+        expect(nav.getAttribute("data-state")).toBe("expanded");
+    });
+
+    test("a rail with no fold button, and a link with no tooltip, are left alone", () => {
+        document.body.innerHTML =
+            '<nav class="rail-nav" data-state="compact"><a class="rail-link" href="/x">X</a></nav>';
+        const rail = railController(document.querySelector("nav")!);
+        expect(() => {
+            rail.setExpanded(true);
+            rail.destroy();
+        }).not.toThrow();
+    });
+
+    test("a button without its two names keeps its text", () => {
+        document.body.innerHTML =
+            '<nav class="rail-nav"><button class="rail-nav-toggle">Fold</button></nav>';
+        const rail = railController(document.querySelector("nav")!);
+        document.querySelector("button")!.click();
+        expect(document.querySelector("button")!.textContent).toBe("Fold");
+        rail.destroy();
+    });
+});
+
+describe("rail wiring at its edges", () => {
+    test("a rail that is left and entered again is watched once", () => {
+        document.body.innerHTML =
+            '<nav class="rail-nav" data-state="compact"><a href="/x">X</a></nav><div aria-hidden="true">X</div>';
+        const link = document.querySelector("a")!;
+        const tip = document.querySelector<HTMLElement>("body > div")!;
+        const wired = revealWhenCompact(link, tip);
+        pointer(link, "pointerenter");
+        expect(tip.hidden).toBe(false);
+        pointer(link, "pointerleave");
+        vi.advanceTimersByTime(TOOLTIP_LEAVE_MS);
+        document.body.appendChild(link);
+        pointer(link, "pointerenter");
+        expect(tip.hidden).toBe(true);
+        wired.destroy();
+    });
+
+    test("a button with no label span and no tooltip folds all the same", () => {
+        document.body.innerHTML =
+            '<nav class="rail-nav"><button class="rail-nav-toggle" data-expand-label="Expand" data-collapse-label="Collapse">M</button></nav>';
+        const nav = document.querySelector("nav")!;
+        const rail = railController(nav);
+        document.querySelector("button")!.click();
+        expect(nav.getAttribute("data-state")).toBe("compact");
+        expect(document.querySelector("button")!.textContent).toBe("M");
+        rail.destroy();
     });
 });
