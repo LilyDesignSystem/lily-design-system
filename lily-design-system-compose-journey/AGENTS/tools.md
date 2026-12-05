@@ -91,11 +91,11 @@ The `bin/` scripts and the Makefile, one line each. Part of the [AGENTS/lily.md]
 - [generate-page-markdown](../bin/generate-page-markdown): Localized `.md` twins for every site text page, plus a route audit whose reasoned exceptions may not go stale (`--check` in `bin/test`)
 - [generate-api-docs](../bin/generate-api-docs): Canonical-contract sections on the site's component pages, generated from components/*/AGENTS.md — drift-checked
 - [new-component](../bin/new-component): End-to-end scaffolder — one new placeholder component across every layer bin/test verifies
-- [generate-examples](../bin/generate-examples): Usage examples (from the docs) and rendered variants (component-variants.json) for every demonstration page
+- [generate-examples](../bin/generate-examples): Usage examples (from the docs) and rendered variants (component-variants.json) for every demonstration page (`--check` in bin/test)
 - [extract-site-pages](../bin/extract-site-pages): The docs site's eight main English pages, and the further pages in `src/lib/extra-pages.json`, as translation sources (`src/lib/pages/*/en.html`)
 - [check-site-page-translations](../bin/check-site-page-translations): Translated site pages keep the English markup structure and code samples, and each language is complete
 - [generate-locale-pages](../bin/generate-locale-pages): `/<code>/<page>/` routes for every translated language
-- [generate-site-pages](../bin/generate-site-pages): Docs-site component pages from components/{slug}/index.md, with the Example section refreshed on every page
+- [generate-site-pages](../bin/generate-site-pages): Docs-site component pages from components/{slug}/index.md, with the Example section refreshed on every page (`--check` in bin/test)
 - [sync-site-component-docs](../bin/sync-site-component-docs): Sync the docs site's per-component Markdown hand-off copies from the canonical component docs
 - [sync-web-components-helpers](../bin/sync-web-components-helpers): Generate all 20 code-bearing Web Components helper pairs from their HTML custom-element sources, applying explicit stale-checked patches for genuine composition differences; `--check` gates every managed file in `bin/test`
 - [dotnet-format](../bin/dotnet-format): Format or verify every Blazor library, test project and example app with `dotnet format whitespace`

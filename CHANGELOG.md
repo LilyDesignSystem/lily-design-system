@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Fixed: the drill navigation demonstration pages were stale (a placeholder usage example); `bin/test` now checks the generated example and docs-site pages (tasks.md P66-T7).
 - **Fixed (example apps):** content passed to a component that renders none was dropped: the Vue file upload page listed no file, the Vue task page showed no priority, and two character counts lost their text. New `bin/check-dropped-children` (tasks.md P65-T25).
 - **Fixed:** years below 100 were read as 19xx by the date pickers' and Gantt charts' day arithmetic (tasks.md P65-T22).
 - **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `minError` / `maxError` the form does not submit; the value is kept, never clamped (tasks.md P65-T18).

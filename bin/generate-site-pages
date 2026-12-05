@@ -20,8 +20,14 @@ const path = require("path");
 
 // LILY_ROOT points the generator at another tree (the golden-test fixture, test/generators).
 const top = process.env.LILY_ROOT || path.join(__dirname, "..");
+// --check writes nothing and fails when a file would change (tasks.md P66-T7: bin/test could not see a stale page).
+const CHECK = process.argv.includes("--check");
+const stale = new Set();
 const read = (p) => fs.readFileSync(path.join(top, p), "utf-8");
-const write = (p, s) => fs.writeFileSync(path.join(top, p), s);
+const write = (p, s) => {
+  if (!CHECK) return fs.writeFileSync(path.join(top, p), s);
+  if (!fs.existsSync(path.join(top, p)) || read(p) !== s) stale.add(p);
+};
 
 const siteDir = "lilydesignsystem.github.io";
 const { marked } = require(path.join(__dirname, "..", siteDir, "node_modules", "marked"));
@@ -318,4 +324,9 @@ for (const c of components) {
   }
 }
 
+if (CHECK) {
+  for (const p of stale) console.error("stale: " + p);
+  if (stale.size) console.error(`generate-site-pages: ${stale.size} stale; run bin/generate-site-pages`);
+  process.exit(stale.size ? 1 : 0);
+}
 console.log(`rebuilt ${rebuilt} placeholder pages; refreshed the example region of ${refreshed} pages; wrote ${specs} missing Playwright specs`);

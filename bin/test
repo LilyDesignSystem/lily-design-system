@@ -598,6 +598,10 @@ fi
 if test -e "$top/node_modules/prettier/package.json" && test -e "$top/lilydesignsystem.github.io/node_modules/marked/package.json"; then
     "$top/bin/test-generators" >"$CHECKLOG" 2>&1 \
         || check_err "a generator's output differs from its golden; run bin/test-generators (then --update-goldens if intended)"
+    "$top/bin/generate-examples" --check >"$CHECKLOG" 2>&1 \
+        || check_err "the demonstration pages' usage examples are stale; run bin/generate-examples"
+    "$top/bin/generate-site-pages" --check >"$CHECKLOG" 2>&1 \
+        || check_err "the docs-site component pages are stale; run bin/generate-site-pages"
 else
     err "bin/test-generators needs the root install and the docs site's (marked); run pnpm install in both"
 fi

@@ -27,11 +27,20 @@ const path = require("path");
 
 // LILY_ROOT points the generator at another tree (the golden-test fixture, test/generators).
 const top = process.env.LILY_ROOT || path.join(__dirname, "..");
-const read = (p) => fs.readFileSync(path.join(top, p), "utf-8");
+// --check writes nothing and fails when a file would change (tasks.md P66-T7: bin/test could not see a stale page).
+const CHECK = process.argv.includes("--check");
+const pending = new Map(); // what a write would have left, so a later read sees it
+const stale = new Set();
+const read = (p) => pending.get(p) ?? fs.readFileSync(path.join(top, p), "utf-8");
 const exists = (p) => fs.existsSync(path.join(top, p));
+const put = (p, s) => {
+  if (!CHECK) return fs.writeFileSync(path.join(top, p), s);
+  if (!fs.existsSync(path.join(top, p)) || read(p) !== s) stale.add(p);
+  pending.set(p, s);
+};
 const write = (p, s) => {
-  fs.writeFileSync(path.join(top, p), s);
-  console.log("wrote", p);
+  put(p, s);
+  if (!CHECK) console.log("wrote", p);
 };
 
 const components = read("components.tsv")
@@ -279,9 +288,14 @@ function replaceRegion(text, startMarker, endMarker, body, label) {
     } else if (region) {
       t = t.replace(/\s+$/, "\n") + `\n${BEGIN}\n${region}${END}\n`;
     }
-    fs.writeFileSync(path.join(top, p), t);
+    put(p, t);
   }
-  console.log("updated nunjucks-eleventy example pages");
+  if (!CHECK) console.log("updated nunjucks-eleventy example pages");
 }
 
-console.log(`done: examples for ${components.length} components`);
+if (stale.size) {
+  for (const p of stale) console.error("stale: " + p);
+  console.error(`generate-examples: ${stale.size} stale; run bin/generate-examples`);
+  process.exit(1);
+}
+console.log(`${CHECK ? "current" : "done"}: examples for ${components.length} components`);

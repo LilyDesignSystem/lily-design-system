@@ -3101,6 +3101,14 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
 - [ ] **P66-T6 `bin/new-component` is out of date.** It stops with a Node error for want of a `components-purposes.tsv` row,
       skips Solid, Web Components and Alpine, and leaves `<div>` placeholders. Verify: scaffold a trial component and run
       `bin/test`.
+      Trial 2026-12-05 with the purpose row added by hand: `bin/test` still fails on class names (Solid, Alpine), Known
+      limitations, component guidance, the framework matrix, Core and ARIA assessment files, the mobile catalog, special
+      files, counts, generic names (HTML, Blazor), the Angular prerender, coverage and the Alpine generator; and `--revert`
+      leaves `INSTALL.md`, `CITATION.cff`, Solid data and shadcn registry files changed. Several need a person's words, so
+      "passes `bin/test`" may need to become "lists what is left to write".
+- [x] **P66-T7 The drill-nav demonstration pages were stale and nothing noticed.** Done 2026-12-05: regenerated (the docs
+      site showed a placeholder usage example and no Known limitations); `generate-examples` and `generate-site-pages`
+      have `--check`, run by `bin/test` where the docs site is installed.
 - [ ] **P66-T3 Update the examples to use the new drill-nav.** Where an example app has a drawer or deep navigation, show it
       built with `drill-nav` (the SvelteKit app first, then the others), with the themes sliding the levels (mirrored for
       right-to-left, immediate with reduced motion). Verify: each app's tests, and an end-to-end test of the drawer.

@@ -23,3 +23,21 @@ description: a navigation area that shows one level of a hierarchy at a time, wi
     {% endcall %}
   {% endcall %}
 {% endcall %}
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}&lt;DrillNav label="Departments"&gt;
+  &lt;DrillList&gt;
+    &lt;DrillListItem&gt;&lt;a href="/gift-cards"&gt;Gift cards&lt;/a&gt;&lt;/DrillListItem&gt;
+    &lt;DrillListItem value="electronics"&gt;
+      &lt;DrillButton&gt;Electronics&lt;/DrillButton&gt;
+      &lt;DrillList label="Electronics"&gt;
+        &lt;DrillListItem&gt;&lt;DrillBackButton&gt;All departments&lt;/DrillBackButton&gt;&lt;/DrillListItem&gt;
+        &lt;DrillListItem&gt;&lt;a href="/electronics"&gt;All electronics&lt;/a&gt;&lt;/DrillListItem&gt;
+        &lt;DrillListItem&gt;&lt;a href="/electronics/cameras"&gt;Cameras&lt;/a&gt;&lt;/DrillListItem&gt;
+      &lt;/DrillList&gt;
+    &lt;/DrillListItem&gt;
+  &lt;/DrillList&gt;
+&lt;/DrillNav&gt;
+{% endraw %}</code></pre>
+{# END generated: examples #}
