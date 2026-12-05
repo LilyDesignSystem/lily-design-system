@@ -12,7 +12,7 @@ export function epochDayOf(iso: string): number {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
     if (!m) return Number.NaN;
     const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-    const t = Date.UTC(y, mo - 1, d);
+    const t = new Date(0).setUTCFullYear(y, mo - 1, d);
     const check = new Date(t);
     // Reject 2026-02-31 and the like: Date rolls them over.
     if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d)

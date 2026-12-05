@@ -3057,14 +3057,24 @@ need a changelog entry; publishing waits for the maintainer.
       handler had run. The two test files now await `ClickAsync` / `InputAsync`, which hold with the dispatcher busy; the
       components are unchanged. Other Blazor tests that send events without awaiting them were not audited.
 
-- [ ] **P65-T22 The Gantt chart components also roll an impossible date over.** Not from the audit; read, not reproduced:
+- [x] **P65-T22 The Gantt chart components also roll an impossible date over.** Not from the audit; read, not reproduced:
       found while doing T9. `parseISOToEpochDay` in `GanttChart.svelte` (and its ports) uses `Date.UTC` unchecked for moves,
       resizes, weekend shading and baseline variance. Verify: what each does with `2026-02-30` and with a year below 100.
+      Done 2026-12-05 for years below 100: they are no longer read as 19xx, in `date-time-picker` (eight web catalogs; Blazor
+      was right), the Gantt chart, and `isCivilDate`. The ports' Gantt charts borrow the picker's arithmetic from the published
+      package, so they get it at the next picker release. Not changed: the zoned-time cells' `Date.UTC`. What an impossible
+      date should do is P65-T26.
 - [ ] **P65-T23 What should a skipped wall time do? (maintainer decision).** 02:30 in New York on 2026-03-08 never happened. The data
       grid still orders and exports it with the offset found at that time read as UTC, so the result differs by zone (New York
       gives 07:30 UTC, an hour after 01:30; London 01:30 on 2026-03-29 gives 00:30, which is 00:30 GMT). By the checked-arithmetic
       rule this is bad input and no result should be invented: decide whether it is invalid in the cell, blank in the UTC column,
       or something else.
+- [ ] **P65-T26 What should a Gantt chart do with an impossible date? (maintainer decision).** Measured in Svelte,
+      2026-12-05, task start `2026-02-30`: the bar is drawn from 1 March with no start mark; Alt+Right calls `onTaskChange` with
+      the first two columns of the chart (26 and 27 February), moving the task backwards; a baseline ending `2026-02-31` reports
+      variance 0; a chart range starting there skips 1 and 2 March. Blazor's moves fall back to `default` (year 1), read, not
+      run. By the checked-arithmetic rule no value should be invented: choose between throwing, and treating the task as
+      unscheduled with no move, as `criticalPath()` already does (P65-T9; confirm that choice too).
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

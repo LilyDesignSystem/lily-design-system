@@ -2536,3 +2536,11 @@ describe("right-to-left keys and no English left over", () => {
         );
     });
 });
+
+// Date.UTC reads the year 99 as 1999 (tasks.md P65-T22).
+describe("early years", () => {
+    test("a year below 100 is that year", () => {
+        expect(addDays("0099-01-01", 1)).toBe("0099-01-02");
+        expect(endOfMonth("0000-02-01")).toBe("0000-02-29");
+    });
+});

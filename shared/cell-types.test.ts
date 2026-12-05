@@ -81,6 +81,7 @@ describe("links", () => {
 describe("civil dates and times", () => {
     test("isCivilDate accepts real calendar dates only", () => {
         expect(isCivilDate("2024-02-29")).toBe(true);
+        expect(isCivilDate("0099-01-01")).toBe(true); // not 1999 (tasks.md P65-T22)
         expect(isCivilDate("2023-02-29")).toBe(false);
         expect(isCivilDate("2026-13-01")).toBe(false);
         expect(isCivilDate("2026-1-1")).toBe(false);

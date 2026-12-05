@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: a real date in a year below 100 was reported as not a date (tasks.md P65-T22).
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
 
 ## 0.8.3 — 2026-11-06

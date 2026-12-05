@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- Fixed: a year below 100 was read as 19xx by the chart's date arithmetic, or refused as a closure date (tasks.md P65-T22). Arithmetic borrowed from `date-time-picker` is fixed when its next release is used.
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
 - Fixed: `criticalPath()` read an impossible date as another day (30 February finished on 2 March) and a year below 100 as 19xx. Such a date is now unscheduled, with no date put in its place, and early years are kept (tasks.md P65-T9).
 - Fixed: `criticalPath()` dropped a task's dependency on itself, so it was scheduled as critical; it is now reported in `cycle`, with whatever follows it (tasks.md P65-T8).

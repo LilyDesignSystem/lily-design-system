@@ -1499,3 +1499,12 @@ describe("DateTimePicker — worldwide equity (P17-T1 to T3)", () => {
         wrapper.remove();
     });
 });
+
+// Date.UTC reads the year 99 as 1999 (tasks.md P65-T22).
+describe("early years", () => {
+    test("a year below 100 is that year", () => {
+        expect(addDays("0099-01-01", 1)).toBe("0099-01-02");
+        expect(daysInMonth(0, 2)).toBe(29); // 1900 has 28
+        expect(weekdayOf("0099-01-01")).toBe(4); // 1999-01-01 was a Friday
+    });
+});

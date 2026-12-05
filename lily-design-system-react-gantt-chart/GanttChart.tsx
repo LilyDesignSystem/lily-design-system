@@ -288,11 +288,11 @@ export function compareISO(a: string, b: string): number {
 /** The last day of the calendar month `iso` falls in, UTC-safe. */
 export function endOfMonth(iso: string): string {
     const [y, m] = iso.split("-").map(Number);
-    const date = new Date(Date.UTC(y, m, 0)); // day 0 of next month = last day of this month
+    const date = new Date(new Date(0).setUTCFullYear(y, m, 0)); // day 0 of next month = last day of this month
     const yy = date.getUTCFullYear();
     const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
     const dd = String(date.getUTCDate()).padStart(2, "0");
-    return `${yy}-${mm}-${dd}`;
+    return `${String(yy).padStart(4, "0")}-${mm}-${dd}`;
 }
 
 /** Days between two ISO dates, via `date-time-picker`'s own epoch-day arithmetic. */

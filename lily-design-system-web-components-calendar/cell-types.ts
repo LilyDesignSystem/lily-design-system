@@ -148,7 +148,7 @@ export function linkLabel(value: unknown): string {
 export function isCivilDate(text: unknown): text is string {
     if (typeof text !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
     const [y, m, d] = text.split("-").map(Number);
-    const date = new Date(Date.UTC(y, m - 1, d));
+    const date = new Date(new Date(0).setUTCFullYear(y, m - 1, d));
     return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
 }
 

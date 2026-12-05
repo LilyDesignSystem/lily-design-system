@@ -73,7 +73,7 @@ export function pad(n, width = 2) {
 /** Days in a month. `month` is 1-12. */
 export function daysInMonth(year, month) {
     // Day 0 of the next month is the last day of this one.
-    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return new Date(new Date(0).setUTCFullYear(year, month, 0)).getUTCDate();
 }
 
 /** `{year, month, day}` -> `"YYYY-MM-DD"`. */
@@ -100,7 +100,7 @@ export function parseIsoDate(text) {
 
 /** Days since the Unix epoch. The unit all date arithmetic goes through. */
 export function toEpochDay(date) {
-    return Date.UTC(date.year, date.month - 1, date.day) / 86400000;
+    return new Date(0).setUTCFullYear(date.year, date.month - 1, date.day) / 86400000;
 }
 
 /** Inverse of `toEpochDay`. */
@@ -142,7 +142,7 @@ export function addMonths(isoDate, months) {
 export function weekdayOf(isoDate) {
     const date = parseIsoDate(isoDate);
     if (!date) return 0;
-    return new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay();
+    return new Date(new Date(0).setUTCFullYear(date.year, date.month - 1, date.day)).getUTCDay();
 }
 
 /**
@@ -549,7 +549,7 @@ export function dayLabel(isoDate, locale, calendar = "gregory") {
             month: "long",
             year: "numeric",
             timeZone: "UTC",
-        }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day)));
+        }).format(new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)));
     } catch (_e) {
         return isoDate;
     }
@@ -584,7 +584,9 @@ export function defaultFormatValue(isoValue, mode, locale, hour12) {
                     month: "short",
                     year: "numeric",
                     timeZone: "UTC",
-                }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day))),
+                }).format(
+                    new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
+                ),
             );
         } catch (_e) {
             chunks.push(date);

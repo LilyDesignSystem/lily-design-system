@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: a real date in a year below 100 was reported as not a date (tasks.md P65-T22).
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
 - **Fixed:** with no `day` snippet, the week, four-week and month grids drew no events while the agenda listed them (tasks.md
   P51-T7). Each event is now a `calendar-view-event` button in its day that opens it (`onEventClick`), as in the Angular, HTML,

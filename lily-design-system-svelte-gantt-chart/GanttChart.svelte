@@ -290,7 +290,7 @@
 
     function parseISOToEpochDay(iso: string): number {
         const [y, m, d] = iso.split("-").map(Number);
-        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+        return Math.floor(new Date(0).setUTCFullYear(y, m - 1, d) / 86400000);
     }
 
     function epochDayToISO(epochDay: number): string {
@@ -298,7 +298,7 @@
         const y = date.getUTCFullYear();
         const m = String(date.getUTCMonth() + 1).padStart(2, "0");
         const d = String(date.getUTCDate()).padStart(2, "0");
-        return `${y}-${m}-${d}`;
+        return `${String(y).padStart(4, "0")}-${m}-${d}`;
     }
 
     /** Add whole days to an ISO date, UTC-safe. */
@@ -314,11 +314,11 @@
     /** The last day of the calendar month `iso` falls in, UTC-safe. */
     export function endOfMonth(iso: string): string {
         const [y, m] = iso.split("-").map(Number);
-        const date = new Date(Date.UTC(y, m, 0)); // day 0 of next month = last day of this month
+        const date = new Date(new Date(0).setUTCFullYear(y, m, 0)); // day 0 of next month = last day of this month
         const yy = date.getUTCFullYear();
         const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
         const dd = String(date.getUTCDate()).padStart(2, "0");
-        return `${yy}-${mm}-${dd}`;
+        return `${String(yy).padStart(4, "0")}-${mm}-${dd}`;
     }
 
     export type GanttColumn = { start: string; end: string };

@@ -306,7 +306,7 @@ export function pad(n: number, width = 2): string {
 /** Days in a month. `month` is 1-12. */
 export function daysInMonth(year: number, month: number): number {
     // Day 0 of the next month is the last day of this one.
-    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return new Date(new Date(0).setUTCFullYear(year, month, 0)).getUTCDate();
 }
 
 /** `{2026, 3, 1}` → `"2026-03-01"`. */
@@ -334,7 +334,7 @@ export function parseIsoDate(text: string): CivilDate | null {
 
 /** Days since the Unix epoch. The unit all date arithmetic goes through. */
 export function toEpochDay(date: CivilDate): number {
-    return Date.UTC(date.year, date.month - 1, date.day) / 86400000;
+    return new Date(0).setUTCFullYear(date.year, date.month - 1, date.day) / 86400000;
 }
 
 /** Inverse of `toEpochDay`. */
@@ -378,7 +378,7 @@ export function addMonths(isoDate: string, months: number): string {
 export function weekdayOf(isoDate: string): number {
     const date = parseIsoDate(isoDate);
     if (!date) return 0;
-    return new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay();
+    return new Date(new Date(0).setUTCFullYear(date.year, date.month - 1, date.day)).getUTCDay();
 }
 
 /**
@@ -1073,7 +1073,11 @@ export function DateTimePicker({
                         month: "short",
                         year: "numeric",
                         timeZone: "UTC",
-                    }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day))),
+                    }).format(
+                        new Date(
+                            new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day),
+                        ),
+                    ),
                 );
             } catch {
                 chunks.push(date);
@@ -1107,7 +1111,9 @@ export function DateTimePicker({
                 month: "long",
                 year: "numeric",
                 timeZone: "UTC",
-            }).format(new Date(Date.UTC(parsed.year, parsed.month - 1, parsed.day)));
+            }).format(
+                new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
+            );
         } catch {
             return isoDate;
         }

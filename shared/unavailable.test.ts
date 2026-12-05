@@ -71,3 +71,11 @@ describe("unavailableIn with a column that is not a date (coverage)", () => {
         expect(unavailableIn(items, "2026-01-02", "not a date")).toEqual({ items: [], all: false });
     });
 });
+
+// Date.UTC reads the year 99 as 1999 (tasks.md P65-T22).
+describe("early years", () => {
+    it("reads a year below 100 as that year", () => {
+        expect(epochDayOf("0099-01-02") - epochDayOf("0099-01-01")).toBe(1);
+        expect(epochDayOf("1999-01-01") - epochDayOf("0099-01-01")).toBeGreaterThan(690_000);
+    });
+});
