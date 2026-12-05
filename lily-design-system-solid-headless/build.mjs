@@ -77,6 +77,8 @@ fs.writeFileSync(
         "\n",
 );
 console.log(`generated index.ts (${files.length} components)`);
+// --barrel: write index.ts only, as bin/new-component does (tasks.md P66-T6).
+if (process.argv.includes("--barrel")) process.exit(0);
 
 fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 

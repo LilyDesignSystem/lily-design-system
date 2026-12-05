@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Tools: `bin/new-component` now scaffolds the Solid, Web Components and Alpine components too (tasks.md P66-T6).
 - Assurance: the worked hazard log now covers the four safety faults fixed in the 2026-11-27 release, with affected and fixed versions; the conformance report and Core say their browsers are configured, not run (tasks.md P55-T7, P50-T7).
 - Tools: `bin/check-documented-props` stops a component contract documenting a prop the component lacks; 39 existing gaps are listed for a decision (tasks.md P65-T30).
 - Component contracts: 51 components now state under Props whether wrapping, closing and delays are fixed or set by a prop, and `bin/generate-api-docs` requires it (tasks.md P22-T25).

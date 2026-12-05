@@ -29,6 +29,11 @@ grep -q "^zz-probe-widget$(printf '\t')show\$" components-purposes.tsv || fail "
 grep -q "^zz-probe-widget$(printf '\t')" components-categories.tsv \
     || { cat "$tmp/run.log" >&2; fail "the categories were not generated"; }
 
+for f in lily-design-system-solid-headless/components/ZzProbeWidget.tsx \
+    lily-design-system-web-components-headless/components/zz-probe-widget.ts; do
+    test -e "$f" || fail "no $f"
+done
+
 bin/new-component --revert zz-probe-widget >/dev/null || fail "--revert failed"
 test "$before" = "$(state)" || { git status --porcelain >&2; fail "--revert did not restore the tree"; }
 test ! -e components/zz-probe-widget || fail "--revert left the component directory"

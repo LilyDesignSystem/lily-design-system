@@ -89,6 +89,8 @@ fs.writeFileSync(
         "\n",
 );
 console.log(`generated index.ts (${files.length} components)`);
+// --barrel: write index.ts only, as bin/new-component does (tasks.md P66-T6).
+if (process.argv.includes("--barrel")) process.exit(0);
 
 // Clean first, same reasoning as react-headless: a stale dist/ mixing
 // artifacts from two different build configurations ships silently.

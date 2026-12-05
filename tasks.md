@@ -3154,7 +3154,7 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
 - [x] **P66-T2 The other web libraries.** React, Vue, Angular, Solid and Web Components, then HTML, Nunjucks, Alpine and Blazor,
       replacing `bin/new-component`'s placeholders. Verify: each library's tests and `bin/test`.
       Done 2026-12-05: the drill tests pass in all of them, and the HTML snippet's browser tests passed in Chrome.
-- [ ] **P66-T6 `bin/new-component` is out of date.** It stops with a Node error for want of a `components-purposes.tsv` row,
+- [x] **P66-T6 `bin/new-component` is out of date.** It stops with a Node error for want of a `components-purposes.tsv` row,
       skips Solid, Web Components and Alpine, and leaves `<div>` placeholders. Verify: scaffold a trial component and run
       `bin/test`.
       Trial 2026-12-05 with the purpose row added by hand: `bin/test` still fails on class names (Solid, Alpine), Known
@@ -3166,6 +3166,10 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       `--revert` restores exactly what the run changed, keeping earlier edits, even after a run that stopped part way
       (`bin/new-component.test`, in the CI verify job: it takes two minutes); the run ends by listing what is left to write. Left: scaffold Solid, Web
       Components and Alpine, and the `<div>` placeholders stay by design until a person writes the component.
+      _(2026-12-05: Solid, Web Components and Alpine are scaffolded too (Alpine generated from the HTML snippet; the two
+      barrels written with `build.mjs --barrel`). On a trial component their tests passed and `--revert` left the tree as it
+      was. `bin/test` still fails on what needs a person's words or generated assessment rows, which the run lists: the
+      Verify is met only as "scaffolds and lists what is left".)_
 - [x] **P66-T7 The drill-nav demonstration pages were stale and nothing noticed.** Done 2026-12-05: regenerated (the docs
       site showed a placeholder usage example and no Known limitations); `generate-examples` and `generate-site-pages`
       have `--check`, run by `bin/test` where the docs site is installed.
