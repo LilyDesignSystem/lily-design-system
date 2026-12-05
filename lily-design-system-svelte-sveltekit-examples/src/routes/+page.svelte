@@ -32,6 +32,11 @@
             description: "Dialogs, drawers, popovers, and overlay patterns",
         },
         {
+            href: "/drill-nav",
+            title: "Drill Navigation",
+            description: "A drawer whose levels open one at a time, with a way back",
+        },
+        {
             href: "/file-upload-form",
             title: "File Upload Form",
             description: "File inputs, drag-and-drop uploads, and progress",

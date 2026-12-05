@@ -3079,6 +3079,12 @@ need a changelog entry; publishing waits for the maintainer.
       variance 0; a chart range starting there skips 1 and 2 March. Blazor's moves fall back to `default` (year 1), read, not
       run. By the checked-arithmetic rule no value should be invented: choose between throwing, and treating the task as
       unscheduled with no move, as `criticalPath()` already does (P65-T9; confirm that choice too).
+- [ ] **P65-T27 The Vue example app shows Svelte code as Vue usage.** Found 2026-12-05: 182 entries in
+      `lily-design-system-vue-nuxt-examples/data/component-examples.ts` have `"lang":"svelte"` usage (`bind:open`,
+      `$state`), which a Vue reader cannot use. Find where `bin/generate-examples` takes them from (the Vue component docs,
+      probably copied from Svelte) and write Vue usage. Also check the Vue `Button` header, which documents an `onclick`
+      prop: it has none, and `:onclick` on a server-rendered page is never attached (use `@click`). Verify: a check that
+      fails when a Vue usage example is Svelte.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 
@@ -3114,6 +3120,9 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       right-to-left, immediate with reduced motion). Verify: each app's tests, and an end-to-end test of the drawer.
       2026-12-05: the themes are done (a shared "Drill navigation" section in all 65, pinned by `bin/check-theme`) and checked on
       the SvelteKit `/drill-nav` page in Chromium, both directions. Left: the same page and tests in the other example apps.
+      2026-12-05: React, Vue and Angular have the page, with a browser test and axe. Solid waits: its example app installs the
+      published `@lilydesignsystem/solid-headless` 0.1.1, which has no drill-nav, so add the page after the next publish.
+      Left: HTML, Nunjucks, Alpine, Blazor.
 - [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.
