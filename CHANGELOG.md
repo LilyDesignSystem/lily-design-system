@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Example: `/rail-navigation` in the SvelteKit examples shows one destination list as a sidebar, a folded rail and a mobile drawer, with a search button that expands the rail into its field (tasks.md P67-T5).
 - Tools: `bin/new-component` now writes the Svelte, React, Vue and Angular barrels too, and `bin/check-barrels` (in `bin/test`) fails when a library does not export one of its components (tasks.md P67-T6).
 - New: `rail-nav` and `rail-link`, a navigation rail that folds to icons, in every web catalog; all 65 themes style it. Declare each destination once: label, accessible name, revealed label and focus are the components' (tasks.md P67-T2 to T4, T6).
 - `tooltip`: give it its trigger's id (`triggerId`) and it shows on hover and keyboard focus, stays under the pointer and closes on Escape without closing a surrounding drawer, in every web catalog (tasks.md P67-T1).

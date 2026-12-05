@@ -3212,9 +3212,12 @@ when this was written) should point here once these exist.
       role in both states; `aria-current`.
 - [x] **P67-T4 Themes.** A shared rail section in the 65 themes, right-to-left and reduced motion included, with
       `bin/check-theme` holding it.
-- [ ] **P67-T5 One responsive example** (SvelteKit first): one destination list as sidebar, rail and, narrow, inside
+- [x] **P67-T5 One responsive example** (SvelteKit first): one destination list as sidebar, rail and, narrow, inside
       `drawer`; a search icon that expands the rail and puts the caret in the search field in one action. Verify: a browser
       test of the whole trip, keyboard included, at desktop and 320px, with axe.
+      **Done 2026-12-05:** `/rail-navigation` in the SvelteKit examples, with `e2e/rail-navigation.spec.ts` in Chromium, Firefox
+      and WebKit (the new-tab click is checked in Chromium only). Found on the way: the app's own list-link rule overrode
+      `rail-link`'s layout, so a folded icon sat off centre (fixed in `app-shell.css`, and asserted).
 - [x] **P67-T6 The other web libraries.** React, Vue, Angular, Solid, Web Components, HTML, Nunjucks, Alpine, Blazor.
       Verify: each library's tests and `bin/test`.
       **Done 2026-12-05 (P67-T2, T3, T4, T6):** `rail-nav` and `rail-link` in the ten web catalogs, with unit tests (the HTML

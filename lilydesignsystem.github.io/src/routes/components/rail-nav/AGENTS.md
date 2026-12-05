@@ -45,6 +45,11 @@
 - Closing (fixed): Escape, or the pointer and focus leaving, hides a revealed label
 - Delay: a revealed label shows at once and hides 100 ms after the pointer leaves; both are fixed
 
+## Example
+
+`/rail-navigation` in the SvelteKit examples app: one destination list as a sidebar, a folded rail and, on a narrow screen,
+inside `drawer` with `collapsible={false}`; `e2e/rail-navigation.spec.ts` checks it.
+
 ## Native platform
 
 - Decision: native

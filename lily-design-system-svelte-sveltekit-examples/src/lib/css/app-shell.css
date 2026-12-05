@@ -113,7 +113,7 @@ pre {
 /* WCAG 2.2 target-size floor for the app's own content links — list links
  * the pages write directly (related-content lists, etc.), which no Lily
  * hook owns. */
-#content :where(li > a) {
+#content :where(li > a:not(.rail-link)) {
   display: inline-block;
   min-block-size: 24px;
 }

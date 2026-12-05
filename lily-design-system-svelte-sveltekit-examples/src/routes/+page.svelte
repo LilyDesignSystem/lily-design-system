@@ -176,6 +176,11 @@
                 "An International Patient Summary: allergies, medicines and problems, never blank",
         },
         {
+            href: "/rail-navigation",
+            title: "Rail Navigation",
+            description: "One destination list as a sidebar, a folded rail and a mobile drawer",
+        },
+        {
             href: "/rating-and-feedback",
             title: "Rating & Feedback",
             description: "Star ratings, NPS, face ratings, and RAG status",
