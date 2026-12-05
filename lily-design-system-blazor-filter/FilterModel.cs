@@ -771,7 +771,9 @@ public static class FilterModel
             if (dialect == SqlDialect.Postgres) return $"{column} {(negate ? "NOT ILIKE" : "ILIKE")} {Bind(pattern)} {escapeClause}";
             return $"LOWER({column}) {(negate ? "NOT LIKE" : "LIKE")} LOWER({Bind(pattern)}) {escapeClause}";
         }
-        string Rule(FilterRule r)
+        // A missing value matches only the negative conditions, as in the predicate. SQL answers a comparison with NULL "unknown",
+        // so a negative one says `IS NULL OR`, and under a `NOT` (`negated`) a positive one says `IS NOT NULL AND`.
+        string Rule(FilterRule r, bool negated)
         {
             var field = byId[r.Field];
             var column = QuoteIdentifier(field.Column ?? field.Id, dialect);
@@ -779,37 +781,40 @@ public static class FilterModel
             var emptyAsText = text || field.Type == FilterFieldType.PartialDate;
             var v = r.Value;
             string List() => string.Join(", ", (AsList(v) ?? Array.Empty<string>()).Select(x => Bind(x)));
+            string OrMissing(string x) => $"({column} IS NULL OR {x})";
+            string Present(string x) => negated ? $"({column} IS NOT NULL AND {x})" : x;
             return r.Operator switch
             {
-                "contains" => Like(column, $"%{EscapeLike(AsText(v))}%", false),
-                "not-contains" => Like(column, $"%{EscapeLike(AsText(v))}%", true),
-                "starts-with" => Like(column, $"{EscapeLike(AsText(v))}%", false),
-                "ends-with" => Like(column, $"%{EscapeLike(AsText(v))}", false),
-                "equals" => text ? $"LOWER({column}) = LOWER({Bind(v)})" : $"{column} = {Bind(v)}",
-                "not-equals" => text ? $"LOWER({column}) <> LOWER({Bind(v)})" : $"{column} <> {Bind(v)}",
-                "gt" => $"{column} > {Bind(v)}",
-                "gte" => $"{column} >= {Bind(v)}",
-                "lt" => $"{column} < {Bind(v)}",
-                "lte" => $"{column} <= {Bind(v)}",
-                "between" => $"{column} BETWEEN {Bind(v)} AND {Bind(r.Value2)}",
-                "not-between" => $"{column} NOT BETWEEN {Bind(v)} AND {Bind(r.Value2)}",
-                "in" => $"{column} IN ({List()})",
-                "not-in" => $"{column} NOT IN ({List()})",
+                "contains" => Present(Like(column, $"%{EscapeLike(AsText(v))}%", false)),
+                "not-contains" => OrMissing(Like(column, $"%{EscapeLike(AsText(v))}%", true)),
+                "starts-with" => Present(Like(column, $"{EscapeLike(AsText(v))}%", false)),
+                "ends-with" => Present(Like(column, $"%{EscapeLike(AsText(v))}", false)),
+                "equals" => Present(text ? $"LOWER({column}) = LOWER({Bind(v)})" : $"{column} = {Bind(v)}"),
+                "not-equals" => OrMissing(text ? $"LOWER({column}) <> LOWER({Bind(v)})" : $"{column} <> {Bind(v)}"),
+                "gt" => Present($"{column} > {Bind(v)}"),
+                "gte" => Present($"{column} >= {Bind(v)}"),
+                "lt" => Present($"{column} < {Bind(v)}"),
+                "lte" => Present($"{column} <= {Bind(v)}"),
+                "between" => Present($"{column} BETWEEN {Bind(v)} AND {Bind(r.Value2)}"),
+                "not-between" => OrMissing($"{column} NOT BETWEEN {Bind(v)} AND {Bind(r.Value2)}"),
+                "in" => Present($"{column} IN ({List()})"),
+                "not-in" => OrMissing($"{column} NOT IN ({List()})"),
                 "is-empty" => emptyAsText ? $"({column} IS NULL OR {column} = '')" : $"{column} IS NULL",
                 "is-not-empty" => emptyAsText ? $"({column} IS NOT NULL AND {column} <> '')" : $"{column} IS NOT NULL",
-                "is-true" => $"{column} = {Bind(true)}",
-                "is-false" => $"{column} = {Bind(false)}",
+                "is-true" => Present($"{column} = {Bind(true)}"),
+                "is-false" => Present($"{column} = {Bind(false)}"),
                 _ => throw new FilterException($"unknown operator: {r.Operator}"),
             };
         }
-        string Write(FilterGroup g, bool top)
+        string Write(FilterGroup g, bool top, bool negated)
         {
-            var parts = g.Children.Select(c => c is FilterRule r ? Rule(r) : Write((FilterGroup)c, false)).ToList();
+            var under = negated || g.Not;
+            var parts = g.Children.Select(c => c is FilterRule r ? Rule(r, under) : Write((FilterGroup)c, false, under)).ToList();
             var joined = string.Join(g.Combinator == "and" ? " AND " : " OR ", parts);
             if (g.Not) return $"NOT ({joined})";
             return parts.Count > 1 && !top ? $"({joined})" : joined;
         }
-        if (!HasPartialComparison(tree, byId)) return new SqlResult(Write(tree, true), parameters);
+        if (!HasPartialComparison(tree, byId)) return new SqlResult(Write(tree, true, false), parameters);
         // BoundRails never builds an empty list, so no writer needs a case for one (the TypeScript model says the same).
         string Condition(PartialDateCondition c, FilterField field)
         {
@@ -825,7 +830,8 @@ public static class FilterModel
                     return parts.Count == 1 ? parts[0] : "(" + string.Join(any ? " OR " : " AND ", parts) + ")";
             }
         }
-        var rails = WriteRails<string>(tree, byId, Rule, g => Write(g, false), x => $"NOT ({x})",
+        // Both rails may be negated, so these are written as if under a `NOT`.
+        var rails = WriteRails<string>(tree, byId, r => Rule(r, true), g => Write(g, false, true), x => $"NOT ({x})",
             (parts, comb) => parts.Count == 1 ? parts[0] : "(" + string.Join(comb == "and" ? " AND " : " OR ", parts) + ")", Condition);
         return new SqlResult(rails.WhenTrue(), parameters);
     }
@@ -862,7 +868,8 @@ public static class FilterModel
                 "lt" => Obj(key, Obj("$lt", ToNode(v))),
                 "lte" => Obj(key, Obj("$lte", ToNode(v))),
                 "between" => Obj(key, new JsonObject { ["$gte"] = ToNode(v), ["$lte"] = ToNode(r.Value2) }),
-                "not-between" => Obj("$or", new JsonArray(Obj(key, Obj("$lt", ToNode(v))), Obj(key, Obj("$gt", ToNode(r.Value2))))),
+                // `null` is a missing value, which no comparison matches and a negative condition must.
+                "not-between" => Obj("$or", new JsonArray(Obj(key, null), Obj(key, Obj("$lt", ToNode(v))), Obj(key, Obj("$gt", ToNode(r.Value2))))),
                 "in" => Obj(key, Obj("$in", ToNode(v))),
                 "not-in" => Obj(key, Obj("$nin", ToNode(v))),
                 "is-empty" => text ? Obj("$or", new JsonArray(Obj(key, null), Obj(key, ""))) : Obj(key, null),
@@ -914,7 +921,9 @@ public static class FilterModel
     {
         if (Normalise(group, fields) is not { } tree) return "";
         var byId = fields.ToDictionary(f => f.Id);
-        string Rule(FilterRule r)
+        // OData answers `eq`, `ne`, `in` and the ordering comparisons for a null, but a string function of one is null, and so is
+        // its `not`. A negative condition says `eq null or`, and under a `not` (`negated`) a string match says `ne null and`.
+        string Rule(FilterRule r, bool negated)
         {
             var field = byId[r.Field];
             var name = field.Column ?? field.Id;
@@ -922,12 +931,14 @@ public static class FilterModel
             string Lit(object? v) => type is FilterFieldType.Number or FilterFieldType.Date ? AsText(v) : ODataString(v);
             var v = r.Value;
             string List() => string.Join(",", (AsList(v) ?? Array.Empty<string>()).Select(x => Lit(x)));
+            string OrMissing(string x) => $"({name} eq null or {x})";
+            string Present(string x) => negated ? $"({name} ne null and {x})" : x;
             return r.Operator switch
             {
-                "contains" => $"contains(tolower({name}),tolower({ODataString(v)}))",
-                "not-contains" => $"not contains(tolower({name}),tolower({ODataString(v)}))",
-                "starts-with" => $"startswith(tolower({name}),tolower({ODataString(v)}))",
-                "ends-with" => $"endswith(tolower({name}),tolower({ODataString(v)}))",
+                "contains" => Present($"contains(tolower({name}),tolower({ODataString(v)}))"),
+                "not-contains" => OrMissing($"not contains(tolower({name}),tolower({ODataString(v)}))"),
+                "starts-with" => Present($"startswith(tolower({name}),tolower({ODataString(v)}))"),
+                "ends-with" => Present($"endswith(tolower({name}),tolower({ODataString(v)}))"),
                 "equals" => $"{name} eq {Lit(v)}",
                 "not-equals" => $"{name} ne {Lit(v)}",
                 "gt" => $"{name} gt {Lit(v)}",
@@ -935,7 +946,7 @@ public static class FilterModel
                 "lt" => $"{name} lt {Lit(v)}",
                 "lte" => $"{name} le {Lit(v)}",
                 "between" => $"({name} ge {Lit(v)} and {name} le {Lit(r.Value2)})",
-                "not-between" => $"({name} lt {Lit(v)} or {name} gt {Lit(r.Value2)})",
+                "not-between" => OrMissing($"{name} lt {Lit(v)} or {name} gt {Lit(r.Value2)}"),
                 "in" => $"{name} in ({List()})",
                 "not-in" => $"not ({name} in ({List()}))",
                 "is-empty" => type is FilterFieldType.Text or FilterFieldType.PartialDate ? $"({name} eq null or {name} eq '')" : $"{name} eq null",
@@ -945,14 +956,15 @@ public static class FilterModel
                 _ => throw new FilterException($"unknown operator: {r.Operator}"),
             };
         }
-        string Write(FilterGroup g, bool top)
+        string Write(FilterGroup g, bool top, bool negated)
         {
-            var parts = g.Children.Select(c => c is FilterRule r ? Rule(r) : Write((FilterGroup)c, false)).ToList();
+            var under = negated || g.Not;
+            var parts = g.Children.Select(c => c is FilterRule r ? Rule(r, under) : Write((FilterGroup)c, false, under)).ToList();
             var joined = string.Join(g.Combinator == "and" ? " and " : " or ", parts);
             if (g.Not) return $"not ({joined})";
             return parts.Count > 1 && !top ? $"({joined})" : joined;
         }
-        if (!HasPartialComparison(tree, byId)) return Write(tree, true);
+        if (!HasPartialComparison(tree, byId)) return Write(tree, true, false);
         string Condition(PartialDateCondition c, FilterField field)
         {
             var name = field.Column ?? field.Id;
@@ -969,7 +981,7 @@ public static class FilterModel
                     return parts.Count == 1 ? parts[0] : "(" + string.Join(any ? " or " : " and ", parts) + ")";
             }
         }
-        var rails = WriteRails<string>(tree, byId, Rule, g => Write(g, false), x => $"not ({x})",
+        var rails = WriteRails<string>(tree, byId, r => Rule(r, true), g => Write(g, false, true), x => $"not ({x})",
             (parts, comb) => parts.Count == 1 ? parts[0] : "(" + string.Join(comb == "and" ? " and " : " or ", parts) + ")", Condition);
         return rails.WhenTrue();
     }

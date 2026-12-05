@@ -48,8 +48,8 @@ describe("number comparisons in each output", () => {
                 "not-between",
                 2,
                 6,
-                { $or: [{ age: { $lt: 2 } }, { age: { $gt: 6 } }] },
-                "(age lt 2 or age gt 6)",
+                { $or: [{ age: null }, { age: { $lt: 2 } }, { age: { $gt: 6 } }] },
+                "(age eq null or age lt 2 or age gt 6)",
                 [1, 9],
             ],
         ];

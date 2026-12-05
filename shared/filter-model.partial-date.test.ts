@@ -230,7 +230,7 @@ describe("SQL, run in SQLite, agrees with the predicate", () => {
             `("onset" IS NULL OR "onset" = '')`,
         );
         const date = group([rule("lt", "2019-06-01")], "and", true);
-        expect(toSql(date, [FULL]).sql).toBe(`NOT ("onset" < ?)`);
+        expect(toSql(date, [FULL]).sql).toBe(`NOT (("onset" IS NOT NULL AND "onset" < ?))`);
     });
     test("PostgreSQL numbers only the parameters it writes", () => {
         const { sql, params } = toSql(

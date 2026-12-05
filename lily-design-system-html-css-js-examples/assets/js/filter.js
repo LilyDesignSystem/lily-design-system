@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-filter: source 4321b82fcd05cede, text e3a8778ad3e85ab4. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-filter: source 9d4723f3f35f31ef, text 470f0d2a00957597. Do not edit.
 // search-text.ts
 function foldText(text) {
     return text
@@ -638,45 +638,51 @@ function toSql(group, fields, options = {}) {
             return `${column} ${negate ? "NOT ILIKE" : "ILIKE"} ${bind(pattern)} ${escapeClause}`;
         return `LOWER(${column}) ${op} LOWER(${bind(pattern)}) ${escapeClause}`;
     };
-    const rule = (r) => {
+    const rule = (r, negated) => {
         const field = byId.get(r.field);
         const column = quoteIdentifier(field.column ?? field.id, dialect);
         const type = fieldType(field);
         const v = r.value;
+        const orMissing = (x) => `(${column} IS NULL OR ${x})`;
+        const present = (x) => (negated ? `(${column} IS NOT NULL AND ${x})` : x);
         switch (r.operator) {
             case "contains":
-                return like(column, `%${escapeLike(String(v))}%`, false);
+                return present(like(column, `%${escapeLike(String(v))}%`, false));
             case "not-contains":
-                return like(column, `%${escapeLike(String(v))}%`, true);
+                return orMissing(like(column, `%${escapeLike(String(v))}%`, true));
             case "starts-with":
-                return like(column, `${escapeLike(String(v))}%`, false);
+                return present(like(column, `${escapeLike(String(v))}%`, false));
             case "ends-with":
-                return like(column, `%${escapeLike(String(v))}`, false);
+                return present(like(column, `%${escapeLike(String(v))}`, false));
             // Text equality ignores case, to agree with the in-memory predicate; other types compare exactly.
             case "equals":
-                return type === "text"
-                    ? `LOWER(${column}) = LOWER(${bind(v)})`
-                    : `${column} = ${bind(v)}`;
+                return present(
+                    type === "text"
+                        ? `LOWER(${column}) = LOWER(${bind(v)})`
+                        : `${column} = ${bind(v)}`,
+                );
             case "not-equals":
-                return type === "text"
-                    ? `LOWER(${column}) <> LOWER(${bind(v)})`
-                    : `${column} <> ${bind(v)}`;
+                return orMissing(
+                    type === "text"
+                        ? `LOWER(${column}) <> LOWER(${bind(v)})`
+                        : `${column} <> ${bind(v)}`,
+                );
             case "gt":
-                return `${column} > ${bind(v)}`;
+                return present(`${column} > ${bind(v)}`);
             case "gte":
-                return `${column} >= ${bind(v)}`;
+                return present(`${column} >= ${bind(v)}`);
             case "lt":
-                return `${column} < ${bind(v)}`;
+                return present(`${column} < ${bind(v)}`);
             case "lte":
-                return `${column} <= ${bind(v)}`;
+                return present(`${column} <= ${bind(v)}`);
             case "between":
-                return `${column} BETWEEN ${bind(v)} AND ${bind(r.value2)}`;
+                return present(`${column} BETWEEN ${bind(v)} AND ${bind(r.value2)}`);
             case "not-between":
-                return `${column} NOT BETWEEN ${bind(v)} AND ${bind(r.value2)}`;
+                return orMissing(`${column} NOT BETWEEN ${bind(v)} AND ${bind(r.value2)}`);
             case "in":
-                return `${column} IN (${v.map(bind).join(", ")})`;
+                return present(`${column} IN (${v.map(bind).join(", ")})`);
             case "not-in":
-                return `${column} NOT IN (${v.map(bind).join(", ")})`;
+                return orMissing(`${column} NOT IN (${v.map(bind).join(", ")})`);
             // For text, "empty" means null or the empty string, as in the predicate; for other types only null can be empty.
             case "is-empty":
                 return type === "text" || type === "partial-date"
@@ -687,18 +693,21 @@ function toSql(group, fields, options = {}) {
                     ? `(${column} IS NOT NULL AND ${column} <> '')`
                     : `${column} IS NOT NULL`;
             case "is-true":
-                return `${column} = ${bind(true)}`;
+                return present(`${column} = ${bind(true)}`);
             case "is-false":
-                return `${column} = ${bind(false)}`;
+                return present(`${column} = ${bind(false)}`);
         }
     };
-    const write = (g, top) => {
-        const parts = g.children.map((c) => (c.type === "rule" ? rule(c) : write(c, false)));
+    const write = (g, top, negated) => {
+        const under = negated || g.not === true;
+        const parts = g.children.map((c) =>
+            c.type === "rule" ? rule(c, under) : write(c, false, under),
+        );
         const joined = parts.join(g.combinator === "and" ? " AND " : " OR ");
         if (g.not) return `NOT (${joined})`;
         return parts.length > 1 && !top ? `(${joined})` : joined;
     };
-    if (!hasPartialComparison(tree, byId)) return { sql: write(tree, true), params };
+    if (!hasPartialComparison(tree, byId)) return { sql: write(tree, true, false), params };
     const condition = (c, field) => {
         const column = quoteIdentifier(field.column ?? field.id, dialect);
         if ("blank" in c) return `(${column} IS NULL OR ${column} = '')`;
@@ -712,8 +721,9 @@ function toSql(group, fields, options = {}) {
         return parts.length === 1 ? parts[0] : `(${parts.join("any" in c ? " OR " : " AND ")})`;
     };
     const rails = writeRails(tree, byId, {
-        plainRule: rule,
-        plainGroup: (g) => write(g, false),
+        // Both rails may be negated, so these are written as if under a `NOT`.
+        plainRule: (r) => rule(r, true),
+        plainGroup: (g) => write(g, false, true),
         negate: (x) => `NOT (${x})`,
         join: (parts, combinator) =>
             parts.length === 1
@@ -760,7 +770,9 @@ function toMongo(group, fields) {
                 return { [key]: { $gte: v, $lte: r.value2 } };
             // No single operator means "outside a range", so it is two comparisons joined by `$or`.
             case "not-between":
-                return { $or: [{ [key]: { $lt: v } }, { [key]: { $gt: r.value2 } }] };
+                return {
+                    $or: [{ [key]: null }, { [key]: { $lt: v } }, { [key]: { $gt: r.value2 } }],
+                };
             case "in":
                 return { [key]: { $in: v } };
             case "not-in":
@@ -816,22 +828,24 @@ function toOData(group, fields) {
     const tree = normalise(group, fields);
     if (!tree) return "";
     const byId = new Map(fields.map((f) => [f.id, f]));
-    const rule = (r) => {
+    const rule = (r, negated) => {
         const field = byId.get(r.field);
         const name = field.column ?? field.id;
         const type = fieldType(field);
         const lit = (v2) =>
             type === "number" ? String(v2) : type === "date" ? String(v2) : odataString(v2);
         const v = r.value;
+        const orMissing = (x) => `(${name} eq null or ${x})`;
+        const present = (x) => (negated ? `(${name} ne null and ${x})` : x);
         switch (r.operator) {
             case "contains":
-                return `contains(tolower(${name}),tolower(${odataString(v)}))`;
+                return present(`contains(tolower(${name}),tolower(${odataString(v)}))`);
             case "not-contains":
-                return `not contains(tolower(${name}),tolower(${odataString(v)}))`;
+                return orMissing(`not contains(tolower(${name}),tolower(${odataString(v)}))`);
             case "starts-with":
-                return `startswith(tolower(${name}),tolower(${odataString(v)}))`;
+                return present(`startswith(tolower(${name}),tolower(${odataString(v)}))`);
             case "ends-with":
-                return `endswith(tolower(${name}),tolower(${odataString(v)}))`;
+                return present(`endswith(tolower(${name}),tolower(${odataString(v)}))`);
             case "equals":
                 return `${name} eq ${lit(v)}`;
             case "not-equals":
@@ -847,7 +861,7 @@ function toOData(group, fields) {
             case "between":
                 return `(${name} ge ${lit(v)} and ${name} le ${lit(r.value2)})`;
             case "not-between":
-                return `(${name} lt ${lit(v)} or ${name} gt ${lit(r.value2)})`;
+                return orMissing(`${name} lt ${lit(v)} or ${name} gt ${lit(r.value2)}`);
             // The `in` operator needs OData 4.01 or later; a 4.0 service would need an `or` chain instead.
             case "in":
                 return `${name} in (${v.map(lit).join(",")})`;
@@ -867,13 +881,16 @@ function toOData(group, fields) {
                 return `${name} eq false`;
         }
     };
-    const write = (g, top) => {
-        const parts = g.children.map((c) => (c.type === "rule" ? rule(c) : write(c, false)));
+    const write = (g, top, negated) => {
+        const under = negated || g.not === true;
+        const parts = g.children.map((c) =>
+            c.type === "rule" ? rule(c, under) : write(c, false, under),
+        );
         const joined = parts.join(g.combinator === "and" ? " and " : " or ");
         if (g.not) return `not (${joined})`;
         return parts.length > 1 && !top ? `(${joined})` : joined;
     };
-    if (!hasPartialComparison(tree, byId)) return write(tree, true);
+    if (!hasPartialComparison(tree, byId)) return write(tree, true, false);
     const ODATA_OP = {
         "<": "lt",
         ">": "gt",
@@ -895,8 +912,8 @@ function toOData(group, fields) {
         return `(${parts.join("any" in c ? " or " : " and ")})`;
     };
     const rails = writeRails(tree, byId, {
-        plainRule: rule,
-        plainGroup: (g) => write(g, false),
+        plainRule: (r) => rule(r, true),
+        plainGroup: (g) => write(g, false, true),
         negate: (x) => `not (${x})`,
         join: (parts, combinator) =>
             parts.length === 1

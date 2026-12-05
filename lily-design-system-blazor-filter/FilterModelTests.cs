@@ -298,14 +298,14 @@ public class FilterModelTests
         Assert.Equal("\"age\" > ?", Sql(Rule("age", "gt", 5d)));
         Assert.Equal("\"age\" < ?", Sql(Rule("age", "lt", 5d)));
         Assert.Equal("\"age\" = ?", Sql(Rule("age", "equals", 5d)));
-        Assert.Equal("\"age\" <> ?", Sql(Rule("age", "not-equals", 5d)));
-        Assert.Equal("\"age\" NOT BETWEEN ? AND ?", Sql(Rule("age", "not-between", 1d, 5d)));
+        Assert.Equal("(\"age\" IS NULL OR \"age\" <> ?)", Sql(Rule("age", "not-equals", 5d)));
+        Assert.Equal("(\"age\" IS NULL OR \"age\" NOT BETWEEN ? AND ?)", Sql(Rule("age", "not-between", 1d, 5d)));
         Assert.Equal("LOWER(\"name\") = LOWER(?)", Sql(Rule("name", "equals", "x")));
-        Assert.Equal("LOWER(\"name\") <> LOWER(?)", Sql(Rule("name", "not-equals", "x")));
+        Assert.Equal("(\"name\" IS NULL OR LOWER(\"name\") <> LOWER(?))", Sql(Rule("name", "not-equals", "x")));
         Assert.Equal("LOWER(\"name\") LIKE LOWER(?) ESCAPE '\\'", Sql(Rule("name", "ends-with", "x")));
-        Assert.Equal("LOWER(\"name\") NOT LIKE LOWER(?) ESCAPE '\\'", Sql(Rule("name", "not-contains", "x")));
+        Assert.Equal("(\"name\" IS NULL OR LOWER(\"name\") NOT LIKE LOWER(?) ESCAPE '\\')", Sql(Rule("name", "not-contains", "x")));
         Assert.Equal("\"team\" IN (?, ?)", Sql(Rule("team", "in", L("red", "blue"))));
-        Assert.Equal("\"team\" NOT IN (?)", Sql(Rule("team", "not-in", L("red"))));
+        Assert.Equal("(\"team\" IS NULL OR \"team\" NOT IN (?))", Sql(Rule("team", "not-in", L("red"))));
         Assert.Equal("(\"name\" IS NULL OR \"name\" = '')", Sql(Rule("name", "is-empty")));
         Assert.Equal("(\"name\" IS NOT NULL AND \"name\" <> '')", Sql(Rule("name", "is-not-empty")));
         Assert.Equal("\"age\" IS NULL", Sql(Rule("age", "is-empty")));
@@ -321,7 +321,7 @@ public class FilterModelTests
     public void Sql_nested_groups_are_parenthesised_and_not_negates_the_group()
     {
         var g = Group("and", Rule("age", "gt", 1d), Not(Group("or", Rule("name", "contains", "a"), Rule("name", "contains", "b"))), Group("or", Rule("age", "lt", 9d), Rule("age", "gt", 20d)));
-        Assert.Equal("\"age\" > ? AND NOT (LOWER(\"name\") LIKE LOWER(?) ESCAPE '\\' OR LOWER(\"name\") LIKE LOWER(?) ESCAPE '\\') AND (\"age\" < ? OR \"age\" > ?)", FilterModel.ToSql(g, Fields).Sql);
+        Assert.Equal("\"age\" > ? AND NOT ((\"name\" IS NOT NULL AND LOWER(\"name\") LIKE LOWER(?) ESCAPE '\\') OR (\"name\" IS NOT NULL AND LOWER(\"name\") LIKE LOWER(?) ESCAPE '\\')) AND (\"age\" < ? OR \"age\" > ?)", FilterModel.ToSql(g, Fields).Sql);
     }
 
     [Fact]
@@ -373,7 +373,7 @@ public class FilterModelTests
         Assert.True(Same(JsonNode.Parse("""{ "name": { "$not": { "$regex": "a", "$options": "i" } } }"""), M(Rule("name", "not-contains", "a"))));
         Assert.True(Same(JsonNode.Parse("""{ "$or": [ { "name": null }, { "name": "" } ] }"""), M(Rule("name", "is-empty"))));
         Assert.True(Same(JsonNode.Parse("""{ "age": null }"""), M(Rule("age", "is-empty"))));
-        Assert.True(Same(JsonNode.Parse("""{ "$or": [ { "age": { "$lt": 1 } }, { "age": { "$gt": 5 } } ] }"""), M(Rule("age", "not-between", 1d, 5d))));
+        Assert.True(Same(JsonNode.Parse("""{ "$or": [ { "age": null }, { "age": { "$lt": 1 } }, { "age": { "$gt": 5 } } ] }"""), M(Rule("age", "not-between", 1d, 5d))));
         Assert.True(Same(JsonNode.Parse("""{ "team": { "$nin": ["red"] } }"""), M(Rule("team", "not-in", L("red")))));
         Assert.True(Same(JsonNode.Parse("""{ "age": { "$ne": 5 } }"""), M(Rule("age", "not-equals", 5d))));
         Assert.True(Same(JsonNode.Parse("""{ "age": { "$ne": null } }"""), M(Rule("age", "is-not-empty"))));
@@ -395,12 +395,12 @@ public class FilterModelTests
         Assert.Equal("", FilterModel.ToOData(Group("and"), Fields));
         string O(FilterRule r) => FilterModel.ToOData(Group("and", r), Fields);
         Assert.Equal("(name eq null or name eq '')", O(Rule("name", "is-empty")));
-        Assert.Equal("(age lt 1 or age gt 5)", O(Rule("age", "not-between", 1d, 5d)));
+        Assert.Equal("(age eq null or age lt 1 or age gt 5)", O(Rule("age", "not-between", 1d, 5d)));
         Assert.Equal("not (team in ('red'))", O(Rule("team", "not-in", L("red"))));
         Assert.Equal("active eq true", O(Rule("active", "is-true")));
         Assert.Equal("startswith(tolower(name),tolower('a'))", O(Rule("name", "starts-with", "a")));
         Assert.Equal("endswith(tolower(name),tolower('a'))", O(Rule("name", "ends-with", "a")));
-        Assert.Equal("not contains(tolower(name),tolower('a'))", O(Rule("name", "not-contains", "a")));
+        Assert.Equal("(name eq null or not contains(tolower(name),tolower('a')))", O(Rule("name", "not-contains", "a")));
         Assert.Equal("age ne 5", O(Rule("age", "not-equals", 5d)));
         Assert.Equal("age ne null", O(Rule("age", "is-not-empty")));
     }
@@ -424,5 +424,36 @@ public class FilterModelTests
         var g = FilterModel.CreateGroup();
         Assert.Equal(("and", 0), (g.Combinator, g.Children.Count));
         Assert.Equal("or", FilterModel.CreateGroup("or").Combinator);
+    }
+
+    // P65-T16: a missing value matches only the negative operators, negated or not. The TypeScript model runs the same SQL in SQLite.
+    [Fact]
+    public void A_missing_value_matches_only_the_negative_operators()
+    {
+        string Sql(FilterRule r, bool not = false) => FilterModel.ToSql(not ? Not(Group("and", r)) : Group("and", r), Fields).Sql;
+        string OData(FilterRule r, bool not = false) => FilterModel.ToOData(not ? Not(Group("and", r)) : Group("and", r), Fields);
+
+        Assert.Equal("(\"name\" IS NULL OR LOWER(\"name\") <> LOWER(?))", Sql(Rule("name", "not-equals", "a")));
+        Assert.Equal("(\"name\" IS NULL OR LOWER(\"name\") NOT LIKE LOWER(?) ESCAPE '\\')", Sql(Rule("name", "not-contains", "a")));
+        Assert.Equal("(\"age\" IS NULL OR \"age\" NOT BETWEEN ? AND ?)", Sql(Rule("age", "not-between", 1d, 5d)));
+        Assert.Equal("(\"team\" IS NULL OR \"team\" NOT IN (?))", Sql(Rule("team", "not-in", L("red"))));
+        Assert.Equal("\"age\" > ?", Sql(Rule("age", "gt", 5d)));
+        Assert.Equal("NOT ((\"age\" IS NOT NULL AND \"age\" > ?))", Sql(Rule("age", "gt", 5d), true));
+        Assert.Equal("NOT ((\"name\" IS NOT NULL AND LOWER(\"name\") = LOWER(?)))", Sql(Rule("name", "equals", "a"), true));
+        foreach (var op in new[] { "gte", "lt", "lte" }) Assert.Contains("\"age\" IS NOT NULL AND", Sql(Rule("age", op, 5d), true));
+        foreach (var op in new[] { "contains", "starts-with", "ends-with" }) Assert.Contains("\"name\" IS NOT NULL AND", Sql(Rule("name", op, "a"), true));
+        Assert.Contains("\"age\" IS NOT NULL AND", Sql(Rule("age", "between", 1d, 5d), true));
+        Assert.Contains("\"team\" IS NOT NULL AND", Sql(Rule("team", "in", L("red")), true));
+        foreach (var op in new[] { "is-true", "is-false" }) Assert.Contains("\"active\" IS NOT NULL AND", Sql(Rule("active", op), true));
+
+        Assert.Equal("not ((name ne null and contains(tolower(name),tolower('a'))))", OData(Rule("name", "contains", "a"), true));
+        Assert.Equal("not ((name ne null and startswith(tolower(name),tolower('a'))))", OData(Rule("name", "starts-with", "a"), true));
+        Assert.Equal("not ((name ne null and endswith(tolower(name),tolower('a'))))", OData(Rule("name", "ends-with", "a"), true));
+        Assert.Equal("(name eq null or not contains(tolower(name),tolower('a')))", OData(Rule("name", "not-contains", "a")));
+        Assert.Equal("(age eq null or age lt 2 or age gt 6)", OData(Rule("age", "not-between", 2d, 6d)));
+
+        Assert.True(Same(
+            JsonNode.Parse("""{ "$or": [ { "age": null }, { "age": { "$lt": 1 } }, { "age": { "$gt": 5 } } ] }"""),
+            FilterModel.ToMongo(Group("and", Rule("age", "not-between", 1d, 5d)), Fields)));
     }
 }

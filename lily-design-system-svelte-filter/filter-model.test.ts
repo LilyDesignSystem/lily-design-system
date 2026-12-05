@@ -1,3 +1,4 @@
+import { DatabaseSync } from "node:sqlite";
 import { describe, expect, test } from "vitest";
 import {
     FilterError,
@@ -343,16 +344,20 @@ describe("SQL", () => {
         expect(sql(rule("age", "gt", 5))).toBe('"age" > ?');
         expect(sql(rule("age", "lt", 5))).toBe('"age" < ?');
         expect(sql(rule("age", "equals", 5))).toBe('"age" = ?');
-        expect(sql(rule("age", "not-equals", 5))).toBe('"age" <> ?');
-        expect(sql(rule("age", "not-between", 1, 5))).toBe('"age" NOT BETWEEN ? AND ?');
+        expect(sql(rule("age", "not-equals", 5))).toBe('("age" IS NULL OR "age" <> ?)');
+        expect(sql(rule("age", "not-between", 1, 5))).toBe(
+            '("age" IS NULL OR "age" NOT BETWEEN ? AND ?)',
+        );
         expect(sql(rule("name", "equals", "x"))).toBe('LOWER("name") = LOWER(?)');
-        expect(sql(rule("name", "not-equals", "x"))).toBe('LOWER("name") <> LOWER(?)');
+        expect(sql(rule("name", "not-equals", "x"))).toBe(
+            '("name" IS NULL OR LOWER("name") <> LOWER(?))',
+        );
         expect(sql(rule("name", "ends-with", "x"))).toBe(`LOWER("name") LIKE LOWER(?) ESCAPE '\\'`);
         expect(sql(rule("name", "not-contains", "x"))).toBe(
-            `LOWER("name") NOT LIKE LOWER(?) ESCAPE '\\'`,
+            `("name" IS NULL OR LOWER("name") NOT LIKE LOWER(?) ESCAPE '\\')`,
         );
         expect(sql(rule("team", "in", ["red", "blue"]))).toBe('"team" IN (?, ?)');
-        expect(sql(rule("team", "not-in", ["red"]))).toBe('"team" NOT IN (?)');
+        expect(sql(rule("team", "not-in", ["red"]))).toBe('("team" IS NULL OR "team" NOT IN (?))');
         expect(sql(rule("name", "is-empty"))).toBe(`("name" IS NULL OR "name" = '')`);
         expect(sql(rule("name", "is-not-empty"))).toBe(`("name" IS NOT NULL AND "name" <> '')`);
         expect(sql(rule("age", "is-empty"))).toBe('"age" IS NULL');
@@ -375,7 +380,7 @@ describe("SQL", () => {
             group("or", rule("age", "lt", 9), rule("age", "gt", 20)),
         );
         expect(toSql(g, FIELDS).sql).toBe(
-            `"age" > ? AND NOT (LOWER("name") LIKE LOWER(?) ESCAPE '\\' OR LOWER("name") LIKE LOWER(?) ESCAPE '\\') AND ("age" < ? OR "age" > ?)`,
+            `"age" > ? AND NOT (("name" IS NOT NULL AND LOWER("name") LIKE LOWER(?) ESCAPE '\\') OR ("name" IS NOT NULL AND LOWER("name") LIKE LOWER(?) ESCAPE '\\')) AND ("age" < ? OR "age" > ?)`,
         );
     });
     test("a column that is not a plain identifier is refused, never quoted around", () => {
@@ -430,7 +435,7 @@ describe("MongoDB", () => {
         expect(m(rule("name", "is-empty"))).toEqual({ $or: [{ name: null }, { name: "" }] });
         expect(m(rule("age", "is-empty"))).toEqual({ age: null });
         expect(m(rule("age", "not-between", 1, 5))).toEqual({
-            $or: [{ age: { $lt: 1 } }, { age: { $gt: 5 } }],
+            $or: [{ age: null }, { age: { $lt: 1 } }, { age: { $gt: 5 } }],
         });
         expect(m(rule("team", "not-in", ["red"]))).toEqual({ team: { $nin: ["red"] } });
         expect(m(rule("age", "not-equals", 5))).toEqual({ age: { $ne: 5 } });
@@ -457,13 +462,13 @@ describe("OData", () => {
         expect(toOData(group("and"), FIELDS)).toBe("");
         const o = (r: FilterRule) => toOData(group("and", r), FIELDS);
         expect(o(rule("name", "is-empty"))).toBe("(name eq null or name eq '')");
-        expect(o(rule("age", "not-between", 1, 5))).toBe("(age lt 1 or age gt 5)");
+        expect(o(rule("age", "not-between", 1, 5))).toBe("(age eq null or age lt 1 or age gt 5)");
         expect(o(rule("team", "not-in", ["red"]))).toBe("not (team in ('red'))");
         expect(o(rule("active", "is-true"))).toBe("active eq true");
         expect(o(rule("name", "starts-with", "a"))).toBe("startswith(tolower(name),tolower('a'))");
         expect(o(rule("name", "ends-with", "a"))).toBe("endswith(tolower(name),tolower('a'))");
         expect(o(rule("name", "not-contains", "a"))).toBe(
-            "not contains(tolower(name),tolower('a'))",
+            "(name eq null or not contains(tolower(name),tolower('a')))",
         );
         expect(o(rule("age", "not-equals", 5))).toBe("age ne 5");
         expect(o(rule("age", "is-not-empty"))).toBe("age ne null");
@@ -495,5 +500,139 @@ describe("createGroup", () => {
     test("defaults to and", () => {
         expect(createGroup()).toMatchObject({ type: "group", combinator: "and", children: [] });
         expect(createGroup("or").combinator).toBe("or");
+    });
+});
+
+// P65-T16: a missing value matches only the negative operators, negated or not, in every output as in the predicate.
+describe("missing values", () => {
+    const VALUES: [string, unknown, unknown?][] = [
+        ["name", "an"],
+        ["age", 5],
+        ["age", 2, 6],
+        ["joined", "2026-03-01"],
+        ["joined", "2026-02-01", "2026-04-01"],
+        ["team", "red"],
+        ["team", ["red"]],
+        ["active", undefined],
+    ];
+    const rules = VALUES.flatMap(([id, value, value2]) =>
+        operatorsFor(FIELDS.find((f) => f.id === id))
+            .map((operator) => rule(id, operator, value, value2))
+            .filter((r) => !ruleIssue(r, FIELDS)),
+    );
+    const not = (g: FilterGroup): FilterGroup => ({ ...g, not: true });
+    const other = rule("age", "gt", 3);
+    const filters = rules.flatMap((r) => [
+        group("and", r),
+        not(group("and", r)),
+        not(group("and", not(group("and", r)))),
+        not(group("or", r, other)),
+        not(group("and", r, other)),
+    ]);
+    // Text is null, empty or filled; the other types are null or filled. All lower case: MongoDB equality keeps case.
+    const columns = {
+        name: [null, "", "ann", "bob"],
+        age: [null, 1, 5],
+        joined_on: [null, "2026-01-01", "2026-03-01", "2026-06-01"],
+        team: [null, "red", "blue"],
+        active: [null, 0, 1],
+    };
+    const rows = Array.from({ length: 144 }, (_, i) => ({
+        id: i,
+        name: columns.name[i % 4],
+        age: columns.age[i % 3],
+        joined_on: columns.joined_on[Math.floor(i / 4) % 4],
+        team: columns.team[Math.floor(i / 3) % 3],
+        active: columns.active[Math.floor(i / 16) % 3],
+    }));
+    const record = (r: (typeof rows)[number]): Record<string, unknown> => ({
+        ...r,
+        joined: r.joined_on,
+        active: r.active === null ? null : r.active === 1,
+    });
+    const expected = (g: FilterGroup) => {
+        const keep = toPredicate(g, FIELDS);
+        return rows.filter((r) => keep(record(r))).map((r) => r.id);
+    };
+    const text = (g: FilterGroup) => JSON.stringify(toJson(g, FIELDS));
+
+    test.each([false, true])(
+        "SQL run in SQLite finds the predicate's rows (inline %s)",
+        (inline) => {
+            const db = new DatabaseSync(":memory:");
+            db.exec(
+                "CREATE TABLE t (id INTEGER, name TEXT, age INTEGER, joined_on TEXT, team TEXT, active INTEGER)",
+            );
+            const insert = db.prepare("INSERT INTO t VALUES (?, ?, ?, ?, ?, ?)");
+            for (const r of rows) insert.run(r.id, r.name, r.age, r.joined_on, r.team, r.active);
+            const wrong: string[] = [];
+            for (const g of filters) {
+                const { sql, params } = toSql(g, FIELDS, { dialect: "sqlite", inline });
+                const found = db
+                    .prepare(`SELECT id FROM t WHERE ${sql} ORDER BY id`)
+                    .all(...(params as string[]))
+                    .map((r) => (r as { id: number }).id);
+                if (found.join() !== expected(g).join()) wrong.push(text(g));
+            }
+            expect(wrong).toEqual([]);
+        },
+    );
+
+    // The subset of MongoDB's query language toMongo writes: null matches a missing value, and only that, $ne, $nin and
+    // $not match one, and no comparison does.
+    const mongo = (query: Record<string, unknown>, doc: Record<string, unknown>): boolean =>
+        Object.entries(query).every(([key, cond]) => {
+            const each = () => cond as Record<string, unknown>[];
+            if (key === "$and") return each().every((q) => mongo(q, doc));
+            if (key === "$or") return each().some((q) => mongo(q, doc));
+            if (key === "$nor") return !each().some((q) => mongo(q, doc));
+            const value = doc[key] ?? null;
+            if (cond === null || typeof cond !== "object") return value === cond;
+            const operators = (o: Record<string, unknown>): boolean =>
+                Object.entries(o).every(([op, arg]) => {
+                    const a = arg as string;
+                    const v = value as string;
+                    if (op === "$options") return true;
+                    if (op === "$regex")
+                        return typeof value === "string" && new RegExp(a, "i").test(value);
+                    if (op === "$not") return !operators(arg as Record<string, unknown>);
+                    if (op === "$ne") return value !== arg;
+                    if (op === "$in") return (arg as unknown[]).includes(value);
+                    if (op === "$nin") return !(arg as unknown[]).includes(value);
+                    if (value === null) return false;
+                    if (op === "$lt") return v < a;
+                    if (op === "$lte") return v <= a;
+                    if (op === "$gt") return v > a;
+                    if (op === "$gte") return v >= a;
+                    throw new Error(`not modelled: ${op}`);
+                });
+            return operators(cond as Record<string, unknown>);
+        });
+    test("MongoDB's meaning of the query finds the predicate's rows", () => {
+        const wrong = filters.filter((g) => {
+            const query = toMongo(g, FIELDS);
+            const found = rows.filter((r) => mongo(query, record(r))).map((r) => r.id);
+            return found.join() !== expected(g).join();
+        });
+        expect(wrong.map(text)).toEqual([]);
+    });
+
+    test("OData says what a null is wherever OData would not answer true or false", () => {
+        const one = (r: FilterRule, negated = false) =>
+            toOData(negated ? not(group("and", r)) : group("and", r), FIELDS);
+        expect(one(rule("name", "contains", "a"))).toBe("contains(tolower(name),tolower('a'))");
+        expect(one(rule("name", "contains", "a"), true)).toBe(
+            "not ((name ne null and contains(tolower(name),tolower('a'))))",
+        );
+        expect(one(rule("name", "starts-with", "a"), true)).toBe(
+            "not ((name ne null and startswith(tolower(name),tolower('a'))))",
+        );
+        expect(one(rule("name", "ends-with", "a"), true)).toBe(
+            "not ((name ne null and endswith(tolower(name),tolower('a'))))",
+        );
+        expect(one(rule("name", "not-contains", "a"))).toBe(
+            "(name eq null or not contains(tolower(name),tolower('a')))",
+        );
+        expect(one(rule("age", "not-between", 2, 6))).toBe("(age eq null or age lt 2 or age gt 6)");
     });
 });

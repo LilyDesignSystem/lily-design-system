@@ -38,15 +38,16 @@ Pure and immutable: `createRule(fields, fieldId?)`, `createGroup(combinator, chi
 - **Text** matches case-insensitively: `ILIKE` (postgres) or `LOWER(col) LIKE LOWER(?)`, with `%`, `_` and `\` in the value escaped and `ESCAPE '\'` (written `'\\'` for MySQL, whose string literals escape the backslash). `equals` on text compares `LOWER` both sides.
 - Ranges are `BETWEEN` / `NOT BETWEEN`; lists `IN (?, ?)`; _is empty_ is `IS NULL` (text: `IS NULL OR = ''`).
 - Nesting is parenthesised; a negated group is `NOT (…)`.
+- **Missing values** follow the predicate (§9): only the negative operators match one, negated or not. _Not equals_, _not contains_, _not between_ and _is none of_ are `(col IS NULL OR …)`; under a `NOT`, every other comparison is `(col IS NOT NULL AND …)`, so no condition is ever SQL's "unknown". For number, date, select and boolean columns only `NULL` is missing.
 - `inline: true` writes values into the text with single quotes doubled, for display and logging only — documented, tested, never for execution.
 
 ## 8. MongoDB
 
-`toMongo` → a query document: `$and` / `$or` of the parts (a lone part is not wrapped), `$nor: [body]` for a negated group, `{ $regex, $options: "i" }` for text (value regex-escaped; inside `$not` for "not contains", never a `RegExp`, which JSON loses), `$gte`/`$lte` for between, `$in`/`$nin`, `null` / `""` for empty. `{}` when empty. `column` names the key.
+`toMongo` → a query document: `$and` / `$or` of the parts (a lone part is not wrapped), `$nor: [body]` for a negated group, `{ $regex, $options: "i" }` for text (value regex-escaped; inside `$not` for "not contains", never a `RegExp`, which JSON loses), `$gte`/`$lte` for between, `$or` of `null`, `$lt` and `$gt` for not between (a missing value matches it), `$in`/`$nin`, `null` / `""` for empty. `{}` when empty. `column` names the key.
 
 ## 9. OData and predicate
 
-`toOData` → a `$filter` string (`contains(tolower(name),tolower('x'))`, `age ge 1 and age le 5`, `not (…)`, strings with quotes doubled, dates as bare ISO literals); `""` when empty. `toPredicate` → `(row) => boolean` over rows keyed by field id: text is case- and diacritic-blind (the shared `foldText`), numbers compare numerically, dates and everything else as text (ISO dates sort as text), a missing value matches only the negative operators (`not-equals`, `not-between`, `is-empty`, …); an empty filter passes every row. `formatFilter(group, fields, format, dialect)` renders any output as display text.
+`toOData` → a `$filter` string (`contains(tolower(name),tolower('x'))`, `age ge 1 and age le 5`, `not (…)`, strings with quotes doubled, dates as bare ISO literals); `""` when empty. A null follows the predicate: _not contains_ and _not between_ say `name eq null or`, and under a `not` a string match says `name ne null and`, because a string function of null is null. `toPredicate` → `(row) => boolean` over rows keyed by field id: text is case- and diacritic-blind (the shared `foldText`), numbers compare numerically, dates and everything else as text (ISO dates sort as text), a missing value matches only the negative operators (`not-equals`, `not-between`, `is-empty`, …); an empty filter passes every row. `formatFilter(group, fields, format, dialect)` renders any output as display text.
 
 ## 10. The component
 

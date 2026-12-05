@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (filter, all nine packages, P65-T16):** SQL, MongoDB and OData output now keeps the same rows with missing values as
+  the local predicate, for negative conditions and negated groups. The generated text changes.
+
 - **Fixed (filter, eight TypeScript packages and the HTML example app, P65-T15):** a "not contains" rule was lost from the copied
   MongoDB query (`{ "$not": {} }`). It is now written as `$regex` and `$options` inside `$not`, as the Blazor package already did.
 

@@ -3018,9 +3018,12 @@ need a changelog entry; publishing waits for the maintainer.
       `JSON.stringify`). Use a form that survives JSON and keeps the case flag. Verify: from rule to copied text, with punctuation.
       Done 2026-12-05: the TypeScript ports now write the form Blazor already wrote. Not run against a MongoDB server; the
       form is the one its manual documents.
-- [ ] **P65-T16 SQL drops rows the local predicate keeps.** Reproduced: "name not equals" matches a null name in `toPredicate`,
+- [x] **P65-T16 SQL drops rows the local predicate keeps.** Reproduced: "name not equals" matches a null name in `toPredicate`,
       and `toSql` writes only `LOWER("name") <> LOWER(?)`. One missing-value rule for negative comparisons and negated groups, in SQL,
       Mongo and OData as well as the predicate. Verify: the same rows over null, empty and filled values (SQLite).
+      Done 2026-12-05: SQL run in SQLite over null, empty (text) and filled rows; MongoDB checked against a model of its
+      query language and OData by exact text, neither against a server. Number, date, select and boolean columns: only
+      NULL is missing.
 - [ ] **P65-T17 A quotation mark in a sheet name breaks the workbook.** Read: `xmlEscape` in `shared/export-data.ts` does not escape
       `"` and the name goes into an attribute. Verify: parse `xl/workbook.xml` and compare the decoded name.
 - [ ] **P65-T18 Currency `min` and `max` constrain nothing.** Read: they go on a `type="text"` input. Check the parsed number, give a

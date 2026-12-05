@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fixed: SQL dropped rows with a missing value that the local predicate keeps, for negative conditions (such as "not equals")
+  and negated groups; MongoDB did the same for "not between", and OData for "not contains", "not between" and negated string
+  matches (P65-T16). The generated text changes: negative conditions gain `IS NULL OR`, and conditions under a `NOT` gain
+  `IS NOT NULL AND`.
 - Fixed: a `not-contains` rule was lost from the MongoDB output as text (it came out as `{ "$not": {} }`), because it held a
   `RegExp`. It is now `{ $not: { $regex, $options: "i" } }`, which needs MongoDB 4.0.7 or later (P65-T15).
 - **Added:** undo for remove all (tasks.md P48-T11), as in the Svelte reference: `labels.undoClearAll` shows `button.filter-undo-clear-all` in the remove-all button's place after a remove all; it puts the filter back, announces `labels.allRestored` and returns focus to remove all. One level; the next edit, or a different filter from the app, ends it.
