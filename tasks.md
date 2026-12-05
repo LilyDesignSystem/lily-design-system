@@ -3049,10 +3049,13 @@ need a changelog entry; publishing waits for the maintainer.
       `Tooltip`, which renders none, and nothing failed. Check the example apps and doc examples for content passed to
       components that render no children or slot. Verify: a check that fails on the old `dialog-flow` page.
 
-- [ ] **P65-T21 Two Blazor tests fail now and then under the coverage run.** Not from the audit: on 2026-12-04
+- [x] **P65-T21 Two Blazor tests fail now and then under the coverage run.** Not from the audit: on 2026-12-04
       `TimerButtonTests.Pressing_fires_at_once_and_only_once` and `RangeFieldsetTests.The_lower_thumb_stops_at_the_upper_one`
       failed once in `bin/ci --job coverage-floor`, then passed 5 times alone and 3 times in the full suite. Likely timing under
       load (see `66a6215d4`). Verify: reproduce under load, then make each wait for what it asserts.
+      Done 2026-12-05: reproduced both by keeping the renderer's dispatcher busy: `Click()` and `Input()` returned before the
+      handler had run. The two test files now await `ClickAsync` / `InputAsync`, which hold with the dispatcher busy; the
+      components are unchanged. Other Blazor tests that send events without awaiting them were not audited.
 
 - [ ] **P65-T22 The Gantt chart components also roll an impossible date over.** Not from the audit; read, not reproduced:
       found while doing T9. `parseISOToEpochDay` in `GanttChart.svelte` (and its ports) uses `Date.UTC` unchecked for moves,

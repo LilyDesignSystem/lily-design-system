@@ -1,5 +1,6 @@
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
@@ -46,13 +47,15 @@ public class TimerButtonTests : TestContext
         Assert.Equal(1, fired);
     }
 
+    // Awaited, not Click(): Click() only queues the handler when the countdown's tick holds the renderer, and the assertion
+    // then ran first (tasks.md P65-T21).
     [Fact]
-    public void Pressing_fires_at_once_and_only_once()
+    public async Task Pressing_fires_at_once_and_only_once()
     {
         var fired = 0;
         var cut = Make(p => p.Add(x => x.OnClick, () => fired++));
-        cut.Find("button").Click();
-        cut.Find("button").Click();
+        await cut.Find("button").ClickAsync(new MouseEventArgs());
+        await cut.Find("button").ClickAsync(new MouseEventArgs());
         Assert.Equal(1, fired);
     }
 
@@ -80,11 +83,11 @@ public class TimerButtonTests : TestContext
 
     // A press, then ticks after it: each tick finds the button already fired and leaves it (P48-T7, as above).
     [Fact]
-    public void Ticks_after_a_press_fire_nothing_more()
+    public async Task Ticks_after_a_press_fire_nothing_more()
     {
         var fired = 0;
         var cut = RenderComponent<TimerButton>(p => p.Add(x => x.Label, "Continue").Add(x => x.Duration, 0).Add(x => x.OnClick, () => fired++));
-        cut.Find("button").Click();
+        await cut.Find("button").ClickAsync(new MouseEventArgs());
         Thread.Sleep(700);
         Assert.Equal(1, fired);
     }

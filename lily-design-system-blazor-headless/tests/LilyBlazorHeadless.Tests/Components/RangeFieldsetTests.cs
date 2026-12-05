@@ -1,5 +1,6 @@
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.AspNetCore.Components;
 using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
@@ -38,33 +39,33 @@ public class RangeFieldsetTests : TestContext
     }
 
     [Fact]
-    public void The_lower_thumb_stops_at_the_upper_one()
+    public async Task The_lower_thumb_stops_at_the_upper_one()
     {
         double? bound = null;
         (double, double)? changed = null;
         var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 60)
             .Add(x => x.MinimumChanged, v => bound = v)
             .Add(x => x.OnChange, v => changed = v));
-        cut.Find("input.range-fieldset-minimum").Input("80");
-        cut.WaitForAssertion(() => Assert.Equal("60", cut.Find("input.range-fieldset-minimum").GetAttribute("value")));
+        await cut.Find("input.range-fieldset-minimum").InputAsync(new ChangeEventArgs { Value = "80" });
+        Assert.Equal("60", cut.Find("input.range-fieldset-minimum").GetAttribute("value"));
         Assert.Equal(60, bound);
         Assert.Equal((60d, 60d), changed);
     }
 
     [Fact]
-    public void The_upper_thumb_stops_at_the_lower_one()
+    public async Task The_upper_thumb_stops_at_the_lower_one()
     {
         var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 60));
-        cut.Find("input.range-fieldset-maximum").Input("5");
-        cut.WaitForAssertion(() => Assert.Equal("20", cut.Find("input.range-fieldset-maximum").GetAttribute("value")));
+        await cut.Find("input.range-fieldset-maximum").InputAsync(new ChangeEventArgs { Value = "5" });
+        Assert.Equal("20", cut.Find("input.range-fieldset-maximum").GetAttribute("value"));
     }
 
     [Fact]
-    public void A_move_within_bounds_is_kept()
+    public async Task A_move_within_bounds_is_kept()
     {
         var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 60));
-        cut.Find("input.range-fieldset-minimum").Input("30");
-        cut.Find("input.range-fieldset-maximum").Input("70");
+        await cut.Find("input.range-fieldset-minimum").InputAsync(new ChangeEventArgs { Value = "30" });
+        await cut.Find("input.range-fieldset-maximum").InputAsync(new ChangeEventArgs { Value = "70" });
         Assert.Equal("30", cut.Find("input.range-fieldset-minimum").GetAttribute("value"));
         Assert.Equal("70", cut.Find("input.range-fieldset-maximum").GetAttribute("value"));
     }
