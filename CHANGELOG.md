@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- **Fixed (data grid, all nine packages, P65-T14):** a `time-zone` value near a clock change was ordered, and exported as UTC,
+  an hour out. The offset is now the one in force at that instant, and a time the clocks showed twice is the first of the two.
+
 - **Fixed (session timeout examples, eight web apps, Swift and Kotlin, P65-T11):** an answer to "Stay signed in" that arrived
   after the session's deadline, but before the next one-second tick, extended the expired session. The answer now compares
   the time with the deadline and ends the session.

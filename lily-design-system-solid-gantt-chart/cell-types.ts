@@ -271,12 +271,27 @@ export function zonedMinutes(value: unknown, referenceDate?: string): number | n
     const local = h * 60 + m + (sec || 0) / 60;
     if (!referenceDate || !isCivilDate(referenceDate)) return local;
     const [y, mo, d] = referenceDate.split("-").map(Number);
-    // The stated local time read as UTC; the offset is looked up there, not at the true instant, so a time inside a
-    // daylight-saving transition hour can be off by that shift.
-    const guess = Date.UTC(y, mo - 1, d, h, m, sec || 0);
-    const offset = zoneOffsetMinutes(value.timeZone, guess);
+    // The stated local time read as UTC, then moved by the zone's offset at the true instant.
+    const wall = Date.UTC(y, mo - 1, d, h, m, sec || 0);
+    const offset = wallOffsetMinutes(value.timeZone, wall);
     if (offset === null) return local;
-    return guess / 60000 - offset;
+    return wall / 60000 - offset;
+}
+
+/**
+ * The offset in force when the zone's clocks showed `wall` (a local date and time read as UTC). The offsets a day either
+ * side are tried, and one counts only if it is the offset at the instant it gives. A time the clocks showed twice is the
+ * first of the two. A time they skipped names no instant, and takes the offset found at `wall` itself.
+ */
+function wallOffsetMinutes(timeZone: string, wall: number): number | null {
+    const near = [-86_400_000, 0, 86_400_000].map((step) =>
+        zoneOffsetMinutes(timeZone, wall + step),
+    );
+    if (near.includes(null)) return null;
+    const offsets = near as number[];
+    const real = offsets.filter((o) => zoneOffsetMinutes(timeZone, wall - o * 60000) === o);
+    // The larger offset is the earlier instant.
+    return real.length ? Math.max(...real) : offsets[1];
 }
 
 /** A zoned time as the UTC time of day (`HH:mm`) at a reference date. Null without a valid reference date or value. */

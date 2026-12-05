@@ -4,6 +4,11 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Fixed: a `time-zone` value near a clock change was ordered, and exported as UTC, an hour out (P65-T14). The offset is now the
+  one in force at that instant, and a time the clocks showed twice is the first of the two.
+
 ## 0.11.2 — 2026-11-06
 
 - Depends on `vue-headless` ^0.8.0.

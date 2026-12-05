@@ -142,4 +142,18 @@ public class GridModulesTests
         Assert.True(CellTypes.IsInvalidForType(column, "2019-13"));
         Assert.False(CellTypes.IsInvalidForType(column, "2019"));
     }
+
+    // P65-T14: each side of a clock change takes the offset in force at that instant, and a repeated time is the first of the two.
+    [Theory]
+    [InlineData("America/New_York", "2026-03-08", "01:30", "06:30")]
+    [InlineData("America/New_York", "2026-03-08", "03:30", "07:30")]
+    [InlineData("America/New_York", "2026-11-01", "01:30", "05:30")]
+    [InlineData("America/New_York", "2026-11-01", "02:30", "07:30")]
+    [InlineData("Europe/London", "2026-03-29", "02:30", "01:30")]
+    [InlineData("Europe/London", "2026-10-25", "01:30", "00:30")]
+    [InlineData("Australia/Sydney", "2026-10-04", "01:30", "15:30")]
+    [InlineData("Australia/Sydney", "2026-04-05", "02:30", "15:30")]
+    [InlineData("Australia/Sydney", "2026-04-05", "03:30", "17:30")]
+    public void Zoned_time_takes_the_offset_at_the_instant(string zone, string date, string time, string utc)
+        => Assert.Equal(utc, CellTypes.ZonedUtcTime(new DataGridZonedTime(time, zone), date));
 }

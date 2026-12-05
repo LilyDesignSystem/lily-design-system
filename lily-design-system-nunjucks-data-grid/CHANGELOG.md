@@ -4,6 +4,11 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Fixed: a `time-zone` value near a clock change was ordered, and exported as UTC, an hour out (P65-T14). The offset is now the
+  one in force at that instant, and a time the clocks showed twice is the first of the two.
+
 ## 0.11.0 — 2026-10-18
 
 - Added (the client runtime is the HTML element): the footer receives `allRows` (every row that passes the filter) and an `aggregate(columnId, kind)` reduction over them, so a footer total does not change with the page; a pinned column gets `--data-grid-pinned-offset` (px) from the widths of the pinned columns before it, for `inset-inline-start` / `-end`; `storageKey` also remembers `columnOrder`. Ported from the Svelte package.

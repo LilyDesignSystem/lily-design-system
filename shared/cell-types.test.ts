@@ -146,6 +146,33 @@ describe("time zones", () => {
         expect(zonedUtcTime({ time: "09:00", timeZone: "Europe/London" })).toBeNull();
         expect(zonedUtcTime({ time: "09:00", timeZone: "Europe/London" }, "not-a-date")).toBeNull();
     });
+
+    // P65-T14: each side of a clock change takes the offset in force at that instant, and a time the clocks repeat is the
+    // first of the two.
+    test.each([
+        ["America/New_York", "2026-03-08", "01:30", "06:30"],
+        ["America/New_York", "2026-03-08", "03:30", "07:30"],
+        ["America/New_York", "2026-11-01", "00:30", "04:30"],
+        ["America/New_York", "2026-11-01", "01:30", "05:30"],
+        ["America/New_York", "2026-11-01", "02:30", "07:30"],
+        ["Europe/London", "2026-03-29", "00:30", "00:30"],
+        ["Europe/London", "2026-03-29", "02:30", "01:30"],
+        ["Europe/London", "2026-10-25", "01:30", "00:30"],
+        ["Europe/London", "2026-10-25", "02:30", "02:30"],
+        ["Australia/Sydney", "2026-10-04", "01:30", "15:30"],
+        ["Australia/Sydney", "2026-10-04", "03:30", "16:30"],
+        ["Australia/Sydney", "2026-04-05", "02:30", "15:30"],
+        ["Australia/Sydney", "2026-04-05", "03:30", "17:30"],
+    ])("%s on %s: %s is %s UTC", (timeZone, date, time, utc) => {
+        expect(zonedUtcTime({ time, timeZone }, date)).toBe(utc);
+    });
+
+    // What a skipped time should give is undecided (tasks.md P65-T23): this pins only that it does not fail.
+    test("a time the clocks skipped still reads as a time of day", () => {
+        expect(zonedUtcTime({ time: "02:30", timeZone: "America/New_York" }, "2026-03-08")).toMatch(
+            /^\d\d:\d\d$/,
+        );
+    });
 });
 
 describe("people and files", () => {

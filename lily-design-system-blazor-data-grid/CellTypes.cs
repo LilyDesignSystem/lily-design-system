@@ -114,10 +114,23 @@ public static class CellTypes
         var seconds = parts.Length > 2 ? parts[2] : 0;
         var local = parts[0] * 60 + parts[1] + seconds / 60d;
         if (CivilDateOf(referenceDate) is not { } date) return local;
-        var guess = new DateTime(date.Year, date.Month, date.Day, parts[0], parts[1], seconds, DateTimeKind.Utc);
-        var offset = ZoneOffsetMinutes(z.TimeZone, guess);
+        // The stated local time read as UTC, then moved by the zone's offset at the true instant.
+        var wall = new DateTime(date.Year, date.Month, date.Day, parts[0], parts[1], seconds, DateTimeKind.Utc);
+        var offset = WallOffsetMinutes(z.TimeZone, wall);
         if (offset is null) return local;
-        return (guess - DateTime.UnixEpoch).TotalMinutes - offset.Value;
+        return (wall - DateTime.UnixEpoch).TotalMinutes - offset.Value;
+    }
+
+    /// <summary>
+    /// The offset in force when the zone's clocks showed <paramref name="wall"/> (a local date and time read as UTC). The offsets a day
+    /// either side are tried, and one counts only if it is the offset at the instant it gives. A time the clocks showed twice is the first
+    /// of the two. A time they skipped names no instant, and takes the offset found at <paramref name="wall"/> itself.
+    /// </summary>
+    private static double? WallOffsetMinutes(string timeZone, DateTime wall)
+    {
+        var near = new[] { -1, 0, 1 }.Select(days => ZoneOffsetMinutes(timeZone, wall.AddDays(days))).ToArray();
+        // The larger offset is the earlier instant.
+        return near.Where(o => o is not null && ZoneOffsetMinutes(timeZone, wall.AddMinutes(-o.Value)) == o).Max() ?? near[1];
     }
 
     /// <summary>A zoned time as the UTC time of day (<c>HH:mm</c>) at a reference date. Null without a valid reference date or value.</summary>

@@ -3009,9 +3009,11 @@ need a changelog entry; publishing waits for the maintainer.
       clock. Verify: the suites pass with the clock past that date; yesterday, today and tomorrow cases.
       Done 2026-12-04: the suites take a date a month ahead of the clock; the P65-T12 cases freeze the browser clock and cover
       yesterday, today and tomorrow in zones ahead of and behind UTC.
-- [ ] **P65-T14 `zonedUtcTime` is an hour out near a clock change.** Reproduced: 03:30 in New York on 2026-03-08 gives 08:30, not
+- [x] **P65-T14 `zonedUtcTime` is an hour out near a clock change.** Reproduced: 03:30 in New York on 2026-03-08 gives 08:30, not
       07:30 (grid order and the UTC export column). Take the offset at the instant that round-trips to the wall time; say what a skipped
       or repeated time does, and replace the code comment that accepts the error. Verify: both sides of each change.
+      Done 2026-12-05: `shared/cell-types.ts` and Blazor `CellTypes.cs`. A repeated time is the first of the two. A skipped time
+      is left as it was, and is P65-T23.
 - [ ] **P65-T15 The copied MongoDB filter loses a "not contains" term.** Reproduced: `{"name":{"$not":{}}}` (a `RegExp` through
       `JSON.stringify`). Use a form that survives JSON and keeps the case flag. Verify: from rule to copied text, with punctuation.
 - [ ] **P65-T16 SQL drops rows the local predicate keeps.** Reproduced: "name not equals" matches a null name in `toPredicate`,
@@ -3036,5 +3038,10 @@ need a changelog entry; publishing waits for the maintainer.
 - [ ] **P65-T22 The Gantt chart components also roll an impossible date over.** Not from the audit; read, not reproduced:
       found while doing T9. `parseISOToEpochDay` in `GanttChart.svelte` (and its ports) uses `Date.UTC` unchecked for moves,
       resizes, weekend shading and baseline variance. Verify: what each does with `2026-02-30` and with a year below 100.
+- [ ] **P65-T23 What should a skipped wall time do? (maintainer decision).** 02:30 in New York on 2026-03-08 never happened. The data
+      grid still orders and exports it with the offset found at that time read as UTC, so the result differs by zone (New York
+      gives 07:30 UTC, an hour after 01:30; London 01:30 on 2026-03-29 gives 00:30, which is 00:30 GMT). By the checked-arithmetic
+      rule this is bad input and no result should be invented: decide whether it is invalid in the cell, blank in the UTC column,
+      or something else.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.
