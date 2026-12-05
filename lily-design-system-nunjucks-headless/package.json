@@ -53,6 +53,8 @@
     "components/command/command-keys.js",
     "components/drill-nav/drill-nav.js",
     "components/drill-nav/drill-nav-controller.js",
+    "components/tooltip/tooltip.js",
+    "components/tooltip/tooltip-trigger.js",
     "components/menu/menu.js",
     "components/menu/menu-keys.js",
     "components/menu-bar/menu-bar.js",

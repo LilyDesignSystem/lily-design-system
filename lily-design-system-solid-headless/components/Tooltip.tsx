@@ -45,10 +45,11 @@
 //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 //   - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
 
-import { omit } from "solid-js";
+import { createSignal, omit, onSettled } from "solid-js";
 import { withDefaults } from "./defaults";
 import { usePopoverState } from "./Popover";
-import { warnMissingName } from "./dev-warning";
+import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { tooltipTrigger } from "./tooltip-trigger";
 
 export interface TooltipProps {
     class?: string;
@@ -58,15 +59,35 @@ export interface TooltipProps {
     visible?: boolean;
     /** Optional id for aria-describedby linking. */
     id?: string;
+    /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and `visible` is not read. */
+    triggerId?: string;
     [key: string]: unknown;
 }
 
 export default function Tooltip(props: TooltipProps) {
     const p = withDefaults({ class: "" as const, visible: false }, props);
-    const restProps = omit(p, "class", "label", "visible", "id");
+    const restProps = omit(p, "class", "label", "visible", "id", "triggerId");
     warnMissingName("Tooltip", p.label, p["aria-label"], p["aria-labelledby"]);
     const panelRef: { current: HTMLDivElement | null } = { current: null };
-    usePopoverState(panelRef, () => p.visible);
+    const [triggered, setTriggered] = createSignal(false);
+    usePopoverState(panelRef, () => (p.triggerId ? triggered() : p.visible));
+    onSettled(() => {
+        const id = p.triggerId;
+        const panel = panelRef.current;
+        if (!id || !panel) return;
+        const trigger = document.getElementById(id);
+        if (!trigger) {
+            warnMissingProp(
+                "Tooltip",
+                "trigger element",
+                undefined,
+                `Nothing has the id "${id}", so it never shows.`,
+            );
+            return;
+        }
+        const controller = tooltipTrigger(trigger, panel, { onChange: setTriggered });
+        return () => controller.destroy();
+    });
     return (
         <div
             class={`tooltip ${p.class}`}

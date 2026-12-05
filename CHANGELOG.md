@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- `tooltip`: give it its trigger's id (`triggerId`) and it shows on hover and keyboard focus, stays under the pointer and closes on Escape without closing a surrounding drawer, in every web catalog (tasks.md P67-T1).
 - Tools: a push from a git worktree no longer lets a test write to the repository's git config (tasks.md P66-T8).
 - Tools: `bin/new-component` now scaffolds the Solid, Web Components and Alpine components too (tasks.md P66-T6).
 - Assurance: the worked hazard log now covers the four safety faults fixed in the 2026-11-27 release, with affected and fixed versions; the conformance report and Core say their browsers are configured, not run (tasks.md P55-T7, P50-T7).

@@ -40,7 +40,7 @@ public abstract class ManualPopoverBase : ComponentBase, IAsyncDisposable
     [JSInvokable]
     public Task OnPopoverToggle(bool open) => Task.CompletedTask;
 
-    public async ValueTask DisposeAsync()
+    public virtual async ValueTask DisposeAsync()
     {
         if (_module is not null) await _module.DisposeAsync();
         _self?.Dispose();

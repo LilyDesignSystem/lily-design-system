@@ -217,6 +217,27 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/lib/ledger.ts",
         "lily-design-system-solid-examples/src/lib/ledger.ts",
     ],
+    # When a tooltip given its trigger's id is visible (tasks.md P67-T1).
+    "tooltip-trigger.ts": [
+        "lily-design-system-svelte-headless/components/tooltip-trigger.ts",
+        "lily-design-system-react-headless/components/tooltip-trigger.ts",
+        "lily-design-system-vue-headless/components/tooltip-trigger.ts",
+        "lily-design-system-solid-headless/components/tooltip-trigger.ts",
+        "lily-design-system-angular-headless/components/tooltip-trigger.ts",
+        "lily-design-system-web-components-headless/lib/tooltip-trigger.ts",
+        "lily-design-system-svelte-sveltekit-examples/src/lib/components/tooltip-trigger.ts",
+        "lily-design-system-react-next-examples/components/tooltip-trigger.ts",
+        "lily-design-system-vue-nuxt-examples/components/tooltip-trigger.ts",
+        "lily-design-system-angular-examples/src/app/components/tooltip-trigger.ts",
+    ],
+    "tooltip-trigger.test.ts": [
+        "lily-design-system-svelte-headless/components/tooltip-trigger.test.ts",
+        "lily-design-system-react-headless/components/tooltip-trigger.test.ts",
+        "lily-design-system-vue-headless/components/tooltip-trigger.test.ts",
+        "lily-design-system-solid-headless/components/tooltip-trigger.test.ts",
+        "lily-design-system-angular-headless/components/tooltip-trigger.spec.ts",  # Angular runs *.spec.ts
+        "lily-design-system-web-components-headless/lib/tooltip-trigger.test.ts",
+    ],
     # Drill navigation's behaviour, on the DOM (tasks.md P66).
     "drill-nav.ts": [
         "lily-design-system-svelte-headless/components/drill-nav.ts",
@@ -533,6 +554,12 @@ EXTRA_TARGETS = {
         "lily-design-system-html-headless/components/navigation-menu.html",
     ],
 }
+EXTRA_TARGETS["tooltip-trigger.ts"] += [
+    "lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js",
+    "lily-design-system-alpine-headless/tooltip-trigger.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Tooltip.razor.js",
+    "lily-design-system-html-headless/components/tooltip.html",
+]
 # .js targets that inline modules as marked regions rather than being whole-file copies: the HTML ListboxController
 # stays one classic-script-safe file (its wdio test injects it, bin/sync vendors it into the HTML example). A region target without its
 # markers is an error, never overwritten.

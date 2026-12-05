@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { shallowRef, useAttrs } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, useAttrs } from "vue";
 import { usePopoverState } from "./popover";
-import { warnMissingName } from "./dev-warning";
+import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger";
 // Tooltip component
 //
 // A headless tooltip that displays brief, contextual information when made
@@ -55,9 +56,12 @@ const props = withDefaults(
         label: string;
         /** Optional id for aria-describedby linking. */
         id?: string;
+        /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, and Escape dismisses it. */
+        triggerId?: string;
     }>(),
     {
         id: undefined,
+        triggerId: undefined,
     },
 );
 
@@ -66,6 +70,25 @@ warnMissingName("Tooltip", props.label, useAttrs()["aria-label"], useAttrs()["ar
 const visible = defineModel<boolean>("visible", { default: false });
 const panelEl = shallowRef<HTMLElement | null>(null);
 usePopoverState(panelEl, visible);
+
+let controller: TooltipTriggerController | undefined;
+onMounted(() => {
+    if (!props.triggerId || !panelEl.value) return;
+    const trigger = document.getElementById(props.triggerId);
+    if (!trigger) {
+        warnMissingProp(
+            "Tooltip",
+            "trigger element",
+            undefined,
+            `Nothing has the id "${props.triggerId}", so it never shows.`,
+        );
+        return;
+    }
+    controller = tooltipTrigger(trigger, panelEl.value, {
+        onChange: (next) => (visible.value = next),
+    });
+});
+onBeforeUnmount(() => controller?.destroy());
 </script>
 
 <template>

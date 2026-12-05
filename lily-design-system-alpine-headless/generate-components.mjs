@@ -301,26 +301,30 @@ const panel = () => document.querySelector(".popover-panel");`,
   </div>
 </span>`,
         test: `
-  it("is hidden until the trigger is focused", async () => {
-    await mount("tooltip");
+  it("is hidden until the trigger has focus", async () => {
+    await mount("tooltip"); await tick();
     expect(tip().hidden).toBe(true);
     expect(tip().getAttribute("role")).toBe("tooltip");
-    trigger().dispatchEvent(new FocusEvent("focus")); await tick();
+    trigger().focus(); await tick();
     expect(tip().hidden).toBe(false);
     expect(tip().getAttribute("aria-hidden")).toBe("false");
   });
   it("shows on hover and stays while the pointer is on the tooltip", async () => {
-    await mount("tooltip");
-    trigger().dispatchEvent(new MouseEvent("mouseenter")); await tick();
+    await mount("tooltip"); await tick();
+    trigger().dispatchEvent(new Event("pointerenter")); await tick();
     expect(tip().hidden).toBe(false);
-    trigger().dispatchEvent(new MouseEvent("mouseleave"));
-    tip().dispatchEvent(new MouseEvent("mouseenter")); await tick();
+    trigger().dispatchEvent(new Event("pointerleave"));
+    tip().dispatchEvent(new Event("pointerenter"));
+    await new Promise((resolve) => setTimeout(resolve, 150));
     expect(tip().hidden).toBe(false);
+    tip().dispatchEvent(new Event("pointerleave"));
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    expect(tip().hidden).toBe(true);
   });
   it("is dismissed by Escape without moving focus", async () => {
-    await mount("tooltip");
-    trigger().focus();
-    trigger().dispatchEvent(new FocusEvent("focus")); await tick();
+    await mount("tooltip"); await tick();
+    trigger().focus(); await tick();
+    expect(tip().hidden).toBe(false);
     trigger().dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await tick();
     expect(tip().hidden).toBe(true);
     expect(document.activeElement).toBe(trigger());

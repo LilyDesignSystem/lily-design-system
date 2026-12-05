@@ -1,15 +1,19 @@
 import {
+    afterNextRender,
     afterRenderEffect,
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     inject,
     input,
     OnInit,
+    signal,
     viewChild,
 } from "@angular/core";
 import { syncPopover } from "./Popover";
-import { warnMissingName } from "./dev-warning";
+import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger";
 
 /**
  * Tooltip — a small popup showing descriptive text on hover or focus
@@ -35,11 +39,34 @@ export class Tooltip implements OnInit {
 
     private readonly syncPanel = afterRenderEffect(() => {
         const el = this.panel()?.nativeElement;
-        if (el) syncPopover(el, this.visible());
+        if (el) syncPopover(el, this.triggerId() ? this.triggered() : this.visible());
     });
+    private readonly triggered = signal(false);
+    private controller: TooltipTriggerController | undefined;
+    private readonly attachTrigger = afterNextRender(() => {
+        const id = this.triggerId();
+        const panel = this.panel()?.nativeElement;
+        if (!id || !panel) return;
+        const trigger = document.getElementById(id);
+        if (!trigger) {
+            warnMissingProp(
+                "Tooltip",
+                "trigger element",
+                undefined,
+                `Nothing has the id "${id}", so it never shows.`,
+            );
+            return;
+        }
+        this.controller = tooltipTrigger(trigger, panel, {
+            onChange: (next) => this.triggered.set(next),
+        });
+    });
+    private readonly detach = inject(DestroyRef).onDestroy(() => this.controller?.destroy());
     readonly label = input<string>("");
     readonly visible = input<boolean>(false);
     readonly id = input<string>("");
+    /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and visible is not read. */
+    readonly triggerId = input<string>("");
     readonly className = input<string>("");
 
     ngOnInit(): void {

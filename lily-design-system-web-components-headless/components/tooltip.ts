@@ -29,15 +29,19 @@
 
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
+import { tooltipTrigger, type TooltipTriggerController } from "../lib/tooltip-trigger.js";
 
-const HANDLED = new Set(["label", "visible", "id"]);
+const HANDLED = new Set(["label", "visible", "id", "trigger-id"]);
 
 export class Tooltip extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "visible", "id"];
+        return ["label", "visible", "id", "trigger-id"];
     }
 
     #tooltip: HTMLDivElement | null = null;
+    #controller: TooltipTriggerController | undefined;
+    #attached: string | null = null;
+    #triggered = false;
 
     connectedCallback(): void {
         if (!this.#tooltip) {
@@ -49,9 +53,40 @@ export class Tooltip extends HTMLElement {
             this.#tooltip = tooltip;
         }
         this.#sync();
+        // The trigger may come after this element in the document: look once parsing has gone on.
+        queueMicrotask(() => this.#attach());
     }
 
-    attributeChangedCallback(): void {
+    disconnectedCallback(): void {
+        this.#controller?.destroy();
+        this.#controller = undefined;
+        this.#attached = null;
+        this.#triggered = false;
+    }
+
+    #attach(): void {
+        const id = this.getAttribute("trigger-id");
+        if (!this.#tooltip || !this.isConnected || id === this.#attached) return;
+        this.#controller?.destroy();
+        this.#controller = undefined;
+        this.#triggered = false;
+        this.#attached = id;
+        const trigger = id ? document.getElementById(id) : null;
+        if (trigger) {
+            this.#controller = tooltipTrigger(trigger, this.#tooltip, {
+                onChange: (next) => {
+                    this.#triggered = next;
+                    this.#sync();
+                },
+            });
+        } else if (id) {
+            console.warn(`[Lily] lily-tooltip: nothing has the id "${id}", so it never shows.`);
+        }
+        this.#sync();
+    }
+
+    attributeChangedCallback(name?: string): void {
+        if (name === "trigger-id") this.#attach();
         this.#sync();
     }
 
@@ -67,6 +102,9 @@ export class Tooltip extends HTMLElement {
             tooltip.id = id;
             this.removeAttribute("id");
         }
-        syncManualPopover(tooltip, this.hasAttribute("visible"));
+        const shown = this.hasAttribute("trigger-id")
+            ? this.#triggered
+            : this.hasAttribute("visible");
+        syncManualPopover(tooltip, shown);
     }
 }

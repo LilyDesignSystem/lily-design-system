@@ -15,6 +15,7 @@ import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-t
 import { drillController } from "./drill-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
+import { tooltipTrigger } from "./tooltip-trigger.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -488,26 +489,24 @@ export default function lily(Alpine) {
         },
     }));
 
-    // Tooltip: shows on hover and keyboard focus, Escape dismisses (WCAG 1.4.13).
+    // Tooltip: shows on the trigger's hover and keyboard focus, stays while the pointer is on it, Escape dismisses
+    // (WCAG 1.4.13). The behaviour is tooltip-trigger.js (shared/tooltip-trigger.ts).
     Alpine.data("lilyTooltip", () => ({
         visible: false,
-        trigger: {
-            "@mouseenter"() {
-                this.visible = true;
-            },
-            "@mouseleave"() {
-                this.visible = false;
-            },
-            "@focus"() {
-                this.visible = true;
-            },
-            "@blur"() {
-                this.visible = false;
-            },
-            "@keydown.escape"() {
-                this.visible = false;
-            },
+        init() {
+            this.$nextTick(() => {
+                const trigger = this.$root.querySelector('[x-bind="trigger"]');
+                const tooltip = this.$root.querySelector('[x-bind="tooltip"]');
+                if (!trigger || !tooltip) return;
+                this._tooltip = tooltipTrigger(trigger, tooltip, {
+                    onChange: (visible) => (this.visible = visible),
+                });
+            });
         },
+        destroy() {
+            this._tooltip?.destroy();
+        },
+        trigger: {},
         tooltip: {
             role: "tooltip",
             ":aria-hidden"() {
@@ -515,12 +514,6 @@ export default function lily(Alpine) {
             },
             ":hidden"() {
                 return !this.visible;
-            },
-            "@mouseenter"() {
-                this.visible = true;
-            },
-            "@mouseleave"() {
-                this.visible = false;
             },
         },
     }));

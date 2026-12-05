@@ -17,7 +17,9 @@
 - Shown and hidden with the Popover API (the `hidden` attribute where it is missing)
 - Supports two-way binding on the `visible` prop
 - It renders its `label` and no children: put the trigger beside it, not inside it, and give the trigger `aria-describedby`
-- The consumer is responsible for managing visibility (e.g., on hover/focus of a trigger element)
+- With `triggerId`, the tooltip manages its own visibility: it shows on the trigger's pointer entry and keyboard focus, stays while the pointer is on the tooltip itself, hides when both are left, and Escape dismisses it until they are left and entered again (WCAG 1.4.13); a touch does not show it. The behaviour is `shared/tooltip-trigger.ts`
+- Without `triggerId`, the consumer manages visibility, as before
+- It does not set `aria-describedby` or any name on the trigger: the consumer does, so that a tooltip repeating the trigger's name can be left unlinked
 - The `id` prop enables linking the tooltip to its trigger element via `aria-describedby`
 - Spreads `restProps` onto the div element for consumer extensibility
 
@@ -28,13 +30,16 @@
 
 ## Keyboard
 
-- Escape: The consumer should hide the tooltip when Escape is pressed (not built into the component; must be handled by the consumer)
+- Escape: with `triggerId`, hides a showing tooltip and is spent on it, so a surrounding dialog or drawer stays open until the next Escape. Without `triggerId`, the consumer hides it
+- Tab: with `triggerId`, focusing the trigger by keyboard shows it and leaving the trigger hides it
 - The tooltip itself does not receive focus; it is a supplementary description for another element
 
 ## Props
 
 - `label`: string (required) -- the tooltip text content
-- `visible`: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown
+- `visible`: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown; with `triggerId` the component sets it, and in React and Solid, and in Angular, Web Components and Blazor, it is not read
+- `triggerId`: string (default: undefined) -- id of the trigger element, which must be in the document when the tooltip is. Web Components: `trigger-id`. Nunjucks: the `trigger` param, wired by `autoInit()` from `components/tooltip/tooltip.js`. HTML: `data-lily-tooltip-trigger` on the tooltip. Alpine: `x-data="lilyTooltip()"` does it
+- Delay: with `triggerId` it shows at once and hides 100 ms after the pointer leaves, time to cross to the tooltip; both are fixed
 - `id`: string (default: undefined) -- optional id for linking to a trigger element via `aria-describedby`
 - `...restProps`: unknown -- additional attributes spread onto the tooltip div
 
@@ -43,7 +48,7 @@
 - Decision: native
 - Uses: div role="tooltip" popover="manual" shown from the visible state
 - Could use: CSS anchor positioning (consumer sets position-anchor); popover="hint" and interestfor later
-- Notes: P16-T4 (2026-10-31): in Svelte, React, Vue, HTML, Alpine and Web Components, and Angular and Blazor, always rendered with popover="manual". Nunjucks keeps the hidden attribute: its macros render the state on the server and have no script to call showPopover(), and a manual popover cannot be open in server-rendered HTML. Always rendered with popover="manual" and opened by the state through Popover/popover.ts, with the hidden attribute where the Popover API is missing (jsdom, older engines). Top layer removes z-index and overflow clipping; Escape and light dismiss stay the consumer's. interestfor is Chromium-only (Chrome 142; Firefox and Safari none in MDN BCD 2026-10-29) and popover="hint" is not Baseline, so hover and focus stay hand-rolled for now (WCAG 1.4.13 hoverable/dismissable).
+- Notes: P16-T4 (2026-10-31): in Svelte, React, Vue, HTML, Alpine and Web Components, and Angular and Blazor, always rendered with popover="manual". Nunjucks keeps the hidden attribute: its macros render the state on the server and have no script to call showPopover(), and a manual popover cannot be open in server-rendered HTML. Always rendered with popover="manual" and opened by the state through Popover/popover.ts, with the hidden attribute where the Popover API is missing (jsdom, older engines). Top layer removes z-index and overflow clipping; Escape and light dismiss stay the consumer's. interestfor is Chromium-only (Chrome 142; Firefox and Safari none in MDN BCD 2026-10-29) and popover="hint" is not Baseline, so hover and focus stay hand-rolled for now (WCAG 1.4.13 hoverable/dismissable); P67-T1 (2026-12-05) moved that hand-rolled part into the component, as the optional triggerId.
 - Source: `spec/competitive-position/native-primitives.tsv` (P16-T4)
 
 ## Acceptance Criteria

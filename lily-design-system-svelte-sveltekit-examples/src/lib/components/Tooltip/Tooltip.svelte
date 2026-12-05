@@ -46,14 +46,16 @@
     //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
     //   - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
 
-    import { warnMissingName } from "../dev-warning";
+    import { warnMissingName, warnMissingProp } from "../dev-warning";
     import { popoverState } from "../Popover/popover.js";
+    import { tooltipTrigger } from "../tooltip-trigger.js";
 
     let {
         class: className = "",
         label,
         visible = $bindable(false),
         id = undefined,
+        triggerId = undefined,
         ...restProps
     }: {
         /** Tooltip text content. */
@@ -62,16 +64,38 @@
         visible?: boolean;
         /** Optional id for aria-describedby linking. */
         id?: string;
+        /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, and Escape dismisses it. */
+        triggerId?: string;
         [key: string]: unknown;
     } = $props();
 
     $effect(() =>
         warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
+
+    let node: HTMLDivElement;
+    $effect(() => {
+        if (!triggerId) return;
+        const trigger = document.getElementById(triggerId);
+        if (!trigger) {
+            warnMissingProp(
+                "Tooltip",
+                "trigger element",
+                undefined,
+                `Nothing has the id "${triggerId}", so it never shows.`,
+            );
+            return;
+        }
+        const controller = tooltipTrigger(trigger, node, {
+            onChange: (next) => (visible = next),
+        });
+        return () => controller.destroy();
+    });
 </script>
 
 <!-- Tooltip.svelte -->
 <div
+    bind:this={node}
     class={`tooltip ${className}`}
     role="tooltip"
     popover="manual"

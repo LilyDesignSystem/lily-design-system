@@ -13,12 +13,15 @@
     "`id={id}` -- used with `aria-describedby` on the trigger element to create an accessible association between the trigger and the tooltip"
   ],
   "keyboard": [
-    "Escape: The consumer should hide the tooltip when Escape is pressed (not built into the component; must be handled by the consumer)",
+    "Escape: with `triggerId`, hides a showing tooltip and is spent on it, so a surrounding dialog or drawer stays open until the next Escape. Without `triggerId`, the consumer hides it",
+    "Tab: with `triggerId`, focusing the trigger by keyboard shows it and leaving the trigger hides it",
     "The tooltip itself does not receive focus; it is a supplementary description for another element"
   ],
   "props": [
     "`label`: string (required) -- the tooltip text content",
-    "`visible`: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown",
+    "`visible`: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown; with `triggerId` the component sets it, and in React and Solid, and in Angular, Web Components and Blazor, it is not read",
+    "`triggerId`: string (default: undefined) -- id of the trigger element, which must be in the document when the tooltip is. Web Components: `trigger-id`. Nunjucks: the `trigger` param, wired by `autoInit()` from `components/tooltip/tooltip.js`. HTML: `data-lily-tooltip-trigger` on the tooltip. Alpine: `x-data=\"lilyTooltip()\"` does it",
+    "Delay: with `triggerId` it shows at once and hides 100 ms after the pointer leaves, time to cross to the tooltip; both are fixed",
     "`id`: string (default: undefined) -- optional id for linking to a trigger element via `aria-describedby`",
     "`...restProps`: unknown -- additional attributes spread onto the tooltip div"
   ],

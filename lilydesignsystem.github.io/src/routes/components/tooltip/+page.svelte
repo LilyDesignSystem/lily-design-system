@@ -88,13 +88,16 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Escape: The consumer should hide the tooltip when Escape is pressed (not built into the component; must be handled by the consumer)</li>
+      <li>Escape: with <code>triggerId</code>, hides a showing tooltip and is spent on it, so a surrounding dialog or drawer stays open until the next Escape. Without <code>triggerId</code>, the consumer hides it</li>
+      <li>Tab: with <code>triggerId</code>, focusing the trigger by keyboard shows it and leaving the trigger hides it</li>
       <li>The tooltip itself does not receive focus; it is a supplementary description for another element</li>
     </ul>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- the tooltip text content</li>
-      <li><code>visible</code>: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown</li>
+      <li><code>visible</code>: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown; with <code>triggerId</code> the component sets it, and in React and Solid, and in Angular, Web Components and Blazor, it is not read</li>
+      <li><code>triggerId</code>: string (default: undefined) -- id of the trigger element, which must be in the document when the tooltip is. Web Components: <code>trigger-id</code>. Nunjucks: the <code>trigger</code> param, wired by <code>autoInit()</code> from <code>components/tooltip/tooltip.js</code>. HTML: <code>data-lily-tooltip-trigger</code> on the tooltip. Alpine: <code>x-data="lilyTooltip()"</code> does it</li>
+      <li>Delay: with <code>triggerId</code> it shows at once and hides 100 ms after the pointer leaves, time to cross to the tooltip; both are fixed</li>
       <li><code>id</code>: string (default: undefined) -- optional id for linking to a trigger element via <code>aria-describedby</code></li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the tooltip div</li>
     </ul>

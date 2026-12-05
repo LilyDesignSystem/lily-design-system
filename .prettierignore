@@ -123,3 +123,8 @@ shared/reports/
 
 # SwiftPM build output
 **/.build
+# Generated from shared/tooltip-trigger.ts by bin/sync-shared-modules (tasks.md P67-T1).
+lily-design-system-alpine-headless/tooltip-trigger.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Tooltip.razor.js
+lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js
+lily-design-system-html-headless/components/tooltip.html

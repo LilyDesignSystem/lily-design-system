@@ -11568,7 +11568,8 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
-        "@lily/popover"
+        "@lily/popover",
+        "@lily/tooltip-trigger-utils"
       ],
       "categories": [
         "content"
@@ -11578,6 +11579,20 @@
           "path": "lily-design-system-react-headless/components/Tooltip.tsx",
           "type": "registry:component",
           "target": "@components/lily/Tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-trigger-utils",
+      "type": "registry:lib",
+      "title": "tooltip-trigger.ts",
+      "description": "Shared helper module tooltip-trigger.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/tooltip-trigger.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/tooltip-trigger.ts"
         }
       ]
     },

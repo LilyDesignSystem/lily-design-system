@@ -50,6 +50,7 @@
     "lily-alpine.js",
     "amount-text.js",
     "drill-nav.js",
+    "tooltip-trigger.js",
     "menu-keys.js",
     "widget-keys.js",
     "page-check.js",

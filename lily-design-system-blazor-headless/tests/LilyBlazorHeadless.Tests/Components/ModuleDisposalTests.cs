@@ -21,6 +21,7 @@ public class ModuleDisposalTests : TestContext
         ["ContentsNav"] = "attaches only with Spy",
         ["Drawer"] = "calls open, not attach, and only when opened",
         ["Combobox"] = "attaches the Popover module and attachDotNet",
+        ["Tooltip"] = "attaches its trigger module only with TriggerId",
         ["NavigationMenu"] = "attaches only with overflow navigation",
     };
 

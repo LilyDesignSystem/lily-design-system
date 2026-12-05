@@ -1,16 +1,20 @@
 @namespace LilyBlazorHeadless.Components
 @inherits ManualPopoverBase
+@using Microsoft.JSInterop
+@inject IJSRuntime TriggerJS
 
 @*
     Tooltip component
     a small popup showing descriptive text on hover or focus
 
-    Always rendered with popover="manual" and shown from Visible. The consumer's trigger sets Visible on hover and
-    focus, and points aria-describedby at Id.
+    Always rendered with popover="manual". With TriggerId, Tooltip.razor.js (generated from shared/tooltip-trigger.ts)
+    shows it on the trigger's hover and keyboard focus, and Escape dismisses it. Without it, the consumer's trigger sets
+    Visible. Either way the trigger points aria-describedby at Id.
 
     Parameters:
         Label — string, required. The tooltip's text.
-        Visible — bool. The consumer owns it.
+        Visible — bool. The consumer owns it. Not read when TriggerId is set.
+        TriggerId — string, optional. The trigger's id.
         Id — string, optional.
         CssClass, AdditionalAttributes (spread onto the root).
 *@
@@ -24,5 +28,37 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
-    protected override bool Shown => Visible;
+    /// <summary>Id of the trigger. When set, hover, keyboard focus and Escape on it show and hide the tooltip.</summary>
+    [Parameter] public string? TriggerId { get; set; }
+
+    protected override bool Shown => string.IsNullOrEmpty(TriggerId) && Visible;
+
+    /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Tooltip.razor.js";
+
+    private IJSObjectReference? _triggerModule;
+    private IJSObjectReference? _trigger;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+        if (!firstRender || string.IsNullOrEmpty(TriggerId)) return;
+        _triggerModule = await TriggerJS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        _trigger = await _triggerModule.InvokeAsync<IJSObjectReference>("attach", Root, TriggerId);
+    }
+
+    public override async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_trigger is not null)
+            {
+                await _trigger.InvokeVoidAsync("dispose");
+                await _trigger.DisposeAsync();
+            }
+            if (_triggerModule is not null) await _triggerModule.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        await base.DisposeAsync();
+    }
 }

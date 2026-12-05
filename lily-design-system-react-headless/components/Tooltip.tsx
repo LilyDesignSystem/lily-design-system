@@ -47,7 +47,8 @@
 
 import React from "react";
 import { usePopoverState } from "./Popover";
-import { warnMissingName } from "./dev-warning";
+import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { tooltipTrigger } from "./tooltip-trigger";
 
 export interface TooltipProps {
     className?: string;
@@ -57,6 +58,8 @@ export interface TooltipProps {
     visible?: boolean;
     /** Optional id for aria-describedby linking. */
     id?: string;
+    /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, Escape dismisses it, and `visible` is not read. */
+    triggerId?: string;
     [key: string]: unknown;
 }
 
@@ -65,11 +68,32 @@ export default function Tooltip({
     label,
     visible = false,
     id = undefined,
+    triggerId = undefined,
     ...restProps
 }: TooltipProps) {
     warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const panelRef = React.useRef<HTMLDivElement>(null);
-    usePopoverState(panelRef, visible);
+    const [triggered, setTriggered] = React.useState(false);
+    React.useEffect(() => {
+        const panel = panelRef.current;
+        if (!triggerId || !panel) return;
+        const trigger = document.getElementById(triggerId);
+        if (!trigger) {
+            warnMissingProp(
+                "Tooltip",
+                "trigger element",
+                undefined,
+                `Nothing has the id "${triggerId}", so it never shows.`,
+            );
+            return;
+        }
+        const controller = tooltipTrigger(trigger, panel, { onChange: setTriggered });
+        return () => {
+            controller.destroy();
+            setTriggered(false);
+        };
+    }, [triggerId]);
+    usePopoverState(panelRef, triggerId ? triggered : visible);
     return (
         <div
             className={`tooltip ${className}`}

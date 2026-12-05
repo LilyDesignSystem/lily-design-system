@@ -3189,3 +3189,32 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
 - [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.
+
+## Phase 67 — Rail navigation (2026-12-05)
+
+The user's request of 2026-12-05. A developer declares each destination once (URL, label, icon or initials, current page),
+and it works as an expanded sidebar, a folded icon rail and a labelled list in the existing `drawer`, with no focus
+handler, tooltip handler or second list of their own. Routing, breakpoints, saved preferences, search logic and status
+counts stay with the application. `navigation-menu`'s "Icon navigation rail" guidance (another session's, uncommitted
+when this was written) should point here once these exist.
+
+- [x] **P67-T1 Tooltip trigger.** `tooltip` takes the id of its trigger and then handles pointer entry, keyboard focus, hover
+      over the tooltip itself and Escape (WCAG 1.4.13: dismissible, hoverable, persistent), in a shared module. Verify: each of
+      the four, and that Escape does not also close a surrounding drawer.
+      **Done 2026-12-05:** `shared/tooltip-trigger.ts`, optional `triggerId` in the ten web catalogs; unit tests in each library
+      but HTML, and a browser run of the HTML snippet inside a modal `<dialog>` in Chromium, Firefox and WebKit (not a
+      committed test). Alpine's `lilyTooltip` now uses it, so its hide has the 100 ms grace and its Escape stops there.
+- [ ] **P67-T2 `rail-nav`.** A named `<nav>`, expanded or compact, with a fold button that keeps focus, consumer-supplied
+      "Expand navigation" and "Collapse navigation" words, the state exposed to theme CSS, and an `expanded` the application
+      can control. Verify: focus stays on the button; the application can set the state.
+- [ ] **P67-T3 `rail-link`.** One native link in both states (so open-in-new-tab works), `href`, full label, icon or
+      initials, current flag. Compact: the full accessible name stays and the label shows on hover or focus. Verify: name and
+      role in both states; `aria-current`.
+- [ ] **P67-T4 Themes.** A shared rail section in the 65 themes, right-to-left and reduced motion included, with
+      `bin/check-theme` holding it.
+- [ ] **P67-T5 One responsive example** (SvelteKit first): one destination list as sidebar, rail and, narrow, inside
+      `drawer`; a search icon that expands the rail and puts the caret in the search field in one action. Verify: a browser
+      test of the whole trip, keyboard included, at desktop and 320px, with axe.
+- [ ] **P67-T6 The other web libraries.** React, Vue, Angular, Solid, Web Components, HTML, Nunjucks, Alpine, Blazor.
+      Verify: each library's tests and `bin/test`.
+- [ ] **P67-T7 Screen readers (needs a person).**
