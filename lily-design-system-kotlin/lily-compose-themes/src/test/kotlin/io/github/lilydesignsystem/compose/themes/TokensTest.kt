@@ -37,6 +37,19 @@ class TokensTest {
         }
     }
 
+    // The high-contrast themes promise 7:1 on every text pair (WCAG 1.4.6).
+    @Test fun highContrastPairsAndLinkReachAAA() {
+        for (theme in listOf(LilyTokens.lightHighContrast, LilyTokens.darkHighContrast)) {
+            val links = listOf(
+                "link on base-100" to (theme.link to theme.base100), "link on base-200" to (theme.link to theme.base200),
+            )
+            for ((name, pair) in pairs(theme) + links) {
+                val ratio = contrast(pair.first, pair.second)
+                assertTrue("${theme.slug} $name: $ratio", ratio >= 7)
+            }
+        }
+    }
+
     @Test fun theLinkColourReachesAAOnTheBaseSurfacesInEveryTheme() {
         for (theme in LilyTokens.all) {
             for (surface in listOf(theme.base100, theme.base200)) {
@@ -58,7 +71,7 @@ class TokensTest {
     @Test fun everyNamedThemeIsInTheList() {
         val named = listOf(
             LilyTokens.light, LilyTokens.dark, LilyTokens.nhsEnglandPatients, LilyTokens.govUk, LilyTokens.uswds,
-            LilyTokens.japanDigitalAgency,
+            LilyTokens.japanDigitalAgency, LilyTokens.lightHighContrast, LilyTokens.darkHighContrast,
         )
         assertEquals(named, LilyTokens.all)
     }

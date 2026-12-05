@@ -206,8 +206,66 @@ public sealed record LilyTokens(
         8.0,
         1.0);
 
+    /// <summary>themes/light-high-contrast.css</summary>
+    public static readonly LilyTokens LightHighContrast = new(
+        "light-high-contrast",
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#F5F5F5"),
+        Color.FromArgb("#DEDEDE"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#051D94"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#71007A"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#004B4C"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#0B0B0B"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#00477B"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#004C1A"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#FBD530"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#9E0000"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#000008"),
+        4.0,
+        4.0,
+        4.0,
+        2.0);
+
+    /// <summary>themes/dark-high-contrast.css</summary>
+    public static readonly LilyTokens DarkHighContrast = new(
+        "dark-high-contrast",
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#090909"),
+        Color.FromArgb("#1F1F1F"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#80CAFF"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#FF9DEA"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#60EAE2"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#292929"),
+        Color.FromArgb("#FFFFFF"),
+        Color.FromArgb("#78D0FF"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#74E791"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#FFDC3A"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#FF8079"),
+        Color.FromArgb("#000000"),
+        Color.FromArgb("#E7F5FF"),
+        4.0,
+        4.0,
+        4.0,
+        2.0);
+
     /// <summary>Every generated theme, in the order above.</summary>
-    public static readonly IReadOnlyList<LilyTokens> All = [Light, Dark, NhsEnglandPatients, GovUk, Uswds, JapanDigitalAgency];
+    public static readonly IReadOnlyList<LilyTokens> All = [Light, Dark, NhsEnglandPatients, GovUk, Uswds, JapanDigitalAgency, LightHighContrast, DarkHighContrast];
 
     /// <summary>The colours and sizes by resource key (<c>lily-color-primary</c>, <c>lily-radius-box</c>), for a ResourceDictionary.</summary>
     public IReadOnlyDictionary<string, object> Resources() => new Dictionary<string, object>

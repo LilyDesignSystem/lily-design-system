@@ -2205,6 +2205,9 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
       component's semantics; `PlainDecoration` by default) and `LilyTheme(tokens) { }` in `lily-compose-themes`, tested to keep
       every component's semantics in every theme, with the rails drawn under Robolectric's native graphics. Not yet:
       high-contrast variants.)_
+      _(2026-12-05: the high-contrast pair (`lightHighContrast`, `darkHighContrast`, from the web's `light-high-contrast` and
+      `dark-high-contrast` tokens) is generated for Swift, Kotlin and MAUI, eight themes in all, with every colour pair and
+      the link tested at 7:1 in all three. An app chooses them itself: nothing follows the system's contrast setting yet.)_
 - [ ] **P43-T6 Label packs as mobile resources.** A copy of `shared/label-packs/*.json` in each mobile package's resources,
       kept by `bin/sync-shared-modules`, with a loader in Swift and Kotlin; optionally generated `.xcstrings` and `strings.xml`.
       A key a pack lacks stays unset, never another language.

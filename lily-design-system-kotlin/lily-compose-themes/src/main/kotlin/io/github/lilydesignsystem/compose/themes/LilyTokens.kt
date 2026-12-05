@@ -213,8 +213,66 @@ public data class LilyTokens(
             radiusBox = 8.0.dp,
             borderBorder = 1.0.dp,
         )
+        /** themes/light-high-contrast.css */
+        public val lightHighContrast: LilyTokens = LilyTokens(
+            slug = "light-high-contrast",
+            base100 = Color(0xFFFFFFFF),
+            base200 = Color(0xFFF5F5F5),
+            base300 = Color(0xFFDEDEDE),
+            baseContent = Color(0xFF000000),
+            primary = Color(0xFF051D94),
+            primaryContent = Color(0xFFFFFFFF),
+            secondary = Color(0xFF71007A),
+            secondaryContent = Color(0xFFFFFFFF),
+            accent = Color(0xFF004B4C),
+            accentContent = Color(0xFFFFFFFF),
+            neutral = Color(0xFF0B0B0B),
+            neutralContent = Color(0xFFFFFFFF),
+            info = Color(0xFF00477B),
+            infoContent = Color(0xFFFFFFFF),
+            success = Color(0xFF004C1A),
+            successContent = Color(0xFFFFFFFF),
+            warning = Color(0xFFFBD530),
+            warningContent = Color(0xFF000000),
+            error = Color(0xFF9E0000),
+            errorContent = Color(0xFFFFFFFF),
+            link = Color(0xFF000008),
+            radiusSelector = 4.0.dp,
+            radiusField = 4.0.dp,
+            radiusBox = 4.0.dp,
+            borderBorder = 2.0.dp,
+        )
+        /** themes/dark-high-contrast.css */
+        public val darkHighContrast: LilyTokens = LilyTokens(
+            slug = "dark-high-contrast",
+            base100 = Color(0xFF000000),
+            base200 = Color(0xFF090909),
+            base300 = Color(0xFF1F1F1F),
+            baseContent = Color(0xFFFFFFFF),
+            primary = Color(0xFF80CAFF),
+            primaryContent = Color(0xFF000000),
+            secondary = Color(0xFFFF9DEA),
+            secondaryContent = Color(0xFF000000),
+            accent = Color(0xFF60EAE2),
+            accentContent = Color(0xFF000000),
+            neutral = Color(0xFF292929),
+            neutralContent = Color(0xFFFFFFFF),
+            info = Color(0xFF78D0FF),
+            infoContent = Color(0xFF000000),
+            success = Color(0xFF74E791),
+            successContent = Color(0xFF000000),
+            warning = Color(0xFFFFDC3A),
+            warningContent = Color(0xFF000000),
+            error = Color(0xFFFF8079),
+            errorContent = Color(0xFF000000),
+            link = Color(0xFFE7F5FF),
+            radiusSelector = 4.0.dp,
+            radiusField = 4.0.dp,
+            radiusBox = 4.0.dp,
+            borderBorder = 2.0.dp,
+        )
 
         /** Every generated theme, in the order above. */
-        public val all: List<LilyTokens> = listOf(light, dark, nhsEnglandPatients, govUk, uswds, japanDigitalAgency)
+        public val all: List<LilyTokens> = listOf(light, dark, nhsEnglandPatients, govUk, uswds, japanDigitalAgency, lightHighContrast, darkHighContrast)
     }
 }

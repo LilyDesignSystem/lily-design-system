@@ -43,6 +43,16 @@ private func pairs(_ t: LilyTokens) -> [(String, Color, Color)] {
     }
 }
 
+@Test func highContrastPairsAndLinkReachAAA() {
+    // The high-contrast themes promise 7:1 on every text pair (WCAG 1.4.6).
+    for theme in [LilyTokens.lightHighContrast, .darkHighContrast] {
+        let links = [("link on base-100", theme.link, theme.base100), ("link on base-200", theme.link, theme.base200)]
+        for (name, text, fill) in pairs(theme) + links {
+            #expect(contrast(text, fill) >= 7, "\(theme.slug) \(name): \(contrast(text, fill))")
+        }
+    }
+}
+
 @Test func theLinkTintReachesAAOnTheBaseSurfacesInEveryTheme() {
     // lilyTheme tints buttons and links with the link colour, drawn as text on base-100 and base-200 (the web's gate).
     for theme in LilyTokens.all {

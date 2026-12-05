@@ -212,7 +212,63 @@ extension LilyTokens {
         radiusField: 8.0,
         radiusBox: 8.0,
         borderBorder: 1.0)
+    /// themes/light-high-contrast.css
+    public static let lightHighContrast = LilyTokens(
+        slug: "light-high-contrast",
+        base100: Color(lilyHex: 0xFFFFFF),
+        base200: Color(lilyHex: 0xF5F5F5),
+        base300: Color(lilyHex: 0xDEDEDE),
+        baseContent: Color(lilyHex: 0x000000),
+        primary: Color(lilyHex: 0x051D94),
+        primaryContent: Color(lilyHex: 0xFFFFFF),
+        secondary: Color(lilyHex: 0x71007A),
+        secondaryContent: Color(lilyHex: 0xFFFFFF),
+        accent: Color(lilyHex: 0x004B4C),
+        accentContent: Color(lilyHex: 0xFFFFFF),
+        neutral: Color(lilyHex: 0x0B0B0B),
+        neutralContent: Color(lilyHex: 0xFFFFFF),
+        info: Color(lilyHex: 0x00477B),
+        infoContent: Color(lilyHex: 0xFFFFFF),
+        success: Color(lilyHex: 0x004C1A),
+        successContent: Color(lilyHex: 0xFFFFFF),
+        warning: Color(lilyHex: 0xFBD530),
+        warningContent: Color(lilyHex: 0x000000),
+        error: Color(lilyHex: 0x9E0000),
+        errorContent: Color(lilyHex: 0xFFFFFF),
+        link: Color(lilyHex: 0x000008),
+        radiusSelector: 4.0,
+        radiusField: 4.0,
+        radiusBox: 4.0,
+        borderBorder: 2.0)
+    /// themes/dark-high-contrast.css
+    public static let darkHighContrast = LilyTokens(
+        slug: "dark-high-contrast",
+        base100: Color(lilyHex: 0x000000),
+        base200: Color(lilyHex: 0x090909),
+        base300: Color(lilyHex: 0x1F1F1F),
+        baseContent: Color(lilyHex: 0xFFFFFF),
+        primary: Color(lilyHex: 0x80CAFF),
+        primaryContent: Color(lilyHex: 0x000000),
+        secondary: Color(lilyHex: 0xFF9DEA),
+        secondaryContent: Color(lilyHex: 0x000000),
+        accent: Color(lilyHex: 0x60EAE2),
+        accentContent: Color(lilyHex: 0x000000),
+        neutral: Color(lilyHex: 0x292929),
+        neutralContent: Color(lilyHex: 0xFFFFFF),
+        info: Color(lilyHex: 0x78D0FF),
+        infoContent: Color(lilyHex: 0x000000),
+        success: Color(lilyHex: 0x74E791),
+        successContent: Color(lilyHex: 0x000000),
+        warning: Color(lilyHex: 0xFFDC3A),
+        warningContent: Color(lilyHex: 0x000000),
+        error: Color(lilyHex: 0xFF8079),
+        errorContent: Color(lilyHex: 0x000000),
+        link: Color(lilyHex: 0xE7F5FF),
+        radiusSelector: 4.0,
+        radiusField: 4.0,
+        radiusBox: 4.0,
+        borderBorder: 2.0)
 
     /// Every generated theme, in the order above.
-    public static let all: [LilyTokens] = [light, dark, nhsEnglandPatients, govUk, uswds, japanDigitalAgency]
+    public static let all: [LilyTokens] = [light, dark, nhsEnglandPatients, govUk, uswds, japanDigitalAgency, lightHighContrast, darkHighContrast]
 }

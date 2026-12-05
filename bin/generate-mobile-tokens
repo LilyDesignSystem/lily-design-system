@@ -32,7 +32,8 @@ KOTLIN = os.path.join(
 MAUI = os.path.join(TOP, "lily-design-system-maui", "src", "LilyDesignSystem.Maui", "Themes", "LilyTokens.cs")
 
 # The first mobile themes (spec/apple-swift, advice 4): the two general-purpose ones, then public-sector references from
-# three countries, then one non-Anglophone public-sector theme. Add a slug here to ship another.
+# three countries, then one non-Anglophone public-sector theme, then the high-contrast pair (7:1 text). Add a slug here to
+# ship another.
 MOBILE_THEMES = [
     ("light", "light"),
     ("dark", "dark"),
@@ -40,6 +41,8 @@ MOBILE_THEMES = [
     ("govUk", "united-kingdom-government-digital-service"),
     ("uswds", "united-states-web-design-system"),
     ("japanDigitalAgency", "japan-digital-agency-design-system"),
+    ("lightHighContrast", "light-high-contrast"),
+    ("darkHighContrast", "dark-high-contrast"),
 ]
 
 COLOR_ROLES = [
