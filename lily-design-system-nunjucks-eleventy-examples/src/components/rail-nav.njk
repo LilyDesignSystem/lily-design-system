@@ -5,9 +5,14 @@ description: "a named navigation rail that folds to icons and expands again"
 ---
 
 {% from "components/rail-nav/macro.njk" import railNav %}
+{% from "components/rail-link/macro.njk" import railLink %}
 
 <h2>Default</h2>
-<p>{{ railNav({ text: "RailNav example", label: "RailNav example" }) }}</p>
+<div>
+{% call railNav({ label: "RailNav example", expandLabel: "Expand navigation", collapseLabel: "Collapse navigation" }) %}
+<ul><li>{{ railLink({ href: "#roadmaps", label: "Roadmaps", initials: "Ro" }) }}</li></ul>
+{% endcall %}
+</div>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
