@@ -122,14 +122,15 @@ export function railController(
     options: { onChange?: (expanded: boolean) => void } = {},
 ): RailController {
     const toggle = nav.querySelector<HTMLElement>(".rail-nav-toggle");
-    const revealed = Array.from(
+    // A loop, not flatMap: ng-packagr compiles the Angular package against an ES2018 library.
+    const revealed: ReturnType<typeof revealWhenCompact>[] = [];
+    for (const trigger of Array.from(
         nav.querySelectorAll<HTMLElement>(".rail-nav-toggle, .rail-link"),
-    ).flatMap((trigger) => {
+    )) {
         const tooltip = trigger.nextElementSibling as HTMLElement | null;
-        return tooltip?.matches(".rail-nav-tooltip, .rail-link-tooltip")
-            ? [revealWhenCompact(trigger, tooltip)]
-            : [];
-    });
+        if (tooltip?.matches(".rail-nav-tooltip, .rail-link-tooltip"))
+            revealed.push(revealWhenCompact(trigger, tooltip));
+    }
 
     function setExpanded(expanded: boolean): void {
         nav.setAttribute("data-state", expanded ? "expanded" : "compact");

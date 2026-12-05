@@ -234,6 +234,9 @@ fi
 # apostrophe. Use the raw $description in those contexts.
 desc_js="$(printf '%s' "$description" | sed -e "s/'/\\\\'/g")"
 
+# A double-quoted YAML scalar, for front matter: a description with ": " in it broke the Eleventy build (P67-T6).
+desc_yaml="\"$(printf '%s' "$description" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')\""
+
 if [ -n "$dry_run" ]; then
     echo "Dry run for '$slug' ($pascal): nothing will be written."
     new_dirs_for "$slug" "$pascal" | while IFS= read -r d; do
@@ -1129,7 +1132,7 @@ cat > "lily-design-system-nunjucks-eleventy-examples/src/components/$slug.njk" <
 ---
 layout: layouts/component-demo.njk
 title: $pascal
-description: $description
+description: $desc_yaml
 ---
 
 {% from "components/$slug/macro.njk" import $camel %}

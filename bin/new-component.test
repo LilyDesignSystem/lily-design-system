@@ -27,7 +27,7 @@ bin/new-component zz-probe-widget "probe" >/dev/null 2>&1 && fail "ran without -
 bin/new-component --purpose guess zz-probe-widget "probe" >/dev/null 2>&1 && fail "accepted an unknown purpose"
 test "$before" = "$(state)" || fail "a refused run wrote something"
 
-bin/new-component --purpose show zz-probe-widget "probe" >"$tmp/run.log" 2>&1 || true
+bin/new-component --purpose show zz-probe-widget 'probe: with a "colon"' >"$tmp/run.log" 2>&1 || true
 grep -q "^zz-probe-widget$(printf '\t')show\$" components-purposes.tsv || fail "no components-purposes.tsv row"
 grep -q "^zz-probe-widget$(printf '\t')" components-categories.tsv \
     || { cat "$tmp/run.log" >&2; fail "the categories were not generated"; }
@@ -36,6 +36,10 @@ for f in lily-design-system-solid-headless/components/ZzProbeWidget.tsx \
     lily-design-system-web-components-headless/components/zz-probe-widget.ts; do
     test -e "$f" || fail "no $f"
 done
+
+# Front matter is YAML: an unquoted ": " in a description broke the Eleventy build.
+grep -qF 'description: "probe: with a \"colon\""' lily-design-system-nunjucks-eleventy-examples/src/components/zz-probe-widget.njk \
+    || fail "the Eleventy page's description is not quoted"
 
 bin/new-component --revert zz-probe-widget >/dev/null || fail "--revert failed"
 test "$before" = "$(state)" || { git status --porcelain >&2; fail "--revert did not restore the tree"; }
