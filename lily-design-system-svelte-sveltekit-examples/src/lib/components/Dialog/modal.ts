@@ -8,6 +8,8 @@
 // Where `showModal` is missing (jsdom, very old browsers) the dialog falls back to the `open` attribute, which
 // keeps it visible and testable. Used as `use:modalDialog={modal}`.
 
+const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
     let modal = enabled;
     // Where focus was when the dialog opened. A native close() would hand focus back there, but Svelte takes the element
@@ -21,9 +23,14 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
             else node.setAttribute("open", "");
         }
         // A non-modal dialog gets no focus from the browser (Dialog renders it already `open`). Move it in, as React, Vue,
-        // Angular and Solid do, so Escape and Tab work from the first key press (tasks.md P50-T30): the element marked
-        // autofocus, else the dialog itself.
-        if (!modal) (node.querySelector?.<HTMLElement>("[autofocus]") ?? node).focus?.();
+        // Angular, Solid, Web Components and Blazor do, so Escape and Tab work from the first key press (tasks.md
+        // P50-T30): the element marked autofocus, else the first focusable one, else the dialog itself.
+        if (!modal && !node.contains?.(document.activeElement)) {
+            const first =
+                node.querySelector?.<HTMLElement>("[autofocus]") ??
+                node.querySelector?.<HTMLElement>(FOCUSABLE);
+            (first ?? node).focus?.();
+        }
     }
 
     function hide(): void {

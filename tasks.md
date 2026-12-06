@@ -2604,9 +2604,9 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the
       contract passes everywhere, and a test fails when a copy stops returning focus.
-- [ ] **P50-T30 Focus goes into a non-modal dialog when it opens.** With `modal={false}`, React, Vue,
+- [x] **P50-T30 Focus goes into a non-modal dialog when it opens.** With `modal={false}`, React, Vue,
       Angular and Solid move focus into the dialog; Svelte did not, so Escape did nothing until focus was moved there.
-      _(2026-12-06: maintainer decided yes, move focus in. Svelte done: `modalDialog` focuses the element marked `autofocus`, else the dialog, with a test. Open: check Web Components, HTML, Nunjucks, Alpine and Blazor, and write the rule into `components/dialog/AGENTS.md`.)_
+      _(2026-12-06: maintainer decided yes, move focus in. Svelte done: `modalDialog` focuses the element marked `autofocus`, else the dialog, with a test. Checked the same day: Web Components and Blazor already focus the first focusable element, else the dialog; Nunjucks (rendered in place on load), HTML (the consumer calls `show()`) and Alpine (modal only) have nothing to move. Svelte was then brought in line (it had skipped the first focusable element). The rule is in `components/dialog/AGENTS.md`.)_
 
 ### For the maintainer
 
