@@ -42,16 +42,42 @@ import {
     linkParts,
     resolveColumn,
     filesOf,
-    isZonedTime,
     peopleOf,
     personName,
     safeHref,
-    zonedUtcTime,
     type DataGridAggregate,
     type DataGridCellType,
     type DataGridOption,
     type DataGridPerson,
 } from "./cell-types";
+import {
+    clampRoving,
+    filterEntries as filterRows,
+    orderColumns,
+    pagePlan,
+    resolveSortKeys,
+    scrollToReveal,
+    sortEntries,
+    windowItems,
+} from "./data-grid-pipeline";
+import {
+    clampWidth,
+    moveColumnOrder,
+    nextSelection,
+    nextSort,
+    pinnedOffset,
+    toggled,
+} from "./data-grid-state";
+import { draftFor, heldValue, isEditableColumn, parseDraft, sameValue } from "./data-grid-editing";
+import { buildExportRows } from "./data-grid-export";
+import {
+    enterCell,
+    leaveCell,
+    markEntered,
+    normaliseWidgets,
+    WIDGET_SELECTOR,
+} from "./data-grid-cells";
+import { loadViewState, saveViewState } from "./data-grid-view-state";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 
@@ -442,10 +468,6 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
     className?: string;
 };
 
-/** What counts as a widget inside a cell: something a person can operate. */
-const WIDGET_SELECTOR =
-    'a[href], button, input, select, textarea, summary, [contenteditable="true"]';
-
 const MIN_COLUMN_WIDTH = 40;
 const RESIZE_STEP = 16;
 
@@ -607,17 +629,10 @@ export function DataGrid({
         defaultColumnOrder ?? [],
     );
     // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
-    const orderedColumns = React.useMemo(() => {
-        if (columnOrder.length === 0) return columns;
-        const rank = (id: string) => {
-            const i = columnOrder.indexOf(id);
-            return i === -1 ? columnOrder.length : i;
-        };
-        return columns
-            .map((c, i) => ({ c, i }))
-            .sort((a, b) => rank(a.c.id) - rank(b.c.id) || a.i - b.i)
-            .map((x) => x.c);
-    }, [columns, columnOrder]);
+    const orderedColumns = React.useMemo(
+        () => orderColumns(columns, columnOrder),
+        [columns, columnOrder],
+    );
     const visibleColumns = React.useMemo(
         () => orderedColumns.filter((c) => !hiddenColumnIds.has(c.id)),
         [orderedColumns, hiddenColumnIds],
@@ -691,16 +706,13 @@ export function DataGrid({
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
     // With a field chosen, every word must be in that field's cell.
     function filterEntries(text: string, field: string = filterField): Entry[] {
-        const terms = searchTerms(text);
-        if (terms.length === 0 && !rowFilter) return entries;
-        const index = terms.length > 0 ? searchIndex() : null;
-        const only = field ? filterableColumns.findIndex((c) => c.id === field) : -1;
-        const rowText = (i: number): string => (only >= 0 ? index![i][only] : index![i].join(" "));
-        return entries.filter(
-            (entry, i) =>
-                (!rowFilter || rowFilter(entry.row)) &&
-                (!index || terms.every((term) => rowText(i).includes(term))),
-        );
+        return filterRows(entries, {
+            terms: searchTerms(text),
+            index: searchIndex,
+            columnIds: filterableColumns.map((c) => c.id),
+            field,
+            rowFilter,
+        });
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -711,61 +723,26 @@ export function DataGrid({
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
     const sortKeys = React.useMemo(
-        () =>
-            [sort, ...thenBy]
-                .map((k) => ({
-                    column: columns.find((c) => c.id === k.columnId),
-                    dir: k.direction === "ascending" ? 1 : k.direction === "descending" ? -1 : 0,
-                }))
-                .filter(
-                    (k): k is { column: DataGridColumn; dir: 1 | -1 } => !!k.column && k.dir !== 0,
-                ),
+        () => resolveSortKeys(sort, thenBy, columns),
         [sort, thenBy, columns],
     );
 
-    const sortedEntries = React.useMemo(() => {
-        if (sortKeys.length === 0) return filteredEntries;
-        // Read each sort key once per column (n accessor calls), not twice per comparison.
-        const collators = sortKeys.map((k) => {
-            const tag = k.column.locale ?? locale;
-            return tag ? new Intl.Collator(tag, { numeric: true }) : null;
-        });
-        const keyed = filteredEntries.map((entry) => ({
-            entry,
-            keys: sortKeys.map((k) => cellFor(k.column, entry.row).value),
-        }));
-        keyed.sort((a, b) => {
-            for (let i = 0; i < sortKeys.length; i++) {
-                const { column, dir } = sortKeys[i];
-                const av = a.keys[i];
-                const bv = b.keys[i];
-                if (av === bv) continue;
-                // Missing values sort together at one end, in both directions (`nulls`).
-                const aMissing = av === null || av === undefined;
-                const bMissing = bv === null || bv === undefined;
-                if (aMissing || bMissing)
-                    return aMissing === bMissing
-                        ? 0
-                        : (aMissing ? 1 : -1) * (nulls === "first" ? -1 : 1);
-                const collator = collators[i];
-                const result = column.compare
-                    ? column.compare(av, bv) * dir
-                    : collator && typeof av === "string" && typeof bv === "string"
-                      ? collator.compare(av, bv) * dir
-                      : (av as never) > (bv as never)
-                        ? dir
-                        : -dir;
-                if (result !== 0) return result;
-            }
-            return 0;
-        });
-        return keyed.map((k) => k.entry);
+    const sortedEntries = React.useMemo(
+        () =>
+            sortEntries(filteredEntries, sortKeys, {
+                read: (column, row) => cellFor(column, row).value,
+                locale,
+                nulls,
+            }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [filteredEntries, sortKeys, nulls, locale]);
+        [filteredEntries, sortKeys, nulls, locale],
+    );
 
-    const pageCount = pageSize ? Math.max(1, Math.ceil(sortedEntries.length / pageSize)) : 1;
-    const clampedPage = Math.min(Math.max(page, 1), pageCount);
-    const pageStart = pageSize ? (clampedPage - 1) * pageSize : 0;
+    const {
+        pageCount,
+        page: clampedPage,
+        start: pageStart,
+    } = pagePlan(sortedEntries.length, page, pageSize);
     const pageEntries = React.useMemo(
         () => (pageSize ? sortedEntries.slice(pageStart, pageStart + pageSize) : sortedEntries),
         [sortedEntries, pageSize, pageStart],
@@ -777,8 +754,12 @@ export function DataGrid({
     // paging, or hiding a column can remove the cell focusedRow/focusedCol
     // name; without the clamp no cell would be tabbable and the grid would
     // drop out of the tab order (spec/index.md §8.20).
-    const activeRow = Math.max(-1, Math.min(focusedRow, pageEntries.length - 1));
-    const activeCol = Math.max(0, Math.min(focusedCol, lastCol));
+    const { row: activeRow, col: activeCol } = clampRoving(
+        focusedRow,
+        focusedCol,
+        pageEntries.length,
+        lastCol,
+    );
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
@@ -794,46 +775,12 @@ export function DataGrid({
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     const [scrollTop, setScrollTop] = React.useState(0);
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
-    type RenderItem =
-        { kind: "row"; index: number } | { kind: "spacer"; rows: number; key: string };
-    const renderItems: RenderItem[] = (() => {
-        const total = pageEntries.length;
-        if (!virtualize)
-            return pageEntries.map((_, index) => ({ kind: "row", index }) as RenderItem);
-        const overscan = virtualize.overscan ?? 3;
-        const start = Math.max(0, Math.floor(scrollTop / virtualize.rowHeight) - overscan);
-        const end = Math.min(
-            total,
-            Math.ceil((scrollTop + virtualize.height) / virtualize.rowHeight) + overscan,
-        );
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        if (activeRow >= 0 && activeRow < total) indices.add(activeRow);
-        const items: RenderItem[] = [];
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                items.push({
-                    kind: "spacer",
-                    rows: index - previous - 1,
-                    key: `spacer-${previous}`,
-                });
-            items.push({ kind: "row", index });
-            previous = index;
-        }
-        if (total - 1 - previous > 0)
-            items.push({ kind: "spacer", rows: total - 1 - previous, key: `spacer-${previous}` });
-        return items;
-    })();
+    const renderItems = windowItems(pageEntries.length, activeRow, scrollTop, virtualize);
 
     /** Bring a body row into the scroll region. */
     function revealRow(index: number): void {
         if (!virtualize || index < 0) return;
-        const top = index * virtualize.rowHeight;
-        let next = scrollTop;
-        if (top < scrollTop) next = top;
-        else if (top + virtualize.rowHeight > scrollTop + virtualize.height)
-            next = top + virtualize.rowHeight - virtualize.height;
+        const next = scrollToReveal(index, scrollTop, virtualize);
         if (next === scrollTop) return;
         setScrollTop(next);
         if (scrollRef.current) scrollRef.current.scrollTop = next;
@@ -883,37 +830,15 @@ export function DataGrid({
 
     function toggleSort(column: DataGridColumn, additive = false): void {
         if (!column.sortable) return;
-        if (additive && sort.direction !== "none" && sort.columnId && sort.columnId !== column.id) {
-            const current = thenBy.find((k) => k.columnId === column.id);
-            const nextThen: DataGridSort[] = !current
-                ? [...thenBy, { columnId: column.id, direction: "ascending" }]
-                : current.direction === "ascending"
-                  ? thenBy.map((k) =>
-                        k.columnId === column.id
-                            ? { columnId: column.id, direction: "descending" as const }
-                            : k,
-                    )
-                  : thenBy.filter((k) => k.columnId !== column.id);
-            setThenBy(nextThen);
-            announce(
-                labels.sortAnnouncement?.(
-                    column.header,
-                    nextThen.find((k) => k.columnId === column.id)?.direction ?? "none",
-                ),
-            );
+        const next = nextSort(sort, thenBy, column.id, additive);
+        if (next.kind === "then") {
+            setThenBy(next.thenBy);
+            announce(labels.sortAnnouncement?.(column.header, next.direction));
             return;
         }
-        if (thenBy.length > 0) setThenBy([]);
-        const next: DataGridSort =
-            sort.columnId !== column.id
-                ? { columnId: column.id, direction: "ascending" }
-                : sort.direction === "ascending"
-                  ? { columnId: column.id, direction: "descending" }
-                  : sort.direction === "descending"
-                    ? { columnId: "", direction: "none" }
-                    : { columnId: column.id, direction: "ascending" };
-        setSort(next);
-        announce(labels.sortAnnouncement?.(column.header, next.direction));
+        if (next.clearsThenBy) setThenBy([]);
+        setSort(next.sort);
+        announce(labels.sortAnnouncement?.(column.header, next.sort.direction));
     }
 
     // ---------------------------------------------------------------
@@ -962,24 +887,17 @@ export function DataGrid({
         index: number,
         event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
     ): void {
-        const id = sortedEntries[index].id;
-        const lastSelectedIndex = lastSelectedIndexRef.current;
-        if (selectionMode === "single") {
-            setSelected(isSelected(id) ? [] : [id]);
-        } else if (selectionMode === "multiple") {
-            if (event?.shiftKey && lastSelectedIndex >= 0) {
-                const [start, end] =
-                    lastSelectedIndex < index
-                        ? [lastSelectedIndex, index]
-                        : [index, lastSelectedIndex];
-                const range = sortedEntries.slice(start, end + 1).map((entry) => entry.id);
-                setSelected([...new Set([...selected, ...range])]);
-            } else if (event?.ctrlKey || event?.metaKey) {
-                setSelected(isSelected(id) ? selected.filter((x) => x !== id) : [...selected, id]);
-            } else {
-                setSelected(isSelected(id) && selected.length === 1 ? [] : [id]);
-            }
-        }
+        const next = nextSelection({
+            mode: selectionMode,
+            selected,
+            ids: sortedEntries.map((entry) => entry.id),
+            index,
+            lastIndex: lastSelectedIndexRef.current,
+            shift: event?.shiftKey,
+            ctrl: event?.ctrlKey,
+            meta: event?.metaKey,
+        });
+        if (next) setSelected(next);
         lastSelectedIndexRef.current = index;
     }
 
@@ -1006,16 +924,8 @@ export function DataGrid({
         if (width) style.width = `${width}px`;
         if (column.align) style.textAlign = column.align;
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
-        if (column.pinned) {
-            const i = visibleColumns.findIndex((c) => c.id === column.id);
-            const before = (
-                column.pinned === "start" ? visibleColumns.slice(0, i) : visibleColumns.slice(i + 1)
-            ).filter((c) => c.pinned === column.pinned);
-            const widths = before.map((c) => widthFor(c));
-            if (widths.every((w) => w !== undefined))
-                style["--data-grid-pinned-offset"] =
-                    `${widths.reduce((a, w) => a + (w ?? 0), 0)}px`;
-        }
+        const offset = pinnedOffset(visibleColumns, column, widthFor);
+        if (offset !== undefined) style["--data-grid-pinned-offset"] = `${offset}px`;
         return Object.keys(style).length > 0 ? (style as React.CSSProperties) : undefined;
     }
 
@@ -1032,7 +942,7 @@ export function DataGrid({
     function setWidth(column: DataGridColumn, width: number): void {
         setColumnWidths((current) => ({
             ...current,
-            [column.id]: Math.max(MIN_COLUMN_WIDTH, width),
+            [column.id]: clampWidth(width, MIN_COLUMN_WIDTH),
         }));
     }
 
@@ -1076,12 +986,7 @@ export function DataGrid({
     // ---------------------------------------------------------------
 
     function toggleColumnVisibility(columnId: string): void {
-        setHiddenColumnIds((current) => {
-            const next = new Set(current);
-            if (next.has(columnId)) next.delete(columnId);
-            else next.add(columnId);
-            return next;
-        });
+        setHiddenColumnIds((current) => toggled(current, columnId));
     }
 
     // ---------------------------------------------------------------
@@ -1126,18 +1031,17 @@ export function DataGrid({
 
     /** Move `columnId` to sit at `toVisibleIndex` among the visible columns. Returns whether it moved. */
     function moveColumn(columnId: string, toVisibleIndex: number): boolean {
-        const ids = visibleColumns.map((c) => c.id);
-        const from = ids.indexOf(columnId);
-        const to = Math.min(Math.max(toVisibleIndex, 0), ids.length - 1);
-        if (from === -1 || from === to) return false;
-        ids.splice(to, 0, ...ids.splice(from, 1));
-        // Hidden columns keep their places in the full order; visible ones are re-sequenced around them.
-        let next = 0;
-        const order = orderedColumns.map((c) => (ids.includes(c.id) ? ids[next++] : c.id));
-        setColumnOrderState(order);
-        onColumnOrderChange?.(order);
+        const moved = moveColumnOrder(
+            visibleColumns.map((c) => c.id),
+            orderedColumns.map((c) => c.id),
+            columnId,
+            toVisibleIndex,
+        );
+        if (!moved) return false;
+        setColumnOrderState(moved.order);
+        onColumnOrderChange?.(moved.order);
         const column = columns.find((c) => c.id === columnId)!;
-        announce(labels.columnMoveAnnouncement?.(column.header, to + 1, ids.length));
+        announce(labels.columnMoveAnnouncement?.(column.header, moved.to + 1, moved.count));
         return true;
     }
 
@@ -1177,43 +1081,15 @@ export function DataGrid({
         labels.copy
     );
 
-    /** One cell for an export: typed values stay typed, everything else is the text the grid shows. */
-    function exportCell(column: DataGridColumn, row: DataGridRow): unknown {
-        if (column.exportValue) return column.exportValue(row);
-        const value = defaultAccessor(column, row);
-        if (value === null || value === undefined) return null;
-        if (typeof value === "number" || typeof value === "boolean" || value instanceof Date)
-            return value;
-        return formatCell(column, row);
-    }
-
-    /** The extra column a `time-zone` column asks for: its UTC time of day at the reference date. */
-    const hasUtcColumn = (c: DataGridColumn) =>
-        c.type === "time-zone" && !!c.exportUtc && !!c.referenceDate && !!labels.exportUtcHeader;
-
     function buildExportTable(format: ExportFormat) {
-        const live = (c: DataGridColumn) =>
-            format === "xlsx" && exportFormulas && c.type === "formula" && !!c.source;
-        const headers: string[] = [];
-        for (const c of exportColumns) {
-            headers.push(c.header);
-            if (hasUtcColumn(c)) headers.push(labels.exportUtcHeader!(c.header));
-        }
-        const exportRows = exportEntries.map((entry) => {
-            const cells: unknown[] = [];
-            for (const c of exportColumns) {
-                const expression = live(c) ? c.source!(entry.row) : undefined;
-                cells.push(
-                    typeof expression === "string" && expression !== "" && !c.errorOf?.(entry.row)
-                        ? { formula: expression, result: exportCell(c, entry.row) }
-                        : exportCell(c, entry.row),
-                );
-                if (hasUtcColumn(c))
-                    cells.push(zonedUtcTime(defaultAccessor(c, entry.row), c.referenceDate));
-            }
-            return cells;
+        return buildExportRows({
+            columns: exportColumns,
+            rows: exportEntries.map((entry) => entry.row),
+            formulas: format === "xlsx" && exportFormulas,
+            utcHeader: labels.exportUtcHeader,
+            read: defaultAccessor,
+            text: formatCell,
         });
-        return { headers, rows: exportRows };
     }
 
     /** Copy the export (what a download would hold) to the clipboard as tab-separated text. `onCopy` may return false to take over. */
@@ -1248,13 +1124,6 @@ export function DataGrid({
         invalid?: boolean;
     };
 
-    /** A cell the person can edit through the grid's edit model (not a rollup, a file cell with its own widgets, or a person cell with no editor). */
-    function isEditable(column: DataGridColumn): boolean {
-        if (!column.editable) return false;
-        if (column.type === "rollup" || column.type === "file") return false;
-        if (column.type === "person" && !column.personEditor) return false;
-        return true;
-    }
     const [editing, setEditingState] = React.useState<Editing | null>(null);
     // Mirrors `editing` synchronously, so a blur that follows a commit in the same tick sees it already closed.
     const editingRef = React.useRef<Editing | null>(null);
@@ -1264,44 +1133,12 @@ export function DataGrid({
     }
 
     function startEdit(entry: Entry, column: DataGridColumn): void {
-        if (!isEditable(column)) return;
-        // A formula's editor shows the expression the row holds, not the result.
-        const raw =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
-        if (column.type === "time-zone") {
-            const zoned = isZonedTime(raw) ? raw : null;
-            setEditing({
-                rowId: entry.id,
-                columnId: column.id,
-                draft: zoned?.time ?? "",
-                zone: zoned?.timeZone ?? column.timeZones?.[0]?.id ?? "",
-            });
-            return;
-        }
-        const text =
-            column.type === "link"
-                ? (linkParts(raw)?.href ?? "")
-                : raw === null || raw === undefined
-                  ? ""
-                  : String(raw);
-        setEditing({ rowId: entry.id, columnId: column.id, draft: text });
-    }
-
-    function parseDraft(
-        column: DataGridColumn,
-        row: DataGridRow,
-        draft: string,
-        zone?: string,
-    ): unknown {
-        if (column.parse) return column.parse(draft, row);
-        if (column.type === "time-zone")
-            return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
-        if (column.editor === "number") return draft.trim() === "" ? null : Number(draft);
-        if (column.editor === "date" || column.editor === "time" || column.editor === "select")
-            return draft === "" ? null : draft;
-        return draft;
+        if (!isEditableColumn(column)) return;
+        setEditing({
+            rowId: entry.id,
+            columnId: column.id,
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+        });
     }
 
     /** Accepted cell edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `onCellEdit` like any edit. */
@@ -1335,17 +1172,6 @@ export function DataGrid({
         );
     }
 
-    /** Two link values with the same address and label are the same edit. */
-    function isStructurallyEqual(a: unknown, b: unknown): boolean {
-        return (
-            typeof a === "object" &&
-            typeof b === "object" &&
-            a !== null &&
-            b !== null &&
-            JSON.stringify(a) === JSON.stringify(b)
-        );
-    }
-
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
@@ -1357,12 +1183,9 @@ export function DataGrid({
             announce(labels.editError?.(column.header, text));
             return false;
         }
-        const previous =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
+        const previous = heldValue(column, entry.row, defaultAccessor);
         setEditing(null);
-        if (value !== previous && !isStructurallyEqual(value, previous)) {
+        if (!sameValue(value, previous)) {
             historyRef.current = recordEdit(historyRef.current, {
                 ownerId: entry.id,
                 fieldId: column.id,
@@ -1450,43 +1273,13 @@ export function DataGrid({
     // Widgets inside cells (APG grid: interactive cell contents)
     // ---------------------------------------------------------------
 
-    /** The widgets a consumer put in a body cell (never the grid's own controls). */
-    function widgetsIn(cell: Element): HTMLElement[] {
-        return Array.from(cell.querySelectorAll<HTMLElement>(WIDGET_SELECTOR)).filter(
-            (el) => !el.closest("[data-grid-own]"),
-        );
-    }
-
-    function setWidgetTabindex(cell: Element, value: "0" | "-1"): void {
-        for (const widget of widgetsIn(cell)) widget.setAttribute("tabindex", value);
-    }
-
     // Widgets in body cells are not tab stops, so Tab leaves the grid in one step.
     // Re-run whenever what is on screen could have changed.
     React.useEffect(() => {
         const root = rootRef.current;
         if (!root || !isGrid) return;
-        for (const cell of root.querySelectorAll(".data-table-body [data-row][data-col]")) {
-            if (cell.getAttribute("data-grid-entered") === "true") continue;
-            setWidgetTabindex(cell, "-1");
-        }
+        normaliseWidgets(root);
     }, [pageEntries, visibleColumns, isGrid, scrollTop]);
-
-    /** Focus the first widget of a cell; its widgets are tab stops while focus stays inside it. */
-    function enterCell(cell: HTMLElement): boolean {
-        const first = widgetsIn(cell)[0];
-        if (!first) return false;
-        cell.setAttribute("data-grid-entered", "true");
-        setWidgetTabindex(cell, "0");
-        first.focus();
-        return true;
-    }
-
-    function leaveCell(cell: Element): void {
-        if (cell.getAttribute("data-grid-entered") !== "true") return;
-        cell.removeAttribute("data-grid-entered");
-        setWidgetTabindex(cell, "-1");
-    }
 
     /** Pointer or programmatic focus on a cell moves the roving position to it. */
     function onGridFocus(event: React.FocusEvent): void {
@@ -1505,8 +1298,7 @@ export function DataGrid({
             !target.closest("[data-grid-own]") &&
             cell.closest(".data-table-body")
         ) {
-            cell.setAttribute("data-grid-entered", "true");
-            setWidgetTabindex(cell, "0");
+            markEntered(cell);
         }
     }
 
@@ -1541,7 +1333,7 @@ export function DataGrid({
             return;
         const entry = pageEntries[Number(cell.dataset.row)];
         const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-        if (entry && column && isEditable(column)) startEdit(entry, column);
+        if (entry && column && isEditableColumn(column)) startEdit(entry, column);
     }
 
     const TYPEAHEAD_WINDOW_MS = 700;
@@ -1621,7 +1413,7 @@ export function DataGrid({
             case "F2": {
                 const entry = pageEntries[Number(cell.dataset.row)];
                 const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                if (target === cell && entry && column && isEditable(column)) {
+                if (target === cell && entry && column && isEditableColumn(column)) {
                     event.preventDefault();
                     startEdit(entry, column);
                 }
@@ -1633,7 +1425,7 @@ export function DataGrid({
                 if (event.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = pageEntries[Number(cell.dataset.row)];
                     const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                    if (entry && column && isEditable(column)) {
+                    if (entry && column && isEditableColumn(column)) {
                         startEdit(entry, column);
                         break;
                     }
@@ -1666,42 +1458,25 @@ export function DataGrid({
 
     React.useEffect(() => {
         if (!storageKey) return;
-        try {
-            const raw = localStorage.getItem(storageKey);
-            if (raw) {
-                const saved = JSON.parse(raw) as {
-                    columnWidths?: Record<string, number>;
-                    hiddenColumnIds?: string[];
-                    sort?: DataGridSort;
-                    columnOrder?: string[];
-                };
-                if (saved.columnWidths) setColumnWidths(saved.columnWidths);
-                if (saved.hiddenColumnIds) setHiddenColumnIds(new Set(saved.hiddenColumnIds));
-                if (saved.sort) setSort(saved.sort);
-                if (Array.isArray(saved.columnOrder)) setColumnOrderState(saved.columnOrder);
-            }
-        } catch {
-            // ignore quota / privacy / parse errors
+        const saved = loadViewState<DataGridSort>(storageKey);
+        if (saved) {
+            if (saved.columnWidths) setColumnWidths(saved.columnWidths);
+            if (saved.hiddenColumnIds) setHiddenColumnIds(new Set(saved.hiddenColumnIds));
+            if (saved.sort) setSort(saved.sort);
+            if (saved.columnOrder) setColumnOrderState(saved.columnOrder);
         }
         setHydrated(true);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [storageKey]);
 
     React.useEffect(() => {
-        if (!storageKey || !hydrated || typeof localStorage === "undefined") return;
-        try {
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify({
-                    columnWidths,
-                    hiddenColumnIds: [...hiddenColumnIds],
-                    sort,
-                    columnOrder,
-                }),
-            );
-        } catch {
-            // ignore quota / privacy errors
-        }
+        if (!storageKey || !hydrated) return;
+        saveViewState(storageKey, {
+            columnWidths,
+            hiddenColumnIds: [...hiddenColumnIds],
+            sort,
+            columnOrder,
+        });
     }, [storageKey, hydrated, columnWidths, hiddenColumnIds, sort, columnOrder]);
 
     // ---------------------------------------------------------------
@@ -2093,7 +1868,7 @@ export function DataGrid({
         return (
             <>
                 {shown}
-                {isEditable(column) && column.type !== "radio" && labels.editCell && (
+                {isEditableColumn(column) && column.type !== "radio" && labels.editCell && (
                     <button
                         type="button"
                         className="data-grid-edit-button"
@@ -2335,7 +2110,7 @@ export function DataGrid({
                                         data-align={column.align}
                                         data-cell-type={column.type}
                                         data-pinned={column.pinned}
-                                        data-editable={isEditable(column) ? "" : undefined}
+                                        data-editable={isEditableColumn(column) ? "" : undefined}
                                         data-readonly={column.type === "rollup" ? "" : undefined}
                                         onDragOver={
                                             column.type === "file" && column.editable
