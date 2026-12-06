@@ -1,0 +1,179 @@
+import { describe, expect, test } from "vitest";
+import {
+    clampWidth,
+    moveColumnOrder,
+    nextSelection,
+    nextSort,
+    pinnedOffset,
+    toggled,
+    type SortState,
+} from "./grid-state";
+
+const none: SortState = { columnId: "", direction: "none" };
+const asc = (columnId: string): SortState => ({ columnId, direction: "ascending" });
+const desc = (columnId: string): SortState => ({ columnId, direction: "descending" });
+
+describe("nextSort, a plain click", () => {
+    test("a new column sorts ascending, then descending, then off, then ascending again", () => {
+        let r = nextSort(none, [], "a", false);
+        expect(r).toEqual({ kind: "primary", sort: asc("a"), clearsThenBy: false });
+        r = nextSort(asc("a"), [], "a", false);
+        expect(r).toMatchObject({ kind: "primary", sort: desc("a") });
+        r = nextSort(desc("a"), [], "a", false);
+        expect(r).toMatchObject({ kind: "primary", sort: none });
+        r = nextSort({ columnId: "a", direction: "none" }, [], "a", false);
+        expect(r).toMatchObject({ kind: "primary", sort: asc("a") });
+    });
+    test("another column replaces the sort, and clears thenBy", () => {
+        expect(nextSort(asc("a"), [asc("b")], "c", false)).toEqual({
+            kind: "primary",
+            sort: asc("c"),
+            clearsThenBy: true,
+        });
+    });
+});
+
+describe("nextSort, additive (Shift)", () => {
+    test("adds a secondary key ascending, flips it to descending, then drops it", () => {
+        let r = nextSort(asc("a"), [], "b", true);
+        expect(r).toEqual({ kind: "then", thenBy: [asc("b")], direction: "ascending" });
+        r = nextSort(asc("a"), [asc("b"), asc("c")], "b", true);
+        expect(r).toEqual({ kind: "then", thenBy: [desc("b"), asc("c")], direction: "descending" });
+        r = nextSort(asc("a"), [desc("b"), asc("c")], "b", true);
+        expect(r).toEqual({ kind: "then", thenBy: [asc("c")], direction: "none" });
+    });
+    test("with no primary sort, or on the primary column, it acts like a plain click", () => {
+        expect(nextSort(none, [], "a", true)).toMatchObject({ kind: "primary", sort: asc("a") });
+        expect(nextSort(asc("a"), [], "a", true)).toMatchObject({
+            kind: "primary",
+            sort: desc("a"),
+        });
+        expect(nextSort({ columnId: "", direction: "ascending" }, [], "a", true)).toMatchObject({
+            kind: "primary",
+        });
+    });
+});
+
+describe("nextSelection", () => {
+    const ids = ["a", "b", "c", "d", "e"];
+    const base = { ids, lastIndex: -1 };
+    test("a grid that is not selectable returns null", () => {
+        expect(nextSelection({ ...base, mode: "none", selected: [], index: 1 })).toBeNull();
+    });
+    test("single mode selects one row, and clears it when pressed again", () => {
+        expect(nextSelection({ ...base, mode: "single", selected: ["a"], index: 1 })).toEqual([
+            "b",
+        ]);
+        expect(nextSelection({ ...base, mode: "single", selected: ["b"], index: 1 })).toEqual([]);
+    });
+    test("multiple: a plain click selects only that row, or clears it when it is the only one", () => {
+        expect(
+            nextSelection({ ...base, mode: "multiple", selected: ["a", "b"], index: 1 }),
+        ).toEqual(["b"]);
+        expect(nextSelection({ ...base, mode: "multiple", selected: ["b"], index: 1 })).toEqual([]);
+        expect(nextSelection({ ...base, mode: "multiple", selected: [], index: 2 })).toEqual(["c"]);
+    });
+    test("multiple: Ctrl or Meta toggles one row", () => {
+        expect(
+            nextSelection({ ...base, mode: "multiple", selected: ["a"], index: 1, ctrl: true }),
+        ).toEqual(["a", "b"]);
+        expect(
+            nextSelection({
+                ...base,
+                mode: "multiple",
+                selected: ["a", "b"],
+                index: 1,
+                meta: true,
+            }),
+        ).toEqual(["a"]);
+    });
+    test("multiple: Shift adds the range from the anchor, in either direction, without duplicates", () => {
+        expect(
+            nextSelection({
+                ...base,
+                mode: "multiple",
+                selected: ["a"],
+                index: 3,
+                lastIndex: 1,
+                shift: true,
+            }),
+        ).toEqual(["a", "b", "c", "d"]);
+        expect(
+            nextSelection({
+                ...base,
+                mode: "multiple",
+                selected: ["e"],
+                index: 1,
+                lastIndex: 3,
+                shift: true,
+            }),
+        ).toEqual(["e", "b", "c", "d"]);
+    });
+    test("Shift with no anchor acts like a plain click", () => {
+        expect(
+            nextSelection({ ...base, mode: "multiple", selected: [], index: 2, shift: true }),
+        ).toEqual(["c"]);
+    });
+});
+
+describe("moveColumnOrder", () => {
+    test("moves a visible column and keeps hidden ones in their places", () => {
+        // full order a h b c, with h hidden: moving c to the front gives c h a b
+        expect(moveColumnOrder(["a", "b", "c"], ["a", "h", "b", "c"], "c", 0)).toEqual({
+            order: ["c", "h", "a", "b"],
+            to: 0,
+            count: 3,
+        });
+    });
+    test("clamps the target into range", () => {
+        expect(moveColumnOrder(["a", "b", "c"], ["a", "b", "c"], "a", 99)).toEqual({
+            order: ["b", "c", "a"],
+            to: 2,
+            count: 3,
+        });
+        expect(moveColumnOrder(["a", "b", "c"], ["a", "b", "c"], "c", -5)).toEqual({
+            order: ["c", "a", "b"],
+            to: 0,
+            count: 3,
+        });
+    });
+    test("an unknown column, or one already there, does not move", () => {
+        expect(moveColumnOrder(["a", "b"], ["a", "b"], "zz", 0)).toBeNull();
+        expect(moveColumnOrder(["a", "b"], ["a", "b"], "a", 0)).toBeNull();
+    });
+});
+
+describe("clampWidth, pinnedOffset, toggled", () => {
+    test("a width is never below the minimum", () => {
+        expect(clampWidth(10, 40)).toBe(40);
+        expect(clampWidth(100, 40)).toBe(100);
+    });
+    type C = { id: string; pinned?: "start" | "end" };
+    const cols: C[] = [
+        { id: "a", pinned: "start" },
+        { id: "b", pinned: "start" },
+        { id: "c" },
+        { id: "d", pinned: "end" },
+        { id: "e", pinned: "end" },
+    ];
+    const widths: Record<string, number | undefined> = { a: 50, b: 60, d: 70, e: 80 };
+    const widthOf = (c: C) => widths[c.id];
+    test("an unpinned column has no offset", () => {
+        expect(pinnedOffset(cols, cols[2], widthOf)).toBeUndefined();
+    });
+    test("a start column sits after the pinned ones before it, an end column before the ones after it", () => {
+        expect(pinnedOffset(cols, cols[0], widthOf)).toBe(0);
+        expect(pinnedOffset(cols, cols[1], widthOf)).toBe(50);
+        expect(pinnedOffset(cols, cols[3], widthOf)).toBe(80);
+        expect(pinnedOffset(cols, cols[4], widthOf)).toBe(0);
+    });
+    test("an unknown width among them means no offset yet", () => {
+        expect(pinnedOffset(cols, cols[1], (c) => (c.id === "a" ? undefined : 10))).toBeUndefined();
+    });
+    test("toggled adds or removes, without changing the original", () => {
+        const set = new Set(["a"]);
+        expect([...toggled(set, "b")]).toEqual(["a", "b"]);
+        expect([...toggled(set, "a")]).toEqual([]);
+        expect([...set]).toEqual(["a"]);
+    });
+});

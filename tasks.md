@@ -1272,7 +1272,7 @@ a task was measured on 2026-10-21; re-measure before closing it.
 - [ ] **P12-T11 Move non-rendering logic out of the big helper components.** _(2026-12-06, step 1: `shared/grid-pipeline.ts`
       (column order, filter, multi-key sort, paging, roving clamp, windowing, scroll-to-reveal), 36 tests at 100%; the Svelte `DataGrid` uses it
       (2,396 to 2,319 lines, its 294 tests unchanged). The other eight catalogs adopt it by copying it in, then `bin/sync-shared-modules`
-      keeps it current. Next: the module script's types and helpers, selection, column resize and move, export, editing.)_ `DataGrid.svelte` 1,843 lines,
+      keeps it current. Step 2: the types moved to `data-grid-types.ts`, and `shared/grid-state.ts` (sort toggling, selection, column move, width clamp, pinned offset), 18 tests at 100%; `DataGrid.svelte` is now 1,927 lines, 312 tests green. Next: export and editing (about 250 lines), the key handler, and the template (777 lines); the target is under 1,000.)_ `DataGrid.svelte` 1,843 lines,
       `KanbanBoard.svelte` 1,496, `GanttChart.svelte` 1,304, `CalendarView.svelte` 1,179. Extract sorting, filtering,
       selection, column state and windowing into tested pure modules in `shared/` (as `grid-navigation.ts` was), Svelte
       first, then each port.
