@@ -14,6 +14,17 @@
     import { foldText, searchTerms } from "./search-text";
     import { isRtl, logicalKey } from "./direction";
     import { gridMove } from "./grid-navigation";
+    import {
+        clampRoving,
+        filterEntries,
+        orderColumns,
+        pagePlan,
+        resolveSortKeys,
+        scrollToReveal,
+        sortEntries,
+        windowItems,
+        type RenderItem,
+    } from "./grid-pipeline";
     import { missingLabels, type LabelFeatures } from "./label-coverage";
     import {
         EMPTY_HISTORY,
@@ -597,17 +608,7 @@
     const colOffset = $derived(hasSelection ? 1 : 0);
 
     // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
-    const orderedColumns = $derived.by(() => {
-        if (columnOrder.length === 0) return columns;
-        const rank = (id: string) => {
-            const i = columnOrder.indexOf(id);
-            return i === -1 ? columnOrder.length : i;
-        };
-        return columns
-            .map((c, i) => ({ c, i }))
-            .sort((a, b) => rank(a.c.id) - rank(b.c.id) || a.i - b.i)
-            .map((x) => x.c);
-    });
+    const orderedColumns = $derived(orderColumns(columns, columnOrder));
     const visibleColumns = $derived(orderedColumns.filter((c) => !hiddenColumnIds.has(c.id)));
     const hidableColumns = $derived(columns.filter((c) => c.hidable));
 
@@ -634,74 +635,27 @@
     );
 
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
-    const filteredEntries = $derived.by(() => {
-        const terms = searchTerms(filter);
-        if (terms.length === 0 && !rowFilter) return entries;
-        const index = terms.length > 0 ? searchIndex : null;
-        // With a field chosen, every word must be in that field's cell; otherwise anywhere in the row.
-        const only = filterField ? filterableColumns.findIndex((c) => c.id === filterField) : -1;
-        const rowText = (i: number): string => (only >= 0 ? index![i][only] : index![i].join(" "));
-        return entries.filter(
-            (entry, i) =>
-                (!rowFilter || rowFilter(entry.row)) &&
-                (!index || terms.every((term) => rowText(i).includes(term))),
-        );
-    });
+    const filteredEntries = $derived(
+        filterEntries(entries, {
+            terms: searchTerms(filter),
+            index: () => searchIndex,
+            columnIds: filterableColumns.map((c) => c.id),
+            field: filterField,
+            rowFilter,
+        }),
+    );
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real, sortable column and a direction. */
-    const sortKeys = $derived(
-        [sort, ...thenBy]
-            .map((k) => ({
-                column: columns.find((c) => c.id === k.columnId),
-                dir: k.direction === "ascending" ? 1 : k.direction === "descending" ? -1 : 0,
-            }))
-            .filter((k): k is { column: DataGridColumn; dir: 1 | -1 } => !!k.column && k.dir !== 0),
+    const sortKeys = $derived(resolveSortKeys(sort, thenBy, columns));
+
+    const sortedEntries = $derived(
+        sortEntries(filteredEntries, sortKeys, { read: defaultAccessor, locale, nulls }),
     );
 
-    const sortedEntries = $derived.by(() => {
-        if (sortKeys.length === 0) return filteredEntries;
-        // Read each sort key once per column (n accessor calls), not twice per comparison.
-        const collators = sortKeys.map((k) => {
-            const tag = k.column.locale ?? locale;
-            return tag ? new Intl.Collator(tag, { numeric: true }) : null;
-        });
-        const keyed = filteredEntries.map((entry) => ({
-            entry,
-            keys: sortKeys.map((k) => defaultAccessor(k.column, entry.row)),
-        }));
-        keyed.sort((a, b) => {
-            for (let i = 0; i < sortKeys.length; i++) {
-                const { column, dir } = sortKeys[i];
-                const av = a.keys[i];
-                const bv = b.keys[i];
-                if (av === bv) continue;
-                // Missing values sort together at one end, in both directions (`nulls`).
-                const aMissing = av === null || av === undefined;
-                const bMissing = bv === null || bv === undefined;
-                if (aMissing || bMissing)
-                    return aMissing === bMissing
-                        ? 0
-                        : (aMissing ? 1 : -1) * (nulls === "first" ? -1 : 1);
-                const collator = collators[i];
-                const result = column.compare
-                    ? column.compare(av, bv) * dir
-                    : collator && typeof av === "string" && typeof bv === "string"
-                      ? collator.compare(av, bv) * dir
-                      : (av as never) > (bv as never)
-                        ? dir
-                        : -dir;
-                if (result !== 0) return result;
-            }
-            return 0;
-        });
-        return keyed.map((k) => k.entry);
-    });
-
-    const pageCount = $derived(
-        pageSize ? Math.max(1, Math.ceil(sortedEntries.length / pageSize)) : 1,
-    );
-    const clampedPage = $derived(Math.min(Math.max(page, 1), pageCount));
-    const pageStart = $derived(pageSize ? (clampedPage - 1) * pageSize : 0);
+    const plan = $derived(pagePlan(sortedEntries.length, page, pageSize));
+    const pageCount = $derived(plan.pageCount);
+    const clampedPage = $derived(plan.page);
+    const pageStart = $derived(plan.start);
     const pageEntries = $derived(
         pageSize ? sortedEntries.slice(pageStart, pageStart + pageSize) : sortedEntries,
     );
@@ -712,8 +666,9 @@
     // paging, or hiding a column can remove the cell focusedRow/focusedCol
     // name; without the clamp no cell would be tabbable and the grid would
     // drop out of the tab order (spec/index.md §8.20).
-    const activeRow = $derived(Math.max(-1, Math.min(focusedRow, pageEntries.length - 1)));
-    const activeCol = $derived(Math.max(0, Math.min(focusedCol, lastCol)));
+    const roving = $derived(clampRoving(focusedRow, focusedCol, pageEntries.length, lastCol));
+    const activeRow = $derived(roving.row);
+    const activeCol = $derived(roving.col);
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
@@ -731,45 +686,14 @@
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     let scrollTop = $state(0);
     let scrollEl: HTMLDivElement | undefined = $state();
-    type RenderItem =
-        { kind: "row"; index: number } | { kind: "spacer"; rows: number; key: string };
-    const renderItems = $derived.by<RenderItem[]>(() => {
-        const total = pageEntries.length;
-        if (!virtualize) return pageEntries.map((_, index) => ({ kind: "row", index }));
-        const overscan = virtualize.overscan ?? 3;
-        const start = Math.max(0, Math.floor(scrollTop / virtualize.rowHeight) - overscan);
-        const end = Math.min(
-            total,
-            Math.ceil((scrollTop + virtualize.height) / virtualize.rowHeight) + overscan,
-        );
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        if (activeRow >= 0 && activeRow < total) indices.add(activeRow);
-        const items: RenderItem[] = [];
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                items.push({
-                    kind: "spacer",
-                    rows: index - previous - 1,
-                    key: `spacer-${previous}`,
-                });
-            items.push({ kind: "row", index });
-            previous = index;
-        }
-        if (total - 1 - previous > 0)
-            items.push({ kind: "spacer", rows: total - 1 - previous, key: `spacer-${previous}` });
-        return items;
-    });
+    const renderItems = $derived<RenderItem[]>(
+        windowItems(pageEntries.length, activeRow, scrollTop, virtualize),
+    );
 
     /** Bring a body row into the scroll region. */
     function revealRow(index: number): void {
         if (!virtualize || index < 0) return;
-        const top = index * virtualize.rowHeight;
-        let next = scrollTop;
-        if (top < scrollTop) next = top;
-        else if (top + virtualize.rowHeight > scrollTop + virtualize.height)
-            next = top + virtualize.rowHeight - virtualize.height;
+        const next = scrollToReveal(index, scrollTop, virtualize);
         if (next === scrollTop) return;
         scrollTop = next;
         if (scrollEl) scrollEl.scrollTop = next;
