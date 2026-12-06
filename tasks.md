@@ -2590,8 +2590,11 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       _(2026-12-06, dialog focus, modal side: the `dialog` contract now also runs on Alpine's five other overlays and on the
       Web Components and HTML `alert-dialog`. It found one fault: Alpine's `drawer`, `sheet` and `slide-out-drawer` closed on
       an Escape something inside had already handled; fixed. Not under the contract: Nunjucks, Blazor and `timeout-dialog`.
-      The copies of the open-and-focus helper are not yet one shared module. Open: that, disclosure, roving tabindex, and
-      P50-T30.)_
+      The copies of the open-and-focus helper are not yet one shared module. Open: that, roving tabindex, and P50-T30.)_
+      _(2026-12-06, disclosure: the HTML `expander` hid collapsed content with `aria-hidden` alone, so it stayed on screen
+      and its links stayed in the tab order; it now sets `hidden`, as Alpine and Nunjucks do (Svelte, React, Vue and Blazor
+      leave it out of the page). Tested in Chrome. `show-more`, `government-banner`, `hamburger-menu` and
+      `contextual-help` are not yet compared across catalogs.)_
 - [ ] **P50-T30 Decide where focus goes when a non-modal dialog opens (maintainer).** With `modal={false}`, React, Vue,
       Angular and Solid move focus into the dialog; Svelte does not, so Escape does nothing until focus is moved there.
       The spec says nothing either way. The other catalogs are not yet checked.
