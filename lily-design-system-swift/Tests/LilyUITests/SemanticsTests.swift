@@ -12,6 +12,18 @@ import Testing
     #expect(LilySemantics.spoken(nil, "") == nil)
 }
 
+@Test func railToggleSpeaksTheCollapseWordsWhileExpandedAndTheExpandWordsWhileCompact() {
+    #expect(LilySemantics.railToggleLabel(expanded: true, expandLabel: "Expand", collapseLabel: "Collapse") == "Collapse")
+    #expect(LilySemantics.railToggleLabel(expanded: false, expandLabel: "Expand", collapseLabel: "Collapse") == "Expand")
+}
+
+@Test func railLinkValueIsTheConsumersWordOnlyForTheCurrentPage() {
+    #expect(LilySemantics.railLinkValue(current: true, currentLabel: "Current page") == "Current page")
+    #expect(LilySemantics.railLinkValue(current: false, currentLabel: "Current page") == nil)
+    #expect(LilySemantics.railLinkValue(current: true, currentLabel: nil) == nil)
+    #expect(LilySemantics.railLinkValue(current: true, currentLabel: "") == nil)
+}
+
 @Test func fieldHintPutsTheErrorFirstThenTheDescriptionThenRequired() {
     #expect(
         LilySemantics.fieldHint(

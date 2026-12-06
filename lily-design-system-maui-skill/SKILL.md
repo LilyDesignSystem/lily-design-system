@@ -13,7 +13,7 @@ Lily reaches a .NET MAUI app two ways. Pick per screen; one app can use both.
 [`lily-design-system-maui`](../lily-design-system-maui/) holds two net11.0 libraries, unreleased (tasks.md Phase 56):
 
 - **`LilyDesignSystem.Maui`**: controls on `Microsoft.Maui.Controls` only. General: `LilyAlert`, `LilyBadge`, `Tag`,
-  `InsetText`, `WarningText`, `ErrorSummary`, `Field`, `SummaryList` / `SummaryListItem`, `LilyCard`, `Disclosure`.
+  `InsetText`, `WarningText`, `ErrorSummary`, `Field`, `SummaryList` / `SummaryListItem`, `LilyCard`, `Disclosure`, `RailNav` / `RailLink`.
   Healthcare: `MedicationView`, `ObservationView`, `AgeView`, `DurationView`, `RecordList` / `RecordListItem`,
   `AllergyRecordList` / `AllergyRecordListItem`, `EarlyWarningScoreView`, `DecisionSupportCard`,
   `InternationalPatientSummary` / `InternationalPatientSummarySection`. Themes: `Themes.LilyTokens` and

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -19,6 +20,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.width
+import androidx.compose.runtime.setValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -145,6 +149,68 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("Next appointment")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.IsTraversalGroup, true))
         rule.onNodeWithText("No heading").assertExists()
+    }
+
+    @Test fun railToggleKeepsOneNodeAndSpeaksTheWordsForTheStateItOffers() {
+        var expanded by androidx.compose.runtime.mutableStateOf(true)
+        rule.setContent {
+            RailNav(
+                label = "Main", expanded = expanded, onExpandedChange = { expanded = it },
+                expandLabel = "Expand navigation", collapseLabel = "Collapse navigation",
+            ) {}
+        }
+        rule.onNodeWithContentDescription("Collapse navigation").assertExists().performClick()
+        rule.onNodeWithContentDescription("Expand navigation").assertExists()
+        rule.onNodeWithContentDescription("Collapse navigation").assertDoesNotExist()
+        assertEquals(false, expanded)
+    }
+
+    @Test fun railIsANamedGroupAndAFixedOneHasNoToggle() {
+        rule.setContent {
+            RailNav("Main", true, {}, "Expand", "Collapse", collapsible = false) { RailLink("Home", {}) }
+        }
+        rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.IsTraversalGroup, true) and hasContentDescription("Main")).assertExists()
+        rule.onNodeWithContentDescription("Collapse").assertDoesNotExist()
+    }
+
+    @Test fun railLinkKeepsItsFullNameWhenCompactAndShowsItsLabelWhenExpanded() {
+        rule.setContent {
+            androidx.compose.foundation.layout.Column {
+                RailNav("Compact", false, {}, "Expand", "Collapse") { RailLink("Inbox", {}, initials = "I") }
+                RailNav("Open", true, {}, "Expand", "Collapse") { RailLink("Appointments and messages", {}) }
+            }
+        }
+        rule.onNodeWithContentDescription("Inbox").assertExists()
+        rule.onNodeWithContentDescription("Appointments and messages").assertExists()
+        // The label is drawn only while expanded (the open link is wider), and is not spoken twice: its text is not in the tree.
+        val compact = rule.onNodeWithContentDescription("Inbox").getBoundsInRoot().width
+        val open = rule.onNodeWithContentDescription("Appointments and messages").getBoundsInRoot().width
+        assertTrue("expanded $open should be wider than compact $compact", open > compact)
+        rule.onAllNodesWithText("Appointments and messages").assertCountEquals(0)
+    }
+
+    @Test fun railLinkIsSelectedWithTheConsumersWordWhenCurrent_AndClicks() {
+        var clicks = 0
+        rule.setContent {
+            androidx.compose.foundation.layout.Column {
+                RailLink("Home", { clicks++ }, current = true, currentLabel = "Current page")
+                RailLink("Inbox", {})
+            }
+        }
+        rule.onNodeWithContentDescription("Home")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Selected, true))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Current page"))
+            .performClick()
+        assertEquals(1, clicks)
+        rule.onNodeWithContentDescription("Inbox").assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
+    }
+
+    @Test fun railSemanticsRulesAreTheConsumersWords() {
+        assertEquals("Collapse", LilySemantics.railToggleLabel(true, "Expand", "Collapse"))
+        assertEquals("Expand", LilySemantics.railToggleLabel(false, "Expand", "Collapse"))
+        assertNull(LilySemantics.railLinkState(false, "Current page"))
+        assertNull(LilySemantics.railLinkState(true, null))
+        assertNull(LilySemantics.railLinkState(true, ""))
     }
 
     @Test fun insetTextIsOneStop() {

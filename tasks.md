@@ -3244,6 +3244,12 @@ when this was written) should point here once these exist.
       snippet's browser tests are written but not run); the reveal is `revealWhenCompact` in `shared/tooltip-trigger.ts`; a
       "Rail navigation" section in the 65 themes, pinned by `bin/check-theme`. Not yet seen in a browser with a theme: P67-T5
       does that. Found on the way: `bin/new-component` skipped four barrels (fixed; `bin/check-barrels`).
+- [x] **P67-T8 Swift, Kotlin and MAUI.** `RailNav` and `RailLink` in SwiftUI, Compose and MAUI, with `mobile/components-mobile.tsv` now `lily`
+      for both (it was the platform sidebar or `NavigationRail`). The fold button is one control in both states with the app's words;
+      a compact link keeps its full label as its spoken name; current is selected (Swift, Compose) or the app's words after the label
+      (MAUI, which has no selected state). Verify: Swift 34 tests, Compose `ComponentSemanticsTest` 27 (Robolectric), MAUI 5 new.
+      **Done 2026-12-06.** Not done: a rendered-tree UI test on a device (P44-T5), a hover reveal on iPadOS and macOS beyond `.help`,
+      and a screen-reader pass.
 - [ ] **P67-T7 Screen readers (needs a person).**
 
 ## Phase 68 — Right-to-left arrow keys (2026-12-05)

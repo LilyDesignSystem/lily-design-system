@@ -665,5 +665,5 @@ drill-list	none		none		The platform's navigation stack moves through levels and 
 drill-list-item	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
 drill-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
 drill-back-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
-rail-nav	native	NavigationSplitView / sidebar	native	NavigationRail (Material 3)	Use the platform sidebar or navigation rail.
-rail-link	native	NavigationLink	native	NavigationRailItem (Material 3)	Use the platform rail item; its label stays its accessible name.
+rail-nav	lily		lily		Lily's contract on the platform's own controls: the app's fold-button words, a named group, one fold control in both states (2026-12-06, P67). A sidebar or NavigationRail is the app's choice of container.
+rail-link	lily		lily		The full label stays the spoken name when only the icon shows; current page is selected plus the app's words (2026-12-06, P67).

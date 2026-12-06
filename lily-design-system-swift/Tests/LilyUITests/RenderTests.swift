@@ -139,6 +139,25 @@ private struct CustomInsetStyle: InsetTextStyle {
     Badge("3", label: "3 unread").textChanged(from: "2", to: "3")
 }
 
+@MainActor @Test func railNavRendersExpandedCompactAndFixedWithItsLinks() {
+    let home = URL(string: "https://example.org/")!
+    for expanded in [true, false] {
+        #expect(
+            render(
+                RailNav(label: "Main", expanded: .constant(expanded), expandLabel: "Expand", collapseLabel: "Collapse") {
+                    RailLink(label: "Home", destination: home, current: true, currentLabel: "Current page", initials: "H")
+                    RailLink(label: "Inbox", destination: home) { Image(systemName: "tray") }
+                }))
+    }
+    #expect(
+        render(
+            RailNav(label: "Main", expanded: .constant(true), collapsible: false, expandLabel: "Expand", collapseLabel: "Collapse") {
+                Image(systemName: "sidebar.left")
+            } content: {
+                RailLink(label: "Home", destination: home)
+            }))
+}
+
 @MainActor @Test func tagRendersStaticAndLiveInBothStyles() {
     #expect(render(Tag("High", label: "priority")))
     #expect(render(Tag("Running", label: "Job status", live: true).tagStyle(CustomTagStyle())))

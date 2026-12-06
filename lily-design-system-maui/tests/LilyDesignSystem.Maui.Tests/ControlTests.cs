@@ -65,6 +65,55 @@ public class ControlTests
     }
 
     [Fact]
+    public void ARailsFoldButtonIsOneButtonWhoseWordsFollowTheState_AndTheRailIsANamedGroup()
+    {
+        var rail = new RailNav { Label = "Main", ExpandLabel = "Expand navigation", CollapseLabel = "Collapse navigation" };
+        Assert.Equal("Main", SemanticProperties.GetDescription(rail));
+        Assert.Equal("Collapse navigation", rail.Toggle.Text);
+        Assert.Equal("Collapse navigation", SemanticProperties.GetDescription(rail.Toggle));
+        rail.Toggle.SendClicked();
+        Assert.False(rail.IsExpanded);
+        Assert.Equal("Expand navigation", rail.Toggle.Text);
+        Assert.Equal("Expand navigation", SemanticProperties.GetDescription(rail.Toggle));
+        Assert.Same(rail.Toggle, rail.Children[0]);
+    }
+
+    [Fact]
+    public void AFixedRailHasNoFoldButton()
+    {
+        var rail = new RailNav { Label = "Main", IsCollapsible = false, ExpandLabel = "Expand", CollapseLabel = "Collapse" };
+        Assert.False(rail.Toggle.IsVisible);
+    }
+
+    [Fact]
+    public void ARailLinkKeepsItsFullNameWhenCompact_AndSaysCurrentInTheAppsWords()
+    {
+        var home = new RailLink { Label = "Home", Initials = "H", IsCurrent = true, CurrentLabel = "Current page" };
+        var inbox = new RailLink { Label = "Inbox", Initials = "I" };
+        var rail = new RailNav { Label = "Main", ExpandLabel = "Expand", CollapseLabel = "Collapse" };
+        rail.Children.Add(home);
+        rail.Children.Add(inbox);
+        Assert.Equal("Home", home.Text);
+        Assert.Equal("Home\nCurrent page", SemanticProperties.GetDescription(home));
+        Assert.Contains("rail-link-current", home.StyleClass!);
+        Assert.Equal("Inbox", SemanticProperties.GetDescription(inbox));
+        rail.IsExpanded = false;
+        Assert.Equal("H", home.Text);
+        Assert.Equal("I", inbox.Text);
+        Assert.Equal("Inbox", SemanticProperties.GetDescription(inbox));
+        Assert.Equal("Home\nCurrent page", SemanticProperties.GetDescription(home));
+        var late = new RailLink { Label = "Late", Initials = "L" };
+        rail.Children.Add(late);
+        Assert.Equal("L", late.Text);
+    }
+
+    [Fact]
+    public void ARailLinkOutsideARailShowsItsLabel()
+    {
+        Assert.Equal("Home", new RailLink { Label = "Home", Initials = "H" }.Text);
+    }
+
+    [Fact]
     public void InsetTextIsOneStop()
     {
         var inset = new InsetText { Text = "You can change this later." };

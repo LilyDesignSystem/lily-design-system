@@ -38,6 +38,14 @@ public static class LilySemantics
         Spoken(label, description, required ? requiredLabel : null, error) ?? label;
 
     /// <summary>A badge's spoken name: the label when given, else the visible text.</summary>
+    /// <summary>The rail's fold button's words: the collapse words while expanded, the expand words while compact.</summary>
+    public static string RailToggleLabel(bool expanded, string expandLabel, string collapseLabel) =>
+        expanded ? collapseLabel : expandLabel;
+
+    /// <summary>A rail link's spoken name: its full label, then the app's words for "current page" when it is the current one.</summary>
+    public static string RailLinkDescription(string label, bool current, string? currentLabel) =>
+        Spoken(label, current ? currentLabel : null) ?? label;
+
     public static string BadgeLabel(string text, string? label) => string.IsNullOrEmpty(label) ? text : label;
 
     /// <summary>A tag's spoken name: the text then the label, or, when live, the label then the text (its state).</summary>

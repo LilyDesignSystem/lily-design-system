@@ -21,6 +21,16 @@ public class LilySemanticsTests
     }
 
     [Fact]
+    public void ARailsToggleSpeaksTheWordsForTheStateItOffers_AndALinkSaysCurrentOnlyInTheAppsWords()
+    {
+        Assert.Equal("Collapse", LilySemantics.RailToggleLabel(true, "Expand", "Collapse"));
+        Assert.Equal("Expand", LilySemantics.RailToggleLabel(false, "Expand", "Collapse"));
+        Assert.Equal("Home\nCurrent page", LilySemantics.RailLinkDescription("Home", true, "Current page"));
+        Assert.Equal("Home", LilySemantics.RailLinkDescription("Home", false, "Current page"));
+        Assert.Equal("Home", LilySemantics.RailLinkDescription("Home", true, null));
+    }
+
+    [Fact]
     public void ABadgeLabelReplacesItsText()
     {
         Assert.Equal("3 unread messages", LilySemantics.BadgeLabel("3", "3 unread messages"));

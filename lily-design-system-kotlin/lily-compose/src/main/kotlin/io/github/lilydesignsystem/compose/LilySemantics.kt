@@ -24,6 +24,14 @@ public object LilySemantics {
     public fun spoken(vararg pieces: String?): String? =
         pieces.filterNotNull().filter { it.isNotEmpty() }.takeIf { it.isNotEmpty() }?.joinToString("\n")
 
+    /** The rail's fold button's spoken name: the collapse words while expanded, the expand words while compact. */
+    public fun railToggleLabel(expanded: Boolean, expandLabel: String, collapseLabel: String): String =
+        if (expanded) collapseLabel else expandLabel
+
+    /** A rail link's state description: the consumer's word for "current page" when it is the current one, else null. */
+    public fun railLinkState(current: Boolean, currentLabel: String?): String? =
+        if (current && !currentLabel.isNullOrEmpty()) currentLabel else null
+
     /** A field's spoken name: its label, then its description, then the consumer's word for "required" when it is required. */
     public fun fieldDescription(label: String, description: String?, required: Boolean, requiredLabel: String?): String =
         spoken(label, description, if (required) requiredLabel else null) ?: label
