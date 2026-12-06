@@ -16,9 +16,14 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
         typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
 
     function show(): void {
-        if (node.open) return;
-        if (modal && typeof node.showModal === "function") node.showModal();
-        else node.setAttribute("open", "");
+        if (!node.open) {
+            if (modal && typeof node.showModal === "function") node.showModal();
+            else node.setAttribute("open", "");
+        }
+        // A non-modal dialog gets no focus from the browser (Dialog renders it already `open`). Move it in, as React, Vue,
+        // Angular and Solid do, so Escape and Tab work from the first key press (tasks.md P50-T30): the element marked
+        // autofocus, else the dialog itself.
+        if (!modal) (node.querySelector?.<HTMLElement>("[autofocus]") ?? node).focus?.();
     }
 
     function hide(): void {
