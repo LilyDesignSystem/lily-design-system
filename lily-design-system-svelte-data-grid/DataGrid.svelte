@@ -41,6 +41,14 @@
         sameValue,
     } from "./data-grid-editing";
     import { buildExportRows } from "./data-grid-export";
+    import {
+        enterCell,
+        leaveCell,
+        markEntered,
+        normaliseWidgets,
+        WIDGET_SELECTOR,
+    } from "./data-grid-cells";
+    import { loadViewState, saveViewState } from "./data-grid-view-state";
     import { missingLabels, type LabelFeatures } from "./label-coverage";
     import {
         EMPTY_HISTORY,
@@ -119,9 +127,6 @@
     }
 
     /** What counts as a widget inside a cell: something a person can operate. */
-    const WIDGET_SELECTOR =
-        'a[href], button, input, select, textarea, summary, [contenteditable="true"]';
-
     const MIN_COLUMN_WIDTH = 40;
     const RESIZE_STEP = 16;
 
@@ -822,49 +827,15 @@
     // Widgets inside cells (APG grid: interactive cell contents)
     // ---------------------------------------------------------------
 
-    /** The widgets a consumer put in a body cell (never the grid's own controls). */
-    function widgetsIn(cell: Element): HTMLElement[] {
-        return Array.from(cell.querySelectorAll<HTMLElement>(WIDGET_SELECTOR)).filter(
-            (el) => !el.closest("[data-grid-own]"),
-        );
-    }
-
-    function setWidgetTabindex(cell: Element, value: "0" | "-1"): void {
-        for (const widget of widgetsIn(cell)) widget.setAttribute("tabindex", value);
-    }
-
-    /** Widgets in body cells are not tab stops, so Tab leaves the grid in one step. */
-    function normaliseWidgets(): void {
-        if (!rootEl || !isGrid) return;
-        for (const cell of rootEl.querySelectorAll(".data-table-body [data-row][data-col]")) {
-            if (cell.getAttribute("data-grid-entered") === "true") continue;
-            setWidgetTabindex(cell, "-1");
-        }
-    }
-
     $effect(() => {
         // Re-run whenever what is on screen could have changed.
         void pageEntries;
         void visibleColumns;
         void isGrid;
-        queueMicrotask(normaliseWidgets);
+        queueMicrotask(() => {
+            if (rootEl && isGrid) normaliseWidgets(rootEl);
+        });
     });
-
-    /** Focus the first widget of a cell; its widgets are tab stops while focus stays inside it. */
-    function enterCell(cell: HTMLElement): boolean {
-        const first = widgetsIn(cell)[0];
-        if (!first) return false;
-        cell.setAttribute("data-grid-entered", "true");
-        setWidgetTabindex(cell, "0");
-        first.focus();
-        return true;
-    }
-
-    function leaveCell(cell: Element): void {
-        if (cell.getAttribute("data-grid-entered") !== "true") return;
-        cell.removeAttribute("data-grid-entered");
-        setWidgetTabindex(cell, "-1");
-    }
 
     /** Pointer or programmatic focus on a cell moves the roving position to it. */
     function onGridFocusin(event: FocusEvent): void {
@@ -880,8 +851,7 @@
             !target.closest("[data-grid-own]") &&
             cell.closest(".data-table-body")
         ) {
-            cell.setAttribute("data-grid-entered", "true");
-            setWidgetTabindex(cell, "0");
+            markEntered(cell);
         }
     }
 
@@ -1040,23 +1010,12 @@
     $effect(() => {
         if (!storageKey || restored) return;
         restored = true;
-        try {
-            const raw = localStorage.getItem(storageKey);
-            if (raw) {
-                const saved = JSON.parse(raw) as {
-                    columnWidths?: Record<string, number>;
-                    hiddenColumnIds?: string[];
-                    sort?: DataGridSort;
-                    columnOrder?: string[];
-                };
-                if (saved.columnWidths) columnWidths = saved.columnWidths;
-                if (saved.hiddenColumnIds) hiddenColumnIds = new Set(saved.hiddenColumnIds);
-                if (saved.sort) sort = saved.sort;
-                if (Array.isArray(saved.columnOrder)) columnOrder = saved.columnOrder;
-            }
-        } catch {
-            // ignore quota / privacy / parse errors
-        }
+        const saved = loadViewState<DataGridSort>(storageKey);
+        if (!saved) return;
+        if (saved.columnWidths) columnWidths = saved.columnWidths;
+        if (saved.hiddenColumnIds) hiddenColumnIds = new Set(saved.hiddenColumnIds);
+        if (saved.sort) sort = saved.sort;
+        if (saved.columnOrder) columnOrder = saved.columnOrder;
     });
 
     $effect(() => {
@@ -1067,12 +1026,7 @@
             sort,
             columnOrder,
         };
-        if (!storageKey || typeof localStorage === "undefined") return;
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(snapshot));
-        } catch {
-            // ignore quota / privacy errors
-        }
+        if (storageKey) saveViewState(storageKey, snapshot);
     });
 </script>
 
