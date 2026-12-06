@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render } from "@testing-library/svelte";
 import { describe, expect, test, vi } from "vitest";
 
@@ -158,7 +159,12 @@ describe("TileMap rows", () => {
 describe("TileMap and modifier keys", () => {
     // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
     test("leaves Alt, Ctrl and Meta to the browser", () => {
-        const { container } = render(Subject, { props: { label: "L" } });
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
         const el = container.querySelector<HTMLElement>(".tile-map")!;
         el.insertAdjacentHTML(
             "beforeend",

@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -77,7 +78,12 @@ describe("TreeList — skips items hidden in a collapsed branch", () => {
 describe("TreeList and modifier keys", () => {
     // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
     test("leaves Alt, Ctrl and Meta to the browser", () => {
-        const { container } = render(Subject, { props: { label: "L" } });
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
         const el = container.querySelector<HTMLElement>('[role="tree"]')!;
         el.insertAdjacentHTML("beforeend", '<li role="treeitem" tabindex="0">A</li>');
         const press = (key: string, init: KeyboardEventInit = {}) => {

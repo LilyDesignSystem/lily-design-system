@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -150,7 +151,13 @@ describe("DropdownMenu", () => {
 describe("DropdownMenu and modifier keys", () => {
     // With Alt, Ctrl or Meta held the key is the browser's (tasks.md P69-T2); the plain key shows the setup bites.
     test("leaves Alt, Ctrl and Meta to the browser", () => {
-        const { container } = render(Subject, { props: { label: "L", open: true } });
+        const { container } = render(Subject, {
+            props: {
+                label: "L",
+                open: true,
+                children: createRawSnippet(() => ({ render: () => "<span></span>" })),
+            },
+        });
         const el = container.querySelector<HTMLElement>('[role="menu"]')!;
         el.insertAdjacentHTML(
             "beforeend",
