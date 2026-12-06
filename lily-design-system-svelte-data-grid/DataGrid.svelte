@@ -33,6 +33,14 @@
         pinnedOffset,
         toggled,
     } from "./data-grid-state";
+    import {
+        draftFor,
+        heldValue,
+        isEditableColumn,
+        parseDraft,
+        sameValue,
+    } from "./data-grid-editing";
+    import { buildExportRows } from "./data-grid-export";
     import { missingLabels, type LabelFeatures } from "./label-coverage";
     import {
         EMPTY_HISTORY,
@@ -627,43 +635,15 @@
         !!(labels.exportCsv || labels.exportTsv || labels.exportExcel || labels.copy),
     );
 
-    /** One cell for an export: typed values stay typed, everything else is the text the grid shows. */
-    function exportCell(column: DataGridColumn, row: DataGridRow): unknown {
-        if (column.exportValue) return column.exportValue(row);
-        const value = defaultAccessor(column, row);
-        if (value === null || value === undefined) return null;
-        if (typeof value === "number" || typeof value === "boolean" || value instanceof Date)
-            return value;
-        return formatCell(column, row);
-    }
-
-    /** The extra column a `time-zone` column asks for: its UTC time of day at the reference date. */
-    const hasUtcColumn = (c: DataGridColumn) =>
-        c.type === "time-zone" && !!c.exportUtc && !!c.referenceDate && !!labels.exportUtcHeader;
-
     function buildExportTable(format: ExportFormat) {
-        const live = (c: DataGridColumn) =>
-            format === "xlsx" && exportFormulas && c.type === "formula" && !!c.source;
-        const headers: string[] = [];
-        for (const c of exportColumns) {
-            headers.push(c.header);
-            if (hasUtcColumn(c)) headers.push(labels.exportUtcHeader!(c.header));
-        }
-        const rows = exportEntries.map((entry) => {
-            const cells: unknown[] = [];
-            for (const c of exportColumns) {
-                const expression = live(c) ? c.source!(entry.row) : undefined;
-                cells.push(
-                    typeof expression === "string" && expression !== "" && !c.errorOf?.(entry.row)
-                        ? { formula: expression, result: exportCell(c, entry.row) }
-                        : exportCell(c, entry.row),
-                );
-                if (hasUtcColumn(c))
-                    cells.push(zonedUtcTime(defaultAccessor(c, entry.row), c.referenceDate));
-            }
-            return cells;
+        return buildExportRows({
+            columns: exportColumns,
+            rows: exportEntries.map((entry) => entry.row),
+            formulas: format === "xlsx" && exportFormulas,
+            utcHeader: labels.exportUtcHeader,
+            read: defaultAccessor,
+            text: formatCell,
         });
-        return { headers, rows };
     }
 
     /** Copy the export (what a download would hold) to the clipboard as tab-separated text. `onCopy` may return false to take over. */
@@ -707,54 +687,15 @@
         invalid?: boolean;
     };
 
-    /** A cell the person can edit through the grid's edit model (not a rollup, a file cell with its own widgets, or a person cell with no editor). */
-    function isEditable(column: DataGridColumn): boolean {
-        if (!column.editable) return false;
-        if (column.type === "rollup" || column.type === "file") return false;
-        if (column.type === "person" && !column.personEditor) return false;
-        return true;
-    }
     let editing = $state<Editing | null>(null);
 
     function startEdit(entry: Entry, column: DataGridColumn): void {
-        if (!isEditable(column)) return;
-        // A formula's editor shows the expression the row holds, not the result.
-        const raw =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
-        if (column.type === "time-zone") {
-            const zoned = isZonedTime(raw) ? raw : null;
-            editing = {
-                rowId: entry.id,
-                columnId: column.id,
-                draft: zoned?.time ?? "",
-                zone: zoned?.timeZone ?? column.timeZones?.[0]?.id ?? "",
-            };
-            return;
-        }
-        const text =
-            column.type === "link"
-                ? (linkParts(raw)?.href ?? "")
-                : raw === null || raw === undefined
-                  ? ""
-                  : String(raw);
-        editing = { rowId: entry.id, columnId: column.id, draft: text };
-    }
-
-    function parseDraft(
-        column: DataGridColumn,
-        row: DataGridRow,
-        draft: string,
-        zone?: string,
-    ): unknown {
-        if (column.parse) return column.parse(draft, row);
-        if (column.type === "time-zone")
-            return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
-        if (column.editor === "number") return draft.trim() === "" ? null : Number(draft);
-        if (column.editor === "date" || column.editor === "time" || column.editor === "select")
-            return draft === "" ? null : draft;
-        return draft;
+        if (!isEditableColumn(column)) return;
+        editing = {
+            rowId: entry.id,
+            columnId: column.id,
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+        };
     }
 
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
@@ -767,12 +708,9 @@
             announce(labels.editError?.(column.header, text));
             return false;
         }
-        const previous =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
+        const previous = heldValue(column, entry.row, defaultAccessor);
         editing = null;
-        if (value !== previous && !isStructurallyEqual(value, previous)) {
+        if (!sameValue(value, previous)) {
             history = recordEdit(history, {
                 ownerId: entry.id,
                 fieldId: column.id,
@@ -817,17 +755,6 @@
                 column.header,
                 text,
             ),
-        );
-    }
-
-    /** Two link values with the same address and label are the same edit. */
-    function isStructurallyEqual(a: unknown, b: unknown): boolean {
-        return (
-            typeof a === "object" &&
-            typeof b === "object" &&
-            a !== null &&
-            b !== null &&
-            JSON.stringify(a) === JSON.stringify(b)
         );
     }
 
@@ -989,7 +916,7 @@
             return;
         const entry = pageEntries[Number(cell.dataset.row)];
         const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-        if (entry && column && isEditable(column)) startEdit(entry, column);
+        if (entry && column && isEditableColumn(column)) startEdit(entry, column);
     }
 
     const TYPEAHEAD_WINDOW_MS = 700;
@@ -1069,7 +996,7 @@
             case "F2": {
                 const entry = pageEntries[Number(cell.dataset.row)];
                 const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                if (target === cell && entry && column && isEditable(column)) {
+                if (target === cell && entry && column && isEditableColumn(column)) {
                     event.preventDefault();
                     startEdit(entry, column);
                 }
@@ -1081,7 +1008,7 @@
                 if (event.key === "Enter" && target === cell && cell.closest(".data-table-body")) {
                     const entry = pageEntries[Number(cell.dataset.row)];
                     const column = visibleColumns[Number(cell.dataset.col) - colOffset];
-                    if (entry && column && isEditable(column)) {
+                    if (entry && column && isEditableColumn(column)) {
                         startEdit(entry, column);
                         break;
                     }
@@ -1463,7 +1390,7 @@
                     ctx,
                 )}{:else if column.type === "date" || column.type === "partial-date" || column.type === "time"}{#if ctx.formatted !== ""}<time
                         datetime={String(ctx.value)}>{ctx.formatted}</time
-                    >{/if}{:else}{ctx.formatted}{/if}{#if isEditable(column) && column.type !== "radio" && labels.editCell}
+                    >{/if}{:else}{ctx.formatted}{/if}{#if isEditableColumn(column) && column.type !== "radio" && labels.editCell}
                 <button
                     type="button"
                     class="data-grid-edit-button"
@@ -1804,7 +1731,7 @@
                                         data-align={column.align}
                                         data-cell-type={column.type}
                                         data-pinned={column.pinned}
-                                        data-editable={isEditable(column) ? "" : undefined}
+                                        data-editable={isEditableColumn(column) ? "" : undefined}
                                         data-readonly={column.type === "rollup" ? "" : undefined}
                                         ondragover={column.type === "file" && column.editable
                                             ? (e: DragEvent) => {
