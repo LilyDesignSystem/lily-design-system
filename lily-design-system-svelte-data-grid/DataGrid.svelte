@@ -24,7 +24,7 @@
         sortEntries,
         windowItems,
         type RenderItem,
-    } from "./grid-pipeline";
+    } from "./data-grid-pipeline";
     import {
         clampWidth,
         moveColumnOrder,
@@ -32,7 +32,7 @@
         nextSort,
         pinnedOffset,
         toggled,
-    } from "./grid-state";
+    } from "./data-grid-state";
     import { missingLabels, type LabelFeatures } from "./label-coverage";
     import {
         EMPTY_HISTORY,

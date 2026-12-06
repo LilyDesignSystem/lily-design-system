@@ -7,7 +7,7 @@ import {
     pinnedOffset,
     toggled,
     type SortState,
-} from "./grid-state";
+} from "./data-grid-state";
 
 const none: SortState = { columnId: "", direction: "none" };
 const asc = (columnId: string): SortState => ({ columnId, direction: "ascending" });

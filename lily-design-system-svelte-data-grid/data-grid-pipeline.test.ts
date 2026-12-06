@@ -9,7 +9,7 @@ import {
     sortEntries,
     windowItems,
     type PipelineEntry,
-} from "./grid-pipeline";
+} from "./data-grid-pipeline";
 
 type Row = Record<string, unknown>;
 type Col = { id: string; compare?: (a: never, b: never) => number; locale?: string };
