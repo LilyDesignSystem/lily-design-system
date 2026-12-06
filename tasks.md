@@ -2587,6 +2587,14 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
 - [x] **P50-T24 Render errors.** What each framework's components do when a child throws, documented and tested. _(Done 2026-11-28: Lily catches nothing; [spec/headless](spec/headless/index.md#render-errors) says where an error goes in each framework, and a `render-errors` test in the React, Vue, Svelte and Solid headless libraries throws from a `Button` child and checks the consumer's boundary gets that error unchanged (React, Vue, Solid) or the caller does (Svelte, and React with no boundary). Angular and Blazor are documented, not tested.)_
 - [ ] **P50-T25 More shared behaviour.** Tabs, disclosure, dialog focus and roving tabindex, after the listbox, menu and combobox modules
       (with P12-T10 and P12-T11, which decide the core package and shrink `DataGrid.svelte`, now 2,395 lines). _(2026-11-30: tabs first. No catalog's tab bar swapped its arrows in right-to-left, and only Nunjucks knew a vertical tab bar or passed over a disabled tab. `attachTabs` in `shared/widget-keys.ts` does all three, keys only (the framework keeps tabindex on the selected tab), tested in the shared suite; Svelte's `TabBar` uses it, with tests. 2026-12-01: React, Solid, Vue, Angular and Web Components too, each with tests for a disabled tab, right-to-left and a vertical bar; Angular gains an `orientation` input for `aria-orientation`, and its and Web Components' older tests now press keys on the focused tab, as a browser does, not on the tab list. Then Blazor (TabBar now uses `attachTabs` in the generated `ActionBar.razor.js`; its own `TabBar.razor.js` is gone), HTML (the shared module inlined in `tab-bar.html` by `bin/sync-shared-modules`, tested in Chrome) and Alpine (`lilyTabs` follows the same rules), each with the three tests; Nunjucks already did all three through `roving.js`. All ten tab bars agree. Open: disclosure, dialog focus and roving tabindex.)_
+      _(2026-12-06, dialog focus, modal side: the `dialog` contract now also runs on Alpine's five other overlays and on the
+      Web Components and HTML `alert-dialog`. It found one fault: Alpine's `drawer`, `sheet` and `slide-out-drawer` closed on
+      an Escape something inside had already handled; fixed. Not under the contract: Nunjucks, Blazor and `timeout-dialog`.
+      The copies of the open-and-focus helper are not yet one shared module. Open: that, disclosure, roving tabindex, and
+      P50-T30.)_
+- [ ] **P50-T30 Decide where focus goes when a non-modal dialog opens (maintainer).** With `modal={false}`, React, Vue,
+      Angular and Solid move focus into the dialog; Svelte does not, so Escape does nothing until focus is moved there.
+      The spec says nothing either way. The other catalogs are not yet checked.
 
 ### For the maintainer
 

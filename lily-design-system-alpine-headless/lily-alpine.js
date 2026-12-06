@@ -871,7 +871,10 @@ export default function lily(Alpine) {
             "@cancel.prevent"() {
                 this.open = false;
             },
-            "@keydown.escape.prevent"() {
+            // An Escape something inside has handled leaves the surface open (tasks.md P50-T25).
+            "@keydown.escape"(event) {
+                if (event.defaultPrevented) return;
+                event.preventDefault();
                 this.open = false;
             },
         },
