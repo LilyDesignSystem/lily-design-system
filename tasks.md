@@ -3328,3 +3328,18 @@ that acts on it and calls `preventDefault` takes the shortcut away while it has 
       `dial` in the other web catalogs but HTML and Alpine. Their remaining handlers are held by `bin/check-modified-keys`
       (in `bin/test`), which reads the source, not the behaviour, and cannot see a handler that passes the event to
       another module.
+
+## Phase 70 — Navigation examples: rail, nest and tree (2026-12-07)
+
+The user's request of 2026-12-07: each web example app shows the three ways to navigate a set of pages, at `/rail-nav`,
+`/nest-nav` and `/tree-nav`, named for the components they show.
+
+- [x] **P70-T1 SvelteKit first.** `/rail-navigation` becomes `/rail-nav`; a new `/tree-nav` shows a handbook as a tree:
+      one Tab stop (the current page), the tree keys, Enter or Space follows the item's link, a pointer-only toggle opens a
+      branch, and each item is named by its own link. Verify: `e2e/tree-nav.spec.ts`, `rail-nav.spec.ts`, the axe and
+      responsive sweeps.
+      Done 2026-12-07: all pass in Chromium, Firefox and WebKit; the Tab-stop test fails with the links left in the Tab order.
+      axe reports `label-content-name-mismatch` on an open branch, counting the nested pages as its visible text; that one
+      rule is off for `/tree-nav` only, with the reason in `e2e/accessibility.spec.ts`, and a test pins each item's name.
+- [ ] **P70-T2 The other web example apps.** `/rail-nav` and `/tree-nav` in React, Vue, Angular, HTML, Nunjucks, Alpine and
+      Blazor (`/nest-nav` is already there), each with its browser test; Solid after the next publish, as P66-T3.

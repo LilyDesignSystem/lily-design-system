@@ -10,7 +10,7 @@ const NARROW = { width: 320, height: 640 };
 
 async function open(page: Page, size = WIDE) {
     await page.setViewportSize(size);
-    await page.goto("/rail-navigation");
+    await page.goto("/rail-nav");
     await page.waitForLoadState("networkidle");
 }
 
@@ -135,7 +135,7 @@ test("a folded link is still a native link: a modified click opens a new tab", a
         .getByRole("link", { name: "Releases" })
         .click({ modifiers: ["ControlOrMeta"] });
     const tab = await opened;
-    await expect(tab).toHaveURL(/rail-navigation#releases$/);
+    await expect(tab).toHaveURL(/rail-nav#releases$/);
     expect(page.url()).not.toContain("#releases");
 });
 

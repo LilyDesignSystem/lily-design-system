@@ -1,7 +1,7 @@
 <script lang="ts">
     // Rail navigation (tasks.md P67-T5): one destination list shown as an expanded sidebar, folded to icons, and on a
     // narrow screen inside a Drawer. The application keeps the data, the breakpoint, the search and the open state; the
-    // rail keeps each link's name, revealed label and focus. e2e/rail-navigation.spec.ts checks it in real browsers.
+    // rail keeps each link's name, revealed label and focus. e2e/rail-nav.spec.ts checks it in real browsers.
     import { tick } from "svelte";
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";

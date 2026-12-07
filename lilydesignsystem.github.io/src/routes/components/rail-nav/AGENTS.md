@@ -47,8 +47,8 @@
 
 ## Example
 
-`/rail-navigation` in the SvelteKit examples app: one destination list as a sidebar, a folded rail and, on a narrow screen,
-inside `drawer` with `collapsible={false}`; `e2e/rail-navigation.spec.ts` checks it.
+`/rail-nav` in the SvelteKit examples app: one destination list as a sidebar, a folded rail and, on a narrow screen,
+inside `drawer` with `collapsible={false}`; `e2e/rail-nav.spec.ts` checks it.
 
 ## Native platform
 

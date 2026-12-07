@@ -5213,6 +5213,7 @@
         ],
         "specs": [
           "lily-design-system-svelte-sveltekit-examples/e2e/components/tree-nav.spec.ts",
+          "lily-design-system-svelte-sveltekit-examples/e2e/tree-nav.spec.ts",
           "lily-design-system-react-next-examples/e2e/components/tree-nav.spec.ts",
           "lily-design-system-vue-nuxt-examples/e2e/components/tree-nav.spec.ts",
           "lily-design-system-angular-examples/e2e/components/tree-nav.spec.ts",
