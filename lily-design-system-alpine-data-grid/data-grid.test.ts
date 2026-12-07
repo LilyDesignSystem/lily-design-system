@@ -440,3 +440,36 @@ describe("coverage statement (§8.152)", () => {
         expect(table.getAttribute("aria-describedby")).toBe(coverage.id);
     });
 });
+
+describe("the roving tab stop (§8.20)", () => {
+    const tabStops = () => document.querySelectorAll('[data-row][data-col][tabindex="0"]');
+
+    test("filtering away the active row leaves one tab stop, on the last row that remains", async () => {
+        await mount();
+        const last = document.querySelector('[data-row="4"][data-col="1"]') as HTMLElement;
+        last.focus();
+        await tick();
+        const search = document.querySelector('input[type="search"]') as HTMLInputElement;
+        search.value = "Alice";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+        await tick();
+        expect(tabStops()).toHaveLength(1);
+        expect(tabStops()[0].getAttribute("data-row")).toBe("0");
+        expect(tabStops()[0].getAttribute("data-col")).toBe("1");
+    });
+
+    test("an arrow key after that moves from the tab stop, not from the row that is gone", async () => {
+        await mount();
+        (document.querySelector('[data-row="4"][data-col="1"]') as HTMLElement).focus();
+        await tick();
+        const search = document.querySelector('input[type="search"]') as HTMLInputElement;
+        search.value = "Alice";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+        await tick();
+        const stop = tabStops()[0] as HTMLElement;
+        stop.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+        await tick();
+        expect(tabStops()).toHaveLength(1);
+        expect(tabStops()[0].getAttribute("data-row")).toBe("-1");
+    });
+});

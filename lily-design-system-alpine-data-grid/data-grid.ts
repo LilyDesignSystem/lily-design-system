@@ -7,6 +7,7 @@
  * (CSV / TSV download, copy to clipboard). What it does not do yet: inline editing, column resize / reorder / pinning,
  * row virtualization, and the typed cell kinds of the Svelte reference (see spec/index.md).
  */
+import { clampRoving } from "./data-grid-pipeline.js";
 import { gridMove } from "./grid-navigation.js";
 import { isRtl } from "./direction.js";
 import { matchesSearch } from "./search-text.js";
@@ -330,9 +331,19 @@ export function createDataGrid(options: DataGridOptions) {
         },
 
         // ---- keyboard ---------------------------------------------------------------------------------------------
+        /** The active cell clamped to the cells there are now: filtering can remove the row it names (§8.20). */
+        get roving(): Position {
+            return clampRoving(
+                this.active.row,
+                this.active.col,
+                this.pageRows.length,
+                Math.max(0, this.colCount - 1),
+            );
+        },
         /** The tab stop: only the active cell is tabbable. */
         tabindex(row: number, col: number): string {
-            return this.active.row === row && this.active.col === col ? "0" : "-1";
+            const at = this.roving as Position;
+            return at.row === row && at.col === col ? "0" : "-1";
         },
         focusCell(): void {
             // The cell is already rendered (only its tabindex follows `active`), so focus it now.
@@ -345,7 +356,7 @@ export function createDataGrid(options: DataGridOptions) {
             this.active = { row, col };
         },
         onKeydown(event: KeyboardEvent): void {
-            const at = this.active as Position;
+            const at = this.roving as Position;
             const move = gridMove(event, at, {
                 firstRow: -1,
                 lastRow: this.pageRows.length - 1,
