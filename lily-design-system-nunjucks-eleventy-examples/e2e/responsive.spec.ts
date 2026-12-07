@@ -34,6 +34,8 @@ const routes = [
     // other six example apps' AGENTS/examples.md route list).
     "/contact-form/",
     "/dashboard/",
+    "/rail-nav/",
+    "/tree-nav/",
     "/dialog-flow/",
     "/file-upload-form/",
     "/navigation-and-menus/",

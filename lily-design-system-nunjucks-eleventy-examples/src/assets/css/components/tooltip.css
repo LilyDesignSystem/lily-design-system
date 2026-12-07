@@ -12,3 +12,9 @@
 .tooltip[hidden] {
   display: none;
 }
+
+/* A popover tooltip is shown only while open: the display above would otherwise override the browser's hiding of a
+   closed popover (tasks.md P70-T2). */
+.tooltip[popover]:not(:popover-open) {
+  display: none;
+}

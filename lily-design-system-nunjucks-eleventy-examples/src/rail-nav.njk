@@ -1,0 +1,77 @@
+---
+layout: layouts/page.njk
+title: Rail navigation
+---
+
+{# Rail navigation (tasks.md P70-T2): one destination list shown as an expanded sidebar, folded to icons, and on a narrow
+   screen inside a drawer. The headless rail-nav.js folds the rail and reveals its labels; this page's script keeps the
+   search and the drawer. e2e/rail-nav.spec.ts checks it in real browsers. #}
+{% from "components/drawer/macro.njk" import drawer %}
+{% from "components/rail-nav/macro.njk" import railNav %}
+{% from "components/rail-link/macro.njk" import railLink %}
+
+{# To add a destination, add one entry: it appears in all three layouts. #}
+{% set destinations = [
+    { href: "#roadmaps", label: "Roadmaps", icon: "M2 4l4-2 4 2 4-2v10l-4 2-4-2-4 2z", current: true },
+    { href: "#releases", label: "Releases", icon: "M8 2v8M5 7l3 3 3-3M3 13h10" },
+    { href: "#feedback", label: "Feedback", icon: "M2 3h12v8H7l-3 3v-3H2z" },
+    { href: "#team-settings", label: "Team settings", initials: "TS" }
+] %}
+
+{% macro icon(d) %}<svg viewBox="0 0 16 16" width="1.25rem" height="1.25rem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ d }}" /></svg>{% endmacro %}
+
+{% macro links(id) %}
+<ul class="rail-demo-list"{% if id %} id="{{ id }}"{% endif %}>
+    {% for d in destinations %}
+    <li>{{ railLink({ href: d.href, label: d.label, current: d.current, initials: d.initials, iconHtml: icon(d.icon) if d.icon else undefined }) }}</li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+
+<link rel="stylesheet" href="/assets/css/pages/rail-nav.css" />
+
+<p>One list of destinations. On a wide screen it is a sidebar that folds to icons; folded, an icon shows its label on hover or keyboard focus. On a narrow screen the same list opens in a drawer.</p>
+
+<div class="rail-demo-menu">
+    <button type="button" class="button" id="open-menu">Menu</button>
+</div>
+
+<div class="rail-demo">
+    <div class="rail-demo-sidebar">
+        {% call railNav({ id: "sidebar-rail", label: "Product", expandLabel: "Expand navigation", collapseLabel: "Collapse navigation" }) %}
+            <div class="rail-demo-search">
+                <label class="label" for="sidebar-search">Search destinations</label>
+                <input class="search-input rail-demo-search-field" type="search" id="sidebar-search" aria-label="Search destinations" autocomplete="off" />
+            </div>
+            <div class="rail-demo-search-folded" hidden>
+                <button type="button" class="icon-button" id="sidebar-search-button" aria-label="Search destinations">{{ icon("M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM11 11l3 3") }}</button>
+                {# The button is already named; the tooltip is for sighted users only. #}
+                <div class="tooltip" role="tooltip" popover="manual" aria-hidden="true" id="sidebar-search-tooltip">Search destinations</div>
+            </div>
+            {# Folded, there is no field to read the filter from, so every destination shows. #}
+            {{ links("sidebar-list") }}
+        {% endcall %}
+    </div>
+
+    <div class="rail-demo-content">
+        {% for d in destinations %}
+        <section id="{{ d.href | replace('#', '') }}">
+            <h2>{{ d.label }}</h2>
+            <p>The {{ d.label | lower }} page would be here.</p>
+        </section>
+        {% endfor %}
+    </div>
+</div>
+
+{% call drawer({ id: "menu-drawer", label: "Menu" }) %}
+    <form method="dialog">
+        <button class="button">Close</button>
+    </form>
+    {% call railNav({ label: "Product", collapsible: false }) %}
+        <label class="label" for="drawer-search">Search destinations</label>
+        <input class="search-input rail-demo-search-field" type="search" id="drawer-search" aria-label="Search destinations" autocomplete="off" />
+        {{ links() }}
+    {% endcall %}
+{% endcall %}
+
+<script type="module" src="/assets/js/pages/rail-nav.js"></script>

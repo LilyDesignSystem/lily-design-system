@@ -79,6 +79,10 @@ export default function (eleventyConfig) {
             "assets/js/headless/menu-bar/menu-bar.js",
         "../lily-design-system-nunjucks-headless/components/tree-list/tree.js":
             "assets/js/headless/tree-list/tree.js",
+        "../lily-design-system-nunjucks-headless/components/rail-nav/rail-nav.js":
+            "assets/js/headless/rail-nav/rail-nav.js",
+        "../lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js":
+            "assets/js/headless/tooltip/tooltip-trigger.js",
         "../lily-design-system-nunjucks-headless/components/widget-init.js":
             "assets/js/headless/widget-init.js",
         "../lily-design-system-nunjucks-headless/components/widget-keys.js":

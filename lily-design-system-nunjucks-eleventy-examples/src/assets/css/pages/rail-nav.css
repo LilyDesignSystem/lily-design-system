@@ -1,0 +1,25 @@
+/* The rail-nav page (tasks.md P70-T2). The breakpoint is the application's. Narrow first: a menu button, no sidebar. */
+.rail-demo-sidebar {
+  display: none;
+}
+
+.rail-demo-content {
+  min-inline-size: 0;
+}
+
+@media (min-width: 48rem) {
+  .rail-demo-menu {
+    display: none;
+  }
+
+  .rail-demo {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .rail-demo-sidebar {
+    display: block;
+    flex: 0 0 auto;
+  }
+}

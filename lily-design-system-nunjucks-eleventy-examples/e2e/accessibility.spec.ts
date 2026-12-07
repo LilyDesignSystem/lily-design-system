@@ -6,6 +6,12 @@ import AxeBuilder from "@axe-core/playwright";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
+// Rules axe gets wrong on one page, each with its reason.
+// /tree-nav/: an open branch is a treeitem named by its own link (aria-labelledby), as it should be; axe counts the
+// pages nested inside it as its visible text and reports label-content-name-mismatch (WCAG 2.5.3). The nested pages
+// are their own treeitems with their own names, as in the WAI-ARIA tree pattern.
+const falsePositives: Record<string, string[]> = { "/tree-nav/": ["label-content-name-mismatch"] };
+
 // base.njk injects the managed theme <link> from a pre-paint <script> so it
 // can read the persisted theme slug before first paint, which means the
 // stylesheet itself finishes loading asynchronously, after `page.goto()`
@@ -44,7 +50,10 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
             { timeout: 5000 },
         )
         .catch(() => undefined);
-    const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+    const results = await new AxeBuilder({ page })
+        .withTags(wcagTags)
+        .disableRules(falsePositives[label] ?? [])
+        .analyze();
     if (results.violations.length > 0) {
         const summary = results.violations
             .map((v) => `  - ${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
@@ -138,6 +147,9 @@ const composedPages = [
     "observations-chart",
     "find-patient",
     "patient-summary",
+    // Navigation examples (tasks.md P70-T2).
+    "rail-nav",
+    "tree-nav",
 ];
 
 test.describe("accessibility: composed-page demos", () => {
