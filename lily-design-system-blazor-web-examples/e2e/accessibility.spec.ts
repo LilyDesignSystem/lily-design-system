@@ -7,6 +7,12 @@ import AxeBuilder from "@axe-core/playwright";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
+// Rules axe gets wrong on one page, each with its reason.
+// /tree-nav: an open branch is a treeitem named by its own link (aria-labelledby), as it should be; axe counts the
+// pages nested inside it as its visible text and reports label-content-name-mismatch (WCAG 2.5.3). The nested pages
+// are their own treeitems with their own names, as in the WAI-ARIA tree pattern.
+const falsePositives: Record<string, string[]> = { "/tree-nav": ["label-content-name-mismatch"] };
+
 // P7-T17: two independent Blazor-circuit-timing races made this suite
 // flaky, both root-caused by scanning before the interactive circuit
 // finished its head/theme reconciliation:
@@ -63,7 +69,10 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
             { timeout: 5000 },
         )
         .catch(() => undefined);
-    const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+    const results = await new AxeBuilder({ page })
+        .withTags(wcagTags)
+        .disableRules(falsePositives[label] ?? [])
+        .analyze();
     if (results.violations.length > 0) {
         const summary = results.violations
             .map((v) => `  - ${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
@@ -119,6 +128,8 @@ const composedPages = [
     "/dashboard",
     "/dialog-flow",
     "/nest-nav",
+    "/rail-nav",
+    "/tree-nav",
     "/file-upload-form",
     "/navigation-and-menus",
     "/page-layout",

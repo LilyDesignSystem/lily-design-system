@@ -1,0 +1,159 @@
+@page "/tree-nav"
+@inject IJSRuntime JS
+<PageTitle>Tree navigation — Lily Blazor examples</PageTitle>
+
+@*
+    Tree navigation (tasks.md P70-T2): a handbook's sections as a WAI-ARIA tree inside a navigation landmark. TreeList's
+    module has the keys; js/headless-interop.js makes a click on an item, which Enter and Space make, follow the item's own
+    link; the toggle opens a branch without following it. Each item is named by its own link (aria-labelledby), not by the
+    pages nested inside it. Links carry the page path: <base href="/"> would send a bare #fragment to the home page.
+    e2e/tree-nav.spec.ts checks it in a real browser.
+*@
+<h1>Tree navigation</h1>
+
+<p>
+    A handbook's pages as a tree. Tab reaches the current page; the up and down arrows move between the pages shown, right
+    opens a section and left closes it, and Enter follows the link.
+</p>
+
+@* data-interactive: set after the first interactive render, so a test can wait for the circuit before it presses. *@
+<div class="tree-nav-demo" data-interactive="@(interactive ? "true" : null)">
+    <TreeNav Label="Handbook">
+        <TreeList Label="Handbook pages" id="tree-nav-demo-tree">@Branch(pages)</TreeList>
+    </TreeNav>
+    <section class="tree-nav-demo-content" aria-labelledby="tree-nav-demo-heading">
+        <h2 id="tree-nav-demo-heading">@Find(page)!.Label</h2>
+        <p>In: @string.Join(" › ", Trail(pages, page)!.Select(p => p.Label))</p>
+        <p>The page would be here.</p>
+    </section>
+</div>
+
+<style>
+/* The breakpoint is the application's. Narrow first: the tree above the page. */
+.tree-nav-demo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@@media (min-width: 48rem) {
+  .tree-nav-demo {
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.tree-nav-demo [role="treeitem"] {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+/* Leaves line up with branch labels, past the toggle's width. */
+.tree-nav-demo [role="treeitem"]:not([aria-expanded]) > .tree-link {
+  margin-inline-start: 1.5rem;
+}
+
+.tree-nav-demo .tree-link {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}
+
+.tree-nav-demo .tree-link[aria-current="page"] {
+  font-weight: bold;
+}
+
+.tree-nav-demo-toggle {
+  display: inline-flex;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tree-nav-demo-toggle svg {
+  transition: rotate 0.15s;
+}
+
+.tree-nav-demo [aria-expanded="true"] > .tree-nav-demo-toggle svg {
+  rotate: 90deg;
+}
+
+.tree-nav-demo :dir(rtl) .tree-nav-demo-toggle svg {
+  scale: -1 1;
+}
+
+@@media (prefers-reduced-motion: reduce) {
+  .tree-nav-demo-toggle svg {
+    transition: none;
+  }
+}
+</style>
+
+@code {
+    private record HandbookPage(string Id, string Label, HandbookPage[]? Children = null);
+
+    // To add a page, add one entry; a page with children is a branch.
+    private readonly HandbookPage[] pages =
+    [
+        new("getting-started", "Getting started", [new("registering", "Registering"), new("first-appointment", "Your first appointment")]),
+        new("clinics", "Clinics", [new("physiotherapy", "Physiotherapy", [new("referrals", "Referrals"), new("exercises", "Exercises at home")]), new("dietetics", "Dietetics")]),
+        new("accessibility", "Accessibility"),
+        new("contact-us", "Contact us"),
+    ];
+
+    private string page = "first-appointment";
+    private bool interactive;
+    // The branches on the way to the current page start open.
+    private readonly HashSet<string> open = ["getting-started"];
+
+    private static List<HandbookPage>? Trail(IEnumerable<HandbookPage> list, string id)
+    {
+        foreach (var p in list)
+        {
+            if (p.Id == id) return [p];
+            if (p.Children is not null && Trail(p.Children, id) is { } rest) return [p, .. rest];
+        }
+        return null;
+    }
+
+    private HandbookPage? Find(string id) => Trail(pages, id)?.Last();
+
+    private void SetOpen(string id, bool value)
+    {
+        if (value) open.Add(id);
+        else open.Remove(id);
+    }
+
+    private void Toggle(string id) => SetOpen(id, !open.Contains(id));
+
+    // The followed page becomes the current one, and the tree's one Tab stop.
+    private void Follow(string id) => page = id;
+
+    private RenderFragment Branch(IEnumerable<HandbookPage> list) => @<text>
+        @foreach (var p in list)
+        {
+            var id = p.Id;
+            <TreeListItem Expanded="@(p.Children is null ? null : open.Contains(id))" ExpandedChanged="v => SetOpen(id, v)" aria-labelledby="@($"tree-nav-demo-{id}")" tabindex="@(id == page ? "0" : "-1")">
+                @if (p.Children is not null)
+                {
+                    @* A pointer affordance only: the keyboard opens a branch with the arrows, and aria-expanded says it. *@
+                    <span class="tree-nav-demo-toggle" aria-hidden="true" @onclick="() => Toggle(id)"><svg viewBox="0 0 16 16" width="1rem" height="1rem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></span>
+                }
+                @* The item is the Tab stop, so its link is reached through the item, not by Tab. *@
+                <TreeLink Href="@($"/tree-nav#{id}")" Label="@p.Label" id="@($"tree-nav-demo-{id}")" tabindex="-1" aria-current="@(id == page ? "page" : null)" @onclick="() => Follow(id)" />
+                @if (p.Children is not null)
+                {
+                    <ol class="tree-list" role="group" hidden="@(!open.Contains(id))">@Branch(p.Children)</ol>
+                }
+            </TreeListItem>
+        }
+    </text>;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await JS.InvokeVoidAsync("headlessInterop.followTreeItemLinks", "tree-nav-demo-tree");
+        interactive = true;
+        StateHasChanged();
+    }
+}

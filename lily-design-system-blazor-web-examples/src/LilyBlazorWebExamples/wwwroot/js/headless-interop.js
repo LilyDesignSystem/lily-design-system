@@ -37,6 +37,18 @@ window.headlessInterop = {
     // an ElementReference, so a step transition that swaps the underlying
     // DOM node (a new heading, a new error summary) is always focused
     // correctly instead of risking a stale reference.
+    // A tree whose items are links (the tree-nav page, tasks.md P70-T2): a click on the item itself, which Enter and Space
+    // make, follows the item's own link. A click on the link, or on anything else in the item, is left alone.
+    followTreeItemLinks: function (id) {
+        var tree = document.getElementById(id);
+        if (!tree) return;
+        tree.addEventListener("click", function (e) {
+            if (!e.target.matches || !e.target.matches("[role='treeitem']")) return;
+            var link = e.target.querySelector(":scope > .tree-link");
+            if (link) link.click();
+        });
+    },
+
     focusById: function (id) {
         var el = document.getElementById(id);
         if (el) el.focus();

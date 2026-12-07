@@ -3341,5 +3341,11 @@ The user's request of 2026-12-07: each web example app shows the three ways to n
       Done 2026-12-07: all pass in Chromium, Firefox and WebKit; the Tab-stop test fails with the links left in the Tab order.
       axe reports `label-content-name-mismatch` on an open branch, counting the nested pages as its visible text; that one
       rule is off for `/tree-nav` only, with the reason in `e2e/accessibility.spec.ts`, and a test pins each item's name.
-- [ ] **P70-T2 The other web example apps.** `/rail-nav` and `/tree-nav` in React, Vue, Angular, HTML, Nunjucks, Alpine and
+- [x] **P70-T2 The other web example apps.** `/rail-nav` and `/tree-nav` in React, Vue, Angular, HTML, Nunjucks, Alpine and
       Blazor (`/nest-nav` is already there), each with its browser test; Solid after the next publish, as P66-T3.
+      Done 2026-12-07. Every app runs the same rail-nav and tree-nav specs as SvelteKit. Per app: Angular and Blazor prefix
+      links with the page path (`<base href="/">`), and their specs wait for hydration or the circuit (Blazor pages set
+      `data-interactive` after the first interactive render); HTML gets tooltip-trigger.js and menu-keys.js from
+      bin/sync-shared-modules; Nunjucks uses the headless rail-nav.js and tree.js, and its tooltip.css now hides a closed
+      popover tooltip; Alpine spreads the plugin's lilyTree and overrides `activate`; Blazor forwards a click on the item
+      to its link through js/headless-interop.js. All apps' app-shell `li > a` rule now skips `.rail-link`. Solid waits.
