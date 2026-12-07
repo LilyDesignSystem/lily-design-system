@@ -10,6 +10,16 @@ export const PAGES = [
         description: "A drawer whose levels open one at a time, with a way back",
     },
     {
+        slug: "rail-nav",
+        title: "Rail navigation",
+        description: "One destination list as a sidebar, a folded rail and a mobile drawer",
+    },
+    {
+        slug: "tree-nav",
+        title: "Tree navigation",
+        description: "A handbook's pages as a tree: one Tab stop, arrows open and close sections",
+    },
+    {
         slug: "funding",
         title: "Funding",
         description:

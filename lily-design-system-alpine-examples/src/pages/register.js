@@ -31,6 +31,8 @@ import taskManagement from "./task-management.js";
 import timelineAndCards from "./timeline-and-cards.js";
 import rtlDemo from "./rtl-demo.js";
 import bookAnAppointment from "./book-an-appointment.js";
+import railNav from "./rail-nav.js";
+import treeNav from "./tree-nav.js";
 
 export default function registerPages(Alpine) {
     for (const page of [
@@ -66,6 +68,8 @@ export default function registerPages(Alpine) {
         timelineAndCards,
         rtlDemo,
         bookAnAppointment,
+        railNav,
+        treeNav,
     ])
         page(Alpine);
 }

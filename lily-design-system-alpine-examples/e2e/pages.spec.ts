@@ -26,6 +26,13 @@ const PAGES = [
     ...COMPOSED.map((p) => `/${p.slug}/`),
 ];
 
+// Rules axe reports wrongly on a page, each with its reason.
+const falsePositives: Record<string, string[]> = {
+    // An open branch's treeitem is named by its own link (aria-labelledby), as the tree pattern wants, but axe compares
+    // that name with all the text inside the item, the nested pages included. e2e/tree-nav.spec.ts pins the names.
+    "/tree-nav/": ["label-content-name-mismatch"],
+};
+
 for (const path of PAGES) {
     test(`${path} has no axe violations and no console errors`, async ({ page }) => {
         const errors: string[] = [];
@@ -38,6 +45,7 @@ for (const path of PAGES) {
         await expect(page.locator("h1")).toBeVisible();
         const results = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+            .disableRules(falsePositives[path] ?? [])
             .analyze();
         expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
         expect(errors).toEqual([]);

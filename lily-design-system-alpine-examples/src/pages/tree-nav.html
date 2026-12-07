@@ -1,0 +1,121 @@
+<!-- Tree navigation (tasks.md P70-T2): a handbook's sections as a WAI-ARIA tree inside a navigation landmark. The keys
+     are the plugin's lilyTree; lilyTreeNavDemo (tree-nav.js) makes Enter, Space and a click follow the item's own link,
+     and keeps the current page. Each item is named by its own link (aria-labelledby), not by the pages nested inside it.
+     e2e/tree-nav.spec.ts checks it in a real browser. -->
+<div x-data="{ ...lilyTree(false, ['getting-started']), ...lilyTreeNavDemo() }">
+  <p>
+    A handbook's pages as a tree. Tab reaches the current page; the up and down arrows move between the pages shown,
+    right opens a section and left closes it, and Enter follows the link.
+  </p>
+  <div class="tree-nav-demo">
+    <nav class="tree-nav" aria-label="Handbook">
+      <ol class="tree-list" role="tree" aria-label="Handbook pages" x-bind="tree">
+        <li class="tree-list-item" x-bind="item('getting-started', true)" aria-labelledby="tree-nav-demo-getting-started">
+          <span class="tree-nav-demo-toggle" aria-hidden="true" @click.stop="toggle('getting-started')"><svg viewBox="0 0 16 16" width="1rem" height="1rem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></span>
+          <a class="tree-link" id="tree-nav-demo-getting-started" href="#getting-started" tabindex="-1" :aria-current="page === 'getting-started' ? 'page' : null" @click.stop="follow('getting-started')">Getting started</a>
+          <ol class="tree-list" x-bind="group('getting-started')">
+            <li class="tree-list-item" x-bind="item('registering')" aria-labelledby="tree-nav-demo-registering">
+              <a class="tree-link" id="tree-nav-demo-registering" href="#registering" tabindex="-1" :aria-current="page === 'registering' ? 'page' : null" @click.stop="follow('registering')">Registering</a>
+            </li>
+            <li class="tree-list-item" x-bind="item('first-appointment')" aria-labelledby="tree-nav-demo-first-appointment">
+              <a class="tree-link" id="tree-nav-demo-first-appointment" href="#first-appointment" tabindex="-1" :aria-current="page === 'first-appointment' ? 'page' : null" @click.stop="follow('first-appointment')">Your first appointment</a>
+            </li>
+          </ol>
+        </li>
+        <li class="tree-list-item" x-bind="item('clinics', true)" aria-labelledby="tree-nav-demo-clinics">
+          <span class="tree-nav-demo-toggle" aria-hidden="true" @click.stop="toggle('clinics')"><svg viewBox="0 0 16 16" width="1rem" height="1rem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></span>
+          <a class="tree-link" id="tree-nav-demo-clinics" href="#clinics" tabindex="-1" :aria-current="page === 'clinics' ? 'page' : null" @click.stop="follow('clinics')">Clinics</a>
+          <ol class="tree-list" x-bind="group('clinics')">
+            <li class="tree-list-item" x-bind="item('physiotherapy', true)" aria-labelledby="tree-nav-demo-physiotherapy">
+              <span class="tree-nav-demo-toggle" aria-hidden="true" @click.stop="toggle('physiotherapy')"><svg viewBox="0 0 16 16" width="1rem" height="1rem" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg></span>
+              <a class="tree-link" id="tree-nav-demo-physiotherapy" href="#physiotherapy" tabindex="-1" :aria-current="page === 'physiotherapy' ? 'page' : null" @click.stop="follow('physiotherapy')">Physiotherapy</a>
+              <ol class="tree-list" x-bind="group('physiotherapy')">
+                <li class="tree-list-item" x-bind="item('referrals')" aria-labelledby="tree-nav-demo-referrals">
+                  <a class="tree-link" id="tree-nav-demo-referrals" href="#referrals" tabindex="-1" :aria-current="page === 'referrals' ? 'page' : null" @click.stop="follow('referrals')">Referrals</a>
+                </li>
+                <li class="tree-list-item" x-bind="item('exercises')" aria-labelledby="tree-nav-demo-exercises">
+                  <a class="tree-link" id="tree-nav-demo-exercises" href="#exercises" tabindex="-1" :aria-current="page === 'exercises' ? 'page' : null" @click.stop="follow('exercises')">Exercises at home</a>
+                </li>
+              </ol>
+            </li>
+            <li class="tree-list-item" x-bind="item('dietetics')" aria-labelledby="tree-nav-demo-dietetics">
+              <a class="tree-link" id="tree-nav-demo-dietetics" href="#dietetics" tabindex="-1" :aria-current="page === 'dietetics' ? 'page' : null" @click.stop="follow('dietetics')">Dietetics</a>
+            </li>
+          </ol>
+        </li>
+        <li class="tree-list-item" x-bind="item('accessibility')" aria-labelledby="tree-nav-demo-accessibility">
+          <a class="tree-link" id="tree-nav-demo-accessibility" href="#accessibility" tabindex="-1" :aria-current="page === 'accessibility' ? 'page' : null" @click.stop="follow('accessibility')">Accessibility</a>
+        </li>
+        <li class="tree-list-item" x-bind="item('contact-us')" aria-labelledby="tree-nav-demo-contact-us">
+          <a class="tree-link" id="tree-nav-demo-contact-us" href="#contact-us" tabindex="-1" :aria-current="page === 'contact-us' ? 'page' : null" @click.stop="follow('contact-us')">Contact us</a>
+        </li>
+      </ol>
+    </nav>
+    <section class="tree-nav-demo-content" aria-labelledby="tree-nav-demo-heading">
+      <h2 id="tree-nav-demo-heading" x-text="labels[page]">Your first appointment</h2>
+      <p x-text="'In: ' + trail()">In: Getting started › Your first appointment</p>
+      <p>The page would be here.</p>
+    </section>
+  </div>
+</div>
+
+<style>
+/* The breakpoint is the application's. Narrow first: the tree above the page. */
+.tree-nav-demo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .tree-nav-demo {
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.tree-nav-demo [role="treeitem"] {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+/* Leaves line up with branch labels, past the toggle's width. */
+.tree-nav-demo [role="treeitem"]:not([aria-expanded]) > .tree-link {
+  margin-inline-start: 1.5rem;
+}
+
+.tree-nav-demo .tree-link {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}
+
+.tree-nav-demo .tree-link[aria-current="page"] {
+  font-weight: bold;
+}
+
+.tree-nav-demo-toggle {
+  display: inline-flex;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tree-nav-demo-toggle svg {
+  transition: rotate 0.15s;
+}
+
+.tree-nav-demo [aria-expanded="true"] > .tree-nav-demo-toggle svg {
+  rotate: 90deg;
+}
+
+.tree-nav-demo :dir(rtl) .tree-nav-demo-toggle svg {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-nav-demo-toggle svg {
+    transition: none;
+  }
+}
+</style>
