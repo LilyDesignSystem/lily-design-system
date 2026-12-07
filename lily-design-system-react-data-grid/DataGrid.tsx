@@ -775,7 +775,12 @@ export function DataGrid({
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     const [scrollTop, setScrollTop] = React.useState(0);
     const scrollRef = React.useRef<HTMLDivElement | null>(null);
-    const renderItems = windowItems(pageEntries.length, activeRow, scrollTop, virtualize);
+    const renderItems = windowItems(
+        pageEntries.length,
+        () => activeRow,
+        () => scrollTop,
+        virtualize,
+    );
 
     /** Bring a body row into the scroll region. */
     function revealRow(index: number): void {

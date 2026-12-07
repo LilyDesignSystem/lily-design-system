@@ -667,7 +667,12 @@ const indexed = computed(() => !!props.pageSize || !!props.virtualize);
 const scrollTop = ref(0);
 const scrollEl = ref<HTMLDivElement | null>(null);
 const renderItems = computed(() =>
-    windowItems(pageEntries.value.length, activeRow.value, scrollTop.value, props.virtualize),
+    windowItems(
+        pageEntries.value.length,
+        () => activeRow.value,
+        () => scrollTop.value,
+        props.virtualize,
+    ),
 );
 
 /** Bring a body row into the scroll region. */

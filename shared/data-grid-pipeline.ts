@@ -157,25 +157,30 @@ export type RenderItem =
     { kind: "row"; index: number } | { kind: "spacer"; rows: number; key: string };
 
 /**
+ * The roving row and the scroll position are asked for only when virtualised: a grid that draws every row must not rebuild
+ * its rows when focus moves (a framework that keys rows by item would lose focus).
+ *
  * The rows to draw: those in view plus `overscan`, and always the roving tab stop's row (so Tab never loses it), with a
  * spacer for each gap and one after the last. Without `virtualize`, every row.
  */
 export function windowItems(
     total: number,
-    activeRow: number,
-    scrollTop: number,
+    activeRow: () => number,
+    scrollTop: () => number,
     virtualize: { rowHeight: number; height: number; overscan?: number } | undefined,
 ): RenderItem[] {
     if (!virtualize) return Array.from({ length: total }, (_, index) => ({ kind: "row", index }));
     const overscan = virtualize.overscan ?? 3;
-    const start = Math.max(0, Math.floor(scrollTop / virtualize.rowHeight) - overscan);
+    const top = scrollTop();
+    const active = activeRow();
+    const start = Math.max(0, Math.floor(top / virtualize.rowHeight) - overscan);
     const end = Math.min(
         total,
-        Math.ceil((scrollTop + virtualize.height) / virtualize.rowHeight) + overscan,
+        Math.ceil((top + virtualize.height) / virtualize.rowHeight) + overscan,
     );
     const indices = new Set<number>();
     for (let i = start; i < end; i++) indices.add(i);
-    if (activeRow >= 0 && activeRow < total) indices.add(activeRow);
+    if (active >= 0 && active < total) indices.add(active);
     const items: RenderItem[] = [];
     let previous = -1;
     for (const index of [...indices].sort((a, b) => a - b)) {

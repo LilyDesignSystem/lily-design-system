@@ -255,32 +255,67 @@ describe("clampRoving", () => {
 
 describe("windowItems", () => {
     test("without virtualize every row is drawn", () => {
-        expect(windowItems(3, 0, 0, undefined)).toEqual([
+        expect(
+            windowItems(
+                3,
+                () => 0,
+                () => 0,
+                undefined,
+            ),
+        ).toEqual([
             { kind: "row", index: 0 },
             { kind: "row", index: 1 },
             { kind: "row", index: 2 },
         ]);
     });
+    test("without virtualize the roving row and the scroll position are never read", () => {
+        let reads = 0;
+        const read = () => ++reads;
+        windowItems(3, read, read, undefined);
+        expect(reads).toBe(0);
+        windowItems(3, read, read, { rowHeight: 10, height: 10 });
+        expect(reads).toBe(2);
+    });
     test("draws the rows in view plus overscan, with a spacer after", () => {
-        const items = windowItems(100, -1, 0, { rowHeight: 10, height: 30, overscan: 1 });
+        const items = windowItems(
+            100,
+            () => -1,
+            () => 0,
+            { rowHeight: 10, height: 30, overscan: 1 },
+        );
         expect(
             items.filter((i) => i.kind === "row").map((i) => (i as { index: number }).index),
         ).toEqual([0, 1, 2, 3]);
         expect(items.at(-1)).toEqual({ kind: "spacer", rows: 96, key: "spacer-3" });
     });
     test("overscan defaults to 3", () => {
-        const items = windowItems(100, -1, 0, { rowHeight: 10, height: 10 });
+        const items = windowItems(
+            100,
+            () => -1,
+            () => 0,
+            { rowHeight: 10, height: 10 },
+        );
         expect(items.filter((i) => i.kind === "row")).toHaveLength(4);
     });
     test("scrolled down, a spacer stands for the rows above", () => {
-        const items = windowItems(100, -1, 500, { rowHeight: 10, height: 20, overscan: 0 });
+        const items = windowItems(
+            100,
+            () => -1,
+            () => 500,
+            { rowHeight: 10, height: 20, overscan: 0 },
+        );
         expect(items[0]).toEqual({ kind: "spacer", rows: 50, key: "spacer--1" });
         expect(
             items.filter((i) => i.kind === "row").map((i) => (i as { index: number }).index),
         ).toEqual([50, 51]);
     });
     test("the roving tab stop's row is always drawn, even far from the view", () => {
-        const items = windowItems(100, 80, 0, { rowHeight: 10, height: 10, overscan: 0 });
+        const items = windowItems(
+            100,
+            () => 80,
+            () => 0,
+            { rowHeight: 10, height: 10, overscan: 0 },
+        );
         const rows = items
             .filter((i) => i.kind === "row")
             .map((i) => (i as { index: number }).index);
@@ -289,11 +324,32 @@ describe("windowItems", () => {
         expect(items.at(-1)).toEqual({ kind: "spacer", rows: 19, key: "spacer-80" });
     });
     test("a tab stop past the end or in the header row adds nothing; the last row leaves no trailing spacer", () => {
-        expect(windowItems(3, 9, 0, { rowHeight: 10, height: 100 })).toHaveLength(3);
-        expect(windowItems(3, -1, 0, { rowHeight: 10, height: 100 })).toHaveLength(3);
+        expect(
+            windowItems(
+                3,
+                () => 9,
+                () => 0,
+                { rowHeight: 10, height: 100 },
+            ),
+        ).toHaveLength(3);
+        expect(
+            windowItems(
+                3,
+                () => -1,
+                () => 0,
+                { rowHeight: 10, height: 100 },
+            ),
+        ).toHaveLength(3);
     });
     test("no rows draws nothing", () => {
-        expect(windowItems(0, -1, 0, { rowHeight: 10, height: 100 })).toEqual([]);
+        expect(
+            windowItems(
+                0,
+                () => -1,
+                () => 0,
+                { rowHeight: 10, height: 100 },
+            ),
+        ).toEqual([]);
     });
 });
 

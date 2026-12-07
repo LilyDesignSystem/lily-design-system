@@ -350,7 +350,12 @@
     let scrollTop = $state(0);
     let scrollEl: HTMLDivElement | undefined = $state();
     const renderItems = $derived<RenderItem[]>(
-        windowItems(pageEntries.length, activeRow, scrollTop, virtualize),
+        windowItems(
+            pageEntries.length,
+            () => activeRow,
+            () => scrollTop,
+            virtualize,
+        ),
     );
 
     /** Bring a body row into the scroll region. */

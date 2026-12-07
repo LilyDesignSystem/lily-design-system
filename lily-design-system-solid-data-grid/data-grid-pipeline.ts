@@ -1,0 +1,208 @@
+/**
+ * The data pipeline of a grid, as pure functions: order the columns, filter the rows, sort them, cut a page, and choose which rows
+ * a virtualised grid draws. Framework-neutral, so it is unit-tested without a browser and every catalog can use the same rules
+ * (tasks.md P12-T11). The component keeps rendering, focus, editing and events; it passes in how to read a cell.
+ */
+
+/** A row with the id it keeps through sorting, filtering and paging. */
+export type PipelineEntry<Row> = { row: Row; id: string };
+
+/** Columns in display order: those named in `order` first (in that order), the rest after in their own order. */
+export function orderColumns<Column extends { id: string }>(
+    columns: Column[],
+    order: readonly string[],
+): Column[] {
+    if (order.length === 0) return columns;
+    const rank = (id: string): number => {
+        const i = order.indexOf(id);
+        return i === -1 ? order.length : i;
+    };
+    return columns
+        .map((column, index) => ({ column, index }))
+        .sort((a, b) => rank(a.column.id) - rank(b.column.id) || a.index - b.index)
+        .map((x) => x.column);
+}
+
+/**
+ * Every word of the filter must appear in the row (any order, any cells). `index` holds one folded text per filterable cell
+ * for each entry, in `columnIds` order. With a `field`, the words must all be in that column's cell; an unknown field means
+ * the whole row. A `rowFilter` the application supplies is applied as well.
+ */
+export function filterEntries<Row>(
+    entries: PipelineEntry<Row>[],
+    options: {
+        terms: readonly string[];
+        index: () => string[][];
+        columnIds: readonly string[];
+        field?: string;
+        rowFilter?: (row: Row) => boolean;
+    },
+): PipelineEntry<Row>[] {
+    const { terms, rowFilter } = options;
+    if (terms.length === 0 && !rowFilter) return entries;
+    const index = terms.length > 0 ? options.index() : null;
+    const only = options.field ? options.columnIds.indexOf(options.field) : -1;
+    const rowText = (i: number): string => (only >= 0 ? index![i][only] : index![i].join(" "));
+    return entries.filter(
+        (entry, i) =>
+            (!rowFilter || rowFilter(entry.row)) &&
+            (!index || terms.every((term) => rowText(i).includes(term))),
+    );
+}
+
+export type SortDirection = "ascending" | "descending" | "none" | undefined;
+
+/** A sort key as stored: a column id and a direction. */
+export type SortSpec = { columnId: string; direction?: SortDirection };
+
+/** A sort key resolved to its column: the real, sortable ones only, with direction as 1 or -1. */
+export type SortKey<Column> = { column: Column; dir: 1 | -1 };
+
+/** The sort keys in order, the primary then each `thenBy`: those with a real column and a direction. */
+export function resolveSortKeys<Column extends { id: string }>(
+    sort: SortSpec,
+    thenBy: readonly SortSpec[],
+    columns: readonly Column[],
+): SortKey<Column>[] {
+    return [sort, ...thenBy]
+        .map((k) => ({
+            column: columns.find((c) => c.id === k.columnId),
+            dir: k.direction === "ascending" ? 1 : k.direction === "descending" ? -1 : 0,
+        }))
+        .filter((k): k is SortKey<Column> => !!k.column && k.dir !== 0);
+}
+
+/**
+ * Sorts entries by the keys, stably. Each key is read once per row (not twice per comparison). Missing values (`null`,
+ * `undefined`) sort together at one end in both directions (`nulls`). A column's own `compare` wins; otherwise strings use
+ * a numeric `Intl.Collator` for the column's `locale` or the grid's; anything else uses `>`.
+ */
+export function sortEntries<
+    Row,
+    Column extends { compare?: (a: never, b: never) => number; locale?: string },
+>(
+    entries: PipelineEntry<Row>[],
+    keys: readonly SortKey<Column>[],
+    options: {
+        read: (column: Column, row: Row) => unknown;
+        locale?: string;
+        nulls?: "first" | "last";
+    },
+): PipelineEntry<Row>[] {
+    if (keys.length === 0) return entries;
+    const collators = keys.map((k) => {
+        const tag = k.column.locale ?? options.locale;
+        return tag ? new Intl.Collator(tag, { numeric: true }) : null;
+    });
+    const keyed = entries.map((entry) => ({
+        entry,
+        values: keys.map((k) => options.read(k.column, entry.row)),
+    }));
+    keyed.sort((a, b) => {
+        for (let i = 0; i < keys.length; i++) {
+            const { column, dir } = keys[i];
+            const av = a.values[i];
+            const bv = b.values[i];
+            if (av === bv) continue;
+            const aMissing = av === null || av === undefined;
+            const bMissing = bv === null || bv === undefined;
+            if (aMissing || bMissing)
+                return aMissing === bMissing
+                    ? 0
+                    : (aMissing ? 1 : -1) * (options.nulls === "first" ? -1 : 1);
+            const collator = collators[i];
+            const result = column.compare
+                ? (column.compare as (x: unknown, y: unknown) => number)(av, bv) * dir
+                : collator && typeof av === "string" && typeof bv === "string"
+                  ? collator.compare(av, bv) * dir
+                  : (av as never) > (bv as never)
+                    ? dir
+                    : -dir;
+            if (result !== 0) return result;
+        }
+        return 0;
+    });
+    return keyed.map((k) => k.entry);
+}
+
+/** The page the grid shows: the count of pages, the page clamped into range, and where it starts. No `pageSize` is one page. */
+export function pagePlan(
+    total: number,
+    page: number,
+    pageSize: number | undefined,
+): { pageCount: number; page: number; start: number } {
+    const pageCount = pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1;
+    const clamped = Math.min(Math.max(page, 1), pageCount);
+    return { pageCount, page: clamped, start: pageSize ? (clamped - 1) * pageSize : 0 };
+}
+
+/**
+ * The roving position clamped to the cells that exist now. Filtering, paging or hiding a column can remove the cell the
+ * position names; without the clamp no cell would be tabbable and the grid would drop out of the tab order.
+ */
+export function clampRoving(
+    row: number,
+    col: number,
+    rowCount: number,
+    lastCol: number,
+): { row: number; col: number } {
+    return {
+        row: Math.max(-1, Math.min(row, rowCount - 1)),
+        col: Math.max(0, Math.min(col, lastCol)),
+    };
+}
+
+/** What a virtualised grid draws: a row, or a spacer standing for `rows` rows that are not drawn. */
+export type RenderItem =
+    { kind: "row"; index: number } | { kind: "spacer"; rows: number; key: string };
+
+/**
+ * The roving row and the scroll position are asked for only when virtualised: a grid that draws every row must not rebuild
+ * its rows when focus moves (a framework that keys rows by item would lose focus).
+ *
+ * The rows to draw: those in view plus `overscan`, and always the roving tab stop's row (so Tab never loses it), with a
+ * spacer for each gap and one after the last. Without `virtualize`, every row.
+ */
+export function windowItems(
+    total: number,
+    activeRow: () => number,
+    scrollTop: () => number,
+    virtualize: { rowHeight: number; height: number; overscan?: number } | undefined,
+): RenderItem[] {
+    if (!virtualize) return Array.from({ length: total }, (_, index) => ({ kind: "row", index }));
+    const overscan = virtualize.overscan ?? 3;
+    const top = scrollTop();
+    const active = activeRow();
+    const start = Math.max(0, Math.floor(top / virtualize.rowHeight) - overscan);
+    const end = Math.min(
+        total,
+        Math.ceil((top + virtualize.height) / virtualize.rowHeight) + overscan,
+    );
+    const indices = new Set<number>();
+    for (let i = start; i < end; i++) indices.add(i);
+    if (active >= 0 && active < total) indices.add(active);
+    const items: RenderItem[] = [];
+    let previous = -1;
+    for (const index of [...indices].sort((a, b) => a - b)) {
+        if (index - previous > 1)
+            items.push({ kind: "spacer", rows: index - previous - 1, key: `spacer-${previous}` });
+        items.push({ kind: "row", index });
+        previous = index;
+    }
+    if (total - 1 - previous > 0)
+        items.push({ kind: "spacer", rows: total - 1 - previous, key: `spacer-${previous}` });
+    return items;
+}
+
+/** The scroll offset that brings row `index` fully into view, or the current one when it already is. */
+export function scrollToReveal(
+    index: number,
+    scrollTop: number,
+    virtualize: { rowHeight: number; height: number },
+): number {
+    const top = index * virtualize.rowHeight;
+    if (top < scrollTop) return top;
+    if (top + virtualize.rowHeight > scrollTop + virtualize.height)
+        return top + virtualize.rowHeight - virtualize.height;
+    return scrollTop;
+}

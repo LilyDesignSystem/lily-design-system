@@ -1157,8 +1157,8 @@ export class DataGrid {
     protected readonly renderItems = computed(() =>
         windowItems(
             this.pageEntries().length,
-            this.activeRow(),
-            this.scrollTop(),
+            () => this.activeRow(),
+            () => this.scrollTop(),
             this.virtualize(),
         ),
     );
