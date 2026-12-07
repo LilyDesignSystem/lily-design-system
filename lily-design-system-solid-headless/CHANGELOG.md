@@ -3,8 +3,12 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.7.0 — 2026-12-07 (behaviour changes; published under `next`)
 
+- New: rail navigation, `rail-nav` and `rail-link`: a named navigation rail that folds to icons, each folded link revealing its label on hover or keyboard focus (experimental; tasks.md P67).
+- New: `tooltip` takes `triggerId`: the tooltip then shows on the trigger's hover and keyboard focus, stays while the pointer is on it, and Escape hides it (WCAG 1.4.13; tasks.md P67-T1).
+- **Behaviour change:** the left and right arrows follow right-to-left in every component that uses them (tasks.md P68-T1).
+- **Behaviour change:** arrows and other keys pressed with Alt, Ctrl or Meta are left to the browser (Back, Forward and the like), not taken by the component (tasks.md P69-T1, P69-T2).
 - **Fixed:** `timeout-dialog` did not say it was modal: it now carries `aria-modal="true"` (tasks.md P50-T31).
 - **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `minError` / `maxError` the form does not submit; the value is kept, never clamped (tasks.md P65-T18).
 - New: nest navigation, `nest-nav`, `nest-list`, `nest-list-item`, `nest-button` and `nest-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
