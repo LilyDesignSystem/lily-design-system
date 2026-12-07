@@ -5,12 +5,10 @@
     "node": ">=26"
   },
   "description": "Lily Design System Angular 20 text size picker: an icon button opening an APG listbox that sets data-text-size on the document. Headless, SSR-safe, no CSS.",
-  "dependencies": {
-    "@lilydesignsystem/angular-headless": "^0.10.0"
-  },
   "peerDependencies": {
     "@angular/common": ">=20.0.0 <23.0.0",
-    "@angular/core": ">=20.0.0 <23.0.0"
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "@lilydesignsystem/angular-headless": ">=0.10.0 <1.0.0"
   },
   "sideEffects": false,
   "scripts": {
@@ -30,6 +28,7 @@
     "@angular/core": "^22.2.4",
     "@angular/platform-browser": "^22.2.4",
     "@angular/platform-browser-dynamic": "^22.2.4",
+    "@lilydesignsystem/angular-headless": "^0.17.0",
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",
     "ng-packagr": "^22.2.5",

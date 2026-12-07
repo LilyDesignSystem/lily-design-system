@@ -2606,6 +2606,12 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       never built the Solid helpers, so nothing measured them; it does now (`solid-filter` had grown 33% unrecorded).)_
 - [ ] **P50-T33 Import the Solid helpers in the consumer smoke test.** `bin/smoke-packages` packs and imports picker
       packages for React, Vue, Svelte, HTML, Web Components and Nunjucks, not Solid: only the Solid headless library.
+- [x] **P50-T34 One copy of the headless library under the helpers.** _(2026-12-07: 82 helpers outside Svelte took their
+      headless library as a dependency with a 0.x caret, which stops at the next minor: Solid's asked for `^0.1.0` with
+      0.6.0 current, so an app got a second, older copy and no later fix reached it. Now a peer dependency
+      `>=floor <1.0.0`, as P11-T2 did for Svelte; tested against the current versions. `bin/check-package-metadata` fails
+      on a headless `dependencies` entry or a range that leaves out the version here.)_ **Published versions keep the old
+      ranges until the helpers are next released, which is a person's step; each release wants a CHANGELOG line.**
 - [ ] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the

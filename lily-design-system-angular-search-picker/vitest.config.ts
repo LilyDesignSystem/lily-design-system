@@ -10,8 +10,8 @@ export default defineConfig({
         // and rxjs from its own node_modules; dedupe so one runtime serves both.
         dedupe: ["@angular/core", "@angular/common", "rxjs"],
         alias: {
-            // Each @lilydesignsystem dependency (direct or transitive) is a
-            // regular npm `dependency`, resolved from the registry once published.
+            // Each @lilydesignsystem dependency (direct or transitive) comes from
+            // the registry once published (the headless library as a peer dependency).
             // For local dev/test these aliases point the bare specifiers at the
             // sibling top-level subproject's ng-packagr output instead, so build
             // those first (bin/list-helper-packages angular prints the order).

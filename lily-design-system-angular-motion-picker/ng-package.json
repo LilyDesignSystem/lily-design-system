@@ -3,6 +3,5 @@
   "dest": "./dist",
   "lib": {
     "entryFile": "index.ts"
-  },
-  "allowedNonPeerDependencies": ["@lilydesignsystem/angular-headless"]
+  }
 }

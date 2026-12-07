@@ -16,10 +16,10 @@ importers:
       '@lilydesignsystem/vue-date-time-picker':
         specifier: ^0.2.0
         version: 0.2.2(vue@3.5.46(typescript@5.9.3))
-      '@lilydesignsystem/vue-headless':
-        specifier: ^0.12.0
-        version: 0.12.0(vue@3.5.46(typescript@5.9.3))
     devDependencies:
+      '@lilydesignsystem/vue-headless':
+        specifier: ^0.15.0
+        version: 0.15.0(vue@3.5.46(typescript@5.9.3))
       '@testing-library/vue':
         specifier: ^8.1.0
         version: 8.1.0(@vue/compiler-dom@3.5.46)(@vue/compiler-sfc@3.5.46)(@vue/server-renderer@3.5.46)(vue@3.5.46(typescript@5.9.3))
@@ -112,8 +112,8 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  '@lilydesignsystem/vue-headless@0.12.0':
-    resolution: {integrity: sha512-G4eHXX0wEDNyWzncHfT4TEsLSRJ6GZlUVSlaESwYwOup+L1GCVEWR3ahk6w2DRiNU/wi4E4ITgJ/3+HTB8v8ow==}
+  '@lilydesignsystem/vue-headless@0.15.0':
+    resolution: {integrity: sha512-gMKm+Eqb3d7BZQ5o1yufcjxM6bWnk2+ybglyYSSSsr6kwZOSxtynT9bre4B4cRpJ2nvIhTx3E2dWDTS0tI9DFA==}
     engines: {node: '>=26'}
     peerDependencies:
       vue: ^3.4.0
@@ -1185,9 +1185,8 @@ snapshots:
       '@lilydesignsystem/vue-headless': 0.8.0(vue@3.5.46(typescript@5.9.3))
       vue: 3.5.46(typescript@5.9.3)
 
-  '@lilydesignsystem/vue-headless@0.12.0(vue@3.5.46(typescript@5.9.3))':
+  '@lilydesignsystem/vue-headless@0.15.0(vue@3.5.46(typescript@5.9.3))':
     dependencies:
-      aria-query: 5.3.2
       vue: 3.5.46(typescript@5.9.3)
 
   '@lilydesignsystem/vue-headless@0.8.0(vue@3.5.46(typescript@5.9.3))':

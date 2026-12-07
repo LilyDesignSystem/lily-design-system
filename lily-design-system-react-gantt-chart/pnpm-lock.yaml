@@ -14,10 +14,10 @@ importers:
       '@lilydesignsystem/react-date-time-picker':
         specifier: ^0.2.2
         version: 0.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@lilydesignsystem/react-headless':
-        specifier: ^0.12.0
-        version: 0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@lilydesignsystem/react-headless':
+        specifier: ^0.15.0
+        version: 0.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -260,8 +260,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@lilydesignsystem/react-headless@0.12.0':
-    resolution: {integrity: sha512-gUCFon2pRf362Wg/12LxuZrIj+MAInhOouFvUFTXHseJ3E8MkejprDdn+Z7qUELdK3SZ7q/eLxK8NgveVB391Q==}
+  '@lilydesignsystem/react-headless@0.15.0':
+    resolution: {integrity: sha512-a2OsvbXpji8bA9NIZ6OJDH+A1IoMzSUHKNS724wCecqtdIAuR/cZYLwzqFwCoFiviFMVqVVFJC9AWQi9s4lh6A==}
     engines: {node: '>=26'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -1291,7 +1291,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lilydesignsystem/react-headless@0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-headless@0.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

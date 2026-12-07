@@ -14,13 +14,13 @@ importers:
       '@lilydesignsystem/solid-date-time-picker':
         specifier: ^0.1.0
         version: 0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
-      '@lilydesignsystem/solid-headless':
-        specifier: ^0.1.0
-        version: 0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
     devDependencies:
       '@babel/core':
         specifier: ^8.1.2
         version: 8.1.2
+      '@lilydesignsystem/solid-headless':
+        specifier: ^0.6.0
+        version: 0.6.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
       '@solidjs/babel-plugin':
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@8.1.2)
@@ -204,6 +204,13 @@ packages:
 
   '@lilydesignsystem/solid-headless@0.1.0':
     resolution: {integrity: sha512-jH5jQxRWubV2ikpk4lKCy2LNQqqJowENRaGNSOgmWpWW5t0rV9lnL4i6d6LO328MBfGssEunUMnyuRYGnpZtRw==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@lilydesignsystem/solid-headless@0.6.0':
+    resolution: {integrity: sha512-Uzu1iy3CmcYgnLEOYgXZuRRoo5SqkgCMQLt3OBvTXVpJC6B66burLBwJwzUMg7TfisvLqebB0ulBlj8aNigBGw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@solidjs/web': ^2.0.0
@@ -1137,6 +1144,11 @@ snapshots:
       solid-js: 2.0.0
 
   '@lilydesignsystem/solid-headless@0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
+    dependencies:
+      '@solidjs/web': 2.0.0(solid-js@2.0.0)
+      solid-js: 2.0.0
+
+  '@lilydesignsystem/solid-headless@0.6.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
     dependencies:
       '@solidjs/web': 2.0.0(solid-js@2.0.0)
       solid-js: 2.0.0

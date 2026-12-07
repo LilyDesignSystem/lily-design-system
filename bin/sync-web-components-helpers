@@ -215,7 +215,7 @@ for (const slug of Object.keys(tags)) {
     const webDir = path.join(top, `lily-design-system-web-components-${slug}`);
     const webManifest = JSON.parse(fs.readFileSync(path.join(webDir, "package.json"), "utf8"));
     const usesWebHeadless = Boolean(
-        webManifest.dependencies?.["@lilydesignsystem/web-components-headless"],
+        webManifest.peerDependencies?.["@lilydesignsystem/web-components-headless"],
     );
     const htmlFiles = filesUnder(htmlDir);
     const webFiles = filesUnder(webDir);

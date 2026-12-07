@@ -10,11 +10,10 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@lilydesignsystem/web-components-headless':
-        specifier: ^0.9.0
-        version: 0.9.0
     devDependencies:
+      '@lilydesignsystem/web-components-headless':
+        specifier: ^0.17.0
+        version: 0.17.0
       jsdom:
         specifier: ^30.1.3
         version: 30.1.3
@@ -256,8 +255,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/web-components-headless@0.9.0':
-    resolution: {integrity: sha512-O6crEtvig9x3WMAebozLt6MoBi4QjFFiajK2h0/Nv4FbczMXma3bHrjxakH9HDjIR7ESgIkkjn9lFZWzzm/OUg==}
+  '@lilydesignsystem/web-components-headless@0.17.0':
+    resolution: {integrity: sha512-tdX+npePbanGNScVvRMAAvOngVvc3UqwBPRErYi+/P/nDRsRk8CV0KSBrSayKZJpKWC94y07GJK3BpoJVQbCqQ==}
     engines: {node: '>=26'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -1174,7 +1173,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/web-components-headless@0.9.0': {}
+  '@lilydesignsystem/web-components-headless@0.17.0': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true

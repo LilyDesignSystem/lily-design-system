@@ -6,12 +6,12 @@
   },
   "description": "Lily Design System Angular 20 Gantt chart: composes the headless GanttTable grid with two composed date-time-picker instances for keyboard-accessible date editing. Headless, SSR-safe, no CSS.",
   "dependencies": {
-    "@lilydesignsystem/angular-date-time-picker": "^0.2.2",
-    "@lilydesignsystem/angular-headless": "^0.10.0"
+    "@lilydesignsystem/angular-date-time-picker": "^0.2.2"
   },
   "peerDependencies": {
     "@angular/common": ">=20.0.0 <23.0.0",
-    "@angular/core": ">=20.0.0 <23.0.0"
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "@lilydesignsystem/angular-headless": ">=0.10.0 <1.0.0"
   },
   "sideEffects": false,
   "scripts": {
@@ -31,6 +31,7 @@
     "@angular/core": "^22.2.6",
     "@angular/platform-browser": "^22.2.6",
     "@angular/platform-browser-dynamic": "^22.2.6",
+    "@lilydesignsystem/angular-headless": "^0.17.0",
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",

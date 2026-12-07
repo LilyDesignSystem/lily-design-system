@@ -12,11 +12,10 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@lilydesignsystem/vue-headless':
-        specifier: ^0.12.0
-        version: 0.12.0(vue@3.5.46(typescript@5.9.3))
     devDependencies:
+      '@lilydesignsystem/vue-headless':
+        specifier: ^0.15.0
+        version: 0.15.0(vue@3.5.46(typescript@5.9.3))
       '@vitejs/plugin-vue':
         specifier: ^6.0.10
         version: 6.0.11(vite@8.3.8)(vue@3.5.46(typescript@5.9.3))
@@ -92,8 +91,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/vue-headless@0.12.0':
-    resolution: {integrity: sha512-G4eHXX0wEDNyWzncHfT4TEsLSRJ6GZlUVSlaESwYwOup+L1GCVEWR3ahk6w2DRiNU/wi4E4ITgJ/3+HTB8v8ow==}
+  '@lilydesignsystem/vue-headless@0.15.0':
+    resolution: {integrity: sha512-gMKm+Eqb3d7BZQ5o1yufcjxM6bWnk2+ybglyYSSSsr6kwZOSxtynT9bre4B4cRpJ2nvIhTx3E2dWDTS0tI9DFA==}
     engines: {node: '>=26'}
     peerDependencies:
       vue: ^3.4.0
@@ -325,10 +324,6 @@ packages:
 
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
-
-  aria-query@5.3.2:
-    resolution: {integrity: sha512-COROpnaoap1E2F000S62r6A60uHZnmlvomhfyT2DlTcrY1OrBKn2UhH7qn5wTC9zMvD0AY7csdPSNwKP+7WiQw==}
-    engines: {node: '>= 0.4'}
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -847,9 +842,8 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/vue-headless@0.12.0(vue@3.5.46(typescript@5.9.3))':
+  '@lilydesignsystem/vue-headless@0.15.0(vue@3.5.46(typescript@5.9.3))':
     dependencies:
-      aria-query: 5.3.2
       vue: 3.5.46(typescript@5.9.3)
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
@@ -1063,8 +1057,6 @@ snapshots:
   abbrev@5.0.0: {}
 
   alien-signals@3.2.1: {}
-
-  aria-query@5.3.2: {}
 
   assertion-error@2.0.1: {}
 

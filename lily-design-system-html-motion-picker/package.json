@@ -27,10 +27,8 @@
     "test:watch": "vitest",
     "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "@lilydesignsystem/html-headless": "^0.13.0"
-  },
   "devDependencies": {
+    "@lilydesignsystem/html-headless": "^0.16.0",
     "jsdom": "^31.0.1",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
@@ -55,5 +53,8 @@
   "homepage": "https://lilydesignsystem.com/",
   "bugs": {
     "url": "https://github.com/LilyDesignSystem/lily-design-system/issues"
+  },
+  "peerDependencies": {
+    "@lilydesignsystem/html-headless": ">=0.13.0 <1.0.0"
   }
 }

@@ -10,11 +10,10 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@lilydesignsystem/react-headless':
-        specifier: ^0.8.0
-        version: 0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
+      '@lilydesignsystem/react-headless':
+        specifier: ^0.15.0
+        version: 0.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -289,8 +288,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/react-headless@0.8.0':
-    resolution: {integrity: sha512-HvVdxa+e5z3c7LfO7rmlgfAcUImYHB7cHRXsJ+kr/OnuB1oHUNKKFR7+rgIn/BHTL2atXH4inpAN3o4sAnK82Q==}
+  '@lilydesignsystem/react-headless@0.15.0':
+    resolution: {integrity: sha512-a2OsvbXpji8bA9NIZ6OJDH+A1IoMzSUHKNS724wCecqtdIAuR/cZYLwzqFwCoFiviFMVqVVFJC9AWQi9s4lh6A==}
     engines: {node: '>=26'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -1319,7 +1318,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/react-headless@0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-headless@0.15.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

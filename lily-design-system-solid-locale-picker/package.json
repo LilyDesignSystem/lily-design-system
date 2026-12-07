@@ -51,15 +51,14 @@
     "url": "https://github.com/LilyDesignSystem/lily-design-system/issues"
   },
   "homepage": "https://lilydesignsystem.com/",
-  "dependencies": {
-    "@lilydesignsystem/solid-headless": "^0.1.0"
-  },
   "peerDependencies": {
+    "@lilydesignsystem/solid-headless": ">=0.1.0 <1.0.0",
     "@solidjs/web": "^2.0.0",
     "solid-js": "^2.0.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.2",
+    "@lilydesignsystem/solid-headless": "^0.6.0",
     "@solidjs/babel-plugin": "^2.0.0",
     "@solidjs/testing-library": "1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.0",

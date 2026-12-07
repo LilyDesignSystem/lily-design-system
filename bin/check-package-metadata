@@ -15,7 +15,11 @@ subtree mirrors were deleted 2026-10-10). So:
     <RepositoryUrl> = the monorepo;
   * every published version, npm or NuGet, has a section in its
     subproject's CHANGELOG.md, unless the package is not yet published and
-    bin/check-package-metadata.changelog-allow.json says so (tasks.md P48-T16).
+    bin/check-package-metadata.changelog-allow.json says so (tasks.md P48-T16);
+  * a headless library is a peer dependency, never a dependency, so an app
+    has one copy of it; and every range on a Lily package includes the
+    version that package has here, so a release is never shut out. A 0.x
+    caret range stops at the next minor (tasks.md P11-T2, P50-T34).
 
 Usage: bin/check-package-metadata   (exit 1 and a list on any mismatch)
 Spec: spec/trusted-publishing/index.md § Monorepo publishing.
@@ -97,6 +101,41 @@ for sub in sorted(seen_allow):
     path = os.path.join(sub, "CHANGELOG.md")
     if os.path.exists(path) and re.search(r"^## \d", open(path).read(), re.M):
         errors.append(f"bin/check-package-metadata.changelog-allow.json: {sub} has version sections now; remove it from the list")
+
+LILY = {}
+for p in glob.glob("lily-design-system-*/package.json"):
+    d = json.load(open(p))
+    if not d.get("private") and str(d.get("name", "")).startswith("@lilydesignsystem/"):
+        LILY[d["name"]] = (p, d)
+
+
+def includes(spec, version):
+    """Whether a range in one of the forms used here (^a.b.c, >=a.b.c <x.y.z, a.b.c) holds version; None for any other."""
+    n = lambda s: tuple(int(x) for x in s.split("."))
+    v = n(version)
+    m = re.fullmatch(r"\^(\d+\.\d+\.\d+)", spec)
+    if m:
+        low = n(m.group(1))
+        fixed = 1 if low[0] else 2 if low[1] else 3
+        return v >= low and v[:fixed] == low[:fixed]
+    m = re.fullmatch(r">=(\d+\.\d+\.\d+) <(\d+\.\d+\.\d+)", spec)
+    if m:
+        return n(m.group(1)) <= v < n(m.group(2))
+    return v == n(spec) if re.fullmatch(r"\d+\.\d+\.\d+", spec) else None
+
+
+ranges = 0
+for name, (p, d) in sorted(LILY.items()):
+    for kind in ("dependencies", "peerDependencies"):
+        for dep, spec in (d.get(kind) or {}).items():
+            if dep not in LILY:
+                continue
+            ranges += 1
+            if kind == "dependencies" and dep.endswith("-headless"):
+                errors.append(f"{p}: {dep} must be a peer dependency, so that an app has one copy of it")
+            version = LILY[dep][1]["version"]
+            if not includes(spec, version):
+                errors.append(f"{p}: {kind} {dep} \"{spec}\" does not include its version here, {version}")
 
 if errors:
     print(f"check-package-metadata: {len(errors)} problem(s)")

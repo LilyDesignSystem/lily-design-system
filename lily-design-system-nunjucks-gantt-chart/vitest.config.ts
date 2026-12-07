@@ -6,8 +6,8 @@ export default defineConfig({
     resolve: {
         alias: {
             // Each @lilydesignsystem client-script dependency (direct or
-            // transitive) is a regular npm `dependency`, resolved from the
-            // registry once published. For local dev/test these aliases point the
+            // transitive) comes from the registry
+            // once published (the headless library as a peer dependency). For local dev/test these aliases point the
             // bare specifiers at the sibling top-level subproject's built dist/
             // instead, so build those first (bin/list-helper-packages nunjucks).
             // Templates are found separately, through the Nunjucks search paths

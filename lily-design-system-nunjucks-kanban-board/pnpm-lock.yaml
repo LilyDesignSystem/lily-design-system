@@ -11,13 +11,13 @@ importers:
 
   .:
     dependencies:
-      '@lilydesignsystem/nunjucks-headless':
-        specifier: ^0.11.0
-        version: 0.11.0(nunjucks@3.2.4)
       '@lilydesignsystem/nunjucks-listbox-behavior':
         specifier: ^0.1.0
         version: 0.1.0
     devDependencies:
+      '@lilydesignsystem/nunjucks-headless':
+        specifier: ^0.13.0
+        version: 0.13.0(nunjucks@3.2.4)
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
@@ -223,8 +223,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/nunjucks-headless@0.11.0':
-    resolution: {integrity: sha512-DQP+oQ8tOidMxGpE/YjwQUkHbauWcTFDbxPbBLMdUnjVmg74eApqYlBgu6G4tfZIfFMUwckHqwG9sKwHkExtbg==}
+  '@lilydesignsystem/nunjucks-headless@0.13.0':
+    resolution: {integrity: sha512-gTW8Zq0/DVJTfqOf68DPAn0NvmsznO9Uo1oPpedbIHp/YJlu+tEo4GpKNDZmfu8dTwJJfMwUrcFVuVTFqwzh9w==}
     engines: {node: '>=26'}
     peerDependencies:
       nunjucks: '>=3.0.0'
@@ -1158,7 +1158,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/nunjucks-headless@0.11.0(nunjucks@3.2.4)':
+  '@lilydesignsystem/nunjucks-headless@0.13.0(nunjucks@3.2.4)':
     optionalDependencies:
       nunjucks: 3.2.4
 

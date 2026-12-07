@@ -11,8 +11,8 @@ export default defineConfig({
         // every hook call inside it throws "Invalid hook call".
         dedupe: ["react", "react-dom"],
         alias: {
-            // Each @lilydesignsystem dependency (direct or transitive) is a
-            // regular npm `dependency`, resolved from the registry once published.
+            // Each @lilydesignsystem dependency (direct or transitive) comes from
+            // the registry once published (the headless library as a peer dependency).
             // For local dev/test these aliases point the bare specifiers at the
             // sibling top-level subproject's built dist/ instead, so build those
             // first (bin/list-helper-packages react prints the order). Not read by

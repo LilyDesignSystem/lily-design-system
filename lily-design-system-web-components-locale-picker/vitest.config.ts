@@ -5,8 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
     resolve: {
         alias: {
-            // Each @lilydesignsystem dependency (direct or transitive) is a
-            // regular npm `dependency`, resolved from the registry once published.
+            // Each @lilydesignsystem dependency (direct or transitive) comes from
+            // the registry once published (the headless library as a peer dependency).
             // For local dev/test these aliases point the bare specifiers at the
             // sibling top-level subproject instead: a helper package's built
             // dist/ (build those first; bin/list-helper-packages web-components prints the
