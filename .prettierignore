@@ -73,6 +73,8 @@ lily-design-system-html-css-js-examples/assets/js/demo-patients.js
 lily-design-system-html-css-js-examples/assets/js/national-identifiers.js
 lily-design-system-html-css-js-examples/assets/js/clinical-format.js
 lily-design-system-html-css-js-examples/assets/js/nest-nav.js
+lily-design-system-html-css-js-examples/assets/js/menu-keys.js
+lily-design-system-html-css-js-examples/assets/js/tooltip-trigger.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/demo-patients.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/national-identifiers.js
 lily-design-system-nunjucks-eleventy-examples/src/assets/js/clinical-format.js

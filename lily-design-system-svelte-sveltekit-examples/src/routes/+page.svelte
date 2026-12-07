@@ -183,7 +183,8 @@
         {
             href: "/tree-nav",
             title: "Tree Navigation",
-            description: "A handbook's pages as a tree: one Tab stop, arrows open and close sections",
+            description:
+                "A handbook's pages as a tree: one Tab stop, arrows open and close sections",
         },
         {
             href: "/rating-and-feedback",
