@@ -72,7 +72,7 @@ body {
 
 .site-nav a,
 .site-footer a,
-main :where(li > a) {
+main :where(li > a:not(.rail-link)) {
   display: inline-block;
   min-block-size: 24px;
 }

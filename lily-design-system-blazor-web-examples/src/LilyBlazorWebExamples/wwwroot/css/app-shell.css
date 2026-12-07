@@ -101,8 +101,8 @@ body {
 }
 
 /* WCAG 2.2 target-size floor for app-authored content links. */
-main :where(li > a),
-#content :where(li > a) {
+main :where(li > a:not(.rail-link)),
+#content :where(li > a:not(.rail-link)) {
   display: inline-block;
   min-block-size: 24px;
 }

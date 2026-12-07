@@ -935,10 +935,11 @@ Catalog component; keyboard contract: keys named.
   - Web Components: met. [lily-design-system-web-components-headless/components/tree-nav.keyboard.test.ts](../lily-design-system-web-components-headless/components/tree-nav.keyboard.test.ts), [lily-design-system-web-components-headless/components/tree-nav.test.ts](../lily-design-system-web-components-headless/components/tree-nav.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/tree-nav/keyboard.test.js](../lily-design-system-nunjucks-headless/components/tree-nav/keyboard.test.js), [lily-design-system-nunjucks-headless/components/tree-nav/macro.test.js](../lily-design-system-nunjucks-headless/components/tree-nav/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TreeNavTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/TreeNavTests.cs)
-- (b) met; browsers: Chromium, Firefox, WebKit; 9 covering spec(s):
+- (b) met; browsers: Chromium, Firefox, WebKit; 10 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/tree-nav.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/tree-nav.spec.ts) (Chromium)
   - [lily-design-system-svelte-sveltekit-examples/e2e/tree-nav.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/tree-nav.spec.ts) (Chromium)
   - [lily-design-system-react-next-examples/e2e/components/tree-nav.spec.ts](../lily-design-system-react-next-examples/e2e/components/tree-nav.spec.ts) (Chromium)
+  - [lily-design-system-react-next-examples/e2e/tree-nav.spec.ts](../lily-design-system-react-next-examples/e2e/tree-nav.spec.ts) (Chromium)
   - [lily-design-system-vue-nuxt-examples/e2e/components/tree-nav.spec.ts](../lily-design-system-vue-nuxt-examples/e2e/components/tree-nav.spec.ts) (Chromium)
   - [lily-design-system-angular-examples/e2e/components/tree-nav.spec.ts](../lily-design-system-angular-examples/e2e/components/tree-nav.spec.ts) (Chromium)
   - [lily-design-system-html-css-js-examples/e2e/components/tree-nav.spec.ts](../lily-design-system-html-css-js-examples/e2e/components/tree-nav.spec.ts) (Chromium)
