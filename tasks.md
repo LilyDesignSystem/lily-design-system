@@ -19,17 +19,34 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
-## Work in progress handoff — 2026-11-20
+## Work in progress handoff — 2026-12-07
 
-- Shared test coverage is gated above 95% (95.43% lines, 95.25% functions).
-- This batch closes P12-T9 and P13-T3/P13-T9, plus the completed quality, documentation, theme, skill and CI work
-  recorded in each checked task below.
-- The next bounded code task is P13-T7 (review the remaining Alpine parity allow-list and compare Alpine props). P12-T11
-  is the next larger refactor. Tasks explicitly marked “maintainer decision”, native-speaker review, screen-reader
-  evidence, publishing, or external audit remain open and need their named authority or person.
-- `bin/test` passed immediately before commit `09ed37e18`. After merging `origin/main`, conflict resolution, shell/Node
-  syntax checks, staged whitespace checks and `bin/sync-special-files --check` passed; the post-merge `bin/test` rerun
-  was interrupted on the maintainer's request before it produced a failure or completion result.
+Nothing is half-edited: every change is committed and pushed. A `/loop continue work` session was stopped here.
+
+**Done last** (each in `bin/test`; nothing published): the six data grid modules in every catalog but Blazor (P12-T11),
+the Alpine grid's lost tab stop, no development files in tarballs (P50-T32), the Solid pickers in the smoke test
+(P50-T33), one copy of the headless library under the helpers (P50-T34), and `timeout-dialog` modality and Angular's
+unreported Escape (P50-T31, first half). CI passed up to `e4a043611`; **check the runs for `cf305cc17` and later**.
+
+**Next, for an agent:**
+
+1. P50-T31, second half: one shared open-and-focus module for the dialogs, where a catalog can take one.
+2. P50-T35: measure Angular's published size.
+3. P12-T11, the Blazor port of the grid rules (C#, no shared code).
+
+**Waiting for the maintainer:**
+
+- **Releases.** The published packages lack the fixes above, and the helpers keep their old headless ranges. Each helper
+  release wants a CHANGELOG line.
+- **Deprecate the faulty `latest` headless versions** (not yet run; needs `npm login`). For each of
+  `alpine-headless@0.4.1`, `angular-headless@0.15.1`, `html-headless@0.14.0`, `nunjucks-headless@0.12.0`,
+  `react-headless@0.13.1`, `solid-headless@0.4.1`, `svelte-headless@0.13.1`, `vue-headless@0.13.1` and
+  `web-components-headless@0.15.1`, run `npm deprecate "@lilydesignsystem/{package}@{version}" "{message}"`, the message
+  being "Known safety faults in the clinical components. Use {next version} (npm tag next); see CHANGELOG.md." (next:
+  alpine and solid 0.6.0; angular and web-components 0.17.0; html 0.16.0; nunjucks 0.13.0; react, svelte and vue 0.15.0).
+  Check `npm view {package} dist-tags` first.
+- **Decide** whether to split the Svelte data grid's template into sub-components (the rest of P12-T11).
+- The tasks marked as needing a person or a release stay as they are (P44-T2, P48-T14b, P66-T3, P67-T7, P68-T2).
 
 ## Archived phases
 
@@ -2612,6 +2629,9 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       `>=floor <1.0.0`, as P11-T2 did for Svelte; tested against the current versions. `bin/check-package-metadata` fails
       on a headless `dependencies` entry or a range that leaves out the version here.)_ **Published versions keep the old
       ranges until the helpers are next released, which is a person's step; each release wants a CHANGELOG line.**
+- [ ] **P50-T35 Measure Angular's published size.** Angular packages are published from `dist/`, but
+      `bin/check-package-sizes` packs their source folder, so `package-sizes.tsv` records the wrong thing for them (its
+      development-file check does read `dist/`). Verify: the recorded size is that of the tarball that is published.
 - [ ] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the
