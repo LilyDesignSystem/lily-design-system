@@ -151,7 +151,7 @@ SHARED_SECTIONS = (
     "Link colour",
     "Hero content",
     "Whole-card link",
-    "Drill navigation",
+    "Nest navigation",
     "Rail navigation",
     "Logo slot",
     "Overflow guards",
@@ -230,9 +230,9 @@ def rendered_attrs(cls: str) -> str:
         folder = os.path.join(TOP, "lily-design-system-svelte-headless", "components", name)
         for path in glob.glob(os.path.join(folder, "*.svelte")):
             text += open(path).read()
-    # Drill navigation's state is set on the DOM by its controller, not written in the components' markup.
-    if owner and owner.startswith("drill-"):
-        text += open(os.path.join(TOP, "shared", "drill-nav.ts")).read()
+    # Nest navigation's state is set on the DOM by its controller, not written in the components' markup.
+    if owner and owner.startswith("nest-"):
+        text += open(os.path.join(TOP, "shared", "nest-nav.ts")).read()
     return text
 
 def strip_comments(css: str) -> str:

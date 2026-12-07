@@ -28,7 +28,7 @@ const composedPages = [
     "/contact-form",
     "/dashboard",
     "/dialog-flow",
-    "/drill-nav",
+    "/nest-nav",
     "/file-upload-form",
     "/find-patient",
     "/flow-board",

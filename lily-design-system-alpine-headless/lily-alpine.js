@@ -12,7 +12,7 @@
 //   Alpine.start();
 
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
-import { drillController } from "./drill-nav.js";
+import { nestController } from "./nest-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
@@ -285,13 +285,13 @@ export default function lily(Alpine) {
         cleanup(attachToolbar(el, expression ? { dismiss: expression } : {}));
     });
 
-    // DrillNav: x-data="lilyDrillNav([])" on the <nav>; `path` holds the open rows and may be set or watched. The
-    // behaviour is drill-nav.js (shared/drill-nav.ts).
-    Alpine.data("lilyDrillNav", (path = []) => ({
+    // NestNav: x-data="lilyNestNav([])" on the <nav>; `path` holds the open rows and may be set or watched. The
+    // behaviour is nest-nav.js (shared/nest-nav.ts).
+    Alpine.data("lilyNestNav", (path = []) => ({
         path,
         controller: null,
         init() {
-            this.controller = drillController(this.$el, { onChange: (next) => (this.path = next) });
+            this.controller = nestController(this.$el, { onChange: (next) => (this.path = next) });
             this.controller.update([...this.path]);
             this.$watch("path", (next) => this.controller.update([...next]));
         },

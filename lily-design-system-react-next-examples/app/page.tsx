@@ -35,9 +35,9 @@ const examples = [
         description: "Dialog, AlertDialog, Drawer, Popover, Tooltip",
     },
     {
-        href: "/drill-nav",
-        title: "Drill Navigation",
-        description: "Drawer, DrillNav, DrillList, DrillButton, DrillBackButton",
+        href: "/nest-nav",
+        title: "Nest Navigation",
+        description: "Drawer, NestNav, NestList, NestButton, NestBackButton",
     },
     {
         href: "/election-information",

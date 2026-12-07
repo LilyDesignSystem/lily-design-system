@@ -659,10 +659,10 @@ quantity-input-div	div	content	collect
 record-provenance-view	span	content	show
 repeatable-fieldset	fieldset	forms	collect
 range-fieldset	fieldset	forms	collect
-drill-nav	nav	navigation	navigate
-drill-list	ol	lists	show
-drill-list-item	li	lists	show
-drill-button	button	buttons	navigate
-drill-back-button	button	buttons	navigate
+nest-nav	nav	navigation	navigate
+nest-list	ol	lists	show
+nest-list-item	li	lists	show
+nest-button	button	buttons	navigate
+nest-back-button	button	buttons	navigate
 rail-nav	div	content	navigate
 rail-link	div	content	navigate

@@ -54,7 +54,7 @@
     onMount(() => (ready = true));
     const chosen = $derived(cells.find((c) => c.district === selected));
 
-    async function drill(district: string) {
+    async function nest(district: string) {
         selected = district;
         await tick();
         detailHeading?.focus();
@@ -197,7 +197,7 @@
                                         type="button"
                                         class="button"
                                         disabled={!ready}
-                                        onclick={() => drill(c.district)}
+                                        onclick={() => nest(c.district)}
                                         >Details for {c.district}</button
                                     >
                                 </td>

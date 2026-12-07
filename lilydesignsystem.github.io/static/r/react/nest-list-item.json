@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nest-list-item",
+  "type": "registry:component",
+  "title": "NestListItem",
+  "description": "One row of a nest list, holding a link, or a nest button and the list it opens.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/NestListItem.tsx",
+      "content": "import React from \"react\";\n\n// NestListItem component\n//\n// One row of a NestList: a link, a NestBackButton, or a NestButton and the NestList it opens.\n//\n// Props:\n//   className -- string, optional. CSS class name.\n//   value     -- string, optional. The row's name in the path; a name is generated without one.\n//   children  -- ReactNode, required.\n//   ...restProps -- spread onto the <li>.\n\nexport interface NestListItemProps {\n    className?: string;\n    /** The row's name in the path; a name is generated without one. */\n    value?: string;\n    children: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function NestListItem({\n    className = \"\",\n    value = undefined,\n    children,\n    ...restProps\n}: NestListItemProps) {\n    return (\n        <li\n            className={`nest-list-item ${className}`}\n            data-value={value}\n            {...restProps}\n        >\n            {children}\n        </li>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/NestListItem.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/nest-list-item/"
+}

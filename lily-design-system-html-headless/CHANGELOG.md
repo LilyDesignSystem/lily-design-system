@@ -8,7 +8,7 @@ The canonical monorepo history is in the root
 ## Unreleased
 
 - **Fixed:** `timeout-dialog` did not say it was modal: it now carries `aria-modal="true"` (tasks.md P50-T31).
-- New: drill navigation, `drill-nav`, `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
+- New: nest navigation, `nest-nav`, `nest-list`, `nest-list-item`, `nest-button` and `nest-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
 
 ## 0.16.0 — 2026-12-01 (behaviour changes; published under `next`)
 

@@ -1,0 +1,38 @@
+{
+  "slug": "nest-list",
+  "name": "NestList",
+  "description": "one level of a nest navigation, as an ordered list",
+  "htmlTag": "ol",
+  "category": "lists",
+  "baseClass": ".nest-list",
+  "subClasses": [],
+  "interactive": false,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "`aria-label={label}` when given -- names a deeper level",
+    "`id` -- generated for a nested list, so its `nest-button` can point at it with `aria-controls`"
+  ],
+  "keyboard": [
+    "None of its own"
+  ],
+  "props": [
+    "`label`: string (optional) -- accessible name of this level",
+    "`children`: slot (required) -- the rows",
+    "`...restProps`: unknown -- additional attributes spread onto the `<ol>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/nest-list.html",
+    "svelte": "lily-design-system-svelte-headless/components/NestList/NestList.svelte",
+    "react": "lily-design-system-react-headless/components/NestList.tsx",
+    "vue": "lily-design-system-vue-headless/components/NestList.vue",
+    "angular": "lily-design-system-angular-headless/components/NestList.ts",
+    "web-components": "lily-design-system-web-components-headless/components/nest-list.ts",
+    "alpine": "lily-design-system-alpine-headless/components/nest-list.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/nest-list/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NestList.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/nest-list/",
+  "markdown": "https://lilydesignsystem.com/components/nest-list.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/nest-list/AGENTS.md"
+}

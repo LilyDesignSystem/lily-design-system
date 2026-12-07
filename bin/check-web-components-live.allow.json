@@ -6,7 +6,7 @@
   "device-record-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "do-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "dont-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
-  "drill-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
+  "nest-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "icon-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "immunization-record-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "medication-record-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",

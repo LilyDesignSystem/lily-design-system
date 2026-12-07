@@ -42,7 +42,7 @@ const ready = ref(false);
 onMounted(() => (ready.value = true));
 const chosen = computed(() => cells.find((c) => c.district === selected.value));
 
-async function drill(district: string) {
+async function nest(district: string) {
     selected.value = district;
     await nextTick();
     detailHeading.value?.focus();
@@ -205,7 +205,7 @@ useHead({ title: "Immunization coverage — Lily Design System" });
                                         type="button"
                                         class="button"
                                         :disabled="!ready"
-                                        @click="drill(c.district)"
+                                        @click="nest(c.district)"
                                     >
                                         Details for {{ c.district }}
                                     </button>

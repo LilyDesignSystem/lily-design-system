@@ -1,0 +1,43 @@
+---
+layout: layouts/component-demo.njk
+title: NestNav
+description: a navigation area that shows one level of a hierarchy at a time, with a way back
+---
+
+{% from "components/nest-nav/macro.njk" import nestNav %}
+{% from "components/nest-list/macro.njk" import nestList %}
+{% from "components/nest-list-item/macro.njk" import nestListItem %}
+{% from "components/nest-button/macro.njk" import nestButton %}
+{% from "components/nest-back-button/macro.njk" import nestBackButton %}
+
+<h2>Default</h2>
+{% call nestNav({ label: "Services" }) %}
+  {% call nestList({}) %}
+    {% call nestListItem({}) %}<a href="#urgent-care">Urgent care</a>{% endcall %}
+    {% call nestListItem({ value: "appointments" }) %}
+      {{ nestButton({ text: "Appointments" }) }}
+      {% call nestList({ label: "Appointments" }) %}
+        {% call nestListItem({}) %}{{ nestBackButton({ text: "All services", label: "Back to all services" }) }}{% endcall %}
+        {% call nestListItem({}) %}<a href="#clinics">Clinics</a>{% endcall %}
+      {% endcall %}
+    {% endcall %}
+  {% endcall %}
+{% endcall %}
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}&lt;NestNav label="Departments"&gt;
+  &lt;NestList&gt;
+    &lt;NestListItem&gt;&lt;a href="/gift-cards"&gt;Gift cards&lt;/a&gt;&lt;/NestListItem&gt;
+    &lt;NestListItem value="electronics"&gt;
+      &lt;NestButton&gt;Electronics&lt;/NestButton&gt;
+      &lt;NestList label="Electronics"&gt;
+        &lt;NestListItem&gt;&lt;NestBackButton&gt;All departments&lt;/NestBackButton&gt;&lt;/NestListItem&gt;
+        &lt;NestListItem&gt;&lt;a href="/electronics"&gt;All electronics&lt;/a&gt;&lt;/NestListItem&gt;
+        &lt;NestListItem&gt;&lt;a href="/electronics/cameras"&gt;Cameras&lt;/a&gt;&lt;/NestListItem&gt;
+      &lt;/NestList&gt;
+    &lt;/NestListItem&gt;
+  &lt;/NestList&gt;
+&lt;/NestNav&gt;
+{% endraw %}</code></pre>
+{# END generated: examples #}

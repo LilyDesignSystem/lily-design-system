@@ -37,8 +37,8 @@ export const routes: Routes = [
     },
     { path: "dashboard", loadComponent: () => import("./views/dashboard").then((m) => m.default) },
     {
-        path: "drill-nav",
-        loadComponent: () => import("./views/drill-nav").then((m) => m.default),
+        path: "nest-nav",
+        loadComponent: () => import("./views/nest-nav").then((m) => m.default),
     },
     {
         path: "dialog-flow",

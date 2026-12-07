@@ -1,0 +1,14 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    NestButton component
+    a button that moves a nest navigation one level deeper
+*@
+
+<button type="button" class="@($"nest-button {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent</button>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

@@ -3199,7 +3199,9 @@ need a changelog entry; publishing waits for the maintainer.
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.
 
-## Phase 66 — Drill navigation (2026-12-05)
+## Phase 66 — Drill navigation, renamed nest navigation (2026-12-05)
+
+Renamed `drill-*` to `nest-*` on 2026-12-07 (P66-T9); the entries below keep the names they were written with.
 
 The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer, built as five components, `drill-nav`,
 `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`. The contract is each component's `AGENTS.md`.
@@ -3248,6 +3250,12 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
 - [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.
+- [x] **P66-T9 Rename drill to nest.** The user's request of 2026-12-07: `drill-*` becomes `nest-*` (`nest-nav`, `nest-list`,
+      `nest-list-item`, `nest-button`, `nest-back-button`), with every class, file, route (`/nest-nav`), shared module
+      (`shared/nest-nav.ts`), CSS variable (`--lily-nest-*`), keyframe and data attribute (`data-nest-hidden`). The tasks
+      above keep the old names as history; "drill-down" in other pages is unrelated and unchanged. Verify: `bin/test`, the
+      nest tests in the headless libraries and Blazor, and the SvelteKit `e2e/nest-nav.spec.ts`.
+      Done 2026-12-07: all pass. Not published: the published packages still have `drill-*` (unreleased, experimental).
 
 ## Phase 67 — Rail navigation (2026-12-05)
 

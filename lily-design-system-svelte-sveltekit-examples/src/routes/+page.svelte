@@ -32,8 +32,8 @@
             description: "Dialogs, drawers, popovers, and overlay patterns",
         },
         {
-            href: "/drill-nav",
-            title: "Drill Navigation",
+            href: "/nest-nav",
+            title: "Nest Navigation",
             description: "A drawer whose levels open one at a time, with a way back",
         },
         {

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nest-button",
+  "type": "registry:component",
+  "title": "NestButton",
+  "description": "A button that moves a nest navigation one level deeper.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/NestButton.tsx",
+      "content": "import React from \"react\";\n\n// NestButton component\n//\n// Opens the NestList in its row; NestNav sets aria-expanded and aria-controls.\n//\n// Props:\n//   className -- string, optional. CSS class name.\n//   children  -- ReactNode, required.\n//   ...restProps -- spread onto the <button>.\n\nexport interface NestButtonProps {\n    className?: string;\n    children: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function NestButton({ className = \"\", children, ...restProps }: NestButtonProps) {\n    return (\n        <button\n            type=\"button\"\n            className={`nest-button ${className}`}\n            {...restProps}\n        >\n            {children}\n        </button>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/NestButton.tsx"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/nest-button/"
+}

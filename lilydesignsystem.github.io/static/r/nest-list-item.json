@@ -1,0 +1,37 @@
+{
+  "slug": "nest-list-item",
+  "name": "NestListItem",
+  "description": "one row of a nest list, holding a link, or a nest button and the list it opens",
+  "htmlTag": "li",
+  "category": "lists",
+  "baseClass": ".nest-list-item",
+  "subClasses": [],
+  "interactive": false,
+  "status": "experimental — added 2026-12-05; not yet exercised with a screen reader",
+  "aria": [
+    "None of its own"
+  ],
+  "keyboard": [
+    "None of its own"
+  ],
+  "props": [
+    "`value`: string (optional) -- the row's name in `path`",
+    "`children`: slot (required) -- a link, a `nest-back-button`, or a `nest-button` followed by a `nest-list`",
+    "`...restProps`: unknown -- additional attributes spread onto the `<li>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/nest-list-item.html",
+    "svelte": "lily-design-system-svelte-headless/components/NestListItem/NestListItem.svelte",
+    "react": "lily-design-system-react-headless/components/NestListItem.tsx",
+    "vue": "lily-design-system-vue-headless/components/NestListItem.vue",
+    "angular": "lily-design-system-angular-headless/components/NestListItem.ts",
+    "web-components": "lily-design-system-web-components-headless/components/nest-list-item.ts",
+    "alpine": "lily-design-system-alpine-headless/components/nest-list-item.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/nest-list-item/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NestListItem.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/nest-list-item/",
+  "markdown": "https://lilydesignsystem.com/components/nest-list-item.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/nest-list-item/AGENTS.md"
+}

@@ -56,8 +56,8 @@ Use the bin tools to query the catalog programmatically:
   - TabBar TabBarButton
   - TaskBar TaskBarButton
   - ToolBar ToolBarButton
-- `Drill*` (one level of a hierarchy at a time, with a way back; `*BackButton` renders `<button>`)
-  - DrillNav DrillList DrillListItem DrillButton DrillBackButton
+- `Nest*` (one level of a hierarchy at a time, with a way back; `*BackButton` renders `<button>`)
+  - NestNav NestList NestListItem NestButton NestBackButton
 - `*Group` `*GroupItem`
   - SegmentGroup SegmentGroupItem
 - `*Guide` `*GuideList` `*GuideListItem`

@@ -1332,41 +1332,6 @@
       "markdown": "https://lilydesignsystem.com/components/drawer.md"
     },
     {
-      "slug": "drill-back-button",
-      "name": "DrillBackButton",
-      "description": "a button that moves a drill navigation one level back",
-      "manifest": "https://lilydesignsystem.com/r/drill-back-button.json",
-      "markdown": "https://lilydesignsystem.com/components/drill-back-button.md"
-    },
-    {
-      "slug": "drill-button",
-      "name": "DrillButton",
-      "description": "a button that moves a drill navigation one level deeper",
-      "manifest": "https://lilydesignsystem.com/r/drill-button.json",
-      "markdown": "https://lilydesignsystem.com/components/drill-button.md"
-    },
-    {
-      "slug": "drill-list",
-      "name": "DrillList",
-      "description": "one level of a drill navigation, as an ordered list",
-      "manifest": "https://lilydesignsystem.com/r/drill-list.json",
-      "markdown": "https://lilydesignsystem.com/components/drill-list.md"
-    },
-    {
-      "slug": "drill-list-item",
-      "name": "DrillListItem",
-      "description": "one row of a drill list, holding a link, or a drill button and the list it opens",
-      "manifest": "https://lilydesignsystem.com/r/drill-list-item.json",
-      "markdown": "https://lilydesignsystem.com/components/drill-list-item.md"
-    },
-    {
-      "slug": "drill-nav",
-      "name": "DrillNav",
-      "description": "a navigation area that shows one level of a hierarchy at a time, with a way back",
-      "manifest": "https://lilydesignsystem.com/r/drill-nav.json",
-      "markdown": "https://lilydesignsystem.com/components/drill-nav.md"
-    },
-    {
       "slug": "dropdown-menu",
       "name": "DropdownMenu",
       "description": "a menu that opens below a trigger button",
@@ -2849,6 +2814,41 @@
       "description": "a read-only display of Netherlands's Paspoort Nummer",
       "manifest": "https://lilydesignsystem.com/r/nederland-paspoort-nummer-view.json",
       "markdown": "https://lilydesignsystem.com/components/nederland-paspoort-nummer-view.md"
+    },
+    {
+      "slug": "nest-back-button",
+      "name": "NestBackButton",
+      "description": "a button that moves a nest navigation one level back",
+      "manifest": "https://lilydesignsystem.com/r/nest-back-button.json",
+      "markdown": "https://lilydesignsystem.com/components/nest-back-button.md"
+    },
+    {
+      "slug": "nest-button",
+      "name": "NestButton",
+      "description": "a button that moves a nest navigation one level deeper",
+      "manifest": "https://lilydesignsystem.com/r/nest-button.json",
+      "markdown": "https://lilydesignsystem.com/components/nest-button.md"
+    },
+    {
+      "slug": "nest-list",
+      "name": "NestList",
+      "description": "one level of a nest navigation, as an ordered list",
+      "manifest": "https://lilydesignsystem.com/r/nest-list.json",
+      "markdown": "https://lilydesignsystem.com/components/nest-list.md"
+    },
+    {
+      "slug": "nest-list-item",
+      "name": "NestListItem",
+      "description": "one row of a nest list, holding a link, or a nest button and the list it opens",
+      "manifest": "https://lilydesignsystem.com/r/nest-list-item.json",
+      "markdown": "https://lilydesignsystem.com/components/nest-list-item.md"
+    },
+    {
+      "slug": "nest-nav",
+      "name": "NestNav",
+      "description": "a navigation area that shows one level of a hierarchy at a time, with a way back",
+      "manifest": "https://lilydesignsystem.com/r/nest-nav.json",
+      "markdown": "https://lilydesignsystem.com/components/nest-nav.md"
     },
     {
       "slug": "net-promoter-score-radio-group",

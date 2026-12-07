@@ -793,11 +793,11 @@ slug below links to the per-component documentation.
 - [record-provenance-view](components/record-provenance-view): who recorded a record, where it came from and whether it is signed, in the consumer's words
 - [repeatable-fieldset](components/repeatable-fieldset): a group of identical fieldsets that a person adds to and removes from ("add another")
 - [range-fieldset](components/range-fieldset): a fieldset of two range inputs for a minimum and a maximum that cannot cross
-- [drill-nav](components/drill-nav): a navigation area that shows one level of a hierarchy at a time, with a way back
-- [drill-list](components/drill-list): one level of a drill navigation, as an ordered list
-- [drill-list-item](components/drill-list-item): one row of a drill list, holding a link, or a drill button and the list it opens
-- [drill-button](components/drill-button): a button that moves a drill navigation one level deeper
-- [drill-back-button](components/drill-back-button): a button that moves a drill navigation one level back
+- [nest-nav](components/nest-nav): a navigation area that shows one level of a hierarchy at a time, with a way back
+- [nest-list](components/nest-list): one level of a nest navigation, as an ordered list
+- [nest-list-item](components/nest-list-item): one row of a nest list, holding a link, or a nest button and the list it opens
+- [nest-button](components/nest-button): a button that moves a nest navigation one level deeper
+- [nest-back-button](components/nest-back-button): a button that moves a nest navigation one level back
 - [rail-nav](components/rail-nav): a named navigation rail that folds to icons and expands again
 - [rail-link](components/rail-link): a link in a navigation rail: an icon or initials with its label, one native link in both states
 

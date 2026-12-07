@@ -660,10 +660,10 @@ quantity-input-div	lily	QuantityInput	lily	QuantityInput	Lily's contract (semant
 record-provenance-view	lily		lily		Clinical display contract (status in words, ranges, provenance); see spec/healthcare-ui.
 repeatable-fieldset	lily	RepeatableFieldset	lily	RepeatableFieldset	Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
 range-fieldset	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
-drill-nav	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
-drill-list	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
-drill-list-item	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
-drill-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
-drill-back-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+nest-nav	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+nest-list	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+nest-list-item	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+nest-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
+nest-back-button	none		none		The platform's navigation stack moves through levels and back; components of these names are not decided (tasks.md P66-T4).
 rail-nav	lily		lily		Lily's contract on the platform's own controls: the app's fold-button words, a named group, one fold control in both states (2026-12-06, P67). A sidebar or NavigationRail is the app's choice of container.
 rail-link	lily		lily		The full label stays the spoken name when only the icon shows; current page is selected plus the app's words (2026-12-06, P67).

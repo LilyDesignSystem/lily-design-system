@@ -1,0 +1,74 @@
+---
+layout: layouts/page.njk
+title: Nest navigation
+---
+
+{# Nest navigation in a modal drawer (tasks.md P66-T3). e2e/nest-nav.spec.ts checks it in a real browser. #}
+{% from "components/button/macro.njk" import button %}
+{% from "components/drawer/macro.njk" import drawer %}
+{% from "components/nest-nav/macro.njk" import nestNav %}
+{% from "components/nest-list/macro.njk" import nestList %}
+{% from "components/nest-list-item/macro.njk" import nestListItem %}
+{% from "components/nest-button/macro.njk" import nestButton %}
+{% from "components/nest-back-button/macro.njk" import nestBackButton %}
+
+<p>A drawer with more links than fit one list. A button opens the level below, the back button returns, and Escape closes the drawer.</p>
+<button type="button" class="button" id="open-services">All services</button>
+{% call drawer({ id: "services-drawer", label: "All services" }) %}
+    <form method="dialog">
+        <button class="button">Close</button>
+    </form>
+    {% call nestNav({ label: "Services" }) %}
+        {% call nestList({}) %}
+            {% call nestListItem({}) %}
+                <a href="#urgent-care">Urgent care</a>
+            {% endcall %}
+            {% call nestListItem({ value: "appointments" }) %}
+                {% call nestButton({}) %}Appointments{% endcall %}
+                {% call nestList({ label: "Appointments" }) %}
+                    {% call nestListItem({}) %}
+                        {% call nestBackButton({ label: "Back to all services" }) %}All services{% endcall %}
+                    {% endcall %}
+                    {% call nestListItem({}) %}
+                        <a href="#appointments">All appointments</a>
+                    {% endcall %}
+                    {% call nestListItem({ value: "clinics" }) %}
+                        {% call nestButton({}) %}Clinics{% endcall %}
+                        {% call nestList({ label: "Clinics" }) %}
+                            {% call nestListItem({}) %}
+                                {% call nestBackButton({ label: "Back to appointments" }) %}Appointments{% endcall %}
+                            {% endcall %}
+                            {% call nestListItem({}) %}
+                                <a href="#physiotherapy">Physiotherapy</a>
+                            {% endcall %}
+                            {% call nestListItem({}) %}
+                                <a href="#dietetics">Dietetics</a>
+                            {% endcall %}
+                        {% endcall %}
+                    {% endcall %}
+                {% endcall %}
+            {% endcall %}
+            {% call nestListItem({ value: "records" }) %}
+                {% call nestButton({}) %}Health records{% endcall %}
+                {% call nestList({ label: "Health records" }) %}
+                    {% call nestListItem({}) %}
+                        {% call nestBackButton({ label: "Back to all services" }) %}All services{% endcall %}
+                    {% endcall %}
+                    {% call nestListItem({}) %}
+                        <a href="#medicines">Medicines</a>
+                    {% endcall %}
+                    {% call nestListItem({}) %}
+                        <a href="#results">Test results</a>
+                    {% endcall %}
+                {% endcall %}
+            {% endcall %}
+        {% endcall %}
+    {% endcall %}
+{% endcall %}
+
+<script type="module">
+  import { autoInit } from "/assets/js/headless/nest-nav/nest-nav.js";
+  autoInit();
+  const drawer = document.getElementById("services-drawer");
+  document.getElementById("open-services").addEventListener("click", () => drawer.showModal());
+</script>

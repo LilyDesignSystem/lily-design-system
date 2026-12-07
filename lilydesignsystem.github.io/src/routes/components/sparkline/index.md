@@ -43,12 +43,12 @@ None -- this component is a passive container for data visualization.
 
 - Use to display compact data trends inline within text, tables, or dashboards where a full chart would be too large.
 - Use when a quick at-a-glance visual of data patterns (e.g., sales trends, stock movement, performance over time) is more useful than raw numbers.
-- Avoid when users need to interact with or drill into the data; use a full chart or graph component instead.
+- Avoid when users need to interact with or nest into the data; use a full chart or graph component instead.
 - Consider providing the underlying data in a table or tooltip for accessibility.
 
 ## When Not to Use
 
-- Do not use when users must interact with or drill into the data — use a full chart (`LineChart`, `BarChart`, `AreaChart`).
+- Do not use when users must interact with or nest into the data — use a full chart (`LineChart`, `BarChart`, `AreaChart`).
 - Do not use when precise numeric values matter — pair the trend with a `Statistic` or include the values in a table or tooltip.
 - Do not use as a single point reading of a value within a range — use `Meter` instead.
 - Do not use when the chart needs axes, gridlines, or legends — that contradicts the inline-trend purpose of a sparkline.

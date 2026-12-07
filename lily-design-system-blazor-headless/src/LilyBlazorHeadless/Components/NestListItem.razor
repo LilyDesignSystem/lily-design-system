@@ -1,0 +1,16 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    NestListItem component
+    one row of a nest list: a link, or a nest button and the list it opens
+*@
+
+<li class="@($"nest-list-item {CssClass}".Trim())" data-value="@Value" @attributes="AdditionalAttributes">@ChildContent</li>
+
+@code {
+    /// <summary>The row's name in NestNav's Path.</summary>
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

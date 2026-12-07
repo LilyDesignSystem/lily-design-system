@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nest-nav",
+  "type": "registry:component",
+  "title": "NestNav",
+  "description": "A navigation area that shows one level of a hierarchy at a time, with a way back.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils",
+    "@lily/nest-nav-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/NestNav.tsx",
+      "content": "\"use client\";\n\n// NestNav component\n//\n// A navigation that shows one level of a hierarchy at a time, with a way back. The levels are NestList elements, each\n// nested inside the NestListItem whose NestButton opens it. The behaviour is the shared controller in ./nest-nav.ts.\n//\n// Props:\n//   className   -- string, optional. CSS class name.\n//   label       -- string, required. Accessible name of the navigation.\n//   path        -- string[], optional. The open rows' values, top level first. Controlled when given.\n//   defaultPath -- string[], optional. The path to start with when uncontrolled.\n//   onChange    -- (path: string[]) => void, optional. A button asked for this path.\n//   children    -- ReactNode, required. The top-level NestList.\n//   ...restProps -- spread onto the <nav>.\n\nimport React, { useEffect, useRef } from \"react\";\n\nimport { nestController, type NestController } from \"./nest-nav\";\nimport { warnMissingName } from \"./dev-warning\";\n\nexport interface NestNavProps {\n    className?: string;\n    /** Accessible name of the navigation. */\n    label: string;\n    /** The values of the open rows, top level first. Controlled when given. */\n    path?: string[];\n    /** The path to start with when uncontrolled. */\n    defaultPath?: string[];\n    /** A button asked for this path. */\n    onChange?: (path: string[]) => void;\n    /** The top-level NestList. */\n    children: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function NestNav({\n    className = \"\",\n    label,\n    path,\n    defaultPath,\n    onChange,\n    children,\n    ...restProps\n}: NestNavProps) {\n    warnMissingName(\"NestNav\", label, restProps[\"aria-label\"], restProps[\"aria-labelledby\"]);\n    const nav = useRef<HTMLElement>(null);\n    const controller = useRef<NestController>(null);\n    const latest = useRef({ onChange, path: path ?? defaultPath ?? [] });\n    const controlled = path !== undefined;\n\n    useEffect(() => {\n        latest.current.onChange = onChange;\n    });\n    useEffect(() => {\n        const made = nestController(nav.current!, {\n            controlled,\n            onChange: (next) => {\n                if (!controlled) latest.current.path = next;\n                latest.current.onChange?.(next);\n            },\n        });\n        made.update(latest.current.path);\n        controller.current = made;\n        return () => made.destroy();\n    }, [controlled]);\n    useEffect(() => {\n        if (path === undefined) return;\n        latest.current.path = path;\n        controller.current!.update(path);\n    }, [path]);\n\n    return (\n        <nav\n            ref={nav}\n            className={`nest-nav ${className}`}\n            aria-label={label}\n            {...restProps}\n        >\n            {children}\n        </nav>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/NestNav.tsx"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/nest-nav/"
+}

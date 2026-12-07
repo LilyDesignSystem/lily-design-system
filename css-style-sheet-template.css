@@ -3310,24 +3310,24 @@
 .range-fieldset-maximum {
 }
 
-/* drill-nav: a navigation area that shows one level of a hierarchy at a time, with a way back */
-.drill-nav {
+/* nest-nav: a navigation area that shows one level of a hierarchy at a time, with a way back */
+.nest-nav {
 }
 
-/* drill-list: one level of a drill navigation, as an ordered list */
-.drill-list {
+/* nest-list: one level of a nest navigation, as an ordered list */
+.nest-list {
 }
 
-/* drill-list-item: one row of a drill list, holding a link, or a drill button and the list it opens */
-.drill-list-item {
+/* nest-list-item: one row of a nest list, holding a link, or a nest button and the list it opens */
+.nest-list-item {
 }
 
-/* drill-button: a button that moves a drill navigation one level deeper */
-.drill-button {
+/* nest-button: a button that moves a nest navigation one level deeper */
+.nest-button {
 }
 
-/* drill-back-button: a button that moves a drill navigation one level back */
-.drill-back-button {
+/* nest-back-button: a button that moves a nest navigation one level back */
+.nest-back-button {
 }
 
 /* rail-nav: a named navigation rail that folds to icons and expands again */

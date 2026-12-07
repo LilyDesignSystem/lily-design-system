@@ -1,0 +1,31 @@
+{#
+  NestList macro — one level of a nest navigation, as an ordered list.
+
+  HTML tag: <ol>
+  CSS class: nest-list
+  Behaviour: components/nest-nav/nest-nav.js
+
+  Params:
+    label   string   Accessible name of a deeper level.
+    html    string   The rows (or use caller()).
+    id          string
+    classes     string
+    attributes  object
+
+  Usage:
+    {% from "components/nest-list/macro.njk" import nestList %}
+#}
+{%- macro nestList(params) -%}
+{%- set p = params | default({}) -%}
+<ol
+  class="nest-list{% if p.classes %} {{ p.classes }}{% endif %}"
+  {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
+  {%- if p.id %} id="{{ p.id }}"{% endif %}
+  {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+>
+  {%- if p.html -%}{{ p.html | safe }}
+  {%- elif p.text -%}{{ p.text }}
+  {%- elif caller -%}{{ caller() }}
+  {%- endif -%}
+</ol>
+{%- endmacro -%}

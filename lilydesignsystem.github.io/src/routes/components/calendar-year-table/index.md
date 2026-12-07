@@ -93,7 +93,7 @@ Target `.calendar-year-table` or `[data-view="year"]` for view-specific layout. 
 ## Related components
 
 - `calendar-table` — the general-purpose calendar grid and its sub-elements
-- `CalendarMonthTable` to drill into a month
+- `CalendarMonthTable` to nest into a month
 - `calendar-range-picker` / `date-input` — typing a single date
 
 ## Known limitations

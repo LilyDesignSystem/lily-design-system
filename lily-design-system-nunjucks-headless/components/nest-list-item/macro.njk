@@ -1,0 +1,31 @@
+{#
+  NestListItem macro — one row of a nest list, holding a link, or a nest button and the list it opens.
+
+  HTML tag: <li>
+  CSS class: nest-list-item
+  Behaviour: components/nest-nav/nest-nav.js
+
+  Params:
+    value   string   The row's name in the path.
+    html    string   A link, or a nest button and its list (or use caller()).
+    id          string
+    classes     string
+    attributes  object
+
+  Usage:
+    {% from "components/nest-list-item/macro.njk" import nestListItem %}
+#}
+{%- macro nestListItem(params) -%}
+{%- set p = params | default({}) -%}
+<li
+  class="nest-list-item{% if p.classes %} {{ p.classes }}{% endif %}"
+  {%- if p.value %} data-value="{{ p.value }}"{% endif %}
+  {%- if p.id %} id="{{ p.id }}"{% endif %}
+  {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+>
+  {%- if p.html -%}{{ p.html | safe }}
+  {%- elif p.text -%}{{ p.text }}
+  {%- elif caller -%}{{ caller() }}
+  {%- endif -%}
+</li>
+{%- endmacro -%}
