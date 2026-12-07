@@ -37,6 +37,8 @@ const routes = [
     "/page-layout.html",
     "/task-management.html",
     "/timeline-and-cards.html",
+    "/rail-nav.html",
+    "/tree-nav.html",
 ];
 
 async function expectNoHorizontalOverflow(page: import("@playwright/test").Page, label: string) {

@@ -5221,6 +5221,7 @@
           "lily-design-system-angular-examples/e2e/components/tree-nav.spec.ts",
           "lily-design-system-angular-examples/e2e/tree-nav.spec.ts",
           "lily-design-system-html-css-js-examples/e2e/components/tree-nav.spec.ts",
+          "lily-design-system-html-css-js-examples/e2e/tree-nav.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/core-candidates.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/components/tree-nav.spec.ts",
           "lilydesignsystem.github.io/tests/components/tree-nav.spec.ts"

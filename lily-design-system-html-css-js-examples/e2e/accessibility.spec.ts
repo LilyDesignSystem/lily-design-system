@@ -7,6 +7,14 @@ import AxeBuilder from "@axe-core/playwright";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
+// Rules axe gets wrong on one page, each with its reason.
+// /tree-nav.html: an open branch is a treeitem named by its own link (aria-labelledby), as it should be; axe counts the
+// pages nested inside it as its visible text and reports label-content-name-mismatch (WCAG 2.5.3). The nested pages
+// are their own treeitems with their own names, as in the WAI-ARIA tree pattern.
+const falsePositives: Record<string, string[]> = {
+    "/tree-nav.html": ["label-content-name-mismatch"],
+};
+
 // Every page's <head> runs assets/js/theme-boot.js: a parser-blocking
 // classic script, but the <link rel="stylesheet"> it appendChild()s is
 // not — a dynamically-appended stylesheet doesn't make the browser block
@@ -46,7 +54,10 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
             { timeout: 5000 },
         )
         .catch(() => undefined);
-    const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+    const results = await new AxeBuilder({ page })
+        .withTags(wcagTags)
+        .disableRules(falsePositives[label] ?? [])
+        .analyze();
     if (results.violations.length > 0) {
         const summary = results.violations
             .map((v) => `  - ${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
@@ -104,6 +115,8 @@ const composedPages = [
     "/dashboard.html",
     "/dialog-flow.html",
     "/nest-nav.html",
+    "/rail-nav.html",
+    "/tree-nav.html",
     "/logo-slot.html",
     "/filter.html",
     "/whole-card-link.html",

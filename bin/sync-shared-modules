@@ -60,6 +60,8 @@ EXTRA_TARGETS = {
         "lily-design-system-html-headless/components/menu.html",
         "lily-design-system-html-headless/components/menu-bar.html",
         "lily-design-system-html-headless/components/tree-list.html",
+        # The HTML example's tree-nav page (tasks.md P70-T2).
+        "lily-design-system-html-css-js-examples/assets/js/menu-keys.js",
     ],
     "widget-keys.ts": [
         "lily-design-system-svelte-headless/components/widget-keys.ts",
@@ -229,6 +231,8 @@ EXTRA_TARGETS = {
         "lily-design-system-react-next-examples/components/tooltip-trigger.ts",
         "lily-design-system-vue-nuxt-examples/components/tooltip-trigger.ts",
         "lily-design-system-angular-examples/src/app/components/tooltip-trigger.ts",
+        # The HTML example's rail-nav page (tasks.md P70-T2).
+        "lily-design-system-html-css-js-examples/assets/js/tooltip-trigger.js",
     ],
     "tooltip-trigger.test.ts": [
         "lily-design-system-svelte-headless/components/tooltip-trigger.test.ts",
