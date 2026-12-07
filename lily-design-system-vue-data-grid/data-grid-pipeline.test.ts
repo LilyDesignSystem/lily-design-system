@@ -97,7 +97,7 @@ describe("filterEntries", () => {
             terms: [],
             index: never,
             columnIds,
-            rowFilter: (r) => (r.n as number) > 1,
+            rowFilter: (r) => (r["n"] as number) > 1,
         });
         expect(ids(out)).toEqual(["1", "2"]);
     });
@@ -106,7 +106,7 @@ describe("filterEntries", () => {
             terms: ["london"],
             index: () => index,
             columnIds,
-            rowFilter: (r) => (r.n as number) > 1,
+            rowFilter: (r) => (r["n"] as number) > 1,
         });
         expect(ids(out)).toEqual(["2"]);
     });

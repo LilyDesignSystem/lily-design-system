@@ -64,8 +64,8 @@ describe("buildExportRows", () => {
     });
     const formula = col("f", {
         type: "formula",
-        source: (r: Row) => r.src,
-        errorOf: (r: Row) => r.bad,
+        source: (r: Row) => r["src"],
+        errorOf: (r: Row) => r["bad"],
     });
     test("an Excel export keeps a formula live, with its result", () => {
         const out = buildExportRows({

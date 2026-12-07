@@ -69,13 +69,11 @@ import {
     aggregateValues,
     filesOf,
     isInvalidForType,
-    isZonedTime,
     linkParts,
     peopleOf,
     personName,
     resolveColumn,
     safeHref,
-    zonedUtcTime,
     type DataGridAggregate,
     type DataGridCellType,
     type DataGridFile,
@@ -83,6 +81,34 @@ import {
     type DataGridOption,
     type DataGridPerson,
 } from "./cell-types";
+import {
+    clampRoving,
+    filterEntries as filterRows,
+    orderColumns,
+    pagePlan,
+    resolveSortKeys,
+    scrollToReveal,
+    sortEntries,
+    windowItems,
+} from "./data-grid-pipeline";
+import {
+    clampWidth,
+    moveColumnOrder,
+    nextSelection,
+    nextSort,
+    pinnedOffset,
+    toggled,
+} from "./data-grid-state";
+import { draftFor, heldValue, isEditableColumn, parseDraft, sameValue } from "./data-grid-editing";
+import { buildExportRows } from "./data-grid-export";
+import {
+    enterCell,
+    leaveCell,
+    markEntered,
+    normaliseWidgets,
+    WIDGET_SELECTOR,
+} from "./data-grid-cells";
+import { loadViewState, saveViewState } from "./data-grid-view-state";
 
 /** A missing value: `null`, `undefined` or an empty string. */
 const isMissing = (value: unknown): boolean =>
@@ -339,12 +365,6 @@ type Editing = {
     error?: string;
     invalid?: boolean;
 };
-
-type RenderItem = { kind: "row"; index: number } | { kind: "spacer"; rows: number; key: string };
-
-/** What counts as a widget inside a cell: something a person can operate. */
-const WIDGET_SELECTOR =
-    'a[href], button, input, select, textarea, summary, [contenteditable="true"]';
 
 const MIN_COLUMN_WIDTH = 40;
 const RESIZE_STEP = 16;
@@ -1005,19 +1025,9 @@ export class DataGrid {
     protected readonly colOffset = computed(() => (this.hasSelection() ? 1 : 0));
 
     /** Columns in display order: those named in `columnOrder` first, the rest after in their own order. */
-    private readonly orderedColumns = computed(() => {
-        const order = this.columnOrder();
-        const columns = this.resolvedColumns();
-        if (order.length === 0) return columns;
-        const rank = (id: string) => {
-            const i = order.indexOf(id);
-            return i === -1 ? order.length : i;
-        };
-        return columns
-            .map((c, i) => ({ c, i }))
-            .sort((a, b) => rank(a.c.id) - rank(b.c.id) || a.i - b.i)
-            .map((x) => x.c);
-    });
+    private readonly orderedColumns = computed(() =>
+        orderColumns(this.resolvedColumns(), this.columnOrder()),
+    );
     protected readonly visibleColumns = computed(() =>
         this.orderedColumns().filter((c) => !this.hiddenColumnIds().has(c.id)),
     );
@@ -1082,85 +1092,35 @@ export class DataGrid {
     );
 
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
-    private readonly filteredEntries = computed(() => {
-        const terms = searchTerms(this.filter());
-        const rowFilter = this.rowFilter();
-        if (terms.length === 0 && !rowFilter) return this.entries();
-        const index = terms.length > 0 ? this.searchIndex() : null;
-        // With a field chosen, every word must be in that field's cell; otherwise anywhere in the row.
-        const field = this.filterField();
-        const only = field ? this.filterableColumns().findIndex((c) => c.id === field) : -1;
-        const rowText = (i: number): string => (only >= 0 ? index![i][only] : index![i].join(" "));
-        return this.entries().filter(
-            (entry, i) =>
-                (!rowFilter || rowFilter(entry.row)) &&
-                (!index || terms.every((term) => rowText(i).includes(term))),
-        );
-    });
+    private readonly filteredEntries = computed(() =>
+        filterRows(this.entries(), {
+            terms: searchTerms(this.filter()),
+            index: () => this.searchIndex(),
+            columnIds: this.filterableColumns().map((c) => c.id),
+            field: this.filterField(),
+            rowFilter: this.rowFilter(),
+        }),
+    );
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
     private readonly sortKeys = computed(() =>
-        [this.sort(), ...this.thenBy()]
-            .map((k) => ({
-                column: this.resolvedColumns().find((c) => c.id === k.columnId),
-                dir: k.direction === "ascending" ? 1 : k.direction === "descending" ? -1 : 0,
-            }))
-            .filter((k): k is { column: DataGridColumn; dir: 1 | -1 } => !!k.column && k.dir !== 0),
+        resolveSortKeys(this.sort(), this.thenBy(), this.resolvedColumns()),
     );
 
-    protected readonly sortedEntries = computed(() => {
-        const keys = this.sortKeys();
-        const filtered = this.filteredEntries();
-        if (keys.length === 0) return filtered;
-        const nulls = this.nulls();
-        const collators = keys.map((k) => {
-            const tag = k.column.locale ?? this.locale();
-            return tag ? new Intl.Collator(tag, { numeric: true }) : null;
-        });
-        // Read each sort key once per column (n accessor calls), not twice per comparison.
-        const keyed = filtered.map((entry) => ({
-            entry,
-            keys: keys.map((k) => this.cellFor(k.column, entry.row).value),
-        }));
-        keyed.sort((a, b) => {
-            for (let i = 0; i < keys.length; i++) {
-                const { column, dir } = keys[i];
-                const av = a.keys[i];
-                const bv = b.keys[i];
-                if (av === bv) continue;
-                // Missing values sort together at one end, in both directions (`nulls`).
-                const aMissing = av === null || av === undefined;
-                const bMissing = bv === null || bv === undefined;
-                if (aMissing || bMissing)
-                    return aMissing === bMissing
-                        ? 0
-                        : (aMissing ? 1 : -1) * (nulls === "first" ? -1 : 1);
-                const collator = collators[i];
-                const result = column.compare
-                    ? column.compare(av, bv) * dir
-                    : collator && typeof av === "string" && typeof bv === "string"
-                      ? collator.compare(av, bv) * dir
-                      : (av as never) > (bv as never)
-                        ? dir
-                        : -dir;
-                if (result !== 0) return result;
-            }
-            return 0;
-        });
-        return keyed.map((k) => k.entry);
-    });
-
-    protected readonly pageCount = computed(() => {
-        const size = this.pageSize();
-        return size ? Math.max(1, Math.ceil(this.sortedEntries().length / size)) : 1;
-    });
-    protected readonly clampedPage = computed(() =>
-        Math.min(Math.max(this.page(), 1), this.pageCount()),
+    protected readonly sortedEntries = computed(() =>
+        sortEntries(this.filteredEntries(), this.sortKeys(), {
+            read: (column, row) => this.cellFor(column, row).value,
+            locale: this.locale(),
+            nulls: this.nulls(),
+        }),
     );
-    protected readonly pageStart = computed(() => {
-        const size = this.pageSize();
-        return size ? (this.clampedPage() - 1) * size : 0;
-    });
+
+    private readonly plan = computed(() =>
+        pagePlan(this.sortedEntries().length, this.page(), this.pageSize()),
+    );
+    protected readonly pageCount = computed(() => this.plan().pageCount);
+    protected readonly clampedPage = computed(() => this.plan().page);
+    protected readonly pageStart = computed(() => this.plan().start);
     protected readonly pageEntries = computed(() => {
         const size = this.pageSize();
         return size
@@ -1172,12 +1132,16 @@ export class DataGrid {
     );
 
     // The roving position clamped to the cells that exist now.
-    protected readonly activeRow = computed(() =>
-        Math.max(-1, Math.min(this.focusedRow(), this.pageEntries().length - 1)),
+    private readonly roving = computed(() =>
+        clampRoving(
+            this.focusedRow(),
+            this.focusedCol(),
+            this.pageEntries().length,
+            this.lastCol(),
+        ),
     );
-    protected readonly activeCol = computed(() =>
-        Math.max(0, Math.min(this.focusedCol(), this.lastCol())),
-    );
+    protected readonly activeRow = computed(() => this.roving().row);
+    protected readonly activeCol = computed(() => this.roving().col);
 
     protected readonly indexed = computed(() => !!this.pageSize() || !!this.virtualize());
     private readonly rowCount = computed(() =>
@@ -1190,34 +1154,14 @@ export class DataGrid {
                 : undefined,
     );
 
-    protected readonly renderItems = computed<RenderItem[]>(() => {
-        const total = this.pageEntries().length;
-        const v = this.virtualize();
-        if (!v) return this.pageEntries().map((_, index) => ({ kind: "row", index }) as RenderItem);
-        const overscan = v.overscan ?? 3;
-        const top = this.scrollTop();
-        const start = Math.max(0, Math.floor(top / v.rowHeight) - overscan);
-        const end = Math.min(total, Math.ceil((top + v.height) / v.rowHeight) + overscan);
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        const active = this.activeRow();
-        if (active >= 0 && active < total) indices.add(active);
-        const items: RenderItem[] = [];
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                items.push({
-                    kind: "spacer",
-                    rows: index - previous - 1,
-                    key: `spacer-${previous}`,
-                });
-            items.push({ kind: "row", index });
-            previous = index;
-        }
-        if (total - 1 - previous > 0)
-            items.push({ kind: "spacer", rows: total - 1 - previous, key: `spacer-${previous}` });
-        return items;
-    });
+    protected readonly renderItems = computed(() =>
+        windowItems(
+            this.pageEntries().length,
+            this.activeRow(),
+            this.scrollTop(),
+            this.virtualize(),
+        ),
+    );
 
     protected readonly scrollStyle = computed(() => {
         const v = this.virtualize();
@@ -1359,7 +1303,7 @@ export class DataGrid {
             this.isGrid();
             this.scrollTop();
             this.editingState();
-            afterNextRender(() => this.normaliseWidgets(), { injector: this.injector });
+            afterNextRender(() => this.normaliseCells(), { injector: this.injector });
         });
 
         // Persistence (view state only: widths, hidden columns, sort — never rows/selection).
@@ -1378,12 +1322,7 @@ export class DataGrid {
                 sort: this.sort(),
                 columnOrder: this.columnOrder(),
             };
-            if (!key || typeof localStorage === "undefined") return;
-            try {
-                localStorage.setItem(key, JSON.stringify(snapshot));
-            } catch {
-                // ignore quota / privacy errors
-            }
+            if (key) saveViewState(key, snapshot);
         });
     }
 
@@ -1411,44 +1350,15 @@ export class DataGrid {
 
     protected toggleSort(column: DataGridColumn, additive = false): void {
         if (!column.sortable) return;
-        const current = this.sort();
-        if (
-            additive &&
-            current.direction !== "none" &&
-            current.columnId &&
-            current.columnId !== column.id
-        ) {
-            const thenBy = this.thenBy();
-            const existing = thenBy.find((k) => k.columnId === column.id);
-            const nextThen: DataGridSort[] = !existing
-                ? [...thenBy, { columnId: column.id, direction: "ascending" }]
-                : existing.direction === "ascending"
-                  ? thenBy.map((k) =>
-                        k.columnId === column.id
-                            ? { columnId: column.id, direction: "descending" as const }
-                            : k,
-                    )
-                  : thenBy.filter((k) => k.columnId !== column.id);
-            this.thenBy.set(nextThen);
-            this.announce(
-                this.labels().sortAnnouncement?.(
-                    column.header,
-                    nextThen.find((k) => k.columnId === column.id)?.direction ?? "none",
-                ),
-            );
+        const next = nextSort(this.sort(), this.thenBy(), column.id, additive);
+        if (next.kind === "then") {
+            this.thenBy.set(next.thenBy);
+            this.announce(this.labels().sortAnnouncement?.(column.header, next.direction));
             return;
         }
-        if (this.thenBy().length > 0) this.thenBy.set([]);
-        const next: DataGridSort =
-            current.columnId !== column.id
-                ? { columnId: column.id, direction: "ascending" }
-                : current.direction === "ascending"
-                  ? { columnId: column.id, direction: "descending" }
-                  : current.direction === "descending"
-                    ? { columnId: "", direction: "none" }
-                    : { columnId: column.id, direction: "ascending" };
-        this.sort.set(next);
-        this.announce(this.labels().sortAnnouncement?.(column.header, next.direction));
+        if (next.clearsThenBy) this.thenBy.set([]);
+        this.sort.set(next.sort);
+        this.announce(this.labels().sortAnnouncement?.(column.header, next.sort.direction));
     }
 
     // ---- Filtering ----
@@ -1499,28 +1409,17 @@ export class DataGrid {
         index: number,
         event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
     ): void {
-        const sorted = this.sortedEntries();
-        const id = sorted[index].id;
-        const selected = this.selected();
-        const mode = this.selectionMode();
-        if (mode === "single") {
-            this.setSelected(this.isSelected(id) ? [] : [id]);
-        } else if (mode === "multiple") {
-            if (event?.shiftKey && this.lastSelectedIndex >= 0) {
-                const [start, end] =
-                    this.lastSelectedIndex < index
-                        ? [this.lastSelectedIndex, index]
-                        : [index, this.lastSelectedIndex];
-                const range = sorted.slice(start, end + 1).map((e) => e.id);
-                this.setSelected([...new Set([...selected, ...range])]);
-            } else if (event?.ctrlKey || event?.metaKey) {
-                this.setSelected(
-                    this.isSelected(id) ? selected.filter((x) => x !== id) : [...selected, id],
-                );
-            } else {
-                this.setSelected(this.isSelected(id) && selected.length === 1 ? [] : [id]);
-            }
-        }
+        const next = nextSelection({
+            mode: this.selectionMode(),
+            selected: this.selected(),
+            ids: this.sortedEntries().map((e) => e.id),
+            index,
+            lastIndex: this.lastSelectedIndex,
+            shift: event?.shiftKey,
+            ctrl: event?.ctrlKey,
+            meta: event?.metaKey,
+        });
+        if (next) this.setSelected(next);
         this.lastSelectedIndex = index;
     }
 
@@ -1542,25 +1441,15 @@ export class DataGrid {
         if (width) parts.push(`width:${width}px`);
         if (column.align) parts.push(`text-align:${column.align}`);
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
-        if (column.pinned) {
-            const visible = this.visibleColumns();
-            const i = visible.findIndex((c) => c.id === column.id);
-            const before = (
-                column.pinned === "start" ? visible.slice(0, i) : visible.slice(i + 1)
-            ).filter((c) => c.pinned === column.pinned);
-            const widths = before.map((c) => this.widthFor(c));
-            if (widths.every((w) => w !== undefined))
-                parts.push(
-                    `--data-grid-pinned-offset:${widths.reduce((a, w) => a + (w ?? 0), 0)}px`,
-                );
-        }
+        const offset = pinnedOffset(this.visibleColumns(), column, (c) => this.widthFor(c));
+        if (offset !== undefined) parts.push(`--data-grid-pinned-offset:${offset}px`);
         return parts.length > 0 ? parts.join(";") : null;
     }
 
     private setWidth(column: DataGridColumn, width: number): void {
         this.columnWidths.update((current) => ({
             ...current,
-            [column.id]: Math.max(MIN_COLUMN_WIDTH, width),
+            [column.id]: clampWidth(width, MIN_COLUMN_WIDTH),
         }));
     }
 
@@ -1599,12 +1488,7 @@ export class DataGrid {
     // ---- Column visibility, pagination ----
 
     protected toggleColumnVisibility(columnId: string): void {
-        this.hiddenColumnIds.update((current) => {
-            const next = new Set(current);
-            if (next.has(columnId)) next.delete(columnId);
-            else next.add(columnId);
-            return next;
-        });
+        this.hiddenColumnIds.update((current) => toggled(current, columnId));
     }
 
     protected goToPage(next: number): void {
@@ -1618,19 +1502,18 @@ export class DataGrid {
 
     /** Move `columnId` to sit at `toVisibleIndex` among the visible columns. Returns whether it moved. */
     private moveColumn(columnId: string, toVisibleIndex: number): boolean {
-        const ids = this.visibleColumns().map((c) => c.id);
-        const from = ids.indexOf(columnId);
-        const to = Math.min(Math.max(toVisibleIndex, 0), ids.length - 1);
-        if (from === -1 || from === to) return false;
-        ids.splice(to, 0, ...ids.splice(from, 1));
-        // Hidden columns keep their places in the full order; visible ones are re-sequenced around them.
-        const visibleSet = new Set(ids);
-        let next = 0;
-        this.columnOrder.set(
-            this.orderedColumns().map((c) => (visibleSet.has(c.id) ? ids[next++] : c.id)),
+        const moved = moveColumnOrder(
+            this.visibleColumns().map((c) => c.id),
+            this.orderedColumns().map((c) => c.id),
+            columnId,
+            toVisibleIndex,
         );
+        if (!moved) return false;
+        this.columnOrder.set(moved.order);
         const column = this.resolvedColumns().find((c) => c.id === columnId)!;
-        this.announce(this.labels().columnMoveAnnouncement?.(column.header, to + 1, ids.length));
+        this.announce(
+            this.labels().columnMoveAnnouncement?.(column.header, moved.to + 1, moved.count),
+        );
         return true;
     }
 
@@ -1663,11 +1546,8 @@ export class DataGrid {
     private revealRow(index: number): void {
         const v = this.virtualize();
         if (!v || index < 0) return;
-        const top = index * v.rowHeight;
         const current = this.scrollTop();
-        let next = current;
-        if (top < current) next = top;
-        else if (top + v.rowHeight > current + v.height) next = top + v.rowHeight - v.height;
+        const next = scrollToReveal(index, current, v);
         if (next === current) return;
         this.scrollTop.set(next);
         const el = this.scrollRef()?.nativeElement;
@@ -1700,49 +1580,15 @@ export class DataGrid {
 
     // ---- Export ----
 
-    /** One cell for an export: typed values stay typed, everything else is the text the grid shows. */
-    private exportCell(column: DataGridColumn, row: DataGridRow): unknown {
-        if (column.exportValue) return column.exportValue(row);
-        const ctx = this.cellFor(column, row);
-        const value = ctx.value;
-        if (value === null || value === undefined) return null;
-        if (typeof value === "number" || typeof value === "boolean" || value instanceof Date)
-            return value;
-        return ctx.formatted;
-    }
-
-    private hasUtcColumn(c: DataGridColumn): boolean {
-        return (
-            c.type === "time-zone" &&
-            !!c.exportUtc &&
-            !!c.referenceDate &&
-            !!this.labels().exportUtcHeader
-        );
-    }
-
     private buildExportTable(format: ExportFormat) {
-        const live = (c: DataGridColumn) =>
-            format === "xlsx" && this.exportFormulas() && c.type === "formula" && !!c.source;
-        const headers: string[] = [];
-        for (const c of this.exportColumns()) {
-            headers.push(c.header);
-            if (this.hasUtcColumn(c)) headers.push(this.labels().exportUtcHeader!(c.header));
-        }
-        const rows = this.exportEntries().map((entry) => {
-            const cells: unknown[] = [];
-            for (const c of this.exportColumns()) {
-                const expression = live(c) ? c.source!(entry.row) : undefined;
-                cells.push(
-                    typeof expression === "string" && expression !== "" && !c.errorOf?.(entry.row)
-                        ? { formula: expression, result: this.exportCell(c, entry.row) }
-                        : this.exportCell(c, entry.row),
-                );
-                if (this.hasUtcColumn(c))
-                    cells.push(zonedUtcTime(this.cellFor(c, entry.row).value, c.referenceDate));
-            }
-            return cells;
+        return buildExportRows<DataGridRow, DataGridColumn>({
+            columns: this.exportColumns(),
+            rows: this.exportEntries().map((entry) => entry.row),
+            formulas: format === "xlsx" && this.exportFormulas(),
+            utcHeader: this.labels().exportUtcHeader,
+            read: (column, row) => this.cellFor(column, row).value,
+            text: (column, row) => this.cellFor(column, row).formatted,
         });
-        return { headers, rows };
     }
 
     /** Copy the export (what a download would hold) to the clipboard as tab-separated text. `copyHandler` may return false to take over. */
@@ -1804,13 +1650,8 @@ export class DataGrid {
 
     // ---- Cell editing ----
 
-    /** A cell the person can edit through the grid's edit model (not a rollup, a file cell with its own widgets, or a person cell with no editor). */
-    protected isEditable(column: DataGridColumn): boolean {
-        if (!column.editable) return false;
-        if (column.type === "rollup" || column.type === "file") return false;
-        if (column.type === "person" && !column.personEditor) return false;
-        return true;
-    }
+    /** Which cells the grid's edit model can edit; the template asks too. */
+    protected readonly isEditable = isEditableColumn;
 
     protected isEditingCell(entry: DataGridEntry, column: DataGridColumn): boolean {
         const e = this.editingState();
@@ -1819,28 +1660,11 @@ export class DataGrid {
 
     protected startEdit(entry: DataGridEntry, column: DataGridColumn): void {
         if (!this.isEditable(column)) return;
-        // A formula's editor shows the expression the row holds, not the result.
-        const raw =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
-        if (column.type === "time-zone") {
-            const zoned = isZonedTime(raw) ? raw : null;
-            this.editingState.set({
-                rowId: entry.id,
-                columnId: column.id,
-                draft: zoned?.time ?? "",
-                zone: zoned?.timeZone ?? column.timeZones?.[0]?.id ?? "",
-            });
-        } else {
-            const text =
-                column.type === "link"
-                    ? (linkParts(raw)?.href ?? "")
-                    : raw === null || raw === undefined
-                      ? ""
-                      : String(raw);
-            this.editingState.set({ rowId: entry.id, columnId: column.id, draft: text });
-        }
+        this.editingState.set({
+            rowId: entry.id,
+            columnId: column.id,
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+        });
         afterNextRender(
             () => {
                 const editor = this.rootRef().nativeElement.querySelector<
@@ -1853,22 +1677,6 @@ export class DataGrid {
         );
     }
 
-    private parseDraft(
-        column: DataGridColumn,
-        row: DataGridRow,
-        draft: string,
-        zone?: string,
-    ): unknown {
-        if (column.parse) return column.parse(draft, row);
-        if (column.type === "time-zone")
-            return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
-        if (column.editor === "number") return draft.trim() === "" ? null : Number(draft);
-        if (column.editor === "date" || column.editor === "time" || column.editor === "select")
-            return draft === "" ? null : draft;
-        return draft;
-    }
-
-    /** Two link values with the same address and label are the same edit. */
     /** Accepted cell edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through the `cellEdit` output like any edit. */
     private history: EditHistory = EMPTY_HISTORY;
 
@@ -1898,16 +1706,6 @@ export class DataGrid {
         );
     }
 
-    private isStructurallyEqual(a: unknown, b: unknown): boolean {
-        return (
-            typeof a === "object" &&
-            typeof b === "object" &&
-            a !== null &&
-            b !== null &&
-            JSON.stringify(a) === JSON.stringify(b)
-        );
-    }
-
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
     protected commitValue(entry: DataGridEntry, column: DataGridColumn, value: unknown): boolean {
         const message = column.validate?.(value, entry.row);
@@ -1921,12 +1719,9 @@ export class DataGrid {
             this.announce(this.labels().editError?.(column.header, text));
             return false;
         }
-        const previous =
-            column.type === "formula" && column.source
-                ? column.source(entry.row)
-                : defaultAccessor(column, entry.row);
+        const previous = heldValue(column, entry.row, defaultAccessor);
         this.editingState.set(null);
-        if (value !== previous && !this.isStructurallyEqual(value, previous)) {
+        if (!sameValue(value, previous)) {
             this.history = recordEdit(this.history, {
                 ownerId: entry.id,
                 fieldId: column.id,
@@ -1963,7 +1758,7 @@ export class DataGrid {
             this.commitValue(
                 entry,
                 column,
-                this.parseDraft(column, entry.row, current.draft, current.zone),
+                parseDraft(column, entry.row, current.draft, current.zone),
             )
         )
             this.focusActiveCell();
@@ -2059,41 +1854,9 @@ export class DataGrid {
         if (this.activeRow() === -1) this.toggleSort(column);
     }
 
-    /** The widgets a consumer put in a body cell (never the grid's own controls). */
-    private widgetsIn(cell: Element): HTMLElement[] {
-        return Array.from(cell.querySelectorAll<HTMLElement>(WIDGET_SELECTOR)).filter(
-            (el) => !el.closest("[data-grid-own]"),
-        );
-    }
-
-    private setWidgetTabindex(cell: Element, value: "0" | "-1"): void {
-        for (const widget of this.widgetsIn(cell)) widget.setAttribute("tabindex", value);
-    }
-
-    private normaliseWidgets(): void {
-        if (!this.isGrid()) return;
-        for (const cell of this.rootRef().nativeElement.querySelectorAll(
-            ".data-table-body [data-row][data-col]",
-        )) {
-            if (cell.getAttribute("data-grid-entered") === "true") continue;
-            this.setWidgetTabindex(cell, "-1");
-        }
-    }
-
-    /** Focus the first widget of a cell; its widgets are tab stops while focus stays inside it. */
-    private enterCell(cell: HTMLElement): boolean {
-        const first = this.widgetsIn(cell)[0];
-        if (!first) return false;
-        cell.setAttribute("data-grid-entered", "true");
-        this.setWidgetTabindex(cell, "0");
-        first.focus();
-        return true;
-    }
-
-    private leaveCell(cell: Element): void {
-        if (cell.getAttribute("data-grid-entered") !== "true") return;
-        cell.removeAttribute("data-grid-entered");
-        this.setWidgetTabindex(cell, "-1");
+    /** Widgets in body cells are not tab stops, so Tab leaves the grid in one step. */
+    private normaliseCells(): void {
+        if (this.isGrid()) normaliseWidgets(this.rootRef().nativeElement);
     }
 
     /** Pointer or programmatic focus on a cell moves the roving position to it. */
@@ -2113,8 +1876,7 @@ export class DataGrid {
             !target.closest("[data-grid-own]") &&
             cell.closest(".data-table-body")
         ) {
-            cell.setAttribute("data-grid-entered", "true");
-            this.setWidgetTabindex(cell, "0");
+            markEntered(cell);
         }
     }
 
@@ -2125,7 +1887,7 @@ export class DataGrid {
         if (!cell) return;
         const next = e.relatedTarget as Node | null;
         if (next && cell.contains(next)) return;
-        this.leaveCell(cell);
+        leaveCell(cell);
     }
 
     /** A click on a body cell, outside any widget, activates its row. */
@@ -2256,7 +2018,7 @@ export class DataGrid {
                     !cell.querySelector("[data-grid-own]")
                 ) {
                     // A cell with a widget in it is entered; one without activates its row.
-                    if (this.enterCell(cell)) break;
+                    if (enterCell(cell)) break;
                     if (e.key === "Enter" && this.activateRows()) {
                         const entry = this.pageEntries()[Number(cell.dataset["row"])];
                         if (entry) this.rowActivate.emit({ row: entry.row, id: entry.id });
@@ -2271,23 +2033,12 @@ export class DataGrid {
     // ---- Persistence ----
 
     private restoreView(key: string): void {
-        try {
-            const raw = localStorage.getItem(key);
-            if (raw) {
-                const saved = JSON.parse(raw) as {
-                    columnWidths?: Record<string, number>;
-                    hiddenColumnIds?: string[];
-                    sort?: DataGridSort;
-                    columnOrder?: string[];
-                };
-                if (saved.columnWidths) this.columnWidths.set(saved.columnWidths);
-                if (saved.hiddenColumnIds) this.hiddenColumnIds.set(new Set(saved.hiddenColumnIds));
-                if (saved.sort) this.sort.set(saved.sort);
-                if (Array.isArray(saved.columnOrder)) this.columnOrder.set(saved.columnOrder);
-            }
-        } catch {
-            // ignore quota / privacy / parse errors
-        }
+        const saved = loadViewState<DataGridSort>(key);
+        if (!saved) return;
+        if (saved.columnWidths) this.columnWidths.set(saved.columnWidths);
+        if (saved.hiddenColumnIds) this.hiddenColumnIds.set(new Set(saved.hiddenColumnIds));
+        if (saved.sort) this.sort.set(saved.sort);
+        if (saved.columnOrder) this.columnOrder.set(saved.columnOrder);
     }
 
     // ---- Template helpers ----
