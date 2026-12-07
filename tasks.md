@@ -2604,8 +2604,8 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       `test-utils`; `svelte-data-grid`, `-markdown-editor` and `-org-editor` shipped `e2e-port` (the grid also its
       benchmark). Their builds leave them out, and `bin/check-package-sizes` fails on a development file. `consumer-smoke`
       never built the Solid helpers, so nothing measured them; it does now (`solid-filter` had grown 33% unrecorded).)_
-- [ ] **P50-T33 Import the Solid helpers in the consumer smoke test.** `bin/smoke-packages` packs and imports picker
-      packages for React, Vue, Svelte, HTML, Web Components and Nunjucks, not Solid: only the Solid headless library.
+- [x] **P50-T33 Import the Solid helpers in the consumer smoke test.** _(2026-12-07: `bin/smoke-packages` packs the nine
+      Solid pickers and renders each from its tarball under jsdom; it fails on one that renders without its class hook.)_
 - [x] **P50-T34 One copy of the headless library under the helpers.** _(2026-12-07: 82 helpers outside Svelte took their
       headless library as a dependency with a 0.x caret, which stops at the next minor: Solid's asked for `^0.1.0` with
       0.6.0 current, so an app got a second, older copy and no later fix reached it. Now a peer dependency

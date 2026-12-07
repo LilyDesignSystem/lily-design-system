@@ -5,7 +5,8 @@
 # angular, web-components, html, nunjucks, alpine), its `-headless-identifiers`
 # add-on, plus nine helper pickers
 # (theme-picker, locale-picker, text-size-picker, motion-picker,
-# link-picker, menu-picker, settings-picker, share-picker, date-time-picker)
+# link-picker, menu-picker, settings-picker, share-picker, date-time-picker;
+# the Solid ones are rendered under jsdom)
 # across the npm-published framework families, installs
 # the tarballs into a scratch consumer project, and imports/renders
 # components the way a consumer would, in each framework's own idiom:
@@ -83,7 +84,7 @@ for p in theme-picker locale-picker text-size-picker motion-picker link-picker m
     echo "svelte-$p: dist/ missing — build it first (cd lily-design-system-svelte-$p && pnpm build)" >&2; exit 1
   fi
 done
-for fw in react vue html web-components nunjucks; do
+for fw in react vue solid html web-components nunjucks; do
   for p in theme-picker locale-picker text-size-picker motion-picker link-picker menu-picker settings-picker share-picker date-time-picker; do
     d="$ROOT/lily-design-system-$fw-$p"
     if [ -d "$d/dist" ]; then
@@ -217,6 +218,38 @@ for (const n of ["UnitedKingdomNationalHealthServiceNumberInput", "UnitedKingdom
 if (Object.keys(ids).length < Number(process.env.LILY_IDENTIFIERS_COUNT))
   throw new Error("solid identifiers: expected >=" + process.env.LILY_IDENTIFIERS_COUNT + " exports");
 console.log("solid OK");'
+
+echo "== solid helpers (browser bundle under jsdom) =="
+node --conditions=browser --input-type=module -e '
+import { JSDOM } from "jsdom";
+const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/" });
+for (const k of ["window","document","HTMLElement","Node","Element","localStorage","navigator","MutationObserver","Event","CustomEvent","HTMLDialogElement","getComputedStyle"]) {
+  Object.defineProperty(globalThis, k, { value: k === "window" ? dom.window : dom.window[k], configurable: true, writable: true });
+}
+const { render, createComponent } = await import("@solidjs/web");
+const dtLabels = { previousYear: "Previous year", previousMonth: "Previous month", previousWeek: "Previous week", previousDay: "Previous day",
+  nextDay: "Next day", nextWeek: "Next week", nextMonth: "Next month", nextYear: "Next year", confirm: "Confirm", cancel: "Cancel" };
+const pickers = [
+  ["theme-picker", { label: "Theme", themesUrl: "/themes/", themes: ["light", "dark"] }],
+  ["locale-picker", { label: "Language", locales: ["en", "cy"] }],
+  ["text-size-picker", { label: "Text size", sizes: ["small", "medium", "large"] }],
+  ["motion-picker", { label: "Motion", motions: ["no-preference", "reduce"] }],
+  ["link-picker", { label: "Pages", links: [{ label: "Home", href: "/" }] }],
+  ["menu-picker", { label: "Menu" }],
+  ["settings-picker", { label: "Settings" }],
+  ["share-picker", { label: "Share" }],
+  ["date-time-picker", { label: "Date", labels: dtLabels }],
+];
+for (const [name, props] of pickers) {
+  const { default: Component } = await import("@lilydesignsystem/solid-" + name);
+  const host = document.body.appendChild(document.createElement("div"));
+  const dispose = render(() => createComponent(Component, props), host);
+  if (!host.innerHTML.includes("class=\"" + name)) throw new Error("solid " + name + " render: " + host.innerHTML);
+  dispose();
+  host.remove();
+}
+console.log("solid helpers OK");
+'
 
 echo "== html =="
 node -e '
