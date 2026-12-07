@@ -7,6 +7,9 @@
 // say why in the commit, which is the explanation. A package whose build is missing (a "files" entry under dist/ with no
 // dist/) is skipped, not failed, so the check runs where the packages were just built (bin/ci's consumer-smoke job).
 //
+// It also fails on a development file in what would be published (a test, benchmark, story, test helper or test runner
+// setting; tasks.md P50-T32). A package published from dist/ (Angular) has its dist/ checked instead of its folder.
+//
 // Usage: bin/check-package-sizes [--update]
 "use strict";
 
@@ -18,16 +21,33 @@ const top = path.resolve(__dirname, "..");
 const TSV = path.join(top, "package-sizes.tsv");
 const GROWTH = 0.1;
 const SLACK = 2048;
+const DEV_FILE =
+    /(\.(test|spec|bench|stories)\.|(^|\/)(e2e-port|test-act|test-utils|vitest[.-]|playwright\.)|TestHost\.)[^/]*$/;
+const walk = (dir) =>
+    fs
+        .readdirSync(dir, { withFileTypes: true })
+        .flatMap((e) =>
+            e.isDirectory() ? walk(path.join(dir, e.name)).map((f) => `${e.name}/${f}`) : [e.name],
+        );
 const update = process.argv.includes("--update");
 
 const packages = [];
-for (const dir of fs.readdirSync(top).filter((d) => d.startsWith("lily-design-system-")).sort()) {
+for (const dir of fs
+    .readdirSync(top)
+    .filter((d) => d.startsWith("lily-design-system-"))
+    .sort()) {
     const pj = path.join(top, dir, "package.json");
     if (!fs.existsSync(pj)) continue;
     const p = JSON.parse(fs.readFileSync(pj, "utf-8"));
     if (p.private || !String(p.name || "").startsWith("@lilydesignsystem/")) continue;
     const needsDist = (p.files || []).some((f) => f.replace(/^\.\//, "").startsWith("dist"));
-    packages.push({ dir, name: p.name, built: !needsDist || fs.existsSync(path.join(top, dir, "dist")) });
+    const fromDist = fs.existsSync(path.join(top, dir, "ng-package.json"));
+    packages.push({
+        dir,
+        name: p.name,
+        fromDist,
+        built: !needsDist || fs.existsSync(path.join(top, dir, "dist")),
+    });
 }
 
 const pack = (dir) =>
@@ -39,7 +59,11 @@ const pack = (dir) =>
             (err, stdout) => {
                 try {
                     const [r] = JSON.parse(stdout.slice(stdout.indexOf("[")));
-                    resolve({ size: r.size, unpacked: r.unpackedSize });
+                    resolve({
+                        size: r.size,
+                        unpacked: r.unpackedSize,
+                        files: r.files.map((f) => f.path),
+                    });
                 } catch {
                     resolve(null);
                 }
@@ -70,27 +94,44 @@ const pack = (dir) =>
 
     if (update) {
         const all = new Map([...recorded, ...measured]);
-        for (const name of [...all.keys()]) if (!packages.some((p) => p.name === name)) all.delete(name);
+        for (const name of [...all.keys()])
+            if (!packages.some((p) => p.name === name)) all.delete(name);
         const rows = [...all.entries()].sort((a, b) => a[0].localeCompare(b[0]));
         fs.writeFileSync(
             TSV,
-            "package\tpacked bytes\tunpacked bytes\n" + rows.map(([n, m]) => `${n}\t${m.size}\t${m.unpacked}`).join("\n") + "\n",
+            "package\tpacked bytes\tunpacked bytes\n" +
+                rows.map(([n, m]) => `${n}\t${m.size}\t${m.unpacked}`).join("\n") +
+                "\n",
         );
-        console.log(`check-package-sizes: recorded ${rows.length} packages (${measured.size} measured now)`);
+        console.log(
+            `check-package-sizes: recorded ${rows.length} packages (${measured.size} measured now)`,
+        );
         return;
     }
 
     const failures = [];
     for (const [name, m] of measured) {
+        const p = packages.find((x) => x.name === name);
+        const dist = path.join(top, p.dir, "dist");
+        const shipped = !p.fromDist ? m.files : fs.existsSync(dist) ? walk(dist) : [];
+        const dev = shipped.filter((f) => DEV_FILE.test(f));
+        if (dev.length)
+            failures.push(
+                `${name}: would publish development files: ${dev.slice(0, 4).join(", ")}`,
+            );
         const r = recorded.get(name);
-        if (!r) failures.push(`${name}: no row in package-sizes.tsv; run bin/check-package-sizes --update`);
+        if (!r)
+            failures.push(
+                `${name}: no row in package-sizes.tsv; run bin/check-package-sizes --update`,
+            );
         else if (m.size > r.size * (1 + GROWTH) && m.size - r.size >= SLACK)
             failures.push(
                 `${name}: packs to ${m.size} bytes, ${(100 * (m.size / r.size - 1)).toFixed(1)}% above its record of ${r.size}; if the rise is meant, run bin/check-package-sizes --update and say why in the commit`,
             );
     }
     for (const name of recorded.keys())
-        if (!packages.some((p) => p.name === name)) failures.push(`package-sizes.tsv: ${name} is not a published package; run --update`);
+        if (!packages.some((p) => p.name === name))
+            failures.push(`package-sizes.tsv: ${name} is not a published package; run --update`);
     for (const f of failures) console.log("FAIL " + f);
     console.log(
         `check-package-sizes: ${measured.size} packages measured, ${skipped.length} without a build skipped: ${failures.length ? failures.length + " problem(s)" : "OK"}`,

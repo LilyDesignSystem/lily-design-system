@@ -30,6 +30,7 @@ function isRuntimeSource(name) {
     if (name.endsWith(".test.ts") || name.endsWith(".spec.ts")) return false;
     if (name.includes(".stories.")) return false;
     if (name.endsWith(".config.ts")) return false;
+    if (name.endsWith(".bench.ts") || name === "e2e-port.ts") return false;
     if (name.endsWith("TestHost.svelte")) return false;
     return name.endsWith(".ts") || name.endsWith(".svelte");
 }

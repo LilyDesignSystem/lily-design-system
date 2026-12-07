@@ -2600,10 +2600,12 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       `contextual-help` in HTML already use `hidden`; Alpine's use it too. 2026-12-06, roving tabindex: nothing to
       do. The `oneTabStop` contracts (toolbar, action group, radio group) run in all ten catalogs, and the tabs, menu, tree and
       grid contracts check tab stops too. **Done**; what is left is P50-T30 and P50-T31.)_
-- [ ] **P50-T32 Keep development files out of published `dist/`.** Seen while checking package sizes (2026-12-07):
-      `svelte-data-grid` ships `DataGrid.render.bench.{js,d.ts}` and `e2e-port.{js,d.ts}`; `solid-data-grid` ships
-      `test-act` and `test-utils`. Check every package's tarball, exclude them in the build scripts, and fail on them in
-      `bin/check-package-sizes` or the consumer smoke test.
+- [x] **P50-T32 Keep development files out of published `dist/`.** _(2026-12-07: 20 Solid helpers shipped `test-act` and
+      `test-utils`; `svelte-data-grid`, `-markdown-editor` and `-org-editor` shipped `e2e-port` (the grid also its
+      benchmark). Their builds leave them out, and `bin/check-package-sizes` fails on a development file. `consumer-smoke`
+      never built the Solid helpers, so nothing measured them; it does now (`solid-filter` had grown 33% unrecorded).)_
+- [ ] **P50-T33 Import the Solid helpers in the consumer smoke test.** `bin/smoke-packages` packs and imports picker
+      packages for React, Vue, Svelte, HTML, Web Components and Nunjucks, not Solid: only the Solid headless library.
 - [ ] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the
