@@ -43,6 +43,7 @@ export default function TimeoutDialog(props: TimeoutDialogProps) {
             ref={(el) => (ref.current = el)}
             class={`timeout-dialog ${p.class}`}
             role="alertdialog"
+            aria-modal="true"
             aria-label={p.label}
             {...restProps}
         >

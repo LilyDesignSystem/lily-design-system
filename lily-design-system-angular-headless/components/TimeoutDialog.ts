@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 
 import { ModalDialog } from "./Dialog";
 
@@ -7,8 +7,9 @@ import { ModalDialog } from "./Dialog";
  *
  * Headless Angular component: a `<dialog role="alertdialog">` named by `label` (aria-label) holding the consumer's
  * warning and actions. Shown while `open` with `showModal()` (ModalDialog, tasks.md P14-T4): top layer, inert page,
- * Tab trapped; focus returns to the opener when it closes. As in the Svelte reference, `open` is one-way: the
- * consumer's actions decide when the warning ends. Ships zero CSS.
+ * Tab trapped; focus returns to the opener when it closes. The consumer's actions decide when the warning ends; when
+ * Escape dismisses it, `openChange` reports it (the dialog's own events do not reach this element), which an app never
+ * treats as an extension of the session. Ships zero CSS.
  */
 @Component({
     selector: "lily-timeout-dialog",
@@ -16,14 +17,23 @@ import { ModalDialog } from "./Dialog";
     template: `<dialog
     class="timeout-dialog {{ className() }}"
     role="alertdialog"
+    aria-modal="true"
     [attr.aria-label]="label() || null"
     [lilyModalDialog]="open()"
+    (cancel)="open.set(false)"
+    (close)="onClose($event)"
   ><ng-content /></dialog>`,
     imports: [ModalDialog],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimeoutDialog {
     readonly label = input<string>("");
-    readonly open = input<boolean>(false);
+    /** Whether the warning is shown. Two-way bindable; Escape sets it to false. */
+    readonly open = model<boolean>(false);
     readonly className = input<string>("");
+
+    protected onClose(event: Event): void {
+        // The close event arrives late: a warning shown again meanwhile stays shown.
+        if (!(event.target as HTMLDialogElement).open) this.open.set(false);
+    }
 }

@@ -46,6 +46,14 @@ public class OverlayPatternTests : TestContext
     }
 
     [Fact] public void Combobox_meets_the_combobox_contract() => Run<Combobox>("combobox", "combobox");
+    [Fact]
+    public void AlertDialog_meets_the_dialog_contract()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<AlertDialog>(p => p.Add(x => x.Title, "Delete the record?"));
+        PatternTester.Run(cut, "dialog", "alert-dialog", () =>
+            cut.SetParametersAndRender(p => p.Add(x => x.Open, true)));
+    }
     [Fact] public void Dialog_meets_the_dialog_contract() => Run<Dialog>("dialog", "dialog");
     [Fact] public void Drawer_meets_the_dialog_contract() => Run<Drawer>("dialog", "drawer");
     [Fact] public void FileDialog_meets_the_dialog_contract() => Run<FileDialog>("dialog", "file-dialog");

@@ -24,6 +24,7 @@
 ## ARIA
 
 - `role="alertdialog"` identifies this as an interruption requiring user attention
+- `aria-modal="true"`, as it opens with `showModal()` (Nunjucks writes it with `modal`)
 - Named by `label` (`aria-label`), or by passing `aria-labelledby` (and `aria-describedby`) through the rest props to the consumer's heading and message
 - A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region
 
@@ -40,6 +41,7 @@
 - `children`: slot (required) (default: —) — The heading, warning, countdown and buttons
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`
 - Closing (fixed): Escape closes the element without writing `open` back; nothing closes it on a timer.
+- Hearing of it: Angular reports it through `openChange` (`[(open)]`), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends `lily-cancel`, which the app closes it on.
 
 ## Native platform
 

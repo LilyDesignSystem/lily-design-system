@@ -71,6 +71,7 @@
 <dialog
     class={`timeout-dialog ${className}`}
     role="alertdialog"
+    aria-modal="true"
     aria-label={label}
     bind:this={el}
     {...restProps}

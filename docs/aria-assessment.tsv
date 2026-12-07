@@ -144,7 +144,7 @@ dont-list	ARIA evidence incomplete	no	no	no	yes	8	6	no	-
 dont-list-item	ARIA evidence incomplete	no	no	no	yes	1	4	no	-
 download-button	key evidence incomplete	no	yes	no	yes	1	6	no	-
 draft	automated evidence complete	no	no	no	yes	1	8	no	-
-drawer	key evidence incomplete	no	yes	yes	yes	7	8	no	-
+drawer	automated evidence complete	no	yes	yes	yes	8	8	no	-
 dropdown-menu	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 editable	automated evidence complete	no	yes	yes	yes	8	8	no	-
 editable-form	ARIA evidence incomplete	no	yes	yes	yes	8	5	no	-
@@ -173,7 +173,7 @@ feature-photo	ARIA evidence incomplete	no	no	no	yes	1	2	no	-
 field	automated evidence complete	yes	no	no	yes	8	8	yes	-
 fieldset	automated evidence complete	yes	no	no	no	8	8	yes	-
 figure	ARIA evidence incomplete	no	no	no	yes	8	2	no	-
-file-dialog	key evidence incomplete	no	yes	yes	yes	7	7	no	-
+file-dialog	automated evidence complete	no	yes	yes	yes	8	8	no	-
 file-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 file-manager	ARIA evidence incomplete	no	no	no	yes	8	4	no	-
 file-upload	ARIA evidence incomplete	no	no	no	yes	8	5	no	-
@@ -392,12 +392,12 @@ select	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 select-with-extras	key evidence incomplete	no	yes	yes	yes	1	5	no	-
 separator	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 share-page	key evidence incomplete	no	yes	no	yes	1	6	no	-
-sheet	key evidence incomplete	no	yes	yes	yes	7	8	no	-
+sheet	automated evidence complete	no	yes	yes	yes	8	8	no	-
 sidebar	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 signature-pad	automated evidence complete	no	no	no	yes	5	8	no	-
 skeleton	automated evidence complete	no	no	no	yes	8	8	no	-
 skip-link	automated evidence complete	yes	yes	no	no	8	8	yes	-
-slide-out-drawer	key evidence incomplete	no	yes	yes	yes	7	8	no	-
+slide-out-drawer	automated evidence complete	no	yes	yes	yes	8	8	no	-
 slider	key evidence incomplete	no	yes	yes	yes	2	8	no	-
 slider-button	automated evidence complete	no	yes	yes	yes	8	8	no	-
 slovenija-emso-input	ARIA evidence incomplete	no	no	no	yes	1	3	no	-
@@ -461,7 +461,7 @@ time-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 time-picker-input	key evidence incomplete	no	yes	yes	yes	1	3	no	-
 timeline-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 timeline-list-item	automated evidence complete	no	no	no	no	1	1	no	-
-timeout-dialog	key evidence incomplete	no	yes	yes	yes	3	2	yes	-
+timeout-dialog	automated evidence complete	no	yes	yes	yes	8	8	yes	-
 timer	automated evidence complete	no	no	no	yes	1	8	no	-
 timer-button	key evidence incomplete	no	yes	no	yes	1	7	no	-
 toast	ARIA evidence incomplete	no	no	no	yes	8	7	no	-

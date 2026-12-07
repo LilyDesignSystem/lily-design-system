@@ -84,6 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="alertdialog"</code> identifies this as an interruption requiring user attention</li>
+      <li><code>aria-modal="true"</code>, as it opens with <code>showModal()</code> (Nunjucks writes it with <code>modal</code>)</li>
       <li>Named by <code>label</code> (<code>aria-label</code>), or by passing <code>aria-labelledby</code> (and <code>aria-describedby</code>) through the rest props to the consumer's heading and message</li>
       <li>A countdown that changes every second is not a live region; announce the time left at a few chosen moments in a separate polite live region</li>
     </ul>
@@ -100,6 +101,7 @@
       <li><code>children</code>: slot (required) (default: —) — The heading, warning, countdown and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;dialog&gt;</code></li>
       <li>Closing (fixed): Escape closes the element without writing <code>open</code> back; nothing closes it on a timer.</li>
+      <li>Hearing of it: Angular reports it through <code>openChange</code> (<code>[(open)]</code>), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends <code>lily-cancel</code>, which the app closes it on.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

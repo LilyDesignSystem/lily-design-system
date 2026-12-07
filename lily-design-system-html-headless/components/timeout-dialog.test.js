@@ -14,6 +14,11 @@ describe("TimeoutDialog", function () {
         const className = await el.getAttribute("class");
         expect(className).toContain("timeout-dialog");
     });
+
+    it("says it is modal (tasks.md P50-T31)", async function () {
+        const el = await $("dialog.timeout-dialog");
+        expect(await el.getAttribute("aria-modal")).toBe("true");
+    });
 });
 
 // Modality (tasks.md P14-T4), in a real browser: opened with showModal() the dialog is modal (:modal), focus moves

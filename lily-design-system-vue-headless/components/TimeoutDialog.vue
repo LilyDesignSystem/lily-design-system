@@ -55,6 +55,7 @@ watch(
         ref="el"
         class="timeout-dialog"
         role="alertdialog"
+        aria-modal="true"
         :aria-label="label"
     >
         <slot />

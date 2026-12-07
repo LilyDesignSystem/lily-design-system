@@ -36,7 +36,7 @@
   role="alertdialog"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.open %} open{% endif %}
-  {%- if p.modal %} data-modal{% endif %}
+  {%- if p.modal %} data-modal aria-modal="true"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

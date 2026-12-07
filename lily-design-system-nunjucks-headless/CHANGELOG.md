@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `dialog`, `alert-dialog`, `file-dialog` and `timeout-dialog` with `modal` did not carry `aria-modal="true"` (tasks.md P50-T31).
 - New: drill navigation, `drill-nav`, `drill-list`, `drill-list-item`, `drill-button` and `drill-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).
 - **Fixed:** a disabled `quantity-input-div` with one unit still submitted `{name}-unit`: the hidden field was not disabled (tasks.md P65-T7).
   `pinInputDiv` takes `digitLabel`; the star, face and NPS macros no longer build English labels; `radioGroup` and `checkboxGroup` render a `<fieldset>`; `tag` is a `<span>` (was `<strong>`), not a live region unless `live` is set. See the repository CHANGELOG (2026-10-11).

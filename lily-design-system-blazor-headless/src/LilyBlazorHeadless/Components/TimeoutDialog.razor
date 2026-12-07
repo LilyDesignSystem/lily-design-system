@@ -13,7 +13,7 @@
     Parameters: Label, Open, ChildContent, CssClass, AdditionalAttributes.
 *@
 
-<dialog class="@($"timeout-dialog {CssClass}".Trim())" role="alertdialog" aria-label="@Label" @ref="DialogElement" @attributes="AdditionalAttributes">@ChildContent</dialog>
+<dialog class="@($"timeout-dialog {CssClass}".Trim())" role="alertdialog" aria-modal="true" aria-label="@Label" @ref="DialogElement" @attributes="AdditionalAttributes">@ChildContent</dialog>
 
 @code {
     [Parameter] public string Label { get; set; } = "";

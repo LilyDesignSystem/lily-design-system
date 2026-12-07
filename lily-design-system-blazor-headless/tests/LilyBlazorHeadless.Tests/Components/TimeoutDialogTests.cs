@@ -56,6 +56,7 @@ public class TimeoutDialogTests : TestContext
         var cut = Render(open: false);
         var el = cut.Find("dialog.timeout-dialog");
         Assert.Equal("alertdialog", el.GetAttribute("role"));
+        Assert.Equal("true", el.GetAttribute("aria-modal"));
         Assert.Equal("Session timeout", el.GetAttribute("aria-label"));
         Assert.Empty(JSInterop.Invocations);
     }

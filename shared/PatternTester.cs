@@ -201,8 +201,15 @@ public static class PatternTester
             if (step.TryGetProperty("pressHandled", out _)) continue;
             if (step.TryGetProperty("open", out _)) open();
             else if (step.TryGetProperty("press", out var press))
-                cut.Find(pattern == "combobox" ? "[role='combobox']" : "dialog")
-                    .KeyDown(new KeyboardEventArgs { Key = press.GetString()! });
+            {
+                var target = cut.Find(pattern == "combobox" ? "[role='combobox']" : "dialog");
+                try { target.KeyDown(new KeyboardEventArgs { Key = press.GetString()! }); }
+                // A modal dialog with no key handler leaves Escape to the browser, which fires cancel.
+                catch (MissingEventHandlerException) when (pattern == "dialog" && press.GetString() == "Escape")
+                {
+                    target.TriggerEvent("oncancel", EventArgs.Empty);
+                }
+            }
             else if (step.TryGetProperty("cancel", out _))
                 cut.Find("dialog").TriggerEvent("oncancel", EventArgs.Empty);
 
@@ -225,7 +232,11 @@ public static class PatternTester
                 if (expected.TryGetProperty("modal", out _))
                 {
                     if (dialog!.GetAttribute("aria-modal") != "true") Fail("it lacks aria-modal=\"true\"");
-                    if (string.IsNullOrEmpty(dialog.GetAttribute("aria-label"))) Fail("it has no name");
+                    // Named by aria-label, or by aria-labelledby pointing at text, as the DOM driver accepts.
+                    var labelledBy = dialog.GetAttribute("aria-labelledby");
+                    var named = !string.IsNullOrEmpty(dialog.GetAttribute("aria-label"))
+                        || (!string.IsNullOrEmpty(labelledBy) && cut.FindAll($"[id='{labelledBy}']").Any(el => !string.IsNullOrWhiteSpace(el.TextContent)));
+                    if (!named) Fail("it has no name");
                 }
             }
         }

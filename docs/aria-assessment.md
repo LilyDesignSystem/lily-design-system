@@ -15,19 +15,19 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Band                              | Components | What it means                                                                      |
 | --------------------------------- | ---------- | ---------------------------------------------------------------------------------- |
 | 1. axe failure                    | 0          | Listed in `e2e/axe-sweep.allow.json`: a WCAG A or AA rule fails on its Nunjucks page |
-| 2. Key evidence incomplete        | 102        | Its contract names keys, and fewer than eight libraries have a test that sends one |
+| 2. Key evidence incomplete        | 97         | Its contract names keys, and fewer than eight libraries have a test that sends one |
 | 3. ARIA evidence incomplete       | 337        | Its contract names ARIA, and fewer than eight libraries assert it                  |
-| 4. Automated evidence complete    | 229        | Nothing above. This is a floor, not a pass                                         |
+| 4. Automated evidence complete    | 234        | Nothing above. This is a floor, not a pass                                         |
 
 | Measure                                                   | Result     |
 | --------------------------------------------------------- | ---------- |
-| Key contracts with a key test in all eight libraries      | 72 of 174  |
-| Custom-key widgets (arrows, Home, End, Escape), all eight | 65 of 107  |
-| Custom-key cells (widget by library): tested              | 431        |
-| Custom-key cells: the browser's, or another part's        | 415        |
+| Key contracts with a key test in all eight libraries      | 77 of 174  |
+| Custom-key widgets (arrows, Home, End, Escape), all eight | 70 of 107  |
+| Custom-key cells (widget by library): tested              | 442        |
+| Custom-key cells: the browser's, or another part's        | 404        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 2          |
-| ARIA contracts asserted in all eight libraries            | 175 of 575 |
+| ARIA contracts asserted in all eight libraries            | 177 of 575 |
 | End-to-end evidence in Chromium, Firefox and WebKit       | 64 of 668  |
 | No keyboard or ARIA contract at all                       | 81 of 668  |
 <!-- END generated: bin/generate-core -->

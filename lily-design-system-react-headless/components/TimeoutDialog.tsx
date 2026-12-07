@@ -46,6 +46,7 @@ export default function TimeoutDialog({
             ref={ref}
             className={`timeout-dialog ${className}`}
             role="alertdialog"
+            aria-modal="true"
             aria-label={label}
             {...restProps}
         >

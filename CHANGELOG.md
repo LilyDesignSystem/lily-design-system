@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Fixed: `timeout-dialog` now says it is modal (`aria-modal`) in every catalog, as do the Nunjucks dialogs with `modal`; in Angular an app can now tell that Escape closed the warning (`openChange`). The shared dialog contract runs on them (tasks.md P50-T31).
 - Example: `/rail-navigation` in the SvelteKit examples shows one destination list as a sidebar, a folded rail and a mobile drawer, with a search button that expands the rail into its field (tasks.md P67-T5).
 - Tools: `bin/new-component` now writes the Svelte, React, Vue and Angular barrels too, and `bin/check-barrels` (in `bin/test`) fails when a library does not export one of its components (tasks.md P67-T6).
 - New: `rail-nav` and `rail-link`, a navigation rail that folds to icons, in every web catalog; all 65 themes style it. Declare each destination once: label, accessible name, revealed label and focus are the components' (tasks.md P67-T2 to T4, T6).
