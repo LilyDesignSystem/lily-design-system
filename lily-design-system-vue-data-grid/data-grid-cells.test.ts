@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, test } from "vitest";
 import { enterCell, leaveCell, markEntered, normaliseWidgets, widgetsIn } from "./data-grid-cells";
 
