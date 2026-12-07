@@ -41,6 +41,14 @@ export const routes: Routes = [
         loadComponent: () => import("./views/nest-nav").then((m) => m.default),
     },
     {
+        path: "rail-nav",
+        loadComponent: () => import("./views/rail-nav").then((m) => m.default),
+    },
+    {
+        path: "tree-nav",
+        loadComponent: () => import("./views/tree-nav").then((m) => m.default),
+    },
+    {
         path: "dialog-flow",
         loadComponent: () => import("./views/dialog-flow").then((m) => m.default),
     },

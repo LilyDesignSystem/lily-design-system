@@ -39,6 +39,16 @@ const examples = [
         description: "Drawer, NestNav, NestList, NestButton, NestBackButton",
     },
     {
+        href: "/rail-nav",
+        title: "Rail Navigation",
+        description: "One destination list as a sidebar, a folded rail and a mobile drawer",
+    },
+    {
+        href: "/tree-nav",
+        title: "Tree Navigation",
+        description: "A handbook's pages as a tree: one Tab stop, arrows open and close sections",
+    },
+    {
         href: "/election-information",
         title: "Election Information",
         description:
