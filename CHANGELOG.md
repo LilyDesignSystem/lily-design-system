@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Changed: the Svelte kanban board's layout and move rules are a tested pure module, `shared/kanban-board-layout.ts`, which the other catalogs can adopt (tasks.md P12-T11); no change in behaviour.
 - Fixed: the overflow `navigation-menu` keeps keyboard focus when narrowing moves the focused link into the closed More list (it goes to the More button, not the page body), and re-measures when its items grow inside a list of the same width; `update()` always re-measures, and the observer's re-measure waits a frame so WebKit reports no ResizeObserver loop.
 - Fixed: the data grid's multi-key sort lets the next key decide when both values are missing (`null` and `undefined`) or are equal dates held in different `Date` objects, instead of reordering them.
 - Fixed: XLSX export writes dates from 1 January to 28 February 1900 one serial lower, so Excel shows 1900-01-01 as 1 January, not 2 January (TypeScript helpers and the Blazor data grid).

@@ -22,7 +22,23 @@
         toClipboardText,
         type ExportFormat,
     } from "./export-data";
-    import { highlightSegments, matchesSearch } from "./search-text";
+    import { highlightSegments } from "./search-text";
+    import {
+        applyOptimistic,
+        cellKey,
+        groupByColumn,
+        groupCells,
+        isMoveRefused,
+        layoutSlots,
+        moveTargets as moveTargetsFor,
+        movingGroup as movingGroupFor,
+        pushUndo,
+        reorderColumns,
+        revealOffset,
+        viewByColumn,
+        windowSlots,
+        type BoardSlot,
+    } from "./kanban-board-layout";
     import { isRtl, logicalKey } from "./direction";
     import { gridMove, pageStepFor } from "./grid-navigation";
     import {
@@ -410,18 +426,9 @@
     /** Cards moved optimistically by an async `onMove` that has not settled: id → destination column. */
     let optimistic = $state<Record<string, string>>({});
     const isPending = (cardId: string) => cardId in optimistic;
-    const effectiveCards = $derived(
-        cards.map((c) => (c.id in optimistic ? { ...c, columnId: optimistic[c.id] } : c)),
-    );
+    const effectiveCards = $derived(applyOptimistic(cards, optimistic));
 
-    const cardsByColumn = $derived.by(() => {
-        const map = new Map<string, KanbanCard[]>();
-        for (const column of columns) map.set(column.id, []);
-        for (const card of effectiveCards) {
-            map.get(card.columnId)?.push(card);
-        }
-        return map;
-    });
+    const cardsByColumn = $derived(groupByColumn(columns, effectiveCards));
 
     const searching = $derived(search.trim() !== "");
     const defaultSearchText = (c: KanbanCard): string =>
@@ -443,19 +450,14 @@
     });
 
     // What the grid shows: the filtered, sorted view. Counts and WIP limits use `cardsByColumn` (every card).
-    const shownByColumn = $derived.by(() => {
-        const map = new Map<string, KanbanCard[]>();
-        for (const [id, list] of cardsByColumn) {
-            let shown = filter ? list.filter(filter) : list.slice();
-            if (searching) {
-                const text = searchText ?? defaultSearchText;
-                shown = shown.filter((c) => matchesSearch(text(c), search));
-            }
-            if (compare) shown = shown.sort(compare);
-            map.set(id, shown);
-        }
-        return map;
-    });
+    const shownByColumn = $derived(
+        viewByColumn(cardsByColumn, {
+            filter,
+            search,
+            text: searchText ?? defaultSearchText,
+            compare,
+        }),
+    );
 
     const isCollapsed = (columnId: string) => collapsedColumns.includes(columnId);
 
@@ -464,51 +466,26 @@
         !isCollapsed(column.id) && (shownByColumn.get(column.id)?.length ?? 0) === 0;
 
     // ---- Rows: one band per lane (a single anonymous band without `lanes`) ----
-    const laneBands = $derived(
-        lanes && lanes.length > 0 ? lanes : [{ id: "", title: "" } as KanbanLane],
-    );
     const hasLanes = $derived(!!lanes && lanes.length > 0);
     const laneOf = (card: KanbanCard) => (hasLanes ? (card.laneId ?? lanes![0].id) : "");
 
     /** Shown cards per (column, lane) cell group, in column order. */
-    const cellCards = $derived.by(() => {
-        const map = new Map<string, KanbanCard[]>();
-        for (const [colId, list] of shownByColumn) {
-            for (const card of list) {
-                const key = `${colId}\u0000${laneOf(card)}`;
-                const group = map.get(key);
-                if (group) group.push(card);
-                else map.set(key, [card]);
-            }
-        }
-        return map;
-    });
+    const cellCards = $derived(groupCells(shownByColumn, laneOf));
 
     /** The grid's rows and lane headers, flattened: `row` slots carry the global (data-row) index. */
-    type Slot =
-        | { kind: "lane"; lane: KanbanLane }
-        | { kind: "row"; rowIndex: number; laneId: string; laneRow: number };
-    const slots = $derived.by(() => {
-        const out: Slot[] = [];
-        let rowIndex = 0;
-        for (const lane of laneBands) {
-            if (hasLanes) out.push({ kind: "lane", lane });
-            // A collapsed lane keeps its header and shows no card rows.
-            if (hasLanes && collapsedLanes.includes(lane.id)) continue;
-            let rows = 0;
-            for (const column of columns) {
-                if (isCollapsed(column.id)) continue;
-                rows = Math.max(rows, cellCards.get(`${column.id}\u0000${lane.id}`)?.length ?? 0);
-            }
-            // A lane keeps at least one row so a card can be dropped into it; without lanes a row exists for an
-            // empty column's message even when no column has a card to show.
-            if (hasLanes) rows = Math.max(rows, 1);
-            else if (rows === 0 && labels.emptyColumn && columns.some(isEmptyColumn)) rows = 1;
-            for (let laneRow = 0; laneRow < rows; laneRow++)
-                out.push({ kind: "row", rowIndex: rowIndex++, laneId: lane.id, laneRow });
-        }
-        return out;
-    });
+    type Slot = BoardSlot<KanbanLane>;
+    // A collapsed lane keeps its header and shows no card rows; a lane keeps at least one row so a card can be dropped
+    // into it; without lanes a row exists for an empty column's message even when no column has a card to show.
+    const slots = $derived(
+        layoutSlots({
+            lanes: hasLanes ? lanes! : [],
+            columnIds: columns.map((c) => c.id),
+            collapsedLanes,
+            collapsedColumns,
+            cells: cellCards,
+            keepEmptyRow: !!labels.emptyColumn && columns.some(isEmptyColumn),
+        }),
+    );
     const rowSlots = $derived(
         slots.filter((x): x is Extract<Slot, { kind: "row" }> => x.kind === "row"),
     );
@@ -518,8 +495,7 @@
     /** Every card in a lane (unfiltered by collapse; the search/filter view still applies). */
     const laneCardCount = (laneId: string) => {
         let n = 0;
-        for (const column of columns)
-            n += cellCards.get(`${column.id}\u0000${laneId}`)?.length ?? 0;
+        for (const column of columns) n += cellCards.get(cellKey(column.id, laneId))?.length ?? 0;
         return n;
     };
     function toggleLane(lane: KanbanLane): void {
@@ -544,7 +520,7 @@
         const column = columns[colIndex];
         const slot = rowSlots[rowIndex];
         if (!column || !slot || isCollapsed(column.id)) return undefined;
-        return cellCards.get(`${column.id}\u0000${slot.laneId}`)?.[slot.laneRow];
+        return cellCards.get(cellKey(column.id, slot.laneId))?.[slot.laneRow];
     }
 
     // ---- Windowing (virtualize) ----
@@ -562,58 +538,29 @@
     type RenderItem =
         { kind: "spacer"; height: number; key: string } | { kind: "slot"; slot: Slot; key: string };
     /** What renders: the slots in view plus the roving tab stop's row (so the grid never leaves the tab order), with spacers for the gaps. */
-    const renderItems = $derived.by(() => {
-        if (!virtualize)
-            return slots.map((slot): RenderItem => ({
-                kind: "slot",
-                slot,
-                key: slot.kind === "lane" ? `lane:${slot.lane.id}` : `row:${slot.rowIndex}`,
-            }));
-        const overscan = virtualize.overscan ?? 3;
-        const start = Math.max(0, Math.floor(scrollTop / virtualize.rowHeight) - overscan);
-        const end = Math.min(
+    const renderItems = $derived(
+        windowSlots(
             slots.length,
-            Math.ceil((scrollTop + virtualize.height) / virtualize.rowHeight) + overscan,
-        );
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        const active = slotIndexOfRow(activeRow);
-        if (active >= 0) indices.add(active);
-        const items: RenderItem[] = [];
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                items.push({
-                    kind: "spacer",
-                    height: (index - previous - 1) * virtualize.rowHeight,
-                    key: `spacer:${previous}`,
-                });
-            const slot = slots[index];
-            items.push({
+            () => slotIndexOfRow(activeRow),
+            () => scrollTop,
+            virtualize,
+        ).map((item): RenderItem => {
+            if (item.kind === "spacer") return item;
+            const slot = slots[item.index];
+            return {
                 kind: "slot",
                 slot,
                 key: slot.kind === "lane" ? `lane:${slot.lane.id}` : `row:${slot.rowIndex}`,
-            });
-            previous = index;
-        }
-        if (slots.length - 1 - previous > 0)
-            items.push({
-                kind: "spacer",
-                height: (slots.length - 1 - previous) * virtualize.rowHeight,
-                key: `spacer:${previous}`,
-            });
-        return items;
-    });
+            };
+        }),
+    );
 
     /** Bring a row into the scroll area (virtualized boards render only what is in view). */
     function revealRow(rowIndex: number): void {
         if (!virtualize) return;
         const slotIndex = slotIndexOfRow(rowIndex);
         if (slotIndex < 0) return;
-        const top = slotIndex * virtualize.rowHeight;
-        if (top < scrollTop) scrollTop = top;
-        else if (top + virtualize.rowHeight > scrollTop + virtualize.height)
-            scrollTop = top + virtualize.rowHeight - virtualize.height;
+        scrollTop = revealOffset(slotIndex, scrollTop, virtualize);
         if (scrollEl) scrollEl.scrollTop = scrollTop;
     }
 
@@ -871,29 +818,21 @@
         extra = 0,
         toLaneId?: string,
     ): boolean {
-        const laneChange = hasLanes && toLaneId !== undefined && toLaneId !== laneOf(card);
-        if (laneChange && !allowLaneChange) return true;
-        const sameColumn = toColumn.id === card.columnId;
-        if (sameColumn && !laneChange) return false;
-        if (!sameColumn && allowedColumns && !allowedColumns(card).includes(toColumn.id))
-            return true;
-        const toLane = hasLanes
-            ? lanes!.find((l) => l.id === (toLaneId ?? laneOf(card)))
-            : undefined;
-        if (canMove && !canMove(card, toColumn, toLane)) return true;
-        return (
-            !sameColumn &&
-            !!toColumn.strictLimit &&
-            toColumn.wipLimit != null &&
-            (cardsByColumn.get(toColumn.id)?.length ?? 0) + extra >= toColumn.wipLimit
-        );
+        return isMoveRefused(card, toColumn, {
+            lanes: hasLanes ? lanes! : [],
+            laneOf,
+            countIn: (id) => cardsByColumn.get(id)?.length ?? 0,
+            extra,
+            toLaneId,
+            allowLaneChange,
+            allowedColumns,
+            canMove,
+        });
     }
 
     /** The columns the move menu offers for `card`: its own, and the ones it may move to. */
     function moveTargets(card: KanbanCard): KanbanColumn[] {
-        if (!allowedColumns) return columns;
-        const allowed = allowedColumns(card);
-        return columns.filter((c) => c.id === card.columnId || allowed.includes(c.id));
+        return moveTargetsFor(card, columns, allowedColumns);
     }
 
     /** Successful moves, newest last; one entry is one undo step (a group moves back together). */
@@ -903,7 +842,7 @@
         group: { cardId: string; fromColumnId: string; toColumnId: string }[],
     ): void {
         if (!undoable || group.length === 0) return;
-        undoStack = [...undoStack.slice(-49), group];
+        undoStack = pushUndo(undoStack, group);
     }
 
     /** Resolves true when the move went through (a synchronous `onMove`, or a promise that resolved). */
@@ -960,8 +899,7 @@
 
     /** The cards that move when `card` moves: the whole selection when `card` is in it, else just `card`. */
     function movingGroup(card: KanbanCard): KanbanCard[] {
-        if (!selectable || !isSelected(card.id) || selected.length < 2) return [card];
-        return effectiveCards.filter((c) => isSelected(c.id));
+        return movingGroupFor(card, effectiveCards, selectedSet, selectable);
     }
 
     async function moveGroup(group: KanbanCard[], toColumn: KanbanColumn): Promise<void> {
@@ -1166,7 +1104,7 @@
         const dropLane = hasLanes && slot ? slot.laneId : undefined;
         const shown =
             (slot
-                ? cellCards.get(`${column.id}\u0000${slot.laneId}`)
+                ? cellCards.get(cellKey(column.id, slot.laneId))
                 : shownByColumn.get(column.id)) ?? [];
         const overCard = slot ? shown[slot.laneRow] : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
@@ -1202,11 +1140,13 @@
 
     // ---- Column reordering ----
     function moveColumnTo(columnId: string, toIndex: number): boolean {
-        const ids = columns.map((c) => c.id);
-        const from = ids.indexOf(columnId);
-        const to = Math.min(Math.max(toIndex, 0), ids.length - 1);
-        if (from === -1 || from === to) return false;
-        ids.splice(to, 0, ...ids.splice(from, 1));
+        const moved = reorderColumns(
+            columns.map((c) => c.id),
+            columnId,
+            toIndex,
+        );
+        if (!moved) return false;
+        const { ids, to } = moved;
         columnOrder = ids;
         onColumnOrderChange?.(ids);
         const column = columnsProp.find((c) => c.id === columnId);
@@ -1259,7 +1199,7 @@
         const slot = rowSlots[activeRow];
         const total =
             (slot
-                ? cellCards.get(`${card.columnId}\u0000${slot.laneId}`)
+                ? cellCards.get(cellKey(card.columnId, slot.laneId))
                 : shownByColumn.get(card.columnId)
             )?.length ?? 0;
         const laneRow = slot ? slot.laneRow : activeRow;
