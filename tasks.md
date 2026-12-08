@@ -2313,9 +2313,10 @@ T3, then T4 and T5 together, then T6 to T8.
       `step-list` in both catalogs, and in Kotlin `disclosure` and the two NHS number components, which the new check found.
       Each catalog now has a test that reads its package's sources (Swift: every `public struct …: View` in `LilyUI`; Kotlin:
       every capitalised `@Composable public fun` in `lily-compose`) and fails when one is used in no example's code; the
-      Swift one fails with "no example uses [StepList]" when that example's code is renamed. Found on the way, not yet fixed:
-      `lily-compose-examples` lint fails on six `java.time` calls in `MoreScreens.kt` and `PatientScreens.kt` that need
-      API 26 while `minSdk` is 24.)_
+      Swift one fails with "no example uses [StepList]" when that example's code is renamed. Found on the way: `lily-compose-examples`
+      lint failed on six `java.time` calls in `MoreScreens.kt` and `PatientScreens.kt` that need API 26 while `minSdk` is
+      24, so those screens would crash on Android 7. Fixed the same day with `java.text` (strict, UTC), no new dependency; lint
+      has 0 errors, and a test that an impossible date (30 February) or month (13) is still an error fails on a lenient parse.)_
 - [x] **P44-T6 Publish through an export repository.** Done 2026-11-23: `bin/publish-swift` and `make publish-swift TAG=…` (subtree split, a never-moved tag, the receipt gate), the `LilyDesignSystem/lily-design-system-swift` repository and tag 0.1.0; a fresh SwiftPM project resolved the tag and built. The GitHub export only: the Codeberg and GitLab mirrors need repositories created there. Original: `make publish-swift` pushes the package subtree to a read-only
       `lily-design-system-swift` repository and tags it; record why in [monorepo-github-pages](spec/monorepo-github-pages/index.md)
       (SwiftPM needs `Package.swift` at a repository root). Ask before the first push.

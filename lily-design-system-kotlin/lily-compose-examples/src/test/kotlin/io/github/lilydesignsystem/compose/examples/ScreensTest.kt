@@ -50,6 +50,13 @@ class ScreensTest {
             DemoPatients.all.map { PatientSummaryModel(it).allergyLabel },
         )
         assertEquals("3 February 1949", ScreenFormat.born("1949-02-03"))
+        // java.text in place of java.time (API 24): a malformed or impossible date is still an error, never a guess.
+        for (bad in listOf("1949-02-30", "1949-2-3", "03/02/1949", "1949-02-03x")) {
+            assertTrue(bad, runCatching { ScreenFormat.born(bad) }.isFailure)
+        }
+        assertEquals(listOf("January", "December"), listOf(ScreenFormat.monthName(1), ScreenFormat.monthName(12)))
+        assertTrue(runCatching { ScreenFormat.monthName(13) }.isFailure)
+        assertTrue(runCatching { ScreenFormat.monthName(0) }.isFailure)
         assertEquals(listOf("500 mg", "0.05 mg"), listOf(ScreenFormat.strength(500.0), ScreenFormat.strength(0.05)))
     }
 

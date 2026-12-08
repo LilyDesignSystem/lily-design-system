@@ -20,8 +20,6 @@ import io.github.lilydesignsystem.compose.Problem
 import kotlinx.coroutines.delay
 import java.math.BigDecimal
 import java.text.NumberFormat
-import java.time.Month
-import java.time.format.TextStyle
 import java.util.Currency
 import java.util.Locale
 
@@ -252,7 +250,7 @@ public fun FundingScreen() {
 public data class RegisterRecord(val key: String, val names: List<String>, val year: Int, val month: Int?, val provisional: Boolean, val identifier: String, val duplicateOf: String? = null) {
     public val nameWords: String get() = if (names.size == 1) "${names[0]} (one name)" else names.joinToString(" ")
     /** A birth date known only to the year or the month says so; no day is made up. */
-    public val bornWords: String get() = month?.let { "${Month.of(it).getDisplayName(TextStyle.FULL, Locale.UK)} $year (day not known)" } ?: "$year (year only)"
+    public val bornWords: String get() = month?.let { "${ScreenFormat.monthName(it)} $year (day not known)" } ?: "$year (year only)"
 }
 
 public class RegistrationModel {

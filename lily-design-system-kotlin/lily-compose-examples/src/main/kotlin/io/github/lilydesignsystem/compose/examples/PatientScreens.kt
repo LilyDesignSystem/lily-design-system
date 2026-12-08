@@ -38,16 +38,28 @@ import io.github.lilydesignsystem.core.IpsStatusPlacement
 import io.github.lilydesignsystem.core.RecordListStatus
 import io.github.lilydesignsystem.core.ageParts
 import kotlinx.coroutines.delay
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import java.text.DateFormatSymbols
+import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
 
 /** Dates and doses in the app's words, as the web apps write them. */
 public object ScreenFormat {
-    private val longDate = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.UK)
+    // java.text, not java.time: the examples run from API 24, and java.time needs 26 (or desugaring).
+    private fun dateFormat(pattern: String) =
+        SimpleDateFormat(pattern, Locale.UK).apply { isLenient = false; timeZone = TimeZone.getTimeZone("UTC") }
+
+    /** "February" for 2; a month outside 1 to 12 is an error, never a blank. */
+    public fun monthName(month: Int): String {
+        require(month in 1..12) { "month $month is not 1 to 12" }
+        return DateFormatSymbols(Locale.UK).months[month - 1]
+    }
 
     /** "3 February 1949". */
-    public fun born(iso: String): String = LocalDate.parse(iso).format(longDate)
+    public fun born(iso: String): String {
+        require(Regex("""\d{4}-\d{2}-\d{2}""").matches(iso)) { "$iso is not YYYY-MM-DD" }
+        return dateFormat("d MMMM yyyy").format(dateFormat("yyyy-MM-dd").parse(iso)!!)
+    }
 
     /** "500 mg", "0.05 mg", never "500.0 mg". */
     public fun strength(value: Double): String = "${value.toBigDecimal().stripTrailingZeros().toPlainString()} mg"
