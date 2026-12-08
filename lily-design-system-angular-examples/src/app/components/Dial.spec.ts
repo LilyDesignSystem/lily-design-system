@@ -106,3 +106,23 @@ describe("Dial and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+describe("Dial in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl, as in the other components (tasks.md P68-T2);
+    // up and down do not.
+    test("swaps the left and right arrows, not up and down", () => {
+        const fixture = TestBed.createComponent(Dial);
+        fixture.componentRef.setInput("label", "Volume");
+        fixture.componentRef.setInput("value", 50);
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector("div.dial") as HTMLElement;
+        const c = fixture.componentInstance;
+        el.style.direction = "rtl";
+        key(el, "ArrowLeft");
+        expect(c.value()).toBe(51);
+        key(el, "ArrowRight");
+        expect(c.value()).toBe(50);
+        key(el, "ArrowUp");
+        expect(c.value()).toBe(51);
+    });
+});

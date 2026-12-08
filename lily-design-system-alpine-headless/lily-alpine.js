@@ -2323,14 +2323,18 @@ export default function lily(Alpine) {
     }));
 
     // Dial / slider keys (APG slider): Right/Up raise, Left/Down lower, Shift
-    // moves ten steps, Home and End jump to the bounds.
-    const sliderKey = (event, value, { min, max, step }) => {
+    // moves ten steps, Home and End jump to the bounds. Right-to-left swaps the
+    // horizontal arrows, as the other components do (tasks.md P68-T2).
+    const sliderKey = (event, value, { min, max, step }, rtl = false) => {
         const big = event.shiftKey ? 10 : 1;
+        let key = event.key;
+        if (rtl && (key === "ArrowLeft" || key === "ArrowRight"))
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
         let next = value;
-        if (event.key === "ArrowRight" || event.key === "ArrowUp") next = value + step * big;
-        else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = value - step * big;
-        else if (event.key === "Home") next = min;
-        else if (event.key === "End") next = max;
+        if (key === "ArrowRight" || key === "ArrowUp") next = value + step * big;
+        else if (key === "ArrowLeft" || key === "ArrowDown") next = value - step * big;
+        else if (key === "Home") next = min;
+        else if (key === "End") next = max;
         else return null;
         return Math.min(max, Math.max(min, next));
     };
@@ -2367,7 +2371,12 @@ export default function lily(Alpine) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                 if (event.altKey || event.ctrlKey || event.metaKey) return;
                 if (this.disabled) return;
-                const next = sliderKey(event, this.value, this);
+                const next = sliderKey(
+                    event,
+                    this.value,
+                    this,
+                    getComputedStyle(this.$el).direction === "rtl",
+                );
                 if (next === null) return;
                 event.preventDefault();
                 if (next === this.value) return;

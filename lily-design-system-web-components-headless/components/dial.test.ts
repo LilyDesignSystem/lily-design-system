@@ -145,3 +145,18 @@ describe("Dial and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+describe("Dial in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl, as in the other components (tasks.md P68-T2);
+    // up and down do not.
+    test("swaps the left and right arrows, not up and down", () => {
+        const host = render('<lily-dial label="Volume" value="50"></lily-dial>') as unknown as Dial;
+        (host as unknown as HTMLElement).style.direction = "rtl";
+        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+        expect(host.value).toBe(51);
+        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        expect(host.value).toBe(50);
+        host.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+        expect(host.value).toBe(51);
+    });
+});

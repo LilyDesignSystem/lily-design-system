@@ -115,7 +115,7 @@ export default {
     dial: {
         tag: "div",
         keyboard:
-            "Right/Up raise, Left/Down lower, Shift moves ten steps, Home and End jump to the bounds",
+            "Right/Up raise, Left/Down lower (Left and Right swap in right-to-left), Shift moves ten steps, Home and End jump to the bounds",
         aria: 'role="slider" with aria-label, aria-valuenow/min/max; tabindex 0 (or -1) and aria-disabled only when disabled',
         markup: `<div class="dial" aria-label="" x-data="lilyDial(50, 0, 100, 1)" x-bind="dial">
   <!-- Consumer provides the dial face -->
@@ -143,6 +143,16 @@ export default {
     expect(el().getAttribute("aria-disabled")).toBe("true");
     await press(el(), "ArrowRight");
     expect(el().getAttribute("aria-valuenow")).toBe("50");
+  });
+  it("right-to-left swaps the left and right arrows, not up and down (tasks.md P68-T2)", async () => {
+    await mount("dial");
+    el().style.direction = "rtl";
+    await press(el(), "ArrowLeft");
+    expect(el().getAttribute("aria-valuenow")).toBe("51");
+    await press(el(), "ArrowRight");
+    expect(el().getAttribute("aria-valuenow")).toBe("50");
+    await press(el(), "ArrowUp");
+    expect(el().getAttribute("aria-valuenow")).toBe("51");
   });`,
     },
 

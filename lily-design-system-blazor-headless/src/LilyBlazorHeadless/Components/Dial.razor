@@ -1,4 +1,7 @@
 @namespace LilyBlazorHeadless.Components
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 @using System.Globalization
 
 @*
@@ -9,12 +12,13 @@
     move the value: ArrowRight/ArrowUp raise and ArrowLeft/ArrowDown lower it by Step (ten steps with Shift), Home/End
     set Min/Max, clamped. Disabled: aria-disabled, out of the tab order, keys ignored. The consumer draws the dial.
 
-    Deviation from the Svelte canonical (Blazor here uses no JS interop): an event handler cannot call preventDefault for
-    only some keys, so the keys may also scroll the page behind the dial.
+    Right-to-left swaps the left and right arrows, as the other components do (tasks.md P68-T2); reading the direction is
+    the only JavaScript, imported on the first of those keys. Deviation from the Svelte canonical: an event handler cannot
+    call preventDefault for only some keys, so the keys may also scroll the page behind the dial.
     Unmatched attributes spread onto the root <div>.
 *@
 
-<div class="@($"dial {CssClass}".Trim())"
+<div @ref="_root" class="@($"dial {CssClass}".Trim())"
      role="slider"
      tabindex="@(Disabled ? "-1" : "0")"
      aria-label="@Label"
@@ -39,6 +43,11 @@
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    private ElementReference _root;
+    private readonly DirectionModule _direction = new();
+
+    public ValueTask DisposeAsync() => _direction.DisposeAsync();
+
     private async Task OnKeyDown(KeyboardEventArgs e)
     {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
@@ -46,7 +55,7 @@
         if (Disabled) return;
         var step = Step * (e.ShiftKey ? 10 : 1);
         double next;
-        switch (e.Key)
+        switch (await _direction.KeyAsync(JS, _root, e.Key))
         {
             case "ArrowRight":
             case "ArrowUp":

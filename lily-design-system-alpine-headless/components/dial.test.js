@@ -75,4 +75,14 @@ describe("Dial", () => {
         await press(el(), "ArrowRight");
         expect(el().getAttribute("aria-valuenow")).toBe("50");
     });
+    it("right-to-left swaps the left and right arrows, not up and down (tasks.md P68-T2)", async () => {
+        await mount("dial");
+        el().style.direction = "rtl";
+        await press(el(), "ArrowLeft");
+        expect(el().getAttribute("aria-valuenow")).toBe("51");
+        await press(el(), "ArrowRight");
+        expect(el().getAttribute("aria-valuenow")).toBe("50");
+        await press(el(), "ArrowUp");
+        expect(el().getAttribute("aria-valuenow")).toBe("51");
+    });
 });

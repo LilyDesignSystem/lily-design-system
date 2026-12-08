@@ -61,6 +61,7 @@ The component renders as a `div` with `role="slider"` and full keyboard navigati
 - ArrowLeft / ArrowDown: decrease value by one step
 - Shift + ArrowRight / ArrowUp: increase value by 10 steps
 - Shift + ArrowLeft / ArrowDown: decrease value by 10 steps
+- Right-to-left (the dial's computed `direction` is `rtl`): ArrowLeft and ArrowRight swap, as in the other components; ArrowUp and ArrowDown do not
 - Home: set value to minimum
 - End: set value to maximum
 

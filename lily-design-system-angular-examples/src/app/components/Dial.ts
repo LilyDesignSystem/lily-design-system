@@ -53,7 +53,14 @@ export class Dial implements OnInit {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (this.disabled()) return;
         const delta = this.step() * (event.shiftKey ? 10 : 1);
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
             case "ArrowUp":
                 this.value.set(this.clamp(this.value() + delta));

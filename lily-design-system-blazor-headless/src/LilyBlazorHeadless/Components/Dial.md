@@ -24,4 +24,6 @@ See `components/dial/index.md` for canonical documentation.
 ## Keyboard
 
 ArrowRight / ArrowUp raise the value by `Step` and ArrowLeft / ArrowDown lower it (ten steps with Shift); Home and End
-set `Min` and `Max`. The value stays inside the range. Blazor here uses no JavaScript interop, and an event handler cannot cancel only some keys, so the keys may also scroll the page.
+set `Min` and `Max`. The value stays inside the range. Right-to-left swaps ArrowLeft and ArrowRight, as in the other
+components; ArrowUp and ArrowDown do not. Reading the direction is the only JavaScript, imported on the first of those
+keys. An event handler cannot cancel only some keys, so the keys may also scroll the page.

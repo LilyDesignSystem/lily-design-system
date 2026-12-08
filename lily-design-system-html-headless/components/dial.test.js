@@ -97,4 +97,14 @@ describe("Dial keyboard", function () {
         expect(await attr(".dial", "tabindex")).toBe("0");
         expect(await attr(".dial", "aria-valuemax")).toBe("100");
     });
+    it("right-to-left swaps the left and right arrows, not up and down (tasks.md P68-T2)", async function () {
+        await setup();
+        await browser.execute(() => (document.querySelector(".dial").style.direction = "rtl"));
+        await browser.keys("ArrowLeft");
+        expect(await attr(".dial", "aria-valuenow")).toBe("55");
+        await browser.keys("ArrowRight");
+        expect(await attr(".dial", "aria-valuenow")).toBe("50");
+        await browser.keys("ArrowUp");
+        expect(await attr(".dial", "aria-valuenow")).toBe("55");
+    });
 });

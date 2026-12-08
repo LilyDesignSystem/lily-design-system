@@ -174,3 +174,26 @@ describe("Dial and modifier keys", () => {
         expect(el.getAttribute("aria-valuenow")).toBe(before);
     });
 });
+
+describe("Dial in right-to-left", () => {
+    // The horizontal arrows swap where the computed direction is rtl, as in the other components (tasks.md P68-T2);
+    // up and down do not.
+    test("swaps the left and right arrows, not up and down", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(() => (
+            <Subject
+                label="Vol"
+                value={50}
+            />
+        ));
+        const slider = screen.getByRole("slider");
+        slider.style.direction = "rtl";
+        slider.focus();
+        await user.keyboard("{ArrowLeft}");
+        expect(slider.getAttribute("aria-valuenow")).toBe("51");
+        await user.keyboard("{ArrowRight}");
+        expect(slider.getAttribute("aria-valuenow")).toBe("50");
+        await user.keyboard("{ArrowUp}");
+        expect(slider.getAttribute("aria-valuenow")).toBe("51");
+    });
+});

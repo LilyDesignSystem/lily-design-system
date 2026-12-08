@@ -7,6 +7,9 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class DialTests : TestContext
 {
+    // The first left or right arrow imports the direction module.
+    public DialTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {
@@ -126,5 +129,19 @@ public class DialTests : TestContext
         Press(cut, "End");
         Assert.Equal("50", Now(cut));
         Assert.Null(_reported);
+    }
+
+    [Fact]
+    public void Right_to_left_swaps_the_left_and_right_arrows_not_up_and_down()
+    {
+        // Right-to-left swaps the horizontal arrows, as in the other components (tasks.md P68-T2).
+        JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.Headless/direction.js").Setup<bool>("isRtl", _ => true).SetResult(true);
+        var cut = Make(50);
+        Press(cut, "ArrowLeft");
+        Assert.Equal("51", Now(cut));
+        Press(cut, "ArrowRight");
+        Assert.Equal("50", Now(cut));
+        Press(cut, "ArrowUp");
+        Assert.Equal("51", Now(cut));
     }
 }

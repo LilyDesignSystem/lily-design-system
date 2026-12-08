@@ -96,6 +96,7 @@
       <li>ArrowLeft / ArrowDown: decrease value by one step</li>
       <li>Shift + ArrowRight / ArrowUp: increase value by 10 steps</li>
       <li>Shift + ArrowLeft / ArrowDown: decrease value by 10 steps</li>
+      <li>Right-to-left (the dial's computed <code>direction</code> is <code>rtl</code>): ArrowLeft and ArrowRight swap, as in the other components; ArrowUp and ArrowDown do not</li>
       <li>Home: set value to minimum</li>
       <li>End: set value to maximum</li>
     </ul>

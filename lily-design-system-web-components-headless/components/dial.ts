@@ -23,6 +23,7 @@
 // Keyboard:
 //   ArrowRight/ArrowUp — increase value by one step (Shift: 10 steps)
 //   ArrowLeft/ArrowDown — decrease value by one step (Shift: 10 steps)
+//   Right-to-left swaps ArrowLeft and ArrowRight; ArrowUp and ArrowDown do not
 //   Home — set value to min
 //   End — set value to max
 //
@@ -115,7 +116,14 @@ export class Dial extends HTMLElement {
         if (this.hasAttribute("disabled")) return;
         const amount = this.#step * (event.shiftKey ? 10 : 1);
         let changed = true;
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(this).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
             case "ArrowUp":
                 this.#value = this.#clamp(this.#value + amount);

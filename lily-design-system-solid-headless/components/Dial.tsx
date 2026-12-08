@@ -29,6 +29,7 @@
 //   - ArrowRight/ArrowUp: increase value by one step
 //   - ArrowLeft/ArrowDown: decrease value by one step
 //   - Shift+Arrow: increase/decrease value by 10 steps
+//   - Right-to-left: ArrowLeft and ArrowRight swap; ArrowUp and ArrowDown do not
 //   - Home: set value to minimum
 //   - End: set value to maximum
 //
@@ -104,7 +105,14 @@ export default function Dial(props: DialProps) {
         if (p.disabled) return;
         const multiplier = event.shiftKey ? 10 : 1;
         let newValue = value();
-        switch (event.key) {
+        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
+        let key = event.key;
+        if (
+            (key === "ArrowLeft" || key === "ArrowRight") &&
+            getComputedStyle(event.currentTarget as Element).direction === "rtl"
+        )
+            key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        switch (key) {
             case "ArrowRight":
             case "ArrowUp":
                 newValue = clamp(value() + p.step * multiplier);

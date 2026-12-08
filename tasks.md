@@ -3317,8 +3317,12 @@ when this was written) should point here once these exist.
       They now swap where the element's computed `direction` is `rtl`. Verify: a right-to-left test in each library.
       **Done 2026-12-05:** the ten web catalogs. Blazor imports `wwwroot/direction.js` on the first left or right arrow of
       three components that needed no JavaScript before, so a strict bUnit test that presses those keys must set the module up.
-- [ ] **P68-T2 `dial` (maintainer decision).** Only the Nunjucks `dial` reverses its arrows in right-to-left. A rotary
+- [x] **P68-T2 `dial` (maintainer decision).** Only the Nunjucks `dial` reverses its arrows in right-to-left. A rotary
       control need not mirror; decide which way, then make the ten libraries agree. `tile-map` stays physical, as its docs say.
+      Decided 2026-12-08: it mirrors, as the other components do. Done 2026-12-08: in right-to-left (the dial's computed
+      `direction`) ArrowLeft and ArrowRight swap in all ten web libraries; ArrowUp and ArrowDown do not. Blazor reads the
+      direction through `DirectionModule` (P68-T1), so its dial now imports `direction.js` on the first left or right arrow.
+      Verify: a right-to-left test in each of the nine changed libraries (Nunjucks had one), each failing with the swap off.
 
 ## Phase 69 — Modified arrow keys belong to the browser (2026-12-05)
 
