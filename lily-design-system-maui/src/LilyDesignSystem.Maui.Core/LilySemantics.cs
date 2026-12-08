@@ -37,7 +37,6 @@ public static class LilySemantics
     public static string FieldDescription(string label, string? description, bool required, string? requiredLabel, string? error) =>
         Spoken(label, description, required ? requiredLabel : null, error) ?? label;
 
-    /// <summary>A badge's spoken name: the label when given, else the visible text.</summary>
     /// <summary>The rail's fold button's words: the collapse words while expanded, the expand words while compact.</summary>
     public static string RailToggleLabel(bool expanded, string expandLabel, string collapseLabel) =>
         expanded ? collapseLabel : expandLabel;
@@ -46,9 +45,56 @@ public static class LilySemantics
     public static string RailLinkDescription(string label, bool current, string? currentLabel) =>
         Spoken(label, current ? currentLabel : null) ?? label;
 
+    /// <summary>A nest row's key: the values from the top level down to it, joined by a control character no value has.</summary>
+    public static string NestKey(IEnumerable<string> values) => string.Join(NestSeparator, values);
+
+    private const char NestSeparator = (char)31;
+
+    /// <summary>
+    /// The nest path to show: the longest start of <paramref name="path"/> whose rows exist (<paramref name="known"/> holds
+    /// their <see cref="NestKey"/>s). A path naming a row that is not there shows the deepest level that is.
+    /// </summary>
+    public static IReadOnlyList<string> NestShownPath(IReadOnlyList<string> path, IReadOnlySet<string> known)
+    {
+        var shown = new List<string>();
+        foreach (var value in path)
+        {
+            if (!known.Contains(NestKey([.. shown, value]))) break;
+            shown.Add(value);
+        }
+        return shown;
+    }
+
+    /// <summary>A nest row's state: <paramref name="level"/> names its level, <paramref name="value"/> the row.</summary>
+    public static NestRowState NestRow(IReadOnlyList<string> level, string? value, IReadOnlyList<string> path)
+    {
+        if (path.SequenceEqual(level)) return NestRowState.Shown;
+        if (value is not null && path.Count > level.Count && path.Take(level.Count).SequenceEqual(level) && path[level.Count] == value)
+            return NestRowState.OnTheWay;
+        return NestRowState.Hidden;
+    }
+
+    /// <summary>Whether a nest level is open: shown, or on the way to the one shown.</summary>
+    public static bool NestLevelOpen(IReadOnlyList<string> level, IReadOnlyList<string> path) =>
+        path.Count >= level.Count && path.Take(level.Count).SequenceEqual(level);
+
+    /// <summary>A badge's spoken name: the label when given, else the visible text.</summary>
     public static string BadgeLabel(string text, string? label) => string.IsNullOrEmpty(label) ? text : label;
 
     /// <summary>A tag's spoken name: the text then the label, or, when live, the label then the text (its state).</summary>
     public static string TagLabel(string text, string label, bool live) =>
         (live ? Spoken(label, text) : Spoken(text, label)) ?? text;
+}
+
+/// <summary>Where a row of a nest level stands against the open path.</summary>
+public enum NestRowState
+{
+    /// <summary>Its level is the one shown.</summary>
+    Shown,
+
+    /// <summary>It holds the next open level: only that level is drawn, not the row's own button or words.</summary>
+    OnTheWay,
+
+    /// <summary>Another row holds the next open level, or the row's level is not open.</summary>
+    Hidden,
 }

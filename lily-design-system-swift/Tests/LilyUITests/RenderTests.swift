@@ -158,6 +158,48 @@ private struct CustomInsetStyle: InsetTextStyle {
             }))
 }
 
+@MainActor private func height(_ view: some View) -> Int {
+    ImageRenderer(content: view.frame(width: 320)).cgImage?.height ?? 0
+}
+
+/// Top level: one link and one button. Below "services": a back button and three links.
+@MainActor private func services(_ path: [String]) -> some View {
+    NestNav(label: "Services", path: .constant(path)) {
+        NestList {
+            NestListItem { Link("Urgent care", destination: URL(string: "https://example.org/urgent")!) }
+            NestListItem(value: "services") {
+                NestButton("All services")
+                NestList(label: "All services") {
+                    NestListItem { NestBackButton("Back", label: "Back to the top") }
+                    NestListItem { Link("Appointments", destination: URL(string: "https://example.org/a")!) }
+                    NestListItem { Link("Medicines", destination: URL(string: "https://example.org/m")!) }
+                    NestListItem { Link("Test results", destination: URL(string: "https://example.org/t")!) }
+                }
+            }
+        }
+    }
+}
+
+@MainActor @Test func nestNavDrawsOnlyTheLevelShown() {
+    // The level below, drawn alone: what an open level must look like, with nothing of the level above.
+    let alone = height(
+        NestNav(label: "Services", path: .constant([])) {
+            NestList {
+                NestListItem { Link("Appointments", destination: URL(string: "https://example.org/a")!) }
+                NestListItem { Link("Medicines", destination: URL(string: "https://example.org/m")!) }
+                NestListItem { Link("Test results", destination: URL(string: "https://example.org/t")!) }
+            }
+        })
+    let back = height(Button {} label: { Text(verbatim: "Back").frame(minHeight: 44, alignment: .leading) })
+    let top = height(services([]))
+    let below = height(services(["services"]))
+    #expect(top > 0)
+    #expect(below == alone + back)
+    // A path naming a row that is not there shows the deepest level that is: here the top.
+    #expect(height(services(["missing"])) == top)
+    #expect(height(services(["services", "missing"])) == below)
+}
+
 @MainActor @Test func tagRendersStaticAndLiveInBothStyles() {
     #expect(render(Tag("High", label: "priority")))
     #expect(render(Tag("Running", label: "Job status", live: true).tagStyle(CustomTagStyle())))

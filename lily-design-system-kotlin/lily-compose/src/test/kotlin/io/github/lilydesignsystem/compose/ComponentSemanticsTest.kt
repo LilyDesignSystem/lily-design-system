@@ -11,6 +11,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasText
@@ -149,6 +150,73 @@ class ComponentSemanticsTest {
         rule.onNodeWithContentDescription("Next appointment")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.IsTraversalGroup, true))
         rule.onNodeWithText("No heading").assertExists()
+    }
+
+    /** Top level: a link and a button. Below "services": a back button and two links. */
+    @androidx.compose.runtime.Composable
+    private fun Services(path: List<String>, onPathChange: (List<String>) -> Unit) {
+        NestNav("Services", path, onPathChange) {
+            NestList {
+                NestListItem { BasicText("Urgent care") }
+                NestListItem(value = "services") {
+                    NestButton("All services")
+                    NestList(label = "All services") {
+                        NestListItem { NestBackButton("Back", label = "Back to the top") }
+                        NestListItem { BasicText("Medicines") }
+                        NestListItem { BasicText("Test results") }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun nestShowsOneLevelAndFocusFollowsThePress() {
+        var path by androidx.compose.runtime.mutableStateOf(listOf<String>())
+        rule.setContent { Services(path) { path = it } }
+        rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.IsTraversalGroup, true) and hasContentDescription("Services")).assertExists()
+        rule.onNodeWithText("Medicines").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Back to the top").assertDoesNotExist()
+
+        rule.onNodeWithText("All services").assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
+        assertEquals(listOf("services"), path)
+        rule.onNodeWithText("Urgent care").assertDoesNotExist()
+        rule.onNodeWithText("All services").assertDoesNotExist()
+        rule.onNodeWithText("Medicines").assertExists()
+        rule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.IsTraversalGroup, true) and hasContentDescription("All services")).assertExists()
+        rule.onNodeWithContentDescription("Back to the top").assertIsFocused().performClick()
+
+        assertEquals(emptyList<String>(), path)
+        rule.onNodeWithText("Medicines").assertDoesNotExist()
+        rule.onNodeWithText("All services").assertIsFocused()
+    }
+
+    @Test fun nestPathFromOutsideMovesNoFocusAndAMissingRowShowsTheDeepestLevelThatExists() {
+        var path by androidx.compose.runtime.mutableStateOf(listOf("services"))
+        rule.setContent { Services(path) { path = it } }
+        rule.onNodeWithText("Medicines").assertExists()
+        rule.onNodeWithContentDescription("Back to the top").assertIsNotFocused()
+        path = listOf("missing")
+        rule.onNodeWithText("Urgent care").assertExists()
+        rule.onNodeWithText("Medicines").assertDoesNotExist()
+        path = listOf("services", "missing")
+        rule.onNodeWithText("Medicines").assertExists()
+        rule.onNodeWithText("Urgent care").assertDoesNotExist()
+        // The path is the app's: kept as given.
+        assertEquals(listOf("services", "missing"), path)
+    }
+
+    @Test fun nestSemanticsRules() {
+        val known = setOf(listOf("a"), listOf("a", "b"), listOf("c"))
+        assertEquals(listOf("a", "b"), LilySemantics.nestShownPath(listOf("a", "b"), known))
+        assertEquals(listOf("a"), LilySemantics.nestShownPath(listOf("a", "x", "b"), known))
+        assertEquals(emptyList<String>(), LilySemantics.nestShownPath(listOf("x"), known))
+        assertEquals(NestRowState.Shown, LilySemantics.nestRowState(emptyList(), "a", emptyList()))
+        assertEquals(NestRowState.OnTheWay, LilySemantics.nestRowState(emptyList(), "a", listOf("a")))
+        assertEquals(NestRowState.Hidden, LilySemantics.nestRowState(emptyList(), "c", listOf("a")))
+        assertEquals(NestRowState.Hidden, LilySemantics.nestRowState(emptyList(), null, listOf("a")))
+        assertTrue(LilySemantics.nestLevelOpen(listOf("a"), listOf("a", "b")))
+        assertTrue(!LilySemantics.nestLevelOpen(listOf("c"), listOf("a")))
+        assertTrue(LilySemantics.nestBackFocus(listOf("a")) != LilySemantics.nestOpenFocus(listOf("a")))
     }
 
     @Test fun railToggleKeepsOneNodeAndSpeaksTheWordsForTheStateItOffers() {

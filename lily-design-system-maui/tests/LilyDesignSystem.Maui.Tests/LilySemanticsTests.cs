@@ -21,6 +21,22 @@ public class LilySemanticsTests
     }
 
     [Fact]
+    public void NestShowsTheDeepestOpenLevelWhoseRowsExist()
+    {
+        var known = new HashSet<string> { LilySemantics.NestKey(["a"]), LilySemantics.NestKey(["a", "b"]), LilySemantics.NestKey(["c"]) };
+        Assert.Equal(["a", "b"], LilySemantics.NestShownPath(["a", "b"], known));
+        Assert.Equal(["a"], LilySemantics.NestShownPath(["a", "x", "b"], known));
+        Assert.Empty(LilySemantics.NestShownPath(["x"], known));
+        Assert.NotEqual(LilySemantics.NestKey(["a", "b"]), LilySemantics.NestKey(["a b"]));
+        Assert.Equal(NestRowState.Shown, LilySemantics.NestRow([], "a", []));
+        Assert.Equal(NestRowState.OnTheWay, LilySemantics.NestRow([], "a", ["a"]));
+        Assert.Equal(NestRowState.Hidden, LilySemantics.NestRow([], "c", ["a"]));
+        Assert.Equal(NestRowState.Hidden, LilySemantics.NestRow([], null, ["a"]));
+        Assert.True(LilySemantics.NestLevelOpen(["a"], ["a", "b"]));
+        Assert.False(LilySemantics.NestLevelOpen(["c"], ["a"]));
+    }
+
+    [Fact]
     public void ARailsToggleSpeaksTheWordsForTheStateItOffers_AndALinkSaysCurrentOnlyInTheAppsWords()
     {
         Assert.Equal("Collapse", LilySemantics.RailToggleLabel(true, "Expand", "Collapse"));

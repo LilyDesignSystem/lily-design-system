@@ -12,6 +12,7 @@ highlights.
 ## Unreleased (2026-11-26)
 
 - Examples: the SvelteKit app's `/rail-navigation` is now `/rail-nav`, beside `/nest-nav`, and a new `/tree-nav` shows a handbook as a tree with one Tab stop (tasks.md P70-T1).
+- Mobile: nest navigation in Swift, Kotlin and MAUI: `NestNav`, `NestList`, `NestListItem`, `NestButton` and `NestBackButton`, with the web contract (only the deepest open level shown, focus moving only after a press); unreleased (tasks.md P66-T4).
 - Examples: `/rail-nav` and `/tree-nav` in the React, Vue, Angular, HTML, Nunjucks, Alpine and Blazor apps, with the same browser tests as SvelteKit; the Solid app moves to solid-headless 0.7.0 and gains `/rail-nav`, `/nest-nav` and `/tree-nav` (tasks.md P70-T2).
 - Renamed: drill navigation is now nest navigation: `nest-nav`, `nest-list`, `nest-list-item`, `nest-button` and `nest-back-button`, with the `/nest-nav` example pages, `--lily-nest-*` theme variables and `data-nest-hidden` (tasks.md P66-T9). The entries below keep the old names.
 - Fixed: `timeout-dialog` now says it is modal (`aria-modal`) in every catalog, as do the Nunjucks dialogs with `modal`; in Angular an app can now tell that Escape closed the warning (`openChange`). The shared dialog contract runs on them (tasks.md P50-T31).

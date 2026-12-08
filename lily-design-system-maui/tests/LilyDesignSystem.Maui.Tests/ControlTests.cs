@@ -64,6 +64,99 @@ public class ControlTests
         Assert.Equal("Priority\nLow", SemanticProperties.GetDescription(tag));
     }
 
+    /// <summary>Top level: a label and a button. Below "services": a back button and two labels.</summary>
+    private static (NestNav Nav, NestButton Open, NestBackButton Back, NestListItem Urgent, Label Medicines) Services()
+    {
+        var open = new NestButton { Text = "All services" };
+        var back = new NestBackButton { Text = "Back", Label = "Back to the top" };
+        var medicines = new Label { Text = "Medicines" };
+        var urgent = new NestListItem { Children = { new Label { Text = "Urgent care" } } };
+        var nav = new NestNav
+        {
+            Label = "Services",
+            Children =
+            {
+                new NestList
+                {
+                    Children =
+                    {
+                        urgent,
+                        new NestListItem
+                        {
+                            Value = "services",
+                            Children =
+                            {
+                                open,
+                                new NestList
+                                {
+                                    Label = "All services",
+                                    Children =
+                                    {
+                                        new NestListItem { Children = { back } },
+                                        new NestListItem { Children = { medicines } },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        };
+        return (nav, open, back, urgent, medicines);
+    }
+
+    private static bool Shown(VisualElement view)
+    {
+        for (Element? e = view; e is not null; e = e.Parent)
+        {
+            if (e is VisualElement { IsVisible: false }) return false;
+        }
+        return true;
+    }
+
+    [Fact]
+    public void ANestShowsOneLevel_AndFocusFollowsThePress()
+    {
+        var (nav, open, back, urgent, medicines) = Services();
+        Assert.Equal("Services", SemanticProperties.GetDescription(nav));
+        Assert.True(Shown(open));
+        Assert.True(Shown(urgent));
+        Assert.False(Shown(medicines));
+        Assert.False(Shown(back));
+
+        open.SendClicked();
+        Assert.Equal(["services"], nav.Path);
+        Assert.False(Shown(urgent));
+        Assert.False(Shown(open));
+        Assert.True(Shown(medicines));
+        Assert.True(Shown(back));
+        Assert.Equal("Back to the top", SemanticProperties.GetDescription(back));
+        Assert.Same(back, nav.FocusTarget);
+
+        back.SendClicked();
+        Assert.Empty(nav.Path);
+        Assert.False(Shown(medicines));
+        Assert.Same(open, nav.FocusTarget);
+    }
+
+    [Fact]
+    public void ANestPathFromOutsideMovesNoFocus_AndAMissingRowShowsTheDeepestLevelThatExists()
+    {
+        var (nav, open, _, urgent, medicines) = Services();
+        nav.Path = ["services"];
+        Assert.True(Shown(medicines));
+        Assert.Null(nav.FocusTarget);
+        nav.Path = ["missing"];
+        Assert.True(Shown(urgent));
+        Assert.True(Shown(open));
+        Assert.False(Shown(medicines));
+        nav.Path = ["services", "missing"];
+        Assert.True(Shown(medicines));
+        Assert.False(Shown(urgent));
+        Assert.Equal(["services", "missing"], nav.Path);
+        Assert.Equal(["services"], nav.ShownPath);
+    }
+
     [Fact]
     public void ARailsFoldButtonIsOneButtonWhoseWordsFollowTheState_AndTheRailIsANamedGroup()
     {

@@ -3249,8 +3249,16 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       2026-12-05: HTML, Nunjucks, Alpine and Blazor have it too, with the same tests. Left: Solid only, after the next publish.
       Done 2026-12-08: Solid has `/nest-nav` on solid-headless 0.7.0 (`next`), with the same nest-nav and theme specs
       (tasks.md P70-T2, commit 3519ff635).
-- [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
+- [x] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
+      Decided 2026-12-08: yes. Done 2026-12-08: `NestNav`, `NestList`, `NestListItem`, `NestButton` and `NestBackButton` in
+      SwiftUI, Compose and MAUI, with `mobile/components-mobile.tsv` now `lily` for all five. The web contract holds: only the
+      deepest open level is shown, a path naming a missing row shows the deepest level that exists and is kept, and focus
+      moves only after a press (to the opened level's back button, or back to the button that opened it). A row that opens a
+      level needs a `value` (the web generates a name). No Escape, Back, history or animation: the app's. Verify: Swift
+      semantics and render tests (heights prove the other levels are not drawn), Compose semantics and focus under
+      Robolectric, MAUI visibility and focus target; each new behaviour test fails with its rule removed. Not done: focus on a
+      device with VoiceOver or TalkBack (P66-T5), and a native example screen.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.
 - [x] **P66-T9 Rename drill to nest.** The user's request of 2026-12-07: `drill-*` becomes `nest-*` (`nest-nav`, `nest-list`,
       `nest-list-item`, `nest-button`, `nest-back-button`), with every class, file, route (`/nest-nav`), shared module

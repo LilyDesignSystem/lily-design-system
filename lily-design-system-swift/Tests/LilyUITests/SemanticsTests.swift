@@ -12,6 +12,29 @@ import Testing
     #expect(LilySemantics.spoken(nil, "") == nil)
 }
 
+@Test func nestShowsOnlyTheDeepestOpenLevelAndRowsThatExist() {
+    let known: Set<[String]> = [["appointments"], ["appointments", "clinics"], ["records"]]
+    #expect(LilySemantics.nestShownPath(["appointments", "clinics"], known: known) == ["appointments", "clinics"])
+    // A row that is not there: the deepest level that is.
+    #expect(LilySemantics.nestShownPath(["appointments", "missing", "deeper"], known: known) == ["appointments"])
+    #expect(LilySemantics.nestShownPath(["missing"], known: known) == [])
+    #expect(LilySemantics.nestShownPath([], known: known) == [])
+
+    #expect(LilySemantics.nestRowState(level: [], value: "appointments", path: []) == .shown)
+    #expect(LilySemantics.nestRowState(level: [], value: nil, path: []) == .shown)
+    #expect(LilySemantics.nestRowState(level: [], value: "appointments", path: ["appointments"]) == .onTheWay)
+    #expect(LilySemantics.nestRowState(level: [], value: "records", path: ["appointments"]) == .hidden)
+    #expect(LilySemantics.nestRowState(level: [], value: nil, path: ["appointments"]) == .hidden)
+    #expect(LilySemantics.nestRowState(level: ["appointments"], value: "clinics", path: ["records"]) == .hidden)
+
+    #expect(LilySemantics.nestLevelOpen(level: [], path: ["appointments"]))
+    #expect(LilySemantics.nestLevelOpen(level: ["appointments"], path: ["appointments", "clinics"]))
+    #expect(!LilySemantics.nestLevelOpen(level: ["records"], path: ["appointments"]))
+    // The two focus keys of one level differ, and no two levels share one.
+    #expect(LilySemantics.nestBackFocus(level: ["a"]) != LilySemantics.nestOpenFocus(level: ["a"]))
+    #expect(LilySemantics.nestBackFocus(level: ["a", "b"]) != LilySemantics.nestBackFocus(level: ["a b"]))
+}
+
 @Test func railToggleSpeaksTheCollapseWordsWhileExpandedAndTheExpandWordsWhileCompact() {
     #expect(LilySemantics.railToggleLabel(expanded: true, expandLabel: "Expand", collapseLabel: "Collapse") == "Collapse")
     #expect(LilySemantics.railToggleLabel(expanded: false, expandLabel: "Expand", collapseLabel: "Collapse") == "Expand")
