@@ -64,7 +64,8 @@ import { warnMissingName } from "./dev-warning";
  * Open a `<dialog>` while `active`: with `showModal()` when `modal` (top layer, inert page behind, Tab trapped,
  * Escape fires `cancel`), else with the `open` attribute. Where `showModal` is missing (jsdom) it falls back to the
  * attribute. Focus moves in on open and returns, on close, to the element that had it (tasks.md P14-T4; the same
- * logic as the Svelte catalog's Dialog/modal.ts and this catalog's Drawer).
+ * logic as the Svelte catalog's Dialog/modal.ts). Drawer, Sheet and SlideOutDrawer use it too: the one copy in this
+ * catalog (tasks.md P50-T31).
  */
 export function useModalDialog(
     ref: { current: HTMLDialogElement | null },

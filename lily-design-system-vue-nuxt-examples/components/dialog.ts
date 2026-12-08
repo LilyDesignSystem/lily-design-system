@@ -1,5 +1,6 @@
-// Open a <dialog> as a real modal (tasks.md P14-T4), shared by Dialog, AlertDialog, FileDialog and TimeoutDialog; the
-// same logic as the Svelte catalog's Dialog/modal.ts and this catalog's Drawer.
+// Open a <dialog> as a real modal (tasks.md P14-T4), shared by Dialog, AlertDialog, FileDialog, TimeoutDialog, Drawer,
+// Sheet and SlideOutDrawer, the one copy in this catalog (tasks.md P50-T31); the same logic as the Svelte catalog's
+// Dialog/modal.ts.
 //
 // `modalDialogRef()` returns a function ref for a `<dialog v-if="open" :ref="...">`: when the element mounts it is
 // opened with showModal() (top layer, inert page behind, Tab trapped, Escape fires `cancel`), or with the `open`

@@ -4,7 +4,8 @@ using Microsoft.JSInterop;
 namespace LilyBlazorHeadless.Components;
 
 /// <summary>
-/// The real-modal plumbing shared by Dialog, AlertDialog, FileDialog and TimeoutDialog (tasks.md P14-T4). While
+/// The real-modal plumbing shared by Dialog, AlertDialog, FileDialog, TimeoutDialog, Drawer, Sheet and SlideOutDrawer
+/// (tasks.md P14-T4, P50-T31: the one copy in this catalog). While
 /// <see cref="Open"/> is true and the derived component has rendered its <c>&lt;dialog&gt;</c> into
 /// <see cref="DialogElement"/>, it is opened through <c>Drawer.razor.js</c>: with <c>showModal()</c> when
 /// <see cref="IsModal"/> (top layer, inert page behind, Tab trapped, Escape firing <c>cancel</c>), else with the

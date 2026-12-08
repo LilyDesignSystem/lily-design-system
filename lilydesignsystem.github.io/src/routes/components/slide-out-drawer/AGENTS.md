@@ -16,7 +16,7 @@
 - Conditionally renders a native `<dialog>` only when `open` is true, and opens it with `showModal()` (falls back to the `open` attribute where `showModal` is missing)
 - Supports two-way binding on the `open` prop
 - Is modal: the page behind it is inert and Tab stays inside it while open, so `aria-modal="true"` is true
-- Moves focus inside on open (the browser does it for `showModal()`; the fallback focuses the dialog) and returns focus to the opener on close
+- Moves focus inside on open (the browser does it for `showModal()`; the fallback focuses the first focusable element inside, else the dialog) and returns focus to the opener on close
 - Escape (keydown or the native `cancel` event) and the native `close` event (for example `<form method="dialog">`) set `open` to `false`
 - Sets `tabindex="-1"` so the dialog itself can take focus when it has no focusable child
 - Spreads rest props onto the `<dialog>`
@@ -43,9 +43,9 @@
 
 ## Modality
 
-- Decision (P18-T6): **modal**. A slide-out drawer overlays the page and asks for the user's attention until it is dismissed, so it is a real modal: a native `<dialog>` opened with `showModal()` (Svelte: `Dialog/modal.ts`; the other libraries use the same steps inline). The browser puts it in the top layer, makes the rest of the page inert, keeps Tab inside it, closes it on Escape (`cancel`), and focus returns to the element that opened it.
+- Decision (P18-T6): **modal**. A slide-out drawer overlays the page and asks for the user's attention until it is dismissed, so it is a real modal: a native `<dialog>` opened with `showModal()` (each library's one open-and-focus helper, the one its dialogs use: Svelte `Dialog/modal.ts`, React and Solid `useModalDialog`, Vue `modalDialogRef`, Angular `ModalDialog`, Web Components `ModalDialogState`; tasks.md P50-T31). The browser puts it in the top layer, makes the rest of the page inert, keeps Tab inside it, closes it on Escape (`cancel`), and focus returns to the element that opened it.
 - Root element: changed from `<div role="dialog">` to `<dialog>` (the implicit role is `dialog`). No check pins the root tag (`bin/check-class-names` checks only the base class), and a slug without the `-dialog` suffix may still use `<dialog>`. Web Components keeps the custom-element host and renders the `<dialog class="slide-out-drawer">` inside it, as `lily-dialog` does; Nunjucks, HTML and Alpine open it from `data-open`.
-- Where `showModal` does not exist (jsdom, very old engines) it falls back to the `open` attribute and focuses the dialog, so tests can run; that fallback is not modal.
+- Where `showModal` does not exist (jsdom, very old engines) it falls back to the `open` attribute and focuses the first focusable element inside, else the dialog, so tests can run; that fallback is not modal.
 - Theme CSS: a `<dialog>` brings user-agent styles (`margin: auto`, `inset-inline: 0`, `max-height`, a border). An edge-docked panel must reset them (for example `margin: 0; inset-inline-start: auto; max-block-size: none; border: 0`) and may style `::backdrop`.
 
 ## Native platform

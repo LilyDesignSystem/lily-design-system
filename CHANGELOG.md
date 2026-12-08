@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Changed: `drawer`, `sheet` and `slide-out-drawer` open and hand back focus through the same helper as each library's dialogs (React, Solid, Vue, Angular, Web Components, Blazor), so one copy per catalog; where `showModal` is missing they now focus the first focusable element, else the panel, and an Angular dialog removed while open now returns focus too (tasks.md P50-T31).
 - Tools: `bin/check-package-sizes` measures the Angular packages from `dist/`, the tarball that is published, not their source folder; `package-sizes.tsv` re-recorded for all 22 (tasks.md P50-T35).
 - Tools: `bin/publish-helpers` and `bin/publish-headless` ask the registry first and skip a version it already has, so a package published without trusted publishing (npm answers ENEEDAUTH, not "cannot publish over") no longer aborts a release; it stopped the P48-T14b npm run before anything was published.
 - Examples: the eight web example apps with header pickers name them from the English label pack (Themes, Locales, Text Sizes) through `pickerBarLabels` and `LocaleTranslations.PickerLabels`, instead of hand-written words; the static HTML pages are checked against the pack. The docs site's health-care, EMR and Svelte demo shells do the same (tasks.md P41-T9).

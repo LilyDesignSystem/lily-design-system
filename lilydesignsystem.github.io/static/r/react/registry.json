@@ -3490,7 +3490,8 @@
       "description": "A panel that slides in from the edge of the screen.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/dialog"
       ],
       "categories": [
         "overlays"
@@ -9887,7 +9888,8 @@
       "description": "A panel that slides in from a screen edge as an overlay.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/dialog"
       ],
       "categories": [
         "overlays"
@@ -10035,7 +10037,8 @@
       "description": "A drawer that slides out from the side of the page.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/dialog"
       ],
       "categories": [
         "overlays"

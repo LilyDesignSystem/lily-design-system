@@ -21,6 +21,7 @@
 //   - components/slide-out-drawer/index.md (canonical contract)
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
+import { ModalDialogState } from "../lib/modal-dialog.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["open", "label"]);
@@ -31,7 +32,7 @@ export class SlideOutDrawer extends HTMLElement {
     }
 
     #dialog: HTMLDialogElement | null = null;
-    #opener: HTMLElement | null = null;
+    #modal: ModalDialogState | null = null;
 
     connectedCallback(): void {
         if (this.#dialog) {
@@ -51,11 +52,12 @@ export class SlideOutDrawer extends HTMLElement {
         moveChildrenInto(this, dialog);
         this.appendChild(dialog);
         this.#dialog = dialog;
+        this.#modal = new ModalDialogState(dialog);
         this.#sync();
     }
 
     disconnectedCallback(): void {
-        this.#hide();
+        this.#modal?.sync(false);
     }
 
     attributeChangedCallback(): void {
@@ -67,28 +69,9 @@ export class SlideOutDrawer extends HTMLElement {
         if (!dialog) return;
         const label = this.getAttribute("label");
         if (label !== null) dialog.setAttribute("aria-label", label);
-        if (this.hasAttribute("open")) this.#show();
-        else this.#hide();
-    }
-
-    #show(): void {
-        const dialog = this.#dialog;
-        if (!dialog || dialog.open || !this.isConnected) return;
-        this.#opener = document.activeElement as HTMLElement | null;
-        if (typeof dialog.showModal === "function") dialog.showModal();
-        else dialog.setAttribute("open", "");
-        // showModal() moves focus in a browser; the open-attribute fallback does not.
-        if (!dialog.contains(document.activeElement)) dialog.focus();
-    }
-
-    #hide(): void {
-        const dialog = this.#dialog;
-        if (!dialog || !dialog.open) return;
-        if (typeof dialog.close === "function") dialog.close();
-        else dialog.removeAttribute("open");
-        const opener = this.#opener;
-        this.#opener = null;
-        if (opener && opener !== document.body && opener.isConnected) opener.focus();
+        // This catalog's one open-and-focus helper (tasks.md P50-T31). A drawer opens only once it is in the document, so
+        // showModal() can run; until then it stays closed rather than falling back to a non-modal `open`.
+        this.#modal?.sync(this.hasAttribute("open") && this.isConnected);
     }
 
     #dismiss(): void {

@@ -2658,7 +2658,7 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       package.json; the 22 rows were re-recorded from fresh builds (the source folders packed 2 to 8 times larger, the
       tarball included TypeScript sources and tests). Checked against npm: angular-link-picker 0.2.2 unpacks to 53,267
       bytes on npm and 53,345 here, angular-theme-picker 0.6.0 to 136,348 and 136,357.)_
-- [ ] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
+- [x] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the
       contract passes everywhere, and a test fails when a copy stops returning focus.
@@ -2666,7 +2666,7 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       by its real-keys test), on the seven Nunjucks dialogs and on Blazor's `AlertDialog` (Blazor's `TimeoutDialog` is
       always rendered, which the bUnit driver cannot read; its own tests cover it). Found and fixed: no `aria-modal` on
       `timeout-dialog` or on three Nunjucks dialogs with `modal`, and Angular's gave an app no way to hear that Escape
-      had closed it. Left: one shared open-and-focus module.)_
+      had closed it. Left: one shared open-and-focus module.)_ _(2026-12-08: done. Each catalog now has one copy: Drawer, Sheet and SlideOutDrawer, which carried their own inline steps in React, Solid, Vue, Angular, Web Components and Blazor, use the helper their dialogs use (`useModalDialog`, `modalDialogRef`, Angular's `ModalDialog`, which now also closes and returns focus when it is removed while open, `ModalDialogState`, `ModalDialogBase`); Svelte's already used `Dialog/modal.ts`. With the open-attribute fallback a drawer now focuses its first focusable element, else itself, as the dialogs do; the three contracts say so. Removing the focus return from the shared helper fails the three drawers' "returns focus to the trigger" tests in each of the five TypeScript catalogs.)_
 - [x] **P50-T30 Focus goes into a non-modal dialog when it opens.** With `modal={false}`, React, Vue,
       Angular and Solid move focus into the dialog; Svelte did not, so Escape did nothing until focus was moved there.
       _(2026-12-06: maintainer decided yes, move focus in. Svelte done: `modalDialog` focuses the element marked `autofocus`, else the dialog, with a test. Checked the same day: Web Components and Blazor already focus the first focusable element, else the dialog; Nunjucks (rendered in place on load), HTML (the consumer calls `show()`) and Alpine (modal only) have nothing to move. Svelte was then brought in line (it had skipped the first focusable element). The rule is in `components/dialog/AGENTS.md`.)_

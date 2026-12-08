@@ -56,9 +56,10 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { omit, createSignal } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+import { useModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface SheetProps {
@@ -85,30 +86,10 @@ export default function Sheet(props: SheetProps) {
 
     // Sync internal state when the prop changes externally.
 
-    // A real modal: showModal() puts the <dialog> in the top layer, makes the page behind it inert and traps Tab.
-    // Where showModal is missing (jsdom) fall back to the open() attribute. Focus moves inside on open() and returns to
-    // the element that had it when the panel opened, once it closes.
-    createEffect(
-        () => [open()],
-        () =>
-            untrack(() => {
-                const node = ref.current;
-                if (!open() || !node) return;
-                const opener = document.activeElement as HTMLElement | null;
-                if (!node.open) {
-                    if (typeof node.showModal === "function") node.showModal();
-                    else node.setAttribute("open", "");
-                }
-                if (!node.contains(document.activeElement)) node.focus();
-                return () => {
-                    if (node.open) {
-                        if (typeof node.close === "function") node.close();
-                        else node.removeAttribute("open");
-                    }
-                    if (opener && opener !== document.body && opener.isConnected) opener.focus();
-                };
-            }),
-    );
+    // A real modal, by this catalog's one open-and-focus hook (Dialog's useModalDialog; tasks.md P50-T31): showModal()
+    // puts the <dialog> in the top layer, makes the page behind it inert and traps Tab, focus moves inside on open and
+    // returns to the element that had it once the panel closes.
+    useModalDialog(ref, open);
 
     function dismiss() {
         setOpen(false);

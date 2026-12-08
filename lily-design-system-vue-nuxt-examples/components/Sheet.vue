@@ -56,7 +56,8 @@
 // References:
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
-import { nextTick, useAttrs } from "vue";
+import { useAttrs } from "vue";
+import { modalDialogRef } from "./dialog";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -82,37 +83,10 @@ function onkeydown(event: KeyboardEvent) {
     }
 }
 
-// A real modal: showModal() puts the <dialog> in the top layer, makes the page behind it inert and traps Tab. Where
-// showModal is missing (jsdom) fall back to the open attribute. Focus moves inside on open and returns to the element
-// that had it when the panel opened, once it closes. A function ref, so this runs as the element mounts and unmounts.
-let current: HTMLDialogElement | null = null;
-let opener: HTMLElement | null = null;
-function setDialog(el: unknown) {
-    const node = el instanceof HTMLDialogElement ? el : null;
-    if (node === current) return;
-    if (current) {
-        const old = current;
-        if (old.open) {
-            if (typeof old.close === "function") old.close();
-            else old.removeAttribute("open");
-        }
-        if (opener && opener !== document.body && opener.isConnected) opener.focus();
-        opener = null;
-    }
-    current = node;
-    if (!node) return;
-    opener = document.activeElement as HTMLElement | null;
-    // showModal() throws on a dialog that is not in the document yet (its parent is still being mounted): wait a tick.
-    if (node.isConnected) show(node);
-    else void nextTick(() => current === node && show(node));
-}
-function show(node: HTMLDialogElement) {
-    if (!node.open) {
-        if (typeof node.showModal === "function") node.showModal();
-        else node.setAttribute("open", "");
-    }
-    if (!node.contains(document.activeElement)) node.focus();
-}
+// A real modal, by this catalog's one open-and-focus helper (dialog.ts; tasks.md P50-T31): showModal() puts the
+// <dialog> in the top layer, makes the page behind it inert and traps Tab; focus moves inside on open and returns to
+// the element that had it once the panel closes. A function ref, so it runs as the element mounts and unmounts.
+const setDialog = modalDialogRef();
 
 function oncancel(event: Event) {
     event.preventDefault();

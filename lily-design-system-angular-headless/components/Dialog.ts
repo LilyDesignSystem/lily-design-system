@@ -7,6 +7,7 @@ import {
     inject,
     input,
     model,
+    OnDestroy,
     OnInit,
     PLATFORM_ID,
 } from "@angular/core";
@@ -20,10 +21,12 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
  * FileDialog and TimeoutDialog. With `modal` (the default) it opens with `showModal()`: the top layer, an inert page
  * behind, Tab trapped, and Escape firing `cancel`; otherwise, or where `showModal` is missing (jsdom), with the
  * `open` attribute. Focus moves to the first focusable descendant (as `showModal()` does), else the dialog, and
- * returns to the opener on close. The same logic as the Svelte catalog's Dialog/modal.ts.
+ * returns to the opener on close, or when the component holding it is removed while it is open (a Drawer, Sheet or
+ * SlideOutDrawer renders its dialog only while open, as `[lilyModalDialog]="true"`). The one copy in this catalog
+ * (tasks.md P50-T31); the same logic as the Svelte catalog's Dialog/modal.ts.
  */
 @Directive({ selector: "dialog[lilyModalDialog]", standalone: true })
-export class ModalDialog {
+export class ModalDialog implements OnDestroy {
     readonly lilyModalDialog = input<boolean>(false);
     readonly modal = input<boolean>(true);
     private readonly host = inject<ElementRef<HTMLDialogElement>>(ElementRef);
@@ -51,6 +54,16 @@ export class ModalDialog {
                 if (opener && opener !== document.body && opener.isConnected) opener.focus();
             }
         });
+    }
+
+    ngOnDestroy(): void {
+        const node = this.host.nativeElement;
+        if (!this.browser || !node.open) return;
+        if (typeof node.close === "function") node.close();
+        else node.removeAttribute("open");
+        const opener = this.opener;
+        this.opener = null;
+        if (opener && opener !== document.body && opener.isConnected) opener.focus();
     }
 }
 

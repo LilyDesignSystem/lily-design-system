@@ -1,5 +1,6 @@
-// Show and hide a <dialog> as a real modal (tasks.md P14-T4), shared by dialog, alert-dialog, file-dialog and
-// timeout-dialog; the same logic as the Svelte catalog's Dialog/modal.ts.
+// Show and hide a <dialog> as a real modal (tasks.md P14-T4), shared by dialog, alert-dialog, file-dialog,
+// timeout-dialog, drawer, sheet and slide-out-drawer, the one copy in this catalog (tasks.md P50-T31); the same logic
+// as the Svelte catalog's Dialog/modal.ts.
 //
 // `sync(open, modal)` opens the dialog with showModal() when `modal` (top layer, inert page behind, Tab trapped,
 // Escape firing `cancel`), else with the `open` attribute, which is also the fallback where showModal is missing
