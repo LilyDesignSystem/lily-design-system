@@ -35,7 +35,22 @@ import {
     toClipboardText,
     type ExportFormat,
 } from "./export-data.js";
-import { highlightSegments, matchesSearch } from "./search-text.js";
+import { highlightSegments } from "./search-text.js";
+import {
+    applyOptimistic,
+    cellKey,
+    groupByColumn,
+    groupCells,
+    isMoveRefused,
+    layoutSlots,
+    moveTargets as moveTargetsFor,
+    movingGroup as movingGroupFor,
+    pushUndo,
+    reorderColumns,
+    revealOffset,
+    viewByColumn,
+    windowSlots,
+} from "./kanban-board-layout.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { gridMove, pageStepFor } from "./grid-navigation.js";
 import {
@@ -955,16 +970,7 @@ export class KanbanBoard extends HTMLElement {
 
     /** Every card per column, optimistic moves applied (counts and WIP limits use this). */
     #allByColumn(): Map<string, KanbanCard[]> {
-        const map = new Map<string, KanbanCard[]>();
-        for (const column of this.#ordered()) map.set(column.id, []);
-        for (const card of this.#cards) {
-            const effective =
-                card.id in this.#optimistic
-                    ? { ...card, columnId: this.#optimistic[card.id] }
-                    : card;
-            map.get(effective.columnId)?.push(effective);
-        }
-        return map;
+        return groupByColumn(this.#ordered(), applyOptimistic(this.#cards, this.#optimistic));
     }
 
     /** What the grid shows: the filtered, searched, sorted view. */
@@ -981,13 +987,12 @@ export class KanbanBoard extends HTMLElement {
                     ...(c.badges ?? []),
                     ...this.#resolvedFields.map((f) => fieldText(f, c.values)),
                 ].join(" "));
-        for (const [id, list] of this.#allByColumn()) {
-            let shown = this.#filter ? list.filter(this.#filter) : list.slice();
-            if (searching) shown = shown.filter((c) => matchesSearch(text(c), query));
-            if (this.#compare) shown = shown.sort(this.#compare);
-            map.set(id, shown);
-        }
-        return map;
+        return viewByColumn(this.#allByColumn(), {
+            filter: this.#filter,
+            search: query,
+            text,
+            compare: this.#compare,
+        });
     }
 
     #isEmptyColumn(column: KanbanColumn, cardsByColumn: Map<string, KanbanCard[]>): boolean {
@@ -1005,39 +1010,19 @@ export class KanbanBoard extends HTMLElement {
     #layout(): Layout {
         const cardsByColumn = this.#cardsByColumn();
         const hasLanes = !!this.#lanes && this.#lanes.length > 0;
-        const cell = new Map<string, KanbanCard[]>();
-        for (const [colId, list] of cardsByColumn) {
-            for (const card of list) {
-                const key = `${colId}\u0000${this.#laneOf(card)}`;
-                const group = cell.get(key);
-                if (group) group.push(card);
-                else cell.set(key, [card]);
-            }
-        }
-        const slots: Slot[] = [];
-        const bands: KanbanLane[] = hasLanes ? this.#lanes! : [{ id: "", title: "" }];
-        let rowIndex = 0;
-        for (const lane of bands) {
-            if (hasLanes) slots.push({ kind: "lane", lane });
-            // A collapsed lane keeps its header and shows no card rows.
-            if (hasLanes && this.#collapsedLanes.includes(lane.id)) continue;
-            let rows = 0;
-            for (const column of this.#ordered()) {
-                if (this.#collapsed.includes(column.id)) continue;
-                rows = Math.max(rows, cell.get(`${column.id}\u0000${lane.id}`)?.length ?? 0);
-            }
-            // A lane keeps at least one row so a card can be dropped into it; without lanes a row exists for an
-            // empty column's message even when no column has a card to show.
-            if (hasLanes) rows = Math.max(rows, 1);
-            else if (
-                rows === 0 &&
-                this.#labels.emptyColumn &&
-                this.#ordered().some((c) => this.#isEmptyColumn(c, cardsByColumn))
-            )
-                rows = 1;
-            for (let laneRow = 0; laneRow < rows; laneRow++)
-                slots.push({ kind: "row", rowIndex: rowIndex++, laneId: lane.id, laneRow });
-        }
+        const cell = groupCells(cardsByColumn, (card: KanbanCard) => this.#laneOf(card));
+        // A collapsed lane keeps its header and shows no card rows; a lane keeps at least one row so a card can be
+        // dropped into it; without lanes a row exists for an empty column's message even when no column has a card.
+        const slots: Slot[] = layoutSlots({
+            lanes: hasLanes ? this.#lanes! : [],
+            columnIds: this.#ordered().map((c) => c.id),
+            collapsedLanes: this.#collapsedLanes,
+            collapsedColumns: this.#collapsed,
+            cells: cell,
+            keepEmptyRow:
+                !!this.#labels.emptyColumn &&
+                this.#ordered().some((c) => this.#isEmptyColumn(c, cardsByColumn)),
+        });
         const rows = slots.filter((x): x is Extract<Slot, { kind: "row" }> => x.kind === "row");
         const slotIndexByRow = new Map<number, number>();
         slots.forEach((x, i) => {
@@ -1050,26 +1035,18 @@ export class KanbanBoard extends HTMLElement {
         const column = this.#ordered()[colIndex];
         const slot = layout.rows[rowIndex];
         if (!column || !slot || this.#collapsed.includes(column.id)) return undefined;
-        return layout.cell.get(`${column.id}\u0000${slot.laneId}`)?.[slot.laneRow];
+        return layout.cell.get(cellKey(column.id, slot.laneId))?.[slot.laneRow];
     }
 
     /** The slot indices to render: the window in view, plus the roving tab stop's row (everything without `virtualize`). */
     #windowIndices(layout: Layout): number[] {
         const v = this.#virtualize;
-        const all = layout.slots;
-        if (!v) return all.map((_, i) => i);
-        const overscan = v.overscan ?? 3;
-        const start = Math.max(0, Math.floor(this.#scrollTop / v.rowHeight) - overscan);
-        const end = Math.min(
-            all.length,
-            Math.ceil((this.#scrollTop + v.height) / v.rowHeight) + overscan,
-        );
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        const active =
-            layout.slotIndexByRow.get(Math.min(this.#focusedRow, layout.maxRows - 1)) ?? -1;
-        if (active >= 0) indices.add(active);
-        return [...indices].sort((a, b) => a - b);
+        return windowSlots(
+            layout.slots.length,
+            () => layout.slotIndexByRow.get(Math.min(this.#focusedRow, layout.maxRows - 1)) ?? -1,
+            () => this.#scrollTop,
+            v,
+        ).flatMap((item) => (item.kind === "slot" ? [item.index] : []));
     }
 
     /** Bring a row into the scroll area (virtualized boards render only what is in view). */
@@ -1078,11 +1055,7 @@ export class KanbanBoard extends HTMLElement {
         if (!v) return;
         const slotIndex = layout.slotIndexByRow.get(rowIndex) ?? -1;
         if (slotIndex < 0) return;
-        const top = slotIndex * v.rowHeight;
-        let next = this.#scrollTop;
-        if (top < this.#scrollTop) next = top;
-        else if (top + v.rowHeight > this.#scrollTop + v.height)
-            next = top + v.rowHeight - v.height;
+        const next = revealOffset(slotIndex, this.#scrollTop, v);
         if (next === this.#scrollTop) return;
         this.#scrollTop = next;
         if (this.#scrollEl) this.#scrollEl.scrollTop = next;
@@ -1531,39 +1504,26 @@ export class KanbanBoard extends HTMLElement {
      * it now is, so focus is never left on a node the rebuild removed.
      */
     #isRefused(card: KanbanCard, toColumn: KanbanColumn, extra = 0, toLaneId?: string): boolean {
-        const hasLanes = !!this.#lanes && this.#lanes.length > 0;
-        const laneChange = hasLanes && toLaneId !== undefined && toLaneId !== this.#laneOf(card);
-        if (laneChange && !this.#allowLaneChange) return true;
-        const sameColumn = toColumn.id === card.columnId;
-        if (sameColumn && !laneChange) return false;
-        if (
-            !sameColumn &&
-            this.#allowedColumns &&
-            !this.#allowedColumns(card).includes(toColumn.id)
-        )
-            return true;
-        const toLane = hasLanes
-            ? this.#lanes!.find((l) => l.id === (toLaneId ?? this.#laneOf(card)))
-            : undefined;
-        if (this.#canMove && !this.#canMove(card, toColumn, toLane)) return true;
-        return (
-            !sameColumn &&
-            !!toColumn.strictLimit &&
-            toColumn.wipLimit != null &&
-            (this.#allByColumn().get(toColumn.id)?.length ?? 0) + extra >= toColumn.wipLimit
-        );
+        return isMoveRefused(card, toColumn, {
+            lanes: this.#lanes ?? [],
+            laneOf: (c) => this.#laneOf(c),
+            countIn: (id) => this.#allByColumn().get(id)?.length ?? 0,
+            extra,
+            toLaneId,
+            allowLaneChange: this.#allowLaneChange,
+            allowedColumns: this.#allowedColumns,
+            canMove: this.#canMove,
+        });
     }
 
     /** The columns the move menu offers for `card`: its own, and the ones it may move to. */
     #moveTargets(card: KanbanCard): KanbanColumn[] {
-        if (!this.#allowedColumns) return this.#ordered();
-        const allowed = this.#allowedColumns(card);
-        return this.#ordered().filter((c) => c.id === card.columnId || allowed.includes(c.id));
+        return moveTargetsFor(card, this.#ordered(), this.#allowedColumns);
     }
 
     #recordUndo(group: UndoStep[]): void {
         if (!this.#undoable || group.length === 0) return;
-        this.#undoStack = [...this.#undoStack.slice(-49), group];
+        this.#undoStack = pushUndo(this.#undoStack, group);
         this.#syncUndo();
     }
 
@@ -1670,10 +1630,9 @@ export class KanbanBoard extends HTMLElement {
 
     /** The cards that move when `card` moves: the whole selection when `card` is in it, else just `card`. */
     #movingGroup(card: KanbanCard): KanbanCard[] {
-        if (!this.#selectable || !this.#selected.includes(card.id) || this.#selected.length < 2)
-            return [card];
+        // Column order, then card order within a column.
         const all = [...this.#allByColumn().values()].flat();
-        return all.filter((c) => this.#selected.includes(c.id));
+        return movingGroupFor(card, all, new Set(this.#selected), !!this.#selectable);
     }
 
     async #moveGroup(group: KanbanCard[], toColumn: KanbanColumn): Promise<void> {
@@ -1933,11 +1892,13 @@ export class KanbanBoard extends HTMLElement {
     // ---- Column reordering ----
 
     #moveColumnTo(columnId: string, toIndex: number): boolean {
-        const ids = this.#ordered().map((c) => c.id);
-        const from = ids.indexOf(columnId);
-        const to = Math.min(Math.max(toIndex, 0), ids.length - 1);
-        if (from === -1 || from === to) return false;
-        ids.splice(to, 0, ...ids.splice(from, 1));
+        const moved = reorderColumns(
+            this.#ordered().map((c) => c.id),
+            columnId,
+            toIndex,
+        );
+        if (!moved) return false;
+        const { ids, to } = moved;
         this.#columnOrder = ids;
         this.#onColumnOrderChange?.([...ids]);
         this.dispatchEvent(
@@ -2011,7 +1972,7 @@ export class KanbanBoard extends HTMLElement {
         const dropLane = hasLanes && slot ? slot.laneId : undefined;
         const shown =
             (slot
-                ? layout.cell.get(`${column.id}\u0000${slot.laneId}`)
+                ? layout.cell.get(cellKey(column.id, slot.laneId))
                 : layout.cardsByColumn.get(column.id)) ?? [];
         const overCard = slot ? shown[slot.laneRow] : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
@@ -2094,7 +2055,7 @@ export class KanbanBoard extends HTMLElement {
         const slot = layout.rows[this.#focusedRow];
         const total =
             (slot
-                ? layout.cell.get(`${card.columnId}\u0000${slot.laneId}`)
+                ? layout.cell.get(cellKey(card.columnId, slot.laneId))
                 : layout.cardsByColumn.get(card.columnId)
             )?.length ?? 0;
         const laneRow = slot ? slot.laneRow : this.#focusedRow;
@@ -2512,8 +2473,7 @@ export class KanbanBoard extends HTMLElement {
                 if (this.#labels.laneCount) {
                     let laneCards = 0;
                     for (const column of this.#ordered())
-                        laneCards +=
-                            layout.cell.get(`${column.id}\u0000${item.lane.id}`)?.length ?? 0;
+                        laneCards += layout.cell.get(cellKey(column.id, item.lane.id))?.length ?? 0;
                     const laneCountEl = document.createElement("span");
                     laneCountEl.className = "kanban-board-lane-count";
                     laneCountEl.textContent = this.#labels.laneCount(item.lane, laneCards);

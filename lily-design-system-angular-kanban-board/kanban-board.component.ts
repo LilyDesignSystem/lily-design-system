@@ -38,7 +38,22 @@ import {
     toClipboardText,
     type ExportFormat,
 } from "./export-data";
-import { highlightSegments, matchesSearch } from "./search-text";
+import { highlightSegments } from "./search-text";
+import {
+    applyOptimistic,
+    cellKey,
+    groupByColumn,
+    groupCells,
+    isMoveRefused,
+    layoutSlots,
+    moveTargets as moveTargetsFor,
+    movingGroup as movingGroupFor,
+    pushUndo,
+    reorderColumns,
+    revealOffset,
+    viewByColumn,
+    windowSlots,
+} from "./kanban-board-layout";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import {
@@ -897,17 +912,9 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
             .map((x) => x.c);
     });
 
-    protected readonly cardsByColumn = computed(() => {
-        const map = new Map<string, KanbanCard[]>();
-        const optimistic = this.optimistic();
-        for (const column of this.orderedColumns()) map.set(column.id, []);
-        for (const card of this.cards()) {
-            const effective =
-                card.id in optimistic ? { ...card, columnId: optimistic[card.id] } : card;
-            map.get(effective.columnId)?.push(effective);
-        }
-        return map;
-    });
+    protected readonly cardsByColumn = computed(() =>
+        groupByColumn(this.orderedColumns(), this.effectiveCards()),
+    );
 
     // What the grid shows: the filtered, sorted view. Counts and WIP limits use `cardsByColumn` (every card).
     protected readonly shownByColumn = computed(() => {
@@ -925,21 +932,12 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
                     ...(c.badges ?? []),
                     ...this.resolvedFields().map((f) => fieldTextOf(f, c.values)),
                 ].join(" "));
-        for (const [id, list] of this.cardsByColumn()) {
-            let shown = filter ? list.filter(filter) : list.slice();
-            if (searching) shown = shown.filter((c) => matchesSearch(text(c), query));
-            if (compare) shown = shown.sort(compare);
-            map.set(id, shown);
-        }
-        return map;
+        return viewByColumn(this.cardsByColumn(), { filter, search: query, text, compare });
     });
 
-    protected readonly effectiveCards = computed(() => {
-        const optimistic = this.optimistic();
-        return this.cards().map((c) =>
-            c.id in optimistic ? { ...c, columnId: optimistic[c.id] } : c,
-        );
-    });
+    protected readonly effectiveCards = computed(() =>
+        applyOptimistic(this.cards(), this.optimistic()),
+    );
 
     protected hiddenCountFor(columnId: string): number {
         return this.cardCountFor(columnId) - (this.shownByColumn().get(columnId)?.length ?? 0);
@@ -979,7 +977,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
     protected laneCardCount(laneId: string): number {
         let n = 0;
         for (const column of this.orderedColumns())
-            n += this.cellCards().get(`${column.id}\u0000${laneId}`)?.length ?? 0;
+            n += this.cellCards().get(cellKey(column.id, laneId))?.length ?? 0;
         return n;
     }
 
@@ -988,57 +986,27 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
     private laneOf(card: KanbanCard): string {
         return this.hasLanes() ? (card.laneId ?? this.lanes()![0].id) : "";
     }
-    private readonly cellCards = computed(() => {
-        const map = new Map<string, KanbanCard[]>();
-        for (const [colId, list] of this.shownByColumn()) {
-            for (const card of list) {
-                const key = `${colId}\u0000${this.laneOf(card)}`;
-                const group = map.get(key);
-                if (group) group.push(card);
-                else map.set(key, [card]);
-            }
-        }
-        return map;
-    });
-    protected readonly slots = computed<RenderItem[]>(() => {
-        const out: RenderItem[] = [];
-        const lanes = this.lanes();
-        const bands: KanbanLane[] = this.hasLanes() ? lanes! : [{ id: "", title: "" }];
-        let rowIndex = 0;
-        for (const lane of bands) {
-            if (this.hasLanes()) out.push({ kind: "lane", lane, key: `lane:${lane.id}` });
-            // A collapsed lane keeps its header and shows no card rows.
-            if (this.hasLanes() && this.isLaneCollapsed(lane.id)) continue;
-            let rows = 0;
-            for (const column of this.orderedColumns()) {
-                if (this.isCollapsed(column.id)) continue;
-                rows = Math.max(
-                    rows,
-                    this.cellCards().get(`${column.id}\u0000${lane.id}`)?.length ?? 0,
-                );
-            }
-            // A lane keeps at least one row so a card can be dropped into it; without lanes a row exists for an
-            // empty column's message even when no column has a card to show.
-            if (this.hasLanes()) rows = Math.max(rows, 1);
-            else if (
-                rows === 0 &&
-                this.labels().emptyColumn &&
-                this.orderedColumns().some((c) => this.isEmptyColumn(c))
-            )
-                rows = 1;
-            for (let laneRow = 0; laneRow < rows; laneRow++) {
-                out.push({
-                    kind: "row",
-                    rowIndex,
-                    laneId: lane.id,
-                    laneRow,
-                    key: `row:${rowIndex}`,
-                });
-                rowIndex++;
-            }
-        }
-        return out;
-    });
+    private readonly cellCards = computed(() =>
+        groupCells(this.shownByColumn(), (card: KanbanCard) => this.laneOf(card)),
+    );
+    // A collapsed lane keeps its header and shows no card rows; a lane keeps at least one row so a card can be dropped
+    // into it; without lanes a row exists for an empty column's message even when no column has a card to show.
+    protected readonly slots = computed<RenderItem[]>(() =>
+        layoutSlots({
+            lanes: this.hasLanes() ? this.lanes()! : [],
+            columnIds: this.orderedColumns().map((c) => c.id),
+            collapsedLanes: this.collapsedLanes(),
+            collapsedColumns: this.collapsedColumns(),
+            cells: this.cellCards(),
+            keepEmptyRow:
+                !!this.labels().emptyColumn &&
+                this.orderedColumns().some((c) => this.isEmptyColumn(c)),
+        }).map((slot): RenderItem =>
+            slot.kind === "lane"
+                ? { ...slot, key: `lane:${slot.lane.id}` }
+                : { ...slot, key: `row:${slot.rowIndex}` },
+        ),
+    );
     private readonly rowSlots = computed(() =>
         this.slots().filter((x): x is Extract<RenderItem, { kind: "row" }> => x.kind === "row"),
     );
@@ -1064,38 +1032,15 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
     protected slotIndexOfRow(rowIndex: number): number {
         return this.slotIndexByRow().get(rowIndex) ?? -1;
     }
+    // The roving tab stop's row always renders, so the grid never leaves the tab order.
     protected readonly renderItems = computed<RenderItem[]>(() => {
         const all = this.slots();
-        const v = this.virtualize();
-        if (!v) return all;
-        const overscan = v.overscan ?? 3;
-        const top = this.scrollTop();
-        const start = Math.max(0, Math.floor(top / v.rowHeight) - overscan);
-        const end = Math.min(all.length, Math.ceil((top + v.height) / v.rowHeight) + overscan);
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        // The roving tab stop's row always renders, so the grid never leaves the tab order.
-        const active = this.slotIndexOfRow(this.activeRow());
-        if (active >= 0) indices.add(active);
-        const out: RenderItem[] = [];
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                out.push({
-                    kind: "spacer",
-                    height: (index - previous - 1) * v.rowHeight,
-                    key: `spacer:${previous}`,
-                });
-            out.push(all[index]);
-            previous = index;
-        }
-        if (all.length - 1 - previous > 0)
-            out.push({
-                kind: "spacer",
-                height: (all.length - 1 - previous) * v.rowHeight,
-                key: `spacer:${previous}`,
-            });
-        return out;
+        return windowSlots(
+            all.length,
+            () => this.slotIndexOfRow(this.activeRow()),
+            () => this.scrollTop(),
+            this.virtualize(),
+        ).map((item) => (item.kind === "spacer" ? item : all[item.index]));
     });
 
     protected onScroll(event: Event): void {
@@ -1108,11 +1053,8 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         if (!v) return;
         const slotIndex = this.slotIndexOfRow(rowIndex);
         if (slotIndex < 0) return;
-        const top = slotIndex * v.rowHeight;
         const current = this.scrollTop();
-        let next = current;
-        if (top < current) next = top;
-        else if (top + v.rowHeight > current + v.height) next = top + v.rowHeight - v.height;
+        const next = revealOffset(slotIndex, current, v);
         if (next !== current) {
             this.scrollTop.set(next);
             const el = this.scrollRef()?.nativeElement;
@@ -1132,7 +1074,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         const column = this.orderedColumns()[colIndex];
         const slot = this.rowSlots()[rowIndex];
         if (!column || !slot || this.isCollapsed(column.id)) return undefined;
-        return this.cellCards().get(`${column.id}\u0000${slot.laneId}`)?.[slot.laneRow];
+        return this.cellCards().get(cellKey(column.id, slot.laneId))?.[slot.laneRow];
     }
 
     protected isFocused(rowIndex: number, colIndex: number): boolean {
@@ -1482,37 +1424,26 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         extra = 0,
         toLaneId?: string,
     ): boolean {
-        const laneChange =
-            this.hasLanes() && toLaneId !== undefined && toLaneId !== this.laneOf(card);
-        if (laneChange && !this.allowLaneChange()) return true;
-        const sameColumn = toColumn.id === card.columnId;
-        if (sameColumn && !laneChange) return false;
-        const allowed = this.allowedColumns();
-        if (!sameColumn && allowed && !allowed(card).includes(toColumn.id)) return true;
-        const toLane = this.hasLanes()
-            ? this.lanes()!.find((l) => l.id === (toLaneId ?? this.laneOf(card)))
-            : undefined;
-        const canMove = this.canMove();
-        if (canMove && !canMove(card, toColumn, toLane)) return true;
-        return (
-            !sameColumn &&
-            !!toColumn.strictLimit &&
-            toColumn.wipLimit != null &&
-            this.cardCountFor(toColumn.id) + extra >= toColumn.wipLimit
-        );
+        return isMoveRefused(card, toColumn, {
+            lanes: this.hasLanes() ? this.lanes()! : [],
+            laneOf: (c) => this.laneOf(c),
+            countIn: (id) => this.cardCountFor(id),
+            extra,
+            toLaneId,
+            allowLaneChange: this.allowLaneChange(),
+            allowedColumns: this.allowedColumns(),
+            canMove: this.canMove(),
+        });
     }
 
     /** The columns the move menu offers for `card`: its own, and the ones it may move to. */
     protected moveTargets(card: KanbanCard): KanbanColumn[] {
-        const allowed = this.allowedColumns();
-        if (!allowed) return this.orderedColumns();
-        const ids = allowed(card);
-        return this.orderedColumns().filter((c) => c.id === card.columnId || ids.includes(c.id));
+        return moveTargetsFor(card, this.orderedColumns(), this.allowedColumns());
     }
 
     private recordUndo(group: UndoStep[]): void {
         if (!this.undoable() || group.length === 0) return;
-        this.undoStack.update((stack) => [...stack.slice(-49), group]);
+        this.undoStack.update((stack) => pushUndo(stack, group));
     }
 
     /** Resolves true when the move went through (no handler, a synchronous one, or a promise that resolved). */
@@ -1583,9 +1514,12 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
 
     /** The cards that move when `card` moves: the whole selection when `card` is in it, else just `card`. */
     private movingGroup(card: KanbanCard): KanbanCard[] {
-        if (!this.selectable() || !this.isSelected(card.id) || this.selected().length < 2)
-            return [card];
-        return this.effectiveCards().filter((c) => this.isSelected(c.id));
+        return movingGroupFor(
+            card,
+            this.effectiveCards(),
+            new Set(this.selected()),
+            this.selectable(),
+        );
     }
 
     private async moveGroup(group: KanbanCard[], toColumn: KanbanColumn): Promise<void> {
@@ -1772,11 +1706,13 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
 
     // ---- Column reordering ----
     private moveColumnTo(columnId: string, toIndex: number): boolean {
-        const ids = this.orderedColumns().map((c) => c.id);
-        const from = ids.indexOf(columnId);
-        const to = Math.min(Math.max(toIndex, 0), ids.length - 1);
-        if (from === -1 || from === to) return false;
-        ids.splice(to, 0, ...ids.splice(from, 1));
+        const moved = reorderColumns(
+            this.orderedColumns().map((c) => c.id),
+            columnId,
+            toIndex,
+        );
+        if (!moved) return false;
+        const { ids, to } = moved;
         this.columnOrder.set(ids);
         const column = this.columns().find((c) => c.id === columnId);
         if (column)
@@ -1849,7 +1785,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         const dropLane = this.hasLanes() && slot ? slot.laneId : undefined;
         const shown =
             (slot
-                ? this.cellCards().get(`${column.id}\u0000${slot.laneId}`)
+                ? this.cellCards().get(cellKey(column.id, slot.laneId))
                 : this.shownByColumn().get(column.id)) ?? [];
         const overCard = slot ? shown[slot.laneRow] : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
@@ -1917,7 +1853,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         const slot = this.rowSlots()[this.activeRow()];
         const total =
             (slot
-                ? this.cellCards().get(`${card.columnId}\u0000${slot.laneId}`)
+                ? this.cellCards().get(cellKey(card.columnId, slot.laneId))
                 : this.shownByColumn().get(card.columnId)
             )?.length ?? 0;
         const laneRow = slot ? slot.laneRow : this.activeRow();
