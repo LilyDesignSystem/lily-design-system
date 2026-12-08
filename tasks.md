@@ -3239,7 +3239,7 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       to the real repository (`core.bare`, a test `user.name` and `user.email`, `commit.gpgsign` off). The config was
       restored; the hook and the three tests that make repositories now drop git's local variables, and
       `commit-if-green.test` runs itself against a decoy to prove it.
-- [ ] **P66-T3 Update the examples to use the new drill-nav.** Where an example app has a drawer or deep navigation, show it
+- [x] **P66-T3 Update the examples to use the new drill-nav.** Where an example app has a drawer or deep navigation, show it
       built with `drill-nav` (the SvelteKit app first, then the others), with the themes sliding the levels (mirrored for
       right-to-left, immediate with reduced motion). Verify: each app's tests, and an end-to-end test of the drawer.
       2026-12-05: the themes are done (a shared "Drill navigation" section in all 65, pinned by `bin/check-theme`) and checked on
@@ -3247,6 +3247,8 @@ The user's request of 2026-12-05: a drawer menu whose submenus slide the drawer,
       2026-12-05: React, Vue and Angular have the page, with a browser test and axe. Solid waits: its example app installs the
       published `@lilydesignsystem/solid-headless` 0.1.1, which has no drill-nav, so add the page after the next publish.
       2026-12-05: HTML, Nunjucks, Alpine and Blazor have it too, with the same tests. Left: Solid only, after the next publish.
+      Done 2026-12-08: Solid has `/nest-nav` on solid-headless 0.7.0 (`next`), with the same nest-nav and theme specs
+      (tasks.md P70-T2, commit 3519ff635).
 - [ ] **P66-T4 Swift, Kotlin and MAUI (maintainer decision).** The native apps have their own navigation stacks: decide whether
       they get components of these names.
 - [ ] **P66-T5 Screen readers (needs a person).** VoiceOver and NVDA on the drawer: what is announced when a level opens.
