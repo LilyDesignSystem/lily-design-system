@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Tools: `bin/publish-helpers` and `bin/publish-headless` ask the registry first and skip a version it already has, so a package published without trusted publishing (npm answers ENEEDAUTH, not "cannot publish over") no longer aborts a release; it stopped the P48-T14b npm run before anything was published.
 - Examples: the eight web example apps with header pickers name them from the English label pack (Themes, Locales, Text Sizes) through `pickerBarLabels` and `LocaleTranslations.PickerLabels`, instead of hand-written words; the static HTML pages are checked against the pack. The docs site's health-care, EMR and Svelte demo shells do the same (tasks.md P41-T9).
 - Examples: the SvelteKit app's `/rail-navigation` is now `/rail-nav`, beside `/nest-nav`, and a new `/tree-nav` shows a handbook as a tree with one Tab stop (tasks.md P70-T1).
 - Release (next): the text-size, locale, motion and time-zone pickers in the eight npm catalogs (32 packages, each a minor) and the four Blazor ones on NuGet, which store nothing on a first visit until the person chooses (tasks.md P48-T14b). The React, Solid, Vue, Angular, HTML and Web Components ones also take their headless library as a peer dependency (P50-T34). The picker-bars accept both the old and the new minors until the pickers are on npm, then follow in their own release; `bin/check-package-metadata` now reads a `||` range.

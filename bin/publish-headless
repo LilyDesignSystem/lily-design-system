@@ -136,6 +136,16 @@ ensure_installed() {
 # --skip-duplicate below; every other failure aborts.
 publish_npm_package_inner() {
   dir="$1"
+  # Ask the registry first: a version already there is skipped before `npm publish` runs (2026-12-08, run 48032758415).
+  # npm says "You cannot publish over..." for a package it lets this workflow publish, but for one whose trusted
+  # publishing is not set up (svelte-color-picker 0.1.0, published by hand) it answers ENEEDAUTH instead, which the
+  # check below took for a real failure and aborted the whole release on a package with nothing to publish.
+  name="$(cd "$dir" && node -p 'require("./package.json").name')"
+  version="$(cd "$dir" && node -p 'require("./package.json").version')"
+  if [ "$(npm view "$name@$version" version 2>/dev/null || true)" = "$version" ]; then
+    echo "    ($name@$version is already published -- skipped, same as NuGet --skip-duplicate)"
+    return 0
+  fi
   if output="$(cd "$dir" && npm publish --access public $TAG_ARGS $DRY 2>&1)"; then
     printf '%s\n' "$output"
     return 0
