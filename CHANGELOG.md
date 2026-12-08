@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Tools: `bin/check-package-sizes` measures the Angular packages from `dist/`, the tarball that is published, not their source folder; `package-sizes.tsv` re-recorded for all 22 (tasks.md P50-T35).
 - Tools: `bin/publish-helpers` and `bin/publish-headless` ask the registry first and skip a version it already has, so a package published without trusted publishing (npm answers ENEEDAUTH, not "cannot publish over") no longer aborts a release; it stopped the P48-T14b npm run before anything was published.
 - Examples: the eight web example apps with header pickers name them from the English label pack (Themes, Locales, Text Sizes) through `pickerBarLabels` and `LocaleTranslations.PickerLabels`, instead of hand-written words; the static HTML pages are checked against the pack. The docs site's health-care, EMR and Svelte demo shells do the same (tasks.md P41-T9).
 - Examples: the SvelteKit app's `/rail-navigation` is now `/rail-nav`, beside `/nest-nav`, and a new `/tree-nav` shows a handbook as a tree with one Tab stop (tasks.md P70-T1).

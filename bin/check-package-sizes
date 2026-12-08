@@ -8,7 +8,8 @@
 // dist/) is skipped, not failed, so the check runs where the packages were just built (bin/ci's consumer-smoke job).
 //
 // It also fails on a development file in what would be published (a test, benchmark, story, test helper or test runner
-// setting; tasks.md P50-T32). A package published from dist/ (Angular) has its dist/ checked instead of its folder.
+// setting; tasks.md P50-T32). A package published from dist/ (Angular: ng-packagr writes the published package.json into
+// dist/) is packed from dist/, the tarball that is published, and skipped until dist/ is built (tasks.md P50-T35).
 //
 // Usage: bin/check-package-sizes [--update]
 "use strict";
@@ -23,12 +24,6 @@ const GROWTH = 0.1;
 const SLACK = 2048;
 const DEV_FILE =
     /(\.(test|spec|bench|stories)\.|(^|\/)(e2e-port|test-act|test-utils|vitest[.-]|playwright\.)|TestHost\.)[^/]*$/;
-const walk = (dir) =>
-    fs
-        .readdirSync(dir, { withFileTypes: true })
-        .flatMap((e) =>
-            e.isDirectory() ? walk(path.join(dir, e.name)).map((f) => `${e.name}/${f}`) : [e.name],
-        );
 const update = process.argv.includes("--update");
 
 const packages = [];
@@ -45,8 +40,10 @@ for (const dir of fs
     packages.push({
         dir,
         name: p.name,
-        fromDist,
-        built: !needsDist || fs.existsSync(path.join(top, dir, "dist")),
+        packDir: fromDist ? path.join(dir, "dist") : dir,
+        built: fromDist
+            ? fs.existsSync(path.join(top, dir, "dist", "package.json"))
+            : !needsDist || fs.existsSync(path.join(top, dir, "dist")),
     });
 }
 
@@ -85,7 +82,7 @@ const pack = (dir) =>
         Array.from({ length: 8 }, async () => {
             while (queue.length) {
                 const p = queue.shift();
-                const m = await pack(p.dir);
+                const m = await pack(p.packDir);
                 if (m) measured.set(p.name, m);
                 else skipped.push(p.name);
             }
@@ -111,10 +108,7 @@ const pack = (dir) =>
 
     const failures = [];
     for (const [name, m] of measured) {
-        const p = packages.find((x) => x.name === name);
-        const dist = path.join(top, p.dir, "dist");
-        const shipped = !p.fromDist ? m.files : fs.existsSync(dist) ? walk(dist) : [];
-        const dev = shipped.filter((f) => DEV_FILE.test(f));
+        const dev = m.files.filter((f) => DEV_FILE.test(f));
         if (dev.length)
             failures.push(
                 `${name}: would publish development files: ${dev.slice(0, 4).join(", ")}`,

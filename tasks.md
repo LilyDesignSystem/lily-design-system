@@ -2651,9 +2651,13 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       `>=floor <1.0.0`, as P11-T2 did for Svelte; tested against the current versions. `bin/check-package-metadata` fails
       on a headless `dependencies` entry or a range that leaves out the version here.)_ **Published versions keep the old
       ranges until the helpers are next released, which is a person's step; each release wants a CHANGELOG line.**
-- [ ] **P50-T35 Measure Angular's published size.** Angular packages are published from `dist/`, but
+- [x] **P50-T35 Measure Angular's published size.** Angular packages are published from `dist/`, but
       `bin/check-package-sizes` packs their source folder, so `package-sizes.tsv` records the wrong thing for them (its
       development-file check does read `dist/`). Verify: the recorded size is that of the tarball that is published.
+      _(2026-12-08: done. A package with `ng-package.json` is packed from `dist/` and skipped until `dist/` holds its
+      package.json; the 22 rows were re-recorded from fresh builds (the source folders packed 2 to 8 times larger, the
+      tarball included TypeScript sources and tests). Checked against npm: angular-link-picker 0.2.2 unpacks to 53,267
+      bytes on npm and 53,345 here, angular-theme-picker 0.6.0 to 136,348 and 136,357.)_
 - [ ] **P50-T31 Finish the dialog consolidation.** Run the `dialog` contract on Nunjucks, Blazor and `timeout-dialog` in every
       catalog, and make the copies of the open-and-focus helper (`modal.ts`, `useModalDialog`, `modalDialogRef`,
       `ModalDialog`, `ModalDialogState`, `ModalDialogBase`) one shared module where a catalog can take one. Verify: the
