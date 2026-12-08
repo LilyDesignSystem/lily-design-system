@@ -6,6 +6,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import io.github.lilydesignsystem.core.AllergyListStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -290,5 +295,46 @@ class ScreensTest {
         late.answer(a3, 121.0)
         assertEquals(120.0, late.ended)
         assertNull(late.extendedUntil)
+    }
+
+    @Test fun chatReplyStreamsWordByWordAndStopKeepsWhatArrived() {
+        val model = ChatConversationModel()
+        assertEquals(2, model.messages.size)
+        model.draft = "Is it open?"
+        model.send("  Is it open?\n")
+        assertEquals("", model.draft)
+        assertEquals("Is it open?", model.messages.last().text)
+        assertTrue(model.streaming)
+        assertTrue(model.step())
+        assertEquals("This ", model.streamed)
+        assertTrue(model.step())
+        model.finish(stopped = true)
+        assertTrue(!model.streaming)
+        assertEquals(ChatConversationModel.Message(4, ChatConversationModel.Author.Assistant, "This is ", stopped = true), model.messages.last())
+        assertTrue(!model.step())
+        model.send("And Sunday?")
+        while (model.step()) Unit
+        assertEquals(ChatConversationModel.replies[1], model.messages.last().text)
+        assertTrue(!model.messages.last().stopped)
+    }
+
+    @Test fun theChatScreenSendsAndStopsByItsButtons() {
+        val model = ChatConversationModel()
+        rule.mainClock.autoAdvance = false
+        rule.setContent { ChatInterfaceScreen(model) }
+        val frames = { n: Int -> repeat(n) { rule.mainClock.advanceTimeByFrame() } }
+        frames(2)
+        rule.onAllNodesWithText("opening_hours").onFirst().assertExists()
+        model.draft = "Is it open?"
+        frames(2)
+        rule.onAllNodesWithText("Send").onFirst().performClick()
+        frames(20) // about 320ms: two or three words
+        assertTrue(model.streaming)
+        rule.onAllNodesWithText("Stop").onFirst().performClick()
+        assertTrue("stopped", model.messages.last().stopped)
+        assertTrue("words kept", model.messages.last().text.isNotEmpty())
+        assertTrue(!model.streaming)
+        frames(20)
+        rule.onAllNodesWithText("Stopped before the reply was complete.", useUnmergedTree = true).onFirst().assertExists()
     }
 }

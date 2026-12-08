@@ -426,3 +426,25 @@ import Testing
     #expect(DemoPatients.patient("c9d4")!.medicines[0].route == nil)
     #expect(DemoPatients.patient("t8w3")!.medicines[0].form == "capsule")
 }
+
+@MainActor @Test func chatReplyStreamsWordByWordAndStopKeepsWhatArrived() {
+    let model = ChatConversationModel()
+    #expect(model.messages.count == 2)
+    model.draft = "Is it open?"
+    model.send("  Is it open?\n")
+    #expect(model.draft.isEmpty)
+    #expect(model.messages.last?.text == "Is it open?")
+    #expect(model.streaming)
+    #expect(model.step())
+    #expect(model.streamed == "This ")
+    #expect(model.step())
+    model.finish(stopped: true)
+    #expect(!model.streaming)
+    #expect(model.messages.last == .init(id: 4, author: .assistant, text: "This is ", stopped: true))
+    #expect(!model.step())
+    // The next reply runs to its end and is not marked stopped.
+    model.send("And Sunday?")
+    while model.step() {}
+    #expect(model.messages.last?.text == ChatConversationModel.replies[1])
+    #expect(model.messages.last?.stopped == false)
+}

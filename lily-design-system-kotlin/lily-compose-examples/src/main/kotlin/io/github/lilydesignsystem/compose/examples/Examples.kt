@@ -34,6 +34,18 @@ import io.github.lilydesignsystem.compose.DateField
 import io.github.lilydesignsystem.compose.EnglandNationalHealthServiceNumberInput
 import io.github.lilydesignsystem.compose.EnglandNationalHealthServiceNumberView
 import io.github.lilydesignsystem.compose.Disclosure
+import io.github.lilydesignsystem.compose.ChatComposer
+import io.github.lilydesignsystem.compose.ChatList
+import io.github.lilydesignsystem.compose.ChatListItem
+import io.github.lilydesignsystem.compose.ChatMessage
+import io.github.lilydesignsystem.compose.StreamingText
+import io.github.lilydesignsystem.compose.ToolCall
+import io.github.lilydesignsystem.compose.ToolCallError
+import io.github.lilydesignsystem.compose.ToolCallInput
+import io.github.lilydesignsystem.compose.ToolCallName
+import io.github.lilydesignsystem.compose.ToolCallOutput
+import io.github.lilydesignsystem.compose.ToolCallState
+import io.github.lilydesignsystem.compose.ToolCallStatus
 import io.github.lilydesignsystem.compose.NestBackButton
 import io.github.lilydesignsystem.compose.QuantityInput
 import io.github.lilydesignsystem.compose.QuantityUnit
@@ -194,6 +206,59 @@ private fun DemoLink(text: String) {
         modifier = Modifier
             .defaultMinSize(minHeight = LilyMinimumTouchTarget)
             .clickable(role = Role.Button) {},
+    )
+}
+
+@Composable
+private fun ChatListExample() {
+    ChatList(label = "Messages") {
+        ChatListItem {
+            ChatMessage(label = "Sam, 10:42") {
+                BasicText("Sam")
+                BasicText("Is the Riverside clinic (invented) open on Saturday?")
+            }
+        }
+        ChatListItem {
+            ChatMessage(label = "Assistant, 10:43") {
+                BasicText("Assistant")
+                BasicText("Yes, from 9:00 to 13:00.")
+            }
+        }
+    }
+}
+
+@Composable
+private fun StreamingTextExample() {
+    var streaming by remember { mutableStateOf(true) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        StreamingText("The clinic is open from 9:00", streaming = streaming, label = "Reply")
+        BasicText(
+            if (streaming) "Finish the reply" else "Stream it again",
+            Modifier.defaultMinSize(minHeight = LilyMinimumTouchTarget).clickable(role = Role.Button) { streaming = !streaming },
+        )
+    }
+}
+
+@Composable
+private fun ToolCallExample() {
+    var open by remember { mutableStateOf(true) }
+    ToolCall(open, { open = it }, state = ToolCallState.Error, summary = {
+        ToolCallName("opening_hours")
+        ToolCallStatus("Failed", state = ToolCallState.Error)
+    }) {
+        ToolCallInput(label = "Input") { BasicText("{ \"day\": \"Saturday\" }", style = TextStyle(fontFamily = FontFamily.Monospace)) }
+        ToolCallOutput(label = "Output") { BasicText("none") }
+        ToolCallError("The opening-hours service did not answer within 10 seconds.")
+    }
+}
+
+@Composable
+private fun ChatComposerExample() {
+    var draft by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    ChatComposer(
+        label = "Message", sendLabel = "Send", stopLabel = "Stop", value = draft, onValueChange = { draft = it },
+        onSend = { draft = ""; busy = true }, onStop = { busy = false }, placeholder = "Ask about a clinic", busy = busy,
     )
 }
 
@@ -551,6 +616,49 @@ public object Examples {
             }
             """.trimIndent(),
         ) { NestNavExample() },
+        Example(
+            "chat-list", "ChatList",
+            "A conversation in order: each ChatListItem holds one ChatMessage, read as one.",
+            """
+            ChatList(label = "Messages") {
+                ChatListItem {
+                    ChatMessage(label = "Sam, 10:42") {
+                        BasicText("Sam")
+                        BasicText("Is the Riverside clinic open on Saturday?")
+                    }
+                }
+            }
+            """.trimIndent(),
+        ) { ChatListExample() },
+        Example(
+            "streaming-text", "StreamingText",
+            "A reply that arrives in pieces, announced once when it settles, never while it moves.",
+            """
+            StreamingText(reply, streaming = streaming, label = "Reply")
+            """.trimIndent(),
+        ) { StreamingTextExample() },
+        Example(
+            "tool-call", "ToolCall",
+            "One call an AI agent made: its name and status in words, its input, output or error.",
+            """
+            ToolCall(open, { open = it }, state = ToolCallState.Error, summary = {
+                ToolCallName("opening_hours")
+                ToolCallStatus("Failed", state = ToolCallState.Error)
+            }) {
+                ToolCallInput(label = "Input") { BasicText(arguments) }
+                ToolCallOutput(label = "Output") { BasicText(result) }
+                ToolCallError("The opening-hours service did not answer within 10 seconds.")
+            }
+            """.trimIndent(),
+        ) { ToolCallExample() },
+        Example(
+            "chat-composer", "ChatComposer",
+            "The message box: Enter on a keyboard sends, Shift+Enter breaks the line, and Send becomes Stop.",
+            """
+            ChatComposer(label = "Message", sendLabel = "Send", stopLabel = "Stop", value = draft,
+                onValueChange = { draft = it }, onSend = ::send, onStop = ::stop, busy = replying)
+            """.trimIndent(),
+        ) { ChatComposerExample() },
     )
 
     /** The examples whose name, slug or summary match [query], with Lily's search folding (case and accents ignored). */

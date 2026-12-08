@@ -24,6 +24,10 @@ public enum ExampleScreens {
             summary: "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart",
             make: { AnyView(BookingChangeScreen()) }),
         ExampleScreen(
+            slug: "chat-interface", title: "Chat interface",
+            summary: "A scripted conversation: a failed tool call in words, a reply announced once it settles, and Stop",
+            make: { AnyView(ChatInterfaceScreen()) }),
+        ExampleScreen(
             slug: "community-visits", title: "Community visits",
             summary: "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them",
             make: { AnyView(CommunityVisitsScreen()) }),

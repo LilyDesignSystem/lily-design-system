@@ -70,9 +70,9 @@ cesko-rodne-cislo-input	lily		lily		Validation, normalisation, grouping, keyboar
 cesko-rodne-cislo-view	lily		lily		Validation, normalisation, grouping, keyboard type and spoken form are Lily's; the platform has none.
 character	none		none		Plain text.
 character-counter	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
-chat-list	lily		lily		Conversation parts with consumer words and deliberate announcements.
-chat-list-item	lily		lily		Conversation parts with consumer words and deliberate announcements.
-chat-message	lily		lily		Conversation parts with consumer words and deliberate announcements.
+chat-list	lily		lily		A conversation in order; the item marked current is selected (2026-12-08, P22-T29).
+chat-list-item	lily		lily		One entry of a chat-list; current is the selected trait or state (2026-12-08, P22-T29).
+chat-message	lily		lily		One message read as one element, with the app's label when given (2026-12-08, P22-T29).
 chat-nav	none		none		Mobile has no landmarks or page navigation of this kind; the system's navigation chrome replaces it.
 check-list	lily		lily		A semantic list whose items say their state in words.
 check-list-item	lily		lily		A semantic list whose items say their state in words.
@@ -613,15 +613,15 @@ candlestick-chart	native	Swift Charts (Chart)	pattern	Canvas inside a figure wit
 composed-chart	native	Swift Charts (Chart)	pattern	Canvas inside a figure with semantics and a data table	Swift Charts has accessibility and Audio Graphs; Compose has no chart library.
 choropleth-chart	native	Swift Charts (Chart)	pattern	Canvas inside a figure with semantics and a data table	Swift Charts has accessibility and Audio Graphs; Compose has no chart library.
 sunburst-chart	native	Swift Charts (Chart)	pattern	Canvas inside a figure with semantics and a data table	Swift Charts has accessibility and Audio Graphs; Compose has no chart library.
-streaming-text	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
-tool-call	lily		lily		Conversation parts with consumer words and deliberate announcements.
+streaming-text	lily		lily		Announced once, politely, when the reply settles, never while it moves (the web's aria-busy) (2026-12-08, P22-T29).
+tool-call	lily		lily		A disclosure with expand and collapse; its state is for the app's styling, its status word says it (2026-12-08, P22-T29).
 tool-call-name	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
 tool-call-status	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
 tool-call-input	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
 tool-call-output	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
-tool-call-error	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
+tool-call-error	lily		lily		The error as an assertive alert, as the web's role="alert" (2026-12-08, P22-T29).
 mark	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
-chat-composer	lily		lily		Lily's contract (semantics, consumer words, worldwide rules) with no platform equivalent.
+chat-composer	lily		lily		One button, send or stop, disabled never hidden; a hardware Return sends and Shift+Return breaks the line, the on-screen keyboard's Return breaks the line (2026-12-08, P22-T29).
 heatmap-chart-with-year-of-days	native	Swift Charts (Chart)	pattern	Canvas inside a figure with semantics and a data table	Swift Charts has accessibility and Audio Graphs; Compose has no chart library.
 middle-truncation	native	.truncationMode(.middle)	native	TextOverflow.MiddleEllipsis	A text modifier; keep the full text as the accessibility label.
 wheel-picker	native	Picker(.wheel)	lily	WheelPicker (lily-compose)	iOS has a wheel; Compose has none.

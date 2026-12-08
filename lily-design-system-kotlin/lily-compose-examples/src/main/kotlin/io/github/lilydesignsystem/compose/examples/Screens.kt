@@ -32,6 +32,7 @@ public object ExampleScreens {
         ExampleScreen("results-inbox", "Results inbox", "Results to review with flags in words, a selection, and bulk actions") { ResultsInboxScreen() },
         ExampleScreen("ward-board", "Ward board", "Bed states in words, one status line for changes, and a read-only snapshot") { WardBoardScreen() },
         ExampleScreen("booking-change", "A booking that changes", "Patient and clerk views of one appointment: a failed move, the original kept, the interpreter apart") { BookingChangeScreen() },
+        ExampleScreen("chat-interface", "Chat interface", "A scripted conversation: a failed tool call in words, a reply announced once it settles, and Stop") { ChatInterfaceScreen() },
         ExampleScreen("community-visits", "Community visits", "Visits recorded offline, each confirmed only by its own receipt, with a clinic correction beside them") { CommunityVisitsScreen() },
         ExampleScreen("fieldwork", "Fieldwork", "An interview queue with each state in words, and a report that counts only what was received") { FieldworkScreen() },
         ExampleScreen("immunization-coverage", "Immunization coverage", "A population indicator with its denominator, four kinds of blank, and suppression kept everywhere") { ImmunizationCoverageScreen() },

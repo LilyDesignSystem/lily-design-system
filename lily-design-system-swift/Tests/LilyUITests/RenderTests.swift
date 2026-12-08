@@ -478,3 +478,62 @@ private struct CustomScoreStyle: EarlyWarningScoreViewStyle {
     #expect(StepList.statuses(count: 3, current: 1) == [.finished, .inProgress, .waiting])
     #expect(StepList.statuses(count: 2, current: -1) == [.waiting, .waiting])
 }
+
+@MainActor @Test func chatPartsRenderEveryState() {
+    #expect(
+        render(
+            ChatList(label: "Conversation") {
+                ChatListItem(current: true) {
+                    ChatMessage(label: "Sam, 10:42: Is the clinic open?") {
+                        Text(verbatim: "Sam")
+                        Text(verbatim: "Is the clinic open?")
+                    }
+                }
+                ChatListItem { ChatMessage { StreamingText("It is open", streaming: true, label: "Assistant") } }
+            }))
+    #expect(render(ChatList { ChatListItem { StreamingText("Done") } }))
+    for state in ToolCallState.allCases {
+        for open in [true, false] {
+            #expect(
+                render(
+                    ToolCall(state: state, isExpanded: .constant(open)) {
+                        ToolCallName("opening_hours")
+                        ToolCallStatus(state.rawValue, state: state)
+                    } content: {
+                        ToolCallInput(label: "Input") { Text(verbatim: "{}") }
+                        ToolCallOutput { Text(verbatim: "{}") }
+                        ToolCallOutput(label: "Output") { Text(verbatim: "{}") }
+                        ToolCallInput { Text(verbatim: "{}") }
+                        ToolCallError("The tool timed out.")
+                    }))
+        }
+    }
+}
+
+@MainActor @Test func chatComposerRendersSendStopAndDisabledAndItsButtonDoesWhatItSays() {
+    var sent: [String] = []
+    var stops = 0
+    for busy in [false, true] {
+        for disabled in [false, true] {
+            #expect(
+                render(
+                    ChatComposer(
+                        label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant("Hi"), placeholder: "Ask",
+                        minRows: 2, maxRows: 4, busy: busy, disabled: disabled, onSend: { sent.append($0) }) {
+                            Text(verbatim: "+")
+                        }))
+        }
+    }
+    ChatComposer(label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant("Hi"), onSend: { sent.append($0) }).press()
+    ChatComposer(label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant(" "), onSend: { sent.append($0) }).press()
+    ChatComposer(
+        label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant("Hi"), busy: true, onSend: { sent.append($0) },
+        onStop: { stops += 1 }
+    ).press()
+    ChatComposer(
+        label: "Message", sendLabel: "Send", stopLabel: "Stop", text: .constant("Hi"), busy: true, disabled: true,
+        onSend: { sent.append($0) }, onStop: { stops += 1 }
+    ).press()
+    #expect(sent == ["Hi"])
+    #expect(stops == 1)
+}

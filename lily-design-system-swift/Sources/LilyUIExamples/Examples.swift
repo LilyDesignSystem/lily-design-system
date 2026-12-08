@@ -137,6 +137,62 @@ struct NestNavExample: View {
     }
 }
 
+struct ChatListExample: View {
+    var body: some View {
+        ChatList(label: "Messages") {
+            ChatListItem {
+                ChatMessage(label: "Sam, 10:42") {
+                    Text(verbatim: "Sam").font(.headline)
+                    Text(verbatim: "Is the Riverside clinic (invented) open on Saturday?")
+                }
+            }
+            ChatListItem {
+                ChatMessage(label: "Assistant, 10:43") {
+                    Text(verbatim: "Assistant").font(.headline)
+                    Text(verbatim: "Yes, from 9:00 to 13:00.")
+                }
+            }
+        }
+    }
+}
+
+struct StreamingTextExample: View {
+    @State private var streaming = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            StreamingText("The clinic is open from 9:00", streaming: streaming, label: "Reply")
+            Toggle("Still arriving", isOn: $streaming)
+        }
+    }
+}
+
+struct ToolCallExample: View {
+    @State private var open = true
+
+    var body: some View {
+        ToolCall(state: .error, isExpanded: $open) {
+            ToolCallName("opening_hours")
+            ToolCallStatus("Failed", state: .error)
+        } content: {
+            ToolCallInput(label: "Input") { Text(verbatim: "{ \"day\": \"Saturday\" }").monospaced() }
+            ToolCallOutput(label: "Output") { Text(verbatim: "none") }
+            ToolCallError("The opening-hours service did not answer within 10 seconds.")
+        }
+    }
+}
+
+struct ChatComposerExample: View {
+    @State private var draft = ""
+    @State private var busy = false
+
+    var body: some View {
+        ChatComposer(
+            label: "Message", sendLabel: "Send", stopLabel: "Stop", text: $draft, placeholder: "Ask about a clinic",
+            busy: busy, onSend: { _ in draft = ""; busy = true }, onStop: { busy = false })
+    }
+}
+
 public enum Examples {
     /// The demos' stand-in for "focus the field": a real app moves focus here.
     @MainActor static func demoAction() {}
@@ -496,6 +552,49 @@ public enum Examples {
                 }
                 """,
             make: { AnyView(NestNavExample()) }),
+        Example(
+            slug: "chat-list", name: "ChatList",
+            summary: "A conversation in order: each ChatListItem holds one ChatMessage, read as one.",
+            code: """
+                ChatList(label: "Messages") {
+                    ChatListItem {
+                        ChatMessage(label: "Sam, 10:42") {
+                            Text("Sam").font(.headline)
+                            Text("Is the Riverside clinic open on Saturday?")
+                        }
+                    }
+                }
+                """,
+            make: { AnyView(ChatListExample()) }),
+        Example(
+            slug: "streaming-text", name: "StreamingText",
+            summary: "A reply that arrives in pieces, announced once when it settles, never while it moves.",
+            code: """
+                StreamingText(reply, streaming: streaming, label: "Reply")
+                """,
+            make: { AnyView(StreamingTextExample()) }),
+        Example(
+            slug: "tool-call", name: "ToolCall",
+            summary: "One call an AI agent made: its name and status in words, its input, output or error.",
+            code: """
+                ToolCall(state: .error, isExpanded: $open) {
+                    ToolCallName("opening_hours")
+                    ToolCallStatus("Failed", state: .error)
+                } content: {
+                    ToolCallInput(label: "Input") { Text(arguments).monospaced() }
+                    ToolCallOutput(label: "Output") { Text(result) }
+                    ToolCallError("The opening-hours service did not answer within 10 seconds.")
+                }
+                """,
+            make: { AnyView(ToolCallExample()) }),
+        Example(
+            slug: "chat-composer", name: "ChatComposer",
+            summary: "The message box: Return on a keyboard sends, Shift+Return breaks the line, and Send becomes Stop.",
+            code: """
+                ChatComposer(label: "Message", sendLabel: "Send", stopLabel: "Stop", text: $draft,
+                             busy: replying, onSend: send, onStop: stop)
+                """,
+            make: { AnyView(ChatComposerExample()) }),
     ]
 
     /// The examples whose name, slug or summary match `query`, with Lily's own search folding (case and accents ignored).

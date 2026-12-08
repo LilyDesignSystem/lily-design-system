@@ -33,7 +33,8 @@ class ExamplesTest {
                 "medication-view", "early-warning-score-view", "decision-support-card",
                 "record-list", "international-patient-summary", "england-national-health-service-number-input",
                 "england-national-health-service-number-view", "disclosure", "date-field", "quantity-input",
-                "repeatable-fieldset", "step-list", "rail-nav", "nest-nav",
+                "repeatable-fieldset", "step-list", "rail-nav", "nest-nav", "chat-list", "streaming-text", "tool-call",
+                "chat-composer",
             ),
             slugs.toSet(),
         )

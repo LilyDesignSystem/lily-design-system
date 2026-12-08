@@ -15,7 +15,7 @@ import Testing
             "observation-view", "age-view", "duration-view", "allergy-record-list",
             "medication-view", "early-warning-score-view", "decision-support-card",
             "record-list", "international-patient-summary", "date-field", "quantity-input", "repeatable-fieldset",
-            "step-list", "rail-nav", "nest-nav",
+            "step-list", "rail-nav", "nest-nav", "chat-list", "streaming-text", "tool-call", "chat-composer",
         ])
     #expect(Examples.all.allSatisfy { !$0.code.isEmpty && !$0.summary.isEmpty && $0.id == $0.slug })
 }

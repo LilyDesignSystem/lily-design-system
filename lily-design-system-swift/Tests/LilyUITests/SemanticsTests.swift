@@ -95,3 +95,27 @@ import Testing
     #expect(HeadingLevel(rawValue: 1) == nil)  // out of range is not representable, never clamped
     #expect(HeadingLevel(rawValue: 7) == nil)
 }
+
+@Test func chatComposerSendsTextStopsAReplyAndOtherwiseDoesNothing() {
+    #expect(LilySemantics.chatComposerAction(text: "Is it open?", busy: false, disabled: false) == .send)
+    #expect(LilySemantics.chatComposerAction(text: " \n\t", busy: false, disabled: false) == .none)
+    #expect(LilySemantics.chatComposerAction(text: "", busy: true, disabled: false) == .stop)
+    #expect(LilySemantics.chatComposerAction(text: "Is it open?", busy: true, disabled: false) == .stop)
+    #expect(LilySemantics.chatComposerAction(text: "Is it open?", busy: false, disabled: true) == .none)
+    #expect(LilySemantics.chatComposerAction(text: "", busy: true, disabled: true) == .none)
+    #expect(LilySemantics.chatComposerReturnSends(shift: false, otherModifier: false, composing: false))
+    #expect(!LilySemantics.chatComposerReturnSends(shift: true, otherModifier: false, composing: false))
+    #expect(!LilySemantics.chatComposerReturnSends(shift: false, otherModifier: true, composing: false))
+    #expect(!LilySemantics.chatComposerReturnSends(shift: false, otherModifier: false, composing: true))
+}
+
+@Test func streamingTextIsAnnouncedOncePolitelyWhenItSettles() {
+    let settled = LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: false, text: "Open until 18:00.")
+    #expect(settled.map { String($0.characters) } == "Open until 18:00.")
+    #expect(settled?.accessibilitySpeechAnnouncementPriority == .default)
+    // Nothing while it moves, nothing when it starts, nothing for a reply that never streamed, nothing for no words.
+    #expect(LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: true, text: "Open") == nil)
+    #expect(LilySemantics.streamingAnnouncement(wasStreaming: false, isStreaming: true, text: "") == nil)
+    #expect(LilySemantics.streamingAnnouncement(wasStreaming: false, isStreaming: false, text: "Open") == nil)
+    #expect(LilySemantics.streamingAnnouncement(wasStreaming: true, isStreaming: false, text: "") == nil)
+}
