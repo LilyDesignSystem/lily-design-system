@@ -30,6 +30,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.lilydesignsystem.compose.AgeView
+import io.github.lilydesignsystem.compose.NestBackButton
+import io.github.lilydesignsystem.compose.NestButton
+import io.github.lilydesignsystem.compose.NestList
+import io.github.lilydesignsystem.compose.NestListItem
+import io.github.lilydesignsystem.compose.NestNav
+import io.github.lilydesignsystem.compose.RailLink
+import io.github.lilydesignsystem.compose.RailNav
 import io.github.lilydesignsystem.compose.AllergyRecordList
 import io.github.lilydesignsystem.compose.AllergyRecordListItem
 import io.github.lilydesignsystem.core.AllergyCodes
@@ -102,6 +109,58 @@ private fun ContactFormExample() {
                 .defaultMinSize(minHeight = LilyMinimumTouchTarget)
                 .clickable(role = Role.Button) { submitted = true },
         )
+    }
+}
+
+@Composable
+private fun RailNavExample() {
+    var expanded by remember { mutableStateOf(true) }
+    // Each link's onClick is the app's navigation; the initials stand in for the app's own icons.
+    RailNav(
+        label = "Main", expanded = expanded, onExpandedChange = { expanded = it },
+        expandLabel = "Show labels", collapseLabel = "Hide labels",
+    ) {
+        RailLink("Home", onClick = {}, current = true, currentLabel = "Current page", initials = "H")
+        RailLink("Appointments", onClick = {}, initials = "A")
+        RailLink("Messages", onClick = {}, initials = "M")
+    }
+}
+
+/** A destination in the demo: a real app navigates in [onClick]. */
+@Composable
+private fun DemoLink(text: String) {
+    BasicText(
+        text,
+        modifier = Modifier
+            .defaultMinSize(minHeight = LilyMinimumTouchTarget)
+            .clickable(role = Role.Button) {},
+    )
+}
+
+@Composable
+private fun NestNavExample() {
+    // Kept by the app, so the navigation reopens at the level it was left on.
+    var path by remember { mutableStateOf(emptyList<String>()) }
+    NestNav("Services", path, { path = it }) {
+        NestList {
+            NestListItem { DemoLink("Urgent care") }
+            NestListItem(value = "appointments") {
+                NestButton("Appointments")
+                NestList(label = "Appointments") {
+                    NestListItem { NestBackButton("All services", label = "Back to all services") }
+                    NestListItem { DemoLink("Book") }
+                    NestListItem { DemoLink("Change or cancel") }
+                }
+            }
+            NestListItem(value = "records") {
+                NestButton("Health records")
+                NestList(label = "Health records") {
+                    NestListItem { NestBackButton("All services", label = "Back to all services") }
+                    NestListItem { DemoLink("Test results") }
+                    NestListItem { DemoLink("Medicines") }
+                }
+            }
+        }
     }
 }
 
@@ -327,6 +386,38 @@ public object Examples {
                 ) { AllergyRecordList(AllergyListStatus.NoneKnown, "No known allergies") }
             }
         },
+        Example(
+            "rail-nav", "RailNav",
+            "A narrow column of links that folds to icons; each link keeps its full name for TalkBack.",
+            """
+            RailNav(
+                label = "Main", expanded = expanded, onExpandedChange = { expanded = it },
+                expandLabel = "Show labels", collapseLabel = "Hide labels",
+            ) {
+                RailLink("Home", onClick = { navController.navigate("home") }, current = true,
+                    currentLabel = "Current page", initials = "H")
+                RailLink("Messages", onClick = { navController.navigate("messages") }, initials = "M")
+            }
+            """.trimIndent(),
+        ) { RailNavExample() },
+        Example(
+            "nest-nav", "NestNav",
+            "One level of a menu at a time, with a way back; focus moves with the level.",
+            """
+            NestNav("Services", path, onPathChange = { path = it }) {
+                NestList {
+                    NestListItem { UrgentCareLink() }
+                    NestListItem(value = "appointments") {
+                        NestButton("Appointments")
+                        NestList(label = "Appointments") {
+                            NestListItem { NestBackButton("All services", label = "Back to all services") }
+                            NestListItem { BookLink() }
+                        }
+                    }
+                }
+            }
+            """.trimIndent(),
+        ) { NestNavExample() },
     )
 
     /** The examples whose name, slug or summary match [query], with Lily's search folding (case and accents ignored). */

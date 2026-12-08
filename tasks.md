@@ -2305,7 +2305,11 @@ T3, then T4 and T5 together, then T6 to T8.
       fixed, in Lily: ten views that dropped the static-text trait (the audit took them for undersized controls), and button
       and link tint below 4.5:1 (now the generated `link` token); in the app: code samples as selectable text (one line high).
       Exclusions are in `isIgnored` with reasons (system search field and bars, the scroll-edge effect). Still to do: UI tests of
-      each component's accessibility tree, the Dynamic Type clipping sweep, composed screens.)_
+      each component's accessibility tree, the Dynamic Type clipping sweep, composed screens.)_ _(2026-12-08: the catalog had
+      fallen behind the package. `rail-nav` and `nest-nav` (P66-T4) now have worked examples, in Swift and Kotlin alike.
+      Still without one: `date-field`, `quantity-input`, `repeatable-fieldset` and `step-list` (and `disclosure` in Kotlin);
+      the "every shipped component" test lists slugs by hand, so it did not notice. Next: the four, then make the test compare
+      with the package's own list.)_
 - [x] **P44-T6 Publish through an export repository.** Done 2026-11-23: `bin/publish-swift` and `make publish-swift TAG=…` (subtree split, a never-moved tag, the receipt gate), the `LilyDesignSystem/lily-design-system-swift` repository and tag 0.1.0; a fresh SwiftPM project resolved the tag and built. The GitHub export only: the Codeberg and GitLab mirrors need repositories created there. Original: `make publish-swift` pushes the package subtree to a read-only
       `lily-design-system-swift` repository and tags it; record why in [monorepo-github-pages](spec/monorepo-github-pages/index.md)
       (SwiftPM needs `Package.swift` at a repository root). Ask before the first push.

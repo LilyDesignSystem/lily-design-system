@@ -48,6 +48,55 @@ struct ContactFormExample: View {
     }
 }
 
+struct RailNavExample: View {
+    @State private var expanded = true
+    // example.org is reserved for examples; a real app links to its own screens.
+    private let home = URL(string: "https://example.org/home")!
+
+    var body: some View {
+        RailNav(label: "Main", expanded: $expanded, expandLabel: "Show labels", collapseLabel: "Hide labels") {
+            Image(systemName: "sidebar.left")
+        } content: {
+            RailLink(label: "Home", destination: home, current: true, currentLabel: "Current page") {
+                Image(systemName: "house")
+            }
+            RailLink(label: "Appointments", destination: URL(string: "https://example.org/appointments")!) {
+                Image(systemName: "calendar")
+            }
+            RailLink(label: "Messages", destination: URL(string: "https://example.org/messages")!, initials: "M")
+        }
+    }
+}
+
+struct NestNavExample: View {
+    // Kept by the app, so the navigation reopens at the level it was left on.
+    @State private var path: [String] = []
+
+    var body: some View {
+        NestNav(label: "Services", path: $path) {
+            NestList {
+                NestListItem { Link("Urgent care", destination: URL(string: "https://example.org/urgent-care")!) }
+                NestListItem(value: "appointments") {
+                    NestButton("Appointments")
+                    NestList(label: "Appointments") {
+                        NestListItem { NestBackButton("All services", label: "Back to all services") }
+                        NestListItem { Link("Book", destination: URL(string: "https://example.org/book")!) }
+                        NestListItem { Link("Change or cancel", destination: URL(string: "https://example.org/change")!) }
+                    }
+                }
+                NestListItem(value: "records") {
+                    NestButton("Health records")
+                    NestList(label: "Health records") {
+                        NestListItem { NestBackButton("All services", label: "Back to all services") }
+                        NestListItem { Link("Test results", destination: URL(string: "https://example.org/results")!) }
+                        NestListItem { Link("Medicines", destination: URL(string: "https://example.org/medicines")!) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 public enum Examples {
     /// The demos' stand-in for "focus the field": a real app moves focus here.
     @MainActor static func demoAction() {}
@@ -322,6 +371,38 @@ public enum Examples {
                         }
                     })
             }),
+        Example(
+            slug: "rail-nav", name: "RailNav",
+            summary: "A narrow column of links that folds to icons; each link keeps its full name for VoiceOver.",
+            code: """
+                RailNav(label: "Main", expanded: $expanded, expandLabel: "Show labels", collapseLabel: "Hide labels") {
+                    Image(systemName: "sidebar.left")
+                } content: {
+                    RailLink(label: "Home", destination: home, current: true, currentLabel: "Current page") {
+                        Image(systemName: "house")
+                    }
+                    RailLink(label: "Messages", destination: messages, initials: "M")
+                }
+                """,
+            make: { AnyView(RailNavExample()) }),
+        Example(
+            slug: "nest-nav", name: "NestNav",
+            summary: "One level of a menu at a time, with a way back; focus moves with the level.",
+            code: """
+                NestNav(label: "Services", path: $path) {
+                    NestList {
+                        NestListItem { Link("Urgent care", destination: urgentCare) }
+                        NestListItem(value: "appointments") {
+                            NestButton("Appointments")
+                            NestList(label: "Appointments") {
+                                NestListItem { NestBackButton("All services", label: "Back to all services") }
+                                NestListItem { Link("Book", destination: book) }
+                            }
+                        }
+                    }
+                }
+                """,
+            make: { AnyView(NestNavExample()) }),
     ]
 
     /// The examples whose name, slug or summary match `query`, with Lily's own search folding (case and accents ignored).
