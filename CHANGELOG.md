@@ -12,6 +12,7 @@ highlights.
 ## Unreleased (2026-11-26)
 
 - Examples: the SvelteKit app's `/rail-navigation` is now `/rail-nav`, beside `/nest-nav`, and a new `/tree-nav` shows a handbook as a tree with one Tab stop (tasks.md P70-T1).
+- Release (next): the text-size, locale, motion and time-zone pickers in the eight npm catalogs (32 packages, each a minor) and the four Blazor ones on NuGet, which store nothing on a first visit until the person chooses (tasks.md P48-T14b). The React, Solid, Vue, Angular, HTML and Web Components ones also take their headless library as a peer dependency (P50-T34). The picker-bars accept both the old and the new minors until the pickers are on npm, then follow in their own release; `bin/check-package-metadata` now reads a `||` range.
 - Examples: `/chat-interface` in the Solid examples app, on `solid-headless` 0.7.0, whose `ChatComposer` Stop works when a reply starts after the first render (tasks.md P22-T29).
 - Changed: `dial` follows right-to-left in every library: ArrowLeft and ArrowRight swap where its computed direction is `rtl`, as the Nunjucks dial and the other components already did; ArrowUp and ArrowDown do not (tasks.md P68-T2).
 - Mobile: nest navigation in Swift, Kotlin and MAUI: `NestNav`, `NestList`, `NestListItem`, `NestButton` and `NestBackButton`, with the web contract (only the deepest open level shown, focus moving only after a press); unreleased (tasks.md P66-T4).

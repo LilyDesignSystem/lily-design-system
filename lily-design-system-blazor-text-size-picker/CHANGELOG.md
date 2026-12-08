@@ -4,10 +4,12 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
   is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+- The package licence expression is the five software licences (MIT, Apache-2.0, GPL-2.0-only, GPL-3.0-only,
+  BSD-3-Clause); OGL-UK-3.0 and CC-BY-NC-SA-4.0 are no longer named in it.
 
 ## 0.4.1 — 2026-11-24
 

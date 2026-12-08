@@ -15,7 +15,7 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
       '@lilydesignsystem/web-components-locale-picker':
-        specifier: ^0.3.1
+        specifier: ^0.3.1 || ^0.4.0
         version: 0.3.1
       '@lilydesignsystem/web-components-search-picker':
         specifier: ^0.2.0
@@ -24,13 +24,13 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0
       '@lilydesignsystem/web-components-text-size-picker':
-        specifier: ^0.3.0
+        specifier: ^0.3.0 || ^0.4.0
         version: 0.3.0
       '@lilydesignsystem/web-components-theme-picker':
         specifier: ^0.6.0
         version: 0.6.0
       '@lilydesignsystem/web-components-time-zone-picker':
-        specifier: ^0.1.0
+        specifier: ^0.1.0 || ^0.2.0
         version: 0.1.0
     devDependencies:
       jsdom:

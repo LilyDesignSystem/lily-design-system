@@ -110,7 +110,12 @@ for p in glob.glob("lily-design-system-*/package.json"):
 
 
 def includes(spec, version):
-    """Whether a range in one of the forms used here (^a.b.c, >=a.b.c <x.y.z, a.b.c) holds version; None for any other."""
+    """Whether a range in one of the forms used here (^a.b.c, >=a.b.c <x.y.z, a.b.c, or a union of them with ||) holds version;
+    None for any other. A union lets a dependant accept a dependency's next minor before it is on npm, so its lockfile can be
+    refreshed and the release can follow (picker-bars over the P48-T14b pickers, 2026-12-08)."""
+    if "||" in spec:
+        parts = [includes(part.strip(), version) for part in spec.split("||")]
+        return None if None in parts else any(parts)
     n = lambda s: tuple(int(x) for x in s.split("."))
     v = n(version)
     m = re.fullmatch(r"\^(\d+\.\d+\.\d+)", spec)

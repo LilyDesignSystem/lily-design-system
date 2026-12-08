@@ -3,10 +3,13 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.2.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
   is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+- **Install change (tasks.md P50-T34):** `@lilydesignsystem/solid-headless` is a peer dependency, `>=0.1.0 <1.0.0`, no longer a dependency:
+  install it beside this package, so the app and the helper share one copy.
+- Licence: OGL-UK-3.0 and CC-BY-SA-4.0 join the licences you may choose from.
 
 ## 0.1.0 — unreleased
 

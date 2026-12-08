@@ -1,9 +1,12 @@
 # CHANGELOG — @lilydesignsystem/react-locale-picker
 
-## Unreleased
+## 0.4.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing
   is stored on a first visit until the person chooses, as the theme picker already does. A stored choice is still restored.
+- **Install change (tasks.md P50-T34):** `@lilydesignsystem/react-headless` is a peer dependency, `>=0.12.0 <1.0.0`, no longer a dependency:
+  install it beside this package, so the app and the helper share one copy.
+- Licence: OGL-UK-3.0 and CC-BY-SA-4.0 join the licences you may choose from.
 
 ## 0.3.3 — 2026-11-06
 
