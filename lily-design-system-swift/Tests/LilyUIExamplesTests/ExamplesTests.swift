@@ -14,9 +14,28 @@ import Testing
             "field", "error-summary", "summary-list", "warning-text", "alert", "badge", "tag", "card", "inset-text",
             "observation-view", "age-view", "duration-view", "allergy-record-list",
             "medication-view", "early-warning-score-view", "decision-support-card",
-            "record-list", "international-patient-summary", "rail-nav", "nest-nav",
+            "record-list", "international-patient-summary", "date-field", "quantity-input", "repeatable-fieldset",
+            "step-list", "rail-nav", "nest-nav",
         ])
     #expect(Examples.all.allSatisfy { !$0.code.isEmpty && !$0.summary.isEmpty && $0.id == $0.slug })
+}
+
+/// Every public view LilyUI ships is used in some example's code, read from the package's sources so a new component cannot be
+/// left out unnoticed (the slug list above is typed by hand, and once fell six components behind).
+@MainActor @Test func everyPublicViewInLilyUIAppearsInAnExample() throws {
+    let sources = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .appending(path: "Sources/LilyUI")
+    let files = try FileManager.default.contentsOfDirectory(at: sources, includingPropertiesForKeys: nil)
+        .filter { $0.pathExtension == "swift" }
+    let declaration = /public struct (\w+)(?:<[^>]*>)?: View/
+    var views: Set<String> = []
+    for file in files {
+        for match in try String(contentsOf: file, encoding: .utf8).matches(of: declaration) { views.insert(String(match.1)) }
+    }
+    #expect(views.count > 20)
+    let code = Examples.all.map(\.code).joined(separator: "\n")
+    let missing = views.filter { !code.contains("\($0)(") && !code.contains("\($0) {") }.sorted()
+    #expect(missing.isEmpty, "no example uses \(missing)")
 }
 
 @MainActor @Test func everyExampleAndTheCatalogRender() {

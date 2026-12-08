@@ -31,11 +31,29 @@ class ExamplesTest {
                 "field", "error-summary", "summary-list", "warning-text", "alert", "badge", "tag", "card", "inset-text",
                 "observation-view", "age-view", "duration-view", "allergy-record-list",
                 "medication-view", "early-warning-score-view", "decision-support-card",
-                "record-list", "international-patient-summary", "rail-nav", "nest-nav",
+                "record-list", "international-patient-summary", "england-national-health-service-number-input",
+                "england-national-health-service-number-view", "disclosure", "date-field", "quantity-input",
+                "repeatable-fieldset", "step-list", "rail-nav", "nest-nav",
             ),
             slugs.toSet(),
         )
         assertTrue(Examples.all.all { it.code.isNotEmpty() && it.summary.isNotEmpty() })
+    }
+
+    /**
+     * Every public composable lily-compose ships with a capital name is used in some example's code, read from the module's
+     * sources so a new component cannot be left out unnoticed (the slug list above is typed by hand, and once fell seven behind).
+     */
+    @Test fun everyPublicComposableInLilyComposeAppearsInAnExample() {
+        val sources = java.io.File("../lily-compose/src/main/kotlin")
+        assertTrue("sources not found from ${java.io.File(".").absolutePath}", sources.isDirectory)
+        val declaration = Regex("""@Composable\s+public fun (?:<[^>]*>\s*)?([A-Z]\w*)\(""")
+        val composables = sources.walk().filter { it.extension == "kt" }
+            .flatMap { file -> declaration.findAll(file.readText()).map { it.groupValues[1] } }.toSet()
+        assertTrue(composables.size > 20)
+        val code = Examples.all.joinToString("\n") { it.code }
+        val missing = composables.filter { "$it(" !in code && "$it {" !in code }.sorted()
+        assertEquals("no example uses these", emptyList<String>(), missing)
     }
 
     @Test fun searchIgnoresCaseAndAccents() {

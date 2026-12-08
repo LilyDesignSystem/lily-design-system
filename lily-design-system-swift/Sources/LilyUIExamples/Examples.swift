@@ -48,6 +48,46 @@ struct ContactFormExample: View {
     }
 }
 
+struct DateFieldExample: View {
+    @State private var value = ""
+
+    var body: some View {
+        // The order is the reader's, never assumed: here day, month, year.
+        DateField(
+            label: "Date of birth", dayLabel: "Day", monthLabel: "Month", yearLabel: "Year", order: .dmy, value: $value,
+            description: "For example, 27 3 2007")
+    }
+}
+
+struct QuantityInputExample: View {
+    @State private var magnitude = ""
+    @State private var unit = "kg"
+    private let units = [
+        QuantityUnit(value: "kg", label: "kilograms", min: 1, max: 400),
+        QuantityUnit(value: "lb", label: "pounds", min: 2, max: 880),
+    ]
+
+    var body: some View {
+        QuantityInput(
+            label: "Your weight", magnitudeLabel: "Weight", unitLabel: "Weight unit", units: units, magnitude: $magnitude,
+            unit: $unit)
+    }
+}
+
+struct RepeatableFieldsetExample: View {
+    @State private var medicines = ["Ramipril"]
+
+    var body: some View {
+        RepeatableFieldset(
+            legend: "Your medicines", items: $medicines, newItem: { "" }, itemLegend: { "Medicine \($0)" },
+            addLabel: "Add a medicine", removeLabel: { "Remove medicine \($0)" }, min: 1, max: 5,
+            addedLabel: { "Medicine \($0) added" }, removedLabel: { "Medicine \($0) removed" }
+        ) { name, _ in
+            TextField("Name", text: name)
+        }
+    }
+}
+
 struct RailNavExample: View {
     @State private var expanded = true
     // example.org is reserved for examples; a real app links to its own screens.
@@ -368,6 +408,59 @@ public enum Examples {
                             section: "allergies", heading: "Allergies", status: .noneKnown, statusPlacement: .list
                         ) {
                             AllergyRecordList(status: .noneKnown, statusLabel: "No known allergies")
+                        }
+                    })
+            }),
+        Example(
+            slug: "date-field", name: "DateField",
+            summary: "A date typed in parts, in the order the reader writes one; VoiceOver reads the whole date's name first.",
+            code: """
+                DateField(label: "Date of birth", dayLabel: "Day", monthLabel: "Month", yearLabel: "Year",
+                          order: .dmy, value: $value, description: "For example, 27 3 2007")
+                """,
+            make: { AnyView(DateFieldExample()) }),
+        Example(
+            slug: "quantity-input", name: "QuantityInput",
+            summary: "A number and its unit, each unit with its own limits.",
+            code: """
+                QuantityInput(label: "Your weight", magnitudeLabel: "Weight", unitLabel: "Weight unit",
+                              units: [QuantityUnit(value: "kg", label: "kilograms", min: 1, max: 400),
+                                      QuantityUnit(value: "lb", label: "pounds", min: 2, max: 880)],
+                              magnitude: $magnitude, unit: $unit, error: weightError)
+                """,
+            make: { AnyView(QuantityInputExample()) }),
+        Example(
+            slug: "repeatable-fieldset", name: "RepeatableFieldset",
+            summary: "A list of the same few fields, added and removed one at a time, with each change announced.",
+            code: """
+                RepeatableFieldset(
+                    legend: "Your medicines", items: $medicines, newItem: { "" }, itemLegend: { "Medicine \\($0)" },
+                    addLabel: "Add a medicine", removeLabel: { "Remove medicine \\($0)" }, min: 1, max: 5,
+                    addedLabel: { "Medicine \\($0) added" }, removedLabel: { "Medicine \\($0) removed" }
+                ) { name, _ in
+                    TextField("Name", text: name)
+                }
+                """,
+            make: { AnyView(RepeatableFieldsetExample()) }),
+        Example(
+            slug: "step-list", name: "StepList",
+            summary: "The steps of a task, each with its status in words, not colour alone.",
+            code: """
+                StepList(label: "Questions", steps: ["About you", "Your medicines", "Check your answers"], current: 1) {
+                    switch $0 {
+                    case .finished: "Done"
+                    case .inProgress: "Now"
+                    case .waiting: "To do"
+                    }
+                }
+                """,
+            make: {
+                AnyView(
+                    StepList(label: "Questions", steps: ["About you", "Your medicines", "Check your answers"], current: 1) {
+                        switch $0 {
+                        case .finished: "Done"
+                        case .inProgress: "Now"
+                        case .waiting: "To do"
                         }
                     })
             }),

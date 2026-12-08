@@ -30,7 +30,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import io.github.lilydesignsystem.compose.AgeView
+import io.github.lilydesignsystem.compose.DateField
+import io.github.lilydesignsystem.compose.EnglandNationalHealthServiceNumberInput
+import io.github.lilydesignsystem.compose.EnglandNationalHealthServiceNumberView
+import io.github.lilydesignsystem.compose.Disclosure
 import io.github.lilydesignsystem.compose.NestBackButton
+import io.github.lilydesignsystem.compose.QuantityInput
+import io.github.lilydesignsystem.compose.QuantityUnit
+import io.github.lilydesignsystem.compose.RepeatableFieldset
+import io.github.lilydesignsystem.compose.StepList
+import io.github.lilydesignsystem.core.DateFieldOrder
+import io.github.lilydesignsystem.core.DateFieldPart
+import io.github.lilydesignsystem.core.StepStatus
 import io.github.lilydesignsystem.compose.NestButton
 import io.github.lilydesignsystem.compose.NestList
 import io.github.lilydesignsystem.compose.NestListItem
@@ -110,6 +121,55 @@ private fun ContactFormExample() {
                 .clickable(role = Role.Button) { submitted = true },
         )
     }
+}
+
+@Composable
+private fun NhsNumberInputExample() {
+    var number by remember { mutableStateOf("") }
+    EnglandNationalHealthServiceNumberInput("NHS number", number, { number = it })
+}
+
+@Composable
+private fun DateFieldExample() {
+    var value by remember { mutableStateOf("") }
+    // The order is the reader's, never assumed: here day, month, year.
+    DateField(
+        "Date of birth",
+        mapOf(DateFieldPart.Day to "Day", DateFieldPart.Month to "Month", DateFieldPart.Year to "Year"),
+        DateFieldOrder.Dmy, value, { value = it }, description = "For example, 27 3 2007",
+    )
+}
+
+@Composable
+private fun QuantityInputExample() {
+    var magnitude by remember { mutableStateOf("") }
+    var unit by remember { mutableStateOf("kg") }
+    QuantityInput(
+        "Your weight", "Weight",
+        listOf(QuantityUnit("kg", "kilograms", min = 1.0, max = 400.0), QuantityUnit("lb", "pounds", min = 2.0, max = 880.0)),
+        magnitude, { magnitude = it }, unit, { unit = it }, unitLabel = "Weight unit",
+    )
+}
+
+@Composable
+private fun RepeatableFieldsetExample() {
+    var medicines by remember { mutableStateOf(listOf("Ramipril")) }
+    RepeatableFieldset(
+        "Your medicines", medicines, { medicines = it }, { "" }, { "Medicine $it" }, "Add a medicine", { "Remove medicine $it" },
+        min = 1, max = 5, addedLabel = { "Medicine $it added" }, removedLabel = { "Medicine $it removed" },
+    ) { name, index ->
+        BasicTextField(
+            value = name,
+            onValueChange = { new -> medicines = medicines.toMutableList().also { it[index] = new } },
+            modifier = Modifier.semantics { contentDescription = "Name" },
+        )
+    }
+}
+
+private fun stepWords(status: StepStatus): String = when (status) {
+    StepStatus.Finished -> "Done"
+    StepStatus.InProgress -> "Now"
+    StepStatus.Waiting -> "To do"
 }
 
 @Composable
@@ -373,6 +433,8 @@ public object Examples {
                     AllergyRecordList(AllergyListStatus.NoneKnown, "No known allergies")
                 }
             }
+            // A long summary: InternationalPatientSummaryLazy(...) takes the same parameters, a LazyListState to scroll to a
+            // section, and its sections as items { }, so only those on screen are composed.
             """.trimIndent(),
         ) {
             InternationalPatientSummary(
@@ -386,6 +448,77 @@ public object Examples {
                 ) { AllergyRecordList(AllergyListStatus.NoneKnown, "No known allergies") }
             }
         },
+        Example(
+            "england-national-health-service-number-input", "EnglandNationalHealthServiceNumberInput",
+            "A text field for the ten digits of an NHS number (England, Wales and the Isle of Man), kept as typed.",
+            """
+            EnglandNationalHealthServiceNumberInput("NHS number", number, { number = it }, error = numberError)
+            """.trimIndent(),
+        ) { NhsNumberInputExample() },
+        Example(
+            "england-national-health-service-number-view", "EnglandNationalHealthServiceNumberView",
+            "An NHS number shown as given and spoken one digit at a time, with a pause between its groups.",
+            """
+            EnglandNationalHealthServiceNumberView("943 476 5919", label = "NHS number")
+            """.trimIndent(),
+        ) { EnglandNationalHealthServiceNumberView("943 476 5919", label = "NHS number") },
+        Example(
+            "disclosure", "Disclosure",
+            "A button that shows and hides more detail, and says whether it is open.",
+            """
+            Disclosure("Why we ask for your date of birth") {
+                BasicText("It tells us which vaccines you are due.")
+            }
+            """.trimIndent(),
+        ) {
+            Disclosure("Why we ask for your date of birth") { BasicText("It tells us which vaccines you are due.") }
+        },
+        Example(
+            "date-field", "DateField",
+            "A date typed in parts, in the order the reader writes one; TalkBack reads the whole date's name first.",
+            """
+            DateField(
+                "Date of birth",
+                mapOf(DateFieldPart.Day to "Day", DateFieldPart.Month to "Month", DateFieldPart.Year to "Year"),
+                DateFieldOrder.Dmy, value, { value = it }, description = "For example, 27 3 2007",
+            )
+            """.trimIndent(),
+        ) { DateFieldExample() },
+        Example(
+            "quantity-input", "QuantityInput",
+            "A number and its unit, each unit with its own limits.",
+            """
+            QuantityInput(
+                "Your weight", "Weight",
+                listOf(QuantityUnit("kg", "kilograms", min = 1.0, max = 400.0), QuantityUnit("lb", "pounds", min = 2.0, max = 880.0)),
+                magnitude, { magnitude = it }, unit, { unit = it }, unitLabel = "Weight unit", error = weightError,
+            )
+            """.trimIndent(),
+        ) { QuantityInputExample() },
+        Example(
+            "repeatable-fieldset", "RepeatableFieldset",
+            "A list of the same few fields, added and removed one at a time, with each change announced.",
+            """
+            RepeatableFieldset(
+                "Your medicines", medicines, { medicines = it }, { "" }, { "Medicine ${'$'}it" }, "Add a medicine",
+                { "Remove medicine ${'$'}it" }, min = 1, max = 5,
+                addedLabel = { "Medicine ${'$'}it added" }, removedLabel = { "Medicine ${'$'}it removed" },
+            ) { name, index -> MedicineNameField(name, index) }
+            """.trimIndent(),
+        ) { RepeatableFieldsetExample() },
+        Example(
+            "step-list", "StepList",
+            "The steps of a task, each with its status in words, not colour alone.",
+            """
+            StepList("Questions", listOf("About you", "Your medicines", "Check your answers"), current = 1, statusLabel = {
+                when (it) {
+                    StepStatus.Finished -> "Done"
+                    StepStatus.InProgress -> "Now"
+                    StepStatus.Waiting -> "To do"
+                }
+            })
+            """.trimIndent(),
+        ) { StepList("Questions", listOf("About you", "Your medicines", "Check your answers"), 1, ::stepWords) },
         Example(
             "rail-nav", "RailNav",
             "A narrow column of links that folds to icons; each link keeps its full name for TalkBack.",
