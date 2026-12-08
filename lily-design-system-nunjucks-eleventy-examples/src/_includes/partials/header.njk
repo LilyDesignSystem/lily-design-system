@@ -17,7 +17,7 @@
     </nav>
     <span class="site-header-pickers">
     {{ themePicker({
-      label: "Choose a theme",
+      label: pickerNames.theme,
       themesUrl: "/themes/",
       themes: [
         "united-kingdom-national-health-service-england-for-patients",
@@ -59,7 +59,7 @@
       storageKey: "lily-theme"
     }) }}
     {{ localePicker({
-      label: "Choose a language",
+      label: pickerNames.locale,
       locales: ["en-GB", "cy-GB", "fr-FR", "ar"],
       localeLabels: {
         "en-GB": "English (UK)",
@@ -71,7 +71,7 @@
       storageKey: "lily-locale"
     }) }}
     {{ textSizePicker({
-      label: "Text size",
+      label: pickerNames.textSize,
       sizes: ["small", "medium", "large"],
       sizeLabels: { small: "Small", medium: "Medium", large: "Large" },
       defaultValue: "medium",

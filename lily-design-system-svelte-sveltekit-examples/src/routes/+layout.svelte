@@ -4,6 +4,7 @@
     import { ThemePicker } from "@lilydesignsystem/svelte-theme-picker";
     import { LocalePicker } from "@lilydesignsystem/svelte-locale-picker";
     import { TextSizePicker } from "@lilydesignsystem/svelte-text-size-picker";
+    import { pickerName } from "#lib/picker-names.ts";
 
     let { children } = $props();
 
@@ -76,7 +77,7 @@
     <span>Lily Design System — SvelteKit examples</span>
     <div class="site-header-pickers">
         <ThemePicker
-            label="Choose a theme"
+            label={pickerName("theme")}
             themesUrl="/themes/"
             {themes}
             {themeLabels}
@@ -84,14 +85,14 @@
             storageKey="lily-theme"
         />
         <LocalePicker
-            label="Choose a language"
+            label={pickerName("locale")}
             {locales}
             {localeLabels}
             defaultValue="en-GB"
             storageKey="lily-locale"
         />
         <TextSizePicker
-            label="Text size"
+            label={pickerName("textSize")}
             {sizes}
             {sizeLabels}
             defaultValue="medium"

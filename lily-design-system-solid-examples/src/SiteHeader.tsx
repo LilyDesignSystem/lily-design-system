@@ -3,6 +3,7 @@ import { ThemePicker } from "@lilydesignsystem/solid-theme-picker";
 import { LocalePicker } from "@lilydesignsystem/solid-locale-picker";
 import { TextSizePicker } from "@lilydesignsystem/solid-text-size-picker";
 import { defaultTheme, themeLabels, themes } from "./theme-config";
+import { pickerName } from "./picker-names";
 
 // Explicit endonym labels: the helper derives endonyms from Intl.DisplayNames, which is only as good as the browser's
 // ICU data (headless Chromium lacks Welsh, for example). A consumer that cares about a specific list should say so.
@@ -22,7 +23,7 @@ export function SiteHeader(): JSX.Element {
             <span>Lily Design System — Solid examples</span>
             <div class="site-header-pickers">
                 <ThemePicker
-                    label="Choose a theme"
+                    label={pickerName("theme")}
                     themesUrl="/themes/"
                     themes={themes}
                     themeLabels={themeLabels}
@@ -30,14 +31,14 @@ export function SiteHeader(): JSX.Element {
                     storageKey="lily-theme"
                 />
                 <LocalePicker
-                    label="Choose a language"
+                    label={pickerName("locale")}
                     locales={locales}
                     localeLabels={localeLabels}
                     defaultValue="en-GB"
                     storageKey="lily-locale"
                 />
                 <TextSizePicker
-                    label="Text size"
+                    label={pickerName("textSize")}
                     sizes={sizes}
                     sizeLabels={sizeLabels}
                     defaultValue="medium"

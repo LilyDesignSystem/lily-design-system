@@ -18,14 +18,14 @@ test.describe("theme switching", () => {
         page,
     }) => {
         await page.goto("/");
-        await page.getByRole("button", { name: "Choose a theme" }).click();
+        await page.getByRole("button", { name: "Themes" }).click();
         await page.getByRole("option", { name: "Dark" }).click();
 
         const html = page.locator("html");
         await expect(html).toHaveAttribute("data-theme", "dark");
         const link = page.locator('link[data-lily-theme-picker="theme"]');
         await expect(link).toHaveAttribute("href", /\/themes\/dark\.css$/);
-        await expect(page.getByRole("button", { name: "Choose a theme" })).toHaveAttribute(
+        await expect(page.getByRole("button", { name: "Themes" })).toHaveAttribute(
             "aria-expanded",
             "false",
         );
@@ -37,7 +37,7 @@ test.describe("theme switching", () => {
 
     test("Escape closes without changing the theme", async ({ page }) => {
         await page.goto("/");
-        const button = page.getByRole("button", { name: "Choose a theme" });
+        const button = page.getByRole("button", { name: "Themes" });
         await button.click();
         await page.keyboard.press("Escape");
         await expect(button).toHaveAttribute("aria-expanded", "false");

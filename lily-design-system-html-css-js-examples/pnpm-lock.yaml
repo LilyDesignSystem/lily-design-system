@@ -18,6 +18,9 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.14.0
         version: 4.14.0(playwright-core@1.65.1)
+      '@lilydesignsystem/html-locale-translations':
+        specifier: 0.7.0
+        version: 0.7.0
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
@@ -378,6 +381,10 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+
+  '@lilydesignsystem/html-locale-translations@0.7.0':
+    resolution: {integrity: sha512-WQcKYPF2t+ZbhujkjlzL/wxHZywHwYkL2EEB4ybP/5v5JjZYHDmTDRx/owSTW32LrAzwk9WHpiAkUSS/X2y8pg==}
+    engines: {node: '>=26'}
 
   '@playwright/test@1.65.1':
     resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
@@ -2161,6 +2168,8 @@ snapshots:
       chalk: 4.1.2
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
+
+  '@lilydesignsystem/html-locale-translations@0.7.0': {}
 
   '@playwright/test@1.65.1':
     dependencies:

@@ -5,6 +5,7 @@ import { LocalePicker, isRtlLocale } from "@lilydesignsystem/vue-locale-picker";
 import { TextSizePicker } from "@lilydesignsystem/vue-text-size-picker";
 import SkipLink from "~/components/SkipLink.vue";
 import { themes, themeLabels, defaultTheme } from "~/theme-config";
+import { pickerName } from "~/picker-names";
 
 // Explicit endonym labels: Intl.DisplayNames is only as good as the
 // browser's ICU data (headless Chromium lacks Welsh, for example).
@@ -53,7 +54,7 @@ useHead({
         <div class="site-header-pickers">
             <ClientOnly>
                 <ThemePicker
-                    label="Choose a theme"
+                    :label="pickerName('theme')"
                     themes-url="/themes/"
                     :themes="themes"
                     :theme-labels="themeLabels"
@@ -62,14 +63,14 @@ useHead({
                 />
                 <LocalePicker
                     v-model:value="currentLocale"
-                    label="Choose a language"
+                    :label="pickerName('locale')"
                     :locales="locales"
                     :locale-labels="localeLabels"
                     default-value="en-GB"
                     storage-key="lily-locale"
                 />
                 <TextSizePicker
-                    label="Text size"
+                    :label="pickerName('textSize')"
                     :sizes="sizes"
                     :size-labels="sizeLabels"
                     default-value="medium"

@@ -15,6 +15,9 @@ importers:
       '@lilydesignsystem/react-locale-picker':
         specifier: 0.3.3
         version: 0.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lilydesignsystem/react-locale-translations':
+        specifier: 0.7.0
+        version: 0.7.0
       '@lilydesignsystem/react-text-size-picker':
         specifier: 0.3.2
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -551,6 +554,10 @@ packages:
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
+
+  '@lilydesignsystem/react-locale-translations@0.7.0':
+    resolution: {integrity: sha512-op+c2aLmK4glSHgpZ+xXxaFMaCJgKaHw+VELCC5T2WzPFq6wUx/YcPubN0mNJej7isMSaXK27t+d6Plfy5zaYw==}
+    engines: {node: '>=26'}
 
   '@lilydesignsystem/react-text-size-picker@0.3.2':
     resolution: {integrity: sha512-833Ffpq9Xk6lr34pt2A5jLeTb8Gdtgw1aPBSvJRrSQdEH+FB4mFQM+P5oIhP4jKJD+/p18So4PjA07eNdSXr4w==}
@@ -2444,6 +2451,8 @@ snapshots:
       '@lilydesignsystem/react-headless': 0.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@lilydesignsystem/react-locale-translations@0.7.0': {}
 
   '@lilydesignsystem/react-text-size-picker@0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

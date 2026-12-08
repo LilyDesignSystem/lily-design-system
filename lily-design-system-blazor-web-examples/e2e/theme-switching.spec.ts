@@ -10,7 +10,7 @@ import { test, expect } from "@playwright/test";
 // actually flips.
 
 async function openPicker(page: import("@playwright/test").Page) {
-    const button = page.getByRole("button", { name: "Choose a theme" });
+    const button = page.getByRole("button", { name: "Themes" });
     await expect(async () => {
         await button.click();
         await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
@@ -38,7 +38,7 @@ test.describe("theme switching", () => {
         await expect(html).toHaveAttribute("data-theme", "dark");
         const link = page.locator('link[data-lily-theme-picker="theme"]');
         await expect(link).toHaveAttribute("href", /\/themes\/dark\.css$/);
-        await expect(page.getByRole("button", { name: "Choose a theme" })).toHaveAttribute(
+        await expect(page.getByRole("button", { name: "Themes" })).toHaveAttribute(
             "aria-expanded",
             "false",
         );

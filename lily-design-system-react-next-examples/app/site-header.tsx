@@ -4,6 +4,7 @@ import { ThemePicker } from "@lilydesignsystem/react-theme-picker";
 import { LocalePicker } from "@lilydesignsystem/react-locale-picker";
 import { TextSizePicker } from "@lilydesignsystem/react-text-size-picker";
 import { themes, themeLabels, defaultTheme } from "./theme-config";
+import { pickerName } from "./picker-names";
 
 // Explicit endonym labels: the helper derives endonyms from
 // Intl.DisplayNames, but that is only as good as the browser's ICU data
@@ -25,7 +26,7 @@ export function SiteHeader() {
             <span>Lily Design System — Next.js examples</span>
             <div className="site-header-pickers">
                 <ThemePicker
-                    label="Choose a theme"
+                    label={pickerName("theme")}
                     themesUrl="/themes/"
                     themes={themes}
                     themeLabels={themeLabels}
@@ -33,14 +34,14 @@ export function SiteHeader() {
                     storageKey="lily-theme"
                 />
                 <LocalePicker
-                    label="Choose a language"
+                    label={pickerName("locale")}
                     locales={locales}
                     localeLabels={localeLabels}
                     defaultValue="en-GB"
                     storageKey="lily-locale"
                 />
                 <TextSizePicker
-                    label="Text size"
+                    label={pickerName("textSize")}
                     sizes={sizes}
                     sizeLabels={sizeLabels}
                     defaultValue="medium"

@@ -17,6 +17,9 @@ importers:
       '@lilydesignsystem/solid-locale-picker':
         specifier: 0.1.0
         version: 0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
+      '@lilydesignsystem/solid-locale-translations':
+        specifier: 0.3.0
+        version: 0.3.0
       '@lilydesignsystem/solid-text-size-picker':
         specifier: 0.1.0
         version: 0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
@@ -122,6 +125,10 @@ packages:
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
+
+  '@lilydesignsystem/solid-locale-translations@0.3.0':
+    resolution: {integrity: sha512-08KkJkIbifV9Gl7sfk7kp9+FDsLWKhbk27XswjK+slZZvsaorl3Gv+ADhtW8eckshtEXT33tt0vPyuChvWzKrQ==}
+    engines: {node: '>=26'}
 
   '@lilydesignsystem/solid-text-size-picker@0.1.0':
     resolution: {integrity: sha512-rWDdKTwojRiC3lmB9EBi+z5fAIKeafZnDxVURfaNsKuwqeIM7F6gjQE3ceqhM/0487yZkIHbHSFAeAWs0uZslQ==}
@@ -647,6 +654,8 @@ snapshots:
       '@lilydesignsystem/solid-headless': 0.1.1(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
       '@solidjs/web': 2.0.0(solid-js@2.0.0)
       solid-js: 2.0.0
+
+  '@lilydesignsystem/solid-locale-translations@0.3.0': {}
 
   '@lilydesignsystem/solid-text-size-picker@0.1.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
     dependencies:

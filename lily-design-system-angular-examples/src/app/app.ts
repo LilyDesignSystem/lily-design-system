@@ -4,6 +4,7 @@ import { ThemePicker } from "@lilydesignsystem/angular-theme-picker";
 import { LocalePicker } from "@lilydesignsystem/angular-locale-picker";
 import { TextSizePicker } from "@lilydesignsystem/angular-text-size-picker";
 import { themes, themeLabels, defaultTheme } from "./theme-config";
+import { pickerName } from "./picker-names";
 
 @Component({
     selector: "lily-app",
@@ -17,7 +18,7 @@ import { themes, themeLabels, defaultTheme } from "./theme-config";
         <span><strong>Lily</strong> <span>Angular example</span></span>
         <span class="site-header-pickers">
           <lily-theme-picker
-            label="Choose a theme"
+            [label]="themeName"
             themesUrl="/themes/"
             [themes]="themes"
             [themeLabels]="themeLabels"
@@ -25,14 +26,14 @@ import { themes, themeLabels, defaultTheme } from "./theme-config";
             storageKey="lily-theme"
           />
           <lily-locale-picker
-            label="Choose a language"
+            [label]="localeName"
             [locales]="locales"
             [localeLabels]="localeLabels"
             defaultValue="en-GB"
             storageKey="lily-locale"
           />
           <lily-text-size-picker
-            label="Text size"
+            [label]="textSizeName"
             [sizes]="sizes"
             [sizeLabels]="sizeLabels"
             defaultValue="medium"
@@ -59,6 +60,9 @@ export class App {
     protected readonly themes = themes;
     protected readonly themeLabels = themeLabels;
     protected readonly defaultTheme = defaultTheme;
+    protected readonly themeName = pickerName("theme");
+    protected readonly localeName = pickerName("locale");
+    protected readonly textSizeName = pickerName("textSize");
     // Explicit endonym labels: Intl.DisplayNames is only as good as the
     // browser's ICU data (headless Chromium lacks Welsh, for example).
     protected readonly locales = ["en-GB", "cy-GB", "fr-FR", "ar"];

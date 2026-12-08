@@ -65,7 +65,7 @@ test("a button has a border that does not rely on its background", async ({ page
 
 test("the selected theme option is drawn in the SelectedItem system colour", async ({ page }) => {
     await ready(page, "/contact-form.html");
-    await page.getByRole("button", { name: "Choose a theme" }).click();
+    await page.getByRole("button", { name: "Themes" }).click();
     const got = await page.evaluate(() => {
         const sel = document.querySelector('[role="option"][aria-selected="true"]')!;
         const probe = document.createElement("div");

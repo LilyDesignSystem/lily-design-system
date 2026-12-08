@@ -1,22 +1,23 @@
 @inherits LayoutComponentBase
+@using LilyDesignSystem.Blazor.LocaleTranslations
 
 <SkipLink Href="#content" Label="Skip to main content" />
 
 <div class="site-header">
     <span>Lily Design System — Blazor examples</span>
     <span class="site-header-pickers">
-        <ThemePicker Label="Choose a theme"
+        <ThemePicker Label="@PickerNames["theme"]"
                      ThemesUrl="/themes/"
                      Themes="@CuratedThemes"
                      ThemeLabels="@CuratedLabels"
                      DefaultValue="united-kingdom-national-health-service-england-for-patients"
                      StorageKey="lily-theme" />
-        <LocalePicker Label="Choose a language"
+        <LocalePicker Label="@PickerNames["locale"]"
                       Locales="@CuratedLocales"
                       LocaleLabels="@CuratedLocaleLabels"
                       DefaultValue="en-GB"
                       StorageKey="lily-locale" />
-        <TextSizePicker Label="Text size"
+        <TextSizePicker Label="@PickerNames["textSize"]"
                         Sizes="@CuratedSizes"
                         SizeLabels="@CuratedSizeLabels"
                         DefaultValue="medium"
@@ -33,6 +34,11 @@
 </footer>
 
 @code {
+    // The header pickers' names, from the English label pack's pickers section (spec/label-packs, "Picker names";
+    // tasks.md P41-T9), not written by hand. The app's own text is English. A name the pack lacks throws, never filled from
+    // elsewhere.
+    private static readonly IReadOnlyDictionary<string, string> PickerNames = LocaleTranslations.PickerLabels("en-001");
+
     // Explicit endonym labels: Intl-based endonyms are only as good as
     // the browser's ICU data (headless Chromium lacks Welsh, e.g.).
     private static readonly string[] CuratedLocales = { "en-GB", "cy-GB", "fr-FR", "ar" };

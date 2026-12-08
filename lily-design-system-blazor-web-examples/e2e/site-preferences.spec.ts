@@ -17,12 +17,12 @@ test.describe("site preferences", () => {
     test("locale picker applies lang, flips dir for Arabic, persists", async ({ page }) => {
         await page.goto("/");
         const html = page.locator("html");
-        await openPicker(page, "Choose a language");
+        await openPicker(page, "Locales");
         await page.getByRole("option", { name: "Cymraeg" }).click();
         await expect(html).toHaveAttribute("lang", "cy-GB");
         await expect(html).toHaveAttribute("dir", "ltr");
 
-        await openPicker(page, "Choose a language");
+        await openPicker(page, "Locales");
         await page.getByRole("option", { name: "العربية" }).click();
         await expect(html).toHaveAttribute("lang", "ar");
         await expect(html).toHaveAttribute("dir", "rtl");
@@ -35,7 +35,7 @@ test.describe("site preferences", () => {
     test("text size picker applies data-text-size and persists", async ({ page }) => {
         await page.goto("/");
         const html = page.locator("html");
-        await openPicker(page, "Text size");
+        await openPicker(page, "Text Sizes");
         await page.getByRole("option", { name: "Large" }).click();
         await expect(html).toHaveAttribute("data-text-size", "large");
 
