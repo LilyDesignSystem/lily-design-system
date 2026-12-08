@@ -80,6 +80,9 @@ export default function Home(): JSX.Element {
                 <li>
                     <a href="/funding">Funding</a>
                 </li>
+                <li>
+                    <a href="/chat-interface">Chat interface</a>
+                </li>
             </ul>
             <h2>Navigation patterns</h2>
             <ul class="composed-pages">

@@ -23,6 +23,7 @@ import ElectionInformation from "./pages/ElectionInformation";
 import RailNavDemo from "./pages/RailNavDemo";
 import NestNavDemo from "./pages/NestNavDemo";
 import TreeNavDemo from "./pages/TreeNavDemo";
+import ChatInterface from "./pages/ChatInterface";
 
 // One router for the app (Solid Router 2.0): routes are config objects; links are plain <a> elements, which the router
 // intercepts and marks with aria-current.
@@ -49,6 +50,7 @@ export const Router = createRouter({
         { path: "/volunteering", component: Volunteering },
         { path: "/registration", component: Registration },
         { path: "/election-information", component: ElectionInformation },
+        { path: "/chat-interface", component: ChatInterface },
         // Navigation patterns (tasks.md P70-T2).
         { path: "/rail-nav", component: RailNavDemo },
         { path: "/nest-nav", component: NestNavDemo },

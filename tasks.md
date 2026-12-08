@@ -1555,7 +1555,10 @@ Plan: [plan.md § Phase 22](plan.md#phase-22--lessons-topics-triaged-into-tasks-
       Nunjucks one) except `/pickers/`, which exists for the share and date-time picker helpers and has no Alpine edition of either;
       `test/names.test.js` now fails when a page's `Alpine.data` name repeats a plugin's. Open now: Solid, waiting for the
       `solid-headless` release with `7ee84b1fd` (redo its page from the React one); Swift and Kotlin, which first need the chat
-      components; and MAUI, on hold with the other MAUI composed pages (P56-T6).)_
+      components; and MAUI, on hold with the other MAUI composed pages (P56-T6).)_ _(2026-12-08: Solid done, on the published
+      `solid-headless` 0.7.0, which has `7ee84b1fd`: the React page with signals, no ready flag, and the React spec, in three
+      engines and in the axe sweep (591 pass); its Stop test fails when Stop does nothing. Open now: Swift and Kotlin (the chat
+      components first) and MAUI (P56-T6).)_
       Verify: An axe sweep and a keyboard-only Playwright test per app.
 - [ ] **P22-T30 TypeScript 7 at the root (blocked).** _(2026-11-02: tried `typescript@7.0.2` at the root; `typescript-eslint` 8.72.1, the latest, peers `typescript >=4.8.4 <6.1.0` and `npm run lint` fails with "typescript-eslint does not support TS 7.0". Reverted to 6.0.3. ESLint 10 was upgraded the same day, commit `4b543394d`.)_ Retry when `typescript-eslint` supports 7, then check `svelte-check`, `vue-tsc`, the Angular and Blazor-adjacent toolchains and each package's own `typescript`.
       Verify: `npm run lint` and every package `check` script pass on TypeScript 7.

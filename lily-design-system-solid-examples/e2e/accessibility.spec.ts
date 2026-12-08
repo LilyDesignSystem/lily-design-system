@@ -88,6 +88,7 @@ const composedPages = [
     "/results-inbox",
     "/ward-board",
     // Navigation patterns (tasks.md P70-T2).
+    "/chat-interface",
     "/rail-nav",
     "/nest-nav",
     "/tree-nav",
