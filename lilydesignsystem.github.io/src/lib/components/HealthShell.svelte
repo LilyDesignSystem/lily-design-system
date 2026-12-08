@@ -9,7 +9,16 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
     import PickerBar from "@lilydesignsystem/svelte-picker-bar";
+    import { englishPickerName } from "#lib/picker-labels.js";
     import { THEMES, THEME_LABELS } from "#lib/themes.js";
+
+    // The picker names are the English label pack's (P41-T9): these pages are in English.
+    const pickerNames = {
+        theme: englishPickerName("theme"),
+        locale: englishPickerName("locale"),
+        textSize: englishPickerName("textSize"),
+        share: englishPickerName("share"),
+    };
 
     let {
         pageTitle,
@@ -57,7 +66,7 @@
         </nav>
         <PickerBar
             class="hc-pickers"
-            labels={{ theme: "Theme", locale: "Language", textSize: "Text size", share: "Share" }}
+            labels={pickerNames}
             themesUrl="/assets/themes/"
             themes={THEMES}
             themeProps={{

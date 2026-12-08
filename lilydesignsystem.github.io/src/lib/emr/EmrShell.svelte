@@ -10,7 +10,16 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
     import PickerBar from "@lilydesignsystem/svelte-picker-bar";
+    import { englishPickerName } from "#lib/picker-labels.js";
     import { THEMES, THEME_LABELS } from "#lib/themes.js";
+
+    // The picker names are the English label pack's (P41-T9): these pages are in English.
+    const pickerNames = {
+        theme: englishPickerName("theme"),
+        locale: englishPickerName("locale"),
+        textSize: englishPickerName("textSize"),
+        share: englishPickerName("share"),
+    };
 
     let {
         pageTitle,
@@ -28,10 +37,19 @@
     const PAGES: Record<string, string> = {
         "summary:overview": `${BASE}epic-emr-patient-summary-overview/`,
         "summary:index": `${BASE}epic-emr-patient-lists-patient-lookup/`,
-        "lists": `${BASE}epic-emr-patient-surgical-specialty/`,
+        lists: `${BASE}epic-emr-patient-surgical-specialty/`,
     };
 
-    const shortcuts = ["Patient Lookup", "OR Cases", "House Census", "Reference", "Transfer Center", "Staffed Beds", "Anywhere RN", "Reports"];
+    const shortcuts = [
+        "Patient Lookup",
+        "OR Cases",
+        "House Census",
+        "Reference",
+        "Transfer Center",
+        "Staffed Beds",
+        "Anywhere RN",
+        "Reports",
+    ];
     const chartTabs = [
         { id: "summary", label: "Summary", href: PAGES["summary:overview"] },
         { id: "chart-review", label: "Chart Review" },
@@ -88,12 +106,19 @@
         <p class="emr-user">CINDY W.</p>
         <PickerBar
             class="emr-pickers"
-            labels={{ theme: "Theme", locale: "Language", textSize: "Text size", share: "Share" }}
+            labels={pickerNames}
             themesUrl="/assets/themes/"
             themes={THEMES}
-            themeProps={{ value: "corporate", storageKey: "lily-emr-theme", themeLabels: THEME_LABELS }}
+            themeProps={{
+                value: "corporate",
+                storageKey: "lily-emr-theme",
+                themeLabels: THEME_LABELS,
+            }}
             locales={["en-gb", "cy-gb"]}
-            localeProps={{ localeLabels: { "en-gb": "English", "cy-gb": "Cymraeg" }, storageKey: "lily-emr-locale" }}
+            localeProps={{
+                localeLabels: { "en-gb": "English", "cy-gb": "Cymraeg" },
+                storageKey: "lily-emr-locale",
+            }}
             textSizeProps={{ storageKey: "lily-emr-text-size" }}
         />
     </header>
@@ -103,58 +128,59 @@
         data-lists={chartTab === "lists" ? "" : undefined}
     >
         {#if chartTab !== "lists"}
-        <aside
-            class="emr-side"
-            aria-label="Patient"
-        >
-            <p class="emr-side-name">TEST, PATIENT</p>
-            <p class="emr-side-sub">Room 4B-12 · 58 y · Female</p>
-            <dl>
-                <div>
-                    <dt>Precautions</dt>
-                    <dd>Fall precautions</dd>
-                </div>
-                <div>
-                    <dt>Organism</dt>
-                    <dd>None</dd>
-                </div>
-                <div>
-                    <dt>Attending</dt>
-                    <dd>Okoro, Samuel, MD</dd>
-                </div>
-                <div>
-                    <dt>Allergies</dt>
-                    <dd class="emr-allergy">Codeine, Penicillins</dd>
-                </div>
-                <div>
-                    <dt>Pharmacy</dt>
-                    <dd>Yes</dd>
-                </div>
-            </dl>
-        </aside>
+            <aside
+                class="emr-side"
+                aria-label="Patient"
+            >
+                <p class="emr-side-name">TEST, PATIENT</p>
+                <p class="emr-side-sub">Room 4B-12 · 58 y · Female</p>
+                <dl>
+                    <div>
+                        <dt>Precautions</dt>
+                        <dd>Fall precautions</dd>
+                    </div>
+                    <div>
+                        <dt>Organism</dt>
+                        <dd>None</dd>
+                    </div>
+                    <div>
+                        <dt>Attending</dt>
+                        <dd>Okoro, Samuel, MD</dd>
+                    </div>
+                    <div>
+                        <dt>Allergies</dt>
+                        <dd class="emr-allergy">Codeine, Penicillins</dd>
+                    </div>
+                    <div>
+                        <dt>Pharmacy</dt>
+                        <dd>Yes</dd>
+                    </div>
+                </dl>
+            </aside>
         {/if}
 
         <div class="emr-work">
             {#if chartTab !== "lists"}
-            <nav
-                class="emr-tabs"
-                aria-label="Patient record"
-            >
-                <ul>
-                    {#each chartTabs as t (t.id)}
-                        <li>
-                            {#if t.href}
-                                <a
-                                    href={t.href}
-                                    aria-current={chartTab === t.id ? "page" : undefined}>{t.label}</a
-                                >
-                            {:else}
-                                <span aria-disabled="true">{t.label}</span>
-                            {/if}
-                        </li>
-                    {/each}
-                </ul>
-            </nav>
+                <nav
+                    class="emr-tabs"
+                    aria-label="Patient record"
+                >
+                    <ul>
+                        {#each chartTabs as t (t.id)}
+                            <li>
+                                {#if t.href}
+                                    <a
+                                        href={t.href}
+                                        aria-current={chartTab === t.id ? "page" : undefined}
+                                        >{t.label}</a
+                                    >
+                                {:else}
+                                    <span aria-disabled="true">{t.label}</span>
+                                {/if}
+                            </li>
+                        {/each}
+                    </ul>
+                </nav>
             {/if}
 
             <main
@@ -173,7 +199,8 @@
                                     {#if t.href}
                                         <a
                                             href={t.href}
-                                            aria-current={subTab === t.id ? "page" : undefined}>{t.label}</a
+                                            aria-current={subTab === t.id ? "page" : undefined}
+                                            >{t.label}</a
                                         >
                                     {:else}
                                         <span aria-disabled="true">{t.label}</span>
@@ -185,8 +212,10 @@
                 {/if}
                 {@render children()}
                 <p class="emr-note">
-                    An example page: the patient, staff and numbers are invented, and nothing here is clinical advice. Not
-                    affiliated with or endorsed by any EMR vendor. <a href="/examples/">All examples</a>
+                    An example page: the patient, staff and numbers are invented, and nothing here
+                    is clinical advice. Not affiliated with or endorsed by any EMR vendor. <a
+                        href="/examples/">All examples</a
+                    >
                 </p>
             </main>
         </div>
@@ -349,7 +378,11 @@
         display: inline-block;
         padding: 0.125rem 0.75rem;
         border-radius: 999px;
-        background: color-mix(in oklab, var(--emr-tone, var(--color-primary)) 22%, var(--color-base-100, Canvas));
+        background: color-mix(
+            in oklab,
+            var(--emr-tone, var(--color-primary)) 22%,
+            var(--color-base-100, Canvas)
+        );
     }
     .emr :global(.emr-grid) {
         display: grid;

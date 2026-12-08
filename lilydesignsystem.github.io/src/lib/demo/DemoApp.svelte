@@ -12,6 +12,8 @@
     import PickerBar from "@lilydesignsystem/svelte-picker-bar";
     import type { ShareTarget } from "@lilydesignsystem/svelte-share-picker";
     import {
+        pickerBarLabels,
+        shareLabels,
         textSizeLabels,
         zoneNamesFrom,
         type LabelPack,
@@ -74,6 +76,25 @@
     const s = $derived(STRINGS[locale]);
     // Each locale uses the pack for its language: cy-gb the Welsh pack, en-gb the English one.
     const pack = $derived(packs[packKey(locale)]);
+    // The picker names are the pack's (P41-T9); the demo's own words in ./strings.ts fill a key the pack lacks.
+    const pickerNames = $derived({
+        link: s.pickers.link,
+        theme: s.pickers.theme,
+        locale: s.pickers.locale,
+        timeZone: s.pickers.timeZone,
+        textSize: s.pickers.textSize,
+        share: s.pickers.share,
+        search: s.pickers.search,
+        searchInput: s.pickers.searchInput,
+        searchSubmit: s.pickers.searchSubmit,
+        ...pickerBarLabels(pack),
+    });
+    const shareNames = $derived({
+        copyLabel: s.pickers.copyLink,
+        copiedLabel: s.pickers.copied,
+        copyFailedLabel: s.pickers.copyFailed,
+        ...shareLabels(pack),
+    });
     const zoneNames = $derived(zoneNamesFrom(zonePacks[packKey(locale)]));
     // The BCP 47 tag that sorts and names the zones: the language, or en-GB.
     const zoneLocale = $derived(locale === "en-gb" ? "en-GB" : locale.split("-")[0]);
@@ -217,17 +238,7 @@
         </NavigationMenu>
         <PickerBar
             class="site-preferences"
-            labels={{
-                link: s.pickers.link,
-                theme: s.pickers.theme,
-                locale: s.pickers.locale,
-                timeZone: s.pickers.timeZone,
-                textSize: s.pickers.textSize,
-                share: s.pickers.share,
-                search: s.pickers.search,
-                searchInput: s.pickers.searchInput,
-                searchSubmit: s.pickers.searchSubmit,
-            }}
+            labels={pickerNames}
             {links}
             linkProps={{ navigate: (href: string) => goto(href) }}
             searchProps={{ action: "/components/", navigate: (href: string) => goto(href) }}
@@ -254,9 +265,7 @@
             {shareTargets}
             shareProps={{
                 title: "Lily Design System™",
-                copyLabel: s.pickers.copyLink,
-                copiedLabel: s.pickers.copied,
-                copyFailedLabel: s.pickers.copyFailed,
+                ...shareNames,
             }}
         />
     </GrailLayoutTopHeader>

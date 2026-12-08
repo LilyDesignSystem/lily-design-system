@@ -36,3 +36,10 @@ export function siteShareLabels(locale: string): ShareLabels {
     const pickers = section(locale);
     return pickers ? shareLabels({ locale, reviewed: false, pickers } as unknown as LabelPack) : {};
 }
+
+/** One picker's name from the English pack, for the pages that are only in English (P41-T9); a missing name throws. */
+export function englishPickerName(key: keyof PickerLabels): string {
+    const name = sitePickerLabels("en-gb", {})[key];
+    if (!name) throw new Error(`The English label pack has no picker name "${key}"`);
+    return name;
+}

@@ -17,13 +17,13 @@ test.describe('demo: /demo/svelte/', () => {
   });
 
   test('the picker bar offers exactly the nine demo locales', async ({ page }) => {
-    await page.getByRole('button', { name: 'Language' }).click();
-    const options = page.getByRole('listbox', { name: 'Language' }).getByRole('option');
+    await page.getByRole('button', { name: 'Locales', exact: true }).click();
+    const options = page.getByRole('listbox', { name: 'Locales', exact: true }).getByRole('option');
     await expect(options).toHaveText(['English', '中文', 'हिन्दी', 'العربية', 'Cymraeg', 'Español', 'Français', 'English (UK)', 'Deutsch']);
   });
 
   test('switching to Arabic mirrors the page and translates the demo and the helper labels', async ({ page }) => {
-    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('button', { name: 'Locales', exact: true }).click();
     await page.getByRole('option', { name: 'العربية' }).click();
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar-001');
@@ -44,7 +44,7 @@ test.describe('demo: /demo/svelte/', () => {
     ['Deutsch', 'de-de', 'ltr', 'Datentabelle', 'Weiter']
   ] as const) {
     test(`locale ${option}: translated page, label pack and document language`, async ({ page }) => {
-      await page.getByRole('button', { name: 'Language' }).click();
+      await page.getByRole('button', { name: 'Locales', exact: true }).click();
       await page.getByRole('option', { name: option, exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${lang.split('-')[0]}`, 'i'));
       await expect(page.locator('html')).toHaveAttribute('dir', dir);

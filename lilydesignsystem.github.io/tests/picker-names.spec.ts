@@ -38,3 +38,30 @@ test("the English names are the pack's, plural by design", async ({ page }) => {
     await expect(page.getByRole("button", { name: "Locales", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Text Sizes", exact: true })).toBeVisible();
 });
+
+// The demo shells name their pickers from the packs too: the English health-care and EMR pages from the English pack, and the
+// Svelte demo app from the pack of the language chosen in its own locale picker.
+for (const route of [
+    "/en-001/examples/health-care-vaccinations/",
+    "/examples/epic-emr-patient-summary-overview/",
+]) {
+    test(`${route} names its pickers from the English pack`, async ({ page }) => {
+        await page.goto(route);
+        const names = pickers("en");
+        for (const key of ["theme", "locale", "textSize", "share"])
+            await expect(
+                page.getByRole("button", { name: names[key], exact: true }).first(),
+                key,
+            ).toBeVisible();
+    });
+}
+
+test("the Svelte demo app names its pickers from the English pack", async ({ page }) => {
+    await page.goto("/demo/svelte/");
+    const names = pickers("en");
+    for (const key of ["theme", "locale", "timeZone", "textSize", "share"])
+        await expect(
+            page.locator(`.site-preferences button[aria-label="${names[key]}"]`).first(),
+            key,
+        ).toBeVisible();
+});
