@@ -177,6 +177,33 @@ describe("sortEntries", () => {
         const entries = [entry("a", { v: "b" }), entry("b", { v: "a" })];
         expect(ids(sortEntries(entries, [asc(col("v"))], { read }))).toEqual(["b", "a"]);
     });
+    test("two missing values tie, so the next key decides (null and undefined alike)", () => {
+        const entries = [
+            entry("b", { v: null, name: "B" }),
+            entry("a", { v: undefined, name: "A" }),
+        ];
+        expect(ids(sortEntries(entries, [asc(col("v")), asc(col("name"))], { read }))).toEqual([
+            "a",
+            "b",
+        ]);
+    });
+    test("equal values that are different objects tie: three Dates for one instant keep their order", () => {
+        const at = Date.UTC(2026, 0, 1);
+        const entries = [
+            entry("a", { v: new Date(at) }),
+            entry("b", { v: new Date(at) }),
+            entry("c", { v: new Date(at) }),
+        ];
+        expect(ids(sortEntries(entries, [asc(col("v"))], { read }))).toEqual(["a", "b", "c"]);
+        expect(ids(sortEntries(entries, [desc(col("v"))], { read }))).toEqual(["a", "b", "c"]);
+        // ...and the next key decides between them.
+        const named = entries.map((e, i) => entry(e.id, { v: e.row.v, name: ["C", "B", "A"][i] }));
+        expect(ids(sortEntries(named, [asc(col("v")), asc(col("name"))], { read }))).toEqual([
+            "c",
+            "b",
+            "a",
+        ]);
+    });
     test("a column's compare wins and is flipped by direction", () => {
         const byLength = col("v", {
             compare: ((a: string, b: string) => a.length - b.length) as never,

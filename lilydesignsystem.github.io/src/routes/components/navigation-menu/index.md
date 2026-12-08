@@ -105,7 +105,7 @@ Rendered markup (the component renders this; a script only moves the items):
 </nav>
 ```
 
-- **Measuring.** A `ResizeObserver` on the list (never a `window` `resize` listener; skipped when `ResizeObserver` is missing) measures which items fit on one row beside the More item and moves the rest, in order, into `navigation-menu-more-list`. They move back, in order, when room returns. The More item is unhidden only while something overflows. The pure measuring step is `shared/overflow-navigation.ts`, copied into each library by `bin/sync-shared-modules`.
+- **Measuring.** A `ResizeObserver` on the list and on each item (never a `window` `resize` listener; skipped when `ResizeObserver` is missing), so a label that grows in a list of fixed width counts as well as a narrower window, measures on the next frame which items fit on one row beside the More item and moves the rest, in order, into `navigation-menu-more-list`. They move back, in order, when room returns. The More item is unhidden only while something overflows. `update()` always re-measures. A focused link that moves into the closed More list hands focus to the More button, never to the page body (WCAG 2.4.3). The pure measuring step is `shared/overflow-navigation.ts`, copied into each library by `bin/sync-shared-modules`.
 - **In normal flow.** The opened More list is not a popover: it sits in the page flow, so it pushes the content below it down and never covers it (WCAG 2.4.11 Focus Not Obscured). Clicking outside closes it.
 - **Moved items keep their links and `aria-current`.** The component reads and writes no text; `moreLabel` is the only string and the consumer supplies it.
 - **No script.** With JavaScript off, or `overflow` unset, the list wraps (the themes set `flex-wrap: wrap` on `.navigation-menu-list`) and the More item stays hidden: every link remains reachable at 320 CSS pixels (WCAG 1.4.10).
@@ -164,7 +164,7 @@ Overflow mode adds the sub-class hooks `.navigation-menu-list` (the list; give i
 - Verify aria-label`-- provides an accessible name to distinguish this navigation from other`<nav>` landmarks on the page.
 - Verify pass-through attributes are applied
 - Verify overflow unset renders as before (no list, no More item, no `data-overflow`)
-- Verify, with a stubbed `ResizeObserver` and sizes, that overflow moves the extra items into the More list in order, unhides the More item, toggles `aria-expanded`, closes on Escape and refocuses the button, and moves the items back when widened
+- Verify, with a stubbed `ResizeObserver` and sizes, that overflow moves the extra items into the More list in order, unhides the More item, toggles `aria-expanded`, closes on Escape and refocuses the button, and moves the items back when widened; that `update()` re-measures when only an item's width changed; and that a focused link moved into the closed list leaves focus on the More button
 
 ## Advice
 

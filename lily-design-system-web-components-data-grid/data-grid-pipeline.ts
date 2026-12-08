@@ -106,18 +106,21 @@ export function sortEntries<
             if (av === bv) continue;
             const aMissing = av === null || av === undefined;
             const bMissing = bv === null || bv === undefined;
+            // Two missing values (null and undefined) tie: the next key decides.
+            if (aMissing && bMissing) continue;
             if (aMissing || bMissing)
-                return aMissing === bMissing
-                    ? 0
-                    : (aMissing ? 1 : -1) * (options.nulls === "first" ? -1 : 1);
+                return (aMissing ? 1 : -1) * (options.nulls === "first" ? -1 : 1);
             const collator = collators[i];
             const result = column.compare
                 ? (column.compare as (x: unknown, y: unknown) => number)(av, bv) * dir
                 : collator && typeof av === "string" && typeof bv === "string"
                   ? collator.compare(av, bv) * dir
-                  : (av as never) > (bv as never)
+                  : // Equal by value (two Date objects for one instant) is a tie, not "less than".
+                    (av as never) > (bv as never)
                     ? dir
-                    : -dir;
+                    : (av as never) < (bv as never)
+                      ? -dir
+                      : 0;
             if (result !== 0) return result;
         }
         return 0;

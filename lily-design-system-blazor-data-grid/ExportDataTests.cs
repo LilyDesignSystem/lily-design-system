@@ -91,6 +91,17 @@ public class ExportDataTests
         Assert.Contains("state=\"frozen\"", sheet);
     }
 
+    [Theory]
+    [InlineData(1900, 1, 1, 0, "1")]
+    [InlineData(1900, 2, 28, 0, "59")]
+    [InlineData(1900, 2, 28, 12, "59.5")]
+    [InlineData(1900, 3, 1, 0, "61")]
+    public void Dates_In_January_And_February_1900_Are_One_Serial_Lower(int year, int month, int day, int hour, string serial)
+    {
+        var sheet = Unzip(ExportData.ToXlsx(Table(new[] { "D" }, new object?[] { new System.DateTime(year, month, day, hour, 0, 0, System.DateTimeKind.Utc) })))["xl/worksheets/sheet1.xml"];
+        Assert.Matches($"<c r=\"A2\" s=\"\\d\"><v>{System.Text.RegularExpressions.Regex.Escape(serial)}</v></c>", sheet);
+    }
+
     [Fact]
     public void Section_8_64_A_Formula_Looking_String_Stays_Text_Empty_Cells_Are_Omitted_Illegal_Characters_Dropped()
     {

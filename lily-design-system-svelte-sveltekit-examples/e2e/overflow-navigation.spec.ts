@@ -127,6 +127,51 @@ test("overflow navigation: the opened list is in normal flow and pushes content 
     );
 });
 
+test("overflow navigation: narrowing hands focus from a link that moves into More to the More button", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await gotoSettled(page);
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    const help = nav.getByRole("link", { name: "Help" });
+    await help.focus();
+    await expect(help).toBeFocused();
+    await page.setViewportSize({ width: 420, height: 800 });
+    await expect.poll(async () => (await rowState(page)).moved).toContain("Help");
+    await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(false);
+});
+
+test("overflow navigation: labels that grow in a list of the same width move into More", async ({
+    page,
+}) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await gotoSettled(page);
+    expect((await rowState(page)).row).toHaveLength(ALL.length);
+    const listWidth = () =>
+        page
+            .locator(".navigation-menu-list")
+            .first()
+            .evaluate((el) => el.clientWidth);
+    const before = await listWidth();
+    // Lengthen every label in place: the window, the list and the item count stay the same.
+    await page.evaluate(() => {
+        for (const a of document.querySelectorAll<HTMLElement>(
+            '[data-overflow="true"] .navigation-menu-list > li:not(.navigation-menu-more) > a',
+        ))
+            a.textContent = `${a.textContent} and more words`;
+    });
+    await expect.poll(async () => (await rowState(page)).moreHidden).toBe(false);
+    const state = await rowState(page);
+    expect(await listWidth()).toBe(before);
+    expect(state.row.length).toBeLessThan(ALL.length);
+    expect(state.row.length + state.moved.length).toBe(ALL.length);
+    expect(state.rowTops, "the links left in the row are on one line").toHaveLength(1);
+    expect(errors).toEqual([]);
+});
+
 test.describe("overflow navigation: no JavaScript", () => {
     test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
     test("at 320px the links wrap with no horizontal overflow", async ({ page }) => {

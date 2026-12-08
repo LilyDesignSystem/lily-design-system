@@ -153,9 +153,11 @@ export function columnName(index: number): string {
 
 /** Days since 1899-12-30 (Excel's day 0, with its 1900 leap-year quirk absorbed), with the time of day as a fraction. */
 // 25,569 is the number of days from 1899-12-30 to the Unix epoch. Starting on 30 December rather than 1 January is what absorbs Excel's
-// belief that 1900 was a leap year, so serials are right for every date from March 1900 on.
+// belief that 1900 was a leap year, so serials are right for every date from March 1900 on. Before that, 1 January to 28 February
+// 1900, Excel has no phantom 29 February yet: its day 1 is 1 January, so those serials are one less.
 function excelSerial(date: Date): number {
-    return date.getTime() / 86_400_000 + 25_569;
+    const serial = date.getTime() / 86_400_000 + 25_569;
+    return serial >= 2 && serial < 61 ? serial - 1 : serial;
 }
 
 // Excel refuses a sheet name over 31 characters or with any of `[ ] : * ? / \`, so those are cleaned rather than left to corrupt the file.

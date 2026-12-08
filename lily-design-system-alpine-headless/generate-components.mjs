@@ -77,6 +77,8 @@ let callbacks = [];
   beforeEach(() => {
     width = 1000;
     callbacks = [];
+    // The observer's re-measure waits for a frame; run frames at once so its effect is visible straight away.
+    vi.stubGlobal("requestAnimationFrame", (cb) => { cb(0); return 1; });
     vi.stubGlobal("ResizeObserver", class {
       constructor(cb) { callbacks.push(cb); }
       observe() {}

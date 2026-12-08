@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Fixed: the overflow `navigation-menu` keeps keyboard focus when narrowing moves the focused link into the closed More list (it goes to the More button, not the page body), and re-measures when its items grow inside a list of the same width; `update()` always re-measures, and the observer's re-measure waits a frame so WebKit reports no ResizeObserver loop.
+- Fixed: the data grid's multi-key sort lets the next key decide when both values are missing (`null` and `undefined`) or are equal dates held in different `Date` objects, instead of reordering them.
+- Fixed: XLSX export writes dates from 1 January to 28 February 1900 one serial lower, so Excel shows 1900-01-01 as 1 January, not 2 January (TypeScript helpers and the Blazor data grid).
 - Changed: `drawer`, `sheet` and `slide-out-drawer` open and hand back focus through the same helper as each library's dialogs (React, Solid, Vue, Angular, Web Components, Blazor), so one copy per catalog; where `showModal` is missing they now focus the first focusable element, else the panel, and an Angular dialog removed while open now returns focus too (tasks.md P50-T31).
 - Tools: `bin/check-package-sizes` measures the Angular packages from `dist/`, the tarball that is published, not their source folder; `package-sizes.tsv` re-recorded for all 22 (tasks.md P50-T35).
 - Tools: `bin/publish-helpers` and `bin/publish-headless` ask the registry first and skip a version it already has, so a package published without trusted publishing (npm answers ENEEDAUTH, not "cannot publish over") no longer aborts a release; it stopped the P48-T14b npm run before anything was published.

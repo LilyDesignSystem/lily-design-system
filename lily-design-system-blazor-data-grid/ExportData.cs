@@ -154,9 +154,13 @@ public static class ExportData
         return name;
     }
 
-    /// <summary>Days since 1899-12-30 (Excel's day 0, with its 1900 leap-year quirk absorbed), with the time of day as a fraction.</summary>
+    /// <summary>Days since 1899-12-30 (Excel's day 0, with its 1900 leap-year quirk absorbed), with the time of day as a fraction.
+    /// From 1 January to 28 February 1900, before Excel's phantom 29 February, its serials are one less (1 January is day 1).</summary>
     private static double ExcelSerial(DateTime utc)
-        => (utc - DateTime.UnixEpoch).TotalMilliseconds / 86_400_000d + 25_569d;
+    {
+        var serial = (utc - DateTime.UnixEpoch).TotalMilliseconds / 86_400_000d + 25_569d;
+        return serial >= 2 && serial < 61 ? serial - 1 : serial;
+    }
 
     private static string SheetNameFor(string name)
     {

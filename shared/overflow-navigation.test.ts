@@ -13,11 +13,14 @@ describe("fitCount", () => {
 });
 
 let callbacks: Array<() => void> = [];
+let observedTargets: Element[] = [];
 class FakeResizeObserver {
     constructor(cb: () => void) {
         callbacks.push(cb);
     }
-    observe() {}
+    observe(target: Element) {
+        observedTargets.push(target);
+    }
     disconnect() {}
 }
 
@@ -41,10 +44,18 @@ function build(n = 5) {
 }
 
 let width = 1000;
+let itemWidth = 100;
 beforeEach(() => {
     callbacks = [];
+    observedTargets = [];
     width = 1000;
+    itemWidth = 100;
     vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    // The observer's re-measure waits for a frame; run frames at once so a callback's effect is visible straight away.
+    vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+        cb(0);
+        return 1;
+    });
     Object.defineProperty(HTMLElement.prototype, "clientWidth", {
         configurable: true,
         get: () => width,
@@ -52,7 +63,11 @@ beforeEach(() => {
     Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
         configurable: true,
         get(this: HTMLElement) {
-            return this.hidden ? 0 : this.classList.contains("navigation-menu-more") ? 40 : 100;
+            return this.hidden
+                ? 0
+                : this.classList.contains("navigation-menu-more")
+                  ? 40
+                  : itemWidth;
         },
     });
 });
@@ -156,6 +171,41 @@ describe("setupOverflowNavigation", () => {
         callbacks.forEach((cb) => cb());
         expect(link.closest(".navigation-menu-more-list")).toBeNull(); // moved back to the row
         expect(document.activeElement).toBe(link);
+    });
+
+    test("labels that grow in a list of the same width: update() re-measures and moves the overflow", () => {
+        const { root, more, moreList, list } = build();
+        width = 600; // five items of 100 fit
+        const nav = setupOverflowNavigation(root)!;
+        expect(more.hidden).toBe(true);
+        itemWidth = 200; // same list width, same item count, wider items: More 40 + two items 400 fit
+        nav.update();
+        expect(more.hidden).toBe(false);
+        expect(Array.from(moreList.children).map((li) => li.id)).toEqual(["i2", "i3", "i4"]);
+        expect(Array.from(list.children).filter((li) => li !== more).length).toBe(2);
+    });
+
+    test("the observer watches every item, so an item's own resize re-measures", () => {
+        const { root, list, more, moreList } = build();
+        width = 600;
+        setupOverflowNavigation(root);
+        const items = Array.from(list.children).filter((li) => li !== more);
+        expect(observedTargets).toContain(list);
+        for (const item of items) expect(observedTargets).toContain(item);
+        itemWidth = 200;
+        for (const cb of callbacks) cb(); // the observer reports an item resize
+        expect(Array.from(moreList.children).map((li) => li.id)).toEqual(["i2", "i3", "i4"]);
+    });
+
+    test("a focused link moved into the closed More list hands focus to the More button", () => {
+        const { root, button } = build();
+        setupOverflowNavigation(root);
+        const link = root.querySelector<HTMLElement>("#i4 a")!;
+        link.focus();
+        expect(document.activeElement).toBe(link);
+        width = 300; // item 4 overflows into the closed More list
+        for (const cb of callbacks) cb();
+        expect(document.activeElement).toBe(button);
     });
 
     test("no ResizeObserver: nothing breaks and links stay in place", () => {

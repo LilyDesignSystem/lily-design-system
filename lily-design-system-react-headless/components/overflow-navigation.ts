@@ -15,7 +15,8 @@
  *   </nav>
  *
  * Progressive enhancement: without this script the More item stays `hidden` and the list wraps (consumer CSS: flex-wrap).
- * With it, a ResizeObserver on the list (never a window `resize` listener) re-measures; the items that do not fit, in order,
+ * With it, a ResizeObserver on the list and on each item (never a window `resize` listener) re-measures, so a label that grows
+ * inside a list of fixed width is caught as well as a narrower window; the items that do not fit, in order,
  * are appended to the More list, and moved back, in order, when room returns. The opened More list stays in normal flow, so it
  * pushes the content below it down and never covers it (WCAG 2.4.11). Escape closes it and returns focus to the button, and a
  * click outside closes it. Items keep their links and `aria-current`; the module reads and writes no text.
@@ -37,7 +38,7 @@ export function fitCount(widths: number[], available: number, moreWidth: number,
 }
 
 export interface OverflowNavigation {
-    /** Re-measure now (the observer calls this; call it yourself after the items change). */
+    /** Re-measure now, always (the observer calls this; call it yourself after the items change). */
     update(): void;
     /** Remove every listener and the observer; moved items go back to the list. */
     dispose(): void;
@@ -60,9 +61,6 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
     button.setAttribute("aria-controls", moreList.id);
     if (!button.hasAttribute("aria-expanded")) button.setAttribute("aria-expanded", "false");
 
-    let lastAvailable = -1;
-    let lastCount = -1;
-
     const setOpen = (open: boolean, refocus = false): void => {
         moreList.hidden = !open;
         button.setAttribute("aria-expanded", String(open));
@@ -73,12 +71,20 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
         ...(Array.from(moreList.children) as HTMLElement[]),
     ];
 
+    let observer: ResizeObserver | null = null;
+    const observed = new Set<Element>();
+
+    // Measures every time it is called: a list of the same width and item count can still need a different split when an
+    // item's own width changes (a longer label, a font that loads late, a larger text size).
     const update = (): void => {
         const available = list.clientWidth;
         const all = items();
-        if (available === lastAvailable && all.length === lastCount) return;
-        lastAvailable = available;
-        lastCount = all.length;
+        if (observer)
+            for (const item of all)
+                if (!observed.has(item)) {
+                    observed.add(item);
+                    observer.observe(item);
+                }
 
         const active = doc.activeElement;
         // Put everything back in order so each item can be measured where it sits on the row.
@@ -103,7 +109,10 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
             doc.contains(active) &&
             doc.activeElement !== active
         ) {
-            active.focus();
+            // A focused link moved into the closed More list cannot keep focus; the More button, which holds it now, takes it
+            // rather than letting focus fall to the body (WCAG 2.4.3).
+            if (moreList.hidden && moreList.contains(active)) button.focus();
+            else active.focus();
         }
     };
 
@@ -122,9 +131,22 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
     button.addEventListener("click", onClick);
     more.addEventListener("keydown", onKeydown);
     doc.addEventListener("click", onOutside);
-    let observer: ResizeObserver | null = null;
+    // The observer's re-measure waits for the next frame: moving the observed items inside the callback would resize them in
+    // the frame being delivered, and the browser reports "ResizeObserver loop completed with undelivered notifications".
+    let scheduled = false;
+    let disposed = false;
+    const schedule = (): void => {
+        const view = doc.defaultView;
+        if (!view?.requestAnimationFrame) return update();
+        if (scheduled) return;
+        scheduled = true;
+        view.requestAnimationFrame(() => {
+            scheduled = false;
+            if (!disposed) update();
+        });
+    };
     if (typeof ResizeObserver !== "undefined") {
-        observer = new ResizeObserver(() => update());
+        observer = new ResizeObserver(schedule);
         observer.observe(list);
     }
     update();
@@ -132,6 +154,7 @@ export function setupOverflowNavigation(root: HTMLElement): OverflowNavigation |
     return {
         update,
         dispose(): void {
+            disposed = true;
             observer?.disconnect();
             button.removeEventListener("click", onClick);
             more.removeEventListener("keydown", onKeydown);

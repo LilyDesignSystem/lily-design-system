@@ -131,6 +131,17 @@ describe("Excel .xlsx (§8.61–§8.65)", () => {
         expect(sheet).toContain('state="frozen"');
     });
 
+    test("dates in January and February 1900 are one serial lower: Excel counts the phantom 29 February 1900 after them", () => {
+        const serialOf = (iso: string) =>
+            unzip(toXlsx({ headers: ["D"], rows: [[new Date(iso)]] }))[
+                "xl/worksheets/sheet1.xml"
+            ].match(/<c r="A2" s="\d"><v>([^<]+)<\/v>/)?.[1];
+        expect(serialOf("1900-01-01T00:00:00Z")).toBe("1");
+        expect(serialOf("1900-02-28T00:00:00Z")).toBe("59");
+        expect(serialOf("1900-02-28T12:00:00Z")).toBe("59.5");
+        expect(serialOf("1900-03-01T00:00:00Z")).toBe("61");
+    });
+
     test("§8.64 a formula-looking string stays text; empty cells are omitted; XML-illegal characters are dropped", () => {
         const sheet = unzip(
             toXlsx({
