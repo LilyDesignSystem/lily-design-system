@@ -23,6 +23,9 @@ const routes = [
     "/components/button",
     "/components/data-table",
     "/components/grail-layout",
+    "/rail-nav",
+    "/nest-nav",
+    "/tree-nav",
 ];
 
 async function expectNoHorizontalOverflow(page: import("@playwright/test").Page, label: string) {

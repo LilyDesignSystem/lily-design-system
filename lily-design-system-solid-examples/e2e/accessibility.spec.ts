@@ -7,6 +7,13 @@ import AxeBuilder from "@axe-core/playwright";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
+// Rules axe gets wrong on a page, each with the reason.
+const falsePositives: Record<string, string[]> = {
+    // An open tree branch is named by its own link (aria-labelledby), as the WAI-ARIA tree pattern asks, while its
+    // text includes the pages nested inside it; axe reads that as a name that does not match the visible text.
+    "/tree-nav": ["label-content-name-mismatch"],
+};
+
 async function expectNoViolations(page: import("@playwright/test").Page, label: string) {
     // Let CSS transitions finish first: the themes fade button colours over
     // 120ms, and axe sampling mid-fade reports a false contrast failure (seen in
@@ -18,7 +25,10 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
             { timeout: 5000 },
         )
         .catch(() => undefined);
-    const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
+    const results = await new AxeBuilder({ page })
+        .withTags(wcagTags)
+        .disableRules(falsePositives[label] ?? [])
+        .analyze();
     if (results.violations.length > 0) {
         const summary = results.violations
             .map((v) => `  - ${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
@@ -77,6 +87,10 @@ const composedPages = [
     "/observations-chart",
     "/results-inbox",
     "/ward-board",
+    // Navigation patterns (tasks.md P70-T2).
+    "/rail-nav",
+    "/nest-nav",
+    "/tree-nav",
 ];
 
 test.describe("accessibility: composed pages", () => {

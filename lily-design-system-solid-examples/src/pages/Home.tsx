@@ -81,6 +81,18 @@ export default function Home(): JSX.Element {
                     <a href="/funding">Funding</a>
                 </li>
             </ul>
+            <h2>Navigation patterns</h2>
+            <ul class="composed-pages">
+                <li>
+                    <a href="/rail-nav">Rail navigation</a>
+                </li>
+                <li>
+                    <a href="/nest-nav">Nest navigation</a>
+                </li>
+                <li>
+                    <a href="/tree-nav">Tree navigation</a>
+                </li>
+            </ul>
         </main>
     );
 }

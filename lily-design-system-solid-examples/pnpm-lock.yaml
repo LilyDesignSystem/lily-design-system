@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/solid-headless':
-        specifier: 0.1.1
-        version: 0.1.1(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
+        specifier: 0.7.0
+        version: 0.7.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
       '@lilydesignsystem/solid-headless-identifiers':
         specifier: 0.3.0
         version: 0.3.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
@@ -104,6 +104,13 @@ packages:
 
   '@lilydesignsystem/solid-headless@0.1.1':
     resolution: {integrity: sha512-vtaWWPGmLP0EGWzFEPLZH3rOXF4poBmkIbzY3MnXRIsdfBepX345HNYE627fjN8rtccA/Oxsd35FFKbPFpAGLg==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@lilydesignsystem/solid-headless@0.7.0':
+    resolution: {integrity: sha512-HKc0XBAOc0S4a2owrq56toRBDecd9Fjwp5XHOKUCbpnX+/bBWH/cH7obMub3m8mqpi8rIfVwXmYD8qZ1f+jCkg==}
     engines: {node: '>=26'}
     peerDependencies:
       '@solidjs/web': ^2.0.0
@@ -626,6 +633,11 @@ snapshots:
       solid-js: 2.0.0
 
   '@lilydesignsystem/solid-headless@0.1.1(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
+    dependencies:
+      '@solidjs/web': 2.0.0(solid-js@2.0.0)
+      solid-js: 2.0.0
+
+  '@lilydesignsystem/solid-headless@0.7.0(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
     dependencies:
       '@solidjs/web': 2.0.0(solid-js@2.0.0)
       solid-js: 2.0.0

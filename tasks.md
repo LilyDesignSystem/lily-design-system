@@ -3348,4 +3348,7 @@ The user's request of 2026-12-07: each web example app shows the three ways to n
       `data-interactive` after the first interactive render); HTML gets tooltip-trigger.js and menu-keys.js from
       bin/sync-shared-modules; Nunjucks uses the headless rail-nav.js and tree.js, and its tooltip.css now hides a closed
       popover tooltip; Alpine spreads the plugin's lilyTree and overrides `activate`; Blazor forwards a click on the item
-      to its link through js/headless-interop.js. All apps' app-shell `li > a` rule now skips `.rail-link`. Solid waits.
+      to its link through js/headless-interop.js. All apps' app-shell `li > a` rule now skips `.rail-link`.
+      Solid done 2026-12-08, on solid-headless 0.7.0 (`next`), with `/nest-nav` too: Solid Router marks every same-page
+      `#` link `aria-current="page"` (it ignores the hash), so the pages set `aria-current="false"` on the links that are
+      not current, which the router leaves alone, and the specs check that only one link is current.

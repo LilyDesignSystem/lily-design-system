@@ -147,3 +147,89 @@ main :where(li > a:not(.rail-link)),
   color: var(--nhs-color-secondary, #4c6272);
   margin-inline-start: 0.5rem;
 }
+
+/* Rail navigation (/rail-nav, tasks.md P70-T2). The breakpoint is the application's. Narrow first: a menu button, no
+ * sidebar. */
+.rail-demo-sidebar {
+  display: none;
+}
+
+.rail-demo-content {
+  min-inline-size: 0;
+}
+
+@media (min-width: 48rem) {
+  .rail-demo-menu {
+    display: none;
+  }
+
+  .rail-demo {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .rail-demo-sidebar {
+    display: block;
+    flex: 0 0 auto;
+  }
+}
+
+/* Tree navigation (/tree-nav, tasks.md P70-T2). Narrow first: the tree above the page. */
+.tree-nav-demo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .tree-nav-demo {
+    grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.tree-nav-demo [role="treeitem"] {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+/* Leaves line up with branch labels, past the toggle's width. */
+.tree-nav-demo [role="treeitem"]:not([aria-expanded]) > .tree-link {
+  margin-inline-start: 1.5rem;
+}
+
+.tree-nav-demo .tree-link {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}
+
+.tree-nav-demo .tree-link[aria-current="page"] {
+  font-weight: bold;
+}
+
+.tree-nav-demo-toggle {
+  display: inline-flex;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tree-nav-demo-toggle svg {
+  transition: rotate 0.15s;
+}
+
+.tree-nav-demo [aria-expanded="true"] > .tree-nav-demo-toggle svg {
+  rotate: 90deg;
+}
+
+.tree-nav-demo :dir(rtl) .tree-nav-demo-toggle svg {
+  scale: -1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-nav-demo-toggle svg {
+    transition: none;
+  }
+}
