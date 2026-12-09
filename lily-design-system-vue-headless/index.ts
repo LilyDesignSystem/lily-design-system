@@ -253,6 +253,7 @@ export { default as KanbanTableTH } from "./components/KanbanTableTH.vue";
 export { default as Kbd } from "./components/Kbd.vue";
 export { default as KbdShortcut } from "./components/KbdShortcut.vue";
 export { default as Label } from "./components/Label.vue";
+export { default as LightboxDialog } from "./components/LightboxDialog.vue";
 export { default as LineChart } from "./components/LineChart.vue";
 export { default as Listbox } from "./components/Listbox.vue";
 export { default as Loading } from "./components/Loading.vue";

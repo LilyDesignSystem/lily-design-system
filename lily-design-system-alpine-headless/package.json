@@ -53,6 +53,7 @@
     "tooltip-trigger.js",
     "quick-exit.js",
     "cookie-banner.js",
+    "lightbox-dialog.js",
     "menu-keys.js",
     "widget-keys.js",
     "page-check.js",

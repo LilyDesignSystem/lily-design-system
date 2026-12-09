@@ -1,0 +1,82 @@
+@namespace LilyBlazorHeadless.Components
+@inherits ModalDialogBase
+@using Microsoft.JSInterop
+@inject IJSRuntime Js
+
+@*
+    LightboxDialog component
+    a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery
+
+    Parameters:
+        Label, CloseLabel — string, required.
+        Open — bool, two-way (@bind-Open). The close button and Escape set it to false.
+        PreviousLabel, NextLabel — string, optional; each adds a button.
+        OnPrevious, OnNext — EventCallback; the consumer swaps the picture and the label.
+        ChildContent (the picture), Caption, CssClass, AdditionalAttributes (on the <dialog>).
+
+    Modal: while Open it renders a native <dialog> opened with showModal() through ModalDialogBase (tasks.md P50-T31).
+    ArrowLeft and ArrowRight are previous and next, swapped in right-to-left; reading the direction imports
+    direction.js on the first of those keys (DirectionModule, tasks.md P68-T1). Alt, Ctrl and Meta arrows are ignored.
+*@
+
+@if (Open)
+{
+    <dialog class="@($"lightbox-dialog {CssClass}".Trim())" tabindex="-1" aria-label="@Label" aria-modal="true" @ref="DialogElement" @onkeydown="OnKeyDown" @oncancel="CloseAsync" @oncancel:preventDefault @onclose="CloseAsync" @attributes="AdditionalAttributes">
+        <button type="button" class="lightbox-dialog-close" @onclick="CloseAsync">@CloseLabel</button>
+        <figure class="lightbox-dialog-figure">
+            @ChildContent
+            @if (Caption is not null)
+            {
+                <figcaption class="lightbox-dialog-caption">@Caption</figcaption>
+            }
+        </figure>
+        @if (!string.IsNullOrEmpty(PreviousLabel))
+        {
+            <button type="button" class="lightbox-dialog-previous" @onclick="() => OnPrevious.InvokeAsync()">@PreviousLabel</button>
+        }
+        @if (!string.IsNullOrEmpty(NextLabel))
+        {
+            <button type="button" class="lightbox-dialog-next" @onclick="() => OnNext.InvokeAsync()">@NextLabel</button>
+        }
+    </dialog>
+}
+
+@code {
+    /// <summary>The dialog's name.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The close button's text.</summary>
+    [Parameter, EditorRequired] public string CloseLabel { get; set; } = "";
+    /// <summary>A previous button with this text.</summary>
+    [Parameter] public string? PreviousLabel { get; set; }
+    /// <summary>A next button with this text.</summary>
+    [Parameter] public string? NextLabel { get; set; }
+    /// <summary>Show the previous picture.</summary>
+    [Parameter] public EventCallback OnPrevious { get; set; }
+    /// <summary>Show the next picture.</summary>
+    [Parameter] public EventCallback OnNext { get; set; }
+    /// <summary>The picture.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>The caption, in a figcaption.</summary>
+    [Parameter] public RenderFragment? Caption { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private readonly DirectionModule _direction = new();
+
+    protected override ValueTask DisposeOwnAsync() => _direction.DisposeAsync();
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            await CloseAsync();
+            return;
+        }
+        // Alt, Ctrl and Meta arrows are the browser's (tasks.md P69-T2).
+        if (e.AltKey || e.CtrlKey || e.MetaKey) return;
+        if (e.Key is not ("ArrowLeft" or "ArrowRight")) return;
+        var key = await _direction.KeyAsync(Js, DialogElement, e.Key);
+        if (key == "ArrowRight" && !string.IsNullOrEmpty(NextLabel)) await OnNext.InvokeAsync();
+        else if (key == "ArrowLeft" && !string.IsNullOrEmpty(PreviousLabel)) await OnPrevious.InvokeAsync();
+    }
+}

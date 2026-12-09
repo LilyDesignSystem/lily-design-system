@@ -1,0 +1,28 @@
+---
+layout: layouts/component-demo.njk
+title: LightboxDialog
+description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery"
+---
+
+{% from "components/lightbox-dialog/macro.njk" import lightboxDialog %}
+
+<h2>Default</h2>
+<p>{{ lightboxDialog({ text: "LightboxDialog example", label: "LightboxDialog example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}&lt;button type="button" command="show-modal" commandfor="photo"&gt;
+  &lt;img src="harbour-thumbnail.jpg" alt="Harbour at dawn"&gt;
+&lt;/button&gt;
+{% from "components/lightbox-dialog/macro.njk" import lightboxDialog %}
+{{ lightboxDialog({
+  id: "photo",
+  label: "Harbour at dawn, photo 1 of 3",
+  closeLabel: "Close",
+  previousLabel: "Previous photo",
+  nextLabel: "Next photo",
+  html: '&lt;img src="harbour.jpg" alt="Harbour at dawn"&gt;',
+  captionHtml: "Boats moored in the harbour at dawn."
+}) }}
+{% endraw %}</code></pre>
+{# END generated: examples #}

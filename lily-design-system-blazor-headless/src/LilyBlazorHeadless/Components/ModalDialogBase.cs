@@ -4,7 +4,7 @@ using Microsoft.JSInterop;
 namespace LilyBlazorHeadless.Components;
 
 /// <summary>
-/// The real-modal plumbing shared by Dialog, AlertDialog, FileDialog, TimeoutDialog, Drawer, Sheet and SlideOutDrawer
+/// The real-modal plumbing shared by Dialog, AlertDialog, FileDialog, TimeoutDialog, Drawer, Sheet, SlideOutDrawer and LightboxDialog
 /// (tasks.md P14-T4, P50-T31: the one copy in this catalog). While
 /// <see cref="Open"/> is true and the derived component has rendered its <c>&lt;dialog&gt;</c> into
 /// <see cref="DialogElement"/>, it is opened through <c>Drawer.razor.js</c>: with <c>showModal()</c> when
@@ -52,6 +52,9 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
         await OpenChanged.InvokeAsync(false);
     }
 
+    /// <summary>Release what a derived component holds, such as another JS module.</summary>
+    protected virtual ValueTask DisposeOwnAsync() => ValueTask.CompletedTask;
+
     private async Task ReleaseAsync()
     {
         var handle = _handle;
@@ -67,6 +70,7 @@ public abstract class ModalDialogBase : ComponentBase, IAsyncDisposable
         {
             await ReleaseAsync();
             if (_module is not null) await _module.DisposeAsync();
+            await DisposeOwnAsync();
         }
         catch (JSDisconnectedException) { }
         GC.SuppressFinalize(this);

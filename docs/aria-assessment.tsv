@@ -669,3 +669,4 @@ rail-nav	ARIA evidence incomplete	no	yes	yes	yes	8	6	yes	-
 rail-link	automated evidence complete	no	yes	yes	yes	8	8	no	-
 quick-exit-link	key evidence incomplete	no	yes	no	no	7	4	no	-
 cookie-banner	key evidence incomplete	no	yes	no	no	1	5	no	-
+lightbox-dialog	ARIA evidence incomplete	no	yes	yes	yes	8	7	no	-

@@ -669,3 +669,4 @@ rail-nav	lily		lily		Lily's contract on the platform's own controls: the app's f
 rail-link	lily		lily		The full label stays the spoken name when only the icon shows; current page is selected plus the app's words (2026-12-06, P67).
 quick-exit-link	none		none		An app cannot replace the browser's history; a quick exit in an app is the app's own design, such as closing to a neutral screen (2026-12-09).
 cookie-banner	none		none		An app asks through the platform's own consent (App Tracking Transparency on Apple) or its own first-run screen; it has no cookies to ask about (2026-12-09).
+lightbox-dialog	pattern	fullScreenCover with an Image, a close button and previous and next buttons	pattern	Dialog with an Image, a close button and previous and next buttons	A full-screen picture viewer is a small composition of native views; pinch to zoom is the platform's (2026-12-09).

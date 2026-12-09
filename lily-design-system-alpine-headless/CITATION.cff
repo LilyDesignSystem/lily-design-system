@@ -20,9 +20,9 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is the Alpine.js headless component library: the 482 core catalog components as annotated snippets plus an Alpine plugin, unstyled and accessible.
+  This is the Alpine.js headless component library: the 483 core catalog components as annotated snippets plus an Alpine plugin, unstyled and accessible.
   It is one subproject of Lily Design System, a free open-source headless
-  design system whose canonical catalog of 670 components is implemented
+  design system whose canonical catalog of 671 components is implemented
   across ten frameworks. Its source is the lily-design-system-alpine-headless directory
   of the canonical monorepo at https://github.com/LilyDesignSystem/lily-design-system.
 keywords:

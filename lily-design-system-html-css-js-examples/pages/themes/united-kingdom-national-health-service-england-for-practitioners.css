@@ -4561,6 +4561,63 @@
     }
 }
 
+/* ==========================================================================
+ * Lightbox dialog — shared verbatim by all themes (lightbox-dialog, 2026-12-09).
+ *
+ * The picture fits the viewport and keeps its ratio, on a dark backdrop. The
+ * close, previous and next buttons are full-size targets in the base pair.
+ * ========================================================================== */
+
+@layer lily {
+    :where(.lightbox-dialog) {
+        max-inline-size: calc(100% - 2rem);
+        max-block-size: calc(100% - 2rem);
+        padding: 1rem;
+        border: 0;
+        border-radius: var(--radius-box);
+        background: var(--color-base-100);
+        color: var(--color-base-content);
+    }
+
+    :where(.lightbox-dialog)::backdrop {
+        background: color-mix(in srgb, var(--color-neutral) 85%, transparent);
+    }
+
+    :where(.lightbox-dialog-figure) {
+        display: grid;
+        gap: 0.5rem;
+        justify-items: center;
+        margin: 0;
+    }
+
+    :where(.lightbox-dialog-figure) :where(img, svg, video, canvas) {
+        max-inline-size: 100%;
+        max-block-size: 75dvh;
+        inline-size: auto;
+        block-size: auto;
+        object-fit: contain;
+    }
+
+    :where(.lightbox-dialog-close, .lightbox-dialog-previous, .lightbox-dialog-next) {
+        min-block-size: 2.75rem;
+        min-inline-size: 2.75rem;
+        margin-block: 0.5rem;
+        padding-block: 0.5rem;
+        padding-inline: 1rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-field);
+        background: var(--color-base-100);
+        color: var(--color-base-content);
+        font: inherit;
+        cursor: pointer;
+    }
+
+    :where(.lightbox-dialog-close) {
+        display: block;
+        margin-inline-start: auto;
+    }
+}
+
 /* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *

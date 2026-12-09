@@ -3345,3 +3345,7 @@
 /* cookie-banner: a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice */
 .cookie-banner {
 }
+
+/* lightbox-dialog: a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery */
+.lightbox-dialog {
+}

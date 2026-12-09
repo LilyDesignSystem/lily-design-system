@@ -5362,6 +5362,14 @@
                         category: "overlays",
                         purpose: "collect",
                     },
+                    {
+                        slug: "lightbox-dialog",
+                        name: "LightboxDialog",
+                        description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery",
+                        tag: "dialog",
+                        category: "overlays",
+                        purpose: "show",
+                    },
                 ];
 
                 // Plan P6-T5: category + suffix-pattern filters alongside

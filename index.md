@@ -802,6 +802,7 @@ slug below links to the per-component documentation.
 - [rail-link](components/rail-link): a link in a navigation rail: an icon or initials with its label, one native link in both states
 - [quick-exit-link](components/quick-exit-link): a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times
 - [cookie-banner](components/cookie-banner): a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice
+- [lightbox-dialog](components/lightbox-dialog): a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery
 
 ## Special-Purpose Identifiers
 

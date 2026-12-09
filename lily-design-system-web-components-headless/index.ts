@@ -898,6 +898,10 @@ export { Label } from "./components/label.js";
 import { Label as _Label } from "./components/label.js";
 if (!customElements.get("lily-label")) customElements.define("lily-label", _Label);
 
+export { LightboxDialog } from "./components/lightbox-dialog.js";
+import { LightboxDialog as _LightboxDialog } from "./components/lightbox-dialog.js";
+if (!customElements.get("lily-lightbox-dialog")) customElements.define("lily-lightbox-dialog", _LightboxDialog);
+
 export { LineChart } from "./components/line-chart.js";
 import { LineChart as _LineChart } from "./components/line-chart.js";
 if (!customElements.get("lily-line-chart")) customElements.define("lily-line-chart", _LineChart);

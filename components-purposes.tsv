@@ -669,3 +669,4 @@ rail-nav	navigate
 rail-link	navigate
 quick-exit-link	navigate
 cookie-banner	collect
+lightbox-dialog	show

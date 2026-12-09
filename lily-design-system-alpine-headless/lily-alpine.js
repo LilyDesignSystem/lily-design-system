@@ -18,6 +18,7 @@ import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./wid
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { attach as attachCookieBanner } from "./cookie-banner.js";
+import { attach as attachLightbox } from "./lightbox-dialog.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -573,6 +574,23 @@ export default function lily(Alpine) {
         },
         destroy() {
             this._banner?.destroy();
+        },
+    }));
+
+    // LightboxDialog: x-data="lilyLightboxDialog()" on the <dialog>; show() opens it with showModal(). `step` is the
+    // last of "previous" or "next", and those events fire; the consumer swaps the picture and aria-label. The
+    // behaviour is lightbox-dialog.js (shared/lightbox-dialog.ts).
+    Alpine.data("lilyLightboxDialog", () => ({
+        step: undefined,
+        init() {
+            this._lightbox = attachLightbox(this.$el, { onStep: (step) => (this.step = step) });
+        },
+        show() {
+            if (typeof this.$el.showModal === "function") this.$el.showModal();
+            else this.$el.setAttribute("open", "");
+        },
+        destroy() {
+            this._lightbox?.destroy();
         },
     }));
 

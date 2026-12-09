@@ -668,3 +668,4 @@ rail-nav	nav	navigation	navigate
 rail-link	a	links	navigate
 quick-exit-link	a	links	navigate
 cookie-banner	section	overlays	collect
+lightbox-dialog	dialog	overlays	show

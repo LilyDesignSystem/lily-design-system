@@ -1,0 +1,61 @@
+{
+  "slug": "lightbox-dialog",
+  "name": "LightboxDialog",
+  "description": "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery",
+  "htmlTag": "dialog",
+  "category": "overlays",
+  "baseClass": ".lightbox-dialog",
+  "subClasses": [
+    "lightbox-dialog-caption",
+    "lightbox-dialog-close",
+    "lightbox-dialog-figure",
+    "lightbox-dialog-next",
+    "lightbox-dialog-previous"
+  ],
+  "interactive": true,
+  "status": "experimental — added 2026-12-09; not yet exercised with a screen reader",
+  "aria": [
+    "A native `<dialog>` opened with `showModal()`, named by `label`, with `aria-modal=\"true\"`: the page behind is inert",
+    "The picture is the consumer's, with its own text alternative; the caption is a `<figcaption>` in a `<figure>`",
+    "The close button comes first, so it takes focus when the dialog opens",
+    "Changing `label` with the picture tells a screen reader which picture is shown"
+  ],
+  "keyboard": [
+    "Tab and Shift+Tab: move between the close, previous and next buttons; focus stays in the dialog",
+    "Escape: close; focus returns to the element that opened it",
+    "ArrowLeft and ArrowRight: the previous and next picture, swapped in right-to-left; Alt, Ctrl and Meta arrows are left to the browser",
+    "Enter or Space on a button: close, previous or next"
+  ],
+  "props": [
+    "`label`: string (required) -- the dialog's name, such as \"Harbour at dawn, photo 3 of 12\"",
+    "`closeLabel`: string (required) -- the close button's text, such as \"Close\"",
+    "`open`: boolean (default: false, bindable) -- the dialog is open. Web Components: the `open` attribute. Angular: `[(open)]`. Blazor: `@bind-Open`",
+    "`previousLabel`: string (optional) -- a previous button with this text, and ArrowLeft (ArrowRight in right-to-left), call `onPrevious`",
+    "`nextLabel`: string (optional) -- a next button with this text, and ArrowRight (ArrowLeft in right-to-left), call `onNext`",
+    "`onPrevious`, `onNext`: callbacks (optional) -- show the previous or next picture by changing the children and `label`. Web Components and HTML: `previous` and `next` events. Angular: `previous` and `next` outputs. Blazor: `OnPrevious` and `OnNext`",
+    "`children`: slot (required) -- the picture, such as an `<img alt>` or a `picture`",
+    "`caption`: slot (optional) -- the caption, in a `<figcaption>`. Web Components: a child with the `caption` attribute. Angular: `[caption]`. Nunjucks: `captionHtml`",
+    "`...restProps`: unknown -- additional attributes spread onto the `<dialog>`",
+    "Closing (fixed): the close button and Escape close it and set `open` to false; a click outside does not, unless the consumer passes `closedby=\"any\"`."
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/lightbox-dialog.html",
+    "svelte": "lily-design-system-svelte-headless/components/LightboxDialog/LightboxDialog.svelte",
+    "react": "lily-design-system-react-headless/components/LightboxDialog.tsx",
+    "vue": "lily-design-system-vue-headless/components/LightboxDialog.vue",
+    "angular": "lily-design-system-angular-headless/components/LightboxDialog.ts",
+    "web-components": "lily-design-system-web-components-headless/components/lightbox-dialog.ts",
+    "alpine": "lily-design-system-alpine-headless/components/lightbox-dialog.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/lightbox-dialog/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/LightboxDialog.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/lightbox-dialog/",
+  "markdown": "https://lilydesignsystem.com/components/lightbox-dialog.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/lightbox-dialog/AGENTS.md",
+  "nativePlatform": {
+    "decision": "native",
+    "uses": "<dialog> showModal() via this catalog's modal dialog helper, as `dialog` and `sheet` do",
+    "could_use": "command=\"show-modal\" on the consumer's thumbnail button"
+  }
+}

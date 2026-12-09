@@ -253,6 +253,7 @@ export { default as KanbanTableTH } from "./components/KanbanTableTH/KanbanTable
 export { default as Kbd } from "./components/Kbd/Kbd.svelte";
 export { default as KbdShortcut } from "./components/KbdShortcut/KbdShortcut.svelte";
 export { default as Label } from "./components/Label/Label.svelte";
+export { default as LightboxDialog } from "./components/LightboxDialog/LightboxDialog.svelte";
 export { default as LineChart } from "./components/LineChart/LineChart.svelte";
 export { default as Listbox } from "./components/Listbox/Listbox.svelte";
 export { default as Loading } from "./components/Loading/Loading.svelte";

@@ -1,0 +1,57 @@
+{#
+  LightboxDialog macro -- a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery.
+
+  HTML tag: <dialog>
+  CSS class: lightbox-dialog
+
+  A modal: open it from the thumbnail button with command="show-modal" commandfor="{id}", or call showModal(); the
+  page behind is then inert, Tab stays inside, Escape closes it and focus returns to the opener. The close, previous
+  and next buttons and the arrow keys are lightbox-dialog.js (shared/lightbox-dialog.ts); load it once:
+
+    import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/lightbox-dialog/lightbox-dialog.js";
+    autoInit();
+
+  Previous and next dispatch "previous" and "next" events on the dialog; swap the picture and aria-label there.
+
+  Params:
+    label          string   Required. The dialog's name, such as the picture's title and position.
+    closeLabel     string   Required. The close button's text.
+    previousLabel  string   A previous button with this text.
+    nextLabel      string   A next button with this text.
+    html           string   The picture (raw HTML), or the caller body.
+    captionHtml    string   The caption (raw HTML), in a figcaption.
+    id             string   For commandfor.
+    classes        string
+    attributes     object
+
+  Usage:
+    <button type="button" command="show-modal" commandfor="photo"><img src="thumb.jpg" alt="Harbour"></button>
+    {{ lightboxDialog({ id: "photo", label: "Harbour, photo 1 of 3", closeLabel: "Close",
+       html: '<img src="harbour.jpg" alt="Harbour">' }) }}
+#}
+{%- macro lightboxDialog(params) -%}
+<dialog
+  class="lightbox-dialog{% if params.classes %} {{ params.classes }}{% endif %}"
+  aria-label="{{ params.label }}"
+  aria-modal="true"
+  tabindex="-1"
+  {%- if params.id %} id="{{ params.id }}"{% endif %}
+  {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+>
+  <button type="button" class="lightbox-dialog-close">{{ params.closeLabel }}</button>
+  <figure class="lightbox-dialog-figure">
+    {%- if params.html -%}{{ params.html | safe }}
+    {%- elif caller -%}{{ caller() }}
+    {%- endif -%}
+    {%- if params.captionHtml %}
+    <figcaption class="lightbox-dialog-caption">{{ params.captionHtml | safe }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- if params.previousLabel %}
+  <button type="button" class="lightbox-dialog-previous">{{ params.previousLabel }}</button>
+  {%- endif %}
+  {%- if params.nextLabel %}
+  <button type="button" class="lightbox-dialog-next">{{ params.nextLabel }}</button>
+  {%- endif %}
+</dialog>
+{%- endmacro -%}

@@ -684,6 +684,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "rail-link", pascal: "RailLink", description: "a link in a navigation rail: an icon or initials with its label, one native link in both states", purpose: "navigate", category: "links", status: "experimental" },
   { name: "quick-exit-link", pascal: "QuickExitLink", description: "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times", purpose: "navigate", category: "links", status: "experimental" },
   { name: "cookie-banner", pascal: "CookieBanner", description: "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice", purpose: "collect", category: "overlays", status: "experimental" },
+  { name: "lightbox-dialog", pascal: "LightboxDialog", description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery", purpose: "show", category: "overlays", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

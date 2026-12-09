@@ -5362,6 +5362,14 @@
                         category: "overlays",
                         purpose: "collect",
                     },
+                    {
+                        slug: "lightbox-dialog",
+                        name: "LightboxDialog",
+                        description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery",
+                        tag: "dialog",
+                        category: "overlays",
+                        purpose: "show",
+                    },
                 ];
 
                 function escapeHtml(text) {
@@ -6045,6 +6053,7 @@
                 'rail-link': '<div class="rail-link" aria-label="a link in a navigation rail: an icon or initials with its label, one native link in both states">RailLink</div>',
                 'quick-exit-link': '<a class="quick-exit-link" href="https://www.example.org/" rel="nofollow noreferrer">Exit this page</a>',
                 'cookie-banner': '<section class="cookie-banner" aria-label="Cookies on Example Service"><div class="cookie-banner-question"><p>We\'d like to use analytics cookies to improve this service.</p><div class="cookie-banner-actions"><button type="button" class="cookie-banner-accept">Accept additional cookies</button> <button type="button" class="cookie-banner-reject">Reject additional cookies</button></div></div></section>',
+                'lightbox-dialog': '<button type="button" commandfor="demo-lightbox" command="show-modal">Open the picture</button><dialog class="lightbox-dialog" id="demo-lightbox" aria-label="Harbour at dawn, photo 1 of 3" aria-modal="true" tabindex="-1"><button type="button" class="lightbox-dialog-close" commandfor="demo-lightbox" command="close">Close</button><figure class="lightbox-dialog-figure"><svg role="img" aria-label="Harbour at dawn" viewBox="0 0 160 90" width="480" height="270"><rect width="160" height="90" fill="currentColor" opacity="0.15"></rect><path d="M0 70 Q40 55 80 70 T160 70 V90 H0 Z" fill="currentColor" opacity="0.4"></path></svg><figcaption class="lightbox-dialog-caption">Boats moored in the harbour at dawn.</figcaption></figure></dialog>',
             };
 
             var componentExamples = {
@@ -6718,6 +6727,7 @@
                 "rail-link": {"usage":{"lang":"html","code":"<div class=\"rail-link\" aria-label=\"a link in a navigation rail: an icon or initials with its label, one native link in both states\">RailLink</div>\n"}},
                 "quick-exit-link": {"usage":{"lang":"html","code":"<a class=\"quick-exit-link\" href=\"https://www.example.org/\" rel=\"nofollow noreferrer\">Exit this page</a>\n"}},
                 "cookie-banner": {"usage":{"lang":"html","code":"<section class=\"cookie-banner\" aria-label=\"Cookies on Example Service\"><div class=\"cookie-banner-question\"><p>We'd like to use analytics cookies to improve this service.</p><div class=\"cookie-banner-actions\"><button type=\"button\" class=\"cookie-banner-accept\">Accept additional cookies</button> <button type=\"button\" class=\"cookie-banner-reject\">Reject additional cookies</button></div></div></section>\n"}},
+                "lightbox-dialog": {"usage":{"lang":"html","code":"<button type=\"button\" commandfor=\"demo-lightbox\" command=\"show-modal\">Open the picture</button><dialog class=\"lightbox-dialog\" id=\"demo-lightbox\" aria-label=\"Harbour at dawn, photo 1 of 3\" aria-modal=\"true\" tabindex=\"-1\"><button type=\"button\" class=\"lightbox-dialog-close\" commandfor=\"demo-lightbox\" command=\"close\">Close</button><figure class=\"lightbox-dialog-figure\"><svg role=\"img\" aria-label=\"Harbour at dawn\" viewBox=\"0 0 160 90\" width=\"480\" height=\"270\"><rect width=\"160\" height=\"90\" fill=\"currentColor\" opacity=\"0.15\"></rect><path d=\"M0 70 Q40 55 80 70 T160 70 V90 H0 Z\" fill=\"currentColor\" opacity=\"0.4\"></path></svg><figcaption class=\"lightbox-dialog-caption\">Boats moored in the harbour at dawn.</figcaption></figure></dialog>\n"}},
 /* END componentExamples */};
 
                 // Demo markup may hold style attributes, which a strict Content Security Policy blocks when parsed. Rename

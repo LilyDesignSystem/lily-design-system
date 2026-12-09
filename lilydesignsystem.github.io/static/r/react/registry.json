@@ -6286,6 +6286,27 @@
       ]
     },
     {
+      "name": "lightbox-dialog",
+      "type": "registry:component",
+      "title": "LightboxDialog",
+      "description": "A modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils",
+        "@lily/dialog"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/LightboxDialog.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/LightboxDialog.tsx"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:component",
       "title": "LineChart",
