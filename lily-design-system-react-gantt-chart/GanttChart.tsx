@@ -9,11 +9,7 @@ import {
     Mark,
     SearchInput,
 } from "@lilydesignsystem/react-headless";
-import DateTimePicker, {
-    addDays,
-    parseIsoDate,
-    toEpochDay,
-} from "@lilydesignsystem/react-date-time-picker";
+import DateTimePicker, { parseIsoDate, toEpochDay } from "@lilydesignsystem/react-date-time-picker";
 import type { DateTimePickerLabels } from "@lilydesignsystem/react-date-time-picker";
 import {
     copyToClipboard,
@@ -24,7 +20,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { civilDateToDate } from "./cell-types";
-import { highlightSegments, matchesSearch } from "./search-text";
+import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable";
@@ -42,12 +38,7 @@ import {
     nextTypeaheadState,
     type TypeaheadState,
 } from "./typeahead";
-import {
-    dependencyPath,
-    weekdayOfEpochDay,
-    type ArrowBox,
-    type DependencyKind,
-} from "./dependency-arrows";
+import { dependencyPath, type ArrowBox, type DependencyKind } from "./dependency-arrows";
 import {
     draftOf,
     evaluateEdit,
@@ -62,6 +53,32 @@ import {
     type FieldDef,
     type ResolvedField,
 } from "./typed-fields";
+import {
+    compareISO,
+    droppedRange,
+    effectiveRanges,
+    flattenTasks,
+    generateColumns,
+    markersByColumn as columnMarkers,
+    matchedTaskIds,
+    nonWorkingColumns,
+    orderTasks,
+    orderedRange,
+    parentTaskIds,
+    rangesOverlap,
+    scrollToReveal,
+    shiftedRange,
+    spanOf,
+    todayColumns as columnsHoldingToday,
+    visibleRows,
+    weekendColumns as columnsOnWeekends,
+    windowRows,
+    withAncestors,
+    ZOOM_ORDER,
+    zoomStep,
+    type FlatRow as LayoutRow,
+    type GanttColumn as LayoutColumn,
+} from "./gantt-chart-layout";
 
 /**
  * A typed field a task carries (an owner, a status, an estimate), shown as a column between the task name and the timeline and
@@ -271,29 +288,8 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "chi
     className?: string;
 };
 
-// ---------------------------------------------------------------
-// Civil-date arithmetic: UTC/epoch-day only, never local-midnight
-// `Date` construction — the same rule `date-time-picker` follows, so no
-// column boundary can land on the wrong day across a DST transition.
-// `addDays` is reused directly from `@lilydesignsystem/react-date-time-picker`
-// (same UTC-epoch-day implementation); the rest below is Gantt-specific
-// and has no reusable counterpart there.
-// ---------------------------------------------------------------
-
-/** -1 / 0 / 1, ordinary string comparison works for zero-padded ISO dates. */
-export function compareISO(a: string, b: string): number {
-    return a < b ? -1 : a > b ? 1 : 0;
-}
-
-/** The last day of the calendar month `iso` falls in, UTC-safe. */
-export function endOfMonth(iso: string): string {
-    const [y, m] = iso.split("-").map(Number);
-    const date = new Date(new Date(0).setUTCFullYear(y, m, 0)); // day 0 of next month = last day of this month
-    const yy = date.getUTCFullYear();
-    const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-    const dd = String(date.getUTCDate()).padStart(2, "0");
-    return `${String(yy).padStart(4, "0")}-${mm}-${dd}`;
-}
+// The chart's layout rules (civil dates, columns, hierarchy, search, column flags, zoom, moves, windowing) are in
+// gantt-chart-layout.ts, shared with the other catalogs. The baseline's day count uses date-time-picker's own parser.
 
 /** Days between two ISO dates, via `date-time-picker`'s own epoch-day arithmetic. */
 function epochDaysBetween(startIso: string, endIso: string): number {
@@ -303,108 +299,17 @@ function epochDaysBetween(startIso: string, endIso: string): number {
     return toEpochDay(end) - toEpochDay(start);
 }
 
-export type GanttColumn = { start: string; end: string };
+export type GanttColumn = LayoutColumn;
+type FlatRow = LayoutRow<GanttTask>;
 
-/** Generate the fixed set of columns a `range`/`timeUnit` pair produces. */
-export function generateColumns(
-    range: { start: string; end: string },
-    timeUnit: GanttTimeUnit,
-): GanttColumn[] {
-    const columns: GanttColumn[] = [];
-    let cursor = range.start;
-    let guard = 0;
-    while (compareISO(cursor, range.end) <= 0 && guard < 10000) {
-        guard += 1;
-        let periodEnd: string;
-        if (timeUnit === "day") periodEnd = cursor;
-        else if (timeUnit === "week") periodEnd = addDays(cursor, 6);
-        else periodEnd = endOfMonth(cursor);
-        if (compareISO(periodEnd, range.end) > 0) periodEnd = range.end;
-        columns.push({ start: cursor, end: periodEnd });
-        cursor = addDays(periodEnd, 1);
-    }
-    return columns;
-}
-
-function rangesOverlap(aStart: string, aEnd: string, bStart: string, bEnd: string): boolean {
-    return compareISO(aStart, bEnd) <= 0 && compareISO(bStart, aEnd) <= 0;
-}
-
-type FlatRow = { task: GanttTask; depth: number; hasChildren: boolean };
-
-/** Depth-first flatten of the parentId tree, skipping collapsed subtrees. */
-export function flattenTasks(tasks: GanttTask[], collapsed: ReadonlySet<string>): FlatRow[] {
-    // A task whose `parentId` names no task is a top-level row, not dropped.
-    const ids = new Set(tasks.map((t) => t.id));
-    const childrenOf = new Map<string | undefined, GanttTask[]>();
-    for (const task of tasks) {
-        const key = task.parentId != null && ids.has(task.parentId) ? task.parentId : undefined;
-        const list = childrenOf.get(key) ?? [];
-        list.push(task);
-        childrenOf.set(key, list);
-    }
-    const rows: FlatRow[] = [];
-    function walk(parentId: string | undefined, depth: number): void {
-        for (const task of childrenOf.get(parentId) ?? []) {
-            const kids = childrenOf.get(task.id) ?? [];
-            rows.push({ task, depth, hasChildren: kids.length > 0 });
-            if (kids.length > 0 && !collapsed.has(task.id)) walk(task.id, depth + 1);
-        }
-    }
-    walk(undefined, 0);
-    return rows;
-}
-
-/** A parent's start/end are derived (min start / max end of descendants), never its own data. */
-export function effectiveRange(
-    task: GanttTask,
-    allTasks: GanttTask[],
-): { start: string; end: string } {
-    return (
-        effectiveRanges(allTasks).get(task.id) ?? { start: task.start ?? "", end: task.end ?? "" }
-    );
-}
-
-/**
- * Every task's effective range in one pass over the tree — computed once per
- * `tasks` change rather than re-walking every parent's subtree on each render.
- * A `parentId` cycle cannot recurse forever: a task already on the walk is
- * read as a leaf.
- */
-export function effectiveRanges(tasks: GanttTask[]): Map<string, { start: string; end: string }> {
-    const childrenOf = new Map<string, GanttTask[]>();
-    for (const task of tasks) {
-        if (task.parentId == null) continue;
-        const list = childrenOf.get(task.parentId) ?? [];
-        list.push(task);
-        childrenOf.set(task.parentId, list);
-    }
-    const ranges = new Map<string, { start: string; end: string }>();
-    const onWalk = new Set<string>();
-    function visit(task: GanttTask): { start: string; end: string } {
-        const known = ranges.get(task.id);
-        if (known) return known;
-        const children = childrenOf.get(task.id) ?? [];
-        if (children.length === 0 || onWalk.has(task.id)) {
-            return { start: task.start ?? "", end: task.end ?? "" };
-        }
-        onWalk.add(task.id);
-        let start = "";
-        let end = "";
-        for (const child of children) {
-            const r = visit(child);
-            if (!r.start) continue; // an unscheduled child does not shape its parent's span
-            if (!start || compareISO(r.start, start) < 0) start = r.start;
-            if (!end || compareISO(r.end, end) > 0) end = r.end;
-        }
-        onWalk.delete(task.id);
-        const range = { start, end };
-        ranges.set(task.id, range);
-        return range;
-    }
-    for (const task of tasks) ranges.set(task.id, visit(task));
-    return ranges;
-}
+export {
+    compareISO,
+    effectiveRange,
+    effectiveRanges,
+    endOfMonth,
+    flattenTasks,
+    generateColumns,
+} from "./gantt-chart-layout";
 
 export function GanttChart({
     label,
@@ -498,63 +403,25 @@ export function GanttChart({
         [taskLabel(task), ...resolvedFields.map((f) => fieldText(f, task.values))].join(" ");
     /** The tasks the search matches, found once per query / task change. */
     const matchedIds = React.useMemo(
-        () =>
-            narrowing
-                ? new Set(
-                      tasks
-                          .filter(
-                              (t) =>
-                                  (!filter || filter(t)) &&
-                                  (!searching ||
-                                      matchesSearch((searchText ?? defaultSearchText)(t), search)),
-                          )
-                          .map((t) => t.id),
-                  )
-                : null,
+        () => matchedTaskIds(tasks, { filter, search, text: searchText ?? defaultSearchText }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [tasks, search, filter, searchText, resolvedFields, narrowing, searching],
     );
     /** Matches plus their ancestors, so a match is never shown without its context. */
-    const shownIds = React.useMemo(() => {
-        if (!matchedIds) return null;
-        const keep = new Set(matchedIds);
-        for (const id of matchedIds) {
-            const seen = new Set<string>([id]);
-            for (
-                let parent = taskById.get(id)?.parentId;
-                parent != null && taskById.has(parent) && !seen.has(parent);
-                parent = taskById.get(parent)?.parentId
-            ) {
-                keep.add(parent);
-                seen.add(parent);
-            }
-        }
-        return keep;
-    }, [matchedIds, taskById]);
-    // Searching ignores collapse (a match under a collapsed parent must be findable); clearing the search restores it.
-    const orderedTasks = React.useMemo(
-        () => (compare ? [...tasks].sort(compare) : tasks),
-        [tasks, compare],
+    const shownIds = React.useMemo(
+        () => (matchedIds ? withAncestors(matchedIds, taskById) : null),
+        [matchedIds, taskById],
     );
-    const rows = shownIds
-        ? flattenTasks(orderedTasks, new Set<string>()).filter((r) => shownIds.has(r.task.id))
-        : flattenTasks(orderedTasks, collapsed);
+    // Searching ignores collapse (a match under a collapsed parent must be findable); clearing the search restores it.
+    const orderedTasks = React.useMemo(() => orderTasks(tasks, compare), [tasks, compare]);
+    const rows = visibleRows(orderedTasks, collapsed, shownIds);
     // Markers and today per column, found once per change rather than once per cell per render.
     const markersByColumn = React.useMemo(
-        () =>
-            columns.map((column) =>
-                markers.filter((m) => rangesOverlap(column.start, column.end, m.date, m.date)),
-            ),
+        () => columnMarkers(columns, markers),
         [columns, markers],
     );
     const markersAt = (colIndex: number): GanttMarker[] => markersByColumn[colIndex] ?? [];
-    const todayColumns = React.useMemo(
-        () =>
-            columns.map(
-                (column) => today != null && rangesOverlap(column.start, column.end, today, today),
-            ),
-        [columns, today],
-    );
+    const todayColumns = React.useMemo(() => columnsHoldingToday(columns, today), [columns, today]);
 
     // The roving cursor, clamped to the cells that exist now: collapsing a parent
     // can remove the row it named, and the grid must never leave the tab order.
@@ -570,15 +437,10 @@ export function GanttChart({
         !!labels.saveLabel &&
         !!labels.cancelLabel;
 
-    function columnNonWorking(column: GanttColumn): boolean {
-        if (!isNonWorking) return false;
-        for (let d = column.start; compareISO(d, column.end) <= 0; d = addDays(d, 1)) {
-            if (!isNonWorking(d)) return false;
-        }
-        return true;
-    }
-
-    const nonWorking = React.useMemo(() => columns.map(columnNonWorking), [columns, isNonWorking]);
+    const nonWorking = React.useMemo(
+        () => nonWorkingColumns(columns, isNonWorking),
+        [columns, isNonWorking],
+    );
 
     // What `unavailable` holds per column, found once per `unavailable` / `columns` change.
     const unavailableByColumn = React.useMemo(
@@ -588,22 +450,12 @@ export function GanttChart({
 
     // Day columns that fall on a shaded weekday.
     const weekendColumns = React.useMemo(
-        () =>
-            columns.map((column) => {
-                const day = column.start === column.end ? parseIsoDate(column.start) : null;
-                return (
-                    !!weekends?.length &&
-                    !!day &&
-                    weekends.includes(weekdayOfEpochDay(toEpochDay(day)))
-                );
-            }),
+        () => columnsOnWeekends(columns, weekends),
         [columns, weekends],
     );
 
     function rangeFor(task: GanttTask, hasChildren: boolean): { start: string; end: string } {
-        return hasChildren
-            ? (ranges.get(task.id) ?? { start: "", end: "" })
-            : { start: task.start ?? "", end: task.end ?? "" };
+        return spanOf(task, hasChildren, ranges);
     }
 
     function announce(message: string | undefined): void {
@@ -841,39 +693,21 @@ export function GanttChart({
         | { kind: "spacer"; height: number; key: string }
         | { kind: "row"; row: (typeof rows)[number]; index: number; key: string };
     /** What renders: the rows in view plus the roving tab stop's row (so the grid never leaves the tab order), with spacers for the gaps. */
-    const renderItems: RenderItem[] = [];
-    if (!virtualize) {
-        rows.forEach((row, index) =>
-            renderItems.push({ kind: "row", row, index, key: row.task.id }),
-        );
-    } else {
-        const overscan = virtualize.overscan ?? 3;
-        const start = Math.max(0, Math.floor(scrollTop / virtualize.rowHeight) - overscan);
-        const end = Math.min(
-            rows.length,
-            Math.ceil((scrollTop + virtualize.height) / virtualize.rowHeight) + overscan,
-        );
-        const indices = new Set<number>();
-        for (let i = start; i < end; i++) indices.add(i);
-        if (activeRow >= 0 && activeRow < rows.length) indices.add(activeRow);
-        let previous = -1;
-        for (const index of [...indices].sort((a, b) => a - b)) {
-            if (index - previous > 1)
-                renderItems.push({
-                    kind: "spacer",
-                    height: (index - previous - 1) * virtualize.rowHeight,
-                    key: `spacer:${previous}`,
-                });
-            renderItems.push({ kind: "row", row: rows[index], index, key: rows[index].task.id });
-            previous = index;
-        }
-        if (rows.length - 1 - previous > 0)
-            renderItems.push({
-                kind: "spacer",
-                height: (rows.length - 1 - previous) * virtualize.rowHeight,
-                key: `spacer:${previous}`,
-            });
-    }
+    const renderItems: RenderItem[] = windowRows(
+        rows.length,
+        virtualize,
+        () => scrollTop,
+        () => activeRow,
+    ).map((item) =>
+        item.kind === "spacer"
+            ? item
+            : {
+                  kind: "row",
+                  row: rows[item.index],
+                  index: item.index,
+                  key: rows[item.index].task.id,
+              },
+    );
 
     const measureArrows = React.useCallback((): void => {
         const el = scrollRef.current;
@@ -939,11 +773,7 @@ export function GanttChart({
     /** Bring a row into the scroll area (a virtualized chart renders only what is in view). */
     function revealRow(rowIndex: number): void {
         if (!virtualize) return;
-        const top = rowIndex * virtualize.rowHeight;
-        let next = scrollTop;
-        if (top < scrollTop) next = top;
-        else if (top + virtualize.rowHeight > scrollTop + virtualize.height)
-            next = top + virtualize.rowHeight - virtualize.height;
+        const next = scrollToReveal(rowIndex, scrollTop, virtualize);
         if (next !== scrollTop) {
             setScrollTop(next);
             if (scrollRef.current) scrollRef.current.scrollTop = next;
@@ -963,9 +793,7 @@ export function GanttChart({
     }
 
     /** Every task that has children (the ones a collapse button applies to). */
-    const parentIds = Array.from(
-        new Set(tasks.filter((t) => t.parentId != null).map((t) => t.parentId as string)),
-    ).filter((id) => taskById.has(id));
+    const parentIds = parentTaskIds(tasks);
 
     function setAllCollapsed(value: boolean): void {
         commitCollapsed(value ? parentIds : []);
@@ -1028,8 +856,7 @@ export function GanttChart({
     /** A range entered end-first is saved start-first; Save is disabled while either date is empty. */
     function saveEdit(task: GanttTask): void {
         if (!editStart || !editEnd) return;
-        const [start, end] =
-            compareISO(editStart, editEnd) <= 0 ? [editStart, editEnd] : [editEnd, editStart];
+        const { start, end } = orderedRange(editStart, editEnd);
         const percent =
             labels.percentLabel && editPercent !== ""
                 ? Math.min(100, Math.max(0, Math.round(Number(editPercent))))
@@ -1075,11 +902,10 @@ export function GanttChart({
     }
 
     // ---- Zoom ----
-    const ZOOM_ORDER: GanttTimeUnit[] = ["month", "week", "day"];
     const zoomIndex = ZOOM_ORDER.indexOf(timeUnit);
 
     function zoom(delta: 1 | -1): void {
-        const next = ZOOM_ORDER[zoomIndex + delta];
+        const next = zoomStep(timeUnit, delta);
         if (!next) return;
         setTimeUnitState(next);
         onTimeUnitChange?.(next);
@@ -1106,25 +932,9 @@ export function GanttChart({
     }
 
     // ---- Keyboard shift / resize (Alt+Arrow) ----
-    function columnIndexOf(isoDate: string): number {
-        return columns.findIndex((c) => rangesOverlap(c.start, c.end, isoDate, isoDate));
-    }
-
     function shiftTask(task: GanttTask, delta: 1 | -1, endOnly: boolean): void {
-        if (!task.start || !task.end) return; // an unscheduled task has nothing to shift
-        if (endOnly) {
-            const target = columns[columnIndexOf(task.end) + delta];
-            if (target && compareISO(task.start, target.end) <= 0)
-                applyChange(task, task.start, target.end);
-            return;
-        }
-        const target = columns[columnIndexOf(task.start) + delta];
-        if (!target) return;
-        applyChange(
-            task,
-            target.start,
-            addDays(target.start, epochDaysBetween(task.start, task.end)),
-        );
+        const next = shiftedRange(task, columns, delta, endOnly);
+        if (next) applyChange(task, next.start, next.end);
     }
 
     function onCellDragOver(event: React.DragEvent): void {
@@ -1139,17 +949,9 @@ export function GanttChart({
         const task = taskId ? taskById.get(taskId) : undefined;
         const edge = resizingEdgeRef.current;
         resizingEdgeRef.current = null;
-        if (!task || !task.start || !task.end) return;
-        if (edge) {
-            // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
-            const start = edge === "start" ? column.start : task.start;
-            const end = edge === "end" ? column.end : task.end;
-            if (compareISO(start, end) <= 0 && (start !== task.start || end !== task.end))
-                applyChange(task, start, end);
-            return;
-        }
-        const duration = epochDaysBetween(task.start, task.end);
-        applyChange(task, column.start, addDays(column.start, duration));
+        // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
+        const next = task ? droppedRange(task, column, edge) : null;
+        if (next) applyChange(task!, next.start, next.end);
     }
 
     // ---------------------------------------------------------------
