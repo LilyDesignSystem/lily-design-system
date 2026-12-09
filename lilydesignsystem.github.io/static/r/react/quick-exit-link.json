@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-exit-link",
+  "type": "registry:component",
+  "title": "QuickExitLink",
+  "description": "A link that leaves the page at once for a safe site, by activating it or by pressing Shift three times.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/quick-exit-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/QuickExitLink.tsx",
+      "content": "\"use client\";\n\n// QuickExitLink component (React)\n//\n// A link that leaves the page at once for a safe site, for a person who may be at risk from someone who can see their\n// screen. Activating it calls onExit, then replaces the current history entry with href, so Back does not return.\n// With shortcut (the default), Shift pressed on its own three times leaves from anywhere on the page.\n// The logic is shared/quick-exit.ts. See components/quick-exit-link/AGENTS.md.\n\nimport React from \"react\";\nimport { quickExit, watchShiftShortcut } from \"./quick-exit\";\n\nexport interface QuickExitLinkProps {\n    className?: string;\n    /** The safe page to leave for. */\n    href: string;\n    /** aria-label when the visible text alone is not enough. */\n    label?: string;\n    /** Leave when Shift is pressed on its own three times in a row. */\n    shortcut?: boolean;\n    /** Called just before leaving. */\n    onExit?: () => void;\n    /** The visible text. */\n    children?: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function QuickExitLink({\n    className = \"\",\n    href,\n    label = undefined,\n    shortcut = true,\n    onExit = undefined,\n    children,\n    ...restProps\n}: QuickExitLinkProps) {\n    const latest = React.useRef({ href, onExit });\n    latest.current = { href, onExit };\n    const leave = React.useCallback(\n        () => quickExit(latest.current.href, latest.current.onExit),\n        [],\n    );\n    React.useEffect(() => {\n        if (!shortcut) return;\n        const watched = watchShiftShortcut(document, leave);\n        return () => watched.destroy();\n    }, [shortcut, leave]);\n\n    return (\n        <a\n            className={`quick-exit-link ${className}`}\n            href={href}\n            rel=\"nofollow noreferrer\"\n            aria-label={label}\n            {...restProps}\n            onClick={(event) => {\n                event.preventDefault();\n                leave();\n            }}\n        >\n            {children}\n        </a>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/QuickExitLink.tsx"
+    }
+  ],
+  "categories": [
+    "links"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/quick-exit-link/"
+}

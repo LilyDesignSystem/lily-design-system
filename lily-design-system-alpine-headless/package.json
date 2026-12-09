@@ -51,6 +51,7 @@
     "amount-text.js",
     "nest-nav.js",
     "tooltip-trigger.js",
+    "quick-exit.js",
     "menu-keys.js",
     "widget-keys.js",
     "page-check.js",

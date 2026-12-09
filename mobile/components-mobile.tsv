@@ -667,3 +667,4 @@ nest-button	lily		lily		Opens its row's level and moves focus to that level's ba
 nest-back-button	lily		lily		Goes one level up and returns focus to the button that opened the level; the app's words, hidden at the top (2026-12-08, P66-T4).
 rail-nav	lily		lily		Lily's contract on the platform's own controls: the app's fold-button words, a named group, one fold control in both states (2026-12-06, P67). A sidebar or NavigationRail is the app's choice of container.
 rail-link	lily		lily		The full label stays the spoken name when only the icon shows; current page is selected plus the app's words (2026-12-06, P67).
+quick-exit-link	none		none		An app cannot replace the browser's history; a quick exit in an app is the app's own design, such as closing to a neutral screen (2026-12-09).

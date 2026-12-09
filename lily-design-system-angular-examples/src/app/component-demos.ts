@@ -667,4 +667,5 @@ export const componentDemos: Record<string, string> = {
   'nest-back-button': '<button class="nest-back-button" type="button" aria-label="Back to all services">All services</button>',
   'rail-nav': '<div class="rail-nav" aria-label="a named navigation rail that folds to icons and expands again">RailNav</div>',
   'rail-link': '<div class="rail-link" aria-label="a link in a navigation rail: an icon or initials with its label, one native link in both states">RailLink</div>',
+  'quick-exit-link': '<a class="quick-exit-link" href="https://www.example.org/" rel="nofollow noreferrer">Exit this page</a>',
 };

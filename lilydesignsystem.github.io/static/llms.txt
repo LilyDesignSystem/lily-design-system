@@ -29,7 +29,7 @@ actually live.
 ## Components and examples
 
 - [Components](https://lilydesignsystem.com/components/): the full
-  searchable catalog of all 668 components, each linking to its own
+  searchable catalog of all 669 components, each linking to its own
   `/components/{slug}/` detail page (description, usage, props, ARIA,
   keyboard, references).
 - [Tutorials](https://lilydesignsystem.com/tutorials/): step-by-step
@@ -96,7 +96,7 @@ actually live.
 - [AGENTS.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/AGENTS.md):
   binding design-principle rules for AI coding agents.
 - [components.tsv](https://github.com/LilyDesignSystem/lily-design-system/blob/main/components.tsv):
-  the canonical 668-component catalog (slug, PascalCase name, description).
+  the canonical 669-component catalog (slug, PascalCase name, description).
 - [Canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system):
   268 `lily-design-system-*` subprojects (10 web headless libraries, 10 national
   identifier add-ons, 9 web + 2 native example apps, 196 helper packages, 3

@@ -664,5 +664,6 @@ nest-list	ol	lists	show
 nest-list-item	li	lists	show
 nest-button	button	buttons	navigate
 nest-back-button	button	buttons	navigate
-rail-nav	div	content	navigate
-rail-link	div	content	navigate
+rail-nav	nav	navigation	navigate
+rail-link	a	links	navigate
+quick-exit-link	a	links	navigate

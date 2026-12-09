@@ -667,3 +667,4 @@ nest-button	key evidence incomplete	no	yes	no	yes	1	0	no	-
 nest-back-button	key evidence incomplete	no	yes	no	yes	1	4	no	-
 rail-nav	ARIA evidence incomplete	no	yes	yes	yes	8	6	yes	-
 rail-link	automated evidence complete	no	yes	yes	yes	8	8	no	-
+quick-exit-link	key evidence incomplete	no	yes	no	no	7	4	no	-

@@ -4332,6 +4332,37 @@
     }
 }
 
+/* ==========================================================================
+ * Quick exit — shared verbatim by all themes (quick-exit-link, 2026-12-09).
+ *
+ * The quick exit is the loudest action on the page and stays in view as the
+ * page scrolls: sticky at the top of its container, in the error colour pair
+ * with its own text colour. Put it first after the skip link.
+ * ========================================================================== */
+
+@layer lily {
+    :where(.quick-exit-link) {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 10;
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+        padding-block: 0.5rem;
+        padding-inline: 1rem;
+        border-radius: var(--radius-field);
+        background: var(--color-error);
+        color: var(--color-error-content);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    :where(.quick-exit-link:hover, .quick-exit-link:focus-visible) {
+        text-decoration-thickness: 0.15em;
+    }
+}
+
 /* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *

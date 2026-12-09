@@ -1,5 +1,5 @@
 {
-  "count": 668,
+  "count": 669,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -3360,6 +3360,13 @@
       "description": "a question is anything that asks for information, invites a response, tests knowledge, etc.",
       "manifest": "https://lilydesignsystem.com/r/question.json",
       "markdown": "https://lilydesignsystem.com/components/question.md"
+    },
+    {
+      "slug": "quick-exit-link",
+      "name": "QuickExitLink",
+      "description": "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times",
+      "manifest": "https://lilydesignsystem.com/r/quick-exit-link.json",
+      "markdown": "https://lilydesignsystem.com/components/quick-exit-link.md"
     },
     {
       "slug": "radar-chart",

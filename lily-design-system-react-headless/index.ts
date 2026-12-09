@@ -681,6 +681,8 @@ export { default as QuantityInputDiv } from "./components/QuantityInputDiv";
 export type { QuantityUnit, QuantityInputDivProps } from "./components/QuantityInputDiv";
 export { default as Question } from "./components/Question";
 export type { QuestionProps } from "./components/Question";
+export { default as QuickExitLink } from "./components/QuickExitLink";
+export type { QuickExitLinkProps } from "./components/QuickExitLink";
 export { default as RadarChart } from "./components/RadarChart";
 export type { RadarChartProps } from "./components/RadarChart";
 export { default as RadioGroup } from "./components/RadioGroup";

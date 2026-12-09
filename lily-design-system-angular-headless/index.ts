@@ -342,6 +342,7 @@ export { ProgressSpinner } from "./components/ProgressSpinner";
 export { QrCodeImage } from "./components/QrCodeImage";
 export { QuantityUnit, QuantityInputDiv } from "./components/QuantityInputDiv";
 export { Question } from "./components/Question";
+export { QuickExitLink } from "./components/QuickExitLink";
 export { RadarChart } from "./components/RadarChart";
 export { RadioGroup } from "./components/RadioGroup";
 export { RadioInput } from "./components/RadioInput";

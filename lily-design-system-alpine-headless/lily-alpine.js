@@ -16,6 +16,7 @@ import { nestController } from "./nest-nav.js";
 import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
+import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -537,6 +538,26 @@ export default function lily(Alpine) {
         },
         destroy() {
             this.rail?.destroy();
+        },
+    }));
+
+    // QuickExitLink: x-data="lilyQuickExit()" on the <a>; lilyQuickExit(false) turns off Shift three times. Leaving
+    // dispatches `exit`, then replaces the history entry with the link's href. The behaviour is quick-exit.js
+    // (shared/quick-exit.ts).
+    Alpine.data("lilyQuickExit", (shortcut = true) => ({
+        init() {
+            this._leave = () =>
+                quickExit(this.$el.getAttribute("href") ?? "", () => this.$dispatch("exit"));
+            this._click = (event) => {
+                event.preventDefault();
+                this._leave();
+            };
+            this.$el.addEventListener("click", this._click);
+            if (shortcut) this._watched = watchShiftShortcut(document, this._leave);
+        },
+        destroy() {
+            this.$el.removeEventListener("click", this._click);
+            this._watched?.destroy();
         },
     }));
 

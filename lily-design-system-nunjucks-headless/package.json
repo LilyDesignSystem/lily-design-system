@@ -56,6 +56,8 @@
     "components/tooltip/tooltip.js",
     "components/rail-nav/rail-nav.js",
     "components/tooltip/tooltip-trigger.js",
+    "components/quick-exit-link/quick-exit-link.js",
+    "components/quick-exit-link/quick-exit.js",
     "components/menu/menu.js",
     "components/menu/menu-keys.js",
     "components/menu-bar/menu-bar.js",

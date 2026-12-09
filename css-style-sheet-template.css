@@ -3337,3 +3337,7 @@
 /* rail-link: a link in a navigation rail: an icon or initials with its label, one native link in both states */
 .rail-link {
 }
+
+/* quick-exit-link: a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times */
+.quick-exit-link {
+}

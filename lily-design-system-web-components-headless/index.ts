@@ -1250,6 +1250,10 @@ export { Question } from "./components/question.js";
 import { Question as _Question } from "./components/question.js";
 if (!customElements.get("lily-question")) customElements.define("lily-question", _Question);
 
+export { QuickExitLink } from "./components/quick-exit-link.js";
+import { QuickExitLink as _QuickExitLink } from "./components/quick-exit-link.js";
+if (!customElements.get("lily-quick-exit-link")) customElements.define("lily-quick-exit-link", _QuickExitLink);
+
 export { RadarChart } from "./components/radar-chart.js";
 import { RadarChart as _RadarChart } from "./components/radar-chart.js";
 if (!customElements.get("lily-radar-chart")) customElements.define("lily-radar-chart", _RadarChart);

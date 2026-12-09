@@ -1,0 +1,17 @@
+---
+layout: layouts/component-demo.njk
+title: QuickExitLink
+description: "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times"
+---
+
+{% from "components/quick-exit-link/macro.njk" import quickExitLink %}
+
+<h2>Default</h2>
+<p>{{ quickExitLink({ text: "QuickExitLink example", label: "QuickExitLink example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "components/quick-exit-link/macro.njk" import quickExitLink %}
+{{ quickExitLink({ href: "https://www.example.org/weather", text: "Exit this page" }) }}
+{% endraw %}</code></pre>
+{# END generated: examples #}

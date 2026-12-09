@@ -3392,3 +3392,21 @@ The user's request of 2026-12-07: each web example app shows the three ways to n
       Solid done 2026-12-08, on solid-headless 0.7.0 (`next`), with `/nest-nav` too: Solid Router marks every same-page
       `#` link `aria-current="page"` (it ignores the hash), so the pages set `aria-current="false"` on the links that are
       not current, which the router leaves alone, and the specs check that only one link is current.
+
+## Phase 71 — Five components from the catalog gap review (2026-12-09)
+
+The user's request of 2026-12-09, after a review of the components other design systems ship that Lily lacks: a quick
+exit, a cookie consent banner, an image lightbox, a sortable list and a page feedback widget. Each in the ten web catalogs,
+with docs, a shared theme section and a mobile decision; one commit each.
+
+- [x] **P71-T1 `quick-exit-link`.** A native link that leaves for a safe page, replacing the history entry so Back does not
+      return, and Shift pressed on its own three times anywhere on the page does the same (GOV.UK "Exit this page"). Verify:
+      `shared/quick-exit.ts` at 100%; each library's tests; the HTML snippet in Chromium, Firefox and WebKit.
+      **Done 2026-12-09:** the shared module, with a Blazor entry point (`watchLink`), in the ten web catalogs; a "Quick exit"
+      section in the 65 themes; `none` on mobile (an app has no browser history to replace). The HTML snippet in three engines
+      (a script, not a committed test): click and Shift×3 leave, Back returns to the page before, and typing capitals in a
+      field does not leave. Not yet checked with a screen reader.
+- [ ] **P71-T2 `cookie-banner`.** Consent for non-essential cookies, with accept and reject as equal buttons.
+- [ ] **P71-T3 `lightbox-dialog`.** A picture shown full-size in a modal `<dialog>`.
+- [ ] **P71-T4 `sortable-list` and `sortable-list-item`.** A list reordered by keyboard and by single-pointer buttons.
+- [ ] **P71-T5 `page-feedback`.** "Is this page useful?" with yes and no, then a thank-you.

@@ -800,6 +800,7 @@ slug below links to the per-component documentation.
 - [nest-back-button](components/nest-back-button): a button that moves a nest navigation one level back
 - [rail-nav](components/rail-nav): a named navigation rail that folds to icons and expands again
 - [rail-link](components/rail-link): a link in a navigation rail: an icon or initials with its label, one native link in both states
+- [quick-exit-link](components/quick-exit-link): a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times
 
 ## Special-Purpose Identifiers
 

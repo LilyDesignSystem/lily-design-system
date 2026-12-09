@@ -341,6 +341,7 @@ export { default as ProgressSpinner } from "./components/ProgressSpinner.vue";
 export { default as QrCodeImage } from "./components/QrCodeImage.vue";
 export { default as QuantityInputDiv } from "./components/QuantityInputDiv.vue";
 export { default as Question } from "./components/Question.vue";
+export { default as QuickExitLink } from "./components/QuickExitLink.vue";
 export { default as RadarChart } from "./components/RadarChart.vue";
 export { default as RadioGroup } from "./components/RadioGroup.vue";
 export { default as RadioInput } from "./components/RadioInput.vue";

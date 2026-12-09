@@ -8887,6 +8887,40 @@
       ]
     },
     {
+      "name": "quick-exit-link",
+      "type": "registry:component",
+      "title": "QuickExitLink",
+      "description": "A link that leaves the page at once for a safe site, by activating it or by pressing Shift three times.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/quick-exit-utils"
+      ],
+      "categories": [
+        "links"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/QuickExitLink.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/QuickExitLink.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quick-exit-utils",
+      "type": "registry:lib",
+      "title": "quick-exit.ts",
+      "description": "Shared helper module quick-exit.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/quick-exit.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/quick-exit.ts"
+        }
+      ]
+    },
+    {
       "name": "radar-chart",
       "type": "registry:component",
       "title": "RadarChart",
@@ -8951,7 +8985,7 @@
         "@lily/tooltip-trigger-utils"
       ],
       "categories": [
-        "content"
+        "links"
       ],
       "files": [
         {
@@ -8972,7 +9006,7 @@
         "@lily/tooltip-trigger-utils"
       ],
       "categories": [
-        "content"
+        "navigation"
       ],
       "files": [
         {

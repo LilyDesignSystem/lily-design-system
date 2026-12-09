@@ -2,8 +2,8 @@
   "slug": "rail-nav",
   "name": "RailNav",
   "description": "a named navigation rail that folds to icons and expands again",
-  "htmlTag": "div",
-  "category": "content",
+  "htmlTag": "nav",
+  "category": "navigation",
   "baseClass": ".rail-nav",
   "subClasses": [
     "rail-nav-toggle",

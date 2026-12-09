@@ -2,8 +2,8 @@
   "slug": "rail-link",
   "name": "RailLink",
   "description": "a link in a navigation rail: an icon or initials with its label, one native link in both states",
-  "htmlTag": "div",
-  "category": "content",
+  "htmlTag": "a",
+  "category": "links",
   "baseClass": ".rail-link",
   "subClasses": [
     "rail-link-icon",

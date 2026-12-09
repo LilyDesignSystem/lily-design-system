@@ -1,0 +1,43 @@
+{
+  "slug": "quick-exit-link",
+  "name": "QuickExitLink",
+  "description": "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times",
+  "htmlTag": "a",
+  "category": "links",
+  "baseClass": ".quick-exit-link",
+  "subClasses": [],
+  "interactive": true,
+  "status": "experimental — added 2026-12-09; not yet exercised with a screen reader",
+  "aria": [
+    "A native link, named by its text (or `label`)",
+    "`rel=\"nofollow noreferrer\"`, so the safe site is not told which page the person came from"
+  ],
+  "keyboard": [
+    "Tab: move to the link, which is best first on the page after the skip link",
+    "Enter: leave",
+    "Shift, Shift, Shift (on its own, within 5 seconds of each press), anywhere on the page: leave. Any other key starts the count again, so typing capitals never leaves"
+  ],
+  "props": [
+    "`href`: string (required) -- the safe page to leave for, such as a weather or search site. No default: the safe page is the service's choice, by country and audience",
+    "`label`: string (optional) -- `aria-label` when the visible text alone is not enough",
+    "`shortcut`: boolean (default: true) -- leave when Shift is pressed on its own three times in a row, within 5 seconds of each press",
+    "`onExit`: callback (optional) -- called just before leaving, to clear what the page holds (a form draft, a chat). Web Components and HTML: also an `exit` event. Angular: the `exit` output. Blazor: `OnExit`",
+    "`children`: slot (required) -- the visible text, such as \"Exit this page\"",
+    "`...restProps`: unknown -- additional attributes spread onto the `<a>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/quick-exit-link.html",
+    "svelte": "lily-design-system-svelte-headless/components/QuickExitLink/QuickExitLink.svelte",
+    "react": "lily-design-system-react-headless/components/QuickExitLink.tsx",
+    "vue": "lily-design-system-vue-headless/components/QuickExitLink.vue",
+    "angular": "lily-design-system-angular-headless/components/QuickExitLink.ts",
+    "web-components": "lily-design-system-web-components-headless/components/quick-exit-link.ts",
+    "alpine": "lily-design-system-alpine-headless/components/quick-exit-link.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/quick-exit-link/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/QuickExitLink.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/quick-exit-link/",
+  "markdown": "https://lilydesignsystem.com/components/quick-exit-link.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/quick-exit-link/AGENTS.md"
+}

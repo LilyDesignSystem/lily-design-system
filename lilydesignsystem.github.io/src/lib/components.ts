@@ -680,8 +680,9 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "nest-list-item", pascal: "NestListItem", description: "one row of a nest list, holding a link, or a nest button and the list it opens", purpose: "show", category: "lists", status: "experimental" },
   { name: "nest-button", pascal: "NestButton", description: "a button that moves a nest navigation one level deeper", purpose: "navigate", category: "buttons", status: "experimental" },
   { name: "nest-back-button", pascal: "NestBackButton", description: "a button that moves a nest navigation one level back", purpose: "navigate", category: "buttons", status: "experimental" },
-  { name: "rail-nav", pascal: "RailNav", description: "a named navigation rail that folds to icons and expands again", purpose: "navigate", category: "content", status: "experimental" },
-  { name: "rail-link", pascal: "RailLink", description: "a link in a navigation rail: an icon or initials with its label, one native link in both states", purpose: "navigate", category: "content", status: "experimental" },
+  { name: "rail-nav", pascal: "RailNav", description: "a named navigation rail that folds to icons and expands again", purpose: "navigate", category: "navigation", status: "experimental" },
+  { name: "rail-link", pascal: "RailLink", description: "a link in a navigation rail: an icon or initials with its label, one native link in both states", purpose: "navigate", category: "links", status: "experimental" },
+  { name: "quick-exit-link", pascal: "QuickExitLink", description: "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times", purpose: "navigate", category: "links", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

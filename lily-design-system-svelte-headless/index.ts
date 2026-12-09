@@ -341,6 +341,7 @@ export { default as ProgressSpinner } from "./components/ProgressSpinner/Progres
 export { default as QrCodeImage } from "./components/QrCodeImage/QrCodeImage.svelte";
 export { default as QuantityInputDiv } from "./components/QuantityInputDiv/QuantityInputDiv.svelte";
 export { default as Question } from "./components/Question/Question.svelte";
+export { default as QuickExitLink } from "./components/QuickExitLink/QuickExitLink.svelte";
 export { default as RadarChart } from "./components/RadarChart/RadarChart.svelte";
 export { default as RadioGroup } from "./components/RadioGroup/RadioGroup.svelte";
 export { default as RadioInput } from "./components/RadioInput/RadioInput.svelte";
