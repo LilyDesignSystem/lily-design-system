@@ -485,6 +485,8 @@ if test -e "$top/node_modules/prettier/package.json"; then
         || check_err "the government design system migration mapping is stale or names a missing Lily slug; run bin/generate-government-migration"
     "$top/bin/generate-library-migrations" --check >"$CHECKLOG" 2>&1 \
         || check_err "a component library migration mapping (docs/migrating/*.tsv) is stale or names a missing Lily slug; run bin/generate-library-migrations"
+    "$top/bin/generate-clinical-transitions" --check >"$CHECKLOG" 2>&1 \
+        || check_err "spec/healthcare-ui/transitions.md is stale, a runner is missing, or a package's clinical-transitions.ts differs; run bin/generate-clinical-transitions"
     "$top/bin/generate-gallery" --check >"$CHECKLOG" 2>&1 \
         || check_err "the docs site's gallery (lilydesignsystem.github.io/src/lib/gallery.json) does not match the HTML example app's page list or its thumbnails; run bin/generate-gallery"
 else

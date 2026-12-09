@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Tests: one table of clinical state transitions, `shared/clinical-transitions.ts` (HC-T1 to HC-T10: a result masked, withdrawn, corrected or replaced, words gone blank, a list told none known beside an entry, an override reason after a new card), run through each framework's own update in Svelte, React, Vue, Solid and Web Components, and published per runtime and package version in `spec/healthcare-ui/transitions.md` by `bin/generate-clinical-transitions` (tasks.md P50-T6).
 - Tests: the Web Components healthcare components are rendered with a synthetic value planted in every attribute they read, through a record switch, masking and an error, and checked against `phi-attributes.tsv` and `PHI.md` (tasks.md P50-T9).
 - Docs: help for adopters. The FAQ has nine troubleshooting answers and a search box; two new pages, `/best-practices/` and `/accessibility-recipes/` (eleven recipes, each with markup, a check and its WCAG criterion), are rendered from `docs/best-practices/` and `docs/accessibility-recipes/` (tasks.md P50-T16).
 - Docs: a gallery, `/gallery/` on the docs site, with a thumbnail of each of the HTML example app's 35 composed pages and the components it uses, linked from the site map. `bin/generate-gallery` writes the thumbnails; its `--check`, in `bin/test`, fails when they drift from the app's page list (tasks.md P50-T14).
