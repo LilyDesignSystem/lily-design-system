@@ -10,10 +10,8 @@
 // header comment for the full account. This module owns:
 //
 // A. Generating the `range`/`timeUnit` column list (UTC/epoch-day
-//    arithmetic, reusing @lilydesignsystem/nunjucks-date-time-picker's
-//    exported `addDays`/`parseIsoDate`/`formatIsoDate`/`daysInMonth`/
-//    `toEpochDay` rather than re-deriving them) and building the date
-//    column <th> cells.
+//    arithmetic, from gantt-chart-layout.ts, the module the other
+//    catalogs share) and building the date column <th> cells.
 // B. Building every body <td> cell in every row — data-in-range,
 //    data-milestone, data-today, the task bar (data-percent-complete,
 //    draggable) — from each row's own `data-lily-gantt-chart-start`/
@@ -52,13 +50,26 @@
 // (why this module, not the macro, owns the grid body).
 
 import {
-    addDays,
-    parseIsoDate,
-    formatIsoDate,
-    daysInMonth,
-    toEpochDay,
     initDateTimePicker,
+    parseIsoDate,
+    toEpochDay,
 } from "@lilydesignsystem/nunjucks-date-time-picker";
+import {
+    droppedRange,
+    effectiveRanges,
+    generateColumns,
+    markersByColumn,
+    nonWorkingColumns,
+    orderedRange,
+    parentTaskIds,
+    rangesOverlap,
+    scrollToReveal,
+    shiftedRange,
+    weekendColumns,
+    windowRows,
+    ZOOM_ORDER,
+    zoomStep,
+} from "./gantt-chart-layout";
 import {
     copyToClipboard,
     downloadBlob,
@@ -72,7 +83,7 @@ import { gridMove, pageStepFor } from "./grid-navigation";
 import { EMPTY_HISTORY, historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead";
 import { civilDateToDate } from "./cell-types";
-import { dependencyPath, weekdayOfEpochDay } from "./dependency-arrows";
+import { dependencyPath } from "./dependency-arrows";
 
 // Optional: fills each leaf task's `critical` / `slack` (shared/critical-path.ts); the template renders them.
 export { applyCriticalPath, criticalPath } from "./critical-path";
@@ -88,61 +99,11 @@ import {
 } from "./typed-fields";
 
 // ---------------------------------------------------------------------
-// Civil-date arithmetic not already exported by date-time-picker.
-// `addDays`/`parseIsoDate`/`formatIsoDate`/`daysInMonth`/`toEpochDay`
-// above are REUSED, not re-derived — see spec/index.md §3 and this
-// package's AGENTS.md "Nunjucks gotchas". Only what date-time-picker
-// does not itself need (whole-range comparison, end-of-month, column
-// generation, overlap testing) is ported here, from the Svelte
-// canonical's <script module> block.
+// The chart's layout rules (civil dates, columns, parents' spans, column flags, zoom, moves, windowing) are in
+// gantt-chart-layout.ts, shared with the other catalogs. Re-exported under the names this module always had.
 // ---------------------------------------------------------------------
 
-/** -1 / 0 / 1. Ordinary string comparison works for zero-padded ISO dates. */
-export function compareISO(a, b) {
-    return a < b ? -1 : a > b ? 1 : 0;
-}
-
-/** The last day of the calendar month `iso` falls in, UTC-safe. */
-export function endOfMonth(iso) {
-    const parsed = parseIsoDate(iso);
-    if (!parsed) return iso;
-    return formatIsoDate({
-        year: parsed.year,
-        month: parsed.month,
-        day: daysInMonth(parsed.year, parsed.month),
-    });
-}
-
-/** Whether `[aStart, aEnd]` and `[bStart, bEnd]` (inclusive) overlap. */
-export function rangesOverlap(aStart, aEnd, bStart, bEnd) {
-    return compareISO(aStart, bEnd) <= 0 && compareISO(bStart, aEnd) <= 0;
-}
-
-/** Generate the fixed set of columns a `range`/`timeUnit` pair produces. */
-export function generateColumns(range, timeUnit) {
-    const columns = [];
-    let cursor = range.start;
-    let guard = 0;
-    while (compareISO(cursor, range.end) <= 0 && guard < 10000) {
-        guard += 1;
-        let periodEnd;
-        if (timeUnit === "day") periodEnd = cursor;
-        else if (timeUnit === "week") periodEnd = addDays(cursor, 6);
-        else periodEnd = endOfMonth(cursor);
-        if (compareISO(periodEnd, range.end) > 0) periodEnd = range.end;
-        columns.push({ start: cursor, end: periodEnd });
-        cursor = addDays(periodEnd, 1);
-    }
-    return columns;
-}
-
-/** Whole days between two ISO dates (`end` minus `start`). */
-function daysBetween(startIso, endIso) {
-    const start = parseIsoDate(startIso);
-    const end = parseIsoDate(endIso);
-    if (!start || !end) return 0;
-    return toEpochDay(end) - toEpochDay(start);
-}
+export { compareISO, endOfMonth, generateColumns, rangesOverlap } from "./gantt-chart-layout";
 
 function escapeAttrValue(value) {
     return String(value).replace(/["\\]/g, "\\$&");
@@ -220,28 +181,15 @@ export function initGanttChart(root, opts = {}) {
     let columnWeekend = [];
     function resolveColumns() {
         columns = generateColumns(range, timeUnit);
-        columnMarkers = columns.map((column) =>
-            (Array.isArray(opts.markers) ? opts.markers : []).filter((m) =>
-                rangesOverlap(column.start, column.end, m.date, m.date),
-            ),
+        columnMarkers = markersByColumn(columns, Array.isArray(opts.markers) ? opts.markers : []);
+        columnWeekend = weekendColumns(
+            columns,
+            Array.isArray(opts.weekends) ? opts.weekends : undefined,
         );
-        columnWeekend = columns.map((column) => {
-            if (
-                !Array.isArray(opts.weekends) ||
-                !opts.weekends.length ||
-                column.start !== column.end
-            )
-                return false;
-            const day = parseIsoDate(column.start);
-            return !!day && opts.weekends.includes(weekdayOfEpochDay(toEpochDay(day)));
-        });
-        columnNonWorking = columns.map((column) => {
-            if (typeof opts.isNonWorking !== "function") return false;
-            for (let d = column.start; compareISO(d, column.end) <= 0; d = addDays(d, 1)) {
-                if (!opts.isNonWorking(d)) return false;
-            }
-            return true;
-        });
+        columnNonWorking = nonWorkingColumns(
+            columns,
+            typeof opts.isNonWorking === "function" ? opts.isNonWorking : undefined,
+        );
     }
     resolveColumns();
 
@@ -291,8 +239,6 @@ export function initGanttChart(root, opts = {}) {
     // Zoom: month <-> week <-> day. Re-derives the columns, the header and every row's cells.
     // -----------------------------------------------------------------
 
-    const ZOOM_ORDER = ["month", "week", "day"];
-
     function syncZoomButtons() {
         const index = ZOOM_ORDER.indexOf(timeUnit);
         const out = root.querySelector("[data-lily-gantt-chart-zoom-out]");
@@ -302,7 +248,7 @@ export function initGanttChart(root, opts = {}) {
     }
 
     function zoom(delta) {
-        const next = ZOOM_ORDER[ZOOM_ORDER.indexOf(timeUnit) + delta];
+        const next = zoomStep(timeUnit, delta);
         if (!next) return;
         timeUnit = next;
         root.setAttribute("data-lily-gantt-chart-time-unit", next);
@@ -355,37 +301,23 @@ export function initGanttChart(root, opts = {}) {
      * read as a leaf.
      */
     function recomputeParentRanges() {
-        const childrenOf = new Map();
-        rowById.forEach((row) => {
+        const tasks = [];
+        rowById.forEach((row, id) => {
             const parentId = row.getAttribute("data-lily-gantt-chart-parent-id") || "";
-            if (!parentId || !rowById.has(parentId)) return;
-            if (!childrenOf.has(parentId)) childrenOf.set(parentId, []);
-            childrenOf.get(parentId).push(row);
-        });
-        const onWalk = new Set();
-        function visit(row) {
-            const id = row.getAttribute("data-lily-gantt-chart-task-id");
-            const children = childrenOf.get(id) || [];
-            const own = {
+            tasks.push({
+                id,
+                parentId: parentId && rowById.has(parentId) ? parentId : undefined,
                 start: row.getAttribute("data-lily-gantt-chart-start") || "",
                 end: row.getAttribute("data-lily-gantt-chart-end") || "",
-            };
-            if (children.length === 0 || onWalk.has(id)) return own;
-            onWalk.add(id);
-            let start = "";
-            let end = "";
-            children.forEach((child) => {
-                const r = visit(child);
-                if (!r.start) return; // an unscheduled child does not shape its parent's span
-                if (!start || compareISO(r.start, start) < 0) start = r.start;
-                if (!end || compareISO(r.end, end) > 0) end = r.end;
             });
-            onWalk.delete(id);
-            row.setAttribute("data-lily-gantt-chart-start", start);
-            row.setAttribute("data-lily-gantt-chart-end", end);
-            return { start, end };
+        });
+        const ranges = effectiveRanges(tasks);
+        for (const id of parentTaskIds(tasks)) {
+            const row = rowById.get(id);
+            const range = ranges.get(id);
+            row.setAttribute("data-lily-gantt-chart-start", range.start);
+            row.setAttribute("data-lily-gantt-chart-end", range.end);
         }
-        rowById.forEach((row) => visit(row));
     }
 
     function editRowFor(taskId) {
@@ -555,16 +487,12 @@ export function initGanttChart(root, opts = {}) {
     let windowSig = null;
 
     function windowIndices(count) {
-        if (!virtualEl || !rowHeight) return Array.from({ length: count }, (_, i) => i);
-        const start = Math.max(0, Math.floor(scrollTopState / rowHeight) - overscan);
-        const end = Math.min(
+        return windowRows(
             count,
-            Math.ceil((scrollTopState + viewHeight) / rowHeight) + overscan,
-        );
-        const indices = new Set();
-        for (let i = start; i < end; i++) indices.add(i);
-        if (count > 0) indices.add(Math.min(focusedRow, count - 1));
-        return Array.from(indices).sort((a, b) => a - b);
+            virtualEl && rowHeight ? { rowHeight, height: viewHeight, overscan } : undefined,
+            () => scrollTopState,
+            () => Math.min(focusedRow, count - 1),
+        ).flatMap((item) => (item.kind === "row" ? [item.index] : []));
     }
 
     /** Put the right rows in the tbody, building the cells of any that have none yet. */
@@ -719,10 +647,7 @@ export function initGanttChart(root, opts = {}) {
     /** Bring a row into the scroll area. */
     function revealRow(rowIndex) {
         if (!virtualEl || !rowHeight) return;
-        const top = rowIndex * rowHeight;
-        let next = scrollTopState;
-        if (top < scrollTopState) next = top;
-        else if (top + rowHeight > scrollTopState + viewHeight) next = top + rowHeight - viewHeight;
+        const next = scrollToReveal(rowIndex, scrollTopState, { rowHeight, height: viewHeight });
         if (next === scrollTopState) return;
         scrollTopState = next;
         virtualEl.scrollTop = next;
@@ -1044,24 +969,14 @@ export function initGanttChart(root, opts = {}) {
         root.dispatchEvent(new CustomEvent("taskselect", { detail: next, bubbles: true }));
     }
 
-    function columnIndexOf(iso) {
-        return columns.findIndex((c) => rangesOverlap(c.start, c.end, iso, iso));
-    }
-
     function shiftTask(taskRow, delta, endOnly) {
         const taskId = taskRow.getAttribute("data-lily-gantt-chart-task-id");
-        const start = taskRow.getAttribute("data-lily-gantt-chart-start") || "";
-        const end = taskRow.getAttribute("data-lily-gantt-chart-end") || "";
-        if (!start || !end) return; // an unscheduled task has nothing to shift
-        if (endOnly) {
-            const target = columns[columnIndexOf(end) + delta];
-            if (target && compareISO(start, target.end) <= 0)
-                applyChange(taskId, start, target.end);
-            return;
-        }
-        const target = columns[columnIndexOf(start) + delta];
-        if (!target) return;
-        applyChange(taskId, target.start, addDays(target.start, daysBetween(start, end)));
+        const task = {
+            start: taskRow.getAttribute("data-lily-gantt-chart-start") || "",
+            end: taskRow.getAttribute("data-lily-gantt-chart-end") || "",
+        };
+        const next = shiftedRange(task, columns, delta, endOnly);
+        if (next) applyChange(taskId, next.start, next.end);
     }
 
     function onTbodyClick(event) {
@@ -1213,7 +1128,7 @@ export function initGanttChart(root, opts = {}) {
         const b = entry.endController.getValue();
         if (!a || !b) return;
         // A range entered end-first is saved start-first.
-        const [start, end] = compareISO(a, b) <= 0 ? [a, b] : [b, a];
+        const { start, end } = orderedRange(a, b);
         const percentInput = editRowFor(taskId)?.querySelector(
             "[data-lily-gantt-chart-percent-input]",
         );
@@ -1292,19 +1207,10 @@ export function initGanttChart(root, opts = {}) {
         const end = row.getAttribute("data-lily-gantt-chart-end") || "";
         const edge = resizingEdge;
         resizingEdge = null;
-        if (!start || !end) return; // an unscheduled task has no bar to drag
-        if (edge) {
-            // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
-            const edgeStart = edge === "start" ? column.start : start;
-            const edgeEnd = edge === "end" ? column.end : end;
-            if (compareISO(edgeStart, edgeEnd) <= 0 && (edgeStart !== start || edgeEnd !== end))
-                applyChange(taskId, edgeStart, edgeEnd);
-            return;
-        }
-        const duration = daysBetween(start, end);
-        const newStart = column.start;
-        const newEnd = addDays(newStart, duration);
-        applyChange(taskId, newStart, newEnd);
+        // An unscheduled task has no bar to drag. Resizing moves one edge to the dropped column; the other stays, and
+        // the range cannot invert.
+        const next = droppedRange({ start, end }, column, edge);
+        if (next) applyChange(taskId, next.start, next.end);
     }
 
     // -----------------------------------------------------------------
