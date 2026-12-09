@@ -687,6 +687,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "lightbox-dialog", pascal: "LightboxDialog", description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery", purpose: "show", category: "overlays", status: "experimental" },
   { name: "sortable-list", pascal: "SortableList", description: "an ordered list the person can reorder with move up and move down buttons, without dragging", purpose: "collect", category: "lists", status: "experimental" },
   { name: "sortable-list-item", pascal: "SortableListItem", description: "one item in a sortable list, with move up and move down buttons", purpose: "collect", category: "lists", status: "experimental" },
+  { name: "page-feedback", pascal: "PageFeedback", description: "a", purpose: "collect", category: "navigation", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

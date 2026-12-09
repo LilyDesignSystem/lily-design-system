@@ -20,6 +20,7 @@ import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { attach as attachCookieBanner } from "./cookie-banner.js";
 import { attach as attachLightbox } from "./lightbox-dialog.js";
 import { attach as attachSortableList } from "./sortable-list.js";
+import { attach as attachPageFeedback } from "./page-feedback.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -606,6 +607,20 @@ export default function lily(Alpine) {
         },
         destroy() {
             this._sortable?.destroy();
+        },
+    }));
+
+    // PageFeedback: x-data="lilyPageFeedback()" on the <section>; `answer` follows the answer ("yes" or "no"), and an
+    // `answer` event fires. The behaviour is page-feedback.js (shared/page-feedback.ts).
+    Alpine.data("lilyPageFeedback", () => ({
+        answer: undefined,
+        init() {
+            this._feedback = attachPageFeedback(this.$el, {
+                onAnswer: (answer) => (this.answer = answer),
+            });
+        },
+        destroy() {
+            this._feedback?.destroy();
         },
     }));
 

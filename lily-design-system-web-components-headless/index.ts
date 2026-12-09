@@ -1130,6 +1130,10 @@ export { PaddingReset } from "./components/padding-reset.js";
 import { PaddingReset as _PaddingReset } from "./components/padding-reset.js";
 if (!customElements.get("lily-padding-reset")) customElements.define("lily-padding-reset", _PaddingReset);
 
+export { PageFeedback } from "./components/page-feedback.js";
+import { PageFeedback as _PageFeedback } from "./components/page-feedback.js";
+if (!customElements.get("lily-page-feedback")) customElements.define("lily-page-feedback", _PageFeedback);
+
 export { PaginationLink } from "./components/pagination-link.js";
 import { PaginationLink as _PaginationLink } from "./components/pagination-link.js";
 if (!customElements.get("lily-pagination-link")) customElements.define("lily-pagination-link", _PaginationLink);

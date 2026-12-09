@@ -671,3 +671,4 @@ cookie-banner	section	overlays	collect
 lightbox-dialog	dialog	overlays	show
 sortable-list	ol	lists	collect
 sortable-list-item	li	lists	collect
+page-feedback	section	navigation	collect

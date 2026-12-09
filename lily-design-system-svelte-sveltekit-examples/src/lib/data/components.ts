@@ -5383,6 +5383,14 @@ export const components = [
       category: "lists",
       purpose: "collect",
   },
+  {
+      slug: "page-feedback",
+      name: "PageFeedback",
+      description: "a",
+      tag: "section",
+      category: "navigation",
+      purpose: "collect",
+  },
 ];
 
 /** Category id → display label (plan P6-T5's category filter). */

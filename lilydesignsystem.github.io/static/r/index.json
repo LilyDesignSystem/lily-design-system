@@ -1,5 +1,5 @@
 {
-  "count": 673,
+  "count": 674,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -3024,6 +3024,13 @@
       "description": "a container that resets padding inside fluid-width containers",
       "manifest": "https://lilydesignsystem.com/r/padding-reset.json",
       "markdown": "https://lilydesignsystem.com/components/padding-reset.md"
+    },
+    {
+      "slug": "page-feedback",
+      "name": "PageFeedback",
+      "description": "a",
+      "manifest": "https://lilydesignsystem.com/r/page-feedback.json",
+      "markdown": "https://lilydesignsystem.com/components/page-feedback.md"
     },
     {
       "slug": "pagination-link",

@@ -29,12 +29,12 @@ file's contents into focused, cross-linked references for humans and AI
 coding agents.
 
 - [overview](overview/index.md): Vision, scope, the headless vs. example layers, key facts.
-- [architecture](architecture/index.md): Monorepo layout, the 225 implementation subprojects (8 full-catalog headless + 1 at its full achievable scope + 1 Alpine.js headless (all 673 components) + 10 headless identifiers add-ons + 9 examples + 196 top-level helper packages), `themes/`, source hosting, required files.
+- [architecture](architecture/index.md): Monorepo layout, the 225 implementation subprojects (8 full-catalog headless + 1 at its full achievable scope + 1 Alpine.js headless (all 674 components) + 10 headless identifiers add-ons + 9 examples + 196 top-level helper packages), `themes/`, source hosting, required files.
 - [headless](headless/index.md): Headless design rules: semantic markup, class hooks, rest-props, behaviour boundaries, zero CSS.
 - [accessibility](accessibility/index.md): WCAG 2.2 AAA target, WAI-ARIA APG patterns, ARIA reference table, axe-core baselines.
 - [internationalization](internationalization/index.md): No hardcoded strings, stable text-prop names, locale-aware props, RTL/bidi, and the docs site's locale routes (`<language>-<region>` directories, browser-language redirect).
 - [theme](theme/index.md): Token shape, `--theme-*` custom properties, `data-theme` variants, the headless forbidden-list.
-- [components](components/index.md): The 673-component catalog, suffix→element mapping, name patterns, composition, per-component docs.
+- [components](components/index.md): The 674-component catalog, suffix→element mapping, name patterns, composition, per-component docs.
 - [examples](examples/index.md): Example apps, the three required routes, NHS reference styling, demo render mechanisms.
 - [tutorials](tutorials/index.md): The docs site's tutorials, and the three project tutorials that build a small patient summary viewer, electronic patient record and patient administration system, checked by `bin/check-tutorials`.
 - [tooling](tooling/index.md): The `bin/` scripts, the rsync sync model, `bin/test` verification.
@@ -118,7 +118,7 @@ committing.
 
 ### In scope
 
-- A canonical catalog of 673 components (`components.tsv`).
+- A canonical catalog of 674 components (`components.tsv`).
 - Eight full-catalog headless component libraries: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, and Solid (Angular has every Svelte prop, or a recorded reason in `bin/check-port-logic.allow.json`, since 2026-11-06) — plus native custom elements (Web Components, added 2026-09-03) at its full achievable scope: 626 of 661, the remaining 35 permanently excluded by a real architectural limitation, not backlog, and Alpine.js headless (661/661 as snippets + plugin).
 - Nine web example applications: HTML+CSS+JS, SvelteKit, Next.js, Nuxt.js,
   Angular Analog, Blazor Web, Nunjucks Eleventy, Alpine.js, and Solid (plus native Swift and .NET MAUI example apps).
@@ -153,7 +153,7 @@ The repository root holds the canonical catalog and tools
 8 full-catalog headless libraries (Solid since 2026-11-17), 1 headless library at its full
 achievable scope (Web Components, 626/661), 1 Alpine.js headless library
 (661/661 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
-485 core components while its 188 national personal identifier components are a separate add-on package (10
+486 core components while its 188 national personal identifier components are a separate add-on package (10
 `-headless-identifiers` subprojects; [spec/headless-identifiers](headless-identifiers/index.md)), 9 web example apps (Solid
 since 2026-11-18; plus Swift and .NET MAUI native example apps) and 196 helper packages, one top-level
 subproject each (the per-framework catalogs were dissolved into them 2026-10-10;
@@ -166,7 +166,7 @@ multi-forge source hosting: [spec/architecture/](architecture/index.md).
 ### The three subproject layers
 
 - **Headless** (9 full-catalog subprojects + 1 at its full achievable
-  scope, plus 10 `-headless-identifiers` add-ons) — framework libraries mirroring the full 673-component catalog
+  scope, plus 10 `-headless-identifiers` add-ons) — framework libraries mirroring the full 674-component catalog
   (Web Components mirrors 626 of it): unstyled, accessible, zero CSS.
 - **Examples** (9 web subprojects + 2 native mobile apps) — complete styled reference applications
   demonstrating every component with the NHS UK visual reference.
@@ -248,7 +248,7 @@ tab-separated columns: slug, PascalCase name, description. Mirrored by
 implementations; the example-app registries are regenerated from it by
 `bin/generate-registries`.
 
-**Current count: 673 components**: 478 core and 188 national identifier components (94 types, each an `-input` and a
+**Current count: 674 components**: 478 core and 188 national identifier components (94 types, each an `-input` and a
 `-view`). How the catalog grew to 661, addition by addition: [history](history/index.md#catalog-growth-to-661-moved-from-specindexmd-5).
 
 The catalog spans forms, navigation, tables, layout, editorial /
@@ -338,7 +338,7 @@ different, shorter file with its own structure, not a mirror of the above.
 - Code examples use semantic HTML with proper ARIA.
 - No hardcoded user-facing strings in examples — use realistic placeholder
   content.
-- Consistent voice across all 673 components.
+- Consistent voice across all 674 components.
 
 ### 8.2 Component demo strategy (example subprojects)
 
@@ -404,11 +404,11 @@ checked is considered live work; anything unchecked is queued in §12.
 
 ### 11.1 Catalog & docs
 
-- [x] Canonical component list defined (673 components in `components.tsv`).
+- [x] Canonical component list defined (674 components in `components.tsv`).
 - [x] CSS style sheet template covers every component class hook.
-- [x] All 673 components have a directory in `components/` with `index.md`,
+- [x] All 674 components have a directory in `components/` with `index.md`,
       `README.md` (symlink), `AGENTS.md`, `spec/index.md`.
-- [x] All 673 components have separate "When to Use" and "When Not to Use"
+- [x] All 674 components have separate "When to Use" and "When Not to Use"
       sections (not combined).
 - [x] All "When Not to Use" sections name specific Lily component alternatives.
 - [x] All 37 NHS-equivalent components enhanced with NHS-researched guidance.
@@ -508,7 +508,7 @@ The full release-by-release record lives in
 [CHANGELOG.md](../CHANGELOG.md) (and §14.1 highlights). Summary of the
 completed epochs:
 
-- **Catalog & infrastructure** — canonical list (673 components), CSS
+- **Catalog & infrastructure** — canonical list (674 components), CSS
   class-hook template, `bin/` toolchain, modular AGENTS docs, all 10
   web headless libraries + 10 identifier add-ons + 9 web example apps + 196 helper packages.
 - **Per-component docs** — all components carry `index.md` with

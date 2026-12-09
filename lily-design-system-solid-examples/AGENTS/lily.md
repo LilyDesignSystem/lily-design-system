@@ -4,7 +4,7 @@ Living specification: [spec/index.md](../spec/index.md)
 
 [CSS style sheet template](../css-style-sheet-template.css)
 
-Canonical component list: [components.tsv](../components.tsv) — 673 components.
+Canonical component list: [components.tsv](../components.tsv) — 674 components.
 
 ## Subprojects for headless components
 
@@ -36,7 +36,7 @@ whose `Alpine.data` behaviours own state and keyboard for the interactive ones. 
 
 ## Subprojects for headless national identifiers
 
-The catalog's 673 components are 485 core components and 188 national personal identifier components (an `-input` and a
+The catalog's 674 components are 486 core components and 188 national personal identifier components (an `-input` and a
 `-view` for each of 94 identifier types). Since 2026-11-18 each headless library ships the 473, and the 188 are an add-on
 package per catalog, `lily-design-system-{framework}-headless-identifiers`: npm `@lilydesignsystem/{framework}-headless-identifiers`,
 NuGet `LilyDesignSystem.Blazor.Headless.Identifiers`. Each keeps its catalog's file layout, so a root check finds an identifier

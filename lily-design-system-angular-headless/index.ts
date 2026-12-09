@@ -312,6 +312,7 @@ export { Option } from "./components/Option";
 export { Organization } from "./components/Organization";
 export { OverlayContainer } from "./components/OverlayContainer";
 export { PaddingReset } from "./components/PaddingReset";
+export { PageFeedback } from "./components/PageFeedback";
 export { PaginationLink } from "./components/PaginationLink";
 export { PaginationList } from "./components/PaginationList";
 export { PaginationListItem } from "./components/PaginationListItem";

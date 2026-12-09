@@ -1,0 +1,68 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    PageFeedback component
+    a short question asking whether the page was useful, with yes and no buttons, then a thank-you or a follow-up
+
+    Answering sets Answer ("yes" or "no"), raises AnswerChanged, hides the question and shows and focuses the matching
+    response. It sends nothing.
+
+    Parameters: Label, YesLabel, NoLabel (required), Answer (two-way), ChildContent (the question), YesResponse,
+    NoResponse, CssClass, AdditionalAttributes (on the <section>).
+*@
+
+<section class="@($"page-feedback {CssClass}".Trim())" aria-label="@Label" data-answer="@Answer" @attributes="AdditionalAttributes">
+    <div class="page-feedback-question" hidden="@(Answer is not null)">
+        @ChildContent
+        <div class="page-feedback-actions">
+            <button type="button" class="page-feedback-yes" @onclick="@(() => ChooseAsync(YesValue))">@YesLabel</button>
+            <button type="button" class="page-feedback-no" @onclick="@(() => ChooseAsync(NoValue))">@NoLabel</button>
+        </div>
+    </div>
+    <div @ref="_yes" class="page-feedback-yes-response" tabindex="-1" hidden="@(Answer != YesValue)">@YesResponse</div>
+    <div @ref="_no" class="page-feedback-no-response" tabindex="-1" hidden="@(Answer != NoValue)">@NoResponse</div>
+</section>
+
+@code {
+    /// <summary>The value of Answer after "yes".</summary>
+    public const string YesValue = "yes";
+    /// <summary>The value of Answer after "no".</summary>
+    public const string NoValue = "no";
+
+    /// <summary>The region's name.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The yes button's text.</summary>
+    [Parameter, EditorRequired] public string YesLabel { get; set; } = "";
+    /// <summary>The no button's text.</summary>
+    [Parameter, EditorRequired] public string NoLabel { get; set; } = "";
+    /// <summary>"yes", "no", or null before an answer. Two-way.</summary>
+    [Parameter] public string? Answer { get; set; }
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+    /// <summary>The question.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Shown, and focused, after "yes".</summary>
+    [Parameter] public RenderFragment? YesResponse { get; set; }
+    /// <summary>Shown, and focused, after "no".</summary>
+    [Parameter] public RenderFragment? NoResponse { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _yes;
+    private ElementReference _no;
+    private string? _focusNext;
+
+    private async Task ChooseAsync(string answer)
+    {
+        Answer = answer;
+        _focusNext = answer;
+        await AnswerChanged.InvokeAsync(answer);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusNext is null) return;
+        var target = _focusNext == YesValue ? _yes : _no;
+        _focusNext = null;
+        await target.FocusAsync();
+    }
+}

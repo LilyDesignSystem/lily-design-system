@@ -1,0 +1,24 @@
+---
+layout: layouts/component-demo.njk
+title: PageFeedback
+description: "a"
+---
+
+{% from "components/page-feedback/macro.njk" import pageFeedback %}
+
+<h2>Default</h2>
+<p>{{ pageFeedback({ text: "PageFeedback example", label: "PageFeedback example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "page-feedback/macro.njk" import pageFeedback %}
+{{ pageFeedback({
+  label: "Page feedback",
+  yesLabel: "Yes",
+  noLabel: "No",
+  html: "&lt;h2&gt;Is this page useful?&lt;/h2&gt;",
+  yesResponseHtml: "&lt;p&gt;Thank you for your feedback.&lt;/p&gt;",
+  noResponseHtml: "&lt;p&gt;Thank you. &lt;a href='/feedback'&gt;Tell us what was wrong with this page&lt;/a&gt;.&lt;/p&gt;"
+}) }}
+{% endraw %}</code></pre>
+{# END generated: examples #}

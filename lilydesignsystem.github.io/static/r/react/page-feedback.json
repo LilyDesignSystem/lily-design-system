@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-feedback",
+  "type": "registry:component",
+  "title": "PageFeedback",
+  "description": "A.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/PageFeedback.tsx",
+      "content": "\"use client\";\n\n// PageFeedback component (React)\n//\n// a short question asking whether the page was useful, with yes and no buttons, then a thank-you or a follow-up. Answering sets answer, reports it, hides the question and shows and focuses the matching response. It\n// sends nothing. See components/page-feedback/AGENTS.md.\n\nimport React from \"react\";\nimport { warnMissingName } from \"./dev-warning\";\n\nexport type PageFeedbackAnswer = \"yes\" | \"no\";\n\nexport interface PageFeedbackProps {\n    className?: string;\n    /** The region's name. */\n    label: string;\n    /** The yes button's text. */\n    yesLabel: string;\n    /** The no button's text. */\n    noLabel: string;\n    /** The answer, when controlled. Without it the component keeps its own. */\n    answer?: PageFeedbackAnswer;\n    /** Called with the answer. */\n    onAnswer?: (answer: PageFeedbackAnswer) => void;\n    /** The question. */\n    children?: React.ReactNode;\n    /** Shown, and focused, after \"yes\". */\n    yesResponse?: React.ReactNode;\n    /** Shown, and focused, after \"no\". */\n    noResponse?: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function PageFeedback({\n    className = \"\",\n    label,\n    yesLabel,\n    noLabel,\n    answer: controlledAnswer = undefined,\n    onAnswer = undefined,\n    children,\n    yesResponse = undefined,\n    noResponse = undefined,\n    ...restProps\n}: PageFeedbackProps) {\n    warnMissingName(\"PageFeedback\", label, restProps[\"aria-label\"], restProps[\"aria-labelledby\"]);\n    const [ownAnswer, setOwnAnswer] = React.useState<PageFeedbackAnswer | undefined>(undefined);\n    const answer = controlledAnswer ?? ownAnswer;\n    const yesRef = React.useRef<HTMLDivElement>(null);\n    const noRef = React.useRef<HTMLDivElement>(null);\n    const focusNext = React.useRef<PageFeedbackAnswer | undefined>(undefined);\n\n    React.useEffect(() => {\n        if (!focusNext.current || focusNext.current !== answer) return;\n        (answer === \"yes\" ? yesRef : noRef).current?.focus();\n        focusNext.current = undefined;\n    }, [answer]);\n\n    function choose(next: PageFeedbackAnswer): void {\n        focusNext.current = next;\n        setOwnAnswer(next);\n        onAnswer?.(next);\n    }\n\n    return (\n        <section\n            className={`page-feedback ${className}`}\n            aria-label={label}\n            data-answer={answer}\n            {...restProps}\n        >\n            <div\n                className=\"page-feedback-question\"\n                hidden={answer !== undefined}\n            >\n                {children}\n                <div className=\"page-feedback-actions\">\n                    <button\n                        type=\"button\"\n                        className=\"page-feedback-yes\"\n                        onClick={() => choose(\"yes\")}\n                    >\n                        {yesLabel}\n                    </button>\n                    <button\n                        type=\"button\"\n                        className=\"page-feedback-no\"\n                        onClick={() => choose(\"no\")}\n                    >\n                        {noLabel}\n                    </button>\n                </div>\n            </div>\n            <div\n                ref={yesRef}\n                className=\"page-feedback-yes-response\"\n                tabIndex={-1}\n                hidden={answer !== \"yes\"}\n            >\n                {yesResponse}\n            </div>\n            <div\n                ref={noRef}\n                className=\"page-feedback-no-response\"\n                tabIndex={-1}\n                hidden={answer !== \"no\"}\n            >\n                {noResponse}\n            </div>\n        </section>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/PageFeedback.tsx"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/page-feedback/"
+}

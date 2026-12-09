@@ -1,0 +1,79 @@
+import {
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
+    Component,
+    ElementRef,
+    inject,
+    input,
+    model,
+    type OnInit,
+    viewChild,
+} from "@angular/core";
+import { warnMissingName } from "./dev-warning";
+
+export type PageFeedbackAnswer = "yes" | "no";
+
+/**
+ * PageFeedback — a short question asking whether the page was useful, with yes and no buttons, then a thank-you or a follow-up.
+ *
+ * Answering sets `answer` (two-way: `[(answer)]`), hides the question and shows and focuses the matching response.
+ * Project the question as content, and the responses as elements with the `yesResponse` and `noResponse`
+ * attributes. It sends nothing. See components/page-feedback/AGENTS.md.
+ */
+@Component({
+    selector: "lily-page-feedback",
+    standalone: true,
+    template: `<section
+        class="page-feedback {{ className() }}"
+        [attr.aria-label]="label()"
+        [attr.data-answer]="answer() ?? null"
+    >
+        <div class="page-feedback-question" [hidden]="answer() !== undefined">
+            <ng-content />
+            <div class="page-feedback-actions">
+                <button type="button" class="page-feedback-yes" (click)="choose('yes')">{{ yesLabel() }}</button>
+                <button type="button" class="page-feedback-no" (click)="choose('no')">{{ noLabel() }}</button>
+            </div>
+        </div>
+        <div #yes class="page-feedback-yes-response" tabindex="-1" [hidden]="answer() !== 'yes'">
+            <ng-content select="[yesResponse]" />
+        </div>
+        <div #no class="page-feedback-no-response" tabindex="-1" [hidden]="answer() !== 'no'">
+            <ng-content select="[noResponse]" />
+        </div>
+    </section>`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PageFeedback implements OnInit {
+    /** The region's name. */
+    readonly label = input<string>("");
+    /** The yes button's text. */
+    readonly yesLabel = input<string>("");
+    /** The no button's text. */
+    readonly noLabel = input<string>("");
+    readonly className = input<string>("");
+    /** The answer given. Two-way: [(answer)]. */
+    readonly answer = model<PageFeedbackAnswer | undefined>(undefined);
+
+    private readonly yesEl = viewChild.required<ElementRef<HTMLElement>>("yes");
+    private readonly noEl = viewChild.required<ElementRef<HTMLElement>>("no");
+    private readonly changes = inject(ChangeDetectorRef);
+    private readonly lilyHost = inject(ElementRef);
+
+    ngOnInit(): void {
+        const host: HTMLElement = this.lilyHost.nativeElement;
+        warnMissingName(
+            "PageFeedback",
+            this.label(),
+            host.getAttribute("aria-label"),
+            host.getAttribute("aria-labelledby"),
+        );
+    }
+
+    choose(next: PageFeedbackAnswer): void {
+        this.answer.set(next);
+        // Show the response now, so it can take focus.
+        this.changes.detectChanges();
+        (next === "yes" ? this.yesEl() : this.noEl()).nativeElement.focus();
+    }
+}

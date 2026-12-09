@@ -7998,6 +7998,26 @@
       ]
     },
     {
+      "name": "page-feedback",
+      "type": "registry:component",
+      "title": "PageFeedback",
+      "description": "A.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/PageFeedback.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/PageFeedback.tsx"
+        }
+      ]
+    },
+    {
       "name": "pagination-link",
       "type": "registry:component",
       "title": "PaginationLink",

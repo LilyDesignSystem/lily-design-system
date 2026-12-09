@@ -311,6 +311,7 @@ export { default as Option } from "./components/Option/Option.svelte";
 export { default as Organization } from "./components/Organization/Organization.svelte";
 export { default as OverlayContainer } from "./components/OverlayContainer/OverlayContainer.svelte";
 export { default as PaddingReset } from "./components/PaddingReset/PaddingReset.svelte";
+export { default as PageFeedback } from "./components/PageFeedback/PageFeedback.svelte";
 export { default as PaginationLink } from "./components/PaginationLink/PaginationLink.svelte";
 export { default as PaginationList } from "./components/PaginationList/PaginationList.svelte";
 export { default as PaginationListItem } from "./components/PaginationListItem/PaginationListItem.svelte";

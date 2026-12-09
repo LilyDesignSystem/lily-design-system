@@ -265,6 +265,12 @@ EXTRA_TARGETS = {
         "lily-design-system-nunjucks-headless/components/sortable-list/sortable-list.js",
         "lily-design-system-html-headless/components/sortable-list.html",
     ],
+    # A server-rendered "Is this page useful?" (page-feedback, 2026-12-09); the framework catalogs need none.
+    "page-feedback.ts": [
+        "lily-design-system-alpine-headless/page-feedback.js",
+        "lily-design-system-nunjucks-headless/components/page-feedback/page-feedback.js",
+        "lily-design-system-html-headless/components/page-feedback.html",
+    ],
     # The quick exit's shortcut and history-replacing exit (quick-exit-link, 2026-12-09).
     "quick-exit.ts": [
         "lily-design-system-svelte-headless/components/quick-exit.ts",

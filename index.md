@@ -805,6 +805,7 @@ slug below links to the per-component documentation.
 - [lightbox-dialog](components/lightbox-dialog): a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery
 - [sortable-list](components/sortable-list): an ordered list the person can reorder with move up and move down buttons, without dragging
 - [sortable-list-item](components/sortable-list-item): one item in a sortable list, with move up and move down buttons
+- [page-feedback](components/page-feedback): a
 
 ## Special-Purpose Identifiers
 

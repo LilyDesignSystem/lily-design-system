@@ -5386,6 +5386,14 @@
                         category: "lists",
                         purpose: "collect",
                     },
+                    {
+                        slug: "page-feedback",
+                        name: "PageFeedback",
+                        description: "a",
+                        tag: "section",
+                        category: "navigation",
+                        purpose: "collect",
+                    },
                 ];
 
                 // Plan P6-T5: category + suffix-pattern filters alongside

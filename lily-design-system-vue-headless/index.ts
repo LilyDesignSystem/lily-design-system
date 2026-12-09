@@ -311,6 +311,7 @@ export { default as Option } from "./components/Option.vue";
 export { default as Organization } from "./components/Organization.vue";
 export { default as OverlayContainer } from "./components/OverlayContainer.vue";
 export { default as PaddingReset } from "./components/PaddingReset.vue";
+export { default as PageFeedback } from "./components/PageFeedback.vue";
 export { default as PaginationLink } from "./components/PaginationLink.vue";
 export { default as PaginationList } from "./components/PaginationList.vue";
 export { default as PaginationListItem } from "./components/PaginationListItem.vue";

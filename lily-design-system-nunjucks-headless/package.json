@@ -61,6 +61,7 @@
     "components/cookie-banner/cookie-banner.js",
     "components/lightbox-dialog/lightbox-dialog.js",
     "components/sortable-list/sortable-list.js",
+    "components/page-feedback/page-feedback.js",
     "components/menu/menu.js",
     "components/menu/menu-keys.js",
     "components/menu-bar/menu-bar.js",
