@@ -109,6 +109,9 @@ EXTRA_TARGETS = {
     "kanban-board-layout.test.ts": [
         "lily-design-system-angular-kanban-board/kanban-board-layout.spec.ts",  # Angular runs *.spec.ts
     ],
+    "gantt-chart-layout.test.ts": [
+        "lily-design-system-angular-gantt-chart/gantt-chart-layout.spec.ts",  # Angular runs *.spec.ts
+    ],
     "direction.test.ts": [
         "lily-design-system-angular-calendar/direction.spec.ts",
         "lily-design-system-angular-data-grid/direction.spec.ts",
