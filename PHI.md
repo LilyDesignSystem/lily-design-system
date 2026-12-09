@@ -33,6 +33,10 @@ page that shows a record. Corrected 2026-11-24: this page used to answer "No".
   `<meter>`'s value, an email address or telephone number in a link. The whole list for the components made for health records
   is [phi-attributes.tsv](phi-attributes.tsv), and `bin/check-phi-attributes` (in `bin/test`) fails when one is missing. It reads
   the Svelte, React, Solid, Vue, Angular, Blazor, and Web Components sources; it does not see attributes you pass through yourself.
+  The Web Components ones are also rendered with a synthetic value planted in every attribute they read
+  (`lily-design-system-web-components-headless/phi-sentinels.test.ts`): each value reaches only an attribute listed for its
+  component, none is left after a switch to another record or after the record is masked, and none is in a warning, a log line
+  or an error.
 - **Form inputs.** A value you give an input may be in its `value` attribute, as in any HTML page, and always is when a server
   renders it: render identifier inputs empty, or mask them. The Web Components identifier inputs are the exception: they keep
   what they hold in no attribute, and still submit and reset (HC-I3).

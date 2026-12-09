@@ -31,7 +31,7 @@ test("the FAQ's search box narrows the questions and says how many match", async
     await expect(ring).toBeHidden();
     // A part with no matching question is hidden with its heading.
     await expect(page.getByRole("heading", { level: 2, name: "Getting started" })).toBeHidden();
-    await search.fill("no question says this xyzzy");
+    await search.fill("banana orchestra submarine");
     await expect(page.getByRole("status")).toHaveText(`0 of ${total} answers match`);
     await search.fill("");
     await expect(page.locator(".faq-entry:not([hidden])")).toHaveCount(total);

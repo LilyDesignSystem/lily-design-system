@@ -100,6 +100,7 @@ for f in {f for f in tree(site, "*.css") if len(f.parts) == 1} - set(css):
 for name in ("NEWS.md", "plan.md"):
     same(top / name, top / "lilydesignsystem.github.io/src/lib/content" / name)
 same(top / "docs/faq/index.md", top / "lilydesignsystem.github.io/src/lib/content/FAQ.md")
+same(top / "phi-attributes.tsv", top / "lily-design-system-web-components-headless/phi-attributes.tsv")
 same(top / "docs/best-practices/index.md", top / "lilydesignsystem.github.io/src/lib/content/best-practices.md")
 same(top / "docs/accessibility-recipes/index.md", top / "lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md")
 for name in NAMES:
@@ -165,6 +166,8 @@ cp "$top/NEWS.md" "$top/lilydesignsystem.github.io/src/lib/content/NEWS.md"
 cp "$top/plan.md" "$top/lilydesignsystem.github.io/src/lib/content/plan.md"
 # The /faq route renders docs/faq/index.md the same way (tasks.md P53-T9).
 cp "$top/docs/faq/index.md" "$top/lilydesignsystem.github.io/src/lib/content/FAQ.md"
+# The Web Components headless package's rendered PHI check reads the attribute list (tasks.md P50-T9).
+cp "$top/phi-attributes.tsv" "$top/lily-design-system-web-components-headless/phi-attributes.tsv"
 # And /best-practices and /accessibility-recipes, the adopters' guides (tasks.md P50-T16).
 cp "$top/docs/best-practices/index.md" "$top/lilydesignsystem.github.io/src/lib/content/best-practices.md"
 cp "$top/docs/accessibility-recipes/index.md" "$top/lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md"
