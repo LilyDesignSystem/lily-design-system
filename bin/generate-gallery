@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+// The visual gallery (tasks.md P50-T14): a thumbnail of each composed page the HTML example app lists on its home page,
+// in its own NHS-style theme, for the docs site's /gallery/ page.
+//
+//   bin/generate-gallery          screenshot every listed page (Chromium, from the HTML example app's Playwright) and
+//                                 write lilydesignsystem.github.io/static/gallery/{slug}.jpg and src/lib/gallery.json
+//   bin/generate-gallery --check  no browser: the manifest lists exactly the pages the example app's home page lists, in
+//                                 its order and with its words, and every thumbnail is there, unchanged since it was
+//                                 written (size, dimensions and SHA-256), with no thumbnail left over
+//
+// A screenshot is not byte-for-byte repeatable across machines, so --check never re-renders: it proves the gallery matches
+// the list and was written by this script. Regenerate after a composed page changes how it looks.
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const http = require("node:http");
+const crypto = require("node:crypto");
+
+const top = path.resolve(__dirname, "..");
+const examples = path.join(top, "lily-design-system-html-css-js-examples");
+const pagesDir = path.join(examples, "pages");
+const site = path.join(top, "lilydesignsystem.github.io");
+const imageDir = path.join(site, "static", "gallery");
+const manifestPath = path.join(site, "src", "lib", "gallery.json");
+const SOURCE = "https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/pages/";
+// The page is shot at a desktop width and stored at half its pixels, so the thumbnail is light but still legible.
+const VIEWPORT = { width: 1280, height: 800 };
+const SCALE = 0.5;
+const QUALITY = 72;
+
+const check = process.argv.includes("--check");
+
+/** The composed pages the example app's home page lists: each <li> with a link, its bold title and the components line. */
+function listedPages() {
+    const html = fs.readFileSync(path.join(pagesDir, "index.html"), "utf8");
+    const items = [];
+    const pattern = /<li>\s*<a href="([a-z0-9-]+)\.html"><strong>([^<]+)<\/strong><\/a\s*>\s*<br \/>\s*<span\s*>([^<]+)<\/span\s*>\s*<\/li>/g;
+    for (const match of html.matchAll(pattern)) {
+        const [, slug, title, components] = match;
+        items.push({ slug, title: title.trim(), components: components.replace(/\s+/g, " ").trim() });
+    }
+    if (items.length === 0) throw new Error("no pages found in the HTML example app's pages/index.html list");
+    return items;
+}
+
+/** Width and height from a baseline or progressive JPEG's start-of-frame segment. */
+function jpegSize(buffer) {
+    if (buffer[0] !== 0xff || buffer[1] !== 0xd8) throw new Error("not a JPEG");
+    let at = 2;
+    while (at < buffer.length) {
+        if (buffer[at] !== 0xff) throw new Error("bad JPEG marker");
+        const marker = buffer[at + 1];
+        const length = buffer.readUInt16BE(at + 2);
+        if (marker === 0xc0 || marker === 0xc2) {
+            return { height: buffer.readUInt16BE(at + 5), width: buffer.readUInt16BE(at + 7) };
+        }
+        at += 2 + length;
+    }
+    throw new Error("JPEG has no start-of-frame");
+}
+
+const sha256 = (buffer) => crypto.createHash("sha256").update(buffer).digest("hex");
+
+function entryFor(page, buffer) {
+    const { width, height } = jpegSize(buffer);
+    return {
+        slug: page.slug,
+        title: page.title,
+        components: page.components,
+        source: SOURCE + page.slug + ".html",
+        image: "/gallery/" + page.slug + ".jpg",
+        width,
+        height,
+        bytes: buffer.length,
+        sha256: sha256(buffer),
+    };
+}
+
+function runCheck() {
+    const problems = [];
+    const pages = listedPages();
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const listed = pages.map((p) => p.slug).join(",");
+    const recorded = manifest.map((e) => e.slug).join(",");
+    if (listed !== recorded) problems.push("the manifest's pages differ from the example app's list:\n  listed:   " + listed + "\n  recorded: " + recorded);
+    for (const page of pages) {
+        const entry = manifest.find((e) => e.slug === page.slug);
+        if (!entry) continue;
+        if (entry.title !== page.title) problems.push(page.slug + ": title is \"" + entry.title + "\", the list says \"" + page.title + "\"");
+        if (entry.components !== page.components) problems.push(page.slug + ": the components line differs from the list");
+        const file = path.join(imageDir, page.slug + ".jpg");
+        if (!fs.existsSync(file)) {
+            problems.push(page.slug + ": no thumbnail at " + path.relative(top, file));
+            continue;
+        }
+        const actual = entryFor(page, fs.readFileSync(file));
+        for (const key of ["source", "image", "width", "height", "bytes", "sha256"]) {
+            if (actual[key] !== entry[key]) problems.push(page.slug + ": " + key + " is " + actual[key] + ", the manifest says " + entry[key]);
+        }
+    }
+    const wanted = new Set(pages.map((p) => p.slug + ".jpg"));
+    for (const name of fs.existsSync(imageDir) ? fs.readdirSync(imageDir) : []) {
+        if (!wanted.has(name)) problems.push("left over: " + path.relative(top, path.join(imageDir, name)));
+    }
+    if (problems.length) {
+        console.error(problems.join("\n"));
+        console.error("run bin/generate-gallery");
+        process.exit(1);
+    }
+    console.log("generate-gallery: " + pages.length + " thumbnails match the example app's list");
+}
+
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+
+/** A static server rooted at pages/ (its assets/ is a symlink to the app's assets), as the app's own Playwright config does. */
+function serve() {
+    const server = http.createServer((request, response) => {
+        const url = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+        let file = path.join(pagesDir, url);
+        if (!file.startsWith(pagesDir)) return response.writeHead(403).end();
+        if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+        if (!fs.existsSync(file)) return response.writeHead(404).end();
+        response.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" });
+        fs.createReadStream(file).pipe(response);
+    });
+    return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+}
+
+async function generate() {
+    const { chromium } = require(path.join(examples, "node_modules", "@playwright", "test"));
+    const pages = listedPages();
+    const server = await serve();
+    const base = "http://127.0.0.1:" + server.address().port + "/";
+    const browser = await chromium.launch();
+    const context = await browser.newContext({
+        viewport: VIEWPORT,
+        deviceScaleFactor: SCALE,
+        reducedMotion: "reduce",
+        colorScheme: "light",
+        locale: "en-GB",
+        timezoneId: "Europe/London",
+    });
+    fs.mkdirSync(imageDir, { recursive: true });
+    for (const name of fs.readdirSync(imageDir)) fs.rmSync(path.join(imageDir, name));
+    const manifest = [];
+    try {
+        for (const page of pages) {
+            const tab = await context.newPage();
+            await tab.goto(base + page.slug + ".html", { waitUntil: "networkidle" });
+            await tab.evaluate(() => document.fonts.ready);
+            const buffer = await tab.screenshot({ type: "jpeg", quality: QUALITY, animations: "disabled", caret: "hide" });
+            await tab.close();
+            fs.writeFileSync(path.join(imageDir, page.slug + ".jpg"), buffer);
+            manifest.push(entryFor(page, buffer));
+            console.log("wrote " + page.slug + ".jpg (" + buffer.length + " bytes)");
+        }
+    } finally {
+        await browser.close();
+        server.close();
+    }
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+    const total = manifest.reduce((sum, e) => sum + e.bytes, 0);
+    console.log("generate-gallery: " + manifest.length + " thumbnails, " + Math.round(total / 1024) + " KB, manifest " + path.relative(top, manifestPath));
+}
+
+if (check) runCheck();
+else generate().catch((error) => {
+    console.error(error);
+    process.exit(1);
+});

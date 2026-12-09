@@ -16,6 +16,10 @@
     "reason": "The component chooser is a set of questions whose answers filter the catalog; every component it leads to has its own /components/{slug}.md twin."
   },
   {
+    "pattern": "^/gallery/$",
+    "reason": "The gallery is a grid of screenshots; its words (each page's name, components and source link) are the HTML example app's home page list, which bin/generate-gallery copies into src/lib/gallery.json."
+  },
+  {
     "pattern": "^/demo/svelte/$",
     "reason": "This is an interactive application demo, not a prose document."
   },

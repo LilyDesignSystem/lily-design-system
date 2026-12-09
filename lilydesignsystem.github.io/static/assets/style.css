@@ -462,6 +462,26 @@ html[data-text-size='largest'] { font-size: 150%; }
 }
 
 a.card { color: inherit; text-decoration: none; }
+
+/* The gallery (tasks.md P50-T14): a grid of example-page thumbnails. The image keeps its 16:10 shape at any column width. */
+.gallery-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.gallery-item { padding: 0; overflow: hidden; }
+.gallery-figure { margin: 0; }
+.gallery-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-block-end: 1px solid var(--lily-border);
+}
+.gallery-figure figcaption { padding: 1rem 1.25rem 1.25rem; }
+.gallery-figure .card-heading { font-size: 1.125rem; }
 a.card:hover { color: inherit; }
 
 /* The six home page tiles (spec/homepage). Exactly six, so the column count is 1, 2, 3 or 6 and never 4 or 5: set explicitly,

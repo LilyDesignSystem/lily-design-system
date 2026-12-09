@@ -80,6 +80,7 @@
       heading: 'Examples',
       links: [
         { href: '/examples/', label: 'Examples by framework' },
+        { href: '/gallery/', label: 'Gallery of example pages' },
         { href: '/demo/svelte/', label: 'Dashboard demonstration' },
         { href: '/en-001/examples/health-care-dental-access/', label: 'Dental access' },
         { href: '/en-001/examples/health-care-test-requests/', label: 'Test requests' },
