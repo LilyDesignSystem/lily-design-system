@@ -114,6 +114,7 @@ export { default as ConvertFromValueDiv } from "./components/ConvertFromValueDiv
 export { default as ConvertIntoDiv } from "./components/ConvertIntoDiv/ConvertIntoDiv.svelte";
 export { default as ConvertIntoUnitDiv } from "./components/ConvertIntoUnitDiv/ConvertIntoUnitDiv.svelte";
 export { default as ConvertIntoValueDiv } from "./components/ConvertIntoValueDiv/ConvertIntoValueDiv.svelte";
+export { default as CookieBanner } from "./components/CookieBanner/CookieBanner.svelte";
 export { default as CurrencyInput } from "./components/CurrencyInput/CurrencyInput.svelte";
 export { default as DataFilterForm } from "./components/DataFilterForm/DataFilterForm.svelte";
 export { default as DataTable } from "./components/DataTable/DataTable.svelte";

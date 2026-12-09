@@ -2706,6 +2706,26 @@
       ]
     },
     {
+      "name": "cookie-banner",
+      "type": "registry:component",
+      "title": "CookieBanner",
+      "description": "A labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/CookieBanner.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/CookieBanner.tsx"
+        }
+      ]
+    },
+    {
       "name": "costa-rica-cedula-de-identidad-input",
       "type": "registry:component",
       "title": "CostaRicaCedulaDeIdentidadInput",

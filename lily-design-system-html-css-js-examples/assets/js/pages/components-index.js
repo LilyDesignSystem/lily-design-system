@@ -5354,6 +5354,14 @@
                         category: "links",
                         purpose: "navigate",
                     },
+                    {
+                        slug: "cookie-banner",
+                        name: "CookieBanner",
+                        description: "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice",
+                        tag: "section",
+                        category: "overlays",
+                        purpose: "collect",
+                    },
                 ];
 
                 // Plan P6-T5: category + suffix-pattern filters alongside

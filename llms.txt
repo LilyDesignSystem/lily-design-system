@@ -22,7 +22,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   and the core `AGENTS/*.md` files.
 - [README.md](README.md): human-readable project overview.
 - [PHI.md](PHI.md): what Lily does with patient data, for a privacy or security review.
-- [components.tsv](components.tsv): the canonical 669-component catalog —
+- [components.tsv](components.tsv): the canonical 670-component catalog —
   one row per component: slug, PascalCase name, description.
 - [CHANGELOG.md](CHANGELOG.md): full change history, with the reasoning
   behind each change.
@@ -90,7 +90,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   the canonical helpers, one top-level subproject each — the twelve pickers,
   picker-bar, data-grid, kanban-board, gantt-chart, calendar, filter, markdown-editor, org-editor, locale-translations (21 packages).
 - [@lilydesignsystem/alpine-headless](lily-design-system-alpine-headless/index.md):
-  all 669 components as Alpine.js snippets plus one plugin.
+  all 670 components as Alpine.js snippets plus one plugin.
 - The other headless, identifier, example, and helper subprojects (for
   React, Vue, Angular, Blazor, HTML, Nunjucks, Web Components, Solid, and
   Alpine.js) follow the same shape — see [AGENTS/lily.md](AGENTS/lily.md) for the full list.

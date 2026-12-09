@@ -3406,7 +3406,7 @@ with docs, a shared theme section and a mobile decision; one commit each.
       section in the 65 themes; `none` on mobile (an app has no browser history to replace). The HTML snippet in three engines
       (a script, not a committed test): click and Shift×3 leave, Back returns to the page before, and typing capitals in a
       field does not leave. Not yet checked with a screen reader.
-- [ ] **P71-T2 `cookie-banner`.** Consent for non-essential cookies, with accept and reject as equal buttons.
+- [x] **P71-T2 `cookie-banner`.** Consent for non-essential cookies, with accept and reject as equal buttons. Done 2026-12-09: a named `<section>` with equal accept and reject buttons and a focused confirmation, in the ten web catalogs; HTML, Nunjucks and Alpine share `shared/cookie-banner.ts`; mobile none.
 - [ ] **P71-T3 `lightbox-dialog`.** A picture shown full-size in a modal `<dialog>`.
 - [ ] **P71-T4 `sortable-list` and `sortable-list-item`.** A list reordered by keyboard and by single-pointer buttons.
 - [ ] **P71-T5 `page-feedback`.** "Is this page useful?" with yes and no, then a thank-you.

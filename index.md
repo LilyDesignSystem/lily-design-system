@@ -801,6 +801,7 @@ slug below links to the per-component documentation.
 - [rail-nav](components/rail-nav): a named navigation rail that folds to icons and expands again
 - [rail-link](components/rail-link): a link in a navigation rail: an icon or initials with its label, one native link in both states
 - [quick-exit-link](components/quick-exit-link): a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times
+- [cookie-banner](components/cookie-banner): a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice
 
 ## Special-Purpose Identifiers
 

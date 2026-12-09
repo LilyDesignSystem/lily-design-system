@@ -58,6 +58,7 @@
     "components/tooltip/tooltip-trigger.js",
     "components/quick-exit-link/quick-exit-link.js",
     "components/quick-exit-link/quick-exit.js",
+    "components/cookie-banner/cookie-banner.js",
     "components/menu/menu.js",
     "components/menu/menu-keys.js",
     "components/menu-bar/menu-bar.js",

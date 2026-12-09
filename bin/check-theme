@@ -154,6 +154,7 @@ SHARED_SECTIONS = (
     "Nest navigation",
     "Rail navigation",
     "Quick exit",
+    "Cookie banner",
     "Logo slot",
     "Overflow guards",
     "Helper packages — layout and look",

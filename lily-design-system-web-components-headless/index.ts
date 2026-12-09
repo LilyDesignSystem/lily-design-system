@@ -418,6 +418,10 @@ export { ConvertIntoValueDiv } from "./components/convert-into-value-div.js";
 import { ConvertIntoValueDiv as _ConvertIntoValueDiv } from "./components/convert-into-value-div.js";
 if (!customElements.get("lily-convert-into-value-div")) customElements.define("lily-convert-into-value-div", _ConvertIntoValueDiv);
 
+export { CookieBanner } from "./components/cookie-banner.js";
+import { CookieBanner as _CookieBanner } from "./components/cookie-banner.js";
+if (!customElements.get("lily-cookie-banner")) customElements.define("lily-cookie-banner", _CookieBanner);
+
 export { CurrencyInput } from "./components/currency-input.js";
 import { CurrencyInput as _CurrencyInput } from "./components/currency-input.js";
 if (!customElements.get("lily-currency-input")) customElements.define("lily-currency-input", _CurrencyInput);

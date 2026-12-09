@@ -3341,3 +3341,7 @@
 /* quick-exit-link: a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times */
 .quick-exit-link {
 }
+
+/* cookie-banner: a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice */
+.cookie-banner {
+}

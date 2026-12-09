@@ -1,5 +1,5 @@
 {
-  "count": 669,
+  "count": 670,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -1029,6 +1029,13 @@
       "description": "the converted value, such as a text input showing the number of euros",
       "manifest": "https://lilydesignsystem.com/r/convert-into-value-div.json",
       "markdown": "https://lilydesignsystem.com/components/convert-into-value-div.md"
+    },
+    {
+      "slug": "cookie-banner",
+      "name": "CookieBanner",
+      "description": "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice",
+      "manifest": "https://lilydesignsystem.com/r/cookie-banner.json",
+      "markdown": "https://lilydesignsystem.com/components/cookie-banner.md"
     },
     {
       "slug": "costa-rica-cedula-de-identidad-input",

@@ -52,6 +52,7 @@
     "nest-nav.js",
     "tooltip-trigger.js",
     "quick-exit.js",
+    "cookie-banner.js",
     "menu-keys.js",
     "widget-keys.js",
     "page-check.js",

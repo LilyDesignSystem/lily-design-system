@@ -5354,6 +5354,14 @@
                         category: "links",
                         purpose: "navigate",
                     },
+                    {
+                        slug: "cookie-banner",
+                        name: "CookieBanner",
+                        description: "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice",
+                        tag: "section",
+                        category: "overlays",
+                        purpose: "collect",
+                    },
                 ];
 
                 function escapeHtml(text) {
@@ -6036,6 +6044,7 @@
                 'rail-nav': '<div class="rail-nav" aria-label="a named navigation rail that folds to icons and expands again">RailNav</div>',
                 'rail-link': '<div class="rail-link" aria-label="a link in a navigation rail: an icon or initials with its label, one native link in both states">RailLink</div>',
                 'quick-exit-link': '<a class="quick-exit-link" href="https://www.example.org/" rel="nofollow noreferrer">Exit this page</a>',
+                'cookie-banner': '<section class="cookie-banner" aria-label="Cookies on Example Service"><div class="cookie-banner-question"><p>We\'d like to use analytics cookies to improve this service.</p><div class="cookie-banner-actions"><button type="button" class="cookie-banner-accept">Accept additional cookies</button> <button type="button" class="cookie-banner-reject">Reject additional cookies</button></div></div></section>',
             };
 
             var componentExamples = {
@@ -6708,6 +6717,7 @@
                 "rail-nav": {"usage":{"lang":"html","code":"<div class=\"rail-nav\" aria-label=\"a named navigation rail that folds to icons and expands again\">RailNav</div>\n"}},
                 "rail-link": {"usage":{"lang":"html","code":"<div class=\"rail-link\" aria-label=\"a link in a navigation rail: an icon or initials with its label, one native link in both states\">RailLink</div>\n"}},
                 "quick-exit-link": {"usage":{"lang":"html","code":"<a class=\"quick-exit-link\" href=\"https://www.example.org/\" rel=\"nofollow noreferrer\">Exit this page</a>\n"}},
+                "cookie-banner": {"usage":{"lang":"html","code":"<section class=\"cookie-banner\" aria-label=\"Cookies on Example Service\"><div class=\"cookie-banner-question\"><p>We'd like to use analytics cookies to improve this service.</p><div class=\"cookie-banner-actions\"><button type=\"button\" class=\"cookie-banner-accept\">Accept additional cookies</button> <button type=\"button\" class=\"cookie-banner-reject\">Reject additional cookies</button></div></div></section>\n"}},
 /* END componentExamples */};
 
                 // Demo markup may hold style attributes, which a strict Content Security Policy blocks when parsed. Rename

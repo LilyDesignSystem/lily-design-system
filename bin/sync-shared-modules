@@ -245,6 +245,12 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-headless/components/tooltip-trigger.spec.ts",  # Angular runs *.spec.ts
         "lily-design-system-web-components-headless/lib/tooltip-trigger.test.ts",
     ],
+    # A server-rendered cookie banner's behaviour (cookie-banner, 2026-12-09); the framework catalogs need none.
+    "cookie-banner.ts": [
+        "lily-design-system-alpine-headless/cookie-banner.js",
+        "lily-design-system-nunjucks-headless/components/cookie-banner/cookie-banner.js",
+        "lily-design-system-html-headless/components/cookie-banner.html",
+    ],
     # The quick exit's shortcut and history-replacing exit (quick-exit-link, 2026-12-09).
     "quick-exit.ts": [
         "lily-design-system-svelte-headless/components/quick-exit.ts",

@@ -1,0 +1,58 @@
+{
+  "slug": "cookie-banner",
+  "name": "CookieBanner",
+  "description": "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice",
+  "htmlTag": "section",
+  "category": "overlays",
+  "baseClass": ".cookie-banner",
+  "subClasses": [
+    "cookie-banner-accept",
+    "cookie-banner-accepted",
+    "cookie-banner-actions",
+    "cookie-banner-hide",
+    "cookie-banner-question",
+    "cookie-banner-reject",
+    "cookie-banner-rejected"
+  ],
+  "interactive": true,
+  "status": "experimental — added 2026-12-09; not yet exercised with a screen reader",
+  "aria": [
+    "A `<section>` named by `label`, so it is a region landmark a screen reader can find",
+    "Two native buttons of equal weight; neither is preselected",
+    "After a choice the question is hidden and the confirmation takes focus (`tabindex=\"-1\"`), so it is read at once without a live region",
+    "`data-decision` on the root for CSS"
+  ],
+  "keyboard": [
+    "Tab: move to the accept and reject buttons, and to any link in the question",
+    "Enter or Space: choose; focus moves to the confirmation, which is read out",
+    "Tab, then Enter or Space: hide the banner, when `hideLabel` is given"
+  ],
+  "props": [
+    "`label`: string (required) -- the region's name, such as \"Cookies on Example Service\"",
+    "`acceptLabel`: string (required) -- the accept button's text, such as \"Accept additional cookies\"",
+    "`rejectLabel`: string (required) -- the reject button's text, such as \"Reject additional cookies\"",
+    "`decision`: `\"accepted\"` | `\"rejected\"` | undefined (bindable) -- the choice made in this banner; set it and the banner shows that confirmation",
+    "`onDecision`: callback (optional) -- called with `\"accepted\"` or `\"rejected\"` when the person chooses. Web Components and HTML: also a `decision` event. Angular: the `decisionChange` output. Blazor: `DecisionChanged`",
+    "`hideLabel`: string (optional) -- after a choice, a button with this text hides the banner",
+    "`hidden`: boolean (default: false, bindable) -- the banner is hidden",
+    "`children`: slot (required) -- the question: a heading and what the cookies are for",
+    "`accepted`: slot (optional) -- shown, and focused, after accepting. Web Components: a child with the `accepted` attribute. Angular: `[accepted]`. Nunjucks: `acceptedHtml`",
+    "`rejected`: slot (optional) -- shown, and focused, after rejecting. Web Components: a child with the `rejected` attribute. Angular: `[rejected]`. Nunjucks: `rejectedHtml`",
+    "`...restProps`: unknown -- additional attributes spread onto the `<section>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/cookie-banner.html",
+    "svelte": "lily-design-system-svelte-headless/components/CookieBanner/CookieBanner.svelte",
+    "react": "lily-design-system-react-headless/components/CookieBanner.tsx",
+    "vue": "lily-design-system-vue-headless/components/CookieBanner.vue",
+    "angular": "lily-design-system-angular-headless/components/CookieBanner.ts",
+    "web-components": "lily-design-system-web-components-headless/components/cookie-banner.ts",
+    "alpine": "lily-design-system-alpine-headless/components/cookie-banner.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/cookie-banner/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/CookieBanner.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/cookie-banner/",
+  "markdown": "https://lilydesignsystem.com/components/cookie-banner.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/cookie-banner/AGENTS.md"
+}

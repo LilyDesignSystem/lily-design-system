@@ -1,0 +1,83 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    CookieBanner component
+    a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice
+
+    A choice sets Decision ("accepted" or "rejected"), raises DecisionChanged, hides the question and shows and focuses
+    the matching confirmation. It stores nothing and sets no cookie.
+
+    Parameters: Label, AcceptLabel, RejectLabel (required), Decision (two-way), HideLabel, Hidden (two-way),
+    ChildContent (the question), Accepted, Rejected, CssClass, AdditionalAttributes (on the <section>).
+*@
+
+<section class="@($"cookie-banner {CssClass}".Trim())" aria-label="@Label" data-decision="@Decision" hidden="@Hidden" @attributes="AdditionalAttributes">
+    <div class="cookie-banner-question" hidden="@(Decision is not null)">
+        @ChildContent
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-banner-accept" @onclick="@(() => ChooseAsync(AcceptedValue))">@AcceptLabel</button>
+            <button type="button" class="cookie-banner-reject" @onclick="@(() => ChooseAsync(RejectedValue))">@RejectLabel</button>
+        </div>
+    </div>
+    <div @ref="_accepted" class="cookie-banner-accepted" tabindex="-1" hidden="@(Decision != AcceptedValue)">@Accepted</div>
+    <div @ref="_rejected" class="cookie-banner-rejected" tabindex="-1" hidden="@(Decision != RejectedValue)">@Rejected</div>
+    @if (!string.IsNullOrEmpty(HideLabel))
+    {
+        <button type="button" class="cookie-banner-hide" hidden="@(Decision is null)" @onclick="HideAsync">@HideLabel</button>
+    }
+</section>
+
+@code {
+    /// <summary>The value of Decision after accepting.</summary>
+    public const string AcceptedValue = "accepted";
+    /// <summary>The value of Decision after rejecting.</summary>
+    public const string RejectedValue = "rejected";
+
+    /// <summary>The region's name.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The accept button's text.</summary>
+    [Parameter, EditorRequired] public string AcceptLabel { get; set; } = "";
+    /// <summary>The reject button's text.</summary>
+    [Parameter, EditorRequired] public string RejectLabel { get; set; } = "";
+    /// <summary>"accepted", "rejected", or null before a choice. Two-way.</summary>
+    [Parameter] public string? Decision { get; set; }
+    [Parameter] public EventCallback<string?> DecisionChanged { get; set; }
+    /// <summary>After a choice, a button with this text hides the banner.</summary>
+    [Parameter] public string? HideLabel { get; set; }
+    /// <summary>The banner is hidden. Two-way.</summary>
+    [Parameter] public bool Hidden { get; set; }
+    [Parameter] public EventCallback<bool> HiddenChanged { get; set; }
+    /// <summary>The question.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Shown, and focused, after accepting.</summary>
+    [Parameter] public RenderFragment? Accepted { get; set; }
+    /// <summary>Shown, and focused, after rejecting.</summary>
+    [Parameter] public RenderFragment? Rejected { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _accepted;
+    private ElementReference _rejected;
+    private string? _focusNext;
+
+    private async Task ChooseAsync(string decision)
+    {
+        Decision = decision;
+        _focusNext = decision;
+        await DecisionChanged.InvokeAsync(decision);
+    }
+
+    private async Task HideAsync()
+    {
+        Hidden = true;
+        await HiddenChanged.InvokeAsync(true);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusNext is null) return;
+        var target = _focusNext == AcceptedValue ? _accepted : _rejected;
+        _focusNext = null;
+        await target.FocusAsync();
+    }
+}

@@ -4508,6 +4508,59 @@
     }
 }
 
+/* ==========================================================================
+ * Cookie banner — shared verbatim by all themes (cookie-banner, 2026-12-09).
+ *
+ * A band on the raised surface at the top of the page. Accept and reject are
+ * drawn alike, the same size and the same colour pair, because rejecting must
+ * be as easy as accepting; the hide button is a plain text button.
+ * ========================================================================== */
+
+@layer lily {
+    :where(.cookie-banner) {
+        padding-block: 1rem;
+        padding-inline: 1rem;
+        border-block-end: 1px solid var(--color-base-300);
+        background: var(--color-base-200);
+        color: var(--color-base-content);
+    }
+
+    :where(.cookie-banner-actions) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block-start: 1rem;
+    }
+
+    :where(.cookie-banner-accept, .cookie-banner-reject) {
+        min-block-size: 2.75rem;
+        padding-block: 0.5rem;
+        padding-inline: 1rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius-field);
+        background: var(--color-primary);
+        color: var(--color-primary-content);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    :where(.cookie-banner-hide) {
+        margin-block-start: 0.75rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    :where(.cookie-banner-hide:hover, .cookie-banner-hide:focus-visible) {
+        text-decoration-thickness: 0.15em;
+    }
+}
+
 /* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *

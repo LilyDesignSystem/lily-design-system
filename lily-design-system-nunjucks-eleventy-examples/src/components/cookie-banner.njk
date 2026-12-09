@@ -1,0 +1,25 @@
+---
+layout: layouts/component-demo.njk
+title: CookieBanner
+description: "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice"
+---
+
+{% from "components/cookie-banner/macro.njk" import cookieBanner %}
+
+<h2>Default</h2>
+<p>{{ cookieBanner({ text: "CookieBanner example", label: "CookieBanner example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "components/cookie-banner/macro.njk" import cookieBanner %}
+{{ cookieBanner({
+  label: "Cookies on Example Service",
+  acceptLabel: "Accept additional cookies",
+  rejectLabel: "Reject additional cookies",
+  hideLabel: "Hide cookie message",
+  html: "&lt;p&gt;We'd like to use analytics cookies to improve this service.&lt;/p&gt;",
+  acceptedHtml: "&lt;p&gt;You've accepted additional cookies.&lt;/p&gt;",
+  rejectedHtml: "&lt;p&gt;You've rejected additional cookies.&lt;/p&gt;"
+}) }}
+{% endraw %}</code></pre>
+{# END generated: examples #}

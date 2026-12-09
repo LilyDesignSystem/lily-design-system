@@ -667,3 +667,4 @@ nest-back-button	NestBackButton	a button that moves a nest navigation one level 
 rail-nav	RailNav	a named navigation rail that folds to icons and expands again
 rail-link	RailLink	a link in a navigation rail: an icon or initials with its label, one native link in both states
 quick-exit-link	QuickExitLink	a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times
+cookie-banner	CookieBanner	a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice

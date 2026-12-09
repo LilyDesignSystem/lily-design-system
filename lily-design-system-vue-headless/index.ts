@@ -114,6 +114,7 @@ export { default as ConvertFromValueDiv } from "./components/ConvertFromValueDiv
 export { default as ConvertIntoDiv } from "./components/ConvertIntoDiv.vue";
 export { default as ConvertIntoUnitDiv } from "./components/ConvertIntoUnitDiv.vue";
 export { default as ConvertIntoValueDiv } from "./components/ConvertIntoValueDiv.vue";
+export { default as CookieBanner } from "./components/CookieBanner.vue";
 export { default as CurrencyInput } from "./components/CurrencyInput.vue";
 export { default as DataFilterForm } from "./components/DataFilterForm.vue";
 export { default as DataTable } from "./components/DataTable.vue";

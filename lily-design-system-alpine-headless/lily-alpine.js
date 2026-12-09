@@ -17,6 +17,7 @@ import { menuKeydown } from "./menu-keys.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
+import { attach as attachCookieBanner } from "./cookie-banner.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -558,6 +559,20 @@ export default function lily(Alpine) {
         destroy() {
             this.$el.removeEventListener("click", this._click);
             this._watched?.destroy();
+        },
+    }));
+
+    // CookieBanner: x-data="lilyCookieBanner()" on the <section>; `decision` follows the choice ("accepted" or
+    // "rejected"), and a `decision` event fires. The behaviour is cookie-banner.js (shared/cookie-banner.ts).
+    Alpine.data("lilyCookieBanner", () => ({
+        decision: undefined,
+        init() {
+            this._banner = attachCookieBanner(this.$el, {
+                onDecision: (decision) => (this.decision = decision),
+            });
+        },
+        destroy() {
+            this._banner?.destroy();
         },
     }));
 

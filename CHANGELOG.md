@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- `cookie-banner`: a labelled region asking for consent to non-essential cookies, with accept and reject as equal buttons and a confirmation that takes focus. Stores nothing and sets no cookie (P71-T2).
 - Added: `quick-exit-link`, a link that leaves a sensitive page at once for a safe one, replacing the history entry so Back does not return; Shift pressed three times anywhere on the page does the same (GOV.UK "Exit this page"). In the ten web catalogs, with `shared/quick-exit.ts` and a "Quick exit" section in the 65 themes; 669 components (tasks.md P71-T1).
 - Changed: the Svelte kanban board's layout and move rules are a tested pure module, `shared/kanban-board-layout.ts`, which the other catalogs can adopt (tasks.md P12-T11); no change in behaviour.
 - Fixed: the overflow `navigation-menu` keeps keyboard focus when narrowing moves the focused link into the closed More list (it goes to the More button, not the page body), and re-measures when its items grow inside a list of the same width; `update()` always re-measures, and the observer's re-measure waits a frame so WebKit reports no ResizeObserver loop.

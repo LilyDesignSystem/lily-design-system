@@ -227,6 +227,8 @@ export { default as ConvertIntoUnitDiv } from "./components/ConvertIntoUnitDiv";
 export type { ConvertIntoUnitDivProps } from "./components/ConvertIntoUnitDiv";
 export { default as ConvertIntoValueDiv } from "./components/ConvertIntoValueDiv";
 export type { ConvertIntoValueDivProps } from "./components/ConvertIntoValueDiv";
+export { default as CookieBanner } from "./components/CookieBanner";
+export type { CookieBannerProps } from "./components/CookieBanner";
 export { default as CurrencyInput } from "./components/CurrencyInput";
 export type { CurrencyInputProps } from "./components/CurrencyInput";
 export { default as DataFilterForm } from "./components/DataFilterForm";

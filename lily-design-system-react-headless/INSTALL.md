@@ -1,6 +1,6 @@
 # Install
 
-This is the React headless component library: the 481 core catalog components, unstyled and accessible.
+This is the React headless component library: the 482 core catalog components, unstyled and accessible.
 
 Its source is the `lily-design-system-react-headless/` directory of the canonical Lily Design System™
 monorepo at <https://github.com/LilyDesignSystem/lily-design-system>. Issues and pull requests are handled there.
@@ -13,7 +13,7 @@ Full documentation and the searchable component catalog: <https://lilydesignsyst
 npm install @lilydesignsystem/react-headless
 ```
 
-Import any of the 481 core catalog components from the package root; the barrel is
+Import any of the 482 core catalog components from the package root; the barrel is
 tree-shakeable (`sideEffects: false`), so your bundler drops what you do not use.
 
 The components ship semantic HTML, ARIA, focus management, and keyboard

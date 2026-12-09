@@ -677,5 +677,6 @@ public static class ComponentExamples
         ["rail-nav"] = new("razor", "<RailNav Label=\"Main\" ExpandLabel=\"Expand navigation\" CollapseLabel=\"Collapse navigation\" @bind-Expanded=\"expanded\">\n    <ul>\n        <li><RailLink Href=\"/roadmaps\" Label=\"Roadmaps\" Initials=\"Ro\" Current=\"true\" /></li>\n    </ul>\n</RailNav>\n", new List<ExampleVariant> { }),
         ["rail-link"] = new("razor", "<li><RailLink Href=\"/roadmaps\" Label=\"Roadmaps\" Initials=\"Ro\" Current=\"true\" /></li>\n", new List<ExampleVariant> { }),
         ["quick-exit-link"] = new("razor", "<QuickExitLink Href=\"https://www.example.org/weather\" OnExit=\"ClearDraft\">Exit this page</QuickExitLink>\n", new List<ExampleVariant> { }),
+        ["cookie-banner"] = new("razor", "<CookieBanner Label=\"Cookies on Example Service\" AcceptLabel=\"Accept additional cookies\"\n              RejectLabel=\"Reject additional cookies\" HideLabel=\"Hide cookie message\" @bind-Decision=\"decision\">\n    <ChildContent><p>We'd like to use analytics cookies to improve this service.</p></ChildContent>\n    <Accepted><p>You've accepted additional cookies.</p></Accepted>\n    <Rejected><p>You've rejected additional cookies.</p></Rejected>\n</CookieBanner>\n", new List<ExampleVariant> { }),
     };
 }
