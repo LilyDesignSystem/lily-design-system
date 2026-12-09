@@ -1,0 +1,45 @@
+{
+  "slug": "sortable-list",
+  "name": "SortableList",
+  "description": "an ordered list the person can reorder with move up and move down buttons, without dragging",
+  "htmlTag": "ol",
+  "category": "lists",
+  "baseClass": ".sortable-list",
+  "subClasses": [
+    "sortable-list-item",
+    "sortable-list-item-down",
+    "sortable-list-item-up"
+  ],
+  "interactive": true,
+  "status": "experimental — added 2026-12-09; not yet exercised with a screen reader",
+  "aria": [
+    "A native `<ol>` named by `label`, so the position of each item is announced",
+    "Each item's move buttons are native buttons whose names say which item they move",
+    "At an end, the button that cannot move is `aria-disabled=\"true\"`, not `disabled`, so it keeps focus",
+    "No live region is built in: announce the new position with `status`, in the consumer's words"
+  ],
+  "keyboard": [
+    "Tab: move to each item's move-up and move-down buttons",
+    "Enter or Space on a move button: move the item one place; focus stays on that button, so pressing again keeps moving it"
+  ],
+  "props": [
+    "`label`: string (required) -- the list's name, such as \"Your priorities, most important first\"",
+    "`children`: slot (required) -- the `sortable-list-item`s, in order",
+    "`...restProps`: unknown -- additional attributes spread onto the `<ol>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/sortable-list.html",
+    "svelte": "lily-design-system-svelte-headless/components/SortableList/SortableList.svelte",
+    "react": "lily-design-system-react-headless/components/SortableList.tsx",
+    "vue": "lily-design-system-vue-headless/components/SortableList.vue",
+    "angular": "lily-design-system-angular-headless/components/SortableList.ts",
+    "web-components": "lily-design-system-web-components-headless/components/sortable-list.ts",
+    "alpine": "lily-design-system-alpine-headless/components/sortable-list.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/sortable-list/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableList.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/sortable-list/",
+  "markdown": "https://lilydesignsystem.com/components/sortable-list.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sortable-list/AGENTS.md"
+}

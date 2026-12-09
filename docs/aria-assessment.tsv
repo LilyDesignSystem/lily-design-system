@@ -670,3 +670,5 @@ rail-link	automated evidence complete	no	yes	yes	yes	8	8	no	-
 quick-exit-link	key evidence incomplete	no	yes	no	no	7	4	no	-
 cookie-banner	key evidence incomplete	no	yes	no	no	1	5	no	-
 lightbox-dialog	ARIA evidence incomplete	no	yes	yes	yes	8	7	no	-
+sortable-list	key evidence incomplete	no	yes	no	yes	3	8	no	-
+sortable-list-item	key evidence incomplete	no	yes	no	yes	1	4	no	-

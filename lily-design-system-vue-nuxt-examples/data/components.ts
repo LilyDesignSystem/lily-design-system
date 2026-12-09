@@ -5376,6 +5376,22 @@ export const components: ComponentMeta[] = [
       category: "overlays",
       purpose: "show",
   },
+  {
+      slug: "sortable-list",
+      name: "SortableList",
+      description: "an ordered list the person can reorder with move up and move down buttons, without dragging",
+      tag: "ol",
+      category: "lists",
+      purpose: "collect",
+  },
+  {
+      slug: "sortable-list-item",
+      name: "SortableListItem",
+      description: "one item in a sortable list, with move up and move down buttons",
+      tag: "li",
+      category: "lists",
+      purpose: "collect",
+  },
 ];
 
 /** Category id → display label (plan P6-T5's category filter). */

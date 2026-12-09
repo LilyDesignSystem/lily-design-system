@@ -1,0 +1,36 @@
+{#
+  SortableList macro -- an ordered list the person can reorder with move up and move down buttons, without dragging.
+
+  HTML tag: <ol>
+  CSS class: sortable-list
+
+  Holds sortableListItem calls. The moving is sortable-list.js (shared/sortable-list.ts); load it once:
+
+    import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/sortable-list/sortable-list.js";
+    autoInit();
+
+  A move button moves its item one place, keeps focus, marks the ends aria-disabled and dispatches "move"
+  (detail {from, to}). Save the order and announce it in your own words.
+
+  Params:
+    label       string   Required. The list's name.
+    html        string   The items (raw HTML), or the caller body.
+    id, classes, attributes
+
+  Usage:
+    {% call sortableList({ label: "Your priorities" }) %}
+      {{ sortableListItem({ text: "Milk", moveUpLabel: "Move Milk up", moveDownLabel: "Move Milk down", first: true }) }}
+    {% endcall %}
+#}
+{%- macro sortableList(params) -%}
+<ol
+  class="sortable-list{% if params.classes %} {{ params.classes }}{% endif %}"
+  aria-label="{{ params.label }}"
+  {%- if params.id %} id="{{ params.id }}"{% endif %}
+  {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+>
+  {%- if params.html -%}{{ params.html | safe }}
+  {%- elif caller -%}{{ caller() }}
+  {%- endif -%}
+</ol>
+{%- endmacro -%}

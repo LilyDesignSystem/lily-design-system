@@ -1,0 +1,23 @@
+---
+layout: layouts/component-demo.njk
+title: SortableListItem
+description: "one item in a sortable list, with move up and move down buttons"
+---
+
+{% from "components/sortable-list-item/macro.njk" import sortableListItem %}
+
+<h2>Default</h2>
+<p>{{ sortableListItem({ text: "SortableListItem example", label: "SortableListItem example" }) }}</p>
+
+{# BEGIN generated: examples (bin/generate-examples) #}
+<h2>Usage</h2>
+<pre tabindex="0"><code>{% raw %}{% from "components/sortable-list/macro.njk" import sortableList %}
+{% from "components/sortable-list-item/macro.njk" import sortableListItem %}
+{% call sortableList({ label: "Your priorities, most important first" }) %}
+  {% for item in items %}
+    {{ sortableListItem({ text: item.name, moveUpLabel: "Move " + item.name + " up",
+       moveDownLabel: "Move " + item.name + " down", first: loop.first, last: loop.last }) }}
+  {% endfor %}
+{% endcall %}
+{% endraw %}</code></pre>
+{# END generated: examples #}

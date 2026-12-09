@@ -1,0 +1,56 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    SortableListItem component
+    one item in a sortable list, with move up and move down buttons
+
+    Each button raises OnMoveUp or OnMoveDown; the consumer reorders its list (with @key, so this item's element is
+    kept). The pressed button gets focus back after the re-render. At an end (First, Last) the button is
+    aria-disabled="true", keeps focus and does nothing. Unmatched attributes spread onto the <li>.
+*@
+
+<li class="@($"sortable-list-item {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent<button @ref="_up" type="button" class="sortable-list-item-up" aria-label="@MoveUpLabel" aria-disabled="@(First ? "true" : null)" @onclick="MoveUpAsync">@MoveUpLabel</button><button @ref="_down" type="button" class="sortable-list-item-down" aria-label="@MoveDownLabel" aria-disabled="@(Last ? "true" : null)" @onclick="MoveDownAsync">@MoveDownLabel</button></li>
+
+@code {
+    /// <summary>The move-up button's name, naming the item.</summary>
+    [Parameter, EditorRequired] public string MoveUpLabel { get; set; } = "";
+    /// <summary>The move-down button's name, naming the item.</summary>
+    [Parameter, EditorRequired] public string MoveDownLabel { get; set; } = "";
+    /// <summary>The item is first: move up is aria-disabled.</summary>
+    [Parameter] public bool First { get; set; }
+    /// <summary>The item is last: move down is aria-disabled.</summary>
+    [Parameter] public bool Last { get; set; }
+    /// <summary>Move the item up in the consumer's list.</summary>
+    [Parameter] public EventCallback OnMoveUp { get; set; }
+    /// <summary>Move the item down in the consumer's list.</summary>
+    [Parameter] public EventCallback OnMoveDown { get; set; }
+    /// <summary>The item's content.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _up;
+    private ElementReference _down;
+    private bool? _refocusUp;
+
+    private async Task MoveUpAsync()
+    {
+        if (First) return;
+        _refocusUp = true;
+        await OnMoveUp.InvokeAsync();
+    }
+
+    private async Task MoveDownAsync()
+    {
+        if (Last) return;
+        _refocusUp = false;
+        await OnMoveDown.InvokeAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_refocusUp is not { } up) return;
+        _refocusUp = null;
+        await (up ? _up : _down).FocusAsync();
+    }
+}

@@ -397,6 +397,8 @@ export { SlideOutDrawer } from "./components/SlideOutDrawer";
 export { Slider } from "./components/Slider";
 export { SliderButton } from "./components/SliderButton";
 export { Sonner } from "./components/Sonner";
+export { SortableList } from "./components/SortableList";
+export { SortableListItem } from "./components/SortableListItem";
 export { Sparkline } from "./components/Sparkline";
 export { SplitButton } from "./components/SplitButton";
 export { SplitView } from "./components/SplitView";

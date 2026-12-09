@@ -10295,6 +10295,43 @@
       ]
     },
     {
+      "name": "sortable-list",
+      "type": "registry:component",
+      "title": "SortableList",
+      "description": "An ordered list the person can reorder with move up and move down buttons, without dragging.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "categories": [
+        "lists"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/SortableList.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/SortableList.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list-item",
+      "type": "registry:component",
+      "title": "SortableListItem",
+      "description": "One item in a sortable list, with move up and move down buttons.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "categories": [
+        "lists"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/SortableListItem.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/SortableListItem.tsx"
+        }
+      ]
+    },
+    {
       "name": "south-africa-identity-number-input",
       "type": "registry:component",
       "title": "SouthAfricaIdentityNumberInput",

@@ -156,6 +156,7 @@ SHARED_SECTIONS = (
     "Quick exit",
     "Cookie banner",
     "Lightbox dialog",
+    "Sortable list",
     "Logo slot",
     "Overflow guards",
     "Helper packages — layout and look",

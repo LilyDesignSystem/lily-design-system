@@ -1,5 +1,5 @@
 {
-  "count": 671,
+  "count": 673,
   "components": [
     {
       "slug": "accordion-checkbox",
@@ -3871,6 +3871,20 @@
       "description": "a toast notification manager",
       "manifest": "https://lilydesignsystem.com/r/sonner.json",
       "markdown": "https://lilydesignsystem.com/components/sonner.md"
+    },
+    {
+      "slug": "sortable-list",
+      "name": "SortableList",
+      "description": "an ordered list the person can reorder with move up and move down buttons, without dragging",
+      "manifest": "https://lilydesignsystem.com/r/sortable-list.json",
+      "markdown": "https://lilydesignsystem.com/components/sortable-list.md"
+    },
+    {
+      "slug": "sortable-list-item",
+      "name": "SortableListItem",
+      "description": "one item in a sortable list, with move up and move down buttons",
+      "manifest": "https://lilydesignsystem.com/r/sortable-list-item.json",
+      "markdown": "https://lilydesignsystem.com/components/sortable-list-item.md"
     },
     {
       "slug": "south-africa-identity-number-input",

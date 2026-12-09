@@ -396,6 +396,8 @@ export { default as SlideOutDrawer } from "./components/SlideOutDrawer/SlideOutD
 export { default as Slider } from "./components/Slider/Slider.svelte";
 export { default as SliderButton } from "./components/SliderButton/SliderButton.svelte";
 export { default as Sonner } from "./components/Sonner/Sonner.svelte";
+export { default as SortableList } from "./components/SortableList/SortableList.svelte";
+export { default as SortableListItem } from "./components/SortableListItem/SortableListItem.svelte";
 export { default as Sparkline } from "./components/Sparkline/Sparkline.svelte";
 export { default as SplitButton } from "./components/SplitButton/SplitButton.svelte";
 export { default as SplitView } from "./components/SplitView/SplitView.svelte";

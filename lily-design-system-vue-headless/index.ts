@@ -396,6 +396,8 @@ export { default as SlideOutDrawer } from "./components/SlideOutDrawer.vue";
 export { default as Slider } from "./components/Slider.vue";
 export { default as SliderButton } from "./components/SliderButton.vue";
 export { default as Sonner } from "./components/Sonner.vue";
+export { default as SortableList } from "./components/SortableList.vue";
+export { default as SortableListItem } from "./components/SortableListItem.vue";
 export { default as Sparkline } from "./components/Sparkline.vue";
 export { default as SplitButton } from "./components/SplitButton.vue";
 export { default as SplitView } from "./components/SplitView.vue";

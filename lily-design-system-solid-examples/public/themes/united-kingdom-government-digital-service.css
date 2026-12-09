@@ -4476,6 +4476,54 @@
     }
 }
 
+/* ==========================================================================
+ * Sortable list — shared verbatim by all themes (sortable-list, 2026-12-09).
+ *
+ * Each item is a row with its move buttons at the end. A button that cannot
+ * move (aria-disabled) is drawn muted but stays focusable.
+ * ========================================================================== */
+
+@layer lily {
+    :where(.sortable-list) {
+        display: grid;
+        gap: 0.5rem;
+        padding-inline-start: 1.5rem;
+    }
+
+    :where(.sortable-list-item) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding-block: 0.5rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-field);
+        background: var(--color-base-100);
+    }
+
+    :where(.sortable-list-item-up) {
+        margin-inline-start: auto;
+    }
+
+    :where(.sortable-list-item-up, .sortable-list-item-down) {
+        min-block-size: 2.75rem;
+        padding-block: 0.25rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--color-base-300);
+        border-radius: var(--radius-field);
+        background: var(--color-base-100);
+        color: var(--color-base-content);
+        font: inherit;
+        cursor: pointer;
+    }
+
+    :where(.sortable-list-item-up, .sortable-list-item-down)[aria-disabled="true"] {
+        color: color-mix(in srgb, var(--color-base-content) 60%, var(--color-base-100));
+        cursor: not-allowed;
+    }
+}
+
 /* ============================================================================
  * Logo slot — shared verbatim by all themes (spec/visual-identity, P21-T4).
  *

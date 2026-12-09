@@ -670,3 +670,5 @@ rail-link	navigate
 quick-exit-link	navigate
 cookie-banner	collect
 lightbox-dialog	show
+sortable-list	collect
+sortable-list-item	collect

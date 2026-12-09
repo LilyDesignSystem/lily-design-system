@@ -3349,3 +3349,11 @@
 /* lightbox-dialog: a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery */
 .lightbox-dialog {
 }
+
+/* sortable-list: an ordered list the person can reorder with move up and move down buttons, without dragging */
+.sortable-list {
+}
+
+/* sortable-list-item: one item in a sortable list, with move up and move down buttons */
+.sortable-list-item {
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "sortable-list-item",
+  "name": "SortableListItem",
+  "description": "one item in a sortable list, with move up and move down buttons",
+  "htmlTag": "li",
+  "category": "lists",
+  "baseClass": ".sortable-list-item",
+  "subClasses": [
+    "sortable-list-item-down",
+    "sortable-list-item-up"
+  ],
+  "interactive": true,
+  "status": "experimental — added 2026-12-09; not yet exercised with a screen reader",
+  "aria": [
+    "A native `<ol>` named by `label`, so the position of each item is announced",
+    "Each item's move buttons are native buttons whose names say which item they move",
+    "At an end, the button that cannot move is `aria-disabled=\"true\"`, not `disabled`, so it keeps focus",
+    "No live region is built in: announce the new position with `status`, in the consumer's words"
+  ],
+  "keyboard": [
+    "Tab: move to each item's move-up and move-down buttons",
+    "Enter or Space on a move button: move the item one place; focus stays on that button, so pressing again keeps moving it"
+  ],
+  "props": [
+    "`moveUpLabel`: string (required) -- the move-up button's name, naming the item, such as \"Move Milk up\"",
+    "`moveDownLabel`: string (required) -- the move-down button's name, such as \"Move Milk down\"",
+    "`first`: boolean (default: false) -- the item is first, so its move-up button is `aria-disabled`",
+    "`last`: boolean (default: false) -- the item is last, so its move-down button is `aria-disabled`",
+    "`onMoveUp`, `onMoveDown`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)",
+    "`children`: slot (required) -- the item's content",
+    "`...restProps`: unknown -- additional attributes spread onto the `<li>`"
+  ],
+  "related": [],
+  "files": {
+    "html": "lily-design-system-html-headless/components/sortable-list-item.html",
+    "svelte": "lily-design-system-svelte-headless/components/SortableListItem/SortableListItem.svelte",
+    "react": "lily-design-system-react-headless/components/SortableListItem.tsx",
+    "vue": "lily-design-system-vue-headless/components/SortableListItem.vue",
+    "angular": "lily-design-system-angular-headless/components/SortableListItem.ts",
+    "web-components": "lily-design-system-web-components-headless/components/sortable-list-item.ts",
+    "alpine": "lily-design-system-alpine-headless/components/sortable-list-item.html",
+    "nunjucks": "lily-design-system-nunjucks-headless/components/sortable-list-item/macro.njk",
+    "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableListItem.razor"
+  },
+  "docs": "https://lilydesignsystem.com/components/sortable-list-item/",
+  "markdown": "https://lilydesignsystem.com/components/sortable-list-item.md",
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sortable-list-item/AGENTS.md"
+}

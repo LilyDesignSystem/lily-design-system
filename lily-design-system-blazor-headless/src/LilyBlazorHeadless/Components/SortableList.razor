@@ -1,0 +1,20 @@
+@namespace LilyBlazorHeadless.Components
+
+@*
+    SortableList component
+    an ordered list the person can reorder with move up and move down buttons, without dragging
+
+    An <ol> named by Label, holding SortableListItem children; the consumer owns the order and moves an item on its
+    OnMoveUp or OnMoveDown. Unmatched attributes spread onto the <ol>.
+*@
+
+<ol class="@($"sortable-list {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</ol>
+
+@code {
+    /// <summary>The list's name.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The SortableListItem children, in order.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+}

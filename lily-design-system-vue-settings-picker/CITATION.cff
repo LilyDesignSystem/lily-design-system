@@ -22,7 +22,7 @@ url: 'https://lilydesignsystem.com/'
 abstract: >-
   This is the Vue 3 settings-picker helper: a cog icon button that opens whatever the app provides.
   It is one subproject of Lily Design System, a free open-source headless
-  design system whose canonical catalog of 671 components is implemented
+  design system whose canonical catalog of 673 components is implemented
   across ten frameworks. Its source is the lily-design-system-vue-settings-picker directory
   of the canonical monorepo at https://github.com/LilyDesignSystem/lily-design-system.
 keywords:

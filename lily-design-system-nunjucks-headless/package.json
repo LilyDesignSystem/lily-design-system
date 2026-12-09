@@ -60,6 +60,7 @@
     "components/quick-exit-link/quick-exit.js",
     "components/cookie-banner/cookie-banner.js",
     "components/lightbox-dialog/lightbox-dialog.js",
+    "components/sortable-list/sortable-list.js",
     "components/menu/menu.js",
     "components/menu/menu-keys.js",
     "components/menu-bar/menu-bar.js",

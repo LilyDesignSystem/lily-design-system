@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-list",
+  "type": "registry:component",
+  "title": "SortableList",
+  "description": "An ordered list the person can reorder with move up and move down buttons, without dragging.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "registryDependencies": [
+    "@lily/dev-warning-utils"
+  ],
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/SortableList.tsx",
+      "content": "import React from \"react\";\nimport { warnMissingName } from \"./dev-warning\";\n\n// SortableList component (React)\n//\n// an ordered list the person can reorder with move up and move down buttons, without dragging. An <ol> named by label, holding SortableListItem children; the consumer owns the order. See\n// components/sortable-list/AGENTS.md.\n\nexport interface SortableListProps {\n    className?: string;\n    /** The list's name. */\n    label: string;\n    /** The SortableListItem children, in order. */\n    children?: React.ReactNode;\n    [key: string]: unknown;\n}\n\nexport default function SortableList({\n    className = \"\",\n    label,\n    children,\n    ...restProps\n}: SortableListProps) {\n    warnMissingName(\"SortableList\", label, restProps[\"aria-label\"], restProps[\"aria-labelledby\"]);\n    return (\n        <ol\n            className={`sortable-list ${className}`}\n            aria-label={label}\n            {...restProps}\n        >\n            {children}\n        </ol>\n    );\n}\n",
+      "type": "registry:component",
+      "target": "@components/lily/SortableList.tsx"
+    }
+  ],
+  "categories": [
+    "lists"
+  ],
+  "docs": "Docs: https://lilydesignsystem.com/components/sortable-list/"
+}

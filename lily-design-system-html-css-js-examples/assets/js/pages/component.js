@@ -5370,6 +5370,22 @@
                         category: "overlays",
                         purpose: "show",
                     },
+                    {
+                        slug: "sortable-list",
+                        name: "SortableList",
+                        description: "an ordered list the person can reorder with move up and move down buttons, without dragging",
+                        tag: "ol",
+                        category: "lists",
+                        purpose: "collect",
+                    },
+                    {
+                        slug: "sortable-list-item",
+                        name: "SortableListItem",
+                        description: "one item in a sortable list, with move up and move down buttons",
+                        tag: "li",
+                        category: "lists",
+                        purpose: "collect",
+                    },
                 ];
 
                 function escapeHtml(text) {
@@ -6054,6 +6070,8 @@
                 'quick-exit-link': '<a class="quick-exit-link" href="https://www.example.org/" rel="nofollow noreferrer">Exit this page</a>',
                 'cookie-banner': '<section class="cookie-banner" aria-label="Cookies on Example Service"><div class="cookie-banner-question"><p>We\'d like to use analytics cookies to improve this service.</p><div class="cookie-banner-actions"><button type="button" class="cookie-banner-accept">Accept additional cookies</button> <button type="button" class="cookie-banner-reject">Reject additional cookies</button></div></div></section>',
                 'lightbox-dialog': '<button type="button" commandfor="demo-lightbox" command="show-modal">Open the picture</button><dialog class="lightbox-dialog" id="demo-lightbox" aria-label="Harbour at dawn, photo 1 of 3" aria-modal="true" tabindex="-1"><button type="button" class="lightbox-dialog-close" commandfor="demo-lightbox" command="close">Close</button><figure class="lightbox-dialog-figure"><svg role="img" aria-label="Harbour at dawn" viewBox="0 0 160 90" width="480" height="270"><rect width="160" height="90" fill="currentColor" opacity="0.15"></rect><path d="M0 70 Q40 55 80 70 T160 70 V90 H0 Z" fill="currentColor" opacity="0.4"></path></svg><figcaption class="lightbox-dialog-caption">Boats moored in the harbour at dawn.</figcaption></figure></dialog>',
+                'sortable-list': '<ol class="sortable-list" aria-label="Your priorities, most important first"><li class="sortable-list-item">Milk <button type="button" class="sortable-list-item-up" aria-label="Move Milk up" aria-disabled="true">Move Milk up</button> <button type="button" class="sortable-list-item-down" aria-label="Move Milk down">Move Milk down</button></li><li class="sortable-list-item">Eggs <button type="button" class="sortable-list-item-up" aria-label="Move Eggs up">Move Eggs up</button> <button type="button" class="sortable-list-item-down" aria-label="Move Eggs down" aria-disabled="true">Move Eggs down</button></li></ol>',
+                'sortable-list-item': '<ol class="sortable-list" aria-label="Your priorities"><li class="sortable-list-item">Milk <button type="button" class="sortable-list-item-up" aria-label="Move Milk up" aria-disabled="true">Move Milk up</button> <button type="button" class="sortable-list-item-down" aria-label="Move Milk down" aria-disabled="true">Move Milk down</button></li></ol>',
             };
 
             var componentExamples = {
@@ -6728,6 +6746,8 @@
                 "quick-exit-link": {"usage":{"lang":"html","code":"<a class=\"quick-exit-link\" href=\"https://www.example.org/\" rel=\"nofollow noreferrer\">Exit this page</a>\n"}},
                 "cookie-banner": {"usage":{"lang":"html","code":"<section class=\"cookie-banner\" aria-label=\"Cookies on Example Service\"><div class=\"cookie-banner-question\"><p>We'd like to use analytics cookies to improve this service.</p><div class=\"cookie-banner-actions\"><button type=\"button\" class=\"cookie-banner-accept\">Accept additional cookies</button> <button type=\"button\" class=\"cookie-banner-reject\">Reject additional cookies</button></div></div></section>\n"}},
                 "lightbox-dialog": {"usage":{"lang":"html","code":"<button type=\"button\" commandfor=\"demo-lightbox\" command=\"show-modal\">Open the picture</button><dialog class=\"lightbox-dialog\" id=\"demo-lightbox\" aria-label=\"Harbour at dawn, photo 1 of 3\" aria-modal=\"true\" tabindex=\"-1\"><button type=\"button\" class=\"lightbox-dialog-close\" commandfor=\"demo-lightbox\" command=\"close\">Close</button><figure class=\"lightbox-dialog-figure\"><svg role=\"img\" aria-label=\"Harbour at dawn\" viewBox=\"0 0 160 90\" width=\"480\" height=\"270\"><rect width=\"160\" height=\"90\" fill=\"currentColor\" opacity=\"0.15\"></rect><path d=\"M0 70 Q40 55 80 70 T160 70 V90 H0 Z\" fill=\"currentColor\" opacity=\"0.4\"></path></svg><figcaption class=\"lightbox-dialog-caption\">Boats moored in the harbour at dawn.</figcaption></figure></dialog>\n"}},
+                "sortable-list": {"usage":{"lang":"html","code":"<ol class=\"sortable-list\" aria-label=\"Your priorities, most important first\"><li class=\"sortable-list-item\">Milk <button type=\"button\" class=\"sortable-list-item-up\" aria-label=\"Move Milk up\" aria-disabled=\"true\">Move Milk up</button> <button type=\"button\" class=\"sortable-list-item-down\" aria-label=\"Move Milk down\">Move Milk down</button></li><li class=\"sortable-list-item\">Eggs <button type=\"button\" class=\"sortable-list-item-up\" aria-label=\"Move Eggs up\">Move Eggs up</button> <button type=\"button\" class=\"sortable-list-item-down\" aria-label=\"Move Eggs down\" aria-disabled=\"true\">Move Eggs down</button></li></ol>\n"}},
+                "sortable-list-item": {"usage":{"lang":"html","code":"<ol class=\"sortable-list\" aria-label=\"Your priorities\"><li class=\"sortable-list-item\">Milk <button type=\"button\" class=\"sortable-list-item-up\" aria-label=\"Move Milk up\" aria-disabled=\"true\">Move Milk up</button> <button type=\"button\" class=\"sortable-list-item-down\" aria-label=\"Move Milk down\" aria-disabled=\"true\">Move Milk down</button></li></ol>\n"}},
 /* END componentExamples */};
 
                 // Demo markup may hold style attributes, which a strict Content Security Policy blocks when parsed. Rename

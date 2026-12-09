@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- `sortable-list` and `sortable-list-item`: an ordered list reordered with named move-up and move-down buttons, no dragging; the ends are `aria-disabled` and focus stays on the pressed button (P71-T4).
 - `lightbox-dialog`: a modal dialog that shows one picture at full size, with the close button first and optional previous and next buttons; the arrows mirror in right-to-left (P71-T3).
 - `cookie-banner`: a labelled region asking for consent to non-essential cookies, with accept and reject as equal buttons and a confirmation that takes focus. Stores nothing and sets no cookie (P71-T2).
 - Added: `quick-exit-link`, a link that leaves a sensitive page at once for a safe one, replacing the history entry so Back does not return; Shift pressed three times anywhere on the page does the same (GOV.UK "Exit this page"). In the ten web catalogs, with `shared/quick-exit.ts` and a "Quick exit" section in the 65 themes; 669 components (tasks.md P71-T1).

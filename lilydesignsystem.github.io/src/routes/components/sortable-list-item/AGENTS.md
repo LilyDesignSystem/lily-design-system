@@ -1,0 +1,65 @@
+# SortableListItem
+
+## Metadata
+
+- Component: sortable-list-item
+- PascalCase: SortableListItem
+- Description: one item in a sortable list, with move up and move down buttons
+- Purpose: One item of a sortable list, with the two buttons that move it.
+- Status: experimental — added 2026-12-09; not yet exercised with a screen reader
+- HTML tag: <li>
+- CSS class: .sortable-list-item
+- Interactive: yes
+
+## Key Behaviors
+
+- `sortable-list` renders an `<ol>`; each `sortable-list-item` renders an `<li>` with the consumer's content, then `sortable-list-item-up` and `sortable-list-item-down` buttons
+- Moving is done with buttons, never only by dragging (WCAG 2.5.7), and needs no pointer
+- In the framework catalogs the item reports the move and the consumer reorders its own list; focus is kept on the button
+- In Web Components, HTML, Nunjucks and Alpine the list moves the `<li>` itself, updates the ends and dispatches `move`
+
+## ARIA
+
+- A native `<ol>` named by `label`, so the position of each item is announced
+- Each item's move buttons are native buttons whose names say which item they move
+- At an end, the button that cannot move is `aria-disabled="true"`, not `disabled`, so it keeps focus
+- No live region is built in: announce the new position with `status`, in the consumer's words
+
+## Keyboard
+
+- Tab: move to each item's move-up and move-down buttons
+- Enter or Space on a move button: move the item one place; focus stays on that button, so pressing again keeps moving it
+
+## Props
+
+- `moveUpLabel`: string (required) -- the move-up button's name, naming the item, such as "Move Milk up"
+- `moveDownLabel`: string (required) -- the move-down button's name, such as "Move Milk down"
+- `first`: boolean (default: false) -- the item is first, so its move-up button is `aria-disabled`
+- `last`: boolean (default: false) -- the item is last, so its move-down button is `aria-disabled`
+- `onMoveUp`, `onMoveDown`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)
+- `children`: slot (required) -- the item's content
+- `...restProps`: unknown -- additional attributes spread onto the `<li>`
+
+## Acceptance Criteria
+
+- [ ] Renders <li> with class="sortable-list-item"
+- [ ] Every move works from the keyboard, with no dragging
+- [ ] WCAG 2.2 AAA compliant
+- [ ] Zero CSS — fully headless
+
+## Known limitations
+
+- Not yet checked with a screen reader.
+- No dragging: a consumer can add pointer dragging on top, as long as the buttons stay.
+- The new position is not announced by the component; pair it with `status` and say it in the consumer's language (WCAG 4.1.3).
+- One place at a time: moving an item to the top of a long list takes a press per place.
+
+### Disabled controls
+
+At an end the move button is `aria-disabled="true"` and does nothing; it is never `disabled`, which would drop focus from the button just used.
+
+## References
+
+- Documentation: index.md
+- CSS class: .sortable-list-item in css-style-sheet-template.css
+- WCAG 2.2, 2.5.7 Dragging Movements: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements

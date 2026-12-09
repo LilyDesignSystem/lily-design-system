@@ -19,6 +19,7 @@ import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { attach as attachCookieBanner } from "./cookie-banner.js";
 import { attach as attachLightbox } from "./lightbox-dialog.js";
+import { attach as attachSortableList } from "./sortable-list.js";
 import { truncateMiddle } from "./middle-truncation.js";
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
@@ -591,6 +592,20 @@ export default function lily(Alpine) {
         },
         destroy() {
             this._lightbox?.destroy();
+        },
+    }));
+
+    // SortableList: x-data="lilySortableList()" on the <ol>; a move button moves its <li>, keeping focus, and
+    // `lastMove` is {from, to}; a `move` event fires too. The moving is sortable-list.js (shared/sortable-list.ts).
+    Alpine.data("lilySortableList", () => ({
+        lastMove: undefined,
+        init() {
+            this._sortable = attachSortableList(this.$el, {
+                onMove: (move) => (this.lastMove = move),
+            });
+        },
+        destroy() {
+            this._sortable?.destroy();
         },
     }));
 

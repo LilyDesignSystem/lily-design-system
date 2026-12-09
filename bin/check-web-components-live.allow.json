@@ -15,6 +15,7 @@
   "procedure-record-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "record-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "section-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
+  "sortable-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "step-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "summary-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",
   "task-list-item": "upgrades in place: it replaces itself with its native element, so there is nothing left to follow a change; change that element, or replace it",

@@ -685,6 +685,8 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "quick-exit-link", pascal: "QuickExitLink", description: "a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times", purpose: "navigate", category: "links", status: "experimental" },
   { name: "cookie-banner", pascal: "CookieBanner", description: "a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice", purpose: "collect", category: "overlays", status: "experimental" },
   { name: "lightbox-dialog", pascal: "LightboxDialog", description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery", purpose: "show", category: "overlays", status: "experimental" },
+  { name: "sortable-list", pascal: "SortableList", description: "an ordered list the person can reorder with move up and move down buttons, without dragging", purpose: "collect", category: "lists", status: "experimental" },
+  { name: "sortable-list-item", pascal: "SortableListItem", description: "one item in a sortable list, with move up and move down buttons", purpose: "collect", category: "lists", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */
