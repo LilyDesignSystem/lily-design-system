@@ -1,7 +1,7 @@
 ---
 name: lily-design-system-skill
 description: Explains Lily Design System™ concepts, terminology, and usage patterns — the headless-versus-example layers, the 661-component catalog (473 core plus identifier add-ons), naming, composition, theming, helpers, and the supported frameworks. Use when someone asks what Lily is, which package to install, what a Lily term means, how to compose a pattern, or wants a working example in a framework. For working on the Lily monorepo itself, use lily-design-system-maintainer-skill.
-license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
+license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ---
 
 # Lily Design System™ — concepts & usage

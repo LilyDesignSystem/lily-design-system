@@ -1,7 +1,7 @@
 ---
 name: lily-design-system-maui-skill
 description: Explains what Lily Design System offers for .NET MAUI (C# and XAML apps on Android, iOS, macOS and Windows) and which route an agent needs — the native controls in LilyDesignSystem.Maui (the mobile subset, the same controls as Swift and Kotlin, styled with StyleClass and the generated LilyTokens), or the whole catalog through Blazor Hybrid (the Blazor headless library in a BlazorWebView). Use when someone asks how to use Lily in a MAUI app, which MAUI control matches a Lily component, how to theme or test the MAUI controls, or how to show a Lily component MAUI has no native control for.
-license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
+license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ---
 
 # Lily Design System™ — .NET MAUI

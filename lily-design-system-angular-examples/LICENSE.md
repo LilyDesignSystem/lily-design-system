@@ -22,12 +22,14 @@ License is any of these, at your option, or contact us for custom license option
 
 - [Creative Commons Attribution Share Alike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) ([SPDX: CC-BY-SA-4.0](https://spdx.org/licenses/CC-BY-SA-4.0.html))
 
+- [CeCILL-B Free Software License Agreement](https://cecill.info/licences/Licence_CeCILL-B_V1-en.html) ([SPDX: CECILL-B](https://spdx.org/licenses/CECILL-B.html))
+
 ## SPDX
 
 The machine-readable expression for the choice above is:
 
 ```
-SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
+SPDX-License-Identifier: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ```
 
 Every package manifest in this repository should carry that expression, or a
@@ -48,12 +50,17 @@ it was replaced with the list above.
 
 On 2026-11-24 the `CC-BY-NC-SA-4.0` entry in that list was itself replaced by `CC-BY-SA-4.0`, which allows commercial use.
 
-`CC-BY-SA-4.0` is now offered again, as one option among seven rather than as
+`CC-BY-SA-4.0` is now offered again, as one option among eight rather than as
 the sole license. It allows commercial use under its attribution and share-alike
 terms; anyone who wants terms without share-alike chooses another license from
 the list, such as `MIT`. If you
 obtained Lily under the earlier notice and that raises a question for you,
 contact <joel@joelparkerhenderson.com>.
+
+On 2026-12-09 `CECILL-B`, the CeCILL-B Free Software License Agreement, was added as an eighth option. It is a
+BSD-style license under French law, published in French and English with equal value. It is FSF-listed but not
+OSI-approved, so the NuGet packages and the Kotlin Maven metadata, which list only OSI-approved licenses, do not
+name it.
 
 ## Trademarks
 
@@ -92,3 +99,4 @@ The full text of each license is in its own directory:
 - [GPL-3.0-only](https://github.com/LilyDesignSystem/lily-design-system/blob/main/LICENSES/gpl-3.0-only/index.md)
 - [OGL-UK-3.0](https://github.com/LilyDesignSystem/lily-design-system/blob/main/LICENSES/ogl-uk-3.0/index.md)
 - [CC-BY-SA-4.0](https://github.com/LilyDesignSystem/lily-design-system/blob/main/LICENSES/cc-by-sa-4.0/index.md)
+- [CECILL-B](https://github.com/LilyDesignSystem/lily-design-system/blob/main/LICENSES/cecill-b/index.md)

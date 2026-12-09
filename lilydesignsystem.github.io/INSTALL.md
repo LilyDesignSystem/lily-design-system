@@ -21,7 +21,7 @@ This is the source of <https://lilydesignsystem.com/>.
 ## License
 
 Free open source, under your choice of MIT, Apache-2.0, GPL-2.0-only,
-GPL-3.0-only, BSD-3-Clause, OGL-UK-3.0, or CC-BY-SA-4.0. See [LICENSE.md](LICENSE.md).
+GPL-3.0-only, BSD-3-Clause, OGL-UK-3.0, CC-BY-SA-4.0, or CECILL-B. See [LICENSE.md](LICENSE.md).
 
 ## Contributing
 

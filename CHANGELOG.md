@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- License: `CECILL-B` (the CeCILL-B Free Software License Agreement) is an eighth option in the license choice, in `LICENSE.md`, every package manifest, `CITATION.cff` and the docs, with its text in `LICENSES/cecill-b/`. The NuGet and Kotlin Maven metadata keep their OSI-approved subset.
 - `page-feedback`: "Is this page useful?" with yes and no buttons; an answer shows and focuses its response, a thank-you or a follow-up, and is reported to the consumer, which records it (P71-T5).
 - `sortable-list` and `sortable-list-item`: an ordered list reordered with named move-up and move-down buttons, no dragging; the ends are `aria-disabled` and focus stays on the pressed button (P71-T4).
 - `lightbox-dialog`: a modal dialog that shows one picture at full size, with the close button first and optional previous and next buttons; the arrows mirror in right-to-left (P71-T3).

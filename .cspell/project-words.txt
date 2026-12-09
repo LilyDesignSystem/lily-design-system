@@ -562,3 +562,5 @@ lightbox
 Lightbox
 endcall
 endfor
+CECILL
+CeCILL

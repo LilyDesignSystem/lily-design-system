@@ -39,7 +39,7 @@ Custom license terms are available by arrangement.
 ## SPDX expression
 
 ```
-MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
+MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ```
 
 ## Notes on the two newer licenses

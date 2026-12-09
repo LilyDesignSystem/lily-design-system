@@ -204,7 +204,7 @@ See [examples/](./examples/).
 ## License
 
 Dual-licensed under MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or
-BSD-3-Clause. Contact joel@joelparkerhenderson.com for other terms.
+BSD-3-Clause or CECILL-B. Contact joel@joelparkerhenderson.com for other terms.
 
 ---
 

@@ -299,7 +299,7 @@ nobody wants to page a calendar back forty years.
 
 ## License
 
-MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or BSD-3-Clause. Contact
+MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or BSD-3-Clause or CECILL-B. Contact
 joel@joelparkerhenderson.com for other terms.
 
 ## Known limitations

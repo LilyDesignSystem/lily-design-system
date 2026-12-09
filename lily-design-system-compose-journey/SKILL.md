@@ -1,7 +1,7 @@
 ---
 name: lily-design-system-compose-journey
 description: Composes a service journey (a multi-step flow such as booking, registering or applying) from existing Lily components, starting from a written brief of the user's goal, going back, failure and recovery, who supplies the words in each language, and what the service can truthfully confirm. Use when someone asks to design, prototype, plan or build a multi-page or multi-step service flow with Lily.
-license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0
+license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B
 ---
 
 # Compose a service journey
