@@ -48,7 +48,7 @@
     "reason": "This is a live specimen grid of controls in every state: the states are the page, so a static Markdown twin would be a different page."
   },
   {
-    "pattern": "^/faq/$",
-    "reason": "The page is rendered at build time from docs/faq/index.md, which is already Markdown and is linked from the page; a generated twin would be a copy of its own source."
+    "pattern": "^/(faq|best-practices|accessibility-recipes)/$",
+    "reason": "Each page is rendered at build time from its docs/{route}/index.md, which is already Markdown and is linked from the page; a generated twin would be a copy of its own source."
   }
 ]

@@ -8,7 +8,7 @@ test("the FAQ renders every question and resolves its repository links", async (
         page.getByRole("heading", { level: 1, name: "Frequently asked questions" }),
     ).toBeVisible();
     const questions = page.locator(".doc-render h3");
-    await expect(questions).toHaveCount(17); // 14 questions and the 3 research headings
+    await expect(questions).toHaveCount(26); // 14 questions, 9 troubleshooting answers and the 3 research headings
     await expect(
         page.getByRole("heading", { name: "Can I try one component without installing anything?" }),
     ).toBeVisible();

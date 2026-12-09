@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Docs: help for adopters. The FAQ has nine troubleshooting answers and a search box; two new pages, `/best-practices/` and `/accessibility-recipes/` (eleven recipes, each with markup, a check and its WCAG criterion), are rendered from `docs/best-practices/` and `docs/accessibility-recipes/` (tasks.md P50-T16).
 - Docs: a gallery, `/gallery/` on the docs site, with a thumbnail of each of the HTML example app's 35 composed pages and the components it uses, linked from the site map. `bin/generate-gallery` writes the thumbnails; its `--check`, in `bin/test`, fails when they drift from the app's page list (tasks.md P50-T14).
 - License: `CECILL-B` (the CeCILL-B Free Software License Agreement) is an eighth option in the license choice, in `LICENSE.md`, every package manifest, `CITATION.cff` and the docs, with its text in `LICENSES/cecill-b/`. The NuGet and Kotlin Maven metadata keep their OSI-approved subset.
 - `page-feedback`: "Is this page useful?" with yes and no buttons; an answer shows and focuses its response, a thank-you or a follow-up, and is reported to the consumer, which records it (P71-T5).

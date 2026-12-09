@@ -463,6 +463,16 @@ html[data-text-size='largest'] { font-size: 150%; }
 
 a.card { color: inherit; text-decoration: none; }
 
+/* Code in a rendered repository document wraps rather than scrolling, so a narrow screen has no scroll region that a
+   keyboard cannot reach (WCAG 1.4.10, 2.1.1; tasks.md P50-T16). */
+.doc-render pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The FAQ's search box (tasks.md P50-T16). */
+.faq-search { margin: 0 auto 1rem; }
+.faq-search label { display: block; font-weight: 600; margin-block-end: 0.5rem; }
+.faq-search input { inline-size: 100%; max-inline-size: 32rem; font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--lily-border); border-radius: var(--lily-radius-md, 0.375rem); }
+.faq-search-status { min-block-size: 1.5em; color: var(--lily-text-muted); }
+
 /* The gallery (tasks.md P50-T14): a grid of example-page thumbnails. The image keeps its 16:10 shape at any column width. */
 .gallery-grid {
   list-style: none;

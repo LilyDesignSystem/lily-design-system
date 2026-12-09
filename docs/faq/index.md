@@ -1,6 +1,6 @@
 # Lily Design System™ FAQ
 
-Answers for people new to Lily: what it is, how to try and install it, how to style it, and where to get help. Each
+Answers for people new to Lily: what it is, how to try and install it, how to style it, where to get help, and what to check when something goes wrong. Each
 question is a heading, so one answer can be linked, shared or printed. The research these questions came from, and what
 it asked Lily to change, follows the answers. The docs site serves this page at
 [lilydesignsystem.com/faq/](https://lilydesignsystem.com/faq/).
@@ -93,6 +93,51 @@ For copied code, record the source file and the version or commit you copied. Wh
 ### Where do I ask a question, report a bug or suggest a component?
 
 Open a project issue. Include your framework, package version, the smallest example that shows the problem, what you expected and what happened. For a keyboard or screen-reader issue, include the keys you pressed and what you heard. Designers and translators can contribute wording and task observations without writing code. [Project issues](https://github.com/LilyDesignSystem/lily-design-system/issues) · [Screen-reader report form](https://github.com/LilyDesignSystem/lily-design-system/issues/new?template=screen-reader-report.yml) · [Contribution guide](../../CONTRIBUTING.md)
+
+## Troubleshooting
+
+Problems people meet once a component is on the page, each with the first thing to check. The [Help page](https://lilydesignsystem.com/help/#troubleshooting) covers unstyled components, theme overrides, install errors and the theme picker.
+
+### The focus ring disappeared when I changed its colour
+
+The outline shorthand with a colour alone, `outline: var(--lily-focus-ring)`, also resets the outline's style to `none`, so nothing is drawn. Write all three parts, `outline: 2px solid var(--lily-focus-ring)`, or set only `--lily-focus-ring` and let the theme draw the ring. [Theme rules: focus ring](../../AGENTS/theme.md#focus-ring)
+
+### A required field shows as invalid before anyone has typed
+
+`:invalid` matches an empty required field as soon as the page loads. The reference themes use `:user-invalid`, which matches only after the person has edited the field and left it, and `[aria-invalid="true"]` for errors your server or script sets. Use the same two selectors in your own CSS. [Theme rules: invalid state](../../AGENTS/theme.md#invalid-state)
+
+### Escape does not close my dialog, or the page behind it still takes clicks
+
+A `<dialog>` given the `open` attribute is not modal. Lily's `dialog`, `alert-dialog`, `drawer` and `sheet` open with `showModal()`, which makes the page behind inert, keeps Tab inside, closes on Escape and returns focus to the button that opened it. Open them through their bindable `open` prop, not by setting the attribute yourself. [Headless rules: native platform](../../AGENTS/headless.md#accessibility)
+
+### A popover or menu does not open in an older browser
+
+Light-dismiss popups (`popover`, `dropdown-menu`, `context-menu` and others) use the browser's Popover API and its invoker commands. A browser without them shows the button but never opens the popup. Check the browser against the [supported browsers](../supported-browsers.md) table.
+
+### A label is in English, or blank, in my translated app
+
+Components ship no words: every label is a prop you pass. If you load a label pack, it never falls back to another language, so a key the pack lacks stays blank rather than turning into English. Pass that string yourself. Of the 64 packs, 63 are machine drafts, so ask a speaker of the language to check what a screen reader will say. [Internationalization rules](../../AGENTS/internationalization.md)
+
+### A sticky header hides the field that has focus
+
+Set `--lily-fixed-bar-block-start` (or `--lily-fixed-bar-block-end` for a bottom bar) on the root to the bar's height. Every theme turns these into `scroll-padding-block`, so the browser scrolls a focused control clear of the bar (WCAG 2.4.11). [Accessibility rules](../../AGENTS/accessibility.md#required-commitments)
+
+### My chip-style radio buttons cannot be reached with Tab
+
+The input was hidden with `display: none` or `hidden`, which removes it from the form, the tab order and the accessibility tree. Clip it visually instead, and style its label with `:has(input:checked)` and `:has(input:focus-visible)`. [Choice-chip pattern](../../AGENTS/components.md#choice-chip-pattern-radiogroup--checkboxgroup--real-inputs)
+
+### The page scrolls sideways on a phone
+
+Look for `width: 100vw`, which includes the scrollbar, and for a table or code block wider than the screen. Put a wide table in a `horizontal-scroller`, a labelled region that scrolls by itself, so the page does not. [Responsive rules](../../AGENTS/responsive.md#rules)
+
+### An error in a component blanks the whole page
+
+Components catch no errors and render no fallback, so a thrown error reaches your framework's error boundary unchanged. Add an error boundary around the part of the page that may fail. [Headless rules: behavior boundaries](../../AGENTS/headless.md#behavior-boundaries)
+
+## More help for adopters
+
+- [Best practices](https://lilydesignsystem.com/best-practices/): what to do, and not do, when you build a service with Lily.
+- [Accessibility recipes](https://lilydesignsystem.com/accessibility-recipes/): short markup recipes for common accessibility tasks, each with how to check it.
 
 ---
 

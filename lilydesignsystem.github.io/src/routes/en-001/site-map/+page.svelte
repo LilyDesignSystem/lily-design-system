@@ -11,6 +11,9 @@
         { href: '/getting-started/', label: 'Getting started' },
         { href: '/how-the-pieces-fit/', label: 'How the pieces fit' },
         { href: '/help/', label: 'Help' },
+        { href: '/faq/', label: 'Frequently asked questions and troubleshooting' },
+        { href: '/best-practices/', label: 'Best practices' },
+        { href: '/accessibility-recipes/', label: 'Accessibility recipes' },
         { href: '/about/', label: 'About' }
       ]
     },
