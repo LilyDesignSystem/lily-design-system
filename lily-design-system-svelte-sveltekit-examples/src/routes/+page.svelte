@@ -229,6 +229,11 @@
             description: "Two wheel pickers in one fieldset make one time, with form reset",
         },
         {
+            href: "/sortable-priorities",
+            title: "Put a List in Order",
+            description: "A sortable list moved with buttons, focus kept, each move announced",
+        },
+        {
             href: "/timeline-and-cards",
             title: "Timeline & Cards",
             description: "Timelines, avatars, figures, emoji, and tours",

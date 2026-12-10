@@ -3540,6 +3540,10 @@ that a version bump should not.
       Dependabot bump to 3.1.8. Find whether the change is Eleventy's (a release note or an issue) or this app's
       configuration, and fix the cause. Verify: on the new version `_site/components/button/index.html` contains
       `<h2>Default</h2>`, and the axe sweep fails when a demo button has no name.
+- [ ] **P74-T3 An intermittent WebKit test.** `e2e/clinical-reflow.spec.ts` "a wide clinical table scrolls by keyboard in
+      its own named region" in the SvelteKit app failed twice and passed three times on the same code on 2026-12-10
+      (WebKit only: after ArrowRight the region's `scrollLeft` stayed 0). Find whether the key press races the focus or the
+      layout, and fix the cause in the page or the test; do not add a retry. Verify: 50 consecutive runs pass in WebKit.
 
 ## Phase 75 — Lessons from human-kit UI (2026-12-10)
 
@@ -3599,9 +3603,16 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       down" three times and "Move up" once by keyboard and asserts focus stays on the same item's button. Where a keyed update
       moves the focused `<li>` and focus falls to `<body>`, the item restores it after the render. Verify: the spec fails
       with the restore removed.
+      Progress 2026-12-10: found and fixed in Svelte. In Chromium a keyed update moved the focused `<li>` and focus sat on
+      `<body>` until a zero-delay timer ran, so a second key press was lost; the item now restores focus in a microtask
+      (Svelte, React, Vue, Solid, Angular; Blazor already restores after render). React was probed in three browsers and
+      was never affected. `/sortable-priorities` and `e2e/sortable-priorities.spec.ts` in the SvelteKit app prove it and
+      fail with the old helper. Left: the same page and spec in the other nine example apps.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.
+      Progress 2026-12-10: the SvelteKit `/sortable-priorities` page pairs the list with a polite status line and its spec
+      reads it. Left: the component docs, the other apps and the label packs.
 - [ ] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
       at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
 - [ ] **P77-T4 Controls inside an item.** A demo with a text field and a "Remove" button in each item; specify focus after a

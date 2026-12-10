@@ -46,10 +46,14 @@ export class SortableListItem {
         if (end) return;
         if (direction === "up") this.moveUp.emit();
         else this.moveDown.emit();
-        // Keep focus on the pressed button once the consumer's list has re-rendered.
+        // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this
+        // item's <li>, and Chromium then drops focus to <body>. The microtask runs straight after a synchronous
+        // update, so a repeated key press never lands on <body>; the timer covers a render that is scheduled later.
         const button = event.currentTarget as HTMLElement;
-        setTimeout(() => {
+        const restore = () => {
             if (button.isConnected && document.activeElement !== button) button.focus();
-        }, 0);
+        };
+        queueMicrotask(restore);
+        setTimeout(restore, 0);
     }
 }
