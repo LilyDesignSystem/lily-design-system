@@ -19,20 +19,24 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
-## Work in progress handoff — 2026-12-07
+## Work in progress handoff — 2026-12-10
 
-Nothing is half-edited: every change is committed and pushed. A `/loop continue work` session was stopped here.
+Nothing is half-edited: every change is committed and pushed. A `/loop continue backlog` session was stopped here.
 
-**Done last** (each in `bin/test`; nothing published): the six data grid modules in every catalog but Blazor (P12-T11),
-the Alpine grid's lost tab stop, no development files in tarballs (P50-T32), the Solid pickers in the smoke test
-(P50-T33), one copy of the headless library under the helpers (P50-T34), and `timeout-dialog` modality and Angular's
-unreported Escape (P50-T31, first half). CI passed up to `e4a043611`; **check the runs for `cf305cc17` and later**.
+**Done since 2026-12-07** (see `git log`): P50-T31 and P50-T35 (both now closed), P50-T9, P50-T14, P50-T16, P71-T1 to
+T5, the shared kanban and gantt layout modules (P12-T11), and the first part of P50-T6 (ten clinical transitions run in
+Svelte, React, Vue, Solid and Web Components). **Check the CI runs for `ad51a0579` and earlier.**
+
+**Two sessions, one backlog.** On 2026-12-09 a second session redid P50-T35 from a stale checkout and threw it away. The
+main checkout's `main` was ~30 commits behind origin and held uncommitted dependency bumps (~420 `package.json` and
+`pnpm-lock.yaml` files, Playwright 1.65.2, Angular 22.3, and an icon navigation rail section in
+`components/navigation-menu/index.md`), whose owner is unknown. Before choosing a task, `git fetch`, read
+`origin/main:tasks.md`, and work in a worktree at `origin/main`.
 
 **Next, for an agent:**
 
-1. P50-T31, second half: one shared open-and-focus module for the dialogs, where a catalog can take one.
-2. P50-T35: measure Angular's published size.
-3. P12-T11, the Blazor port of the grid rules (C#, no shared code).
+1. P50-T6, the rest: runners for Angular and Blazor (a C# reading of the table), then the hazard log and the requirement ids.
+2. P12-T11, the Blazor port of the grid rules (C#, no shared code).
 
 **Waiting for the maintainer:**
 
