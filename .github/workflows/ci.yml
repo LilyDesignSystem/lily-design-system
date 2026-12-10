@@ -189,6 +189,12 @@ jobs:
           node-version: 26
           cache: pnpm
           cache-dependency-path: ${{ matrix.catalog }}/pnpm-lock.yaml
+      # Chromium for the catalog's component tests in a real browser (tasks.md P75-T1).
+      - name: Install Playwright Chromium
+        if: matrix.catalog == 'lily-design-system-svelte-headless'
+        working-directory: ${{ matrix.catalog }}
+        timeout-minutes: 20
+        run: pnpm install --frozen-lockfile && "$GITHUB_WORKSPACE/bin/ci-playwright-deps" install --with-deps chromium
       # Install, typecheck (where there is a check script; tasks.md P12-T1), build (tasks.md P22-T31) and test.
       - run: bin/ci --job headless ${{ matrix.catalog }}
 

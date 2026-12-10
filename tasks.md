@@ -3553,6 +3553,10 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       headless overlay and focus components, on the native path (`showModal`, `showPopover`, `:focus-visible`), then React.
       Pin the locale and time zone, and add a second run in `ar` and `Asia/Kolkata`. Verify: a `bin/ci` job; each new test
       fails with its behaviour removed.
+      Progress 2026-12-10: Svelte has it. `pnpm run test:browser` in `lily-design-system-svelte-headless` runs 12 tests
+      twice (en-GB and UTC, then `ar` and Asia/Kolkata) for `dialog`, `popover` and `dropdown-menu`, in the headless job
+      of `bin/ci` and of GitHub; each was seen to fail with its behaviour removed. Left: React; Firefox and WebKit;
+      `context-menu`, `drawer`, `sheet`, `alert-dialog`, `split-button`, `action-group`, `contextual-help`.
 - [ ] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return

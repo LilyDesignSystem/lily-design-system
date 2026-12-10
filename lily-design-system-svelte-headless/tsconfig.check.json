@@ -1,7 +1,15 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "types": ["node"] },
-  "include": ["index.ts", "components/**/*.ts", "components/**/*.svelte", "type-tests/**/*.ts"],
+  "include": [
+    "index.ts",
+    "components/**/*.ts",
+    "components/**/*.svelte",
+    "type-tests/**/*.ts",
+    "browser-tests/**/*.ts",
+    "browser-tests/**/*.svelte",
+    "vitest.browser.config.ts"
+  ],
   "exclude": [
     "node_modules",
     "dist",
