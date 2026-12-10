@@ -3544,6 +3544,8 @@ that a version bump should not.
       its own named region" in the SvelteKit app failed twice and passed three times on the same code on 2026-12-10
       (WebKit only: after ArrowRight the region's `scrollLeft` stayed 0). Find whether the key press races the focus or the
       layout, and fix the cause in the page or the test; do not add a retry. Verify: 50 consecutive runs pass in WebKit.
+      Also seen once, on a loaded machine: `e2e/book-an-appointment.spec.ts` "Keep my answers returns to the same step"
+      timed out at 30 s in Chromium, then passed on the next run.
 
 ## Phase 75 — Lessons from human-kit UI (2026-12-10)
 
@@ -3587,6 +3589,11 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       `bin/check-theme --contrast` (field and checkbox borders, `progress` and `meter` fill and track, `switch` thumb and
       track, the selected `segment-group` item) and blend each translucent value over every surface it can sit on, judging the
       worst. Gate light and dark; report the rest. Verify: a planted 2.5:1 field border fails the gate.
+      Progress 2026-12-10: the gate has the field border (composited over the field's fill) and the primary fill on the
+      three base surfaces. It found the border below 3:1 in 60 of 65 themes (light 2.37:1); the shared formula is now 60%
+      of the content colour, and the old 40% fails the gate. Reported, not gated: 5 themes' borders and 18 themes'
+      primary fills. Left: a control drawn with `--lily-border` (a rule that fails it), a track against the page, and
+      the 23 reported theme pairs.
 - [ ] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
       wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
       `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.

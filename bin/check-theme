@@ -92,7 +92,7 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
 
 Exits non-zero listing every violation. Wired into bin/test.
 
-`bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
+`bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
 for each theme it computes the WCAG 2 contrast ratio of every declared
 text/background token pair (base content on the three base surfaces, each
 `-content` colour on its fill, and `--lily-error-text` on the page) and
@@ -318,6 +318,17 @@ FOCUS_PAIRS = [
     ("--lily-focus-ring", "--color-base-200"),
 ]
 NON_TEXT = 3.0
+# More non-text pairs (WCAG 1.4.11, tasks.md P76-T1), gated like the focus ring: (what it is, colour, the surface a
+# translucent colour is painted over or None, the colours beside it). The pair is judged against the worst neighbour.
+#   - The boundary of a field: --lily-border-strong is translucent, painted over the field's own fill
+#     (--lily-surface, which is --color-base-100), and must stand out from that fill and from the card behind it.
+#   - A fill that carries a value or a state: the filled part of progress and meter on its track
+#     (--lily-surface-sunken, --color-base-300), a switch that is on and the selected segment-group item on the
+#     page or the group's surface. All are --color-primary.
+NON_TEXT_PAIRS = [
+    ("field border", "--lily-border-strong", "--color-base-100", ("--color-base-100", "--color-base-200")),
+    ("value fill", "--color-primary", None, ("--color-base-100", "--color-base-200", "--color-base-300")),
+]
 # The themes the contrast gate holds to AA text and a 3:1 focus ring; the rest are the user's choice.
 GATED_THEMES = {"light.css", "dark.css"}
 
@@ -390,6 +401,64 @@ def parse_color(value: str, tokens: dict, depth: int = 0):
     return None
 
 
+def parse_paint(value: str, tokens: dict, depth: int = 0):
+    """A CSS colour that may be translucent -> ((L, C, H), alpha), or None if unsupported.
+
+    Understands what the themes write: an opaque colour, a var() to one, and
+    color-mix(in oklch, <colour> N%, transparent), which is that colour at N% alpha.
+    """
+    v = value.strip()
+    if depth > 8:
+        return None
+    m = re.fullmatch(r"var\(\s*(--[a-z0-9-]+)\s*\)", v)
+    if m:
+        return parse_paint(tokens.get(m.group(1), ""), tokens, depth + 1)
+    m = re.fullmatch(r"color-mix\(\s*in\s+oklch\s*,\s*(.+?)\s+([\d.]+)%\s*,\s*transparent\s*\)", v, re.S)
+    if m:
+        inner = parse_paint(m.group(1), tokens, depth + 1)
+        return None if inner is None else (inner[0], inner[1] * float(m.group(2)) / 100)
+    opaque = parse_color(v, tokens, depth)
+    return None if opaque is None else (opaque, 1.0)
+
+
+def _painted_srgb(oklch):
+    """An OKLCH colour as the gamma-encoded sRGB a browser paints, clipped to the gamut."""
+    import math
+    L, C, H = oklch
+    a, b = C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+    return [_linear_to_srgb(min(max(c, 0.0), 1.0)) for c in _oklab_to_linear_srgb(L, a, b)]
+
+
+def _srgb_luminance(rgb):
+    r, g, b = (_srgb_to_linear(round(c * 255) / 255) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def non_text_ratio(tokens: dict, colour: str, over, beside):
+    """The lowest contrast of a non-text colour against the colours beside it, or None if one cannot be parsed.
+
+    A translucent colour is first composited, in sRGB as a browser does, over the surface it is painted on.
+    """
+    paint = parse_paint(tokens.get(colour, ""), tokens)
+    if paint is None:
+        return None
+    rgb, alpha = _painted_srgb(paint[0]), paint[1]
+    if alpha < 1:
+        under = parse_color(tokens.get(over or "", ""), tokens)
+        if under is None:
+            return None
+        rgb = [alpha * c + (1 - alpha) * u for c, u in zip(rgb, _painted_srgb(under))]
+    worst = None
+    for token in beside:
+        other = parse_color(tokens.get(token, ""), tokens)
+        if other is None:
+            return None
+        l1, l2 = _srgb_luminance(rgb), _srgb_luminance(_painted_srgb(other))
+        ratio = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+        worst = ratio if worst is None else min(worst, ratio)
+    return worst
+
+
 def luminance(oklch):
     """Relative luminance (WCAG 2) of an OKLCH colour; (value, clipped?)."""
     import math
@@ -407,12 +476,12 @@ def luminance(oklch):
 
 def contrast_report() -> int:
     files = sorted(glob.glob(os.path.join(TOP, "themes", "*.css")))
-    below_aaa = below_aa = unparsed = focus_below = 0
+    below_aaa = below_aa = unparsed = focus_below = non_text_below = 0
     # Only the light and dark themes must pass (spec/theme, "Light and dark must pass"). Every other theme is one a
     # person chooses, so it is reported and never gated.
     gated_failures = []
     for f in files:
-        before = (below_aa, unparsed, focus_below)
+        before = (below_aa, unparsed, focus_below, non_text_below)
         css = strip_comments(open(f).read())
         tokens = {}
         for name, value in re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", css):
@@ -455,7 +524,18 @@ def contrast_report() -> int:
                 focus_below += 1
                 note = " (outside sRGB, clipped: approximate)" if k1 or k2 else ""
                 lines.append(f"  RING {ratio:5.2f}:1  {fg} on {bg}: below 3:1 for a non-text indicator{note}")
-        if os.path.basename(f) in GATED_THEMES and (below_aa, unparsed, focus_below) != before:
+        for what, colour, over, beside in NON_TEXT_PAIRS:
+            ratio = non_text_ratio(tokens, colour, over, beside)
+            if ratio is None:
+                non_text_below += 1
+                lines.append(f"  ?      {colour} ({what}): colour not parsed")
+            elif ratio < NON_TEXT:
+                non_text_below += 1
+                lines.append(
+                    f"  EDGE {ratio:5.2f}:1  {colour} ({what}) against {', '.join(beside)}: "
+                    "below 3:1 for a non-text boundary or fill"
+                )
+        if os.path.basename(f) in GATED_THEMES and (below_aa, unparsed, focus_below, non_text_below) != before:
             gated_failures.append(os.path.basename(f))
         if lines:
             print(os.path.basename(f))
@@ -467,6 +547,7 @@ def contrast_report() -> int:
         f"check-theme --contrast: {pairs} pairs in {len(files)} themes; "
         f"{below_aaa} below AAA (7:1), of which {below_aa} below AA (4.5:1); {unparsed} not parsed. "
         f"Focus ring: {focus_below} of {len(files) * len(FOCUS_PAIRS)} pairs below 3:1. "
+        f"Field border and value fill: {non_text_below} of {len(files) * len(NON_TEXT_PAIRS)} below 3:1. "
         + (
             ("Gate (light and dark only): " + ("FAILED in " + ", ".join(gated_failures) if gate_failed else "OK") + ".")
             if gate

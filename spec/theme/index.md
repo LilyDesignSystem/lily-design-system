@@ -25,7 +25,14 @@ It explicitly does **not** cover: the example apps' full stylesheets (see [examp
 - **Light and dark must pass; the other themes are the user's choice (2026-11-15).** The `light` and `dark` themes are the
   defaults, so they must meet WCAG 2.2 AA: every text pair at least 4.5:1 (SC 1.4.3) and the focus ring at least 3:1 against
   the page (SC 1.4.11, 2.4.13), with every colour parseable. `bin/check-theme --contrast --gate`, in `bin/test`, fails when
-  either does not. Every other theme (a public-sector look, a brand, a playful palette) is one a person chooses for
+  either does not. Since 2026-12-10 (tasks.md P76-T1) the same gate holds two more non-text pairs to 3:1 (SC 1.4.11): the
+  field border, `--lily-border-strong`, against the field's fill and the card behind it, and a fill that carries a value or
+  a state (`--color-primary` in `progress`, `meter`, a `switch-button` that is on and the selected `segment-group` item)
+  against the three base surfaces. `--lily-border-strong` is translucent, so the check composites it over the field's fill
+  first, as a browser does. It found the border below 3:1 in 60 of the 65 themes (light was 2.37:1); the shared formula
+  went from 40% to 60% of `--color-base-content`, which leaves 5 themes below, reported. 18 themes have a primary fill
+  below 3:1 against a base surface, also reported. Not checked: the unchecked `checkbox` and `radio` border (drawn by the
+  browser from `accent-color`), the `switch-button` thumb (the consumer's) and a track against the page. Every other theme (a public-sector look, a brand, a playful palette) is one a person chooses for
   themselves, so it may have pairs below AA: the check reports them, and `docs/theme-contrast.md` lists them, so the
   person can choose knowingly, but it never fails the build. A theme meant as an accessible default must pass as light
   and dark do. AAA (7:1) is reported, never gated.

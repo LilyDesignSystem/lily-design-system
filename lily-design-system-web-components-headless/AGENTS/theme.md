@@ -57,8 +57,9 @@ with a brand colour that fails 4.5:1 sets both in their own CSS. Details: [visua
 Always pair a fill with its own `-content` (`--color-primary` with `--color-primary-content`); body text is `--color-base-content`
 on the three base surfaces. Muted text is `base-content` mixed toward the surface (as `--lily-error-text` does for errors),
 never a free colour. Use `primary` for one main action per view. `bin/test` runs `bin/check-theme --contrast --gate`, which
-fails when a pair in the `light` or `dark` theme is below 4.5:1 (WCAG 1.4.3), its focus ring is below 3:1, or a colour cannot
-be parsed. Light and dark must pass; every other theme is the user's choice, so its failures are reported, never gated.
+fails when a pair in the `light` or `dark` theme is below 4.5:1 (WCAG 1.4.3), its focus ring, field border
+(`--lily-border-strong`) or value-bearing fill (`--color-primary` on a base surface) is below 3:1 (WCAG 1.4.11), or a colour
+cannot be parsed. Draw a control's boundary with `--lily-border-strong`, never `--lily-border`, which is for dividers. Light and dark must pass; every other theme is the user's choice, so its failures are reported, never gated.
 `--suggest` prints the black or white text that would fix a pair. AAA (7:1) is reported, not gated.
 
 ### Invalid state

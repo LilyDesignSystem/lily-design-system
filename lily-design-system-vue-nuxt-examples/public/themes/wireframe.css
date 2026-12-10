@@ -188,11 +188,11 @@
             var(--color-base-content) 20%,
             transparent
         );
-        /* Higher-contrast border — 40% blend, used on inputs, buttons, and
+        /* Higher-contrast border — 60% blend, used on inputs, buttons, and
            anywhere a clear edge is required (WCAG non-text contrast). */
         --lily-border-strong: color-mix(
             in oklch,
-            var(--color-base-content) 40%,
+            var(--color-base-content) 60%,
             transparent
         );
 
