@@ -27,8 +27,8 @@
     "prepublishOnly": "echo 'Publish from dist/: npm run build && cd dist && npm publish' >&2 && exit 1"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.8",
-    "@analogjs/vitest-angular": "^2.9.8",
+    "@analogjs/vite-plugin-angular": "^3.0.1",
+    "@analogjs/vitest-angular": "^3.0.1",
     "@angular/build": "^22.3.0",
     "@angular/common": "^22.3.2",
     "@angular/compiler": "^22.3.2",
