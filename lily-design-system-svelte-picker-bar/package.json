@@ -29,30 +29,30 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/svelte-link-picker": "^0.2.0",
-    "@lilydesignsystem/svelte-locale-picker": "^0.3.1 || ^0.4.0",
-    "@lilydesignsystem/svelte-search-picker": "^0.2.0",
-    "@lilydesignsystem/svelte-share-picker": "^0.3.0",
-    "@lilydesignsystem/svelte-text-size-picker": "^0.3.0 || ^0.4.0",
+    "@lilydesignsystem/svelte-link-picker": "^0.2.2",
+    "@lilydesignsystem/svelte-locale-picker": "^0.3.3 || ^0.4.0",
+    "@lilydesignsystem/svelte-search-picker": "^0.2.2",
+    "@lilydesignsystem/svelte-share-picker": "^0.3.2",
+    "@lilydesignsystem/svelte-text-size-picker": "^0.3.2 || ^0.4.0",
     "@lilydesignsystem/svelte-theme-picker": "^0.6.0",
-    "@lilydesignsystem/svelte-time-zone-picker": "^0.2.0 || ^0.3.0"
+    "@lilydesignsystem/svelte-time-zone-picker": "^0.2.2 || ^0.3.0"
   },
   "peerDependencies": {
     "@lilydesignsystem/svelte-headless": ">=0.4.0 <1.0.0",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "@lilydesignsystem/svelte-headless": "^0.12.0",
-    "@sveltejs/package": "^3.0.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@lilydesignsystem/svelte-headless": "^0.15.0",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/svelte": "^5.4.2",
-    "@testing-library/user-event": "^14.6.8",
+    "@testing-library/user-event": "^14.6.14",
     "jsdom": "^31.0.1",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.7",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "lily",

@@ -60,18 +60,18 @@
     "solid-js": "^2.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.2",
-    "@lilydesignsystem/solid-headless": "^0.6.0",
-    "@solidjs/babel-plugin": "^2.0.0",
+    "@babel/core": "^8.1.5",
+    "@lilydesignsystem/solid-headless": "^0.7.0",
+    "@solidjs/babel-plugin": "^2.0.4",
     "@solidjs/testing-library": "1.0.0-rc.2",
-    "@solidjs/vite-plugin": "^3.0.0",
-    "@solidjs/web": "^2.0.0",
-    "@testing-library/user-event": "^14.6.11",
-    "@types/node": "^26.6.6",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.5",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
-    "solid-js": "^2.0.0",
+    "solid-js": "^2.0.5",
     "typescript": "^5.9.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

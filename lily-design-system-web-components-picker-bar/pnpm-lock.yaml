@@ -12,26 +12,26 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/web-components-link-picker':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.3
+        version: 0.2.3
       '@lilydesignsystem/web-components-locale-picker':
-        specifier: ^0.3.1 || ^0.4.0
-        version: 0.3.1
+        specifier: ^0.3.4 || ^0.4.0
+        version: 0.3.4
       '@lilydesignsystem/web-components-search-picker':
-        specifier: ^0.2.0
-        version: 0.2.0
+        specifier: ^0.2.3
+        version: 0.2.3
       '@lilydesignsystem/web-components-share-picker':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.3.3
+        version: 0.3.3
       '@lilydesignsystem/web-components-text-size-picker':
-        specifier: ^0.3.0 || ^0.4.0
-        version: 0.3.0
+        specifier: ^0.3.3 || ^0.4.0
+        version: 0.3.3
       '@lilydesignsystem/web-components-theme-picker':
         specifier: ^0.6.0
         version: 0.6.0
       '@lilydesignsystem/web-components-time-zone-picker':
-        specifier: ^0.1.0 || ^0.2.0
-        version: 0.1.0
+        specifier: ^0.1.3 || ^0.2.0
+        version: 0.1.3
     devDependencies:
       jsdom:
         specifier: ^30.1.3
@@ -43,8 +43,8 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       vitest:
-        specifier: ^5.0.5
-        version: 5.0.5(jsdom@30.1.3)(vite@8.3.5(esbuild@0.28.2))
+        specifier: ^5.1.2
+        version: 5.1.2(jsdom@30.1.3)(vite@8.3.5(esbuild@0.28.2))
 
 packages:
 
@@ -274,40 +274,36 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/web-components-headless@0.1.0':
-    resolution: {integrity: sha512-6NSXqa7IouebJMF4XR7FF5USU0U6mwOqRATm+vN0hvVczHgw0VFTrS3V6NGPXa2DQVByyA6UCQiaNzvW1i7OlA==}
-    engines: {node: '=26'}
-
   '@lilydesignsystem/web-components-headless@0.9.0':
     resolution: {integrity: sha512-O6crEtvig9x3WMAebozLt6MoBi4QjFFiajK2h0/Nv4FbczMXma3bHrjxakH9HDjIR7ESgIkkjn9lFZWzzm/OUg==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-link-picker@0.2.0':
-    resolution: {integrity: sha512-FhiQ8l2dnFX5+It+tjUC9kCXY6DgJIi9ukYyaUYaqj+7RDCMn0SKh6sVw7/I0xfNzYa4/XalPnv9KPa2ifcpcw==}
-    engines: {node: '=26'}
-
-  '@lilydesignsystem/web-components-locale-picker@0.3.1':
-    resolution: {integrity: sha512-uI6U9V3Gp1S24w4jTLh3yryU/+ogzxaeVM8wNmOqCEiIK7lbm2c9Gb5OCHYXPsExfvsNFg88Oerq8n9HstRQLA==}
+  '@lilydesignsystem/web-components-link-picker@0.2.3':
+    resolution: {integrity: sha512-i1FROdSbTik3R5t9HRszt3xCV/3fJtSAwh/V3vV0s9SuTIhZE2/B2IOiP7HoUxTMlOY/cYLzs5ht1vfza2Rl3g==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-search-picker@0.2.0':
-    resolution: {integrity: sha512-slbV3eSaKBAbnKjk+rikVKVCJM2r9b7BvK71JxXJ1ImcnjhvyHe4NGDBbiSnRVv8hWr94XCE6v7olCmEzWrc2g==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/web-components-locale-picker@0.3.4':
+    resolution: {integrity: sha512-arHuqgpCUGIstHvOvUzVb475R9QyBe7Su1CbCYGcLJvop47aCcPZxuS9ExP9VicF2bAIq6k1rn8Ljm/QpIpJDA==}
+    engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-share-picker@0.3.0':
-    resolution: {integrity: sha512-A3fsEPlMoGQDMleVqcjtovEJlyDn054CGVGGknQnnA4IQXuLaYhjmCa1crBdfjKx/5Kl5088HD8edwpI5g27rg==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/web-components-search-picker@0.2.3':
+    resolution: {integrity: sha512-EcSAah2uSXaQu0ZmbOZ7hK0/N8efBKgj4O2grYKnIYO6284T1m6O8pLS3BdeN/9KKCTkvhcwyAt0JoTl769uKw==}
+    engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-text-size-picker@0.3.0':
-    resolution: {integrity: sha512-5DsTs2CvsC9wA+IVq0sKgV7JVKBOwTaJ1EucKnN84icKt1KY7VP75+dPvqWIwaxVrWlwKhmM/qUNiwFVott57Q==}
-    engines: {node: '=26'}
+  '@lilydesignsystem/web-components-share-picker@0.3.3':
+    resolution: {integrity: sha512-Jvb5AO4aHattJ+iX13WyDEmQO68YFMXkSLKSqh3ccE+reg/QnMow6qlFlA5uaaxgqshqK1KWpxlhfH2mnF7h9A==}
+    engines: {node: '>=26'}
+
+  '@lilydesignsystem/web-components-text-size-picker@0.3.3':
+    resolution: {integrity: sha512-pzy/YVc4qTMM7UY6eaZJzlqDF1EGAfw26tx4DevtPxCPEdCUpdPqa3gg88oqvMZYY+3oVOV2KPXHltQrXYzRkA==}
+    engines: {node: '>=26'}
 
   '@lilydesignsystem/web-components-theme-picker@0.6.0':
     resolution: {integrity: sha512-LNdSfEooSe0iCA33MUQRi1/hcaWIJO1RsDvn8TZfo7KN3wddOFBzpj9tkJBX5ThJHa4UpjmlEPLteBz1UF3+HA==}
     engines: {node: '>=26'}
 
-  '@lilydesignsystem/web-components-time-zone-picker@0.1.0':
-    resolution: {integrity: sha512-JDyu8VZFTUr5IUQvJmg1oJhpZgaqN7cYvgI3Kb3gUwIubodsN3IYpiMT/AuaCR5C5s6TzsnI+H6QVgaH4Z4FKw==}
+  '@lilydesignsystem/web-components-time-zone-picker@0.1.3':
+    resolution: {integrity: sha512-+JQA0839fL6ZvEKvxs95xpv+98N7V3IILk3yWqJgrXTvQvL7i6emX6Edm3J8czGm5QRh9oXBDH4g5O+3g/Ze0A==}
     engines: {node: '>=26'}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
@@ -571,8 +567,8 @@ packages:
   '@types/estree@1.0.10':
     resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
 
-  '@vitest/mocker@5.0.5':
-    resolution: {integrity: sha512-xLL3lkDegJZw+MGoGaCCsFayDZthGgpAtr3Vziyfc4p7xH89K7KRPcRBBh/kEYm0Aqkt5DtTmkYpBtRV/FrHZg==}
+  '@vitest/mocker@5.1.2':
+    resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
       vite: ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -582,8 +578,8 @@ packages:
       vite:
         optional: true
 
-  '@vitest/spy@5.0.5':
-    resolution: {integrity: sha512-lwJRExuH417257Q5wv9QYugN9IMJkoxcrKrYxGPQkBzl7wlNpTUxD/5yNX4ESKVUIShKPgkGchYPFMWOOk0wzw==}
+  '@vitest/spy@5.1.2':
+    resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
@@ -908,8 +904,8 @@ packages:
   thenify@3.3.1:
     resolution: {integrity: sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==}
 
-  tinybench@6.2.2:
-    resolution: {integrity: sha512-nIZ2N2dFpjBsg2hgitKu7mA+FvsIJuGJOwysRngmVRRmWgR/UyPjwJj8c/fT/dhm8EkHnF5EOogRf+0Z2qrimA==}
+  tinybench@6.2.5:
+    resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
   tinyexec@1.3.1:
@@ -1016,20 +1012,20 @@ packages:
       yaml:
         optional: true
 
-  vitest@5.0.5:
-    resolution: {integrity: sha512-cPODOMF8YnkiiYtDdHo6n4wWmBrOBBbOIYH2d33M4l3CdNn72h+qMmO6uXffUN6A5AZFXNND/d+krS9mgkXRfg==}
+  vitest@5.1.2:
+    resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
     engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@edge-runtime/vm': '*'
       '@opentelemetry/api': ^1.9.0
       '@types/node': ^22.0.0 || >=24.0.0
-      '@vitest/browser-playwright': 5.0.5
-      '@vitest/browser-preview': 5.0.5
+      '@vitest/browser-playwright': 5.1.2
+      '@vitest/browser-preview': 5.1.2
       '@vitest/browser-webdriverio': ^5.0.0-beta.5 || >=5.0.0
-      '@vitest/coverage-istanbul': 5.0.5
-      '@vitest/coverage-v8': 5.0.5
-      '@vitest/ui': 5.0.5
+      '@vitest/coverage-istanbul': 5.1.2
+      '@vitest/coverage-v8': 5.1.2
+      '@vitest/ui': 5.1.2
       happy-dom: '*'
       jsdom: '*'
       vite: ^6.4.0 || ^7.0.0 || ^8.0.0
@@ -1224,37 +1220,35 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/web-components-headless@0.1.0': {}
-
   '@lilydesignsystem/web-components-headless@0.9.0': {}
 
-  '@lilydesignsystem/web-components-link-picker@0.2.0':
+  '@lilydesignsystem/web-components-link-picker@0.2.3':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
-  '@lilydesignsystem/web-components-locale-picker@0.3.1':
+  '@lilydesignsystem/web-components-locale-picker@0.3.4':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
-  '@lilydesignsystem/web-components-search-picker@0.2.0':
+  '@lilydesignsystem/web-components-search-picker@0.2.3':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
-  '@lilydesignsystem/web-components-share-picker@0.3.0':
+  '@lilydesignsystem/web-components-share-picker@0.3.3':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
-  '@lilydesignsystem/web-components-text-size-picker@0.3.0':
+  '@lilydesignsystem/web-components-text-size-picker@0.3.3':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
   '@lilydesignsystem/web-components-theme-picker@0.6.0':
     dependencies:
       '@lilydesignsystem/web-components-headless': 0.9.0
 
-  '@lilydesignsystem/web-components-time-zone-picker@0.1.0':
+  '@lilydesignsystem/web-components-time-zone-picker@0.1.3':
     dependencies:
-      '@lilydesignsystem/web-components-headless': 0.1.0
+      '@lilydesignsystem/web-components-headless': 0.9.0
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
@@ -1395,16 +1389,16 @@ snapshots:
 
   '@types/estree@1.0.10': {}
 
-  '@vitest/mocker@5.0.5(vite@8.3.5(esbuild@0.28.2))':
+  '@vitest/mocker@5.1.2(vite@8.3.5(esbuild@0.28.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      '@vitest/spy': 5.0.5
+      '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
       vite: 8.3.5(esbuild@0.28.2)
 
-  '@vitest/spy@5.0.5': {}
+  '@vitest/spy@5.1.2': {}
 
   acorn@8.19.0: {}
 
@@ -1742,7 +1736,7 @@ snapshots:
     dependencies:
       any-promise: 1.3.0
 
-  tinybench@6.2.2: {}
+  tinybench@6.2.5: {}
 
   tinyexec@1.3.1: {}
 
@@ -1813,10 +1807,10 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
 
-  vitest@5.0.5(jsdom@30.1.3)(vite@8.3.5(esbuild@0.28.2)):
+  vitest@5.1.2(jsdom@30.1.3)(vite@8.3.5(esbuild@0.28.2)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.5(vite@8.3.5(esbuild@0.28.2))
+      '@vitest/mocker': 5.1.2(vite@8.3.5(esbuild@0.28.2))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -1824,7 +1818,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       std-env: 4.3.0
-      tinybench: 6.2.2
+      tinybench: 6.2.5
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       vite: 8.3.5(esbuild@0.28.2)
