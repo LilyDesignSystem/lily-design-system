@@ -731,7 +731,7 @@ from a recipe per core component, with a light and a dark form; the national ide
 [spec/components](spec/components/index.md#card-images). Tasks:
 [tasks.md](tasks.md#phase-78--component-card-images-2026-12-10).
 
-Status (2026-12-10): 486 core images and the shared national image drawn; the components page shows them; not yet deployed.
+Status (2026-12-10): 486 core images and the shared national image drawn; the components page shows them; deployed 2026-12-10.
 
 ---
 

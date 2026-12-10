@@ -3651,7 +3651,9 @@ Contract: [spec/components](spec/components/index.md#card-images).
 - [x] **P78-T2 Cards on the components page.** The docs site's `/components/` is a grid of cards (image, name as the link,
       description) with the search and the Purpose filter kept, and the national identifiers in their own list. Verified:
       `tests/component-cards.spec.ts` (images load, empty alt, whole-card target, no overflow at 320px).
-- [ ] **P78-T3 Deploy the site.** The page is not live until the docs site is deployed (needs the maintainer).
+- [x] **P78-T3 Deploy the site.** Deployed 2026-12-10 with the maintainer's go-ahead: a fast-forward subtree export to the
+      Pages repository on GitHub and GitLab (Codeberg rejected the key). Verified: the live page has the cards and
+      `/assets/images/components/alert/alert@600x400.svg` returns 200.
 - [ ] **P78-T4 A national identifier image per country or kind.** Replace the shared image: at least one per kind (health,
       tax, passport, identity card), with an `-input` and a `-view` form. Verify: `--check` then requires them unique.
 - [ ] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
