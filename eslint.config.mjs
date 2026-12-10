@@ -1,7 +1,5 @@
 // Repo-level ESLint flat config. Errors fail; warnings are reported only.
 // Scope is set by the "lint" script in package.json (every lily-design-system-* subproject plus shared/).
-// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
-import storybook from "eslint-plugin-storybook";
 import js from "@eslint/js";
 import ts from "typescript-eslint";
 import svelte from "eslint-plugin-svelte";
@@ -229,5 +227,4 @@ export default [
         // Prettier owns line breaks; it can place a `[i]` access on the next line.
         rules: { "no-unexpected-multiline": "off" },
     },
-    ...storybook.configs["flat/recommended"],
 ];

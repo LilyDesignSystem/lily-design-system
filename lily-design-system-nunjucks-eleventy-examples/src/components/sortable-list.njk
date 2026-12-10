@@ -5,9 +5,16 @@ description: "an ordered list the person can reorder with move up and move down 
 ---
 
 {% from "components/sortable-list/macro.njk" import sortableList %}
+{% from "components/sortable-list-item/macro.njk" import sortableListItem %}
 
 <h2>Default</h2>
-<p>{{ sortableList({ text: "SortableList example", label: "SortableList example" }) }}</p>
+<div>
+{% call sortableList({ label: "Your priorities, most important first" }) %}
+{% for name in ["Appointments", "Test results", "Prescriptions"] %}
+{{ sortableListItem({ text: name, moveUpLabel: "Move " + name + " up", moveDownLabel: "Move " + name + " down", first: loop.first, last: loop.last }) }}
+{% endfor %}
+{% endcall %}
+</div>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>

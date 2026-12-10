@@ -622,7 +622,7 @@ export type { OverlayContainerProps } from "./components/OverlayContainer";
 export { default as PaddingReset } from "./components/PaddingReset";
 export type { PaddingResetProps } from "./components/PaddingReset";
 export { default as PageFeedback } from "./components/PageFeedback";
-export type { PageFeedbackProps } from "./components/PageFeedback";
+export type { PageFeedbackAnswer, PageFeedbackProps } from "./components/PageFeedback";
 export { default as PaginationLink } from "./components/PaginationLink";
 export type { PaginationLinkProps } from "./components/PaginationLink";
 export { default as PaginationList } from "./components/PaginationList";

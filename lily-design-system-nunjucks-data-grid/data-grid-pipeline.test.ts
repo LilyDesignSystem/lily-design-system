@@ -197,7 +197,9 @@ describe("sortEntries", () => {
         expect(ids(sortEntries(entries, [asc(col("v"))], { read }))).toEqual(["a", "b", "c"]);
         expect(ids(sortEntries(entries, [desc(col("v"))], { read }))).toEqual(["a", "b", "c"]);
         // ...and the next key decides between them.
-        const named = entries.map((e, i) => entry(e.id, { v: e.row.v, name: ["C", "B", "A"][i] }));
+        const named = entries.map((e, i) =>
+            entry(e.id, { v: e.row["v"], name: ["C", "B", "A"][i] }),
+        );
         expect(ids(sortEntries(named, [asc(col("v")), asc(col("name"))], { read }))).toEqual([
             "c",
             "b",

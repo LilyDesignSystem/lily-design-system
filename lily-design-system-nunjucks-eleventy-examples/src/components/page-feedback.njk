@@ -7,7 +7,14 @@ description: "a"
 {% from "components/page-feedback/macro.njk" import pageFeedback %}
 
 <h2>Default</h2>
-<p>{{ pageFeedback({ text: "PageFeedback example", label: "PageFeedback example" }) }}</p>
+<div>{{ pageFeedback({
+  label: "Page feedback",
+  yesLabel: "Yes",
+  noLabel: "No",
+  html: "<h3>Is this page useful?</h3>",
+  yesResponseHtml: "<p>Thank you for your feedback.</p>",
+  noResponseHtml: "<p>Thank you. <a href='/feedback'>Tell us what was wrong with this page</a>.</p>"
+}) }}</div>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>

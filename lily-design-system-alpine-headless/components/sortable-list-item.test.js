@@ -11,5 +11,4 @@ describe("SortableListItem", () => {
         expect(el()).not.toBeNull();
         expect(el().classList.contains("sortable-list-item")).toBe(true);
     });
-    undefined;
 });

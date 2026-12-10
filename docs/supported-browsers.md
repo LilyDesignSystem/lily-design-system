@@ -18,22 +18,22 @@ mobile device profile (Chrome on Android, Safari on iOS and iPadOS), and no olde
 
 | Package | Runner | Playwright | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- | --- | --- |
-| `lily-design-system-alpine-examples` | Playwright | `^1.65.1` | every spec | — | — |
-| `lily-design-system-angular-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-blazor-web-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-html-css-js-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
+| `lily-design-system-alpine-examples` | Playwright | `^1.65.2` | every spec | — | — |
+| `lily-design-system-angular-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-blazor-web-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-html-css-js-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
 | `lily-design-system-html-css-js-examples` | WebdriverIO | — | every spec | — | — |
 | `lily-design-system-html-headless` | WebdriverIO | — | every spec | — | — |
 | `lily-design-system-html-headless-identifiers` | WebdriverIO | — | every spec | — | — |
-| `lily-design-system-nunjucks-eleventy-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-react-next-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-solid-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-svelte-data-grid` | Playwright | `^1.65.1` | every spec | every spec | every spec |
-| `lily-design-system-svelte-markdown-editor` | Playwright | `^1.65.1` | every spec | every spec | every spec |
-| `lily-design-system-svelte-org-editor` | Playwright | `^1.65.1` | every spec | every spec | every spec |
-| `lily-design-system-svelte-sveltekit-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lily-design-system-vue-nuxt-examples` | Playwright | `^1.65.1` | every spec | named specs | named specs |
-| `lilydesignsystem.github.io` | Playwright | `^1.65.1` | every spec | — | — |
+| `lily-design-system-nunjucks-eleventy-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-react-next-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-solid-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-svelte-data-grid` | Playwright | `^1.65.2` | every spec | every spec | every spec |
+| `lily-design-system-svelte-markdown-editor` | Playwright | `^1.65.2` | every spec | every spec | every spec |
+| `lily-design-system-svelte-org-editor` | Playwright | `^1.65.2` | every spec | every spec | every spec |
+| `lily-design-system-svelte-sveltekit-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lily-design-system-vue-nuxt-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
+| `lilydesignsystem.github.io` | Playwright | `^1.65.2` | every spec | — | — |
 
 ## Named specs in Firefox and WebKit
 

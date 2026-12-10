@@ -7,7 +7,15 @@ description: "a labelled region that asks for consent to non-essential cookies, 
 {% from "components/cookie-banner/macro.njk" import cookieBanner %}
 
 <h2>Default</h2>
-<p>{{ cookieBanner({ text: "CookieBanner example", label: "CookieBanner example" }) }}</p>
+<div>{{ cookieBanner({
+  label: "Cookies on Example Service",
+  acceptLabel: "Accept additional cookies",
+  rejectLabel: "Reject additional cookies",
+  hideLabel: "Hide cookie message",
+  html: "<p>We'd like to use analytics cookies to improve this service.</p>",
+  acceptedHtml: "<p>You've accepted additional cookies.</p>",
+  rejectedHtml: "<p>You've rejected additional cookies.</p>"
+}) }}</div>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>

@@ -7,7 +7,18 @@ description: "a modal dialog that shows one picture at full size, with a close b
 {% from "components/lightbox-dialog/macro.njk" import lightboxDialog %}
 
 <h2>Default</h2>
-<p>{{ lightboxDialog({ text: "LightboxDialog example", label: "LightboxDialog example" }) }}</p>
+<div>
+<button type="button" command="show-modal" commandfor="lightbox-demo">Open the photo</button>
+{{ lightboxDialog({
+  id: "lightbox-demo",
+  label: "Harbour at dawn, photo 1 of 3",
+  closeLabel: "Close",
+  previousLabel: "Previous photo",
+  nextLabel: "Next photo",
+  html: '<svg role="img" aria-label="Harbour at dawn" viewBox="0 0 160 90"><rect width="160" height="90"></rect></svg>',
+  captionHtml: "Boats moored in the harbour at dawn."
+}) }}
+</div>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>

@@ -583,7 +583,7 @@ autocomplete="off">` / `<span aria-label="…">`), plus real
   | `argentina-codigo-unico-de-identificacion-laboral`                   | Argentina  | Código Único de Identificación Laboral (CUIL) — 2-digit prefix + 8-digit DNI + Modulus-11 check digit                   | Keys obra social (health-insurance fund) registration; large previously-uncovered South American country              |
   | `ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv` | Ukraine    | Реєстраційний номер облікової картки платника податків (РНОКПП) — 10 digits, date-of-birth-encoded + check digit        | Large previously-uncovered Eastern European country                                                                   |
   | `indonesia-nomor-induk-kependudukan`                                 | Indonesia  | Nomor Induk Kependudukan (NIK) — 16 digits, region + date-of-birth + serial, no published check digit                   | Keys BPJS Kesehatan (the national government health-insurance body) registration; world's 4th-most-populous country   |
-  | `prathet-thai-lek-prajam-tua-prachachon`                             | Thailand   | เลขประจำตัวประชาชน (National ID Number) — 13 digits, Modulus-11 check digit                                              | Keys the Universal Coverage Scheme ("Gold Card") national health system; previously-uncovered Southeast Asian country |
+  | `prathet-thai-lek-prajam-tua-prachachon`                             | Thailand   | เลขประจำตัวประชาชน (National ID Number) — 13 digits, Modulus-11 check digit                                             | Keys the Universal Coverage Scheme ("Gold Card") national health system; previously-uncovered Southeast Asian country |
   | `chile-rol-unico-nacional`                                           | Chile      | Rol Único Nacional (RUN) — 7-8 digits + Modulus-11 check digit/letter (0-9 or K)                                        | Keys FONASA (public health insurance) registration; previously-uncovered South American country                       |
   | `misr-al-raqm-al-qawmi`                                              | Egypt      | الرقم القومي (National Number) — 14 digits, century + date-of-birth + governorate + serial + check digit                | First Middle East/North Africa entry; large previously-uncovered country                                              |
 
@@ -3522,3 +3522,21 @@ the architecture decision last, as a written choice rather than a rewrite.
       for the `@lilydesignsystem` scope, that the nuget.org policy names the same environment, and that no long-lived
       `NPM_TOKEN` remains. Verify: `gh api repos/LilyDesignSystem/lily-design-system/environments/production` lists reviewers;
       the npm and NuGet settings pages show the bindings; `gh secret list` has no `NPM_TOKEN`.
+
+## Phase 74 — Dependency follow-ups from the 2026-12-10 update
+
+The 2026-12-10 update moved every package to its newest minor and patch releases (`--cooldown 1`, so nothing inside pnpm's
+one-day minimum release age), Analog to 3 and Storybook to 11. Two releases were held back, because each broke something
+that a version bump should not.
+
+- [ ] **P74-T1 Prettier 3.10 and prettier-plugin-svelte 4.2.** Both change the formatting of about 860 files, many of them
+      generated or synced copies. Pinned at `~3.9.10` and `~4.1.1` in the root `package.json`. Upgrade in its own commit:
+      bump, format the sources, re-run every generator and `bin/sync`, `bin/sync-special-files` and
+      `bin/sync-shared-modules`, and never pass a generated file to Prettier by path. Verify: `pnpm format:check` and every
+      generator's `--check` pass.
+- [ ] **P74-T2 Eleventy 3.1.8 escapes every page.** With 3.1.8 the Nunjucks example app's component pages render their demo
+      markup as text (`&lt;h2&gt;Default` in `_site`), so the axe sweep passes on pages with no widgets in them and most
+      e2e specs time out. Pinned at exactly `3.1.7` in `lily-design-system-nunjucks-eleventy-examples`; do not merge a
+      Dependabot bump to 3.1.8. Find whether the change is Eleventy's (a release note or an issue) or this app's
+      configuration, and fix the cause. Verify: on the new version `_site/components/button/index.html` contains
+      `<h2>Default</h2>`, and the axe sweep fails when a demo button has no name.

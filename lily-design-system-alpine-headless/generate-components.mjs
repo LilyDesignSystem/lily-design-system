@@ -594,7 +594,7 @@ export const Default: Story = {};
 `;
 }
 
-function testFile(slug, sel, body, extra = "") {
+function testFile(slug, sel, body = "", extra = "") {
     // beforeEach / afterEach are imported only by the tests that use them.
     const hooks = /\b(beforeEach|afterEach)\b/.test(body + extra);
     const vitest = [
