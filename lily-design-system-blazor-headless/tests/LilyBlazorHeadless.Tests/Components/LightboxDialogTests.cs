@@ -115,4 +115,14 @@ public class LightboxDialogTests : TestContext
         Assert.Empty(_log);
         Assert.NotEmpty(cut.FindAll("dialog"));
     }
+
+    [Fact]
+    public void ArrowRight_without_a_next_button_does_nothing()
+    {
+        Direction(false);
+        var cut = Open(p => p.Add(x => x.PreviousLabel, "Previous"));
+        cut.Find("dialog").KeyDown(new KeyboardEventArgs { Key = "ArrowRight" });
+        Assert.Empty(_log);
+        Assert.NotEmpty(cut.FindAll("dialog"));
+    }
 }
