@@ -3,7 +3,7 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
-## Unreleased
+## 0.1.1 — 2026-12-10
 
 - Fixed: a real date in a year below 100 was reported as not a date (tasks.md P65-T22).
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).

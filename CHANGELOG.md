@@ -282,6 +282,18 @@ highlights.
 - **Fixed (types):** `LabelPack.direction` is `string`, so `labelsFor(helper, pack)` type-checks with a pack imported from JSON
   (P51-T6).
 
+## Release: the headless libraries and themes 0.12.0 under `next`, Blazor headless 0.14.0, and the helper fixes (2026-12-10)
+
+- **Headless, under `next`:** Svelte, React and Vue 0.16.0, Angular and Web Components 0.18.0, HTML 0.17.0, Nunjucks 0.14.0, Alpine
+  0.7.0 and Solid 0.7.1; Blazor 0.14.0 on NuGet. Nest navigation and the other components listed under Unreleased above,
+  `currency-input` reading grouping only where the locale puts it, `timeout-dialog` saying it is modal, and `sortable-list-item`
+  keeping focus through a repeated key press (P77-T1). Each package's changelog has its own list.
+- **Themes 0.12.0, under `next`:** a field's border reaches 3:1 in every theme (P76-T1), and styles for the new components.
+- **Helpers, patch releases:** calendar, data grid, date-time picker, gantt chart and kanban board (dates in a year below 100, a
+  quotation mark in a sheet name, a form reset), and the picker bar. **Minor:** the filter (its generated SQL, MongoDB and OData
+  text changes for negative conditions, P65-T16) and the locale-translations packages (two new filter labels in 64 packs).
+- Waiting from before: the locale, motion, text-size and time-zone pickers at the versions already in the tree.
+
 ## Release: themes 0.11.0, under `next` (2026-11-25)
 
 - **Changed (layout):** from 48rem, a table data cell keeps whole words and numbers, so a price is not split across lines. Links and code

@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## 0.7.1 — 2026-12-10 (published under `next`)
+
+- **Fixed:** `sortable-list-item` lost keyboard focus for a moment after a move, so a second press of the same key in quick succession was dropped. Focus is now restored before the next key press (tasks.md P77-T1).
+
 ## 0.7.0 — 2026-12-07 (behaviour changes; published under `next`)
 
 - New: rail navigation, `rail-nav` and `rail-link`: a named navigation rail that folds to icons, each folded link revealing its label on hover or keyboard focus (experimental; tasks.md P67).

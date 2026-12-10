@@ -8,7 +8,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.
 
-## Unreleased — 2026-10-11
+## 0.3.2 — 2026-12-10
 
 Documented: unlike the other seven ports, this one does not restore its initial value on a form `reset` (no JS
 interop module); reset the bound value instead. See `spec/index.md` §5.10.

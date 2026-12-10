@@ -12,7 +12,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 - Depends on `react-headless` ^0.7.0.
 
-## Unreleased — 2026-10-11
+## 0.2.3 — 2026-12-10
 
 Fixed: a form reset now restores the initial date (and time zone) in the field, the consumer (through `onChange`) and the submitted value,
 unless the reset is cancelled. Before, a reset kept the typed date instead of the initial one. See `spec/index.md` §5.10.

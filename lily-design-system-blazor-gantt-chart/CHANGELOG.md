@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.8.2 — 2026-12-10
 
 - Fixed: `criticalPath()` dropped a task's dependency on itself, so it was scheduled as critical; it is now reported in `cycle`, with whatever follows it (tasks.md P65-T8).
 - Fixed: `CriticalPath` with `LagUnit` `WorkingDays` and all seven days in `Weekends` never returned; it now throws `ArgumentException`.

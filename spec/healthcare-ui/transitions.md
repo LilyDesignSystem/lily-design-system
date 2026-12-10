@@ -18,11 +18,11 @@ identity for every card (HC-C15). Not yet run: Angular, Blazor, Alpine.js, the N
 
 | Runtime        | Package                                     | Version | Runner                                                                                                                         | Each step applied by       |
 | -------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
-| Svelte         | `@lilydesignsystem/svelte-headless`         | 0.15.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)  | rerender with new props    |
-| React          | `@lilydesignsystem/react-headless`          | 0.15.0  | [`components/clinical-transitions.test.tsx`](../../lily-design-system-react-headless/components/clinical-transitions.test.tsx) | rerender with new props    |
-| Vue            | `@lilydesignsystem/vue-headless`            | 0.15.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-vue-headless/components/clinical-transitions.test.ts)     | reactive props and slot    |
-| Solid          | `@lilydesignsystem/solid-headless`          | 0.7.0   | [`components/clinical-transitions.test.tsx`](../../lily-design-system-solid-headless/components/clinical-transitions.test.tsx) | a signal holding the props |
-| Web Components | `@lilydesignsystem/web-components-headless` | 0.17.0  | [`clinical-transitions.test.ts`](../../lily-design-system-web-components-headless/clinical-transitions.test.ts)                | attributes set and removed |
+| Svelte         | `@lilydesignsystem/svelte-headless`         | 0.16.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)  | rerender with new props    |
+| React          | `@lilydesignsystem/react-headless`          | 0.16.0  | [`components/clinical-transitions.test.tsx`](../../lily-design-system-react-headless/components/clinical-transitions.test.tsx) | rerender with new props    |
+| Vue            | `@lilydesignsystem/vue-headless`            | 0.16.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-vue-headless/components/clinical-transitions.test.ts)     | reactive props and slot    |
+| Solid          | `@lilydesignsystem/solid-headless`          | 0.7.1   | [`components/clinical-transitions.test.tsx`](../../lily-design-system-solid-headless/components/clinical-transitions.test.tsx) | a signal holding the props |
+| Web Components | `@lilydesignsystem/web-components-headless` | 0.18.0  | [`clinical-transitions.test.ts`](../../lily-design-system-web-components-headless/clinical-transitions.test.ts)                | attributes set and removed |
 
 ## Transitions
 

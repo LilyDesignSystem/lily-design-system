@@ -13,7 +13,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
-## Unreleased
+## 0.18.0 — 2026-12-10 (behaviour changes; published under `next`)
 
 - **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `min-error` / `max-error` attributes the form does not submit; the value is kept, never clamped (tasks.md P65-T18).
 - New: nest navigation, `nest-nav`, `nest-list`, `nest-list-item`, `nest-button` and `nest-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).

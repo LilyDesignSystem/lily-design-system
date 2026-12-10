@@ -5,8 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
-## Unreleased
+## 0.18.0 — 2026-12-10 (new components and fixes; published under `next`)
 
+- **Fixed:** `sortable-list-item` lost keyboard focus for a moment after a move, so a second press of the same key in quick succession was dropped. Focus is now restored before the next key press (tasks.md P77-T1).
 - **Fixed:** an app could not tell that Escape had closed `timeout-dialog`, so it believed the warning was still showing and could not show it again. `open` now reports it through `openChange` (`[(open)]` works) (tasks.md P50-T31).
 - **Fixed:** `timeout-dialog` did not say it was modal: it now carries `aria-modal="true"` (tasks.md P50-T31).
 - **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `minError` / `maxError` the form does not submit; the value is kept, never clamped (tasks.md P65-T18).

@@ -5,6 +5,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 anything that can change how an existing page lays out. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
+## 0.12.0 — 2026-12-10 (published under `next`)
+
+- **Fixed:** a field's border was below the 3:1 that WCAG 1.4.11 asks of a control's boundary in 60 of the 65 themes (2.37:1 in `light`). `--lily-border-strong` is now the content colour at 60%, not 40%, in every theme; `bin/check-theme --contrast --gate` checks it for `light` and `dark` (tasks.md P76-T1). Every bordered field looks a little darker.
+- New styles for the components added since 0.11.0: `nest-nav`, `rail-nav`, `quick-exit-link`, `cookie-banner`, `lightbox-dialog`, `sortable-list`, `page-feedback`, and the clinical section and provenance rows.
+- **Fixed:** `clamp-text`'s `lines` clamps; selects count their padding inside their width; a picker's list stays clear of its button and on a phone's screen; component pages no longer scroll sideways at 320px.
+
 ## 0.11.0 — 2026-11-25 (published under `next`)
 
 - **Changed (layout):** from 48rem, a table data cell keeps whole words and numbers (`overflow-wrap: break-word`), so a price is not

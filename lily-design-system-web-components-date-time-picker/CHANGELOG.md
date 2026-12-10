@@ -16,7 +16,7 @@ and this package uses [semantic versioning](https://semver.org/).
 
 - Changed: depends on `@lilydesignsystem/web-components-headless` ^0.7.0 (was ^0.1.0); tests run on Vitest 5. No API change.
 
-## Unreleased — 2026-10-11
+## 0.2.4 — 2026-12-10
 
 Fixed: a form reset now restores the initial date (and time zone) in the field, the element and the submitted value,
 unless the reset is cancelled. Before, the field and the form's submitted value disagreed after a reset. See `spec/index.md` §5.10.

@@ -13,7 +13,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
-## Unreleased
+## 0.7.0 — 2026-12-10 (new components and fixes; published under `next`)
 
 - **Fixed:** `lilyCurrencyInput` removed a decimal comma as it was typed, so "12,50" became 1250. The text now stays as typed; it takes `options.locale`, and marks what it cannot read with `data-amount-invalid` (tasks.md P65-T18).
 - **Fixed:** an amount beyond `min` or `max` also sets `data-amount-out-of-range`, and with `options.minError` / `options.maxError` the form does not submit.

@@ -8,7 +8,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 - Fixed: day cells are named by their date in words, not their ISO date. `dayLabel` threw inside a `try`.
 
-## Unreleased — 2026-10-11
+## 0.2.2 — 2026-12-10
 
 Fixed: a form reset now restores the initial date (and time zone) in the field, the controller and the submitted value,
 unless the reset is cancelled. Before, the field and the form's submitted value disagreed after a reset. See `spec/index.md` §5.10.

@@ -12,7 +12,7 @@ All notable changes to this package. Format follows
 
 - Depends on `angular-headless` ^0.8.0.
 
-## Unreleased — 2026-10-11
+## 0.2.3 — 2026-12-10
 
 Fixed: a form reset now restores the initial date (and time zone) in the field, the `value` model and the submitted value,
 unless the reset is cancelled. Before, the field and the form's submitted value disagreed after a reset. See `spec/index.md` §5.10.

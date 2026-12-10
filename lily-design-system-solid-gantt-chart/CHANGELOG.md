@@ -3,7 +3,7 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
-## Unreleased
+## 0.1.1 — 2026-12-10
 
 - Changed: the chart's date arithmetic, columns, hierarchy, search and filter, column flags, zoom, bar moves and windowing moved into `gantt-chart-layout.ts`, a tested pure module shared with the other catalogs (tasks.md P12-T11); no change in behaviour, and the exported helpers keep their names.
 - Fixed: a year below 100 was read as 19xx by the chart's date arithmetic, or refused as a closure date (tasks.md P65-T22). Arithmetic borrowed from `date-time-picker` is fixed when its next release is used.

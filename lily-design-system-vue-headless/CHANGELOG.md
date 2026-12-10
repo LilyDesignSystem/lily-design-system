@@ -3,8 +3,9 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.16.0 — 2026-12-10 (behaviour changes; published under `next`)
 
+- **Fixed:** `sortable-list-item` lost keyboard focus for a moment after a move, so a second press of the same key in quick succession was dropped. Focus is now restored before the next key press (tasks.md P77-T1).
 - **Fixed:** `timeout-dialog` did not say it was modal: it now carries `aria-modal="true"` (tasks.md P50-T31).
 - **Fixed:** the `password-input-or-text-input-div` show-password button displayed the code `:toggleLabel="toggleLabel"` instead of the label (tasks.md P65-T29).
 - **Fixed:** the component docs showed Svelte code. All 539 usage blocks are now Vue and type-check against the components, which also corrected examples that left out required props or named components that do not exist; the prose describes Vue too (slots, `v-model`, `@click`) (tasks.md P65-T28).

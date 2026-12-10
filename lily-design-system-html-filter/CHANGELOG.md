@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.3.0 — 2026-12-10
 
 - Fixed: SQL dropped rows with a missing value that the local predicate keeps, for negative conditions (such as "not equals")
   and negated groups; MongoDB did the same for "not between", and OData for "not contains", "not between" and negated string

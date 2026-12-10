@@ -13,7 +13,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
-## Unreleased
+## 0.14.0 — 2026-12-10 (behaviour changes)
 
 - **Fixed:** `CurrencyInput` has `Min` and `Max`: an amount beyond one sets `data-amount-out-of-range` and `aria-invalid="true"`, and keeps its value (tasks.md P65-T18).
 - New: nest navigation, `nest-nav`, `nest-list`, `nest-list-item`, `nest-button` and `nest-back-button`: one level of a hierarchy shown at a time, with a way back and focus following the level (experimental; tasks.md Phase 66).

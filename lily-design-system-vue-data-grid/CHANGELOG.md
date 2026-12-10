@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.11.3 — 2026-12-10
 
 - Fixed: a real date in a year below 100 was reported as not a date (tasks.md P65-T22).
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).
