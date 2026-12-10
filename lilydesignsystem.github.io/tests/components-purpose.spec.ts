@@ -4,7 +4,8 @@ import { expect, test } from "@playwright/test";
 // narrows the list. No category pills and no "x of y components" counter.
 test("the Purpose filter narrows the component list and combines with search", async ({ page }) => {
     await page.goto("/components/");
-    const items = page.locator('ul[aria-label="Component list"] li');
+    // Core components and the national identifiers are two lists of cards (bin/generate-component-images).
+    const items = page.locator(".component-card");
     const total = await items.count();
     expect(total).toBeGreaterThan(600);
     await expect(page.locator(".tag-list")).toHaveCount(0);

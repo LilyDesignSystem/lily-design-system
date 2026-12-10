@@ -541,6 +541,8 @@ fi
     || check_err "a copy of AGENTS/, themes/, NEWS.md, plan.md or a vendored picker script differs; run bin/sync"
 "$top/bin/sync-special-files" --check >"$CHECKLOG" 2>&1 \
     || check_err "special files are out of sync; run bin/sync-special-files"
+"$top/bin/generate-component-images" --check >"$CHECKLOG" 2>&1 \
+    || check_err "a component card image is missing, stale or not unique; add a recipe in bin/component-images/ and run bin/generate-component-images"
 "$top/bin/generate-registries" --check >"$CHECKLOG" 2>&1 \
     || check_err "example-app registries or the shadcn registry (static/r/react/) are stale; run bin/generate-registries"
 # --dry-run must write nothing: the working tree is identical before and after.

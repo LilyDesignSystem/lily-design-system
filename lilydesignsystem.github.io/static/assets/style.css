@@ -659,6 +659,60 @@ a.card:hover { color: inherit; }
   color: var(--lily-text-muted);
   margin-inline-start: 0.35rem;
 }
+/* Component cards (/components/): an image, the name as the link, the description. The link's ::after covers the
+   card, so the whole card is one target while a screen reader hears only the name. */
+.component-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+.component-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.component-card-image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  background: #e3e5ec;
+  border-block-end: 1px solid var(--lily-border);
+}
+.component-card .component-list-item-link {
+  display: block;
+  text-decoration: none;
+}
+.component-card .component-list-item-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.component-card .component-list-item-name {
+  display: block;
+  padding: 0.75rem 1rem 0;
+}
+.component-card .component-list-item-description {
+  display: block;
+  margin: 0;
+  padding: 0.25rem 1rem 0.875rem;
+}
+.component-card:hover,
+.component-card:focus-within {
+  border-color: var(--lily-primary);
+}
+.component-card .component-list-item-link:focus-visible {
+  outline: none;
+}
+.component-card:has(.component-list-item-link:focus-visible) {
+  outline: 2px solid var(--lily-primary);
+  outline-offset: 2px;
+}
+.component-card-heading {
+  margin-block: 2rem 0;
+}
 /* Tag (a chip) */
 .tag {
   display: inline-block;

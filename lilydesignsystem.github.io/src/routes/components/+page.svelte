@@ -17,6 +17,10 @@
         if (q) query = q;
     });
 
+    // The card image of a component (bin/generate-component-images): abstract and wordless, so it is decoration beside
+    // the component's name and takes an empty alt.
+    const image = (slug: string) => `/assets/images/components/${slug}/${slug}@600x400.svg`;
+
     const matches: LilyComponent[] = $derived.by(() => {
         const q = query.trim().toLowerCase();
         return LILY_COMPONENTS.filter(
@@ -28,7 +32,38 @@
                     c.description.toLowerCase().includes(q)),
         );
     });
+    // The national identifiers share one image and are many, so they follow the core components in their own list.
+    const core = $derived(matches.filter((c) => c.category !== "national"));
+    const national = $derived(matches.filter((c) => c.category === "national"));
 </script>
+
+{#snippet cards(components: LilyComponent[], label: string)}
+    <ul
+        class="component-list component-card-grid"
+        aria-label={label}
+    >
+        {#each components as component (component.name)}
+            <li class="component-list-item component-card">
+                <a
+                    class="component-list-item-link"
+                    href="/components/{component.name}/"
+                >
+                    <img
+                        class="component-card-image"
+                        src={image(component.name)}
+                        alt=""
+                        width="600"
+                        height="400"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <span class="component-list-item-name">{component.name}</span>
+                </a>
+                <span class="component-list-item-description">{component.description}</span>
+            </li>
+        {/each}
+    </ul>
+{/snippet}
 
 <svelte:head>
     <title>Components — Lily Design System</title>
@@ -71,20 +106,9 @@
         bind:value={query}
     />
 
-    <ul
-        class="component-list component-list-stacked"
-        aria-label="Component list"
-    >
-        {#each matches as component (component.name)}
-            <li class="component-list-item">
-                <a
-                    class="component-list-item-link"
-                    href="/components/{component.name}/"
-                >
-                    <span class="component-list-item-name">{component.name}</span>
-                </a>:
-                <span class="component-list-item-description">{component.description}</span>
-            </li>
-        {/each}
-    </ul>
+    {@render cards(core, "Component list")}
+    {#if national.length}
+        <h2 class="component-card-heading">National identifiers</h2>
+        {@render cards(national, "National identifier list")}
+    {/if}
 </section>

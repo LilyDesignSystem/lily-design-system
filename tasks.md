@@ -3546,6 +3546,10 @@ that a version bump should not.
       layout, and fix the cause in the page or the test; do not add a retry. Verify: 50 consecutive runs pass in WebKit.
       Also seen once, on a loaded machine: `e2e/book-an-appointment.spec.ts` "Keep my answers returns to the same step"
       timed out at 30 s in Chromium, then passed on the next run.
+- [ ] **P74-T4 The docs site does not type-check.** `pnpm run check` in `lilydesignsystem.github.io` reports one error,
+      in `src/lib/components/SitePreferences.svelte` (a `Partial` of the picker labels passed where `PickerBarLabels` is
+      required), seen 2026-12-10 and older than that day's work. No CI job runs the site's check. Fix the type, then add
+      the check to `bin/ci`. Verify: the check exits 0 and a planted type error fails the job.
 
 ## Phase 75 — Lessons from human-kit UI (2026-12-10)
 
@@ -3635,3 +3639,24 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
 - [ ] **P77-T6 Screen-reader pass (needs people).** VoiceOver on macOS and iOS and NVDA on Windows: position read on each
       item, button names, aria-disabled ends, the status after a move. Record results in both `AGENTS.md` files; lift
       "experimental" only after they pass.
+
+## Phase 78 — Component card images (2026-12-10)
+
+Contract: [spec/components](spec/components/index.md#card-images).
+
+- [x] **P78-T1 An image for every component.** `bin/generate-component-images` draws
+      `assets/images/components/{slug}/{slug}@600x400.svg` for all 674 components from recipes in `bin/component-images/`:
+      486 core images, each different, and one shared by the 188 national identifiers. Light and dark forms. Verified:
+      `--check` in `bin/test` fails on a missing recipe, a duplicate or a stale file.
+- [x] **P78-T2 Cards on the components page.** The docs site's `/components/` is a grid of cards (image, name as the link,
+      description) with the search and the Purpose filter kept, and the national identifiers in their own list. Verified:
+      `tests/component-cards.spec.ts` (images load, empty alt, whole-card target, no overflow at 320px).
+- [ ] **P78-T3 Deploy the site.** The page is not live until the docs site is deployed (needs the maintainer).
+- [ ] **P78-T4 A national identifier image per country or kind.** Replace the shared image: at least one per kind (health,
+      tax, passport, identity card), with an `-input` and a `-view` form. Verify: `--check` then requires them unique.
+- [ ] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
+      `assets/` tree. Verify: each app's components-index test.
+- [ ] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
+      does in Chromium; where it does not, say so on the page's spec.
+- [ ] **P78-T7 A second look at the drawings.** Review the 486 with a designer; redraw any that do not say what the
+      component is for. Known rough ones: `candlestick-chart` (a wick leaves the axes), `framer`, `screen-reader-span`.

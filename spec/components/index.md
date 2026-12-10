@@ -252,6 +252,27 @@ Demo HTML is curated per slug in the canonical `component-demos.ts`; the earlier
 suffix-pattern table that lived here (seeding rules such as "`*-picker` → radiogroup") was
 retired on 2026-10-06 because the curated demos no longer follow it.
 
+### Card images
+
+Every component has a card image, `assets/images/components/{slug}/{slug}@600x400.svg`, shown on the docs site's
+[components page](https://lilydesignsystem.com/components/) (2026-12-10, tasks.md Phase 78).
+
+- **Abstract and wordless.** A light gray canvas, white surfaces with a soft shadow, gray bars standing for text, and one
+  accent colour on the part that shows what the component is for. No text is drawn, so an image needs no translation.
+- **Drawn by a script, not by hand.** `bin/generate-component-images` writes all of them from one recipe per core
+  component (`bin/component-images/recipes-*.mjs`) and a shared drawing kit (`draw.mjs`), then copies the tree to the docs
+  site. A family shares a layout: a list shows its rows alike, its list item brings one row forward, its nav marks the
+  current row; a table part is outlined on its table.
+- **Unique.** No two core components have the same image; `--check`, in `bin/test`, fails on a duplicate, a missing recipe
+  or a stale file. The 188 national identifiers share one image for now.
+- **Light and dark.** The colours are classes with a `prefers-color-scheme: dark` form. In an `<img>` that media query
+  follows the page's `color-scheme`, so an image follows the theme the reader picks (checked in Chromium).
+- **Decoration on the card.** The card's link is the component's name; the image has an empty `alt`, and the link's
+  `::after` covers the card so the whole card is one target.
+
+The form follows DaisyUI's component images (abstract shapes on gray). DHCW's previews are screenshots of one theme, which
+Lily cannot use: it is headless, and a screenshot would show one of 65 themes and English text.
+
 ## Acceptance criteria
 
 - [x] `components.tsv` holds exactly 608 rows of `slug\tPascalCase\tdescription`. Verified 2026-10-29: `wc -l < components.tsv` = 583.

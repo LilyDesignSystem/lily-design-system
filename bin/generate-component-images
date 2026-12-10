@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// bin/generate-component-images — the card image of every component (docs site /components/).
+//
+// Writes assets/images/components/{slug}/{slug}@600x400.svg for all components and copies the tree to the docs site
+// (lilydesignsystem.github.io/static/assets/images/components/). Each core component has its own recipe in
+// bin/component-images/recipes-*.mjs, drawn with bin/component-images/draw.mjs; the national identifiers share one
+// image. An image is abstract and wordless, so it needs no translation, and has a light and a dark form.
+//
+// Usage: bin/generate-component-images            write the images
+//        bin/generate-component-images --check    exit 1 if an image is missing, stale or not unique (in bin/test)
+//        bin/generate-component-images --sheet F  also write a contact sheet of every image to the HTML file F
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const kitDir = path.join(top, "bin", "component-images");
+const { svg } = await import(pathToFileURL(path.join(kitDir, "draw.mjs")));
+
+const recipes = {};
+for (const file of fs.readdirSync(kitDir).filter((f) => /^recipes-.*\.mjs$/.test(f)).sort()) {
+    const mod = (await import(pathToFileURL(path.join(kitDir, file)))).default;
+    for (const [slug, draw] of Object.entries(mod)) {
+        if (recipes[slug]) throw new Error(`${slug} has two recipes (the second is in ${file})`);
+        recipes[slug] = draw;
+    }
+}
+
+const rows = fs.readFileSync(path.join(top, "components.tsv"), "utf8").trim().split("\n").map((l) => l.split("\t"));
+// The national identifiers (components-categories.tsv, third column) share one image.
+const national = new Set(
+    fs.readFileSync(path.join(top, "components-categories.tsv"), "utf8").trim().split("\n").map((l) => l.split("\t")).filter((c) => c[2] === "national").map((c) => c[0]),
+);
+const check = process.argv.includes("--check");
+const sheetAt = process.argv.indexOf("--sheet");
+const errors = [];
+const images = new Map();
+const seen = new Map();
+for (const [slug, pascal] of rows) {
+    const draw = national.has(slug) ? recipes["national-identifier"] : recipes[slug];
+    if (!draw) {
+        errors.push(`${slug}: no recipe`);
+        continue;
+    }
+    const text = svg(pascal, draw());
+    images.set(slug, text);
+    if (national.has(slug)) continue;
+    const body = text.replace(/<title>.*?<\/title>/, "");
+    if (seen.has(body)) errors.push(`${slug}: the same image as ${seen.get(body)}`);
+    seen.set(body, slug);
+}
+const known = new Set(rows.map((r) => r[0]));
+for (const slug of Object.keys(recipes)) if (slug !== "national-identifier" && !known.has(slug)) errors.push(`${slug}: a recipe for no component`);
+for (const slug of national) if (recipes[slug]) errors.push(`${slug}: a national identifier with its own recipe`);
+
+let written = 0;
+const roots = ["assets/images/components", "lilydesignsystem.github.io/static/assets/images/components"];
+for (const root of roots) {
+    for (const [slug, text] of images) {
+        const file = path.join(top, root, slug, `${slug}@600x400.svg`);
+        const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+        if (old === text) continue;
+        if (check) errors.push(`${path.relative(top, file)}: ${old === null ? "missing" : "stale"}`);
+        else {
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, text);
+            written++;
+        }
+    }
+    const dir = path.join(top, root);
+    if (fs.existsSync(dir))
+        for (const slug of fs.readdirSync(dir)) if (!images.has(slug)) errors.push(`${root}/${slug}: an image for no component`);
+}
+
+if (sheetAt > 0) {
+    const cells = [...images].filter(([slug]) => !national.has(slug) || slug === [...national][0]).map(([slug, text]) => `<figure>${text}<figcaption>${slug}</figcaption></figure>`);
+    fs.writeFileSync(process.argv[sheetAt + 1], `<!doctype html><meta charset="utf-8"><style>body{margin:8px;font:11px system-ui;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}figure{margin:0}svg{width:100%;height:auto;display:block}</style>${cells.join("")}`);
+}
+if (errors.length) {
+    console.error(errors.slice(0, 40).join("\n"));
+    console.error(`generate-component-images: FAILED (${errors.length} problems${errors.length > 40 ? ", first 40 shown" : ""})`);
+    process.exit(1);
+}
+console.log(`generate-component-images: OK (${images.size} images, ${seen.size} drawn, ${written} files written)`);
