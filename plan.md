@@ -689,6 +689,40 @@ Annotated end-to-end tests of every Svelte headless component, in two subproject
 example app becomes live first, since its component pages are static HTML. Tasks:
 [tasks.md](tasks.md#phase-52--test-implementations-playwright-and-selenium-2026-11-25).
 
+## Phase 75 — Lessons from human-kit UI (2026-12-10)
+
+A review of human-kit UI, about 45 headless Svelte 5 components (MIT), the closest peer reviewed so far. Lily is ahead on
+reach, native platform overlays and its no-default-text rule; human-kit is ahead on how it tests behaviour. The lessons:
+component tests in a real browser with a pinned locale, a written rule for where focus goes on every way an overlay closes,
+server-render and hydration tests, overflow navigation without a layout shift, one shared live region, focus after a
+`transfer-list` move, a decision on point-by-point charts, and scrolling benchmarks. English fallback strings, a scripted
+modal and `role="application"` charts are declined. Findings: [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md).
+Tasks: [tasks.md](tasks.md#phase-75--lessons-from-human-kit-ui-2026-12-10).
+
+Status (2026-12-10): researched; nothing built.
+
+## Phase 76 — Lessons from human-kit design (2026-12-10)
+
+A review of human-kit design, 59 styled Svelte 5 components on human-kit UI that a CLI copies into a Tailwind project. It
+compares with Lily's themes, not its catalogs. The lessons: gate the contrast of value-bearing fills, field borders and
+translucent colours, a `data-density` switch the page can force, hover styles only under `(hover: hover)`, a test of popups
+inside a modal, and usage examples that name only components their catalog has. A bundled font, a layout-morph wrapper and
+24 px targets are declined. Findings: [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md). Tasks:
+[tasks.md](tasks.md#phase-76--lessons-from-human-kit-design-2026-12-10).
+
+Status (2026-12-10): researched; nothing built.
+
+## Phase 77 — Lessons from svelte-sortable-list (2026-12-10)
+
+A review of svelte-sortable-list, an accessible drag-and-drop list for Svelte 5 (MIT). Lily's `sortable-list` keeps its
+buttons-not-dragging design; the lessons harden it before it leaves "experimental": focus kept on the move button in every
+framework, the words to announce a move, move-to-top and move-to-bottom buttons, controls inside an item, a dragging recipe
+that keeps the buttons, and a screen-reader pass. A listbox with `aria-selected` focus, built-in English announcements and
+an assertive region are declined. Findings: [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index.md).
+Tasks: [tasks.md](tasks.md#phase-77--lessons-from-svelte-sortable-list-2026-12-10).
+
+Status (2026-12-10): researched; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

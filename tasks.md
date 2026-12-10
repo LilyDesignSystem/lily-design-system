@@ -3540,3 +3540,76 @@ that a version bump should not.
       Dependabot bump to 3.1.8. Find whether the change is Eleventy's (a release note or an issue) or this app's
       configuration, and fix the cause. Verify: on the new version `_site/components/button/index.html` contains
       `<h2>Default</h2>`, and the axe sweep fails when a demo button has no name.
+
+## Phase 75 — Lessons from human-kit UI (2026-12-10)
+
+From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priority order. Nothing built yet.
+
+- [ ] **P75-T1 Component tests in a real browser.** Add a Vitest browser-mode project (Playwright Chromium) for the Svelte
+      headless overlay and focus components, on the native path (`showModal`, `showPopover`, `:focus-visible`), then React.
+      Pin the locale and time zone, and add a second run in `ar` and `Asia/Kolkata`. Verify: a `bin/ci` job; each new test
+      fails with its behaviour removed.
+- [ ] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
+      `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
+      outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
+      focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
+      `dropdown-menu`, `context-menu` and `dialog`.
+- [ ] **P75-T3 Server-render and hydration tests.** Generate one test per Svelte headless component: render with
+      `svelte/server`, hydrate, assert no mismatch and no browser API at module load; then React (`renderToString`,
+      `hydrateRoot`). Verify: a planted `window` read at module top fails it.
+- [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
+      first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
+      test reads the `layout-shift` entries.
+- [ ] **P75-T5 One shared live region.** Audit components that render their own `aria-live` or `role="status"` and can sit
+      inside a `tool-bar`, `tab-bar` or `menu`; where one can, offer a shared announcer in `shared/` with consumer text.
+      Verify: axe `aria-required-children` passes with each inside a `tool-bar` and a `menu`.
+- [ ] **P75-T6 Focus after a `transfer-list` move.** Specify it in `components/transfer-list/AGENTS.md` (stay on the move
+      button while it still has work, else follow the items) and implement it in every catalog. Verify: a test per catalog.
+- [ ] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
+      without `role="application"`; record the decision and a screen-reader test plan beside the chart pattern in
+      `AGENTS/components.md`.
+- [ ] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
+      frames; add a frame-pacing scenario with a committed baseline when row virtualization is added.
+
+## Phase 76 — Lessons from human-kit design (2026-12-10)
+
+From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in priority order. Nothing built yet.
+
+- [ ] **P76-T1 Contrast of value-bearing fills and translucent colours.** Add the WCAG 1.4.11 non-text pairs to
+      `bin/check-theme --contrast` (field and checkbox borders, `progress` and `meter` fill and track, `switch` thumb and
+      track, the selected `segment-group` item) and blend each translucent value over every surface it can sit on, judging the
+      worst. Gate light and dark; report the rest. Verify: a planted 2.5:1 field border fails the gate.
+- [ ] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
+      wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
+      `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.
+- [ ] **P76-T3 Hover only where a pointer can hover.** Wrap the themes' `:hover` rules in `@media (hover: hover)` and keep
+      the `:focus-visible` twin outside it. Verify: a `bin/check-theme` rule fails a bare `:hover`; a `hasTouch` test taps a
+      button and finds no hover style.
+- [ ] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
+      `select`, `combobox`, `dropdown-menu`, `popover`, `tooltip` and `date-time-picker`. Verify: a Playwright spec
+      operates each by keyboard and pointer; the modal stays open and focus returns inside it.
+- [ ] **P76-T5 Usage examples name only components their catalog has.** Check whether `bin/generate-examples` enforces it;
+      if not, add a `--check` failure. Verify: a planted usage of a component missing from Web Components fails.
+
+## Phase 77 — Lessons from svelte-sortable-list (2026-12-10)
+
+From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index.md), in priority order. Nothing built yet.
+
+- [ ] **P77-T1 Focus stays on the move button in every framework.** A Playwright spec in all ten example apps presses "Move
+      down" three times and "Move up" once by keyboard and asserts focus stays on the same item's button. Where a keyed update
+      moves the focused `<li>` and focus falls to `<body>`, the item restores it after the render. Verify: the spec fails
+      with the restore removed.
+- [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
+      component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
+      Verify: the example-app spec reads the status after a move.
+- [ ] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
+      at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
+- [ ] **P77-T4 Controls inside an item.** A demo with a text field and a "Remove" button in each item; specify focus after a
+      remove in `components/sortable-list-item/AGENTS.md`. Verify: an example-app test types in the field and removes an item
+      by keyboard.
+- [ ] **P77-T5 A dragging recipe that keeps the buttons.** `recipes/sortable-list/drag.html` with Pointer Events, the
+      buttons and the status kept, and the limits (stacking contexts, long press on touch, the scrolling ancestor) listed.
+      Verify: `bin/check-recipes`.
+- [ ] **P77-T6 Screen-reader pass (needs people).** VoiceOver on macOS and iOS and NVDA on Windows: position read on each
+      item, button names, aria-disabled ends, the status after a move. Record results in both `AGENTS.md` files; lift
+      "experimental" only after they pass.
