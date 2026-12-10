@@ -3416,3 +3416,60 @@ with docs, a shared theme section and a mobile decision; one commit each.
 - [x] **P71-T3 `lightbox-dialog`.** A picture shown full-size in a modal `<dialog>`. Done 2026-12-09: a modal `<dialog>` (showModal, each catalog's modal helper) with the close button first, optional previous and next buttons and arrows mirrored in right-to-left, in the ten web catalogs; HTML, Nunjucks and Alpine share `shared/lightbox-dialog.ts`; mobile pending.
 - [x] **P71-T4 `sortable-list` and `sortable-list-item`.** A list reordered by keyboard and by single-pointer buttons. Done 2026-12-09: an `<ol>` of `<li>`s with named move-up and move-down buttons, no dragging (WCAG 2.5.7), ends `aria-disabled`, focus kept on the button, in the ten web catalogs; Web Components, HTML, Nunjucks and Alpine move the items through `shared/sortable-list.ts`; mobile pattern.
 - [x] **P71-T5 `page-feedback`.** "Is this page useful?" with yes and no, then a thank-you. Done 2026-12-09: a named `<section>` with the consumer's question and yes and no buttons; an answer sets `answer`, reports it, hides the question and shows and focuses that answer's response (a thank-you, or a follow-up), in the ten web catalogs; HTML, Nunjucks and Alpine through `shared/page-feedback.ts`; it sends nothing; mobile pattern.
+
+## Phase 72 — Two Codex audits of 7 December 2026 (2026-12-10)
+
+From `docs/audits/codex/2026-12-07.md` (ten defects, reproduced at `246069889`) and `docs/audits/codex/testing.md` (CI time,
+measured at `33086ace2` and runs ending `f1e15c19a`); both files removed once copied here. Assessment, 2026-12-10: every defect's
+cause is still in `origin/main` (`shared/print-open.ts` opens members of a named group one by one; `Date.UTC` on a raw year in
+`shared/filter-model.ts` and `shared/zones.ts`; `Number()` before token checks in the HTML picker; the file-level drawer in
+`shared/org-format.ts`). Advice: the defects first, in the order below (two can send or print the wrong clinical content); the
+CI items after, each behind a comparison that proves the same cases still run. Every fix in a shared module lands in every
+catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test that fails first.
+
+- [ ] **P72-T1 A rejected date edit must block submission** (audit 1, high). The HTML picker leaves `checkValidity()` true
+      and submits the last committed date after `31/02/2026`. Keep the committed value for Escape, and make a pending rejected
+      edit fail native validation (`setCustomValidity` with the consumer's error text) in every date-time-picker catalog.
+      Verify: `requestSubmit()` does not submit after an impossible day and an out-of-range day; correcting, Escape and form
+      reset each clear it; Chromium, Firefox and WebKit.
+- [ ] **P72-T2 Print keeps a named `<details>` group whole** (audit 2, high). `keepOpenForPrint` opens members of
+      `<details name>` one by one, which closes the others, and `afterprint` then leaves all closed. Snapshot names and open
+      states, remove `name` while printing, restore both after. Verify: a two-member group prints both bodies (PDF text, as the
+      audit did) and the DOM after print matches the DOM before.
+- [ ] **P72-T3 A disabled date-time picker submits nothing** (audit 3). Disable both hidden inputs (date and time zone) with the
+      field, on creation and on update, in every catalog; read-only still submits. Verify: `FormData` before, while and after
+      disabled, and read-only.
+- [ ] **P72-T4 Critical path: search the whole window for a late start** (audit 4). `shared/critical-path.ts` guesses a
+      backward bound from the lag; a long closure hides a valid later start. Bound by the project finish and duration. Verify:
+      the audit's case gives A 19 calendar days of slack and B zero; existing tests unchanged.
+- [ ] **P72-T5 Date parser: check year tokens before converting** (audit 5). Reject `2e3` and a five-digit year, keep
+      `0099` as year 99, apply the two-digit pivot only to a two-digit token. Verify: the three inputs, the `69`/`70` pivot
+      cases, and every committed date passes the picker's own ISO parser.
+- [ ] **P72-T6 Date parser reads the picker's own display text** (audit 6). `en-US` shows `Dec 07, 2026` and rejects it.
+      Strip the locale's literals (from `formatToParts`) before tokenising. Verify: a format-to-parse round trip over the
+      label-pack locales, and the edit to `Dec 08, 2026` commits.
+- [ ] **P72-T7 Datetime mode accepts a separate AM/PM marker** (audit 7). Pass the whole time expression, day period
+      included, to the time parser. Verify: `2026-12-07 4:30 PM`, a literal `T`, noon and midnight with `hour12`.
+- [ ] **P72-T8 Filter: a first-century date is a date** (audit 8). Build the date with `setUTCFullYear` so 0099 is not 1999;
+      a rule that fails validation must never become "match everything". Verify: equality in `0099` and `0100` for
+      `toSql` and `toPredicate`, and an invalid leap day.
+- [ ] **P72-T9 Time zones: offsets in years 0 to 99** (audit 9, lower). Same constructor fix in `offsetMinutes` and the
+      seasonal samples of `shared/zones.ts`. Verify: UTC either side of year 0100 gives 0 and the label reads `UTC`.
+- [ ] **P72-T10 Org editor: Property twice reuses the file-level drawer** (audit 10, lower). Verify: a second press leaves the
+      text unchanged and puts the caret on the existing property; a different key goes into the same drawer.
+- [ ] **P72-T11 Eleventy: one visit per component page** (testing 1). Status and heading in one test, the slug in its title,
+      distinct messages. Verify: the same slug set; a missing route and an empty heading still fail; about 666 fewer navigations.
+- [ ] **P72-T12 Eleventy: reuse the closed axe result where nothing opens** (testing 2). Run axe again only when the opener
+      changed something; keep both contrast passes and the opened-widget guard. Verify: identical findings by slug, state and
+      rule on one build, including a widget whose violation shows only when open.
+- [ ] **P72-T13 Shared pure-function tests in Node** (testing 6). Node for the 44 measured files, jsdom for DOM files. Verify:
+      the same test ids, skips and covered branches with `FAST_CHECK_SEED`.
+- [ ] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one
+      invocation in `bin/ci`. Verify: `playwright test --list` matches (774 cases), and one report holds every failure.
+- [ ] **P72-T15 `bin/test` owns the five repeated checks; list C# projects once** (testing 5). Drop the repeats from
+      `bin/ci --fast` and the verify job; `bin/check-package-metadata` finds `.csproj` files with `git ls-files`.
+      Verify: the same 52 paths and diagnostics.
+- [ ] **P72-T16 Shard the Eleventy sweeps** (testing 3), after T11 and T12. Deterministic slug batches as tests, two CI shards,
+      the opened-widget threshold computed over the whole catalog. Verify: five comparable runs, the union of cases unchanged.
+- [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
+      tarball contents and render results, one required smoke result.
