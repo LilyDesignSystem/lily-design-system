@@ -1,6 +1,6 @@
 # Lily Design System™
 
-> Free, open-source, headless design system: a canonical catalog of 666
+> Free, open-source, headless design system: a canonical catalog of 674
 > accessible components implemented across ten web frameworks (HTML, Svelte,
 > React, Vue, Angular, Blazor, Nunjucks, Web Components, Alpine.js, Solid), paired
 > with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.
@@ -55,7 +55,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [spec/architecture/index.md](spec/architecture/index.md): monorepo
   layout, the implementation subprojects, required files per
   subproject/component.
-- [spec/components/index.md](spec/components/index.md): the 666-component
+- [spec/components/index.md](spec/components/index.md): the 674-component
   catalog in depth, per-component documentation requirements.
 - [spec/testing/index.md](spec/testing/index.md): per-framework test
   suites, Storybook coverage, Playwright e2e, axe, responsive sweep.
@@ -116,7 +116,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   the data grid, kanban board, calendar, Gantt chart and filter.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to propose a change.
 - [LICENSE.md](LICENSE.md): MIT OR Apache-2.0 OR GPL-2.0-only OR
-  GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0.
+  GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B.
 
 ---
 

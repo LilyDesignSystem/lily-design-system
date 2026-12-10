@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ implements one canonical 661-component catalog across seven framework pairs — a headless library plus a styled example app per framework — so the same semantic, accessible markup is expressed in each framework's native idiom. This topic maps the pairs, their stacks, and their per-framework component file shapes.
+**Summary.** Lily™ implements one canonical 674-component catalog across seven framework pairs — a headless library plus a styled example app per framework — so the same semantic, accessible markup is expressed in each framework's native idiom. This topic maps the pairs, their stacks, and their per-framework component file shapes.
 
 ## Scope
 
@@ -12,7 +12,7 @@ It does **not** cover: the binding markup/ARIA rules every framework obeys (see 
 
 ## Principles and rules
 
-- **One catalog, seven idioms.** Every framework implements the same 608 components with the same kebab-case base classes and the same semantic HTML; only the language and file shape differ.
+- **One catalog, seven idioms.** Every framework implements the same 674 components with the same kebab-case base classes and the same semantic HTML; only the language and file shape differ.
 - **Headless libraries ship components only.** They do not depend on their sibling app framework — e.g. svelte-headless does not depend on SvelteKit; angular-headless ships standalone components, not an Analog app.
 - **Example apps consume by copy.** Each example app copies the headless components into its own source tree rather than taking an npm/NuGet dependency, so the demos always track the in-repo headless source.
 - **Framework idioms, not framework lock-in.** Rest-props spread, two-way binding, and slots/children each use the framework's native mechanism (see [headless](../headless/index.md) for the rest-props table).
@@ -96,7 +96,7 @@ The spike (scratch project, not in the monorepo): `solid-js` 1.9.18, `vite-plugi
 
 - **Tests:** the React tests for the five run with two mechanical edits (the testing-library import, and `render(<X/>)` becomes `render(() => <X/>)`, done by script): 41 of 42 pass. The one failure tests React's `forwardRef`; Solid takes a `ref` callback instead.
 - **Fit:** rest-props through `splitProps`, `class` hooks, `popover="manual"`/`showModal()`, and the framework-free shared modules all carry over. `solid-js/web` `renderToString` renders `TextInput` and `Tooltip` on the server (needs the `node` export condition); effects, so the popover state, do not run there, as in the other libraries.
-- **Cost of the full catalog:** about 70 percent of the 608 components are thin wrappers that a script from the React source could produce; about 100 are behavioural and need hand ports, tests, stories and docs. Every generator and check keyed to the seven libraries (`check-class-names`, `check-html-tags`, `check-coverage`, `generate-registries`, the example app, the skills) would take an eighth.
+- **Cost of the full catalog:** about 70 percent of the catalog's components are thin wrappers that a script from the React source could produce; about 100 are behavioural and need hand ports, tests, stories and docs. Every generator and check keyed to the seven libraries (`check-class-names`, `check-html-tags`, `check-coverage`, `generate-registries`, the example app, the skills) would take an eighth.
 - **The Web Components route:** a Solid test drove `<lily-tooltip>` and `<lily-text-input>` from the built catalog with `attr:` bindings and the signals toggled the tooltip. The typings (`@lilydesignsystem/web-components-headless/solid`), the `attr:`/`prop:`/`on:` rules and a tested form with a tooltip and a dialog are in the Web Components catalog's index.md and `recipes/solid/` (P20-T2).
 
 Follow-up: tasks.md P20-T2 (a SolidJS recipe for the Web Components catalog, with typings and a tested example).
@@ -114,7 +114,7 @@ Follow-up: tasks.md P20-T2 (a SolidJS recipe for the Web Components catalog, wit
 ## Related topics
 
 - [headless](../headless/index.md) — the markup/ARIA rules every framework obeys, including the rest-props mechanism table
-- [components](../components/index.md) — the canonical 661-component catalog and suffix-to-element mapping each framework implements
+- [components](../components/index.md) — the canonical 674-component catalog and suffix-to-element mapping each framework implements
 - [examples](../examples/index.md) — the styled reference apps, required routes, and copy-pattern target
 - [testing](../testing/index.md) — per-framework vitest / bUnit / Playwright / Storybook coverage
 - [helpers](../helpers/index.md) — the reusable helper packages shipped per framework alongside the headless libraries

@@ -1,7 +1,7 @@
 {
   "name": "Lily Design System",
   "trademark": "Lily™ and Lily Design System™ are trademarks.",
-  "summary": "Free, open-source, headless design system: a canonical catalog of 666 accessible components implemented across ten web frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components — 631 of 666, Alpine.js, and Solid), paired with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.",
+  "summary": "Free, open-source, headless design system: a canonical catalog of 674 accessible components implemented across ten web frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components — 639 of 674, Alpine.js, and Solid), paired with styled example apps and early-stage Swift, Kotlin, and .NET MAUI libraries.",
   "description": "This is the public documentation site. Every link below is a page on this site unless marked otherwise; the github_repository links go to the canonical source monorepo, where the specification, design-principle rules, and every framework implementation actually live.",
   "site": "https://lilydesignsystem.com/",
   "github_repository": "https://github.com/LilyDesignSystem/lily-design-system",

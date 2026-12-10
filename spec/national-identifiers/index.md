@@ -12,7 +12,7 @@ It does **not** cover: the general suffix-to-element mapping and naming patterns
 
 ## Principles and rules
 
-- Each identifier type ships exactly two components: a `{slug}-input` for data entry and a `{slug}-view` for read-only display. 94 types × 2 = 188 components, part of the 661-component canonical catalog, shipped in each catalog's `-headless-identifiers` package since 2026-11-18.
+- Each identifier type ships exactly two components: a `{slug}-input` for data entry and a `{slug}-view` for read-only display. 94 types × 2 = 188 components, part of the 674-component canonical catalog, shipped in each catalog's `-headless-identifiers` package since 2026-11-18.
 - The `-input` variant renders `<input type="text" autocomplete="off">`. Identifiers are sensitive and format-specific, so autofill is suppressed and the type stays `text` (not a numeric or specialized type) to preserve leading zeros, spaces, and check characters.
 - The `-view` variant renders `<span aria-label="…">` so assistive technology announces the identifier's meaning, not just its digits.
 - Components are headless: they carry no locale default, no embedded validation UI, and no hardcoded user-facing strings. The consumer supplies labels and decides whether to run the documented validation.
@@ -126,7 +126,7 @@ check-digit algorithm; the docs say so rather than invent one.
 
 ## Related topics
 
-- [components](../components/index.md) — the canonical 661-component catalog these 92 belong to, and the suffix mapping
+- [components](../components/index.md) — the canonical 674-component catalog these 92 belong to, and the suffix mapping
 - [headless](../headless/index.md) — the markup and behaviour contract `-input`/`-view` components follow
 - [frameworks](../frameworks/index.md) — the seven libraries that implement each component
 - [accessibility](../accessibility/index.md) — the accessible-name requirement the `-view` `aria-label` meets

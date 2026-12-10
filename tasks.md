@@ -583,7 +583,7 @@ autocomplete="off">` / `<span aria-label="…">`), plus real
   | `argentina-codigo-unico-de-identificacion-laboral`                   | Argentina  | Código Único de Identificación Laboral (CUIL) — 2-digit prefix + 8-digit DNI + Modulus-11 check digit                   | Keys obra social (health-insurance fund) registration; large previously-uncovered South American country              |
   | `ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv` | Ukraine    | Реєстраційний номер облікової картки платника податків (РНОКПП) — 10 digits, date-of-birth-encoded + check digit        | Large previously-uncovered Eastern European country                                                                   |
   | `indonesia-nomor-induk-kependudukan`                                 | Indonesia  | Nomor Induk Kependudukan (NIK) — 16 digits, region + date-of-birth + serial, no published check digit                   | Keys BPJS Kesehatan (the national government health-insurance body) registration; world's 4th-most-populous country   |
-  | `prathet-thai-lek-prajam-tua-prachachon`                             | Thailand   | เลขประจำตัวประชาชน (National ID Number) — 13 digits, Modulus-11 check digit                                             | Keys the Universal Coverage Scheme ("Gold Card") national health system; previously-uncovered Southeast Asian country |
+  | `prathet-thai-lek-prajam-tua-prachachon`                             | Thailand   | เลขประจำตัวประชาชน (National ID Number) — 13 digits, Modulus-11 check digit                                              | Keys the Universal Coverage Scheme ("Gold Card") national health system; previously-uncovered Southeast Asian country |
   | `chile-rol-unico-nacional`                                           | Chile      | Rol Único Nacional (RUN) — 7-8 digits + Modulus-11 check digit/letter (0-9 or K)                                        | Keys FONASA (public health insurance) registration; previously-uncovered South American country                       |
   | `misr-al-raqm-al-qawmi`                                              | Egypt      | الرقم القومي (National Number) — 14 digits, century + date-of-birth + governorate + serial + check digit                | First Middle East/North Africa entry; large previously-uncovered country                                              |
 
@@ -3483,3 +3483,42 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       load the ESM-only 8.1.0 unchanged on Node 26 (`require(esm)`), checked first in a scratch install with cheerio and
       css-select 4. html-headless (555 WebdriverIO spec files), html-headless-identifiers (188), html-css-js-examples (13),
       angular-headless (3,078 tests) and angular-headless-identifiers (602) pass. No css-what 6 is left in any lockfile.
+
+## Phase 73 — Antigravity audit of 30 November 2026 (2026-12-10)
+
+From `doc/audits/antigravity.md` (22 defects, P0-1 to P3-4, at `3c7dfa724`; committed in `b12802fb9` with the fixes it
+made in the same pass, and removed once copied here; read it with `git show b12802fb9:doc/audits/antigravity.md`; the theme
+comments that cite its P2-3 refer to that copy). Assessment, 2026-12-10, each item checked on `origin/main`: fixed and still
+fixed are P0-1 (no `CC-BY-NC-SA` in any manifest), P0-2 (the PHI answer in `SECURITY.md`), P0-3 (non-affiliation notices),
+P1-2 (`bin/check-ci-green` reads the jobs), P1-3 (no `aria-query`), P1-7 (`make test` runs `bin/test`), P2-5, P2-7, P2-8 and
+P3-1. P1-6 (no human screen-reader or clinical review) is already P16-T9 and P49-T9 to T12. Open: the items below. Advice: the
+count check first (done), then the smoke test, because a package that does not load is the failure a consumer meets first;
+the architecture decision last, as a written choice rather than a rewrite.
+
+- [x] **P73-T1 Counts outside the files `bin/check-counts` read** (audit P1-5). Done 2026-12-10: the catalog has 674
+      components (486 core, 188 national), but `llms.txt`, `llms.json`, `index.md`, `INSTALL.md`, `COMPARE.md`,
+      `AGENTS/examples.md` and five spec topics said 661, 666 or 608, the site's `llms.*` said Web Components covers 631 of 666
+      (it is 639 of 674: 35 core components are permanently excluded), and `llms.txt` omitted the CECILL-B licence added
+      2026-12-09. All corrected. `bin/check-counts` now also reads `index.md`, `INSTALL.md`, `COMPARE.md` and the
+      architecture, frameworks, components and helpers topics, and matches "N accessible components", "(N entries)" and a
+      count split across a line break; a range ("100–200 components") is exempt. Verify: `bin/check-counts` OK; setting any
+      one of those back to 666 fails it.
+- [ ] **P73-T2 Smoke-test every published npm package** (audit P2-4). `bin/smoke-packages` installs 73 of the 196 published
+      `@lilydesignsystem/*` packages (the nine headless libraries, the nine identifier add-ons and nine pickers in six catalogs).
+      It does not load `search-picker`, `time-zone-picker`, `color-picker`, `picker-bar`, `data-grid`, `kanban-board`,
+      `gantt-chart`, `calendar`, `filter`, `markdown-editor`, `org-editor` or `locale-translations` in any catalog. Add them,
+      generated from `bin/list-helper-packages` so a new helper is covered without an edit. Verify: the script's package count
+      equals the published count; a package with a broken `exports` entry fails it.
+- [ ] **P73-T3 One locale-translations payload, not ten** (audit P2-2). Ten `*-locale-translations` packages each ship the same
+      ~1.7 MB of JSON. Decide, in `spec/helpers`, whether they depend on one framework-neutral package or keep the copies (the
+      copy model keeps each subproject publishable on its own, which the audit's 2.2 acknowledges). Verify: the decision and
+      its reason are in the spec; if shared, `bin/check-package-sizes` shows the drop.
+- [ ] **P73-T4 Decide the copy-sync model at its current size** (audit P2-2). `bin/sync-shared-modules` copies `shared/` into
+      several hundred files, and `DataGrid` and `DateTimePicker` are each written nine or ten times. Record in `spec/tooling`
+      what the copies cost (lines, sync time, drift found by `--check`) against a shared package per runtime, and which one Lily
+      keeps. No code change until the decision is made. Verify: the measured numbers and the decision are in the spec.
+- [ ] **P73-T5 The one-time publishing setup outside the repository** (audit P1-1, needs the maintainer). Confirm the
+      `production` environment has required reviewers, that npm Trusted Publishing is bound to `publish.yml` and `production`
+      for the `@lilydesignsystem` scope, that the nuget.org policy names the same environment, and that no long-lived
+      `NPM_TOKEN` remains. Verify: `gh api repos/LilyDesignSystem/lily-design-system/environments/production` lists reviewers;
+      the npm and NuGet settings pages show the bindings; `gh secret list` has no `NPM_TOKEN`.

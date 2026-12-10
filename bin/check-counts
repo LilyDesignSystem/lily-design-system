@@ -29,7 +29,7 @@ const helpers = ["svelte", "react", "vue", "angular", "html", "web-components", 
     .reduce((a, b) => a + b, 0);
 
 const RULES = [
-    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component catalog)|catalog of (\d+) components|"component_count":\s*(\d+)/g },
+    { name: "components", want: components, re: /(?<![\w-])(\d+)(?: components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },
     { name: "core components", want: components - national, re: /(\d+) core components/g },
     { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)/g },
     { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) `themes\/`/g },
@@ -43,6 +43,14 @@ const files = [
     "llms.json",
     "lilydesignsystem.github.io/static/llms.txt",
     "lilydesignsystem.github.io/static/llms.json",
+    // Entry points a person or an agent reads first (tasks.md P73-T1).
+    "index.md",
+    "INSTALL.md",
+    "COMPARE.md",
+    "spec/architecture/index.md",
+    "spec/frameworks/index.md",
+    "spec/components/index.md",
+    "spec/helpers/index.md",
     ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
 ];
 const DATED = /\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s–-]+20\d\d\b/i;
@@ -53,13 +61,15 @@ for (const file of files) {
         .forEach((line, i) => {
             for (const rule of RULES) {
                 for (const m of line.matchAll(rule.re)) {
-                    const n = Number(m[1] ?? m[2] ?? m[3]);
+                    const n = Number(m.slice(1).find((g) => g !== undefined));
                     if (n === rule.want) continue;
                     // A count just after a date is a dated record of what was true then.
                     if (DATED.test(line.slice(Math.max(0, m.index - 90), m.index))) continue;
                     if (rule.name === "components" && n < 100) continue;
                     const before = line.slice(Math.max(0, m.index - 12), m.index);
                     if (/\b\d+\s*(?:of|\/)\s*$/.test(before)) continue;
+                    // A range ("100–200 components") is a size in general, not this catalog.
+                    if (/\d\s*[–-]\s*$/.test(before)) continue;
                     if (rule.name === "components" && /(?:core|national|identifier)\s*$/.test(before)) continue;
                     if (rule.name === "components" && /^ (?:core|national)/.test(line.slice(m.index + String(n).length))) continue;
                     failures.push(`${file}:${i + 1}: "${m[0]}" says ${n} ${rule.name}; the repository has ${rule.want}`);

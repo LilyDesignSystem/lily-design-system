@@ -87,7 +87,7 @@ Batteries-included web examples that demonstrate components in real apps:
 - [Solid examples](lily-design-system-solid-examples)
 - Native mobile examples: [Swift examples](lily-design-system-swift-examples), [.NET MAUI examples](lily-design-system-maui-examples)
 
-Headless versions if you want to use components with all your own styles (each ships the 478 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
+Headless versions if you want to use components with all your own styles (each ships the 486 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
 
 - [HTML headless](lily-design-system-html-headless)
 - [Svelte headless](lily-design-system-svelte-headless)
@@ -98,7 +98,7 @@ Headless versions if you want to use components with all your own styles (each s
 - [Nunjucks headless](lily-design-system-nunjucks-headless)
 - [Solid headless](lily-design-system-solid-headless)
 - [Web Components headless](lily-design-system-web-components-headless) — at its full achievable scope (631 of 666; the remaining 35 are permanently excluded, not backlog)
-- [Alpine.js headless](lily-design-system-alpine-headless) — all 666 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
+- [Alpine.js headless](lily-design-system-alpine-headless) — all 674 components as annotated HTML snippets plus one Alpine plugin (`@lilydesignsystem/alpine-headless`), with its own [example app](lily-design-system-alpine-examples) and six helpers: the data grid, kanban board, calendar, Gantt chart, Markdown editor and Org editor
 - Native mobile libraries (early-stage clinical/core subset): [Swift](lily-design-system-swift), [Kotlin](lily-design-system-kotlin), [.NET MAUI](lily-design-system-maui)
 
 ## Helpers
@@ -317,7 +317,7 @@ The theme-picker helper loads them at runtime.
 
 ## Components
 
-The canonical catalog is [components.tsv](components.tsv) — 666 components. Each
+The canonical catalog is [components.tsv](components.tsv) — 674 components. Each
 slug below links to the per-component documentation.
 
 - [accordion-checkbox](components/accordion-checkbox): a checkbox option that reveals an accordion panel when checked

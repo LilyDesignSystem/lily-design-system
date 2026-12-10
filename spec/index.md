@@ -151,8 +151,8 @@ The repository root holds the canonical catalog and tools
 (`components.tsv`, `css-style-sheet-template.css`, `bin/`, `spec/`,
 `AGENTS/*.md`, `themes/`); 225 implementation subprojects hang off it —
 8 full-catalog headless libraries (Solid since 2026-11-17), 1 headless library at its full
-achievable scope (Web Components, 626/661), 1 Alpine.js headless library
-(661/661 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
+achievable scope (Web Components, 639/674), 1 Alpine.js headless library
+(674/674 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
 486 core components while its 188 national personal identifier components are a separate add-on package (10
 `-headless-identifiers` subprojects; [spec/headless-identifiers](headless-identifiers/index.md)), 9 web example apps (Solid
 since 2026-11-18; plus Swift and .NET MAUI native example apps) and 196 helper packages, one top-level

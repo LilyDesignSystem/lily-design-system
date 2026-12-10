@@ -113,7 +113,7 @@ Written for someone deciding, not someone already convinced.
 - **Not every helper or native package is on a registry yet** (all ten web
   headless libraries are published on npm/NuGet; the six Alpine helpers and
   .NET MAUI packages remain unpublished). See [INSTALL.md](INSTALL.md).
-- **Breadth outruns depth.** 666 components is more surface than one person plus
+- **Breadth outruns depth.** 674 components is more surface than one person plus
   machine gates can exercise the way production does. Point-in-time verification
   snapshots are labelled as such in [spec/index.md](spec/index.md) §11.4.
 - **No design tooling.** No Figma library, no token pipeline, no design-to-code

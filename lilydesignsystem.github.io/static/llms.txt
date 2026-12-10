@@ -1,8 +1,8 @@
 # Lily Design System™
 
-> Free, open-source, headless design system: a canonical catalog of 666
+> Free, open-source, headless design system: a canonical catalog of 674
 > accessible components implemented across ten web frameworks (HTML, Svelte,
-> React, Vue, Angular, Blazor, Nunjucks, Web Components — 631 of 666, Alpine.js,
+> React, Vue, Angular, Blazor, Nunjucks, Web Components — 639 of 674, Alpine.js,
 > and Solid), paired with styled example apps and early-stage Swift, Kotlin, and
 > .NET MAUI libraries.
 
