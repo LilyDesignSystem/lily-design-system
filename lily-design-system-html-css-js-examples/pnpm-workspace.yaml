@@ -9,6 +9,8 @@ allowBuilds:
 # GHSA-symlink-path-traversal alert has no first_patched_version at
 # all -- an unresolved upstream gap, not something a pin can fix.
 overrides:
+  # GHSA-2xp8-p559-r942 (2026-12-10): css-select 4 and 5 pin css-what 6, which has no fix; they load 8.1.0 unchanged on Node 26.
+  "css-what@6": "8.1.0"
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
   "glob@>=13.0.5 <14.0.6": "^14.0.6"

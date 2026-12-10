@@ -9,6 +9,8 @@ allowBuilds:
 # the only thing sockjs uses -- is stable across the 8-11 line, so
 # overriding straight to the patched major is safe.
 overrides:
+  # GHSA-2xp8-p559-r942 (2026-12-10): css-select 4 and 5 pin css-what 6, which has no fix; they load 8.1.0 unchanged on Node 26.
+  "css-what@6": "8.1.0"
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
   "terser@>=5.0.0 <5.51.3": "^5.51.4"
   "http-proxy-middleware@>=4.0.0-beta.0 <4.2.1": "^4.2.1"
