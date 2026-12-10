@@ -208,6 +208,35 @@ describe("setupOverflowNavigation", () => {
         expect(document.activeElement).toBe(button);
     });
 
+    test("resizes before the next frame re-measure once, and a frame after dispose does nothing", () => {
+        const frames: FrameRequestCallback[] = [];
+        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));
+        const { root, moreList } = build();
+        const nav = setupOverflowNavigation(root)!;
+        width = 200;
+        for (const cb of callbacks) cb();
+        for (const cb of callbacks) cb(); // a second resize in the same frame
+        expect(frames.length).toBe(1);
+        expect(moreList.children.length).toBe(0); // nothing moves until the frame
+        frames.shift()!(0);
+        expect(moreList.children.length).toBe(4);
+        width = 1000;
+        for (const cb of callbacks) cb();
+        nav.dispose();
+        width = 200; // were the late frame to re-measure, four items would move again
+        frames.shift()!(0);
+        expect(moreList.children.length).toBe(0);
+    });
+
+    test("no requestAnimationFrame: the observer re-measures at once", () => {
+        vi.stubGlobal("requestAnimationFrame", undefined);
+        const { root, moreList } = build();
+        setupOverflowNavigation(root);
+        width = 200;
+        for (const cb of callbacks) cb();
+        expect(moreList.children.length).toBe(4);
+    });
+
     test("no ResizeObserver: nothing breaks and links stay in place", () => {
         vi.stubGlobal("ResizeObserver", undefined);
         const { root, moreList, more } = build();
