@@ -3473,3 +3473,9 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       the opened-widget threshold computed over the whole catalog. Verify: five comparable runs, the union of cases unchanged.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
+- [ ] **P72-T18 css-what 6.2.2 under css-select 4 and 5** (Dependabot, GHSA-2xp8-p559-r942, medium: deeply nested selectors
+      overflow the parser stack). 2026-12-10: every css-what 8.x copy moved to 8.1.0 (23 lockfiles); 6.2.2 is left in
+      `angular-headless`, `angular-headless-identifiers`, `html-headless`, `html-headless-identifiers` and
+      `html-css-js-examples`, pulled by dev tooling's `css-select` 4 or 5, and 6.x has no fix. Move the parent tool to a
+      release that uses css-select 7, or override css-what to 8.1.0 only if that css-select still loads it. Verify: no open
+      css-what alert, and those packages' tests pass.
