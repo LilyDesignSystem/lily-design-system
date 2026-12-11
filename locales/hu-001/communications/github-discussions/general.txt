@@ -1,0 +1,22 @@
+Köszönj, és meséld el, mit építesz
+
+Üdvözlünk a Lily Design System™ beszélgetéseinek General kategóriájában. Ez a hely a bemutatkozásoké, a felhasználási eseteké, a véleményeké és mindené, ami nem fér bele más kategóriába.
+
+Kezdem én. Joel vagyok, én tartom karban a Lilyt. Azért kezdtem el, mert egyetlen olyan akadálymentes, stílus nélküli komponenskészletet szerettem volna, amelyet bármely keretrendszerben használhatok, és bármilyen vizuális arculatba öltöztethetek, egy közszolgáltatástól egy termék irányítópultjáig.
+
+## Te jössz
+
+Mit építesz, és miért nézted meg hozzá a Lilyt? Egy-két mondat bőven elég.
+
+## Hová tartoznak a többi témák
+
+- **Q&A**: kérdések a Lily használatáról
+- **Ideas**: javasolt változtatások és új komponensek
+- **Show and tell**: amit a Lilyvel építettél
+- **Issues**: hibák, itt: https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Kérlek, tartsd be a [magatartási kódexet](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Köszönöm, hogy benéztél. Az első hozzászólásokra én magam válaszolok.
+
+A Lily™ és a Lily Design System™ védjegyek.

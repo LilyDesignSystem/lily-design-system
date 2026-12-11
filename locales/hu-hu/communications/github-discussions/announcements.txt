@@ -1,0 +1,33 @@
+Üdvözlünk a Lily Design System beszélgetéseiben
+
+Megnyíltak a beszélgetések (Discussions) a Lily Design System™ számára. Ez egy ingyenes, nyílt forráskódú dizájnrendszer: stílus nélküli, akadálymentes komponensek szemantikus HTML-lel, ARIA-val és billentyűzetes működéssel, minden vizuális döntést rád bízva. Itt kérdezhetsz, ötleteket javasolhatsz, és megmutathatod, amit építesz, anélkül hogy issue-t nyitnál.
+
+## Mit jelent ez számodra
+
+- Megkérdezheted, hogyan kell használni a Lilyt, és olyan választ kaphatsz, amelyet a következő ember is megtalál.
+- Javasolhatsz egy változtatást, mielőtt bárki kódot írna, és láthatod, mit gondolnak róla mások.
+- Megmutathatod, mit építettél a Lilyvel, és láthatod, mit építettek mások.
+
+## Hol tartunk
+
+A Lily még az 1.0-s verzió előtt áll. A headless csomagok 0.x verziókban érhetők el az npm-en és a NuGeten, ezért az 1.0 előtt számíts visszafelé nem kompatibilis változásokra. A komponenseknek vannak automatizált billentyűzetes és ARIA-tesztjei, de képernyőolvasós tesztelést még nem rögzítettünk; a [képernyőolvasó-mátrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) mutatja, mi üres még.
+
+## Hová mivel
+
+- **Q&A**: kérdések a Lily használatáról. Jelöld meg válaszként azt a választ, amely megoldja a kérdést.
+- **Ideas**: javasolt változtatások és új komponensek, abból a problémából kiindulva, amelyet megoldanak.
+- **Polls**: szavazásra bocsátott kérdések.
+- **Show and tell**: amit a Lilyvel építettél.
+- **General**: bemutatkozások és minden más.
+- **Issues**: hibák és hiányosságok, itt: https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Biztonsági bejelentések**: bizalmasan, a [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) leírása szerint, soha nem a beszélgetésekben.
+
+Itt mindenki betartja a [magatartási kódexet](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Ha szeretnél hozzájárulni, kezdd a [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md) fájllal.
+
+## Egy dolog, amit most megtehetsz
+
+Válaszolj alább azzal az egy dologgal, ami ma visszatart attól, hogy a Lilyt használd. Egy konkrét ellenvetés a leghasznosabb, amit ennek a projektnek adhatsz.
+
+Dokumentáció és a teljes komponenskatalógus: https://lilydesignsystem.com/
+
+A Lily™ és a Lily Design System™ védjegyek.

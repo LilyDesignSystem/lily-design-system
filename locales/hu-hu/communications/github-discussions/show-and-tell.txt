@@ -1,0 +1,28 @@
+Mutasd meg, mit építettél a Lilyvel
+
+Ez a kategória arra szolgál, hogy megoszd, mit készítettél a Lily Design System™ segítségével: alkalmazást, témát, integrációt egy másik keretrendszerrel, oktatóanyagot vagy kísérletet. Akár kész, akár nem, itt szívesen látjuk.
+
+## Hogyan oszd meg
+
+Másold be ezeket a címsorokat egy új beszélgetésbe, és töltsd ki őket.
+
+- **Mi ez**: egy mondat.
+- **Miért készítetted**: két-három mondat.
+- **Valami, amit megnézhetünk**: képernyőkép, rövid kódrészlet vagy egy demó linkje.
+- **Hogyan lehet kipróbálni**: néhány lépés vagy egy link.
+- **Mi volt nehéz vagy meglepő**: egy dolog.
+- **Mit szeretnél cserébe**: visszajelzést, közreműködőket vagy mások példáit.
+
+## Az én példám
+
+**Mi ez**: a Lily példaalkalmazásai, keretrendszerenként egy, amelyek mindegyike minden komponenst bemutat egy teljes stíluslappal.
+
+**Miért készítettem**: a headless komponensekhez nem tartozik CSS, így önmagukban egyszerű HTML-nek látszanak. A példaalkalmazások megmutatják, hogyan néznek ki valódi stílusokkal, valódi interaktivitással és működő oldalkerettel, hogy megítélhesd a Lilyt, mielőtt elköteleződnél mellette.
+
+**Hogyan lehet kipróbálni**: nyisd meg a https://lilydesignsystem.com/examples/ oldalt, és válassz keretrendszert. Minden komponensnek saját oldala van élő demóval és a hozzá tartozó kóddal.
+
+**Mi volt nehéz**: elérni, hogy ugyanaz a komponens kilenc keretrendszerben ugyanúgy viselkedjen. Minden alkalmazás forráskódja a tárolóban van: https://github.com/LilyDesignSystem/lily-design-system
+
+**Mit szeretnék cserébe**: mutasd meg a tiédet. Bármi, amit a Lilyvel építettek, akármilyen kicsi, segít a következő embernek látni, mi lehetséges.
+
+A Lily™ és a Lily Design System™ védjegyek.

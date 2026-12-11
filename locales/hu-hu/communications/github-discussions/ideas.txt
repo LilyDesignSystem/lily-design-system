@@ -1,0 +1,39 @@
+Hogyan javasolj ötletet a Lilyhez
+
+Ez a kategória a Lily Design System™ javasolt változtatásainak szól: új komponens, hiányzó prop, téma, segédcsomag vagy irányváltás. Minden ötletet külön beszélgetésben indíts, és a problémából indulj ki, ne a megoldásból. Probléma nélküli megoldást nehéz megítélni.
+
+## Hogyan javasolj ötletet
+
+Másold be ezeket a címsorokat egy új beszélgetésbe, és töltsd ki őket.
+
+### Probléma
+
+Mi nehéz vagy lehetetlen ma, kinek és mikor? Egy-két mondat.
+
+### Javaslat
+
+Mit változtatnál meg? Egy rövid lista is megfelel, ha több része van. Ha komponensről van szó, melyik meglévő Lily-komponens áll hozzá a legközelebb, és miben különbözik a tiéd?
+
+### Alternatívák
+
+Mit csinálsz ma helyette, akár azt is, hogy semmit? Elvisz már az út nagy részén egy másik komponens, meglévő komponensek kombinációja vagy a saját CSS-ed?
+
+### Költségek
+
+Mibe kerülne? Például: egy újabb prop, amelyet minden keretrendszerbe át kell vinni, egy visszafelé nem kompatibilis változás, egy új, a felhasználók számára látható szöveg vagy több tesztelnivaló.
+
+### Nyitott kérdések
+
+Mit szeretnél, hogy az olvasók elmondjanak? Például: „Ez megoldaná a te esetedet?”
+
+## Amit a Lily nem vállal
+
+Néhány dolog szándékosan kívül esik a kereteken: a headless komponensekbe csomagolt stíluslapok, betűtípusok vagy ikonok; CSS-keretrendszertől való függés; adatlekérés, útvonalkezelés vagy adattárolás; és a kódba égetett angol szöveg. Az ezek valamelyikét igénylő ötleteket valószínűleg nem fogadjuk el, de az az ötlet, amely ugyanazt a problémát másképp oldja meg, szívesen látott.
+
+## Mi történik ezután
+
+Minden ötletet elolvasunk. Az elfogadott ötletből számozott feladat lesz a [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) fájlban vagy egy issue, amelyre a beszélgetés hivatkozik. Egy ötlet közzététele nem ígéret arra, hogy meg is valósul.
+
+Ha válaszolnál a Lily már meglévő nyitott tervezési kérdéseinek valamelyikére, nézd meg az [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md) fájlt.
+
+A Lily™ és a Lily Design System™ védjegyek.

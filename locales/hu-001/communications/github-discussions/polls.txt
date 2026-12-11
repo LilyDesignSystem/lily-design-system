@@ -1,0 +1,17 @@
+Miből szeretnél többet a Lilyben?
+
+Ez a szavazás segít eldönteni, mely funkciók készüljenek el először. Az eredmény tájékoztató jellegű: a legtöbb szavazatot kapott lehetőséggel kezdünk, hacsak a hozzászólások nem adnak nyomós okot arra, hogy másként tegyünk. Nincs lezárási dátum; az első tesztkör azt az eredményt használja, amely az indulásakor áll.
+
+Arra az egy lehetőségre szavazz, amelyet a legtöbbet használsz, vagy amelyet a felhasználóid többsége használ. Ha tudod, írd meg egy hozzászólásban, miért: magad is használsz-e képernyőolvasót, tesztelsz-e vele, vagy a felhasználóid adataiból tudod-e.
+
+Miből szeretnél többet a Lilyben?
+
+Lehetőségek:
+
+- Funkciók, például új komponensek
+- Platformok, például új rendszerek a React, a Vue, a Svelte stb. mellett
+- Akadálymentesség, például ARIA, használhatóság, észszerű alkalmazkodás stb.
+- Nyelvi és területi beállítások, például több nyelv és földrajzi régió
+- Témák, például több színválasztás
+- Példák
+- Oktatóanyagok

@@ -1,0 +1,57 @@
+Hogyan tegyél fel kérdést a Lilyről
+
+Ez a kategória a Lily Design System™ használatával kapcsolatos kérdéseknek szól. Beszélgetésenként egy kérdést tegyél fel, és ha egy válasz megoldja, jelöld meg azt válaszként, hogy a következő ember is megtalálja.
+
+A hibák helye az [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), nem ez. Ha a Lily olyasmit csinál, amit a dokumentációja szerint nem kellene, az hiba.
+
+## Mielőtt kérdezel
+
+- Keresd meg ugyanezt a kérdést a beszélgetésekben és az Issues között.
+- Nézd meg a komponens oldalát a https://lilydesignsystem.com/components/ címen a propjai, a billentyűzetes működése és az ARIA miatt.
+
+## Ellenőrzőlista egy jó kérdéshez
+
+Másold be ezeket a címsorokat egy új beszélgetésbe, és töltsd ki őket.
+
+### Cél
+
+Mit próbálsz elérni, egy mondatban?
+
+### Amit kipróbáltam
+
+Mit csináltál, sorrendben?
+
+### Várt eredmény
+
+Mire számítottál?
+
+### Tényleges eredmény
+
+Mi történt helyette? A hibaüzenet pontos szövegét kódblokkba illeszd be, ne képernyőképként.
+
+### Környezet
+
+- Lily-csomag és verzió, például `@lilydesignsystem/svelte-headless` és a lockfile-odban szereplő verzió
+- Keretrendszer és verzió
+- Böngésző és operációs rendszer
+- Képernyőolvasó és verzió, ha a kérdés arról szól
+
+### Minimális példa
+
+A legrövidebb kód, amely megmutatja a problémát, elkerített kódblokkban:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Mindenből, amit beillesztesz, távolítsd el a titkokat, tokeneket és személyes adatokat.
+
+## Kérlek, kérdezz konkrétan
+
+„Hogyan adhatok akadálymentes nevet egy csak ikont tartalmazó gombnak Reactben?” választ kap. A „Segítség” nem.
+
+A Lily™ és a Lily Design System™ védjegyek.
