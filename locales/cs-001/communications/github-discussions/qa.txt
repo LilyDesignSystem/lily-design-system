@@ -1,0 +1,57 @@
+Jak položit otázku k Lily
+
+Tato kategorie je pro otázky k používání Lily Design System™. V každé diskusi položte jednu otázku, a když ji některá odpověď vyřeší, označte ji jako odpověď, aby ji našel i další člověk.
+
+Chyby patří do [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ne sem. Pokud Lily dělá něco, co by podle své dokumentace dělat neměla, je to chyba.
+
+## Než se zeptáte
+
+- Vyhledejte stejnou otázku v diskusích a v Issues.
+- Podívejte se na stránku komponenty na https://lilydesignsystem.com/components/, kde najdete její props, ovládání z klávesnice a ARIA.
+
+## Kontrolní seznam pro dobrou otázku
+
+Zkopírujte tyto nadpisy do nové diskuse a vyplňte je.
+
+### Cíl
+
+Čeho se snažíte dosáhnout, jednou větou?
+
+### Co už bylo vyzkoušeno
+
+Co jste udělali, popořadě?
+
+### Očekávaný výsledek
+
+Co jste čekali, že se stane?
+
+### Skutečný výsledek
+
+Co se stalo místo toho? Vložte přesný text chyby do bloku kódu, ne jako snímek obrazovky.
+
+### Prostředí
+
+- Balíček Lily a jeho verze, například `@lilydesignsystem/svelte-headless` a verze ve vašem lockfile
+- Framework a jeho verze
+- Prohlížeč a operační systém
+- Čtečka obrazovky a její verze, pokud se otázka týká jí
+
+### Minimální příklad
+
+Nejmenší kód, který problém ukazuje, v ohraničeném bloku kódu:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Ze všeho, co vkládáte, odstraňte tajné údaje, tokeny a osobní údaje.
+
+## Ptejte se prosím konkrétně
+
+„Jak v Reactu dát tlačítku jen s ikonou přístupný název?“ dostane odpověď. „Pomoc“ ne.
+
+Lily™ a Lily Design System™ jsou ochranné známky.

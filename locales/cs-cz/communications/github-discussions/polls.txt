@@ -1,0 +1,17 @@
+Čeho chcete v Lily víc?
+
+Tato anketa pomáhá rozhodnout, které funkce vzniknou jako první. Výsledek je doporučující: správce začne možností s nejvíce hlasy, pokud komentáře nepřinesou pádný důvod postupovat jinak. Anketa nemá datum uzavření; první kolo testování použije výsledek takový, jaký bude v době svého zahájení.
+
+Hlasujte prosím pro tu jednu možnost, kterou používáte nejvíc nebo kterou používá většina vašich uživatelů. Pokud můžete, napište do komentáře proč: zda čtečku obrazovky sami používáte, testujete s ní, nebo to víte z dat svých uživatelů.
+
+Čeho chcete v Lily víc?
+
+Možnosti:
+
+- Funkce, například nové komponenty
+- Platformy, například nové systémy vedle React, Vue, Svelte atd.
+- Přístupnost, například ARIA, použitelnost, přiměřené úpravy atd.
+- Lokalizace, například další jazyky a zeměpisné oblasti
+- Motivy, například víc barevných možností
+- Příklady
+- Návody

@@ -1,0 +1,39 @@
+Jak navrhnout nápad pro Lily
+
+Tato kategorie je pro navrhované změny Lily Design System™: novou komponentu, chybějící prop, motiv, pomocný balíček nebo změnu směru. Každý nápad prosím začněte v samostatné diskusi a vycházejte z problému, ne z řešení. Řešení bez problému se těžko posuzuje.
+
+## Jak navrhnout nápad
+
+Zkopírujte tyto nadpisy do nové diskuse a vyplňte je.
+
+### Problém
+
+Co je dnes obtížné nebo nemožné, pro koho a kdy? Jedna nebo dvě věty.
+
+### Návrh
+
+Co byste změnili? Pokud má návrh více částí, stačí krátký seznam. Pokud jde o komponentu, která existující komponenta Lily je jí nejblíž a čím se ta vaše liší?
+
+### Alternativy
+
+Co děláte dnes místo toho, včetně toho, že neděláte nic? Dostane vás většinu cesty už jiná komponenta, kombinace existujících komponent nebo vaše vlastní CSS?
+
+### Náklady
+
+Co by to stálo? Například: další prop, který je třeba převést do každého frameworku, nekompatibilní změnu, nový text zobrazovaný uživatelům nebo víc testování.
+
+### Otevřené otázky
+
+Co chcete, aby vám čtenáři řekli? Například: „Vyřešilo by to váš případ?“
+
+## Co Lily nepřevezme
+
+Některé věci jsou záměrně mimo rozsah: přibalené styly, písma nebo ikony v headless komponentách; závislost na CSS frameworku; načítání dat, směrování nebo ukládání dat; a natvrdo zapsaný anglický text. Nápady, které něco z toho potřebují, budou přijaty jen stěží, ale nápad, který stejný problém řeší jinak, je vítán.
+
+## Co bude dál
+
+Správce čte každý nápad. Přijatý nápad se stane očíslovaným úkolem v [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) nebo issue, na které diskuse odkazuje. Zveřejnění nápadu neznamená slib, že bude realizován.
+
+Pokud chcete odpovědět na některou z otevřených designových otázek, které Lily už má, podívejte se do [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ a Lily Design System™ jsou ochranné známky.
