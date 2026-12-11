@@ -1,0 +1,39 @@
+Kif tissuġġerixxu idea għal Lily
+
+Din il-kategorija hija għal bidliet proposti għal Lily Design System™: komponent ġdid, prop nieqes, tema, helper, jew bidla fid-direzzjoni. Jekk jogħġobkom, ibdew kull idea f'diskussjoni għaliha, u ibdew mill-problema, mhux mis-soluzzjoni. Soluzzjoni mingħajr problema hija diffiċli biex tiġi ġġudikata.
+
+## Kif tissuġġerixxu idea
+
+Ikkopjaw dawn l-intestaturi f'diskussjoni ġdida u imlewhom.
+
+### Problema
+
+X'inhu diffiċli jew impossibbli llum, għal min, u meta? Sentenza jew tnejn.
+
+### Proposta
+
+X'tibdlu? Lista qasira hija tajba jekk għandha partijiet. Jekk hija komponent, liema komponent eżistenti ta' Lily huwa l-eqreb, u kif huwa differenti tagħkom?
+
+### Alternattivi
+
+X'tagħmlu llum minflok, inkluż li ma tagħmlu xejn? Komponent ieħor, taħlita ta' komponenti eżistenti, jew is-CSS tagħkom diġà jwassalkom il-biċċa l-kbira tat-triq?
+
+### Spejjeż
+
+X'tiswa? Pereżempju: prop ieħor li jrid jinġarr f'kull framework, bidla mhux kompatibbli, test ġdid li jarawh l-utenti, jew aktar x'tittestja.
+
+### Mistoqsijiet miftuħa
+
+X'tixtiequ li l-qarrejja jgħidulkom? Pereżempju: "Dan isolvi l-każ tagħkom?"
+
+## Dak li Lily mhux se jieħu fuqu
+
+Xi affarijiet huma barra mill-ambitu apposta: stylesheets, fonts jew ikoni inklużi fil-komponenti headless; dipendenza fuq framework tas-CSS; il-ġbir tad-dejta, ir-routing jew il-persistenza; u test bl-Ingliż miktub fil-kodiċi. Ideat li jeħtieġu waħda minn dawn x'aktarx ma jiġux aċċettati, iżda idea li ssolvi l-istess problema b'mod ieħor hija milqugħa.
+
+## X'jiġri wara
+
+Kull idea tinqara. Idea aċċettata ssir kompitu numerat f'[tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) jew issue, b'link mid-diskussjoni. Li tippubblikaw idea mhuwiex wegħda li se tinbena.
+
+Jekk tixtiequ twieġbu waħda mill-mistoqsijiet tad-disinn miftuħa li Lily diġà għandu, araw [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ u Lily Design System™ huma trademarks.

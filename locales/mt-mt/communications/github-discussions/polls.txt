@@ -1,0 +1,17 @@
+Minn xiex tixtiequ aktar f'Lily?
+
+Dan il-poll jgħin biex jiġi deċiż liema karatteristiċi jinħolqu l-ewwel. Ir-riżultat huwa ta' parir: il-ħidma tibda bl-għażla bl-aktar voti, sakemm il-kummenti ma jagħtux raġuni qawwija biex isir mod ieħor. M'hemmx data tal-għeluq; l-ewwel rawnd ta' ttestjar se juża r-riżultat kif ikun meta jibda.
+
+Jekk jogħġobkom ivvutaw għall-għażla waħda li tużaw l-aktar, jew li jużaw il-biċċa l-kbira tal-utenti tagħkom. Jekk tistgħu, għidu għaliex f'kumment: jekk tużaw qarrej tal-iskrin intom stess, jekk tittestjaw bih, jew jekk tafu dan mid-dejta tal-utenti tagħkom.
+
+Minn xiex tixtiequ aktar f'Lily?
+
+Għażliet:
+
+- Karatteristiċi, bħal komponenti ġodda
+- Pjattaformi, bħal sistemi ġodda flimkien ma' React, Vue, Svelte, eċċ.
+- Aċċessibbiltà, bħal ARIA, użabbiltà, akkomodazzjonijiet raġonevoli, eċċ.
+- Lokalitajiet, bħal aktar lingwi u reġjuni ġeografiċi
+- Temi, bħal aktar għażliet ta' kuluri
+- Eżempji
+- Tutorials

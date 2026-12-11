@@ -1,0 +1,33 @@
+Merħba fid-Diskussjonijiet ta' Lily Design System
+
+Id-Diskussjonijiet (Discussions) issa huma miftuħa għal Lily Design System™, sistema tad-disinn b'xejn u open source: komponenti mingħajr stil u aċċessibbli, b'HTML semantiku, ARIA u mġiba tat-tastiera, b'kull deċiżjoni viżiva titħalla f'idejkom. Dan huwa l-post fejn tistgħu tistaqsu mistoqsijiet, tipproponu ideat u taqsmu dak li qed tibnu, mingħajr ma tiftħu issue.
+
+## Xi jfisser dan għalikom
+
+- Tistgħu tistaqsu kif tużaw Lily u tiksbu tweġiba li l-persuna li jmiss tkun tista' ssib ukoll.
+- Tistgħu tissuġġerixxu bidla qabel ma xi ħadd jikteb il-kodiċi, u taraw x'jaħsbu oħrajn dwarha.
+- Tistgħu turu dak li bnejtu b'Lily, u taraw x'bnew oħrajn.
+
+## Fejn qegħdin
+
+Lily għadu qabel il-verżjoni 1.0. Il-pakketti headless jinsabu fuq npm u NuGet f'verżjonijiet 0.x, għalhekk stennew bidliet li mhumiex kompatibbli qabel il-1.0. Il-komponenti għandhom testijiet awtomatiċi tat-tastiera u tal-ARIA, iżda għadu ma ġie rreġistrat l-ebda ttestjar b'qarrej tal-iskrin; il-[matriċi tal-qarrejja tal-iskrin](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) turi x'għadu vojt.
+
+## Fejn tmorru għal xiex
+
+- **Q&A**: mistoqsijiet dwar l-użu ta' Lily. Immarkaw bħala t-tweġiba r-risposta li ssolvi l-mistoqsija.
+- **Ideas**: bidliet proposti u komponenti ġodda, billi tibdew mill-problema li jsolvu.
+- **Polls**: mistoqsijiet imressqa għall-vot.
+- **Show and tell**: affarijiet li bnejtu b'Lily.
+- **General**: introduzzjonijiet u kull ħaġa oħra.
+- **Issues**: bugs u difetti, fuq https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Rapporti tas-sigurtà**: privatament, kif deskritt f'[SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), qatt fid-Diskussjonijiet.
+
+Kulħadd hawn isegwi l-[kodiċi ta' kondotta](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Jekk tixtiequ tikkontribwixxu, ibdew b'[CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Ħaġa waħda li tistgħu tagħmlu issa
+
+Wieġbu hawn taħt bil-ħaġa waħda li llum iżżommkom milli tadottaw Lily. Oġġezzjoni speċifika hija l-aktar ħaġa utli li tistgħu tagħtu lil dan il-proġett.
+
+Dokumentazzjoni u l-katalgu sħiħ tal-komponenti: https://lilydesignsystem.com/
+
+Lily™ u Lily Design System™ huma trademarks.

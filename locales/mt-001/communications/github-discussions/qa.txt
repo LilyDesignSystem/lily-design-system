@@ -1,0 +1,57 @@
+Kif tistaqsu mistoqsija dwar Lily
+
+Din il-kategorija hija għal mistoqsijiet dwar l-użu ta' Lily Design System™. Staqsu mistoqsija waħda f'kull diskussjoni, u meta risposta ssolviha, immarkawha bħala t-tweġiba biex il-persuna li jmiss issibha.
+
+Il-bugs imorru f'[Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), mhux hawn. Jekk Lily jagħmel xi ħaġa li d-dokumentazzjoni tiegħu tgħid li m'għandux jagħmel, dak huwa bug.
+
+## Qabel ma tistaqsu
+
+- Fittxu l-istess mistoqsija fid-Diskussjonijiet u f'Issues.
+- Iċċekkjaw il-paġna tal-komponent fuq https://lilydesignsystem.com/components/ għall-props, l-imġiba tat-tastiera u l-ARIA tiegħu.
+
+## Lista ta' kontroll għal mistoqsija tajba
+
+Ikkopjaw dawn l-intestaturi f'diskussjoni ġdida u imlewhom.
+
+### Għan
+
+X'qed tippruvaw tagħmlu, f'sentenza waħda?
+
+### X'ippruvajt
+
+X'għamiltu, bl-ordni?
+
+### Mistenni
+
+X'stennejtu li jiġri?
+
+### Attwali
+
+X'ġara minflok? Waħħlu t-test eżatt tal-iżball f'blokk tal-kodiċi, mhux f'screenshot.
+
+### Ambjent
+
+- Il-pakkett ta' Lily u l-verżjoni, pereżempju `@lilydesignsystem/svelte-headless` u l-verżjoni fil-lockfile tagħkom
+- Il-framework u l-verżjoni
+- Il-browser u s-sistema operattiva
+- Il-qarrej tal-iskrin u l-verżjoni, jekk il-mistoqsija hija dwaru
+
+### Eżempju minimu
+
+L-iżgħar kodiċi li juri l-problema, f'blokk tal-kodiċi magħluq:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Neħħu s-sigrieti, it-tokens u d-dejta personali minn kull ħaġa li twaħħlu.
+
+## Jekk jogħġobkom, żommu l-mistoqsijiet speċifiċi
+
+"Kif nagħti isem aċċessibbli lil buttuna b'ikona biss f'React?" tieħu tweġiba. "Għajnuna" ma teħux.
+
+Lily™ u Lily Design System™ huma trademarks.

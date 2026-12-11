@@ -1,0 +1,28 @@
+Urulna x'bnejtu b'Lily
+
+Din il-kategorija hija biex taqsmu dak li għamiltu b'Lily Design System™: app, tema, integrazzjoni ma' framework ieħor, tutorial, jew esperiment. Lest jew le, huwa milqugħ hawn.
+
+## Kif taqsmu
+
+Ikkopjaw dawn l-intestaturi f'diskussjoni ġdida u imlewhom.
+
+- **X'inhu**: sentenza waħda.
+- **Għaliex għamiltuh**: żewġ jew tliet sentenzi.
+- **Xi ħaġa x'tara**: screenshot, kampjun qasir tal-kodiċi, jew link għal demo.
+- **Kif tipprovah**: ftit passi, jew link.
+- **X'kien diffiċli jew sorpriża**: ħaġa waħda.
+- **X'tixtiequ lura**: feedback, kontributuri, jew eżempji ta' oħrajn.
+
+## L-eżempju tiegħi
+
+**X'inhu**: l-apps tal-eżempju ta' Lily, waħda għal kull framework, kull waħda turi kull komponent b'stylesheet sħiħ.
+
+**Għaliex għamiltu**: il-komponenti headless ma jiġux b'CSS, għalhekk weħidhom jidhru bħal HTML sempliċi. L-apps tal-eżempju juru kif jidhru bi stil veru, interattività vera u qafas tal-paġna li jaħdem, biex tkunu tistgħu tiġġudikaw lil Lily qabel ma torbtu ruħkom miegħu.
+
+**Kif tipprovah**: iftħu https://lilydesignsystem.com/examples/ u agħżlu framework. Kull komponent għandu l-paġna tiegħu b'demo live u l-markup tiegħu.
+
+**X'kien diffiċli**: li l-istess komponent iġib ruħu bl-istess mod f'disa' frameworks. Il-kodiċi sors ta' kull app jinsab fir-repożitorju: https://github.com/LilyDesignSystem/lily-design-system
+
+**X'nixtieq lura**: urulna tagħkom. Kull ħaġa mibnija b'Lily, kemm tkun żgħira, tgħin lill-persuna li jmiss tara x'inhu possibbli.
+
+Lily™ u Lily Design System™ huma trademarks.

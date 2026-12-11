@@ -1,0 +1,22 @@
+Sellmu u għidulna x'qed tibnu
+
+Merħba fil-kategorija General tad-Diskussjonijiet ta' Lily Design System™. Dan huwa l-post għall-introduzzjonijiet, każijiet ta' użu, opinjonijiet, u kull ħaġa li ma toqgħodx f'kategorija oħra.
+
+Nibda jien. Jisimni Joel, u jien inżomm lil Lily. Bdejtu għax ridt sett wieħed ta' komponenti aċċessibbli u mingħajr stil li nista' nuża f'kwalunkwe framework u nlibbes b'kwalunkwe identità viżiva, minn servizz pubbliku sa dashboard ta' prodott.
+
+## Issa jmiss lilkom
+
+X'qed tibnu, u x'ġiegħelkom tħarsu lejn Lily għal dan? Sentenza jew tnejn huma biżżejjed.
+
+## Fejn imorru suġġetti oħra
+
+- **Q&A**: mistoqsijiet dwar l-użu ta' Lily
+- **Ideas**: bidliet proposti u komponenti ġodda
+- **Show and tell**: affarijiet li bnejtu b'Lily
+- **Issues**: bugs, fuq https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Jekk jogħġobkom, segwu l-[kodiċi ta' kondotta](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Grazzi talli għaddejtu. Għall-ewwel kummenti nwieġeb jien stess.
+
+Lily™ u Lily Design System™ huma trademarks.
