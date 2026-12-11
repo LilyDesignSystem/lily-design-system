@@ -3552,10 +3552,20 @@ that a version bump should not.
       SvelteKit app's responsive spec. Each passed when its job ran alone. A test that waits on a real timer is the cause.
       Progress 2026-12-11: the bUnit tests no longer name two-to-four-second limits; `TestWait.cs` sets bUnit's default
       wait to 30 seconds for the whole test assembly (a wait returns as soon as its assertion holds), and
-      `TestWaitTests` pins it. Left: the WebKit scroll race and the Playwright 30-second timeouts. Both recurred on
-      2026-12-11 in the SvelteKit app's smoke job, on changes that touch neither: the axe scan of `/components/select`
-      timed out at 30 s in Firefox (load average about 50), and on a rerun alone the `clinical-reflow` WebKit test failed
-      again (`scrollLeft` stayed 0). The WebKit one now fails about one run in three; fix it next.
+      `TestWaitTests` pins it.
+      The WebKit scroll test is fixed (2026-12-11). Cause: it pressed ArrowRight before Svelte had hydrated, and WebKit
+      does not scroll a focused overflow region by keyboard until then. The key event reaches the region, nothing
+      cancels it, and the region is scrollable (570 px in 272 px), but `scrollLeft` stays 0; once hydrated, the same key
+      scrolls it. With the app's JavaScript delayed 1.5 s the old test failed every time. The test now waits for
+      `networkidle` first, as the app's other specs already do. It passed 4 of 4 runs with the JavaScript delayed and 50
+      of 50 runs in WebKit.
+      `book-an-appointment.spec.ts` had the same race in Chromium: "Start now" clicked before hydration was lost and the
+      next step never came. Its thirteen page loads now go through one `open(page)` that waits for `networkidle`; with
+      the JavaScript delayed 1.5 s the old spec fails and the new one passes, and all 18 tests pass.
+      Left: the Firefox axe scans that time out at 30 s under load (nine on 2026-12-11, load average about 50). On a quiet
+      machine the 38 scans take 2 to 6 s each, so this is CPU starvation, not a slow test: lower `LILY_CI_WORKERS` for the
+      Firefox project in `bin/ci` when the machine is loaded, rather than raising the timeout. Also find out whether real Safari has the same pre-hydration gap; if it does,
+      it is a defect for keyboard users on a slow connection, not only a test-timing problem.
 - [x] **P74-T4 The docs site type-checks, and CI checks it.** `pnpm run check` in `lilydesignsystem.github.io` reported one
       error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
       all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse

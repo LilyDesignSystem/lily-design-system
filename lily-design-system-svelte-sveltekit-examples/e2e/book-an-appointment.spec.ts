@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // Plan P6-T2: the "book an appointment" flagship composed-page pattern.
@@ -29,11 +29,18 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
 // A date a month ahead of the clock the page validates against (P65-T13): a written-out date would expire.
 const APPOINTMENT_DATE = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
 
+// Open the wizard once Svelte has hydrated. Its buttons work only through script, so a click that lands before
+// hydration is lost; on a loaded machine "Start now" was, and the next step never came (tasks.md P74-T3).
+async function open(page: Page) {
+    await page.goto("/book-an-appointment");
+    await page.waitForLoadState("networkidle");
+}
+
 test.describe("book an appointment: happy path", () => {
     test("reason -> date and time -> your details -> check answers -> confirmation", async ({
         page,
     }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await expect(
             page.getByRole("heading", { level: 1, name: "Book an appointment" }),
         ).toBeVisible();
@@ -90,7 +97,7 @@ test.describe("book an appointment: per-step validation", () => {
     test("[BOOK-S1] reason step blocks continuing with nothing selected, and focus moves to the error summary", async ({
         page,
     }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByRole("button", { name: "Continue" }).click();
 
@@ -102,7 +109,7 @@ test.describe("book an appointment: per-step validation", () => {
     });
 
     test('reason step requires detail when "something else" is selected', async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Something else").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -113,7 +120,7 @@ test.describe("book an appointment: per-step validation", () => {
     });
 
     test("date and time step rejects a past date", async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -128,7 +135,7 @@ test.describe("book an appointment: per-step validation", () => {
     });
 
     test("your details step rejects a malformed email address", async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -146,7 +153,7 @@ test.describe("book an appointment: per-step validation", () => {
     });
 
     test("check answers step requires the confirmation checkbox", async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -166,7 +173,7 @@ test.describe("book an appointment: per-step validation", () => {
 
 test.describe("book an appointment: prototype notice and starting again (P57-T1)", () => {
     async function toReview(page: import("@playwright/test").Page) {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -182,7 +189,7 @@ test.describe("book an appointment: prototype notice and starting again (P57-T1)
     }
 
     test("the notice asks for made-up details at every step", async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         const notice = page.getByRole("region", { name: "Prototype notice" });
         await expect(notice).toContainText("Use made-up details only");
         // Nothing to clear before the booking starts.
@@ -250,7 +257,7 @@ test.describe("book an appointment: prototype notice and starting again (P57-T1)
 
 test.describe("book an appointment: navigation", () => {
     test("Back buttons return to the previous step without losing answers", async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -265,7 +272,7 @@ test.describe("book an appointment: navigation", () => {
     test('[BOOK-S2] a "Change" link on check-your-answers jumps back to the right step with the answer kept', async ({
         page,
     }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -284,7 +291,7 @@ test.describe("book an appointment: navigation", () => {
     test("[BOOK-S3] the confirmation never claims a delivery the example did not make", async ({
         page,
     }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -305,7 +312,7 @@ test.describe("book an appointment: navigation", () => {
     });
 
     test('"Book another appointment" resets the whole flow', async ({ page }) => {
-        await page.goto("/book-an-appointment");
+        await open(page);
         await page.getByRole("button", { name: "Start now" }).click();
         await page.getByLabel("Routine check-up").check();
         await page.getByRole("button", { name: "Continue" }).click();
@@ -342,7 +349,7 @@ for (const [zone, instant, yesterday, today, tomorrow] of [
         ] as const) {
             test(`${day} is ${accepted ? "accepted" : "refused"}`, async ({ page }) => {
                 await page.clock.setFixedTime(new Date(instant));
-                await page.goto("/book-an-appointment");
+                await open(page);
                 await page.getByRole("button", { name: "Start now" }).click();
                 await page.getByLabel("Routine check-up").check();
                 await page.getByRole("button", { name: "Continue" }).click();

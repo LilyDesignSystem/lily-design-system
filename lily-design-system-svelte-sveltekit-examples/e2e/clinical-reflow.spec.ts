@@ -93,6 +93,9 @@ test("a wide clinical table scrolls by keyboard in its own named region", async 
         ["/ward-board", "Beds on Ward 7"],
     ]) {
         await page.goto(route);
+        // Let Svelte hydrate first: WebKit does not scroll the focused region by keyboard until the app has hydrated,
+        // so on a loaded machine an early key press was lost (tasks.md P74-T3).
+        await page.waitForLoadState("networkidle");
         const region = page.getByRole("region", { name });
         await region.focus();
         await expect(region).toBeFocused();
