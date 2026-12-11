@@ -1,0 +1,57 @@
+點樣問關於 Lily 嘅問題
+
+呢個分類係用嚟問點樣用 Lily Design System™。每個討論只問一個問題；有回覆解決到問題嘅時候，請將佢標記做答案，等下一個人搵得到。
+
+缺陷請提交去 [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues)，唔好放喺呢度。如果 Lily 做咗佢嘅文件話唔應該做嘅嘢，就係缺陷。
+
+## 問之前
+
+- 喺討論區同 Issues 搵吓有冇同樣嘅問題。
+- 去 https://lilydesignsystem.com/components/ 睇吓個組件嘅頁面，了解佢嘅 props、鍵盤操作同 ARIA。
+
+## 好問題檢查清單
+
+將下面呢啲標題複製去新嘅討論度，再填好。
+
+### 目標
+
+用一句講，你想做啲乜？
+
+### 試過嘅方法
+
+你按次序做咗啲乜？
+
+### 預期結果
+
+你預咗會發生乜嘢？
+
+### 實際結果
+
+實際發生咗乜嘢？請將完整嘅錯誤文字貼喺 code block 入面，唔好用截圖。
+
+### 環境
+
+- Lily 套件同版本，例如 `@lilydesignsystem/svelte-headless` 同你 lockfile 入面嘅版本
+- 框架同版本
+- 瀏覽器同作業系統
+- 螢幕閱讀器同版本（如果問題同佢有關）
+
+### 最細範例
+
+可以重現問題嘅最少 code，放喺圍欄 code block 入面：
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+請喺你貼出嚟嘅所有嘢入面刪走密鑰、令牌同個人資料。
+
+## 請問得具體啲
+
+「喺 React 入面，點樣俾一個得圖示嘅按鈕設定無障礙名稱？」會有人答。「救命」就唔會。
+
+Lily™ 同 Lily Design System™ 係商標。

@@ -1,0 +1,33 @@
+歡迎嚟到 Lily Design System 討論區
+
+Lily Design System™ 嘅討論區（Discussions）而家開咗。Lily 係一套免費嘅開源設計系統：提供冇樣式、無障礙嘅組件，有語義化 HTML、ARIA 同鍵盤操作，所有視覺上嘅決定都由你嚟做。喺呢度，你唔使開 issue，都可以問問題、提出諗法、分享你做緊嘅嘢。
+
+## 對你嚟講代表乜嘢
+
+- 你可以問點樣用 Lily，攞到一個下一個人都搵得到嘅答案。
+- 你可以喺有人寫 code 之前提出修改建議，睇吓其他人點諗。
+- 你可以展示你用 Lily 做咗啲乜，亦可以睇吓其他人做咗啲乜。
+
+## 而家去到邊
+
+Lily 仲未到 1.0。headless 套件已經以 0.x 版本喺 npm 同 NuGet 發佈，所以 1.0 之前可能會有唔兼容嘅改動。組件已經有鍵盤同 ARIA 嘅自動化測試，但係仲未有用螢幕閱讀器測試嘅紀錄；[螢幕閱讀器矩陣](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) 顯示邊啲位仲係空白。
+
+## 乜嘢內容放去邊
+
+- **Q&A**：關於用 Lily 嘅問題。請將解決到問題嘅回覆標記做答案。
+- **Ideas**：修改建議同新組件，由佢哋要解決嘅問題講起。
+- **Polls**：交俾大家投票嘅問題。
+- **Show and tell**：用 Lily 做出嚟嘅嘢。
+- **General**：自我介紹同其他所有嘢。
+- **Issues**：缺陷同問題，請去 https://github.com/LilyDesignSystem/lily-design-system/issues
+- **安全報告**：請跟 [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) 嘅講法私下提交，千祈唔好放上討論區。
+
+呢度每個人都遵守[行為守則](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)。如果你想出一分力，請由 [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md) 開始。
+
+## 而家就做得到嘅一件事
+
+請喺下面回覆：今日阻住你採用 Lily 嘅係邊一件事？一個具體嘅反對意見，係你可以俾呢個項目最有用嘅嘢。
+
+文件同完整嘅組件目錄：https://lilydesignsystem.com/
+
+Lily™ 同 Lily Design System™ 係商標。
