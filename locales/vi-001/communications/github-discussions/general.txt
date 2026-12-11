@@ -1,0 +1,22 @@
+Hãy chào hỏi và cho chúng tôi biết bạn đang xây dựng gì
+
+Chào mừng đến với chuyên mục General trong phần thảo luận của Lily Design System™. Đây là nơi để giới thiệu bản thân, chia sẻ trường hợp sử dụng, ý kiến và mọi thứ không thuộc chuyên mục khác.
+
+Tôi xin bắt đầu trước. Tôi là Joel, người duy trì Lily. Tôi bắt đầu dự án vì muốn có một bộ thành phần duy nhất, dễ tiếp cận, không định kiểu, có thể dùng trong bất kỳ framework nào và khoác lên bất kỳ bản sắc hình ảnh nào, từ một dịch vụ công đến bảng điều khiển của một sản phẩm.
+
+## Đến lượt bạn
+
+Bạn đang xây dựng gì, và điều gì khiến bạn tìm đến Lily cho việc đó? Một hai câu là đủ.
+
+## Các chủ đề khác ở đâu
+
+- **Q&A**: câu hỏi về cách dùng Lily
+- **Ideas**: đề xuất thay đổi và thành phần mới
+- **Show and tell**: những thứ được xây dựng bằng Lily
+- **Issues**: lỗi, tại https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Vui lòng tuân theo [bộ quy tắc ứng xử](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Cảm ơn bạn đã ghé qua. Tôi sẽ tự mình trả lời những bình luận đầu tiên.
+
+Lily™ và Lily Design System™ là các nhãn hiệu.

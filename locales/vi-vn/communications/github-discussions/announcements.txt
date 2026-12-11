@@ -1,0 +1,33 @@
+Chào mừng đến với phần thảo luận của Lily Design System
+
+Phần thảo luận (Discussions) của Lily Design System™ đã mở. Lily là một hệ thống thiết kế miễn phí, mã nguồn mở: các thành phần không định kiểu, dễ tiếp cận, có HTML ngữ nghĩa, ARIA và hành vi bàn phím, còn mọi quyết định về hình thức đều thuộc về bạn. Đây là nơi để đặt câu hỏi, đề xuất ý tưởng và chia sẻ những gì bạn đang xây dựng mà không cần mở issue.
+
+## Điều này có ý nghĩa gì với bạn
+
+- Bạn có thể hỏi cách dùng Lily và nhận được câu trả lời mà người sau cũng tìm thấy được.
+- Bạn có thể đề xuất một thay đổi trước khi có ai viết mã, và xem người khác nghĩ gì về nó.
+- Bạn có thể giới thiệu những gì đã xây dựng bằng Lily, và xem người khác đã xây dựng những gì.
+
+## Hiện trạng
+
+Lily chưa đạt phiên bản 1.0. Các gói headless có trên npm và NuGet ở phiên bản 0.x, vì vậy hãy chuẩn bị cho các thay đổi phá vỡ tương thích trước 1.0. Các thành phần có kiểm thử tự động về bàn phím và ARIA, nhưng chưa có lần kiểm thử nào với trình đọc màn hình được ghi lại; [ma trận trình đọc màn hình](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) cho thấy những ô còn trống.
+
+## Việc gì thì đến đâu
+
+- **Q&A**: câu hỏi về cách dùng Lily. Đánh dấu câu trả lời giải quyết được câu hỏi là câu trả lời.
+- **Ideas**: đề xuất thay đổi và thành phần mới, bắt đầu từ vấn đề chúng giải quyết.
+- **Polls**: câu hỏi đưa ra biểu quyết.
+- **Show and tell**: những thứ được xây dựng bằng Lily.
+- **General**: giới thiệu bản thân và mọi thứ khác.
+- **Issues**: lỗi và khiếm khuyết, tại https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Báo cáo bảo mật**: gửi riêng tư như mô tả trong [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), không bao giờ đăng trong phần thảo luận.
+
+Mọi người ở đây đều tuân theo [bộ quy tắc ứng xử](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Nếu bạn muốn đóng góp, hãy bắt đầu với [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Một việc có thể làm ngay
+
+Hãy trả lời bên dưới với một điều duy nhất đang ngăn bạn sử dụng Lily hôm nay. Một phản đối cụ thể là điều hữu ích nhất bạn có thể đóng góp cho dự án này.
+
+Tài liệu và danh mục đầy đủ các thành phần: https://lilydesignsystem.com/
+
+Lily™ và Lily Design System™ là các nhãn hiệu.

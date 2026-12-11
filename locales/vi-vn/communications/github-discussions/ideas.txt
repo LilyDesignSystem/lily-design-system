@@ -1,0 +1,39 @@
+Cách đề xuất ý tưởng cho Lily
+
+Chuyên mục này dành cho các đề xuất thay đổi Lily Design System™: một thành phần mới, một prop còn thiếu, một chủ đề, một công cụ hỗ trợ, hoặc một thay đổi về hướng đi. Vui lòng mở mỗi ý tưởng trong một cuộc thảo luận riêng, và bắt đầu từ vấn đề chứ không phải giải pháp. Một giải pháp không có vấn đề thì khó đánh giá.
+
+## Cách đề xuất ý tưởng
+
+Sao chép các tiêu đề này vào một cuộc thảo luận mới và điền vào.
+
+### Vấn đề
+
+Hôm nay điều gì khó hoặc không thể làm được, cho ai, và khi nào? Một hoặc hai câu.
+
+### Đề xuất
+
+Bạn sẽ thay đổi gì? Nếu có nhiều phần, một danh sách ngắn là được. Nếu là một thành phần, thành phần Lily hiện có nào gần nhất với nó, và thành phần của bạn khác ở điểm nào?
+
+### Phương án khác
+
+Hôm nay bạn đang làm gì thay vào đó, kể cả không làm gì? Một thành phần khác, sự kết hợp các thành phần hiện có, hoặc CSS của riêng bạn đã đưa bạn đi gần hết chặng đường chưa?
+
+### Chi phí
+
+Việc này sẽ tốn những gì? Ví dụ: thêm một prop phải chuyển sang mọi framework, một thay đổi phá vỡ tương thích, văn bản mới mà người dùng nhìn thấy, hoặc thêm việc kiểm thử.
+
+### Câu hỏi mở
+
+Bạn muốn người đọc cho bạn biết điều gì? Ví dụ: "Điều này có giải quyết được trường hợp của bạn không?"
+
+## Những gì Lily sẽ không đảm nhận
+
+Một số thứ cố ý nằm ngoài phạm vi: stylesheet, phông chữ hoặc biểu tượng đi kèm trong các thành phần headless; phụ thuộc vào một framework CSS; lấy dữ liệu, định tuyến hoặc lưu trữ dữ liệu; và văn bản tiếng Anh viết cứng trong mã. Những ý tưởng cần đến một trong các điều này khó được chấp nhận, nhưng một ý tưởng giải quyết cùng vấn đề theo cách khác luôn được hoan nghênh.
+
+## Điều gì xảy ra tiếp theo
+
+Mọi ý tưởng đều được đọc. Ý tưởng được chấp nhận sẽ trở thành một nhiệm vụ có đánh số trong [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) hoặc một issue, được liên kết từ cuộc thảo luận. Đăng một ý tưởng không phải là lời hứa rằng nó sẽ được thực hiện.
+
+Nếu bạn muốn trả lời một trong những câu hỏi thiết kế còn mở mà Lily đang có, hãy xem [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ và Lily Design System™ là các nhãn hiệu.

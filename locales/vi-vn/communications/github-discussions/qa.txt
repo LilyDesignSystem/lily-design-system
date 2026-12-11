@@ -1,0 +1,57 @@
+Cách đặt câu hỏi về Lily
+
+Chuyên mục này dành cho câu hỏi về cách dùng Lily Design System™. Mỗi cuộc thảo luận chỉ hỏi một câu, và khi có câu trả lời giải quyết được, hãy đánh dấu nó là câu trả lời để người sau tìm thấy.
+
+Lỗi nên được báo trong [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), không phải ở đây. Nếu Lily làm điều mà tài liệu nói là không nên làm, đó là lỗi.
+
+## Trước khi hỏi
+
+- Tìm câu hỏi tương tự trong phần thảo luận và trong Issues.
+- Xem trang của thành phần tại https://lilydesignsystem.com/components/ để biết props, hành vi bàn phím và ARIA của nó.
+
+## Danh sách kiểm tra cho một câu hỏi tốt
+
+Sao chép các tiêu đề này vào một cuộc thảo luận mới và điền vào.
+
+### Mục tiêu
+
+Bạn đang cố làm gì, trong một câu?
+
+### Những gì đã thử
+
+Bạn đã làm gì, theo thứ tự?
+
+### Kết quả mong đợi
+
+Bạn mong điều gì sẽ xảy ra?
+
+### Kết quả thực tế
+
+Thay vào đó điều gì đã xảy ra? Dán nguyên văn thông báo lỗi vào một khối mã, không dùng ảnh chụp màn hình.
+
+### Môi trường
+
+- Gói Lily và phiên bản, ví dụ `@lilydesignsystem/svelte-headless` và phiên bản trong lockfile của bạn
+- Framework và phiên bản
+- Trình duyệt và hệ điều hành
+- Trình đọc màn hình và phiên bản, nếu câu hỏi liên quan đến nó
+
+### Ví dụ tối thiểu
+
+Đoạn mã nhỏ nhất thể hiện vấn đề, trong một khối mã có rào:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Xóa bí mật, token và dữ liệu cá nhân khỏi mọi thứ bạn dán.
+
+## Vui lòng hỏi cụ thể
+
+"Làm sao đặt tên dễ tiếp cận cho một nút chỉ có biểu tượng trong React?" sẽ được trả lời. "Giúp với" thì không.
+
+Lily™ và Lily Design System™ là các nhãn hiệu.

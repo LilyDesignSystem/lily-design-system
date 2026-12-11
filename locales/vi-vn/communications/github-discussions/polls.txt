@@ -1,0 +1,17 @@
+Bạn muốn Lily có thêm điều gì?
+
+Cuộc thăm dò này giúp quyết định tính năng nào được xây dựng trước. Kết quả mang tính tham khảo: công việc sẽ bắt đầu với lựa chọn nhiều phiếu nhất, trừ khi các bình luận đưa ra lý do thuyết phục để làm khác. Không có ngày kết thúc; đợt kiểm thử đầu tiên sẽ dùng kết quả tại thời điểm nó bắt đầu.
+
+Vui lòng bầu cho một lựa chọn duy nhất mà bạn dùng nhiều nhất, hoặc phần lớn người dùng của bạn dùng. Nếu có thể, hãy giải thích lý do trong một bình luận: bạn tự dùng trình đọc màn hình, kiểm thử bằng nó, hay biết điều đó từ dữ liệu người dùng của mình.
+
+Bạn muốn Lily có thêm điều gì?
+
+Lựa chọn:
+
+- Tính năng, chẳng hạn các thành phần mới
+- Nền tảng, chẳng hạn các hệ thống mới ngoài React, Vue, Svelte, v.v.
+- Khả năng tiếp cận, chẳng hạn ARIA, tính dễ dùng, điều chỉnh hợp lý, v.v.
+- Ngôn ngữ và khu vực, chẳng hạn thêm ngôn ngữ và vùng địa lý
+- Chủ đề, chẳng hạn thêm lựa chọn màu sắc
+- Ví dụ
+- Hướng dẫn
