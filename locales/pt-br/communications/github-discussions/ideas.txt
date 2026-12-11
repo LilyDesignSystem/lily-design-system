@@ -1,0 +1,39 @@
+Como sugerir uma ideia para o Lily
+
+Esta categoria é para mudanças propostas ao Lily Design System™: um componente novo, uma prop que falta, um tema, um helper ou uma mudança de rumo. Comece cada ideia em uma discussão própria e parta do problema, não da solução. Uma solução sem problema é difícil de avaliar.
+
+## Como sugerir uma ideia
+
+Copie estes títulos para uma nova discussão e preencha-os.
+
+### Problema
+
+O que é difícil ou impossível hoje, para quem e quando? Uma ou duas frases.
+
+### Proposta
+
+O que você mudaria? Uma lista curta serve, se houver várias partes. Se for um componente, qual componente existente do Lily é o mais próximo, e em que o seu é diferente?
+
+### Alternativas
+
+O que você faz hoje no lugar disso, incluindo não fazer nada? Outro componente, uma combinação de componentes existentes ou o seu próprio CSS já não resolvem quase tudo?
+
+### Custos
+
+Quanto custaria? Por exemplo: mais uma prop para levar a todos os frameworks, uma mudança incompatível, um texto novo visível para quem usa o produto ou mais coisas para testar.
+
+### Perguntas em aberto
+
+O que você quer que os leitores digam? Por exemplo: "Isso resolveria o seu caso?"
+
+## O que o Lily não vai assumir
+
+Algumas coisas ficam fora do escopo de propósito: folhas de estilo, fontes ou ícones embutidos nos componentes headless; dependência de um framework de CSS; busca de dados, roteamento ou persistência; e texto em inglês fixo no código. Ideias que precisem de alguma dessas coisas dificilmente serão aceitas, mas uma ideia que resolva o mesmo problema de outra forma é bem-vinda.
+
+## O que acontece depois
+
+Toda ideia é lida. Uma ideia aceita vira uma tarefa numerada em [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) ou uma issue, com link a partir da discussão. Publicar uma ideia não é uma promessa de que ela será construída.
+
+Se quiser responder a uma das questões de design em aberto que o Lily já tem, veja [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ e Lily Design System™ são marcas registradas.

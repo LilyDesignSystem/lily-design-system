@@ -1,0 +1,57 @@
+Como fazer uma pergunta sobre o Lily
+
+Esta categoria é para perguntas sobre o uso do Lily Design System™. Faça uma pergunta por discussão e, quando uma resposta resolver, marque-a como resposta para que a próxima pessoa possa encontrá-la.
+
+Bugs vão em [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), não aqui. Se o Lily faz algo que a documentação diz que não deveria fazer, isso é um bug.
+
+## Antes de perguntar
+
+- Procure a mesma pergunta nas discussões e em Issues.
+- Consulte a página do componente em https://lilydesignsystem.com/components/ para ver as props, o comportamento de teclado e o ARIA.
+
+## Checklist para uma boa pergunta
+
+Copie estes títulos para uma nova discussão e preencha-os.
+
+### Objetivo
+
+O que você está tentando fazer, em uma frase?
+
+### O que eu já tentei
+
+O que você fez, em ordem?
+
+### Esperado
+
+O que você esperava que acontecesse?
+
+### Real
+
+O que aconteceu em vez disso? Cole o texto exato do erro em um bloco de código, não em uma captura de tela.
+
+### Ambiente
+
+- Pacote do Lily e versão, por exemplo `@lilydesignsystem/svelte-headless` e a versão no seu lockfile
+- Framework e versão
+- Navegador e sistema operacional
+- Leitor de tela e versão, se a pergunta for sobre um
+
+### Exemplo mínimo
+
+O menor código que mostra o problema, em um bloco de código delimitado:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Remova segredos, tokens e dados pessoais de tudo o que colar.
+
+## Faça perguntas específicas, por favor
+
+"Como dou um nome acessível a um botão que só tem ícone no React?" recebe resposta. "Socorro" não.
+
+Lily™ e Lily Design System™ são marcas registradas.

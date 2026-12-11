@@ -1,0 +1,17 @@
+Do que você quer mais no Lily?
+
+Esta enquete ajuda a decidir quais recursos serão criados primeiro. O resultado é consultivo: o trabalho vai começar pela opção mais votada, a menos que os comentários tragam um bom motivo para fazer diferente. Não há data de encerramento; a primeira rodada de testes vai usar o resultado como ele estiver quando começar.
+
+Vote na única opção que você mais usa, ou que a maioria das pessoas que usam o seu produto usa. Se puder, diga o porquê em um comentário: se você mesmo ou mesma usa um leitor de tela, se testa com um, ou se sabe disso pelos dados de quem usa o seu produto.
+
+Do que você quer mais no Lily?
+
+Opções:
+
+- Recursos, como componentes novos
+- Plataformas, como sistemas novos além de React, Vue, Svelte etc.
+- Acessibilidade, como ARIA, usabilidade, adaptações razoáveis etc.
+- Localidades, como mais idiomas e regiões geográficas
+- Temas, como mais opções de cores
+- Exemplos
+- Tutoriais

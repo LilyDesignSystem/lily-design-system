@@ -1,0 +1,22 @@
+Diga olá e conte o que você está construindo
+
+Boas-vindas à categoria General das discussões do Lily Design System™. Este é o lugar para apresentações, casos de uso, opiniões e tudo o que não se encaixa em outra categoria.
+
+Eu começo. Meu nome é Joel e cuido da manutenção do Lily. Comecei o projeto porque queria um único conjunto de componentes acessíveis e sem estilo que pudesse usar em qualquer framework e vestir com qualquer identidade visual, de um serviço público ao painel de um produto.
+
+## Sua vez
+
+O que você está construindo e o que fez você olhar para o Lily para isso? Uma ou duas frases bastam.
+
+## Onde ficam outros assuntos
+
+- **Q&A**: perguntas sobre o uso do Lily
+- **Ideas**: mudanças propostas e componentes novos
+- **Show and tell**: coisas que você construiu com o Lily
+- **Issues**: bugs, em https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Siga o [código de conduta](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md), por favor.
+
+Agradeço a visita. Vou responder pessoalmente aos primeiros comentários.
+
+Lily™ e Lily Design System™ são marcas registradas.

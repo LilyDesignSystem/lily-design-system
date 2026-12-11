@@ -1,0 +1,17 @@
+De que quer mais no Lily?
+
+Esta sondagem ajuda a decidir que funcionalidades são criadas primeiro. O resultado é consultivo: o trabalho começará pela opção mais votada, a não ser que os comentários deem uma boa razão para fazer de outra forma. Não há data de encerramento; a primeira ronda de testes usará o resultado tal como estiver quando começar.
+
+Vote na única opção que mais usa, ou que a maioria das pessoas que usam o seu produto usa. Se puder, diga porquê num comentário: se usa um leitor de ecrã, se testa com um, ou se o sabe pelos dados de quem usa o seu produto.
+
+De que quer mais no Lily?
+
+Opções:
+
+- Funcionalidades, como componentes novos
+- Plataformas, como sistemas novos além de React, Vue, Svelte, etc.
+- Acessibilidade, como ARIA, usabilidade, adaptações razoáveis, etc.
+- Locais, como mais idiomas e regiões geográficas
+- Temas, como mais opções de cor
+- Exemplos
+- Tutoriais
