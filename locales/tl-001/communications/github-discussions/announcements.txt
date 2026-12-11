@@ -1,0 +1,33 @@
+Maligayang pagdating sa mga talakayan ng Lily Design System
+
+Bukas na ang mga talakayan (Discussions) para sa Lily Design System™, isang libre at open-source na design system: mga component na walang estilo at accessible, may semantic HTML, ARIA at gawi sa keyboard, at ang bawat desisyong biswal ay nasa inyo. Dito kayo maaaring magtanong, magmungkahi ng ideya, at magbahagi ng inyong ginagawa, nang hindi nagbubukas ng issue.
+
+## Ano ang ibig sabihin nito para sa inyo
+
+- Maaari ninyong itanong kung paano gamitin ang Lily at makakuha ng sagot na mahahanap din ng susunod na tao.
+- Maaari kayong magmungkahi ng pagbabago bago pa may sumulat ng code, at makita kung ano ang palagay ng iba.
+- Maaari ninyong ipakita ang nagawa ninyo gamit ang Lily, at makita ang nagawa ng iba.
+
+## Nasaan na tayo
+
+Hindi pa umaabot sa 1.0 ang Lily. Nasa npm at NuGet ang mga headless package bilang mga bersyong 0.x, kaya asahan ang mga pagbabagong sisira sa compatibility bago ang 1.0. May mga awtomatikong pagsubok sa keyboard at ARIA ang mga component, pero wala pang naitatalang pagsubok gamit ang screen reader; ipinapakita ng [screen-reader matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) kung ano pa ang blangko.
+
+## Saan pupunta para sa ano
+
+- **Q&A**: mga tanong tungkol sa paggamit ng Lily. Markahan bilang sagot ang tugon na lumutas sa tanong.
+- **Ideas**: mga mungkahing pagbabago at bagong component, simula sa problemang nilulutas nito.
+- **Polls**: mga tanong na pinagbobotohan.
+- **Show and tell**: mga bagay na ginawa gamit ang Lily.
+- **General**: pagpapakilala at lahat ng iba pa.
+- **Issues**: mga bug at depekto, sa https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Mga ulat sa seguridad**: pribado, gaya ng inilalarawan sa [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), at hindi kailanman sa mga talakayan.
+
+Sinusunod ng lahat dito ang [code of conduct](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Kung gusto ninyong mag-ambag, magsimula sa [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Isang bagay na magagawa ngayon
+
+Sumagot sa ibaba ng iisang bagay na pumipigil sa inyo na gamitin ang Lily ngayon. Ang isang tiyak na pagtutol ang pinakakapaki-pakinabang na maibibigay ninyo sa proyektong ito.
+
+Dokumentasyon at buong katalogo ng mga component: https://lilydesignsystem.com/
+
+Ang Lily™ at Lily Design System™ ay mga trademark.

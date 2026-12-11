@@ -1,0 +1,28 @@
+Ipakita sa amin ang ginawa ninyo gamit ang Lily
+
+Ang kategoryang ito ay para sa pagbabahagi ng ginawa ninyo gamit ang Lily Design System™: isang app, tema, integrasyon sa ibang framework, tutorial, o eksperimento. Tapos man o hindi, malugod itong tinatanggap dito.
+
+## Paano magbahagi
+
+Kopyahin ang mga heading na ito sa isang bagong talakayan at punan ang mga ito.
+
+- **Ano ito**: isang pangungusap.
+- **Bakit ninyo ito ginawa**: dalawa o tatlong pangungusap.
+- **Isang bagay na makikita**: screenshot, maikling sample ng code, o link sa isang demo.
+- **Paano ito subukan**: ilang hakbang, o isang link.
+- **Ano ang naging mahirap o nakakagulat**: isang bagay.
+- **Ano ang gusto ninyong kapalit**: feedback, mga kontributor, o mga halimbawa ng iba.
+
+## Ang halimbawa ko
+
+**Ano ito**: ang mga halimbawang app ng Lily, isa para sa bawat framework, na bawat isa ay nagpapakita ng lahat ng component na may kumpletong stylesheet.
+
+**Bakit ko ito ginawa**: walang kasamang CSS ang mga headless component, kaya kapag mag-isa, mukha lang silang simpleng HTML. Ipinapakita ng mga halimbawang app kung ano ang hitsura nila na may totoong estilo, totoong interaktibidad, at gumaganang balangkas ng pahina, para masuri ninyo ang Lily bago ito gamitin.
+
+**Paano ito subukan**: buksan ang https://lilydesignsystem.com/examples/ at pumili ng framework. May sariling pahina ang bawat component na may live demo at ang markup nito.
+
+**Ano ang naging mahirap**: ang mapagawing pareho ang kilos ng iisang component sa siyam na framework. Nasa repository ang source code ng bawat app: https://github.com/LilyDesignSystem/lily-design-system
+
+**Ano ang hinihiling kong kapalit**: ipakita ang sa inyo. Anumang ginawa gamit ang Lily, gaano man kaliit, ay tumutulong sa susunod na tao na makita kung ano ang posible.
+
+Ang Lily™ at Lily Design System™ ay mga trademark.

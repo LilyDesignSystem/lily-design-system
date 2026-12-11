@@ -1,0 +1,57 @@
+Paano magtanong tungkol sa Lily
+
+Ang kategoryang ito ay para sa mga tanong tungkol sa paggamit ng Lily Design System™. Magtanong ng isa bawat talakayan, at kapag may tugong lumutas dito, markahan ito bilang sagot para mahanap ito ng susunod na tao.
+
+Sa [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues) dapat ang mga bug, hindi rito. Kung may ginagawa ang Lily na sinasabi ng dokumentasyon nito na hindi dapat, bug iyon.
+
+## Bago magtanong
+
+- Hanapin ang parehong tanong sa mga talakayan at sa Issues.
+- Tingnan ang pahina ng component sa https://lilydesignsystem.com/components/ para sa mga props, gawi sa keyboard, at ARIA nito.
+
+## Checklist para sa magandang tanong
+
+Kopyahin ang mga heading na ito sa isang bagong talakayan at punan ang mga ito.
+
+### Layunin
+
+Ano ang sinusubukan ninyong gawin, sa isang pangungusap?
+
+### Mga nasubukan na
+
+Ano ang ginawa ninyo, ayon sa pagkakasunod-sunod?
+
+### Inaasahan
+
+Ano ang inaasahan ninyong mangyayari?
+
+### Aktuwal
+
+Ano ang nangyari sa halip? I-paste ang eksaktong teksto ng error sa isang code block, hindi bilang screenshot.
+
+### Kapaligiran
+
+- Lily package at bersyon, halimbawa `@lilydesignsystem/svelte-headless` at ang bersyon sa inyong lockfile
+- Framework at bersyon
+- Browser at operating system
+- Screen reader at bersyon, kung tungkol doon ang tanong
+
+### Pinakamaliit na halimbawa
+
+Ang pinakamaliit na code na nagpapakita ng problema, sa isang fenced code block:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Alisin ang mga sikreto, token, at personal na data sa anumang ipe-paste ninyo.
+
+## Pakigawing tiyak ang mga tanong
+
+Ang "Paano ko bibigyan ng accessible name ang button na icon lang ang laman sa React?" ay nasasagot. Ang "Tulong" ay hindi.
+
+Ang Lily™ at Lily Design System™ ay mga trademark.

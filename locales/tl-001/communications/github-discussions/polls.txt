@@ -1,0 +1,17 @@
+Ano pa ang gusto ninyong madagdagan sa Lily?
+
+Tumutulong ang poll na ito na pagpasyahan kung aling mga feature ang unang gagawin. Payo lamang ang resulta: magsisimula ang trabaho sa opsyong may pinakamaraming boto, maliban kung may matibay na dahilan sa mga komento para gumawa ng iba. Walang petsa ng pagsasara; gagamitin ng unang round ng pagsubok ang resulta kung ano ito pagsisimula nito.
+
+Pakibotohan ang iisang opsyon na pinakamadalas ninyong gamitin, o ginagamit ng karamihan ng inyong mga user. Kung kaya, sabihin kung bakit sa isang komento: kung kayo mismo ay gumagamit ng screen reader, sumusubok gamit ito, o alam ito mula sa data ng inyong mga user.
+
+Ano pa ang gusto ninyong madagdagan sa Lily?
+
+Mga opsyon:
+
+- Mga feature, gaya ng mga bagong component
+- Mga platform, gaya ng mga bagong sistema bukod sa React, Vue, Svelte, atbp.
+- Accessibility, gaya ng ARIA, usability, makatwirang akomodasyon, atbp.
+- Mga locale, gaya ng mas maraming wika at heograpikong rehiyon
+- Mga tema, gaya ng mas maraming pagpipiliang kulay
+- Mga halimbawa
+- Mga tutorial

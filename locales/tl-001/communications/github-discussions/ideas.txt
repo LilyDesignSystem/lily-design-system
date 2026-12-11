@@ -1,0 +1,39 @@
+Paano magmungkahi ng ideya para sa Lily
+
+Ang kategoryang ito ay para sa mga mungkahing pagbabago sa Lily Design System™: bagong component, kulang na prop, tema, helper, o pagbabago ng direksyon. Pakisimulan ang bawat ideya sa sarili nitong talakayan, at magsimula sa problema, hindi sa solusyon. Mahirap suriin ang solusyong walang problema.
+
+## Paano magmungkahi ng ideya
+
+Kopyahin ang mga heading na ito sa isang bagong talakayan at punan ang mga ito.
+
+### Problema
+
+Ano ang mahirap o imposible ngayon, para kanino, at kailan? Isa o dalawang pangungusap.
+
+### Mungkahi
+
+Ano ang babaguhin ninyo? Ayos ang maikling listahan kung marami itong bahagi. Kung component ito, aling umiiral na component ng Lily ang pinakamalapit, at paano naiiba ang sa inyo?
+
+### Mga alternatibo
+
+Ano ang ginagawa ninyo ngayon sa halip nito, kasama ang walang ginagawa? Nadadala na ba kayo sa halos buong daan ng ibang component, kombinasyon ng mga umiiral na component, o ng sarili ninyong CSS?
+
+### Mga gastos
+
+Ano ang magiging gastos nito? Halimbawa: isa pang prop na kailangang ilipat sa bawat framework, pagbabagong sisira sa compatibility, bagong tekstong makikita ng mga user, o dagdag na susubukin.
+
+### Mga bukas na tanong
+
+Ano ang gusto ninyong sabihin sa inyo ng mga mambabasa? Halimbawa: "Malulutas ba nito ang kaso ninyo?"
+
+## Ang hindi gagawin ng Lily
+
+May mga bagay na sadyang labas sa saklaw: mga stylesheet, font o icon na kasama sa mga headless component; pagdepende sa isang CSS framework; pagkuha ng data, routing o pag-iimbak ng data; at tekstong Ingles na nakasulat nang permanente sa code. Malamang na hindi tanggapin ang mga ideyang nangangailangan ng alinman dito, pero malugod na tinatanggap ang ideyang lumulutas sa parehong problema sa ibang paraan.
+
+## Ano ang susunod
+
+Binabasa ang bawat ideya. Ang tinanggap na ideya ay nagiging may-numerong gawain sa [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) o isang issue, na naka-link mula sa talakayan. Ang pag-post ng ideya ay hindi pangakong gagawin ito.
+
+Kung gusto ninyong sagutin ang isa sa mga bukas na tanong sa disenyo na mayroon na ang Lily, tingnan ang [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Ang Lily™ at Lily Design System™ ay mga trademark.

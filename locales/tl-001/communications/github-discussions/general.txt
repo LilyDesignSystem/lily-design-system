@@ -1,0 +1,22 @@
+Bumati at ikuwento kung ano ang ginagawa ninyo
+
+Maligayang pagdating sa kategoryang General ng mga talakayan ng Lily Design System™. Ito ang lugar para sa pagpapakilala, mga gamit, mga opinyon, at lahat ng hindi bagay sa ibang kategorya.
+
+Ako ang mauuna. Ako si Joel, at ako ang nangangalaga sa Lily. Sinimulan ko ito dahil gusto ko ng iisang set ng accessible at walang-estilong component na magagamit sa kahit anong framework at maibibihis sa kahit anong biswal na pagkakakilanlan, mula sa serbisyo ng pamahalaan hanggang sa dashboard ng isang produkto.
+
+## Kayo naman
+
+Ano ang ginagawa ninyo, at bakit ninyo tiningnan ang Lily para rito? Sapat na ang isa o dalawang pangungusap.
+
+## Saan napupunta ang ibang paksa
+
+- **Q&A**: mga tanong tungkol sa paggamit ng Lily
+- **Ideas**: mga mungkahing pagbabago at bagong component
+- **Show and tell**: mga bagay na ginawa gamit ang Lily
+- **Issues**: mga bug, sa https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Pakisunod ang [code of conduct](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Salamat sa pagdaan. Ako mismo ang sasagot sa mga unang komento.
+
+Ang Lily™ at Lily Design System™ ay mga trademark.
