@@ -1,0 +1,28 @@
+Weist eis, wat Dir mam Lily gebaut hutt
+
+Dës Kategorie ass fir ze deelen, wat Dir mam Lily Design System™ gemaach hutt: eng App, en Theme, eng Integratioun mat engem anere Framework, en Tutorial oder en Experiment. Fäerdeg oder net, et ass hei wëllkomm.
+
+## Wéi Dir deelt
+
+Kopéiert dës Iwwerschrëften an eng nei Diskussioun a fëllt se aus.
+
+- **Wat et ass**: ee Saz.
+- **Firwat Dir et gemaach hutt**: zwee oder dräi Sätz.
+- **Eppes fir ze kucken**: e Screenshot, e kuerzt Code-Beispill oder e Link op eng Demo.
+- **Wéi een et probéiert**: e puer Schrëtt oder e Link.
+- **Wat schwéier oder iwwerraschend war**: eng Saach.
+- **Wat Dir Iech zréck wënscht**: Feedback, Mataarbechter oder Beispiller vun aneren.
+
+## Mäi Beispill
+
+**Wat et ass**: d'Beispill-Appe vum Lily, eng pro Framework, déi all d'Komponente mat engem kompletten Stylesheet weisen.
+
+**Firwat ech et gemaach hunn**: D'Headless-Komponente bréngen keen CSS mat, also gesi se eleng aus wéi einfachen HTML. D'Beispill-Appe weisen, wéi se mat richtegem Styling, richteger Interaktivitéit an engem funktionéierende Säitegeroch ausgesinn, sou datt Dir de Lily beurteele kënnt, ier Dir Iech festleet.
+
+**Wéi een et probéiert**: Maacht https://lilydesignsystem.com/examples/ op a wielt e Framework. All Komponent huet eng eege Säit mat enger Live-Demo an hirem Markup.
+
+**Wat schwéier war**: dee selwechte Komponent an néng Frameworks d'selwecht verhalen ze loossen. De Quellcode vun all App läit am Repository: https://github.com/LilyDesignSystem/lily-design-system
+
+**Wat ech mir zréck wënschen**: Weist Äert. Alles, wat mam Lily gebaut ass, egal wéi kleng, hëlleft der nächster Persoun ze gesinn, wat méiglech ass.
+
+Lily™ a Lily Design System™ si Marken.

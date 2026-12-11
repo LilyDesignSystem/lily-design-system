@@ -1,0 +1,33 @@
+Wëllkomm bei den Diskussioune vum Lily Design System
+
+D'Diskussiounen (Discussions) si lo op fir de Lily Design System™, e gratis Open-Source-Designsystem: zougänglech Komponenten ouni Styling, mat semanteschem HTML, ARIA an Tastaturbedienung, an all visuell Decisioun bleift bei Iech. Hei kënnt Dir Froe stellen, Iddien virschloen a weisen, wat Dir baut, ouni en Issue opzemaachen.
+
+## Wat dat fir Iech heescht
+
+- Dir kënnt froen, wéi een de Lily benotzt, an eng Äntwert kréien, déi och déi nächst Persoun fanne kann.
+- Dir kënnt eng Ännerung virschloen, ier iergendeen Code schreift, a gesinn, wat anerer dovun halen.
+- Dir kënnt weisen, wat Dir mam Lily gebaut hutt, a gesinn, wat anerer gebaut hunn.
+
+## Wou mir stinn
+
+De Lily ass nach virun der Versioun 1.0. D'Headless-Packagë sinn op npm an NuGet a 0.x-Versiounen, rechent also virun 1.0 mat inkompatibelen Ännerungen. D'Komponenten hunn automatiséiert Tastatur- an ARIA-Tester, mee bis elo ass nach keen Test mat engem Screenreader dokumentéiert; d'[Screenreader-Matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) weist, wat nach eidel ass.
+
+## Wouhi mat wat
+
+- **Q&A**: Froen zur Benotzung vum Lily. Markéiert d'Äntwert, déi d'Fro léist, als Äntwert.
+- **Ideas**: proposéiert Ännerungen an nei Komponenten, ausgoend vum Problem, dat se léisen.
+- **Polls**: Froen, iwwer déi ofgestëmmt gëtt.
+- **Show and tell**: Saachen, déi Dir mam Lily gebaut hutt.
+- **General**: Virstellungen an alles anert.
+- **Issues**: Feeler a Mängel, ënner https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Sécherheetsmeldungen**: vertraulech, wéi an [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) beschriwwen, ni an den Diskussiounen.
+
+Jiddereen hei hält sech un de [Verhalenskodex](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Wann Dir wëllt matmaachen, fänkt mat [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md) un.
+
+## Eng Saach, déi Dir elo maache kënnt
+
+Äntwert hei ënnendrënner mat där enger Saach, déi Iech haut dovun ofhält, de Lily anzesetzen. E konkreten Awand ass dat Nëtzlechst, wat Dir dësem Projet gi kënnt.
+
+Dokumentatioun a komplette Katalog vun de Komponenten: https://lilydesignsystem.com/
+
+Lily™ a Lily Design System™ si Marken.

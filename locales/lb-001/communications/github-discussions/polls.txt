@@ -1,0 +1,17 @@
+Vu wat wëllt Dir méi am Lily?
+
+Dës Ëmfro hëlleft ze decidéieren, wéi eng Funktiounen als éischt gemaach ginn. D'Resultat ass eng Empfehlung: ugefaange gëtt mat der Optioun mat de meeschte Stëmmen, ausser d'Kommentare ginn e gudde Grond, et anescht ze maachen. Et gëtt keen Enndatum; déi éischt Testronn benotzt d'Resultat esou, wéi et bei hirem Ufank steet.
+
+Stëmmt w.e.g. fir déi eng Optioun, déi Dir am meeschte benotzt, oder déi déi meescht vun Äre Benotzer benotzen. Wann Dir kënnt, sot an engem Kommentar firwat: ob Dir selwer e Screenreader benotzt, domat test, oder et aus den Donnéeë vun Äre Benotzer wësst.
+
+Vu wat wëllt Dir méi am Lily?
+
+Optiounen:
+
+- Funktiounen, zum Beispill nei Komponenten
+- Plattformen, zum Beispill nei Systemer nieft React, Vue, Svelte asw.
+- Accessibilitéit, zum Beispill ARIA, Benotzerfrëndlechkeet, raisonnabel Upassungen asw.
+- Sproochen a Regiounen, zum Beispill méi Sproochen a geografesch Regiounen
+- Themes, zum Beispill méi Faarfoptiounen
+- Beispiller
+- Tutorials

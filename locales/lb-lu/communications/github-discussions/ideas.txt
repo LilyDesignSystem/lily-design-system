@@ -1,0 +1,39 @@
+Wéi Dir eng Iddi fir de Lily virschloe kënnt
+
+Dës Kategorie ass fir proposéiert Ännerungen um Lily Design System™: eng nei Komponent, e feelende Prop, en Theme, en Helper oder eng nei Richtung. Fänkt w.e.g. all Iddi an enger eegener Diskussioun un, a gitt vum Problem aus, net vun der Léisung. Eng Léisung ouni Problem ass schwéier ze beurteelen.
+
+## Wéi Dir eng Iddi virschloe kënnt
+
+Kopéiert dës Iwwerschrëften an eng nei Diskussioun a fëllt se aus.
+
+### Problem
+
+Wat ass haut schwéier oder onméiglech, fir wien a wéini? Ee Saz oder zwee.
+
+### Virschlag
+
+Wat géift Dir änneren? Eng kuerz Lëscht geet, wann et e puer Deeler huet. Wann et eng Komponent ass: Wéi eng existent Lily-Komponent ass am nootsten drun, a wouduerch ënnerscheet Är sech?
+
+### Alternativen
+
+Wat maacht Dir haut amplaz, och wann et näischt ass? Bréngt eng aner Komponent, eng Kombinatioun vun existente Komponenten oder Ären eegene CSS Iech schonn de gréissten Deel vum Wee?
+
+### Käschten
+
+Wat géif et kaschten? Zum Beispill: nach e Prop, deen an all Framework portéiert muss ginn, eng inkompatibel Ännerung, en neien Text, deen d'Benotzer gesinn, oder méi ze testen.
+
+### Oppe Froen
+
+Wat sollen d'Lieser Iech soen? Zum Beispill: „Géif dat Äre Fall léisen?“
+
+## Wat de Lily net iwwerhëlt
+
+Verschidde Saache leien bewosst ausserhalb vum Ëmfang: matgeliwwert Stylesheets, Schrëften oder Ikonen an den Headless-Komponenten; eng Ofhängegkeet vun engem CSS-Framework; Daten ofruffen, Routing oder Späicherung; an hardcodéierten engleschen Text. Iddien, déi eppes dovu brauchen, ginn zimmlech sécher net ugeholl, mee eng Iddi, déi datselwecht Problem op eng aner Manéier léist, ass wëllkomm.
+
+## Wéi et weidergeet
+
+All Iddi gëtt gelies. Eng ugeholl Iddi gëtt eng nummeréiert Aufgab an [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) oder en Issue, op deen d'Diskussioun verlinkt. Eng Iddi ze posten ass kee Verspriechen, datt se ëmgesat gëtt.
+
+Wann Dir op eng vun den oppenen Designfroe wëllt äntweren, déi de Lily schonn huet, kuckt [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ a Lily Design System™ si Marken.

@@ -1,0 +1,22 @@
+Sot Moien an erzielt eis, wat Dir baut
+
+Wëllkomm an der Kategorie General vun den Diskussioune vum Lily Design System™. Hei ass d'Plaz fir Virstellungen, Uwendungsfäll, Meenungen an alles, wat a keng aner Kategorie passt.
+
+Ech fänken un. Ech sinn de Joel, an ech betreie Lily. Ech hunn domat ugefaangen, well ech een eenzege Set vun zougängleche Komponenten ouni Styling wollt, deen ech an all Framework benotzen an an all visuell Identitéit kleede kann, vun engem ëffentlechen Déngscht bis zum Dashboard vun engem Produit.
+
+## Elo sidd Dir drun
+
+Wat baut Dir, a firwat hutt Dir Iech dofir de Lily ugekuckt? Ee Saz oder zwee gi wäit duer.
+
+## Wou aner Themen hiergehéieren
+
+- **Q&A**: Froen zur Benotzung vum Lily
+- **Ideas**: proposéiert Ännerungen an nei Komponenten
+- **Show and tell**: Saachen, déi Dir mam Lily gebaut hutt
+- **Issues**: Feeler, ënner https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Haalt Iech w.e.g. un de [Verhalenskodex](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Merci fir Äre Besuch. Op déi éischt Kommentaren äntwerten ech selwer.
+
+Lily™ a Lily Design System™ si Marken.

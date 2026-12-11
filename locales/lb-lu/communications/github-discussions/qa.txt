@@ -1,0 +1,57 @@
+Wéi Dir eng Fro iwwer de Lily stellt
+
+Dës Kategorie ass fir Froen zur Benotzung vum Lily Design System™. Stellt eng Fro pro Diskussioun, a wann eng Äntwert se léist, markéiert dës als Äntwert, sou datt déi nächst Persoun se fënnt.
+
+Feeler gehéieren an d'[Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), net heihin. Wann de Lily eppes mécht, wat seng Dokumentatioun seet, dat hie net soll maachen, ass dat e Feeler.
+
+## Ier Dir frot
+
+- Sicht an den Diskussiounen an an den Issues no derselwechter Fro.
+- Kuckt d'Säit vun der Komponent op https://lilydesignsystem.com/components/ fir hir Props, Tastaturbedienung an ARIA.
+
+## Checklëscht fir eng gutt Fro
+
+Kopéiert dës Iwwerschrëften an eng nei Diskussioun a fëllt se aus.
+
+### Zil
+
+Wat probéiert Dir ze maachen, an engem Saz?
+
+### Wat ech probéiert hunn
+
+Wat hutt Dir gemaach, an der Reiefolleg?
+
+### Erwaart
+
+Wat hutt Dir erwaart, wat géif geschéien?
+
+### Tatsächlech
+
+Wat ass amplaz geschitt? Pecht de genaue Feelertext an e Code-Block, net als Screenshot.
+
+### Ëmfeld
+
+- Lily-Package a Versioun, zum Beispill `@lilydesignsystem/svelte-headless` an d'Versioun an Ärem Lockfile
+- Framework a Versioun
+- Browser a Betribssystem
+- Screenreader a Versioun, wann d'Fro dorëm geet
+
+### Minimaalt Beispill
+
+De klengste Code, deen de Problem weist, an engem ofgegrenzte Code-Block:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Huelt Geheimnisser, Tokens a perséinlech Donnéeën aus allem eraus, wat Dir pecht.
+
+## Stellt w.e.g. konkret Froen
+
+„Wéi ginn ech engem Knäppchen, deen nëmmen eng Ikon huet, am React en zougängleche Numm?“ kritt eng Äntwert. „Hëllef“ net.
+
+Lily™ a Lily Design System™ si Marken.
