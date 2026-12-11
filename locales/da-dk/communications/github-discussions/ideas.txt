@@ -1,0 +1,39 @@
+Sådan foreslår du en idé til Lily
+
+Denne kategori er til forslag til ændringer i Lily Design System™: en ny komponent, en manglende prop, et tema, en hjælper eller en ny retning. Start hver idé i sin egen diskussion, og tag udgangspunkt i problemet, ikke i løsningen. En løsning uden et problem er svær at vurdere.
+
+## Sådan foreslår du en idé
+
+Kopiér disse overskrifter ind i en ny diskussion, og udfyld dem.
+
+### Problem
+
+Hvad er svært eller umuligt i dag, for hvem og hvornår? En eller to sætninger.
+
+### Forslag
+
+Hvad vil du ændre? En kort liste er fin, hvis forslaget har flere dele. Hvis det er en komponent: Hvilken eksisterende Lily-komponent ligger tættest på, og hvordan adskiller din sig?
+
+### Alternativer
+
+Hvad gør du i dag i stedet, også hvis det er ingenting? Bringer en anden komponent, en kombination af eksisterende komponenter eller din egen CSS dig allerede det meste af vejen?
+
+### Omkostninger
+
+Hvad vil det koste? For eksempel: endnu en prop, der skal overføres til alle frameworks, en ændring, der bryder bagudkompatibiliteten, en ny tekst, som brugerne ser, eller mere at teste.
+
+### Åbne spørgsmål
+
+Hvad vil du gerne have, at læserne fortæller dig? For eksempel: "Ville det løse dit tilfælde?"
+
+## Hvad Lily ikke påtager sig
+
+Nogle ting er bevidst uden for rammerne: medfølgende stylesheets, skrifttyper eller ikoner i headless-komponenterne; afhængighed af et CSS-framework; datahentning, routing eller lagring; og hårdkodet engelsk tekst. Idéer, der kræver en af disse, bliver næppe accepteret, men en idé, der løser det samme problem på en anden måde, er velkommen.
+
+## Hvad der sker bagefter
+
+Vedligeholderen læser hver idé. En idé, der bliver accepteret, bliver til en nummereret opgave i [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) eller et issue, som diskussionen linker til. At poste en idé er ikke et løfte om, at den bliver bygget.
+
+Hvis du vil besvare et af de åbne designspørgsmål, Lily allerede har, så se [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ og Lily Design System™ er varemærker.

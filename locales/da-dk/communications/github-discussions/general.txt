@@ -1,0 +1,22 @@
+Sig hej, og fortæl os, hvad du bygger
+
+Velkommen til kategorien General i Lily Design System™ Discussions. Her er plads til præsentationer, brugsscenarier, holdninger og alt det, der ikke passer i en anden kategori.
+
+Jeg starter. Jeg hedder Joel, og jeg vedligeholder Lily. Jeg startede projektet, fordi jeg ville have ét sæt tilgængelige, ustylede komponenter, som jeg kunne bruge i et hvilket som helst framework og klæde i en hvilken som helst visuel identitet, fra en offentlig digital løsning til et produktdashboard.
+
+## Din tur
+
+Hvad bygger du, og hvad fik dig til at kigge på Lily til det? En sætning eller to er rigeligt.
+
+## Hvor andre emner hører hjemme
+
+- **Q&A**: spørgsmål om brugen af Lily
+- **Ideas**: forslag til ændringer og nye komponenter
+- **Show and tell**: ting, du har bygget med Lily
+- **Issues**: fejl, på https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Følg venligst [adfærdskodeksen](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Tak, fordi du kiggede forbi. Jeg svarer selv på de første kommentarer.
+
+Lily™ og Lily Design System™ er varemærker.

@@ -1,0 +1,17 @@
+Hvad vil du have mere af i Lily?
+
+Denne afstemning hjælper med at afgøre, hvilke funktioner der bliver lavet først. Resultatet er vejledende: Vedligeholderen starter med den mulighed, der har flest stemmer, medmindre kommentarerne giver en god grund til at gøre noget andet. Der er ingen slutdato; den første testrunde bruger resultatet, som det står, når den begynder.
+
+Stem venligst på den ene mulighed, du selv bruger mest, eller som de fleste af dine brugere bruger. Hvis du kan, så skriv hvorfor i en kommentar: om du selv bruger en skærmlæser, tester med en, eller kender det fra dine brugeres data.
+
+Hvad vil du have mere af i Lily?
+
+Muligheder:
+
+- Funktioner, for eksempel nye komponenter
+- Platforme, for eksempel nye systemer ud over React, Vue, Svelte osv.
+- Tilgængelighed, for eksempel ARIA, brugervenlighed, rimelig tilpasning osv.
+- Sprog og regioner, for eksempel flere sprog og geografiske områder
+- Temaer, for eksempel flere farvevalg
+- Eksempler
+- Vejledninger
