@@ -1,0 +1,17 @@
+Wetin you want make e plenty pass for Lily?
+
+Dis poll dey help decide which features dem go first create. The result na advice: work go start with the option wey get the most vote, unless the comments give strong reason to do am another way. E no get closing date; the first round of testing go use the result as e be when e start.
+
+Abeg vote for the one option wey you dey use pass, or wey most of your users dey use. If you fit, talk why for comment: whether you yourself dey use screen reader, you dey test with am, or you sabi am from your users data.
+
+Wetin you want make e plenty pass for Lily?
+
+Options:
+
+- Features, like new components
+- Platforms, like new systems join React, Vue, Svelte, and others
+- Accessibility, like ARIA, how easy e be to use, reasonable adjustments, and others
+- Locales, like more languages and more parts of the world
+- Themes, like more colour options
+- Examples
+- Tutorials

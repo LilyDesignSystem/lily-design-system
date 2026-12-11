@@ -1,0 +1,33 @@
+Welcome to Lily Design System Discussions
+
+Discussions don open now for Lily Design System™, one free, open-source design system: components wey no get style, wey everybody fit use (accessible), with semantic HTML, ARIA, and keyboard behavior, and every decision about how e go look na your own. Na here you fit ask question, bring idea, and show wetin you dey build, without say you open issue.
+
+## Wetin dis one mean for you
+
+- You fit ask how to use Lily and get answer wey the next person go fit find too.
+- You fit suggest change before anybody write code, and see wetin other people think about am.
+- You fit show wetin you don build with Lily, and see wetin other people don build.
+
+## Where we dey now
+
+Lily never reach version 1.0. The headless packages dey for npm and NuGet as 0.x versions, so expect changes wey fit break old code before 1.0. The components get automatic keyboard and ARIA tests, but nobody don record any test with screen reader yet; the [screen-reader matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) dey show wetin still empty.
+
+## Where to go for wetin
+
+- **Q&A**: questions about how to use Lily. Mark the reply wey solve am as the answer.
+- **Ideas**: changes wey people suggest and new components, start from the problem wey dem dey solve.
+- **Polls**: questions wey we put for vote.
+- **Show and tell**: things wey you don build with Lily.
+- **General**: introduce yourself and any other thing.
+- **Issues**: bugs and wahala for the code, for https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Security reports**: send am private, as [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) talk, no ever put am for Discussions.
+
+Everybody for here dey follow the [code of conduct](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). If you wan contribute, start with [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## One thing to do now
+
+Reply for down with the one thing wey go stop you from using Lily today. Objection wey clear well well na the most useful thing wey you fit give dis project.
+
+Documentation and the full list of components: https://lilydesignsystem.com/
+
+Lily™ and Lily Design System™ na trademarks.

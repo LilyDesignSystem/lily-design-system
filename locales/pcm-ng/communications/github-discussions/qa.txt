@@ -1,0 +1,57 @@
+How to ask question about Lily
+
+Dis category na for questions about how to use Lily Design System™. Ask one question for each discussion, and when one reply solve am, mark that reply as the answer so the next person go find am.
+
+Bugs suppose go [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), no be here. If Lily do something wey im documentation talk say e no suppose do, na bug be that.
+
+## Before you ask
+
+- Search Discussions and Issues for the same question.
+- Check the component page for https://lilydesignsystem.com/components/ for im props, keyboard behavior, and ARIA.
+
+## Checklist for good question
+
+Copy these headings enter new discussion and fill dem.
+
+### Goal
+
+Wetin you dey try do, for one sentence?
+
+### Wetin I don try
+
+Wetin you do, one after the other?
+
+### Wetin I expect
+
+Wetin you expect say go happen?
+
+### Wetin happen
+
+Wetin happen instead? Paste the exact error text inside code block, no be screenshot.
+
+### Environment
+
+- Lily package and version, for example `@lilydesignsystem/svelte-headless` and the version wey dey your lockfile
+- Framework and version
+- Browser and operating system
+- Screen reader and version, if the question na about am
+
+### Small example
+
+The smallest code wey show the problem, inside fenced code block:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Remove secrets, tokens, and personal data from anything wey you paste.
+
+## Abeg make your question clear
+
+"How I fit give button wey get only icon accessible name for React?" go get answer. "Help" no go get.
+
+Lily™ and Lily Design System™ na trademarks.

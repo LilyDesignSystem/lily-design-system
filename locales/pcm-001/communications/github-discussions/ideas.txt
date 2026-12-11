@@ -1,0 +1,39 @@
+How to suggest idea for Lily
+
+Dis category na for changes wey people suggest for Lily Design System™: new component, prop wey dey miss, theme, helper, or change of direction. Abeg start each idea for im own discussion, and start from the problem, no be from the solution. Solution wey no get problem hard to judge.
+
+## How to suggest idea
+
+Copy these headings enter new discussion and fill dem.
+
+### Problem
+
+Wetin hard or no possible today, for who, and when? One or two sentence.
+
+### Proposal
+
+Wetin you go change? Short list dey okay if e get parts. If na component, which Lily component wey don dey before near am pass, and how your own take different?
+
+### Alternatives
+
+Wetin you dey do today instead, even if na to do nothing? Another component, mix of components wey don dey, or your own CSS don already carry you reach most of the way?
+
+### Costs
+
+Wetin e go cost? For example: another prop wey we go carry go every framework, change wey go break old code, new text wey users go see, or more things to test.
+
+### Open questions
+
+Wetin you want make readers tell you? For example: "Dis one go solve your case?"
+
+## Wetin Lily no go carry
+
+Some things dey outside the scope on purpose: stylesheets, fonts, or icons wey dem bundle inside the headless components; to depend on CSS framework; to fetch data, routing, or to store data; and English text wey dem write inside the code. Ideas wey need any of these no likely go enter, but idea wey solve the same problem another way dey welcome.
+
+## Wetin go happen next
+
+Dem dey read every idea. Idea wey dem accept go become numbered task for [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) or one issue, with link from the discussion. To post idea no be promise say dem go build am.
+
+If you wan answer one of the open design questions wey Lily don get already, check [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ and Lily Design System™ na trademarks.

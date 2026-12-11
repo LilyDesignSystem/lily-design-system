@@ -1,0 +1,22 @@
+Greet us and tell us wetin you dey build
+
+Welcome to the General category for Lily Design System™ Discussions. Na here to introduce yourself, talk about how you dey use am, give your opinion, and anything wey no fit any other category.
+
+Make I start first. My name na Joel, and na me dey maintain Lily. I start am because I want one set of components wey everybody fit use, wey no get style, wey I fit use for any framework and dress for any visual identity, from government service reach product dashboard.
+
+## Na your turn
+
+Wetin you dey build, and wetin make you look Lily for am? One or two sentence don do.
+
+## Where other topics suppose go
+
+- **Q&A**: questions about how to use Lily
+- **Ideas**: changes wey you suggest and new components
+- **Show and tell**: things wey you don build with Lily
+- **Issues**: bugs, for https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Abeg follow the [code of conduct](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Thank you say you stop by. Na me go reply the first comments by myself.
+
+Lily™ and Lily Design System™ na trademarks.

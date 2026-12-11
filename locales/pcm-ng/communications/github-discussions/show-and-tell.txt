@@ -1,0 +1,28 @@
+Show us wetin you don build with Lily
+
+Dis category na to share wetin you don make with Lily Design System™: app, theme, to join am with another framework, tutorial, or experiment. Whether e finish or e never finish, e dey welcome here.
+
+## How to share
+
+Copy these headings enter new discussion and fill dem.
+
+- **Wetin e be**: one sentence.
+- **Why you make am**: two or three sentences.
+- **Something to look**: screenshot, small code sample, or link to demo.
+- **How to try am**: small steps, or link.
+- **Wetin hard or surprise you**: one thing.
+- **Wetin you want back**: feedback, contributors, or other people examples.
+
+## My example
+
+**Wetin e be**: the Lily example apps, one for each framework, each one dey show every component with complete stylesheet.
+
+**Why I make am**: the headless components no come with CSS, so if dem dey alone dem go just look like plain HTML. The example apps dey show how dem go look with real styling, real interaction, and page shell wey dey work, so you fit judge Lily before you commit to am.
+
+**How to try am**: open https://lilydesignsystem.com/examples/ and pick one framework. Every component get im own page with live demo and im markup.
+
+**Wetin hard**: to make the same component behave the same way for nine frameworks. The source code for every app dey the repository: https://github.com/LilyDesignSystem/lily-design-system
+
+**Wetin I want back**: show your own. Anything wey dem build with Lily, no matter how small, dey help the next person see wetin possible.
+
+Lily™ and Lily Design System™ na trademarks.
