@@ -1,0 +1,17 @@
+Ko norėtumėte daugiau Lily?
+
+Ši apklausa padeda nuspręsti, kurios funkcijos bus kuriamos pirmiausia. Rezultatas yra patariamasis: bus pradėta nuo daugiausia balsų surinkusio varianto, nebent komentaruose bus pateikta svari priežastis elgtis kitaip. Uždarymo datos nėra; pirmasis testavimo etapas naudos rezultatą tokį, koks jis bus etapo pradžioje.
+
+Balsuokite už vieną variantą, kurį naudojate dažniausiai arba kurį naudoja dauguma jūsų naudotojų. Jei galite, komentare paaiškinkite kodėl: ar patys naudojate ekrano skaitytuvą, ar su juo testuojate, ar tai žinote iš savo naudotojų duomenų.
+
+Ko norėtumėte daugiau Lily?
+
+Variantai:
+
+- Funkcijų, pavyzdžiui, naujų komponentų
+- Platformų, pavyzdžiui, naujų sistemų greta React, Vue, Svelte ir kt.
+- Prieinamumo, pavyzdžiui, ARIA, naudojamumo, tinkamų pritaikymų ir kt.
+- Lokalių, pavyzdžiui, daugiau kalbų ir geografinių regionų
+- Temų, pavyzdžiui, daugiau spalvų pasirinkimų
+- Pavyzdžių
+- Mokomųjų gidų

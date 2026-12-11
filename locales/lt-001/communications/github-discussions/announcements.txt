@@ -1,0 +1,33 @@
+Sveiki atvykę į Lily Design System diskusijas
+
+Diskusijos (Discussions) dabar atvertos Lily Design System™ – nemokamai atvirojo kodo dizaino sistemai: nestilizuoti, prieinami komponentai su semantiniu HTML, ARIA ir klaviatūros elgsena, o kiekvienas vizualinis sprendimas paliekamas jums. Čia galite užduoti klausimus, siūlyti idėjas ir dalytis tuo, ką kuriate, neatidarydami issue.
+
+## Ką tai reiškia jums
+
+- Galite paklausti, kaip naudoti Lily, ir gauti atsakymą, kurį ras ir kitas žmogus.
+- Galite pasiūlyti pakeitimą dar prieš tai, kai kas nors parašo kodą, ir pamatyti, ką apie jį mano kiti.
+- Galite parodyti, ką sukūrėte su Lily, ir pamatyti, ką sukūrė kiti.
+
+## Kur esame dabar
+
+Lily dar nepasiekė 1.0 versijos. Headless paketai yra npm ir NuGet 0.x versijomis, todėl iki 1.0 tikėkitės nesuderinamų pakeitimų. Komponentai turi automatinius klaviatūros ir ARIA testus, tačiau testavimas su ekrano skaitytuvu dar neužfiksuotas; [ekrano skaitytuvų matrica](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) rodo, kas dar tuščia.
+
+## Kur kreiptis dėl ko
+
+- **Q&A**: klausimai apie Lily naudojimą. Atsakymą, kuris išsprendžia klausimą, pažymėkite kaip atsakymą.
+- **Ideas**: siūlomi pakeitimai ir nauji komponentai, pradedant nuo problemos, kurią jie sprendžia.
+- **Polls**: klausimai, dėl kurių balsuojama.
+- **Show and tell**: tai, ką sukūrėte su Lily.
+- **General**: prisistatymai ir visa kita.
+- **Issues**: klaidos ir trūkumai, adresu https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Saugumo pranešimai**: privačiai, kaip aprašyta [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), niekada ne diskusijose.
+
+Visi čia laikosi [elgesio kodekso](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Jei norite prisidėti, pradėkite nuo [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Vienas dalykas, kurį galite padaryti dabar
+
+Atsakykite žemiau nurodydami vieną dalyką, kuris šiandien trukdo jums pradėti naudoti Lily. Konkretus prieštaravimas – naudingiausia, ką galite duoti šiam projektui.
+
+Dokumentacija ir visas komponentų katalogas: https://lilydesignsystem.com/
+
+Lily™ ir Lily Design System™ yra prekių ženklai.

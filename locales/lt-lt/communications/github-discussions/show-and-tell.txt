@@ -1,0 +1,28 @@
+Parodykite, ką sukūrėte su Lily
+
+Ši kategorija skirta dalytis tuo, ką sukūrėte su Lily Design System™: programėle, tema, integracija su kita karkasine sistema, mokomuoju gidu ar eksperimentu. Baigta ar ne – čia laukiama.
+
+## Kaip pasidalyti
+
+Nukopijuokite šias antraštes į naują diskusiją ir jas užpildykite.
+
+- **Kas tai**: vienas sakinys.
+- **Kodėl tai sukūrėte**: du ar trys sakiniai.
+- **Ką pažiūrėti**: ekrano kopija, trumpas kodo pavyzdys ar nuoroda į demonstraciją.
+- **Kaip išbandyti**: keli žingsniai arba nuoroda.
+- **Kas buvo sunku ar netikėta**: vienas dalykas.
+- **Ko norėtumėte mainais**: atsiliepimų, bendradarbių ar kitų žmonių pavyzdžių.
+
+## Mano pavyzdys
+
+**Kas tai**: Lily pavyzdinės programėlės, po vieną kiekvienai karkasinei sistemai, kurių kiekviena rodo visus komponentus su pilnu stilių failu.
+
+**Kodėl tai sukūriau**: headless komponentai pateikiami be CSS, todėl atskirai atrodo kaip paprastas HTML. Pavyzdinės programėlės parodo, kaip jie atrodo su tikrais stiliais, tikru interaktyvumu ir veikiančiu puslapio karkasu, kad galėtumėte įvertinti Lily prieš apsispręsdami.
+
+**Kaip išbandyti**: atidarykite https://lilydesignsystem.com/examples/ ir pasirinkite karkasinę sistemą. Kiekvienas komponentas turi savo puslapį su gyva demonstracija ir jos žymėjimu.
+
+**Kas buvo sunku**: pasiekti, kad tas pats komponentas vienodai veiktų devyniose karkasinėse sistemose. Kiekvienos programėlės išeitinis kodas yra saugykloje: https://github.com/LilyDesignSystem/lily-design-system
+
+**Ko norėčiau mainais**: parodykite savo. Bet kas, sukurta su Lily, kad ir kaip maža, padeda kitam žmogui pamatyti, kas įmanoma.
+
+Lily™ ir Lily Design System™ yra prekių ženklai.

@@ -1,0 +1,57 @@
+Kaip užduoti klausimą apie Lily
+
+Ši kategorija skirta klausimams apie Lily Design System™ naudojimą. Vienoje diskusijoje užduokite vieną klausimą, o kai kuris nors atsakymas jį išsprendžia, pažymėkite jį kaip atsakymą, kad kitas žmogus jį rastų.
+
+Klaidoms vieta [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ne čia. Jei Lily daro tai, ko pagal savo dokumentaciją neturėtų daryti, tai klaida.
+
+## Prieš klausdami
+
+- Paieškokite to paties klausimo diskusijose ir Issues.
+- Peržiūrėkite komponento puslapį https://lilydesignsystem.com/components/ – ten rasite jo props, klaviatūros elgseną ir ARIA.
+
+## Gero klausimo kontrolinis sąrašas
+
+Nukopijuokite šias antraštes į naują diskusiją ir jas užpildykite.
+
+### Tikslas
+
+Ką bandote padaryti, vienu sakiniu?
+
+### Ką išbandžiau
+
+Ką darėte, eilės tvarka?
+
+### Tikėtasi
+
+Ko tikėjotės?
+
+### Iš tikrųjų
+
+Kas nutiko vietoj to? Įklijuokite tikslų klaidos tekstą į kodo bloką, ne ekrano kopiją.
+
+### Aplinka
+
+- Lily paketas ir versija, pavyzdžiui, `@lilydesignsystem/svelte-headless` ir versija jūsų lockfile
+- Karkasinė sistema ir versija
+- Naršyklė ir operacinė sistema
+- Ekrano skaitytuvas ir versija, jei klausimas apie jį
+
+### Minimalus pavyzdys
+
+Mažiausias kodas, kuris parodo problemą, aptvertame kodo bloke:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Iš visko, ką įklijuojate, pašalinkite paslaptis, žetonus (tokens) ir asmens duomenis.
+
+## Prašome klausti konkrečiai
+
+„Kaip React suteikti prieinamą pavadinimą mygtukui, kuriame yra tik piktograma?“ sulaukia atsakymo. „Pagalbos“ – ne.
+
+Lily™ ir Lily Design System™ yra prekių ženklai.

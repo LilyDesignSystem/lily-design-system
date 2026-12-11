@@ -1,0 +1,39 @@
+Kaip pasiūlyti idėją Lily
+
+Ši kategorija skirta siūlomiems Lily Design System™ pakeitimams: naujam komponentui, trūkstamam prop, temai, pagalbiniam paketui ar krypties pokyčiui. Kiekvieną idėją pradėkite atskiroje diskusijoje ir pradėkite nuo problemos, o ne nuo sprendimo. Sprendimą be problemos sunku įvertinti.
+
+## Kaip pasiūlyti idėją
+
+Nukopijuokite šias antraštes į naują diskusiją ir jas užpildykite.
+
+### Problema
+
+Kas šiandien sunku ar neįmanoma, kam ir kada? Vienas ar du sakiniai.
+
+### Pasiūlymas
+
+Ką pakeistumėte? Jei yra kelios dalys, tinka trumpas sąrašas. Jei tai komponentas, kuris esamas Lily komponentas jam artimiausias ir kuo jūsų skiriasi?
+
+### Alternatyvos
+
+Ką šiandien darote vietoj to, įskaitant nieko nedarymą? Ar kitas komponentas, esamų komponentų derinys ar jūsų pačių CSS jau nuveda didžiąją kelio dalį?
+
+### Kaina
+
+Kiek tai kainuotų? Pavyzdžiui: dar vienas prop, kurį reikia perkelti į kiekvieną karkasinę sistemą, nesuderinamas pakeitimas, naujas naudotojams matomas tekstas ar daugiau testavimo.
+
+### Atviri klausimai
+
+Ką norite, kad skaitytojai jums pasakytų? Pavyzdžiui: „Ar tai išspręstų jūsų atvejį?“
+
+## Ko Lily nesiims
+
+Kai kurie dalykai sąmoningai nepatenka į apimtį: į headless komponentus įtraukti stilių failai, šriftai ar piktogramos; priklausomybė nuo CSS karkasinės sistemos; duomenų gavimas, maršrutizavimas ar saugojimas; ir į kodą įrašytas angliškas tekstas. Idėjos, kurioms reikia kurio nors iš šių dalykų, vargu ar bus priimtos, tačiau idėja, kuri tą pačią problemą sprendžia kitaip, laukiama.
+
+## Kas vyksta toliau
+
+Kiekviena idėja perskaitoma. Priimta idėja tampa sunumeruota užduotimi [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) arba issue, į kurią nuoroda pateikiama diskusijoje. Paskelbta idėja nėra pažadas, kad ji bus įgyvendinta.
+
+Jei norite atsakyti į kurį nors iš atvirų dizaino klausimų, kuriuos Lily jau turi, žr. [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ ir Lily Design System™ yra prekių ženklai.

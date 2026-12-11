@@ -1,0 +1,22 @@
+Pasisveikinkite ir papasakokite, ką kuriate
+
+Sveiki atvykę į Lily Design System™ diskusijų kategoriją General. Tai vieta prisistatymams, naudojimo atvejams, nuomonėms ir viskam, kas netinka kitai kategorijai.
+
+Pradėsiu aš. Mano vardas Joel, ir aš prižiūriu Lily. Pradėjau šį projektą, nes norėjau vieno prieinamų, nestilizuotų komponentų rinkinio, kurį galėčiau naudoti bet kurioje karkasinėje sistemoje ir pritaikyti bet kokiam vizualiniam identitetui – nuo viešojo sektoriaus paslaugos iki produkto valdymo skydelio.
+
+## Jūsų eilė
+
+Ką kuriate ir kodėl tam atkreipėte dėmesį į Lily? Užtenka sakinio ar dviejų.
+
+## Kur dėti kitas temas
+
+- **Q&A**: klausimai apie Lily naudojimą
+- **Ideas**: siūlomi pakeitimai ir nauji komponentai
+- **Show and tell**: tai, ką sukūrėte su Lily
+- **Issues**: klaidos, adresu https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Prašome laikytis [elgesio kodekso](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Ačiū, kad užsukote. Į pirmuosius komentarus atsakysiu asmeniškai.
+
+Lily™ ir Lily Design System™ yra prekių ženklai.
