@@ -1,0 +1,33 @@
+欢迎来到 Lily Design System 讨论区
+
+Lily Design System™ 的讨论区（Discussions）现已开放。Lily 是一个免费的开源设计系统：提供无样式、无障碍的组件，具备语义化 HTML、ARIA 和键盘交互，所有视觉决定都由你来做。在这里，你无需提交 issue，就可以提问、提出想法、分享你正在构建的东西。
+
+## 这对你意味着什么
+
+- 你可以询问如何使用 Lily，并得到下一个人也能找到的答案。
+- 你可以在任何人写代码之前提出修改建议，并看看其他人怎么想。
+- 你可以展示你用 Lily 构建的东西，也可以看看别人构建了什么。
+
+## 目前进展
+
+Lily 尚未发布 1.0。headless 包已以 0.x 版本发布在 npm 和 NuGet 上，因此在 1.0 之前可能会有不兼容的变更。组件已有键盘和 ARIA 的自动化测试，但尚无使用屏幕阅读器的测试记录；[屏幕阅读器矩阵](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) 显示了哪些地方仍是空白。
+
+## 什么内容发到哪里
+
+- **Q&A**：关于使用 Lily 的问题。请把解决问题的回复标记为答案。
+- **Ideas**：修改建议和新组件，从它们要解决的问题说起。
+- **Polls**：付诸投票的问题。
+- **Show and tell**：用 Lily 构建的东西。
+- **General**：自我介绍以及其他一切。
+- **Issues**：缺陷和问题，请到 https://github.com/LilyDesignSystem/lily-design-system/issues
+- **安全报告**：请按照 [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) 中的说明私下提交，切勿发到讨论区。
+
+这里的每个人都遵守[行为准则](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)。如果你想参与贡献，请从 [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md) 开始。
+
+## 现在就可以做的一件事
+
+请在下方回复：今天阻碍你采用 Lily 的那一件事是什么？一个具体的反对意见，是你能为这个项目提供的最有用的东西。
+
+文档和完整的组件目录：https://lilydesignsystem.com/
+
+Lily™ 和 Lily Design System™ 是商标。

@@ -1,0 +1,22 @@
+打个招呼，说说你在构建什么
+
+欢迎来到 Lily Design System™ 讨论区的 General 分类。这里用于自我介绍、使用场景、观点，以及其他不适合放在别的分类里的内容。
+
+我先来。我是 Joel，负责维护 Lily。我创建这个项目，是因为想要一套无障碍、无样式的组件，可以用在任何框架中，并套上任何视觉风格，从政府公共服务到产品仪表盘都行。
+
+## 轮到你了
+
+你在构建什么？是什么让你为此关注 Lily？一两句话就够了。
+
+## 其他话题发到哪里
+
+- **Q&A**：关于使用 Lily 的问题
+- **Ideas**：修改建议和新组件
+- **Show and tell**：用 Lily 构建的东西
+- **Issues**：缺陷，请到 https://github.com/LilyDesignSystem/lily-design-system/issues
+
+请遵守[行为准则](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)。
+
+感谢来访。最初的评论我会亲自回复。
+
+Lily™ 和 Lily Design System™ 是商标。
