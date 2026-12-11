@@ -3684,6 +3684,10 @@ Contract: [spec/components](spec/components/index.md#card-images).
       does in Chromium; where it does not, say so on the page's spec.
 - [ ] **P78-T7 A second look at the drawings.** Review the 486 with a designer; redraw any that do not say what the
       component is for. Known rough ones: `candlestick-chart` (a wick leaves the axes), `framer`, `screen-reader-span`.
+- [x] **P78-T8 Output options for other projects.** `bin/generate-component-images` takes `--out`, `--pattern`,
+      `--catalog`, `--categories`, `--recipes`, `--only`, `--stdout`, `--allow-missing`, `--quiet` and `--help`, and its
+      header documents each with examples. Verified: the default run and `--check` are unchanged (0 files written; a
+      stale file still fails); each option run against a scratch catalog and recipe folder; a bad option exits 2.
 
 ## Phase 79 — Framework documentation pages (2026-12-10)
 

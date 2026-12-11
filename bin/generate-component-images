@@ -1,84 +1,334 @@
 #!/usr/bin/env node
-// bin/generate-component-images — the card image of every component (docs site /components/).
+// bin/generate-component-images — draw the card image of every Lily component.
 //
-// Writes assets/images/components/{slug}/{slug}@600x400.svg for all components and copies the tree to the docs site
-// (lilydesignsystem.github.io/static/assets/images/components/). Each core component has its own recipe in
-// bin/component-images/recipes-*.mjs, drawn with bin/component-images/draw.mjs; the national identifiers share one
-// image. An image is abstract and wordless, so it needs no translation, and has a light and a dark form.
+// ============================================================================================================
+// What it does
+// ============================================================================================================
 //
-// Usage: bin/generate-component-images            write the images
-//        bin/generate-component-images --check    exit 1 if an image is missing, stale or not unique (in bin/test)
-//        bin/generate-component-images --sheet F  also write a contact sheet of every image to the HTML file F
+// For each row of the component catalog (components.tsv: "slug<TAB>PascalCase<TAB>description"), it runs that
+// component's recipe and writes one SVG file:
+//
+//     assets/images/components/{slug}/{slug}@600x400.svg
+//
+// and the same file again under the docs site, lilydesignsystem.github.io/static/assets/images/components/.
+// Those two trees are the defaults; --out replaces them (see "Options").
+//
+// Every image is 600 by 400, abstract and wordless: a gray canvas, white surfaces with a soft shadow, gray bars standing
+// for lines of text, and one accent colour on the part that shows what the component is for. No text is drawn, so an
+// image needs no translation. Colours are CSS classes in one <style> block with a prefers-color-scheme: dark form, so
+// each file has a light and a dark look. Contract: spec/components/index.md, "Card images".
+//
+// ============================================================================================================
+// Where the drawings come from
+// ============================================================================================================
+//
+//   bin/component-images/draw.mjs       the drawing kit: rect, card, ln (a text bar), dot, path, ring, glyphs such as
+//                                       check, cross, chev, arrow, search, calendar, user, star, and svg(title, body),
+//                                       which wraps a body into a whole file (title, style, shadow filter, canvas).
+//   bin/component-images/kit.mjs        shared layouts: field, typed, button, panel, rows, bullet.
+//   bin/component-images/recipes-*.mjs  one recipe per core component. Each file's default export is an object
+//                                       { "slug": () => svgBody, ... }. A slug may have only one recipe.
+//
+// A recipe returns only the body; the script adds the frame. For example (recipes-actions.mjs):
+//
+//     "toggle-button": () =>
+//         button(120, 164, 160, 72, "f") + ln(160, 194, 80, "d", 12) +     // the "off" button: outlined, gray label
+//         button(320, 164, 160, 72, "a") + check(352, 201, 8, "wk", 5) +   // the "on" button: accent, with a tick
+//         ln(378, 194, 76, "w", 12),
+//
+// Colour classes: s surface, m muted bar, d strong bar, a accent, w on accent, t track, f field, af accent field,
+// g dashed outline, c1..c6 status colours; strokes o, k, ak, wk. Never write a literal colour in a recipe.
+//
+// The national identifiers (the rows whose third column in components-categories.tsv is "national") share the one
+// recipe named "national-identifier". Giving one of them its own recipe is an error, so they stay consistent until
+// tasks.md P78-T4 replaces the shared image.
+//
+// ============================================================================================================
+// Usage
+// ============================================================================================================
+//
+//   bin/generate-component-images [options]
+//
+// Options (each "--name value" may also be written "--name=value"; options marked "repeatable" may be given more than
+// once, and a comma-separated list counts as several):
+//
+//   --check               Write nothing. Exit 1 when an image is missing or stale, when two core images are the same,
+//                         when a component has no recipe, or when a recipe or an image matches no component.
+//                         bin/test runs this with no other options.
+//   --out DIR             Write the images under DIR instead of the two default trees. Repeatable: each DIR gets the
+//                         same files. Relative paths are from the current directory.
+//   --pattern P           The file path under each --out DIR. Placeholders: {slug} (kebab-case), {pascal}
+//                         (PascalCase). Default: {slug}/{slug}@600x400.svg
+//   --catalog FILE        Read the component rows from FILE instead of the repo's components.tsv. Same format:
+//                         slug<TAB>PascalCase[<TAB>description], one per line; the description is ignored.
+//   --categories FILE     Read the national identifiers from FILE (components-categories.tsv format) instead of the
+//                         repo's. "--categories none" means no row is a national identifier.
+//   --recipes DIR         Also load recipes-*.mjs from DIR, after the built-in ones. Repeatable. A slug defined twice
+//                         is an error, so an extra recipe adds a component; it never silently replaces Lily's.
+//   --only SLUG           Draw only these components. Repeatable. An unknown slug is an error.
+//   --allow-missing       Skip a component that has no recipe, with a warning, instead of failing. Useful with
+//                         --catalog when your catalog lists components that Lily has no drawing for.
+//   --stdout              Print the SVG to standard output instead of writing files. Needs exactly one --only SLUG.
+//   --sheet FILE          Also write an HTML contact sheet of every image drawn (one national identifier stands for
+//                         all of them) to FILE, to review the drawings side by side in a browser.
+//   --quiet               Print nothing on success.
+//   --help, -h            Print this usage and exit.
+//
+// Some checks only make sense for the whole Lily catalog, so they run only then:
+//   - "a recipe for no component" runs only with the default --catalog;
+//   - "an image for no component" (a stray folder in an output tree) runs only with the default --pattern and no --only.
+//
+// ============================================================================================================
+// Examples
+// ============================================================================================================
+//
+//   # Redraw every image in both default trees, after changing a recipe or draw.mjs:
+//   bin/generate-component-images
+//
+//   # What bin/test does: fail if any image is missing, stale or not unique:
+//   bin/generate-component-images --check
+//
+//   # Look at one drawing while you work on its recipe:
+//   bin/generate-component-images --only toggle-button --stdout > /tmp/toggle-button.svg
+//
+//   # Review every drawing on one page:
+//   bin/generate-component-images --sheet /tmp/sheet.html && open /tmp/sheet.html
+//
+//   # From another project: write the images into that project's own folder, flat, one file per component:
+//   node ../lily-design-system/bin/generate-component-images --out public/images/lily --pattern "{slug}.svg"
+//
+//   # Two output trees with different names:
+//   bin/generate-component-images --out build/a --out build/b --pattern "{pascal}.svg"
+//
+//   # Only a few components, into a scratch folder:
+//   bin/generate-component-images --only button,alert,dialog --out /tmp/cards
+//
+//   # Your own catalog, using Lily's drawings where they exist and your recipes for your own components:
+//   bin/generate-component-images --catalog my-components.tsv --categories none \
+//       --recipes my-recipes/ --out site/images --allow-missing
+//
+//   where my-recipes/recipes-mine.mjs is, for example:
+//
+//       import { card, ln, dot } from "/path/to/lily-design-system/bin/component-images/draw.mjs";
+//       export default {
+//           "order-summary": () => card(150, 90, 300, 220) + ln(180, 130, 160, "d", 14) + ln(180, 170, 220) +
+//               ln(180, 200, 180) + dot("a", 420, 270, 18),
+//       };
+//
+// Running it from another project needs only these files of the Lily repo (a sparse clone is enough):
+// bin/generate-component-images, bin/component-images/, and, unless you pass --catalog and --categories,
+// components.tsv and components-categories.tsv. It has no npm dependencies; Node 18 or later.
+//
+// Exit status: 0 on success, 1 on any problem (all problems are listed, up to 40), 2 on a bad option.
+
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// The repo root is the folder above bin/, wherever the script is run from.
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const kitDir = path.join(top, "bin", "component-images");
-const { svg } = await import(pathToFileURL(path.join(kitDir, "draw.mjs")));
+
+// ------------------------------------------------------------------------------------------------------------
+// Options
+// ------------------------------------------------------------------------------------------------------------
+
+const HELP = fs
+    .readFileSync(fileURLToPath(import.meta.url), "utf8")
+    .split("\n")
+    .slice(1)
+    .filter((line, i, all) => all.slice(0, i + 1).every((l) => l.startsWith("//")))
+    .map((line) => line.replace(/^\/\/ ?/, ""))
+    .join("\n");
+
+function usageError(message) {
+    console.error(`generate-component-images: ${message}\nRun with --help for the options.`);
+    process.exit(2);
+}
+
+const FLAGS = new Set(["check", "allow-missing", "stdout", "quiet", "help"]);
+const VALUES = new Set(["out", "pattern", "catalog", "categories", "recipes", "only", "sheet"]);
+const REPEATABLE = new Set(["out", "recipes", "only"]);
+
+/** Parse argv into { flag: true } and { name: value } / { name: [values] } for the repeatable ones. */
+function parseArgs(argv) {
+    const opts = { out: [], recipes: [], only: [] };
+    for (let i = 0; i < argv.length; i++) {
+        const arg = argv[i];
+        if (arg === "-h") {
+            opts.help = true;
+            continue;
+        }
+        const m = /^--([a-z-]+)(?:=(.*))?$/.exec(arg);
+        if (!m) usageError(`unexpected argument ${arg}`);
+        const [, name, inline] = m;
+        if (FLAGS.has(name)) {
+            if (inline !== undefined) usageError(`--${name} takes no value`);
+            opts[name] = true;
+        } else if (VALUES.has(name)) {
+            const value = inline ?? argv[++i];
+            if (value === undefined || value === "") usageError(`--${name} needs a value`);
+            if (REPEATABLE.has(name)) opts[name].push(...value.split(",").filter(Boolean));
+            else if (opts[name] !== undefined) usageError(`--${name} given twice`);
+            else opts[name] = value;
+        } else usageError(`unknown option --${name}`);
+    }
+    return opts;
+}
+
+const opts = parseArgs(process.argv.slice(2));
+if (opts.help) {
+    console.log(HELP);
+    process.exit(0);
+}
+if (opts.stdout && opts.only.length !== 1) usageError("--stdout needs exactly one --only SLUG");
+if (opts.stdout && (opts.check || opts.out.length || opts.sheet)) usageError("--stdout cannot be combined with --check, --out or --sheet");
+
+const fromCwd = (p) => path.resolve(process.cwd(), p);
+const defaultCatalog = opts.catalog === undefined;
+const defaultPattern = opts.pattern === undefined;
+const pattern = opts.pattern ?? "{slug}/{slug}@600x400.svg";
+if (!pattern.includes("{slug}") && !pattern.includes("{pascal}"))
+    usageError("--pattern must contain {slug} or {pascal}, or every image would go to the same file");
+const roots = opts.out.length
+    ? opts.out.map(fromCwd)
+    : ["assets/images/components", "lilydesignsystem.github.io/static/assets/images/components"].map((r) => path.join(top, r));
+
+// ------------------------------------------------------------------------------------------------------------
+// Recipes: every recipes-*.mjs in bin/component-images/, then in each --recipes DIR, in file-name order.
+// ------------------------------------------------------------------------------------------------------------
+
+const { svg } = await import(pathToFileURL(path.join(kitDir, "draw.mjs")).href);
 
 const recipes = {};
-for (const file of fs.readdirSync(kitDir).filter((f) => /^recipes-.*\.mjs$/.test(f)).sort()) {
-    const mod = (await import(pathToFileURL(path.join(kitDir, file)))).default;
-    for (const [slug, draw] of Object.entries(mod)) {
-        if (recipes[slug]) throw new Error(`${slug} has two recipes (the second is in ${file})`);
-        recipes[slug] = draw;
+for (const dir of [kitDir, ...opts.recipes.map(fromCwd)]) {
+    if (!fs.existsSync(dir)) usageError(`--recipes ${dir}: no such folder`);
+    for (const file of fs.readdirSync(dir).filter((f) => /^recipes-.*\.mjs$/.test(f)).sort()) {
+        const mod = (await import(pathToFileURL(path.join(dir, file)).href)).default;
+        if (!mod || typeof mod !== "object") throw new Error(`${path.join(dir, file)}: the default export must be an object of slug: () => svgBody`);
+        for (const [slug, draw] of Object.entries(mod)) {
+            if (recipes[slug]) throw new Error(`${slug} has two recipes (the second is in ${path.join(dir, file)})`);
+            recipes[slug] = draw;
+        }
     }
 }
 
-const rows = fs.readFileSync(path.join(top, "components.tsv"), "utf8").trim().split("\n").map((l) => l.split("\t"));
-// The national identifiers (components-categories.tsv, third column) share one image.
-const national = new Set(
-    fs.readFileSync(path.join(top, "components-categories.tsv"), "utf8").trim().split("\n").map((l) => l.split("\t")).filter((c) => c[2] === "national").map((c) => c[0]),
-);
-const check = process.argv.includes("--check");
-const sheetAt = process.argv.indexOf("--sheet");
+// ------------------------------------------------------------------------------------------------------------
+// Catalog: which components to draw, and which of them are national identifiers.
+// ------------------------------------------------------------------------------------------------------------
+
+const readTsv = (file) =>
+    fs
+        .readFileSync(file, "utf8")
+        .split("\n")
+        .filter((l) => l.trim() && !l.startsWith("#"))
+        .map((l) => l.split("\t"));
+
+const catalogFile = defaultCatalog ? path.join(top, "components.tsv") : fromCwd(opts.catalog);
+if (!fs.existsSync(catalogFile)) usageError(`--catalog ${catalogFile}: no such file`);
+let rows = readTsv(catalogFile);
+for (const [slug, pascal] of rows) if (!slug || !pascal) usageError(`${catalogFile}: a row needs slug<TAB>PascalCase, got "${slug}"`);
+
+let national = new Set();
+if (opts.categories !== "none") {
+    const categoriesFile = opts.categories === undefined ? path.join(top, "components-categories.tsv") : fromCwd(opts.categories);
+    if (fs.existsSync(categoriesFile)) national = new Set(readTsv(categoriesFile).filter((c) => c[2] === "national").map((c) => c[0]));
+    else if (opts.categories !== undefined) usageError(`--categories ${categoriesFile}: no such file`);
+}
+
+if (opts.only.length) {
+    const known = new Set(rows.map((r) => r[0]));
+    const unknown = opts.only.filter((s) => !known.has(s));
+    if (unknown.length) usageError(`--only: not in the catalog: ${unknown.join(", ")}`);
+    const wanted = new Set(opts.only);
+    rows = rows.filter((r) => wanted.has(r[0]));
+}
+
+// ------------------------------------------------------------------------------------------------------------
+// Draw. images: slug -> { pascal, text }. seen: image body -> slug, to catch two components with the same drawing.
+// ------------------------------------------------------------------------------------------------------------
+
 const errors = [];
+const warnings = [];
 const images = new Map();
 const seen = new Map();
 for (const [slug, pascal] of rows) {
     const draw = national.has(slug) ? recipes["national-identifier"] : recipes[slug];
     if (!draw) {
-        errors.push(`${slug}: no recipe`);
+        (opts["allow-missing"] ? warnings : errors).push(`${slug}: no recipe`);
         continue;
     }
     const text = svg(pascal, draw());
-    images.set(slug, text);
-    if (national.has(slug)) continue;
-    const body = text.replace(/<title>.*?<\/title>/, "");
+    images.set(slug, { pascal, text });
+    if (national.has(slug)) continue; // they share one image on purpose
+    const body = text.replace(/<title>.*?<\/title>/, ""); // compare the drawing, not the title
     if (seen.has(body)) errors.push(`${slug}: the same image as ${seen.get(body)}`);
     seen.set(body, slug);
 }
-const known = new Set(rows.map((r) => r[0]));
-for (const slug of Object.keys(recipes)) if (slug !== "national-identifier" && !known.has(slug)) errors.push(`${slug}: a recipe for no component`);
+
+if (defaultCatalog) {
+    const known = new Set(readTsv(catalogFile).map((r) => r[0]));
+    for (const slug of Object.keys(recipes)) if (slug !== "national-identifier" && !known.has(slug)) errors.push(`${slug}: a recipe for no component`);
+}
 for (const slug of national) if (recipes[slug]) errors.push(`${slug}: a national identifier with its own recipe`);
 
+// ------------------------------------------------------------------------------------------------------------
+// Output: --stdout, or write (or, with --check, compare) every file under every root.
+// ------------------------------------------------------------------------------------------------------------
+
+if (opts.stdout) {
+    if (errors.length) {
+        console.error(errors.join("\n"));
+        process.exit(1);
+    }
+    const only = images.get(opts.only[0]);
+    if (!only) {
+        console.error(warnings.join("\n"));
+        process.exit(1);
+    }
+    process.stdout.write(only.text);
+    process.exit(0);
+}
+
+const fileFor = (slug, pascal) => pattern.replaceAll("{slug}", slug).replaceAll("{pascal}", pascal);
 let written = 0;
-const roots = ["assets/images/components", "lilydesignsystem.github.io/static/assets/images/components"];
 for (const root of roots) {
-    for (const [slug, text] of images) {
-        const file = path.join(top, root, slug, `${slug}@600x400.svg`);
+    for (const [slug, { pascal, text }] of images) {
+        const file = path.join(root, fileFor(slug, pascal));
         const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-        if (old === text) continue;
-        if (check) errors.push(`${path.relative(top, file)}: ${old === null ? "missing" : "stale"}`);
+        if (old === text) continue; // unchanged: no write, so timestamps and git stay quiet
+        if (opts.check) errors.push(`${path.relative(top, file)}: ${old === null ? "missing" : "stale"}`);
         else {
             fs.mkdirSync(path.dirname(file), { recursive: true });
             fs.writeFileSync(file, text);
             written++;
         }
     }
-    const dir = path.join(top, root);
-    if (fs.existsSync(dir))
-        for (const slug of fs.readdirSync(dir)) if (!images.has(slug)) errors.push(`${root}/${slug}: an image for no component`);
+    // A folder left behind by a removed or renamed component.
+    if (defaultPattern && !opts.only.length && fs.existsSync(root))
+        for (const slug of fs.readdirSync(root))
+            if (!images.has(slug) && !warnings.some((w) => w.startsWith(slug + ":")))
+                errors.push(`${path.relative(top, path.join(root, slug))}: an image for no component`);
 }
 
-if (sheetAt > 0) {
-    const cells = [...images].filter(([slug]) => !national.has(slug) || slug === [...national][0]).map(([slug, text]) => `<figure>${text}<figcaption>${slug}</figcaption></figure>`);
-    fs.writeFileSync(process.argv[sheetAt + 1], `<!doctype html><meta charset="utf-8"><style>body{margin:8px;font:11px system-ui;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}figure{margin:0}svg{width:100%;height:auto;display:block}</style>${cells.join("")}`);
+if (opts.sheet) {
+    const firstNational = [...national][0];
+    const cells = [...images]
+        .filter(([slug]) => !national.has(slug) || slug === firstNational)
+        .map(([slug, { text }]) => `<figure>${text}<figcaption>${slug}</figcaption></figure>`);
+    fs.writeFileSync(
+        fromCwd(opts.sheet),
+        `<!doctype html><meta charset="utf-8"><style>body{margin:8px;font:11px system-ui;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}figure{margin:0}svg{width:100%;height:auto;display:block}</style>${cells.join("")}`,
+    );
 }
+
+if (warnings.length && !opts.quiet) console.error(warnings.slice(0, 40).join("\n") + (warnings.length > 40 ? `\n(${warnings.length - 40} more)` : ""));
 if (errors.length) {
     console.error(errors.slice(0, 40).join("\n"));
     console.error(`generate-component-images: FAILED (${errors.length} problems${errors.length > 40 ? ", first 40 shown" : ""})`);
     process.exit(1);
 }
-console.log(`generate-component-images: OK (${images.size} images, ${seen.size} drawn, ${written} files written)`);
+if (!opts.quiet)
+    console.log(
+        `generate-component-images: OK (${images.size} images, ${seen.size} drawn, ${written} files written${warnings.length ? `, ${warnings.length} skipped without a recipe` : ""})`,
+    );

@@ -267,6 +267,10 @@ Every component has a card image, `assets/images/components/{slug}/{slug}@600x40
   or a stale file. The 188 national identifiers share one image for now.
 - **Light and dark.** The colours are classes with a `prefers-color-scheme: dark` form. In an `<img>` that media query
   follows the page's `color-scheme`, so an image follows the theme the reader picks (checked in Chromium).
+- **Usable outside this repo.** `--out DIR` (repeatable) and `--pattern` (`{slug}`, `{pascal}`) choose where the files
+  go; `--catalog`, `--categories` and `--recipes DIR` let another project draw its own list with its own recipes beside
+  Lily's; `--only`, `--stdout`, `--allow-missing`, `--sheet` and `--quiet` help while drawing. `--help` prints the
+  script's header, which documents every option with examples (2026-12-11, P78-T8).
 - **Decoration on the card.** The card's link is the component's name; the image has an empty `alt`, and the link's
   `::after` covers the card so the whole card is one target.
 
