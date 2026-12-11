@@ -1,0 +1,57 @@
+哪能问 Lily 个问题
+
+搿个分类是用来问哪能用 Lily Design System™ 个。每个讨论只问一个问题；有回复解决了问题，请拿伊标成答案，让下一个人寻得着。
+
+缺陷请提交到 [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues)，勿要发辣搿搭。假使 Lily 做了伊个文档讲勿应该做个事体，搿就是缺陷。
+
+## 问之前
+
+- 辣讨论区搭 Issues 里向寻寻看有没一样个问题。
+- 到 https://lilydesignsystem.com/components/ 看看搿个组件个页面，了解伊个 props、键盘操作搭 ARIA。
+
+## 好问题检查清单
+
+拿下头搿眼标题复制到新个讨论里向，再填好。
+
+### 目标
+
+用一句闲话讲，侬想做啥？
+
+### 已经试过个办法
+
+侬按顺序做了点啥？
+
+### 预期结果
+
+侬本来以为会发生啥？
+
+### 实际结果
+
+实际上发生了啥？请拿完整个错误文字贴辣代码块里向，勿要截图。
+
+### 环境
+
+- Lily 包搭版本，比方讲 `@lilydesignsystem/svelte-headless` 搭侬 lockfile 里向个版本
+- 框架搭版本
+- 浏览器搭操作系统
+- 屏幕阅读器搭版本（假使问题搭伊有关系）
+
+### 最小示例
+
+好重现问题个顶少个代码，放辣围栏代码块里向：
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+请从侬贴个所有物事里向删脱密钥、令牌搭个人数据。
+
+## 请问得具体点
+
+"辣 React 里向，哪能拨只有图标个按钮设无障碍名称？"会有人回答。"救命"勿会。
+
+Lily™ 搭 Lily Design System™ 是商标。

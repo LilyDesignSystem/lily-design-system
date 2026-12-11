@@ -1,0 +1,22 @@
+打个招呼，讲讲侬辣做啥
+
+欢迎来到 Lily Design System™ 讨论区个 General 分类。搿搭是用来自我介绍、讲使用场景、讲看法，还有其他放勿进别个分类个物事。
+
+我先来。我是 Joel，负责维护 Lily。我开搿个项目，是因为想要一套无障碍、无样式个组件，随便啥框架侪好用，随便啥视觉风格侪好套，从政府公共服务到产品仪表盘侪可以。
+
+## 轮到侬了
+
+侬辣做啥？是啥让侬为了搿桩事体来看 Lily？讲一两句就够了。
+
+## 其他话题发到啥地方
+
+- **Q&A**：关于用 Lily 个问题
+- **Ideas**：修改建议搭新组件
+- **Show and tell**：用 Lily 做个物事
+- **Issues**：缺陷，请到 https://github.com/LilyDesignSystem/lily-design-system/issues
+
+请遵守[行为准则](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)。
+
+谢谢侬来看看。头几条评论我会亲自回复。
+
+Lily™ 搭 Lily Design System™ 是商标。
