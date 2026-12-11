@@ -1,0 +1,39 @@
+So schlagen Sie eine Idee für Lily vor
+
+Diese Kategorie ist für vorgeschlagene Änderungen an Lily Design System™: eine neue Komponente, ein fehlendes Prop, ein Theme, ein Helfer oder eine Richtungsänderung. Bitte beginnen Sie jede Idee in einer eigenen Diskussion, und gehen Sie vom Problem aus, nicht von der Lösung. Eine Lösung ohne Problem ist schwer zu beurteilen.
+
+## So schlagen Sie eine Idee vor
+
+Kopieren Sie diese Überschriften in eine neue Diskussion und füllen Sie sie aus.
+
+### Problem
+
+Was ist heute schwierig oder unmöglich, für wen und wann? Ein oder zwei Sätze.
+
+### Vorschlag
+
+Was würden Sie ändern? Eine kurze Liste ist in Ordnung, wenn der Vorschlag mehrere Teile hat. Wenn es eine Komponente ist: Welche bestehende Lily-Komponente kommt ihr am nächsten, und wie unterscheidet sich Ihre?
+
+### Alternativen
+
+Was tun Sie heute stattdessen, auch wenn es nichts ist? Bringt Sie eine andere Komponente, eine Kombination bestehender Komponenten oder Ihr eigenes CSS schon den größten Teil des Weges?
+
+### Kosten
+
+Was würde es kosten? Zum Beispiel: ein weiteres Prop, das in jedes Framework portiert werden muss, eine inkompatible Änderung, ein neuer Text, den Nutzerinnen und Nutzer sehen, oder mehr zu testen.
+
+### Offene Fragen
+
+Was sollen Ihnen die Lesenden sagen? Zum Beispiel: „Würde das Ihren Fall lösen?“
+
+## Was Lily nicht übernimmt
+
+Manches liegt bewusst außerhalb des Umfangs: mitgelieferte Stylesheets, Schriften oder Icons in den Headless-Komponenten; eine Abhängigkeit von einem CSS-Framework; Datenabruf, Routing oder Persistenz; und fest eingebauter englischer Text. Ideen, die eines davon brauchen, werden kaum angenommen, aber eine Idee, die dasselbe Problem auf andere Weise löst, ist willkommen.
+
+## Wie es weitergeht
+
+Der Maintainer liest jede Idee. Eine angenommene Idee wird zu einer nummerierten Aufgabe in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) oder zu einem Issue, auf das die Diskussion verlinkt. Eine Idee zu posten ist kein Versprechen, dass sie umgesetzt wird.
+
+Wenn Sie eine der offenen Designfragen beantworten möchten, die Lily bereits hat, lesen Sie [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ und Lily Design System™ sind Marken.

@@ -1,0 +1,22 @@
+Sagen Sie Hallo und erzählen Sie uns, was Sie bauen
+
+Willkommen in der Kategorie General der Diskussionen zu Lily Design System™. Hier ist Platz für Vorstellungen, Anwendungsfälle, Meinungen und alles, was in keine andere Kategorie passt.
+
+Ich fange an. Ich bin Joel und betreue Lily. Ich habe es begonnen, weil ich einen einzigen Satz barrierefreier, ungestylter Komponenten wollte, den ich in jedem Framework verwenden und in jede visuelle Identität kleiden kann, von einem Dienst der öffentlichen Verwaltung bis zu einem Produkt-Dashboard.
+
+## Sie sind dran
+
+Was bauen Sie, und warum haben Sie sich dafür Lily angesehen? Ein oder zwei Sätze genügen.
+
+## Wohin andere Themen gehören
+
+- **Q&A**: Fragen zur Verwendung von Lily
+- **Ideas**: vorgeschlagene Änderungen und neue Komponenten
+- **Show and tell**: Dinge, die Sie mit Lily gebaut haben
+- **Issues**: Fehler, unter https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Bitte halten Sie sich an den [Verhaltenskodex](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Danke für Ihren Besuch. Auf die ersten Kommentare antworte ich selbst.
+
+Lily™ und Lily Design System™ sind Marken.
