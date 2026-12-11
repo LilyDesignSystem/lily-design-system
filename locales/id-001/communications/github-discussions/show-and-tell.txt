@@ -1,0 +1,28 @@
+Tunjukkan kepada kami apa yang telah Anda bangun dengan Lily
+
+Kategori ini untuk berbagi apa yang telah Anda buat dengan Lily Design System™: aplikasi, tema, integrasi dengan framework lain, tutorial, atau eksperimen. Selesai atau belum, semuanya disambut di sini.
+
+## Cara berbagi
+
+Salin judul-judul ini ke diskusi baru lalu isi.
+
+- **Apa itu**: satu kalimat.
+- **Mengapa Anda membuatnya**: dua atau tiga kalimat.
+- **Sesuatu untuk dilihat**: tangkapan layar, contoh kode singkat, atau tautan ke demo.
+- **Cara mencobanya**: beberapa langkah, atau sebuah tautan.
+- **Apa yang sulit atau mengejutkan**: satu hal.
+- **Apa yang Anda harapkan sebagai balasannya**: masukan, kontributor, atau contoh dari orang lain.
+
+## Contoh saya
+
+**Apa itu**: aplikasi contoh Lily, satu untuk setiap framework, masing-masing menampilkan semua komponen dengan stylesheet lengkap.
+
+**Mengapa saya membuatnya**: komponen headless tidak menyertakan CSS, jadi tanpa tambahan apa pun tampilannya seperti HTML polos. Aplikasi contoh menunjukkan tampilannya dengan gaya sungguhan, interaktivitas sungguhan, dan kerangka halaman yang berfungsi, sehingga Anda dapat menilai Lily sebelum berkomitmen menggunakannya.
+
+**Cara mencobanya**: buka https://lilydesignsystem.com/examples/ dan pilih framework. Setiap komponen memiliki halamannya sendiri dengan demo langsung dan markup-nya.
+
+**Apa yang sulit**: membuat komponen yang sama berperilaku sama di sembilan framework. Kode sumber setiap aplikasi ada di repositori: https://github.com/LilyDesignSystem/lily-design-system
+
+**Apa yang saya harapkan sebagai balasannya**: tunjukkan karya Anda. Apa pun yang dibangun dengan Lily, sekecil apa pun, membantu orang berikutnya melihat apa yang mungkin dilakukan.
+
+Lily™ dan Lily Design System™ adalah merek dagang.

@@ -1,0 +1,57 @@
+Cara mengajukan pertanyaan tentang Lily
+
+Kategori ini untuk pertanyaan tentang penggunaan Lily Design System™. Ajukan satu pertanyaan per diskusi, dan saat sebuah balasan menyelesaikannya, tandai balasan itu sebagai jawaban agar orang berikutnya dapat menemukannya.
+
+Bug tempatnya di [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), bukan di sini. Jika Lily melakukan sesuatu yang menurut dokumentasinya tidak seharusnya, itu adalah bug.
+
+## Sebelum bertanya
+
+- Cari pertanyaan yang sama di Diskusi dan Issues.
+- Periksa halaman komponen di https://lilydesignsystem.com/components/ untuk props, perilaku keyboard, dan ARIA-nya.
+
+## Daftar periksa untuk pertanyaan yang baik
+
+Salin judul-judul ini ke diskusi baru lalu isi.
+
+### Tujuan
+
+Apa yang sedang Anda coba lakukan, dalam satu kalimat?
+
+### Yang sudah saya coba
+
+Apa yang Anda lakukan, secara berurutan?
+
+### Yang diharapkan
+
+Apa yang Anda harapkan terjadi?
+
+### Yang terjadi
+
+Apa yang terjadi sebagai gantinya? Tempelkan teks galat yang persis dalam blok kode, bukan tangkapan layar.
+
+### Lingkungan
+
+- Paket Lily dan versinya, misalnya `@lilydesignsystem/svelte-headless` dan versi di lockfile Anda
+- Framework dan versinya
+- Peramban dan sistem operasi
+- Pembaca layar dan versinya, jika pertanyaannya tentang itu
+
+### Contoh minimal
+
+Kode terkecil yang menunjukkan masalahnya, dalam blok kode berpagar:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Hapus rahasia, token, dan data pribadi dari apa pun yang Anda tempelkan.
+
+## Harap ajukan pertanyaan yang spesifik
+
+"Bagaimana cara memberi nama aksesibel pada tombol yang hanya berisi ikon di React?" akan mendapat jawaban. "Tolong" tidak.
+
+Lily™ dan Lily Design System™ adalah merek dagang.

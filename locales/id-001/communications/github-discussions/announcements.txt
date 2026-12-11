@@ -1,0 +1,33 @@
+Selamat datang di Diskusi Lily Design System
+
+Diskusi (Discussions) kini dibuka untuk Lily Design System™, sistem desain gratis dan sumber terbuka: komponen tanpa gaya yang aksesibel, dengan HTML semantik, ARIA, dan perilaku keyboard, sementara setiap keputusan visual diserahkan kepada Anda. Di sinilah tempat untuk bertanya, mengusulkan ide, dan berbagi apa yang Anda bangun, tanpa membuka issue.
+
+## Apa artinya bagi Anda
+
+- Anda dapat bertanya cara menggunakan Lily dan mendapatkan jawaban yang juga dapat ditemukan oleh orang berikutnya.
+- Anda dapat mengusulkan perubahan sebelum ada yang menulis kode, dan melihat pendapat orang lain tentangnya.
+- Anda dapat menunjukkan apa yang telah Anda bangun dengan Lily, dan melihat apa yang dibangun orang lain.
+
+## Posisi saat ini
+
+Lily masih sebelum versi 1.0. Paket headless tersedia di npm dan NuGet dengan versi 0.x, jadi bersiaplah menghadapi perubahan yang tidak kompatibel sebelum 1.0. Komponen-komponennya memiliki pengujian keyboard dan ARIA otomatis, tetapi belum ada pengujian dengan pembaca layar yang tercatat; [matriks pembaca layar](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) menunjukkan bagian yang masih kosong.
+
+## Ke mana untuk apa
+
+- **Q&A**: pertanyaan tentang penggunaan Lily. Tandai balasan yang menyelesaikannya sebagai jawaban.
+- **Ideas**: usulan perubahan dan komponen baru, dimulai dari masalah yang diselesaikannya.
+- **Polls**: pertanyaan yang diajukan untuk pemungutan suara.
+- **Show and tell**: hal-hal yang telah Anda bangun dengan Lily.
+- **General**: perkenalan dan hal lainnya.
+- **Issues**: bug dan cacat, di https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Laporan keamanan**: secara pribadi, seperti dijelaskan dalam [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), jangan pernah di Diskusi.
+
+Semua orang di sini mengikuti [kode etik](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Jika ingin berkontribusi, mulailah dengan [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Satu hal yang bisa dilakukan sekarang
+
+Balas di bawah dengan satu hal yang membuat Anda belum bisa memakai Lily hari ini. Keberatan yang spesifik adalah hal paling berguna yang dapat Anda berikan kepada proyek ini.
+
+Dokumentasi dan katalog komponen lengkap: https://lilydesignsystem.com/
+
+Lily™ dan Lily Design System™ adalah merek dagang.

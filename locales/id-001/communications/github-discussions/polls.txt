@@ -1,0 +1,17 @@
+Apa yang ingin Anda lihat lebih banyak di Lily?
+
+Jajak pendapat ini membantu menentukan fitur mana yang dibuat lebih dulu. Hasilnya bersifat saran: pekerjaan akan dimulai dari pilihan dengan suara terbanyak, kecuali komentar memberikan alasan kuat untuk melakukan hal lain. Tidak ada tanggal penutupan; putaran pengujian pertama akan memakai hasil sebagaimana adanya saat putaran itu dimulai.
+
+Pilihlah satu opsi yang paling sering Anda gunakan, atau yang paling banyak digunakan pengguna Anda. Jika bisa, sampaikan alasannya dalam komentar: apakah Anda sendiri memakai pembaca layar, menguji dengannya, atau mengetahuinya dari data pengguna Anda.
+
+Apa yang ingin Anda lihat lebih banyak di Lily?
+
+Pilihan:
+
+- Fitur, seperti komponen baru
+- Platform, seperti sistem baru selain React, Vue, Svelte, dll.
+- Aksesibilitas, seperti ARIA, kegunaan, penyesuaian yang wajar, dll.
+- Lokal, seperti lebih banyak bahasa dan wilayah geografis
+- Tema, seperti lebih banyak pilihan warna
+- Contoh
+- Tutorial

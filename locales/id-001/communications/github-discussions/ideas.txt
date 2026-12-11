@@ -1,0 +1,39 @@
+Cara mengusulkan ide untuk Lily
+
+Kategori ini untuk usulan perubahan pada Lily Design System™: komponen baru, prop yang belum ada, tema, helper, atau perubahan arah. Mulailah setiap ide dalam diskusinya sendiri, dan mulailah dari masalahnya, bukan solusinya. Solusi tanpa masalah sulit dinilai.
+
+## Cara mengusulkan ide
+
+Salin judul-judul ini ke diskusi baru lalu isi.
+
+### Masalah
+
+Apa yang sulit atau tidak mungkin dilakukan saat ini, bagi siapa, dan kapan? Satu atau dua kalimat.
+
+### Usulan
+
+Apa yang akan Anda ubah? Daftar singkat tidak masalah jika usulannya terdiri dari beberapa bagian. Jika berupa komponen, komponen Lily mana yang sudah ada dan paling mirip, dan apa bedanya dengan milik Anda?
+
+### Alternatif
+
+Apa yang Anda lakukan saat ini sebagai gantinya, termasuk tidak melakukan apa-apa? Apakah komponen lain, gabungan komponen yang ada, atau CSS Anda sendiri sudah membawa Anda hampir sampai?
+
+### Biaya
+
+Apa biayanya? Misalnya: satu prop lagi yang harus dibawa ke setiap framework, perubahan yang tidak kompatibel, teks baru yang dilihat pengguna, atau lebih banyak yang harus diuji.
+
+### Pertanyaan terbuka
+
+Apa yang ingin Anda dengar dari pembaca? Misalnya: "Apakah ini menyelesaikan kasus Anda?"
+
+## Hal yang tidak akan ditangani Lily
+
+Beberapa hal sengaja berada di luar cakupan: stylesheet, font, atau ikon bawaan dalam komponen headless; ketergantungan pada framework CSS; pengambilan data, routing, atau penyimpanan data; dan teks bahasa Inggris yang ditulis mati di dalam kode. Ide yang memerlukan salah satu hal tersebut kemungkinan besar tidak akan diterima, tetapi ide yang menyelesaikan masalah yang sama dengan cara lain dipersilakan.
+
+## Apa yang terjadi selanjutnya
+
+Setiap ide dibaca. Ide yang diterima menjadi tugas bernomor di [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) atau sebuah issue, yang ditautkan dari diskusi. Memposting ide bukanlah janji bahwa ide itu akan dibuat.
+
+Jika Anda ingin menjawab salah satu pertanyaan desain terbuka yang sudah dimiliki Lily, lihat [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ dan Lily Design System™ adalah merek dagang.

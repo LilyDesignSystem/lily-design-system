@@ -1,0 +1,22 @@
+Sapa kami dan ceritakan apa yang sedang Anda bangun
+
+Selamat datang di kategori General di Diskusi Lily Design System™. Ini tempat untuk perkenalan, kasus penggunaan, pendapat, dan apa pun yang tidak cocok di kategori lain.
+
+Saya mulai lebih dulu. Saya Joel, dan saya memelihara Lily. Saya memulainya karena saya menginginkan satu set komponen aksesibel tanpa gaya yang bisa saya gunakan di framework apa pun dan saya kenakan identitas visual apa pun, mulai dari layanan sektor publik hingga dasbor produk.
+
+## Giliran Anda
+
+Apa yang sedang Anda bangun, dan apa yang membuat Anda melirik Lily untuk itu? Satu atau dua kalimat sudah cukup.
+
+## Tempat untuk topik lain
+
+- **Q&A**: pertanyaan tentang penggunaan Lily
+- **Ideas**: usulan perubahan dan komponen baru
+- **Show and tell**: hal-hal yang telah Anda bangun dengan Lily
+- **Issues**: bug, di https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Harap ikuti [kode etik](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Terima kasih sudah mampir. Saya sendiri yang akan membalas komentar-komentar pertama.
+
+Lily™ dan Lily Design System™ adalah merek dagang.
