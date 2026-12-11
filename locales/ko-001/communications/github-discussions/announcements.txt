@@ -1,0 +1,33 @@
+Lily Design System 토론에 오신 것을 환영합니다
+
+Lily Design System™의 토론(Discussions)이 이제 열렸습니다. Lily는 무료 오픈 소스 디자인 시스템으로, 시맨틱 HTML, ARIA, 키보드 동작을 갖춘 스타일 없는 접근성 컴포넌트를 제공하며 모든 시각적 결정은 여러분에게 맡깁니다. issue를 열지 않고도 질문하고, 아이디어를 제안하고, 만들고 있는 것을 공유할 수 있는 곳입니다.
+
+## 여러분에게 어떤 의미인가요
+
+- Lily 사용법을 질문하고, 다음 사람도 찾을 수 있는 답변을 얻을 수 있습니다.
+- 누군가 코드를 작성하기 전에 변경을 제안하고, 다른 사람들의 생각을 들을 수 있습니다.
+- Lily로 만든 것을 보여 주고, 다른 사람들이 만든 것을 볼 수 있습니다.
+
+## 현재 상황
+
+Lily는 아직 1.0 이전 단계입니다. headless 패키지는 npm과 NuGet에 0.x 버전으로 공개되어 있으므로, 1.0 전까지는 호환되지 않는 변경이 있을 수 있습니다. 컴포넌트에는 키보드와 ARIA 자동 테스트가 있지만, 스크린 리더 테스트는 아직 기록된 것이 없습니다. 아직 비어 있는 부분은 [스크린 리더 매트릭스](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md)에서 확인할 수 있습니다.
+
+## 무엇을 어디에
+
+- **Q&A**: Lily 사용에 관한 질문. 문제를 해결한 답글을 답변으로 표시해 주세요.
+- **Ideas**: 변경 제안과 새 컴포넌트. 해결하려는 문제부터 시작해 주세요.
+- **Polls**: 투표에 부치는 질문.
+- **Show and tell**: Lily로 만든 것.
+- **General**: 자기소개와 그 밖의 모든 것.
+- **Issues**: 버그와 결함은 https://github.com/LilyDesignSystem/lily-design-system/issues 에
+- **보안 신고**: [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md)에 설명된 대로 비공개로 신고해 주세요. 토론에는 절대 올리지 마세요.
+
+이곳의 모든 사람은 [행동 강령](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)을 따릅니다. 기여하고 싶다면 [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md)부터 읽어 주세요.
+
+## 지금 할 수 있는 한 가지
+
+오늘 Lily 도입을 가로막는 단 한 가지를 아래에 답글로 남겨 주세요. 구체적인 반대 의견이야말로 이 프로젝트에 가장 도움이 됩니다.
+
+문서와 전체 컴포넌트 카탈로그: https://lilydesignsystem.com/
+
+Lily™ 및 Lily Design System™은 상표입니다.

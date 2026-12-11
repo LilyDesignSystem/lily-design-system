@@ -1,0 +1,22 @@
+인사하고 무엇을 만들고 있는지 알려 주세요
+
+Lily Design System™ 토론의 General 카테고리에 오신 것을 환영합니다. 자기소개, 사용 사례, 의견, 그리고 다른 카테고리에 맞지 않는 모든 이야기를 나누는 곳입니다.
+
+제가 먼저 시작하겠습니다. 저는 Joel이고 Lily를 관리하고 있습니다. 어떤 프레임워크에서든 쓸 수 있고, 공공 서비스부터 제품 대시보드까지 어떤 시각적 정체성이든 입힐 수 있는, 접근성 있고 스타일 없는 컴포넌트 한 세트가 필요해서 Lily를 시작했습니다.
+
+## 이제 여러분 차례입니다
+
+무엇을 만들고 있고, 왜 Lily를 살펴보게 되었나요? 한두 문장이면 충분합니다.
+
+## 다른 주제는 어디에
+
+- **Q&A**: Lily 사용에 관한 질문
+- **Ideas**: 변경 제안과 새 컴포넌트
+- **Show and tell**: Lily로 만든 것
+- **Issues**: 버그는 https://github.com/LilyDesignSystem/lily-design-system/issues 에
+
+[행동 강령](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)을 지켜 주세요.
+
+들러 주셔서 감사합니다. 첫 댓글들에는 제가 직접 답하겠습니다.
+
+Lily™ 및 Lily Design System™은 상표입니다.
