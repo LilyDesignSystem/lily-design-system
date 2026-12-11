@@ -1,6 +1,6 @@
 # Gantt Table Row
 
-A Gantt table row represents a single row within a Gantt chart grid, typically corresponding to one task or milestone. It wraps a task-name cell and time-period cells in a horizontal sequence. It is designed to be used inside a GanttTableHead, GanttTableBody, or GanttTableTfoot section.
+A Gantt table row represents a single row within a Gantt chart grid, typically corresponding to one task or milestone. It wraps a task-name cell and time-period cells in a horizontal sequence. It is designed to be used inside a GanttTableThead, GanttTableTbody, or GanttTableTfoot section.
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
@@ -10,7 +10,7 @@ The component renders a `<tr>` element and passes through its children, which ar
 
 - Renders as a `<tr>` element for one row in a Gantt chart grid
 - Children should be a task-name header cell (`<th>`) followed by time-period data cells (`<td>` or GanttTableTD)
-- Designed to be used inside GanttTableHead, GanttTableBody, or GanttTableTfoot
+- Designed to be used inside GanttTableThead, GanttTableTbody, or GanttTableTfoot
 - Spreads `restProps` onto the `<tr>` element for consumer customization
 - No internal state -- purely a structural wrapper
 
@@ -22,7 +22,7 @@ The component renders a `<tr>` element and passes through its children, which ar
 ## Usage
 
 ```html
-<GanttTableBody>
+<GanttTableTbody>
   <GanttTableTr>
     <GanttTableTH scope="row">Design phase</GanttTableTH>
     <GanttTableTD active>████</GanttTableTD>
@@ -35,7 +35,7 @@ The component renders a `<tr>` element and passes through its children, which ar
     <GanttTableTD active>████</GanttTableTD>
     <GanttTableTD active>████</GanttTableTD>
   </GanttTableTr>
-</GanttTableBody>
+</GanttTableTbody>
 ```
 
 ## Keyboard Interactions
@@ -49,7 +49,7 @@ None -- this component is a passive container. Keyboard navigation is handled by
 ## When to Use
 
 - Use inside GanttTable to provide the `<tr>` row element for a task, header, or summary row.
-- Use inside GanttTableHead, GanttTableBody, or GanttTableTfoot to represent a single row in the Gantt chart.
+- Use inside GanttTableThead, GanttTableTbody, or GanttTableTfoot to represent a single row in the Gantt chart.
 - Use to wrap a task-name cell followed by time-period data cells.
 
 ## When Not to Use

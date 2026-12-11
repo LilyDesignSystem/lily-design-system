@@ -2163,7 +2163,7 @@
    "story": "lily-design-system-nunjucks-headless/components/gantt-table-tbody/macro.stories.ts",
    "use": "{% from \"components/gantt-table-tbody/macro.njk\" import ganttTableTbody %}",
    "docPath": "lily-design-system-nunjucks-headless/components/gantt-table-tbody/index.md",
-   "doc": "# GanttTableBody\n\na Gantt chart table interactive grid tbody for planning schedule visualization <tbody>\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
+   "doc": "# GanttTableTbody\n\na Gantt chart table interactive grid tbody for planning schedule visualization <tbody>\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
   "gantt-table-td": {
    "name": "GanttTableTD",
@@ -2207,7 +2207,7 @@
    "story": "lily-design-system-nunjucks-headless/components/gantt-table-thead/macro.stories.ts",
    "use": "{% from \"components/gantt-table-thead/macro.njk\" import ganttTableThead %}",
    "docPath": "lily-design-system-nunjucks-headless/components/gantt-table-thead/index.md",
-   "doc": "# GanttTableHead\n\na Gantt chart table interactive grid thead for planning schedule visualization <thead>\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
+   "doc": "# GanttTableThead\n\na Gantt chart table interactive grid thead for planning schedule visualization <thead>\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
   "gantt-table-tr": {
    "name": "GanttTableTr",

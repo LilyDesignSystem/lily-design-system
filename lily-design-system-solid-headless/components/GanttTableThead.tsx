@@ -10,9 +10,9 @@
 //   ...restProps — additional HTML attributes spread onto the <thead>.
 //
 // Syntax:
-//   <GanttTableHead>
+//   <GanttTableThead>
 //     <GanttTableTr><th>Task</th><th>Start</th><th>End</th></GanttTableTr>
-//   </GanttTableHead>
+//   </GanttTableThead>
 //
 // Keyboard:
 //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -38,7 +38,7 @@ export interface GanttTableTheadProps {
     [key: string]: unknown;
 }
 
-export default function GanttTableHead(props: GanttTableTheadProps) {
+export default function GanttTableThead(props: GanttTableTheadProps) {
     const p = withDefaults({ class: "" as const }, props);
     const restProps = omit(p, "class", "children");
     return (

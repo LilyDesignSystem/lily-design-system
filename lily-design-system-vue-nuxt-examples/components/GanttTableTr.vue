@@ -3,7 +3,7 @@
 //
 // A single row within a GanttTable grid. Renders as a <tr> containing
 // GanttTableTD cells for each time period and task header cells.
-// Used inside GanttTableHead, GanttTableBody, or GanttTableTfoot.
+// Used inside GanttTableThead, GanttTableTbody, or GanttTableTfoot.
 //
 // Props:
 //   className — string, optional. CSS class name.

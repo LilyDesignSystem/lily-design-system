@@ -1,9 +1,9 @@
 // gantt-table-thead.test.js
-// GanttTableHead component test
+// GanttTableThead component test
 
 const path = require("path");
 
-describe("GanttTableHead", function () {
+describe("GanttTableThead", function () {
     beforeEach(async function () {
         await browser.url("file://" + path.resolve(__dirname, "gantt-table-thead.html"));
     });

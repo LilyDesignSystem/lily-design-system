@@ -41,7 +41,7 @@ position (e.g., "Digit 1 of 4", supplied through `digitLabel` in the page's lang
 Basic 4-digit PIN input:
 
 ```html
-<PinInput
+<PinInputDiv
   label="Enter PIN"
   value="{pin}"
 />
@@ -51,7 +51,7 @@ Basic 4-digit PIN input:
 6-digit verification code for two-factor authentication:
 
 ```html
-<PinInput
+<PinInputDiv
   label="Verification Code"
   length="{6}"
   value="{code}"
@@ -67,7 +67,7 @@ PIN input in a login verification form:
 >
   <p>Enter the 6-digit code sent to your phone.</p>
   <Field label="Verification code">
-    <PinInput
+    <PinInputDiv
       label="Verification code"
       length="{6}"
       value="{verificationCode}"
@@ -81,7 +81,7 @@ PIN input in a login verification form:
 Disabled state while verifying:
 
 ```html
-<PinInput
+<PinInputDiv
   label="Verifying code"
   length="{6}"
   value="{code}"
@@ -119,7 +119,7 @@ Disabled state while verifying:
 
 ## Headless
 
-The PinInput headless component provides a `<div role="group">` containing individual `<input>` fields with `inputmode="numeric"`, `maxlength="1"`, per-digit `aria-label` attributes, and auto-focus navigation. The consumer provides all visual styling for the digit fields, spacing, and container layout.
+The PinInputDiv headless component provides a `<div role="group">` containing individual `<input>` fields with `inputmode="numeric"`, `maxlength="1"`, per-digit `aria-label` attributes, and auto-focus navigation. The consumer provides all visual styling for the digit fields, spacing, and container layout.
 
 ## Styles
 

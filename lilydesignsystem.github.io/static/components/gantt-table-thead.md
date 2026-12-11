@@ -23,15 +23,15 @@ The component renders a `<thead>` element and passes through its children, which
 
 ```html
 <GanttTable label="Q1 2025 schedule">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <GanttTableTH scope="col">Task</GanttTableTH>
       <GanttTableTH scope="col">Jan</GanttTableTH>
       <GanttTableTH scope="col">Feb</GanttTableTH>
       <GanttTableTH scope="col">Mar</GanttTableTH>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>...</GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>...</GanttTableTbody>
 </GanttTable>
 ```
 
@@ -52,7 +52,7 @@ None -- this component is a passive container. Keyboard navigation is handled by
 ## When Not to Use
 
 - Do not use outside of a GanttTable structure -- use TableHead or DataTableHead for general tables.
-- Do not use for body or footer rows -- use GanttTableBody or GanttTableTfoot instead.
+- Do not use for body or footer rows -- use GanttTableTbody or GanttTableTfoot instead.
 
 ## Headless
 

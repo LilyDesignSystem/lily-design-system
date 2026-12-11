@@ -1,5 +1,5 @@
 <script lang="ts">
-    // GanttTableHead component
+    // GanttTableThead component
     //
     // The header section of a GanttTable, rendered as a <thead> element.
     // Contains GanttTableTr elements with column headers for task names,
@@ -11,9 +11,9 @@
     //   ...restProps — additional HTML attributes spread onto the <thead>.
     //
     // Syntax:
-    //   <GanttTableHead>
+    //   <GanttTableThead>
     //     <GanttTableTr><th>Task</th><th>Start</th><th>End</th></GanttTableTr>
-    //   </GanttTableHead>
+    //   </GanttTableThead>
     //
     // Keyboard:
     //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -42,7 +42,7 @@
     } = $props();
 </script>
 
-<!-- GanttTableHead.svelte -->
+<!-- GanttTableThead.svelte -->
 <thead
     class={`gantt-table-thead ${className}`}
     {...restProps}

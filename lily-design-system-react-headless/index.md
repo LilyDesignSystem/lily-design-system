@@ -232,8 +232,8 @@ Every component's root element includes a semantic CSS class matching its kebab-
 | DataTableHead/Body/Foot     | Data table sections                       |
 | DataTableTD/Row/Data        | Data table cells                          |
 | GanttTable                  | Gantt chart schedule table                |
-| GanttTableHead/Body/Foot    | Gantt table sections                      |
-| GanttTableTH/Row/Data       | Gantt table cells                         |
+| GanttTableThead/Tbody/Tfoot | Gantt table sections                      |
+| GanttTableTr/TH/TD          | Gantt table rows and cells                |
 | KanbanTable                 | Kanban board table                        |
 | KanbanTableHead/Body/Foot   | Kanban table sections                     |
 | KanbanTableTD/Row/Data      | Kanban table cells                        |

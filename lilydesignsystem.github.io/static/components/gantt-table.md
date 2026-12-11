@@ -26,15 +26,15 @@ This headless component renders a `<table>` element with `role="grid"` and an ac
   caption="Project timeline"
   label="Q1 2025 schedule"
 >
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <GanttTableTH scope="col">Task</GanttTableTH>
       <GanttTableTH scope="col">Jan</GanttTableTH>
       <GanttTableTH scope="col">Feb</GanttTableTH>
       <GanttTableTH scope="col">Mar</GanttTableTH>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <GanttTableTH scope="row">Design phase</GanttTableTH>
       <GanttTableTD active>████</GanttTableTD>
@@ -47,7 +47,7 @@ This headless component renders a `<table>` element with `role="grid"` and an ac
       <GanttTableTD active>████</GanttTableTD>
       <GanttTableTD active>████</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
@@ -106,7 +106,7 @@ The consumer provides all CSS styling. The component renders with a `.gantt-tabl
 
 ## Composition
 
-GanttTable uses the Table composition pattern: GanttTable contains GanttTableHead, GanttTableBody, and optionally GanttTableTfoot. Each section contains GanttTableTr elements, which contain `<th>` cells for task names and GanttTableTD cells for time period indicators. Use GanttTableTH inside a `<colgroup>` for column-level styling.
+GanttTable uses the Table composition pattern: GanttTable contains GanttTableThead, GanttTableTbody, and optionally GanttTableTfoot. Each section contains GanttTableTr elements, which contain `<th>` cells for task names and GanttTableTD cells for time period indicators. Use GanttTableTH inside a `<colgroup>` for column-level styling.
 
 ## Related components
 

@@ -13,24 +13,24 @@ import { attachGrid } from "./widget-keys";
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the Gantt table content.
 //   caption — string, optional. Visible caption text displayed above the table.
-//   default slot. GanttTableHead, GanttTableBody, GanttTableTfoot elements.
+//   default slot. GanttTableThead, GanttTableTbody, GanttTableTfoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:
 //   <GanttTable label="Project timeline">
-//     <GanttTableHead>
+//     <GanttTableThead>
 //       <GanttTableTr>
 //         <th>Task</th><th>Week 1</th><th>Week 2</th><th>Week 3</th>
 //       </GanttTableTr>
-//     </GanttTableHead>
-//     <GanttTableBody>
+//     </GanttTableThead>
+//     <GanttTableTbody>
 //       <GanttTableTr>
 //         <th>Design</th>
 //         <GanttTableTD active>---</GanttTableTD>
 //         <GanttTableTD />
 //         <GanttTableTD />
 //       </GanttTableTr>
-//     </GanttTableBody>
+//     </GanttTableTbody>
 //   </GanttTable>
 //
 // Keyboard:
@@ -47,7 +47,7 @@ import { attachGrid } from "./widget-keys";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot,
+//   - Compound component: use with GanttTableThead, GanttTableTbody, GanttTableTfoot,
 //     GanttTableTr, GanttTableTD, and GanttTableTH
 //
 // References:

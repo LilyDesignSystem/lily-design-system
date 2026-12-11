@@ -9,24 +9,24 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the Gantt table content.
 //   caption — string, optional. Visible caption text displayed above the table.
-//   children — ReactNode, required. GanttTableHead, GanttTableBody, GanttTableTfoot elements.
+//   children — ReactNode, required. GanttTableThead, GanttTableTbody, GanttTableTfoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:
 //   <GanttTable label="Project timeline">
-//     <GanttTableHead>
+//     <GanttTableThead>
 //       <GanttTableTr>
 //         <th>Task</th><th>Week 1</th><th>Week 2</th><th>Week 3</th>
 //       </GanttTableTr>
-//     </GanttTableHead>
-//     <GanttTableBody>
+//     </GanttTableThead>
+//     <GanttTableTbody>
 //       <GanttTableTr>
 //         <th>Design</th>
 //         <GanttTableTD active>---</GanttTableTD>
 //         <GanttTableTD />
 //         <GanttTableTD />
 //       </GanttTableTr>
-//     </GanttTableBody>
+//     </GanttTableTbody>
 //   </GanttTable>
 //
 // Keyboard:
@@ -43,7 +43,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot,
+//   - Compound component: use with GanttTableThead, GanttTableTbody, GanttTableTfoot,
 //     GanttTableTr, GanttTableTD, and GanttTableTH
 //
 // References:
@@ -61,7 +61,7 @@ export interface GanttTableProps {
     label: string;
     /** Visible caption for the table. */
     caption?: string;
-    /** GanttTableHead, GanttTableBody, GanttTableTfoot elements. */
+    /** GanttTableThead, GanttTableTbody, GanttTableTfoot elements. */
     children: JSX.Element;
     [key: string]: unknown;
 }

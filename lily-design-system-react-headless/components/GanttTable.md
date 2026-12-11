@@ -2,28 +2,28 @@
 
 An interactive Gantt table that displays project tasks and their timelines as a structured grid widget. Renders a `<table>` element with `role="grid"` and an accessible label. Supports an optional visible caption. Commonly used in project management tools and resource planning applications.
 
-Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot, GanttTableTr, GanttTableTD, and GanttTableTH.
+Compound component: use with GanttTableThead, GanttTableTbody, GanttTableTfoot, GanttTableTr, GanttTableTD, and GanttTableTH.
 
 ## Props
 
 - `label`: string (required) -- accessible name describing the Gantt table content, applied via `aria-label`
 - `caption`: string (optional) -- visible caption text displayed above the table
-- `children`: ReactNode (required) -- GanttTableHead, GanttTableBody, GanttTableTfoot elements
+- `children`: ReactNode (required) -- GanttTableThead, GanttTableTbody, GanttTableTfoot elements
 - `...restProps`: unknown -- additional attributes spread onto the `<table>`
 
 ## Usage
 
 ```tsx
 <GanttTable label="Project Alpha timeline">
-  <GanttTableHead>
+  <GanttTableThead>
     <GanttTableTr>
       <th>Task</th>
       <th>Week 1</th>
       <th>Week 2</th>
       <th>Week 3</th>
     </GanttTableTr>
-  </GanttTableHead>
-  <GanttTableBody>
+  </GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <th>Design</th>
       <GanttTableTD active>---</GanttTableTD>
@@ -36,7 +36,7 @@ Compound component: use with GanttTableHead, GanttTableBody, GanttTableTfoot, Ga
       <GanttTableTD active>---</GanttTableTD>
       <GanttTableTD active>---</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 

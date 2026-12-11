@@ -3629,8 +3629,16 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
 - [ ] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
       `select`, `combobox`, `dropdown-menu`, `popover`, `tooltip` and `date-time-picker`. Verify: a Playwright spec
       operates each by keyboard and pointer; the modal stays open and focus returns inside it.
-- [ ] **P76-T5 Usage examples name only components their catalog has.** Check whether `bin/generate-examples` enforces it;
-      if not, add a `--check` failure. Verify: a planted usage of a component missing from Web Components fails.
+- [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
+      did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
+      components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a
+      name no catalog has. There were four: the Gantt table docs and comments taught `GanttTableBody`, `GanttTableHead`,
+      `GanttTableRow` and `GanttTableFoot` (the components are `GanttTableTbody`, `GanttTableThead`, `GanttTableTr`,
+      `GanttTableTfoot`), and the `pin-input-div` doc taught `PinInput`. They are renamed in 137 files, docs and
+      comments only; the code already used the right names. `bin/generate-examples` now fails, with or without
+      `--check`, when a usage tag is neither a catalog component nor one of the consumer's own placeholders listed in
+      `CONSUMER_TAGS`. Verified: a planted `<GanttTableHead>` exits 1; the clean tree exits 0. Chakra's `PinInput` in
+      `docs/migrating` is Chakra's own name and is kept.
 
 ## Phase 77 — Lessons from svelte-sortable-list (2026-12-10)
 

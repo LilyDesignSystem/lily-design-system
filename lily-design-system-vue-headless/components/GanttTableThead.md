@@ -1,4 +1,4 @@
-# GanttTableHead
+# GanttTableThead
 
 The header section of a GanttTable, rendered as a `<thead>` element. Contains GanttTableTr elements with column headers for task names, dates, durations, or other Gantt chart metadata.
 

@@ -1,4 +1,4 @@
-# GanttTableBody
+# GanttTableTbody
 
 The body section of a GanttTable, rendered as a `<tbody>` element. Contains GanttTableTr elements with task data cells.
 

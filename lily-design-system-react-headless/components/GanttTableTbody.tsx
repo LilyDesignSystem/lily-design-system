@@ -9,12 +9,12 @@
 //   ...restProps — additional HTML attributes spread onto the <tbody>.
 //
 // Syntax:
-//   <GanttTableBody>
+//   <GanttTableTbody>
 //     <GanttTableTr>
 //       <GanttTableTD>Design</GanttTableTD>
 //       <GanttTableTD>Jan 1</GanttTableTD>
 //     </GanttTableTr>
-//   </GanttTableBody>
+//   </GanttTableTbody>
 //
 // Keyboard:
 //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -39,7 +39,7 @@ export interface GanttTableTbodyProps {
     [key: string]: unknown;
 }
 
-export default function GanttTableBody({
+export default function GanttTableTbody({
     className = "",
     children,
     ...restProps

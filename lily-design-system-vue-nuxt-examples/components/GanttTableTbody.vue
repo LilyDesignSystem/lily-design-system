@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// GanttTableBody component
+// GanttTableTbody component
 //
 // The body section of a GanttTable, rendered as a <tbody> element.
 // Contains GanttTableTr elements with task data cells.
@@ -10,12 +10,12 @@
 //   ...restProps — additional HTML attributes spread onto the <tbody>.
 //
 // Syntax:
-//   <GanttTableBody>
+//   <GanttTableTbody>
 //     <GanttTableTr>
 //       <GanttTableTD>Design</GanttTableTD>
 //       <GanttTableTD>Jan 1</GanttTableTD>
 //     </GanttTableTr>
-//   </GanttTableBody>
+//   </GanttTableTbody>
 //
 // Keyboard:
 //   None built-in — keyboard navigation handled at the GanttTable grid level.
@@ -33,7 +33,7 @@
 </script>
 
 <template>
-    <!-- GanttTableBody.vue -->
+    <!-- GanttTableTbody.vue -->
     <tbody class="gantt-table-tbody">
         <slot />
     </tbody>

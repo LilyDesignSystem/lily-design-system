@@ -130,6 +130,26 @@ function solidUsage(u) {
   return { lang: u.lang, code: u.code.replace(/\bclassName=/g, "class=").replace(/\bhtmlFor=/g, "for=") };
 }
 
+// A usage block teaches the names a reader will type, so every component tag in one must be a catalog component
+// (tasks.md P76-T5: the Gantt table docs taught GanttTableBody and GanttTableHead, which do not exist). These tags
+// are the consumer's own, standing in for whatever they supply, or Blazor's child-content parameters; anything else
+// fails the run, with or without --check.
+const CONSUMER_TAGS = new Set([
+  // the consumer's own components and icons
+  "App", "ArrowUpIcon", "Chart", "CheckIcon", "EmptyIllustration", "Editor", "FileBrowser", "FilePreview",
+  "HeavyChart", "Map", "MedicineFields", "MuteIcon", "MyIcon", "Placeholder", "SearchIcon", "Status",
+  // Blazor RenderFragment parameters
+  "Accepted", "Before", "ChildContent", "ItemTemplate", "NoResponse", "Rejected", "YesResponse",
+]);
+const catalogNames = new Set(components.map((c) => c.name));
+const unknownTags = [];
+function checkTags(app, c, usage) {
+  if (!usage) return;
+  for (const m of usage.code.matchAll(/<([A-Z][A-Za-z0-9]+)[\s/>]/g)) {
+    if (!catalogNames.has(m[1]) && !CONSUMER_TAGS.has(m[1])) unknownTags.push(`${app} ${c.slug}: <${m[1]}>`);
+  }
+}
+
 function exampleFor(app, c) {
   let usage = usageFrom(libDoc[app](c));
   // A library's own doc can hold another framework's code (the Vue docs have Svelte, tasks.md P65-T27): never show it.
@@ -141,6 +161,7 @@ function exampleFor(app, c) {
   if (app === "solid") usage = solidUsage(usage);
   // Still a placeholder (or nothing)? The demo's own HTML markup is real usage.
   if (trivial(usage) && demos[c.slug]) usage = { lang: "html", code: demos[c.slug].replace(/\s+$/, "") + "\n" };
+  checkTags(app, c, usage);
   const variants = variantsFor(c);
   const e = {};
   if (usage) e.usage = usage;
@@ -295,6 +316,11 @@ function replaceRegion(text, startMarker, endMarker, body, label) {
   if (!CHECK) console.log("updated nunjucks-eleventy example pages");
 }
 
+if (unknownTags.length) {
+  for (const t of [...new Set(unknownTags)]) console.error("not a catalog component: " + t);
+  console.error(`generate-examples: ${new Set(unknownTags).size} usage tag(s) name no component; fix the doc, or list a consumer's own tag in CONSUMER_TAGS`);
+  process.exit(1);
+}
 if (stale.size) {
   for (const p of stale) console.error("stale: " + p);
   console.error(`generate-examples: ${stale.size} stale; run bin/generate-examples`);

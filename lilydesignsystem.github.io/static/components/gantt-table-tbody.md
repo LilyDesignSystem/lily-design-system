@@ -23,8 +23,8 @@ The component renders a `<tbody>` element and passes through its children, which
 
 ```html
 <GanttTable label="Q1 2025 schedule">
-  <GanttTableHead>...</GanttTableHead>
-  <GanttTableBody>
+  <GanttTableThead>...</GanttTableThead>
+  <GanttTableTbody>
     <GanttTableTr>
       <GanttTableTH scope="row">Design phase</GanttTableTH>
       <GanttTableTD active>████</GanttTableTD>
@@ -37,7 +37,7 @@ The component renders a `<tbody>` element and passes through its children, which
       <GanttTableTD active>████</GanttTableTD>
       <GanttTableTD active>████</GanttTableTD>
     </GanttTableTr>
-  </GanttTableBody>
+  </GanttTableTbody>
 </GanttTable>
 ```
 
@@ -58,7 +58,7 @@ None -- this component is a passive container. Keyboard navigation is handled by
 ## When Not to Use
 
 - Do not use outside of a GanttTable structure -- use TableBody or DataTableBody for general tables.
-- Do not use for header or footer rows -- use GanttTableHead or GanttTableTfoot instead.
+- Do not use for header or footer rows -- use GanttTableThead or GanttTableTfoot instead.
 
 ## Headless
 

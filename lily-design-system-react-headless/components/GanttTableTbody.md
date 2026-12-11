@@ -1,4 +1,4 @@
-# GanttTableBody
+# GanttTableTbody
 
 The body section of a GanttTable, rendered as a `<tbody>` element. Contains GanttTableTr elements with task data cells.
 
@@ -10,12 +10,12 @@ The body section of a GanttTable, rendered as a `<tbody>` element. Contains Gant
 ## Usage
 
 ```tsx
-<GanttTableBody>
+<GanttTableTbody>
   <GanttTableTr>
     <GanttTableTD>Design</GanttTableTD>
     <GanttTableTD>Jan 1</GanttTableTD>
   </GanttTableTr>
-</GanttTableBody>
+</GanttTableTbody>
 ```
 
 ## References

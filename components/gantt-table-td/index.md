@@ -1,6 +1,6 @@
 # Gantt Table TD
 
-A Gantt table data cell represents a single time period cell within a task row of a Gantt chart. It renders as a `<td>` element and is designed to be placed inside a GanttTableTr within a GanttTableBody. Each cell corresponds to one time period (e.g., a day, week, or sprint) for a particular task, and the consumer provides the cell content, such as a bar segment, milestone marker, or empty space.
+A Gantt table data cell represents a single time period cell within a task row of a Gantt chart. It renders as a `<td>` element and is designed to be placed inside a GanttTableTr within a GanttTableTbody. Each cell corresponds to one time period (e.g., a day, week, or sprint) for a particular task, and the consumer provides the cell content, such as a bar segment, milestone marker, or empty space.
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
@@ -19,7 +19,7 @@ A Gantt table data cell represents a single time period cell within a task row o
 ## Usage
 
 ```html
-<GanttTableBody>
+<GanttTableTbody>
   <GanttTableTr>
     <GanttTableTH scope="row">Design phase</GanttTableTH>
     <GanttTableTD
@@ -48,7 +48,7 @@ A Gantt table data cell represents a single time period cell within a task row o
       >████</GanttTableTD
     >
   </GanttTableTr>
-</GanttTableBody>
+</GanttTableTbody>
 ```
 
 ## Keyboard Interactions

@@ -20,7 +20,7 @@
 
 - Renders as a `<tr>` element for one row in a Gantt chart grid
 - Children should be a task-name header cell (`<th>`) followed by time-period data cells (`<td>` or GanttTableTD)
-- Designed to be used inside GanttTableHead, GanttTableBody, or GanttTableTfoot
+- Designed to be used inside GanttTableThead, GanttTableTbody, or GanttTableTfoot
 - Spreads `restProps` onto the `<tr>` element for consumer customization
 - No internal state -- purely a structural wrapper
 
