@@ -1,0 +1,39 @@
+Come proporre un'idea per Lily
+
+Questa categoria è per le modifiche proposte a Lily Design System™: un nuovo componente, una prop mancante, un tema, un helper o un cambio di direzione. Apri ogni idea in una discussione a sé, e parti dal problema, non dalla soluzione. Una soluzione senza un problema è difficile da valutare.
+
+## Come proporre un'idea
+
+Copia questi titoli in una nuova discussione e compilali.
+
+### Problema
+
+Che cosa è difficile o impossibile oggi, per chi e quando? Una o due frasi.
+
+### Proposta
+
+Che cosa cambieresti? Un breve elenco va bene se ha più parti. Se è un componente, quale componente esistente di Lily è il più vicino, e in cosa differisce il tuo?
+
+### Alternative
+
+Che cosa fai oggi al suo posto, compreso il non fare nulla? Un altro componente, una combinazione di componenti esistenti o il tuo CSS ti portano già quasi a destinazione?
+
+### Costi
+
+Quanto costerebbe? Per esempio: un'altra prop da portare in ogni framework, una modifica incompatibile, un nuovo testo visibile a chi usa il prodotto, o più cose da testare.
+
+### Domande aperte
+
+Che cosa vuoi che ti dica chi legge? Per esempio: «Questo risolverebbe il tuo caso?»
+
+## Cosa Lily non farà
+
+Alcune cose sono escluse per scelta: fogli di stile, font o icone inclusi nei componenti headless; la dipendenza da un framework CSS; il recupero dei dati, il routing o la persistenza; e il testo in inglese scritto direttamente nel codice. Le idee che richiedono una di queste cose difficilmente verranno accettate, ma un'idea che risolve lo stesso problema in un altro modo è benvenuta.
+
+## Cosa succede dopo
+
+Ogni idea viene letta. Un'idea accettata diventa un'attività numerata in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) o una issue, collegata dalla discussione. Pubblicare un'idea non è una promessa che verrà realizzata.
+
+Se vuoi rispondere a una delle domande di design aperte che Lily ha già, consulta [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ e Lily Design System™ sono marchi commerciali.

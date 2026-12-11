@@ -1,0 +1,33 @@
+Ti diamo il benvenuto nelle discussioni di Lily Design System
+
+Le discussioni sono ora aperte per Lily Design System™, un design system gratuito e open source: componenti senza stile e accessibili, con HTML semantico, ARIA e comportamento da tastiera, che lasciano a te ogni decisione visiva. Questo è il posto per fare domande, proporre idee e condividere ciò che costruisci, senza aprire una issue.
+
+## Cosa significa per te
+
+- Puoi chiedere come usare Lily e ricevere una risposta che anche la persona successiva potrà trovare.
+- Puoi suggerire una modifica prima che qualcuno scriva codice, e vedere cosa ne pensano gli altri.
+- Puoi mostrare ciò che hai costruito con Lily, e vedere ciò che hanno costruito altre persone.
+
+## A che punto siamo
+
+Lily non è ancora alla versione 1.0. I pacchetti headless sono su npm e NuGet in versioni 0.x, quindi aspettati modifiche incompatibili prima della 1.0. I componenti hanno test automatici di tastiera e ARIA, ma non è ancora stato registrato alcun test con lettore di schermo; la [matrice dei lettori di schermo](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) mostra cosa è ancora vuoto.
+
+## Dove andare per cosa
+
+- **Q&A**: domande sull'uso di Lily. Segna come risposta quella che risolve la domanda.
+- **Ideas**: modifiche proposte e nuovi componenti, partendo dal problema che risolvono.
+- **Polls**: domande messe ai voti.
+- **Show and tell**: cose che hai costruito con Lily.
+- **General**: presentazioni e tutto il resto.
+- **Issues**: bug e difetti, su https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Segnalazioni di sicurezza**: in privato, come descritto in [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), mai nelle discussioni.
+
+Qui tutte le persone seguono il [codice di condotta](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Se vuoi contribuire, inizia da [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Una cosa da fare adesso
+
+Rispondi qui sotto con l'unica cosa che oggi ti impedirebbe di adottare Lily. Un'obiezione concreta è la cosa più utile che puoi dare a questo progetto.
+
+Documentazione e catalogo completo dei componenti: https://lilydesignsystem.com/
+
+Lily™ e Lily Design System™ sono marchi commerciali.
