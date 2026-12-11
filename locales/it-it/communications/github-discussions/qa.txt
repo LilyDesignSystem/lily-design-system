@@ -1,6 +1,6 @@
 Come fare una domanda su Lily
 
-Questa categoria è per le domande sull'uso di Lily Design System™. Fai una domanda per discussione e, quando una risposta la risolve, segnala come risposta così che la persona successiva possa trovarla.
+Questa categoria è per le domande sull'uso di Lily Design System™. Fai una domanda per discussione e, quando una risposta la risolve, segnalala come risposta così che la persona successiva possa trovarla.
 
 I bug vanno nelle [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), non qui. Se Lily fa qualcosa che secondo la sua documentazione non dovrebbe fare, è un bug.
 
