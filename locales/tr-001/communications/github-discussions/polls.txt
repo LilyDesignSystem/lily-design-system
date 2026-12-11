@@ -1,0 +1,17 @@
+Lily'de neyin daha fazla olmasını istersiniz?
+
+Bu anket, hangi özelliklerin önce geliştirileceğine karar vermeye yardımcı olur. Sonuç tavsiye niteliğindedir: Yorumlar aksini yapmak için güçlü bir neden sunmadıkça, çalışma en çok oyu alan seçenekle başlayacak. Kapanış tarihi yok; ilk test turu, başladığı andaki sonucu kullanacak.
+
+Lütfen en çok kullandığınız ya da kullanıcılarınızın çoğunun kullandığı tek seçeneğe oy verin. Yapabiliyorsanız nedenini bir yorumda belirtin: ekran okuyucuyu kendiniz mi kullanıyorsunuz, onunla mı test ediyorsunuz, yoksa bunu kullanıcı verilerinizden mi biliyorsunuz?
+
+Lily'de neyin daha fazla olmasını istersiniz?
+
+Seçenekler:
+
+- Özellikler, örneğin yeni bileşenler
+- Platformlar, örneğin React, Vue, Svelte vb. dışında yeni sistemler
+- Erişilebilirlik, örneğin ARIA, kullanılabilirlik, makul düzenlemeler vb.
+- Yerel ayarlar, örneğin daha fazla dil ve coğrafi bölge
+- Temalar, örneğin daha fazla renk seçeneği
+- Örnekler
+- Eğitimler

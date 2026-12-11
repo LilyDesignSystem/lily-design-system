@@ -1,0 +1,22 @@
+Merhaba deyin ve ne geliştirdiğinizi anlatın
+
+Lily Design System™ tartışmalarının General kategorisine hoş geldiniz. Burası tanışmalar, kullanım örnekleri, görüşler ve başka bir kategoriye uymayan her şey içindir.
+
+Ben başlayayım. Adım Joel, Lily'nin bakımını yapıyorum. Bu projeye, her çerçevede kullanılabilen ve bir kamu hizmetinden bir ürün panosuna kadar her görsel kimliğe uyarlanabilen tek bir erişilebilir, stilsiz bileşen seti istediğim için başladım.
+
+## Sıra sizde
+
+Ne geliştiriyorsunuz ve bunun için sizi Lily'ye ne yöneltti? Bir iki cümle yeterli.
+
+## Diğer konular nereye
+
+- **Q&A**: Lily'nin kullanımıyla ilgili sorular
+- **Ideas**: Önerilen değişiklikler ve yeni bileşenler
+- **Show and tell**: Lily ile geliştirilen şeyler
+- **Issues**: Hatalar, https://github.com/LilyDesignSystem/lily-design-system/issues adresinde
+
+Lütfen [davranış kurallarına](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md) uyun.
+
+Uğradığınız için teşekkürler. İlk yorumları kendim yanıtlayacağım.
+
+Lily™ ve Lily Design System™ ticari markalardır.

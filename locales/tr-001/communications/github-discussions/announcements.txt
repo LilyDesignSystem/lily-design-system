@@ -1,0 +1,33 @@
+Lily Design System tartışmalarına hoş geldiniz
+
+Lily Design System™ için tartışmalar (Discussions) artık açık. Lily ücretsiz, açık kaynaklı bir tasarım sistemidir: anlamsal HTML, ARIA ve klavye davranışına sahip, stilsiz ve erişilebilir bileşenler sunar; her görsel karar size kalır. Burası, issue açmadan soru sormak, fikir önermek ve geliştirdiklerinizi paylaşmak için bir yer.
+
+## Bunun sizin için anlamı
+
+- Lily'nin nasıl kullanılacağını sorabilir ve bir sonraki kişinin de bulabileceği bir yanıt alabilirsiniz.
+- Kimse kod yazmadan önce bir değişiklik önerebilir ve başkalarının bu konuda ne düşündüğünü görebilirsiniz.
+- Lily ile geliştirdiklerinizi gösterebilir ve başkalarının geliştirdiklerini görebilirsiniz.
+
+## Neredeyiz
+
+Lily henüz 1.0 sürümüne ulaşmadı. Headless paketler npm ve NuGet'te 0.x sürümleriyle yayımlanıyor; bu nedenle 1.0'dan önce geriye dönük uyumluluğu bozan değişiklikler bekleyin. Bileşenlerin otomatik klavye ve ARIA testleri var, ancak ekran okuyucuyla yapılmış bir test henüz kaydedilmedi; [ekran okuyucu matrisi](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) hâlâ boş olan yerleri gösteriyor.
+
+## Ne için nereye gidilir
+
+- **Q&A**: Lily'nin kullanımıyla ilgili sorular. Soruyu çözen yanıtı yanıt olarak işaretleyin.
+- **Ideas**: Önerilen değişiklikler ve yeni bileşenler; çözdükleri sorundan başlayarak.
+- **Polls**: Oylamaya sunulan sorular.
+- **Show and tell**: Lily ile geliştirilen şeyler.
+- **General**: Tanışma ve diğer her şey.
+- **Issues**: Hatalar ve kusurlar, https://github.com/LilyDesignSystem/lily-design-system/issues adresinde
+- **Güvenlik bildirimleri**: [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) dosyasında açıklandığı gibi gizli olarak; asla tartışmalarda değil.
+
+Buradaki herkes [davranış kurallarına](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md) uyar. Katkıda bulunmak isterseniz [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md) ile başlayın.
+
+## Şimdi yapılacak bir şey
+
+Bugün Lily'yi benimsemenizi engelleyen tek şeyi aşağıya yanıt olarak yazın. Somut bir itiraz, bu projeye verebileceğiniz en yararlı şeydir.
+
+Belgeler ve bileşen kataloğunun tamamı: https://lilydesignsystem.com/
+
+Lily™ ve Lily Design System™ ticari markalardır.

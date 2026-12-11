@@ -1,0 +1,28 @@
+Lily ile geliştirdiklerinizi bize gösterin
+
+Bu kategori, Lily Design System™ ile yaptıklarınızı paylaşmak içindir: bir uygulama, bir tema, başka bir çerçeveyle entegrasyon, bir eğitim ya da bir deney. Bitmiş olsun ya da olmasın, burada memnuniyetle karşılanır.
+
+## Nasıl paylaşılır
+
+Bu başlıkları yeni bir tartışmaya kopyalayıp doldurun.
+
+- **Nedir**: Bir cümle.
+- **Neden yaptınız**: İki ya da üç cümle.
+- **Görülecek bir şey**: Bir ekran görüntüsü, kısa bir kod örneği ya da bir demo bağlantısı.
+- **Nasıl denenir**: Birkaç adım ya da bir bağlantı.
+- **Zor ya da şaşırtıcı olan**: Bir şey.
+- **Karşılığında ne istersiniz**: Geri bildirim, katkıda bulunanlar ya da başkalarından örnekler.
+
+## Benim örneğim
+
+**Nedir**: Lily örnek uygulamaları; her çerçeve için bir tane ve her biri tüm bileşenleri eksiksiz bir stil dosyasıyla gösteriyor.
+
+**Neden yaptım**: Headless bileşenler hiç CSS ile gelmez, bu yüzden tek başlarına düz HTML gibi görünürler. Örnek uygulamalar, gerçek stiller, gerçek etkileşim ve çalışan bir sayfa iskeletiyle nasıl göründüklerini gösterir; böylece Lily'yi benimsemeden önce değerlendirebilirsiniz.
+
+**Nasıl denenir**: https://lilydesignsystem.com/examples/ adresini açın ve bir çerçeve seçin. Her bileşenin canlı bir demosu ve işaretlemesiyle kendi sayfası var.
+
+**Zor olan**: Aynı bileşenin dokuz çerçevede aynı şekilde davranmasını sağlamak. Her uygulamanın kaynak kodu depoda: https://github.com/LilyDesignSystem/lily-design-system
+
+**Karşılığında ne istiyorum**: Sizinkini gösterin. Lily ile geliştirilen her şey, ne kadar küçük olursa olsun, bir sonraki kişinin neyin mümkün olduğunu görmesine yardımcı olur.
+
+Lily™ ve Lily Design System™ ticari markalardır.

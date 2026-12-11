@@ -1,0 +1,57 @@
+Lily hakkında nasıl soru sorulur
+
+Bu kategori, Lily Design System™'in kullanımıyla ilgili sorular içindir. Her tartışmada tek bir soru sorun; bir yanıt soruyu çözdüğünde, bir sonraki kişinin bulabilmesi için onu yanıt olarak işaretleyin.
+
+Hatalar buraya değil, [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues) bölümüne aittir. Lily, belgelerine göre yapmaması gereken bir şey yapıyorsa bu bir hatadır.
+
+## Sormadan önce
+
+- Aynı soruyu tartışmalarda ve Issues'da arayın.
+- Bileşenin props'ları, klavye davranışı ve ARIA'sı için https://lilydesignsystem.com/components/ adresindeki sayfasına bakın.
+
+## İyi bir soru için kontrol listesi
+
+Bu başlıkları yeni bir tartışmaya kopyalayıp doldurun.
+
+### Amaç
+
+Tek cümleyle, ne yapmaya çalışıyorsunuz?
+
+### Denediklerim
+
+Sırasıyla ne yaptınız?
+
+### Beklenen
+
+Ne olmasını bekliyordunuz?
+
+### Gerçekleşen
+
+Bunun yerine ne oldu? Hatanın tam metnini ekran görüntüsü olarak değil, bir kod bloğu içinde yapıştırın.
+
+### Ortam
+
+- Lily paketi ve sürümü, örneğin `@lilydesignsystem/svelte-headless` ve lockfile'ınızdaki sürüm
+- Çerçeve ve sürümü
+- Tarayıcı ve işletim sistemi
+- Soru ekran okuyucuyla ilgiliyse ekran okuyucu ve sürümü
+
+### En küçük örnek
+
+Sorunu gösteren en küçük kod, çitli bir kod bloğu içinde:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Yapıştırdığınız her şeyden gizli bilgileri, token'ları ve kişisel verileri çıkarın.
+
+## Lütfen soruları somut tutun
+
+"React'te yalnızca simgesi olan bir düğmeye nasıl erişilebilir bir ad veririm?" sorusu yanıt alır. "Yardım" almaz.
+
+Lily™ ve Lily Design System™ ticari markalardır.

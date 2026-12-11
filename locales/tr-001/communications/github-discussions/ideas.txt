@@ -1,0 +1,39 @@
+Lily için nasıl fikir önerilir
+
+Bu kategori, Lily Design System™ için önerilen değişiklikler içindir: yeni bir bileşen, eksik bir prop, bir tema, bir yardımcı ya da bir yön değişikliği. Lütfen her fikri ayrı bir tartışmada başlatın ve çözümden değil, sorundan yola çıkın. Sorunu olmayan bir çözümü değerlendirmek zordur.
+
+## Fikir nasıl önerilir
+
+Bu başlıkları yeni bir tartışmaya kopyalayıp doldurun.
+
+### Sorun
+
+Bugün ne zor ya da imkânsız, kimin için ve ne zaman? Bir ya da iki cümle.
+
+### Öneri
+
+Neyi değiştirirdiniz? Birden çok parçası varsa kısa bir liste yeterli. Bir bileşense, mevcut Lily bileşenlerinden hangisi ona en yakın ve sizinki nasıl farklı?
+
+### Alternatifler
+
+Bugün bunun yerine ne yapıyorsunuz, hiçbir şey yapmamak da dahil? Başka bir bileşen, mevcut bileşenlerin bir birleşimi ya da kendi CSS'iniz sizi yolun büyük kısmına zaten götürüyor mu?
+
+### Maliyetler
+
+Bunun maliyeti ne olur? Örneğin: her çerçeveye taşınması gereken bir prop daha, geriye dönük uyumluluğu bozan bir değişiklik, kullanıcıların göreceği yeni bir metin ya da test edilecek daha fazla şey.
+
+### Açık sorular
+
+Okuyucuların size ne söylemesini istiyorsunuz? Örneğin: "Bu sizin durumunuzu çözer mi?"
+
+## Lily'nin üstlenmeyecekleri
+
+Bazı şeyler bilerek kapsam dışıdır: headless bileşenlerle birlikte gelen stil dosyaları, yazı tipleri ya da simgeler; bir CSS çerçevesine bağımlılık; veri çekme, yönlendirme ya da veri saklama; ve koda sabit yazılmış İngilizce metin. Bunlardan birine ihtiyaç duyan fikirlerin kabul edilme olasılığı düşüktür, ancak aynı sorunu başka bir yolla çözen bir fikir her zaman memnuniyetle karşılanır.
+
+## Sonra ne olur
+
+Her fikir okunur. Kabul edilen bir fikir, [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) içinde numaralı bir göreve ya da tartışmadan bağlantı verilen bir issue'ya dönüşür. Bir fikri paylaşmak, onun hayata geçirileceğine dair bir söz değildir.
+
+Lily'nin zaten sahip olduğu açık tasarım sorularından birini yanıtlamak isterseniz [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md) dosyasına bakın.
+
+Lily™ ve Lily Design System™ ticari markalardır.
