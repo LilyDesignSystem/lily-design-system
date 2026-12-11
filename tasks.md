@@ -3720,3 +3720,34 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       Progress 2026-12-11: both now use the named import from the package root, as the framework pages do. Left: have
       `bin/check-tutorials` (or a new check) type-check the READMEs' code, so this cannot come back.
 - [ ] **P79-T8 Translate the framework pages' own words** through the site's page-translation flow.
+
+## Phase 80 — Lessons from svelte-sheet and svelte-draw (2026-12-11)
+
+From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priority order. Nothing built yet.
+
+- [ ] **P80-T1 Numbers typed in the reader's language.** With the grid's `locale` set, the `data-grid` number editor reads
+      the decimal and group symbols from `Intl.NumberFormat(locale).formatToParts` (today `Number("1,5")` is `NaN`),
+      accepting `.` as well; without a `locale` it keeps today's behaviour and the docs say to pass one. One pure function
+      in every port. Verify: unit tests for `de` "1,5", `fr` "1 234,5", `en` "1,234.5", `hi` "1,23,456.7"; a component test
+      per port; `bin/check-port-parity` clean.
+- [ ] **P80-T2 Undo never overwrites a later change.** `undoEdit` / `redoEdit` take the cell's current value and drop the
+      step when it is not the value the record left, announcing `labels.undoSkipped` only if given. Write the rule in the
+      data-grid spec. Verify: a pure test (edit, the row changes from outside, undo does nothing); a component test per port.
+- [ ] **P80-T3 Type to start editing, with input methods.** Opt-in `editOnType` on editable columns: a printable key
+      opens the editor with that key as the draft, `compositionstart` opens it for the composition, and type-ahead is off
+      for those columns. Verify: a SvelteKit Playwright test types a letter and inserts composed text on an editable cell;
+      the value arrives once.
+- [ ] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
+      filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
+      state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.
+- [ ] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
+      column, a bad width, broken JSON and an old shape; then specify a version, drop invalid entries, ignore an unreadable
+      value without an error, and add an upgrade hook. Verify: those four cases tested per port.
+- [ ] **P80-T6 A drawn surface is never the only way.** Write the rule in `spec/accessibility` with a table of every drawn
+      component and its equivalent (`signature-pad` typed name, `body-map` checkboxes, the charts' data tables); a gap
+      becomes its own task. Verify: a test fails on a new `*-chart`, `*-pad` or `*-map` slug missing from the table.
+- [ ] **P80-T7 A picker choice follows to other open tabs (needs a decision).** If accepted, each picker applies a new
+      value from the `storage` event for its own key, never writing back. Verify: a Playwright test with two pages of one
+      context.
+- [ ] **P80-T8 Say when a data grid is not a spreadsheet.** A "When not to use" line in every port's data-grid README: for
+      ranges, formulas across cells and inserted rows, use a spreadsheet library. Verify: the line in all ten READMEs.

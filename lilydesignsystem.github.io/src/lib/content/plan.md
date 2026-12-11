@@ -744,6 +744,19 @@ contract and live example stay on the catalog page. Contract:
 
 Status (2026-12-10): built for the ten web frameworks (6,705 component pages); not yet deployed.
 
+## Phase 80 — Lessons from svelte-sheet and svelte-draw (2026-12-11)
+
+A review of svelte-sheet, a Svelte spreadsheet with a formula engine, and svelte-draw, the infinite canvas whose record store
+it uses (both MIT, young, by one author). Neither is a headless library to adopt, and Lily's `data-grid` already has most of
+svelte-sheet's grid. The lessons: numbers typed with a decimal comma (today `NaN`), an undo that never overwrites a later
+change, typing to start editing with input methods, kept state tested against fresh state, stored grid state that survives a
+change of shape, a written rule that a drawn surface is never the only way, and a picker choice that follows to other open
+tabs. English default labels, a shipped stylesheet and a spreadsheet component are declined. Findings:
+[spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md). Tasks:
+[tasks.md](tasks.md#phase-80--lessons-from-svelte-sheet-and-svelte-draw-2026-12-11).
+
+Status (2026-12-11): researched; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
