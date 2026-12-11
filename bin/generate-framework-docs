@@ -1,0 +1,310 @@
+#!/usr/bin/env node
+// bin/generate-framework-docs — the data behind the docs site's framework pages,
+// /{framework}/components/ and /{framework}/components/{slug}/ (tasks.md Phase 79).
+//
+// For each of the ten web catalogs, and each catalog component it implements, this collects what is particular to
+// that framework: the package to install, the line that imports the component, the catalog's own written page for
+// it (or, where a catalog has none, the implementation itself), and the paths of its source, test and story.
+// Everything is read from the repository, never typed.
+//
+//   bin/generate-framework-docs           write lilydesignsystem.github.io/src/lib/framework-docs/*.json and frameworks.ts
+//   bin/generate-framework-docs --check   exit 1 if a written file is out of date (bin/test runs this)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const OUT = "lilydesignsystem.github.io/src/lib/framework-docs";
+const INDEX = "lilydesignsystem.github.io/src/lib/frameworks.ts";
+const CHECK = process.argv.includes("--check");
+const read = (p) => fs.readFileSync(path.join(top, p), "utf-8");
+
+// Exact case, as bin/generate-framework-matrix: macOS would find CalendarTableTd.ts for CalendarTableTD.ts.
+const listings = new Map();
+const exists = (p) => {
+    let dir = top;
+    for (const part of path.normalize(p).split(path.sep)) {
+        if (!listings.has(dir))
+            listings.set(
+                dir,
+                new Set(
+                    fs.existsSync(dir) && fs.statSync(dir).isDirectory() ? fs.readdirSync(dir) : [],
+                ),
+            );
+        if (!listings.get(dir).has(part)) return false;
+        dir = path.join(dir, part);
+    }
+    return true;
+};
+
+const names = new Map(
+    read("components.tsv")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => {
+            const [slug, name, description] = line.split("\t");
+            return [slug, { name, description: description || "" }];
+        }),
+);
+const components = read("components-categories.tsv")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+        const [slug, , category] = line.split("\t");
+        const entry = names.get(slug);
+        if (!entry)
+            throw new Error("generate-framework-docs: " + slug + " is not in components.tsv");
+        return {
+            slug,
+            name: entry.name,
+            description: entry.description,
+            national: category === "national",
+        };
+    });
+
+const named = (pkg) => (c) => "import { " + c.name + ' } from "' + pkg(c) + '";';
+
+// impl, test, story and doc are paths inside the headless package; a national identifier is looked for at the same
+// path in the -headless-identifiers package. language is the fence a source listing is shown in.
+const CATALOGS = [
+    {
+        id: "svelte",
+        label: "Svelte",
+        language: "svelte",
+        impl: (c) => "components/" + c.name + "/" + c.name + ".svelte",
+        test: (c) => "components/" + c.name + "/" + c.name + ".test.ts",
+        story: (c) => "components/" + c.name + "/" + c.name + ".stories.svelte",
+        doc: (c) => "components/" + c.name + "/index.md",
+        use: named,
+    },
+    {
+        id: "react",
+        label: "React",
+        language: "tsx",
+        impl: (c) => "components/" + c.name + ".tsx",
+        test: (c) => "components/" + c.name + ".test.tsx",
+        story: (c) => "components/" + c.name + ".stories.tsx",
+        doc: (c) => "components/" + c.name + ".md",
+        use: named,
+    },
+    {
+        id: "vue",
+        label: "Vue",
+        language: "vue",
+        impl: (c) => "components/" + c.name + ".vue",
+        test: (c) => "components/" + c.name + ".test.ts",
+        story: (c) => "components/" + c.name + ".stories.ts",
+        doc: (c) => "components/" + c.name + ".md",
+        use: named,
+    },
+    {
+        id: "solid",
+        label: "Solid",
+        language: "tsx",
+        impl: (c) => "components/" + c.name + ".tsx",
+        test: (c) => "components/" + c.name + ".test.tsx",
+        story: null,
+        doc: (c) => "components/" + c.name + ".md",
+        use: named,
+    },
+    {
+        id: "angular",
+        label: "Angular",
+        language: "ts",
+        impl: (c) => "components/" + c.name + ".ts",
+        test: (c) => "components/" + c.name + ".spec.ts",
+        story: (c) => "components/" + c.name + ".stories.ts",
+        doc: (c) => "components/" + c.name + ".md",
+        use: named,
+    },
+    {
+        id: "web-components",
+        label: "Web Components",
+        language: "ts",
+        impl: (c) => "components/" + c.slug + ".ts",
+        test: (c) => "components/" + c.slug + ".test.ts",
+        story: (c) => "components/" + c.slug + ".stories.ts",
+        doc: (c) => "components/" + c.slug + ".md",
+        // Importing the package registers every element; the tag is read from the source.
+        use: (pkg) => (c) => 'import "' + pkg(c) + '";',
+    },
+    {
+        id: "html",
+        label: "HTML",
+        language: "html",
+        impl: (c) => "components/" + c.slug + ".html",
+        test: (c) => "components/" + c.slug + ".test.js",
+        story: (c) => "components/" + c.slug + ".stories.ts",
+        doc: (c) => "components/" + c.slug + ".md",
+        // No import: the package is markup to copy. The path is where the snippet is once installed.
+        use: (pkg) => (c) => "node_modules/" + pkg(c) + "/components/" + c.slug + ".html",
+    },
+    {
+        id: "nunjucks",
+        label: "Nunjucks",
+        language: "njk",
+        impl: (c) => "components/" + c.slug + "/macro.njk",
+        test: (c) => "components/" + c.slug + "/macro.test.js",
+        story: (c) => "components/" + c.slug + "/macro.stories.ts",
+        doc: (c) => "components/" + c.slug + "/index.md",
+        use: () => (c, source) => {
+            const macro = /\{%-?\s*macro\s+([A-Za-z0-9_]+)\s*\(/.exec(source);
+            return macro
+                ? '{% from "components/' + c.slug + '/macro.njk" import ' + macro[1] + " %}"
+                : "";
+        },
+    },
+    {
+        id: "alpine",
+        label: "Alpine.js",
+        language: "html",
+        impl: (c) => "components/" + c.slug + ".html",
+        test: (c) => "components/" + c.slug + ".test.js",
+        story: (c) => "components/" + c.slug + ".stories.ts",
+        doc: (c) => "components/" + c.slug + ".md",
+        use: (pkg) => (c) => "node_modules/" + pkg(c) + "/components/" + c.slug + ".html",
+    },
+    {
+        id: "blazor",
+        label: "Blazor",
+        language: "razor",
+        impl: (c) => "src/LilyBlazorHeadless/Components/" + c.name + ".razor",
+        test: (c) => "tests/LilyBlazorHeadless.Tests/Components/" + c.name + "Tests.cs",
+        story: null,
+        doc: (c) => "src/LilyBlazorHeadless/Components/" + c.name + ".md",
+        use: () => () => "",
+    },
+];
+
+function blazorFacts(dir) {
+    const src = path.join(top, dir, "src");
+    // The add-on keeps the project directory's name and names its .csproj after the package.
+    const project = fs.readdirSync(src).find((d) => fs.statSync(path.join(src, d)).isDirectory());
+    const file = fs.readdirSync(path.join(src, project)).find((f) => f.endsWith(".csproj"));
+    const csproj = read(dir + "/src/" + project + "/" + file);
+    const tag = (t) => (new RegExp("<" + t + ">([^<]+)</" + t + ">").exec(csproj) || [])[1] || "";
+    return {
+        project,
+        name: tag("PackageId"),
+        version: tag("Version"),
+        supports: ".NET " + tag("TargetFramework").replace(/^net/, ""),
+    };
+}
+
+function facts(dir) {
+    if (!exists(dir + "/package.json")) return blazorFacts(dir);
+    const json = JSON.parse(read(dir + "/package.json"));
+    const peers = Object.entries(json.peerDependencies || {}).filter(
+        ([n]) => !n.startsWith("@lilydesignsystem/"),
+    );
+    return {
+        name: json.name,
+        version: json.version,
+        supports: peers.map(([n, r]) => n + " " + r).join(", "),
+    };
+}
+
+const outputs = new Map();
+const index = [];
+
+for (const catalog of CATALOGS) {
+    const core = "lily-design-system-" + catalog.id + "-headless";
+    const extra = core + "-identifiers";
+    const coreFacts = facts(core);
+    const extraFacts = facts(extra);
+    const packageOf = (c) => (c.national ? extraFacts.name : coreFacts.name);
+    const use = catalog.use(packageOf);
+    const entries = {};
+    const missing = [];
+
+    for (const c of components) {
+        const dir = c.national ? extra : core;
+        const at = (rel) => dir + "/" + rel;
+        const impl = at(catalog.impl(c));
+        if (!exists(impl)) {
+            missing.push(c.slug);
+            continue;
+        }
+        const source = read(impl);
+        const docPath = at(catalog.doc(c));
+        const hasDoc = exists(docPath);
+        const entry = { name: c.name, description: c.description, national: c.national, impl };
+        const test = at(catalog.test(c));
+        if (exists(test)) entry.test = test;
+        if (catalog.story) {
+            const story = at(catalog.story(c));
+            if (exists(story)) entry.story = story;
+        }
+        const line =
+            catalog.id === "blazor"
+                ? "@using " +
+                  (/@namespace\s+([\w.]+)/.exec(source) || [, "LilyBlazorHeadless.Components"])[1]
+                : use(c, source);
+        if (line) entry.use = line;
+        if (catalog.id === "web-components") {
+            // The package's entry point registers each element as lily-{slug}.
+            if (read(dir + "/index.ts").includes('customElements.define("lily-' + c.slug + '"'))
+                entry.tag = "lily-" + c.slug;
+        }
+        if (hasDoc) {
+            entry.docPath = docPath;
+            entry.doc = read(docPath);
+        } else {
+            // No written page in this catalog: the implementation is the documentation.
+            entry.source = source;
+        }
+        entries[c.slug] = entry;
+    }
+
+    const data = {
+        id: catalog.id,
+        label: catalog.label,
+        language: catalog.language,
+        package: coreFacts.name,
+        identifiersPackage: extraFacts.name,
+        version: coreFacts.version,
+        identifiersVersion: extraFacts.version,
+        supports: coreFacts.supports,
+        registry: catalog.id === "blazor" ? "nuget" : "npm",
+        components: entries,
+    };
+    outputs.set(OUT + "/" + catalog.id + ".json", JSON.stringify(data, null, 1) + "\n");
+    index.push({
+        id: catalog.id,
+        label: catalog.label,
+        package: coreFacts.name,
+        count: Object.keys(entries).length,
+        missing,
+    });
+}
+
+outputs.set(
+    INDEX,
+    "// Generated by bin/generate-framework-docs; do not edit by hand.\n" +
+        "// The frameworks that have pages at /{id}/components/, and the catalog components each one leaves out.\n\n" +
+        "export type LilyFramework = {\n    id: string;\n    label: string;\n    package: string;\n    count: number;\n    missing: string[];\n};\n\n" +
+        "export const LILY_FRAMEWORKS: LilyFramework[] = " +
+        JSON.stringify(index, null, 4) +
+        ";\n",
+);
+
+let stale = 0;
+for (const [file, text] of outputs) {
+    const full = path.join(top, file);
+    if (fs.existsSync(full) && fs.readFileSync(full, "utf-8") === text) continue;
+    if (CHECK) {
+        console.error("generate-framework-docs: stale: " + file);
+        stale++;
+    } else {
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, text);
+    }
+}
+if (stale) {
+    console.error("generate-framework-docs: run bin/generate-framework-docs");
+    process.exit(1);
+}
+console.log(
+    "generate-framework-docs: OK (" + index.map((f) => f.id + " " + f.count).join(", ") + ")",
+);

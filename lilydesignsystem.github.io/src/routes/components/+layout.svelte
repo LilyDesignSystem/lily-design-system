@@ -2,6 +2,7 @@
     import { page } from "$app/state";
     import { ClipboardCopyButton } from "@lilydesignsystem/svelte-headless";
     import { LILY_COMPONENTS } from "#lib/components.js";
+    import { LILY_FRAMEWORKS } from "#lib/frameworks.js";
 
     const SLUGS = new Set(LILY_COMPONENTS.map((c) => c.name));
 
@@ -42,6 +43,24 @@
 </script>
 
 {@render children()}
+
+{#if slug}
+    <nav
+        class="framework-nav"
+        aria-labelledby="frameworks-heading"
+        style="max-width: 64rem; margin: 0 auto; padding: 0 1rem 1rem;"
+    >
+        <h2 id="frameworks-heading">{slug} in your framework</h2>
+        <p>
+            How to install, import and use it, with that framework's own documentation and source:
+        </p>
+        <ul>
+            {#each LILY_FRAMEWORKS.filter((framework) => !framework.missing.includes(slug)) as framework (framework.id)}
+                <li><a href="/{framework.id}/components/{slug}/">{framework.label}</a></li>
+            {/each}
+        </ul>
+    </nav>
+{/if}
 
 {#if slug}
     <section

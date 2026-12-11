@@ -173,6 +173,37 @@ ships a placeholder page.
 - Dark themes: a code block with a fixed light background must also fix its text colour, or the
   theme's light text lands on it (found 2026-10-06 when a usage block was first shown open).
 
+## Framework pages on the docs site
+
+Added 2026-12-10 (tasks.md Phase 79). The docs site has a set of pages per framework, beside the framework-neutral
+catalog pages:
+
+- `/{framework}/components/`: every component that framework's headless package implements, as cards, with the package,
+  its version, what it works with and how to install it.
+- `/{framework}/components/{slug}/`: one component in one framework: install, the line that imports it, that catalog's
+  own written page (props, events and slots in the framework's terms, usage), and links to its implementation, tests and
+  story. The keyboard and ARIA contract and the live example stay on the catalog page, `/components/{slug}/`, which
+  each framework page links to and which links back to every framework that has the component.
+
+`{framework}` is one of `svelte`, `react`, `vue`, `solid`, `angular`, `web-components`, `html`, `nunjucks`, `alpine`,
+`blazor`. Rules:
+
+- **Read, never typed.** `bin/generate-framework-docs` reads each package's manifest, files and Markdown and writes
+  `src/lib/framework-docs/{framework}.json`; the routes are two dynamic SvelteKit routes that prerender from it. Its
+  `--check` runs in `bin/test`, so a version bump or a changed doc that is not regenerated fails.
+- **Each framework in its own idiom.** A named import for Svelte, React, Vue, Solid and Angular; the package import and
+  the `lily-{slug}` tag for Web Components; the `{% from … import … %}` line for Nunjucks; the `@using` namespace for
+  Blazor; for HTML and Alpine, which ship markup to copy, the snippet's path and the snippet itself.
+- **No invented documentation.** Where a catalog has no written page for a component (Solid, Web Components, HTML and
+  Alpine have none; React and Vue lack 19), the page shows the implementation and says so. It does not borrow another
+  framework's page.
+- **No page for what a framework leaves out.** Web Components has no table parts or interactive list items; those URLs
+  are 404, and the catalog page does not link to them.
+- **A national identifier** names the `-headless-identifiers` add-on as its package.
+- The pages are English only for now, and are in `sitemap.xml`.
+
+Checked by `tests/framework-pages.spec.ts` on the built site.
+
 ## Related topics
 
 - [headless](../headless/index.md) — the unstyled layer examples consume and style.

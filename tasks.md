@@ -3546,6 +3546,10 @@ that a version bump should not.
       layout, and fix the cause in the page or the test; do not add a retry. Verify: 50 consecutive runs pass in WebKit.
       Also seen once, on a loaded machine: `e2e/book-an-appointment.spec.ts` "Keep my answers returns to the same step"
       timed out at 30 s in Chromium, then passed on the next run.
+      Seen again 2026-12-10 with the machine's load average above 90: bUnit's
+      `TextAreaInputWithCharacterCounterTests.Typing_is_announced_once_after_the_pause` (twice), and 30-second timeouts in
+      Firefox in the Nunjucks app's `rail-nav` and `component-pages` specs, the Blazor app's accessibility spec and the
+      SvelteKit app's responsive spec. Each passed when its job ran alone. A test that waits on a real timer is the cause.
 - [ ] **P74-T4 The docs site does not type-check.** `pnpm run check` in `lilydesignsystem.github.io` reports one error,
       in `src/lib/components/SitePreferences.svelte` (a `Partial` of the picker labels passed where `PickerBarLabels` is
       required), seen 2026-12-10 and older than that day's work. No CI job runs the site's check. Fix the type, then add
@@ -3662,3 +3666,28 @@ Contract: [spec/components](spec/components/index.md#card-images).
       does in Chromium; where it does not, say so on the page's spec.
 - [ ] **P78-T7 A second look at the drawings.** Review the 486 with a designer; redraw any that do not say what the
       component is for. Known rough ones: `candlestick-chart` (a wick leaves the axes), `framer`, `screen-reader-span`.
+
+## Phase 79 — Framework documentation pages (2026-12-10)
+
+Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-site).
+
+- [x] **P79-T1 Pages per framework.** `/{framework}/components/` and `/{framework}/components/{slug}/` on the docs site for
+      Svelte, React, Vue, Solid, Angular, Web Components, HTML, Nunjucks, Alpine and Blazor, from
+      `bin/generate-framework-docs` (`--check` in `bin/test`), linked both ways with the catalog pages and listed in the
+      sitemap. Verified: `tests/framework-pages.spec.ts` (import line per framework, own documentation, 404 for a
+      component a framework leaves out, reflow at 320px).
+- [ ] **P79-T2 Deploy the site (needs the maintainer).** The built site grows from about 276 MB to about 640 MB; GitHub
+      Pages allows 1 GB. Verify: the live URLs answer.
+- [ ] **P79-T3 Keep the site under the size limit.** Each page carries the site's 33 KB header and its document three
+      times (the HTML, the hydration data and `__data.json`). Options: one shared page shell, no hydration data for the
+      document, or no framework pages for the 188 national identifiers. Verify: a size budget in `bin/test`.
+- [ ] **P79-T4 Written pages where a catalog has none.** Solid, Web Components, HTML and Alpine show the implementation
+      in place of a page; React and Vue lack 19. Write them in the framework's own terms. Verify: the generator reports
+      no component without a document.
+- [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
+      now; the others through each example app's page). Verify: a test per framework.
+- [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.
+- [ ] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs import from
+      `lily-design-system-react-headless/components/Button`, a path the package does not export; the framework pages use
+      the named import from the package root. Correct the READMEs and have `bin/check-tutorials` cover them.
+- [ ] **P79-T8 Translate the framework pages' own words** through the site's page-translation flow.

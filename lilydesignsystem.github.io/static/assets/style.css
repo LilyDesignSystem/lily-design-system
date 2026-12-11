@@ -713,6 +713,45 @@ a.card:hover { color: inherit; }
 .component-card-heading {
   margin-block: 2rem 0;
 }
+/* Framework pages: /{framework}/components/ and /{framework}/components/{slug}/ */
+.framework-nav ul,
+.framework-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.framework-nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 0.2em;
+}
+.framework-breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: 1rem;
+}
+.framework-name {
+  font-weight: 400;
+}
+.framework-component {
+  max-inline-size: 64rem;
+}
+.framework-component-image {
+  display: block;
+  inline-size: min(100%, 24rem);
+  block-size: auto;
+  margin-block-end: 1.5rem;
+}
+.framework-component-doc {
+  /* A long URL or identifier in a catalog's page must not widen a narrow screen. */
+  overflow-wrap: anywhere;
+}
+.framework-component pre {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
 /* Tag (a chip) */
 .tag {
   display: inline-block;

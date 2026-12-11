@@ -733,6 +733,17 @@ from a recipe per core component, with a light and a dark form; the national ide
 
 Status (2026-12-10): 486 core images and the shared national image drawn; the components page shows them; deployed 2026-12-10.
 
+## Phase 79 — Framework documentation pages (2026-12-10)
+
+The docs site gains pages per framework: `/{framework}/components/` and `/{framework}/components/{slug}/` for the ten web
+catalogs, so a React or Svelte developer reads the install line, the import, the props and the usage in their own
+framework, and reaches its source and tests. The data is read from the packages by `bin/generate-framework-docs`; the
+contract and live example stay on the catalog page. Contract:
+[spec/examples](spec/examples/index.md#framework-pages-on-the-docs-site). Tasks:
+[tasks.md](tasks.md#phase-79--framework-documentation-pages-2026-12-10).
+
+Status (2026-12-10): built for the ten web frameworks (6,705 component pages); not yet deployed.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

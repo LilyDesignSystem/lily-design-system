@@ -1,5 +1,6 @@
 <script lang="ts">
     import { LILY_COMPONENTS, PURPOSE_LABEL, type LilyComponent } from "#lib/components.js";
+    import { LILY_FRAMEWORKS } from "#lib/frameworks.js";
     import { page } from "$app/state";
 
     let query = $state("");
@@ -76,6 +77,16 @@
 <section class="page-intro compact-intro">
     <h1>All Lily components</h1>
     <p><a href="/components/choose/">Not sure which? Answer two questions.</a></p>
+    <nav
+        class="framework-nav"
+        aria-label="Components by framework"
+    >
+        <ul>
+            {#each LILY_FRAMEWORKS as framework (framework.id)}
+                <li><a href="/{framework.id}/components/">{framework.label}</a></li>
+            {/each}
+        </ul>
+    </nav>
 </section>
 
 <section class="section">

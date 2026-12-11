@@ -45,6 +45,8 @@ test("the whole card is the link's target, and the cards reflow at 320px", async
         320,
     );
     const card = page.locator(".component-card").first();
+    // The card must be on screen whole: the mouse cannot press below the viewport.
+    await card.evaluate((el) => el.scrollIntoView({ block: "center" }));
     const box = (await card.boundingBox())!;
     // A press on the description, outside the link's text, still follows the link.
     await page.mouse.click(box.x + box.width / 2, box.y + box.height - 12);

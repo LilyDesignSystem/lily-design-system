@@ -19,6 +19,8 @@ lily-design-system-solid-examples/src/data/components.ts
 lily-design-system-angular-examples/src/app/components-data.ts
 lily-design-system-vue-nuxt-examples/data/components.ts
 lilydesignsystem.github.io/src/lib/components.ts
+lilydesignsystem.github.io/src/lib/frameworks.ts
+lilydesignsystem.github.io/src/lib/framework-docs
 .next
 .nuxt
 .output

@@ -50,5 +50,13 @@
   {
     "pattern": "^/(faq|best-practices|accessibility-recipes)/$",
     "reason": "Each page is rendered at build time from its docs/{route}/index.md, which is already Markdown and is linked from the page; a generated twin would be a copy of its own source."
+  },
+  {
+    "pattern": "^/\\[framework=framework\\]/components/$",
+    "reason": "A framework's index is a searchable grid of cards; each component it lists has a Markdown source the component's page links to."
+  },
+  {
+    "pattern": "^/\\[framework=framework\\]/components/\\[slug\\]/$",
+    "reason": "A framework's component page renders that catalog's own Markdown page from the repository and links to it; the catalog page's twin is /components/{slug}.md."
   }
 ]
