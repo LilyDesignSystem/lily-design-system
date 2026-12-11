@@ -1,0 +1,57 @@
+Carane takon babagan Lily
+
+Kategori iki kanggo pitakon babagan nganggo Lily Design System™. Takona siji pitakon ing saben diskusi, lan yen ana wangsulan sing ngrampungake, tandhanana wangsulan kasebut minangka wangsulan supaya wong sabanjure bisa nemokake.
+
+Bug panggonane ing [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), dudu ing kene. Yen Lily nindakake bab sing miturut dokumentasine ora kena ditindakake, iku bug.
+
+## Sadurunge takon
+
+- Golekana pitakon sing padha ing Diskusi lan Issues.
+- Deleng kaca komponen ing https://lilydesignsystem.com/components/ kanggo props, tumindak keyboard, lan ARIA-ne.
+
+## Dhaptar priksa kanggo pitakon sing apik
+
+Salinen irah-irahan iki menyang diskusi anyar banjur isenana.
+
+### Tujuan
+
+Apa sing lagi panjenengan coba tindakake, ing siji ukara?
+
+### Sing wis dakcoba
+
+Apa sing wis panjenengan tindakake, urut?
+
+### Sing dikarepake
+
+Apa sing panjenengan kira bakal kedadeyan?
+
+### Sing kedadeyan
+
+Apa sing kedadeyan minangka gantine? Tempelna teks kasalahan sing persis ing blok kode, dudu gambar layar (screenshot).
+
+### Lingkungan
+
+- Paket Lily lan versine, contone `@lilydesignsystem/svelte-headless` lan versi ing lockfile panjenengan
+- Framework lan versine
+- Browser lan sistem operasi
+- Pamaca layar lan versine, yen pitakone babagan iku
+
+### Conto minimal
+
+Kode paling cilik sing nuduhake masalah, ing blok kode sing dipager:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Busaken rahasia, token, lan data pribadi saka apa wae sing panjenengan tempel.
+
+## Mangga takon kanthi cetha
+
+"Kepiye carane menehi jeneng aksesibel marang tombol sing mung ana ikone ing React?" bakal entuk wangsulan. "Tulung" ora.
+
+Lily™ lan Lily Design System™ iku merek dagang.

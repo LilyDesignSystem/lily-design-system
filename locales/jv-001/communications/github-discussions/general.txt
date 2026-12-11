@@ -1,0 +1,22 @@
+Matur salam lan critakna apa sing lagi panjenengan gawe
+
+Sugeng rawuh ing kategori General ing Diskusi Lily Design System™. Iki papan kanggo tepangan, conto panganggone, panemu, lan apa wae sing ora cocog ing kategori liya.
+
+Aku miwiti dhisik. Aku Joel, lan aku sing ngopeni Lily. Aku miwiti Lily amarga aku kepengin duwe sak set komponen sing aksesibel lan tanpa gaya, sing bisa dakanggo ing framework apa wae lan dakdandani nganggo identitas visual apa wae, wiwit layanan pamarentah nganti dasbor produk.
+
+## Saiki giliran panjenengan
+
+Apa sing lagi panjenengan gawe, lan apa sing ndadekake panjenengan nglirik Lily? Siji utawa rong ukara wis cukup.
+
+## Topik liyane mlebu ngendi
+
+- **Q&A**: pitakon babagan nganggo Lily
+- **Ideas**: usulan owah-owahan lan komponen anyar
+- **Show and tell**: barang sing wis panjenengan gawe nganggo Lily
+- **Issues**: bug, ing https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Mangga ngugemi [kode etik](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Matur nuwun wis mampir. Komentar-komentar kawitan bakal dakwangsuli dhewe.
+
+Lily™ lan Lily Design System™ iku merek dagang.

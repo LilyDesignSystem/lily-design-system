@@ -1,0 +1,39 @@
+Carane ngusulake gagasan kanggo Lily
+
+Kategori iki kanggo usulan owah-owahan ing Lily Design System™: komponen anyar, prop sing durung ana, tema, helper, utawa owah-owahan arah. Mangga wiwitana saben gagasan ing diskusi dhewe-dhewe, lan wiwitana saka masalahe, dudu saka solusine. Solusi tanpa masalah iku angel dinilai.
+
+## Carane ngusulake gagasan
+
+Salinen irah-irahan iki menyang diskusi anyar banjur isenana.
+
+### Masalah
+
+Apa sing angel utawa ora bisa ditindakake saiki, kanggo sapa, lan kapan? Siji utawa rong ukara.
+
+### Usulan
+
+Apa sing arep panjenengan owahi? Dhaptar cekak ora apa-apa yen ana sawetara perangan. Yen arupa komponen, komponen Lily sing wis ana endi sing paling cedhak, lan apa bedane karo kagungane panjenengan?
+
+### Alternatif
+
+Saiki panjenengan nindakake apa minangka gantine, kalebu ora nindakake apa-apa? Apa komponen liya, gabungan komponen sing wis ana, utawa CSS panjenengan dhewe wis meh nekakake tujuan?
+
+### Biaya
+
+Biayane apa? Contone: siji prop maneh sing kudu digawa menyang saben framework, owah-owahan sing ora cocog karo versi lawas, teks anyar sing katon dening pangguna, utawa luwih akeh sing kudu dites.
+
+### Pitakon sing isih mbukak
+
+Apa sing panjenengan kepengin dicritakake dening para pamaca? Contone: "Apa iki bakal ngrampungake kasus panjenengan?"
+
+## Bab sing ora bakal ditangani Lily
+
+Sawetara bab pancen dijarna ing njaba cakupan: stylesheet, font, utawa ikon sing digabung ing komponen headless; gumantung marang framework CSS; njupuk data, routing, utawa nyimpen data; lan teks basa Inggris sing ditulis mati ing kode. Gagasan sing butuh salah sijine bab kasebut kemungkinan cilik ditampa, nanging gagasan sing ngrampungake masalah sing padha kanthi cara liya ditampa kanthi bungah.
+
+## Apa sing kedadeyan sabanjure
+
+Saben gagasan diwaca. Gagasan sing ditampa dadi tugas sing nduweni nomer ing [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) utawa issue, sing disambung saka diskusi. Ngirim gagasan ora ateges janji yen gagasan kasebut bakal digawe.
+
+Yen kepengin mangsuli salah siji pitakon desain sing isih mbukak sing wis diduweni Lily, deleng [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ lan Lily Design System™ iku merek dagang.

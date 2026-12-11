@@ -1,0 +1,33 @@
+Sugeng rawuh ing Diskusi Lily Design System
+
+Diskusi (Discussions) saiki wis dibukak kanggo Lily Design System™, sistem desain gratis lan open source: komponen tanpa gaya sing gampang diakses (aksesibel), nganggo HTML semantik, ARIA, lan tumindak keyboard, lan saben keputusan visual dipasrahake marang panjenengan. Iki papan kanggo takon, ngusulake gagasan, lan nuduhake apa sing lagi panjenengan gawe, tanpa kudu mbukak issue.
+
+## Apa tegese iki kanggo panjenengan
+
+- Panjenengan bisa takon carane nganggo Lily lan entuk wangsulan sing uga bisa ditemokake dening wong sabanjure.
+- Panjenengan bisa ngusulake owah-owahan sadurunge ana sing nulis kode, lan ndeleng panemune wong liya.
+- Panjenengan bisa nuduhake apa sing wis digawe nganggo Lily, lan ndeleng apa sing wis digawe wong liya.
+
+## Kahanan saiki
+
+Lily durung tekan versi 1.0. Paket headless ana ing npm lan NuGet kanthi versi 0.x, mula kudu siyaga yen ana owah-owahan sing ora cocog karo versi lawas sadurunge 1.0. Komponen-komponen wis duwe tes otomatis kanggo keyboard lan ARIA, nanging durung ana tes nganggo pamaca layar (screen reader) sing dicathet; [matriks pamaca layar](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) nuduhake apa sing isih kosong.
+
+## Menyang ngendi kanggo apa
+
+- **Q&A**: pitakon babagan nganggo Lily. Tandhani wangsulan sing ngrampungake pitakon minangka wangsulan.
+- **Ideas**: usulan owah-owahan lan komponen anyar, diwiwiti saka masalah sing dirampungake.
+- **Polls**: pitakon sing dipilih liwat voting.
+- **Show and tell**: barang sing wis panjenengan gawe nganggo Lily.
+- **General**: tepangan lan liya-liyane.
+- **Issues**: bug lan cacat, ing https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Laporan keamanan**: kanthi pribadi, kaya sing diandharake ing [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), aja nganti ing Diskusi.
+
+Kabeh wong ing kene ngugemi [kode etik](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Yen kepengin melu nyumbang, wiwitana saka [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Siji bab sing bisa ditindakake saiki
+
+Wangsulana ing ngisor kanthi siji bab sing dina iki ngalang-alangi panjenengan nganggo Lily. Bantahan sing cetha yaiku bab sing paling migunani kanggo proyek iki.
+
+Dokumentasi lan katalog komponen jangkep: https://lilydesignsystem.com/
+
+Lily™ lan Lily Design System™ iku merek dagang.

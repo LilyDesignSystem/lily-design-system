@@ -1,0 +1,28 @@
+Tuduhna apa sing wis panjenengan gawe nganggo Lily
+
+Kategori iki kanggo nuduhake apa sing wis panjenengan gawe nganggo Lily Design System™: aplikasi, tema, integrasi karo framework liya, tutorial, utawa eksperimen. Wis rampung utawa durung, ing kene ditampa kanthi bungah.
+
+## Carane nuduhake
+
+Salinen irah-irahan iki menyang diskusi anyar banjur isenana.
+
+- **Apa iku**: siji ukara.
+- **Kenapa panjenengan nggawe**: loro utawa telung ukara.
+- **Bab sing bisa dideleng**: gambar layar, conto kode cekak, utawa pranala menyang demo.
+- **Carane nyoba**: sawetara langkah, utawa pranala.
+- **Apa sing angel utawa nggumunake**: siji bab.
+- **Apa sing panjenengan kepengin minangka walese**: masukan, kontributor, utawa conto saka wong liya.
+
+## Contoku
+
+**Apa iku**: aplikasi conto Lily, siji kanggo saben framework, saben aplikasi nuduhake kabeh komponen nganggo stylesheet jangkep.
+
+**Kenapa aku nggawe**: komponen headless ora nggawa CSS, mula yen dhewekan katon kaya HTML biasa. Aplikasi conto nuduhake rupane nganggo gaya temenan, interaksi temenan, lan kerangka kaca sing mlaku, supaya panjenengan bisa menehi biji marang Lily sadurunge mutusake nganggo.
+
+**Carane nyoba**: bukak https://lilydesignsystem.com/examples/ banjur pilih framework. Saben komponen duwe kaca dhewe kanthi demo langsung lan markup-e.
+
+**Apa sing angel**: nggawe komponen sing padha tumindak padha ing sanga framework. Kode sumber saben aplikasi ana ing repositori: https://github.com/LilyDesignSystem/lily-design-system
+
+**Apa sing dakkarepake minangka walese**: tuduhna kagungane panjenengan. Apa wae sing digawe nganggo Lily, sanajan cilik, mbantu wong sabanjure ndeleng apa sing bisa ditindakake.
+
+Lily™ lan Lily Design System™ iku merek dagang.

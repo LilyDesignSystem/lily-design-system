@@ -1,0 +1,17 @@
+Apa sing panjenengan kepengin luwih akeh ing Lily?
+
+Jajak pendapat iki mbantu nemtokake fitur endi sing digawe dhisik. Asile mung minangka pitutur: pagawean bakal diwiwiti saka pilihan sing oleh swara paling akeh, kajaba komentar menehi alesan sing kuwat kanggo nindakake liyane. Ora ana tanggal tutup; babak tes kapisan bakal nganggo asil kaya apa anane nalika babak kasebut diwiwiti.
+
+Mangga milih siji pilihan sing paling kerep panjenengan anggo, utawa sing dianggo dening akehe pangguna panjenengan. Yen bisa, critakna alesane ing komentar: apa panjenengan dhewe nganggo pamaca layar, ngetes nganggo pamaca layar, utawa ngerti saka data pangguna panjenengan.
+
+Apa sing panjenengan kepengin luwih akeh ing Lily?
+
+Pilihan:
+
+- Fitur, kayata komponen anyar
+- Platform, kayata sistem anyar saliyane React, Vue, Svelte, lsp.
+- Aksesibilitas, kayata ARIA, gampang dianggo, penyesuaian sing wajar, lsp.
+- Lokal, kayata luwih akeh basa lan wilayah geografis
+- Tema, kayata luwih akeh pilihan werna
+- Conto
+- Tutorial
