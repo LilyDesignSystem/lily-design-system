@@ -22,7 +22,9 @@ function section(locale: string): Record<string, string> | undefined {
 }
 
 /** The picker bar's names for a locale; `fallback` (the site's own) fills any key the pack leaves out. */
-export function sitePickerLabels(locale: string, fallback: PickerLabels): PickerLabels {
+// Generic in the fallback, so a caller that supplies every name (the site's own strings) gets every name back, which is
+// what the picker bar requires; a pack only ever replaces a name, never removes one.
+export function sitePickerLabels<T extends PickerLabels>(locale: string, fallback: T): T {
     const pickers = section(locale);
     if (!pickers) return fallback;
     return {
@@ -39,7 +41,7 @@ export function siteShareLabels(locale: string): ShareLabels {
 
 /** One picker's name from the English pack, for the pages that are only in English (P41-T9); a missing name throws. */
 export function englishPickerName(key: keyof PickerLabels): string {
-    const name = sitePickerLabels("en-gb", {})[key];
+    const name = sitePickerLabels<PickerLabels>("en-gb", {})[key];
     if (!name) throw new Error(`The English label pack has no picker name "${key}"`);
     return name;
 }

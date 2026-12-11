@@ -34,9 +34,7 @@ pnpm install @lilydesignsystem/vue-headless
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
-import Button from "lily-design-system-vue-headless/components/Button.vue";
-import TextInput from "lily-design-system-vue-headless/components/TextInput.vue";
-import Alert from "lily-design-system-vue-headless/components/Alert.vue";
+import { Alert, Button, TextInput } from "@lilydesignsystem/vue-headless";
 
 const name = ref("");
 </script>

@@ -36,9 +36,7 @@ pnpm install @lilydesignsystem/react-headless
 
 ```tsx
 import { useState } from "react";
-import Button from "lily-design-system-react-headless/components/Button";
-import TextInput from "lily-design-system-react-headless/components/TextInput";
-import Alert from "lily-design-system-react-headless/components/Alert";
+import { Alert, Button, TextInput } from "@lilydesignsystem/react-headless";
 
 function App() {
   const [name, setName] = useState("");

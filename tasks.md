@@ -3550,10 +3550,10 @@ that a version bump should not.
       `TextAreaInputWithCharacterCounterTests.Typing_is_announced_once_after_the_pause` (twice), and 30-second timeouts in
       Firefox in the Nunjucks app's `rail-nav` and `component-pages` specs, the Blazor app's accessibility spec and the
       SvelteKit app's responsive spec. Each passed when its job ran alone. A test that waits on a real timer is the cause.
-- [ ] **P74-T4 The docs site does not type-check.** `pnpm run check` in `lilydesignsystem.github.io` reports one error,
-      in `src/lib/components/SitePreferences.svelte` (a `Partial` of the picker labels passed where `PickerBarLabels` is
-      required), seen 2026-12-10 and older than that day's work. No CI job runs the site's check. Fix the type, then add
-      the check to `bin/ci`. Verify: the check exits 0 and a planted type error fails the job.
+- [x] **P74-T4 The docs site type-checks, and CI checks it.** `pnpm run check` in `lilydesignsystem.github.io` reported one
+      error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
+      all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse
+      job runs the check before it builds. Verified 2026-12-11: the check exits 0, and 1 with a planted type error.
 
 ## Phase 75 — Lessons from human-kit UI (2026-12-10)
 
@@ -3678,16 +3678,23 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       component a framework leaves out, reflow at 320px).
 - [ ] **P79-T2 Deploy the site (needs the maintainer).** The built site grows from about 276 MB to about 640 MB; GitHub
       Pages allows 1 GB. Verify: the live URLs answer.
-- [ ] **P79-T3 Keep the site under the size limit.** Each page carries the site's 33 KB header and its document three
-      times (the HTML, the hydration data and `__data.json`). Options: one shared page shell, no hydration data for the
-      document, or no framework pages for the 188 national identifiers. Verify: a size budget in `bin/test`.
+- [ ] **P79-T3 Keep the site under the size limit.** Measured 2026-12-11 on `/svelte/components/alert/` (55 KB): the
+      page header is 31 KB of it, because the locale picker's 124 options and the theme picker's 65 are server-rendered
+      into every page; over about 10,500 pages that is roughly 315 MB of the 640 MB. The document itself is carried
+      three times (HTML, hydration data, `__data.json`), about 10 KB each. Passing shorter lists from the site is not a
+      fix: the theme picker checks a stored theme against its list when it mounts and would drop it. Do, in order:
+      (1) in the picker helpers, render a listbox's options when it is first opened, not before, in every catalog (a
+      behaviour change: tests that read options from a closed picker change); (2) a size budget for the built site in
+      `bin/test` or `bin/ci`; (3) only if still needed, no framework pages for the 188 national identifiers (about
+      110 MB). Verify: the built site is under 400 MB and a saved theme still restores.
 - [ ] **P79-T4 Written pages where a catalog has none.** Solid, Web Components, HTML and Alpine show the implementation
       in place of a page; React and Vue lack 19. Write them in the framework's own terms. Verify: the generator reports
       no component without a document.
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
 - [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.
-- [ ] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs import from
-      `lily-design-system-react-headless/components/Button`, a path the package does not export; the framework pages use
-      the named import from the package root. Correct the READMEs and have `bin/check-tutorials` cover them.
+- [ ] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs imported from
+      `lily-design-system-react-headless/components/Button`, a path the package does not export.
+      Progress 2026-12-11: both now use the named import from the package root, as the framework pages do. Left: have
+      `bin/check-tutorials` (or a new check) type-check the READMEs' code, so this cannot come back.
 - [ ] **P79-T8 Translate the framework pages' own words** through the site's page-translation flow.

@@ -353,9 +353,10 @@ job_tutorials() {
     step "tutorials" tutorials
 }
 
-# Lighthouse on the built docs site against its recorded baseline (tasks.md P50-T20).
+# Lighthouse on the built docs site against its recorded baseline (tasks.md P50-T20). The site is type-checked first
+# (svelte-check; tasks.md P74-T4): no other job did, and an error sat in it unseen.
 lighthouse() {
-    (cd lilydesignsystem.github.io && pnpm install --frozen-lockfile && pnpm exec vite build)
+    (cd lilydesignsystem.github.io && pnpm install --frozen-lockfile && pnpm run check && pnpm exec vite build)
     bin/check-lighthouse
 }
 
