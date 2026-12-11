@@ -1,0 +1,28 @@
+Näita meile, mida oled Lilyga ehitanud
+
+See kategooria on selle jagamiseks, mida oled Lily Design System™-iga teinud: rakendus, teema, lõimimine mõne teise raamistikuga, õpetus või katsetus. Valmis või mitte, see on siin teretulnud.
+
+## Kuidas jagada
+
+Kopeeri need pealkirjad uude arutellu ja täida need.
+
+- **Mis see on**: üks lause.
+- **Miks sa selle tegid**: kaks või kolm lauset.
+- **Midagi vaatamiseks**: ekraanipilt, lühike koodinäide või link demole.
+- **Kuidas seda proovida**: paar sammu või link.
+- **Mis oli raske või üllatav**: üks asi.
+- **Mida sa vastu tahaksid**: tagasisidet, kaasaaitajaid või teiste näiteid.
+
+## Minu näide
+
+**Mis see on**: Lily näiterakendused, üks iga raamistiku kohta, millest igaüks näitab kõiki komponente koos tervikliku stiililehega.
+
+**Miks ma selle tegin**: headless-komponentidega ei kaasne CSS-i, nii et üksi näevad need välja nagu lihtne HTML. Näiterakendused näitavad, kuidas need paistavad päris stiilide, päris interaktiivsuse ja töötava lehekarkassiga, et saaksid Lilyt hinnata enne, kui sellele pühendud.
+
+**Kuidas seda proovida**: ava https://lilydesignsystem.com/examples/ ja vali raamistik. Igal komponendil on oma leht reaalajas demo ja selle märgendusega.
+
+**Mis oli raske**: panna sama komponent käituma ühtemoodi üheksas raamistikus. Iga rakenduse lähtekood on hoidlas: https://github.com/LilyDesignSystem/lily-design-system
+
+**Mida ma vastu tahaksin**: näita enda oma. Kõik Lilyga ehitatu, ükskõik kui väike, aitab järgmisel inimesel näha, mis on võimalik.
+
+Lily™ ja Lily Design System™ on kaubamärgid.

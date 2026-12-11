@@ -1,0 +1,17 @@
+Mida sa tahaksid Lilys rohkem näha?
+
+See küsitlus aitab otsustada, milliseid funktsioone esimesena luuakse. Tulemus on soovituslik: alustatakse kõige rohkem hääli saanud valikust, kui kommentaarid ei anna tugevat põhjust teisiti talitada. Lõppkuupäeva ei ole; esimene testimisvoor kasutab tulemust sellisena, nagu see on vooru alguses.
+
+Palun hääleta selle ühe valiku poolt, mida ise kõige rohkem kasutad või mida kasutab enamik sinu kasutajatest. Kui võimalik, kirjuta kommentaaris, miks: kas kasutad ise ekraanilugejat, testid sellega või tead seda oma kasutajate andmetest.
+
+Mida sa tahaksid Lilys rohkem näha?
+
+Valikud:
+
+- Funktsioonid, näiteks uued komponendid
+- Platvormid, näiteks uued süsteemid lisaks Reactile, Vue'le, Svelte'ile jne
+- Ligipääsetavus, näiteks ARIA, kasutatavus, mõistlikud kohandused jne
+- Lokaadid, näiteks rohkem keeli ja geograafilisi piirkondi
+- Teemad, näiteks rohkem värvivalikuid
+- Näited
+- Õpetused

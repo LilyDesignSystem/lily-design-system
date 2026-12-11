@@ -1,0 +1,57 @@
+Kuidas Lily kohta küsimust esitada
+
+See kategooria on Lily Design System™-i kasutamist puudutavate küsimuste jaoks. Esita ühes arutelus üks küsimus ja kui mõni vastus selle lahendab, märgi see vastuseks, et järgmine inimene selle üles leiaks.
+
+Vead kuuluvad jaotisse [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), mitte siia. Kui Lily teeb midagi, mida tema dokumentatsiooni järgi ei tohiks, on see viga.
+
+## Enne küsimist
+
+- Otsi sama küsimust aruteludest ja jaotisest Issues.
+- Vaata komponendi lehte aadressil https://lilydesignsystem.com/components/, kus on selle propid, klaviatuuriga kasutamine ja ARIA.
+
+## Hea küsimuse kontrollnimekiri
+
+Kopeeri need pealkirjad uude arutellu ja täida need.
+
+### Eesmärk
+
+Mida sa püüad teha, ühe lausega?
+
+### Mida ma proovisin
+
+Mida sa tegid, järjekorras?
+
+### Oodatud tulemus
+
+Mida sa ootasid, et juhtub?
+
+### Tegelik tulemus
+
+Mis juhtus selle asemel? Kleebi täpne veateade koodiplokki, mitte ekraanipildina.
+
+### Keskkond
+
+- Lily pakett ja versioon, näiteks `@lilydesignsystem/svelte-headless` ja versioon sinu lockfile'is
+- Raamistik ja versioon
+- Brauser ja operatsioonisüsteem
+- Ekraanilugeja ja versioon, kui küsimus on selle kohta
+
+### Minimaalne näide
+
+Väikseim kood, mis probleemi näitab, piiratud koodiplokis:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Eemalda kõigest, mida kleebid, saladused, tokenid ja isikuandmed.
+
+## Palun küsi konkreetselt
+
+„Kuidas anda Reactis ainult ikooniga nupule ligipääsetav nimi?“ saab vastuse. „Appi“ ei saa.
+
+Lily™ ja Lily Design System™ on kaubamärgid.

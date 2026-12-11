@@ -1,0 +1,22 @@
+Ütle tere ja räägi, mida sa ehitad
+
+Tere tulemast Lily Design System™-i arutelude kategooriasse General. See on koht tutvustuste, kasutusjuhtude, arvamuste ja kõige selle jaoks, mis teise kategooriasse ei sobi.
+
+Alustan ise. Olen Joel ja hooldan Lilyt. Alustasin seda, sest tahtsin üht komplekti ligipääsetavaid stiilimata komponente, mida saaksin kasutada mis tahes raamistikus ja riietada mis tahes visuaalsesse identiteeti, avaliku sektori teenusest toote juhtpaneelini.
+
+## Sinu kord
+
+Mida sa ehitad ja mis pani sind selle jaoks Lilyt vaatama? Lausest või kahest piisab täiesti.
+
+## Kuhu kuuluvad muud teemad
+
+- **Q&A**: küsimused Lily kasutamise kohta
+- **Ideas**: muudatusettepanekud ja uued komponendid
+- **Show and tell**: asjad, mida oled Lilyga ehitanud
+- **Issues**: vead, aadressil https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Palun järgi [käitumisjuhendit](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Aitäh, et läbi astusid. Esimestele kommentaaridele vastan ise.
+
+Lily™ ja Lily Design System™ on kaubamärgid.

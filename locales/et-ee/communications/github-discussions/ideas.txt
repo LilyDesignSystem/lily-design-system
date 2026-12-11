@@ -1,0 +1,39 @@
+Kuidas Lilyle ideed pakkuda
+
+See kategooria on Lily Design System™-i muudatusettepanekute jaoks: uus komponent, puuduv prop, teema, abipakett või suunamuutus. Alusta palun iga ideed eraldi arutelus ja lähtu probleemist, mitte lahendusest. Probleemita lahendust on raske hinnata.
+
+## Kuidas ideed pakkuda
+
+Kopeeri need pealkirjad uude arutellu ja täida need.
+
+### Probleem
+
+Mis on täna raske või võimatu, kelle jaoks ja millal? Üks või kaks lauset.
+
+### Ettepanek
+
+Mida sa muudaksid? Kui ettepanekul on mitu osa, sobib lühike loetelu. Kui see on komponent, siis milline olemasolev Lily komponent on sellele kõige lähemal ja mille poolest sinu oma erineb?
+
+### Alternatiivid
+
+Mida sa täna selle asemel teed, sealhulgas mitte midagi? Kas mõni teine komponent, olemasolevate komponentide kombinatsioon või sinu enda CSS viib sind juba suurema osa teest?
+
+### Kulud
+
+Mida see maksma läheks? Näiteks: veel üks prop, mis tuleb viia igasse raamistikku, ühilduvust rikkuv muudatus, uus kasutajale nähtav tekst või rohkem testimist.
+
+### Lahtised küsimused
+
+Mida tahad, et lugejad sulle ütleksid? Näiteks: „Kas see lahendaks sinu juhtumi?“
+
+## Mida Lily enda peale ei võta
+
+Mõned asjad on teadlikult väljaspool ulatust: kaasa pandud stiililehed, fondid või ikoonid headless-komponentides; sõltuvus CSS-raamistikust; andmete pärimine, marsruutimine või salvestamine; ja koodi kõvasti kirjutatud ingliskeelne tekst. Ideid, mis vajavad midagi neist, võetakse tõenäoliselt vastu harva, kuid idee, mis lahendab sama probleemi teisiti, on teretulnud.
+
+## Mis edasi saab
+
+Iga idee loetakse läbi. Vastu võetud ideest saab nummerdatud ülesanne failis [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) või issue, millele arutelus viidatakse. Idee postitamine ei ole lubadus, et see teostatakse.
+
+Kui soovid vastata mõnele Lily juba olemasolevale lahtisele disainiküsimusele, vaata faili [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ ja Lily Design System™ on kaubamärgid.

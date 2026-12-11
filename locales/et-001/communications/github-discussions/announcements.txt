@@ -1,0 +1,33 @@
+Tere tulemast Lily Design Systemi aruteludesse
+
+Arutelud (Discussions) on nüüd avatud Lily Design System™-i jaoks. See on tasuta avatud lähtekoodiga disainisüsteem: stiilimata, ligipääsetavad komponendid semantilise HTML-i, ARIA ja klaviatuuriga kasutamisega, kusjuures iga visuaalne otsus jääb sinu teha. Siin saad esitada küsimusi, pakkuda välja ideid ja jagada seda, mida ehitad, ilma issue't avamata.
+
+## Mida see sinu jaoks tähendab
+
+- Saad küsida, kuidas Lilyt kasutada, ja saada vastuse, mille leiab ka järgmine inimene.
+- Saad pakkuda välja muudatuse enne, kui keegi koodi kirjutab, ja näha, mida teised sellest arvavad.
+- Saad näidata, mida oled Lilyga ehitanud, ja näha, mida teised on ehitanud.
+
+## Kus me praegu oleme
+
+Lily on veel enne versiooni 1.0. Headless-paketid on npm-is ja NuGetis versioonidega 0.x, nii et enne versiooni 1.0 tuleb arvestada ühilduvust rikkuvate muudatustega. Komponentidel on automaatsed klaviatuuri- ja ARIA-testid, kuid ekraanilugejaga testimist pole veel kirja pandud; [ekraanilugejate maatriks](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) näitab, mis on veel tühi.
+
+## Kuhu millega minna
+
+- **Q&A**: küsimused Lily kasutamise kohta. Märgi küsimuse lahendanud vastus vastuseks.
+- **Ideas**: muudatusettepanekud ja uued komponendid, alustades probleemist, mida need lahendavad.
+- **Polls**: hääletusele pandud küsimused.
+- **Show and tell**: asjad, mida oled Lilyga ehitanud.
+- **General**: tutvustused ja kõik muu.
+- **Issues**: vead ja puudused, aadressil https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Turvateated**: privaatselt, nagu kirjeldatud failis [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), mitte kunagi aruteludes.
+
+Kõik siin järgivad [käitumisjuhendit](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Kui soovid kaasa aidata, alusta failist [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Üks asi, mida kohe teha
+
+Vasta allpool selle ühe asjaga, mis takistab sul täna Lilyt kasutusele võtmast. Konkreetne vastuväide on kõige kasulikum, mida saad sellele projektile anda.
+
+Dokumentatsioon ja täielik komponentide kataloog: https://lilydesignsystem.com/
+
+Lily™ ja Lily Design System™ on kaubamärgid.
