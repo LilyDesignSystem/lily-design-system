@@ -1,0 +1,17 @@
+Waar wil je meer van in Lily?
+
+Deze peiling helpt bepalen welke functies als eerste worden gemaakt. De uitkomst is een advies: er wordt begonnen met de optie met de meeste stemmen, tenzij de reacties een goede reden geven om het anders te doen. Er is geen sluitingsdatum; de eerste testronde gebruikt de uitkomst zoals die er bij de start voor staat.
+
+Stem op de ene optie die je zelf het meest gebruikt, of die de meeste van je gebruikers gebruiken. Vertel als het kan in een reactie waarom: of je zelf een schermlezer gebruikt, ermee test, of het weet uit de gegevens van je gebruikers.
+
+Waar wil je meer van in Lily?
+
+Opties:
+
+- Functies, zoals nieuwe componenten
+- Platforms, zoals nieuwe systemen naast React, Vue, Svelte enz.
+- Toegankelijkheid, zoals ARIA, bruikbaarheid, redelijke aanpassingen enz.
+- Talen en regio's, zoals meer talen en geografische regio's
+- Thema's, zoals meer kleuropties
+- Voorbeelden
+- Tutorials

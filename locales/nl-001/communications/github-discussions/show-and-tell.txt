@@ -1,0 +1,28 @@
+Laat zien wat je met Lily hebt gebouwd
+
+Deze categorie is om te delen wat je met Lily Design System™ hebt gemaakt: een app, een thema, een integratie met een ander framework, een tutorial of een experiment. Af of niet, het is hier welkom.
+
+## Zo deel je het
+
+Kopieer deze kopjes naar een nieuwe discussie en vul ze in.
+
+- **Wat het is**: één zin.
+- **Waarom je het hebt gemaakt**: twee of drie zinnen.
+- **Iets om te bekijken**: een screenshot, een kort codevoorbeeld of een link naar een demo.
+- **Zo probeer je het**: een paar stappen, of een link.
+- **Wat moeilijk of verrassend was**: één ding.
+- **Wat je ervoor terug wilt**: feedback, bijdragers of voorbeelden van anderen.
+
+## Mijn voorbeeld
+
+**Wat het is**: de voorbeeldapps van Lily, één per framework, die elk alle componenten tonen met een volledige stylesheet.
+
+**Waarom ik het heb gemaakt**: de headless-componenten worden zonder CSS geleverd, dus op zichzelf zien ze eruit als kale HTML. De voorbeeldapps laten zien hoe ze eruitzien met echte styling, echte interactiviteit en een werkend paginaraamwerk, zodat je Lily kunt beoordelen voordat je ervoor kiest.
+
+**Zo probeer je het**: open https://lilydesignsystem.com/examples/ en kies een framework. Elke component heeft een eigen pagina met een live demo en de bijbehorende markup.
+
+**Wat moeilijk was**: dezelfde component in negen frameworks op dezelfde manier laten werken. De broncode van elke app staat in de repository: https://github.com/LilyDesignSystem/lily-design-system
+
+**Wat ik ervoor terug wil**: laat de jouwe zien. Alles wat met Lily is gebouwd, hoe klein ook, helpt de volgende persoon te zien wat er mogelijk is.
+
+Lily™ en Lily Design System™ zijn handelsmerken.

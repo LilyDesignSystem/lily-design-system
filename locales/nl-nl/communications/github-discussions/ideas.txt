@@ -1,0 +1,39 @@
+Zo stel je een idee voor Lily voor
+
+Deze categorie is voor voorgestelde wijzigingen aan Lily Design System™: een nieuwe component, een ontbrekende prop, een thema, een helper of een koerswijziging. Begin elk idee in een eigen discussie, en ga uit van het probleem, niet van de oplossing. Een oplossing zonder probleem is moeilijk te beoordelen.
+
+## Zo stel je een idee voor
+
+Kopieer deze kopjes naar een nieuwe discussie en vul ze in.
+
+### Probleem
+
+Wat is vandaag moeilijk of onmogelijk, voor wie en wanneer? Eén of twee zinnen.
+
+### Voorstel
+
+Wat zou je veranderen? Een korte lijst is prima als het uit delen bestaat. Als het een component is: welke bestaande Lily-component komt het dichtst in de buurt, en hoe verschilt de jouwe?
+
+### Alternatieven
+
+Wat doe je vandaag in plaats daarvan, ook als dat niets is? Brengt een andere component, een combinatie van bestaande componenten of je eigen CSS je al het grootste deel van de weg?
+
+### Kosten
+
+Wat zou het kosten? Bijvoorbeeld: nog een prop die naar elk framework moet worden overgezet, een incompatibele wijziging, een nieuwe tekst die gebruikers zien, of meer om te testen.
+
+### Open vragen
+
+Wat wil je dat lezers je vertellen? Bijvoorbeeld: "Zou dit jouw situatie oplossen?"
+
+## Wat Lily niet op zich neemt
+
+Sommige dingen vallen bewust buiten de scope: meegeleverde stylesheets, lettertypen of iconen in de headless-componenten; een afhankelijkheid van een CSS-framework; data ophalen, routing of opslag; en hardgecodeerde Engelse tekst. Ideeën die een van deze dingen nodig hebben, worden waarschijnlijk niet aangenomen, maar een idee dat hetzelfde probleem op een andere manier oplost, is welkom.
+
+## Wat er daarna gebeurt
+
+Elk idee wordt gelezen. Een aangenomen idee wordt een genummerde taak in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) of een issue, met een link vanuit de discussie. Een idee plaatsen is geen belofte dat het gebouwd wordt.
+
+Wil je een van de open ontwerpvragen beantwoorden die Lily al heeft, kijk dan in [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ en Lily Design System™ zijn handelsmerken.
