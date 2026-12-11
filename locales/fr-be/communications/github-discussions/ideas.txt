@@ -1,0 +1,39 @@
+Comment proposer une idée pour Lily
+
+Cette catégorie est destinée aux changements proposés pour Lily Design System™ : un nouveau composant, une prop manquante, un thème, un utilitaire ou un changement d'orientation. Ouvrez chaque idée dans sa propre discussion, et partez du problème, pas de la solution. Une solution sans problème est difficile à évaluer.
+
+## Comment proposer une idée
+
+Copiez ces titres dans une nouvelle discussion et remplissez-les.
+
+### Problème
+
+Qu'est-ce qui est difficile ou impossible aujourd'hui, pour qui et quand ? Une ou deux phrases.
+
+### Proposition
+
+Que changeriez-vous ? Une courte liste convient si la proposition comporte plusieurs parties. S'il s'agit d'un composant, quel composant Lily existant en est le plus proche, et en quoi le vôtre diffère-t-il ?
+
+### Alternatives
+
+Que faites-vous aujourd'hui à la place, y compris ne rien faire ? Un autre composant, une combinaison de composants existants ou votre propre CSS vous mènent-ils déjà presque au but ?
+
+### Coûts
+
+Qu'est-ce que cela coûterait ? Par exemple : une prop de plus à porter dans chaque framework, un changement incompatible, un nouveau texte visible par les utilisateurs et utilisatrices, ou davantage de tests.
+
+### Questions ouvertes
+
+Que voulez-vous que les lecteurs et lectrices vous disent ? Par exemple : « Est-ce que cela réglerait votre cas ? »
+
+## Ce que Lily ne prendra pas en charge
+
+Certaines choses sont hors du périmètre par conception : des feuilles de style, polices ou icônes intégrées aux composants headless ; une dépendance à un framework CSS ; la récupération de données, le routage ou la persistance ; et du texte anglais codé en dur. Les idées qui nécessitent l'un de ces éléments ont peu de chances d'être acceptées, mais une idée qui résout le même problème autrement est la bienvenue.
+
+## Et ensuite
+
+Chaque idée est lue. Une idée acceptée devient une tâche numérotée dans [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) ou une issue, avec un lien depuis la discussion. Publier une idée ne garantit pas qu'elle sera réalisée.
+
+Si vous souhaitez répondre à l'une des questions de conception ouvertes que Lily a déjà, consultez [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ et Lily Design System™ sont des marques de commerce.

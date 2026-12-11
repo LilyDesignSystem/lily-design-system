@@ -1,0 +1,57 @@
+Comment poser une question sur Lily
+
+Cette catégorie est destinée aux questions sur l'utilisation de Lily Design System™. Posez une question par discussion et, quand une réponse la résout, marquez-la comme réponse pour que la personne suivante puisse la trouver.
+
+Les bogues vont dans les [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), pas ici. Si Lily fait quelque chose que sa documentation dit qu'il ne devrait pas faire, c'est un bogue.
+
+## Avant de demander
+
+- Cherchez la même question dans les discussions et les Issues.
+- Consultez la page du composant sur https://lilydesignsystem.com/components/ pour ses props, son comportement au clavier et son ARIA.
+
+## Liste de contrôle pour une bonne question
+
+Copiez ces titres dans une nouvelle discussion et remplissez-les.
+
+### Objectif
+
+Qu'essayez-vous de faire, en une phrase ?
+
+### Ce que j'ai essayé
+
+Qu'avez-vous fait, dans l'ordre ?
+
+### Résultat attendu
+
+Que vous attendiez-vous à voir se produire ?
+
+### Résultat obtenu
+
+Que s'est-il passé à la place ? Collez le texte exact de l'erreur dans un bloc de code, pas dans une capture d'écran.
+
+### Environnement
+
+- Paquet Lily et version, par exemple `@lilydesignsystem/svelte-headless` et la version de votre lockfile
+- Framework et version
+- Navigateur et système d'exploitation
+- Lecteur d'écran et version, si la question en concerne un
+
+### Exemple minimal
+
+Le plus petit code qui montre le problème, dans un bloc de code délimité :
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Retirez les secrets, jetons et données personnelles de tout ce que vous collez.
+
+## Merci de poser des questions précises
+
+« Comment donner un nom accessible à un bouton qui ne contient qu'une icône, en React ? » obtient une réponse. « À l'aide » non.
+
+Lily™ et Lily Design System™ sont des marques de commerce.
