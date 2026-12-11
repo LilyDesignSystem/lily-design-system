@@ -32,7 +32,7 @@ Některé věci jsou záměrně mimo rozsah: přibalené styly, písma nebo ikon
 
 ## Co bude dál
 
-Správce čte každý nápad. Přijatý nápad se stane očíslovaným úkolem v [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) nebo issue, na které diskuse odkazuje. Zveřejnění nápadu neznamená slib, že bude realizován.
+Každý nápad se čte. Přijatý nápad se stane očíslovaným úkolem v [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) nebo issue, na které diskuse odkazuje. Zveřejnění nápadu neznamená slib, že bude realizován.
 
 Pokud chcete odpovědět na některou z otevřených designových otázek, které Lily už má, podívejte se do [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
 

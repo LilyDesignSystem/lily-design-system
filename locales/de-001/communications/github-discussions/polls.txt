@@ -1,6 +1,6 @@
 Wovon wollen Sie mehr in Lily?
 
-Diese Umfrage hilft bei der Entscheidung, welche Funktionen zuerst entstehen. Das Ergebnis ist eine Empfehlung: Der Maintainer beginnt mit der Option mit den meisten Stimmen, es sei denn, die Kommentare liefern einen guten Grund, anders vorzugehen. Es gibt kein Enddatum; die erste Testrunde verwendet das Ergebnis so, wie es bei ihrem Beginn steht.
+Diese Umfrage hilft bei der Entscheidung, welche Funktionen zuerst entstehen. Das Ergebnis ist eine Empfehlung: Begonnen wird mit der Option mit den meisten Stimmen, es sei denn, die Kommentare liefern einen guten Grund, anders vorzugehen. Es gibt kein Enddatum; die erste Testrunde verwendet das Ergebnis so, wie es bei ihrem Beginn steht.
 
 Bitte stimmen Sie für die eine Option, die Sie am meisten nutzen oder die die meisten Ihrer Nutzerinnen und Nutzer nutzen. Wenn möglich, schreiben Sie in einem Kommentar, warum: ob Sie selbst einen Screenreader verwenden, damit testen oder es aus den Daten Ihrer Nutzerinnen und Nutzer wissen.
 

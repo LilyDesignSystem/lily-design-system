@@ -32,7 +32,7 @@
 
 ## Какво следва
 
-Поддържащият чете всяка идея. Приетата идея става номерирана задача в [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) или issue, свързана от дискусията. Публикуването на идея не е обещание, че тя ще бъде реализирана.
+Всяка идея се чете. Приетата идея става номерирана задача в [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) или issue, свързана от дискусията. Публикуването на идея не е обещание, че тя ще бъде реализирана.
 
 Ако искате да отговорите на някой от отворените дизайнерски въпроси, които Lily вече има, вижте [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
 

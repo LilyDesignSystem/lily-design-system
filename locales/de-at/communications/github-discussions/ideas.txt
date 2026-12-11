@@ -32,7 +32,7 @@ Manches liegt bewusst außerhalb des Umfangs: mitgelieferte Stylesheets, Schrift
 
 ## Wie es weitergeht
 
-Der Maintainer liest jede Idee. Eine angenommene Idee wird zu einer nummerierten Aufgabe in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) oder zu einem Issue, auf das die Diskussion verlinkt. Eine Idee zu posten ist kein Versprechen, dass sie umgesetzt wird.
+Jede Idee wird gelesen. Eine angenommene Idee wird zu einer nummerierten Aufgabe in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) oder zu einem Issue, auf das die Diskussion verlinkt. Eine Idee zu posten ist kein Versprechen, dass sie umgesetzt wird.
 
 Wenn Sie eine der offenen Designfragen beantworten möchten, die Lily bereits hat, lesen Sie [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
 

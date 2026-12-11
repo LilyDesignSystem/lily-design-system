@@ -32,7 +32,7 @@ Lily खातिर विचार कइसे सुझाईं
 
 ## आगे का होला
 
-देखरेख करे वाला हर विचार पढ़ेला। स्वीकार भइल विचार [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) में एगो नंबर वाला काम भा एगो issue बन जाला, जवना के लिंक चर्चा से दिहल जाला। विचार पोस्ट कइल एह बात के वादा ना ह कि ऊ बनावल जाई।
+हर विचार पढ़ल जाला। स्वीकार भइल विचार [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) में एगो नंबर वाला काम भा एगो issue बन जाला, जवना के लिंक चर्चा से दिहल जाला। विचार पोस्ट कइल एह बात के वादा ना ह कि ऊ बनावल जाई।
 
 अगर रउआ Lily के पहिले से मौजूद खुलल डिज़ाइन सवाल में से कवनो के जवाब देवे के चाहत बानी, त [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md) देखीं।
 

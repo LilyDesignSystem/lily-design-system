@@ -32,7 +32,7 @@
 
 ## ماذا يحدث بعد ذلك
 
-يقرأ المشرف كل فكرة. الفكرة المقبولة تصبح مهمة مرقّمة في [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) أو مشكلة (issue)، مع رابط إليها من النقاش. نشر فكرة لا يعني وعدًا ببنائها.
+تُقرأ كل فكرة. الفكرة المقبولة تصبح مهمة مرقّمة في [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) أو مشكلة (issue)، مع رابط إليها من النقاش. نشر فكرة لا يعني وعدًا ببنائها.
 
 إذا أردت الإجابة عن أحد أسئلة التصميم المفتوحة الموجودة لدى Lily، فراجع [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
 
