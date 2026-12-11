@@ -1,0 +1,39 @@
+Conas smaoineamh a mholadh do Lily
+
+Tá an chatagóir seo le haghaidh athruithe molta ar Lily Design System™: comhpháirt nua, prop atá in easnamh, téama, cúntóir, nó athrú treo. Tosaigh gach smaoineamh ina phlé féin, le do thoil, agus tosaigh leis an bhfadhb, ní leis an réiteach. Is deacair breithiúnas a thabhairt ar réiteach gan fadhb.
+
+## Conas smaoineamh a mholadh
+
+Cóipeáil na ceannteidil seo isteach i bplé nua agus líon iad.
+
+### Fadhb
+
+Cad atá deacair nó dodhéanta inniu, do cé, agus cathain? Abairt nó dhó.
+
+### Moladh
+
+Cad a d'athrófá? Is leor liosta gearr má tá codanna ann. Más comhpháirt í, cén chomhpháirt reatha de chuid Lily is gaire di, agus cén difríocht atá idir í agus do cheann féin?
+
+### Roghanna eile
+
+Cad a dhéanann tú inniu ina áit, lena n-áirítear gan faic a dhéanamh? An dtugann comhpháirt eile, meascán de chomhpháirteanna reatha, nó do CSS féin an chuid is mó den bhealach duit cheana féin?
+
+### Costais
+
+Cad a chosnódh sé? Mar shampla: prop eile le haistriú chuig gach creat, athrú nach bhfuil comhoiriúnach, téacs nua a fheiceann úsáideoirí, nó tuilleadh le tástáil.
+
+### Ceisteanna oscailte
+
+Cad ba mhaith leat go n-inseodh na léitheoirí duit? Mar shampla: “An réiteodh sé seo do chás?”
+
+## Rudaí nach nglacfaidh Lily orthu féin
+
+Tá roinnt rudaí lasmuigh den raon d'aon ghnó: stílbhileoga, clónna nó deilbhíní cuachta sna comhpháirteanna headless; spleáchas ar chreat CSS; sonraí a fháil, ródú, nó buanseasmhacht; agus téacs Béarla crua-chódaithe. Ní dócha go nglacfar le smaointe a bhfuil ceann acu seo de dhíth orthu, ach tá fáilte roimh smaoineamh a réitíonn an fhadhb chéanna ar bhealach eile.
+
+## Cad a tharlaíonn ina dhiaidh sin
+
+Léitear gach smaoineamh. Déantar tasc uimhrithe in [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) nó issue de smaoineamh a nglactar leis, le nasc ón bplé. Ní gealltanas é smaoineamh a phostáil go dtógfar é.
+
+Más mian leat ceann de na ceisteanna oscailte dearaidh atá ag Lily cheana a fhreagairt, féach [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Is trádmharcanna iad Lily™ agus Lily Design System™.

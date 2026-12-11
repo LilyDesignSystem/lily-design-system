@@ -1,0 +1,33 @@
+Fáilte chuig Plé Lily Design System
+
+Tá an Plé (Discussions) oscailte anois do Lily Design System™, córas dearaidh saor in aisce agus foinse oscailte: comhpháirteanna inrochtana gan stíl, le HTML séimeantach, ARIA agus iompar méarchláir, agus gach cinneadh amhairc fágtha fút féin. Seo an áit le ceisteanna a chur, smaointe a mholadh agus an méid atá á thógáil agat a roinnt, gan issue a oscailt.
+
+## Cad is brí leis seo duitse
+
+- Is féidir leat fiafraí conas Lily a úsáid agus freagra a fháil a bheidh an chéad duine eile in ann a aimsiú.
+- Is féidir leat athrú a mholadh sula scríobhann aon duine cód, agus a fheiceáil cad a cheapann daoine eile faoi.
+- Is féidir leat an méid atá tógtha agat le Lily a thaispeáint, agus a fheiceáil cad atá tógtha ag daoine eile.
+
+## Cá bhfuilimid
+
+Níl Lily ag leagan 1.0 go fóill. Tá na pacáistí headless ar npm agus NuGet ag leaganacha 0.x, mar sin bí ag súil le hathruithe nach bhfuil comhoiriúnach roimh 1.0. Tá tástálacha uathoibríocha méarchláir agus ARIA ag na comhpháirteanna, ach níor taifeadadh aon tástáil le léitheoir scáileáin go fóill; taispeánann an [maitrís léitheoirí scáileáin](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) cad atá folamh fós.
+
+## Cá háit le dul le haghaidh cad
+
+- **Q&A**: ceisteanna faoi Lily a úsáid. Marcáil an freagra a réitíonn an cheist mar an freagra.
+- **Ideas**: athruithe molta agus comhpháirteanna nua, ag tosú leis an bhfadhb a réitíonn siad.
+- **Polls**: ceisteanna a chuirtear chun vótála.
+- **Show and tell**: rudaí atá tógtha agat le Lily.
+- **General**: réamhráite agus gach rud eile.
+- **Issues**: fabhtanna agus lochtanna, ag https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Tuairiscí slándála**: go príobháideach, mar a mhínítear in [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), riamh sa Phlé.
+
+Leanann gach duine anseo an [cód iompair](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Más mian leat cur leis, tosaigh le [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Rud amháin le déanamh anois
+
+Freagair thíos leis an aon rud amháin a chuirfeadh cosc ort Lily a ghlacadh inniu. Agóid shonrach an rud is úsáidí is féidir leat a thabhairt don tionscadal seo.
+
+Doiciméadú agus catalóg iomlán na gcomhpháirteanna: https://lilydesignsystem.com/
+
+Is trádmharcanna iad Lily™ agus Lily Design System™.

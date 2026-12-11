@@ -1,0 +1,22 @@
+Abair haigh agus inis dúinn cad atá á thógáil agat
+
+Fáilte chuig an gcatagóir General i bPlé Lily Design System™. Seo an áit le haghaidh réamhráite, cásanna úsáide, tuairimí, agus aon rud nach n-oireann do chatagóir eile.
+
+Tosóidh mise. Is mise Joel, agus is mise a choimeádann Lily. Thosaigh mé é mar go raibh sraith amháin de chomhpháirteanna inrochtana gan stíl uaim a d'fhéadfainn a úsáid in aon chreat agus a ghléasadh in aon fhéiniúlacht amhairc, ó sheirbhís san earnáil phoiblí go painéal rialaithe táirge.
+
+## Do shealsa
+
+Cad atá á thógáil agat, agus cad a chuir ag féachaint ar Lily thú dó? Is leor abairt nó dhó.
+
+## Cá dtéann ábhair eile
+
+- **Q&A**: ceisteanna faoi Lily a úsáid
+- **Ideas**: athruithe molta agus comhpháirteanna nua
+- **Show and tell**: rudaí atá tógtha agat le Lily
+- **Issues**: fabhtanna, ag https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Lean an [cód iompair](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md), le do thoil.
+
+Go raibh maith agat as bualadh isteach. Freagróidh mé féin na chéad tráchtanna.
+
+Is trádmharcanna iad Lily™ agus Lily Design System™.

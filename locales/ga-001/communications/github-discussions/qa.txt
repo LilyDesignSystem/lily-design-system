@@ -1,0 +1,57 @@
+Conas ceist a chur faoi Lily
+
+Tá an chatagóir seo le haghaidh ceisteanna faoi Lily Design System™ a úsáid. Cuir ceist amháin in aghaidh an phlé, agus nuair a réitíonn freagra í, marcáil an freagra sin mar an freagra ionas go n-aimseoidh an chéad duine eile é.
+
+Baineann fabhtanna le [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ní anseo. Má dhéanann Lily rud a deir a dhoiciméadú nár cheart dó a dhéanamh, is fabht é sin.
+
+## Sula gcuireann tú ceist
+
+- Cuardaigh an cheist chéanna sa Phlé agus in Issues.
+- Féach ar leathanach na comhpháirte ag https://lilydesignsystem.com/components/ le haghaidh a props, a hiompair méarchláir agus a ARIA.
+
+## Seicliosta do cheist mhaith
+
+Cóipeáil na ceannteidil seo isteach i bplé nua agus líon iad.
+
+### Sprioc
+
+Cad atá tú ag iarraidh a dhéanamh, in abairt amháin?
+
+### An méid a thriail mé
+
+Cad a rinne tú, in ord?
+
+### Ag súil le
+
+Cad a raibh tú ag súil go dtarlódh?
+
+### Iarbhír
+
+Cad a tharla ina áit sin? Greamaigh téacs cruinn na hearráide i mbloc cóid, ní i ngrianghraf scáileáin.
+
+### Timpeallacht
+
+- Pacáiste Lily agus a leagan, mar shampla `@lilydesignsystem/svelte-headless` agus an leagan i do lockfile
+- Creat agus a leagan
+- Brabhsálaí agus córas oibriúcháin
+- Léitheoir scáileáin agus a leagan, más faoi cheann atá an cheist
+
+### Sampla íosta
+
+An cód is lú a thaispeánann an fhadhb, i mbloc cóid fálaithe:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Bain rúin, comharthaí (tokens) agus sonraí pearsanta as aon rud a ghreamaíonn tú.
+
+## Coinnigh na ceisteanna sonrach, le do thoil
+
+Faigheann “Conas ainm inrochtana a thabhairt do chnaipe nach bhfuil air ach deilbhín in React?” freagra. Ní fhaigheann “Cabhair”.
+
+Is trádmharcanna iad Lily™ agus Lily Design System™.

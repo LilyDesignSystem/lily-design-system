@@ -1,0 +1,28 @@
+Taispeáin dúinn cad atá tógtha agat le Lily
+
+Tá an chatagóir seo chun an méid atá déanta agat le Lily Design System™ a roinnt: aip, téama, comhtháthú le creat eile, rang teagaisc, nó turgnamh. Críochnaithe nó ná bíodh, tá fáilte roimhe anseo.
+
+## Conas é a roinnt
+
+Cóipeáil na ceannteidil seo isteach i bplé nua agus líon iad.
+
+- **Cad é**: abairt amháin.
+- **Cén fáth ar rinne tú é**: dhá nó trí abairt.
+- **Rud le féachaint air**: grianghraf scáileáin, sampla gearr cóid, nó nasc chuig taispeántas.
+- **Conas é a thriail**: cúpla céim, nó nasc.
+- **Cad a bhí deacair nó a chuir iontas ort**: rud amháin.
+- **Cad ba mhaith leat ar ais**: aiseolas, rannpháirtithe, nó samplaí daoine eile.
+
+## Mo shampla féin
+
+**Cad é**: aipeanna samplacha Lily, ceann amháin do gach creat, gach ceann acu ag taispeáint gach comhpháirt le stílbhileog iomlán.
+
+**Cén fáth ar rinne mé é**: ní thagann aon CSS leis na comhpháirteanna headless, mar sin leo féin bíonn cuma HTML simplí orthu. Taispeánann na haipeanna samplacha an chuma atá orthu le stíliú fíor, idirghníomhaíocht fhíor agus creatlach leathanaigh a oibríonn, ionas gur féidir leat breithiúnas a thabhairt ar Lily sula dtiomnaíonn tú dó.
+
+**Conas é a thriail**: oscail https://lilydesignsystem.com/examples/ agus roghnaigh creat. Tá a leathanach féin ag gach comhpháirt le taispeántas beo agus a marcáil.
+
+**Cad a bhí deacair**: an chomhpháirt chéanna a choinneáil ag iompar mar an gcéanna i naoi gcreat. Tá cód foinse gach aipe sa stór: https://github.com/LilyDesignSystem/lily-design-system
+
+**Cad ba mhaith liom ar ais**: taispeáin do cheannsa. Cabhraíonn aon rud a tógadh le Lily, is cuma cé chomh beag, leis an gcéad duine eile a fheiceáil cad is féidir.
+
+Is trádmharcanna iad Lily™ agus Lily Design System™.
