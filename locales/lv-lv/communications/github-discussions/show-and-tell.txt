@@ -1,0 +1,28 @@
+Parādiet, ko izveidojāt ar Lily
+
+Šī kategorija ir paredzēta, lai dalītos ar to, ko esat radījuši ar Lily Design System™: lietotni, tēmu, integrāciju ar citu ietvaru, pamācību vai eksperimentu. Pabeigts vai nē, tas šeit ir gaidīts.
+
+## Kā dalīties
+
+Nokopējiet šos virsrakstus jaunā diskusijā un aizpildiet tos.
+
+- **Kas tas ir**: viens teikums.
+- **Kāpēc tas tapa**: divi vai trīs teikumi.
+- **Ko apskatīt**: ekrānuzņēmums, īss koda paraugs vai saite uz demonstrāciju.
+- **Kā izmēģināt**: daži soļi vai saite.
+- **Kas bija grūti vai pārsteidzoši**: viena lieta.
+- **Ko vēlaties pretī**: atsauksmes, līdzautorus vai citu cilvēku piemērus.
+
+## Mans piemērs
+
+**Kas tas ir**: Lily piemēru lietotnes, pa vienai katram ietvaram, katra parāda visus komponentus ar pilnu stila lapu.
+
+**Kāpēc tas tapa**: headless komponenti tiek piegādāti bez CSS, tāpēc paši par sevi tie izskatās kā vienkāršs HTML. Piemēru lietotnes parāda, kā tie izskatās ar īstu stilu, īstu interaktivitāti un strādājošu lapas karkasu, lai jūs varētu novērtēt Lily, pirms tai uzticaties.
+
+**Kā izmēģināt**: atveriet https://lilydesignsystem.com/examples/ un izvēlieties ietvaru. Katram komponentam ir sava lapa ar tiešraides demonstrāciju un tās marķējumu.
+
+**Kas bija grūti**: panākt, lai viens un tas pats komponents deviņos ietvaros uzvedas vienādi. Katras lietotnes pirmkods ir repozitorijā: https://github.com/LilyDesignSystem/lily-design-system
+
+**Ko vēlos pretī**: parādiet savējo. Jebkas, kas izveidots ar Lily, lai cik mazs, palīdz nākamajam cilvēkam ieraudzīt, kas ir iespējams.
+
+Lily™ un Lily Design System™ ir preču zīmes.

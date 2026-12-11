@@ -1,0 +1,33 @@
+Laipni lūdzam Lily Design System diskusijās
+
+Diskusijas (Discussions) tagad ir atvērtas Lily Design System™ — bezmaksas atvērtā pirmkoda dizaina sistēmai: nestilizēti, piekļūstami komponenti ar semantisku HTML, ARIA un tastatūras uzvedību, un katrs vizuālais lēmums tiek atstāts jums. Šeit varat uzdot jautājumus, ierosināt idejas un dalīties ar to, ko veidojat, neatverot issue.
+
+## Ko tas jums nozīmē
+
+- Varat jautāt, kā lietot Lily, un saņemt atbildi, ko atradīs arī nākamais cilvēks.
+- Varat ierosināt izmaiņas, pirms kāds raksta kodu, un redzēt, ko par tām domā citi.
+- Varat parādīt, ko esat izveidojuši ar Lily, un redzēt, ko izveidojuši citi.
+
+## Kur esam tagad
+
+Lily vēl nav sasniegusi versiju 1.0. Headless pakotnes ir pieejamas npm un NuGet 0.x versijās, tāpēc pirms 1.0 rēķinieties ar nesaderīgām izmaiņām. Komponentiem ir automatizēti tastatūras un ARIA testi, bet testēšana ar ekrāna lasītāju vēl nav reģistrēta; [ekrāna lasītāju matrica](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) rāda, kas vēl ir tukšs.
+
+## Kur ko meklēt
+
+- **Q&A**: jautājumi par Lily lietošanu. Atzīmējiet kā atbildi to, kas atrisina jautājumu.
+- **Ideas**: ierosinātās izmaiņas un jauni komponenti, sākot no problēmas, ko tie risina.
+- **Polls**: jautājumi balsošanai.
+- **Show and tell**: lietas, kas izveidotas ar Lily.
+- **General**: iepazīšanās un viss pārējais.
+- **Issues**: kļūdas un defekti, vietnē https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Drošības ziņojumi**: privāti, kā aprakstīts [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), nekad ne diskusijās.
+
+Šeit visi ievēro [rīcības kodeksu](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Ja vēlaties dot ieguldījumu, sāciet ar [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Viena lieta, ko darīt tagad
+
+Atbildiet zemāk ar to vienu lietu, kas jums šodien traucē sākt lietot Lily. Konkrēts iebildums ir visnoderīgākais, ko varat dot šim projektam.
+
+Dokumentācija un pilns komponentu katalogs: https://lilydesignsystem.com/
+
+Lily™ un Lily Design System™ ir preču zīmes.

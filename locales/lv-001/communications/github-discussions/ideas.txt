@@ -1,0 +1,39 @@
+Kā ierosināt ideju Lily
+
+Šī kategorija ir paredzēta Lily Design System™ ierosinātajām izmaiņām: jaunam komponentam, trūkstošam prop, tēmai, palīgpaketei vai virziena maiņai. Lūdzu, sāciet katru ideju atsevišķā diskusijā un sāciet ar problēmu, nevis risinājumu. Risinājumu bez problēmas ir grūti novērtēt.
+
+## Kā ierosināt ideju
+
+Nokopējiet šos virsrakstus jaunā diskusijā un aizpildiet tos.
+
+### Problēma
+
+Kas šodien ir grūti vai neiespējami, kam un kad? Viens vai divi teikumi.
+
+### Priekšlikums
+
+Ko jūs mainītu? Īss saraksts der, ja tam ir vairākas daļas. Ja tas ir komponents, kurš esošais Lily komponents ir vistuvākais un ar ko jūsējais atšķiras?
+
+### Alternatīvas
+
+Ko jūs šodien darāt tā vietā, ieskaitot neko nedarīšanu? Vai cits komponents, esošo komponentu kombinācija vai jūsu pašu CSS jau aizved lielāko ceļa daļu?
+
+### Izmaksas
+
+Cik tas maksātu? Piemēram: vēl viens prop, kas jāpārnes uz katru ietvaru, nesaderīgas izmaiņas, jauns lietotājiem redzams teksts vai vairāk testēšanas.
+
+### Atklātie jautājumi
+
+Ko vēlaties, lai lasītāji jums pastāsta? Piemēram: “Vai tas atrisinātu jūsu gadījumu?”
+
+## Ko Lily neuzņemsies
+
+Dažas lietas apzināti ir ārpus tvēruma: headless komponentos iekļautas stila lapas, fonti vai ikonas; atkarība no CSS ietvara; datu iegūšana, maršrutēšana vai saglabāšana; un kodā iestrādāts teksts angļu valodā. Idejas, kurām vajag kaut ko no tā, diez vai tiks pieņemtas, bet ideja, kas to pašu problēmu risina citādi, ir gaidīta.
+
+## Kas notiek tālāk
+
+Katra ideja tiek izlasīta. Pieņemta ideja kļūst par numurētu uzdevumu failā [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) vai par issue, uz ko norāda saite diskusijā. Idejas publicēšana nav solījums, ka tā tiks īstenota.
+
+Ja vēlaties atbildēt uz kādu no atvērtajiem dizaina jautājumiem, kas Lily jau ir, skatiet [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ un Lily Design System™ ir preču zīmes.

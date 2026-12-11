@@ -1,0 +1,17 @@
+Ko jūs vēlētos vairāk Lily?
+
+Šī aptauja palīdz izlemt, kuras funkcijas tiks izveidotas vispirms. Rezultāts ir ieteikuma rakstura: darbs sāksies ar visvairāk balsu saņēmušo variantu, ja vien komentāros netiks minēts nopietns iemesls rīkoties citādi. Slēgšanas datuma nav; pirmā testēšanas kārta izmantos rezultātu tādu, kāds tas būs tās sākumā.
+
+Lūdzu, balsojiet par to vienu variantu, ko paši lietojat visvairāk vai ko lieto lielākā daļa jūsu lietotāju. Ja varat, komentārā pastāstiet, kāpēc: vai paši lietojat ekrāna lasītāju, testējat ar to vai to zināt no savu lietotāju datiem.
+
+Ko jūs vēlētos vairāk Lily?
+
+Varianti:
+
+- Funkcijas, piemēram, jauni komponenti
+- Platformas, piemēram, jaunas sistēmas papildus React, Vue, Svelte u. c.
+- Piekļūstamība, piemēram, ARIA, lietojamība, saprātīgi pielāgojumi u. c.
+- Lokalizācijas, piemēram, vairāk valodu un ģeogrāfisko reģionu
+- Tēmas, piemēram, vairāk krāsu iespēju
+- Piemēri
+- Pamācības

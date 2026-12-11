@@ -1,0 +1,57 @@
+Kā uzdot jautājumu par Lily
+
+Šī kategorija ir paredzēta jautājumiem par Lily Design System™ lietošanu. Katrā diskusijā uzdodiet vienu jautājumu, un, kad kāda atbilde to atrisina, atzīmējiet to kā atbildi, lai nākamais cilvēks to atrastu.
+
+Kļūdām vieta ir [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), nevis šeit. Ja Lily dara kaut ko, ko tā saskaņā ar savu dokumentāciju nedrīkstētu, tā ir kļūda.
+
+## Pirms jautājat
+
+- Meklējiet to pašu jautājumu diskusijās un Issues.
+- Apskatiet komponenta lapu https://lilydesignsystem.com/components/, lai uzzinātu tā props, tastatūras uzvedību un ARIA.
+
+## Laba jautājuma kontrolsaraksts
+
+Nokopējiet šos virsrakstus jaunā diskusijā un aizpildiet tos.
+
+### Mērķis
+
+Ko jūs mēģināt izdarīt, vienā teikumā?
+
+### Ko izmēģināju
+
+Ko jūs darījāt, secīgi?
+
+### Gaidītais
+
+Ko gaidījāt, ka notiks?
+
+### Faktiskais
+
+Kas notika tā vietā? Ielīmējiet precīzu kļūdas tekstu koda blokā, nevis ekrānuzņēmumā.
+
+### Vide
+
+- Lily pakotne un versija, piemēram, `@lilydesignsystem/svelte-headless` un versija jūsu lockfile
+- Ietvars un versija
+- Pārlūks un operētājsistēma
+- Ekrāna lasītājs un versija, ja jautājums ir par to
+
+### Minimāls piemērs
+
+Mazākais kods, kas parāda problēmu, iežogotā koda blokā:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+No visa, ko ielīmējat, izņemiet noslēpumus, žetonus (tokens) un personas datus.
+
+## Lūdzu, jautājiet konkrēti
+
+“Kā React piešķirt piekļūstamu nosaukumu pogai, kurā ir tikai ikona?” saņem atbildi. “Palīdziet” — nē.
+
+Lily™ un Lily Design System™ ir preču zīmes.
