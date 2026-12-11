@@ -1,0 +1,39 @@
+Cum propuneți o idee pentru Lily
+
+Această categorie este pentru schimbări propuse la Lily Design System™: o componentă nouă, un prop care lipsește, o temă, un helper sau o schimbare de direcție. Vă rugăm să începeți fiecare idee într-o discuție separată și să porniți de la problemă, nu de la soluție. O soluție fără problemă este greu de evaluat.
+
+## Cum propuneți o idee
+
+Copiați aceste titluri într-o discuție nouă și completați-le.
+
+### Problema
+
+Ce este greu sau imposibil astăzi, pentru cine și când? Una sau două propoziții.
+
+### Propunerea
+
+Ce ați schimba? O listă scurtă este în regulă dacă are mai multe părți. Dacă este o componentă, care componentă Lily existentă este cea mai apropiată și prin ce se deosebește a dumneavoastră?
+
+### Alternative
+
+Ce faceți astăzi în loc, inclusiv nimic? O altă componentă, o combinație de componente existente sau propriul CSS vă duc deja cea mai mare parte a drumului?
+
+### Costuri
+
+Cât ar costa? De exemplu: încă un prop de portat în fiecare framework, o schimbare incompatibilă, un text nou vizibil pentru utilizatori sau mai mult de testat.
+
+### Întrebări deschise
+
+Ce doriți să vă spună cititorii? De exemplu: „Ar rezolva asta cazul dumneavoastră?”
+
+## Ce nu va prelua Lily
+
+Unele lucruri sunt în mod intenționat în afara scopului: foi de stil, fonturi sau pictograme incluse în componentele headless; dependența de un framework CSS; preluarea datelor, rutarea sau persistența; și text în engleză scris direct în cod. Ideile care au nevoie de unul dintre acestea au puține șanse să fie acceptate, dar o idee care rezolvă aceeași problemă altfel este binevenită.
+
+## Ce urmează
+
+Fiecare idee este citită. O idee acceptată devine o sarcină numerotată în [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) sau un issue, cu link din discuție. Publicarea unei idei nu este o promisiune că va fi realizată.
+
+Dacă doriți să răspundeți la una dintre întrebările de design deschise pe care Lily le are deja, consultați [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ și Lily Design System™ sunt mărci comerciale.

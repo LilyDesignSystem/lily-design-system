@@ -1,0 +1,22 @@
+Salutați-ne și spuneți-ne ce construiți
+
+Bine ați venit în categoria General a discuțiilor Lily Design System™. Acesta este locul pentru prezentări, cazuri de utilizare, opinii și tot ce nu se potrivește în altă categorie.
+
+Încep eu. Mă numesc Joel și mă ocup de întreținerea Lily. Am început proiectul pentru că voiam un singur set de componente accesibile, fără stil, pe care să le pot folosi în orice framework și îmbrăca în orice identitate vizuală, de la un serviciu public până la panoul de control al unui produs.
+
+## Este rândul dumneavoastră
+
+Ce construiți și ce v-a făcut să vă uitați la Lily pentru asta? O propoziție sau două sunt de ajuns.
+
+## Unde merg alte subiecte
+
+- **Q&A**: întrebări despre folosirea Lily
+- **Ideas**: schimbări propuse și componente noi
+- **Show and tell**: lucruri construite cu Lily
+- **Issues**: erori, la https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Vă rugăm să respectați [codul de conduită](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Mulțumesc pentru vizită. La primele comentarii voi răspunde personal.
+
+Lily™ și Lily Design System™ sunt mărci comerciale.

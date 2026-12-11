@@ -1,0 +1,17 @@
+Din ce ați vrea mai mult în Lily?
+
+Acest sondaj ajută la stabilirea funcționalităților care se creează primele. Rezultatul este consultativ: se va începe cu opțiunea cu cele mai multe voturi, cu excepția cazului în care comentariile oferă un motiv serios de a proceda altfel. Nu există o dată de închidere; prima rundă de testare va folosi rezultatul așa cum este la momentul începerii ei.
+
+Votați opțiunea pe care o folosiți cel mai mult sau pe care o folosesc cei mai mulți dintre utilizatorii dumneavoastră. Dacă puteți, spuneți de ce într-un comentariu: dacă folosiți un cititor de ecran, dacă testați cu unul sau dacă știți asta din datele utilizatorilor.
+
+Din ce ați vrea mai mult în Lily?
+
+Opțiuni:
+
+- Funcționalități, cum ar fi componente noi
+- Platforme, cum ar fi sisteme noi pe lângă React, Vue, Svelte etc.
+- Accesibilitate, cum ar fi ARIA, utilizabilitate, adaptări rezonabile etc.
+- Setări regionale, cum ar fi mai multe limbi și regiuni geografice
+- Teme, cum ar fi mai multe opțiuni de culoare
+- Exemple
+- Tutoriale

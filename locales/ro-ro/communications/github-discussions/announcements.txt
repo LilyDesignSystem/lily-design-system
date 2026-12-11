@@ -1,0 +1,33 @@
+Bine ați venit la discuțiile Lily Design System
+
+Discuțiile (Discussions) sunt acum deschise pentru Lily Design System™, un sistem de design gratuit și open source: componente fără stil, accesibile, cu HTML semantic, ARIA și comportament de tastatură, iar fiecare decizie vizuală vă aparține. Acesta este locul unde puteți pune întrebări, propune idei și arăta ce construiți, fără să deschideți un issue.
+
+## Ce înseamnă asta pentru dumneavoastră
+
+- Puteți întreba cum se folosește Lily și puteți primi un răspuns pe care îl va găsi și următoarea persoană.
+- Puteți sugera o schimbare înainte ca cineva să scrie cod și puteți vedea ce cred alții despre ea.
+- Puteți arăta ce ați construit cu Lily și puteți vedea ce au construit alții.
+
+## Unde ne aflăm
+
+Lily nu a ajuns încă la versiunea 1.0. Pachetele headless sunt pe npm și NuGet în versiuni 0.x, așa că așteptați-vă la schimbări incompatibile înainte de 1.0. Componentele au teste automate pentru tastatură și ARIA, dar încă nu a fost înregistrată nicio testare cu un cititor de ecran; [matricea cititoarelor de ecran](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) arată ce este încă gol.
+
+## Unde mergeți pentru ce
+
+- **Q&A**: întrebări despre folosirea Lily. Marcați drept răspuns replica ce rezolvă întrebarea.
+- **Ideas**: schimbări propuse și componente noi, pornind de la problema pe care o rezolvă.
+- **Polls**: întrebări supuse votului.
+- **Show and tell**: lucruri construite cu Lily.
+- **General**: prezentări și orice altceva.
+- **Issues**: erori și defecte, la https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Raportări de securitate**: în privat, așa cum este descris în [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), niciodată în discuții.
+
+Toată lumea de aici respectă [codul de conduită](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Dacă doriți să contribuiți, începeți cu [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Un lucru de făcut acum
+
+Răspundeți mai jos cu singurul lucru care vă împiedică astăzi să adoptați Lily. O obiecție concretă este cel mai util lucru pe care îl puteți oferi acestui proiect.
+
+Documentație și catalogul complet de componente: https://lilydesignsystem.com/
+
+Lily™ și Lily Design System™ sunt mărci comerciale.

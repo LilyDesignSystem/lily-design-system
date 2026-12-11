@@ -1,0 +1,28 @@
+Arătați-ne ce ați construit cu Lily
+
+Această categorie este pentru a împărtăși ce ați făcut cu Lily Design System™: o aplicație, o temă, o integrare cu alt framework, un tutorial sau un experiment. Terminat sau nu, este binevenit aici.
+
+## Cum împărtășiți
+
+Copiați aceste titluri într-o discuție nouă și completați-le.
+
+- **Ce este**: o propoziție.
+- **De ce ați făcut-o**: două sau trei propoziții.
+- **Ceva de văzut**: o captură de ecran, un fragment scurt de cod sau un link către o demonstrație.
+- **Cum se încearcă**: câțiva pași sau un link.
+- **Ce a fost greu sau surprinzător**: un lucru.
+- **Ce ați dori în schimb**: păreri, contribuții sau exemple de la alții.
+
+## Exemplul meu
+
+**Ce este**: aplicațiile de exemplu Lily, câte una pentru fiecare framework, fiecare arătând toate componentele cu o foaie de stil completă.
+
+**De ce am făcut-o**: componentele headless nu vin cu CSS, așa că singure arată ca HTML simplu. Aplicațiile de exemplu arată cum arată ele cu stiluri reale, interactivitate reală și un cadru de pagină funcțional, ca să puteți evalua Lily înainte de a-l adopta.
+
+**Cum se încearcă**: deschideți https://lilydesignsystem.com/examples/ și alegeți un framework. Fiecare componentă are propria pagină, cu o demonstrație live și marcajul ei.
+
+**Ce a fost greu**: ca aceeași componentă să se comporte la fel în nouă framework-uri. Codul sursă al fiecărei aplicații este în depozit: https://github.com/LilyDesignSystem/lily-design-system
+
+**Ce aș dori în schimb**: arătați-ne ce ați făcut. Orice construit cu Lily, oricât de mic, ajută următoarea persoană să vadă ce este posibil.
+
+Lily™ și Lily Design System™ sunt mărci comerciale.

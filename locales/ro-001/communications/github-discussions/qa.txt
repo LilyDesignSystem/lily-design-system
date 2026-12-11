@@ -1,0 +1,57 @@
+Cum puneți o întrebare despre Lily
+
+Această categorie este pentru întrebări despre folosirea Lily Design System™. Puneți o singură întrebare pe discuție, iar când un răspuns o rezolvă, marcați-l drept răspuns, ca să-l găsească și următoarea persoană.
+
+Erorile se raportează în [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), nu aici. Dacă Lily face ceva ce documentația spune că nu ar trebui să facă, aceea este o eroare.
+
+## Înainte să întrebați
+
+- Căutați aceeași întrebare în discuții și în Issues.
+- Consultați pagina componentei pe https://lilydesignsystem.com/components/ pentru props, comportamentul de tastatură și ARIA.
+
+## Listă de verificare pentru o întrebare bună
+
+Copiați aceste titluri într-o discuție nouă și completați-le.
+
+### Scop
+
+Ce încercați să faceți, într-o propoziție?
+
+### Ce am încercat
+
+Ce ați făcut, în ordine?
+
+### Rezultat așteptat
+
+Ce v-ați așteptat să se întâmple?
+
+### Rezultat real
+
+Ce s-a întâmplat în schimb? Lipiți textul exact al erorii într-un bloc de cod, nu într-o captură de ecran.
+
+### Mediu
+
+- Pachetul Lily și versiunea, de exemplu `@lilydesignsystem/svelte-headless` și versiunea din lockfile
+- Framework-ul și versiunea
+- Browserul și sistemul de operare
+- Cititorul de ecran și versiunea, dacă întrebarea se referă la el
+
+### Exemplu minim
+
+Cel mai mic cod care arată problema, într-un bloc de cod delimitat:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Eliminați secretele, tokenurile și datele personale din tot ce lipiți.
+
+## Vă rugăm să puneți întrebări concrete
+
+„Cum dau un nume accesibil unui buton care are doar o pictogramă, în React?” primește un răspuns. „Ajutor” nu.
+
+Lily™ și Lily Design System™ sunt mărci comerciale.
