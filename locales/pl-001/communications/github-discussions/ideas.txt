@@ -1,0 +1,39 @@
+Jak zaproponować pomysł dla Lily
+
+Ta kategoria służy do proponowania zmian w Lily Design System™: nowego komponentu, brakującego propa, motywu, pakietu pomocniczego lub zmiany kierunku. Każdy pomysł zacznij w osobnej dyskusji i wyjdź od problemu, a nie od rozwiązania. Rozwiązanie bez problemu trudno ocenić.
+
+## Jak zaproponować pomysł
+
+Skopiuj te nagłówki do nowej dyskusji i je wypełnij.
+
+### Problem
+
+Co jest dziś trudne lub niemożliwe, dla kogo i kiedy? Jedno lub dwa zdania.
+
+### Propozycja
+
+Co należałoby zmienić? Jeśli propozycja ma kilka części, wystarczy krótka lista. Jeśli to komponent, to który istniejący komponent Lily jest mu najbliższy i czym różni się Twój?
+
+### Alternatywy
+
+Co robisz dziś zamiast tego, łącznie z niczym? Czy inny komponent, połączenie istniejących komponentów lub własny CSS nie prowadzą już przez większość drogi?
+
+### Koszty
+
+Ile by to kosztowało? Na przykład: kolejny prop do przeniesienia do każdego frameworka, zmiana niezgodna wstecz, nowy tekst widoczny dla użytkowników albo więcej do przetestowania.
+
+### Otwarte pytania
+
+Czego chcesz się dowiedzieć od czytelników? Na przykład: „Czy to rozwiązałoby Twój przypadek?”
+
+## Czego Lily się nie podejmie
+
+Niektóre rzeczy są celowo poza zakresem: dołączone arkusze stylów, czcionki lub ikony w komponentach headless; zależność od frameworka CSS; pobieranie danych, routing lub trwałe przechowywanie danych; oraz tekst po angielsku wpisany na stałe w kod. Pomysły, które wymagają którejś z tych rzeczy, raczej nie zostaną przyjęte, ale pomysł rozwiązujący ten sam problem w inny sposób jest mile widziany.
+
+## Co dzieje się dalej
+
+Każdy pomysł jest czytany. Przyjęty pomysł staje się ponumerowanym zadaniem w [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) lub issue, do którego prowadzi link z dyskusji. Opublikowanie pomysłu nie jest obietnicą, że zostanie zrealizowany.
+
+Jeśli chcesz odpowiedzieć na któreś z otwartych pytań projektowych, które Lily już ma, zajrzyj do [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ i Lily Design System™ są znakami towarowymi.

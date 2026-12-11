@@ -1,0 +1,33 @@
+Witamy w dyskusjach Lily Design System
+
+Dyskusje (Discussions) są już otwarte dla Lily Design System™, bezpłatnego systemu projektowego open source: niestylowanych, dostępnych komponentów z semantycznym HTML, ARIA i obsługą klawiatury, w których każda decyzja wizualna należy do Ciebie. To miejsce, w którym można zadawać pytania, proponować pomysły i pokazywać, nad czym się pracuje, bez otwierania issue.
+
+## Co to dla Ciebie oznacza
+
+- Możesz zapytać, jak używać Lily, i dostać odpowiedź, którą znajdzie też następna osoba.
+- Możesz zaproponować zmianę, zanim ktokolwiek napisze kod, i zobaczyć, co myślą o niej inni.
+- Możesz pokazać, co powstało u Ciebie z pomocą Lily, i zobaczyć, co zbudowali inni.
+
+## Na jakim etapie jesteśmy
+
+Lily jest jeszcze przed wersją 1.0. Pakiety headless są dostępne w npm i NuGet w wersjach 0.x, więc przed 1.0 trzeba liczyć się ze zmianami niezgodnymi wstecz. Komponenty mają automatyczne testy klawiatury i ARIA, ale nie zapisano jeszcze żadnych testów z czytnikiem ekranu; [macierz czytników ekranu](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) pokazuje, co jest jeszcze puste.
+
+## Gdzie z czym
+
+- **Q&A**: pytania o używanie Lily. Odpowiedź, która rozwiązuje problem, oznacz jako odpowiedź.
+- **Ideas**: proponowane zmiany i nowe komponenty, zaczynając od problemu, który rozwiązują.
+- **Polls**: pytania poddane pod głosowanie.
+- **Show and tell**: rzeczy zbudowane z Lily.
+- **General**: przedstawianie się i wszystko inne.
+- **Issues**: błędy i usterki, pod adresem https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Zgłoszenia bezpieczeństwa**: prywatnie, zgodnie z [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), nigdy w dyskusjach.
+
+Wszyscy tutaj przestrzegają [kodeksu postępowania](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Jeśli chcesz pomóc w rozwoju projektu, zacznij od [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Jedna rzecz do zrobienia teraz
+
+Odpowiedz poniżej, podając jedną rzecz, która dziś powstrzymuje Cię przed wdrożeniem Lily. Konkretny zarzut to najcenniejsze, co możesz dać temu projektowi.
+
+Dokumentacja i pełny katalog komponentów: https://lilydesignsystem.com/
+
+Lily™ i Lily Design System™ są znakami towarowymi.

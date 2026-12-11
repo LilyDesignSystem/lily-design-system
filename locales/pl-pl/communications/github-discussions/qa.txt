@@ -1,0 +1,57 @@
+Jak zadać pytanie o Lily
+
+Ta kategoria służy do pytań o używanie Lily Design System™. W każdej dyskusji zadaj jedno pytanie, a gdy któraś odpowiedź je rozwiąże, oznacz ją jako odpowiedź, żeby następna osoba mogła ją znaleźć.
+
+Błędy zgłaszaj w [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), nie tutaj. Jeśli Lily robi coś, czego według dokumentacji nie powinien, to jest błąd.
+
+## Zanim zapytasz
+
+- Poszukaj tego samego pytania w dyskusjach i w Issues.
+- Sprawdź stronę komponentu na https://lilydesignsystem.com/components/, gdzie są jego propsy, obsługa klawiatury i ARIA.
+
+## Lista kontrolna dobrego pytania
+
+Skopiuj te nagłówki do nowej dyskusji i je wypełnij.
+
+### Cel
+
+Co próbujesz zrobić, w jednym zdaniu?
+
+### Co już wypróbowano
+
+Jakie kroki wykonano, po kolei?
+
+### Oczekiwany wynik
+
+Co miało się stać?
+
+### Rzeczywisty wynik
+
+Co stało się zamiast tego? Wklej dokładny tekst błędu w bloku kodu, nie jako zrzut ekranu.
+
+### Środowisko
+
+- Pakiet Lily i wersja, na przykład `@lilydesignsystem/svelte-headless` i wersja z Twojego lockfile
+- Framework i wersja
+- Przeglądarka i system operacyjny
+- Czytnik ekranu i wersja, jeśli pytanie go dotyczy
+
+### Minimalny przykład
+
+Najkrótszy kod, który pokazuje problem, w ogrodzonym bloku kodu:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Usuń sekrety, tokeny i dane osobowe ze wszystkiego, co wklejasz.
+
+## Prosimy o konkretne pytania
+
+„Jak w React nadać dostępną nazwę przyciskowi, który zawiera tylko ikonę?” dostaje odpowiedź. „Pomocy” nie.
+
+Lily™ i Lily Design System™ są znakami towarowymi.

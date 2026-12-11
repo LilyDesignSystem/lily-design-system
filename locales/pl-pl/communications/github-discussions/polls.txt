@@ -1,0 +1,17 @@
+Czego chcesz więcej w Lily?
+
+Ta ankieta pomaga zdecydować, które funkcje powstaną najpierw. Wynik ma charakter doradczy: prace zaczną się od opcji z największą liczbą głosów, chyba że komentarze dadzą mocny powód, by postąpić inaczej. Nie ma daty zamknięcia; pierwsza runda testów użyje wyniku takiego, jaki będzie w chwili jej rozpoczęcia.
+
+Zagłosuj na jedną opcję, której używasz najczęściej albo której używa większość Twoich użytkowników. Jeśli możesz, napisz w komentarzu dlaczego: czy sam lub sama używasz czytnika ekranu, testujesz z nim, czy wiesz to z danych o swoich użytkownikach.
+
+Czego chcesz więcej w Lily?
+
+Opcje:
+
+- Funkcji, na przykład nowych komponentów
+- Platform, na przykład nowych systemów oprócz React, Vue, Svelte itd.
+- Dostępności, na przykład ARIA, użyteczności, racjonalnych usprawnień itd.
+- Ustawień regionalnych, na przykład większej liczby języków i regionów geograficznych
+- Motywów, na przykład większej liczby kolorów
+- Przykładów
+- Samouczków
