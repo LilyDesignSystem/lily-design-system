@@ -1,0 +1,22 @@
+Pozdravte a povedzte nám, čo staviate
+
+Vitajte v kategórii General v diskusiách Lily Design System™. Je to miesto na predstavenia, prípady použitia, názory a všetko, čo nepatrí do inej kategórie.
+
+Začnem ja. Volám sa Joel a Lily spravujem. Projekt vznikol z potreby mať jednu sadu prístupných, neštylovaných komponentov, ktoré sa dajú použiť v akomkoľvek frameworku a obliecť do akejkoľvek vizuálnej identity, od služby verejnej správy po produktový dashboard.
+
+## Teraz vy
+
+Čo staviate a čo vás k tomu priviedlo k Lily? Stačí veta alebo dve.
+
+## Kam patria iné témy
+
+- **Q&A**: otázky o používaní Lily
+- **Ideas**: navrhované zmeny a nové komponenty
+- **Show and tell**: veci vytvorené s Lily
+- **Issues**: chyby, na https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Dodržiavajte, prosím, [kódex správania](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Ďakujem za návštevu. Na prvé komentáre odpoviem osobne.
+
+Lily™ a Lily Design System™ sú ochranné známky.

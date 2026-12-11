@@ -1,0 +1,33 @@
+Vitajte v diskusiách Lily Design System
+
+Diskusie (Discussions) sú teraz otvorené pre Lily Design System™, bezplatný open-source dizajnový systém: neštylované, prístupné komponenty so sémantickým HTML, ARIA a ovládaním z klávesnice, pričom každé vizuálne rozhodnutie je na vás. Tu sa môžete pýtať, navrhovať nápady a zdieľať, čo staviate, bez toho, aby ste museli zakladať issue.
+
+## Čo to pre vás znamená
+
+- Môžete sa opýtať, ako Lily používať, a dostať odpoveď, ktorú nájde aj ďalší človek.
+- Môžete navrhnúť zmenu skôr, než ktokoľvek napíše kód, a uvidieť, čo si o nej myslia ostatní.
+- Môžete ukázať, čo ste s Lily vytvorili, a pozrieť sa, čo vytvorili ostatní.
+
+## Kde sme
+
+Lily je zatiaľ pred verziou 1.0. Headless balíky sú na npm a NuGet vo verziách 0.x, takže pred verziou 1.0 počítajte s nekompatibilnými zmenami. Komponenty majú automatické testy klávesnice a ARIA, ale zatiaľ nebolo zaznamenané žiadne testovanie s čítačkou obrazovky; [matica čítačiek obrazovky](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) ukazuje, čo je ešte prázdne.
+
+## Kam s čím
+
+- **Q&A**: otázky o používaní Lily. Odpoveď, ktorá otázku vyrieši, označte ako odpoveď.
+- **Ideas**: navrhované zmeny a nové komponenty, počnúc problémom, ktorý riešia.
+- **Polls**: otázky na hlasovanie.
+- **Show and tell**: veci vytvorené s Lily.
+- **General**: predstavenia a všetko ostatné.
+- **Issues**: chyby a nedostatky, na https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Hlásenia bezpečnostných problémov**: súkromne, ako opisuje [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), nikdy v diskusiách.
+
+Všetci tu dodržiavajú [kódex správania](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Ak chcete prispieť, začnite súborom [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Jedna vec, ktorú môžete urobiť hneď
+
+Odpovedzte nižšie tou jedinou vecou, ktorá vám dnes bráni Lily použiť. Konkrétna námietka je to najužitočnejšie, čo môžete tomuto projektu dať.
+
+Dokumentácia a úplný katalóg komponentov: https://lilydesignsystem.com/
+
+Lily™ a Lily Design System™ sú ochranné známky.

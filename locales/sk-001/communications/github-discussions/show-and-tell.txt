@@ -1,0 +1,28 @@
+Ukážte nám, čo ste s Lily vytvorili
+
+Táto kategória je na zdieľanie toho, čo ste vytvorili s Lily Design System™: aplikácie, témy, integrácie s iným frameworkom, návodu alebo experimentu. Hotové či nie, je to tu vítané.
+
+## Ako zdieľať
+
+Skopírujte tieto nadpisy do novej diskusie a vyplňte ich.
+
+- **Čo to je**: jedna veta.
+- **Prečo to vzniklo**: dve alebo tri vety.
+- **Niečo na pozretie**: snímka obrazovky, krátka ukážka kódu alebo odkaz na demo.
+- **Ako to vyskúšať**: pár krokov alebo odkaz.
+- **Čo bolo ťažké alebo prekvapivé**: jedna vec.
+- **Čo by ste chceli na oplátku**: spätnú väzbu, prispievateľov alebo príklady od iných.
+
+## Môj príklad
+
+**Čo to je**: ukážkové aplikácie Lily, jedna pre každý framework, z ktorých každá ukazuje všetky komponenty s kompletnými štýlmi.
+
+**Prečo to vzniklo**: headless komponenty neprinášajú žiadne CSS, takže samy osebe vyzerajú ako obyčajné HTML. Ukážkové aplikácie ukazujú, ako vyzerajú so skutočnými štýlmi, skutočnou interaktivitou a fungujúcou kostrou stránky, aby ste mohli Lily posúdiť skôr, než sa pre ňu rozhodnete.
+
+**Ako to vyskúšať**: otvorte https://lilydesignsystem.com/examples/ a vyberte framework. Každý komponent má vlastnú stránku so živým demom a jeho kódom.
+
+**Čo bolo ťažké**: zabezpečiť, aby sa ten istý komponent správal rovnako v deviatich frameworkoch. Zdrojový kód všetkých aplikácií je v repozitári: https://github.com/LilyDesignSystem/lily-design-system
+
+**O čo prosím na oplátku**: ukážte to svoje. Čokoľvek vytvorené s Lily, akokoľvek malé, pomôže ďalšiemu človeku vidieť, čo je možné.
+
+Lily™ a Lily Design System™ sú ochranné známky.
