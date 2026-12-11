@@ -1,0 +1,33 @@
+Dobro došli u rasprave o Lily Design Systemu
+
+Rasprave (Discussions) sada su otvorene za Lily Design System™, besplatan dizajnerski sustav otvorenog koda: nestilizirane, pristupačne komponente sa semantičkim HTML-om, ARIA-om i ponašanjem tipkovnice, a svaka vizualna odluka prepuštena je vama. Ovdje možete postavljati pitanja, predlagati ideje i dijeliti ono što gradite, bez otvaranja issuea.
+
+## Što to znači za vas
+
+- Možete pitati kako se koristi Lily i dobiti odgovor koji će pronaći i sljedeća osoba.
+- Možete predložiti promjenu prije nego što itko napiše kod i vidjeti što drugi misle o njoj.
+- Možete pokazati što ste izgradili s Lilyjem i vidjeti što su izgradili drugi.
+
+## Gdje smo sada
+
+Lily je još prije verzije 1.0. Headless paketi nalaze se na npm-u i NuGetu u verzijama 0.x, pa prije verzije 1.0 očekujte nekompatibilne promjene. Komponente imaju automatizirane testove tipkovnice i ARIA-e, ali još nije zabilježeno nijedno testiranje s čitačem zaslona; [matrica čitača zaslona](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) pokazuje što je još prazno.
+
+## Kamo s čime
+
+- **Q&A**: pitanja o korištenju Lilyja. Odgovor koji rješava pitanje označite kao odgovor.
+- **Ideas**: predložene promjene i nove komponente, polazeći od problema koji rješavaju.
+- **Polls**: pitanja stavljena na glasanje.
+- **Show and tell**: stvari koje ste izgradili s Lilyjem.
+- **General**: predstavljanja i sve ostalo.
+- **Issues**: pogreške i nedostaci, na https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Sigurnosne prijave**: privatno, kako je opisano u [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), nikada u raspravama.
+
+Svi ovdje poštuju [kodeks ponašanja](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Ako želite doprinijeti, počnite s [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Jedna stvar koju možete učiniti sada
+
+Odgovorite ispod onom jednom stvari koja vas danas sprječava da usvojite Lily. Konkretan prigovor najkorisnije je što možete dati ovom projektu.
+
+Dokumentacija i cijeli katalog komponenti: https://lilydesignsystem.com/
+
+Lily™ i Lily Design System™ zaštitni su znakovi.

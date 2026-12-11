@@ -1,0 +1,39 @@
+Kako predložiti ideju za Lily
+
+Ova je kategorija za predložene promjene Lily Design Systema™: novu komponentu, prop koji nedostaje, temu, pomoćni paket ili promjenu smjera. Svaku ideju započnite u zasebnoj raspravi i krenite od problema, a ne od rješenja. Rješenje bez problema teško je procijeniti.
+
+## Kako predložiti ideju
+
+Kopirajte ove naslove u novu raspravu i ispunite ih.
+
+### Problem
+
+Što je danas teško ili nemoguće, za koga i kada? Jedna ili dvije rečenice.
+
+### Prijedlog
+
+Što biste promijenili? Kratak popis je u redu ako prijedlog ima više dijelova. Ako je riječ o komponenti, koja postojeća komponenta Lilyja joj je najbliža i po čemu se vaša razlikuje?
+
+### Alternative
+
+Što danas radite umjesto toga, uključujući i ništa? Dovodi li vas već većinu puta neka druga komponenta, kombinacija postojećih komponenti ili vaš vlastiti CSS?
+
+### Troškovi
+
+Koliko bi to koštalo? Na primjer: još jedan prop koji treba prenijeti u svaki framework, nekompatibilna promjena, novi tekst koji vide korisnici ili više testiranja.
+
+### Otvorena pitanja
+
+Što želite da vam čitatelji kažu? Na primjer: „Bi li ovo riješilo vaš slučaj?”
+
+## Što Lily neće preuzeti
+
+Neke su stvari namjerno izvan opsega: ugrađeni stilovi, fontovi ili ikone u headless komponentama; ovisnost o CSS frameworku; dohvat podataka, usmjeravanje ili pohrana; i čvrsto upisan tekst na engleskom. Ideje kojima treba nešto od toga teško će biti prihvaćene, ali ideja koja isti problem rješava na drugi način dobro je došla.
+
+## Što slijedi
+
+Svaka se ideja čita. Prihvaćena ideja postaje numerirani zadatak u [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) ili issue, na koji rasprava upućuje. Objavljivanje ideje nije obećanje da će biti ostvarena.
+
+Ako želite odgovoriti na neko od otvorenih dizajnerskih pitanja koja Lily već ima, pogledajte [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ i Lily Design System™ zaštitni su znakovi.

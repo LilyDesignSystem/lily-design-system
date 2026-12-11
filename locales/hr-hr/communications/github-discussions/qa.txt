@@ -1,0 +1,57 @@
+Kako postaviti pitanje o Lilyju
+
+Ova je kategorija za pitanja o korištenju Lily Design Systema™. Postavite jedno pitanje po raspravi, a kad ga neki odgovor riješi, označite taj odgovor kao odgovor kako bi ga sljedeća osoba mogla pronaći.
+
+Pogreške idu u [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ne ovdje. Ako Lily radi nešto što prema svojoj dokumentaciji ne bi trebao, to je pogreška.
+
+## Prije nego što pitate
+
+- Potražite isto pitanje u raspravama i u Issues.
+- Pogledajte stranicu komponente na https://lilydesignsystem.com/components/ za njezine props, ponašanje tipkovnice i ARIA-u.
+
+## Kontrolni popis za dobro pitanje
+
+Kopirajte ove naslove u novu raspravu i ispunite ih.
+
+### Cilj
+
+Što pokušavate učiniti, u jednoj rečenici?
+
+### Što je pokušano
+
+Što ste učinili, redom?
+
+### Očekivano
+
+Što ste očekivali da će se dogoditi?
+
+### Stvarno
+
+Što se dogodilo umjesto toga? Zalijepite točan tekst pogreške u blok koda, a ne kao snimku zaslona.
+
+### Okruženje
+
+- Paket Lily i verzija, na primjer `@lilydesignsystem/svelte-headless` i verzija u vašem lockfileu
+- Framework i verzija
+- Preglednik i operacijski sustav
+- Čitač zaslona i verzija, ako se pitanje odnosi na njega
+
+### Minimalni primjer
+
+Najmanji kod koji pokazuje problem, u ograđenom bloku koda:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Iz svega što lijepite uklonite tajne, tokene i osobne podatke.
+
+## Molimo postavljajte konkretna pitanja
+
+„Kako u Reactu dati pristupačan naziv gumbu koji ima samo ikonu?” dobiva odgovor. „Pomoć” ne dobiva.
+
+Lily™ i Lily Design System™ zaštitni su znakovi.

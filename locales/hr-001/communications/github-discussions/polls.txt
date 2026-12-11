@@ -1,0 +1,17 @@
+Čega želite više u Lilyju?
+
+Ova anketa pomaže odlučiti koje će se značajke izraditi prve. Rezultat je savjetodavan: krenut će se od opcije s najviše glasova, osim ako komentari ne daju jak razlog za drukčije. Nema datuma zatvaranja; prvi krug testiranja koristit će rezultat kakav bude kada počne.
+
+Glasajte za onu jednu opciju koju najviše koristite ili koju koristi većina vaših korisnika. Ako možete, u komentaru navedite zašto: koristite li sami čitač zaslona, testirate li s njim ili to znate iz podataka svojih korisnika.
+
+Čega želite više u Lilyju?
+
+Opcije:
+
+- Značajke, poput novih komponenti
+- Platforme, poput novih sustava uz React, Vue, Svelte itd.
+- Pristupačnost, poput ARIA-e, upotrebljivosti, razumnih prilagodbi itd.
+- Lokalizacije, poput više jezika i zemljopisnih regija
+- Teme, poput više mogućnosti boja
+- Primjeri
+- Vodiči
