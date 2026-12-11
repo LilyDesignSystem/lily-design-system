@@ -1,0 +1,57 @@
+Kako postaviti vprašanje o Lily
+
+Ta kategorija je za vprašanja o uporabi Lily Design System™. V vsaki razpravi postavite eno vprašanje, in ko ga kateri odgovor reši, ga označite kot odgovor, da ga bo našla naslednja oseba.
+
+Napake sodijo v [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ne sem. Če Lily naredi nekaj, česar po svoji dokumentaciji ne bi smela, je to napaka.
+
+## Preden vprašate
+
+- Poiščite isto vprašanje v razpravah in v Issues.
+- Oglejte si stran komponente na https://lilydesignsystem.com/components/ za njene props, upravljanje s tipkovnico in ARIA.
+
+## Kontrolni seznam za dobro vprašanje
+
+Kopirajte te naslove v novo razpravo in jih izpolnite.
+
+### Cilj
+
+Kaj poskušate narediti, v enem stavku?
+
+### Kaj je bilo že preizkušeno
+
+Kateri koraki so bili narejeni, po vrsti?
+
+### Pričakovano
+
+Kaj naj bi se zgodilo?
+
+### Dejansko
+
+Kaj se je zgodilo namesto tega? Natančno besedilo napake prilepite v blok kode, ne kot posnetek zaslona.
+
+### Okolje
+
+- Paket Lily in različica, na primer `@lilydesignsystem/svelte-headless` in različica v vaši datoteki lockfile
+- Ogrodje in različica
+- Brskalnik in operacijski sistem
+- Bralnik zaslona in različica, če se vprašanje nanaša nanj
+
+### Najmanjši primer
+
+Najmanjša koda, ki pokaže problem, v ograjenem bloku kode:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Iz vsega, kar prilepite, odstranite skrivnosti, žetone in osebne podatke.
+
+## Prosimo, sprašujte konkretno
+
+»Kako v Reactu gumbu, ki ima samo ikono, dam dostopno ime?« dobi odgovor. »Na pomoč« ne.
+
+Lily™ in Lily Design System™ sta blagovni znamki.

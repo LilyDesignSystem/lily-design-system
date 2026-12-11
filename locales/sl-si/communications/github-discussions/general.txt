@@ -1,0 +1,22 @@
+Pozdravite in nam povejte, kaj gradite
+
+Dobrodošli v kategoriji General v razpravah Lily Design System™. Tu je prostor za predstavitve, primere uporabe, mnenja in vse, kar ne sodi v drugo kategorijo.
+
+Začnem jaz. Ime mi je Joel in skrbim za Lily. Projekt je nastal, ker je bil potreben en sam nabor dostopnih, neoblikovanih komponent, ki ga je mogoče uporabiti v katerem koli ogrodju in obleči v katero koli vizualno identiteto, od javne storitve do nadzorne plošče izdelka.
+
+## Vi ste na vrsti
+
+Kaj gradite in zakaj ste si za to ogledali Lily? Dovolj sta en ali dva stavka.
+
+## Kam sodijo druge teme
+
+- **Q&A**: vprašanja o uporabi Lily
+- **Ideas**: predlagane spremembe in nove komponente
+- **Show and tell**: stvari, zgrajene z Lily
+- **Issues**: napake, na https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Prosimo, upoštevajte [kodeks ravnanja](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Hvala za obisk. Na prve komentarje odgovorim osebno.
+
+Lily™ in Lily Design System™ sta blagovni znamki.

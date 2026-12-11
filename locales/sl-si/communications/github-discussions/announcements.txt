@@ -1,0 +1,33 @@
+Dobrodošli v razpravah Lily Design System
+
+Razprave (Discussions) so zdaj odprte za Lily Design System™, brezplačen odprtokodni oblikovalski sistem: neoblikovane, dostopne komponente s semantičnim HTML, ARIA in upravljanjem s tipkovnico, vsaka vizualna odločitev pa je prepuščena vam. Tu lahko postavljate vprašanja, predlagate ideje in delite, kar gradite, ne da bi odprli issue.
+
+## Kaj to pomeni za vas
+
+- Lahko vprašate, kako uporabljati Lily, in dobite odgovor, ki ga bo našla tudi naslednja oseba.
+- Lahko predlagate spremembo, preden kdorkoli napiše kodo, in vidite, kaj o njej mislijo drugi.
+- Lahko pokažete, kaj ste zgradili z Lily, in vidite, kaj so zgradili drugi.
+
+## Kje smo
+
+Lily še ni dosegla različice 1.0. Paketi headless so na npm in NuGet v različicah 0.x, zato pred 1.0 računajte z nezdružljivimi spremembami. Komponente imajo samodejne teste tipkovnice in ARIA, testiranje z bralnikom zaslona pa še ni zabeleženo; [matrika bralnikov zaslona](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) kaže, kaj je še prazno.
+
+## Kam s čim
+
+- **Q&A**: vprašanja o uporabi Lily. Odgovor, ki reši vprašanje, označite kot odgovor.
+- **Ideas**: predlagane spremembe in nove komponente, izhajajoč iz problema, ki ga rešujejo.
+- **Polls**: vprašanja za glasovanje.
+- **Show and tell**: stvari, zgrajene z Lily.
+- **General**: predstavitve in vse drugo.
+- **Issues**: napake in pomanjkljivosti, na https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Varnostne prijave**: zasebno, kot je opisano v [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), nikoli v razpravah.
+
+Vsi tukaj upoštevajo [kodeks ravnanja](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Če želite prispevati, začnite z [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Ena stvar, ki jo lahko naredite zdaj
+
+Spodaj odgovorite z eno stvarjo, ki vam danes preprečuje uporabo Lily. Konkreten ugovor je najkoristnejše, kar lahko daste temu projektu.
+
+Dokumentacija in celoten katalog komponent: https://lilydesignsystem.com/
+
+Lily™ in Lily Design System™ sta blagovni znamki.

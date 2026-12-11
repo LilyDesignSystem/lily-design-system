@@ -1,0 +1,28 @@
+Pokažite nam, kaj ste zgradili z Lily
+
+Ta kategorija je za deljenje tega, kar je nastalo z Lily Design System™: aplikacije, teme, integracije z drugim ogrodjem, vodnika ali poskusa. Dokončano ali ne, tu je dobrodošlo.
+
+## Kako deliti
+
+Kopirajte te naslove v novo razpravo in jih izpolnite.
+
+- **Kaj je to**: en stavek.
+- **Zakaj je nastalo**: dva ali trije stavki.
+- **Nekaj za ogled**: posnetek zaslona, kratek primer kode ali povezava do predstavitve.
+- **Kako preizkusiti**: nekaj korakov ali povezava.
+- **Kaj je bilo težko ali presenetljivo**: ena stvar.
+- **Kaj želite v zameno**: povratne informacije, sodelavce ali primere drugih.
+
+## Moj primer
+
+**Kaj je to**: primeri aplikacij Lily, po ena za vsako ogrodje, od katerih vsaka prikaže vse komponente s popolno slogovno datoteko.
+
+**Zakaj je nastalo**: komponente headless nimajo CSS, zato same po sebi izgledajo kot navaden HTML. Primeri aplikacij pokažejo, kako izgledajo s pravimi slogi, pravo interaktivnostjo in delujočim ogrodjem strani, da lahko Lily ocenite, preden se zanjo odločite.
+
+**Kako preizkusiti**: odprite https://lilydesignsystem.com/examples/ in izberite ogrodje. Vsaka komponenta ima svojo stran z živo predstavitvijo in njeno kodo.
+
+**Kaj je bilo težko**: doseči, da se ista komponenta v devetih ogrodjih vede enako. Izvorna koda vsake aplikacije je v repozitoriju: https://github.com/LilyDesignSystem/lily-design-system
+
+**Kaj prosim v zameno**: pokažite svoje. Vse, kar je zgrajeno z Lily, naj bo še tako majhno, pomaga naslednji osebi videti, kaj je mogoče.
+
+Lily™ in Lily Design System™ sta blagovni znamki.
