@@ -10,7 +10,7 @@ D'Diskussiounen (Discussions) si lo op fir de Lily Design System™, e gratis Op
 
 ## Wou mir stinn
 
-De Lily ass nach virun der Versioun 1.0. D'Headless-Packagë sinn op npm an NuGet a 0.x-Versiounen, rechent also virun 1.0 mat inkompatibelen Ännerungen. D'Komponenten hunn automatiséiert Tastatur- an ARIA-Tester, mee bis elo ass nach keen Test mat engem Screenreader dokumentéiert; d'[Screenreader-Matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) weist, wat nach eidel ass.
+De Lily ass nach virun der Versioun 1.0. D'Headless-Packagë sinn op npm an NuGet a 0.x-Versiounen, rechent Dir also virun 1.0 mat inkompatibelen Ännerungen. D'Komponenten hunn automatiséiert Tastatur- an ARIA-Tester, mee bis elo ass nach keen Test mat engem Screenreader dokumentéiert; d'[Screenreader-Matrix](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) weist, wat nach eidel ass.
 
 ## Wouhi mat wat
 
