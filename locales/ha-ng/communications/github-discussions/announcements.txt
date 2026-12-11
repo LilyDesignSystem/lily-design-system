@@ -1,0 +1,33 @@
+Barka da zuwa Tattaunawar Lily Design System
+
+An buɗe Tattaunawa (Discussions) yanzu don Lily Design System™, tsarin zane kyauta mai buɗaɗɗen tushe: abubuwan haɗawa (components) marasa salo, masu sauƙin amfani ga kowa, tare da HTML mai ma'ana, ARIA, da halayen allon rubutu, kuma an bar muku kowane zaɓi na kamanni. Nan ne wurin yin tambayoyi, gabatar da ra'ayoyi, da nuna abin da kuke ginawa, ba tare da buɗe issue ba.
+
+## Abin da wannan ke nufi a gare ku
+
+- Kuna iya tambayar yadda ake amfani da Lily kuma ku sami amsar da mutum na gaba ma zai iya samu.
+- Kuna iya ba da shawarar sauyi kafin kowa ya rubuta lamba, kuma ku ga abin da wasu ke tunani a kai.
+- Kuna iya nuna abin da kuka gina da Lily, kuma ku ga abin da wasu suka gina.
+
+## Inda muke a yanzu
+
+Lily bai kai sigar 1.0 ba tukuna. Fakitocin headless suna kan npm da NuGet a sigogin 0.x, don haka ku yi tsammanin sauye-sauyen da ka iya karya tsofaffin lambobi kafin 1.0. Abubuwan haɗawa suna da gwaje-gwajen allon rubutu da ARIA na atomatik, amma har yanzu ba a rubuta wani gwaji da mai karanta allo ba; [teburin masu karanta allo](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) yana nuna abin da har yanzu babu komai a ciki.
+
+## Ina za a je don me
+
+- **Q&A**: tambayoyi game da amfani da Lily. Ku yi wa amsar da ta warware tambayar alama a matsayin amsa.
+- **Ideas**: sauye-sauyen da aka gabatar da sababbin abubuwan haɗawa, farawa daga matsalar da suke warwarewa.
+- **Polls**: tambayoyin da aka sa a kada ƙuri'a.
+- **Show and tell**: abubuwan da kuka gina da Lily.
+- **General**: gabatar da kai da duk wani abu.
+- **Issues**: kurakurai da lahani, a https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Rahotannin tsaro**: a asirce, kamar yadda aka bayyana a [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), ba a cikin Tattaunawa ba ko kaɗan.
+
+Kowa a nan yana bin [ƙa'idojin ɗabi'a](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Idan kuna son ba da gudummawa, ku fara da [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Abu ɗaya da za ku yi yanzu
+
+Ku ba da amsa a ƙasa da abu ɗaya da zai hana ku amfani da Lily a yau. Ƙin yarda na musamman shi ne abu mafi amfani da za ku iya ba wannan aikin.
+
+Takardun bayani da cikakken jerin abubuwan haɗawa: https://lilydesignsystem.com/
+
+Lily™ da Lily Design System™ alamomin kasuwanci ne.

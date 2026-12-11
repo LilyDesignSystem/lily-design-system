@@ -1,0 +1,22 @@
+Ku ce sannu kuma ku gaya mana abin da kuke ginawa
+
+Barka da zuwa rukunin General na Tattaunawar Lily Design System™. Nan ne wurin gabatar da kai, misalan amfani, ra'ayoyi, da duk abin da bai dace da wani rukuni ba.
+
+Ni zan fara. Sunana Joel, kuma ni nake kula da Lily. Na fara shi ne saboda ina son rukuni ɗaya na abubuwan haɗawa marasa salo, masu sauƙin amfani ga kowa, waɗanda zan iya amfani da su a kowane tsari (framework) kuma in sa musu kowane kamanni, daga sabis na gwamnati zuwa allon bayanai na wani samfuri.
+
+## Lokacinku ne
+
+Me kuke ginawa, kuma me ya sa kuka duba Lily don shi? Jimla ɗaya ko biyu sun isa.
+
+## Inda sauran batutuwa suke
+
+- **Q&A**: tambayoyi game da amfani da Lily
+- **Ideas**: sauye-sauyen da aka gabatar da sababbin abubuwan haɗawa
+- **Show and tell**: abubuwan da kuka gina da Lily
+- **Issues**: kurakurai, a https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Don Allah ku bi [ƙa'idojin ɗabi'a](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Na gode da ziyarar ku. Ni da kaina zan amsa sharhohin farko.
+
+Lily™ da Lily Design System™ alamomin kasuwanci ne.

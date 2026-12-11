@@ -1,0 +1,57 @@
+Yadda ake yin tambaya game da Lily
+
+Wannan rukunin na tambayoyi ne game da amfani da Lily Design System™. Ku yi tambaya ɗaya a kowace tattaunawa, kuma idan wata amsa ta warware ta, ku yi wa wannan amsar alama a matsayin amsa don mutum na gaba ya same ta.
+
+Kurakurai suna zuwa [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), ba nan ba. Idan Lily ya yi wani abu da takardun bayaninsa suka ce bai kamata ya yi ba, wannan kuskure ne.
+
+## Kafin ku tambaya
+
+- Ku nemi tambaya iri ɗaya a Tattaunawa da Issues.
+- Ku duba shafin abin haɗawar a https://lilydesignsystem.com/components/ don props ɗinsa, halayen allon rubutu, da ARIA.
+
+## Jerin dubawa don tambaya mai kyau
+
+Ku kwafi waɗannan kanun labarai zuwa sabuwar tattaunawa ku cike su.
+
+### Manufa
+
+Me kuke ƙoƙarin yi, a jimla ɗaya?
+
+### Abin da na gwada
+
+Me kuka yi, bisa tsari?
+
+### Abin da ake tsammani
+
+Me kuka yi tsammanin zai faru?
+
+### Abin da ya faru
+
+Me ya faru maimakon haka? Ku liƙa ainihin rubutun kuskuren a cikin akwatin lamba, ba hoton allo ba.
+
+### Muhalli
+
+- Fakitin Lily da sigarsa, misali `@lilydesignsystem/svelte-headless` da sigar da ke cikin lockfile ɗinku
+- Tsari (framework) da sigarsa
+- Burauza da tsarin aiki
+- Mai karanta allo da sigarsa, idan tambayar a kansa take
+
+### Ƙaramin misali
+
+Lamba mafi ƙanƙanta da ke nuna matsalar, a cikin akwatin lamba mai shinge:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Ku cire sirri, alamomin shiga (tokens), da bayanan sirri na mutum daga duk abin da kuka liƙa.
+
+## Don Allah ku sa tambayoyi su zama takamaimai
+
+"Ta yaya zan ba maɓalli mai gunki kawai suna mai sauƙin samu a React?" yana samun amsa. "Taimako" ba ya samu.
+
+Lily™ da Lily Design System™ alamomin kasuwanci ne.

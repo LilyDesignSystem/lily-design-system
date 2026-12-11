@@ -1,0 +1,28 @@
+Ku nuna mana abin da kuka gina da Lily
+
+Wannan rukunin na nuna abin da kuka yi da Lily Design System™ ne: manhaja, jigo, haɗawa da wani tsari, darasi, ko gwaji. An gama ko ba a gama ba, ana maraba da shi a nan.
+
+## Yadda ake nunawa
+
+Ku kwafi waɗannan kanun labarai zuwa sabuwar tattaunawa ku cike su.
+
+- **Mene ne shi**: jimla ɗaya.
+- **Me ya sa kuka yi shi**: jimloli biyu ko uku.
+- **Abin dubawa**: hoton allo, gajeren misalin lamba, ko hanyar haɗi zuwa nuni.
+- **Yadda ake gwada shi**: 'yan matakai, ko hanyar haɗi.
+- **Abin da ya yi wuya ko ya ba da mamaki**: abu ɗaya.
+- **Abin da kuke so a madadin haka**: ra'ayi, masu ba da gudummawa, ko misalan wasu.
+
+## Misalina
+
+**Mene ne shi**: manhajojin misali na Lily, ɗaya ga kowane tsari, kowannensu yana nuna duk abubuwan haɗawa tare da cikakkiyar takardar salo.
+
+**Me ya sa na yi shi**: abubuwan haɗawa na headless ba sa zuwa da CSS, don haka su kaɗai suna kama da HTML mara ado. Manhajojin misali suna nuna yadda suke kama da salo na gaske, mu'amala ta gaske, da tsarin shafi mai aiki, don ku iya tantance Lily kafin ku ɗauke shi.
+
+**Yadda ake gwada shi**: ku buɗe https://lilydesignsystem.com/examples/ ku zaɓi tsari. Kowane abin haɗawa yana da shafinsa tare da nuni kai tsaye da lambarsa.
+
+**Abin da ya yi wuya**: sa abin haɗawa ɗaya ya yi aiki iri ɗaya a cikin tsare-tsare tara. Lambar tushe ta kowace manhaja tana cikin ma'ajiyar: https://github.com/LilyDesignSystem/lily-design-system
+
+**Abin da nake so a madadin haka**: ku nuna naku. Duk abin da aka gina da Lily, komai ƙanƙantarsa, yana taimaka wa mutum na gaba ya ga abin da zai yiwu.
+
+Lily™ da Lily Design System™ alamomin kasuwanci ne.

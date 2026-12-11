@@ -1,0 +1,39 @@
+Yadda ake gabatar da ra'ayi ga Lily
+
+Wannan rukunin na sauye-sauyen da aka gabatar wa Lily Design System™ ne: sabon abin haɗawa, prop da ya ɓace, jigo (theme), mataimaki, ko sauya alkibla. Don Allah ku fara kowane ra'ayi a tattaunawarsa ta daban, kuma ku fara daga matsalar, ba daga mafita ba. Mafita ba tare da matsala ba tana da wuyar tantancewa.
+
+## Yadda ake gabatar da ra'ayi
+
+Ku kwafi waɗannan kanun labarai zuwa sabuwar tattaunawa ku cike su.
+
+### Matsala
+
+Me ke da wuya ko ba zai yiwu ba a yau, ga wa, kuma yaushe? Jimla ɗaya ko biyu.
+
+### Shawara
+
+Me za ku sauya? Gajeren jeri ya isa idan tana da sassa. Idan abin haɗawa ne, wane abin haɗawa na Lily da ke akwai ne ya fi kusa da shi, kuma ta yaya naku ya bambanta?
+
+### Wasu hanyoyi
+
+Me kuke yi a yau maimakon haka, har da rashin yin komai? Shin wani abin haɗawa, haɗin abubuwan haɗawa da ke akwai, ko CSS ɗinku ya riga ya kai ku mafi yawan hanyar?
+
+### Kuɗin da zai ci
+
+Me zai ci? Misali: wani prop da dole a kai shi kowane tsari, sauyin da ke karya tsofaffin lambobi, sabon rubutu da masu amfani za su gani, ko ƙarin abin gwadawa.
+
+### Tambayoyin da ke a buɗe
+
+Me kuke so masu karatu su gaya muku? Misali: "Shin wannan zai warware matsalarku?"
+
+## Abin da Lily ba zai ɗauka ba
+
+Wasu abubuwa suna wajen iyaka da gangan: takardun salo, haruffa, ko gumaka da aka haɗa a cikin abubuwan haɗawa na headless; dogaro kan tsarin CSS; ɗauko bayanai, hanyoyin shafi (routing), ko adana bayanai; da rubutun Turanci da aka kafe a cikin lamba. Ra'ayoyin da ke buƙatar ɗaya daga cikin waɗannan da wuya a karɓe su, amma ra'ayin da ke warware matsala ɗaya ta wata hanya ana maraba da shi.
+
+## Abin da ke faruwa daga baya
+
+Ana karanta kowane ra'ayi. Ra'ayin da aka karɓa yana zama aiki mai lamba a [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) ko issue, tare da hanyar haɗi daga tattaunawar. Wallafa ra'ayi ba alƙawari ba ne cewa za a gina shi.
+
+Idan kuna son amsa ɗaya daga cikin tambayoyin zane da ke a buɗe da Lily ke da su, ku duba [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ da Lily Design System™ alamomin kasuwanci ne.
