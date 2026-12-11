@@ -1,0 +1,28 @@
+Visa oss vad du har byggt med Lily
+
+Den här kategorin är till för att dela det du har gjort med Lily Design System™: en app, ett tema, en integration med ett annat ramverk, en guide eller ett experiment. Färdigt eller inte, det är välkommet här.
+
+## Så delar du
+
+Kopiera de här rubrikerna till en ny diskussion och fyll i dem.
+
+- **Vad det är**: en mening.
+- **Varför du gjorde det**: två eller tre meningar.
+- **Något att titta på**: en skärmbild, ett kort kodexempel eller en länk till en demo.
+- **Så provar man det**: några steg, eller en länk.
+- **Vad som var svårt eller överraskande**: en sak.
+- **Vad du vill ha tillbaka**: återkoppling, bidragsgivare eller andras exempel.
+
+## Mitt exempel
+
+**Vad det är**: Lilys exempelappar, en per ramverk, som var och en visar alla komponenter med en komplett stilmall.
+
+**Varför jag gjorde det**: headless-komponenterna levereras utan CSS, så på egen hand ser de ut som vanlig HTML. Exempelapparna visar hur de ser ut med riktig styling, riktig interaktivitet och ett fungerande sidskal, så att du kan bedöma Lily innan du bestämmer dig.
+
+**Så provar man det**: öppna https://lilydesignsystem.com/examples/ och välj ett ramverk. Varje komponent har en egen sida med en livedemo och dess markup.
+
+**Vad som var svårt**: att få samma komponent att bete sig likadant i nio ramverk. Källkoden till varje app finns i repositoriet: https://github.com/LilyDesignSystem/lily-design-system
+
+**Vad jag vill ha tillbaka**: visa ditt. Allt som byggs med Lily, hur litet det än är, hjälper nästa person att se vad som är möjligt.
+
+Lily™ och Lily Design System™ är varumärken.

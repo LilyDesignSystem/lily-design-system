@@ -1,0 +1,17 @@
+Vad vill du ha mer av i Lily?
+
+Den här omröstningen hjälper till att avgöra vilka funktioner som tas fram först. Resultatet är rådgivande: arbetet börjar med alternativet som fått flest röster, om inte kommentarerna ger ett starkt skäl att göra annorlunda. Det finns inget slutdatum; den första testomgången använder resultatet som det ser ut när den börjar.
+
+Rösta på det enda alternativ du själv använder mest, eller som de flesta av dina användare använder. Om du kan, berätta varför i en kommentar: om du själv använder en skärmläsare, testar med en, eller vet det från dina användares data.
+
+Vad vill du ha mer av i Lily?
+
+Alternativ:
+
+- Funktioner, till exempel nya komponenter
+- Plattformar, till exempel nya system utöver React, Vue, Svelte m.fl.
+- Tillgänglighet, till exempel ARIA, användbarhet, skäliga anpassningar m.m.
+- Språk och regioner, till exempel fler språk och geografiska regioner
+- Teman, till exempel fler färgval
+- Exempel
+- Guider

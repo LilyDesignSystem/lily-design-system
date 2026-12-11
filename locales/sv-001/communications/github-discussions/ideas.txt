@@ -1,0 +1,39 @@
+Så föreslår du en idé för Lily
+
+Den här kategorin är för förslag på ändringar i Lily Design System™: en ny komponent, en saknad prop, ett tema, en hjälpare eller en ny riktning. Starta varje idé i en egen diskussion och utgå från problemet, inte lösningen. En lösning utan problem är svår att bedöma.
+
+## Så föreslår du en idé
+
+Kopiera de här rubrikerna till en ny diskussion och fyll i dem.
+
+### Problem
+
+Vad är svårt eller omöjligt i dag, för vem och när? En eller två meningar.
+
+### Förslag
+
+Vad skulle du ändra? En kort lista går bra om förslaget har flera delar. Om det är en komponent: vilken befintlig Lily-komponent ligger närmast, och hur skiljer sig din?
+
+### Alternativ
+
+Vad gör du i dag i stället, även om det är ingenting? Tar en annan komponent, en kombination av befintliga komponenter eller din egen CSS dig redan större delen av vägen?
+
+### Kostnader
+
+Vad skulle det kosta? Till exempel: ännu en prop som måste föras över till varje ramverk, en ändring som bryter bakåtkompatibiliteten, en ny text som användarna ser, eller mer att testa.
+
+### Öppna frågor
+
+Vad vill du att läsarna ska berätta? Till exempel: ”Skulle det här lösa ditt fall?”
+
+## Vad Lily inte tar på sig
+
+Vissa saker ligger medvetet utanför ramarna: medföljande stilmallar, typsnitt eller ikoner i headless-komponenterna; beroende av ett CSS-ramverk; datahämtning, routning eller lagring; och hårdkodad engelsk text. Idéer som kräver något av detta blir troligen inte antagna, men en idé som löser samma problem på ett annat sätt är välkommen.
+
+## Vad som händer sedan
+
+Varje idé läses. En antagen idé blir en numrerad uppgift i [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) eller ett issue, länkat från diskussionen. Att publicera en idé är inget löfte om att den byggs.
+
+Om du vill svara på någon av de öppna designfrågor som Lily redan har, se [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ och Lily Design System™ är varumärken.

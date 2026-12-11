@@ -1,0 +1,57 @@
+Så ställer du en fråga om Lily
+
+Den här kategorin är för frågor om hur man använder Lily Design System™. Ställ en fråga per diskussion, och när ett svar löser den, markera det som svaret så att nästa person kan hitta det.
+
+Buggar hör hemma i [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues), inte här. Om Lily gör något som dokumentationen säger att den inte ska göra, är det en bugg.
+
+## Innan du frågar
+
+- Sök efter samma fråga i diskussionerna och i Issues.
+- Läs komponentens sida på https://lilydesignsystem.com/components/ om dess props, tangentbordsbeteende och ARIA.
+
+## Checklista för en bra fråga
+
+Kopiera de här rubrikerna till en ny diskussion och fyll i dem.
+
+### Mål
+
+Vad försöker du göra, i en mening?
+
+### Vad jag har provat
+
+Vad gjorde du, i ordning?
+
+### Förväntat
+
+Vad förväntade du dig skulle hända?
+
+### Faktiskt
+
+Vad hände i stället? Klistra in den exakta feltexten i ett kodblock, inte som skärmbild.
+
+### Miljö
+
+- Lily-paket och version, till exempel `@lilydesignsystem/svelte-headless` och versionen i din lockfile
+- Ramverk och version
+- Webbläsare och operativsystem
+- Skärmläsare och version, om frågan gäller en sådan
+
+### Minimalt exempel
+
+Den minsta kod som visar problemet, i ett avgränsat kodblock:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Ta bort hemligheter, tokens och personuppgifter från allt du klistrar in.
+
+## Ställ gärna konkreta frågor
+
+”Hur ger jag en knapp med bara en ikon ett tillgängligt namn i React?” får ett svar. ”Hjälp” gör det inte.
+
+Lily™ och Lily Design System™ är varumärken.

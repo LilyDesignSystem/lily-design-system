@@ -1,0 +1,33 @@
+Välkommen till Lily Design Systems diskussioner
+
+Diskussionerna (Discussions) är nu öppna för Lily Design System™, ett kostnadsfritt designsystem med öppen källkod: ostylade, tillgängliga komponenter med semantisk HTML, ARIA och tangentbordsbeteende, där varje visuellt beslut lämnas åt dig. Här kan du ställa frågor, föreslå idéer och visa vad du bygger, utan att öppna ett issue.
+
+## Vad det betyder för dig
+
+- Du kan fråga hur man använder Lily och få ett svar som nästa person också kan hitta.
+- Du kan föreslå en ändring innan någon skriver kod och se vad andra tycker om den.
+- Du kan visa vad du har byggt med Lily och se vad andra har byggt.
+
+## Var vi står
+
+Lily är ännu inte i version 1.0. Headless-paketen finns på npm och NuGet i 0.x-versioner, så räkna med ändringar som bryter bakåtkompatibiliteten före 1.0. Komponenterna har automatiska tangentbords- och ARIA-tester, men ingen testning med skärmläsare har dokumenterats ännu; [skärmläsarmatrisen](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) visar vad som fortfarande är tomt.
+
+## Vart du vänder dig med vad
+
+- **Q&A**: frågor om hur man använder Lily. Markera svaret som löser frågan som svaret.
+- **Ideas**: förslag på ändringar och nya komponenter, med utgångspunkt i problemet de löser.
+- **Polls**: frågor som går till omröstning.
+- **Show and tell**: saker du har byggt med Lily.
+- **General**: presentationer och allt annat.
+- **Issues**: buggar och brister, på https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Säkerhetsrapporter**: privat, enligt [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md), aldrig i diskussionerna.
+
+Alla här följer [uppförandekoden](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Om du vill bidra, börja med [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## En sak att göra nu
+
+Svara nedan med den enda sak som i dag hindrar dig från att börja använda Lily. En konkret invändning är det mest användbara du kan ge det här projektet.
+
+Dokumentation och hela komponentkatalogen: https://lilydesignsystem.com/
+
+Lily™ och Lily Design System™ är varumärken.
