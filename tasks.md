@@ -3595,7 +3595,9 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       (2026-12-11): `lily-design-system-react-headless/ssr-tests/render.ssr.tsx` (`pnpm run test:ssr`) renders all 486
       with `react-dom/server` in plain Node, seven with their required props; all pass, and the same planted read fails
       it. Left: hydrate each in a browser and assert no mismatch (Svelte, then React's `hydrateRoot`), then the other
-      catalogs with a server render (Vue, Solid, Angular).
+      catalogs with a server render (Solid, Angular). Vue's is done (2026-12-11): `ssr-tests/render.ssr.ts` renders all 486
+      with `vue/server-renderer`, four with their required props, a render error failing the test; all pass, and the
+      planted read fails it.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
