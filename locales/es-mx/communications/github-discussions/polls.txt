@@ -1,0 +1,17 @@
+¿De qué quieres más en Lily?
+
+Esta encuesta ayuda a decidir qué funciones se crean primero. El resultado es orientativo: se empezará por la opción más votada, salvo que los comentarios den una razón de peso para hacer otra cosa. No hay fecha de cierre; la primera ronda de pruebas usará el resultado tal como esté cuando empiece.
+
+Vota por la opción que más usas o que más usan tus usuarios. Si puedes, explica por qué en un comentario: si usas un lector de pantalla, si haces pruebas con uno o si lo sabes por los datos de tus usuarios.
+
+¿De qué quieres más en Lily?
+
+Opciones:
+
+- Funciones, como componentes nuevos
+- Plataformas, como sistemas nuevos además de React, Vue, Svelte, etc.
+- Accesibilidad, como ARIA, usabilidad, ajustes razonables, etc.
+- Configuraciones regionales, como más idiomas y regiones geográficas
+- Temas, como más opciones de color
+- Ejemplos
+- Tutoriales

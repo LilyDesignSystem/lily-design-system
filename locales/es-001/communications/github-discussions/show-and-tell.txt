@@ -1,0 +1,28 @@
+Muéstranos lo que has construido con Lily
+
+Esta categoría es para compartir lo que has hecho con Lily Design System™: una aplicación, un tema, una integración con otro framework, un tutorial o un experimento. Esté terminado o no, aquí es bienvenido.
+
+## Cómo compartir
+
+Copia estos encabezados en una discusión nueva y complétalos.
+
+- **Qué es**: una frase.
+- **Por qué lo hiciste**: dos o tres frases.
+- **Algo que ver**: una captura de pantalla, un fragmento de código corto o un enlace a una demo.
+- **Cómo probarlo**: unos pocos pasos o un enlace.
+- **Qué fue difícil o sorprendente**: una cosa.
+- **Qué te gustaría a cambio**: comentarios, colaboradores o ejemplos de otras personas.
+
+## Mi ejemplo
+
+**Qué es**: las aplicaciones de ejemplo de Lily, una por framework, cada una con todos los componentes y una hoja de estilos completa.
+
+**Por qué lo hice**: los componentes headless no incluyen CSS, así que por sí solos parecen HTML simple. Las aplicaciones de ejemplo muestran cómo se ven con estilos reales, interactividad real y una estructura de página que funciona, para que puedas valorar Lily antes de comprometerte con él.
+
+**Cómo probarlo**: abre https://lilydesignsystem.com/examples/ y elige un framework. Cada componente tiene su propia página con una demo en vivo y su marcado.
+
+**Qué fue difícil**: conseguir que el mismo componente se comporte igual en nueve frameworks. El código fuente de cada aplicación está en el repositorio: https://github.com/LilyDesignSystem/lily-design-system
+
+**Qué me gustaría a cambio**: muéstranos lo tuyo. Cualquier cosa construida con Lily, por pequeña que sea, ayuda a la siguiente persona a ver lo que es posible.
+
+Lily™ y Lily Design System™ son marcas comerciales.
