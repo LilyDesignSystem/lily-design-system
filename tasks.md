@@ -3591,8 +3591,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
 - [ ] **P75-T3 Server-render and hydration tests.** Progress 2026-12-11: Svelte server render is done.
       `lily-design-system-svelte-headless/ssr-tests/render.ssr.ts` (`pnpm run test:ssr`, run by `bin/ci`'s unit job) renders
       all 486 components with `svelte/server` in plain Node, with no props except for the six that cannot render without
-      one; all pass, and a planted `window` read at the top of `Badge` fails it. Left: hydrate each in a browser and
-      assert no mismatch; then React (`renderToString`, `hydrateRoot`), then the other catalogs with a server render.
+      one; all pass, and a planted `window` read at the top of `Badge` fails it. React's server render is done too
+      (2026-12-11): `lily-design-system-react-headless/ssr-tests/render.ssr.tsx` (`pnpm run test:ssr`) renders all 486
+      with `react-dom/server` in plain Node, seven with their required props; all pass, and the same planted read fails
+      it. Left: hydrate each in a browser and assert no mismatch (Svelte, then React's `hydrateRoot`), then the other
+      catalogs with a server render (Vue, Solid, Angular).
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
