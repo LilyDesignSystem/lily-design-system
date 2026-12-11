@@ -757,6 +757,17 @@ tabs. English default labels, a shipped stylesheet and a spreadsheet component a
 
 Status (2026-12-11): researched; nothing built.
 
+## Phase 81 — Lessons from svelte-board (2026-12-11)
+
+A review of svelte-board, a young MIT kanban board for Svelte built on svelte-draw's store. Lily's `kanban-board` is far
+ahead of it (move menu, reorder, drop positions, WIP limits, swimlanes, undo, virtualization, ten frameworks). The
+lessons are its gaps: moving a card by touch, where a card landed in a cross-column announcement, focus and drops around a
+collapsed column, scrolling while dragging, and order keys that survive two editors. Arrow-key carrying, English default
+words and a shipped stylesheet are declined. Findings: [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md).
+Tasks: [tasks.md](tasks.md#phase-81--lessons-from-svelte-board-2026-12-11).
+
+Status (2026-12-11): researched; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

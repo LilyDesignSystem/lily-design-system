@@ -3751,3 +3751,22 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       context.
 - [ ] **P80-T8 Say when a data grid is not a spreadsheet.** A "When not to use" line in every port's data-grid README: for
       ranges, formulas across cells and inserted rows, use a spreadsheet library. Verify: the line in all ten READMEs.
+
+## Phase 81 — Lessons from svelte-board (2026-12-11)
+
+From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priority order. Nothing built yet.
+
+- [ ] **P81-T1 Moving a card by touch.** A SvelteKit Playwright test with touch emulation (Chromium mobile, WebKit) moves
+      a card. Where native drag fails, add a long-press pointer drag or require `labels.moveButton` (docs and a dev warning)
+      whenever the board is not read-only; record the decision in the kanban-board spec. Verify: the touch test, or the
+      warning in a test.
+- [ ] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
+      `reorderAnnouncement` has, in every port. Verify: a test per port reads the position after a drop on a card in
+      another column.
+- [ ] **P81-T3 Focus and drops around a collapsed column.** Specify that collapsing the focused card's column moves focus
+      to its toggle, and whether a collapsed column takes a drop at its end or is `data-drop-blocked`. Verify: a test per
+      port collapses that column by keyboard and asserts focus on the toggle.
+- [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
+      `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
+- [ ] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an
+      integer index, when several people edit a board. Verify: the line in all ten READMEs.
