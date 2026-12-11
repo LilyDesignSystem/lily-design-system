@@ -41,7 +41,7 @@ public class TimerButtonTests : TestContext
     {
         var fired = 0;
         var cut = RenderComponent<TimerButton>(p => p.Add(x => x.Label, "Continue").Add(x => x.Duration, 1).Add(x => x.OnClick, () => fired++));
-        cut.WaitForAssertion(() => Assert.Equal(1, fired), TimeSpan.FromSeconds(3));
+        cut.WaitForAssertion(() => Assert.Equal(1, fired));
         Assert.Equal("0", cut.Find("button").GetAttribute("data-remaining-seconds"));
         Thread.Sleep(600);
         Assert.Equal(1, fired);

@@ -188,7 +188,9 @@ headless_one() {
     bin/check-tree-shaking "$dir" || return 1
     cd "$dir" && pnpm exec vitest run || return 1
     # Component tests in a real browser, in the catalogs that have them (tasks.md P75-T1). Needs Playwright's Chromium.
-    if grep -q '"test:browser"' package.json; then pnpm run test:browser; fi
+    if grep -q '"test:browser"' package.json; then pnpm run test:browser || return 1; fi
+    # Server rendering in plain Node (tasks.md P75-T3), where a package has it.
+    if grep -q '"test:ssr"' package.json; then pnpm run test:ssr; fi
 }
 
 job_headless() {

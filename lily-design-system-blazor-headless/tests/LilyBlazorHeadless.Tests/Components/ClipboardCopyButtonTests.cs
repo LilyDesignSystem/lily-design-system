@@ -39,7 +39,7 @@ public class ClipboardCopyButtonTests : TestContext
         cut.Find("button").Click();
         cut.WaitForAssertion(() => Assert.Equal("true", cut.Find("button").GetAttribute("data-copied")));
         Assert.Equal(1, success);
-        cut.WaitForAssertion(() => Assert.Equal("false", cut.Find("button").GetAttribute("data-copied")), TimeSpan.FromSeconds(4));
+        cut.WaitForAssertion(() => Assert.Equal("false", cut.Find("button").GetAttribute("data-copied")));
     }
 
     [Fact]

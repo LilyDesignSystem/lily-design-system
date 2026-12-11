@@ -83,6 +83,6 @@ public class CharacterCounterTests : TestContext
             cut.SetParametersAndRender(p => p.Add(x => x.Count, count));
         Assert.Equal("3 / 10", cut.Find(".character-counter-text").TextContent);
         Assert.Equal("0 / 10", cut.Find(".character-counter-status").TextContent);
-        cut.WaitForAssertion(() => Assert.Equal("3 / 10", cut.Find(".character-counter-status").TextContent), TimeSpan.FromSeconds(2));
+        cut.WaitForAssertion(() => Assert.Equal("3 / 10", cut.Find(".character-counter-status").TextContent));
     }
 }

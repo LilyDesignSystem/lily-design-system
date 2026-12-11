@@ -10,6 +10,7 @@
     "prepublishOnly": "node build.mjs",
     "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:ssr": "vitest run --config vitest.ssr.config.ts",
     "benchmark:render": "vitest run --config vitest.render-bench.config.ts",
     "test:ui": "vitest --ui",
     "test:watch": "vitest",

@@ -3550,6 +3550,12 @@ that a version bump should not.
       `TextAreaInputWithCharacterCounterTests.Typing_is_announced_once_after_the_pause` (twice), and 30-second timeouts in
       Firefox in the Nunjucks app's `rail-nav` and `component-pages` specs, the Blazor app's accessibility spec and the
       SvelteKit app's responsive spec. Each passed when its job ran alone. A test that waits on a real timer is the cause.
+      Progress 2026-12-11: the bUnit tests no longer name two-to-four-second limits; `TestWait.cs` sets bUnit's default
+      wait to 30 seconds for the whole test assembly (a wait returns as soon as its assertion holds), and
+      `TestWaitTests` pins it. Left: the WebKit scroll race and the Playwright 30-second timeouts. Both recurred on
+      2026-12-11 in the SvelteKit app's smoke job, on changes that touch neither: the axe scan of `/components/select`
+      timed out at 30 s in Firefox (load average about 50), and on a rerun alone the `clinical-reflow` WebKit test failed
+      again (`scrollLeft` stayed 0). The WebKit one now fails about one run in three; fix it next.
 - [x] **P74-T4 The docs site type-checks, and CI checks it.** `pnpm run check` in `lilydesignsystem.github.io` reported one
       error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
       all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse
@@ -3572,9 +3578,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
       focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
       `dropdown-menu`, `context-menu` and `dialog`.
-- [ ] **P75-T3 Server-render and hydration tests.** Generate one test per Svelte headless component: render with
-      `svelte/server`, hydrate, assert no mismatch and no browser API at module load; then React (`renderToString`,
-      `hydrateRoot`). Verify: a planted `window` read at module top fails it.
+- [ ] **P75-T3 Server-render and hydration tests.** Progress 2026-12-11: Svelte server render is done.
+      `lily-design-system-svelte-headless/ssr-tests/render.ssr.ts` (`pnpm run test:ssr`, run by `bin/ci`'s unit job) renders
+      all 486 components with `svelte/server` in plain Node, with no props except for the six that cannot render without
+      one; all pass, and a planted `window` read at the top of `Badge` fails it. Left: hydrate each in a browser and
+      assert no mismatch; then React (`renderToString`, `hydrateRoot`), then the other catalogs with a server render.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.

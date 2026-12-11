@@ -157,7 +157,7 @@ public class ComboboxTests : TestContext
             .Add(x => x.ResultsLabel, n => $"{n} matches"));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
         cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, 2));
-        cut.WaitForAssertion(() => Assert.Equal("2 matches", cut.Find("[role=status]").TextContent), TimeSpan.FromSeconds(2));
+        cut.WaitForAssertion(() => Assert.Equal("2 matches", cut.Find("[role=status]").TextContent));
         // Closing clears it at once.
         cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
         Assert.Equal("", cut.Find("[role=status]").TextContent);

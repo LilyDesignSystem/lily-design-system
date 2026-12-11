@@ -7,6 +7,8 @@
     "components/**/*.svelte",
     "type-tests/**/*.ts",
     "browser-tests/**/*.ts",
+    "ssr-tests/**/*.ts",
+    "vitest.ssr.config.ts",
     "browser-tests/**/*.svelte",
     "vitest.browser.config.ts"
   ],

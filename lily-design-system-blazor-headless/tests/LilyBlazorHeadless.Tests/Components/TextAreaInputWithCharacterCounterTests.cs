@@ -58,6 +58,6 @@ public class TextAreaInputWithCharacterCounterTests : TestContext
             cut.SetParametersAndRender(p => p.Add(x => x.Value, text));
         Assert.Equal("3/10", cut.Find("span [aria-hidden=true]").TextContent);
         Assert.Equal("0/10", cut.Find("[role=status]").TextContent);
-        cut.WaitForAssertion(() => Assert.Equal("3/10", cut.Find("[role=status]").TextContent), TimeSpan.FromSeconds(2));
+        cut.WaitForAssertion(() => Assert.Equal("3/10", cut.Find("[role=status]").TextContent));
     }
 }
