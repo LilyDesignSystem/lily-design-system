@@ -1,0 +1,17 @@
+Mitä haluaisit Lilyyn lisää?
+
+Tämä kysely auttaa päättämään, mitkä ominaisuudet tehdään ensin. Tulos on suuntaa antava: työ aloitetaan eniten ääniä saaneesta vaihtoehdosta, ellei kommenteissa esitetä painavaa syytä toimia toisin. Kyselyllä ei ole päättymispäivää; ensimmäinen testauskierros käyttää tulosta sellaisena kuin se on kierroksen alkaessa.
+
+Äänestä sitä yhtä vaihtoehtoa, jota itse käytät eniten tai jota useimmat käyttäjäsi käyttävät. Jos voit, kerro kommentissa miksi: käytätkö itse ruudunlukijaa, testaatko sillä vai tiedätkö asian käyttäjiesi tiedoista.
+
+Mitä haluaisit Lilyyn lisää?
+
+Vaihtoehdot:
+
+- Ominaisuuksia, kuten uusia komponentteja
+- Alustoja, kuten uusia järjestelmiä Reactin, Vuen, Svelten ym. lisäksi
+- Saavutettavuutta, kuten ARIA, käytettävyys, kohtuulliset mukautukset ym.
+- Kieliä ja alueita, kuten lisää kieliä ja maantieteellisiä alueita
+- Teemoja, kuten lisää värivaihtoehtoja
+- Esimerkkejä
+- Opetusohjelmia

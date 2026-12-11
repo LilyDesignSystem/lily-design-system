@@ -1,0 +1,28 @@
+Näytä meille, mitä olet rakentanut Lilyllä
+
+Tämä kategoria on sen jakamiseen, mitä olet tehnyt Lily Design System™ -järjestelmällä: sovellus, teema, integraatio toiseen sovelluskehykseen, opetusohjelma tai kokeilu. Valmis tai ei, se on täällä tervetullut.
+
+## Näin jaat
+
+Kopioi nämä otsikot uuteen keskusteluun ja täytä ne.
+
+- **Mikä se on**: yksi lause.
+- **Miksi teit sen**: kaksi tai kolme lausetta.
+- **Jotain katsottavaa**: kuvakaappaus, lyhyt koodiesimerkki tai linkki demoon.
+- **Miten sitä voi kokeilla**: muutama vaihe tai linkki.
+- **Mikä oli vaikeaa tai yllättävää**: yksi asia.
+- **Mitä toivoisit vastineeksi**: palautetta, osallistujia tai muiden esimerkkejä.
+
+## Oma esimerkkini
+
+**Mikä se on**: Lilyn esimerkkisovellukset, yksi kutakin sovelluskehystä kohden, joista jokainen näyttää kaikki komponentit täydellisen tyylitiedoston kanssa.
+
+**Miksi tein sen**: headless-komponenttien mukana ei tule CSS:ää, joten yksinään ne näyttävät tavalliselta HTML:ltä. Esimerkkisovellukset näyttävät, miltä ne näyttävät oikeilla tyyleillä, oikealla vuorovaikutuksella ja toimivalla sivurungolla, jotta voit arvioida Lilyä ennen kuin sitoudut siihen.
+
+**Miten sitä voi kokeilla**: avaa https://lilydesignsystem.com/examples/ ja valitse sovelluskehys. Jokaisella komponentilla on oma sivunsa, jossa on live-demo ja sen merkintäkoodi.
+
+**Mikä oli vaikeaa**: saada sama komponentti käyttäytymään samalla tavalla yhdeksässä sovelluskehyksessä. Jokaisen sovelluksen lähdekoodi on repositoriossa: https://github.com/LilyDesignSystem/lily-design-system
+
+**Mitä toivoisin vastineeksi**: näytä omasi. Kaikki Lilyllä rakennettu, oli se kuinka pieni tahansa, auttaa seuraavaa näkemään, mikä on mahdollista.
+
+Lily™ ja Lily Design System™ ovat tavaramerkkejä.

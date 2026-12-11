@@ -1,0 +1,57 @@
+Näin kysyt Lilystä
+
+Tämä kategoria on Lily Design System™ -järjestelmän käyttöä koskeville kysymyksille. Kysy yksi kysymys keskustelua kohden, ja kun jokin vastaus ratkaisee sen, merkitse se vastaukseksi, jotta seuraava kysyjä löytää sen.
+
+Bugit kuuluvat [Issues](https://github.com/LilyDesignSystem/lily-design-system/issues)-osioon, eivät tänne. Jos Lily tekee jotakin, mitä sen dokumentaation mukaan ei pitäisi, se on bugi.
+
+## Ennen kuin kysyt
+
+- Hae samaa kysymystä keskusteluista ja Issues-osiosta.
+- Katso komponentin sivu osoitteessa https://lilydesignsystem.com/components/, jossa ovat sen propit, näppäimistökäyttö ja ARIA.
+
+## Hyvän kysymyksen tarkistuslista
+
+Kopioi nämä otsikot uuteen keskusteluun ja täytä ne.
+
+### Tavoite
+
+Mitä yrität tehdä, yhdellä lauseella?
+
+### Mitä kokeilin
+
+Mitä teit, järjestyksessä?
+
+### Odotettu tulos
+
+Mitä odotit tapahtuvan?
+
+### Todellinen tulos
+
+Mitä tapahtui sen sijaan? Liitä virheilmoituksen tarkka teksti koodilohkoon, älä kuvakaappauksena.
+
+### Ympäristö
+
+- Lily-paketti ja versio, esimerkiksi `@lilydesignsystem/svelte-headless` ja lockfile-tiedostosi versio
+- Sovelluskehys ja versio
+- Selain ja käyttöjärjestelmä
+- Ruudunlukija ja versio, jos kysymys koskee sitä
+
+### Minimiesimerkki
+
+Pienin koodi, joka näyttää ongelman, rajatussa koodilohkossa:
+
+```svelte
+<script>
+  import { BreadcrumbNav } from "@lilydesignsystem/svelte-headless";
+</script>
+
+<BreadcrumbNav label="Breadcrumb">...</BreadcrumbNav>
+```
+
+Poista salaisuudet, tunnisteet (tokenit) ja henkilötiedot kaikesta, mitä liität.
+
+## Kysy mahdollisimman tarkasti
+
+”Miten annan Reactissa pelkän kuvakkeen sisältävälle painikkeelle saavutettavan nimen?” saa vastauksen. ”Apua” ei saa.
+
+Lily™ ja Lily Design System™ ovat tavaramerkkejä.

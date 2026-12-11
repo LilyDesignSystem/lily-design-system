@@ -1,0 +1,33 @@
+Tervetuloa Lily Design Systemin keskusteluihin
+
+Keskustelut (Discussions) ovat nyt auki Lily Design System™ -järjestelmälle. Se on ilmainen avoimen lähdekoodin designjärjestelmä: tyylittömiä, saavutettavia komponentteja, joissa on semanttinen HTML, ARIA ja näppäimistökäyttö, ja jokainen visuaalinen päätös jätetään sinulle. Täällä voit kysyä, ehdottaa ideoita ja jakaa sitä, mitä rakennat, ilman että sinun tarvitsee avata issueta.
+
+## Mitä tämä tarkoittaa sinulle
+
+- Voit kysyä, miten Lilyä käytetään, ja saada vastauksen, jonka seuraavakin kysyjä löytää.
+- Voit ehdottaa muutosta ennen kuin kukaan kirjoittaa koodia, ja nähdä, mitä muut siitä ajattelevat.
+- Voit näyttää, mitä olet rakentanut Lilyllä, ja nähdä, mitä muut ovat rakentaneet.
+
+## Missä mennään
+
+Lily on vielä ennen versiota 1.0. Headless-paketit ovat npm:ssä ja NuGetissa 0.x-versioina, joten varaudu yhteensopivuutta rikkoviin muutoksiin ennen versiota 1.0. Komponenteilla on automaattiset näppäimistö- ja ARIA-testit, mutta ruudunlukijalla tehtyä testausta ei ole vielä kirjattu; [ruudunlukijamatriisi](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/screen-reader-matrix.md) näyttää, mikä on vielä tyhjänä.
+
+## Minne mitäkin varten
+
+- **Q&A**: kysymykset Lilyn käytöstä. Merkitse kysymyksen ratkaissut vastaus vastaukseksi.
+- **Ideas**: muutosehdotukset ja uudet komponentit, lähtien ongelmasta, jonka ne ratkaisevat.
+- **Polls**: äänestykseen asetetut kysymykset.
+- **Show and tell**: asiat, jotka olet rakentanut Lilyllä.
+- **General**: esittäytymiset ja kaikki muu.
+- **Issues**: bugit ja viat, osoitteessa https://github.com/LilyDesignSystem/lily-design-system/issues
+- **Tietoturvailmoitukset**: yksityisesti, kuten [SECURITY.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/SECURITY.md) kuvaa, ei koskaan keskusteluissa.
+
+Kaikki täällä noudattavat [toimintaohjeita](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md). Jos haluat osallistua, aloita tiedostosta [CONTRIBUTING.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CONTRIBUTING.md).
+
+## Yksi asia, jonka voit tehdä nyt
+
+Vastaa alle sillä yhdellä asialla, joka tänään estää sinua ottamasta Lilyä käyttöön. Konkreettinen vastaväite on hyödyllisintä, mitä voit tälle projektille antaa.
+
+Dokumentaatio ja koko komponenttiluettelo: https://lilydesignsystem.com/
+
+Lily™ ja Lily Design System™ ovat tavaramerkkejä.

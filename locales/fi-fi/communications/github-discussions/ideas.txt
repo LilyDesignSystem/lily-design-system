@@ -1,0 +1,39 @@
+Näin ehdotat ideaa Lilylle
+
+Tämä kategoria on Lily Design System™ -järjestelmään ehdotettuja muutoksia varten: uusi komponentti, puuttuva prop, teema, apupaketti tai suunnanmuutos. Aloita jokainen idea omassa keskustelussaan ja lähde liikkeelle ongelmasta, älä ratkaisusta. Ratkaisua ilman ongelmaa on vaikea arvioida.
+
+## Näin ehdotat ideaa
+
+Kopioi nämä otsikot uuteen keskusteluun ja täytä ne.
+
+### Ongelma
+
+Mikä on tänään vaikeaa tai mahdotonta, kenelle ja milloin? Yksi tai kaksi lausetta.
+
+### Ehdotus
+
+Mitä muuttaisit? Lyhyt luettelo käy, jos ehdotuksessa on osia. Jos kyse on komponentista, mikä olemassa oleva Lily-komponentti on sitä lähimpänä, ja miten omasi eroaa siitä?
+
+### Vaihtoehdot
+
+Mitä teet tänään sen sijaan, myös jos et mitään? Viekö jokin toinen komponentti, olemassa olevien komponenttien yhdistelmä tai oma CSS:si sinut jo suurimman osan matkasta?
+
+### Kustannukset
+
+Mitä se maksaisi? Esimerkiksi: uusi prop, joka pitää siirtää jokaiseen sovelluskehykseen, yhteensopivuuden rikkova muutos, uusi käyttäjille näkyvä teksti tai lisää testattavaa.
+
+### Avoimet kysymykset
+
+Mitä haluat lukijoiden kertovan sinulle? Esimerkiksi: ”Ratkaisisiko tämä sinun tapauksesi?”
+
+## Mitä Lily ei ota hoitaakseen
+
+Jotkin asiat ovat tarkoituksella rajauksen ulkopuolella: mukana toimitetut tyylitiedostot, fontit tai kuvakkeet headless-komponenteissa; riippuvuus CSS-kehyksestä; tietojen haku, reititys tai tallennus; ja koodiin kovakoodattu englanninkielinen teksti. Ideoita, jotka tarvitsevat jotakin näistä, tuskin hyväksytään, mutta idea, joka ratkaisee saman ongelman toisin, on tervetullut.
+
+## Mitä seuraavaksi tapahtuu
+
+Jokainen idea luetaan. Hyväksytystä ideasta tulee numeroitu tehtävä tiedostoon [tasks.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/tasks.md) tai issue, johon keskustelusta linkitetään. Idean julkaiseminen ei ole lupaus sen toteuttamisesta.
+
+Jos haluat vastata johonkin Lilyn jo olemassa olevista avoimista suunnittelukysymyksistä, katso [RFC.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/RFC.md).
+
+Lily™ ja Lily Design System™ ovat tavaramerkkejä.

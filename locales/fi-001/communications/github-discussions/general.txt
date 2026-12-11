@@ -1,0 +1,22 @@
+Sano hei ja kerro, mitä rakennat
+
+Tervetuloa Lily Design System™ -keskustelujen General-kategoriaan. Tämä on paikka esittäytymisille, käyttötapauksille, mielipiteille ja kaikelle, mikä ei sovi muihin kategorioihin.
+
+Aloitan itse. Olen Joel, ja ylläpidän Lilyä. Aloitin sen, koska halusin yhden kokoelman saavutettavia, tyylittömiä komponentteja, joita voisin käyttää missä tahansa sovelluskehyksessä ja pukea mihin tahansa visuaaliseen identiteettiin julkisen sektorin palvelusta tuotteen kojelautaan.
+
+## Sinun vuorosi
+
+Mitä rakennat, ja mikä sai sinut katsomaan siihen Lilyä? Lause tai kaksi riittää hyvin.
+
+## Minne muut aiheet kuuluvat
+
+- **Q&A**: kysymykset Lilyn käytöstä
+- **Ideas**: muutosehdotukset ja uudet komponentit
+- **Show and tell**: asiat, jotka olet rakentanut Lilyllä
+- **Issues**: bugit, osoitteessa https://github.com/LilyDesignSystem/lily-design-system/issues
+
+Noudata [toimintaohjeita](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md).
+
+Kiitos, että poikkesit. Vastaan ensimmäisiin kommentteihin itse.
+
+Lily™ ja Lily Design System™ ovat tavaramerkkejä.
