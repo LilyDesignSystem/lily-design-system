@@ -1,0 +1,22 @@
+あいさつと、作っているものを教えてください
+
+Lily Design System™ のディスカッションの General カテゴリへようこそ。自己紹介、ユースケース、意見など、ほかのカテゴリに当てはまらない話題はここへどうぞ。
+
+まず私から。Joel です。Lily のメンテナンスをしています。Lily を始めたのは、どのフレームワークでも使え、公共サービスから製品のダッシュボードまで、どんなビジュアル・アイデンティティにも合わせられる、アクセシブルでスタイルを持たないコンポーネントを一つのセットとして持ちたかったからです。
+
+## 次はあなたの番です
+
+何を作っていますか。そのために Lily に目を向けたきっかけは何ですか。一、二文で十分です。
+
+## ほかの話題の行き先
+
+- **Q&A**：Lily の使い方に関する質問
+- **Ideas**：変更の提案や新しいコンポーネント
+- **Show and tell**：Lily で作ったもの
+- **Issues**：バグは https://github.com/LilyDesignSystem/lily-design-system/issues へ
+
+[行動規範](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CODE_OF_CONDUCT.md)に従ってください。
+
+立ち寄っていただきありがとうございます。最初のコメントには私自身が返信します。
+
+Lily™ および Lily Design System™ は商標です。
