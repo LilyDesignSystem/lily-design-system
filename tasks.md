@@ -3761,10 +3761,19 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
 - [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.
-- [ ] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs imported from
+- [x] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs imported from
       `lily-design-system-react-headless/components/Button`, a path the package does not export.
       Progress 2026-12-11: both now use the named import from the package root, as the framework pages do. Left: have
       `bin/check-tutorials` (or a new check) type-check the READMEs' code, so this cannot come back.
+      Done 2026-12-12: `bin/check-readme-imports` (in `bin/test`) resolves every Lily import in the 205 packages' README
+      and index.md code (327 imports): the package, the subpath against its `exports` (read from source, since `dist/` is
+      built), and each named import against what the module exports. Not a full type-check, which would need every package
+      built; a wrong path or a missing name is what went wrong. It found five more: the React and Solid locale pickers
+      imported `GLOBE_WITH_MERIDIANS` and the React text-size picker `LATIN_CAPITAL_LETTER_A`, both removed on 2026-09-16
+      for bundled SVG icons (the docs now say so); the Nunjucks locale translations imported `…/label-packs/cy-001.json`,
+      which its `exports` do not map (`…/cy-001` does); and the Nunjucks filter imported `toSql` and `toPredicate`, which
+      its README documents but its entry did not export. That entry now re-exports the model, as the other catalogs'
+      filter packages do. A planted bad name and the old `components/Button` path both fail it.
 - [ ] **P79-T8 Translate the framework pages' own words** through the site's page-translation flow.
 
 ## Phase 80 — Lessons from svelte-sheet and svelte-draw (2026-12-11)

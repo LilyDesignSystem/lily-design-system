@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// bin/check-readme-imports — the imports a package's README and index.md show resolve (tasks.md P79-T7).
+//
+// The React and Vue READMEs once imported from `lily-design-system-react-headless/components/Button`, a path the
+// package does not export. For each lily-design-system-* package, this reads the code blocks of README.md and index.md
+// and checks every import of a Lily package:
+//   - `@lilydesignsystem/name[/sub]` names a package in this repository, and the subpath is in its `exports` (or, with
+//     no `exports`, is a file in it);
+//   - `./lily-design-system-name[/path]` (a vendored copy) names a directory or file that exists;
+//   - each named import `{ A, B as C }` is exported by the module the path resolves to, following `export * from`.
+// `exports` point into dist/, which is built, so a target is read from its source: dist/index.js is index.ts (or .js),
+// dist/x.njk is x.njk, and so on.
+//
+// Usage: bin/check-readme-imports   (in bin/test)
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.join(__dirname, "..");
+const SOURCE_EXT = [".ts", ".tsx", ".js", ".mjs", ".svelte", ".vue", ".json", ".njk", ""];
+
+const packages = new Map(); // npm name -> { dir, json }
+for (const d of fs.readdirSync(top)) {
+    if (!d.startsWith("lily-design-system-")) continue;
+    const pj = path.join(top, d, "package.json");
+    if (!fs.existsSync(pj)) continue;
+    const json = JSON.parse(fs.readFileSync(pj, "utf8"));
+    if (json.name) packages.set(json.name, { dir: path.join(top, d), json });
+}
+
+/** An existing source file for a path without (or with a built) extension, or null. */
+function sourceFile(base) {
+    const stem = base.replace(/\.d\.ts$/, "").replace(/\.(m?js)$/, "");
+    for (const candidate of [
+        base,
+        ...SOURCE_EXT.map((e) => stem + e),
+        ...SOURCE_EXT.map((e) => path.join(stem, "index" + e)),
+    ])
+        if (candidate && fs.existsSync(candidate) && fs.statSync(candidate).isFile())
+            return candidate;
+    if (fs.existsSync(base) && fs.statSync(base).isDirectory()) return base;
+    return null;
+}
+
+/** The built path a package maps to its source: dist/x -> x, then src/x. */
+function fromDist(dir, target) {
+    const rel = target.replace(/^\.\//, "");
+    // Source first: a local build may have left dist/ behind, but a fresh checkout has none.
+    const tries = rel.startsWith("dist/") ? [rel.slice(5), "src/" + rel.slice(5), rel] : [rel];
+    for (const t of tries) {
+        const found = sourceFile(path.join(dir, t));
+        if (found && !found.includes(path.sep + "dist" + path.sep)) return found;
+    }
+    // The Nunjucks and HTML helper packages build dist/index.js from their one *.client.js (build.sh).
+    if (/^dist\/index\.m?js$/.test(rel)) {
+        const clients = fs.readdirSync(dir).filter((f) => f.endsWith(".client.js"));
+        if (clients.length === 1) return path.join(dir, clients[0]);
+    }
+    for (const t of tries) {
+        const found = sourceFile(path.join(dir, t));
+        if (found) return found;
+    }
+    return null;
+}
+
+function pickTarget(entry) {
+    if (typeof entry === "string") return entry;
+    if (entry && typeof entry === "object")
+        for (const key of ["svelte", "import", "default", "types", "require"])
+            if (entry[key]) return pickTarget(entry[key]);
+    return null;
+}
+
+/** Resolve `@lilydesignsystem/name/sub` to a source file, or a reason it does not resolve. */
+function resolvePackage(spec) {
+    const parts = spec.split("/");
+    const name = parts.slice(0, 2).join("/");
+    const sub = parts.slice(2).join("/");
+    const pkg = packages.get(name);
+    if (!pkg) return { error: `no package named ${name} in this repository` };
+    const exp = pkg.json.exports;
+    const key = sub ? "./" + sub : ".";
+    if (exp) {
+        const map = typeof exp === "string" || exp.import || exp.default ? { ".": exp } : exp;
+        let target = map[key] !== undefined ? pickTarget(map[key]) : null;
+        if (target === null)
+            for (const [pattern, value] of Object.entries(map)) {
+                if (!pattern.includes("*")) continue;
+                const [before, after] = pattern.split("*");
+                if (key.startsWith(before) && key.endsWith(after)) {
+                    const star = key.slice(before.length, key.length - after.length);
+                    const t = pickTarget(value);
+                    if (t) target = t.replace("*", star);
+                    break;
+                }
+            }
+        if (target === null) return { error: `${name}'s exports have no "${key}"` };
+        const file = fromDist(pkg.dir, target);
+        return file
+            ? { file }
+            : {
+                  error: `${spec} maps to ${target}, which has no source in ${path.basename(pkg.dir)}`,
+              };
+    }
+    const file = sub
+        ? sourceFile(path.join(pkg.dir, sub))
+        : fromDist(pkg.dir, pkg.json.main || "index");
+    return file ? { file } : { error: `${spec} is not a file in ${path.basename(pkg.dir)}` };
+}
+
+/** Names a module exports, following export * from relative modules. */
+function exportsOf(file, seen = new Set()) {
+    const names = new Set();
+    if (seen.has(file) || !/\.(ts|tsx|js|mjs)$/.test(file)) return names;
+    seen.add(file);
+    const src = fs.readFileSync(file, "utf8");
+    for (const m of src.matchAll(
+        /export\s+(?:declare\s+)?(?:default\s+)?(?:async\s+)?(?:const|let|var|function\*?|class|type|interface|enum|abstract\s+class)\s+([A-Za-z_$][\w$]*)/g,
+    ))
+        names.add(m[1]);
+    for (const m of src.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g))
+        for (const item of m[1].split(",")) {
+            const as = item
+                .trim()
+                .replace(/^type\s+/, "")
+                .split(/\s+as\s+/);
+            if (as[0]) names.add((as[1] || as[0]).trim());
+        }
+    for (const m of src.matchAll(
+        /export\s+\*\s+(?:as\s+([A-Za-z_$][\w$]*)\s+)?from\s+["'](\.[^"']+)["']/g,
+    )) {
+        if (m[1]) names.add(m[1]);
+        else {
+            const next = sourceFile(path.resolve(path.dirname(file), m[2]));
+            if (next) for (const n of exportsOf(next, seen)) names.add(n);
+        }
+    }
+    return names;
+}
+
+const problems = [];
+let checked = 0;
+const read = new Set(); // README.md is often a symlink to index.md: read each file once
+for (const { dir } of packages.values())
+    for (const doc of ["README.md", "index.md"]) {
+        const p = path.join(dir, doc);
+        if (!fs.existsSync(p) || read.has(fs.realpathSync(p))) continue;
+        read.add(fs.realpathSync(p));
+        const md = fs.readFileSync(p, "utf8");
+        const where = path.relative(top, p);
+        for (const block of md.matchAll(/```[\w-]*\n([\s\S]*?)```/g))
+            for (const m of block[1].matchAll(
+                /import\s+(type\s+)?((?:[\w$]+\s*,\s*)?(?:\{[^}]*\}|\*\s+as\s+[\w$]+|[\w$]+))\s+from\s+["']([^"']+)["']/g,
+            )) {
+                const [, , clause, spec] = m;
+                let file;
+                if (spec.startsWith("@lilydesignsystem/")) {
+                    const r = resolvePackage(spec);
+                    if (r.error) {
+                        problems.push(`${where}: ${r.error}`);
+                        continue;
+                    }
+                    file = r.file;
+                } else if (/^(\.\.?\/)+lily-design-system-/.test(spec)) {
+                    file = sourceFile(path.join(top, spec.replace(/^(\.\.?\/)+/, "")));
+                    if (!file) {
+                        problems.push(
+                            `${where}: ${spec} is not a file or directory in the repository`,
+                        );
+                        continue;
+                    }
+                } else continue;
+                checked++;
+                const named = /\{([^}]*)\}/.exec(clause);
+                if (!named || !/\.(ts|tsx|js|mjs)$/.test(file)) continue;
+                const have = exportsOf(file);
+                for (const item of named[1].replace(/\/\/[^\n]*/g, "").split(",")) {
+                    const name = item
+                        .trim()
+                        .replace(/^type\s+/, "")
+                        .split(/\s+as\s+/)[0]
+                        .trim();
+                    if (name && !have.has(name))
+                        problems.push(
+                            `${where}: ${spec} does not export ${name} (${path.relative(top, file)})`,
+                        );
+                }
+            }
+    }
+
+if (problems.length) {
+    for (const p of problems) console.error("Error:", p);
+    console.error(`check-readme-imports: FAILED (${problems.length} problems)`);
+    process.exit(1);
+}
+console.log(`check-readme-imports: OK (${checked} imports in ${packages.size} packages)`);

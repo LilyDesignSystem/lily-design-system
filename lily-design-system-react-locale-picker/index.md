@@ -175,8 +175,8 @@ fallback carries no `lang`: its language is unknown or English, and a
 false claim sends the speech engine to the wrong voice. The button and
 the list carry no `lang` — they are not locale-specific.
 
-The glyph is U+1F310 GLOBE WITH MERIDIANS + U+FE0E VARIATION SELECTOR-15, exported
-as `GLOBE_WITH_MERIDIANS`. It is `aria-hidden`, so the button's
+The default glyph is a bundled outline SVG of a globe (`.locale-picker-icon`),
+drawn in `currentColor`. It is `aria-hidden`, so the button's
 accessible name comes entirely from `label`.
 
 Option and list ids come from React's `useId`, so they are stable
@@ -351,7 +351,7 @@ control, which is that the active locale is otherwise invisible while
 the list is closed:
 
 ```tsx
-import { LocalePicker, GLOBE_WITH_MERIDIANS } from "./lily-design-system-react-locale-picker";
+import { LocalePicker } from "./lily-design-system-react-locale-picker";
 
 <LocalePicker
   label="Language"
@@ -359,11 +359,7 @@ import { LocalePicker, GLOBE_WITH_MERIDIANS } from "./lily-design-system-react-l
   value={locale}
   onChange={setLocale}
 >
-  {({ value, labelFor }) => (
-    <span aria-hidden="true">
-      {GLOBE_WITH_MERIDIANS} {labelFor(value)}
-    </span>
-  )}
+  {({ value, labelFor }) => <span aria-hidden="true">🌐 {labelFor(value)}</span>}
 </LocalePicker>;
 ```
 

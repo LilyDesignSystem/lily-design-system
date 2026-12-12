@@ -69,6 +69,9 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
             { timeout: 5000 },
         )
         .catch(() => undefined);
+    // HeadOutlet can clear <title> while the circuit starts, later than the settle above on a loaded machine (CI saw it on
+    // /book-an-appointment twice on 2026-12-12, load average about 50): wait for a title right before the scan.
+    await page.waitForFunction(() => document.title.trim() !== "");
     const results = await new AxeBuilder({ page })
         .withTags(wcagTags)
         .disableRules(falsePositives[label] ?? [])

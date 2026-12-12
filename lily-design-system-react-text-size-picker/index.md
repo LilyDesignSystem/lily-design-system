@@ -47,7 +47,6 @@ only runtime dependency is `react` ≥ 19.
 import {
   TextSizePicker,
   sizeName,
-  LATIN_CAPITAL_LETTER_A,
   type Props,
   type ChildArgs,
 } from "./lily-design-system-react-text-size-picker";

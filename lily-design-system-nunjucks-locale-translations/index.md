@@ -48,7 +48,7 @@ macro and `sharePicker` macro take, so no Nunjucks-specific helper is needed:
 
 ```js
 import { pickerBarLabels, shareLabels } from "@lilydesignsystem/nunjucks-locale-translations";
-import cy from "@lilydesignsystem/nunjucks-locale-translations/label-packs/cy-001.json" with { type: "json" };
+import cy from "@lilydesignsystem/nunjucks-locale-translations/cy-001" with { type: "json" };
 
 // {{ pickerBar({ labels: pickerNames, themesUrl: "/assets/themes/", locales: [...] }) }}
 const pickerNames = pickerBarLabels(cy); // { link, search, searchInput, searchSubmit, theme, locale, timeZone, textSize, share }

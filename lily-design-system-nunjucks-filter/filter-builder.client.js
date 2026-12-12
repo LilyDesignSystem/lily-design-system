@@ -23,6 +23,10 @@ import {
     valueArity,
 } from "./filter-model";
 
+// The package's entry: the model's outputs and editing functions (toSql, toPredicate, formatFilter, …), as the other
+// catalogs' filter packages export them.
+export * from "./filter-model";
+
 const TEMPLATES = [
     "rule",
     "group",
