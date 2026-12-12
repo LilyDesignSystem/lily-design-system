@@ -118,3 +118,22 @@ describe("keepAllOpenForPrint", () => {
         stop();
     });
 });
+
+describe("a named group (tasks.md P72-T2)", () => {
+    test("a member opened for print leaves the group while printing, and is closed and named again afterwards", () => {
+        const first = details(true);
+        const second = details(false);
+        first.setAttribute("name", "chapters");
+        second.setAttribute("name", "chapters");
+        const stop = keepAllOpenForPrint();
+        print("beforeprint");
+        // Without its name, opening the second cannot close the first, which the reader had open.
+        expect(second.hasAttribute("name")).toBe(false);
+        expect([first.open, second.open]).toEqual([true, true]);
+        expect(first.getAttribute("name")).toBe("chapters");
+        print("afterprint");
+        expect([first.open, second.open]).toEqual([true, false]);
+        expect(second.getAttribute("name")).toBe("chapters");
+        stop();
+    });
+});

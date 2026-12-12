@@ -3,6 +3,9 @@
  * is lost on paper. On `beforeprint` every closed `<details>` the caller names is opened; on `afterprint` exactly the ones this
  * opened are closed again, so a disclosure the reader had opened stays open and the page is as it was.
  *
+ * A named group (`<details name>`) lets only one member be open, so opening a second would close the reader's (tasks.md
+ * P72-T2). Each disclosure this opens leaves its group while printing, and gets its name back after it is closed again.
+ *
  * Browser-only: call it from a mount or effect hook, never during server rendering, and call the function it returns on unmount.
  */
 
@@ -11,19 +14,24 @@ export function keepOpenForPrint(
     targets: () => Iterable<HTMLDetailsElement>,
     win: Pick<Window, "addEventListener" | "removeEventListener"> = window,
 ): () => void {
-    let reopened: HTMLDetailsElement[] = [];
+    let reopened: { details: HTMLDetailsElement; name: string | null }[] = [];
 
     const before = () => {
         // A second beforeprint with no afterprint in between must not forget what the first one opened.
         for (const details of targets()) {
             if (!details.open) {
+                const name = details.getAttribute("name");
+                details.removeAttribute("name");
                 details.open = true;
-                reopened.push(details);
+                reopened.push({ details, name });
             }
         }
     };
     const after = () => {
-        for (const details of reopened) details.open = false;
+        for (const { details, name } of reopened) {
+            details.open = false;
+            if (name !== null) details.setAttribute("name", name);
+        }
         reopened = [];
     };
 

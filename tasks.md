@@ -3432,10 +3432,15 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       edit fail native validation (`setCustomValidity` with the consumer's error text) in every date-time-picker catalog.
       Verify: `requestSubmit()` does not submit after an impossible day and an out-of-range day; correcting, Escape and form
       reset each clear it; Chromium, Firefox and WebKit.
-- [ ] **P72-T2 Print keeps a named `<details>` group whole** (audit 2, high). `keepOpenForPrint` opens members of
+- [x] **P72-T2 Print keeps a named `<details>` group whole** (audit 2, high). `keepOpenForPrint` opens members of
       `<details name>` one by one, which closes the others, and `afterprint` then leaves all closed. Snapshot names and open
       states, remove `name` while printing, restore both after. Verify: a two-member group prints both bodies (PDF text, as the
       audit did) and the DOM after print matches the DOM before.
+      Done 2026-12-12: `shared/print-open.ts` (synced) and Blazor's `Details.razor.js` take a disclosure they open out of
+      its group while printing and give its name back once it is closed. Every catalog's `Details` hands its own element
+      to the helper, so only the ones print opens lose their name, and the reader's open member keeps it. Tests: the shared
+      jsdom case, Blazor's `tests/js/element-modules.test.mjs`, and `browser-tests/print.browser.ts` in Chromium (where
+      the group really is exclusive); each fails on the old code. The DOM after print is asserted; the PDF text is not.
 - [ ] **P72-T3 A disabled date-time picker submits nothing** (audit 3). Disable both hidden inputs (date and time zone) with the
       field, on creation and on update, in every catalog; read-only still submits. Verify: `FormData` before, while and after
       disabled, and read-only.

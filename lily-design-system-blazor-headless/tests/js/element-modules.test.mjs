@@ -171,6 +171,22 @@ test("Details: a closed one is opened for print and closed again; one the reader
     handles.forEach((h) => h.dispose());
 });
 
+test("Details: a named group member opened for print leaves the group while printing (P72-T2)", () => {
+    const kept = document.createElement("details");
+    const closed = document.createElement("details");
+    kept.setAttribute("name", "chapters");
+    closed.setAttribute("name", "chapters");
+    kept.open = true;
+    const handles = [kept, closed].map((node) => details.attach(node, recorder(), node.open));
+    dom.window.dispatchEvent(new Event("beforeprint"));
+    assert.equal(closed.hasAttribute("name"), false);
+    assert.deepEqual([kept.open, closed.open], [true, true]);
+    dom.window.dispatchEvent(new Event("afterprint"));
+    assert.deepEqual([kept.open, closed.open], [true, false]);
+    assert.equal(closed.getAttribute("name"), "chapters");
+    handles.forEach((h) => h.dispose());
+});
+
 const search = await import(`${modules}TextInputWithSearch.razor.js`);
 const upload = await import(`${modules}FileUpload.razor.js`);
 
