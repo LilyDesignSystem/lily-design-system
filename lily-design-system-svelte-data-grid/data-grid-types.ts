@@ -259,6 +259,11 @@ export type DataGridLabels = {
     undoAnnouncement?: (header: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (column header, the text). */
     redoAnnouncement?: (header: string, text: string) => string;
+    /**
+     * Announced when an undo or redo is dropped because the cell changed since (by someone else, or from outside): (column
+     * header). Without it the step is dropped silently. P80-T2.
+     */
+    undoSkipped?: (header: string) => string;
     /** Announced when `validate` refuses a value: (column header, the message). */
     editError?: (header: string, message: string) => string;
 };

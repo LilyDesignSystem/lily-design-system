@@ -741,15 +741,28 @@
     /** Accepted cell edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `onCellEdit` like any edit. */
     let history: EditHistory = EMPTY_HISTORY;
 
-    /** Put an earlier cell value back, or re-apply it, through `onCellEdit`. */
+    /**
+     * Put an earlier cell value back, or re-apply it, through `onCellEdit`. Never over a later change (P80-T2, §8.153–§8.155):
+     * the cell must still hold what the step left, or the step is dropped and `labels.undoSkipped` is announced.
+     */
     function stepHistory(direction: "undo" | "redo"): void {
-        const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-        if (!step.record) return;
+        const stack = direction === "undo" ? history.undo : history.redo;
+        const top = stack[stack.length - 1];
+        if (!top) return;
+        const entry = entries.find((e) => e.id === top.ownerId);
+        const column = columns.find((c) => c.id === top.fieldId);
+        const now =
+            entry && column
+                ? { current: heldValue(column, entry.row, defaultAccessor), equals: sameValue }
+                : undefined;
+        const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
         history = step.history;
-        const { ownerId, fieldId, value, previous } = step.record;
-        const entry = entries.find((e) => e.id === ownerId);
-        const column = columns.find((c) => c.id === fieldId);
-        if (!entry || !column) return;
+        if (step.skipped) {
+            if (column) announce(labels.undoSkipped?.(column.header));
+            return;
+        }
+        if (!step.record || !entry || !column) return;
+        const { value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
         onCellEdit?.({

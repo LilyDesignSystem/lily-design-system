@@ -3793,6 +3793,8 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       `sameValue`: dates by instant, arrays and plain objects by JSON). Pure tests, eight new shared vectors, and the Swift
       and Kotlin ports pass them (both fail on a planted wrong vector), and the module is synced into the 40 helper
       packages. Left: each port's data grid passes the cell's value now, and a component test per port.
+      Svelte grid wired 2026-12-12 (`labels.undoSkipped`, tests §8.153–§8.155, which fail with the check taken out); its
+      undo tests now use a consumer that writes each edit into the rows. Left: the other nine ports' grids.
 - [ ] **P80-T3 Type to start editing, with input methods.** Opt-in `editOnType` on editable columns: a printable key
       opens the editor with that key as the draft, `compositionstart` opens it for the composition, and type-ahead is off
       for those columns. Verify: a SvelteKit Playwright test types a letter and inserts composed text on an editable cell;
