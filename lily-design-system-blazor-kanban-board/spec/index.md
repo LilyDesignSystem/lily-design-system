@@ -116,7 +116,9 @@ control it names, matching every other helper's
 label-presence-gates-control convention: `CardCount(count)`,
 `OverLimit(count, limit)`, `MoveButton(card)` (accessible name for the
 per-card move trigger), `MoveMenuLabel` (accessible name for the move
-listbox), `MoveAnnouncement(cardTitle, columnTitle)`.
+listbox), `MoveAnnouncement(cardTitle, columnTitle)`, and `MoveAnnouncementAt(cardTitle, columnTitle,
+position, total)`, used instead after a drop on a card in another column, which names the 1-based place and the count
+of cards shown where it landed (§8.149, P81-T2).
 
 ## 6. Behaviour
 

@@ -150,6 +150,14 @@ public sealed record KanbanLabels
     /// <summary>Announcement text after a successful move.</summary>
     public Func<string, string, string>? MoveAnnouncement { get; init; }
 
+    /// <summary>
+    /// Announced instead of <c>MoveAnnouncement</c> after a drop on a card in another column, which names a place:
+    /// (card title, column title, 1-based position, total cards shown where it landed). Without it, or for a move that
+    /// names no place, <c>MoveAnnouncement</c> is used. A separate label so an existing two-argument
+    /// <c>MoveAnnouncement</c> keeps working. P81-T2.
+    /// </summary>
+    public Func<string, string, int, int, string>? MoveAnnouncementAt { get; init; }
+
     /// <summary>Announced when <c>CanMove</c> refuses a move: (card title, column title).</summary>
     public Func<string, string, string>? MoveBlocked { get; init; }
 
@@ -1020,15 +1028,33 @@ public partial class KanbanBoard : ComponentBase
         if (_undoStack.Count > 50) _undoStack.RemoveAt(0);
     }
 
+    /// <summary>The move announcement: with the landing place when the move names one and MoveAnnouncementAt is given.</summary>
+    private string? MoveSaid(KanbanCard card, KanbanColumn toColumn, int? toIndex, string? toLaneId)
+    {
+        var title = ResolveCardLabel(card);
+        if (toIndex is { } index && Labels.MoveAnnouncementAt is { } at)
+        {
+            var layout = BuildLayout();
+            var landing = HasLanes && toLaneId is not null
+                ? layout.Cell.GetValueOrDefault((toColumn.Id, toLaneId)) ?? new List<KanbanCard>()
+                : layout.ByColumn.GetValueOrDefault(toColumn.Id) ?? new List<KanbanCard>();
+            var total = landing.Count + (landing.Any(c => c.Id == card.Id) ? 0 : 1);
+            return at(title, toColumn.Title, Math.Min(index + 1, total), total);
+        }
+        return Labels.MoveAnnouncement?.Invoke(title, toColumn.Title);
+    }
+
     /// <summary>Returns true when the move went through (no handler, or a handler that did not throw).</summary>
     private async Task<bool> RunMoveAsync(KanbanCard card, KanbanColumn toColumn, int? toIndex, string? toLaneId = null, bool silent = false)
     {
+        // Worded before the move is reported, while the board still shows where the card will land.
+        var said = MoveSaid(card, toColumn, toIndex, toLaneId);
         await OnMove.InvokeAsync((card.Id, toColumn.Id));
         if (toIndex is { } index) await OnMoveAt.InvokeAsync((card.Id, toColumn.Id, index));
         if (toLaneId is not null) await OnMoveToLane.InvokeAsync((card.Id, toColumn.Id, toLaneId));
         if (MoveHandler is null)
         {
-            if (!silent) Announce(Labels.MoveAnnouncement?.Invoke(ResolveCardLabel(card), toColumn.Title));
+            if (!silent) Announce(said);
             return true;
         }
         _optimistic[card.Id] = toColumn.Id;
@@ -1038,7 +1064,7 @@ public partial class KanbanBoard : ComponentBase
         try
         {
             await MoveHandler(card.Id, toColumn.Id, toIndex);
-            if (!silent) Announce(Labels.MoveAnnouncement?.Invoke(ResolveCardLabel(card), toColumn.Title));
+            if (!silent) Announce(said);
         }
         catch (Exception error)
         {

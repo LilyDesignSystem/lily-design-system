@@ -3837,16 +3837,17 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       a card. Where native drag fails, add a long-press pointer drag or require `labels.moveButton` (docs and a dev warning)
       whenever the board is not read-only; record the decision in the kanban-board spec. Verify: the touch test, or the
       warning in a test.
-- [ ] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
+- [x] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
       `reorderAnnouncement` has, in every port. Verify: a test per port reads the position after a drop on a card in
       another column.
-      Progress 2026-12-12: Svelte done (§8.149 reads "2 of 3" after a drop on a card, and fails without the change; §8.150:
-      an append passes neither). Only a drop on a card names a place, so a menu move or an append leaves both undefined.
-      React, Solid, Vue, Angular, Web Components, HTML and Nunjucks done the same day (each §8.149 fails without
-      the change; Nunjucks counts the server-rendered cells, and passes only two arguments for an append). Left: Alpine and
-      Blazor. Blazor's `Func<string, string, string>` cannot gain parameters without breaking callers,
-      so it needs a second label (say `MoveAnnouncementAt`). `bin/check-label-packs` now lets a label take optional
-      arguments after the ones the pack's SPEC names, so the 64 packs keep their two-argument wording.
+      Done 2026-12-12. Only a drop on a card names a place, so a menu move or an append leaves both undefined. Svelte, React,
+      Solid, Vue, Angular, Web Components, HTML and Nunjucks: §8.149 reads "2 of 3" after a drop on a card and fails without
+      the change (Nunjucks counts the server-rendered cells, and passes only two arguments for an append). Blazor's
+      `Func<string, string, string>` cannot gain parameters without breaking callers, so it has a second label,
+      `MoveAnnouncementAt(card, column, position, total)`, used for a drop that names a place; `MoveAnnouncement` otherwise
+      (§8.149 in `KanbanBoardTests.cs`). Alpine does not apply: its cards drop on a column and always join the end, so no
+      place is chosen. `bin/check-label-packs` lets a label take optional arguments after the ones the pack's SPEC names,
+      so the 64 packs keep their two-argument wording.
 - [ ] **P81-T3 Focus and drops around a collapsed column.** Specify that collapsing the focused card's column moves focus
       to its toggle, and whether a collapsed column takes a drop at its end or is `data-drop-blocked`. Verify: a test per
       port collapses that column by keyboard and asserts focus on the toggle.

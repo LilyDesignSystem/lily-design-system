@@ -284,6 +284,28 @@ public class KanbanBoardTests : TestContext
     // =====================================================================
 
     [Fact]
+    public async Task Section_8_149_MoveAnnouncementAt_Says_Where_A_Dropped_Card_Landed()
+    {
+        // P81-T2: a drop on a card in another column names a place; an append does not, and uses MoveAnnouncement.
+        var labels = Labels with
+        {
+            MoveAnnouncementAt = (title, column, position, total) => $"{title} moved to {column}, {position} of {total}",
+        };
+        var cut = RenderDefault(labels: labels);
+        async Task Drag(int row, int col)
+        {
+            var cardTitle = cut.FindAll(".kanban-board-card-title").First(e => e.TextContent.Trim() == "Card One");
+            await cardTitle.DragStartAsync(new DragEventArgs());
+            await BodyRows(cut).ElementAt(row).QuerySelectorAll(".kanban-table-td")[col].DropAsync(new DragEventArgs());
+        }
+
+        await Drag(1, 1); // on Card Four, the second of two in In Progress
+        Assert.Equal("Card One moved to In Progress, 2 of 3", cut.Find(".kanban-board-status").TextContent);
+        await Drag(0, 2); // an empty cell of Done
+        Assert.Equal("Card One moved to Done", cut.Find(".kanban-board-status").TextContent);
+    }
+
+    [Fact]
     public async Task Section_8_11_Successful_Move_Announces_Via_Labels_MoveAnnouncement()
     {
         var cut = RenderDefault(labels: Labels);
