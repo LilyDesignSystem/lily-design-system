@@ -918,3 +918,62 @@ describe("KanbanBoard — swimlane move rules, visible search label and field la
         );
     });
 });
+
+describe("moveAnnouncement position and total (P81-T2)", () => {
+    const ev = (type: string, d: unknown) => {
+        const e = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(e, "dataTransfer", { value: d, configurable: true });
+        return e;
+    };
+    const at = (r: number, c: number) =>
+        document.querySelector<HTMLElement>(`.kanban-table-td[data-row="${r}"][data-col="${c}"]`)!;
+    const drag = (from: HTMLElement, to: HTMLElement) => {
+        const d = { setData: () => {}, getData: () => "", dropEffect: "" };
+        from.querySelector(".kanban-board-card-title")!.dispatchEvent(ev("dragstart", d));
+        settle();
+        to.dispatchEvent(ev("dragover", d));
+        settle();
+        to.dispatchEvent(ev("drop", d));
+        settle();
+    };
+    const said = () => document.querySelector('[aria-live="polite"]')?.textContent?.trim();
+    test("§8.149 a drop on a card in another column says where it landed; an append names no place", async () => {
+        render(KanbanBoard, {
+            props: {
+                label: "Sprint board",
+                columns: [
+                    { id: "todo", title: "To Do" },
+                    { id: "doing", title: "In Progress" },
+                    { id: "done", title: "Done" },
+                ],
+                cards: [
+                    { id: "c1", columnId: "todo", title: "Card One" },
+                    { id: "c2", columnId: "todo", title: "Card Two" },
+                    { id: "c3", columnId: "doing", title: "Card Three" },
+                    { id: "c4", columnId: "doing", title: "Card Four" },
+                ],
+                labels: {
+                    ...LABELS,
+                    moveAnnouncement: (
+                        title: string,
+                        column: string,
+                        position?: number,
+                        total?: number,
+                    ) =>
+                        position === undefined
+                            ? `${title} moved to ${column}`
+                            : `${title} moved to ${column}, ${position} of ${total}`,
+                },
+                onMove: vi.fn(),
+            },
+        });
+        drag(at(0, 0), at(1, 1)); // on Card Four, the second of two in In Progress
+        await Promise.resolve();
+        settle();
+        expect(said()).toBe("Card One moved to In Progress, 2 of 3");
+        drag(at(0, 0), at(0, 2)); // an empty cell of Done
+        await Promise.resolve();
+        settle();
+        expect(said()).toBe("Card One moved to Done");
+    });
+});

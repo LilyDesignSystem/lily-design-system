@@ -1660,3 +1660,32 @@ describe("kanban-board — swimlane move rules, visible search label and field l
         expect(board({}).hasAttribute("data-field-layout")).toBe(false);
     });
 });
+
+describe("KanbanBoard — moveAnnouncement position and total (P81-T2)", () => {
+    test("§8.149 a drop on a card in another column says where it landed; an append names no place", () => {
+        const moveAnnouncement = vi.fn(
+            (title: string, column: string, position?: number, total?: number) =>
+                position === undefined
+                    ? `${title} moved to ${column}`
+                    : `${title} moved to ${column}, ${position} of ${total}`,
+        );
+        const { root } = setup(
+            { labels: LABELS },
+            { labels: { moveAnnouncement }, onMove: vi.fn() },
+        );
+        const drag = (to: Element) => {
+            const dataTransfer = { setData: vi.fn(), getData: vi.fn(() => "c1") };
+            root.querySelector(
+                '[data-lily-kanban-board-card-handle][data-lily-kanban-board-card-id="c1"]',
+            )!.dispatchEvent(dragEvent("dragstart", dataTransfer));
+            to.dispatchEvent(dragEvent("drop", dataTransfer));
+        };
+        drag(bodyRows(root)[1].querySelectorAll(".kanban-table-td")[1]); // on Card Four, the second of two in In Progress
+        expect(moveAnnouncement).toHaveBeenLastCalledWith("Card One", "In Progress", 2, 3);
+        expect(root.querySelector(".kanban-board-status")?.textContent).toBe(
+            "Card One moved to In Progress, 2 of 3",
+        );
+        drag(bodyRows(root)[0].querySelectorAll(".kanban-table-td")[2]); // an empty cell of Done
+        expect(moveAnnouncement).toHaveBeenLastCalledWith("Card One", "Done");
+    });
+});

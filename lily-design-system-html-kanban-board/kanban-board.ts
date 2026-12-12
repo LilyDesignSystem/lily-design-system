@@ -217,7 +217,16 @@ export type KanbanLabels = {
     overLimit?: (count: number, limit: number) => string;
     moveButton?: (card: KanbanCard) => string;
     moveMenuLabel?: string;
-    moveAnnouncement?: (cardTitle: string, columnTitle: string) => string;
+    /**
+     * Announced after a card moves to another column. `position` and `total` (1-based, the cards shown where it landed) are
+     * given when the drop named a place, a drop on a card; otherwise they are undefined. P81-T2.
+     */
+    moveAnnouncement?: (
+        cardTitle: string,
+        columnTitle: string,
+        position?: number,
+        total?: number,
+    ) => string;
     /** Announced when `canMove` refuses a move. */
     moveBlocked?: (cardTitle: string, columnTitle: string) => string;
     /** Announced after Alt+ArrowUp/Down reorders a card; `position` is 1-based. */
@@ -1539,6 +1548,17 @@ export class KanbanBoard extends HTMLElement {
         toLaneId?: string,
         silent = false,
     ): Promise<boolean> {
+        // Where it lands, in words (P81-T2): only when the drop named a place; an append has no position to report here.
+        let position: number | undefined;
+        let total: number | undefined;
+        if (toIndex !== undefined) {
+            const landing =
+                (!!this.#lanes && this.#lanes.length > 0 && toLaneId !== undefined
+                    ? this.#layout().cell.get(cellKey(toColumn.id, toLaneId))
+                    : this.#layout().cardsByColumn.get(toColumn.id)) ?? [];
+            total = landing.length + (landing.some((c) => c.id === card.id) ? 0 : 1);
+            position = Math.min(toIndex + 1, total);
+        }
         if (toLaneId !== undefined) this.#onMove?.(card.id, toColumn.id, toIndex, toLaneId);
         else if (toIndex === undefined) this.#onMove?.(card.id, toColumn.id);
         else this.#onMove?.(card.id, toColumn.id, toIndex);
@@ -1562,7 +1582,7 @@ export class KanbanBoard extends HTMLElement {
         if (!result || typeof (result as Promise<unknown>).then !== "function") {
             if (!silent)
                 this.#announce(
-                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title),
+                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title, position, total),
                 );
             this.#focusCard(card.id);
             return true;
@@ -1578,7 +1598,7 @@ export class KanbanBoard extends HTMLElement {
             await result;
             if (!silent)
                 this.#statusMessage =
-                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title) ??
+                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title, position, total) ??
                     this.#statusMessage;
         } catch (error) {
             ok = false;

@@ -218,7 +218,16 @@ export type KanbanLabels = {
     overLimit?: (count: number, limit: number) => string;
     moveButton?: (card: KanbanCard) => string;
     moveMenuLabel?: string;
-    moveAnnouncement?: (cardTitle: string, columnTitle: string) => string;
+    /**
+     * Announced after a card moves to another column. `position` and `total` (1-based, the cards shown where it landed) are
+     * given when the drop named a place, a drop on a card; otherwise they are undefined. P81-T2.
+     */
+    moveAnnouncement?: (
+        cardTitle: string,
+        columnTitle: string,
+        position?: number,
+        total?: number,
+    ) => string;
     /** Announced when `canMove` refuses a move. */
     moveBlocked?: (cardTitle: string, columnTitle: string) => string;
     /** Announced after Alt+ArrowUp/Down reorders a card; `position` is 1-based. */
@@ -1454,6 +1463,17 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         toLaneId?: string,
         silent = false,
     ): Promise<boolean> {
+        // Where it lands, in words (P81-T2): only when the drop named a place; an append has no position to report here.
+        let position: number | undefined;
+        let total: number | undefined;
+        if (toIndex !== undefined) {
+            const landing =
+                (this.hasLanes() && toLaneId !== undefined
+                    ? this.cellCards().get(cellKey(toColumn.id, toLaneId))
+                    : this.shownByColumn().get(toColumn.id)) ?? [];
+            total = landing.length + (landing.some((c) => c.id === card.id) ? 0 : 1);
+            position = Math.min(toIndex + 1, total);
+        }
         const event: KanbanMoveEvent = { cardId: card.id, toColumnId: toColumn.id };
         if (toIndex !== undefined) event.toIndex = toIndex;
         if (toLaneId !== undefined) event.toLaneId = toLaneId;
@@ -1462,7 +1482,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         if (!result || typeof (result as Promise<unknown>).then !== "function") {
             if (!silent)
                 this.announce(
-                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title),
+                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title, position, total),
                 );
             return true;
         }
@@ -1473,7 +1493,7 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
             await result;
             if (!silent)
                 this.announce(
-                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title),
+                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title, position, total),
                 );
             return true;
         } catch (error) {

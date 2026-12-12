@@ -93,7 +93,7 @@ function textOf(el) {
  *   onFieldEdit?: (edit: { cardId: string, fieldId: string, value: unknown, previous: unknown }) => void,
  *   onExport?: (file: { format: string, filename: string, cardCount: number, blob: Blob }) => boolean | void,
  *   labels?: {
- *     moveAnnouncement?: (cardTitle: string, columnTitle: string) => string,
+ *     moveAnnouncement?: (cardTitle: string, columnTitle: string, position?: number, total?: number) => string,
  *     moveBlocked?: (cardTitle: string, columnTitle: string) => string,
  *     reorderAnnouncement?: (cardTitle: string, position: number, total: number) => string,
  *     movePending?: (cardTitle: string, columnTitle: string) => string,
@@ -630,6 +630,26 @@ export function initKanbanBoard(root, opts = {}) {
             else opts.onMove(cardId, toColumnId, toIndex);
         }
         const labelsObj = opts.labels || {};
+        // Where it lands, in words (P81-T2): only when the drop named a place. The board is the server's, so count the cards
+        // its cells show in the target column (and lane); the moving card counts once.
+        let position;
+        let total;
+        if (toIndex !== undefined) {
+            const col = columnIds().indexOf(toColumnId);
+            const landing = Array.from(
+                root.querySelectorAll(`.kanban-table-td[data-col="${col}"]`),
+            ).filter(
+                (td) =>
+                    td.querySelector("[data-lily-kanban-board-card-handle]") &&
+                    (toLaneId === undefined || laneOfCell(td) === toLaneId),
+            );
+            total = landing.length + (landing.includes(cell) ? 0 : 1);
+            position = Math.min(toIndex + 1, total);
+        }
+        const moveSaid = () =>
+            position === undefined
+                ? labelsObj.moveAnnouncement(cardTitle, columnTitle)
+                : labelsObj.moveAnnouncement(cardTitle, columnTitle, position, total);
         const result =
             typeof opts.moveHandler === "function"
                 ? toLaneId !== undefined
@@ -639,8 +659,7 @@ export function initKanbanBoard(root, opts = {}) {
                       : opts.moveHandler(cardId, toColumnId, toIndex)
                 : undefined;
         if (!result || typeof result.then !== "function") {
-            if (!silent && typeof labelsObj.moveAnnouncement === "function")
-                announce(labelsObj.moveAnnouncement(cardTitle, columnTitle));
+            if (!silent && typeof labelsObj.moveAnnouncement === "function") announce(moveSaid());
             return true;
         }
         // Async: the board is rendered by the server, so the card stays put and shows it is pending.
@@ -653,8 +672,7 @@ export function initKanbanBoard(root, opts = {}) {
         let ok = true;
         try {
             await result;
-            if (!silent && typeof labelsObj.moveAnnouncement === "function")
-                announce(labelsObj.moveAnnouncement(cardTitle, columnTitle));
+            if (!silent && typeof labelsObj.moveAnnouncement === "function") announce(moveSaid());
         } catch (error) {
             ok = false;
             if (typeof labelsObj.moveFailed === "function")

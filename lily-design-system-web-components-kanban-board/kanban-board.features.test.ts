@@ -427,3 +427,46 @@ describe("swimlane move rules, visible search label and field layout (ported fro
         expect(board.querySelector(".kanban-board")!.hasAttribute("data-field-layout")).toBe(false);
     });
 });
+
+describe("moveAnnouncement position and total (P81-T2)", () => {
+    const ev = (type: string, d: unknown) => {
+        const e = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(e, "dataTransfer", { value: d, configurable: true });
+        return e;
+    };
+    const at = (r: number, c: number) =>
+        board.querySelector<HTMLElement>(`.kanban-board-td[data-row="${r}"][data-col="${c}"]`)!;
+    const drag = (from: HTMLElement, to: HTMLElement) => {
+        const d = { setData: () => {}, getData: () => "", dropEffect: "" };
+        from.querySelector(".kanban-board-card-title")!.dispatchEvent(ev("dragstart", d));
+        to.dispatchEvent(ev("dragover", d));
+        to.dispatchEvent(ev("drop", d));
+    };
+    test("§8.149 a drop on a card in another column says where it landed; an append names no place", () => {
+        mount({
+            cards: [
+                { id: "c1", columnId: "todo", title: "Card One" },
+                { id: "c2", columnId: "todo", title: "Card Two" },
+                { id: "c3", columnId: "doing", title: "Card Three" },
+                { id: "c4", columnId: "doing", title: "Card Four" },
+            ],
+            labels: {
+                ...LABELS,
+                moveAnnouncement: (
+                    title: string,
+                    column: string,
+                    position?: number,
+                    total?: number,
+                ) =>
+                    position === undefined
+                        ? `${title} moved to ${column}`
+                        : `${title} moved to ${column}, ${position} of ${total}`,
+            },
+            onMove: vi.fn(),
+        });
+        drag(at(0, 0), at(1, 1)); // on Card Four, the second of two in In Progress
+        expect(status()?.trim()).toBe("Card One moved to In Progress, 2 of 3");
+        drag(at(0, 0), at(0, 2)); // an empty cell of Done
+        expect(status()?.trim()).toBe("Card One moved to Done");
+    });
+});
