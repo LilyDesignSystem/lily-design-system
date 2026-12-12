@@ -3456,9 +3456,13 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
 - [ ] **P72-T4 Critical path: search the whole window for a late start** (audit 4). `shared/critical-path.ts` guesses a
       backward bound from the lag; a long closure hides a valid later start. Bound by the project finish and duration. Verify:
       the audit's case gives A 19 calendar days of slack and B zero; existing tests unchanged.
-- [ ] **P72-T5 Date parser: check year tokens before converting** (audit 5). Reject `2e3` and a five-digit year, keep
+- [x] **P72-T5 Date parser: check year tokens before converting** (audit 5). Reject `2e3` and a five-digit year, keep
       `0099` as year 99, apply the two-digit pivot only to a two-digit token. Verify: the three inputs, the `69`/`70` pivot
       cases, and every committed date passes the picker's own ISO parser.
+      Done 2026-12-12 in all nine catalogs: `parseDateInput` checks each token as written (digits only, day and month at
+      most two, year at most four) before converting it, and only a two-digit year pivots, so a one- or three-digit year is
+      now that year as written. Blazor also rejects the year 0, which C# cannot hold. §7.96 in each spec and suite; each
+      fails on the old code.
 - [ ] **P72-T6 Date parser reads the picker's own display text** (audit 6). `en-US` shows `Dec 07, 2026` and rejects it.
       Strip the locale's literals (from `formatToParts`) before tokenising. Verify: a format-to-parse round trip over the
       label-pack locales, and the edit to `Dec 08, 2026` commits.

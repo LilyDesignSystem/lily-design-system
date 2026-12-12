@@ -656,22 +656,34 @@ export function parseDateInput(text: string, locale?: string): string | null {
     let day = 0;
     let year = 0;
 
+    // Every number is checked as written before it is converted (tasks.md P72-T5): digits only, a day or month of at most
+    // two, a year of at most four. `Number()` alone read `2e3` as 2000 and kept a five-digit year.
+    let yearText = "";
     if (monthIndex >= 0) {
-        const rest = parts.filter((_, i) => i !== monthIndex).map((p) => Number(p));
-        if (rest.some((n) => Number.isNaN(n))) return null;
-        [day, year] = rest[0] > rest[1] ? [rest[1], rest[0]] : rest;
+        const rest = parts.filter((_, i) => i !== monthIndex);
+        if (!rest.every((p) => /^\d+$/.test(p))) return null;
+        // The year is the one written with more than two digits, else the larger number.
+        const [a, b] = rest;
+        const aIsYear = a.length > 2 || (b.length <= 2 && Number(a) > Number(b));
+        yearText = aIsYear ? a : b;
+        const dayText = aIsYear ? b : a;
+        if (dayText.length > 2) return null;
+        day = Number(dayText);
     } else {
-        const nums = parts.map((p) => Number(p));
-        if (nums.some((n) => Number.isNaN(n))) return null;
+        if (!parts.every((p) => /^\d+$/.test(p))) return null;
         const order = numericFieldOrder(locale);
-        year = nums[order.indexOf("year")];
-        day = nums[order.indexOf("day")];
-        month = nums[order.indexOf("month")];
+        yearText = parts[order.indexOf("year")];
+        const dayText = parts[order.indexOf("day")];
+        const monthText = parts[order.indexOf("month")];
+        if (dayText.length > 2 || monthText.length > 2) return null;
+        day = Number(dayText);
+        month = Number(monthText);
     }
+    if (yearText.length > 4) return null;
+    year = Number(yearText);
 
-    // Two-digit years: the usual 70 pivot. Documented rather than clever,
-    // because any choice here is wrong for someone.
-    if (year < 100) year += year < 70 ? 2000 : 1900;
+    // Only a two-digit year pivots at 70 (`69` → 2069, `70` → 1970); `0099` is the year 99 as written.
+    if (yearText.length === 2) year += year < 70 ? 2000 : 1900;
     if (month < 1 || month > 12) return null;
     if (day < 1 || day > daysInMonth(year, month)) return null;
     return formatIsoDate({ year, month, day });

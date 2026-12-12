@@ -1553,3 +1553,21 @@ describe("P72-T1", () => {
         expect(valid()).toBe(true);
     });
 });
+
+describe("P72-T5", () => {
+    test("§7.96 years are checked as written: 2e3 and a five-digit year are rejected, 0099 is the year 99, and only two digits pivot", () => {
+        expect(parseDateInput("15/03/2e3", "en-GB")).toBeNull();
+        expect(parseDateInput("15/03/20260", "en-GB")).toBeNull();
+        expect(parseDateInput("15/03/0099", "en-GB")).toBe("0099-03-15");
+        expect(parseDateInput("15/03/69", "en-GB")).toBe("2069-03-15");
+        expect(parseDateInput("15/03/70", "en-GB")).toBe("1970-03-15");
+        expect(parseDateInput("015/03/2026", "en-GB")).toBeNull();
+        expect(parseDateInput("15/+3/2026", "en-GB")).toBeNull();
+        expect(parseDateInput("15/03/2026", "en-GB")).toBe("2026-03-15");
+        // Every date it commits passes the picker's own ISO parser.
+        for (const text of ["15/03/0099", "15/03/69", "1/2/3", "29/02/2024"]) {
+            const iso = parseDateInput(text, "en-GB");
+            if (iso) expect(parseIsoDate(iso)).not.toBeNull();
+        }
+    });
+});

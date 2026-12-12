@@ -1466,4 +1466,20 @@ public class DateTimePickerTests : TestContext, IDisposable
         Assert.Equal("", Validity());
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0] is string s && s.EndsWith("setCustomValidity(\"\")"));
     }
+
+    [Theory]
+    [InlineData("15/03/2e3", null)]
+    [InlineData("15/03/20260", null)]
+    [InlineData("15/03/0099", "0099-03-15")]
+    [InlineData("15/03/69", "2069-03-15")]
+    [InlineData("15/03/70", "1970-03-15")]
+    [InlineData("015/03/2026", null)]
+    [InlineData("15/+3/2026", null)]
+    [InlineData("15/03/0000", null)]
+    [InlineData("15/03/2026", "2026-03-15")]
+    public void Section_7_96_Years_Are_Checked_As_Written(string text, string? expected)
+    {
+        // tasks.md P72-T5: 2e3 and a five-digit year are rejected, 0099 is the year 99, only two digits pivot.
+        Assert.Equal(expected, DateTimePicker.ParseDateInput(text, "en-GB"));
+    }
 }

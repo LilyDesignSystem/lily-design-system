@@ -837,6 +837,7 @@ persistence, listener cleanup on disconnect, and SSR import safety.
 | §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey`).                                                                                                                                                                             |
 | §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                                                                                                        |
 | §7.95  | A rejected typed edit (an impossible or out-of-range day) sets the field's custom validity (`labels.invalid`, else the rejected text), so the form will not submit the last committed date behind it; Escape, a correction and a form reset clear it (P72-T1). |
+| §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                             |
 
 ### Assistive technology (mirrors §4.4, §5.3, §5.4, §6)
 

@@ -531,7 +531,7 @@ Typed text is held as pending display text and resolved on blur or
    diacritic-insensitively against the locale's own long and short month
    names, with a three-character prefix match.
 
-Two-digit years pivot at 70 (`69` → 2069, `70` → 1970).
+Only a year written with two digits pivots at 70 (`69` → 2069, `70` → 1970); `0099` is the year 99 as written. Each number is checked as written before it is read: digits only, a day or month of at most two, a year of at most four, so `2e3` and `20260` are rejected (P72-T5).
 
 Text that will not parse, **or that parses to a date outside `min`/`max`
 or vetoed by `isDateDisabled`**, leaves the text in place, sets
@@ -825,6 +825,7 @@ title carries its clause number. 65 tests total, using vitest + jsdom +
 | §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey`).                                                                                                                                                                             |
 | §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                                                                                                        |
 | §7.95  | A rejected typed edit (an impossible or out-of-range day) sets the field's custom validity (`labels.invalid`, else the rejected text), so the form will not submit the last committed date behind it; Escape, a correction and a form reset clear it (P72-T1). |
+| §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                             |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

@@ -1662,36 +1662,39 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
 
         int day;
-        int year;
+        string yearText;
 
+        // Every number is checked as written before it is converted (tasks.md P72-T5): digits only, a day or month of
+        // at most two, a year of at most four. int.TryParse alone took a sign and kept a five-digit year.
+        static bool Digits(string s) => s.Length > 0 && s.All(c => c is >= '0' and <= '9');
         if (monthIndex >= 0)
         {
-            var rest = new List<int>();
-            for (var i = 0; i < parts.Length; i++)
-            {
-                if (i == monthIndex) continue;
-                if (!int.TryParse(parts[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)) return null;
-                rest.Add(n);
-            }
-            if (rest[0] > rest[1]) { day = rest[1]; year = rest[0]; }
-            else { day = rest[0]; year = rest[1]; }
+            var rest = parts.Where((_, i) => i != monthIndex).ToArray();
+            if (!rest.All(Digits)) return null;
+            // The year is the one written with more than two digits, else the larger number.
+            var aIsYear = rest[0].Length > 2 || (rest[1].Length <= 2 && int.Parse(rest[0], CultureInfo.InvariantCulture) > int.Parse(rest[1], CultureInfo.InvariantCulture));
+            yearText = aIsYear ? rest[0] : rest[1];
+            var dayText = aIsYear ? rest[1] : rest[0];
+            if (dayText.Length > 2) return null;
+            day = int.Parse(dayText, CultureInfo.InvariantCulture);
         }
         else
         {
-            var nums = new int[3];
-            for (var i = 0; i < 3; i++)
-            {
-                if (!int.TryParse(parts[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out nums[i])) return null;
-            }
+            if (!parts.All(Digits)) return null;
             var order = NumericFieldOrder(locale);
-            year = nums[Array.IndexOf(order, "year")];
-            day = nums[Array.IndexOf(order, "day")];
-            month = nums[Array.IndexOf(order, "month")];
+            yearText = parts[Array.IndexOf(order, "year")];
+            var dayText = parts[Array.IndexOf(order, "day")];
+            var monthText = parts[Array.IndexOf(order, "month")];
+            if (dayText.Length > 2 || monthText.Length > 2) return null;
+            day = int.Parse(dayText, CultureInfo.InvariantCulture);
+            month = int.Parse(monthText, CultureInfo.InvariantCulture);
         }
+        if (yearText.Length > 4) return null;
+        var year = int.Parse(yearText, CultureInfo.InvariantCulture);
 
-        // Two-digit years: the usual 70 pivot. Documented rather than
-        // clever, because any choice here is wrong for someone.
-        if (year < 100) year += year < 70 ? 2000 : 1900;
+        // Only a two-digit year pivots at 70 (69 → 2069, 70 → 1970); 0099 is the year 99 as written. C# has no year 0.
+        if (yearText.Length == 2) year += year < 70 ? 2000 : 1900;
+        if (year < 1) return null;
         if (month is < 1 or > 12) return null;
         if (day < 1 || day > DaysInMonth(year, month)) return null;
         return FormatIsoDate(new CivilDate(year, month, day));
