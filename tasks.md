@@ -3798,9 +3798,13 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
       column, a bad width, broken JSON and an old shape; then specify a version, drop invalid entries, ignore an unreadable
       value without an error, and add an upgrade hook. Verify: those four cases tested per port.
-- [ ] **P80-T6 A drawn surface is never the only way.** Write the rule in `spec/accessibility` with a table of every drawn
+- [x] **P80-T6 A drawn surface is never the only way.** Write the rule in `spec/accessibility` with a table of every drawn
       component and its equivalent (`signature-pad` typed name, `body-map` checkboxes, the charts' data tables); a gap
       becomes its own task. Verify: a test fails on a new `*-chart`, `*-pad` or `*-map` slug missing from the table.
+      Done 2026-12-12: "Drawn surfaces" in `spec/accessibility/index.md`, 21 rows (17 charts with `dataTable`,
+      `sparkline`'s label, `signature-pad`'s typed name, `body-map`'s checkboxes, and `tile-map`, a gap: P80-T9).
+      `bin/check-drawn-surfaces` (in `bin/test`) fails on a drawn slug with no row (a planted `seat-map` does) or a row
+      that names no component.
 - [ ] **P80-T7 A picker choice follows to other open tabs (needs a decision).** If accepted, each picker applies a new
       value from the `storage` event for its own key, never writing back. Verify: a Playwright test with two pages of one
       context.
@@ -3809,6 +3813,10 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       Done 2026-12-12: a "When not to use" section before "Usage" in all ten data-grid READMEs (each `README.md` is a
       link to its `index.md`). It names ranges, formulas that refer to other rows or a range, and inserting rows and columns
       as one types; a grid's own per-row `formula` column is not that.
+- [ ] **P80-T9 A tile map that can be read without the drawing** (from P80-T6). `tile-map` is `role="img"` with only a
+      `label`, yet its contract also gives tiles arrow-key focus and `role="listitem"`, which `role="img"` hides. Decide
+      one shape: a `dataTable` sibling as the charts have, or the tiles as a real list of places and values. Verify: a
+      test per port reads every place and its value with the graphic hidden; the Drawn surfaces row says Covered.
 
 ## Phase 81 — Lessons from svelte-board (2026-12-11)
 

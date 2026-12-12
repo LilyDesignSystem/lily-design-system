@@ -23,6 +23,40 @@ It does **not** cover: the headless markup and behaviour-boundary rules (see [he
 - **Focus not obscured (WCAG 2.2 SC 2.4.11).** A focused control is never entirely hidden by author-created content such as a fixed or sticky bar. Whatever fixes a bar to the viewport (`sticky-promo-banner`, a theme's or app's own fixed header, a bottom navigation) sets `--lily-fixed-bar-block-start` / `--lily-fixed-bar-block-end` on the root to the bar's height. The shared "Focus not obscured" section, appended to all 65 themes and pinned by `bin/check-theme`, turns them into `:where(html) { scroll-padding-block: … }` (zero specificity, `0px` defaults), so the browser scrolls a focused control clear of the bar (the page also needs end padding equal to a bottom bar, since scroll-padding cannot scroll past the document end). Each example app's `e2e/focus-obscured.spec.ts` injects a fixed bottom bar, sets the property, tabs to the last focusable element and asserts its bounding box ends above the bar.
 - **Reduced motion.** Headless components do not auto-animate; consumers respect `prefers-reduced-motion` in their CSS.
 
+## Drawn surfaces
+
+A drawn surface is never the only way to read or enter what it shows (WCAG 1.1.1, 2.1.1, 2.5.7). A component that draws
+data or takes a drawing (a chart, a map, a pad) pairs it with an equivalent in text or native controls: a data table, a
+list, checkboxes or a typed field. The drawing may be `aria-hidden` or `role="img"` only when that equivalent is there.
+
+Every drawn component in the catalog, and its equivalent. A gap is its own task in `tasks.md`. `bin/check-drawn-surfaces`
+(in `bin/test`) fails when a `*-chart`, `*-pad` or `*-map` slug is missing from this table, or a row names no
+catalog component.
+
+| Component                         | Equivalent                                                                                                                                                | State       |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `area-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.area-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
+| `bar-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.bar-chart-data-table`), since `role="img"` hides its descendants                       | Covered     |
+| `candlestick-chart`               | `dataTable`: a table of the same data, a sibling of the graphic (`.candlestick-chart-data-table`), since `role="img"` hides its descendants               | Covered     |
+| `choropleth-chart`                | `dataTable`: a table of the same data, a sibling of the graphic (`.choropleth-chart-data-table`), since `role="img"` hides its descendants                | Covered     |
+| `column-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.column-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
+| `composed-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.composed-chart-data-table`), since `role="img"` hides its descendants                  | Covered     |
+| `funnel-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.funnel-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
+| `gauge-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.gauge-chart-data-table`), since `role="img"` hides its descendants                     | Covered     |
+| `heatmap-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-data-table`), since `role="img"` hides its descendants                   | Covered     |
+| `heatmap-chart-with-year-of-days` | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-with-year-of-days-data-table`), since `role="img"` hides its descendants | Covered     |
+| `line-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.line-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
+| `pie-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.pie-chart-data-table`), since `role="img"` hides its descendants                       | Covered     |
+| `radar-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.radar-chart-data-table`), since `role="img"` hides its descendants                     | Covered     |
+| `ring-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.ring-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
+| `sankey-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.sankey-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
+| `scatter-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.scatter-chart-data-table`), since `role="img"` hides its descendants                   | Covered     |
+| `sunburst-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.sunburst-chart-data-table`), since `role="img"` hides its descendants                  | Covered     |
+| `sparkline`                       | `label`: the trend in words; with `minimumPoints`, too few readings show `insufficientLabel` as text and no graphic                                       | Covered     |
+| `signature-pad`                   | `typedNameLabel`: a labelled typed-name field, so drawing is never the only way to sign                                                                   | Covered     |
+| `body-map`                        | A checkbox for each region; the drawing is `aria-hidden` and a click on it toggles the checkbox                                                           | Covered     |
+| `tile-map`                        | Only `label`: the map is `role="img"`, and nothing lists the places and their values as text                                                              | Gap: P80-T9 |
+
 ## Common ARIA patterns
 
 | Pattern                                                         | When to use                                                                                                       |

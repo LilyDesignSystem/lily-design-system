@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+// bin/check-drawn-surfaces — every drawn component has a text or control equivalent on record (tasks.md P80-T6).
+//
+// spec/accessibility/index.md's "Drawn surfaces" table lists each component that draws data or takes a drawing and its
+// equivalent (a data table, a list, checkboxes, a typed field). This fails when a catalog slug ending in -chart, -pad or
+// -map (or heatmap-chart-with-year-of-days) has no row, or a row names a slug that is not in components.tsv.
+//
+// Usage: bin/check-drawn-surfaces   (in bin/test)
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.join(__dirname, "..");
+const slugs = new Set(
+    fs
+        .readFileSync(path.join(top, "components.tsv"), "utf8")
+        .split("\n")
+        .map((line) => line.split("\t")[0])
+        .filter(Boolean),
+);
+const drawn = [...slugs].filter(
+    (s) => /-(chart|pad|map)$/.test(s) || s === "heatmap-chart-with-year-of-days",
+);
+
+const spec = fs.readFileSync(path.join(top, "spec/accessibility/index.md"), "utf8");
+const start = spec.indexOf("\n## Drawn surfaces\n");
+if (start < 0) {
+    console.error('Error: spec/accessibility/index.md has no "## Drawn surfaces" section');
+    process.exit(1);
+}
+const end = spec.indexOf("\n## ", start + 1);
+const section = spec.slice(start, end < 0 ? undefined : end);
+const listed = new Set([...section.matchAll(/^\|\s*`([a-z0-9-]+)`\s*\|/gm)].map((m) => m[1]));
+
+const problems = [];
+for (const s of drawn)
+    if (!listed.has(s)) problems.push(`${s} draws, but the Drawn surfaces table has no row for it`);
+for (const s of listed)
+    if (!slugs.has(s))
+        problems.push(`the Drawn surfaces table names ${s}, which is not in components.tsv`);
+
+if (problems.length) {
+    for (const p of problems) console.error("Error:", p);
+    console.error(`check-drawn-surfaces: FAILED (${problems.length} problems)`);
+    process.exit(1);
+}
+console.log(
+    `check-drawn-surfaces: OK (${listed.size} drawn components, each with its equivalent on record)`,
+);
