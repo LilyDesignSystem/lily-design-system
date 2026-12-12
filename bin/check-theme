@@ -90,6 +90,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      line clamp must read it first. The themes read only `--lily-clamp-lines`
      until 2026-11-29, so `lines` did nothing.
 
+ 21. Hover only where a pointer can hover (tasks.md P76-T3). Every style rule
+     whose selector has `:hover` sits inside `@media (hover: hover)`. On a
+     touch screen a tapped control keeps `:hover` until the next tap
+     elsewhere, so an unguarded hover style sticks and reads as a state. A
+     `:focus-visible` or `[aria-selected]` twin stays outside the query.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -239,6 +245,32 @@ def rendered_attrs(cls: str) -> str:
     if owner and owner.startswith("nest-"):
         text += open(os.path.join(TOP, "shared", "nest-nav.ts")).read()
     return text
+
+def bare_hover_rules(css: str):
+    """Style-rule preludes with `:hover` that no `@media (hover: hover)` encloses (rule 21)."""
+    bad = []
+    stack = []  # each entry: True when that block is `@media (hover: hover)`
+    prelude = []
+    for ch in css:
+        if ch == "{":
+            sel = " ".join("".join(prelude).split())
+            prelude = []
+            if sel.startswith("@"):
+                stack.append(bool(re.match(r"@media\s*\(\s*hover\s*:\s*hover\s*\)", sel)))
+            else:
+                if ":hover" in sel and not any(stack):
+                    bad.append(sel[:70])
+                stack.append(False)
+        elif ch == "}":
+            if stack:
+                stack.pop()
+            prelude = []
+        elif ch == ";":
+            prelude = []
+        else:
+            prelude.append(ch)
+    return bad
+
 
 def strip_comments(css: str) -> str:
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -860,6 +892,10 @@ def main() -> int:
             if (cls, attr) in STATE_SELECTOR_EXCEPTIONS or attr in rendered_attrs(cls):
                 continue
             errors.append(f"{base}: `.{cls}[{attr}]` styles an attribute no Svelte component or helper renders on it")
+
+        # 21. hover only where a pointer can hover (tasks.md P76-T3)
+        for sel in bare_hover_rules(css):
+            errors.append(f"{base}: `{sel}` styles :hover outside @media (hover: hover), so it sticks after a tap")
 
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:

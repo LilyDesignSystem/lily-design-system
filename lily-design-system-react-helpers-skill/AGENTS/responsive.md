@@ -28,7 +28,9 @@ Full topic: [spec/responsive/index.md](../spec/responsive/index.md).
 - **Text does not shrink below `1rem`** and is never sized in `vw` alone. Fluid values are for spacing, not text.
 - **Text expansion.** Layouts must survive labels 30 percent longer than English (Welsh runs 20 to 30 percent longer); the sweep tests it at 320px.
 - **Touch and hover are queries, not guesses.** Use `(hover: none)` and `(pointer: coarse)`, never a viewport width, to
-  decide on target size or hover-only affordances. The themes' shared "Coarse pointer targets" section does this: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
+  decide on target size or hover-only affordances. Every `:hover` rule in the themes sits inside `@media (hover: hover)`, its
+  `:focus-visible` twin outside, because a tapped control keeps `:hover` and the style would stick; `bin/check-theme`
+  rule 21 fails a bare `:hover`. The themes' shared "Coarse pointer targets" section does this: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
 
 ### Forbidden in the headless layer
 

@@ -3591,7 +3591,7 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
       focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
       `dropdown-menu`, `context-menu` and `dialog`.
-- [ ] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
+- [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
       `renderToString`, compiler in server mode), each as `ssr-tests/` run by `pnpm run test:ssr` in `bin/ci`'s unit job
@@ -3647,9 +3647,14 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
 - [ ] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
       wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
       `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.
-- [ ] **P76-T3 Hover only where a pointer can hover.** Wrap the themes' `:hover` rules in `@media (hover: hover)` and keep
+- [x] **P76-T3 Hover only where a pointer can hover.** Wrap the themes' `:hover` rules in `@media (hover: hover)` and keep
       the `:focus-visible` twin outside it. Verify: a `bin/check-theme` rule fails a bare `:hover`; a `hasTouch` test taps a
-      button and finds no hover style.
+      button and finds no hover style. Done 2026-12-12: all 859 `:hover` rules in the 65 themes are inside the query. 195
+      were split, because one `:where()` list also held a `:focus-visible` twin (quick exit, cookie banner) or a state that
+      must show without a pointer (a menu item's `[aria-selected]`); those stay outside. `bin/check-theme` rule 21 fails a
+      bare `:hover` (a planted one fails it). The SvelteKit app's `e2e/hover-touch.spec.ts` taps a button on a Pixel 7
+      profile and finds its resting colour, and hovers it with a mouse and finds the hover colour; with the old themes the
+      tap test fails.
 - [ ] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
       `select`, `combobox`, `dropdown-menu`, `popover`, `tooltip` and `date-time-picker`. Verify: a Playwright spec
       operates each by keyboard and pointer; the modal stays open and focus returns inside it.

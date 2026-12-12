@@ -438,8 +438,10 @@
     /* Hover affordance — switches the border to the primary brand colour so
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
-    :where([class$="-input"], .input):hover:not(:disabled) {
-        border-color: var(--color-primary);
+    @media (hover: hover) {
+        :where([class$="-input"], .input):hover:not(:disabled) {
+            border-color: var(--color-primary);
+        }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
@@ -732,11 +734,13 @@
     }
 
     /* Hover — shift to the secondary token for a subtle change of state. */
-    :where(.button, [class$="-button"]):hover:not(:disabled):not(
-            [aria-disabled="true"]
-        ) {
-        background-color: var(--color-secondary);
-        color: var(--color-secondary-content);
+    @media (hover: hover) {
+        :where(.button, [class$="-button"]):hover:not(:disabled):not(
+                [aria-disabled="true"]
+            ) {
+            background-color: var(--color-secondary);
+            color: var(--color-secondary-content);
+        }
     }
 
     /* Disabled — half opacity, not-allowed cursor. */
@@ -930,8 +934,10 @@
         text-underline-offset: 0.15em;
     }
     /* Hover — thicker underline for a subtle affordance cue. */
-    :where([class$="-link"]):hover {
-        text-decoration-thickness: 2px;
+    @media (hover: hover) {
+        :where([class$="-link"]):hover {
+            text-decoration-thickness: 2px;
+        }
     }
     /* Visited — secondary token. */
     :where([class$="-link"]):visited {
@@ -1283,14 +1289,16 @@
     }
 
     /* Row hover — subtle highlight for scanning long tables. */
-    :where(
-        .table-row,
-        .data-table-row,
-        .calendar-table-row,
-        .kanban-table-row,
-        .gantt-table-tr
-    ):hover {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .table-row,
+            .data-table-row,
+            .calendar-table-row,
+            .kanban-table-row,
+            .gantt-table-tr
+        ):hover {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Data-table filter form — chips that sit above the table. */
@@ -2043,12 +2051,13 @@
         cursor: pointer;
     }
     /* Highlight on hover / aria-selected — alt surface. */
-    :where(
-        .menu-item:hover,
-        .context-menu-item:hover,
-        .menu-item[aria-selected="true"]
-    ) {
+    :where(.menu-item[aria-selected="true"]) {
         background-color: var(--lily-surface-alt);
+    }
+    @media (hover: hover) {
+        :where(.menu-item:hover, .context-menu-item:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
     /* Menu group — section within a menu. The aria-label becomes a header. */
     :where(.menu-group) {
@@ -2525,8 +2534,10 @@
         cursor: pointer;
     }
 
-    :where(.share-picker-target:hover, .share-picker-copy:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.share-picker-target:hover, .share-picker-copy:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* link-picker's list holds real page links (a disclosure, not a menu),
@@ -2545,8 +2556,10 @@
         cursor: pointer;
     }
 
-    :where(.link-picker-link:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.link-picker-link:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(.link-picker-link[aria-current="page"]) {
@@ -2931,8 +2944,10 @@
         cursor: pointer;
     }
 
-    :where(.search-picker-submit:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.search-picker-submit:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(
@@ -3208,21 +3223,23 @@
         cursor: pointer;
     }
 
-    :where(
-        .date-time-picker-previous-year:hover,
-        .date-time-picker-previous-month:hover,
-        .date-time-picker-previous-week:hover,
-        .date-time-picker-previous-day:hover,
-        .date-time-picker-next-day:hover,
-        .date-time-picker-next-week:hover,
-        .date-time-picker-next-month:hover,
-        .date-time-picker-next-year:hover,
-        .date-time-picker-shortcut:hover,
-        .date-time-picker-clear:hover,
-        .date-time-picker-cancel:hover,
-        .date-time-picker-confirm:hover
-    ) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .date-time-picker-previous-year:hover,
+            .date-time-picker-previous-month:hover,
+            .date-time-picker-previous-week:hover,
+            .date-time-picker-previous-day:hover,
+            .date-time-picker-next-day:hover,
+            .date-time-picker-next-week:hover,
+            .date-time-picker-next-month:hover,
+            .date-time-picker-next-year:hover,
+            .date-time-picker-shortcut:hover,
+            .date-time-picker-clear:hover,
+            .date-time-picker-cancel:hover,
+            .date-time-picker-confirm:hover
+        ) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* The commit action is the primary one on the dialog. */
@@ -3275,8 +3292,10 @@
         cursor: pointer;
     }
 
-    :where(.date-time-picker-day:hover:not([data-disabled])) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.date-time-picker-day:hover:not([data-disabled])) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Adjacent-month days stay legible rather than being hidden: they are
@@ -4418,8 +4437,10 @@
         cursor: pointer;
     }
 
-    :where(.rail-nav-toggle:hover, .rail-link:hover) {
-        background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+    @media (hover: hover) {
+        :where(.rail-nav-toggle:hover, .rail-link:hover) {
+            background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+        }
     }
 
     :where(.rail-link[aria-current="page"]) {
@@ -4503,8 +4524,13 @@
         text-underline-offset: 0.15em;
     }
 
-    :where(.quick-exit-link:hover, .quick-exit-link:focus-visible) {
+    :where(.quick-exit-link:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.quick-exit-link:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 
@@ -4556,8 +4582,13 @@
         cursor: pointer;
     }
 
-    :where(.cookie-banner-hide:hover, .cookie-banner-hide:focus-visible) {
+    :where(.cookie-banner-hide:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.cookie-banner-hide:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 

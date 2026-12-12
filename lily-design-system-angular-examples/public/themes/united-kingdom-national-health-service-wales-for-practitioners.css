@@ -805,8 +805,10 @@
     /* Hover affordance — switches the border to the primary brand colour so
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
-    :where([class$="-input"], .input):hover:not(:disabled) {
-        border-color: var(--color-primary);
+    @media (hover: hover) {
+        :where([class$="-input"], .input):hover:not(:disabled) {
+            border-color: var(--color-primary);
+        }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
@@ -1116,15 +1118,17 @@
        would make the control *lighter* and lower-contrast, exactly backwards.
        DHCW's own hover is #1B2A49 against a #1B365D rest state, i.e. a
        darkening, and that is what this mix reproduces. */
-    :where(.button, [class$="-button"]):hover:not(:disabled):not(
-            [aria-disabled="true"]
-        ) {
-        background-color: color-mix(
-            in oklch,
-            var(--color-primary) 85%,
-            black
-        );
-        color: var(--color-primary-content);
+    @media (hover: hover) {
+        :where(.button, [class$="-button"]):hover:not(:disabled):not(
+                [aria-disabled="true"]
+            ) {
+            background-color: color-mix(
+                in oklch,
+                var(--color-primary) 85%,
+                black
+            );
+            color: var(--color-primary-content);
+        }
     }
 
     /* Press — sink into the ledge. The 1px shadow means the transform is
@@ -1185,11 +1189,13 @@
         border-color: var(--color-neutral);
         box-shadow: 0 1px 0 var(--color-neutral);
     }
-    :where([class$="-button"], .button)[data-variant="secondary"]:hover:not(
-            :disabled
-        ) {
-        background-color: var(--lily-surface-alt);
-        color: var(--lily-text);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="secondary"]:hover:not(
+                :disabled
+            ) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
     }
 
     /* Warning / destructive — DHCW calls this `--warning`, but it is the
@@ -1210,11 +1216,13 @@
         border-color: color-mix(in oklch, var(--color-error) 80%, black);
         box-shadow: 0 1px 0 color-mix(in oklch, var(--color-error) 50%, black);
     }
-    :where([class$="-button"], .button)[data-variant="warning"]:hover:not(
-            :disabled
-        ) {
-        background-color: color-mix(in oklch, var(--color-error) 75%, black);
-        color: var(--color-error-content);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="warning"]:hover:not(
+                :disabled
+            ) {
+            background-color: color-mix(in oklch, var(--color-error) 75%, black);
+            color: var(--color-error-content);
+        }
     }
 
     /* Exceptional — the warm gold fill. DHCW's name for "the one action on
@@ -1228,15 +1236,17 @@
         border-color: var(--lily-accent-soft);
         box-shadow: 0 1px 0 var(--lily-accent-deep);
     }
-    :where([class$="-button"], .button)[data-variant="exceptional"]:hover:not(
-            :disabled
-        ) {
-        background-color: color-mix(
-            in oklch,
-            var(--lily-accent-soft) 88%,
-            black
-        );
-        color: var(--color-base-content);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="exceptional"]:hover:not(
+                :disabled
+            ) {
+            background-color: color-mix(
+                in oklch,
+                var(--lily-accent-soft) 88%,
+                black
+            );
+            color: var(--color-base-content);
+        }
     }
 
     /* Full-width — opt-in only. DHCW makes buttons full-width below 40rem;
@@ -1431,9 +1441,11 @@
     }
     /* Hover — DHCW moves to #7C2855 and thickens the rule.
        Both, not either: colour alone is not a state change (WCAG 1.4.1). */
-    :where([class$="-link"]):hover {
-        color: var(--lily-link-hover);
-        text-decoration-thickness: max(3px, 0.1875rem);
+    @media (hover: hover) {
+        :where([class$="-link"]):hover {
+            color: var(--lily-link-hover);
+            text-decoration-thickness: max(3px, 0.1875rem);
+        }
     }
     /* Visited — NHS Purple #7C2855 (`$nhsw-colour-link-visited`).
        Deliberately NOT applied inside a data grid: on a worklist, "visited"
@@ -1502,14 +1514,18 @@
         height: 1.5rem;
         fill: var(--lily-action-green);
     }
-    :where(.action-link):hover {
-        color: var(--lily-text);
-        text-decoration: underline;
-        text-decoration-thickness: max(3px, 0.1875rem);
-        text-underline-offset: 0.12em;
+    @media (hover: hover) {
+        :where(.action-link):hover {
+            color: var(--lily-text);
+            text-decoration: underline;
+            text-decoration-thickness: max(3px, 0.1875rem);
+            text-underline-offset: 0.12em;
+        }
     }
-    :where(.action-link):hover > svg {
-        fill: color-mix(in oklch, var(--lily-action-green) 80%, black);
+    @media (hover: hover) {
+        :where(.action-link):hover > svg {
+            fill: color-mix(in oklch, var(--lily-action-green) 80%, black);
+        }
     }
     /* On a dark surface the chevron goes white and the text inverts —
        DHCW's `--on-dark` modifier, exposed as data-tone. Expect to need
@@ -1866,14 +1882,16 @@
     }
 
     /* Row hover — subtle highlight for scanning long tables. */
-    :where(
-        .table-row,
-        .data-table-row,
-        .calendar-table-row,
-        .kanban-table-row,
-        .gantt-table-tr
-    ):hover {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .table-row,
+            .data-table-row,
+            .calendar-table-row,
+            .kanban-table-row,
+            .gantt-table-tr
+        ):hover {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Data-table filter form — chips that sit above the table. */
@@ -2088,9 +2106,11 @@
     :where(.card, .feature-card, .product-card, .care-card) {
         box-shadow: 0 2px 0 var(--lily-border);
     }
-    :where(.card, .feature-card, .product-card):has(a:hover) {
-        border-color: var(--lily-text);
-        box-shadow: 0 2px 0 var(--lily-text);
+    @media (hover: hover) {
+        :where(.card, .feature-card, .product-card):has(a:hover) {
+            border-color: var(--lily-text);
+            box-shadow: 0 2px 0 var(--lily-text);
+        }
     }
     /* Whole-card focus. DHCW rings the card, not the link inside it, so a
        keyboard user sees the same target a mouse user clicks. Full 3px —
@@ -2747,12 +2767,13 @@
         cursor: pointer;
     }
     /* Highlight on hover / aria-selected — alt surface. */
-    :where(
-        .menu-item:hover,
-        .context-menu-item:hover,
-        .menu-item[aria-selected="true"]
-    ) {
+    :where(.menu-item[aria-selected="true"]) {
         background-color: var(--lily-surface-alt);
+    }
+    @media (hover: hover) {
+        :where(.menu-item:hover, .context-menu-item:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
     /* Menu group — section within a menu. The aria-label becomes a header. */
     :where(.menu-group) {
@@ -3362,8 +3383,10 @@
         cursor: pointer;
     }
 
-    :where(.share-picker-target:hover, .share-picker-copy:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.share-picker-target:hover, .share-picker-copy:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* link-picker's list holds real page links (a disclosure, not a menu),
@@ -3382,8 +3405,10 @@
         cursor: pointer;
     }
 
-    :where(.link-picker-link:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.link-picker-link:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(.link-picker-link[aria-current="page"]) {
@@ -3768,8 +3793,10 @@
         cursor: pointer;
     }
 
-    :where(.search-picker-submit:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.search-picker-submit:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(
@@ -4045,21 +4072,23 @@
         cursor: pointer;
     }
 
-    :where(
-        .date-time-picker-previous-year:hover,
-        .date-time-picker-previous-month:hover,
-        .date-time-picker-previous-week:hover,
-        .date-time-picker-previous-day:hover,
-        .date-time-picker-next-day:hover,
-        .date-time-picker-next-week:hover,
-        .date-time-picker-next-month:hover,
-        .date-time-picker-next-year:hover,
-        .date-time-picker-shortcut:hover,
-        .date-time-picker-clear:hover,
-        .date-time-picker-cancel:hover,
-        .date-time-picker-confirm:hover
-    ) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .date-time-picker-previous-year:hover,
+            .date-time-picker-previous-month:hover,
+            .date-time-picker-previous-week:hover,
+            .date-time-picker-previous-day:hover,
+            .date-time-picker-next-day:hover,
+            .date-time-picker-next-week:hover,
+            .date-time-picker-next-month:hover,
+            .date-time-picker-next-year:hover,
+            .date-time-picker-shortcut:hover,
+            .date-time-picker-clear:hover,
+            .date-time-picker-cancel:hover,
+            .date-time-picker-confirm:hover
+        ) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* The commit action is the primary one on the dialog. */
@@ -4112,8 +4141,10 @@
         cursor: pointer;
     }
 
-    :where(.date-time-picker-day:hover:not([data-disabled])) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.date-time-picker-day:hover:not([data-disabled])) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Adjacent-month days stay legible rather than being hidden: they are
@@ -4827,8 +4858,10 @@
     :where(.details > summary)::marker {
         content: "";
     }
-    :where(.details > summary):hover {
-        color: var(--lily-link-hover);
+    @media (hover: hover) {
+        :where(.details > summary):hover {
+            color: var(--lily-link-hover);
+        }
     }
     /* The closed marker — a right-pointing triangle in currentColor.
        Scaled down with the type, unlike the focus ring and the rails. */
@@ -5509,8 +5542,10 @@
         cursor: pointer;
     }
 
-    :where(.rail-nav-toggle:hover, .rail-link:hover) {
-        background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+    @media (hover: hover) {
+        :where(.rail-nav-toggle:hover, .rail-link:hover) {
+            background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+        }
     }
 
     :where(.rail-link[aria-current="page"]) {
@@ -5594,8 +5629,13 @@
         text-underline-offset: 0.15em;
     }
 
-    :where(.quick-exit-link:hover, .quick-exit-link:focus-visible) {
+    :where(.quick-exit-link:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.quick-exit-link:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 
@@ -5647,8 +5687,13 @@
         cursor: pointer;
     }
 
-    :where(.cookie-banner-hide:hover, .cookie-banner-hide:focus-visible) {
+    :where(.cookie-banner-hide:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.cookie-banner-hide:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 
