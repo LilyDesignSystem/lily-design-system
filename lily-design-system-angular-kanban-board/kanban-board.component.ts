@@ -1482,7 +1482,12 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
         if (!result || typeof (result as Promise<unknown>).then !== "function") {
             if (!silent)
                 this.announce(
-                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title, position, total),
+                    this.labels().moveAnnouncement?.(
+                        this.cardLabel()(card),
+                        toColumn.title,
+                        position,
+                        total,
+                    ),
                 );
             return true;
         }
@@ -1493,7 +1498,12 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
             await result;
             if (!silent)
                 this.announce(
-                    this.labels().moveAnnouncement?.(this.cardLabel()(card), toColumn.title, position, total),
+                    this.labels().moveAnnouncement?.(
+                        this.cardLabel()(card),
+                        toColumn.title,
+                        position,
+                        total,
+                    ),
                 );
             return true;
         } catch (error) {
@@ -1808,7 +1818,11 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
                 ? this.cellCards().get(cellKey(column.id, slot.laneId))
                 : this.shownByColumn().get(column.id)) ?? [];
         // A collapsed column shows no cards, so a drop there names no place: it joins the end (P81-T3).
-        const overCard = this.isCollapsed(column.id) ? undefined : slot ? shown[slot.laneRow] : shown[rowIndex];
+        const overCard = this.isCollapsed(column.id)
+            ? undefined
+            : slot
+              ? shown[slot.laneRow]
+              : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
         if (
             card.columnId === column.id &&

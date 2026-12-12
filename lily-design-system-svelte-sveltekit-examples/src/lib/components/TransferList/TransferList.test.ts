@@ -150,6 +150,62 @@ describe("TransferList — focus after a move (P75-T6)", () => {
         expect(document.activeElement).toBe(button);
     });
 
+    test("a click on anything but a move button moves no focus", async () => {
+        const { button, target } = setup();
+        target.closest(".transfer-list")!.querySelector("li")!.click();
+        button.disabled = true;
+        await later();
+        expect(document.activeElement).not.toBe(target);
+    });
+
+    test("an aria-disabled source button sends focus to the source list", async () => {
+        const { button } = setup();
+        button.setAttribute("data-transfer-to", "source");
+        button.addEventListener("click", () => button.setAttribute("aria-disabled", "true"));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(
+            button
+                .closest(".transfer-list")!
+                .querySelector('.transfer-list-source [role="listbox"]'),
+        );
+    });
+
+    test("a removed button sends focus to its list", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => button.remove());
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+
+    test("focus the consumer moved inside the group is left alone", async () => {
+        const { button } = setup();
+        const source = button
+            .closest(".transfer-list")!
+            .querySelector<HTMLElement>('.transfer-list-source [role="listbox"]')!;
+        button.addEventListener("click", () => {
+            button.disabled = true;
+            source.focus();
+        });
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(source);
+    });
+
+    test("a list with nothing to focus leaves focus where it fell", async () => {
+        const { button, target } = setup();
+        target.remove();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(document.body);
+    });
+
     test("focus follows the items when the move leaves the button disabled", async () => {
         const { button, target } = setup();
         button.addEventListener("click", () => (button.disabled = true));

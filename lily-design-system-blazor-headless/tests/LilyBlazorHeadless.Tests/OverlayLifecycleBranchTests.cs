@@ -323,6 +323,9 @@ public class OverlayLifecycleBranchTests : TestContext
         RenderComponent<TileMap>(p => p.Add(x => x.Label, "Map"))
             .SetParametersAndRender(p => p.Add(x => x.CssClass, "x"));
 
+        RenderComponent<TransferList>(p => p.Add(x => x.Label, "Roles"))
+            .SetParametersAndRender(p => p.Add(x => x.CssClass, "x"));
+
         RenderComponent<TreeList>(p => p.Add(x => x.Label, "Tree"))
             .SetParametersAndRender(p => p.Add(x => x.CssClass, "x"));
 

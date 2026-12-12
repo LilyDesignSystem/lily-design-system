@@ -72,10 +72,8 @@
     // while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
     // follows the items into that list: its listbox, else its first focusable element.
     function followMove(root: HTMLElement, event: Event): void {
-        const button = (event.target as Element | null)?.closest?.(
-            "[data-transfer-to]",
-        ) as HTMLElement | null;
-        if (!button || !root.contains(button)) return;
+        const button = (event.target as Element).closest<HTMLElement>("[data-transfer-to]");
+        if (!button) return;
         const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
         setTimeout(() => {
             const done =
@@ -83,30 +81,25 @@
                 (button as HTMLButtonElement).disabled ||
                 button.getAttribute("aria-disabled") === "true";
             if (!done) return;
+            // Focus the consumer has moved elsewhere in the group is left alone.
             const active = document.activeElement;
-            if (active && active !== document.body && active !== button && root.contains(active))
-                return;
-            const list = root.querySelector(`.transfer-list-${side}`);
-            const next = list?.querySelector<HTMLElement>(
-                '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
-            );
-            next?.focus();
+            if (active !== button && root.contains(active)) return;
+            root.querySelector<HTMLElement>(
+                `.transfer-list-${side} :is([role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href])`,
+            )?.focus();
         }, 0);
     }
 
-    let rootEl: HTMLDivElement | undefined = $state();
-    $effect(() => {
-        const root = rootEl;
-        if (!root) return;
+    function followMoves(root: HTMLElement) {
         const onClick = (event: Event) => followMove(root, event);
         root.addEventListener("click", onClick);
         return () => root.removeEventListener("click", onClick);
-    });
+    }
 </script>
 
 <!-- TransferList.svelte -->
 <div
-    bind:this={rootEl}
+    {@attach followMoves}
     class={`transfer-list ${className}`}
     role="group"
     aria-label={label}
