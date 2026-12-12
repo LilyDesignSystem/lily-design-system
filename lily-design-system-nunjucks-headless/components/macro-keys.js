@@ -174,6 +174,33 @@ export function attachScrollBar(root) {
 }
 
 /** Tiles are the consumer's [data-tile] elements. Left and right go in source order, up and down by position on screen. */
+// Focus after a transfer-list move (tasks.md P75-T6). A move button marked data-transfer-to="target" or "source" keeps focus
+// while it still has work; when the move leaves it disabled, aria-disabled or gone, focus follows the items into that list.
+export function attachTransferList(root) {
+    return listen(root, "click", (event) => {
+        const button = event.target?.closest?.("[data-transfer-to]");
+        if (!button || !root.contains(button)) return;
+        const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+        const { setTimeout } = root.ownerDocument.defaultView;
+        setTimeout(() => {
+            const done =
+                !button.isConnected ||
+                button.disabled ||
+                button.getAttribute("aria-disabled") === "true";
+            if (!done) return;
+            const doc = root.ownerDocument;
+            const active = doc.activeElement;
+            if (active && active !== doc.body && active !== button && root.contains(active)) return;
+            const next = root
+                .querySelector(`.transfer-list-${side}`)
+                ?.querySelector(
+                    '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+                );
+            next?.focus();
+        }, 0);
+    });
+}
+
 export function attachTileMap(root) {
     return listen(root, "keydown", (event) => {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).

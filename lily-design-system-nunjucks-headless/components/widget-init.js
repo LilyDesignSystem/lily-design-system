@@ -33,6 +33,7 @@ import {
     attachShowMore,
     attachSliderButton,
     attachTileMap,
+    attachTransferList,
     attachTour,
     attachWheelPicker,
 } from "./macro-keys.js";
@@ -75,6 +76,7 @@ export function autoInit(doc = document) {
         ...all(".pin-input-div", attachPinInput),
         ...all(".scroll-bar", attachScrollBar),
         ...all(".tile-map", attachTileMap),
+        ...all(".transfer-list", attachTransferList),
         ...all(".wheel-picker", attachWheelPicker),
         ...all(".character-counter[data-for]", attachCharacterCounter),
         ...all(".text-area-input-with-character-counter", attachCountedTextarea),

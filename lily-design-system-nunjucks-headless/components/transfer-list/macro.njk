@@ -7,6 +7,8 @@
   Accessibility:
     - role="group" on the container with aria-label.
     - Each list is a <section> with aria-label.
+    - Focus after a move (P75-T6): mark each move button data-transfer-to="target" or "source"; with widget-init.js loaded,
+      focus stays on it while it still has work and follows the items into that list when the move disables it.
 
   Params:
     label        string  REQUIRED. aria-label for the outer group.

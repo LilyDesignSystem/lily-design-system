@@ -2607,6 +2607,42 @@ export default function lily(Alpine) {
     // the nearest tile in a lower or higher row, by position on screen;
     // Enter/Space dispatch a bubbling tile-activate on the focused tile;
     // Escape blurs it.
+    // Focus after a transfer-list move (tasks.md P75-T6). A move button marked data-transfer-to="target" or "source" keeps
+    // focus while it still has work; when the move leaves it disabled, aria-disabled or gone, focus follows the items into
+    // that list: its listbox, else its first focusable element.
+    Alpine.data("lilyTransferList", () => ({
+        group: {
+            "@click"(event) {
+                const root = this.$el;
+                const button = event.target?.closest?.("[data-transfer-to]");
+                if (!button || !root.contains(button)) return;
+                const side =
+                    button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+                setTimeout(() => {
+                    const done =
+                        !button.isConnected ||
+                        button.disabled ||
+                        button.getAttribute("aria-disabled") === "true";
+                    if (!done) return;
+                    const active = document.activeElement;
+                    if (
+                        active &&
+                        active !== document.body &&
+                        active !== button &&
+                        root.contains(active)
+                    )
+                        return;
+                    const next = root
+                        .querySelector(`.transfer-list-${side}`)
+                        ?.querySelector(
+                            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+                        );
+                    next?.focus();
+                }, 0);
+            },
+        },
+    }));
+
     Alpine.data("lilyTileMap", () => ({
         map: {
             "@keydown"(event) {

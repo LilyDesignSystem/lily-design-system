@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "../../test/render.js";
+import { autoInit } from "../widget-init.js";
 
 describe("transfer-list", () => {
     const baseParams = {
@@ -103,5 +104,43 @@ describe("transfer-list", () => {
     it("contains no <style> tag", () => {
         const { html } = render("transfer-list", baseParams);
         expect(html).not.toContain("<style");
+    });
+});
+
+describe("transfer-list focus after a move (P75-T6)", () => {
+    function setup() {
+        const { document } = render("transfer-list", {
+            label: "Roles",
+            sourceLabel: "Available",
+            targetLabel: "Selected",
+            sourceHtml:
+                '<ul role="listbox" tabindex="0" aria-label="Available"><li role="option">Admin</li></ul>',
+            actionsHtml: '<button type="button" data-transfer-to="target">Add</button>',
+            targetHtml: '<ul role="listbox" tabindex="0" aria-label="Selected"></ul>',
+        });
+        autoInit(document);
+        return {
+            document,
+            button: document.querySelector("[data-transfer-to]"),
+            target: document.querySelector('.transfer-list-target [role="listbox"]'),
+        };
+    }
+    const later = (document) => new Promise((r) => document.defaultView.setTimeout(r, 5));
+
+    it("focus stays on the move button while it still has work", async () => {
+        const { document, button } = setup();
+        button.focus();
+        button.click();
+        await later(document);
+        expect(document.activeElement).toBe(button);
+    });
+
+    it("focus follows the items when the move leaves the button disabled", async () => {
+        const { document, button, target } = setup();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later(document);
+        expect(document.activeElement).toBe(target);
     });
 });

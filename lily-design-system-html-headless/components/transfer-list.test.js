@@ -44,4 +44,45 @@ describe("TransferList", function () {
         expect(sourceLabel).not.toBeNull();
         expect(targetLabel).not.toBeNull();
     });
+
+    // P75-T6: focus after a move. The snippet's script listens on the group, so fill it before clicking.
+    async function fill() {
+        await browser.execute(() => {
+            const root = document.querySelector(".transfer-list");
+            root.querySelector(".transfer-list-source").innerHTML =
+                '<ul role="listbox" tabindex="0" aria-label="Available"><li role="option">Admin</li></ul>';
+            root.querySelector(".transfer-list-actions").innerHTML =
+                '<button type="button" data-transfer-to="target">Add</button>';
+            root.querySelector(".transfer-list-target").innerHTML =
+                '<ul role="listbox" tabindex="0" aria-label="Selected"></ul>';
+        });
+    }
+
+    it("P75-T6 focus stays on the move button while it still has work", async function () {
+        await fill();
+        const same = await browser.execute(async () => {
+            const button = document.querySelector("[data-transfer-to]");
+            button.focus();
+            button.click();
+            await new Promise((r) => setTimeout(r, 20));
+            return document.activeElement === button;
+        });
+        expect(same).toBe(true);
+    });
+
+    it("P75-T6 focus follows the items when the move leaves the button disabled", async function () {
+        await fill();
+        const onTarget = await browser.execute(async () => {
+            const button = document.querySelector("[data-transfer-to]");
+            button.addEventListener("click", () => (button.disabled = true));
+            button.focus();
+            button.click();
+            await new Promise((r) => setTimeout(r, 20));
+            return (
+                document.activeElement ===
+                document.querySelector('.transfer-list-target [role="listbox"]')
+            );
+        });
+        expect(onTarget).toBe(true);
+    });
 });

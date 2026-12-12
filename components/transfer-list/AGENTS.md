@@ -37,7 +37,7 @@
 - When the move leaves it `disabled`, `aria-disabled="true"` or removed, focus would fall to the page, so it follows the items:
   to that list's `role="listbox"`, else its first focusable element
 - Focus is moved only if it was lost (on the page body or still on that button); a consumer that moved focus itself is left alone
-- Implemented in Svelte, React, Solid, Vue, Angular, Web Components and Blazor (`TransferList.razor.js`); HTML, Nunjucks and Alpine follow (tasks.md P75-T6)
+- Implemented in all ten catalogs: Svelte, React, Solid, Vue, Angular, Web Components, Blazor (`TransferList.razor.js`), HTML (the snippet's script), Nunjucks (`attachTransferList` in `widget-init.js`) and Alpine (`lilyTransferList`) (tasks.md P75-T6)
 
 ## Props
 

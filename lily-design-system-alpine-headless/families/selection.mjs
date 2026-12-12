@@ -1,6 +1,6 @@
 // Family: selection. lilyListbox (listbox), lilySegmentGroup (segment-group),
 // lilyAutosuggest (autosuggest),
-// lilyCombobox (combobox), lilyCommand (command).
+// lilyCombobox (combobox), lilyCommand (command), lilyTransferList (transfer-list).
 
 const press = `const press = async (target, key, init = {}) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }));
@@ -345,6 +345,55 @@ ${press}`,
     await press(input(), "ArrowDown");
     await press(input(), "Enter");
     expect(clicked).toHaveBeenCalledTimes(1);
+  });`,
+    },
+    "transfer-list": {
+        tag: "div",
+        keyboard:
+            "None of its own: the consumer's listboxes and move buttons have the keys. After a move, focus stays on a move button marked data-transfer-to while it still has work, and follows the items into that list when the move disables it",
+        aria: 'role="group" with aria-label; the source and target are <section>s with aria-label',
+        markup: `<div class="transfer-list" role="group" aria-label="" x-data="lilyTransferList()" x-bind="group">
+  <section class="transfer-list-source" aria-label="">
+    <!-- Consumer provides the source list (typically a listbox) -->
+  </section>
+  <div class="transfer-list-actions">
+    <!-- Consumer provides the move buttons, each marked data-transfer-to="target" or "source" -->
+  </div>
+  <section class="transfer-list-target" aria-label="">
+    <!-- Consumer provides the target list (typically a listbox) -->
+  </section>
+</div>`,
+        sel: "div.transfer-list",
+        extra: `const fill = () => {
+  el().querySelector(".transfer-list-source").innerHTML = '<ul role="listbox" tabindex="0" aria-label="Available"><li role="option">Admin</li></ul>';
+  el().querySelector(".transfer-list-actions").innerHTML = '<button type="button" data-transfer-to="target">Add</button>';
+  el().querySelector(".transfer-list-target").innerHTML = '<ul role="listbox" tabindex="0" aria-label="Selected"></ul>';
+  return el().querySelector("[data-transfer-to]");
+};
+const later = () => new Promise((r) => setTimeout(r, 5));`,
+        test: `
+  it('is role="group" with a source and a target section', async () => {
+    await mount("transfer-list");
+    expect(el().getAttribute("role")).toBe("group");
+    expect(el().querySelector("section.transfer-list-source")).not.toBeNull();
+    expect(el().querySelector("section.transfer-list-target")).not.toBeNull();
+  });
+  it("P75-T6 focus stays on the move button while it still has work", async () => {
+    await mount("transfer-list");
+    const button = fill();
+    button.focus();
+    button.click();
+    await later();
+    expect(document.activeElement).toBe(button);
+  });
+  it("P75-T6 focus follows the items when the move leaves the button disabled", async () => {
+    await mount("transfer-list");
+    const button = fill();
+    button.addEventListener("click", () => (button.disabled = true));
+    button.focus();
+    button.click();
+    await later();
+    expect(document.activeElement).toBe(el().querySelector('.transfer-list-target [role="listbox"]'));
   });`,
     },
 };

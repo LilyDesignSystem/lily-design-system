@@ -3623,12 +3623,13 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
 - [ ] **P75-T5 One shared live region.** Audit components that render their own `aria-live` or `role="status"` and can sit
       inside a `tool-bar`, `tab-bar` or `menu`; where one can, offer a shared announcer in `shared/` with consumer text.
       Verify: axe `aria-required-children` passes with each inside a `tool-bar` and a `menu`.
-- [ ] **P75-T6 Focus after a `transfer-list` move.** Specify it in `components/transfer-list/AGENTS.md` (stay on the move
+- [x] **P75-T6 Focus after a `transfer-list` move.** Specify it in `components/transfer-list/AGENTS.md` (stay on the move
       button while it still has work, else follow the items) and implement it in every catalog. Verify: a test per catalog.
       Progress 2026-12-12: specified (a `data-transfer-to="target|source"` marker on the consumer's move buttons) and done in
       Svelte, React, Solid, Vue, Angular, Web Components and Blazor (a `TransferList.razor.js` module, tested in
-      `tests/js/transfer-list.test.mjs`); each catalog's "follows the items" test fails without it. Left: HTML, Nunjucks and
-      Alpine, which need a script and an Alpine family entry.
+      `tests/js/transfer-list.test.mjs`), then HTML (the snippet's script), Nunjucks (`attachTransferList` in
+      `widget-init.js`) and Alpine (`lilyTransferList`, from `families/selection.mjs`): all ten catalogs. Each catalog's
+      "follows the items" test fails without it.
 - [ ] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
       without `role="application"`; record the decision and a screen-reader test plan beside the chart pattern in
       `AGENTS/components.md`.
