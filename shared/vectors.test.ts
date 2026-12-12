@@ -104,6 +104,15 @@ const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
         const { history: next, record } = redoEdit(history);
         return { history: next, record: record ?? null };
     },
+    // With the field's value now (P80-T2): a step whose field changed since is dropped, never applied.
+    undoEditCurrent: (history, current) => {
+        const { history: next, record, skipped } = undoEdit(history, { current });
+        return { history: next, record: record ?? null, skipped: skipped ?? null };
+    },
+    redoEditCurrent: (history, current) => {
+        const { history: next, record, skipped } = redoEdit(history, { current });
+        return { history: next, record: record ?? null, skipped: skipped ?? null };
+    },
     historyKey,
     stripSeparators,
     validateNhsNumber,

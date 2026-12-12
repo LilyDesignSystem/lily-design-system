@@ -3788,6 +3788,11 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T2 Undo never overwrites a later change.** `undoEdit` / `redoEdit` take the cell's current value and drop the
       step when it is not the value the record left, announcing `labels.undoSkipped` only if given. Write the rule in the
       data-grid spec. Verify: a pure test (edit, the row changes from outside, undo does nothing); a component test per port.
+      Progress 2026-12-12: the rule is in the Svelte data-grid spec (the contract). `shared/edit-history.ts`'s `undoEdit` /
+      `redoEdit` take an optional `{ current, equals }` and return a dropped step as `skipped` (default equality
+      `sameValue`: dates by instant, arrays and plain objects by JSON). Pure tests, eight new shared vectors, and the Swift
+      and Kotlin ports pass them (both fail on a planted wrong vector), and the module is synced into the 40 helper
+      packages. Left: each port's data grid passes the cell's value now, and a component test per port.
 - [ ] **P80-T3 Type to start editing, with input methods.** Opt-in `editOnType` on editable columns: a printable key
       opens the editor with that key as the draft, `compositionstart` opens it for the composition, and type-ahead is off
       for those columns. Verify: a SvelteKit Playwright test types a letter and inserts composed text on an editable cell;

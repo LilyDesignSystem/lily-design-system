@@ -49,6 +49,30 @@ public func redoEdit<Value>(_ history: EditHistory<Value>) -> (history: EditHist
     return (EditHistory(undo: history.undo + [record], redo: Array(history.redo.dropLast())), record)
 }
 
+/// Step back, unless the field changed since (tasks.md P80-T2). `current` is the value the record's field holds now: when it is
+/// not the value the step left (`record.value`), nothing is applied, the step is dropped (from undo, and not put on redo) and
+/// returned as `skipped`, so a later change is never overwritten.
+public func undoEdit<Value>(_ history: EditHistory<Value>, current: Value)
+    -> (history: EditHistory<Value>, record: EditRecord<Value>?, skipped: EditRecord<Value>?)
+{
+    guard let record = history.undo.last else { return (history, nil, nil) }
+    if current != record.value {
+        return (EditHistory(undo: Array(history.undo.dropLast()), redo: history.redo), nil, record)
+    }
+    return (EditHistory(undo: Array(history.undo.dropLast()), redo: history.redo + [record]), record, nil)
+}
+
+/// Step forward, unless the field no longer holds what the undo left (`record.previous`); then the step is dropped and skipped.
+public func redoEdit<Value>(_ history: EditHistory<Value>, current: Value)
+    -> (history: EditHistory<Value>, record: EditRecord<Value>?, skipped: EditRecord<Value>?)
+{
+    guard let record = history.redo.last else { return (history, nil, nil) }
+    if current != record.previous {
+        return (EditHistory(undo: history.undo, redo: Array(history.redo.dropLast())), nil, record)
+    }
+    return (EditHistory(undo: history.undo + [record], redo: Array(history.redo.dropLast())), record, nil)
+}
+
 /// Undo or redo, from a key press.
 public enum HistoryKey: String, Sendable {
     case undo, redo

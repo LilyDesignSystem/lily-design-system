@@ -5,6 +5,7 @@ import {
     historyKey,
     recordEdit,
     redoEdit,
+    sameValue,
     undoEdit,
     type EditRecord,
 } from "./edit-history";
@@ -59,5 +60,42 @@ describe("edit history", () => {
         expect(historyKey({ key: "y", ctrlKey: true, shiftKey: true })).toBeNull();
         expect(historyKey({ key: "z" })).toBeNull();
         expect(historyKey({ key: "z", ctrlKey: true, altKey: true })).toBeNull();
+    });
+});
+
+describe("undo never overwrites a later change (P80-T2)", () => {
+    it("edit, the row changes from outside, undo does nothing and drops the step", () => {
+        const h = recordEdit(EMPTY_HISTORY, rec(1)); // the cell went 1 -> 2
+        const step = undoEdit(h, { current: 7 }); // someone else made it 7
+        expect(step.record).toBeUndefined();
+        expect(step.skipped).toEqual(rec(1));
+        expect(step.history).toEqual({ undo: [], redo: [] });
+    });
+    it("undoes as before while the cell still holds the value the edit left", () => {
+        const step = undoEdit(recordEdit(EMPTY_HISTORY, rec(1)), { current: 2 });
+        expect(step.record).toEqual(rec(1));
+        expect(step.skipped).toBeUndefined();
+        expect(step.history.redo).toEqual([rec(1)]);
+    });
+    it("redo is dropped when the cell no longer holds what the undo left", () => {
+        const undone = undoEdit(recordEdit(EMPTY_HISTORY, rec(1)), { current: 2 }).history;
+        expect(redoEdit(undone, { current: 1 }).record).toEqual(rec(1));
+        const step = redoEdit(undone, { current: 9 });
+        expect(step.record).toBeUndefined();
+        expect(step.skipped).toEqual(rec(1));
+        expect(step.history).toEqual({ undo: [], redo: [] });
+    });
+    it("takes the consumer's equality", () => {
+        const loose = (a: unknown, b: unknown) => String(a) === String(b);
+        expect(
+            undoEdit(recordEdit(EMPTY_HISTORY, rec(1)), { current: "2", equals: loose }).record,
+        ).toEqual(rec(1));
+    });
+    it("compares dates by instant and arrays by content", () => {
+        expect(sameValue(new Date(0), new Date(0))).toBe(true);
+        expect(sameValue(["a", "b"], ["a", "b"])).toBe(true);
+        expect(sameValue(["a"], ["b"])).toBe(false);
+        expect(sameValue(Number.NaN, Number.NaN)).toBe(true);
+        expect(sameValue(null, undefined)).toBe(false);
     });
 });

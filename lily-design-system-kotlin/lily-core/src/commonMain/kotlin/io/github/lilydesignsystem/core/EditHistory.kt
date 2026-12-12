@@ -9,8 +9,11 @@ public data class EditRecord<V>(val ownerId: String, val fieldId: String, val va
 /** The undo and redo stacks, oldest first. */
 public data class EditHistory<V>(val undo: List<EditRecord<V>> = emptyList(), val redo: List<EditRecord<V>> = emptyList())
 
-/** A step back or forward: the history after it, and the record moved, or null when there was none. */
-public data class EditStep<V>(val history: EditHistory<V>, val record: EditRecord<V>?)
+/**
+ * A step back or forward: the history after it, and the record moved, or null when there was none. `skipped` is the step
+ * dropped because its field changed since (tasks.md P80-T2).
+ */
+public data class EditStep<V>(val history: EditHistory<V>, val record: EditRecord<V>?, val skipped: EditRecord<V>? = null)
 
 /** Most steps kept; the oldest fall off. */
 public const val HISTORY_LIMIT: Int = 100
@@ -30,6 +33,24 @@ public fun <V> undoEdit(history: EditHistory<V>): EditStep<V> {
 /** Step forward: the record to re-apply (apply `value`), and the history with it moved back to the undo stack. */
 public fun <V> redoEdit(history: EditHistory<V>): EditStep<V> {
     val record = history.redo.lastOrNull() ?: return EditStep(history, null)
+    return EditStep(EditHistory(undo = history.undo + record, redo = history.redo.dropLast(1)), record)
+}
+
+/**
+ * Step back, unless the field changed since (tasks.md P80-T2). `current` is the value the record's field holds now: when it is
+ * not the value the step left (`record.value`), nothing is applied, the step is dropped (from undo, and not put on redo) and
+ * returned as `skipped`, so a later change is never overwritten.
+ */
+public fun <V> undoEdit(history: EditHistory<V>, current: V): EditStep<V> {
+    val record = history.undo.lastOrNull() ?: return EditStep(history, null)
+    if (current != record.value) return EditStep(EditHistory(undo = history.undo.dropLast(1), redo = history.redo), null, record)
+    return EditStep(EditHistory(undo = history.undo.dropLast(1), redo = history.redo + record), record)
+}
+
+/** Step forward, unless the field no longer holds what the undo left (`record.previous`); then the step is dropped and skipped. */
+public fun <V> redoEdit(history: EditHistory<V>, current: V): EditStep<V> {
+    val record = history.redo.lastOrNull() ?: return EditStep(history, null)
+    if (current != record.previous) return EditStep(EditHistory(undo = history.undo, redo = history.redo.dropLast(1)), null, record)
     return EditStep(EditHistory(undo = history.undo + record, redo = history.redo.dropLast(1)), record)
 }
 

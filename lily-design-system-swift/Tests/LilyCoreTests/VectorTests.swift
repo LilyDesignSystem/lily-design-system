@@ -199,6 +199,18 @@ private func call(_ fn: String, _ args: [Any]) throws -> Any {
     case "redoEdit":
         let (history, record) = redoEdit(editHistory(args[0]))
         return ["history": editHistoryJSON(history), "record": record.map(editRecordJSON) ?? NSNull()] as [String: Any]
+    case "undoEditCurrent":
+        let (history, record, skipped) = undoEdit(editHistory(args[0]), current: args[1] as? String)
+        return [
+            "history": editHistoryJSON(history), "record": record.map(editRecordJSON) ?? NSNull(),
+            "skipped": skipped.map(editRecordJSON) ?? NSNull(),
+        ] as [String: Any]
+    case "redoEditCurrent":
+        let (history, record, skipped) = redoEdit(editHistory(args[0]), current: args[1] as? String)
+        return [
+            "history": editHistoryJSON(history), "record": record.map(editRecordJSON) ?? NSNull(),
+            "skipped": skipped.map(editRecordJSON) ?? NSNull(),
+        ] as [String: Any]
     case "historyKey":
         let e = args[0] as! [String: Any]
         return historyKey(

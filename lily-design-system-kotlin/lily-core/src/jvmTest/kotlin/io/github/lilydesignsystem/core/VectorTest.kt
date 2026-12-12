@@ -168,6 +168,12 @@ class VectorTest {
         )
         "undoEdit" -> undoEdit(editHistory(args[0])).let { json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson)) }
         "redoEdit" -> redoEdit(editHistory(args[0])).let { json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson)) }
+        "undoEditCurrent" -> undoEdit(editHistory(args[0]), optionalStr(args[1])).let {
+            json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson), "skipped" to it.skipped?.let(::editRecordJson))
+        }
+        "redoEditCurrent" -> redoEdit(editHistory(args[0]), optionalStr(args[1])).let {
+            json("history" to editHistoryJson(it.history), "record" to it.record?.let(::editRecordJson), "skipped" to it.skipped?.let(::editRecordJson))
+        }
         "historyKey" -> args[0].jsonObject.let { e ->
             fun flag(name: String) = e[name]?.jsonPrimitive?.boolean ?: false
             historyKey(str(e["key"]!!), flag("ctrlKey"), flag("metaKey"), flag("shiftKey"), flag("altKey"))?.key

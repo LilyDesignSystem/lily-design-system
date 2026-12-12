@@ -23,26 +23,68 @@ export function recordEdit(
     return { undo: undo.length > limit ? undo.slice(undo.length - limit) : undo, redo: [] };
 }
 
-/** Step back: the record to reverse (apply `previous`), and the history with it moved to the redo stack. */
-export function undoEdit(history: EditHistory): {
+/**
+ * What the field holds now, so a step is never applied over a later change (tasks.md P80-T2). Give `current` the value the
+ * step's record and field hold at this moment; `equals` compares values (default {@link sameValue}).
+ */
+export type CurrentValue = { current: unknown; equals?: (a: unknown, b: unknown) => boolean };
+
+/** A step back or forward: the history after it, the record to apply, or the record dropped because its field changed since. */
+export type EditStep = {
     history: EditHistory;
     record: EditRecord | undefined;
-} {
+    skipped?: EditRecord;
+};
+
+/**
+ * Equal values for undo: the same primitive (NaN equals NaN), two Dates at the same instant, or arrays and plain objects
+ * whose JSON is the same.
+ */
+export function sameValue(a: unknown, b: unknown): boolean {
+    if (Object.is(a, b)) return true;
+    if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+    if (typeof a === "object" && typeof b === "object" && a !== null && b !== null)
+        return JSON.stringify(a) === JSON.stringify(b);
+    return false;
+}
+
+/**
+ * Step back: the record to reverse (apply `previous`), and the history with it moved to the redo stack.
+ *
+ * With `{ current }`, the field's value now: when it is not the value the step left (`record.value`), the field was changed
+ * since, by someone else or from outside. Undo then applies nothing: the step is dropped (from undo, and not put on redo) and
+ * returned as `skipped`, so a later change is never overwritten. Announce `labels.undoSkipped` only if the consumer gave it.
+ */
+export function undoEdit(history: EditHistory, now?: CurrentValue): EditStep {
     const record = history.undo[history.undo.length - 1];
     if (!record) return { history, record: undefined };
+    if (now && !(now.equals ?? sameValue)(now.current, record.value))
+        return {
+            history: { undo: history.undo.slice(0, -1), redo: history.redo },
+            record: undefined,
+            skipped: record,
+        };
     return {
         history: { undo: history.undo.slice(0, -1), redo: [...history.redo, record] },
         record,
     };
 }
 
-/** Step forward: the record to re-apply (apply `value`), and the history with it moved back to the undo stack. */
-export function redoEdit(history: EditHistory): {
-    history: EditHistory;
-    record: EditRecord | undefined;
-} {
+/**
+ * Step forward: the record to re-apply (apply `value`), and the history with it moved back to the undo stack.
+ *
+ * With `{ current }`: when the field no longer holds what the undo left (`record.previous`), the step is dropped and
+ * returned as `skipped`, as for {@link undoEdit}.
+ */
+export function redoEdit(history: EditHistory, now?: CurrentValue): EditStep {
     const record = history.redo[history.redo.length - 1];
     if (!record) return { history, record: undefined };
+    if (now && !(now.equals ?? sameValue)(now.current, record.previous))
+        return {
+            history: { undo: history.undo, redo: history.redo.slice(0, -1) },
+            record: undefined,
+            skipped: record,
+        };
     return {
         history: { undo: [...history.undo, record], redo: history.redo.slice(0, -1) },
         record,
