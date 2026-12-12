@@ -2606,10 +2606,20 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         { id: "name", header: "Name", editable: true },
         { id: "age", header: "Age", editable: true, editor: "number" },
     ];
-    const ROWS2 = [
-        { name: "Ann", age: 30 },
-        { name: "Bob", age: 40 },
-    ];
+    // Fresh rows per test: the consumer below writes each edit into them, as a real app's store would, so an undo finds the
+    // value the edit left (P80-T2 drops an undo whose cell changed since).
+    let ROWS2: { name: string; age: number }[];
+    beforeEach(() => {
+        ROWS2 = [
+            { name: "Ann", age: 30 },
+            { name: "Bob", age: 40 },
+        ];
+    });
+    /** An `onCellEdit` that applies the edit to the row, as the consumer owns the data. */
+    const applies = () =>
+        vi.fn((e: { row: unknown; columnId: string; value: unknown }) => {
+            (e.row as Record<string, unknown>)[e.columnId] = e.value;
+        });
     const L = {
         undoAnnouncement: (h: string, t: string) => `Undid ${h}: ${t}`,
         redoAnnouncement: (h: string, t: string) => `Redid ${h}: ${t}`,
@@ -2630,7 +2640,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     }
 
     test("§8.111 Ctrl+Z reports the earlier value through onCellEdit and announces it", async () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2645,7 +2655,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     });
 
     test("§8.112 Ctrl+Shift+Z and Ctrl+Y redo", async () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2670,7 +2680,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     });
 
     test("§8.113 undo walks back across cells, newest first", async () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
         await edit(0, 0, "Bea", "Name");
         await edit(1, 1, "41", "Age");
@@ -2693,7 +2703,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     });
 
     test("§8.114 with nothing to undo Ctrl+Z does nothing, and a new edit ends the redo chain", async () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled();
@@ -2706,7 +2716,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     });
 
     test("§8.115 an undo is not itself recorded, so redo returns to the edit", async () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2718,6 +2728,53 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
         renderGrid({ label: "G", columns: COLS, rows: ROWS2, labels: L });
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
         expect(status() ?? "").toBe("");
+    });
+
+    test("§8.153 an undo is dropped, not applied, when the cell changed since the edit", async () => {
+        const onCellEdit = applies();
+        renderGrid({
+            label: "G",
+            columns: COLS,
+            rows: ROWS2,
+            onCellEdit,
+            labels: { ...L, undoSkipped: (h: string) => `${h} changed since; not undone` },
+        });
+        await edit(0, 0, "Bea", "Name");
+        ROWS2[0].name = "Zed"; // someone else changed it
+        onCellEdit.mockClear();
+        await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(ROWS2[0].name).toBe("Zed");
+        expect(status()).toBe("Name changed since; not undone");
+        await fireEvent.keyDown(cell(0, 0), { key: "y", ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+    });
+
+    test("§8.154 a redo is dropped when the cell no longer holds what the undo left", async () => {
+        const onCellEdit = applies();
+        renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
+        await edit(1, 1, "41", "Age");
+        await fireEvent.keyDown(cell(1, 1), { key: "z", ctrlKey: true });
+        expect(ROWS2[1].age).toBe(40);
+        ROWS2[1].age = 45;
+        onCellEdit.mockClear();
+        await fireEvent.keyDown(cell(1, 1), { key: "y", ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(ROWS2[1].age).toBe(45);
+    });
+
+    test("§8.155 a dropped step does not block the earlier ones, and with no undoSkipped nothing is announced", async () => {
+        const onCellEdit = applies();
+        renderGrid({ label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L });
+        await edit(0, 0, "Bea", "Name");
+        await edit(1, 1, "41", "Age");
+        ROWS2[1].age = 50;
+        await fireEvent.keyDown(cell(1, 1), { key: "z", ctrlKey: true }); // dropped: the age changed since
+        expect(ROWS2[1].age).toBe(50);
+        expect(status()).not.toMatch(/Undid/);
+        await fireEvent.keyDown(cell(1, 1), { key: "z", ctrlKey: true }); // the name edit is next
+        expect(ROWS2[0].name).toBe("Ann");
+        expect(status()).toBe("Undid Name: Ann");
     });
 });
 

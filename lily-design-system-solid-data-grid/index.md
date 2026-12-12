@@ -140,6 +140,7 @@ row, column }`; `format` still drives the filter.
 
 - `validate` and `aria-invalid` on a refused cell were already there; undo and redo are new.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a read-only component or without `onCellEdit`. `labels.undoAnnouncement(header, text)` / `labels.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **Never over a later change** (P80-T2): undo applies only while the cell still holds what the edit left, and redo only while it holds what the undo left. If the row changed since, by someone else or from outside, the step is dropped, `onCellEdit` is not called, and `labels.undoSkipped(header)` is announced when you give it. Write each edit into your rows in `onCellEdit`, as the grid reads the cell's value from them.
 
 ## Defaults, locale, fields, labels and direction (0.10.0)
 

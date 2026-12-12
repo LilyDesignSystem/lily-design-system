@@ -263,7 +263,17 @@ describe("in-place edit: undo and redo", () => {
         undoAnnouncement: (h: string, t: string) => `Undid ${h}: ${t}`,
         redoAnnouncement: (h: string, t: string) => `Redid ${h}: ${t}`,
     };
-    const rows = [{ name: "Ann" }, { name: "Bob" }];
+    // Fresh rows per test: the consumer below writes each edit into them, as a real app's store would, so an undo finds the
+    // value the edit left (P80-T2 drops an undo whose cell changed since).
+    let rows: { name: string }[];
+    beforeEach(() => {
+        rows = [{ name: "Ann" }, { name: "Bob" }];
+    });
+    /** An `onCellEdit` that applies the edit to the row, as the consumer owns the data. */
+    const applies = () =>
+        vi.fn((e: { row: unknown; columnId: string; value: unknown }) => {
+            (e.row as Record<string, unknown>)[e.columnId] = e.value;
+        });
     const cell = (r: number, c: number) =>
         grid.querySelector<HTMLElement>(`.data-table-body [data-row="${r}"][data-col="${c}"]`)!;
     function edit(value: string): void {
@@ -274,7 +284,7 @@ describe("in-place edit: undo and redo", () => {
         key(input, "Enter");
     }
     test("§8.111 Ctrl+Z reports the earlier value through onCellEdit and announces it; Ctrl+Shift+Z redoes", () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         mount({ columns: cols, rows, labels: L, onCellEdit });
         edit("Bea");
         key(cell(0, 0), "z", { ctrlKey: true });
@@ -297,10 +307,54 @@ describe("in-place edit: undo and redo", () => {
         expect(status()).toBe("Redid Name: Bea");
     });
     test("§8.114 with nothing to undo Ctrl+Z does nothing", () => {
-        const onCellEdit = vi.fn();
+        const onCellEdit = applies();
         mount({ columns: cols, rows, labels: L, onCellEdit });
         key(cell(0, 0), "z", { ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled();
+    });
+    test("§8.153 an undo is dropped, not applied, when the cell changed since the edit", () => {
+        const onCellEdit = applies();
+        mount({
+            columns: cols,
+            rows,
+            labels: { ...L, undoSkipped: (h: string) => `${h} changed since; not undone` },
+            onCellEdit,
+        });
+        edit("Bea");
+        rows[0].name = "Zed"; // someone else changed it
+        onCellEdit.mockClear();
+        key(cell(0, 0), "z", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(rows[0].name).toBe("Zed");
+        expect(status()).toBe("Name changed since; not undone");
+        key(cell(0, 0), "y", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled(); // the dropped step is not on the redo stack either
+    });
+    test("§8.154 a redo is dropped when the cell no longer holds what the undo left", () => {
+        const onCellEdit = applies();
+        mount({ columns: cols, rows, labels: L, onCellEdit });
+        edit("Bea");
+        key(cell(0, 0), "z", { ctrlKey: true });
+        expect(rows[0].name).toBe("Ann");
+        rows[0].name = "Cy";
+        onCellEdit.mockClear();
+        key(cell(0, 0), "y", { ctrlKey: true });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(rows[0].name).toBe("Cy");
+    });
+    test("§8.155 a dropped step does not block the earlier ones, and with no undoSkipped nothing is announced", () => {
+        const onCellEdit = applies();
+        mount({ columns: cols, rows, labels: L, onCellEdit });
+        edit("Bea");
+        edit("Cy");
+        rows[0].name = "Dee";
+        key(cell(0, 0), "z", { ctrlKey: true }); // dropped: the name changed since "Cy"
+        expect(rows[0].name).toBe("Dee");
+        expect(status()).not.toMatch(/Undid/);
+        rows[0].name = "Bea"; // back to what the first edit left
+        key(cell(0, 0), "z", { ctrlKey: true }); // the first edit is next
+        expect(rows[0].name).toBe("Ann");
+        expect(status()).toBe("Undid Name: Ann");
     });
 });
 

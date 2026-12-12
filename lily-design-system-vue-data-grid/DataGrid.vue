@@ -268,6 +268,11 @@ export type DataGridLabels = {
     undoAnnouncement?: (header: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (column header, the text). */
     redoAnnouncement?: (header: string, text: string) => string;
+    /**
+     * Announced when an undo or redo is dropped because the cell changed since (by someone else, or from outside): (column
+     * header). Without it the step is dropped silently. P80-T2.
+     */
+    undoSkipped?: (header: string) => string;
     columnVisibility?: string;
     columnVisibilityOption?: (header: string) => string;
     resizeHandle?: (header: string) => string;
@@ -1041,13 +1046,24 @@ let history: EditHistory = EMPTY_HISTORY;
 
 /** Put an earlier cell value back, or re-apply it, through `cell-edit`. */
 function stepHistory(direction: "undo" | "redo"): void {
-    const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
-    if (!step.record) return;
+    // Never over a later change (P80-T2): the cell must still hold what the step left, or the step is dropped.
+    const stack = direction === "undo" ? history.undo : history.redo;
+    const top = stack[stack.length - 1];
+    if (!top) return;
+    const entry = entries.value.find((e) => e.id === top.ownerId);
+    const column = columns.value.find((c) => c.id === top.fieldId);
+    const now =
+        entry && column
+            ? { current: heldValue(column, entry.row, defaultAccessor), equals: sameValue }
+            : undefined;
+    const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
     history = step.history;
-    const { ownerId, fieldId, value, previous } = step.record;
-    const entry = entries.value.find((e) => e.id === ownerId);
-    const column = columns.value.find((c) => c.id === fieldId);
-    if (!entry || !column) return;
+    if (step.skipped) {
+        if (column) announce(props.labels.undoSkipped?.(column.header));
+        return;
+    }
+    if (!step.record || !entry || !column) return;
+    const { value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
     emit("cell-edit", {
