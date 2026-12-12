@@ -7,6 +7,21 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class TransferListTests : TestContext
 {
+    public TransferListTests()
+    {
+        var module = JSInterop.SetupModule(TransferList.ModulePath);
+        module.SetupModule("attach", _ => true);
+    }
+
+    [Fact]
+    public void Attaches_the_focus_module_to_the_group()
+    {
+        // P75-T6: TransferList.razor.js keeps focus on a move button with work left, else follows the items (tests/js).
+        RenderComponent<TransferList>(p => p.Add(x => x.Label, "Roles"));
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == TransferList.ModulePath);
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach");
+    }
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {

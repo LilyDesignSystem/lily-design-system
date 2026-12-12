@@ -104,3 +104,62 @@ describe("TransferList", () => {
         expect(group.getAttribute("id")).toBe("transfer-1");
     });
 });
+
+describe("TransferList — focus after a move (P75-T6)", () => {
+    const pick = (root: ParentNode) => ({
+        button: root.querySelector<HTMLButtonElement>("[data-transfer-to]")!,
+        target: root.querySelector<HTMLElement>('.transfer-list-target [role="listbox"]')!,
+    });
+    function setup() {
+        const { container } = render(
+            <Subject
+                label="Roles"
+                sourceLabel="Available"
+                targetLabel="Selected"
+                source={
+                    <ul
+                        role="listbox"
+                        tabIndex={0}
+                        aria-label="Available"
+                    >
+                        <li role="option">Admin</li>
+                    </ul>
+                }
+                actions={
+                    <button
+                        type="button"
+                        data-transfer-to="target"
+                    >
+                        Add
+                    </button>
+                }
+                target={
+                    <ul
+                        role="listbox"
+                        tabIndex={0}
+                        aria-label="Selected"
+                    />
+                }
+            />,
+        );
+        return pick(container);
+    }
+    const later = () => new Promise((r) => setTimeout(r, 5));
+
+    test("focus stays on the move button while it still has work", async () => {
+        const { button } = setup();
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("focus follows the items when the move leaves the button disabled", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+});

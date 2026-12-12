@@ -53,3 +53,42 @@ describe("TransferList", () => {
         );
     });
 });
+
+describe("TransferList — focus after a move (P75-T6)", () => {
+    const pick = (root: ParentNode) => ({
+        button: root.querySelector<HTMLButtonElement>("[data-transfer-to]")!,
+        target: root.querySelector<HTMLElement>('.transfer-list-target [role="listbox"]')!,
+    });
+    function setup() {
+        const fixture = TestBed.createComponent(TransferList);
+        fixture.componentRef.setInput("label", "Roles");
+        fixture.componentRef.setInput("sourceLabel", "Available");
+        fixture.componentRef.setInput("targetLabel", "Selected");
+        fixture.detectChanges();
+        document.body.appendChild(fixture.nativeElement);
+        const root = fixture.nativeElement as HTMLElement;
+        root.querySelector(".transfer-list-actions")!.innerHTML =
+            '<button type="button" data-transfer-to="target">Add</button>';
+        root.querySelector(".transfer-list-target")!.innerHTML =
+            '<ul role="listbox" tabindex="0" aria-label="Selected"></ul>';
+        return pick(root);
+    }
+    const later = () => new Promise((r) => setTimeout(r, 5));
+
+    test("focus stays on the move button while it still has work", async () => {
+        const { button } = setup();
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("focus follows the items when the move leaves the button disabled", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+});

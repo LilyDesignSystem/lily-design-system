@@ -24,6 +24,8 @@
     //
     // Accessibility:
     //   - role="group" with aria-label on container.
+    //   - Mark each move button data-transfer-to="target" or "source": focus stays on it while it still has work, and follows
+    //     the items into that list when the move leaves it disabled (P75-T6).
     //   - Each list is a <section> with aria-label.
     //
     // Internationalization:
@@ -65,10 +67,46 @@
         actions?: Snippet;
         [key: string]: unknown;
     } = $props();
+
+    // Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
+    // while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
+    // follows the items into that list: its listbox, else its first focusable element.
+    function followMove(root: HTMLElement, event: Event): void {
+        const button = (event.target as Element | null)?.closest?.(
+            "[data-transfer-to]",
+        ) as HTMLElement | null;
+        if (!button || !root.contains(button)) return;
+        const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+        setTimeout(() => {
+            const done =
+                !button.isConnected ||
+                (button as HTMLButtonElement).disabled ||
+                button.getAttribute("aria-disabled") === "true";
+            if (!done) return;
+            const active = document.activeElement;
+            if (active && active !== document.body && active !== button && root.contains(active))
+                return;
+            const list = root.querySelector(`.transfer-list-${side}`);
+            const next = list?.querySelector<HTMLElement>(
+                '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+            );
+            next?.focus();
+        }, 0);
+    }
+
+    let rootEl: HTMLDivElement | undefined = $state();
+    $effect(() => {
+        const root = rootEl;
+        if (!root) return;
+        const onClick = (event: Event) => followMove(root, event);
+        root.addEventListener("click", onClick);
+        return () => root.removeEventListener("click", onClick);
+    });
 </script>
 
 <!-- TransferList.svelte -->
 <div
+    bind:this={rootEl}
     class={`transfer-list ${className}`}
     role="group"
     aria-label={label}

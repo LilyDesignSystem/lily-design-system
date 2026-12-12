@@ -30,6 +30,15 @@
 
 - None at the container level — keyboard behavior lives on consumer-supplied listboxes and action buttons
 
+## Focus after a move (P75-T6)
+
+- Mark each move button `data-transfer-to="target"` or `data-transfer-to="source"`, the list its items go to
+- While the button still has work after a move, focus stays on it, so a keyboard user can move the next item
+- When the move leaves it `disabled`, `aria-disabled="true"` or removed, focus would fall to the page, so it follows the items:
+  to that list's `role="listbox"`, else its first focusable element
+- Focus is moved only if it was lost (on the page body or still on that button); a consumer that moved focus itself is left alone
+- Implemented in Svelte, React, Solid, Vue, Angular, Web Components and Blazor (`TransferList.razor.js`); HTML, Nunjucks and Alpine follow (tasks.md P75-T6)
+
 ## Props
 
 - `label`: string (REQUIRED)
@@ -55,6 +64,7 @@
 - [ ] Source slot renders inside <section class="transfer-list-source"> with aria-label
 - [ ] Target slot renders inside <section class="transfer-list-target"> with aria-label
 - [ ] Actions slot renders inside <div class="transfer-list-actions"> only when provided
+- [ ] Focus stays on a `data-transfer-to` button that still has work, and follows the items when the move disables it
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 

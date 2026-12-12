@@ -3625,6 +3625,10 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       Verify: axe `aria-required-children` passes with each inside a `tool-bar` and a `menu`.
 - [ ] **P75-T6 Focus after a `transfer-list` move.** Specify it in `components/transfer-list/AGENTS.md` (stay on the move
       button while it still has work, else follow the items) and implement it in every catalog. Verify: a test per catalog.
+      Progress 2026-12-12: specified (a `data-transfer-to="target|source"` marker on the consumer's move buttons) and done in
+      Svelte, React, Solid, Vue, Angular, Web Components and Blazor (a `TransferList.razor.js` module, tested in
+      `tests/js/transfer-list.test.mjs`); each catalog's "follows the items" test fails without it. Left: HTML, Nunjucks and
+      Alpine, which need a script and an Alpine family entry.
 - [ ] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
       without `role="application"`; record the decision and a screen-reader test plan beside the chart pattern in
       `AGENTS/components.md`.

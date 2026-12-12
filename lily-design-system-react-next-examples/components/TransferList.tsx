@@ -45,7 +45,33 @@
 // References:
 //   - Ant Design Transfer: https://ant.design/components/transfer
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+
+// Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
+// while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
+// follows the items into that list: its listbox, else its first focusable element.
+function followMove(root: HTMLElement, event: Event): void {
+    const button = (event.target as Element | null)?.closest?.(
+        "[data-transfer-to]",
+    ) as HTMLElement | null;
+    if (!button || !root.contains(button)) return;
+    const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+    setTimeout(() => {
+        const done =
+            !button.isConnected ||
+            (button as HTMLButtonElement).disabled ||
+            button.getAttribute("aria-disabled") === "true";
+        if (!done) return;
+        const active = document.activeElement;
+        if (active && active !== document.body && active !== button && root.contains(active))
+            return;
+        const list = root.querySelector(`.transfer-list-${side}`);
+        const next = list?.querySelector<HTMLElement>(
+            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+        );
+        next?.focus();
+    }, 0);
+}
 
 export interface TransferListProps {
     className?: string;
@@ -74,8 +100,17 @@ export default function TransferList({
     actions = undefined,
     ...restProps
 }: TransferListProps) {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root) return;
+        const onClick = (event: Event) => followMove(root, event);
+        root.addEventListener("click", onClick);
+        return () => root.removeEventListener("click", onClick);
+    }, []);
     return (
         <div
+            ref={rootRef}
             className={`transfer-list ${className}`}
             role="group"
             aria-label={label}

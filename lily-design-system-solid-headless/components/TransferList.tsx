@@ -48,6 +48,33 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+
+// Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
+// while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it
+// follows the items into that list: its listbox, else its first focusable element.
+function followMove(root: HTMLElement, event: Event): void {
+    const button = (event.target as Element | null)?.closest?.(
+        "[data-transfer-to]",
+    ) as HTMLElement | null;
+    if (!button || !root.contains(button)) return;
+    const side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+    setTimeout(() => {
+        const done =
+            !button.isConnected ||
+            (button as HTMLButtonElement).disabled ||
+            button.getAttribute("aria-disabled") === "true";
+        if (!done) return;
+        const active = document.activeElement;
+        if (active && active !== document.body && active !== button && root.contains(active))
+            return;
+        const list = root.querySelector(`.transfer-list-${side}`);
+        const next = list?.querySelector<HTMLElement>(
+            '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]',
+        );
+        next?.focus();
+    }, 0);
+}
+
 export interface TransferListProps {
     class?: string;
     /** aria-label for the group (required) */
@@ -79,6 +106,9 @@ export default function TransferList(props: TransferListProps) {
     );
     return (
         <div
+            ref={(el: HTMLDivElement) =>
+                el.addEventListener("click", (event) => followMove(el, event))
+            }
             class={`transfer-list ${p.class}`}
             role="group"
             aria-label={p.label}

@@ -113,3 +113,49 @@ describe("TransferList", () => {
         expect(root.className).toContain("extra");
     });
 });
+
+describe("TransferList — focus after a move (P75-T6)", () => {
+    function setup() {
+        const html = (s: string) =>
+            (($$anchor: Comment) => {
+                const tpl = document.createElement("template");
+                tpl.innerHTML = s;
+                for (const node of Array.from(tpl.content.childNodes)) $$anchor.before(node);
+            }) as any;
+        const { container } = render(Subject, {
+            props: {
+                label: "Roles",
+                sourceLabel: "Available",
+                targetLabel: "Selected",
+                source: html(
+                    '<ul role="listbox" tabindex="0" aria-label="Available"><li role="option">Admin</li></ul>',
+                ),
+                actions: html('<button type="button" data-transfer-to="target">Add</button>'),
+                target: html('<ul role="listbox" tabindex="0" aria-label="Selected"></ul>'),
+            },
+        });
+        document.body.appendChild(container);
+        return {
+            button: container.querySelector<HTMLButtonElement>("[data-transfer-to]")!,
+            target: container.querySelector<HTMLElement>('.transfer-list-target [role="listbox"]')!,
+        };
+    }
+    const later = () => new Promise((r) => setTimeout(r, 5));
+
+    test("focus stays on the move button while it still has work", async () => {
+        const { button } = setup();
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("focus follows the items when the move leaves the button disabled", async () => {
+        const { button, target } = setup();
+        button.addEventListener("click", () => (button.disabled = true));
+        button.focus();
+        button.click();
+        await later();
+        expect(document.activeElement).toBe(target);
+    });
+});
