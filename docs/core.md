@@ -255,8 +255,9 @@ Catalog component; keyboard contract: keys named.
   - Web Components: met. [lily-design-system-web-components-headless/components/button.keyboard.test.ts](../lily-design-system-web-components-headless/components/button.keyboard.test.ts), [lily-design-system-web-components-headless/components/button.test.ts](../lily-design-system-web-components-headless/components/button.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/button/keyboard.test.js](../lily-design-system-nunjucks-headless/components/button/keyboard.test.js), [lily-design-system-nunjucks-headless/components/button/macro.test.js](../lily-design-system-nunjucks-headless/components/button/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ButtonTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ButtonTests.cs)
-- (b) met; browsers: Chromium, Firefox, WebKit; 17 covering spec(s):
+- (b) met; browsers: Chromium, Firefox, WebKit; 18 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/button.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/button.spec.ts) (Chromium)
+  - [lily-design-system-svelte-sveltekit-examples/e2e/density.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/density.spec.ts) (Chromium)
   - [lily-design-system-svelte-sveltekit-examples/e2e/hover-touch.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/hover-touch.spec.ts) (Chromium)
   - [lily-design-system-svelte-sveltekit-examples/e2e/responsive.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/responsive.spec.ts) (Chromium, Firefox, WebKit)
   - [lily-design-system-react-next-examples/e2e/components/button.spec.ts](../lily-design-system-react-next-examples/e2e/components/button.spec.ts) (Chromium)

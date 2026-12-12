@@ -96,6 +96,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      elsewhere, so an unguarded hover style sticks and reads as a state. A
      `:focus-visible` or `[aria-selected]` twin stays outside the query.
 
+ 22. A density the page can force (tasks.md P76-T2). The shared "Coarse
+     pointer targets" section also gives 44x44 targets inside
+     `data-density="touch"`, scoped with `@scope` so the nearest
+     `data-density` wins. Rule 5 keeps the section identical across themes;
+     this keeps the switch in it.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -892,6 +898,10 @@ def main() -> int:
             if (cls, attr) in STATE_SELECTOR_EXCEPTIONS or attr in rendered_attrs(cls):
                 continue
             errors.append(f"{base}: `.{cls}[{attr}]` styles an attribute no Svelte component or helper renders on it")
+
+        # 22. a density the page can force (tasks.md P76-T2)
+        if not re.search(r'@scope\s*\(\[data-density="touch"\]\)\s*to\s*\(\[data-density\]:not\(\[data-density="touch"\]\)\)\s*\{[^}]*min-block-size:\s*44px', css):
+            errors.append(f"{base}: no @scope ([data-density=\"touch\"]) rule giving 44px targets (Coarse pointer targets section)")
 
         # 21. hover only where a pointer can hover (tasks.md P76-T3)
         for sel in bare_hover_rules(css):

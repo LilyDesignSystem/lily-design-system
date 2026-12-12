@@ -30,7 +30,8 @@ Full topic: [spec/responsive/index.md](../spec/responsive/index.md).
 - **Touch and hover are queries, not guesses.** Use `(hover: none)` and `(pointer: coarse)`, never a viewport width, to
   decide on target size or hover-only affordances. Every `:hover` rule in the themes sits inside `@media (hover: hover)`, its
   `:focus-visible` twin outside, because a tapped control keeps `:hover` and the style would stick; `bin/check-theme`
-  rule 21 fails a bare `:hover`. The themes' shared "Coarse pointer targets" section does this: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
+  rule 21 fails a bare `:hover`. A page or any element can force the 44 by 44 targets with `data-density="touch"` (the nearest
+  `data-density` wins, through `@scope`; `compact` never goes below 44 under a coarse pointer); rule 22 keeps it. The themes' shared "Coarse pointer targets" section does this: under `(pointer: coarse)` interactive hooks are at least 44 by 44 CSS pixels (WCAG 2.5.5), inline links in text excepted.
 
 ### Forbidden in the headless layer
 

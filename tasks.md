@@ -3644,9 +3644,18 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       of the content colour, and the old 40% fails the gate. Reported, not gated: 5 themes' borders and 18 themes'
       primary fills. Left: a control drawn with `--lily-border` (a rule that fails it), a track against the page, and
       the 23 reported theme pairs.
-- [ ] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
+- [x] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
       wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
       `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.
+      Done 2026-12-12: the shared section adds `@scope ([data-density="touch"]) to ([data-density]:not([data-density="touch"]))`
+      with the same hooks, so a nearer `compact` (or any other value) ends a touch region and a nested `touch` starts one
+      again; the `(pointer: coarse)` rule is untouched, so `compact` cannot shrink a target on a touch screen. A custom
+      property would have inherited the right way, but the section is unlayered and would then override every theme's own
+      control sizes. `@scope` is Baseline in current Chrome, Safari and Firefox; an older browser just does not force the
+      sizes. Rule 5 keeps the section identical and the new rule 22 requires the `@scope` rule (a planted change fails
+      both). The SvelteKit app's `e2e/density.spec.ts` measures a button with a mouse (under 44, then 44 with `touch` on
+      the page, under 44 again with `compact` nearer, 44 with `touch` nearer still) and on a Pixel 7 with `compact` (44);
+      with the old themes it fails. A Density choice in the settings picker is a separate, later task.
 - [x] **P76-T3 Hover only where a pointer can hover.** Wrap the themes' `:hover` rules in `@media (hover: hover)` and keep
       the `:focus-visible` twin outside it. Verify: a `bin/check-theme` rule fails a bare `:hover`; a `hasTouch` test taps a
       button and finds no hover style. Done 2026-12-12: all 859 `:hover` rules in the 65 themes are inside the query. 195

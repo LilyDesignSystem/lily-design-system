@@ -1196,6 +1196,7 @@
         ],
         "specs": [
           "lily-design-system-svelte-sveltekit-examples/e2e/components/button.spec.ts",
+          "lily-design-system-svelte-sveltekit-examples/e2e/density.spec.ts",
           "lily-design-system-svelte-sveltekit-examples/e2e/hover-touch.spec.ts",
           "lily-design-system-svelte-sveltekit-examples/e2e/responsive.spec.ts",
           "lily-design-system-react-next-examples/e2e/components/button.spec.ts",

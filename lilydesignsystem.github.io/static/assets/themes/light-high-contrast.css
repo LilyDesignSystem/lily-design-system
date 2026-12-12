@@ -4013,9 +4013,38 @@
  * hooks. Links inside running text are exempt, so bare `a` is not listed. The
  * query is the capability, never a viewport width. :where() keeps specificity
  * at zero, so any consumer rule still wins.
+ *
+ * A page can force the same sizes (tasks.md P76-T2): data-density="touch" on
+ * <html> or on any element gives everything inside it 44x44 targets, for a
+ * laptop with a touch screen or a person who wants larger targets. The nearest
+ * data-density wins: a "compact" (or any other value) inside a "touch" region
+ * ends it there, which @scope's lower boundary expresses. "compact" never takes
+ * a target below 44x44 under a coarse pointer: the query above still applies.
  * ========================================================================= */
 
 @media (pointer: coarse) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+    }
+}
+
+@scope ([data-density="touch"]) to ([data-density]:not([data-density="touch"])) {
     :where(button,
            [role="button"],
            [role="tab"],
