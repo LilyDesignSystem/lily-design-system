@@ -469,4 +469,50 @@ describe("moveAnnouncement position and total (P81-T2)", () => {
         drag(at(0, 0), at(0, 2)); // an empty cell of Done
         expect(status()?.trim()).toBe("Card One moved to Done");
     });
+
+    test("§8.151 collapsing a column keeps focus on its toggle (P81-T3)", async () => {
+        const onMove = vi.fn();
+        mount({
+            cards: [
+                { id: "c1", columnId: "todo", title: "Card One" },
+                { id: "c2", columnId: "todo", title: "Card Two" },
+                { id: "c3", columnId: "doing", title: "Card Three" },
+                { id: "c4", columnId: "doing", title: "Card Four" },
+            ],
+            labels: {
+                ...LABELS,
+                collapseColumn: (c: KanbanColumn, collapsed: boolean) =>
+                    `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
+            },
+            onMove,
+        });
+        const t = document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!;
+        t.focus();
+        t.click(); // Enter or Space on a focused button
+        await Promise.resolve();
+        expect(document.activeElement?.getAttribute("aria-label")).toBe("Expand To Do");
+    });
+
+    test("§8.152 a drop on a collapsed column joins its end: no hidden card's place is used (P81-T3)", async () => {
+        const onMove = vi.fn();
+        mount({
+            cards: [
+                { id: "c1", columnId: "todo", title: "Card One" },
+                { id: "c2", columnId: "todo", title: "Card Two" },
+                { id: "c3", columnId: "doing", title: "Card Three" },
+                { id: "c4", columnId: "doing", title: "Card Four" },
+            ],
+            labels: {
+                ...LABELS,
+                collapseColumn: (c: KanbanColumn, collapsed: boolean) =>
+                    `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
+            },
+            onMove,
+        });
+        document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!.click();
+        await Promise.resolve();
+        drag(at(1, 1), at(0, 0)); // Card Four onto To Do, collapsed
+        await Promise.resolve();
+        expect(onMove).toHaveBeenLastCalledWith("c4", "todo");
+    });
 });

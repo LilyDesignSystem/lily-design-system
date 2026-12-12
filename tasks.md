@@ -3848,9 +3848,19 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       (§8.149 in `KanbanBoardTests.cs`). Alpine does not apply: its cards drop on a column and always join the end, so no
       place is chosen. `bin/check-label-packs` lets a label take optional arguments after the ones the pack's SPEC names,
       so the 64 packs keep their two-argument wording.
-- [ ] **P81-T3 Focus and drops around a collapsed column.** Specify that collapsing the focused card's column moves focus
+- [x] **P81-T3 Focus and drops around a collapsed column.** Specify that collapsing the focused card's column moves focus
       to its toggle, and whether a collapsed column takes a drop at its end or is `data-drop-blocked`. Verify: a test per
       port collapses that column by keyboard and asserts focus on the toggle.
+      Done 2026-12-12. Decided: focus stays on the column's toggle, and a collapsed column takes a drop at its end (no index).
+      Two defects found and fixed: a drop on a collapsed column passed the index of a card it hides (Svelte, React, Solid, Vue,
+      Angular, HTML, Web Components, Blazor; Nunjucks already kept hidden cards aside), and the HTML and Web Components boards
+      rebuild the header, so a focused toggle was lost (focus now returns to the new toggle). §8.151 (focus) and §8.152 (drop)
+      in the eight web ports, each fix failing its test when removed; Blazor has §8.152 only, as bUnit tracks no focus and
+      Blazor's diff keeps the same button element. Alpine has no collapsible columns. Lane toggles in HTML and Web Components
+      rebuild the same way and were left as they are; see P81-T6.
+- [ ] **P81-T6 Focus on a lane toggle in the HTML and Web Components boards.** Collapsing a swimlane rebuilds the body, so
+      a focused `.kanban-board-lane-toggle` is lost, as the column toggle was before P81-T3. Verify: a test in both ports
+      collapses a lane by its toggle and asserts focus on the new toggle.
 - [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
       `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
 - [x] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an

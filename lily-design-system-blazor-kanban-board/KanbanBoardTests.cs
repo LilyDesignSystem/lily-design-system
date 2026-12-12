@@ -306,6 +306,29 @@ public class KanbanBoardTests : TestContext
     }
 
     [Fact]
+    public async Task Section_8_152_A_Drop_On_A_Collapsed_Column_Joins_Its_End()
+    {
+        // P81-T3: a collapsed column shows no cards, so a drop there names no place.
+        var atCalls = 0;
+        (string, string)? moved = null;
+        var cut = RenderComponent<KanbanBoard>(p =>
+        {
+            p.Add(x => x.Label, "Sprint board");
+            p.Add(x => x.Columns, Columns);
+            p.Add(x => x.Cards, Cards);
+            p.Add(x => x.Labels, Labels with { CollapseColumn = (c, collapsed) => $"{(collapsed ? "Expand" : "Collapse")} {c.Title}" });
+            p.Add(x => x.OnMove, EventCallback.Factory.Create<(string, string)>(this, args => moved = args));
+            p.Add(x => x.OnMoveAt, EventCallback.Factory.Create<(string, string, int)>(this, _ => atCalls++));
+        });
+        await cut.Find("button[aria-label='Collapse To Do']").ClickAsync(new MouseEventArgs());
+        var cardTitle = cut.FindAll(".kanban-board-card-title").First(e => e.TextContent.Trim() == "Card Four");
+        await cardTitle.DragStartAsync(new DragEventArgs());
+        await BodyRows(cut).ElementAt(0).QuerySelectorAll(".kanban-table-td")[0].DropAsync(new DragEventArgs());
+        Assert.Equal(("c4", "todo"), moved);
+        Assert.Equal(0, atCalls);
+    }
+
+    [Fact]
     public async Task Section_8_11_Successful_Move_Announces_Via_Labels_MoveAnnouncement()
     {
         var cut = RenderDefault(labels: Labels);

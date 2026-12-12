@@ -759,6 +759,46 @@ describe("KanbanBoard — filter, drop position, locked cards, Alt+Arrow, cardAt
         expect(todo).toEqual(["Card Two", "Card One"]);
     });
 
+    test("§8.151 collapsing a column keeps focus on its toggle (P81-T3)", async () => {
+        const onMove = vi.fn();
+        render(() => (
+            <KanbanBoard
+                {...base}
+                onMove={onMove}
+                labels={{
+                    ...LABELS,
+                    collapseColumn: (c: KanbanColumn, collapsed: boolean) =>
+                        `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
+                }}
+            />
+        ));
+        const t = document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!;
+        t.focus();
+        t.click(); // Enter or Space on a focused button
+        await Promise.resolve();
+        expect(document.activeElement?.getAttribute("aria-label")).toBe("Expand To Do");
+    });
+
+    test("§8.152 a drop on a collapsed column joins its end: no hidden card's place is used (P81-T3)", async () => {
+        const onMove = vi.fn();
+        render(() => (
+            <KanbanBoard
+                {...base}
+                onMove={onMove}
+                labels={{
+                    ...LABELS,
+                    collapseColumn: (c: KanbanColumn, collapsed: boolean) =>
+                        `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
+                }}
+            />
+        ));
+        document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!.click();
+        await Promise.resolve();
+        drag(cell(1, 1), cell(0, 0)); // Card Four onto To Do, collapsed
+        await Promise.resolve();
+        expect(onMove).toHaveBeenLastCalledWith("c4", "todo");
+    });
+
     test("§8.149 the move announcement is told where the card landed: position and total (P81-T2)", () => {
         render(() => (
             <KanbanBoard

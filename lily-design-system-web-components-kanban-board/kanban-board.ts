@@ -1580,7 +1580,12 @@ export class KanbanBoard extends HTMLElement {
         if (!result || typeof (result as Promise<unknown>).then !== "function") {
             if (!silent)
                 this.#announce(
-                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title, position, total),
+                    this.#labels.moveAnnouncement?.(
+                        this.#cardLabel(card),
+                        toColumn.title,
+                        position,
+                        total,
+                    ),
                 );
             this.#focusCard(card.id);
             return true;
@@ -1596,8 +1601,12 @@ export class KanbanBoard extends HTMLElement {
             await result;
             if (!silent)
                 this.#statusMessage =
-                    this.#labels.moveAnnouncement?.(this.#cardLabel(card), toColumn.title, position, total) ??
-                    this.#statusMessage;
+                    this.#labels.moveAnnouncement?.(
+                        this.#cardLabel(card),
+                        toColumn.title,
+                        position,
+                        total,
+                    ) ?? this.#statusMessage;
         } catch (error) {
             ok = false;
             this.#statusMessage =
@@ -1739,6 +1748,12 @@ export class KanbanBoard extends HTMLElement {
         this.#collapsed = this.#collapsed.includes(column.id)
             ? this.#collapsed.filter((id) => id !== column.id)
             : [...this.#collapsed, column.id];
+        // The header is rebuilt, so a focused toggle would be lost: focus goes back to this column's new toggle (P81-T3).
+        const active = document.activeElement;
+        const hadFocus =
+            active instanceof HTMLElement &&
+            this.contains(active) &&
+            active.classList.contains("kanban-board-collapse-button");
         this.#onCollapsedChange?.([...this.#collapsed]);
         this.dispatchEvent(
             new CustomEvent<string[]>("collapsechange", {
@@ -1748,6 +1763,12 @@ export class KanbanBoard extends HTMLElement {
             }),
         );
         this.#render();
+        if (hadFocus) {
+            const index = this.#ordered().findIndex((c) => c.id === column.id);
+            this.querySelectorAll<HTMLElement>("thead .kanban-board-collapse-button")[
+                index
+            ]?.focus();
+        }
     }
 
     #moveCard(card: KanbanCard, toColumn: KanbanColumn, toIndex?: number, toLaneId?: string): void {
@@ -2047,7 +2068,12 @@ export class KanbanBoard extends HTMLElement {
             (slot
                 ? layout.cell.get(cellKey(column.id, slot.laneId))
                 : layout.cardsByColumn.get(column.id)) ?? [];
-        const overCard = slot ? shown[slot.laneRow] : shown[rowIndex];
+        // A collapsed column shows no cards, so a drop there names no place: it joins the end (P81-T3).
+        const overCard = this.#collapsed.includes(column.id)
+            ? undefined
+            : slot
+              ? shown[slot.laneRow]
+              : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
         if (
             card.columnId === column.id &&

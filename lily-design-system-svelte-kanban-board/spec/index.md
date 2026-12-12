@@ -288,6 +288,9 @@ Ideas 1, 3 and 7 of §11 (tests §8.22–§8.30).
 
 - **Collapsible columns**: `collapsedColumns` (bindable); `labels.collapseColumn` gates a header toggle (`aria-expanded`). A collapsed
   column keeps its header, count and warning but its cells are empty (`data-collapsed`) and it does not count towards the board's height.
+  Collapsing or expanding by keyboard leaves focus on that column's toggle (§8.151; a port that rebuilds its header puts focus back on
+  the new toggle). A collapsed column still takes a drop, at its end: its cells show no cards, so a drop there names no place and
+  passes no index, never a hidden card's (§8.152, P81-T3).
 - **Add card**: `labels.addCard` gates a `+` button per column; `onAddCard(columnId)`. Lily ships no editor. Never rendered when read-only.
 - **Hard limits**: `column.strictLimit` with `wipLimit` refuses a move into a full column (menu option `aria-disabled`, drops announce
   `moveBlocked`). Without it the limit stays a warning.

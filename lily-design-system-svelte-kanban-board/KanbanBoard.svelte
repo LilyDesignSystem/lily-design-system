@@ -1132,7 +1132,12 @@
             (slot
                 ? cellCards.get(cellKey(column.id, slot.laneId))
                 : shownByColumn.get(column.id)) ?? [];
-        const overCard = slot ? shown[slot.laneRow] : shown[rowIndex];
+        // A collapsed column shows no cards, so a drop there names no place: it joins the end (P81-T3).
+        const overCard = isCollapsed(column.id)
+            ? undefined
+            : slot
+              ? shown[slot.laneRow]
+              : shown[rowIndex];
         const dropIndex = slot ? slot.laneRow : rowIndex;
         if (
             card.columnId === column.id &&

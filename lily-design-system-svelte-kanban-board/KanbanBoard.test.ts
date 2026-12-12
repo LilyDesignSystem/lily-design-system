@@ -1,4 +1,5 @@
 import { cleanup, render, screen, fireEvent, waitFor } from "@testing-library/svelte";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import KanbanBoard from "./KanbanBoard.svelte";
@@ -455,6 +456,40 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
                 .filter((c) => c.dataset.col === "0")
                 .every((c) => c.hasAttribute("data-collapsed")),
         ).toBe(true);
+    });
+
+    test("§8.151 collapsing a column by keyboard keeps focus on its toggle, and the grid keeps one tab stop (P81-T3)", async () => {
+        const user = userEvent.setup();
+        const labels: KanbanLabels = {
+            ...LABELS,
+            collapseColumn: (c, collapsed) => `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
+        };
+        render(KanbanBoard, { props: { ...base, labels } });
+        toggle("Collapse To Do").focus();
+        await user.keyboard("{Enter}");
+        expect(document.activeElement).toBe(toggle("Expand To Do"));
+        expect(cells().filter((c) => c.getAttribute("tabindex") === "0")).toHaveLength(1);
+        await user.keyboard(" ");
+        expect(document.activeElement).toBe(toggle("Collapse To Do"));
+    });
+
+    test("§8.152 a drop on a collapsed column joins its end: no hidden card's place is used (P81-T3)", async () => {
+        const onMove = vi.fn();
+        render(KanbanBoard, {
+            props: { ...base, collapsedColumns: ["todo"], labels: LABELS, onMove },
+        });
+        const ev = (type: string, d: unknown) => {
+            const e = new Event(type, { bubbles: true, cancelable: true });
+            Object.defineProperty(e, "dataTransfer", { value: d });
+            return e;
+        };
+        const d = { setData: () => {}, getData: () => "", dropEffect: "" };
+        const from = cells().find((c) => c.dataset.col === "1" && c.dataset.row === "1")!;
+        const to = cells().find((c) => c.dataset.col === "0" && c.dataset.row === "0")!;
+        from.querySelector(".kanban-board-card-title")!.dispatchEvent(ev("dragstart", d));
+        to.dispatchEvent(ev("dragover", d));
+        to.dispatchEvent(ev("drop", d));
+        expect(onMove).toHaveBeenLastCalledWith("c4", "todo");
     });
 
     test("§8.25 the board's height ignores collapsed columns", () => {

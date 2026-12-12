@@ -1293,7 +1293,8 @@ public partial class KanbanBoard : ComponentBase
             ? cellList
             : new List<KanbanCard>();
         var dropIndex = slot?.LaneRow ?? rowIndex;
-        var overCard = dropIndex < shown.Count ? shown[dropIndex] : null;
+        // A collapsed column shows no cards, so a drop there names no place: it joins the end (P81-T3).
+        var overCard = !IsCollapsed(column.Id) && dropIndex < shown.Count ? shown[dropIndex] : null;
         if (card.ColumnId == column.Id && HasLanes && dropLane is not null && dropLane != LaneOf(card))
         {
             // Dropped into another lane of its own column: only the lane changes.

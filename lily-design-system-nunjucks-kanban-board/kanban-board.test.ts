@@ -1688,4 +1688,43 @@ describe("KanbanBoard — moveAnnouncement position and total (P81-T2)", () => {
         drag(bodyRows(root)[0].querySelectorAll(".kanban-table-td")[2]); // an empty cell of Done
         expect(moveAnnouncement).toHaveBeenLastCalledWith("Card One", "Done");
     });
+
+    test("§8.151 collapsing a column keeps focus on its toggle (P81-T3)", () => {
+        setup({
+            labels: {
+                ...LABELS,
+                collapseColumn: "Collapse {column}",
+                expandColumn: "Expand {column}",
+            },
+        });
+        const t = document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!;
+        t.focus();
+        t.click(); // Enter or Space on a focused button
+        expect(document.activeElement).toBe(
+            document.querySelectorAll(".kanban-board-collapse-button")[0],
+        );
+    });
+
+    test("§8.152 a drop on a collapsed column joins its end: no hidden card's place is used (P81-T3)", () => {
+        const onMove = vi.fn();
+        const { root } = setup(
+            {
+                labels: {
+                    ...LABELS,
+                    collapseColumn: "Collapse {column}",
+                    expandColumn: "Expand {column}",
+                },
+            },
+            { onMove },
+        );
+        document.querySelector<HTMLButtonElement>('button[aria-label="Collapse To Do"]')!.click();
+        const dataTransfer = { setData: vi.fn(), getData: vi.fn(() => "c4") };
+        root.querySelector(
+            '[data-lily-kanban-board-card-handle][data-lily-kanban-board-card-id="c4"]',
+        )!.dispatchEvent(dragEvent("dragstart", dataTransfer));
+        bodyRows(root)[0]
+            .querySelectorAll(".kanban-table-td")[0]
+            .dispatchEvent(dragEvent("drop", dataTransfer));
+        expect(onMove).toHaveBeenLastCalledWith("c4", "todo");
+    });
 });
