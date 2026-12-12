@@ -102,14 +102,22 @@ function labelProps(src) {
   }
   return props;
 }
+/** A function type's parameters: how many in all, and how many before the first optional one (`name?:`). */
 function arityOf(type) {
   const m = /^\(([\s\S]*?)\)\s*=>/.exec(type.trim());
   if (!m) return null;
   const inner = m[1].trim().replace(/,$/, "");
-  if (!inner) return 0;
-  let d = 0, n = 1;
-  for (const c of inner) { if ("({[<".includes(c)) d++; else if (")}]>".includes(c)) d--; else if (c === "," && d === 0) n++; }
-  return n;
+  if (!inner) return { all: 0, required: 0 };
+  const params = [];
+  let d = 0, cur = "";
+  for (const c of inner) {
+    if ("({[<".includes(c)) d++;
+    else if (")}]>".includes(c)) d--;
+    if (c === "," && d === 0) { params.push(cur); cur = ""; } else cur += c;
+  }
+  params.push(cur);
+  const firstOptional = params.findIndex((p) => /^\s*\w+\?\s*:/.test(p));
+  return { all: params.length, required: firstOptional < 0 ? params.length : firstOptional };
 }
 const commonStart = specSource.indexOf("const COMMON_FOR");
 const commonBody = specSource.slice(specSource.indexOf("= {", commonStart) + 2, specSource.indexOf("\n};", commonStart) + 3);
@@ -135,7 +143,10 @@ if (english) {
         const want = (SPEC[helper] ?? {})[key];
         if (want) {
           const have = arityOf(props[key]);
-          if (have !== null && have !== want.length) errors.push(`${fw} ${helper}: "${key}" takes ${have} argument(s), the pack's SPEC names ${want.length}`);
+          // A pack fills the arguments its SPEC names; a label may take more after them only if they are optional (P81-T2:
+          // moveAnnouncement's position and total).
+          if (have !== null && (want.length < have.required || want.length > have.all))
+            errors.push(`${fw} ${helper}: "${key}" takes ${have.required === have.all ? have.all : `${have.required} to ${have.all}`} argument(s), the pack's SPEC names ${want.length}`);
         }
       }
     }

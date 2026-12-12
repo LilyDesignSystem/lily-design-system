@@ -48,7 +48,11 @@ listing destination columns, not arrow-key dragging.
     overLimit: (count, limit) => `Over limit: ${count} of ${limit}`,
     moveButton: (card) => `Move ${card.title}`,
     moveMenuLabel: "Move to column",
-    moveAnnouncement: (title, column) => `${title} moved to ${column}`,
+    // position and total are given when a drop on a card names the place (P81-T2)
+    moveAnnouncement: (title, column, position, total) =>
+      position
+        ? `${title} moved to ${column}, ${position} of ${total}`
+        : `${title} moved to ${column}`,
   }}
 />
 ```

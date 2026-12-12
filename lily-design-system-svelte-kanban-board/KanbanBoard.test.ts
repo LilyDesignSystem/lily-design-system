@@ -595,6 +595,52 @@ describe("KanbanBoard — drop position (§8.35–§8.38)", () => {
         expect(onMove).toHaveBeenCalledWith("c1", "doing", 1);
     });
 
+    test("§8.149 the move announcement is told where the card landed: position and total (P81-T2)", async () => {
+        const onMove = vi.fn();
+        render(KanbanBoard, {
+            props: {
+                ...base,
+                onMove,
+                labels: {
+                    moveAnnouncement: (
+                        title: string,
+                        column: string,
+                        position?: number,
+                        total?: number,
+                    ) => `${title} moved to ${column}, ${position} of ${total}`,
+                },
+            },
+        });
+        await drag(cell(0, 0), cell(1, 1)); // on Card Four, the second of two in In Progress
+        expect(onMove).toHaveBeenCalledWith("c1", "doing", 1);
+        expect(document.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe(
+            "Card One moved to In Progress, 2 of 3",
+        );
+    });
+
+    test("§8.150 an append names no position: position and total are undefined", async () => {
+        const seen: unknown[] = [];
+        render(KanbanBoard, {
+            props: {
+                ...base,
+                onMove: vi.fn(),
+                labels: {
+                    moveAnnouncement: (
+                        title: string,
+                        column: string,
+                        position?: number,
+                        total?: number,
+                    ) => {
+                        seen.push([position, total]);
+                        return `${title} moved to ${column}`;
+                    },
+                },
+            },
+        });
+        await drag(cell(0, 0), cell(0, 2)); // an empty cell of Done
+        expect(seen).toEqual([[undefined, undefined]]);
+    });
+
     test("§8.36 dropping on an empty cell calls onMove with two arguments (append)", async () => {
         const onMove = vi.fn();
         render(KanbanBoard, { props: { ...base, onMove } });

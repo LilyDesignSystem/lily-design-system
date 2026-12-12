@@ -103,7 +103,7 @@ toolbar): `cardCount(count)`, `overLimit(count, limit)`,
 it no button renders, and Enter/Space on the card's cell is the way in),
 `moveMenuLabel` (accessible name for the move listbox; without it the
 listbox is named by the card's own label),
-`moveAnnouncement(cardTitle, columnTitle)`.
+`moveAnnouncement(cardTitle, columnTitle, position?, total?)`: `position` and `total` (1-based, the cards shown where it landed) are given when a drop on a card named the place, and undefined for an append (P81-T2, §8.149–§8.150).
 
 ## 6. Behaviour
 

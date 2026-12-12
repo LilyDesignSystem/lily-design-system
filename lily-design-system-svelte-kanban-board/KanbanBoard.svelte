@@ -149,7 +149,16 @@
         overLimit?: (count: number, limit: number) => string;
         moveButton?: (card: KanbanCard) => string;
         moveMenuLabel?: string;
-        moveAnnouncement?: (cardTitle: string, columnTitle: string) => string;
+        /**
+         * Announced after a card moves to another column. `position` and `total` (1-based, the cards shown where it landed) are
+         * given when the drop named a place, a drop on a card; otherwise they are undefined. P81-T2.
+         */
+        moveAnnouncement?: (
+            cardTitle: string,
+            columnTitle: string,
+            position?: number,
+            total?: number,
+        ) => string;
         /** Announced when `canMove` refuses a move. */
         moveBlocked?: (cardTitle: string, columnTitle: string) => string;
         /** Announced after Alt+ArrowUp/Down reorders a card; `position` is 1-based. */
@@ -854,6 +863,17 @@
         silent = false,
     ): Promise<boolean> {
         const fromColumnId = card.columnId;
+        // Where it lands, in words (P81-T2): only when the drop named a place; an append has no position to report here.
+        let position: number | undefined;
+        let total: number | undefined;
+        if (toIndex !== undefined) {
+            const landing =
+                (hasLanes && toLaneId !== undefined
+                    ? cellCards.get(cellKey(toColumn.id, toLaneId))
+                    : shownByColumn.get(toColumn.id)) ?? [];
+            total = landing.length + (landing.some((c) => c.id === card.id) ? 0 : 1);
+            position = Math.min(toIndex + 1, total);
+        }
         const result =
             toLaneId !== undefined
                 ? onMove?.(card.id, toColumn.id, toIndex, toLaneId)
@@ -861,14 +881,20 @@
                   ? onMove?.(card.id, toColumn.id)
                   : onMove?.(card.id, toColumn.id, toIndex);
         if (!result || typeof (result as Promise<unknown>).then !== "function") {
-            if (!silent) announce(labels.moveAnnouncement?.(cardLabel(card), toColumn.title));
+            if (!silent)
+                announce(
+                    labels.moveAnnouncement?.(cardLabel(card), toColumn.title, position, total),
+                );
             return true;
         }
         optimistic = { ...optimistic, [card.id]: toColumn.id };
         if (!silent) announce(labels.movePending?.(cardLabel(card), toColumn.title));
         try {
             await result;
-            if (!silent) announce(labels.moveAnnouncement?.(cardLabel(card), toColumn.title));
+            if (!silent)
+                announce(
+                    labels.moveAnnouncement?.(cardLabel(card), toColumn.title, position, total),
+                );
             return true;
         } catch (error) {
             announce(labels.moveFailed?.(cardLabel(card), toColumn.title, error));
