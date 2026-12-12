@@ -3611,8 +3611,12 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       did. Solid hydration is done too (2026-12-12): the same test with Solid's `hydrate`, the compiler's hydratable
       output (the plugin turns it off under Vitest; `solid: { hydratable: true }` turns it back on) and Solid's own
       bootstrap script (`generateHydrationScript`), run afresh for each component because a page hydrates once. All 486
-      pass, and a server/client branch in `Badge` fails it. P75-T3's hydration part is done in every catalog that
-      server-renders.
+      pass, and a server/client branch in `Badge` fails it. Angular hydration is done too (2026-12-12):
+      `hydrate/hydrate.spec.ts`, the `hydrate` project of its `vitest run`, renders every component on the server with
+      `provideClientHydration` in plain Node, then installs a jsdom window and bootstraps the browser app over each one,
+      failing on an Angular hydration error or a dropped server element. Table parts, attribute components on the real
+      `tr` or `td`, are hosted inside a table. All pass, and a server/browser branch in `Badge` fails it. Every catalog
+      that server-renders now has both tests.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
