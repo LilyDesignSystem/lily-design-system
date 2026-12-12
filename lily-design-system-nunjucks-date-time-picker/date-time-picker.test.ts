@@ -27,6 +27,7 @@ import {
     numericFieldOrder,
     pad,
     parseDateInput,
+    gregorian,
     parseIsoDate,
     parseIsoTime,
     parseTimeInput,
@@ -1583,5 +1584,32 @@ describe("P72-T5", () => {
             const iso = parseDateInput(text, "en-GB");
             if (iso) expect(parseIsoDate(iso)).not.toBeNull();
         }
+    });
+});
+
+describe("P72-T6", () => {
+    test("§7.97 the picker reads back its own display text: a round trip over the label-pack locales", () => {
+        const locales = ["ar-001","bg-001","bh-001","bn-001","cs-001","cy-001","da-001","de-001","el-001","en-001","es-001","et-001","eu-001","fa-001","fi-001","fr-001","ga-001","gd-001","gu-001","ha-001","he-001","hi-001","hr-001","hu-001","id-001","is-001","it-001","ja-001","jv-001","km-001","kn-001","ko-001","kw-001","lb-001","lo-001","lt-001","lv-001","mr-001","ms-001","mt-001","nb-001","nl-001","pa-001","pcm-001","pl-001","pt-001","ro-001","ru-001","sco-001","sk-001","sl-001","sv-001","sw-001","ta-001","te-001","th-001","tl-001","tr-001","uk-001","ur-001","vi-001","wuu-001","yue-001","zh-001"];
+        for (const locale of locales) {
+            for (let month = 0; month < 12; month++) {
+                const iso = `2026-${String(month + 1).padStart(2, "0")}-07`;
+                const shown = new Intl.DateTimeFormat(gregorian(locale), {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                    timeZone: "UTC",
+                }).format(new Date(Date.UTC(2026, month, 7)));
+                expect([locale, shown, parseDateInput(shown, locale)]).toEqual([locale, shown, iso]);
+            }
+        }
+    });
+
+    test("§7.97 the picker reads back its own display text: Dec 08, 2026 in en-US commits", () => {
+        const { input, hiddenInput } = setup({ value: "2026-12-07" }, { locale: "en-US" });
+        expect(input.value).toBe("Dec 07, 2026");
+        input.value = "Dec 08, 2026";
+        input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        input.dispatchEvent(new window.FocusEvent("blur"));
+        expect(hiddenInput.value).toBe("2026-12-08");
     });
 });

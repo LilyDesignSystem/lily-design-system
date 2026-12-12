@@ -1,6 +1,6 @@
 --- /var/folders/zp/p2vtmfrj35b27yh4ns6h_6h40000gn/T/tmp.uG9FEfxLD6	2026-11-20 06:11:04.686467999 +0000
 +++ lily-design-system-web-components-date-time-picker/date-time-picker.test.ts	2026-11-20 06:10:53.339640231 +0000
-@@ -75,7 +75,7 @@
+@@ -76,7 +76,7 @@
  };
 
  function mount(attrs: Record<string, string>, opts: MountOptions = {}): DateTimePicker {
@@ -9,7 +9,7 @@
      const el = document.createElement(tag) as DateTimePicker;
      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
      // labels / shortcuts / callbacks are property-only — see spec §4.3.
-@@ -1159,9 +1159,9 @@
+@@ -1160,9 +1160,9 @@
 
      // --- P8-T12 (2026-09-04): week/day step buttons and the time-zone select.
 
@@ -21,7 +21,7 @@
          const header = document.querySelector(".date-time-picker-header") as HTMLElement;
          const buttons = Array.from(header.querySelectorAll("button"));
          expect(buttons.map((b) => b.className)).toEqual([
-@@ -1191,16 +1191,14 @@
+@@ -1192,16 +1192,14 @@
          ).toBe(true);
      });
 
@@ -40,7 +40,7 @@
          expect(cursorDate()).toBe("2026-03-17");
          expect(day("2026-03-17").dataset.selected).toBeDefined();
          expect(document.activeElement).toBe(nextDay);
-@@ -1208,60 +1206,52 @@
+@@ -1209,60 +1207,52 @@
          expect(hidden().value).toBe("2026-03-15");
          expect(onChange).not.toHaveBeenCalled();
          click(document.querySelector(".date-time-picker-previous-day") as HTMLButtonElement);
@@ -108,7 +108,7 @@
          const select = document.querySelector(
              ".date-time-picker-time-zone-select",
          ) as HTMLSelectElement;
-@@ -1285,7 +1275,7 @@
+@@ -1286,7 +1276,7 @@
          ).toBeTruthy();
      });
 
@@ -117,7 +117,7 @@
          const onTimeZoneChange = vi.fn();
          const onChange = vi.fn();
          const el = mount(base({ value: "2026-03-15", name: "when" }), {
-@@ -1296,7 +1286,7 @@
+@@ -1297,7 +1287,7 @@
              onChange,
          });
          el.timeZone = "Europe/London";
@@ -126,7 +126,7 @@
          const select = document.querySelector(
              ".date-time-picker-time-zone-select",
          ) as HTMLSelectElement;
-@@ -1315,7 +1305,6 @@
+@@ -1316,7 +1306,6 @@
 
          select.value = "Asia/Tokyo";
          select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -134,7 +134,7 @@
          expect(zoneInput.value).toBe("Asia/Tokyo");
          expect(root().dataset.timeZone).toBe("Asia/Tokyo");
          expect(onTimeZoneChange).toHaveBeenCalledTimes(1);
-@@ -1327,135 +1316,133 @@
+@@ -1328,135 +1317,133 @@
      });
  });
 

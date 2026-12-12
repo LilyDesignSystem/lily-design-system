@@ -1482,4 +1482,37 @@ public class DateTimePickerTests : TestContext, IDisposable
         // tasks.md P72-T5: 2e3 and a five-digit year are rejected, 0099 is the year 99, only two digits pivot.
         Assert.Equal(expected, DateTimePicker.ParseDateInput(text, "en-GB"));
     }
+
+    [Fact]
+    public void Section_7_97_The_Picker_Reads_Back_Its_Own_Display_Text_Over_The_Label_Pack_Locales()
+    {
+        // tasks.md P72-T6: every label-pack locale parses the display it is shown (dd MMM yyyy in that culture).
+        var locales = new[] { "ar-001", "bg-001", "bh-001", "bn-001", "cs-001", "cy-001", "da-001", "de-001", "el-001", "en-001", "es-001", "et-001", "eu-001", "fa-001", "fi-001", "fr-001", "ga-001", "gd-001", "gu-001", "ha-001", "he-001", "hi-001", "hr-001", "hu-001", "id-001", "is-001", "it-001", "ja-001", "jv-001", "km-001", "kn-001", "ko-001", "kw-001", "lb-001", "lo-001", "lt-001", "lv-001", "mr-001", "ms-001", "mt-001", "nb-001", "nl-001", "pa-001", "pcm-001", "pl-001", "pt-001", "ro-001", "ru-001", "sco-001", "sk-001", "sl-001", "sv-001", "sw-001", "ta-001", "te-001", "th-001", "tl-001", "tr-001", "uk-001", "ur-001", "vi-001", "wuu-001", "yue-001", "zh-001" };
+        foreach (var locale in locales)
+        {
+            var culture = DateTimePicker.Gregorian(locale);
+            for (var month = 1; month <= 12; month++)
+            {
+                var iso = $"2026-{month:00}-07";
+                var shown = new DateOnly(2026, month, 7).ToString("dd MMM yyyy", culture);
+                Assert.Equal((locale, shown, iso), (locale, shown, DateTimePicker.ParseDateInput(shown, locale)));
+            }
+        }
+        // Myanmar's marks are part of its letters: June is not January.
+        Assert.Equal("2026-06-07", DateTimePicker.ParseDateInput("07 ဇွန် 2026", "my-MM"));
+    }
+
+    [Fact]
+    public async Task Section_7_97_The_Picker_Reads_Back_Its_Own_Display_Text_Dec_08_2026_In_En_US_Commits()
+    {
+        string? changed = null;
+        var cut = Render(p => p
+            .Add(x => x.Value, "2026-12-07")
+            .Add(x => x.OnChange, v => changed = v), locale: "en-US");
+        var shown = Field(cut).GetAttribute("value");
+        Assert.Equal("07 Dec 2026", shown);
+        await Field(cut).InputAsync(new ChangeEventArgs { Value = "Dec 08, 2026" });
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
+        Assert.Equal("2026-12-08", changed);
+    }
 }

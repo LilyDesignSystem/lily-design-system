@@ -1591,6 +1591,14 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     {
         var t = NormalizeToken(token);
         if (t.Length == 0 || t.All(char.IsDigit)) return 0;
+        // An exact match first, before diacritics are stripped: in scripts such as Myanmar the non-spacing marks are part
+        // of the letters, and stripping them read June (ဇွန်) as January (tasks.md P72-T6).
+        static string Exact(string s) => s.Trim().TrimEnd('.').ToLowerInvariant();
+        var exact = Exact(token);
+        for (var i = 0; i < 12; i++)
+        {
+            if (Exact(names.Long[i]) == exact || Exact(names.Short[i]) == exact) return i + 1;
+        }
         for (var i = 0; i < 12; i++)
         {
             if (NormalizeToken(names.Long[i]) == t) return i + 1;
@@ -1628,12 +1636,62 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     }
 
     /// <summary>
+    /// Parse typed text into an ISO date. The separated forms come first (ISO, a locale-ordered numeric date, a written
+    /// month); then the picker's own display text, so whatever the field shows can be typed back (tasks.md P72-T6).
+    /// </summary>
+    public static string? ParseDateInput(string text, string? locale)
+        => ParseSeparatedDate(text, locale) ?? ParseDisplayDate(text, locale);
+
+    /// <summary>
+    /// Read a date written the way the picker displays it (<c>dd MMM yyyy</c> in the locale: <c>07 дек. 2026</c>,
+    /// <c>07 de des. 2026</c>, <c>07 thg 12 2026</c>). The month is matched against the culture's own names, the genitive
+    /// forms included, longest first and anywhere in the text, so a name holding a space, a dot or a digit still matches;
+    /// the rest must be the day and the year, checked as written (tasks.md P72-T6).
+    /// </summary>
+    public static string? ParseDisplayDate(string text, string? locale)
+    {
+        static string Clean(string s) => Regex.Replace(NormalizeDigits(s), "[\u200e\u200f\u061c]", "").ToLowerInvariant().Trim();
+        var rest = Clean(text);
+        if (rest.Length == 0) return null;
+        var dtfi = ResolveCulture(locale).DateTimeFormat;
+        var months = new List<(string Name, int Month)>();
+        for (var m = 1; m <= 12; m++)
+        {
+            foreach (var name in new[] { dtfi.GetAbbreviatedMonthName(m), dtfi.GetMonthName(m), dtfi.AbbreviatedMonthGenitiveNames[m - 1], dtfi.MonthGenitiveNames[m - 1] })
+            {
+                var value = Clean(name ?? "");
+                if (value.Length > 0 && !value.All(char.IsDigit)) months.Add((value, m));
+            }
+        }
+        var month = 0;
+        foreach (var (name, m) in months.OrderByDescending(x => x.Name.Length))
+        {
+            var at = rest.IndexOf(name, StringComparison.Ordinal);
+            if (at < 0) continue;
+            month = m;
+            rest = rest[..at] + " " + rest[(at + name.Length)..];
+            break;
+        }
+        if (month == 0) return null;
+        var tokens = Regex.Split(rest, @"[\s,./-]+").Where(t => t.Length > 0).ToArray();
+        if (tokens.Length != 2 || !tokens.All(t => t.All(c => c is >= '0' and <= '9'))) return null;
+        // The display writes the day first; a year typed first is the one with more than two digits.
+        var (dayText, yearText) = tokens[0].Length > 2 ? (tokens[1], tokens[0]) : (tokens[0], tokens[1]);
+        if (dayText.Length > 2 || yearText.Length > 4) return null;
+        var year = int.Parse(yearText, CultureInfo.InvariantCulture);
+        if (yearText.Length == 2) year += year < 70 ? 2000 : 1900;
+        var day = int.Parse(dayText, CultureInfo.InvariantCulture);
+        if (year < 1 || day < 1 || day > DaysInMonth(year, month)) return null;
+        return FormatIsoDate(new CivilDate(year, month, day));
+    }
+
+    /// <summary>
     /// Parse typed text into an ISO date. Accepts, in order: ISO
     /// <c>YYYY-MM-DD</c>; a numeric form whose field order follows the
     /// locale; and a form with a written month matched against the
     /// locale's own long and short month names. Anything else is null.
     /// </summary>
-    public static string? ParseDateInput(string text, string? locale)
+    private static string? ParseSeparatedDate(string text, string? locale)
     {
         var trimmed = NormalizeDigits(text).Trim();
         if (trimmed.Length == 0) return null;

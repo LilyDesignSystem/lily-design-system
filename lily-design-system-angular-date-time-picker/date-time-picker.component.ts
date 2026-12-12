@@ -517,7 +517,88 @@ export function numericFieldOrder(locale?: string): ("day" | "month" | "year")[]
  * Anything else is null. Guessing harder than this is how date fields
  * silently record the wrong day.
  */
+/**
+ * Parse typed text into an ISO date. The separated forms come first (ISO, a locale-ordered numeric date, a written month);
+ * then the picker's own display text, so whatever the field shows can be typed back (tasks.md P72-T6).
+ */
 export function parseDateInput(text: string, locale?: string): string | null {
+    return parseSeparatedDate(text, locale) ?? parseDisplayDate(text, locale);
+}
+
+/**
+ * Read a date written the way the picker displays it (`Dec 07, 2026`, `2026年12月07日`, `07 de dez. de 2026`,
+ * `07 дек. 2026 г.`). The locale's literals, its month names in the display's own grammatical form (short and long),
+ * and the order of day, month and year all come from `formatToParts` of the display format, so no locale is special-cased.
+ * The month name is matched first, longest first, then the literals are removed and the rest must be the numbers alone,
+ * checked as written like the separated forms (tasks.md P72-T6).
+ */
+export function parseDisplayDate(text: string, locale?: string): string | null {
+    const clean = (s: string) =>
+        normalizeDigits(s)
+            .replace(/[\u200e\u200f\u061c]/g, "")
+            .toLowerCase();
+    let rest = clean(text).trim();
+    if (!rest) return null;
+    let order: string[] = [];
+    const literals = new Set<string>();
+    const months: { name: string; month: number }[] = [];
+    try {
+        for (const month of ["short", "long"] as const) {
+            const fmt = new Intl.DateTimeFormat(gregorian(locale), {
+                day: "2-digit",
+                month,
+                year: "numeric",
+                timeZone: "UTC",
+            });
+            for (let m = 1; m <= 12; m++) {
+                const parts = fmt.formatToParts(new Date(Date.UTC(2026, m - 1, 15)));
+                if (order.length === 0) {
+                    order = parts
+                        .map((p) => p.type as string)
+                        .filter((t) => t === "day" || t === "month" || t === "year");
+                }
+                for (const p of parts) {
+                    const value = clean(p.value).trim();
+                    if (!value) continue;
+                    if (p.type === "month" && !/^\d+$/.test(value)) months.push({ name: value, month: m });
+                    else if (p.type === "literal") literals.add(value);
+                }
+            }
+        }
+    } catch {
+        return null;
+    }
+    if (order.length !== 3) return null;
+    let month = 0;
+    for (const entry of months.sort((a, b) => b.name.length - a.name.length)) {
+        const at = rest.indexOf(entry.name);
+        if (at >= 0) {
+            month = entry.month;
+            rest = rest.slice(0, at) + " " + rest.slice(at + entry.name.length);
+            break;
+        }
+    }
+    for (const literal of [...literals].sort((a, b) => b.length - a.length)) rest = rest.split(literal).join(" ");
+    const tokens = rest.split(/[\s,./-]+/).filter(Boolean);
+    const fields = order.filter((t) => !(month && t === "month"));
+    if (tokens.length !== fields.length || !tokens.every((t) => /^\d+$/.test(t))) return null;
+    const field = (name: string) => tokens[fields.indexOf(name)];
+    const dayText = field("day");
+    const yearText = field("year");
+    if (!month) {
+        const monthText = field("month");
+        if (monthText.length > 2) return null;
+        month = Number(monthText);
+    }
+    if (dayText.length > 2 || yearText.length > 4) return null;
+    let year = Number(yearText);
+    if (yearText.length === 2) year += year < 70 ? 2000 : 1900;
+    const day = Number(dayText);
+    if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) return null;
+    return formatIsoDate({ year, month, day });
+}
+
+function parseSeparatedDate(text: string, locale?: string): string | null {
     const trimmed = normalizeDigits(text).trim();
     if (!trimmed) return null;
 

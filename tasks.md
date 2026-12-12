@@ -3463,9 +3463,17 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       most two, year at most four) before converting it, and only a two-digit year pivots, so a one- or three-digit year is
       now that year as written. Blazor also rejects the year 0, which C# cannot hold. §7.96 in each spec and suite; each
       fails on the old code.
-- [ ] **P72-T6 Date parser reads the picker's own display text** (audit 6). `en-US` shows `Dec 07, 2026` and rejects it.
+- [x] **P72-T6 Date parser reads the picker's own display text** (audit 6). `en-US` shows `Dec 07, 2026` and rejects it.
       Strip the locale's literals (from `formatToParts`) before tokenising. Verify: a format-to-parse round trip over the
       label-pack locales, and the edit to `Dec 08, 2026` commits.
+      Done 2026-12-12 in all nine catalogs. `parseDateInput` falls back to `parseDisplayDate`, which takes literals, month
+      names and field order from the display format's `formatToParts` (Blazor: the culture's month names, genitive forms
+      included, for its `dd MMM yyyy` display). Before: 16 of 40 probed locales rejected their own display (en-US, ja, zh,
+      ko, th, ru, pt-BR, he, bn, vi, uk, hy, lv, bg, kk). After: 5,688 JS round trips over 79 locales and 4,032 Blazor ones
+      over 56 cultures, short and long months, all pass. Blazor's month match also tried diacritic-stripped names first,
+      which read Myanmar June as January; an exact match now comes first. §7.97 in each spec and suite (label-pack round
+      trip, `Dec 08, 2026` commits); each fails on the old code. Known gap: Blazor displays `07 Dec 2026` where the JS
+      ports show `Dec 07, 2026` (different formatters); both read back.
 - [ ] **P72-T7 Datetime mode accepts a separate AM/PM marker** (audit 7). Pass the whole time expression, day period
       included, to the time parser. Verify: `2026-12-07 4:30 PM`, a literal `T`, noon and midnight with `hour12`.
 - [x] **P72-T8 Filter: a first-century date is a date** (audit 8). Build the date with `setUTCFullYear` so 0099 is not 1999;
