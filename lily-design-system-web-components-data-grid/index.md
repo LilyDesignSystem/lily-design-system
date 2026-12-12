@@ -10,6 +10,12 @@ formula). Ships no CSS: every visual detail is the consumer's, via kebab-case cl
 Ported from the canonical [`@lilydesignsystem/svelte-data-grid`](../lily-design-system-svelte-data-grid/),
 whose [spec](../lily-design-system-svelte-data-grid/spec/index.md) is the contract.
 
+## When not to use
+
+A data grid is not a spreadsheet. It edits one cell at a time, in rows your app owns. When people need to select and edit a
+range of cells, write formulas that refer to other rows or to a range of cells, or insert rows and columns as they type,
+use a spreadsheet library instead.
+
 ## Usage
 
 ```html

@@ -3804,8 +3804,11 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T7 A picker choice follows to other open tabs (needs a decision).** If accepted, each picker applies a new
       value from the `storage` event for its own key, never writing back. Verify: a Playwright test with two pages of one
       context.
-- [ ] **P80-T8 Say when a data grid is not a spreadsheet.** A "When not to use" line in every port's data-grid README: for
+- [x] **P80-T8 Say when a data grid is not a spreadsheet.** A "When not to use" line in every port's data-grid README: for
       ranges, formulas across cells and inserted rows, use a spreadsheet library. Verify: the line in all ten READMEs.
+      Done 2026-12-12: a "When not to use" section before "Usage" in all ten data-grid READMEs (each `README.md` is a
+      link to its `index.md`). It names ranges, formulas that refer to other rows or a range, and inserting rows and columns
+      as one types; a grid's own per-row `formula` column is not that.
 
 ## Phase 81 — Lessons from svelte-board (2026-12-11)
 

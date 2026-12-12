@@ -10,6 +10,12 @@ It is a subset of the canonical [`@lilydesignsystem/svelte-data-grid`](../lily-d
 [spec](../lily-design-system-svelte-data-grid/spec/index.md) is the contract. The subset and the gaps are in
 [spec/index.md](spec/index.md).
 
+## When not to use
+
+A data grid is not a spreadsheet. It edits one cell at a time, in rows your app owns. When people need to select and edit a
+range of cells, write formulas that refer to other rows or to a range of cells, or insert rows and columns as they type,
+use a spreadsheet library instead.
+
 ## Usage
 
 ```html
