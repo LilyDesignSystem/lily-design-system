@@ -3601,7 +3601,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       after the server render, hydrates each component's server HTML with `hydrateRoot` under jsdom and fails on a
       recoverable error, a hydration warning or a dropped server element; all 486 pass, and a server/client branch in
       `Badge` fails it. Under jsdom a parsed `<video muted>` is not muted, as a browser's would be, so the test mutes it
-      first (React compares the property). Left: Vue and Solid.
+      first (React compares the property). Vue hydration is done too (2026-12-12), the same way with `createSSRApp`; it
+      found four components whose ids came from `Math.random` (`AccordionCheckbox`, `Coachmark`, `GovernmentBanner`,
+      `PopconfirmDialog`, and `NumericRatingScalePicker` with props the test does not pass), so the server's ids and the browser's differed and Vue left the server's in place: the
+      label and `aria-labelledby` links pointed at ids that did not exist. They now use `useId`, as the other twenty
+      did. Left: Solid.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.

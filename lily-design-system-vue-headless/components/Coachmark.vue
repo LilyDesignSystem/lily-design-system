@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowRef, toRef } from "vue";
+import { shallowRef, toRef, useId } from "vue";
 import { usePopoverState } from "./popover";
 // Coachmark component
 //
@@ -33,8 +33,10 @@ import { usePopoverState } from "./popover";
 //   - Headless: no CSS, no styles
 //   - title and dismissLabel are required
 
-const titleId = `coachmark-title-${Math.random().toString(36).slice(2, 9)}`;
-const descId = `coachmark-desc-${Math.random().toString(36).slice(2, 9)}`;
+// useId, not Math.random: the server and the browser must agree on the ids, or hydration breaks the ARIA links.
+const uid = useId();
+const titleId = `coachmark-title-${uid}`;
+const descId = `coachmark-desc-${uid}`;
 
 const props = withDefaults(
     defineProps<{

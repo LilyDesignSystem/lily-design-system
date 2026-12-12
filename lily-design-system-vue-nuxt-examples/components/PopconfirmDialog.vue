@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowRef, toRef } from "vue";
+import { shallowRef, toRef, useId } from "vue";
 import { usePopoverState } from "./popover";
 // PopconfirmDialog component
 //
@@ -70,7 +70,8 @@ defineEmits<{
     (e: "cancel"): void;
 }>();
 
-const uid: string = Math.random().toString(36).slice(2, 9);
+// useId, not Math.random: the server and the browser must agree on the ids, or hydration breaks the ARIA links.
+const uid: string = useId();
 const titleId: string = `popconfirm-dialog-title-${uid}`;
 const descId: string = `popconfirm-dialog-description-${uid}`;
 const panelEl = shallowRef<HTMLElement | null>(null);

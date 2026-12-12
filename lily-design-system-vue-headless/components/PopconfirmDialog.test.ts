@@ -96,19 +96,18 @@ describe("PopconfirmDialog", () => {
     });
 
     test("generates unique title and description ids per instance", () => {
-        const { container: c1 } = render(Subject, {
-            props: { ...baseProps, open: true, description: "x" },
+        // Both instances in one app, as on a page: useId numbers ids per app, so two separate render()
+        // calls would each start again.
+        const { container } = render({
+            components: { Subject },
+            setup: () => ({ baseProps }),
+            template: `<div><Subject v-bind="baseProps" :open="true" description="x" /><Subject v-bind="baseProps" :open="true" description="y" /></div>`,
         });
-        const { container: c2 } = render(Subject, {
-            props: { ...baseProps, open: true, description: "y" },
-        });
-
-        const id1: string | null = (c1.firstElementChild as HTMLElement).getAttribute(
-            "aria-labelledby",
-        );
-        const id2: string | null = (c2.firstElementChild as HTMLElement).getAttribute(
-            "aria-labelledby",
-        );
+        const [first, second] = [
+            ...container.querySelectorAll(":scope > div > *"),
+        ] as HTMLElement[];
+        const id1: string | null = first.getAttribute("aria-labelledby");
+        const id2: string | null = second.getAttribute("aria-labelledby");
         expect(id1).toBeTruthy();
         expect(id2).toBeTruthy();
         expect(id1).not.toBe(id2);

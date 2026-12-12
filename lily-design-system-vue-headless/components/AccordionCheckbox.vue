@@ -52,7 +52,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 //   - MDN input type=checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
-import { computed, ref, useAttrs } from "vue";
+import { computed, ref, useAttrs, useId } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
@@ -74,9 +74,9 @@ const checked = defineModel<boolean>("checked", { default: false });
 const field = ref<HTMLInputElement | null>(null);
 useFormReset(checked, field);
 
-const baseId = computed(
-    () => props.id ?? `accordion-checkbox-${Math.random().toString(36).slice(2, 9)}`,
-);
+// useId, not Math.random: the server and the browser must agree on the id, or hydration breaks the label link.
+const generatedId = useId();
+const baseId = computed(() => props.id ?? `accordion-checkbox-${generatedId}`);
 const checkboxId = computed(() => `${baseId.value}-checkbox`);
 const panelId = computed(() => `${baseId.value}-panel`);
 </script>

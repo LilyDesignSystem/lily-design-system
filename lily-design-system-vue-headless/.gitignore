@@ -3,3 +3,4 @@ storybook-static
 test-results
 playwright-report
 .docs-check/
+ssr-tests/.out/

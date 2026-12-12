@@ -1,33 +1,16 @@
-import { createSSRApp, h, type Component } from "vue";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { describe, expect, test } from "vitest";
+import { afterAll, describe, expect, test } from "vitest";
+import { modules, nameOf, REQUIRED } from "./cases";
 
 // Server rendering (tasks.md P75-T3): every component is loaded and rendered with vue/server-renderer in plain Node,
 // where there is no window or document. A component that reads a browser API when its module loads, or while it
-// renders, throws here, as it would in a consumer's Nuxt or other server render.
+// renders, throws here, as it would in a consumer's Nuxt or other server render. It also writes each component's
+// server HTML to ssr-tests/.out/server-html.json (not committed), which the hydration test then hydrates.
 
-const modules = import.meta.glob<{ default: Component }>("../components/*.vue");
-
-// A component renders with no props at all unless it is listed here: these have props they cannot render without,
-// and get the least that satisfies them.
-const REQUIRED: Record<string, Record<string, unknown>> = {
-    InternationalPatientSummary: {
-        label: "Summary",
-        requiredHeadings: {
-            medications: "Medications",
-            allergies: "Allergies",
-            problems: "Problems",
-        },
-        omittedLabel: "Not included",
-    },
-    QuantityInputDiv: {
-        label: "Dose",
-        magnitudeLabel: "Amount",
-        units: [{ value: "mg", label: "mg" }],
-    },
-    ThemeProvider: { theme: {} },
-    WheelPicker: { label: "Hours", options: [] },
-};
+const html: Record<string, string> = {};
 
 describe("server render", () => {
     test("there is no DOM here", () => {
@@ -45,7 +28,7 @@ describe("server render", () => {
     });
 
     for (const [path, load] of Object.entries(modules)) {
-        const name = path.split("/").at(-1)!.replace(".vue", "");
+        const name = nameOf(path);
         test(name, async () => {
             const { default: component } = await load();
             const app = createSSRApp({ render: () => h(component, REQUIRED[name] ?? {}) });
@@ -53,8 +36,14 @@ describe("server render", () => {
             app.config.errorHandler = (error) => {
                 throw error;
             };
-            const html = await renderToString(app);
-            expect(typeof html).toBe("string");
+            html[name] = await renderToString(app);
+            expect(typeof html[name]).toBe("string");
         });
     }
+});
+
+afterAll(() => {
+    const out = new URL("./.out/", import.meta.url);
+    mkdirSync(fileURLToPath(out), { recursive: true });
+    writeFileSync(fileURLToPath(new URL("server-html.json", out)), JSON.stringify(html));
 });

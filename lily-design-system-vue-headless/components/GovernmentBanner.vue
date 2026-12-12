@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useId } from "vue";
 // GovernmentBanner component
 //
 // A banner identifying a website as belonging to a government, with an
@@ -38,7 +39,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - label, headerText, expandLabel are required
-//   - panel id is generated with Math.random
+//   - panel id is generated with useId, so the server and the browser agree on it
 //
 // References:
 //   - USWDS Banner: https://designsystem.digital.gov/components/banner/
@@ -64,7 +65,7 @@ function onToggle(event: MouseEvent) {
     emit("toggle", event);
 }
 
-const panelId: string = `government-banner-panel-${Math.random().toString(36).slice(2, 9)}`;
+const panelId: string = `government-banner-panel-${useId()}`;
 </script>
 
 <template>

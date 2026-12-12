@@ -2,7 +2,7 @@
 // NumericRatingScalePicker: a 0 to 10 rating such as a numeric pain rating scale (spec/healthcare-ui item 12). A fieldset
 // named by its legend, one native radio per number, the consumer's anchor words linked to the end radios. v-model.
 // Props: NumericRatingScalePicker.md.
-import { computed, useAttrs } from "vue";
+import { computed, useAttrs, useId } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -21,7 +21,8 @@ const props = withDefaults(
 const value = defineModel<string>({ default: "" });
 warnMissingName("NumericRatingScalePicker", props.label, useAttrs()["aria-labelledby"]);
 
-const id = `numeric-rating-scale-picker-${Math.random().toString(36).slice(2, 9)}`;
+// useId, not Math.random: the server and the browser must agree on the id.
+const id = `numeric-rating-scale-picker-${useId()}`;
 const steps = computed(() =>
     Array.from({ length: Math.max(0, props.max - props.min + 1) }, (_, i) => props.min + i),
 );

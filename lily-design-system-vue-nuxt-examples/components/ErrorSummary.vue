@@ -50,7 +50,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Generates a unique heading ID via Math.random() for aria-labelledby
+//   - Generates a unique heading ID via useId() for aria-labelledby
 //   - Consumer should call element.focus() after form submission to direct attention
 //
 // References:
