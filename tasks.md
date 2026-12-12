@@ -3588,18 +3588,13 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
       focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
       `dropdown-menu`, `context-menu` and `dialog`.
-- [ ] **P75-T3 Server-render and hydration tests.** Progress 2026-12-11: Svelte server render is done.
-      `lily-design-system-svelte-headless/ssr-tests/render.ssr.ts` (`pnpm run test:ssr`, run by `bin/ci`'s unit job) renders
-      all 486 components with `svelte/server` in plain Node, with no props except for the six that cannot render without
-      one; all pass, and a planted `window` read at the top of `Badge` fails it. React's server render is done too
-      (2026-12-11): `lily-design-system-react-headless/ssr-tests/render.ssr.tsx` (`pnpm run test:ssr`) renders all 486
-      with `react-dom/server` in plain Node, seven with their required props; all pass, and the same planted read fails
-      it. Left: hydrate each in a browser and assert no mismatch (Svelte, then React's `hydrateRoot`), then the other
-      catalogs with a server render (Angular). Solid's is done too (2026-12-11): `ssr-tests/render.ssr.tsx` renders all
-      486 with Solid 2's `renderToString` under the compiler's server mode, the same seven with required props; all pass,
-      and the planted read fails it. Vue's is done (2026-12-11): `ssr-tests/render.ssr.ts` renders all 486
-      with `vue/server-renderer`, four with their required props, a render error failing the test; all pass, and the
-      planted read fails it.
+- [ ] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
+      rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
+      Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
+      `renderToString`, compiler in server mode), each as `ssr-tests/` run by `pnpm run test:ssr` in `bin/ci`'s unit job
+      (2026-12-11); Angular already had `prerender/prerender.spec.ts` in its `vitest run`. In each of the four new ones a
+      planted `window` read at the top of `Badge` fails only `Badge`. Left: hydrate each in a browser and assert no
+      mismatch, Svelte first, then React's `hydrateRoot`.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
