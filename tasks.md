@@ -3593,8 +3593,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
       `renderToString`, compiler in server mode), each as `ssr-tests/` run by `pnpm run test:ssr` in `bin/ci`'s unit job
       (2026-12-11); Angular already had `prerender/prerender.spec.ts` in its `vitest run`. In each of the four new ones a
-      planted `window` read at the top of `Badge` fails only `Badge`. Left: hydrate each in a browser and assert no
-      mismatch, Svelte first, then React's `hydrateRoot`.
+      planted `window` read at the top of `Badge` fails only `Badge`. Svelte hydration is done (2026-12-12):
+      `browser-tests/hydrate.browser.ts` hydrates every component's server HTML in Chromium, in both pinned locales, with
+      the same props (`ssr-tests/cases.ts`), and fails when Svelte throws any server element away or warns; table parts
+      are hydrated inside their own table parents. All 486 pass; an `{#if}` that differs between server and browser in
+      `Badge` fails it. Left: React's `hydrateRoot`, then Vue and Solid.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
