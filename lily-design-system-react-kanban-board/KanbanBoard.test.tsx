@@ -745,6 +745,35 @@ describe("KanbanBoard — filter, drop position, locked cards, Alt+Arrow, cardAt
         expect(todo).toEqual(["Card Two", "Card One"]);
     });
 
+    test("§8.149 the move announcement is told where the card landed: position and total (P81-T2)", () => {
+        render(
+            <KanbanBoard
+                {...base}
+                onMove={vi.fn()}
+                labels={{
+                    ...LABELS,
+                    moveAnnouncement: (
+                        title: string,
+                        column: string,
+                        position?: number,
+                        total?: number,
+                    ) =>
+                        position === undefined
+                            ? `${title} moved to ${column}`
+                            : `${title} moved to ${column}, ${position} of ${total}`,
+                }}
+            />,
+        );
+        drag(cell(0, 0), cell(1, 1)); // on Card Four, the second of two in In Progress
+        expect(document.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe(
+            "Card One moved to In Progress, 2 of 3",
+        );
+        drag(cell(0, 0), cell(0, 2)); // an empty cell of Done: an append names no place
+        expect(document.querySelector('[aria-live="polite"]')?.textContent?.trim()).toBe(
+            "Card One moved to Done",
+        );
+    });
+
     test("§8.35 dropping on a card in another column passes its position; §8.36 on an empty cell appends", () => {
         const onMove = vi.fn();
         render(

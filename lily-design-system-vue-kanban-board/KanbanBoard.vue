@@ -143,7 +143,16 @@ export type KanbanLabels = {
     overLimit?: (count: number, limit: number) => string;
     moveButton?: (card: KanbanCard) => string;
     moveMenuLabel?: string;
-    moveAnnouncement?: (cardTitle: string, columnTitle: string) => string;
+    /**
+     * Announced after a card moves to another column. `position` and `total` (1-based, the cards shown where it landed) are
+     * given when the drop named a place, a drop on a card; otherwise they are undefined. P81-T2.
+     */
+    moveAnnouncement?: (
+        cardTitle: string,
+        columnTitle: string,
+        position?: number,
+        total?: number,
+    ) => string;
     /** Announced when `canMove` refuses a move. */
     moveBlocked?: (cardTitle: string, columnTitle: string) => string;
     /** Announced after Alt+ArrowUp/Down reorders a card; `position` is 1-based. */
@@ -903,6 +912,17 @@ async function runMove(
     toLaneId?: string,
     silent = false,
 ): Promise<boolean> {
+    // Where it lands, in words (P81-T2): only when the drop named a place; an append has no position to report here.
+    let position: number | undefined;
+    let total: number | undefined;
+    if (toIndex !== undefined) {
+        const landing =
+            (hasLanes.value && toLaneId !== undefined
+                ? cellCards.value.get(cellKey(toColumn.id, toLaneId))
+                : shownByColumn.value.get(toColumn.id)) ?? [];
+        total = landing.length + (landing.some((c) => c.id === card.id) ? 0 : 1);
+        position = Math.min(toIndex + 1, total);
+    }
     if (toLaneId !== undefined) emit("move", card.id, toColumn.id, toIndex, toLaneId);
     else if (toIndex === undefined) emit("move", card.id, toColumn.id);
     else emit("move", card.id, toColumn.id, toIndex);
@@ -915,7 +935,14 @@ async function runMove(
         : undefined;
     if (!result || typeof (result as Promise<unknown>).then !== "function") {
         if (!silent)
-            announce(props.labels?.moveAnnouncement?.(resolveCardLabel(card), toColumn.title));
+            announce(
+                props.labels?.moveAnnouncement?.(
+                    resolveCardLabel(card),
+                    toColumn.title,
+                    position,
+                    total,
+                ),
+            );
         return true;
     }
     optimistic.value = { ...optimistic.value, [card.id]: toColumn.id };
@@ -923,7 +950,14 @@ async function runMove(
     try {
         await result;
         if (!silent)
-            announce(props.labels?.moveAnnouncement?.(resolveCardLabel(card), toColumn.title));
+            announce(
+                props.labels?.moveAnnouncement?.(
+                    resolveCardLabel(card),
+                    toColumn.title,
+                    position,
+                    total,
+                ),
+            );
         return true;
     } catch (error) {
         announce(props.labels?.moveFailed?.(resolveCardLabel(card), toColumn.title, error));
