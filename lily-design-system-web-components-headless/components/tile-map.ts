@@ -1,7 +1,7 @@
 // TileMap component
 //
 // A tile cartogram map with configurable layers for geographic data
-// visualization. Renders a <div role="img">; the custom element stands
+// visualization. Renders a <div role="group">; the custom element stands
 // in for that div directly (see lib/dom-utils.applySelfClassName) since
 // <div> has no native behaviour worth preserving as a separate element.
 // Ported faithfully from the Svelte canonical: headless arrow-key
@@ -43,7 +43,7 @@ export class TileMap extends HTMLElement {
         this.#built = true;
 
         applySelfClassName(this, "tile-map");
-        this.setAttribute("role", "img");
+        this.setAttribute("role", "group");
         const label = this.getAttribute("label");
         if (label !== null) this.setAttribute("aria-label", label);
         this.setAttribute("aria-roledescription", "tile map");

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html = `<div
   class="tile-map"
-  role="img"
+  role="group"
   aria-label=""
   aria-roledescription="tile map"></div>`;
 

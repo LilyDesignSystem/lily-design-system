@@ -32,12 +32,24 @@ function rect(left: number, top: number, width = 20, height = 20): DOMRect {
 }
 
 describe("TileMap", () => {
-    test("carries the base class, role=img, and aria-roledescription", () => {
+    test("carries the base class, role=group, and aria-roledescription", () => {
         const host = render('<lily-tile-map label="US election results by state"></lily-tile-map>');
 
         expect(host.classList.contains("tile-map")).toBe(true);
-        expect(host.getAttribute("role")).toBe("img");
+        expect(host.getAttribute("role")).toBe("group");
         expect(host.getAttribute("aria-roledescription")).toBe("tile map");
+    });
+
+    test("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", () => {
+        const map = render(
+            '<lily-tile-map label="Regions"><button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button></lily-tile-map>',
+        );
+        expect(map.getAttribute("role")).toBe("group");
+        expect(map.closest('[role="img"]')).toBeNull();
+        const names = Array.from(map.querySelectorAll("[data-tile]")).map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent?.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 
     test("uses label as the accessible name", () => {

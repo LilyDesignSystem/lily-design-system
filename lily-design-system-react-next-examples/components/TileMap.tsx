@@ -16,7 +16,8 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:
-//   - role="img" + aria-label + aria-roledescription="tile map" on the wrapper
+//   - role="group" + aria-label + aria-roledescription="tile map" on the wrapper; not role="img", which would hide the tiles (P80-T9)
+//   - Each tile names its own place and value (text or aria-label), never colour alone
 //   - Tiles must be focusable (tabindex=0 or -1) for arrow-key nav to find them
 //
 // Claude rules:
@@ -98,7 +99,7 @@ export default function TileMap({ className = "", label, children, ...restProps 
         <div
             ref={ref}
             className={`tile-map ${className}`}
-            role="img"
+            role="group"
             aria-label={label}
             aria-roledescription="tile map"
             onKeyDown={handleKeyDown}

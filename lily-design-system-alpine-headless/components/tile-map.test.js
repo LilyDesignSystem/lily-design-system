@@ -39,10 +39,21 @@ describe("TileMap", () => {
         expect(el().classList.contains("tile-map")).toBe(true);
     });
 
-    it('is role="img" named as a tile map', async () => {
+    it('is role="group" named as a tile map', async () => {
         await mount("tile-map");
-        expect(el().getAttribute("role")).toBe("img");
+        expect(el().getAttribute("role")).toBe("group");
         expect(el().getAttribute("aria-roledescription")).toBe("tile map");
+    });
+    it("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", async () => {
+        await mount("tile-map");
+        el().innerHTML =
+            '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>';
+        expect(el().getAttribute("role")).toBe("group");
+        expect(el().closest('[role="img"]')).toBeNull();
+        const names = [...el().querySelectorAll("[data-tile]")].map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
     it("ArrowRight and ArrowLeft step through the tiles and stop at the ends", async () => {
         await mount("tile-map");

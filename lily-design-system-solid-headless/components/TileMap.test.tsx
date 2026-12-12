@@ -11,10 +11,31 @@ describe("TileMap", () => {
         expect(root?.tagName).toBe("DIV");
     });
 
-    test("applies role=img with aria-label and aria-roledescription", () => {
+    test("applies role=group with aria-label and aria-roledescription", () => {
         render(() => <Subject label="USA tile map">x</Subject>);
-        const map = screen.getByRole("img", { name: "USA tile map" });
+        const map = screen.getByRole("group", { name: "USA tile map" });
         expect(map.getAttribute("aria-roledescription")).toBe("tile map");
+    });
+
+    test("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", () => {
+        render(() => (
+            <Subject label="Regions">
+                <button data-tile>North, 12</button>
+                <button
+                    data-tile
+                    aria-label="South, 7"
+                >
+                    S
+                </button>
+            </Subject>
+        ));
+        const map = screen.getByRole("group", { name: "Regions" });
+        expect(map.getAttribute("role")).toBe("group");
+        expect(map.closest('[role="img"]')).toBeNull();
+        const names = Array.from(map.querySelectorAll("[data-tile]")).map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent?.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 
     test("renders children content", () => {

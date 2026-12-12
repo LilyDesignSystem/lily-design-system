@@ -33,29 +33,29 @@ Every drawn component in the catalog, and its equivalent. A gap is its own task 
 (in `bin/test`) fails when a `*-chart`, `*-pad` or `*-map` slug is missing from this table, or a row names no
 catalog component.
 
-| Component                         | Equivalent                                                                                                                                                | State       |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `area-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.area-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
-| `bar-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.bar-chart-data-table`), since `role="img"` hides its descendants                       | Covered     |
-| `candlestick-chart`               | `dataTable`: a table of the same data, a sibling of the graphic (`.candlestick-chart-data-table`), since `role="img"` hides its descendants               | Covered     |
-| `choropleth-chart`                | `dataTable`: a table of the same data, a sibling of the graphic (`.choropleth-chart-data-table`), since `role="img"` hides its descendants                | Covered     |
-| `column-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.column-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
-| `composed-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.composed-chart-data-table`), since `role="img"` hides its descendants                  | Covered     |
-| `funnel-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.funnel-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
-| `gauge-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.gauge-chart-data-table`), since `role="img"` hides its descendants                     | Covered     |
-| `heatmap-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-data-table`), since `role="img"` hides its descendants                   | Covered     |
-| `heatmap-chart-with-year-of-days` | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-with-year-of-days-data-table`), since `role="img"` hides its descendants | Covered     |
-| `line-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.line-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
-| `pie-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.pie-chart-data-table`), since `role="img"` hides its descendants                       | Covered     |
-| `radar-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.radar-chart-data-table`), since `role="img"` hides its descendants                     | Covered     |
-| `ring-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.ring-chart-data-table`), since `role="img"` hides its descendants                      | Covered     |
-| `sankey-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.sankey-chart-data-table`), since `role="img"` hides its descendants                    | Covered     |
-| `scatter-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.scatter-chart-data-table`), since `role="img"` hides its descendants                   | Covered     |
-| `sunburst-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.sunburst-chart-data-table`), since `role="img"` hides its descendants                  | Covered     |
-| `sparkline`                       | `label`: the trend in words; with `minimumPoints`, too few readings show `insufficientLabel` as text and no graphic                                       | Covered     |
-| `signature-pad`                   | `typedNameLabel`: a labelled typed-name field, so drawing is never the only way to sign                                                                   | Covered     |
-| `body-map`                        | A checkbox for each region; the drawing is `aria-hidden` and a click on it toggles the checkbox                                                           | Covered     |
-| `tile-map`                        | Only `label`: the map is `role="img"`, and nothing lists the places and their values as text                                                              | Gap: P80-T9 |
+| Component                         | Equivalent                                                                                                                                                | State   |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `area-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.area-chart-data-table`), since `role="img"` hides its descendants                      | Covered |
+| `bar-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.bar-chart-data-table`), since `role="img"` hides its descendants                       | Covered |
+| `candlestick-chart`               | `dataTable`: a table of the same data, a sibling of the graphic (`.candlestick-chart-data-table`), since `role="img"` hides its descendants               | Covered |
+| `choropleth-chart`                | `dataTable`: a table of the same data, a sibling of the graphic (`.choropleth-chart-data-table`), since `role="img"` hides its descendants                | Covered |
+| `column-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.column-chart-data-table`), since `role="img"` hides its descendants                    | Covered |
+| `composed-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.composed-chart-data-table`), since `role="img"` hides its descendants                  | Covered |
+| `funnel-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.funnel-chart-data-table`), since `role="img"` hides its descendants                    | Covered |
+| `gauge-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.gauge-chart-data-table`), since `role="img"` hides its descendants                     | Covered |
+| `heatmap-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-data-table`), since `role="img"` hides its descendants                   | Covered |
+| `heatmap-chart-with-year-of-days` | `dataTable`: a table of the same data, a sibling of the graphic (`.heatmap-chart-with-year-of-days-data-table`), since `role="img"` hides its descendants | Covered |
+| `line-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.line-chart-data-table`), since `role="img"` hides its descendants                      | Covered |
+| `pie-chart`                       | `dataTable`: a table of the same data, a sibling of the graphic (`.pie-chart-data-table`), since `role="img"` hides its descendants                       | Covered |
+| `radar-chart`                     | `dataTable`: a table of the same data, a sibling of the graphic (`.radar-chart-data-table`), since `role="img"` hides its descendants                     | Covered |
+| `ring-chart`                      | `dataTable`: a table of the same data, a sibling of the graphic (`.ring-chart-data-table`), since `role="img"` hides its descendants                      | Covered |
+| `sankey-chart`                    | `dataTable`: a table of the same data, a sibling of the graphic (`.sankey-chart-data-table`), since `role="img"` hides its descendants                    | Covered |
+| `scatter-chart`                   | `dataTable`: a table of the same data, a sibling of the graphic (`.scatter-chart-data-table`), since `role="img"` hides its descendants                   | Covered |
+| `sunburst-chart`                  | `dataTable`: a table of the same data, a sibling of the graphic (`.sunburst-chart-data-table`), since `role="img"` hides its descendants                  | Covered |
+| `sparkline`                       | `label`: the trend in words; with `minimumPoints`, too few readings show `insufficientLabel` as text and no graphic                                       | Covered |
+| `signature-pad`                   | `typedNameLabel`: a labelled typed-name field, so drawing is never the only way to sign                                                                   | Covered |
+| `body-map`                        | A checkbox for each region; the drawing is `aria-hidden` and a click on it toggles the checkbox                                                           | Covered |
+| `tile-map`                        | A labelled `role="group"`, not `role="img"`: each tile names its place and value, read without the drawing                                                | Covered |
 
 ## Common ARIA patterns
 

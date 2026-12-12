@@ -21,9 +21,9 @@
 
 ## ARIA
 
-- `role="img"` with `aria-label` for the overall map
+- `role="group"` with `aria-label` for the overall map; not `role="img"`, which would hide the focusable tiles (P80-T9)
 - `aria-roledescription="tile map"` for the map container
-- Individual tiles can have `role="listitem"` with labels
+- Each tile names its place and value in its text or `aria-label`, never colour alone; the map reads without the drawing
 
 ## Keyboard
 
@@ -41,7 +41,8 @@
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="tile-map"
-- [ ] Has role="img" with aria-label
+- [x] Has role="group" with aria-label (P80-T9)
+- [x] Every tile's accessible name gives its place and value (a test per port)
 - [ ] Has aria-roledescription="tile map"
 - [ ] Arrow keys navigate between tiles
 - [ ] Enter/Space activates focused tile

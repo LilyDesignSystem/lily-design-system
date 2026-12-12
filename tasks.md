@@ -3824,10 +3824,15 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       Done 2026-12-12: a "When not to use" section before "Usage" in all ten data-grid READMEs (each `README.md` is a
       link to its `index.md`). It names ranges, formulas that refer to other rows or a range, and inserting rows and columns
       as one types; a grid's own per-row `formula` column is not that.
-- [ ] **P80-T9 A tile map that can be read without the drawing** (from P80-T6). `tile-map` is `role="img"` with only a
+- [x] **P80-T9 A tile map that can be read without the drawing** (from P80-T6). `tile-map` is `role="img"` with only a
       `label`, yet its contract also gives tiles arrow-key focus and `role="listitem"`, which `role="img"` hides. Decide
       one shape: a `dataTable` sibling as the charts have, or the tiles as a real list of places and values. Verify: a
       test per port reads every place and its value with the graphic hidden; the Drawn surfaces row says Covered.
+      Done 2026-12-12: the tiles as real places. The root is `role="group"` (still `aria-roledescription="tile map"`), not
+      `role="img"`, which hid the focusable tiles; each tile names its place and value in its text or `aria-label`. A test
+      in all ten ports reads "North, 12" and "South, 7" from the tiles inside the labelled group, with no `img` around them.
+      A `dataTable` sibling was not chosen: it would duplicate places the tiles already name, and leave the focus problem.
+      Breaking for anyone who selected the map by `role="img"`.
 
 ## Phase 81 — Lessons from svelte-board (2026-12-11)
 

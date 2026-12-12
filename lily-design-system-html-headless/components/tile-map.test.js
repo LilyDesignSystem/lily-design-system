@@ -21,10 +21,22 @@ describe("TileMap", function () {
         expect(label).not.toBeNull();
     });
 
-    it("should have role='img'", async function () {
+    it("should have role='group' (P80-T9: an img would hide the tiles)", async function () {
         const el = await $("div.tile-map");
         const r = await el.getAttribute("role");
-        expect(r).toBe("img");
+        expect(r).toBe("group");
+    });
+
+    it("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", async function () {
+        const names = await browser.execute((html) => {
+            const map = document.querySelector(".tile-map");
+            map.insertAdjacentHTML("beforeend", html);
+            if (map.closest('[role="img"]')) return null;
+            return Array.from(map.querySelectorAll("[data-tile]")).map(
+                (t) => t.getAttribute("aria-label") ?? t.textContent.trim(),
+            );
+        }, '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>');
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 });
 

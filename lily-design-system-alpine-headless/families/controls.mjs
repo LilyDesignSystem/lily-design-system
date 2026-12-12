@@ -349,8 +349,8 @@ const focused = () => document.activeElement.textContent;`,
         tag: "div",
         keyboard:
             "ArrowRight/ArrowLeft step through the tiles, ArrowDown/ArrowUp go to the nearest tile in the next or previous row, Enter/Space activate (tile-activate), Escape deselects",
-        aria: 'role="img" with aria-label and aria-roledescription="tile map"',
-        markup: `<div class="tile-map" role="img" aria-label="" aria-roledescription="tile map" x-data="lilyTileMap()" x-bind="map">
+        aria: 'role="group" with aria-label and aria-roledescription="tile map"',
+        markup: `<div class="tile-map" role="group" aria-label="" aria-roledescription="tile map" x-data="lilyTileMap()" x-bind="map">
   <!-- Consumer provides focusable [data-tile] elements (tabindex="0") and positions them; it hears tile-activate -->
 </div>`,
         sel: "div.tile-map",
@@ -367,10 +367,18 @@ const fill = () => {
 const tile = (t) => [...el().querySelectorAll("[data-tile]")].find((e) => e.textContent === t);
 const focused = () => document.activeElement.textContent;`,
         test: `
-  it('is role="img" named as a tile map', async () => {
+  it('is role="group" named as a tile map', async () => {
     await mount("tile-map");
-    expect(el().getAttribute("role")).toBe("img");
+    expect(el().getAttribute("role")).toBe("group");
     expect(el().getAttribute("aria-roledescription")).toBe("tile map");
+  });
+  it("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", async () => {
+    await mount("tile-map");
+    el().innerHTML = '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>';
+    expect(el().getAttribute("role")).toBe("group");
+    expect(el().closest('[role="img"]')).toBeNull();
+    const names = [...el().querySelectorAll("[data-tile]")].map((t) => t.getAttribute("aria-label") ?? t.textContent.trim());
+    expect(names).toEqual(["North, 12", "South, 7"]);
   });
   it("ArrowRight and ArrowLeft step through the tiles and stop at the ends", async () => {
     await mount("tile-map");

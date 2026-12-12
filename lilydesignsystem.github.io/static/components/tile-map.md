@@ -4,11 +4,11 @@ A tile cartogram map with configurable layers for geographic data visualization,
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-This headless component uses a `<div>` element with `role="img"` and `aria-label` to present a grid of tiles representing geographic data.
+This headless component uses a `<div>` element with `role="group"` and `aria-label` to present a grid of tiles representing geographic data. Each tile names its own place and value, so the map can be read without the drawing.
 
 ## Implementation Notes
 
-- Uses `<div>` element with `role="img"` for the map container
+- Uses `<div>` element with `role="group"` for the map container: not `role="img"`, which would hide the focusable tiles from assistive technology
 - `aria-roledescription="tile map"` provides descriptive context for assistive technology
 - Displays geographic data as a grid of equal-sized tiles (cartogram)
 - Each tile represents a geographic unit (state, country, region)
@@ -99,9 +99,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 ## ARIA
 
-- `role="img"` with `aria-label` for the overall map
+- `role="group"` with `aria-label` for the overall map (not `role="img"`: an image hides its descendants, and the tiles are real, focusable places)
 - `aria-roledescription="tile map"` for the map container
-- Individual tiles can have `role="listitem"` with `aria-label` for data values
+- Each tile names its place and its value, in its text or `aria-label` (for example "France: 119 per km2"), never by colour alone (WCAG 1.4.1)
 
 ## When to Use
 
@@ -117,7 +117,7 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 ## Headless
 
-This component provides a `<div>` element with `role="img"`, `aria-label`, and `aria-roledescription` for accessible geographic visualization, with zero visual styling. The consumer is responsible for all CSS including tile size, grid positioning, colors, labels, hover effects, and responsive layout.
+This component provides a `<div>` element with `role="group"`, `aria-label`, and `aria-roledescription` for accessible geographic visualization, with zero visual styling. The consumer is responsible for all CSS including tile size, grid positioning, colors, labels, hover effects, and responsive layout.
 
 ## Styles
 
@@ -126,7 +126,7 @@ The consumer provides all CSS styling. The component renders with a `.tile-map` 
 ## Testing
 
 - Verify the component renders a `<div>` element with class `tile-map`
-- Verify `role="img"` is applied
+- Verify `role="group"` is applied, and that every tile's accessible name gives its place and value
 - Verify `aria-label` is applied
 - Verify `aria-roledescription="tile map"` is applied
 - Verify arrow key navigation between tiles

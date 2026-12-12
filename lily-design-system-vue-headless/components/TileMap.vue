@@ -91,7 +91,7 @@ function onKeyDown(event: KeyboardEvent) {
     <div
         ref="tileMapEl"
         class="tile-map"
-        role="img"
+        role="group"
         :aria-label="label"
         aria-roledescription="tile map"
         @keydown="onKeyDown"

@@ -83,9 +83,9 @@
     </ul>
     <h3>ARIA</h3>
     <ul>
-      <li><code>role="img"</code> with <code>aria-label</code> for the overall map</li>
+      <li><code>role="group"</code> with <code>aria-label</code> for the overall map; not <code>role="img"</code>, which would hide the focusable tiles (P80-T9)</li>
       <li><code>aria-roledescription="tile map"</code> for the map container</li>
-      <li>Individual tiles can have <code>role="listitem"</code> with labels</li>
+      <li>Each tile names its place and value in its text or <code>aria-label</code>, never colour alone; the map reads without the drawing</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>

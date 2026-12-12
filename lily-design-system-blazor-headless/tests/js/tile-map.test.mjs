@@ -21,7 +21,7 @@ const { attach } = await import("../../src/LilyBlazorHeadless/Components/TileMap
 
 // A 3 x 2 grid: a b c / d e f. jsdom has no layout, so each tile reports its own box.
 function mount() {
-    document.body.innerHTML = `<div class="tile-map" role="img" aria-label="Regions" aria-roledescription="tile map">${[
+    document.body.innerHTML = `<div class="tile-map" role="group" aria-label="Regions" aria-roledescription="tile map">${[
         "a",
         "b",
         "c",

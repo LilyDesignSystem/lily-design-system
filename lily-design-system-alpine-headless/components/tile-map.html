@@ -5,13 +5,13 @@
   HTML tag: <div>
   CSS class: tile-map
   Keyboard: ArrowRight/ArrowLeft step through the tiles, ArrowDown/ArrowUp go to the nearest tile in the next or previous row, Enter/Space activate (tile-activate), Escape deselects
-  Accessibility: role="img" with aria-label and aria-roledescription="tile map"
+  Accessibility: role="group" with aria-label and aria-roledescription="tile map"
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
 <div
   class="tile-map"
-  role="img"
+  role="group"
   aria-label=""
   aria-roledescription="tile map"
   x-data="lilyTileMap()"

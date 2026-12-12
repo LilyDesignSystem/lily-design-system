@@ -32,7 +32,7 @@ function key(el: Element, k: string, init: KeyboardEventInit = {}) {
     return event;
 }
 
-describe("TileMap — image role and tile navigation", () => {
+describe("TileMap — group role and tile navigation", () => {
     function create() {
         const fixture = TestBed.createComponent(TileMap);
         fixture.componentRef.setInput("label", "Map");
@@ -67,12 +67,27 @@ describe("TileMap — image role and tile navigation", () => {
         return { fixture, root, tiles };
     }
 
-    test("is a labelled img with a tile map role description", () => {
+    test("is a labelled group with a tile map role description", () => {
         const { root, fixture } = create();
-        expect(root.getAttribute("role")).toBe("img");
+        expect(root.getAttribute("role")).toBe("group");
         expect(root.getAttribute("aria-label")).toBe("Map");
         expect(root.getAttribute("aria-roledescription")).toBe("tile map");
         fixture.nativeElement.remove();
+    });
+
+    test("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", () => {
+        const fixture = TestBed.createComponent(TileMap);
+        fixture.componentRef.setInput("label", "Regions");
+        fixture.detectChanges();
+        const map = fixture.nativeElement.querySelector("div.tile-map") as HTMLElement;
+        map.innerHTML =
+            '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>';
+        expect(map.getAttribute("role")).toBe("group");
+        expect(map.closest('[role="img"]')).toBeNull();
+        const names = Array.from(map.querySelectorAll("[data-tile]")).map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent?.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 
     test("ArrowRight/ArrowLeft move through tiles in order and clamp", () => {

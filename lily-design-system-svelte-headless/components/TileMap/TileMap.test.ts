@@ -20,12 +20,28 @@ describe("TileMap", () => {
         expect(root?.tagName).toBe("DIV");
     });
 
-    test("applies role=img with aria-label and aria-roledescription", () => {
+    test("applies role=group with aria-label and aria-roledescription", () => {
         const { container } = render(Subject, { label: "USA tile map", children: snippet("x") });
         const map = container.querySelector(".tile-map");
-        expect(map?.getAttribute("role")).toBe("img");
+        expect(map?.getAttribute("role")).toBe("group");
         expect(map?.getAttribute("aria-label")).toBe("USA tile map");
         expect(map?.getAttribute("aria-roledescription")).toBe("tile map");
+    });
+
+    test("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", () => {
+        const { container } = render(Subject, {
+            label: "Regions",
+            children: snippet(
+                '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>',
+            ),
+        });
+        const map = container.querySelector(".tile-map") as HTMLElement;
+        expect(map.getAttribute("role")).toBe("group");
+        expect(map.closest('[role="img"]')).toBeNull();
+        const names = Array.from(map.querySelectorAll("[data-tile]")).map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent?.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 
     test("ArrowRight moves focus to the next tile", () => {

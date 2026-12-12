@@ -2953,7 +2953,7 @@
     ]
   },
   "tile-map": {
-    "role": "img",
+    "role": "group",
     "aria": [
       "aria-label",
       "aria-roledescription"

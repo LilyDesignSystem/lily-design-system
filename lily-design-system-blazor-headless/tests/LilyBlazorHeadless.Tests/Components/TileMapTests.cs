@@ -1,3 +1,4 @@
+using System.Linq;
 using Bunit;
 using LilyBlazorHeadless.Components;
 using Xunit;
@@ -40,6 +41,21 @@ public class TileMapTests : TestContext
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".tile-map");
         Assert.Equal("value", root.GetAttribute("data-test"));
+    }
+
+    [Fact]
+    public void Reads_every_place_and_its_value_without_the_drawing()
+    {
+        // P80-T9: a labelled group, never an img, which would hide the tiles from assistive technology.
+        var cut = RenderComponent<TileMap>(p => p
+            .Add(x => x.Label, "Regions")
+            .AddChildContent("<button data-tile>North, 12</button><button data-tile aria-label=\"South, 7\">S</button>"));
+        var map = cut.Find(".tile-map");
+        Assert.Equal("group", map.GetAttribute("role"));
+        Assert.Equal("Regions", map.GetAttribute("aria-label"));
+        Assert.Equal("tile map", map.GetAttribute("aria-roledescription"));
+        var names = cut.FindAll("[data-tile]").Select(t => t.GetAttribute("aria-label") ?? t.TextContent.Trim()).ToArray();
+        Assert.Equal(new[] { "North, 12", "South, 7" }, names);
     }
 
     [Fact]

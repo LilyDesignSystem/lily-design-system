@@ -13,12 +13,27 @@ describe("tile-map", () => {
         expect(document.querySelector("div.tile-map")).toBeTruthy();
     });
 
-    it("applies role=img with aria-label and aria-roledescription", () => {
+    it("applies role=group with aria-label and aria-roledescription", () => {
         const { document } = render("tile-map", { label: "USA tile map" }, "x");
         const root = document.querySelector(".tile-map");
-        expect(root.getAttribute("role")).toBe("img");
+        expect(root.getAttribute("role")).toBe("group");
         expect(root.getAttribute("aria-label")).toBe("USA tile map");
         expect(root.getAttribute("aria-roledescription")).toBe("tile map");
+    });
+
+    it("P80-T9 reads every place and its value without the drawing: a labelled group, never an img", () => {
+        const { document } = render(
+            "tile-map",
+            { label: "Regions" },
+            '<button data-tile>North, 12</button><button data-tile aria-label="South, 7">S</button>',
+        );
+        const map = document.querySelector(".tile-map");
+        expect(map.getAttribute("role")).toBe("group");
+        expect(map.closest('[role="img"]')).toBeNull();
+        const names = Array.from(map.querySelectorAll("[data-tile]")).map(
+            (t) => t.getAttribute("aria-label") ?? t.textContent?.trim(),
+        );
+        expect(names).toEqual(["North, 12", "South, 7"]);
     });
 
     it("renders caller content", () => {
