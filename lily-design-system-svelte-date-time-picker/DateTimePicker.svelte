@@ -898,6 +898,13 @@
     let typed = $state<string | null>(null);
 
     let rootEl: HTMLDivElement | undefined = $state();
+    // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
+    // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
+    // reset clear it.
+    $effect(() => {
+        const message = invalid ? labels.invalid || typed || "" : "";
+        rootEl?.querySelector<HTMLInputElement>(".date-time-picker-input")?.setCustomValidity(message);
+    });
     let buttonEl: HTMLButtonElement | undefined = $state();
     let dialogEl: HTMLDivElement | undefined = $state();
     let gridEl: HTMLTableElement | undefined = $state();

@@ -663,6 +663,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             }
         }
 
+        await SyncValidityAsync();
+
         if (_focusCursorAfterRender)
         {
             _focusCursorAfterRender = false;
@@ -691,6 +693,31 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             }
         }
     }
+
+    /// <summary>The field's native validity message: a rejected typed edit fails constraint validation, so the form will
+    /// not submit the last committed date behind it (tasks.md P72-T1). Labels.Invalid, else the rejected text; empty while
+    /// valid. Sent only when it changes.</summary>
+    internal string ValidityMessage => _invalid ? (HasInvalidLabel ? Labels.Invalid! : _typed ?? "") : "";
+
+    private string _sentValidity = "";
+
+    private async Task SyncValidityAsync()
+    {
+        var message = ValidityMessage;
+        if (message == _sentValidity) return;
+        _sentValidity = message;
+        try
+        {
+            await JS.InvokeVoidAsync("eval", BuildSetValidityScript(FieldId, message));
+        }
+        catch
+        {
+            // Prerender, or JS interop unavailable: aria-invalid still marks the field.
+        }
+    }
+
+    internal static string BuildSetValidityScript(string fieldId, string message)
+        => $"document.getElementById({JsonString(fieldId)})?.setCustomValidity({JsonString(message)})";
 
     private async Task InstallFocusTrapAsync()
     {

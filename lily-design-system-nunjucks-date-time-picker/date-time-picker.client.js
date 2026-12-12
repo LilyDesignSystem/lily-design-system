@@ -1021,6 +1021,9 @@ export function initDateTimePicker(root, opts = {}) {
         input.value = state.typed !== null ? state.typed : formatForDisplay(state.value);
         if (state.invalid) input.setAttribute("aria-invalid", "true");
         else input.removeAttribute("aria-invalid");
+        // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
+        // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text.
+        input.setCustomValidity(state.invalid ? invalidLabel || state.typed || "" : "");
         // The announcement (labels.invalid only): fill the status region
         // while invalid, wire the field to it via aria-errormessage, and
         // chain its id after the consumer's own aria-describedby. Empty and

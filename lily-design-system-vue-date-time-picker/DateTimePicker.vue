@@ -897,6 +897,16 @@ const invalid = ref(false);
 const typed = ref<string | null>(null);
 
 const rootEl = ref<HTMLDivElement | null>(null);
+// A rejected typed edit fails native constraint validation, so the form will not submit the last committed date behind
+// it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form reset
+// clear it.
+watch(
+    () => [rootEl.value, invalid.value ? props.labels.invalid || typed.value || "" : ""] as const,
+    ([root, message]) => {
+        root?.querySelector<HTMLInputElement>(".date-time-picker-input")?.setCustomValidity(message);
+    },
+    { flush: "post", immediate: true },
+);
 // IconButton is a composition: a template ref on it resolves to
 // whatever it defineExpose (`{ el }`), not the raw DOM node.
 const buttonEl = ref<{ el?: HTMLButtonElement } | null>(null);

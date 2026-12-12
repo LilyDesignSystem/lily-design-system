@@ -1543,3 +1543,27 @@ describe("P72-T3", () => {
         expect(submitted()).toEqual(both);
     });
 });
+
+describe("P72-T1", () => {
+    test("§7.95 a rejected typed edit fails native validation until Escape or a correction clears it", async () => {
+        const { input } = setup({ value: "2026-12-07" });
+        const field = () => input;
+        const valid = () => field().validity.valid;
+        expect(valid()).toBe(true);
+        input.value = "31/02/2026";
+        input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        input.dispatchEvent(new window.FocusEvent("blur"));
+        expect(valid()).toBe(false);
+        expect(field().validationMessage).not.toBe("");
+        input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        expect(valid()).toBe(true);
+        input.value = "32/01/2026";
+        input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        input.dispatchEvent(new window.FocusEvent("blur"));
+        expect(valid()).toBe(false);
+        input.value = "08/12/2026";
+        input.dispatchEvent(new window.Event("input", { bubbles: true }));
+        input.dispatchEvent(new window.FocusEvent("blur"));
+        expect(valid()).toBe(true);
+    });
+});

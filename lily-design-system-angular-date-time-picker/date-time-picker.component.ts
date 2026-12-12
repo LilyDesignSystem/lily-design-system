@@ -1379,6 +1379,15 @@ export class DateTimePicker {
      * collapse into `null`.
      */
     protected readonly typed = signal<string | null>(null);
+    // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
+    // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
+    // reset clear it.
+    private readonly invalidValidity = effect(() => {
+        const message = this.invalid() ? this.labels().invalid || this.typed() || "" : "";
+        this.rootRef()
+            .nativeElement.querySelector<HTMLInputElement>(".date-time-picker-input")
+            ?.setCustomValidity(message);
+    });
 
     /**
      * The pending selection, live only while the dialog is open.

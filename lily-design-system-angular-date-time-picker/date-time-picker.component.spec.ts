@@ -1532,3 +1532,24 @@ describe("P72-T3", () => {
         expect(submitted()).toEqual(both);
     });
 });
+
+describe("P72-T1", () => {
+    test("§7.95 a rejected typed edit fails native validation until Escape or a correction clears it", async () => {
+        const fixture = mount({ value: "2026-12-07" });
+        const field = () => fixture.nativeElement.querySelector(".date-time-picker-input") as HTMLInputElement;
+        const valid = () => field().validity.valid;
+        expect(valid()).toBe(true);
+        typeInto(fixture, field(), "31/02/2026");
+        await blurSettled(fixture, field());
+        expect(valid()).toBe(false);
+        expect(field().validationMessage).not.toBe("");
+        await keydownSettled(fixture, field(), "Escape");
+        expect(valid()).toBe(true);
+        typeInto(fixture, field(), "32/01/2026");
+        await blurSettled(fixture, field());
+        expect(valid()).toBe(false);
+        typeInto(fixture, field(), "08/12/2026");
+        await blurSettled(fixture, field());
+        expect(valid()).toBe(true);
+    });
+});

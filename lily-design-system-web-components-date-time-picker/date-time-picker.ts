@@ -2043,6 +2043,9 @@ export class DateTimePicker extends HTMLElement {
             if (this.#fieldEl.value !== display) this.#fieldEl.value = display;
             if (this.#invalid) this.#fieldEl.setAttribute("aria-invalid", "true");
             else this.#fieldEl.removeAttribute("aria-invalid");
+            // A rejected typed edit fails native constraint validation, so the form will not submit the last committed
+            // date behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text.
+            this.#fieldEl.setCustomValidity(this.#invalid ? this.#labels.invalid || this.#typed || "" : "");
             this.#fieldEl.disabled = this.disabled;
             this.#fieldEl.readOnly = this.readonly;
             this.#fieldEl.required = this.required;

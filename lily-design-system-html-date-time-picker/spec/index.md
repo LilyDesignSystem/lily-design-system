@@ -825,17 +825,18 @@ persistence, listener cleanup on disconnect, and SSR import safety.
 
 ### Locale (mirrors §5.6)
 
-| Clause | Test asserts                                                                                                                                                  |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §7.45  | Weekday headings start on Monday for en-GB and Sunday for en-US.                                                                                              |
-| §7.46  | `firstDayOfWeek` overrides the locale.                                                                                                                        |
-| §7.47  | Month names and day `aria-label`s follow `locale`.                                                                                                            |
-| §7.48  | `showWeekNumbers` renders a week column with ISO week numbers.                                                                                                |
-| §7.90  | The heading and day labels are Gregorian in every locale (the grid is Gregorian), so `fa-IR`, `th-TH` and Japanese-era locales name the month the grid shows. |
-| §7.91  | Typed dates accept native digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai, ...), via `normalizeDigits`.                                              |
-| §7.92  | Typed times accept native digits and the locale's own day-period words, as well as `am`/`pm`.                                                                 |
-| §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey`).                                                                            |
-| §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).       |
+| Clause | Test asserts                                                                                                                                                                                                                                                   |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §7.45  | Weekday headings start on Monday for en-GB and Sunday for en-US.                                                                                                                                                                                               |
+| §7.46  | `firstDayOfWeek` overrides the locale.                                                                                                                                                                                                                         |
+| §7.47  | Month names and day `aria-label`s follow `locale`.                                                                                                                                                                                                             |
+| §7.48  | `showWeekNumbers` renders a week column with ISO week numbers.                                                                                                                                                                                                 |
+| §7.90  | The heading and day labels are Gregorian in every locale (the grid is Gregorian), so `fa-IR`, `th-TH` and Japanese-era locales name the month the grid shows.                                                                                                  |
+| §7.91  | Typed dates accept native digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai, ...), via `normalizeDigits`.                                                                                                                                               |
+| §7.92  | Typed times accept native digits and the locale's own day-period words, as well as `am`/`pm`.                                                                                                                                                                  |
+| §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey`).                                                                                                                                                                             |
+| §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                                                                                                        |
+| §7.95  | A rejected typed edit (an impossible or out-of-range day) sets the field's custom validity (`labels.invalid`, else the rejected text), so the form will not submit the last committed date behind it; Escape, a correction and a form reset clear it (P72-T1). |
 
 ### Assistive technology (mirrors §4.4, §5.3, §5.4, §6)
 

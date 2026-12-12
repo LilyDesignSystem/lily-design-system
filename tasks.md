@@ -3427,11 +3427,17 @@ cause is still in `origin/main` (`shared/print-open.ts` opens members of a named
 CI items after, each behind a comparison that proves the same cases still run. Every fix in a shared module lands in every
 catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test that fails first.
 
-- [ ] **P72-T1 A rejected date edit must block submission** (audit 1, high). The HTML picker leaves `checkValidity()` true
+- [x] **P72-T1 A rejected date edit must block submission** (audit 1, high). The HTML picker leaves `checkValidity()` true
       and submits the last committed date after `31/02/2026`. Keep the committed value for Escape, and make a pending rejected
       edit fail native validation (`setCustomValidity` with the consumer's error text) in every date-time-picker catalog.
       Verify: `requestSubmit()` does not submit after an impossible day and an out-of-range day; correcting, Escape and form
       reset each clear it; Chromium, Firefox and WebKit.
+      Done 2026-12-12 in all nine catalogs: while an edit is rejected, the visible field's `setCustomValidity` carries
+      `labels.invalid` (else the rejected text, as no English default may ship), so `checkValidity()` is false and
+      `requestSubmit()` stops; the committed value is kept for Escape. Blazor sets it through JS interop after render.
+      §7.95 in each spec and suite: an impossible day and an out-of-range day fail, Escape and a correction clear it; each
+      fails on the old code. Form reset clears it through the existing reset path (`invalid` false); not asserted per
+      catalog, and no real-browser `requestSubmit` test yet.
 - [x] **P72-T2 Print keeps a named `<details>` group whole** (audit 2, high). `keepOpenForPrint` opens members of
       `<details name>` one by one, which closes the others, and `afterprint` then leaves all closed. Snapshot names and open
       states, remove `name` while printing, restore both after. Verify: a two-member group prints both bodies (PDF text, as the

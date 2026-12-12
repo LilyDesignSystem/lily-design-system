@@ -1441,4 +1441,29 @@ public class DateTimePickerTests : TestContext, IDisposable
         cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
         Assert.Equal(both, Submitted(cut));
     }
+
+    [Fact]
+    public async Task Section_7_95_A_Rejected_Typed_Edit_Fails_Native_Validation_Until_Escape_Or_A_Correction_Clears_It()
+    {
+        // tasks.md P72-T1: the field's custom validity is set from the rejected edit, so the form will not submit.
+        var cut = Render(p => p.Add(x => x.Value, "2026-12-07"));
+        string Validity() => cut.Instance.ValidityMessage;
+        bool Sent(string message) => JSInterop.Invocations.Any(i => i.Identifier == "eval"
+            && i.Arguments.Count > 0 && i.Arguments[0] is string s && s.Contains("setCustomValidity")
+            && s.Contains(System.Text.Json.JsonSerializer.Serialize(message)));
+        Assert.Equal("", Validity());
+        await Field(cut).InputAsync(new ChangeEventArgs { Value = "31/02/2026" });
+        await Field(cut).BlurAsync(new FocusEventArgs());
+        Assert.NotEqual("", Validity());
+        Assert.True(Sent(Validity()));
+        await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Escape" });
+        Assert.Equal("", Validity());
+        await Field(cut).InputAsync(new ChangeEventArgs { Value = "32/01/2026" });
+        await Field(cut).BlurAsync(new FocusEventArgs());
+        Assert.NotEqual("", Validity());
+        await Field(cut).InputAsync(new ChangeEventArgs { Value = "08/12/2026" });
+        await Field(cut).BlurAsync(new FocusEventArgs());
+        Assert.Equal("", Validity());
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0] is string s && s.EndsWith("setCustomValidity(\"\")"));
+    }
 }

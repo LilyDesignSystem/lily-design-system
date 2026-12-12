@@ -964,6 +964,13 @@ export function DateTimePicker({
     const [today, setToday] = React.useState("");
 
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
+    // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
+    // reset clear it.
+    React.useEffect(() => {
+        const message = invalid ? labels.invalid || typed || "" : "";
+        rootRef.current?.querySelector<HTMLInputElement>(".date-time-picker-input")?.setCustomValidity(message);
+    }, [invalid, typed, labels.invalid]);
     const buttonRef = React.useRef<HTMLButtonElement | null>(null);
     const dialogRef = React.useRef<HTMLDivElement | null>(null);
     const gridRef = React.useRef<HTMLTableElement | null>(null);

@@ -987,6 +987,15 @@ export function DateTimePicker(props: Props): JSX.Element {
     const [today, setToday] = createSignal("");
 
     const rootRef: { current: HTMLDivElement | null | null } = { current: null };
+    // A rejected typed edit fails native constraint validation, so the form will not submit the last committed date
+    // behind it (tasks.md P72-T1). The message is labels.invalid, else the rejected text; Escape, a correction and a form
+    // reset clear it.
+    createEffect(
+        () => (invalid() ? p.labels.invalid || typed() || "" : ""),
+        (message) => {
+            rootRef.current?.querySelector<HTMLInputElement>(".date-time-picker-input")?.setCustomValidity(message);
+        },
+    );
     const buttonRef: { current: HTMLButtonElement | null | null } = { current: null };
     const dialogRef: { current: HTMLDivElement | null | null } = { current: null };
     const gridRef: { current: HTMLTableElement | null | null } = { current: null };

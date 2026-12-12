@@ -1375,3 +1375,23 @@ describe("P72-T3", () => {
         expect(submitted()).toEqual(both);
     });
 });
+
+describe("P72-T1", () => {
+    test("§7.95 a rejected typed edit fails native validation until Escape or a correction clears it", async () => {
+        render(DateTimePicker, { props: base({ value: "2026-12-07" }) });
+        const valid = () => field().validity.valid;
+        expect(valid()).toBe(true);
+        await fireEvent.input(field(), { target: { value: "31/02/2026" } });
+        await fireEvent.blur(field());
+        expect(valid()).toBe(false);
+        expect(field().validationMessage).not.toBe("");
+        await fireEvent.keyDown(field(), { key: "Escape" });
+        expect(valid()).toBe(true);
+        await fireEvent.input(field(), { target: { value: "32/01/2026" } });
+        await fireEvent.blur(field());
+        expect(valid()).toBe(false);
+        await fireEvent.input(field(), { target: { value: "08/12/2026" } });
+        await fireEvent.blur(field());
+        expect(valid()).toBe(true);
+    });
+});
