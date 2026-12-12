@@ -1,4 +1,4 @@
-// Vendored by bin/sync from lily-design-system-html-filter: source 9d4723f3f35f31ef, text 470f0d2a00957597. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-filter: source 748cb49ec0f67849, text 184422af48b88dec. Do not edit.
 // search-text.ts
 function foldText(text) {
     return text
@@ -218,7 +218,8 @@ function isIsoDate(value) {
     const m = ISO_DATE.exec(value);
     if (!m) return false;
     const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-    const t = new Date(Date.UTC(y, mo - 1, d));
+    const t = /* @__PURE__ */ new Date(0);
+    t.setUTCFullYear(y, mo - 1, d);
     return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
 }
 var isNumber = (v) => typeof v === "number" && Number.isFinite(v);
@@ -300,7 +301,11 @@ function checkedList(list) {
         );
     return list;
 }
-var lastDayOfMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
+var lastDayOfMonth = (year, month) => {
+    const t = /* @__PURE__ */ new Date(0);
+    t.setUTCFullYear(year, month, 0);
+    return t.getUTCDate();
+};
 function boundRails(op, date) {
     const year = Number(date.slice(0, 4));
     const month = Number(date.slice(5, 7));

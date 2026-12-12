@@ -103,6 +103,10 @@ public class FilterModelTests
         Assert.True(FilterModel.IsIsoDate("2026-02-28"));
         Assert.False(FilterModel.IsIsoDate("2026-02-31"));
         Assert.False(FilterModel.IsIsoDate("26-02-28"));
+        // A first-century date is a date (tasks.md P72-T8); C# has no year 0, so 0000 is not one here.
+        Assert.True(FilterModel.IsIsoDate("0099-01-01"));
+        Assert.True(FilterModel.IsIsoDate("0100-01-01"));
+        Assert.False(FilterModel.IsIsoDate("0100-02-29"));
     }
 
     [Fact]

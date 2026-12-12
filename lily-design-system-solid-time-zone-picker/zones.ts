@@ -118,14 +118,11 @@ export function offsetMinutes(zone: string, date: Date): number | undefined {
         for (const part of f.formatToParts(date)) p[part.type] = part.value;
         // The offset is not asked of `Intl` directly. Instead read the zone's wall-clock fields as if they were UTC: the difference from
         // the real instant is the offset, with daylight saving already in it.
-        const wall = Date.UTC(
-            Number(p["year"]),
-            Number(p["month"]) - 1,
-            Number(p["day"]),
-            Number(p["hour"]),
-            Number(p["minute"]),
-            Number(p["second"]),
-        );
+        // `setUTCFullYear` and `setUTCHours`, not `Date.UTC`, which reads the years 0 to 99 as 1900 to 1999 (tasks.md P72-T9).
+        const at = new Date(0);
+        at.setUTCFullYear(Number(p["year"]), Number(p["month"]) - 1, Number(p["day"]));
+        at.setUTCHours(Number(p["hour"]), Number(p["minute"]), Number(p["second"]));
+        const wall = at.getTime();
         // The fields have whole-second resolution, so drop the instant's milliseconds before subtracting.
         const instant = Math.floor(date.getTime() / 1000) * 1000;
         return Math.round((wall - instant) / 60000);
@@ -145,8 +142,14 @@ export function isDaylightTime(zone: string, date: Date): boolean {
     // Compared against the year's lowest offset rather than "July is summer", so the southern hemisphere, where daylight time runs over
     // the new year, comes out right. Noon UTC keeps the sample day the same date in every zone.
     const year = date.getUTCFullYear();
-    const jan = offsetMinutes(zone, new Date(Date.UTC(year, 0, 1, 12)));
-    const jul = offsetMinutes(zone, new Date(Date.UTC(year, 6, 1, 12)));
+    const noonOn = (month: number) => {
+        const t = new Date(0);
+        t.setUTCFullYear(year, month, 1); // not Date.UTC, which reads the years 0 to 99 as 1900 to 1999 (P72-T9)
+        t.setUTCHours(12);
+        return t;
+    };
+    const jan = offsetMinutes(zone, noonOn(0));
+    const jul = offsetMinutes(zone, noonOn(6));
     if (jan === undefined || jul === undefined) return false;
     return now > Math.min(jan, jul);
 }

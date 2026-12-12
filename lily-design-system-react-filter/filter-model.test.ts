@@ -639,3 +639,27 @@ describe("missing values", () => {
         expect(one(rule("age", "not-between", 2, 6))).toBe("(age eq null or age lt 2 or age gt 6)");
     });
 });
+
+describe("first-century dates (tasks.md P72-T8)", () => {
+    // Date.UTC reads the years 0 to 99 as 1900 to 1999, so 0099-01-01 failed validation, the rule was dropped, and the
+    // filter matched every row.
+    for (const [day, other] of [
+        ["0099-01-01", "1999-01-01"],
+        ["0100-01-01", "2026-12-07"],
+    ]) {
+        test(`equals ${day} keeps that day and only that day`, () => {
+            const g = group("and", rule("joined", "equals", day));
+            expect(toSql(g, FIELDS)).toEqual({ sql: '"joined_on" = ?', params: [day] });
+            const match = toPredicate(g, FIELDS);
+            expect(match({ joined: day })).toBe(true);
+            expect(match({ joined: other })).toBe(false);
+            expect(match({ joined: "2026-12-07" })).toBe(false);
+        });
+    }
+    test("an impossible leap day is still not a date, and a real one in year 0 is", () => {
+        expect(isIsoDate("2026-02-29")).toBe(false);
+        expect(isIsoDate("0100-02-29")).toBe(false);
+        expect(isIsoDate("0000-02-29")).toBe(true);
+        expect(isIsoDate("0099-01-01")).toBe(true);
+    });
+});

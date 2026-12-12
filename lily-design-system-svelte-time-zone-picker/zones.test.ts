@@ -235,3 +235,21 @@ describe("supplied names", () => {
         ).toBe("Europe/Paris");
     });
 });
+
+describe("years 0 to 99 (tasks.md P72-T9)", () => {
+    // Date.UTC read the zone's wall-clock year 99 as 1999, so UTC came out at an offset of about 1,900 years.
+    for (const iso of [
+        "0099-01-01T00:00:00Z",
+        "0099-12-31T23:59:59Z",
+        "0100-01-01T00:00:00Z",
+        "0100-07-01T12:00:00Z",
+    ]) {
+        it(`UTC is UTC+00:00 at ${iso}`, () => {
+            const at = new Date(iso);
+            expect(offsetMinutes("UTC", at)).toBe(0);
+            expect(isDaylightTime("UTC", at)).toBe(false);
+            expect(zoneInfo("UTC", "en-GB", at)?.offset).toBe("UTC+00:00");
+            expect(zoneInfo("UTC", "en-GB", at)?.label.startsWith("UTC+00:00")).toBe(true);
+        });
+    }
+});

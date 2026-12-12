@@ -3450,11 +3450,16 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       label-pack locales, and the edit to `Dec 08, 2026` commits.
 - [ ] **P72-T7 Datetime mode accepts a separate AM/PM marker** (audit 7). Pass the whole time expression, day period
       included, to the time parser. Verify: `2026-12-07 4:30 PM`, a literal `T`, noon and midnight with `hour12`.
-- [ ] **P72-T8 Filter: a first-century date is a date** (audit 8). Build the date with `setUTCFullYear` so 0099 is not 1999;
+- [x] **P72-T8 Filter: a first-century date is a date** (audit 8). Build the date with `setUTCFullYear` so 0099 is not 1999;
       a rule that fails validation must never become "match everything". Verify: equality in `0099` and `0100` for
       `toSql` and `toPredicate`, and an invalid leap day.
-- [ ] **P72-T9 Time zones: offsets in years 0 to 99** (audit 9, lower). Same constructor fix in `offsetMinutes` and the
+- [x] **P72-T9 Time zones: offsets in years 0 to 99** (audit 9, lower). Same constructor fix in `offsetMinutes` and the
       seasonal samples of `shared/zones.ts`. Verify: UTC either side of year 0100 gives 0 and the label reads `UTC`.
+      Done 2026-12-12 with P72-T8: `isIsoDate` and `lastDayOfMonth` in `shared/filter-model.ts`, and `offsetMinutes` and the
+      seasonal samples in `shared/zones.ts`, build dates with `setUTCFullYear`; synced to every catalog. Tests: equality in 0099
+      and 0100 through `toSql` and `toPredicate`, an impossible leap day, and UTC at +00:00 either side of 0100; each fails
+      on the old code. Blazor's `IsIsoDate` was already right (it gains the 0099 case); C# has no year 0, so `0000-02-29`
+      is a date in the TypeScript ports only.
 - [ ] **P72-T10 Org editor: Property twice reuses the file-level drawer** (audit 10, lower). Verify: a second press leaves the
       text unchanged and puts the caret on the existing property; a different key goes into the same drawer.
 - [ ] **P72-T11 Eleventy: one visit per component page** (testing 1). Status and heading in one test, the slug in its title,

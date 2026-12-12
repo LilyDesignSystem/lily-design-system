@@ -312,8 +312,10 @@ export function isIsoDate(value: unknown): value is string {
     const m = ISO_DATE.exec(value);
     if (!m) return false;
     const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-    // `Date.UTC` rolls an impossible date over (2026-02-30 becomes 2 March), so a real date is one that reads back unchanged.
-    const t = new Date(Date.UTC(y, mo - 1, d));
+    // Built with `setUTCFullYear`, not `Date.UTC`, which reads the years 0 to 99 as 1900 to 1999 (tasks.md P72-T8). An
+    // impossible date rolls over (2026-02-30 becomes 2 March), so a real date is one that reads back unchanged.
+    const t = new Date(0);
+    t.setUTCFullYear(y, mo - 1, d);
     return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
 }
 
@@ -463,8 +465,12 @@ function checkedList(list: readonly PartialDateCondition[]): NonEmptyList<Partia
 /** When a partial-date rule is definitely true and when definitely false. A row in neither "cannot tell", and never matches. */
 export type PartialDateRails = { whenTrue: PartialDateCondition; whenFalse: PartialDateCondition };
 
-const lastDayOfMonth = (year: number, month: number) =>
-    new Date(Date.UTC(year, month, 0)).getUTCDate();
+const lastDayOfMonth = (year: number, month: number) => {
+    // Not `Date.UTC`, which reads the year 0 as 1900 and so gets its leap day wrong (tasks.md P72-T8).
+    const t = new Date(0);
+    t.setUTCFullYear(year, month, 0);
+    return t.getUTCDate();
+};
 
 type Bound = "lt" | "lte" | "gt" | "gte" | "equals";
 
