@@ -1120,6 +1120,12 @@ export class KanbanBoard extends HTMLElement {
         this.#collapsedLanes = this.#collapsedLanes.includes(lane.id)
             ? this.#collapsedLanes.filter((id) => id !== lane.id)
             : [...this.#collapsedLanes, lane.id];
+        // The body is rebuilt, so a focused toggle would be lost: focus goes back to this lane's new toggle (P81-T6).
+        const active = document.activeElement;
+        const hadFocus =
+            active instanceof HTMLElement &&
+            this.contains(active) &&
+            active.classList.contains("kanban-board-lane-toggle");
         this.#onCollapsedLanesChange?.([...this.#collapsedLanes]);
         this.dispatchEvent(
             new CustomEvent<string[]>("lanecollapsechange", {
@@ -1129,6 +1135,11 @@ export class KanbanBoard extends HTMLElement {
             }),
         );
         this.#render();
+        if (hadFocus)
+            Array.from(this.querySelectorAll<HTMLElement>(".kanban-board-lane"))
+                .find((th) => th.getAttribute("data-lane-id") === lane.id)
+                ?.querySelector<HTMLElement>(".kanban-board-lane-toggle")
+                ?.focus();
     }
 
     #announce(message: string | undefined): void {

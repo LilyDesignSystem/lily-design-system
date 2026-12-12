@@ -1042,6 +1042,15 @@ describe("kanban-board — collapsible lanes (§8.91–§8.94)", () => {
         expect(document.querySelectorAll(".kanban-board-lane")).toHaveLength(2);
     });
 
+    test("§8.153 collapsing a lane keeps focus on its toggle (P81-T6)", () => {
+        board({ labels: { collapseLane } as KanbanLabels });
+        byName("Collapse Bo").focus();
+        byName("Collapse Bo").click(); // Enter or Space on a focused button
+        expect(document.activeElement).toBe(byName("Expand Bo"));
+        byName("Expand Bo").click();
+        expect(document.activeElement).toBe(byName("Collapse Bo"));
+    });
+
     test("§8.92 no toggle without labels.collapseLane", () => {
         board();
         expect(document.querySelector(".kanban-board-lane-toggle")).toBeNull();

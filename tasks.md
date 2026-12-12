@@ -3858,9 +3858,10 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       in the eight web ports, each fix failing its test when removed; Blazor has §8.152 only, as bUnit tracks no focus and
       Blazor's diff keeps the same button element. Alpine has no collapsible columns. Lane toggles in HTML and Web Components
       rebuild the same way and were left as they are; see P81-T6.
-- [ ] **P81-T6 Focus on a lane toggle in the HTML and Web Components boards.** Collapsing a swimlane rebuilds the body, so
+- [x] **P81-T6 Focus on a lane toggle in the HTML and Web Components boards.** Collapsing a swimlane rebuilds the body, so
       a focused `.kanban-board-lane-toggle` is lost, as the column toggle was before P81-T3. Verify: a test in both ports
       collapses a lane by its toggle and asserts focus on the new toggle.
+      Done 2026-12-12: focus returns to the lane's new toggle; §8.153 in both ports fails without the fix.
 - [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
       `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
 - [x] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an

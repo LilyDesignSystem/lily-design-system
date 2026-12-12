@@ -613,7 +613,7 @@
      });
 
      test("§8.67 lanes: lane header rows, cards grouped by laneId", () => {
-@@ -1306,7 +1282,8 @@
+@@ -1315,7 +1291,8 @@
          const editor = document.querySelector<HTMLElement>(".kanban-board-field-editor")!;
          expect(editor).not.toBeNull();
          await fireEvent.keyDown(editor, { key: "ArrowDown" });
