@@ -391,3 +391,24 @@ describe("applyTool and the tool table", () => {
         );
     });
 });
+
+describe("a file-level property drawer is reused (tasks.md P72-T10)", () => {
+    it("a second press leaves the text and puts the caret on the existing property", () => {
+        const first = addProperty("Notes", 0, 0);
+        expect(first.text).toBe(":PROPERTIES:\n:ID: \n:END:\nNotes");
+        const second = addProperty(first.text, first.start, first.end);
+        expect(second.text).toBe(first.text);
+        expect(second.start).toBe(":PROPERTIES:\n:ID: ".length);
+        expect(second.end).toBe(second.start);
+    });
+    it("a different key goes into the same drawer", () => {
+        const first = addProperty("Notes", 0, 0);
+        const second = addProperty(first.text, first.start, first.end, "CATEGORY");
+        expect(second.text).toBe(":PROPERTIES:\n:ID: \n:CATEGORY: \n:END:\nNotes");
+        expect(second.start).toBe(":PROPERTIES:\n:ID: \n:CATEGORY: ".length);
+    });
+    it("a drawer with no :END: at the top is not a drawer, so a new one is written", () => {
+        const out = addProperty(":PROPERTIES:\nNotes", 0, 0);
+        expect(out.text).toBe(":PROPERTIES:\n:ID: \n:END:\n:PROPERTIES:\nNotes");
+    });
+});

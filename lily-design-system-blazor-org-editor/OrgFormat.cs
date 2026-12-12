@@ -402,6 +402,34 @@ public static class OrgFormat
 
     // ---- properties, drawers, contacts ----------------------------------------------------
 
+    /// <summary>The edit that puts <c>:KEY: </c> into the drawer whose <c>:PROPERTIES:</c> line starts at <paramref name="dFrom"/>,
+    /// or null when there is none there (a drawer with no <c>:END:</c> is none). A key already there is not added again.</summary>
+    private static OrgEdit? IntoDrawer(string text, int dFrom, string key)
+    {
+        var dTo = LineEndOf(text, dFrom);
+        if (!Regex.IsMatch(text[dFrom..dTo], @"^\s*:PROPERTIES:\s*$", RegexOptions.IgnoreCase)) return null;
+        var cur = dTo + 1;
+        while (cur <= text.Length)
+        {
+            var curTo = LineEndOf(text, cur);
+            if (Regex.IsMatch(text[cur..curTo], @"^\s*:END:\s*$", RegexOptions.IgnoreCase))
+            {
+                var body = text[(dTo + 1)..cur];
+                var m = Regex.Match(body, $@"^\s*:{Regex.Escape(key)}:", RegexOptions.IgnoreCase | RegexOptions.Multiline);
+                if (m.Success)
+                {
+                    var lineEnd = dTo + 1 + LineEndOf(body, m.Index);
+                    return new OrgEdit(text, lineEnd, lineEnd);
+                }
+                var add = $":{key}: ";
+                return new OrgEdit(text[..cur] + add + "\n" + text[cur..], cur + add.Length, cur + add.Length);
+            }
+            if (curTo >= text.Length) break;
+            cur = curTo + 1;
+        }
+        return null;
+    }
+
     /// <summary>Add <c>:KEY: </c> to the heading's property drawer, creating it; a key already there is not added again.</summary>
     public static OrgEdit AddProperty(string text, int start, int end, string key = "ID", IReadOnlyList<string>? keywords = null)
     {
@@ -409,35 +437,15 @@ public static class OrgFormat
         var found = HeadingAbove(text, start, keywords);
         if (found is null)
         {
+            // The file-level drawer is the one at the very top; a second press reuses it (tasks.md P72-T10).
+            var reusedTop = IntoDrawer(text, 0, key);
+            if (reusedTop is { } reusedAtTop) return reusedAtTop;
             var top = $":PROPERTIES:\n:{key}: \n:END:\n" + text;
             var caret = ":PROPERTIES:\n".Length + $":{key}: ".Length;
             return new OrgEdit(top, caret, caret);
         }
         var anchor = AfterPlanning(text, found.Value.To);
-        var dFrom = anchor + 1;
-        var dTo = anchor < text.Length ? LineEndOf(text, dFrom) : text.Length;
-        if (anchor < text.Length && Regex.IsMatch(text[dFrom..dTo], @"^\s*:PROPERTIES:\s*$", RegexOptions.IgnoreCase))
-        {
-            var cur = dTo + 1;
-            while (cur <= text.Length)
-            {
-                var curTo = LineEndOf(text, cur);
-                if (Regex.IsMatch(text[cur..curTo], @"^\s*:END:\s*$", RegexOptions.IgnoreCase))
-                {
-                    var body = text[(dTo + 1)..cur];
-                    var m = Regex.Match(body, $@"^\s*:{Regex.Escape(key)}:", RegexOptions.IgnoreCase | RegexOptions.Multiline);
-                    if (m.Success)
-                    {
-                        var lineEnd = dTo + 1 + LineEndOf(body, m.Index);
-                        return new OrgEdit(text, lineEnd, lineEnd);
-                    }
-                    var add = $":{key}: ";
-                    return new OrgEdit(text[..cur] + add + "\n" + text[cur..], cur + add.Length, cur + add.Length);
-                }
-                if (curTo >= text.Length) break;
-                cur = curTo + 1;
-            }
-        }
+        if (anchor < text.Length && IntoDrawer(text, anchor + 1, key) is { } reused) return reused;
         var drawer = $"\n:PROPERTIES:\n:{key}: \n:END:";
         var at = anchor + "\n:PROPERTIES:\n".Length + $":{key}: ".Length;
         return new OrgEdit(text[..anchor] + drawer + text[anchor..], at, at);

@@ -558,6 +558,36 @@ export function togglePlanning(
 // ---- properties, drawers, contacts ------------------------------------------------------------
 
 /**
+ * The edit that puts `:KEY: ` into the property drawer whose `:PROPERTIES:` line starts at `dFrom`, or `null` when
+ * there is no drawer there. A key the drawer already has is not added again: the caret goes to the end of its line.
+ * A drawer with no :END: is treated as absent, so a new one is written; Org would not read it as a drawer either.
+ */
+function intoDrawer(text: string, dFrom: number, key: string): Edit | null {
+    const dTo = lineEndOf(text, dFrom);
+    if (!/^\s*:PROPERTIES:\s*$/i.test(text.slice(dFrom, dTo))) return null;
+    let cur = dTo + 1;
+    while (cur <= text.length) {
+        const curTo = lineEndOf(text, cur);
+        if (/^\s*:END:\s*$/i.test(text.slice(cur, curTo))) {
+            const drawerBody = text.slice(dTo + 1, cur);
+            const m = new RegExp(`^\\s*:${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`, "im").exec(
+                drawerBody,
+            );
+            if (m) {
+                const lineEnd = dTo + 1 + lineEndOf(drawerBody, m.index);
+                return { text, start: lineEnd, end: lineEnd };
+            }
+            const add = `:${key}: `;
+            const out = text.slice(0, cur) + add + "\n" + text.slice(cur);
+            return { text: out, start: cur + add.length, end: cur + add.length };
+        }
+        if (curTo >= text.length) break;
+        cur = curTo + 1;
+    }
+    return null;
+}
+
+/**
  * Add `:KEY: ` to the property drawer under the heading the caret is in, creating the drawer when there is
  * none. A key the drawer already has is not added again: the caret goes to the end of its line.
  */
@@ -572,35 +602,17 @@ export function addProperty(
     // The drawer goes after the heading's planning line when it has one: Org reads planning only directly under the heading.
     const anchor = found ? afterPlanning(text, found.to) : -1; // the end of the line the drawer follows
     const line = (s: string) => `:${key}: ${s}`.replace(/ +$/, " ");
-    // A file-level drawer (no heading above): it goes at the very top.
+    // A file-level drawer (no heading above) is the one at the very top; a second press reuses it (tasks.md P72-T10).
     if (!found) {
+        const reused = intoDrawer(text, 0, key);
+        if (reused) return reused;
         const out = `:PROPERTIES:\n${line("")}\n:END:\n` + text;
         const at = ":PROPERTIES:\n".length + `:${key}: `.length;
         return { text: out, start: at, end: at };
     }
-    const dFrom = anchor + 1;
-    const dTo = anchor < text.length ? lineEndOf(text, dFrom) : text.length;
-    if (anchor < text.length && /^\s*:PROPERTIES:\s*$/i.test(text.slice(dFrom, dTo))) {
-        // Find the :END: of this drawer. A drawer with no :END: is treated as absent and a new one is written; Org would not read it as a drawer either.
-        let cur = dTo + 1;
-        while (cur <= text.length) {
-            const curTo = lineEndOf(text, cur);
-            const l = text.slice(cur, curTo);
-            if (/^\s*:END:\s*$/i.test(l)) {
-                const existing = new RegExp(`^\\s*:${key}:`, "im");
-                const drawerBody = text.slice(dTo + 1, cur);
-                const m = existing.exec(drawerBody);
-                if (m) {
-                    const lineEnd = dTo + 1 + lineEndOf(drawerBody, m.index);
-                    return { text, start: lineEnd, end: lineEnd };
-                }
-                const add = `:${key}: `;
-                const out = text.slice(0, cur) + add + "\n" + text.slice(cur);
-                return { text: out, start: cur + add.length, end: cur + add.length };
-            }
-            if (curTo >= text.length) break;
-            cur = curTo + 1;
-        }
+    if (anchor < text.length) {
+        const reused = intoDrawer(text, anchor + 1, key);
+        if (reused) return reused;
     }
     const add = `\n:PROPERTIES:\n:${key}: \n:END:`;
     const out = text.slice(0, anchor) + add + text.slice(anchor);

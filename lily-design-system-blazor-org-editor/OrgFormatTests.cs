@@ -346,4 +346,17 @@ public class OrgFormatTests
         Assert.Equal("* NEXT a", OrgFormat.ApplyTool("todo", "* a", 0, 0, new OrgOptions { TodoKeywords = new[] { "NEXT" } }).Text);
         Assert.Equal("<2026-01-01 Thu>", OrgFormat.ApplyTool("timestamp", "", 0, 0, new OrgOptions { Today = "2026-01-01" }).Text);
     }
+
+    [Fact]
+    public void A_file_level_drawer_is_reused_by_a_second_press()
+    {
+        // tasks.md P72-T10: a second press used to prepend a second drawer.
+        var first = OrgFormat.AddProperty("Notes", 0, 0);
+        Assert.Equal(":PROPERTIES:\n:ID: \n:END:\nNotes", first.Text);
+        var second = OrgFormat.AddProperty(first.Text, first.Start, first.End);
+        Assert.Equal(first.Text, second.Text);
+        Assert.Equal(":PROPERTIES:\n:ID: ".Length, second.Start);
+        var other = OrgFormat.AddProperty(first.Text, first.Start, first.End, "CATEGORY");
+        Assert.Equal(":PROPERTIES:\n:ID: \n:CATEGORY: \n:END:\nNotes", other.Text);
+    }
 }

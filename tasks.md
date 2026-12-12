@@ -3460,8 +3460,11 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       and 0100 through `toSql` and `toPredicate`, an impossible leap day, and UTC at +00:00 either side of 0100; each fails
       on the old code. Blazor's `IsIsoDate` was already right (it gains the 0099 case); C# has no year 0, so `0000-02-29`
       is a date in the TypeScript ports only.
-- [ ] **P72-T10 Org editor: Property twice reuses the file-level drawer** (audit 10, lower). Verify: a second press leaves the
+- [x] **P72-T10 Org editor: Property twice reuses the file-level drawer** (audit 10, lower). Verify: a second press leaves the
       text unchanged and puts the caret on the existing property; a different key goes into the same drawer.
+      Done 2026-12-12: `addProperty` looks for a drawer at the top of the file as it does under a heading (one
+      `intoDrawer` lookup in `shared/org-format.ts`, synced, and `IntoDrawer` in Blazor's `OrgFormat.cs`); the key is
+      regex-escaped in TypeScript as it already was in C#. Tests in both fail on the old code.
 - [ ] **P72-T11 Eleventy: one visit per component page** (testing 1). Status and heading in one test, the slug in its title,
       distinct messages. Verify: the same slug set; a missing route and an empty heading still fail; about 666 fewer navigations.
 - [ ] **P72-T12 Eleventy: reuse the closed axe result where nothing opens** (testing 2). Run axe again only when the opener
