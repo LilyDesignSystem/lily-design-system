@@ -145,3 +145,5 @@ lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Tooltip.raz
 lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js
 lily-design-system-html-headless/components/tooltip.html
 lily-design-system-html-headless/components/rail-nav.html
+# Server HTML written by the server-render tests for the hydration tests (tasks.md P75-T3); not committed.
+**/ssr-tests/.out/

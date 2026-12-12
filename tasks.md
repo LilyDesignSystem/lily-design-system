@@ -3597,7 +3597,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       `browser-tests/hydrate.browser.ts` hydrates every component's server HTML in Chromium, in both pinned locales, with
       the same props (`ssr-tests/cases.ts`), and fails when Svelte throws any server element away or warns; table parts
       are hydrated inside their own table parents. All 486 pass; an `{#if}` that differs between server and browser in
-      `Badge` fails it. Left: React's `hydrateRoot`, then Vue and Solid.
+      `Badge` fails it. React hydration is done too (2026-12-12): `ssr-tests/hydrate.hydrate.tsx`, run by `pnpm run test:ssr`
+      after the server render, hydrates each component's server HTML with `hydrateRoot` under jsdom and fails on a
+      recoverable error, a hydration warning or a dropped server element; all 486 pass, and a server/client branch in
+      `Badge` fails it. Under jsdom a parsed `<video muted>` is not muted, as a browser's would be, so the test mutes it
+      first (React compares the property). Left: Vue and Solid.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.

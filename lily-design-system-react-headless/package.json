@@ -10,7 +10,7 @@
     "build": "node build.mjs",
     "prepublishOnly": "node build.mjs",
     "test": "vitest run",
-    "test:ssr": "vitest run --config vitest.ssr.config.ts",
+    "test:ssr": "vitest run --config vitest.ssr.config.ts && vitest run --config vitest.hydrate.config.ts",
     "test:ui": "vitest --ui",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
