@@ -1997,11 +1997,14 @@ export class DateTimePicker extends HTMLElement {
         if (this.#hiddenEl) {
             this.#hiddenEl.name = this.name;
             this.#hiddenEl.value = this.value;
+            // A disabled picker submits nothing: neither its date nor its time zone (tasks.md P72-T3). Read-only still does.
+            this.#hiddenEl.disabled = this.disabled;
         }
 
         if (this.#hiddenZoneEl) {
             this.#hiddenZoneEl.name = `${this.name}-time-zone`;
             this.#hiddenZoneEl.value = this.timeZone;
+            this.#hiddenZoneEl.disabled = this.disabled;
         }
 
         if (this.#zoneSelect) {
@@ -2147,6 +2150,7 @@ export class DateTimePicker extends HTMLElement {
         hiddenEl.type = "hidden";
         hiddenEl.name = this.name;
         hiddenEl.value = this.value;
+        hiddenEl.disabled = this.disabled;
         root.appendChild(hiddenEl);
 
         let hiddenZoneEl: HTMLInputElement | null = null;
@@ -2155,6 +2159,7 @@ export class DateTimePicker extends HTMLElement {
             hiddenZoneEl.type = "hidden";
             hiddenZoneEl.name = `${this.name}-time-zone`;
             hiddenZoneEl.value = this.timeZone;
+            hiddenZoneEl.disabled = this.disabled;
             root.appendChild(hiddenZoneEl);
         }
 

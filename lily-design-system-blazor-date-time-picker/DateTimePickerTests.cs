@@ -1422,4 +1422,23 @@ public class DateTimePickerTests : TestContext, IDisposable
         await cut.Find("table.date-time-picker-calendar").KeyDownAsync(new KeyboardEventArgs { Key = "ArrowLeft" });
         Assert.Equal("2026-03-16", CursorDate(cut));
     }
+
+    [Fact]
+    public void Section_7_94_A_Disabled_Picker_Submits_Nothing_Neither_Its_Date_Nor_Its_TimeZone_ReadOnly_Still_Submits()
+    {
+        // tasks.md P72-T3: the hidden inputs carry the disabled state, so the form leaves them out.
+        string[] Submitted(IRenderedComponent<DateTimePicker> c) => c.FindAll("input[type='hidden'][name]")
+            .Where(i => !i.HasAttribute("disabled"))
+            .Select(i => $"{i.GetAttribute("name")}={i.GetAttribute("value")}")
+            .ToArray();
+        string[] both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
+        var cut = Render(p => p.Add(x => x.Value, "2026-12-07").Add(x => x.TimeZone, "Europe/London"), labels: Labels with { TimeZone = "Zone" });
+        Assert.Equal(both, Submitted(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        Assert.Empty(Submitted(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        Assert.Equal(both, Submitted(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        Assert.Equal(both, Submitted(cut));
+    }
 }

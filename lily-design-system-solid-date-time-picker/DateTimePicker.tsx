@@ -1771,12 +1771,14 @@ export function DateTimePicker(props: Props): JSX.Element {
                 type="hidden"
                 name={p.name}
                 value={currentValue()}
+                disabled={p.disabled}
             />
             {p.labels.timeZone !== undefined && (
                 <input
                     type="hidden"
                     name={`${p.name}-time-zone`}
                     value={currentZone()}
+                    disabled={p.disabled}
                 />
             )}
 

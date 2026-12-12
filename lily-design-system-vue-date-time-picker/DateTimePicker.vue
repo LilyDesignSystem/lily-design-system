@@ -1788,12 +1788,14 @@ onBeforeUnmount(() => {
             type="hidden"
             :name="name"
             :value="current ?? ''"
+            :disabled="disabled"
         />
         <input
             v-if="labels.timeZone"
             type="hidden"
             :name="`${name}-time-zone`"
             :value="currentZone"
+            :disabled="disabled"
         />
 
         <div class="date-time-picker-field">

@@ -755,6 +755,7 @@ can be read side by side.
 | §7.91  | Typed dates accept native digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai, ...), via `NormalizeDigits`.                                                                                                                          |
 | §7.92  | Typed times accept native digits and the locale's own day-period words (`AMDesignator` / `PMDesignator`), as well as `am`/`pm`.                                                                                                           |
 | §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`LogicalKey`). Direction: a `dir` attribute passed to the component, else the culture's `TextInfo.IsRightToLeft` (no JS interop, so an ancestor's `dir` is not seen). |
+| §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                                                                                   |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

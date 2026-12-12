@@ -1508,3 +1508,27 @@ describe("early years", () => {
         expect(weekdayOf("0099-01-01")).toBe(4); // 1999-01-01 was a Friday
     });
 });
+
+describe("P72-T3", () => {
+    const submitted = () =>
+        Array.from(document.querySelectorAll<HTMLInputElement>('input[type="hidden"][name]'))
+            .filter((input) => !input.disabled)
+            .map((input) => `${input.name}=${input.value}`);
+    const both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
+
+    test("§7.94 a disabled picker submits nothing, neither its date nor its time zone; read-only still submits", () => {
+        const fixture = mount({ value: "2026-12-07", timeZone: "Europe/London", labels: { ...LABELS, timeZone: "Zone" } });
+        document.body.appendChild(fixture.nativeElement);
+        const set = (key: string, value: boolean) => {
+            fixture.componentRef.setInput(key, value);
+            fixture.detectChanges();
+        };
+        expect(submitted()).toEqual(both);
+        set("disabled", true);
+        expect(submitted()).toEqual([]);
+        set("disabled", false);
+        expect(submitted()).toEqual(both);
+        set("readOnly", true);
+        expect(submitted()).toEqual(both);
+    });
+});

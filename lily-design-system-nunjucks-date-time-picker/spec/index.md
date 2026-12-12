@@ -865,6 +865,7 @@ clauses.
 | §7.91  | Typed dates accept native digits (Arabic-Indic, Persian, Devanagari, Bengali, ...), via `normalizeDigits`.                                                                         |
 | §7.92  | `parseTimeInput(text, locale)` accepts native digits and the locale's own day-period words, as well as `am`/`pm`.                                                                  |
 | §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey(key, isRtl(grid))`, from `direction.ts`, a copy of `shared/direction.ts`).                         |
+| §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                            |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 

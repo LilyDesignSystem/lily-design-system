@@ -797,12 +797,13 @@ export class DateTimePickerIcon {
       [attr.data-mode]="mode()"
       [attr.data-time-zone]="timeZone() || null"
     >
-      <input type="hidden" [name]="name()" [value]="value()" />
+      <input type="hidden" [name]="name()" [value]="value()" [disabled]="disabled()" />
       @if (labels().timeZone) {
         <input
           type="hidden"
           [name]="name() + '-time-zone'"
           [value]="timeZone()"
+          [disabled]="disabled()"
         />
       }
 

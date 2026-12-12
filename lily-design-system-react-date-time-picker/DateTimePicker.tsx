@@ -1726,12 +1726,14 @@ export function DateTimePicker({
                 type="hidden"
                 name={name}
                 value={currentValue}
+                disabled={disabled}
             />
             {labels.timeZone !== undefined && (
                 <input
                     type="hidden"
                     name={`${name}-time-zone`}
                     value={currentZone}
+                    disabled={disabled}
                 />
             )}
 

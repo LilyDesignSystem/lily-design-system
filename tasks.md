@@ -3441,9 +3441,12 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       to the helper, so only the ones print opens lose their name, and the reader's open member keeps it. Tests: the shared
       jsdom case, Blazor's `tests/js/element-modules.test.mjs`, and `browser-tests/print.browser.ts` in Chromium (where
       the group really is exclusive); each fails on the old code. The DOM after print is asserted; the PDF text is not.
-- [ ] **P72-T3 A disabled date-time picker submits nothing** (audit 3). Disable both hidden inputs (date and time zone) with the
+- [x] **P72-T3 A disabled date-time picker submits nothing** (audit 3). Disable both hidden inputs (date and time zone) with the
       field, on creation and on update, in every catalog; read-only still submits. Verify: `FormData` before, while and after
       disabled, and read-only.
+      Done 2026-12-12 in all nine catalogs: both hidden inputs carry `disabled` at creation and on every update (HTML and
+      Web Components in `#syncState`; Nunjucks at render, as its `disabled` is a macro option). §7.94 in each spec and
+      suite: the submitted entries before, while and after disabled, and read-only; each fails on the old code.
 - [ ] **P72-T4 Critical path: search the whole window for a late start** (audit 4). `shared/critical-path.ts` guesses a
       backward bound from the lag; a long closure hides a valid later start. Bound by the project finish and duration. Verify:
       the audit's case gives A 19 calendar days of slack and B zero; existing tests unchanged.

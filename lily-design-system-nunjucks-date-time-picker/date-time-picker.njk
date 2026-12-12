@@ -174,9 +174,9 @@
   {%- if labels.timeZone %} data-lily-date-time-picker-time-zone-label="{{ labels.timeZone }}"{% endif %}
   {%- if opts.attributes %}{% for k, v in opts.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
-<input type="hidden" name="{{ name }}" value="{{ opts.value | default('') }}" data-lily-date-time-picker-hidden-input>
+<input type="hidden" name="{{ name }}" value="{{ opts.value | default('') }}"{% if opts.disabled %} disabled{% endif %} data-lily-date-time-picker-hidden-input>
 {%- if labels.timeZone %}
-<input type="hidden" name="{{ name }}-time-zone" value="{{ opts.timeZone | default('') }}" data-lily-date-time-picker-hidden-time-zone>
+<input type="hidden" name="{{ name }}-time-zone" value="{{ opts.timeZone | default('') }}"{% if opts.disabled %} disabled{% endif %} data-lily-date-time-picker-hidden-time-zone>
 {%- endif %}
 
 <div class="date-time-picker-field">

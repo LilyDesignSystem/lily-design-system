@@ -29,10 +29,10 @@
      @onkeydown="OnTipRootKeyDown"
      @attributes="AdditionalAttributes">
 
-    <input type="hidden" name="@Name" value="@SafeValue" />
+    <input type="hidden" name="@Name" value="@SafeValue" disabled="@Disabled" />
     @if (HasTimeZoneLabel)
     {
-        <input type="hidden" name="@($"{Name}-time-zone")" value="@SafeTimeZone" />
+        <input type="hidden" name="@($"{Name}-time-zone")" value="@SafeTimeZone" disabled="@Disabled" />
     }
 
     <div class="date-time-picker-field">

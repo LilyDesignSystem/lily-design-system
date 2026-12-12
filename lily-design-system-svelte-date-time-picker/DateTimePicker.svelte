@@ -1643,12 +1643,14 @@
         type="hidden"
         {name}
         value={value ?? ""}
+        {disabled}
     />
     {#if labels.timeZone}
         <input
             type="hidden"
             name={`${name}-time-zone`}
             value={timeZone}
+            {disabled}
         />
     {/if}
 
