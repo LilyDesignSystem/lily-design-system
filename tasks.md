@@ -3826,5 +3826,7 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       port collapses that column by keyboard and asserts focus on the toggle.
 - [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
       `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
-- [ ] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an
+- [x] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an
       integer index, when several people edit a board. Verify: the line in all ten READMEs.
+      Done 2026-12-12: a "Storing the order of cards" section in all ten kanban-board READMEs. The Alpine board reports
+      only moves between columns (`lily:move`), so its note says the key is for an order the app keeps itself.

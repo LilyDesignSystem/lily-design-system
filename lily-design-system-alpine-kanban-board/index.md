@@ -56,4 +56,12 @@ card to the neighbouring column; in a right-to-left layout the arrows are visual
 npm install @lilydesignsystem/alpine-kanban-board alpinejs
 ```
 
+## Storing the order of cards
+
+This board reports moves between columns (`lily:move`), not a card's place within a column. If your app keeps cards in an
+order of its own and more than one person can edit a board, store a fractional order key, not an integer index: give a
+card a key that sorts between its neighbours' keys (a number halfway between them, or a string that sorts between them). A
+move then writes one record, so two people can reorder cards at the same time without overwriting each other's moves.
+Renumber the keys now and then if they grow long.
+
 Lily™ and Lily Design System™ are trademarks.

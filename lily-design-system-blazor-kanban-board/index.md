@@ -121,6 +121,14 @@ See [`spec/index.md`](./spec/index.md).
 - Added field `Validate` messages (`Labels.EditRefused`, `aria-invalid` on the open editor, cleared when the person types) and undo / redo of field edits (Ctrl/Cmd+Z once no move is left to undo, Ctrl/Cmd+Shift+Z / Ctrl+Y) through `OnFieldEdit`, with `Labels.FieldUndoAnnouncement` / `FieldRedoAnnouncement`.
 - Added a live drop cue: the cell a dragged card is over carries `data-drop-blocked` (not `data-drop-target`) when `CanMove`, `AllowedColumns` or a strict WIP limit would refuse it. Blazor cannot conditionally cancel `dragover`, so the browser's not-allowed cursor is not shown.
 
+## Storing the order of cards
+
+When a card is reordered, the board reports the card and its new index, and your app stores the order. When more than one
+person can edit a board, store a fractional order key, not an integer index: give the moved card a key that sorts between
+its new neighbours' keys (a number halfway between them, or a string that sorts between them). A move then writes one
+record, so two people can reorder cards at the same time without overwriting each other's moves. Renumber the keys now and
+then if they grow long.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

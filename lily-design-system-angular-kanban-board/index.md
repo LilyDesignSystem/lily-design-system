@@ -128,6 +128,14 @@ in Angular's own headless `KanbanTable` (no `role="grid"`, no
 
 `search` (a `model()`; the field renders when `labels.search` names it) narrows the cards: every word must appear, in any order, ignoring case and diacritics. The default text is the card's label, subtitle, badges and every typed field's text. Matches in the title are wrapped in `<mark class="kanban-board-match">` (link titles too); `labels.searchAnnouncement(matches, total)` is announced; Escape in the field clears it. See spec §18.
 
+## Storing the order of cards
+
+When a card is reordered, the board reports the card and its new index, and your app stores the order. When more than one
+person can edit a board, store a fractional order key, not an integer index: give the moved card a key that sorts between
+its new neighbours' keys (a number halfway between them, or a string that sorts between them). A move then writes one
+record, so two people can reorder cards at the same time without overwriting each other's moves. Renumber the keys now and
+then if they grow long.
+
 ## Non-goals
 
 Drag-preview/ghost-element rendering, virtualization, undo/redo,

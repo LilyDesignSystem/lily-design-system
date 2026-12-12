@@ -262,6 +262,14 @@ joel@joelparkerhenderson.com for other terms.
 - Added a live drop cue: a card dragged over a cell its `canMove`, `allowedColumns` or strict WIP limit would refuse puts `data-drop-blocked` on the cell (not `data-drop-target`) and the browser shows its not-allowed cursor.
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter.
 
+## Storing the order of cards
+
+When a card is reordered, the board reports the card and its new index, and your app stores the order. When more than one
+person can edit a board, store a fractional order key, not an integer index: give the moved card a key that sorts between
+its new neighbours' keys (a number halfway between them, or a string that sorts between them). A move then writes one
+record, so two people can reorder cards at the same time without overwriting each other's moves. Renumber the keys now and
+then if they grow long.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

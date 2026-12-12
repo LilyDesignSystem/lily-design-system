@@ -108,6 +108,14 @@ doesn't render (no baked-in English fallback).
 
 `canMove(card, toColumn, toLane?)` is also told the swimlane the card would land in; `allowLaneChange={false}` refuses cross-lane drops outright. `onTitleEdit({ cardId, title, previous })` makes titles editable in place (double-click or F2; Enter or blur commits, Escape cancels, an empty title is refused; the consumer renames the card; labels `titleEditor`, `titleEditAnnouncement`). `showSearchLabel` renders `labels.search` as a visible `<label>` for the search field. `fieldLayout="compact"` sets `data-field-layout="compact"` on the board so your CSS can show each field on one line.
 
+## Storing the order of cards
+
+When a card is reordered, the board reports the card and its new index, and your app stores the order. When more than one
+person can edit a board, store a fractional order key, not an integer index: give the moved card a key that sorts between
+its new neighbours' keys (a number halfway between them, or a string that sorts between them). A move then writes one
+record, so two people can reorder cards at the same time without overwriting each other's moves. Renumber the keys now and
+then if they grow long.
+
 ## Non-goals (v1)
 
 Drag-preview/ghost-element rendering (the drop cue is shown; the browser draws the drag image). Virtualization, swimlanes, selection and bulk-move, column reordering, collapsible columns, search, undo and redo, once listed here, have shipped. See
