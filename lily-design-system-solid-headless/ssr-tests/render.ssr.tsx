@@ -1,46 +1,15 @@
-import { renderToString } from "@solidjs/web";
-import type { Component } from "solid-js";
-import { describe, expect, test } from "vitest";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { generateHydrationScript, renderToString } from "@solidjs/web";
+import { afterAll, describe, expect, test } from "vitest";
+import { componentOf, modules, nameOf, REQUIRED } from "./cases";
 
 // Server rendering (tasks.md P75-T3): every component is loaded and rendered with Solid's renderToString in plain
 // Node, where there is no window or document. A component that reads a browser API when its module loads, or while
-// it renders, throws here, as it would in a consumer's SolidStart server render.
+// it renders, throws here, as it would in a consumer's SolidStart server render. It also writes each component's
+// server HTML to ssr-tests/.out/server-html.json (not committed), which the hydration test then hydrates.
 
-const modules = Object.fromEntries(
-    Object.entries(import.meta.glob<Record<string, unknown>>("../components/*.tsx")).filter(
-        // The component itself (components/Alert.tsx), not its tests.
-        ([path]) => /\/[A-Za-z0-9]+\.tsx$/.test(path),
-    ),
-);
-
-// A component renders with no props at all unless it is listed here: these have props they cannot render without,
-// and get the least that satisfies them.
-const REQUIRED: Record<string, Record<string, unknown>> = {
-    BodyMap: { label: "Body", regions: [] },
-    InternationalPatientSummary: {
-        label: "Summary",
-        requiredHeadings: {
-            medications: "Medications",
-            allergies: "Allergies",
-            problems: "Problems",
-        },
-        omittedLabel: "Not included",
-    },
-    KbdShortcut: { keys: ["Ctrl", "K"] },
-    RepeatableFieldset: {
-        legend: "Medicines",
-        items: [],
-        onItemsChange: () => {},
-        newItem: () => ({}),
-        itemLegend: (n: number) => `Medicine ${n}`,
-        addLabel: "Add",
-        removeLabel: (n: number) => `Remove ${n}`,
-        renderItem: () => null,
-    },
-    ThemeProvider: { theme: {}, children: "content" },
-    Visible: { children: (visible: boolean) => String(visible) },
-    WheelPicker: { label: "Hours", options: [] },
-};
+const html: Record<string, string> = {};
 
 describe("server render", () => {
     test("there is no DOM here", () => {
@@ -58,15 +27,20 @@ describe("server render", () => {
     });
 
     for (const [path, load] of Object.entries(modules)) {
-        const name = path.split("/").at(-1)!.replace(".tsx", "");
+        const name = nameOf(path);
         test(name, async () => {
-            const module = await load();
-            const component = (module.default ?? module[name]) as Component<
-                Record<string, unknown>
-            >;
+            const component = componentOf(await load(), name);
             expect(component, "a default or named export").toBeTruthy();
-            const html = renderToString(() => component(REQUIRED[name] ?? {}));
-            expect(typeof html).toBe("string");
+            html[name] = renderToString(() => component(REQUIRED[name] ?? {}));
+            expect(typeof html[name]).toBe("string");
         });
     }
+});
+
+afterAll(() => {
+    const out = new URL("./.out/", import.meta.url);
+    mkdirSync(fileURLToPath(out), { recursive: true });
+    writeFileSync(fileURLToPath(new URL("server-html.json", out)), JSON.stringify(html));
+    // The bootstrap script a SolidStart page puts in its head, which the client's hydrate needs.
+    writeFileSync(fileURLToPath(new URL("hydration-script.html", out)), generateHydrationScript());
 });

@@ -4,7 +4,8 @@ import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-    plugins: [solid({ ssr: true })],
+    // The plugin turns hydratable output off under Vitest; a SolidStart build has it on, so turn it back on.
+    plugins: [solid({ ssr: true, solid: { hydratable: true } })],
     resolve: { conditions: ["node", "server"] },
     ssr: { resolve: { conditions: ["node", "server"] } },
     test: {

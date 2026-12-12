@@ -42,7 +42,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Generates unique contentId via Math.random() for aria-controls/id link
+//   - Generates unique contentId via createUniqueId() for aria-controls/id link
 //   - Content removed from DOM when collapsed (not just hidden)
 //   - Uses controlled on expanded for two-way state binding
 //

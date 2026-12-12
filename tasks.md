@@ -3566,6 +3566,9 @@ that a version bump should not.
       machine the 38 scans take 2 to 6 s each, so this is CPU starvation, not a slow test: lower `LILY_CI_WORKERS` for the
       Firefox project in `bin/ci` when the machine is loaded, rather than raising the timeout. Also find out whether real Safari has the same pre-hydration gap; if it does,
       it is a defect for keyboard users on a slow connection, not only a test-timing problem.
+      Seen once 2026-12-12 (load average about 45): the SvelteKit app's `e2e/nest-nav-theme.spec.ts` "a level slides in
+      mirrored for right-to-left" read `--lily-nest-side` as 1, not -1, in Chromium; it passed 50 of 50 runs alone. Check
+      whether something in the app (the locale picker restoring `dir`) resets the root's `dir` after the test sets it.
 - [x] **P74-T4 The docs site type-checks, and CI checks it.** `pnpm run check` in `lilydesignsystem.github.io` reported one
       error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
       all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse
@@ -3605,7 +3608,11 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       found four components whose ids came from `Math.random` (`AccordionCheckbox`, `Coachmark`, `GovernmentBanner`,
       `PopconfirmDialog`, and `NumericRatingScalePicker` with props the test does not pass), so the server's ids and the browser's differed and Vue left the server's in place: the
       label and `aria-labelledby` links pointed at ids that did not exist. They now use `useId`, as the other twenty
-      did. Left: Solid.
+      did. Solid hydration is done too (2026-12-12): the same test with Solid's `hydrate`, the compiler's hydratable
+      output (the plugin turns it off under Vitest; `solid: { hydratable: true }` turns it back on) and Solid's own
+      bootstrap script (`generateHydrationScript`), run afresh for each component because a page hydrates once. All 486
+      pass, and a server/client branch in `Badge` fails it. P75-T3's hydration part is done in every catalog that
+      server-renders.
 - [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
