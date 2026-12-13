@@ -29,8 +29,9 @@ import { ChangeDetectionStrategy, Component, input, model } from "@angular/core"
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColorRadioInput {
-    /** Accessible label, applied to aria-label. */
+    /** The CSS colour: data-color, --color-radio-input-color, and the value when none is given. */
     readonly color = input<string>("");
+    /** Accessible label, applied to aria-label: the colour's name in words. */
     readonly label = input<string>("");
     /** The id of the inner control, so a <label for> or lily-field inputId reaches it (the host gets none). */
     readonly id = input<string | undefined>(undefined);

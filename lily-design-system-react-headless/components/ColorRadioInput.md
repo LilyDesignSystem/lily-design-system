@@ -1,12 +1,13 @@
 # ColorRadioInput
 
-A radio input provides a bare `<input type="radio">` element without a wrapping label. It is designed for use in custom radio group layouts where labels are provided separately or by a parent component. The component uses `aria-label` to ensure each radio button has an accessible name.
+A bare `<input type="radio">` for one choice of a colour swatch, without a wrapping label. It carries the colour as `data-color` and the `--color-radio-input-color` custom property, so consumer CSS can draw the swatch, and uses `aria-label` for the colour's name in words, so the choice never rests on colour alone (WCAG 1.4.1).
 
-This component is useful in custom-designed radio groups, card selection interfaces, segmented controls, and any layout where the radio button and its label need to be independently positioned or styled. For simple radio groups with adjacent labels, consider wrapping this in a `<label>` element.
+Use it inside a `ColorRadioGroup`. For a radio with a visible text label, wrap a native radio in a `<label>` instead.
 
 ## Implementation Notes
 
 - Renders a native `<input type="radio">` element
+- Sets `data-color` and `--color-radio-input-color` from `color`, which is also the default `value`
 - Uses `aria-label` for accessible naming (no visible label element included)
 - Supports `name` attribute for grouping radio buttons into a mutually exclusive set
 - Supports `value` attribute for identifying which option is selected
@@ -16,9 +17,10 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- `color`: string (required) -- the CSS colour, exposed as `data-color` and the `--color-radio-input-color` custom property
+- `label`: string (required) -- accessible name via `aria-label`, the colour's name in words
 - `name`: string (default: `undefined`) -- radio group name for mutual exclusion
-- `value`: string (default: `undefined`) -- the value representing this radio option
+- `value`: string (default: the colour) -- the value representing this radio option
 - `checked`: boolean (default: `false`) -- whether this radio button is currently selected
 - `disabled`: boolean (default: `false`) -- whether the radio button is disabled
 - `...restProps`: any additional HTML attributes spread onto the input
@@ -27,23 +29,43 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ```tsx
 <ColorRadioInput
-  label="Option A"
-  name="choice"
-  value="a"
+  label="Blue"
+  color="#005eb8"
+  name="colour"
+  value="blue"
 />
 ```
 
 ```tsx
-<ColorRadioInput label="Small" name="size" value="small" checked={true} />
-<ColorRadioInput label="Medium" name="size" value="medium" />
-<ColorRadioInput label="Large" name="size" value="large" />
+<ColorRadioGroup label="Colour">
+  <ColorRadioInput
+    label="Blue"
+    color="#005eb8"
+    name="colour"
+    value="blue"
+    checked={true}
+  />
+  <ColorRadioInput
+    label="Green"
+    color="#007f3b"
+    name="colour"
+    value="green"
+  />
+  <ColorRadioInput
+    label="Red"
+    color="#d5281b"
+    name="colour"
+    value="red"
+  />
+</ColorRadioGroup>
 ```
 
 ```tsx
 <ColorRadioInput
-  label="Unavailable option"
-  name="plan"
-  value="enterprise"
+  label="Gold (out of stock)"
+  color="#ffb81c"
+  name="colour"
+  value="gold"
   disabled={true}
 />
 ```

@@ -7,14 +7,6 @@
 // 0.5) — no native `autoplay` attribute is used, since the play-in-view
 // behaviour must also pause on scroll-out.
 //
-// DEVIATION FLAG: this catalog's own root AGENTS.md documents the HTML
-// tag as "<div> containing <video>" (matching the plain-HTML sibling
-// catalog), but the Svelte AND React canonical implementations both
-// render a <figure> (with an optional <figcaption> for the caption) —
-// the more specific, semantically correct choice per AGENTS/headless.md,
-// and the majority of the cross-checked reference implementations. This
-// port follows <figure>.
-//
 // `caption` is a "slot" per the canonical contract; since this catalog is
 // light-DOM only (no shadow root), a slotted child is marked
 // `slot="caption"` (same convention as feature-photo.ts). Any other,

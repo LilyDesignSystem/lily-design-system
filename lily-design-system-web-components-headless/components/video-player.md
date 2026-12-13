@@ -2,8 +2,6 @@
 
 A `<video>` player with play-in-view behavior, custom controls, and IntersectionObserver support. Renders a `<figure>` with a real `<video>` child. When `autoplay` is set, the video plays when scrolled into the viewport and pauses when scrolled out (IntersectionObserver, threshold 0.5) — no native `autoplay` attribute is used, since the play-in-view behaviour must also pause on scroll-out.
 
-DEVIATION FLAG: this catalog's own root AGENTS.md documents the HTML tag as "`<div>` containing `<video>`" (matching the plain-HTML sibling catalog), but the Svelte AND React canonical implementations both render a `<figure>` (with an optional `<figcaption>` for the caption) — the more specific, semantically correct choice per AGENTS/headless.md, and the majority of the cross-checked reference implementations. This port follows `<figure>`.
-
 `caption` is a "slot" per the canonical contract; since this catalog is light-DOM only (no shadow root), a slotted child is marked `slot="caption"` (same convention as feature-photo.ts). Any other, unslotted children are treated as a custom controls overlay, matching the framework ports' `children` prop.
 
 - Element: `<lily-video-player>`

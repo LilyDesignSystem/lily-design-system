@@ -6,7 +6,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<label class=\"label\" for=\"demo-color-i-0\"><input class=\"color-radio-input\" type=\"radio\" id=\"demo-color-i-0\" name=\"demo-colour\" aria-label=\"Blue\" value=\"#005eb8\" data-color=\"#005eb8\" style=\"--color-radio-input-color: #005eb8\" checked /> Blue</label>";
   const svelteSource: string = "// In your Svelte component:\nimport ColorRadioInput from \"lily-design-system-svelte-headless/components/ColorRadioInput/ColorRadioInput.svelte\";\n\n<ColorRadioInput>\n  <!-- content -->\n</ColorRadioInput>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import ColorRadioInput from \"./ColorRadioInput.svelte\";\n<\/script>\n\n<ColorRadioInput\n  label=\"Option A\"\n  name=\"choice\"\n  value=\"a\"\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import ColorRadioInput from \"./ColorRadioInput.svelte\";\n<\/script>\n\n<ColorRadioInput\n  label=\"Blue\"\n  color=\"#005eb8\"\n  name=\"colour\"\n  value=\"blue\"\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

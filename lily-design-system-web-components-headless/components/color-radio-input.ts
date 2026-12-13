@@ -7,9 +7,11 @@
 // event handlers, matching native radio behaviour.
 //
 // Attributes:
-//   label — REQUIRED. Accessible name, via aria-label.
+//   color — REQUIRED. The CSS colour: data-color and the
+//     --color-radio-input-color custom property; also the default value.
+//   label — REQUIRED. Accessible name, via aria-label: the colour's name in words.
 //   name — radio group name for mutual exclusion.
-//   value — the value representing this radio option.
+//   value — the value representing this radio option (default: the colour).
 //   checked, disabled — presence-based booleans.
 //   ...rest — spread onto the <input> (onchange, id, …).
 //

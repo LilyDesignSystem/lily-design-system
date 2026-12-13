@@ -9,9 +9,10 @@ const meta: Meta = {
     title: "Forms/ColorRadioInput",
     render: (args) => h("lily-color-radio-input", args as Record<string, string | boolean>, SLOT),
     args: {
-        label: "Email",
-        name: "delivery",
-        value: "email",
+        label: "Blue",
+        color: "#005eb8",
+        name: "colour",
+        value: "blue",
     },
 };
 
