@@ -118,6 +118,55 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
+## Command palette: a prefix chooses what is searched
+
+Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-palette, search, scope, prefix. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html).
+
+```html
+<!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
+     prefixes are the consumer's: here ">" for commands, "@" for symbols on this page, ":" for a line, and no prefix for
+     files. When the scope changes, the listbox is relabelled with the scope's name and the polite status line says it
+     once ("Searching symbols"); typing within a scope says nothing. Filtering and the options are the consumer's; the
+     component's keys (arrows, Enter, Escape) are unchanged. Say what the prefixes are in visible help text, since a
+     prefix nobody knows is a prefix nobody uses. -->
+<div
+  class="command"
+  role="search"
+  aria-label="Go to anything"
+>
+  <input
+    type="search"
+    autocomplete="off"
+    aria-label="Go to anything"
+    aria-controls="scoped-command-listbox"
+    aria-describedby="scoped-command-help"
+    value="@total"
+  />
+  <p id="scoped-command-help">
+    Start with &gt; for commands, @ for symbols, or : for a line number.
+  </p>
+  <div
+    role="listbox"
+    id="scoped-command-listbox"
+    aria-label="Symbols"
+  >
+    <div
+      role="option"
+      aria-selected="false"
+    >
+      budgetTotal
+    </div>
+    <div
+      role="option"
+      aria-selected="false"
+    >
+      totalByMonth
+    </div>
+  </div>
+  <p role="status">Searching symbols</p>
+</div>
+```
+
 ## Document list: the files an agent reply changed
 
 Uses [document-list](https://lilydesignsystem.com/components/document-list/), [document-list-item](https://lilydesignsystem.com/components/document-list-item/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, files, diff, undo. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html).

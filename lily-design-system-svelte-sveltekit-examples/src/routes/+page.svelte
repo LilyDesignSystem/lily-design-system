@@ -71,6 +71,12 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/command-scopes",
+            title: "Command Scopes",
+            description:
+                "A prefix chooses what the command palette searches; the scope is said once",
+        },
+        {
             href: "/changed-files",
             title: "Files a Reply Changed",
             description:

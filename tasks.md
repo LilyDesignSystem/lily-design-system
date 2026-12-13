@@ -4281,9 +4281,13 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       `data-added` and `data-removed`; each reply has one Undo, described by the reply's heading, and after it focus moves
       to that heading and the status line says once what was undone. `e2e/changed-files.spec.ts` runs with
       `forcedColors: "active"` (3 checks with axe, 9 runs pass); without the description the counts check fails.
-- [ ] **P82-T6 Scoped command palette recipe.** Add a `command` recipe with consumer-supplied prefixes (for example `>` for
+- [x] **P82-T6 Scoped command palette recipe.** Add a `command` recipe with consumer-supplied prefixes (for example `>` for
       commands, `@` for symbols, `:` for a line). The active scope is announced politely and the listbox is relabelled.
       Verify: a spec types each prefix and reads the scope and the list's name.
+      Done 2026-12-13: `recipes/command/scoped-search.html` (the listbox relabelled with the scope, visible help naming the
+      prefixes, a polite status line) and `/command-scopes` in the SvelteKit app. Svelte's `command` takes one `label` for
+      the region, input and listbox, so the page passes the scope's name to it; the status says the scope once per change,
+      never per key. `e2e/command-scopes.spec.ts` (6 checks with axe) passes 18 runs; saying it on every key fails it.
 - [ ] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
       words, a `role="timer"` that is not live, and revoke per device with `device-record-list`. Scheduled message:
       `chat-composer` with `date-time-picker`, the time zone shown and never assumed. Verify: one spec each, with axe.

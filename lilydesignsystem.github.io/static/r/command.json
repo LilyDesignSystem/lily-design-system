@@ -53,5 +53,12 @@
     "decision": "hand-rolled because a filtered listbox driven from a search input has no native element",
     "uses": "native <input> in div role=\"search\"; div role=\"listbox\"",
     "could_use": "<dialog> showModal() around it for a Ctrl+K palette"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Command palette: a prefix chooses what is searched",
+      "path": "recipes/command/scoped-search.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html"
+    }
+  ]
 }

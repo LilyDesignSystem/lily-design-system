@@ -107,5 +107,9 @@
       <li><code>...restProps</code>: any additional HTML attributes spread onto the outer <code>&lt;div&gt;</code></li>
       <li>Wrapping (fixed): ArrowDown and ArrowUp wrap through the options.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Command palette: a prefix chooses what is searched</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

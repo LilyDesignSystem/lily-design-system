@@ -134,6 +134,55 @@
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="command-scoped-search">
+        <h2 id="command-scoped-search">Command palette: a prefix chooses what is searched</h2>
+        <p>Uses <a href="/components/command/">command</a>. Tags: command-palette, search, scope, prefix. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Command palette: a prefix chooses what is searched markup"><code>&lt;!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
+     prefixes are the consumer&#x27;s: here &quot;&gt;&quot; for commands, &quot;@&quot; for symbols on this page, &quot;:&quot; for a line, and no prefix for
+     files. When the scope changes, the listbox is relabelled with the scope&#x27;s name and the polite status line says it
+     once (&quot;Searching symbols&quot;); typing within a scope says nothing. Filtering and the options are the consumer&#x27;s; the
+     component&#x27;s keys (arrows, Enter, Escape) are unchanged. Say what the prefixes are in visible help text, since a
+     prefix nobody knows is a prefix nobody uses. --&gt;
+&lt;div
+  class=&quot;command&quot;
+  role=&quot;search&quot;
+  aria-label=&quot;Go to anything&quot;
+&gt;
+  &lt;input
+    type=&quot;search&quot;
+    autocomplete=&quot;off&quot;
+    aria-label=&quot;Go to anything&quot;
+    aria-controls=&quot;scoped-command-listbox&quot;
+    aria-describedby=&quot;scoped-command-help&quot;
+    value=&quot;@total&quot;
+  /&gt;
+  &lt;p id=&quot;scoped-command-help&quot;&gt;
+    Start with &amp;gt; for commands, @ for symbols, or : for a line number.
+  &lt;/p&gt;
+  &lt;div
+    role=&quot;listbox&quot;
+    id=&quot;scoped-command-listbox&quot;
+    aria-label=&quot;Symbols&quot;
+  &gt;
+    &lt;div
+      role=&quot;option&quot;
+      aria-selected=&quot;false&quot;
+    &gt;
+      budgetTotal
+    &lt;/div&gt;
+    &lt;div
+      role=&quot;option&quot;
+      aria-selected=&quot;false&quot;
+    &gt;
+      totalByMonth
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p role=&quot;status&quot;&gt;Searching symbols&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="document-list-changed-files">
         <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
         <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>
