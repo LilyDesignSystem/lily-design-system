@@ -160,6 +160,13 @@ export type DataGridColumn = {
     headerCell?: (ctx: { column: DataGridColumn }) => DataGridNode;
     /** Cells can be edited in place: F2 or Enter on a focused cell, a double click, or the button `labels.editCell` gates. */
     editable?: boolean;
+    /**
+     * With `editable` and the text editor: a printable key on a focused cell opens the editor with that key as its
+     * draft, as a spreadsheet does, and a key an input method is composing (`isComposing`, or the key `"Process"`)
+     * opens it empty and leaves the key to the input method, so the composition lands in the field. Type-ahead is off
+     * for the column. Off by default (tasks.md P80-T3).
+     */
+    editOnType?: boolean;
     /** The editor's control. Default `"text"`; a `type` sets its own. */
     editor?:
         | "text"
@@ -1303,13 +1310,18 @@ export class DataGrid extends HTMLElement {
 
     // ---- Cell editing ----
 
-    #startEdit(entry: Entry, column: DataGridColumn): void {
+    // Set when typing opened the editor (`editOnType`), so the caret goes after the typed key instead of selecting it.
+    #openedByTyping = false;
+
+    #startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
         if (!isEditableColumn(column)) return;
         this.#editing = {
             rowId: entry.id,
             columnId: column.id,
             ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale),
+            ...(typed !== undefined ? { draft: typed } : {}),
         };
+        this.#openedByTyping = typed !== undefined;
         this.#pendingFocus = "editor";
         this.#render();
     }
@@ -1578,6 +1590,24 @@ export class DataGrid extends HTMLElement {
             event.preventDefault();
             this.#stepHistory(historyAction);
             return;
+        }
+        // `editOnType` (P80-T3): a printable key opens the editor with that key as the draft, and a key an input method is
+        // composing opens it empty and is left to the input method, so the composition lands in the field.
+        if (target === cell && cell.closest(".data-table-body")) {
+            const entry = this.#pageEntries[Number(cell.dataset.row)];
+            const column = this.#visible[Number(cell.dataset.col) - colOffset];
+            const composing = event.isComposing || event.key === "Process";
+            if (
+                entry &&
+                column?.editOnType &&
+                isEditableColumn(column) &&
+                (column.editor ?? "text") === "text" &&
+                (composing || isTypeaheadKey(event))
+            ) {
+                if (!composing) event.preventDefault();
+                this.#startEdit(entry, column, composing ? "" : event.key);
+                return;
+            }
         }
         // Type-ahead in the focused column: letters typed in quick succession move to the next row whose cell text starts with them.
         if (isTypeaheadKey(event) && target === cell && activeRow >= 0) {
@@ -2194,7 +2224,16 @@ export class DataGrid extends HTMLElement {
                 ".data-grid-cell-editor, .data-grid-zoned-editor input",
             );
             editor?.focus();
-            if (editor instanceof HTMLInputElement && editor.type === "text") editor.select();
+            // Opened by typing (`editOnType`): the caret goes after the typed key instead of selecting it.
+            if (
+                this.#openedByTyping &&
+                editor instanceof HTMLInputElement &&
+                editor.type === "text"
+            ) {
+                editor.setSelectionRange(editor.value.length, editor.value.length);
+            } else if (editor instanceof HTMLInputElement && editor.type === "text")
+                editor.select();
+            this.#openedByTyping = false;
         } else if (pending === "search") {
             const search = this.#rootEl.querySelector<HTMLInputElement>(".data-grid-search");
             if (search) {
