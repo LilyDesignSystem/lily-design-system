@@ -4,18 +4,23 @@
     SortableListItem component
     one item in a sortable list, with move up and move down buttons
 
-    Each button raises OnMoveUp or OnMoveDown; the consumer reorders its list (with @key, so this item's element is
+    Each button raises OnMoveUp or OnMoveDown (and, when MoveFirstLabel and MoveLastLabel are given, two more buttons
+    raise OnMoveFirst and OnMoveLast); the consumer reorders its list (with @key, so this item's element is
     kept). The pressed button gets focus back after the re-render. At an end (First, Last) the button is
     aria-disabled="true", keeps focus and does nothing. Unmatched attributes spread onto the <li>.
 *@
 
-<li class="@($"sortable-list-item {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent<button @ref="_up" type="button" class="sortable-list-item-up" aria-label="@MoveUpLabel" aria-disabled="@(First ? "true" : null)" @onclick="MoveUpAsync">@MoveUpLabel</button><button @ref="_down" type="button" class="sortable-list-item-down" aria-label="@MoveDownLabel" aria-disabled="@(Last ? "true" : null)" @onclick="MoveDownAsync">@MoveDownLabel</button></li>
+<li class="@($"sortable-list-item {CssClass}".Trim())" @attributes="AdditionalAttributes">@ChildContent@if (!string.IsNullOrEmpty(MoveFirstLabel)){<button @ref="_first" type="button" class="sortable-list-item-first" aria-label="@MoveFirstLabel" aria-disabled="@(First ? "true" : null)" @onclick="MoveFirstAsync">@MoveFirstLabel</button>}<button @ref="_up" type="button" class="sortable-list-item-up" aria-label="@MoveUpLabel" aria-disabled="@(First ? "true" : null)" @onclick="MoveUpAsync">@MoveUpLabel</button><button @ref="_down" type="button" class="sortable-list-item-down" aria-label="@MoveDownLabel" aria-disabled="@(Last ? "true" : null)" @onclick="MoveDownAsync">@MoveDownLabel</button>@if (!string.IsNullOrEmpty(MoveLastLabel)){<button @ref="_last" type="button" class="sortable-list-item-last" aria-label="@MoveLastLabel" aria-disabled="@(Last ? "true" : null)" @onclick="MoveLastAsync">@MoveLastLabel</button>}</li>
 
 @code {
     /// <summary>The move-up button's name, naming the item.</summary>
     [Parameter, EditorRequired] public string MoveUpLabel { get; set; } = "";
     /// <summary>The move-down button's name, naming the item.</summary>
     [Parameter, EditorRequired] public string MoveDownLabel { get; set; } = "";
+    /// <summary>The move-to-the-top button's name, such as "Move Milk to the top"; without it there is no such button.</summary>
+    [Parameter] public string? MoveFirstLabel { get; set; }
+    /// <summary>The move-to-the-bottom button's name; without it there is no such button.</summary>
+    [Parameter] public string? MoveLastLabel { get; set; }
     /// <summary>The item is first: move up is aria-disabled.</summary>
     [Parameter] public bool First { get; set; }
     /// <summary>The item is last: move down is aria-disabled.</summary>
@@ -24,33 +29,37 @@
     [Parameter] public EventCallback OnMoveUp { get; set; }
     /// <summary>Move the item down in the consumer's list.</summary>
     [Parameter] public EventCallback OnMoveDown { get; set; }
+    /// <summary>Move the item to the top of the consumer's list.</summary>
+    [Parameter] public EventCallback OnMoveFirst { get; set; }
+    /// <summary>Move the item to the bottom of the consumer's list.</summary>
+    [Parameter] public EventCallback OnMoveLast { get; set; }
     /// <summary>The item's content.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    private ElementReference _first;
     private ElementReference _up;
     private ElementReference _down;
-    private bool? _refocusUp;
+    private ElementReference _last;
+    private ElementReference? _refocus;
 
-    private async Task MoveUpAsync()
-    {
-        if (First) return;
-        _refocusUp = true;
-        await OnMoveUp.InvokeAsync();
-    }
+    private Task MoveFirstAsync() => MoveAsync(First, () => _first, OnMoveFirst);
+    private Task MoveUpAsync() => MoveAsync(First, () => _up, OnMoveUp);
+    private Task MoveDownAsync() => MoveAsync(Last, () => _down, OnMoveDown);
+    private Task MoveLastAsync() => MoveAsync(Last, () => _last, OnMoveLast);
 
-    private async Task MoveDownAsync()
+    private async Task MoveAsync(bool end, Func<ElementReference> button, EventCallback report)
     {
-        if (Last) return;
-        _refocusUp = false;
-        await OnMoveDown.InvokeAsync();
+        if (end) return;
+        _refocus = button();
+        await report.InvokeAsync();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_refocusUp is not { } up) return;
-        _refocusUp = null;
-        await (up ? _up : _down).FocusAsync();
+        if (_refocus is not { } button) return;
+        _refocus = null;
+        await button.FocusAsync();
     }
 }

@@ -5,7 +5,19 @@
         mode = "list",
         onMoveUp = undefined,
         onMoveDown = undefined,
-    }: { mode?: string; onMoveUp?: () => void; onMoveDown?: () => void } = $props();
+        onMoveFirst = undefined,
+        onMoveLast = undefined,
+        moveFirstLabel = undefined,
+        moveLastLabel = undefined,
+    }: {
+        mode?: string;
+        onMoveUp?: () => void;
+        onMoveDown?: () => void;
+        onMoveFirst?: () => void;
+        onMoveLast?: () => void;
+        moveFirstLabel?: string;
+        moveLastLabel?: string;
+    } = $props();
 </script>
 
 {#if mode === "list"}
@@ -29,8 +41,12 @@
             moveDownLabel="Move Milk down"
             first={mode === "ends"}
             last={mode === "ends"}
+            {moveFirstLabel}
+            {moveLastLabel}
             {onMoveUp}
-            {onMoveDown}>Milk</SortableListItem
+            {onMoveDown}
+            {onMoveFirst}
+            {onMoveLast}>Milk</SortableListItem
         >
     </ul>
 {/if}

@@ -31,7 +31,7 @@ ${item("Eggs", false, true)}
         tag: "li",
         keyboard:
             "Tab to the move buttons; Enter or Space moves the item one place (the enclosing sortable-list moves it)",
-        aria: 'each move button names its item; at an end the button is aria-disabled="true"',
+        aria: 'each move button names its item; at an end the button is aria-disabled="true". Optional: a .sortable-list-item-first button before up and a .sortable-list-item-last button after down move the item to the top or the bottom',
         markup: `<ol class="sortable-list" aria-label="Your priorities">
 ${item("Milk", true, true)}
 </ol>`,

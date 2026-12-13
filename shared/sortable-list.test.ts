@@ -84,6 +84,57 @@ describe("attach", () => {
     });
 });
 
+describe("move to the top and the bottom (P77-T3)", () => {
+    const full = (name: string) =>
+        `<li class="sortable-list-item">${name} <button type="button" class="sortable-list-item-first">Move ${name} to the top</button><button type="button" class="sortable-list-item-up">Move ${name} up</button><button type="button" class="sortable-list-item-down">Move ${name} down</button><button type="button" class="sortable-list-item-last">Move ${name} to the bottom</button></li>`;
+    const four = () =>
+        `<ol class="sortable-list">${full("A")}${full("B")}${full("C")}${full("D")}</ol>`;
+
+    test("first and last are aria-disabled at the ends, like up and down", () => {
+        document.body.innerHTML = four();
+        attach(document.querySelector("ol")!);
+        expect(button("Move A to the top").getAttribute("aria-disabled")).toBe("true");
+        expect(button("Move A to the bottom").hasAttribute("aria-disabled")).toBe(false);
+        expect(button("Move D to the bottom").getAttribute("aria-disabled")).toBe("true");
+        expect(button("Move D to the top").hasAttribute("aria-disabled")).toBe(false);
+    });
+
+    test("moves an item to the top and to the bottom, keeping the others' order and the pressed button's focus", () => {
+        document.body.innerHTML = four();
+        const list = document.querySelector("ol")!;
+        const moves: string[] = [];
+        attach(list, { onMove: (m) => moves.push(`${m.from}>${m.to}`) });
+        const top = button("Move C to the top");
+        top.focus();
+        top.click();
+        expect(order()).toEqual(["C", "A", "B", "D"]);
+        expect(document.activeElement).toBe(top);
+        expect(top.getAttribute("aria-disabled")).toBe("true");
+        const bottom = button("Move A to the bottom");
+        bottom.focus();
+        bottom.click();
+        expect(order()).toEqual(["C", "B", "D", "A"]);
+        expect(document.activeElement).toBe(bottom);
+        expect(bottom.getAttribute("aria-disabled")).toBe("true");
+        expect(moves).toEqual(["2>0", "1>3"]);
+    });
+
+    test("a first or last button already at its end does nothing, even with aria-disabled removed", () => {
+        document.body.innerHTML = four();
+        const list = document.querySelector("ol")!;
+        const onMove = vi.fn();
+        attach(list, { onMove });
+        const top = button("Move A to the top");
+        top.removeAttribute("aria-disabled");
+        top.click();
+        const bottom = button("Move D to the bottom");
+        bottom.removeAttribute("aria-disabled");
+        bottom.click();
+        expect(onMove).not.toHaveBeenCalled();
+        expect(order()).toEqual(["A", "B", "C", "D"]);
+    });
+});
+
 describe("autoInit", () => {
     test("wires every list under the root, the document by default", () => {
         document.body.innerHTML = markup() + markup();

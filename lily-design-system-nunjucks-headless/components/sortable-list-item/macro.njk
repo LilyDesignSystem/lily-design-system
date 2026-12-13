@@ -7,6 +7,8 @@
   Params:
     moveUpLabel    string   Required. The move-up button's name, naming the item.
     moveDownLabel  string   Required. The move-down button's name.
+    moveFirstLabel string   Optional. The move-to-the-top button's name; without it there is no such button.
+    moveLastLabel  string   Optional. The move-to-the-bottom button's name; without it there is no such button.
     first          boolean  The first item: move up is aria-disabled.
     last           boolean  The last item: move down is aria-disabled.
     html / text    string   The item's content, or the caller body.
@@ -24,7 +26,13 @@
   {%- elif params.text -%}{{ params.text }}
   {%- elif caller -%}{{ caller() }}
   {%- endif %}
+  {%- if params.moveFirstLabel %}
+  <button type="button" class="sortable-list-item-first" aria-label="{{ params.moveFirstLabel }}"{% if params.first %} aria-disabled="true"{% endif %}>{{ params.moveFirstLabel }}</button>
+  {%- endif %}
   <button type="button" class="sortable-list-item-up" aria-label="{{ params.moveUpLabel }}"{% if params.first %} aria-disabled="true"{% endif %}>{{ params.moveUpLabel }}</button>
   <button type="button" class="sortable-list-item-down" aria-label="{{ params.moveDownLabel }}"{% if params.last %} aria-disabled="true"{% endif %}>{{ params.moveDownLabel }}</button>
+  {%- if params.moveLastLabel %}
+  <button type="button" class="sortable-list-item-last" aria-label="{{ params.moveLastLabel }}"{% if params.last %} aria-disabled="true"{% endif %}>{{ params.moveLastLabel }}</button>
+  {%- endif %}
 </li>
 {%- endmacro -%}

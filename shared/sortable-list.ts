@@ -2,16 +2,20 @@
 // Components one, shared by bin/sync-shared-modules. The framework catalogs report a move and the consumer reorders.
 //
 // The markup: an <ol class="sortable-list"> of <li class="sortable-list-item">, each holding a
-// .sortable-list-item-up and a .sortable-list-item-down button. A move button moves its <li> one place by moving the
-// neighbour, so the button keeps focus; the ends' buttons are aria-disabled="true" and do nothing. Each move
-// dispatches a bubbling `move` event with detail {from, to} (zero-based).
+// .sortable-list-item-up and a .sortable-list-item-down button, and optionally a .sortable-list-item-first and a
+// .sortable-list-item-last button. Up and down move the <li> one place; first and last move it to the top or the
+// bottom. The other items are moved, never the pressed one, so its button keeps focus. At an end the buttons that
+// cannot move it are aria-disabled="true" and do nothing. Each move dispatches a bubbling `move` event with detail
+// {from, to} (zero-based).
 
 export type SortableMove = { from: number; to: number };
+
+const KINDS = ["first", "up", "down", "last"] as const;
 
 const items = (list: HTMLElement) =>
     Array.from(list.children).filter((child): child is HTMLElement => child.tagName === "LI");
 
-/** Mark the first item's up button and the last item's down button aria-disabled, and clear the rest. */
+/** Mark the first item's up and first buttons and the last item's down and last buttons aria-disabled; clear the rest. */
 export function updateEnds(list: HTMLElement): void {
     const all = items(list);
     all.forEach((item, index) => {
@@ -21,8 +25,10 @@ export function updateEnds(list: HTMLElement): void {
             if (end) button.setAttribute("aria-disabled", "true");
             else button.removeAttribute("aria-disabled");
         };
+        mark("first", index === 0);
         mark("up", index === 0);
         mark("down", index === all.length - 1);
+        mark("last", index === all.length - 1);
     });
 }
 
@@ -38,19 +44,22 @@ export function attach(
     const onClick = (event: Event) => {
         const button = (event.target as Element).closest("button");
         if (!button || button.getAttribute("aria-disabled") === "true") return;
-        const up = button.classList.contains("sortable-list-item-up");
-        if (!up && !button.classList.contains("sortable-list-item-down")) return;
+        const kind = KINDS.find((name) => button.classList.contains(`sortable-list-item-${name}`));
+        if (!kind) return;
         const all = items(list);
         // Only a button directly inside one of this list's own items.
         const from = all.indexOf(button.parentElement as HTMLElement);
         if (from < 0) return;
         const item = all[from];
-        const to = up ? from - 1 : from + 1;
-        const neighbour = all[to];
-        if (!neighbour) return;
-        // Move the neighbour, not the item, so the pressed button keeps focus.
-        if (up) list.insertBefore(neighbour, item.nextSibling);
-        else list.insertBefore(neighbour, item);
+        const to = { first: 0, up: from - 1, down: from + 1, last: all.length - 1 }[kind];
+        if (to === from || !all[to]) return;
+        // Move the items in between, not the item, so the pressed button keeps focus.
+        if (to < from) {
+            const after = item.nextSibling;
+            for (const other of all.slice(to, from)) list.insertBefore(other, after);
+        } else {
+            for (const other of all.slice(from + 1, to + 1)) list.insertBefore(other, item);
+        }
         updateEnds(list);
         const move = { from, to };
         options.onMove?.(move);

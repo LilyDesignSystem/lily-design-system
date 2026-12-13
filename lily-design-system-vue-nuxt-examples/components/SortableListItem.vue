@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // SortableListItem component (Vue)
 //
-// one item in a sortable list, with move up and move down buttons. Each button emits moveUp or moveDown; the consumer reorders its list. At an end the button that cannot
+// one item in a sortable list, with move up and move down buttons. Each button emits moveUp or moveDown (and, when their labels are given, moveFirst or moveLast); the consumer reorders its list. At an end the button that cannot
 // move is aria-disabled, so it keeps focus, and does nothing. See components/sortable-list-item/AGENTS.md.
 
 const props = withDefaults(
@@ -10,14 +10,23 @@ const props = withDefaults(
         moveUpLabel: string;
         /** The move-down button's name, naming the item. */
         moveDownLabel: string;
+        /** The move-to-the-top button's name, such as "Move Milk to the top"; without it there is no such button. */
+        moveFirstLabel?: string;
+        /** The move-to-the-bottom button's name; without it there is no such button. */
+        moveLastLabel?: string;
         /** The item is first: move up is aria-disabled. */
         first?: boolean;
         /** The item is last: move down is aria-disabled. */
         last?: boolean;
     }>(),
-    { first: false, last: false },
+    { moveFirstLabel: undefined, moveLastLabel: undefined, first: false, last: false },
 );
-const emit = defineEmits<{ (event: "moveUp"): void; (event: "moveDown"): void }>();
+const emit = defineEmits<{
+    (event: "moveUp"): void;
+    (event: "moveDown"): void;
+    (event: "moveFirst"): void;
+    (event: "moveLast"): void;
+}>();
 
 // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this item's <li>,
 // and Chromium then drops focus to <body>. The microtask runs straight after the framework's own update, so a repeated
@@ -30,10 +39,16 @@ function keepFocus(button: HTMLElement): void {
     setTimeout(restore, 0);
 }
 
-function move(event: MouseEvent, end: boolean, name: "moveUp" | "moveDown"): void {
+function move(
+    event: MouseEvent,
+    end: boolean,
+    name: "moveUp" | "moveDown" | "moveFirst" | "moveLast",
+): void {
     if (end) return;
     if (name === "moveUp") emit("moveUp");
-    else emit("moveDown");
+    else if (name === "moveDown") emit("moveDown");
+    else if (name === "moveFirst") emit("moveFirst");
+    else emit("moveLast");
     keepFocus(event.currentTarget as HTMLElement);
 }
 </script>
@@ -42,6 +57,16 @@ function move(event: MouseEvent, end: boolean, name: "moveUp" | "moveDown"): voi
     <!-- SortableListItem.vue -->
     <li class="sortable-list-item">
         <slot />
+        <button
+            v-if="props.moveFirstLabel"
+            type="button"
+            class="sortable-list-item-first"
+            :aria-label="props.moveFirstLabel"
+            :aria-disabled="props.first ? 'true' : undefined"
+            @click="move($event, props.first, 'moveFirst')"
+        >
+            {{ props.moveFirstLabel }}
+        </button>
         <button
             type="button"
             class="sortable-list-item-up"
@@ -59,6 +84,16 @@ function move(event: MouseEvent, end: boolean, name: "moveUp" | "moveDown"): voi
             @click="move($event, props.last, 'moveDown')"
         >
             {{ props.moveDownLabel }}
+        </button>
+        <button
+            v-if="props.moveLastLabel"
+            type="button"
+            class="sortable-list-item-last"
+            :aria-label="props.moveLastLabel"
+            :aria-disabled="props.last ? 'true' : undefined"
+            @click="move($event, props.last, 'moveLast')"
+        >
+            {{ props.moveLastLabel }}
         </button>
     </li>
 </template>

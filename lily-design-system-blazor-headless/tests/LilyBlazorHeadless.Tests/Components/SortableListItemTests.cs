@@ -11,8 +11,12 @@ public class SortableListItemTests : TestContext
 
     public SortableListItemTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
-    private IRenderedComponent<SortableListItem> Item(bool first = false, bool last = false) =>
+    private IRenderedComponent<SortableListItem> Item(bool first = false, bool last = false, bool toEnds = false) =>
         RenderComponent<SortableListItem>(p => p
+            .Add(x => x.MoveFirstLabel, toEnds ? "Move Milk to the top" : null)
+            .Add(x => x.MoveLastLabel, toEnds ? "Move Milk to the bottom" : null)
+            .Add(x => x.OnMoveFirst, EventCallback.Factory.Create(this, () => _log.Add("first")))
+            .Add(x => x.OnMoveLast, EventCallback.Factory.Create(this, () => _log.Add("last")))
             .Add(x => x.MoveUpLabel, "Move Milk up")
             .Add(x => x.MoveDownLabel, "Move Milk down")
             .Add(x => x.First, first)
@@ -33,6 +37,33 @@ public class SortableListItemTests : TestContext
         Assert.Equal("Move Milk up", cut.Find(".sortable-list-item-up").GetAttribute("aria-label"));
         Assert.Equal("Move Milk down", cut.Find(".sortable-list-item-down").TextContent);
         Assert.False(cut.Find(".sortable-list-item-up").HasAttribute("aria-disabled"));
+        Assert.Equal(2, cut.FindAll("button").Count);
+    }
+
+    [Fact]
+    public void Move_to_the_top_and_the_bottom_are_two_more_buttons_that_report_and_take_focus_back()
+    {
+        var cut = Item(toEnds: true);
+        Assert.Equal(
+            new[] { "sortable-list-item-first", "sortable-list-item-up", "sortable-list-item-down", "sortable-list-item-last" },
+            cut.FindAll("button").Select(b => b.ClassName));
+        Assert.Equal("Move Milk to the top", cut.Find(".sortable-list-item-first").GetAttribute("aria-label"));
+        cut.Find(".sortable-list-item-first").Click();
+        cut.Find(".sortable-list-item-last").Click();
+        Assert.Equal(new[] { "first", "last" }, _log);
+        Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "Blazor._internal.domWrapper.focus"));
+    }
+
+    [Fact]
+    public void At_the_ends_move_to_the_top_and_the_bottom_are_aria_disabled_and_do_nothing()
+    {
+        var cut = Item(first: true, last: true, toEnds: true);
+        Assert.Equal("true", cut.Find(".sortable-list-item-first").GetAttribute("aria-disabled"));
+        Assert.Equal("true", cut.Find(".sortable-list-item-last").GetAttribute("aria-disabled"));
+        cut.Find(".sortable-list-item-first").Click();
+        cut.Find(".sortable-list-item-last").Click();
+        Assert.Empty(_log);
+        Assert.Empty(JSInterop.Invocations);
     }
 
     [Fact]

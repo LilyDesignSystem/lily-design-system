@@ -67,6 +67,8 @@ name.
 "One place at a time" is a known limitation of Lily's item: moving the tenth item to the top takes nine presses. The
 library's `Home` and `End` move an item to the first and the last place.
 
+Update 2026-12-13 (tasks.md P77-T3): the item now takes optional `moveFirstLabel` and `moveLastLabel`, which add move to the top and move to the bottom buttons in every catalog, `aria-disabled` at the ends, with focus kept on the pressed button.
+
 - **Deliverable:** optional `moveFirstLabel` and `moveLastLabel` props that add "Move to top" and "Move to bottom"
   buttons, aria-disabled at the ends like the others, in every catalog. Not keyboard shortcuts on the existing buttons,
   which nobody can discover.

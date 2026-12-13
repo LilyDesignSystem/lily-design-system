@@ -11,6 +11,8 @@ one item in a sortable list, with move up and move down buttons
 
 - `moveUpLabel`: string (required) -- the move-up button's name, naming the item, such as "Move Milk up"
 - `moveDownLabel`: string (required) -- the move-down button's name, such as "Move Milk down"
+- `moveFirstLabel`: string (optional) -- the move-to-the-top button's name, such as "Move Milk to the top"; without it there is no such button (`sortable-list-item-first`, before move up)
+- `moveLastLabel`: string (optional) -- the move-to-the-bottom button's name; without it there is no such button (`sortable-list-item-last`, after move down)
 - `first`: boolean (default: false) -- the item is first, so its move-up button is `aria-disabled`
 - `last`: boolean (default: false) -- the item is last, so its move-down button is `aria-disabled`
 - `onMoveUp`, `onMoveDown`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)

@@ -25,6 +25,47 @@ describe("SortableListItem", () => {
         expect(button("Move Milk up").className).toBe("sortable-list-item-up");
         expect(button("Move Milk down").className).toBe("sortable-list-item-down");
         expect(button("Move Milk up").hasAttribute("aria-disabled")).toBe(false);
+        expect(li.querySelectorAll("button")).toHaveLength(2);
+    });
+
+    const ends = {
+        moveFirstLabel: "Move Milk to the top",
+        moveLastLabel: "Move Milk to the bottom",
+    };
+
+    test("move to the top and the bottom: two more buttons around up and down, reporting and keeping focus (P77-T3)", async () => {
+        const onMoveFirst = vi.fn();
+        const onMoveLast = vi.fn();
+        render(Harness, { props: { mode: "item", ...ends, onMoveFirst, onMoveLast } });
+        const li = screen.getByRole("listitem");
+        expect(Array.from(li.querySelectorAll("button"), (b) => b.className)).toEqual([
+            "sortable-list-item-first",
+            "sortable-list-item-up",
+            "sortable-list-item-down",
+            "sortable-list-item-last",
+        ]);
+        const top = button("Move Milk to the top");
+        top.focus();
+        await fireEvent.click(top);
+        expect(onMoveFirst).toHaveBeenCalledTimes(1);
+        await vi.waitFor(() => expect(document.activeElement).toBe(top));
+        await fireEvent.click(button("Move Milk to the bottom"));
+        expect(onMoveLast).toHaveBeenCalledTimes(1);
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(button("Move Milk to the bottom")),
+        );
+    });
+
+    test("at the ends move to the top and the bottom are aria-disabled and do nothing (P77-T3)", async () => {
+        const onMoveFirst = vi.fn();
+        const onMoveLast = vi.fn();
+        render(Harness, { props: { mode: "ends", ...ends, onMoveFirst, onMoveLast } });
+        expect(button("Move Milk to the top").getAttribute("aria-disabled")).toBe("true");
+        expect(button("Move Milk to the bottom").getAttribute("aria-disabled")).toBe("true");
+        await fireEvent.click(button("Move Milk to the top"));
+        await fireEvent.click(button("Move Milk to the bottom"));
+        expect(onMoveFirst).not.toHaveBeenCalled();
+        expect(onMoveLast).not.toHaveBeenCalled();
     });
 
     test("each button reports its move and keeps focus", async () => {

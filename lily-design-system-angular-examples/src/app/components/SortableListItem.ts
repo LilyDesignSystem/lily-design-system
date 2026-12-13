@@ -11,7 +11,13 @@ import { ChangeDetectionStrategy, Component, input, output } from "@angular/core
 @Component({
     selector: "li[lily-sortable-list-item]",
     standalone: true,
-    template: `<ng-content /><button
+    template: `<ng-content />@if (moveFirstLabel()) {<button
+            type="button"
+            class="sortable-list-item-first"
+            [attr.aria-label]="moveFirstLabel()"
+            [attr.aria-disabled]="first() ? 'true' : null"
+            (click)="move($event, first(), 'first')"
+        >{{ moveFirstLabel() }}</button>}<button
             type="button"
             class="sortable-list-item-up"
             [attr.aria-label]="moveUpLabel()"
@@ -23,7 +29,13 @@ import { ChangeDetectionStrategy, Component, input, output } from "@angular/core
             [attr.aria-label]="moveDownLabel()"
             [attr.aria-disabled]="last() ? 'true' : null"
             (click)="move($event, last(), 'down')"
-        >{{ moveDownLabel() }}</button>`,
+        >{{ moveDownLabel() }}</button>@if (moveLastLabel()) {<button
+            type="button"
+            class="sortable-list-item-last"
+            [attr.aria-label]="moveLastLabel()"
+            [attr.aria-disabled]="last() ? 'true' : null"
+            (click)="move($event, last(), 'last')"
+        >{{ moveLastLabel() }}</button>}`,
     host: { "[class]": '"sortable-list-item " + className()' },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -33,6 +45,10 @@ export class SortableListItem {
     readonly moveUpLabel = input<string>("");
     /** The move-down button's name, naming the item. */
     readonly moveDownLabel = input<string>("");
+    /** The move-to-the-top button's name, such as "Move Milk to the top"; without it there is no such button. */
+    readonly moveFirstLabel = input<string>("");
+    /** The move-to-the-bottom button's name; without it there is no such button. */
+    readonly moveLastLabel = input<string>("");
     /** The item is first: move up is aria-disabled. */
     readonly first = input<boolean>(false);
     /** The item is last: move down is aria-disabled. */
@@ -41,11 +57,21 @@ export class SortableListItem {
     readonly moveUp = output<void>();
     /** Move the item down in the consumer's list. */
     readonly moveDown = output<void>();
+    /** Move the item to the top of the consumer's list. */
+    readonly moveFirst = output<void>();
+    /** Move the item to the bottom of the consumer's list. */
+    readonly moveLast = output<void>();
 
-    protected move(event: MouseEvent, end: boolean, direction: "up" | "down"): void {
+    protected move(
+        event: MouseEvent,
+        end: boolean,
+        direction: "up" | "down" | "first" | "last",
+    ): void {
         if (end) return;
         if (direction === "up") this.moveUp.emit();
-        else this.moveDown.emit();
+        else if (direction === "down") this.moveDown.emit();
+        else if (direction === "first") this.moveFirst.emit();
+        else this.moveLast.emit();
         // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this
         // item's <li>, and Chromium then drops focus to <body>. The microtask runs straight after a synchronous
         // update, so a repeated key press never lands on <body>; the timer covers a render that is scheduled later.

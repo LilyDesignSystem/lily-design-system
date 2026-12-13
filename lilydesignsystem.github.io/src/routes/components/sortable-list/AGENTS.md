@@ -48,7 +48,7 @@
 - Not yet checked with a screen reader.
 - No dragging: a consumer can add pointer dragging on top, as long as the buttons stay.
 - The new position is not announced by the component; pair it with `status` and say it in the consumer's language (WCAG 4.1.3).
-- One place at a time: moving an item to the top of a long list takes a press per place.
+- Without `moveFirstLabel` and `moveLastLabel`, moving an item to the top of a long list takes a press per place; give both for a long list.
 
 ### Disabled controls
 

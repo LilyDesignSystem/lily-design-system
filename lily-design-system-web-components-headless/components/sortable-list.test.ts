@@ -77,6 +77,38 @@ describe("SortableList", () => {
         ]);
     });
 
+    test("move to the top and the bottom: optional buttons around up and down that move the item to an end, keeping focus (P77-T3)", async () => {
+        const full = (name: string) =>
+            `<lily-sortable-list-item move-up-label="Move ${name} up" move-down-label="Move ${name} down" move-first-label="Move ${name} to the top" move-last-label="Move ${name} to the bottom">${name}</lily-sortable-list-item>`;
+        document.body.innerHTML = `<lily-sortable-list label="Priorities">${full("Milk")}${full("Eggs")}${item("Bread")}</lily-sortable-list>`;
+        const button = (name: string) =>
+            [...document.querySelectorAll("button")].find((b) => b.textContent === name)!;
+        const order = () =>
+            [...document.querySelectorAll("li")].map((li) => li.firstChild!.textContent);
+        const classes = (index: number) =>
+            [...document.querySelectorAll("li")[index].querySelectorAll("button")].map(
+                (b) => b.className,
+            );
+        expect(classes(0)).toEqual([
+            "sortable-list-item-first",
+            "sortable-list-item-up",
+            "sortable-list-item-down",
+            "sortable-list-item-last",
+        ]);
+        expect(classes(2)).toEqual(["sortable-list-item-up", "sortable-list-item-down"]);
+        await vi.waitFor(() =>
+            expect(button("Move Milk to the top").getAttribute("aria-disabled")).toBe("true"),
+        );
+        const bottom = button("Move Milk to the bottom");
+        bottom.focus();
+        bottom.click();
+        expect(order()).toEqual(["Eggs", "Bread", "Milk"]);
+        expect(document.activeElement).toBe(bottom);
+        expect(bottom.getAttribute("aria-disabled")).toBe("true");
+        button("Move Milk to the top").click();
+        expect(order()).toEqual(["Milk", "Eggs", "Bread"]);
+    });
+
     test("an attribute change before connecting does nothing", () => {
         const host = document.createElement("lily-sortable-list");
         expect(() => host.setAttribute("label", "Early")).not.toThrow();

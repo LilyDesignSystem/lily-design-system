@@ -3546,7 +3546,8 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       with unchanged titles, shards of 1,032 and 1,031 whose union is the full list. The 25 sweep tests pass in Chromium
       (3.5 min). Remaining: five CI runs compared with the single-job baseline (35 min 34 s in docs/ci-job-durations.md).
       Runs so far (2 of 5, 2026-12-13): bf4e8a4e0 shard 1 17 min 17 s, shard 2 16 min 9 s; cc2cdba98 shard 1 15 min 44 s,
-      shard 2 16 min 25 s. Both shards passed both times, within a minute of each other.
+      shard 2 16 min 25 s; b7c29452b (the first all-green run) shard 1 11 min 40 s, shard 2 16 min 6 s. The shards passed
+      every time; consumer smoke (15 min 53 s) is now as long as the longer shard.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
       Measured 2026-12-13, run 49052057170: with the Eleventy job in two shards (about 16 min each), consumer smoke
@@ -3788,8 +3789,12 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       Verify: the example-app spec reads the status after a move.
       Progress 2026-12-10: the SvelteKit `/sortable-priorities` page pairs the list with a polite status line and its spec
       reads it. Left: the component docs, the other apps and the label packs.
-- [ ] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
+- [x] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
       at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
+      Done 2026-12-13: `sortable-list-item-first` before move up and `sortable-list-item-last` after move down, each only
+      when its label is given (Svelte, React, Vue, Solid, Angular, Blazor, Web Components, Nunjucks; HTML and Alpine write
+      the buttons in their markup). The shared mover moves the other items, not the pressed one, so focus stays put; tests
+      in the shared module and all eight rendering catalogs, two of which fail against the old Svelte item.
 - [ ] **P77-T4 Controls inside an item.** A demo with a text field and a "Remove" button in each item; specify focus after a
       remove in `components/sortable-list-item/AGENTS.md`. Verify: an example-app test types in the field and removes an item
       by keyboard.
