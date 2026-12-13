@@ -32,6 +32,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
     cellKey,
@@ -670,6 +671,19 @@ export function KanbanBoard(props: Props) {
     function announce(message: string | undefined): void {
         if (message) setStatusMessage(message);
     }
+
+    // Moving a card by touch (P81-T1, spec §16): native drag and drop does not start from a touch on most phones, and a
+    // phone has no keyboard for Enter on the cell, so the Move button is the touch way to move a card. A board that can
+    // move cards must name it.
+    untrack(() => {
+        if (!p.readonly)
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.moveButton",
+                p.labels.moveButton,
+                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set labels.moveButton, or set readonly.",
+            );
+    });
 
     // Announce how many cards match after the search changes (not on the first render).
     const searchAnnouncedRef = { current: false };

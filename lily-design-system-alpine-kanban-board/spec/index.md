@@ -32,6 +32,14 @@ Typed card fields and inline editing, column reorder (Alt+Shift+Arrow), card sel
 - [x] Tests were checked by breaking the code (WIP strictness, same-column move, drop-target cue, right-to-left, Escape).
 - [ ] The not-built list above.
 
+## Moving a card by touch (P81-T1, 2026-12-13)
+
+Decision (shared with the Svelte package, its spec §16): **the Move button is the touch path, so a board that can move
+cards must name it** with `labels.moveButton`. Native HTML5 drag and drop does not start from a touch in most phone
+browsers, and a phone has no keyboard for Enter or Space on a card's cell, so without the button a touch-screen user
+cannot move a card at all (WCAG 2.5.7). A long-press pointer drag was not built. This package has no development-warning
+channel, so the rule is documented here and in the usage docs rather than warned at run time.
+
 ## Related topics
 
 [helpers](../../spec/helpers/index.md), [Alpine headless](../../lily-design-system-alpine-headless/spec/index.md).

@@ -282,6 +282,7 @@ import {
     toClipboardText,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
     cellKey,
@@ -613,6 +614,23 @@ function resolveCardLabel(card: KanbanCard): string {
 function announce(message: string | undefined): void {
     if (message) statusMessage.value = message;
 }
+
+// Moving a card by touch (P81-T1, spec §16): native drag and drop does not start from a touch on most phones, and a
+// phone has no keyboard for Enter on the cell, so the Move button is the touch way to move a card. A board that can
+// move cards must name it.
+watch(
+    () => [props.readonly, props.labels?.moveButton] as const,
+    ([isReadonly, moveButton]) => {
+        if (!isReadonly)
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.moveButton",
+                moveButton,
+                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set labels.moveButton, or set readonly.",
+            );
+    },
+    { immediate: true },
+);
 
 // Announce how many cards match after the search changes (not on the first render).
 watch(search, () => {

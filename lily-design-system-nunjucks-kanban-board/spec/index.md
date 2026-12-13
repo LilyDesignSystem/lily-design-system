@@ -342,3 +342,11 @@ Tests §8.95–§8.108. The data grid's cell types and export, applied to cards.
 - Added field `validate` (the editor stays open with `aria-invalid`; `labels.editRefused` announces the reason) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) reported through `onFieldEdit` and the `fieldedit` event; `labels.fieldUndoAnnouncement` / `fieldRedoAnnouncement`.
 - Added a live drop cue: a card dragged over a cell its `canMove`, `allowedColumns` or strict WIP limit would refuse puts `data-drop-blocked` on the cell (not `data-drop-target`) and the browser shows its not-allowed cursor.
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter.
+
+## Moving a card by touch (P81-T1, 2026-12-13)
+
+Decision (shared with the Svelte package, its spec §16): **the Move button is the touch path, so a board that can move
+cards must name it** with `labels.moveButton`. Native HTML5 drag and drop does not start from a touch in most phone
+browsers, and a phone has no keyboard for Enter or Space on a card's cell, so without the button a touch-screen user
+cannot move a card at all (WCAG 2.5.7). A long-press pointer drag was not built. This package has no development-warning
+channel, so the rule is documented here and in the usage docs rather than warned at run time.

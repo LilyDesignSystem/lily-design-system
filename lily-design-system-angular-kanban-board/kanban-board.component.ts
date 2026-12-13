@@ -39,6 +39,7 @@ import {
     type ExportFormat,
 } from "./export-data";
 import { highlightSegments } from "./search-text";
+import { warnMissingProp } from "./dev-warning";
 import {
     applyOptimistic,
     cellKey,
@@ -1101,6 +1102,19 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
 
     /** Announce how many cards match after the search changes (not on the first run). */
     private searchAnnounced = false;
+    // Moving a card by touch (P81-T1, spec §16): native drag and drop does not start from a touch on most phones, and a
+    // phone has no keyboard for Enter on the cell, so the Move button is the touch way to move a card. A board that can
+    // move cards must name it.
+    private readonly moveButtonWarning = effect(() => {
+        if (!this.readonly())
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.moveButton",
+                this.labels().moveButton,
+                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set labels.moveButton, or set readonly.",
+            );
+    });
+
     private readonly searchAnnouncement = effect(() => {
         this.search();
         const matched = [...this.shownByColumn().values()].reduce((n, list) => n + list.length, 0);

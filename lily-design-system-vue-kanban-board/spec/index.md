@@ -329,3 +329,17 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Every label is overridable.** All visible and spoken text is in `labels` (`emptyColumn`, `addCard`, `collapseColumn`, `laneCount`, the announcements and the rest); the only literal in the markup is the decorative `+` glyph of the add-card button, which has its accessible name from `labels.addCard`. A complete Chinese bundle is tested to leave no English in the DOM.
 - **Right-to-left.** The horizontal arrows are visual: in a right-to-left layout ArrowLeft goes to the next column, and Alt+ArrowLeft/Right (move the card) and Alt+Shift+ArrowLeft/Right (move the column) follow the arrow. Vertical keys, Home, End and the page keys are unchanged. `isRtl` / `logicalKey` are exported.
 - Tests §8.137–§8.148.
+
+## Moving a card by touch (P81-T1, 2026-12-13)
+
+Decision (shared with the Svelte package, its spec §16): **the Move button is the touch path, and a board that can move
+cards must name it.** Native HTML5 drag and drop does not start from a touch in most phone browsers, and a phone has no
+keyboard for Enter or Space on a card's cell, so without `labels.moveButton` a touch-screen user cannot move a card at
+all (WCAG 2.5.7). A long-press pointer drag was not built: it would fight the page's scrolling and text selection and
+still need the button for anyone who cannot hold a press steady.
+
+- A board that is not `readonly` and has no `labels.moveButton` prints one development warning,
+  `[Lily] KanbanBoard has no labels.moveButton. …`, naming the touch problem and the two ways out. Silent in production
+  and with `globalThis.lilyWarnings = false` (`dev-warning.ts`, shared).
+- A `readonly` board, or one with `labels.moveButton`, does not warn.
+- Tests: `move-by-touch.test.ts`; without the check, the warning test fails.

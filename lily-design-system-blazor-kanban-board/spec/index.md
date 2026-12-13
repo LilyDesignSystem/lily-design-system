@@ -304,3 +304,11 @@ The data grid's cell types and export, applied to cards; ported from the Svelte 
 - Added PageUp / PageDown, type-ahead on card titles in the focused column, and right-to-left arrow keys through the `Direction` parameter (Blazor cannot read the DOM's `dir` without JS interop, so the consumer says). Movement uses the new public `GridMotion` from the data-grid package.
 - Added field `Validate` messages (`Labels.EditRefused`, `aria-invalid` on the open editor, cleared when the person types) and undo / redo of field edits (Ctrl/Cmd+Z once no move is left to undo, Ctrl/Cmd+Shift+Z / Ctrl+Y) through `OnFieldEdit`, with `Labels.FieldUndoAnnouncement` / `FieldRedoAnnouncement`.
 - Added a live drop cue: the cell a dragged card is over carries `data-drop-blocked` (not `data-drop-target`) when `CanMove`, `AllowedColumns` or a strict WIP limit would refuse it. Blazor cannot conditionally cancel `dragover`, so the browser's not-allowed cursor is not shown.
+
+## Moving a card by touch (P81-T1, 2026-12-13)
+
+Decision (shared with the Svelte package, its spec §16): **the Move button is the touch path, so a board that can move
+cards must name it** with `labels.moveButton`. Native HTML5 drag and drop does not start from a touch in most phone
+browsers, and a phone has no keyboard for Enter or Space on a card's cell, so without the button a touch-screen user
+cannot move a card at all (WCAG 2.5.7). A long-press pointer drag was not built. This package has no development-warning
+channel, so the rule is documented here and in the usage docs rather than warned at run time.

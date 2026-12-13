@@ -4211,8 +4211,10 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       Progress 2026-12-13: decided (Svelte spec §16) that the Move button is the touch path: native drag does not start
       from a touch on most phones, and a long-press drag would fight scrolling and still need the button. Svelte warns in
       development when a board that is not `readonly` has no `labels.moveButton` (`dev-warning.ts` now synced into the
-      package); `move-by-touch.test.ts` (3 tests) fails without the check. Left: the same warning, test and spec section
-      in React, Solid, Vue and Angular, and the docs-only note for Web Components, HTML, Nunjucks, Alpine and Blazor.
+      package); `move-by-touch.test.ts` (3 tests) fails without the check. React, Solid, Vue and Angular the same day, the same way (a `move-by-touch` test in each,
+      each proved to fail without the check; full suites, builds and type checks pass), and the decision recorded in the
+      Web Components, HTML, Nunjucks, Alpine and Blazor specs, which have no development-warning channel. Left: the
+      touch Playwright test in the SvelteKit app (Chromium mobile and WebKit, tapping the Move button).
 - [x] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
       `reorderAnnouncement` has, in every port. Verify: a test per port reads the position after a drop on a card in
       another column.
