@@ -66,6 +66,9 @@ lily-design-system-html-css-js-examples/assets/js/pages/components-index.js
 lily-design-system-html-css-js-examples/assets/js/pages/component.js
 # Written from shared/*.ts by bin/sync-shared-modules
 lily-design-system-alpine-headless/menu-keys.js
+lily-design-system-alpine-headless/context-menu-release.js
+lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js
 lily-design-system-alpine-headless/nest-nav.js
 lily-design-system-alpine-headless/amount-text.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NestNav.razor.js

@@ -52,6 +52,10 @@ EXTRA_TARGETS = {
         "lily-design-system-solid-headless/components/context-menu-release.ts",
         "lily-design-system-angular-headless/components/context-menu-release.ts",
         "lily-design-system-web-components-headless/lib/context-menu-release.ts",
+        "lily-design-system-html-headless/components/context-menu.html",
+        "lily-design-system-alpine-headless/context-menu-release.js",
+        "lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
     ],
     "menu-keys.ts": [
         "lily-design-system-svelte-headless/components/Menu/menu-keys.ts",
@@ -650,6 +654,7 @@ EXTRA_TARGETS["tooltip-trigger.ts"] += [
 # stays one classic-script-safe file (its wdio test injects it, bin/sync vendors it into the HTML example). A region target without its
 # markers is an error, never overwritten.
 REGION_TARGETS = {
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
     "lily-design-system-html-headless/components/listbox-controller.js",
     "lily-design-system-blazor-kanban-board/KanbanBoard.razor.js",
 }

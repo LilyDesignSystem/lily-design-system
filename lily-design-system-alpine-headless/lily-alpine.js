@@ -14,6 +14,7 @@
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { nestController } from "./nest-nav.js";
 import { menuKeydown } from "./menu-keys.js";
+import { keepOpenThroughOpeningRelease } from "./context-menu-release.js";
 import { attachCropper, attachGrid, attachSplitView, attachToolbar } from "./widget-keys.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
@@ -1280,6 +1281,13 @@ export default function lily(Alpine) {
             this.$nextTick(() => this.sync());
             this.$watch("open", (value) => {
                 this.sync();
+                // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press;
+                // tasks.md P75-T1). Watched only while the menu is open.
+                this.stopReleaseWatch?.();
+                this.stopReleaseWatch =
+                    value && this.$refs.menu
+                        ? keepOpenThroughOpeningRelease(this.$refs.menu)
+                        : null;
                 if (value) this.$nextTick(() => this.items()[0]?.focus());
             });
             // Fallback only: with the Popover API the browser light-dismisses.
@@ -1291,6 +1299,7 @@ export default function lily(Alpine) {
         },
         destroy() {
             this.outside?.();
+            this.stopReleaseWatch?.();
         },
         native: popoverNative,
         sync() {

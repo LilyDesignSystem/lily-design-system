@@ -11,6 +11,16 @@
       and closes it on Escape and on a click outside it. `open: true`
       renders it shown in place, without the popover attribute.
     - The arrow keys over the items come from menu/menu.js (autoInit).
+    - A right-click on macOS fires contextmenu on the press, and in Firefox
+      and WebKit the same click's release then light-dismisses the menu
+      just shown (tasks.md P75-T1). After showPopover(), call
+      keepOpenThroughOpeningRelease(menu) from context-menu-release.js
+      (beside this macro) and call what it returns when the menu closes:
+        const stop = keepOpenThroughOpeningRelease(menu);
+        menu.addEventListener("toggle", (e) => {
+          if (e.newState === "closed") stop();
+        });
+      It undoes the close the opening press's release causes, once.
 
   Params:
     label       string   Accessible name (no default: the consumer's, in their language).

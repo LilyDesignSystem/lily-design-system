@@ -196,3 +196,36 @@ describe("ContextMenu without the Popover API", function () {
         expect(await state()).toEqual([true, false, "false"]);
     });
 });
+
+// A right-click's own release does not close the menu it opened (tasks.md P75-T1): macOS fires contextmenu on the press,
+// and in Firefox and WebKit the same click's pointerup light-dismissed the menu. The release and the toggle event the
+// browser would fire are dispatched by hand, since Chromium does not light-dismiss here.
+describe("ContextMenu and the release of the press that opened it", function () {
+    async function afterRelease(pressFirst) {
+        await browser.url("file://" + path.resolve(__dirname, "context-menu.html"));
+        return browser.execute(
+            (press) =>
+                new Promise((resolve) => {
+                    const el = document.querySelector(".context-menu");
+                    el.setAttribute("data-open", "true");
+                    setTimeout(() => {
+                        if (press) document.dispatchEvent(new Event("pointerdown"));
+                        document.dispatchEvent(new Event("pointerup"));
+                        el.dispatchEvent(
+                            Object.assign(new Event("toggle"), { newState: "closed" }),
+                        );
+                        resolve(el.getAttribute("data-open"));
+                    }, 0);
+                }),
+            pressFirst,
+        );
+    }
+
+    it("a close straight after the opening press's release is undone", async function () {
+        expect(await afterRelease(false)).toBe("true");
+    });
+
+    it("after a new press, a close stands", async function () {
+        expect(await afterRelease(true)).toBe("false");
+    });
+});

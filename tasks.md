@@ -3693,8 +3693,7 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       React; the right-click defect in the other nine catalogs' ContextMenu.
       Progress 2026-12-13: the right-click fix is `shared/context-menu-release.ts` (7 jsdom tests), copied by
       bin/sync-shared-modules into Svelte, React, Vue, Solid, Angular (an `afterRenderEffect`, so not on the server) and
-      Web Components, each wired while the menu is open and each with a test that fails without the wiring. Left: HTML
-      and Blazor, whose scripts show the menu; Nunjucks and Alpine, where the consumer's script does (to document).
+      Web Components, each wired while the menu is open and each with a test that fails without the wiring. Later: HTML (the snippet's script, the module inlined as a generated region; WebdriverIO tests), Blazor (`Popover.razor.js`, a `contextMenu` option from ContextMenu.razor; `tests/js/context-menu-release.test.mjs`) and Alpine (`lily-alpine.js` imports `context-menu-release.js`) have it too, each test failing without it; Nunjucks ships the module beside the macro and documents the call, since the consumer's script shows the menu.
 - [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return

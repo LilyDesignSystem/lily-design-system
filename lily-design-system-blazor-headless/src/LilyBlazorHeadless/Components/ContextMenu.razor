@@ -54,7 +54,7 @@
         {
             _self = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, null, new { menu = true });
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, null, new { menu = true, contextMenu = true });
             _synced = Open;
         }
         else if (_handle is not null && _synced != Open)
