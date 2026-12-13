@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is a Lily Design System subproject.
+  This is the Kotlin package for Jetpack Compose apps on Android: Gradle modules with a first slice of the catalog (lily-compose, lily-compose-themes, lily-compose-examples) on rules in lily-core.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-kotlin directory

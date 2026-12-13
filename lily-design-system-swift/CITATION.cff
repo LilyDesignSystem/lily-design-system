@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is a Lily Design System subproject.
+  This is the Swift package for SwiftUI apps on iPhone and iPad: a first slice of the catalog (LilyUI, LilyIdentifiers, LilyThemes, LilyUIExamples) on rules in LilyCore.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-swift directory

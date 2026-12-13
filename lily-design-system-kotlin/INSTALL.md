@@ -1,28 +1,28 @@
 # Install
 
-This is a Lily Design System subproject.
+This is the Kotlin package for Jetpack Compose apps on Android: Gradle modules with a first slice of the catalog (lily-compose, lily-compose-themes, lily-compose-examples) on rules in lily-core.
 
 Its source is the `lily-design-system-kotlin/` directory of the canonical Lily Design System™
 monorepo at <https://github.com/LilyDesignSystem/lily-design-system>. Issues and pull requests are handled there.
 
 Full documentation and the searchable component catalog: <https://lilydesignsystem.com/>
 
-## Run this example application
+## Install
+
+Not on Maven Central yet: build the modules from a copy of the monorepo and depend on the project, as the
+[Kotlin tutorial](https://lilydesignsystem.com/tutorials/kotlin/) shows:
+
+```kotlin
+implementation(project(":lily-compose"))
+```
+
+To build and test the modules (JDK 17 or later and the Android SDK, with `JAVA_HOME` and `ANDROID_HOME` set):
 
 ```sh
 git clone https://github.com/LilyDesignSystem/lily-design-system.git
 cd lily-design-system/lily-design-system-kotlin
-npm install
-npm run dev
+./gradlew test
 ```
-
-It ships three required routes — `/`, `/components` (the full searchable catalog),
-and `/components/{slug}` (a live demo per component) — plus composed-page
-demonstrations. The stylesheet targets Lily's kebab-case class names directly, with
-no CSS-framework dependency; the current visual reference is the NHS UK design
-system.
-
-Lily is not affiliated with or endorsed by NHS.
 
 ## License
 

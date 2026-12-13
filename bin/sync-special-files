@@ -171,6 +171,10 @@ def parts(name):
     # which is wrong for a CSS-only package.
     if name == "lily-design-system-themes":
         return None, "themes"
+    # The mobile packages: a Swift package, Kotlin Gradle modules and an Xcode app. None has a
+    # package.json, so the catch-all's "npm install / npm run dev" would be wrong for each.
+    if name in ("lily-design-system-swift", "lily-design-system-kotlin", "lily-design-system-swift-examples"):
+        return None, name[len("lily-design-system-"):]
     # A Claude Skill package (spec/agent-skills/index.md), not a
     # framework implementation: no package.json, nothing to `npm run
     # dev`, no required-routes contract. Matched by suffix, not any
@@ -222,6 +226,14 @@ def describe(name):
         return "the Lily Design System documentation website"
     if kind == "themes":
         return "the 63 reference theme stylesheets, packaged for npm"
+    if kind == "swift":
+        return ("the Swift package for SwiftUI apps on iPhone and iPad: a first slice of the catalog "
+                "(LilyUI, LilyIdentifiers, LilyThemes, LilyUIExamples) on rules in LilyCore")
+    if kind == "kotlin":
+        return ("the Kotlin package for Jetpack Compose apps on Android: Gradle modules with a first slice of the "
+                "catalog (lily-compose, lily-compose-themes, lily-compose-examples) on rules in lily-core")
+    if kind == "swift-examples":
+        return "the iOS and iPadOS example app: the searchable catalog of every LilyUI component"
     if kind == "headless":
         if name == "lily-design-system-web-components-headless":
             return (f"the {label} headless component library: its full "
@@ -550,6 +562,54 @@ It ships semantic HTML, ARIA, focus management, and keyboard behaviour — and
 **no CSS** — and every user-facing string is a prop, with no English defaults.
 Its contract is the package's own `spec/index.md`, summarised in
 [spec/helpers/index.md]({CANONICAL}/blob/main/spec/helpers/index.md).
+"""
+    elif kind == "swift":
+        body = f"""
+## Install
+
+Add the package in Xcode (File, Add Package Dependencies) or to `Package.swift`, then add the `LilyUI` product, and
+`LilyIdentifiers` for the national identifiers, to your target:
+
+```swift
+.package(url: "https://github.com/LilyDesignSystem/lily-design-system-swift.git", from: "0.1.0"),
+```
+
+That repository is a read-only export of this directory. To work on the package itself:
+
+```sh
+{clone_lines(name)}
+swift test
+```
+"""
+    elif kind == "kotlin":
+        body = f"""
+## Install
+
+Not on Maven Central yet: build the modules from a copy of the monorepo and depend on the project, as the
+[Kotlin tutorial]({DOCS}tutorials/kotlin/) shows:
+
+```kotlin
+implementation(project(":lily-compose"))
+```
+
+To build and test the modules (JDK 17 or later and the Android SDK, with `JAVA_HOME` and `ANDROID_HOME` set):
+
+```sh
+{clone_lines(name)}
+./gradlew test
+```
+"""
+    elif kind == "swift-examples":
+        body = f"""
+## Run this example application
+
+```sh
+{clone_lines(name)}
+open LilyExamples.xcodeproj
+```
+
+Run the `LilyExamples` scheme in Xcode 27 or later. The project depends on `../lily-design-system-swift` as a local
+package, so it always runs the code in this monorepo.
 """
     elif kind == "skill":
         body = f"""
