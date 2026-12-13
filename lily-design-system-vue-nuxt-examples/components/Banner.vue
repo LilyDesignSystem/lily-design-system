@@ -13,6 +13,9 @@
 //                 Semantic variant exposed as data-type.
 //   dismissible — boolean, default false. Whether the banner can be dismissed.
 //   onclose     — () => void, optional. Callback when the banner is dismissed.
+//
+// Events:
+//   close — emitted on dismiss, with the onclose callback, so @close and :onclose both work.
 //   closeLabel  — string, optional. Accessible label for the dismiss button
 //                 (e.g., "Close banner" or "Dismiss").
 //   children    — Snippet, required. The banner content.
@@ -20,15 +23,15 @@
 //
 // Syntax:
 //   <Banner>Message</Banner>
-//   <Banner dismissible closeLabel="Close" onclose={handler}>Message</Banner>
+//   <Banner dismissible close-label="Close" @close="handler">Message</Banner>
 //
 // Examples:
 //   <!-- Simple info banner -->
 //   <Banner>Important announcement here.</Banner>
 //
 //   <!-- Dismissible warning banner -->
-//   <Banner type="warning" dismissible closeLabel="Dismiss"
-//     onclose={handleDismiss}>
+//   <Banner type="warning" dismissible close-label="Dismiss"
+//     @close="handleDismiss">
 //     Your session will expire soon.
 //   </Banner>
 //
@@ -81,11 +84,14 @@ const props = withDefaults(
     },
 );
 
+const emit = defineEmits<{ close: [] }>();
+
 const visible = ref(true);
 
 function dismiss() {
     visible.value = false;
     props.onclose?.();
+    emit("close");
 }
 </script>
 

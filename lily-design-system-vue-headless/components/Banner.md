@@ -25,6 +25,10 @@ Banners may be persistent or dismissible, depending on the message's importance.
 - default slot (required) -- the banner content
 - `...restProps`: any additional HTML attributes spread onto the root `<div>` element
 
+## Events
+
+- `close` — emitted when the banner is dismissed, after the `onclose` callback. `@close` and `:onclose` both work; bind one of them.
+
 ## Usage
 
 ```vue

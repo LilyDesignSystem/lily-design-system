@@ -20,8 +20,10 @@
 //
 // Syntax:
 //   <TextInputWithSearch label="Site search" input-label="Search terms" search-label="Search"
-//       :onsearch="handleSearch" v-model="query" />
-//   (onsearch is a prop, not an emitted event: @search does not reach it.)
+//       @search="handleSearch" v-model="query" />
+//
+// Events:
+//   search — (value: string). Emitted with the onsearch callback, so @search and :onsearch both work.
 //
 // Keyboard:
 //   - Tab: Moves focus between input and search button
@@ -63,12 +65,15 @@ warnMissingName(
     useAttrs()["aria-labelledby"],
 );
 
+const emit = defineEmits<{ search: [value: string] }>();
+
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 useFormReset(modelValue, field);
 
 function handleSearch() {
     props.onsearch?.(modelValue.value);
+    emit("search", modelValue.value);
 }
 
 function handleKeydown(e: KeyboardEvent) {

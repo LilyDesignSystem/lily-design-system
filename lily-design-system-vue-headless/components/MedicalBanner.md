@@ -10,6 +10,10 @@ A headless medical banner for displaying prominent medical information messages 
 - `closeLabel` — string, optional. Accessible label for dismiss button.
 - `onclose` — () => void, optional. Callback when dismissed.
 
+## Events
+
+- `close` — emitted when the banner is dismissed, after the `onclose` callback. `@close` and `:onclose` both work; bind one of them.
+
 ## Usage
 
 ```vue

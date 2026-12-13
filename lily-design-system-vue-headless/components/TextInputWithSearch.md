@@ -23,12 +23,12 @@ A headless component that wraps a native `<input type="text">` and `<button type
   label="Site search"
   input-label="Search terms"
   search-label="Search"
-  :onsearch="handleSearch"
+  @search="handleSearch"
   v-model="query"
 />
 ```
 
-`onsearch` is a prop, not an emitted event, so bind it with `:onsearch`; `@search` does not reach it.
+The search is reported both ways: the `search` event (`@search`) and the `onsearch` prop (`:onsearch`). Bind one of them.
 
 ## Keyboard
 

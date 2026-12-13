@@ -21,6 +21,10 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 - `oncancel`: () => void (default: undefined) -- callback when editing is cancelled
 - default slot (required) -- form content (inputs, buttons, etc.)
 
+## Events
+
+- `cancel` — emitted when Escape cancels editing, after the `oncancel` callback. `@cancel` and `:oncancel` both work; bind one of them.
+
 ## Usage
 
 ```vue

@@ -13,6 +13,9 @@
 //   closeLabel — string, optional. Accessible label for dismiss button.
 //   onclose — () => void, optional. Callback when dismissed.
 //
+// Events:
+//   close — emitted on dismiss, with the onclose callback, so @close and :onclose both work.
+//
 // Syntax:
 //   <MedicalBanner label="Patient alerts">content</MedicalBanner>
 //
@@ -53,11 +56,14 @@ warnMissingName(
     useAttrs()["aria-labelledby"],
 );
 
+const emit = defineEmits<{ close: [] }>();
+
 const visible = ref(true);
 
 function dismiss() {
     visible.value = false;
     props.onclose?.();
+    emit("close");
 }
 </script>
 

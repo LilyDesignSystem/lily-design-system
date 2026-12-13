@@ -17,24 +17,27 @@ import { warnMissingName } from "./dev-warning";
 //   default slot. Form content (inputs, buttons, etc.).
 //   ...restProps — additional HTML attributes spread onto the <form> element.
 //
+// Events:
+//   cancel — emitted on Escape, with the oncancel callback, so @cancel and :oncancel both work.
+//
 // Syntax:
-//   <EditableForm label="Edit profile" v-model:editing onsubmit={save}>
+//   <EditableForm label="Edit profile" v-model:editing="editing" :onsubmit="save">
 //     <input name="name" />
 //     <button type="submit">Save</button>
 //   </EditableForm>
 //
 // Examples:
 //   <!-- Basic editable form -->
-//   <EditableForm label="Edit profile" v-model:editing onsubmit={save}>
-//     <input name="name" value={name} />
+//   <EditableForm label="Edit profile" v-model:editing="editing" :onsubmit="save">
+//     <input name="name" v-model="name" />
 //     <button type="submit">Save</button>
 //   </EditableForm>
 //
 //   <!-- With cancel callback and cancel button -->
-//   <EditableForm label="Rename item" v-model:editing onsubmit={rename} oncancel={revert}>
-//     <input name="title" value={title} />
+//   <EditableForm label="Rename item" v-model:editing="editing" :onsubmit="rename" @cancel="revert">
+//     <input name="title" v-model="title" />
 //     <button type="submit">OK</button>
-//     <button type="button" onclick={() => editing = false}>Cancel</button>
+//     <button type="button" @click="editing = false">Cancel</button>
 //   </EditableForm>
 //
 // Keyboard:
@@ -74,6 +77,8 @@ warnMissingName(
     useAttrs()["aria-labelledby"],
 );
 
+const emit = defineEmits<{ cancel: [] }>();
+
 const editing = defineModel<boolean>("editing", { default: false });
 
 function handleSubmit(event: SubmitEvent) {
@@ -87,6 +92,7 @@ function handleKeydown(event: KeyboardEvent) {
         event.preventDefault();
         editing.value = false;
         props.oncancel?.();
+        emit("cancel");
     }
 }
 </script>
