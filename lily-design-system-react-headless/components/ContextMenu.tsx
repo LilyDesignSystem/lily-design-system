@@ -92,6 +92,12 @@ export default function ContextMenu({
     // onChange. Positioning at the pointer stays the consumer's CSS.
     usePopoverState(menuRef, open, onChange);
 
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    function onMenuClick(event: React.MouseEvent) {
+        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        if (item && item.getAttribute("aria-disabled") !== "true") onChange?.(false);
+    }
+
     function handleKeyDown(event: React.KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -125,6 +131,16 @@ export default function ContextMenu({
                 items[items.length - 1]?.focus();
                 break;
             }
+            case "Enter":
+            case " ": {
+                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
+                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
+                // nothing by itself.
+                if (index === -1) break;
+                event.preventDefault();
+                current.click();
+                break;
+            }
             case "Escape": {
                 event.preventDefault();
                 onChange?.(false);
@@ -142,6 +158,7 @@ export default function ContextMenu({
             popover="auto"
             ref={menuRef}
             onKeyDown={handleKeyDown}
+            onClick={onMenuClick}
             {...restProps}
         >
             {subjectLabel ? (

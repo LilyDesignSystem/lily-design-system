@@ -3684,7 +3684,8 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       elements, not buttons, so a keyboard user could not choose anything, WCAG 2.1.1), and a chosen item left the menu
       open. Svelte fixed 2026-12-13 (APG menu button: Enter or Space clicks the focused item; a click on an item closes the
       menu, and the browser returns focus to the opener; `DropdownMenu/menu-activation.test.ts` fails 6 of 6 without it).
-      Left: check and fix React, Vue, Solid, Angular, Web Components, Blazor, Nunjucks, HTML and Alpine, and `menu-bar`,
+      React, Vue and Solid fixed the same day (`menu-activation` test in each fails 6 of 6 without the fix; suites 3556,
+      3964, 3513). Left: Angular, Web Components, Blazor, Nunjucks, HTML and Alpine, and `menu-bar`,
       `menu` and `split-button` in each. Verify: a test per catalog that fails without the fix.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
