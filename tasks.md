@@ -3820,6 +3820,9 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       before the browser's light dismiss. Fixed in Svelte (`popupTakesEscape` in `Dialog/modal.ts`, used by Dialog,
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
+      The React (Next) app has the page and spec too (14 checks pass in Chromium); with the Escape fix taken out of its
+      Dialog the popover check fails. Left: the date-time picker, and the page in Vue, Solid, Angular, Blazor, HTML,
+      Nunjucks and Alpine.
 - [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
@@ -3896,6 +3899,8 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       with the numbers through `Intl.NumberFormat`, one message per move; `/appointment-questions` also says removes. Left:
       the other apps, and a `sortable` label-pack section, which needs a labels type in every port (bin/check-label-packs
       checks pack keys against them) before 63 draft translations.
+      Later the same day: the polite status after a move is in every example app but Solid's (P77-T1), each spec reading
+      it. Left: the `sortable` label-pack section.
 - [x] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
       at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
       Done 2026-12-13: `sortable-list-item-first` before move up and `sortable-list-item-last` after move down, each only
