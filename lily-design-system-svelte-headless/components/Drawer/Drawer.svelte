@@ -59,7 +59,7 @@
 
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -85,7 +85,11 @@
     );
 
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }

@@ -234,6 +234,11 @@
             description: "A sortable list moved with buttons, focus kept, each move announced",
         },
         {
+            href: "/popups-in-a-modal",
+            title: "Popups Inside a Modal",
+            description: "A list, menu, note and tooltip opened inside a dialog and a drawer",
+        },
+        {
             href: "/chart-points",
             title: "Step Through a Chart",
             description: "A line chart read a day at a time on its data table, the point ringed",

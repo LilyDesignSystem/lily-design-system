@@ -48,7 +48,7 @@
     //   - MDN dialog element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
     let {
         class: className = "",
         label,
@@ -66,7 +66,11 @@
         warnMissingName("FileDialog", label, restProps["aria-label"], restProps["aria-labelledby"]),
     );
     function onkeydown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             open = false;
         }

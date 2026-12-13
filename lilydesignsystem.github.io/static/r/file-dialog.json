@@ -14,7 +14,7 @@
     "Native `<dialog>` element -- provides implicit `role=\"dialog\"` semantics"
   ],
   "keyboard": [
-    "Escape: closes the dialog by setting `open` to `false`"
+    "Escape: closes the dialog by setting `open` to `false` — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte so far, the other catalogs are P76-T4a)"
   ],
   "props": [
     "`label`: string (required) -- accessible name for the dialog, applied as `aria-label`",

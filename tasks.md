@@ -3783,6 +3783,16 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
 - [ ] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
       `select`, `combobox`, `dropdown-menu`, `popover`, `tooltip` and `date-time-picker`. Verify: a Playwright spec
       operates each by keyboard and pointer; the modal stays open and focus returns inside it.
+      Progress 2026-12-13: `/popups-in-a-modal` in the SvelteKit app, with `e2e/popups-in-a-modal.spec.ts` (14 checks: select,
+      combobox by keyboard and pointer, dropdown menu, popover, tooltip and axe, in a dialog and a drawer). It found a
+      defect: Escape with a popover open inside a modal closed the modal too, because the modal's keydown handler ran
+      before the browser's light dismiss. Fixed in Svelte (`popupTakesEscape` in `Dialog/modal.ts`, used by Dialog,
+      Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
+      `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
+- [ ] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
+      Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
+      a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
+      that fails without the check, and the popups page in that catalog's example app.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a

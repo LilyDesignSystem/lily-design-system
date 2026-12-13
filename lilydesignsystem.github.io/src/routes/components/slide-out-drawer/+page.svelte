@@ -90,7 +90,7 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Escape: closes it by setting <code>open</code> to <code>false</code></li>
+      <li>Escape: closes it by setting <code>open</code> to <code>false</code> — except while a popup inside it (a <code>popover="auto"</code> such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte so far, the other catalogs are P76-T4a)</li>
       <li>Tab / Shift+Tab: move between focusable elements inside it; focus cannot leave while it is open</li>
     </ul>
     <h3>Props</h3>
