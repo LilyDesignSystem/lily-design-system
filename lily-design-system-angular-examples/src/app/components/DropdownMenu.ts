@@ -49,6 +49,7 @@ let nextId = 0;
       popover="auto"
       (toggle)="open.set(toggled($event))"
       (keydown)="onKeydown($event)"
+      (click)="onMenuClick($event)"
     >@if (subjectLabel()) {<div class="dropdown-menu-subject" [id]="subjectId" role="none">{{ subjectLabel() }}</div>}<ng-content /></div>
   </div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -96,6 +97,12 @@ export class DropdownMenu implements OnInit {
     }
 
     /** Roving focus over the `role="menuitem"` descendants (WAI-ARIA APG menu pattern). */
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    protected onMenuClick(event: MouseEvent): void {
+        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        if (item && item.getAttribute("aria-disabled") !== "true") this.open.set(false);
+    }
+
     protected onKeydown(event: KeyboardEvent): void {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -118,6 +125,14 @@ export class DropdownMenu implements OnInit {
             case "End":
                 event.preventDefault();
                 items[items.length - 1]?.focus();
+                break;
+            case "Enter":
+            case " ":
+                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to what
+                // opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does nothing by itself.
+                if (index === -1) break;
+                event.preventDefault();
+                items[index].click();
                 break;
             case "Escape":
                 event.preventDefault();

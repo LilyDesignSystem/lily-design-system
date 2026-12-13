@@ -78,6 +78,7 @@ export class ContextMenu extends HTMLElement {
             // the toggle event writes `open` back. Positioning at the pointer stays the consumer's CSS.
             this.setAttribute("popover", "auto");
             this.addEventListener("keydown", this.#onKeydown);
+            this.addEventListener("click", this.#onMenuClick);
             this.addEventListener("toggle", this.#onPopoverToggle);
         }
         this.#sync();
@@ -110,6 +111,14 @@ export class ContextMenu extends HTMLElement {
         return Array.from(this.querySelectorAll<HTMLElement>("[role='menuitem']"));
     }
 
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back.
+    #onMenuClick = (event: MouseEvent): void => {
+        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        this.removeAttribute("open");
+        this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
+    };
+
     #onKeydown = (event: KeyboardEvent): void => {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -136,6 +145,15 @@ export class ContextMenu extends HTMLElement {
             case "End": {
                 event.preventDefault();
                 items[items.length - 1]?.focus();
+                break;
+            }
+            case "Enter":
+            case " ": {
+                // APG menu button: Enter (and Space) activate the focused item and close the menu (tasks.md P75-T2a). The items
+                // are role="menuitem" elements, not buttons, so the key does nothing by itself.
+                if (index === -1 || !current) break;
+                event.preventDefault();
+                current.click();
                 break;
             }
             case "Escape": {

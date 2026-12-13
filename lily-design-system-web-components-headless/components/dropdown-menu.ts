@@ -94,6 +94,7 @@ export class DropdownMenu extends HTMLElement {
             menu.setAttribute("role", "menu");
             menu.setAttribute("popover", "auto");
             menu.addEventListener("keydown", this.#onKeydown);
+            menu.addEventListener("click", this.#onMenuClick);
             menu.addEventListener("toggle", this.#onPopoverToggle);
 
             moveChildrenInto(this, menu);
@@ -144,6 +145,15 @@ export class DropdownMenu extends HTMLElement {
         this.toggleAttribute("open", toggleOpened(event));
     };
 
+    // A chosen item closes the menu, by pointer or key, and focus goes back to the button (tasks.md P75-T2a).
+    #onMenuClick = (event: MouseEvent): void => {
+        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        this.removeAttribute("open");
+        this.#button?.focus();
+        this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
+    };
+
     #onKeydown = (event: KeyboardEvent): void => {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -170,6 +180,15 @@ export class DropdownMenu extends HTMLElement {
             case "End": {
                 event.preventDefault();
                 items[items.length - 1]?.focus();
+                break;
+            }
+            case "Enter":
+            case " ": {
+                // APG menu button: Enter (and Space) activate the focused item and close the menu (tasks.md P75-T2a). The items
+                // are role="menuitem" elements, not buttons, so the key does nothing by itself.
+                if (index === -1 || !current) break;
+                event.preventDefault();
+                current.click();
                 break;
             }
             case "Escape": {
