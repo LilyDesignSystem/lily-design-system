@@ -266,7 +266,11 @@ Every component has a card image, `assets/images/components/{slug}/{slug}@600x40
 - **Unique.** No two core components have the same image; `--check`, in `bin/test`, fails on a duplicate, a missing recipe
   or a stale file. The 188 national identifiers share one image for now.
 - **Light and dark.** The colours are classes with a `prefers-color-scheme: dark` form. In an `<img>` that media query
-  follows the page's `color-scheme`, so an image follows the theme the reader picks (checked in Chromium).
+  follows the page's `color-scheme` in Chromium and Firefox, so there an image follows the theme the reader picks. WebKit
+  does not: in an `<img>` it follows the system's light or dark setting and ignores the page's `color-scheme`, so in
+  Safari a dark theme picked on a light system shows light images (Playwright 2026-12-13, all four combinations of system
+  and page scheme, P78-T6; Playwright's WebKit build, not Safari itself). Known gap, not fixed: inlining the SVG or
+  styling the image from the page would follow the theme in every engine.
 - **Usable outside this repo.** `--out DIR` (repeatable) and `--pattern` (`{slug}`, `{pascal}`) choose where the files
   go; `--catalog`, `--categories` and `--recipes DIR` let another project draw its own list with its own recipes beside
   Lily's; `--only`, `--stdout`, `--allow-missing`, `--sheet` and `--quiet` help while drawing. `--help` prints the

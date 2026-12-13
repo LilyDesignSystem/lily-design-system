@@ -3912,8 +3912,11 @@ Contract: [spec/components](spec/components/index.md#card-images).
       tax, passport, identity card), with an `-input` and a `-view` form. Verify: `--check` then requires them unique.
 - [ ] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
       `assets/` tree. Verify: each app's components-index test.
-- [ ] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
+- [x] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
       does in Chromium; where it does not, say so on the page's spec.
+      Done 2026-12-13: in Playwright, Chromium and Firefox follow the page's `color-scheme` in an `<img>`; WebKit follows
+      only the system setting, so Safari shows light images under a dark theme on a light system. Said so in
+      [spec/components](spec/components/index.md#card-images). Not checked in Safari itself.
 - [ ] **P78-T7 A second look at the drawings.** Review the 486 with a designer; redraw any that do not say what the
       component is for. Known rough ones: `candlestick-chart` (a wick leaves the axes), `framer`, `screen-reader-span`.
 - [x] **P78-T8 Output options for other projects.** `bin/generate-component-images` takes `--out`, `--pattern`,
