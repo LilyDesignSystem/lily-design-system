@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAttrs } from "vue";
-import { modalDialogRef } from "./dialog";
+import { modalDialogRef, popupTakesEscape } from "./dialog";
 import { warnMissingName } from "./dev-warning";
 // Dialog component
 //
@@ -80,8 +80,13 @@ function oncancel(event: Event) {
     open.value = false;
 }
 
+// An open popover inside the dialog takes the first Escape (tasks.md P76-T4a): the browser closes it, and the dialog stays.
 function onkeydown(event: KeyboardEvent) {
-    if (event.key === "Escape" && !event.defaultPrevented) {
+    if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !popupTakesEscape(event.currentTarget as Element)
+    ) {
         event.preventDefault();
         open.value = false;
     }

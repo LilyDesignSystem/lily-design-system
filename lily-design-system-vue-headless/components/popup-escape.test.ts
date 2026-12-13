@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from "@testing-library/vue";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { popupTakesEscape } from "./dialog";
+import Dialog from "./Dialog.vue";
 import Drawer from "./Drawer.vue";
 import FileDialog from "./FileDialog.vue";
 import Sheet from "./Sheet.vue";
@@ -47,9 +48,10 @@ describe("popupTakesEscape", () => {
     });
 });
 
-// Vue's Dialog has no Escape keydown handler of its own: it closes on the native cancel event, which the browser does
-// not fire for an Escape that closes a popover.
-const modals = { Drawer, Sheet, FileDialog, SlideOutDrawer } as const;
+// Each modal closes on its own Escape keydown handler, which runs before the browser's light dismiss; the native cancel
+// event is not fired for an Escape that closes a popover. Dialog was missing here, and its handler closed it as well
+// (found by /popups-in-a-modal in the Nuxt app).
+const modals = { Dialog, Drawer, Sheet, FileDialog, SlideOutDrawer } as const;
 
 for (const [name, Subject] of Object.entries(modals)) {
     describe(`${name} with a popup inside`, () => {

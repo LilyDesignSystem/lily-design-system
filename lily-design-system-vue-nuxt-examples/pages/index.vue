@@ -39,6 +39,12 @@ const examples = [
         description: "Drawer, NestNav, NestList, NestButton, NestBackButton",
     },
     {
+        href: "/popups-in-a-modal",
+        title: "Popups Inside a Modal",
+        description:
+            "A select, combobox, menu, popover and tooltip inside a dialog and a drawer; Escape closes the popup first",
+    },
+    {
         href: "/sortable-priorities",
         title: "Put a List in Order",
         description: "A sortable list moved with buttons, focus kept, each move announced",
