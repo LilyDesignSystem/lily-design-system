@@ -3688,8 +3688,7 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       Later the same day: the Svelte browser suite runs in Firefox and WebKit too (en-GB and UTC; Chromium keeps both
       pinned settings), every file, hydration included: 2,055 tests pass, and CI installs all three engines. It found a
       defect: on a right-click, macOS fires `contextmenu` on the press, and in Firefox and WebKit the same click's
-      `pointerup` light-dismissed the context menu just opened. Fixed in Svelte: the menu waits for a held pointer button
-      to come up (the right-click test fails in both engines without it). The focus-return tests open from the keyboard,
+      `pointerup` light-dismissed the context menu just opened. Fixed in Svelte: while the menu is open, a pointerup with no pointerdown before it is the opening press's release, and the close it causes is undone; a closed menu keeps no listeners (the right-click test fails in both engines without it, and `right-click-release.test.ts` in jsdom). The focus-return tests open from the keyboard,
       because in WebKit a mouse press clears focus; WebKit skips the Tab focus-ring test (Tab skips buttons there). Left:
       React; the right-click defect in the other nine catalogs' ContextMenu.
 - [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and

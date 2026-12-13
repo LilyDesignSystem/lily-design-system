@@ -61,9 +61,9 @@
 
 macOS fires `contextmenu` on the mouse button's press, not its release. A menu shown then was closed again by the same
 click's `pointerup`, the Popover API's light dismiss, so it flashed and vanished (seen in Firefox and WebKit in Vitest
-browser mode, tasks.md P75-T1). While a pointer button is held, the menu waits for it to come up before it shows; a
-menu already shown stays shown, so a press on an item still works. A keyboard opening (the Menu key, Shift+F10) shows
-at once. Done in Svelte (`browser-tests/more-overlays.browser.ts`); the other catalogs are not yet checked.
+browser mode, tasks.md P75-T1). While the menu is open, a `pointerup` with no `pointerdown` before it is that
+release, and the close it causes is undone; any other press or key ends the watch, and a closed menu keeps no
+listeners. Done in Svelte (`browser-tests/more-overlays.browser.ts`); the other catalogs are not yet checked.
 
 ## Acceptance Criteria
 
