@@ -3795,9 +3795,13 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       when its label is given (Svelte, React, Vue, Solid, Angular, Blazor, Web Components, Nunjucks; HTML and Alpine write
       the buttons in their markup). The shared mover moves the other items, not the pressed one, so focus stays put; tests
       in the shared module and all eight rendering catalogs, two of which fail against the old Svelte item.
-- [ ] **P77-T4 Controls inside an item.** A demo with a text field and a "Remove" button in each item; specify focus after a
+- [x] **P77-T4 Controls inside an item.** A demo with a text field and a "Remove" button in each item; specify focus after a
       remove in `components/sortable-list-item/AGENTS.md`. Verify: an example-app test types in the field and removes an item
       by keyboard.
+      Done 2026-12-13: `/appointment-questions` in the SvelteKit app (a text field, a Remove button and the four move buttons
+      in each item) and `e2e/appointment-questions.spec.ts`: typing and Home/arrow keys stay in the field; after a remove
+      focus goes to the next Remove button, the new last one, then "Add a question" (the spec fails with the focus step
+      removed). The rule is the "Controls inside an item" section of the item's AGENTS.md.
 - [ ] **P77-T5 A dragging recipe that keeps the buttons.** `recipes/sortable-list/drag.html` with Pointer Events, the
       buttons and the status kept, and the limits (stacking contexts, long press on touch, the scrolling ancestor) listed.
       Verify: `bin/check-recipes`.

@@ -43,6 +43,20 @@
 - `children`: slot (required) -- the item's content
 - `...restProps`: unknown -- additional attributes spread onto the `<li>`
 
+## Controls inside an item
+
+An item may hold its own controls, such as a text field and a "Remove" button, before its move buttons. The list takes no keys
+of its own, so typing, arrow keys and Home and End in a field work as usual, and Tab goes through the item's controls in order.
+
+When the consumer removes an item, it moves focus so it never falls to `<body>` (WCAG 2.4.3):
+
+1. to the same control in the next item (its "Remove" button);
+2. if the last item was removed, to that control in the new last item;
+3. if the list is now empty, to the control that adds an item, or the list's heading.
+
+Name each control with the item it belongs to ("Remove question 2"), and say what happened in a polite `status`. Example:
+`/appointment-questions` in the SvelteKit app, checked by `e2e/appointment-questions.spec.ts`.
+
 ## Acceptance Criteria
 
 - [ ] Renders <li> with class="sortable-list-item"

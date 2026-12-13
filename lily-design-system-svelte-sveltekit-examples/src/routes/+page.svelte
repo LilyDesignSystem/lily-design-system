@@ -234,6 +234,12 @@
             description: "A sortable list moved with buttons, focus kept, each move announced",
         },
         {
+            href: "/appointment-questions",
+            title: "Questions for Your Appointment",
+            description:
+                "Sortable items holding a text field and a Remove button, focus kept after a remove",
+        },
+        {
             href: "/timeline-and-cards",
             title: "Timeline & Cards",
             description: "Timelines, avatars, figures, emoji, and tours",
