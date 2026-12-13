@@ -3821,7 +3821,11 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
       The React (Next) app has the page and spec too (14 checks pass in Chromium); with the Escape fix taken out of its
-      Dialog the popover check fails. Left: the date-time picker, and the page in Solid.
+      Dialog the popover check fails. Left: the page in Solid.
+      The date-time picker is on the Nunjucks page, the one example app that includes the helper (as `/pickers/` does):
+      its calendar opens inside the dialog and the drawer, and its own Escape closes only the calendar, focus back on its
+      button (2 more checks, 16 in all, 80 runs pass; without the calendar's `preventDefault()` on Escape they fail).
+      The other apps do not depend on the helper; adding it to each is its own decision, not part of this task.
       The Vue (Nuxt) app has it too (14 checks pass). It found that P76-T4a had missed Vue's own Dialog: its Escape
       keydown handler closed the dialog along with the popover (Drawer, Sheet, FileDialog and SlideOutDrawer were
       fixed). Fixed in `Dialog.vue`; `popup-escape.test.ts` now covers Dialog and fails without the fix. The other

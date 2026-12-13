@@ -112,6 +112,34 @@ for (const { place, opener, modal } of cases) {
             );
         });
 
+        test("date-time picker: the calendar opens inside the modal, Escape closes it first", async ({
+            page,
+        }) => {
+            const m = await openModal(page, opener, modal);
+            const button = m.getByRole("button", { name: "Choose a date" });
+            const calendar = m.getByRole("dialog", { name: "Choose a date" });
+            await button.focus();
+            await page.keyboard.press("Enter");
+            await expect(calendar).toBeVisible();
+            await expect(button).toHaveAttribute("aria-expanded", "true");
+            expect(
+                await page.evaluate(
+                    () => !!document.activeElement?.closest(".date-time-picker-dialog"),
+                ),
+            ).toBe(true);
+            await page.keyboard.press("Escape");
+            await expect(calendar).toBeHidden();
+            await expect(m).toHaveJSProperty("open", true);
+            await expect(button).toBeFocused();
+            // Choose today's date by keyboard: the calendar opens on it.
+            await page.keyboard.press("Enter");
+            await expect(calendar).toBeVisible();
+            await page.keyboard.press("Enter");
+            await expect(calendar).toBeHidden();
+            await expect(m.getByRole("textbox", { name: "Date" })).not.toHaveValue("");
+            await expect(m).toHaveJSProperty("open", true);
+        });
+
         test("passes axe with the modal open", async ({ page }) => {
             await openModal(page, opener, modal);
             const results = await new AxeBuilder({ page })

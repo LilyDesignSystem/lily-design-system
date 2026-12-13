@@ -8,7 +8,7 @@ title: Popups inside a modal
    part: showModal() makes the page behind inert, and Escape closes an open popover="auto" first, firing no cancel event,
    so the dialog stays open; a second Escape cancels it and focus returns to the opener. The combobox is combobox.js, the
    menu keys menu.js and the tooltip tooltip-trigger.js. e2e/popups-in-a-modal.spec.ts checks it by keyboard and pointer.
-   The date-time picker is not on this page; see tasks.md. #}
+   The date-time picker helper's calendar opens inside the modal too; its own Escape closes only the calendar. #}
 {% from "components/dialog/macro.njk" import dialog %}
 {% from "components/drawer/macro.njk" import drawer %}
 {% from "components/select/macro.njk" import select %}
@@ -17,6 +17,7 @@ title: Popups inside a modal
 {% from "components/popover/macro.njk" import popover %}
 {% from "components/tooltip/macro.njk" import tooltip %}
 {% from "components/button/macro.njk" import button %}
+{% from "lily-design-system-nunjucks-date-time-picker/date-time-picker.njk" import dateTimePicker %}
 
 <p>Change an appointment in a dialog or a drawer. Each list, menu and note opens inside it; Escape closes the list or menu first, and a second Escape closes the dialog or drawer.</p>
 
@@ -41,6 +42,14 @@ title: Popups inside a modal
     {% call popover({ id: "dialog-help", label: "Help with times" }) %}<p>Morning times are kept for blood tests.</p>{% endcall %}
     {{ button({ id: "dialog-save", text: "Save", attributes: { "aria-describedby": "dialog-save-tip" } }) }}
     {{ tooltip({ id: "dialog-save-tip", text: "Saves the new time and clinic", trigger: "dialog-save", attributes: { popover: "manual", "aria-hidden": "true" } }) }}
+    <label class="label" for="dialog-date">Date</label>
+    {{ dateTimePicker({
+      label: "Choose a date",
+      name: "dialog-date",
+      inputId: "dialog-date",
+      locale: "en-GB",
+      labels: { previousYear: "Previous year", previousMonth: "Previous month", previousWeek: "Previous week", previousDay: "Previous day", nextDay: "Next day", nextWeek: "Next week", nextMonth: "Next month", nextYear: "Next year", confirm: "Done", cancel: "Cancel" }
+    }) }}
     {{ button({ text: "Close", attributes: { "data-close": "" } }) }}
 {% endcall %}
 {% call drawer({ label: "Change your appointment", side: "right" }) %}
@@ -60,6 +69,14 @@ title: Popups inside a modal
     {% call popover({ id: "drawer-help", label: "Help with times" }) %}<p>Morning times are kept for blood tests.</p>{% endcall %}
     {{ button({ id: "drawer-save", text: "Save", attributes: { "aria-describedby": "drawer-save-tip" } }) }}
     {{ tooltip({ id: "drawer-save-tip", text: "Saves the new time and clinic", trigger: "drawer-save", attributes: { popover: "manual", "aria-hidden": "true" } }) }}
+    <label class="label" for="drawer-date">Date</label>
+    {{ dateTimePicker({
+      label: "Choose a date",
+      name: "drawer-date",
+      inputId: "drawer-date",
+      locale: "en-GB",
+      labels: { previousYear: "Previous year", previousMonth: "Previous month", previousWeek: "Previous week", previousDay: "Previous day", nextDay: "Next day", nextWeek: "Next week", nextMonth: "Next month", nextYear: "Next year", confirm: "Done", cancel: "Cancel" }
+    }) }}
     {{ button({ text: "Close", attributes: { "data-close": "" } }) }}
 {% endcall %}
 
@@ -67,6 +84,7 @@ title: Popups inside a modal
   import { autoInit as comboboxes } from "/assets/js/headless/combobox/combobox.js";
   import { autoInit as menus } from "/assets/js/headless/menu/menu.js";
   import { autoInit as tooltips } from "/assets/js/headless/tooltip/tooltip-trigger.js";
+  import { autoInit as dateTimePickers } from "/assets/js/date-time-picker.client.js";
 
   const status = document.querySelector(".popups-in-a-modal-status");
   const dialog = document.querySelector("dialog.dialog");
@@ -76,6 +94,7 @@ title: Popups inside a modal
   comboboxes();
   menus();
   tooltips();
+  dateTimePickers();
 
   for (const modal of [dialog, drawer]) {
     modal.querySelector("[data-close]").addEventListener("click", () => modal.close());
