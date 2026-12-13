@@ -244,7 +244,6 @@
   "nunjucks:select": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "nunjucks:select-with-extras": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "nunjucks:slider": "native: a native range input; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
-  "nunjucks:split-button": "native: the Popover API (the browser toggles it and closes it on Escape); the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "nunjucks:sticky-promo-banner": "contract: the keys it lists belong to its parent component, the consumer or native buttons; it handles none itself (P12-T5a)",
   "nunjucks:theme-select": "native: a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",
   "nunjucks:theme-select-option": "native: an option of a native select; the keys are the browser's, which jsdom and bUnit do not run (P12-T5a)",

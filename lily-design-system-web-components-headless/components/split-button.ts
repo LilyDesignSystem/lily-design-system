@@ -147,6 +147,22 @@ export class SplitButton extends HTMLElement {
 
         menu.addEventListener("toggle", (event: Event) => setOpen(toggleOpened(event)));
 
+        // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button).
+        // Enter and Space click the item through the consumer's menu. A disabled item and a submenu's parent
+        // (aria-controls) leave it open. WebKit does not hand focus back when script hides a popover.
+        menu.addEventListener("click", (event: Event) => {
+            const item = (event.target as Element).closest("[role='menuitem']");
+            if (
+                !item ||
+                item.getAttribute("aria-disabled") === "true" ||
+                item.hasAttribute("aria-controls")
+            )
+                return;
+            const hadFocus = menu.contains(document.activeElement);
+            setOpen(false);
+            if (hadFocus) trigger.focus();
+        });
+
         this.addEventListener("keydown", (event: Event) => {
             const keyboardEvent = event as KeyboardEvent;
             if (

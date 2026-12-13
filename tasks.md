@@ -3693,7 +3693,7 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       `menu-bar` needed nothing: they are always shown, and every catalog's keys come from `shared/menu-keys.ts`, whose
       `activateItem` clicks a non-native item on Enter and Space (`shared/menu-keys.test.ts`). `split-button` moved
       to P75-T2b.
-- [ ] **P75-T2b A chosen item closes the split-button's menu.** Found by P75-T2a: `split-button`'s menu is the
+- [x] **P75-T2b A chosen item closes the split-button's menu.** Found by P75-T2a: `split-button`'s menu is the
       consumer's content (usually a `menu`) in a `popover="auto"`, so Enter and Space activate an item through the
       shared menu keys, but nothing closes the popover after a choice, unlike `dropdown-menu` (APG menu button). Blazor
       (`Popover.razor.js`, `menu: true`) and Alpine (`lilyDropdownMenu`) already close it. Do Svelte, React, Vue, Solid,
@@ -3702,6 +3702,8 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       hand it back itself). Verify: a test per catalog that fails without the fix. Svelte done 2026-12-13
       (`SplitButton/choose.test.ts`, 2 of 4 fail without; suite 3634, coverage at its floor). React, Vue
       and Solid the same day (`split-button-choose` test, 2 of 3 fail without in each; suites 3559, 3967, 3516).
+      Angular, Web Components (2 of 3 fail without; suites 3102, 4345), Nunjucks (`menu/menu.js` `autoInit` wires
+      `.split-button-menu`; 2 of 3 fail without) and HTML (wdio, 1 of 2 fails without) the same day: done.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's

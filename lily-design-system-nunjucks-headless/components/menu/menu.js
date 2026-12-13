@@ -53,7 +53,13 @@ export function initMenu(root) {
     };
 }
 
-/** Wire every `.menu`, `.dropdown-menu` and `.context-menu` on the page, once. */
+/**
+ * Wire every `.menu`, `.dropdown-menu` and `.context-menu` on the page, once, and close a split-button's menu when an
+ * item in it is chosen (tasks.md P75-T2b). Returns the cleanups.
+ */
 export function autoInit(doc = document) {
-    return [...doc.querySelectorAll(".menu, .dropdown-menu, .context-menu")].map(initMenu);
+    return [
+        ...[...doc.querySelectorAll(".menu, .dropdown-menu, .context-menu")].map(initMenu),
+        ...[...doc.querySelectorAll(".split-button-menu")].map(closeOnChoose),
+    ];
 }

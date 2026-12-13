@@ -40,6 +40,7 @@ let nextId = 0;
       (click)="primaryClick.emit($event)"
     >{{ primaryLabel() }}</button>
     <button
+      #trigger
       class="split-button-menu-trigger"
       type="button"
       [disabled]="disabled()"
@@ -58,6 +59,7 @@ let nextId = 0;
       [id]="menuId"
       popover="auto"
       (toggle)="menuOpen.set(toggled($event))"
+      (click)="onMenuClick($event)"
     ><ng-content /></div>
   </div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -84,6 +86,7 @@ export class SplitButton implements OnInit {
     protected readonly menuId = `split-button-menu-${++nextId}`;
     protected readonly toggled = toggleOpened;
     private readonly menu = viewChild.required<ElementRef<HTMLElement>>("menu");
+    private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>("trigger");
 
     constructor() {
         afterRenderEffect(() => syncPopover(this.menu().nativeElement, this.menuOpen()));
@@ -93,6 +96,22 @@ export class SplitButton implements OnInit {
         this.menuToggle.emit(event);
         if (event.defaultPrevented) return;
         if (!popoverSupported(this.menu().nativeElement)) this.menuOpen.set(!this.menuOpen());
+    }
+
+    // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
+    // and Space click the item through the consumer's menu. A disabled item and a submenu's parent (aria-controls)
+    // leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+    protected onMenuClick(event: MouseEvent): void {
+        const item = (event.target as Element).closest("[role='menuitem']");
+        if (
+            !item ||
+            item.getAttribute("aria-disabled") === "true" ||
+            item.hasAttribute("aria-controls")
+        )
+            return;
+        const hadFocus = this.menu().nativeElement.contains(document.activeElement);
+        this.menuOpen.set(false);
+        if (hadFocus) this.trigger().nativeElement.focus();
     }
 
     ngOnInit(): void {

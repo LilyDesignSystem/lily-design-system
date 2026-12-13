@@ -98,7 +98,7 @@
       <li>Choosing a <code>role="menuitem"</code> in the menu (a click, or Enter / Space through the consumer's menu) closes it and</li>
     </ul>
     <p>  returns focus to the trigger; a disabled item (<code>aria-disabled="true"</code>) and a submenu's parent (<code>aria-controls</code>)</p>
-    <p>  leave it open (APG menu button; tasks.md P75-T2b: Svelte, React, Vue, Solid, Blazor and Alpine so far)</p>
+    <p>  leave it open (APG menu button; tasks.md P75-T2b; every catalog)</p>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- aria-label for the group</li>
