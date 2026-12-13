@@ -3679,7 +3679,7 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       after a control, which macOS does not focus), and a modal dialog stays open. Decision: Lily moves no focus of its own,
       not even where it falls to `<body>` after a press, since Tab continues from the press and returning it would scroll
       the page back. Table in `components/popover/spec/index.md` and each of the four `AGENTS.md`. It found P75-T2a.
-- [ ] **P75-T2a Choosing a menu item activates it and closes the menu, in every catalog.** Found by P75-T2: in Svelte's
+- [x] **P75-T2a Choosing a menu item activates it and closes the menu, in every catalog.** Found by P75-T2: in Svelte's
       `dropdown-menu` and `context-menu`, Enter and Space on a focused item did nothing (the items are `role="menuitem"`
       elements, not buttons, so a keyboard user could not choose anything, WCAG 2.1.1), and a chosen item left the menu
       open. Svelte fixed 2026-12-13 (APG menu button: Enter or Space clicks the focused item; a click on an item closes the
@@ -3689,8 +3689,17 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       `Popover.razor.js`, which also moves focus to the trigger because WebKit does not (blazor-web-examples
       `menu-popover.spec.ts`: 3 of 9 fail without). Nunjucks (`menu/menu.js` closes a popover menu on a choice; the shared menu keys
       already clicked on Enter), HTML (both snippets; wdio `menu-activation.test.js`, 4 fail without) and Alpine (its
-      items are real buttons, so nothing to change) done the same day. Left: `menu-bar`,
-      `menu` and `split-button` in each. Verify: a test per catalog that fails without the fix.
+      items are real buttons, so nothing to change) done the same day. `menu` and
+      `menu-bar` needed nothing: they are always shown, and every catalog's keys come from `shared/menu-keys.ts`, whose
+      `activateItem` clicks a non-native item on Enter and Space (`shared/menu-keys.test.ts`). `split-button` moved
+      to P75-T2b.
+- [ ] **P75-T2b A chosen item closes the split-button's menu.** Found by P75-T2a: `split-button`'s menu is the
+      consumer's content (usually a `menu`) in a `popover="auto"`, so Enter and Space activate an item through the
+      shared menu keys, but nothing closes the popover after a choice, unlike `dropdown-menu` (APG menu button). Blazor
+      (`Popover.razor.js`, `menu: true`) and Alpine (`lilyDropdownMenu`) already close it. Do Svelte, React, Vue, Solid,
+      Angular, Web Components, Nunjucks and HTML the same way: a click on a `role="menuitem"` that is not
+      `aria-disabled="true"` and has no submenu closes the popover and returns focus to the trigger (WebKit does not
+      hand it back itself). Verify: a test per catalog that fails without the fix.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
