@@ -131,8 +131,14 @@ export function criticalPath(
     // The largest x whose shifted value does not pass `limit` (the shift never decreases as x grows). `anchor` is the
     // predecessor day that x stands for (x itself, or the day before it for finish-to-start): a predecessor does not
     // start or finish on a day nobody works, so x steps back to a working one.
+    //
+    // The search starts at the first working day after the project finish and walks back. Any later day is cut to the
+    // finish by the caller, so nothing above it is missed; a guess from the lag alone was too low when a long closure
+    // sits between the two tasks, and hid a valid later start (tasks.md P72-T4).
+    let ceiling = 0;
     const latest = (lag: number, limit: number, anchor = 0): number => {
-        let x = limit - lag + Math.abs(lag) * 2 + 7;
+        let x = ceiling;
+        while (!working(x + anchor)) x++;
         while (shift(x, lag) > limit) x--;
         while (!working(x + anchor)) x--;
         return x;
@@ -208,6 +214,7 @@ export function criticalPath(
     for (const id of order) end = Math.max(end, es.get(id)! + nodes.get(id)!.dur - 1);
 
     // Backward pass: latest start that still finishes the project on time.
+    ceiling = end + 1;
     const ls = new Map<string, number>();
     for (const id of [...order].reverse()) {
         const { dur } = nodes.get(id)!;

@@ -107,9 +107,14 @@ public static class CriticalPath
     {
         var (shift, working) = LagShifter(options);
         // The largest x whose shifted value does not pass `limit`; `anchor` is the predecessor day x stands for.
+        // The search starts at the first working day after the project finish and walks back. Any later day is cut to the
+        // finish by the caller, so nothing above it is missed; a guess from the lag alone was too low when a long closure
+        // sits between the two tasks, and hid a valid later start (tasks.md P72-T4).
+        long ceiling = 0;
         long Latest(int lag, long limit, long anchor = 0)
         {
-            var x = limit - lag + Math.Abs(lag) * 2L + 7;
+            var x = ceiling;
+            while (!working(x + anchor)) x++;
             while (shift(x, lag) > limit) x--;
             while (!working(x + anchor)) x--;
             return x;
@@ -189,6 +194,7 @@ public static class CriticalPath
         foreach (var id in order) end = Math.Max(end, es[id] + nodes[id].Dur - 1);
 
         // Backward pass: latest start that still finishes the project on time.
+        ceiling = end + 1;
         var ls = new Dictionary<string, long>();
         for (var i = order.Count - 1; i >= 0; i--)
         {

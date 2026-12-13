@@ -285,4 +285,24 @@ describe("critical-path", () => {
         expect(out[0]).toMatchObject({ label: "A", critical: true, slack: 0 });
         expect(out[1]).toEqual({ id: "u", label: "U" });
     });
+
+    it("a long closure does not hide a later latest start (tasks.md P72-T4)", () => {
+        // B (5 Jan) leads A by one working day; a 20-day closure follows B, then C, the project's end. A's latest start is
+        // the first working day after the closure, 26 Jan, which is still one working day after B: 19 days of slack.
+        const options = {
+            lagUnit: "working-days" as const,
+            weekends: [],
+            unavailable: [{ start: "2026-01-06", end: "2026-01-25" }],
+        };
+        const tasks = [
+            t("a", "2026-01-07", "2026-01-07"),
+            t("b", "2026-01-05", "2026-01-05", { dependsOn: [{ id: "a", type: "s2s", lag: -1 }] }),
+            t("c", "2026-01-26", "2026-01-31", { dependsOn: ["b"] }),
+        ];
+        const r = criticalPath(tasks, options);
+        expect(r.tasks.get("a")).toEqual({ critical: false, slack: 19 });
+        expect(r.tasks.get("b")).toEqual({ critical: true, slack: 0 });
+        expect(r.tasks.get("c")).toEqual({ critical: true, slack: 0 });
+        expect(r.finish).toBe("2026-01-31");
+    });
 });

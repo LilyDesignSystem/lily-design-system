@@ -3453,9 +3453,14 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       Done 2026-12-12 in all nine catalogs: both hidden inputs carry `disabled` at creation and on every update (HTML and
       Web Components in `#syncState`; Nunjucks at render, as its `disabled` is a macro option). §7.94 in each spec and
       suite: the submitted entries before, while and after disabled, and read-only; each fails on the old code.
-- [ ] **P72-T4 Critical path: search the whole window for a late start** (audit 4). `shared/critical-path.ts` guesses a
+- [x] **P72-T4 Critical path: search the whole window for a late start** (audit 4). `shared/critical-path.ts` guesses a
       backward bound from the lag; a long closure hides a valid later start. Bound by the project finish and duration. Verify:
       the audit's case gives A 19 calendar days of slack and B zero; existing tests unchanged.
+      Done 2026-12-13 in shared/critical-path.ts (synced to all nine TS packages) and Blazor CriticalPath.cs: the backward
+      search starts at the first working day after the project finish and walks back, since any later day is cut to the finish.
+      Test: B leads A by one working day, a 20-day closure, then C at the project end; A has 19 days of slack, B and C zero
+      (old code: A critical, slack 0). Existing tests unchanged; shared coverage stays 100%. Also de-flaked the Svelte
+      TransferList "nothing to focus" test, which assumed jsdom drops focus from a disabled button.
 - [x] **P72-T5 Date parser: check year tokens before converting** (audit 5). Reject `2e3` and a five-digit year, keep
       `0099` as year 99, apply the two-digit pivot only to a two-digit token. Verify: the three inputs, the `69`/`70` pivot
       cases, and every committed date passes the picker's own ISO parser.

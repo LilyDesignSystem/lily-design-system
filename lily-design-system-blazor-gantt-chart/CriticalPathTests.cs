@@ -258,4 +258,27 @@ public class CriticalPathTests
         Assert.Same(input[1], out2[1]);
         Assert.Null(out2[1].Slack);
     }
+
+    [Fact]
+    public void A_long_closure_does_not_hide_a_later_latest_start()
+    {
+        // tasks.md P72-T4: B (5 Jan) leads A by one working day; a 20-day closure follows B, then C, the project's end.
+        // A's latest start is 26 Jan, the first working day after the closure: 19 days of slack.
+        var options = new CriticalPathOptions
+        {
+            LagUnit = CriticalPathLagUnit.WorkingDays,
+            Weekends = new int[0],
+            Unavailable = new[] { new CriticalPathClosure("2026-01-06", "2026-01-25") },
+        };
+        var r = CriticalPath.Compute(new[]
+        {
+            T("a", "2026-01-07", "2026-01-07"),
+            T("b", "2026-01-05", "2026-01-05", deps: new GanttDependency("a", "s2s", -1)),
+            T("c", "2026-01-26", "2026-01-31", dependsOn: new[] { "b" }),
+        }, options);
+        Assert.Equal(new CriticalPathTaskResult(false, 19), r.Tasks["a"]);
+        Assert.Equal(new CriticalPathTaskResult(true, 0), r.Tasks["b"]);
+        Assert.Equal(new CriticalPathTaskResult(true, 0), r.Tasks["c"]);
+        Assert.Equal("2026-01-31", r.Finish);
+    }
 }
