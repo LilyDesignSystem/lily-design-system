@@ -1,0 +1,40 @@
+---
+layout: layouts/page.njk
+title: Put a list in order
+---
+
+{# A list a person puts in order (tasks.md P77-T1 and P77-T2), ported from the SvelteKit reference. Each item has a
+   "Move up" and a "Move down" button, so nothing needs dragging (WCAG 2.5.7). sortable-list.js (shared/sortable-list.ts)
+   moves the other items, never the pressed one, so the button keeps focus; the page says each move in the polite status
+   line, in its own words. e2e/sortable-priorities.spec.ts checks it by keyboard alone. #}
+{% from "components/sortable-list/macro.njk" import sortableList %}
+{% from "components/sortable-list-item/macro.njk" import sortableListItem %}
+{% set topics = ["My new tablets","Trouble sleeping","Blood test results","Pain in my knee","A letter for work"] %}
+
+<p>Put what you want to talk about in order, most important first. Each topic has a button to move it up and a button to move it down. Focus stays on the button you press, so you can press it again.</p>
+
+{% call sortableList({ label: "What you want to talk about, most important first" }) %}
+    {% for topic in topics %}
+        {{ sortableListItem({
+            html: '<span class="sortable-priorities-topic">' + topic + '</span>',
+            moveUpLabel: "Move " + topic + " up",
+            moveDownLabel: "Move " + topic + " down",
+            first: loop.first,
+            last: loop.last
+        }) }}
+    {% endfor %}
+{% endcall %}
+
+<p role="status" class="sortable-priorities-status"></p>
+
+<script type="module">
+  import { attach } from "/assets/js/headless/sortable-list/sortable-list.js";
+  const list = document.querySelector("ol.sortable-list");
+  const status = document.querySelector(".sortable-priorities-status");
+  attach(list);
+  list.addEventListener("move", (event) => {
+    const items = list.querySelectorAll(":scope > li");
+    const topic = items[event.detail.to].querySelector(".sortable-priorities-topic").textContent;
+    status.textContent = `${topic} moved to position ${event.detail.to + 1} of ${items.length}.`;
+  });
+</script>

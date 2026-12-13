@@ -3874,7 +3874,9 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       The HTML app has it too (`sortable-priorities.html`), with `assets/js/sortable-list.js` generated from
       `shared/sortable-list.ts` by bin/sync-shared-modules; the list moves its own items and the page only says each move.
       The spec passes in all three engines and fails in all three when the shared mover moves the pressed item itself.
-      Left: Solid (waits for the publish), Blazor, Nunjucks and Alpine.
+      Nunjucks has it too (`/sortable-priorities/`, the catalog's macros and its sortable-list.js, copied by
+      .eleventy.js), with the same result in all three engines.
+      Left: Solid (waits for the publish), Blazor and Alpine.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.
