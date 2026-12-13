@@ -23,6 +23,7 @@
         type ExportFormat,
     } from "./export-data";
     import { highlightSegments } from "./search-text";
+    import { warnMissingProp } from "./dev-warning";
     import {
         applyOptimistic,
         cellKey,
@@ -404,6 +405,19 @@
         columnHeader?: Snippet<[KanbanColumnContext]>;
         columnFooter?: Snippet<[KanbanColumnContext]>;
     } = $props();
+
+    // Moving a card by touch (P81-T1, spec §16): native drag and drop does not start from a touch on most phones, and a
+    // phone has no keyboard for Enter on the cell, so the Move button is the touch way to move a card. A board that can
+    // move cards must name it.
+    $effect(() => {
+        if (!readonly)
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.moveButton",
+                labels.moveButton,
+                "Without it there is no Move button, and on a touch screen a card cannot be moved: native drag and drop does not start from a touch on most phones. Set labels.moveButton, or set readonly.",
+            );
+    });
 
     // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
     const columns = $derived.by(() => {

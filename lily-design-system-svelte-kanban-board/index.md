@@ -68,6 +68,8 @@ doesn't render (no baked-in English fallback).
 
 - **Rectangular grid**: the body has as many rows as the largest
   column's card count; shorter columns pad with empty cells.
+- **Card move — touch**: the Move button (`labels.moveButton`). Native drag and drop does not start from a touch on
+  most phones, so a board that is not `readonly` warns in development when `labels.moveButton` is missing (spec §16).
 - **Card move — pointer**: native HTML5 drag-and-drop between columns.
 - **Card move — keyboard**: Enter/Space on a focused card opens a
   "Move to…" listbox of destination columns — not arrow-key dragging.

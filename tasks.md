@@ -4208,6 +4208,11 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       a card. Where native drag fails, add a long-press pointer drag or require `labels.moveButton` (docs and a dev warning)
       whenever the board is not read-only; record the decision in the kanban-board spec. Verify: the touch test, or the
       warning in a test.
+      Progress 2026-12-13: decided (Svelte spec §16) that the Move button is the touch path: native drag does not start
+      from a touch on most phones, and a long-press drag would fight scrolling and still need the button. Svelte warns in
+      development when a board that is not `readonly` has no `labels.moveButton` (`dev-warning.ts` now synced into the
+      package); `move-by-touch.test.ts` (3 tests) fails without the check. Left: the same warning, test and spec section
+      in React, Solid, Vue and Angular, and the docs-only note for Web Components, HTML, Nunjucks, Alpine and Blazor.
 - [x] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
       `reorderAnnouncement` has, in every port. Verify: a test per port reads the position after a drop on a card in
       another column.
