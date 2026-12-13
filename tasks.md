@@ -3981,7 +3981,9 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       `clamp-text` and `split-view` left out `role="group"`. Each now agrees, and `signature-pad.html`, which had no
       header comment, has one. A new `bin/check-html-docs` (in `bin/test` and the HTML CI job) fails when the HTML or
       Alpine Usage note's element or role differs from the markup's, or an HTML page's Markup block is stale.
-      Left: Web Components and Alpine, and the 188 Solid and HTML identifier components.
+      Alpine done the same day: 486 pages from the same header comments, each with its markup and the
+      "Requires" line naming the Lily Alpine plugin; `bin/check-html-docs` now checks both catalogs' pages (972) and
+      runs in the Alpine CI job too. Left: Web Components, and the 188 identifier components in Solid, HTML and Alpine.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:

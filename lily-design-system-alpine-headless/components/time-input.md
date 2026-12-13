@@ -1,0 +1,30 @@
+# TimeInput
+
+An input for entering a time value `<input type="time">`.
+
+- HTML tag: `<input>`
+- CSS class: `time-input`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<input
+  class="time-input"
+  type="time"
+  aria-label=""
+/>
+```
+
+## Keyboard
+
+Tab to focus, standard input keyboard interactions
+
+## Accessibility
+
+Implicit input role, aria-label for accessible name
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

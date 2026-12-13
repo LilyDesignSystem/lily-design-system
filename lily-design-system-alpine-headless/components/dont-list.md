@@ -1,0 +1,32 @@
+# DontList
+
+A guideline list of discouraged dont-list-item components.
+
+- HTML tag: `<ul>`
+- CSS class: `dont-list`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<ul
+  class="dont-list"
+  role="list"
+  aria-label=""
+>
+  <!-- Consumer provides list items -->
+</ul>
+```
+
+## Keyboard
+
+None (passive element)
+
+## Accessibility
+
+aria-label for accessible name
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

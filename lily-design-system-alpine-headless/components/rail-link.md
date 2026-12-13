@@ -1,0 +1,43 @@
+# RailLink
+
+A link in a navigation rail: an icon or initials with its label, one native link in both states.
+
+- HTML tag: `<a>`
+- CSS class: `rail-link`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<a
+  class="rail-link"
+  href="#roadmaps"
+  aria-current="page"
+  ><span
+    class="rail-link-icon"
+    aria-hidden="true"
+    >Ro</span
+  >
+  <span class="rail-link-label">Roadmaps</span></a
+>
+<div
+  class="tooltip rail-link-tooltip"
+  popover="manual"
+  aria-hidden="true"
+>
+  Roadmaps
+</div>
+```
+
+## Keyboard
+
+Tab to the link, Enter to follow it, Escape to hide the revealed label
+
+## Accessibility
+
+the label is the link's name; the icon and the revealed copy are aria-hidden; aria-current="page"
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

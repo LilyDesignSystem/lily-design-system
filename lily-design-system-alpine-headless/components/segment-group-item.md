@@ -1,0 +1,35 @@
+# SegmentGroupItem
+
+One selectable segment in a segment group.
+
+- HTML tag: `<button>`
+- CSS class: `segment-group-item`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<button
+  class="segment-group-item"
+  data-value="one"
+  type="button"
+  role="radio"
+  aria-checked="false"
+  tabindex="-1"
+>
+  <!-- Consumer provides button content -->
+</button>
+```
+
+## Keyboard
+
+Tab to focus, Enter or Space to activate
+
+## Accessibility
+
+role="radio" with aria-checked, inside a segment-group radiogroup; one tab stop
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

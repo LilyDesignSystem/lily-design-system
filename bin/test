@@ -619,7 +619,7 @@ grep -l '"usage":{"lang":"svelte"' \
 "$top/bin/check-solid-docs" >"$CHECKLOG" 2>&1 \
     || check_err "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs"
 "$top/bin/check-html-docs" >"$CHECKLOG" 2>&1 \
-    || check_err "an HTML or Alpine Usage note disagrees with its markup, or an HTML component page's Markup is stale; run bin/check-html-docs"
+    || check_err "an HTML or Alpine Usage note disagrees with its markup, or an HTML or Alpine component page's Markup is stale; run bin/check-html-docs"
 "$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \
     || check_err "content is passed to a component that renders none; run bin/check-dropped-children"
 "$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \

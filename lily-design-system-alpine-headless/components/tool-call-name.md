@@ -1,0 +1,22 @@
+# ToolCallName
+
+The name of the tool in a tool call, shown in the summary.
+
+- HTML tag: `<span>`
+- CSS class: `tool-call-name`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<span class="tool-call-name">search_web</span>
+```
+
+## Keyboard
+
+none; not interactive, and any interactive children handle their own keys
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

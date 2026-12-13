@@ -1,0 +1,47 @@
+# TimelineListItem
+
+One event in a timeline list.
+
+- HTML tag: `<li wrapped in ol>`
+- CSS class: `timeline-list-item`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<ol>
+  <li
+    class="timeline-list-item"
+    aria-label="Example"
+  >
+    <!-- Consumer provides child content -->
+  </li>
+  <li
+    class="timeline-list-item"
+    data-entry-state="withheld"
+  >
+    <time datetime="2026-11-03">3 Nov 2026</time>
+    <span class="timeline-list-item-entry-state">Restricted entry</span>
+  </li>
+  <li
+    class="timeline-list-item"
+    data-entry-state="entered-in-error"
+  >
+    <del class="timeline-list-item-entry">Wrong patient</del>
+    <span class="timeline-list-item-entry-state">Entered in error</span>
+  </li>
+</ol>
+```
+
+## Keyboard
+
+none; not interactive, and any interactive children handle their own keys
+
+## Accessibility
+
+aria-label for accessible name
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

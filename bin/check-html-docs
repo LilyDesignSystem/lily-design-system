@@ -6,7 +6,7 @@
 // a time field, role="banner" for a region, required roles left out. This fails when, for the element carrying the
 // component's own class, the Usage example and the markup disagree on the element or its role.
 //
-// Each HTML component page (components/{slug}.md) repeats the markup under "## Markup"; that block must be the
+// Each HTML and Alpine component page (components/{slug}.md) repeats the markup under "## Markup"; that block must be the
 // file's markup as shipped (compared without whitespace, since Prettier may wrap it differently in Markdown).
 //
 //   bin/check-html-docs   check; exit 1 on any finding (in bin/test)
@@ -80,7 +80,6 @@ for (const pkg of ["lily-design-system-html-headless", "lily-design-system-alpin
     }
 }
 
-const htmlDir = path.join(top, "lily-design-system-html-headless", "components");
 // Prettier formats Markdown code blocks: it rewraps markup, closes void elements with "/>", and restyles the
 // script (quotes, trailing commas, parentheses). So the markup is compared without whitespace, "/>" or quote
 // style, and the script only by its presence.
@@ -91,32 +90,32 @@ const squash = (s) =>
         .replace(/'/g, '"')
         .replace(/\s+/g, "");
 let pages = 0;
-for (const doc of fs
-    .readdirSync(htmlDir)
-    .filter((f) => f.endsWith(".md"))
-    .sort()) {
-    pages++;
-    const text = fs.readFileSync(path.join(htmlDir, doc), "utf-8");
-    const block = text.match(/^## Markup\n[\s\S]*?^```html\n([\s\S]*?)^```/m);
-    const html = path.join(htmlDir, doc.slice(0, -3) + ".html");
-    if (!block || !fs.existsSync(html)) {
-        findings.push(
-            "lily-design-system-html-headless/components/" +
-                doc +
-                ": no Markup block, or no matching .html file",
-        );
-        continue;
+for (const pkg of ["lily-design-system-html-headless", "lily-design-system-alpine-headless"]) {
+    const dir = path.join(top, pkg, "components");
+    for (const doc of fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".md"))
+        .sort()) {
+        pages++;
+        const where = pkg + "/components/" + doc;
+        const text = fs.readFileSync(path.join(dir, doc), "utf-8");
+        const block = text.match(/^## Markup\n[\s\S]*?^```html\n([\s\S]*?)^```/m);
+        const html = path.join(dir, doc.slice(0, -3) + ".html");
+        if (!block || !fs.existsSync(html)) {
+            findings.push(where + ": no Markup block, or no matching .html file");
+            continue;
+        }
+        const source = fs.readFileSync(html, "utf-8");
+        const h = header(source);
+        if (squash(block[1]) !== squash(h ? source.slice(h.end) : source))
+            findings.push(
+                where + ": the Markup block is not the markup the .html file ships; regenerate it",
+            );
     }
-    const source = fs.readFileSync(html, "utf-8");
-    const h = header(source);
-    if (squash(block[1]) !== squash(h ? source.slice(h.end) : source))
-        findings.push(
-            "lily-design-system-html-headless/components/" +
-                doc +
-                ": the Markup block is not the markup the .html file ships; regenerate it",
-        );
 }
 
 for (const f of findings) console.log("Error: " + f);
-console.log("check-html-docs: " + pages + " HTML pages, " + findings.length + " finding(s)");
+console.log(
+    "check-html-docs: " + pages + " HTML and Alpine pages, " + findings.length + " finding(s)",
+);
 process.exit(findings.length ? 1 : 0);
