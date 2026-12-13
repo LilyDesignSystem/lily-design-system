@@ -4,7 +4,20 @@
 
 const path = require("path");
 
+// dialog, drawer and sheet were added on 2026-12-13: the HTML example app's /popups-in-a-modal found that P76-T4a had
+// missed them.
 const cases = [
+    { name: "dialog", open: (d) => d.showModal(), isOpen: (d) => d.open },
+    {
+        name: "drawer",
+        open: (d) => d.setAttribute("data-open", "true"),
+        isOpen: (d) => d.getAttribute("data-open") === "true",
+    },
+    {
+        name: "sheet",
+        open: (d) => d.setAttribute("data-open", "true"),
+        isOpen: (d) => d.getAttribute("data-open") === "true",
+    },
     { name: "file-dialog", open: (d) => d.showModal(), isOpen: (d) => d.open },
     { name: "alert-dialog", open: (d) => d.showModal(), isOpen: (d) => d.open },
     {

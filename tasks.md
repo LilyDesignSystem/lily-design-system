@@ -3854,6 +3854,10 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       real browser) fails 3 of 3 without it. Alpine's `lilyDialog` and `lilyModalSurface` in `lily-alpine.js`; the
       generated tests from `families/overlays.mjs` fail 5 without it; suite 1302. Nunjucks needs nothing: its modals close
       on the native `cancel` only.
+      Correction 2026-12-13: two catalogs had been missed. Vue's Dialog has a keydown handler after all (fixed with
+      P76-T4 in Vue), and HTML's dialog, drawer and sheet snippets closed on any Escape keydown. They now inline the
+      check; `components/popup-escape.test.js` covers all six HTML modals, and the dialog case fails without it. Nunjucks
+      and Alpine have no keydown handler on their modals (checked).
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a
