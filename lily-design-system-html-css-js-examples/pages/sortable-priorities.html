@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Put a list in order — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Themes"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Locales"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text Sizes"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Put a list in order</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="sortable-priorities.html"
+              aria-current="page"
+              >Put a list in order</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- A list a person puts in order (tasks.md P77-T1 and P77-T2), ported from the SvelteKit reference. Each item has a
+      "Move up" and a "Move down" button, so nothing needs dragging (WCAG 2.5.7). assets/js/sortable-list.js, generated from
+      shared/sortable-list.ts, moves the other items, never the pressed one, so the button keeps focus; the page says each
+      move in the polite status line, in its own words. e2e/sortable-priorities.spec.ts checks it by keyboard alone. -->
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <p>
+        Put what you want to talk about in order, most important first. Each topic has a button to
+        move it up and a button to move it down. Focus stays on the button you press, so you can
+        press it again.
+      </p>
+      <ol
+        class="sortable-list"
+        aria-label="What you want to talk about, most important first"
+      >
+        <li class="sortable-list-item">
+          <span class="sortable-priorities-topic">My new tablets</span>
+          <button
+            type="button"
+            class="sortable-list-item-up"
+            aria-label="Move My new tablets up"
+          >
+            Move My new tablets up
+          </button>
+          <button
+            type="button"
+            class="sortable-list-item-down"
+            aria-label="Move My new tablets down"
+          >
+            Move My new tablets down
+          </button>
+        </li>
+        <li class="sortable-list-item">
+          <span class="sortable-priorities-topic">Trouble sleeping</span>
+          <button
+            type="button"
+            class="sortable-list-item-up"
+            aria-label="Move Trouble sleeping up"
+          >
+            Move Trouble sleeping up
+          </button>
+          <button
+            type="button"
+            class="sortable-list-item-down"
+            aria-label="Move Trouble sleeping down"
+          >
+            Move Trouble sleeping down
+          </button>
+        </li>
+        <li class="sortable-list-item">
+          <span class="sortable-priorities-topic">Blood test results</span>
+          <button
+            type="button"
+            class="sortable-list-item-up"
+            aria-label="Move Blood test results up"
+          >
+            Move Blood test results up
+          </button>
+          <button
+            type="button"
+            class="sortable-list-item-down"
+            aria-label="Move Blood test results down"
+          >
+            Move Blood test results down
+          </button>
+        </li>
+        <li class="sortable-list-item">
+          <span class="sortable-priorities-topic">Pain in my knee</span>
+          <button
+            type="button"
+            class="sortable-list-item-up"
+            aria-label="Move Pain in my knee up"
+          >
+            Move Pain in my knee up
+          </button>
+          <button
+            type="button"
+            class="sortable-list-item-down"
+            aria-label="Move Pain in my knee down"
+          >
+            Move Pain in my knee down
+          </button>
+        </li>
+        <li class="sortable-list-item">
+          <span class="sortable-priorities-topic">A letter for work</span>
+          <button
+            type="button"
+            class="sortable-list-item-up"
+            aria-label="Move A letter for work up"
+          >
+            Move A letter for work up
+          </button>
+          <button
+            type="button"
+            class="sortable-list-item-down"
+            aria-label="Move A letter for work down"
+          >
+            Move A letter for work down
+          </button>
+        </li>
+      </ol>
+      <p
+        role="status"
+        class="sortable-priorities-status"
+      ></p>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script
+      type="module"
+      src="assets/js/pages/sortable-priorities.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>

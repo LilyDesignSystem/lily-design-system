@@ -3871,6 +3871,10 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       order checks now retry (in all four apps), because the moves can land after the key presses return.
       Left: Solid (its app installs solid-headless 0.7.0 from npm, which has no SortableList; waits for the 0.7.1
       publish), Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
+      The HTML app has it too (`sortable-priorities.html`), with `assets/js/sortable-list.js` generated from
+      `shared/sortable-list.ts` by bin/sync-shared-modules; the list moves its own items and the page only says each move.
+      The spec passes in all three engines and fails in all three when the shared mover moves the pressed item itself.
+      Left: Solid (waits for the publish), Blazor, Nunjucks and Alpine.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

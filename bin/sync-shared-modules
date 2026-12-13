@@ -267,6 +267,7 @@ EXTRA_TARGETS = {
         "lily-design-system-alpine-headless/sortable-list.js",
         "lily-design-system-nunjucks-headless/components/sortable-list/sortable-list.js",
         "lily-design-system-html-headless/components/sortable-list.html",
+        "lily-design-system-html-css-js-examples/assets/js/sortable-list.js",
     ],
     # A server-rendered "Is this page useful?" (page-feedback, 2026-12-09); the framework catalogs need none.
     "page-feedback.ts": [

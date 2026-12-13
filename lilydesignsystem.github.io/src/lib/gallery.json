@@ -7,8 +7,8 @@
     "image": "/gallery/book-an-appointment.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 21576,
-    "sha256": "f8b0e7d1bb339282752da8d5e017b9fbfa5321f51404872ccce10eab31d56b9a"
+    "bytes": 21612,
+    "sha256": "69446baef4855c3b637149732b4a8878ee35bdb96b3823f734f6f438e79e4eda"
   },
   {
     "slug": "contact-form",
@@ -18,8 +18,8 @@
     "image": "/gallery/contact-form.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 11769,
-    "sha256": "4e1018af8f90f19e24c83f29d3651eb7dcb88431203ece200715701bac186860"
+    "bytes": 12170,
+    "sha256": "3d1875bba25e093ae9b188737669ca61b1c69ee3a195fecbfaad3d32b9839850"
   },
   {
     "slug": "dashboard",
@@ -29,8 +29,8 @@
     "image": "/gallery/dashboard.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 11228,
-    "sha256": "61dde7a1ff843b8b23858313aecc0ddcb80411b81a582fa245d8bc463bf34157"
+    "bytes": 11259,
+    "sha256": "33dc92bcbe75c9fe9b033d36294ac2a2991c6c558613e51463e576baf279260e"
   },
   {
     "slug": "dialog-flow",
@@ -40,8 +40,8 @@
     "image": "/gallery/dialog-flow.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 18221,
-    "sha256": "db1f991e7bcbd2e4deefbe5c74a374d797f27709be539374e3d84f365e651b65"
+    "bytes": 18304,
+    "sha256": "924d67584dd3533f586e6714b2a9c8aec40def979083fb4ed226a66f3b737a77"
   },
   {
     "slug": "nest-nav",
@@ -51,8 +51,8 @@
     "image": "/gallery/nest-nav.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 13118,
-    "sha256": "9411caf80786b34764dfa6e49e7c855df3e01edce15912eefa765e5e8698855f"
+    "bytes": 13158,
+    "sha256": "3fc9cf06e1cd60c7da01e63de59e48db3bce459d5365895c738bc8ba7174008d"
   },
   {
     "slug": "rail-nav",
@@ -62,8 +62,19 @@
     "image": "/gallery/rail-nav.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 18673,
-    "sha256": "31d7f77443e44d74aa85f94e8de6905d3609167387e2b3284953dedd10196296"
+    "bytes": 18692,
+    "sha256": "83f1705fc5cacbc9391c9bee38f84f87f297fbf5477a52c64515aa33f0cbef3e"
+  },
+  {
+    "slug": "sortable-priorities",
+    "title": "Put a List in Order",
+    "components": "A sortable list moved with buttons, focus kept, each move announced",
+    "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/pages/sortable-priorities.html",
+    "image": "/gallery/sortable-priorities.jpg",
+    "width": 640,
+    "height": 400,
+    "bytes": 23895,
+    "sha256": "29d46caaaf7cdef1aa2dea3b1d6c5c8b988f5ae7c225069eedbed7636005748e"
   },
   {
     "slug": "tree-nav",
@@ -73,8 +84,8 @@
     "image": "/gallery/tree-nav.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 19173,
-    "sha256": "b1139b2d76c33b31fb78c390b1faf60ba4a749fc932a2ab957c292d03664a59b"
+    "bytes": 19210,
+    "sha256": "e8cab65fb52ae75409d32e055da583225ecb79a0b0e3c25de4818c9ebe28b03e"
   },
   {
     "slug": "file-upload-form",
@@ -84,8 +95,8 @@
     "image": "/gallery/file-upload-form.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 16944,
-    "sha256": "ac279ec6f1b39bfa5c42621a2c6916cee5aae66c9ead5d3916d7177b4e4718de"
+    "bytes": 17488,
+    "sha256": "5304b0db947b77e7183aaa6e1597e72259a966e21a13ca9ae30c2fd0c9b7e0d1"
   },
   {
     "slug": "navigation-and-menus",
@@ -95,8 +106,8 @@
     "image": "/gallery/navigation-and-menus.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 14510,
-    "sha256": "e6e219085630632c2c0f110e1fd1cbebbb919909f25026522b9ce2c3eb4014b6"
+    "bytes": 14591,
+    "sha256": "87578672b37bc4d93a79fbb3d888f918c63853b3d6799251e6c5d67ab48dfd5e"
   },
   {
     "slug": "page-layout",
@@ -106,8 +117,8 @@
     "image": "/gallery/page-layout.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 10048,
-    "sha256": "4d55dbf9a06ce6a75d1e1390d94c76a5b38b4f1ed63bf41462798a903a3b2bc2"
+    "bytes": 10093,
+    "sha256": "b46a5c4bed5c2cb3d4c4b42872b4213031797d45035478f8fd56c7d2bb1d55a2"
   },
   {
     "slug": "rating-and-feedback",
@@ -117,8 +128,8 @@
     "image": "/gallery/rating-and-feedback.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 12215,
-    "sha256": "5933a380aca30a63cfa75db1df133cb5fe8a06be282d5b41099211c1292b63a4"
+    "bytes": 12361,
+    "sha256": "6ca90ee39933bf9ef87e30518ac4d8dcd784a0c0cec8116faef52a0e7a1663a2"
   },
   {
     "slug": "funding",
@@ -128,8 +139,8 @@
     "image": "/gallery/funding.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 19678,
-    "sha256": "26451b97e38e5dbbf61756fff28e76982785e1a130dab2416b6b466d0a6203f2"
+    "bytes": 19708,
+    "sha256": "c0098f5dd27353d2d190a41aeed1bc5623ed4a52815cf069c4931c3514453d71"
   },
   {
     "slug": "election-information",
@@ -139,8 +150,8 @@
     "image": "/gallery/election-information.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 13716,
-    "sha256": "cb0829025508dbb8c3e02357ad0d340677c2d8f30d5532e68b7333ec8ffd0af8"
+    "bytes": 13832,
+    "sha256": "b309673e8b4bc373107951f41de27e4154cdbd073ba6110a50574b16dd887d13"
   },
   {
     "slug": "handover",
@@ -150,8 +161,8 @@
     "image": "/gallery/handover.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 19560,
-    "sha256": "5fe0ea44dce348a341e93e2053b30edcf12ee540a19bbdda01188a648cf544f1"
+    "bytes": 19749,
+    "sha256": "23acb0cdb602d84fcdda95b05c2f5b9fb3e5f3d55e3f078c08615e3a781f5754"
   },
   {
     "slug": "registration",
@@ -161,8 +172,8 @@
     "image": "/gallery/registration.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 16170,
-    "sha256": "ca9c4e0f6faa18b825090611f023988f6d4a801548629e4f2166d8d560b3d660"
+    "bytes": 16480,
+    "sha256": "163ecbe86db1b2733c1e875eb528026288408827207f417e4f6adabec764561d"
   },
   {
     "slug": "volunteering",
@@ -172,8 +183,8 @@
     "image": "/gallery/volunteering.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 22050,
-    "sha256": "4d2bc9642927d80a8a4552bf5e40824b5048d1b717ccc5adda8f7e3c5e4b4851"
+    "bytes": 22093,
+    "sha256": "899b0ade8b5296b584bb8e355b1fa172ba849c93c1c0d75b2489cc28f30ee373"
   },
   {
     "slug": "referral-pathway",
@@ -183,8 +194,8 @@
     "image": "/gallery/referral-pathway.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 17463,
-    "sha256": "838352e75061ff47f79116f32015f285e750d2fd96d8641d421efee59259670f"
+    "bytes": 17492,
+    "sha256": "c589b53490cd3c0717100e184521c40fde018a7193fa184ac2d002629ce3d415"
   },
   {
     "slug": "booking-change",
@@ -194,8 +205,8 @@
     "image": "/gallery/booking-change.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 16586,
-    "sha256": "15389a49ea7d7171554543a17b67abdd24c17778200c44db4f55d42ccebe74d2"
+    "bytes": 16731,
+    "sha256": "b5a2b16f99e05ad6f27c95d16b427fa0a8e9751581df288b5d52b89f88d0c1dc"
   },
   {
     "slug": "fieldwork",
@@ -205,8 +216,8 @@
     "image": "/gallery/fieldwork.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 22734,
-    "sha256": "35280dab190ab142affc75de80aee48a54fd18a8099f7a74eb622d4fbf278897"
+    "bytes": 22774,
+    "sha256": "3be04ccc084523124966bc2e56b7c0df562130af1af852a06e5c09bc23930e0b"
   },
   {
     "slug": "community-visits",
@@ -216,8 +227,8 @@
     "image": "/gallery/community-visits.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 17090,
-    "sha256": "a97c3e9986dea7ec3c3047150dc377c23d518adbcc7555c6167e45a28c25e8e7"
+    "bytes": 17237,
+    "sha256": "0213594ba7d136d45c0f4bd9b71c9056905233ad0f6366231a4494b7b062c8f0"
   },
   {
     "slug": "immunization-coverage",
@@ -227,8 +238,8 @@
     "image": "/gallery/immunization-coverage.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 18207,
-    "sha256": "5223af6b8f4e72547763066c75fd1cbe8cd3acaf32d23dd0a079f80cddae7632"
+    "bytes": 18243,
+    "sha256": "d446eb3292c4e18dd64387e85be22310ccd9afd99df32b90890540e9e140cd96"
   },
   {
     "slug": "report-a-streetlight",
@@ -238,8 +249,8 @@
     "image": "/gallery/report-a-streetlight.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 16936,
-    "sha256": "0e5d98470b684506d575583ae147fa94b86b91ced6e019b7bb87261b99053cf4"
+    "bytes": 17295,
+    "sha256": "721a177e94c85a923ebe55ac7be145bfac7ab3085bdf555839492c55d4f498ce"
   },
   {
     "slug": "ward-board",
@@ -249,8 +260,8 @@
     "image": "/gallery/ward-board.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 21331,
-    "sha256": "fcd3eac27e46fbc3738fdeb84eb55171b8d78a9344b6af1fd6193d69df4b6096"
+    "bytes": 21466,
+    "sha256": "3894a62a3205dbcf25bf0a9483f99546ef95ff40e70dfdf8fbc99b22f687e065"
   },
   {
     "slug": "flow-board",
@@ -260,8 +271,8 @@
     "image": "/gallery/flow-board.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 24205,
-    "sha256": "4aaffa1e829bc9ac2ffc51c21b2d82de2a5ca5e9b44939b4597a344b683abe94"
+    "bytes": 24308,
+    "sha256": "09b55b1b2c964d1d5abcc61c193d5a318a89473f011165e1d934d3e16dc8c83a"
   },
   {
     "slug": "results-inbox",
@@ -271,8 +282,8 @@
     "image": "/gallery/results-inbox.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 28550,
-    "sha256": "5aaca308a4bc8b46a0e38eec21844404a8ccd7470506ae0ae001e934aa2a5516"
+    "bytes": 28650,
+    "sha256": "7221e223d5b8201697358b75ab8c7c76b60c3332cf3f961cfc688547a41ed3a4"
   },
   {
     "slug": "observations-chart",
@@ -282,8 +293,8 @@
     "image": "/gallery/observations-chart.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 15464,
-    "sha256": "c10c8907dc9e7756b5b7fc25dcdd09af8c76b5d0c933c3114aa8c0b95a5d5448"
+    "bytes": 15513,
+    "sha256": "42e13579c3121b77199284d3ab99dd659c4319daca7b6f99f909b99fc2d38493"
   },
   {
     "slug": "find-patient",
@@ -293,8 +304,8 @@
     "image": "/gallery/find-patient.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 19335,
-    "sha256": "2798c4a424100e05bb093a4094ed908412f9f8e8370bb8d764f4df022a66e788"
+    "bytes": 19444,
+    "sha256": "59c171cbc41ef21a6a911dcd84a364eec5873bc740feb274367c3e86fd0b5490"
   },
   {
     "slug": "patient-summary",
@@ -304,8 +315,8 @@
     "image": "/gallery/patient-summary.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 17998,
-    "sha256": "ac51ee2d6fe142e625fc88ae98bc1ade187844944d44ae7a6a380782e0ed5e0b"
+    "bytes": 18155,
+    "sha256": "7d45587a090a7cd7c54ffb3c2e0e85e29f87ffc9bb3c3a2b2e0647d7556910ef"
   },
   {
     "slug": "chat-interface",
@@ -315,8 +326,8 @@
     "image": "/gallery/chat-interface.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 17270,
-    "sha256": "26052e27355d2f80161026bc976482ab4667189cf0f2b4b17d8b2782a41a980d"
+    "bytes": 17635,
+    "sha256": "0a3ba5cf77d7a08fdfa47d8604a46dd4771ef566cb5c7437ca7b1b5c624178fd"
   },
   {
     "slug": "search-and-filter",
@@ -326,8 +337,8 @@
     "image": "/gallery/search-and-filter.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 15931,
-    "sha256": "0ab567dce18673351006be36a7d1acd6c1bcb25a6a021802b2e199806b38c69c"
+    "bytes": 16229,
+    "sha256": "25fbd91f4757238988f9ffc9ae3e36b8d438fe7f2c82c5c67caa6e38683b8250"
   },
   {
     "slug": "settings-page",
@@ -337,8 +348,8 @@
     "image": "/gallery/settings-page.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 12286,
-    "sha256": "51fa6cf441788e1e385c2e84e9e04c0594489d987ed19e01701e73bb43c4bf62"
+    "bytes": 12531,
+    "sha256": "0fded0bb4584502a5c2ee9d74a559eacdc418d2c8d74ee09731b6c1f180b9390"
   },
   {
     "slug": "tabbed-interface",
@@ -348,8 +359,8 @@
     "image": "/gallery/tabbed-interface.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 11207,
-    "sha256": "29d8596f381d3acbc7922f1f931397b732c1fbd3280ebe7f8aa702cff3d42ff7"
+    "bytes": 11254,
+    "sha256": "3c592f650e686b325a9a4325631e1ef552ab232137f20fef6eede8bc71e9102c"
   },
   {
     "slug": "task-management",
@@ -359,8 +370,8 @@
     "image": "/gallery/task-management.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 16905,
-    "sha256": "2c0ca9d6d8e669ccdc52d85429bec6645e3df0592b1f29d334602e392eb759ee"
+    "bytes": 17053,
+    "sha256": "a388285a9996a496e5a98d1eb5d12cd6a1f8b0ca3cc49739ad4342f3df7542ea"
   },
   {
     "slug": "timeline-and-cards",
@@ -370,8 +381,8 @@
     "image": "/gallery/timeline-and-cards.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 12850,
-    "sha256": "fa9930a63f96ac85b3c03118d3a557a05e849fa27256d023cb2d41dafd19a796"
+    "bytes": 13091,
+    "sha256": "1bebbc19394f6acc66df32546d85cbd1b7052c30b47173a8a4df30037080a0ff"
   },
   {
     "slug": "rtl-demo",
@@ -381,7 +392,7 @@
     "image": "/gallery/rtl-demo.jpg",
     "width": 640,
     "height": 400,
-    "bytes": 15527,
-    "sha256": "3e84b84446b8facdec23a12e18c80d6e07ee33cbf3d7b21565ccc8f57b8419ed"
+    "bytes": 15635,
+    "sha256": "bae65440df425c0f78857b5f68865b34ae85a260f4261565812e57ee5301b5a0"
   }
 ]
