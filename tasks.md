@@ -3677,6 +3677,14 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       twice (en-GB and UTC, then `ar` and Asia/Kolkata) for `dialog`, `popover` and `dropdown-menu`, in the headless job
       of `bin/ci` and of GitHub; each was seen to fail with its behaviour removed. Left: React; Firefox and WebKit;
       `context-menu`, `drawer`, `sheet`, `alert-dialog`, `split-button`, `action-group`, `contextual-help`.
+      Progress 2026-12-13: Svelte has the seven too (`browser-tests/more-overlays.browser.ts`, 12 tests, run in both pinned
+      locales): drawer, sheet and alert-dialog open as modals, Escape closes them and focus returns to the opener; Escape
+      with a popover open inside a drawer closes only the popover; the context menu opens on a right-click in the top
+      layer with focus on its first item, the arrows wrap, Escape returns focus to the target and a press outside closes
+      it; a split-button choice closes its menu and returns focus to the trigger; the action group is one tab stop with
+      wrapping arrows and its overflow menu in the top layer; contextual help opens, and closes on Escape and outside. Each
+      was seen to fail with its behaviour removed (`use:modal`, `popupTakesEscape`, `popover="auto"`, the first-item
+      focus, the choice's close, `attachToolbar`). Left: React; Firefox and WebKit.
 - [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
