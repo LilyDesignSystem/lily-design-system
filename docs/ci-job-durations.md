@@ -52,6 +52,26 @@ Data collected via `gh run list` and `gh run view --json jobs`, then calculating
 4. **helper packages tests** range from 1m 22s (alpine) to 5m 47s (svelte)
 5. **Install-heavy jobs** (eslint, headless, helper-packages) take 2-7 minutes each
 
+## The Eleventy job in two shards (2026-12-13, tasks.md P72-T16)
+
+The Eleventy example suite runs as a two-way matrix (`shard: ["1/2", "2/2"]`, `bin/ci --job eleventy-example 1/2`): the
+catalog-wide WCAG sweep in eight batches lands in shard 1 and the contrast sweep in sixteen batches in shard 2.
+
+| Commit    | Shard 1 | Shard 2 | Consumer smoke | Run      |
+| --------- | ------- | ------- | -------------- | -------- |
+| bf4e8a4e0 | 17m 17s | 16m 9s  | not compared   | failure¹ |
+| cc2cdba98 | 15m 44s | 16m 25s | 15m 5s         | failure¹ |
+| b7c29452b | 11m 40s | 16m 6s  | 15m 53s        | success  |
+| 9436bf1fe | 12m 46s | 15m 17s | 14m 10s        | success  |
+| 4687ceb4d | 16m 53s | 23m 39s | 17m 20s        | success  |
+| 686d0d797 | 14m 4s  | 16m 40s | 14m 17s        | success  |
+
+¹ Failed elsewhere (Prettier and a package-size row, fixed in b7c29452b); both shards passed.
+
+The longer shard is about 16 to 17 minutes (one outlier at 23m 39s), down from 35m 34s as one job, so the Eleventy suite
+is no longer the run's longest job by a wide margin: consumer smoke (14 to 17 minutes) is now level with it. Splitting
+consumer smoke (P72-T17) would save about a minute and is held until it is the longest job again.
+
 ## Optimization opportunities
 
 Based on P24-T11: "the 13 jobs repeat the same installs, so a shared cache or a combined install may save more than any local tool."

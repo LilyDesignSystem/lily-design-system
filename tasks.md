@@ -3536,7 +3536,7 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       check-class-names and check-package-metadata, which `bin/test` runs. `bin/check-package-metadata` lists the C#
       projects once with `git ls-files` instead of two recursive globs: the same 52 paths, identical output, and identical
       diagnostics for a broken `<RepositoryUrl>`; 10.3 s down to 0.18 s locally.
-- [ ] **P72-T16 Shard the Eleventy sweeps** (testing 3), after T11 and T12. Deterministic slug batches as tests, two CI shards,
+- [x] **P72-T16 Shard the Eleventy sweeps** (testing 3), after T11 and T12. Deterministic slug batches as tests, two CI shards,
       the opened-widget threshold computed over the whole catalog. Verify: five comparable runs, the union of cases unchanged.
       Implemented 2026-12-13, open until the CI comparison: the sweeps are 8 fixed batches of consecutive slugs
       (`e2e/sweep-batches.ts`), one test each; the opened-widget guard is one test over the whole catalog; colour contrast
@@ -3548,6 +3548,8 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       Runs so far (2 of 5, 2026-12-13): bf4e8a4e0 shard 1 17 min 17 s, shard 2 16 min 9 s; cc2cdba98 shard 1 15 min 44 s,
       shard 2 16 min 25 s; b7c29452b (the first all-green run) shard 1 11 min 40 s, shard 2 16 min 6 s; 9436bf1fe shard 1 12 min 46 s, shard 2 15 min 17 s. The shards passed
       every time; consumer smoke (15 min 53 s) is now as long as the longer shard.
+      Closed 2026-12-13 after six runs (table in docs/ci-job-durations.md): the longer shard took 15m 17s to 23m 39s,
+      usually about 16 minutes, against 35m 34s as one job, and both shards passed every time.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
       Measured 2026-12-13, run 49052057170: with the Eleventy job in two shards (about 16 min each), consumer smoke
