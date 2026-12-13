@@ -54,7 +54,7 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import { useAttrs } from "vue";
-import { modalDialogRef } from "./dialog";
+import { modalDialogRef, popupTakesEscape } from "./dialog";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
@@ -74,7 +74,11 @@ warnMissingName("Drawer", props.label, useAttrs()["aria-label"], useAttrs()["ari
 const open = defineModel<boolean>("open", { default: false });
 
 function onkeydown(event: KeyboardEvent) {
-    if (event.key === "Escape" && !event.defaultPrevented) {
+    if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !popupTakesEscape(event.currentTarget as Element)
+    ) {
         event.preventDefault();
         open.value = false;
     }

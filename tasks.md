@@ -3794,7 +3794,11 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
       that fails without the check, and the popups page in that catalog's example app.
       Progress 2026-12-13: React done (`popupTakesEscape` exported from `Dialog.tsx`, used by the same five components;
-      `components/popup-escape.test.tsx` fails 6 of 12 without it; suite 3550 passed).
+      `components/popup-escape.test.tsx` fails 6 of 12 without it; suite 3550 passed). Vue and Solid done: Vue's four
+      keydown handlers (Drawer, Sheet, FileDialog, SlideOutDrawer; its Dialog closes on the native `cancel` only, which the
+      browser does not fire for an Escape that closes a popover) with the helper in `dialog.ts`, test fails 5 of 10
+      without it, suite 3958; Solid's five with the helper in `Dialog.tsx`, fails 6 of 12, suite 3507. Left: Angular, Web
+      Components, Blazor, Nunjucks, HTML, Alpine.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a

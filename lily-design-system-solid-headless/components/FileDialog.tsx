@@ -50,7 +50,7 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface FileDialogProps {
@@ -78,7 +78,11 @@ export default function FileDialog(props: FileDialogProps) {
     }
 
     function handleKeyDown(event: KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             p.onChange?.(false);
         }

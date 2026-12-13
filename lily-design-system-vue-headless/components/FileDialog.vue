@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAttrs } from "vue";
-import { modalDialogRef } from "./dialog";
+import { modalDialogRef, popupTakesEscape } from "./dialog";
 import { warnMissingName } from "./dev-warning";
 // FileDialog component
 //
@@ -66,7 +66,11 @@ function oncancel(event: Event) {
 }
 
 function onkeydown(event: KeyboardEvent) {
-    if (event.key === "Escape" && !event.defaultPrevented) {
+    if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !popupTakesEscape(event.currentTarget as Element)
+    ) {
         event.preventDefault();
         open.value = false;
     }

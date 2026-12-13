@@ -61,7 +61,7 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import { useAttrs } from "vue";
-import { modalDialogRef } from "./dialog";
+import { modalDialogRef, popupTakesEscape } from "./dialog";
 import { warnMissingName } from "./dev-warning";
 
 const props = defineProps<{
@@ -79,7 +79,11 @@ warnMissingName(
 const open = defineModel<boolean>("open", { default: false });
 
 function handleKeydown(event: KeyboardEvent) {
-    if (event.key === "Escape" && !event.defaultPrevented) {
+    if (
+        event.key === "Escape" &&
+        !event.defaultPrevented &&
+        !popupTakesEscape(event.currentTarget as Element)
+    ) {
         event.preventDefault();
         open.value = false;
     }

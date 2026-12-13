@@ -90,7 +90,7 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Escape: closes the dialog by setting <code>open</code> to false, unless something inside already handled it (<code>defaultPrevented</code>) — except while a popup inside it (a <code>popover="auto"</code> such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte and React so far, the other catalogs are P76-T4a)</li>
+      <li>Escape: closes the dialog by setting <code>open</code> to false, unless something inside already handled it (<code>defaultPrevented</code>) — except while a popup inside it (a <code>popover="auto"</code> such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte, React, Vue and Solid so far, the other catalogs are P76-T4a)</li>
     </ul>
     <h3>Props</h3>
     <ul>
