@@ -4,7 +4,7 @@
   Description: a menu that opens below a trigger button
   HTML tag: <div>
   CSS class: dropdown-menu
-  Keyboard: Enter/Space/click on the button toggles the menu and focuses the first item; in the menu ArrowDown/ArrowUp move (wrapping), Home/End jump, Escape closes and returns focus to the button
+  Keyboard: Enter/Space/click on the button toggles the menu and focuses the first item; in the menu ArrowDown/ArrowUp move (wrapping), Home/End jump, Enter/Space activate the focused item, Escape or choosing an item closes and returns focus to the button
   Accessibility: button: aria-haspopup="true", aria-expanded, aria-controls, aria-label; panel: role="menu", aria-label; items are role="menuitem" tabindex="-1"
   Subject: when the menu acts on a record, name it first with a non-interactive part,
     <div class="dropdown-menu-subject" id="…-subject" role="none">Ada Lovelace, blood pressure 3 Nov</div>,
@@ -111,7 +111,29 @@
         } else if (e.key === "End") {
           e.preventDefault();
           if (list.length) list[list.length - 1].focus();
+        } else if ((e.key === "Enter" || e.key === " ") && index !== -1) {
+          // APG menu button: Enter and Space activate the focused item, a role="menuitem" element that is not a button
+          // (tasks.md P75-T2a); the click closes the menu.
+          e.preventDefault();
+          list[index].click();
         }
+      });
+      // A chosen item closes the menu and focus goes back to the button (tasks.md P75-T2a); WebKit does not hand focus
+      // back when script hides a popover.
+      menu.addEventListener("click", function (e) {
+        var item = e.target.closest("[role='menuitem']");
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        if (native) {
+          try {
+            menu.hidePopover();
+          } catch (error) {
+            // Already closed.
+          }
+        } else {
+          menu.hidden = true;
+          opened(false);
+        }
+        button.focus();
       });
     });
   })();

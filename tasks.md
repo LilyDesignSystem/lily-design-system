@@ -3687,7 +3687,9 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       React, Vue and Solid fixed the same day (`menu-activation` test in each fails 6 of 6 without the fix; suites 3556,
       3964, 3513). Angular and Web Components too (fail 6 of 6 without; suites 3099, 4342). Blazor in
       `Popover.razor.js`, which also moves focus to the trigger because WebKit does not (blazor-web-examples
-      `menu-popover.spec.ts`: 3 of 9 fail without). Left: Nunjucks, HTML and Alpine, and `menu-bar`,
+      `menu-popover.spec.ts`: 3 of 9 fail without). Nunjucks (`menu/menu.js` closes a popover menu on a choice; the shared menu keys
+      already clicked on Enter), HTML (both snippets; wdio `menu-activation.test.js`, 4 fail without) and Alpine (its
+      items are real buttons, so nothing to change) done the same day. Left: `menu-bar`,
       `menu` and `split-button` in each. Verify: a test per catalog that fails without the fix.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:

@@ -4492,11 +4492,12 @@
             "status": "met",
             "met": true,
             "testFiles": [
+              "lily-design-system-nunjucks-headless/components/menu/choose.test.js",
               "lily-design-system-nunjucks-headless/components/menu/macro.test.js",
               "lily-design-system-nunjucks-headless/components/menu/menu.pattern.test.js"
             ],
-            "keyEvent": "lily-design-system-nunjucks-headless/components/menu/menu.pattern.test.js",
-            "ariaAssertion": "lily-design-system-nunjucks-headless/components/menu/macro.test.js"
+            "keyEvent": "lily-design-system-nunjucks-headless/components/menu/choose.test.js",
+            "ariaAssertion": "lily-design-system-nunjucks-headless/components/menu/choose.test.js"
           },
           "blazor": {
             "status": "met",

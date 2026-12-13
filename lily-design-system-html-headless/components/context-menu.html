@@ -4,7 +4,7 @@
   Description: a menu that appears on right-click or long-press
   HTML tag: <div>
   CSS class: context-menu
-  Keyboard: ArrowDown/ArrowUp move between items (wrapping), Home/End jump to first/last, Escape closes (sets data-open="false"); opening focuses the first item
+  Keyboard: ArrowDown/ArrowUp move between items (wrapping), Home/End jump to first/last, Enter/Space activate the focused item, Escape or choosing an item closes (sets data-open="false"); opening focuses the first item
   Accessibility: role="menu", aria-label for accessible name; items are role="menuitem" tabindex="-1"
   Subject: when the menu acts on a record, name it first with a non-interactive part,
     <div class="context-menu-subject" id="…-subject" role="none">Ada Lovelace, blood pressure 3 Nov</div>,
@@ -62,6 +62,11 @@
         } else if (e.key === "End") {
           e.preventDefault();
           if (items.length) items[items.length - 1].focus();
+        } else if ((e.key === "Enter" || e.key === " ") && index !== -1) {
+          // APG menu button: Enter and Space activate the focused item, a role="menuitem" element that is not a button
+          // (tasks.md P75-T2a); the click closes the menu.
+          e.preventDefault();
+          items[index].click();
         }
       });
     });
@@ -103,6 +108,12 @@
         el.setAttribute("data-open", "false");
         el.dispatchEvent(new CustomEvent("close"));
       }
+      // A chosen item closes the menu, and focus goes back to what had it before (tasks.md P75-T2a).
+      el.addEventListener("click", function (e) {
+        var item = e.target.closest("[role='menuitem']");
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        if (el.getAttribute("data-open") === "true") close();
+      });
       if (native) {
         // Escape and light dismiss are the browser's; follow them.
         el.addEventListener("toggle", function (e) {
