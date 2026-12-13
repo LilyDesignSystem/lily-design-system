@@ -166,6 +166,13 @@ export type DataGridColumn = {
     headerCell?: (ctx: { column: DataGridColumn }) => React.ReactNode;
     /** Cells can be edited in place: F2 or Enter on a focused cell, a double click, or the button `labels.editCell` gates. Enter commits, Escape cancels, leaving the field commits. */
     editable?: boolean;
+    /**
+     * With `editable` and the text editor: a printable key on a focused cell opens the editor with that key as its
+     * draft, as a spreadsheet does, and a key an input method is composing (`isComposing`, or the key `"Process"`)
+     * opens it empty and leaves the key to the input method, so the composition lands in the field. Type-ahead is off
+     * for the column. Off by default (tasks.md P80-T3).
+     */
+    editOnType?: boolean;
     /** The editor's control. Default `"text"`; a `type` sets its own (`"number"`, `"link"`, `"date"`, `"time"`, `"select"`, `"radio"`). */
     editor?:
         | "text"
@@ -1152,12 +1159,15 @@ export function DataGrid({
         setEditingState(next);
     }
 
-    function startEdit(entry: Entry, column: DataGridColumn): void {
+    function startEdit(entry: Entry, column: DataGridColumn, typed?: string): void {
         if (!isEditableColumn(column)) return;
+        const held = draftFor(column, heldValue(column, entry.row, defaultAccessor), locale);
+        openedByTypingRef.current = typed !== undefined;
         setEditing({
             rowId: entry.id,
             columnId: column.id,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), locale),
+            ...held,
+            ...(typed !== undefined ? { draft: typed } : {}),
         });
     }
 
@@ -1285,11 +1295,17 @@ export function DataGrid({
         if (current) setEditing({ ...current, draft, error: undefined, invalid: false });
     }
 
+    // Set when typing opened the editor (`editOnType`), so the caret goes after the typed key instead of selecting it.
+    const openedByTypingRef = React.useRef(false);
+
     /** Focus and select the editor's text as it appears (a stable callback ref: it runs on mount only). */
     const focusEditor = React.useCallback((node: HTMLInputElement | HTMLSelectElement | null) => {
         if (!node) return;
         node.focus();
-        if (node instanceof HTMLInputElement && node.type === "text") node.select();
+        if (openedByTypingRef.current && node instanceof HTMLInputElement && node.type === "text") {
+            node.setSelectionRange(node.value.length, node.value.length);
+        } else if (node instanceof HTMLInputElement && node.type === "text") node.select();
+        openedByTypingRef.current = false;
     }, []);
 
     function activateFocusedCell(): void {
@@ -1408,6 +1424,24 @@ export function DataGrid({
             event.preventDefault();
             stepHistory(historyAction);
             return;
+        }
+        // `editOnType` (P80-T3): a printable key opens the editor with that key as the draft, and a key an input method is
+        // composing opens it empty and is left to the input method, so the composition lands in the field.
+        if (target === cell && cell.closest(".data-table-body")) {
+            const entry = pageEntries[Number(cell.dataset.row)];
+            const column = visibleColumns[Number(cell.dataset.col) - colOffset];
+            const composing = event.nativeEvent.isComposing || event.key === "Process";
+            if (
+                entry &&
+                column?.editOnType &&
+                isEditableColumn(column) &&
+                (column.editor ?? "text") === "text" &&
+                (composing || isTypeaheadKey(event))
+            ) {
+                if (!composing) event.preventDefault();
+                startEdit(entry, column, composing ? "" : event.key);
+                return;
+            }
         }
         // Type-ahead in the focused column: letters typed in quick succession move to the next row whose cell text starts with them.
         if (isTypeaheadKey(event) && target === cell && activeRow >= 0) {

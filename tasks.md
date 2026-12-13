@@ -4007,6 +4007,8 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T3b `editOnType` in the other nine data grids.** React, then Vue, Solid, Angular, Web Components, HTML,
       Nunjucks, Alpine and Blazor, as P80-T3 did in Svelte. Verify: each catalog's own test types a letter and a
       composition on an editable text cell; the value arrives once.
+      Progress 2026-12-13: React done (`data-grid-edit-on-type.test.tsx`, 6 tests, 4 fail without the change; the
+      package has no Playwright harness, so the real-browser check stays the Svelte one).
 - [x] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.
