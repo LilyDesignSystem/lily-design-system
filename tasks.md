@@ -3974,6 +3974,14 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       (`GrailLayoutTop` for `GrailLayoutTopHeader`, and so on), React's `tabIndex`, a boolean `aria-selected`, and
       a placeholder `Picture`. `AddressInput`'s comment said it rendered no role, but it renders `role="group"`.
       Left: Web Components, HTML and Alpine, and the 188 Solid identifier components.
+      HTML done the same day: 486 pages (`components/{slug}.md`), each from the file's header comment, with the
+      file's markup under "## Markup". Before that, 58 of the files' Usage notes disagreed with the markup they head:
+      54 placeholder notes showed a `<div>` for what is an `<input>`, `<span>`, `<nav>` or `<img>`, or a role the
+      markup does not have; `banner-box` and `medical-banner-box` showed `role="banner"` for a region; and
+      `clamp-text` and `split-view` left out `role="group"`. Each now agrees, and `signature-pad.html`, which had no
+      header comment, has one. A new `bin/check-html-docs` (in `bin/test` and the HTML CI job) fails when the HTML or
+      Alpine Usage note's element or role differs from the markup's, or an HTML page's Markup block is stale.
+      Left: Web Components and Alpine, and the 188 Solid and HTML identifier components.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:

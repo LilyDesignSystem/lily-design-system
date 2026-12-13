@@ -1,0 +1,60 @@
+# Expander
+
+A control that expands to reveal more content.
+
+- HTML tag: `<div>`
+- CSS class: `expander`
+
+## Usage
+
+```html
+<div
+  class="expander"
+  aria-label="Example"
+>
+  ...
+</div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="expander"
+  data-expanded="false"
+>
+  <!-- Consumer provides content -->
+</div>
+
+<script>
+  // Expander behavior
+  (function () {
+    "use strict";
+    document.querySelectorAll(".expander").forEach(function (el) {
+      var trigger = el.querySelector("[data-trigger]");
+      var content = el.querySelector("[data-content]");
+      if (trigger && content) {
+        // `hidden`, not aria-hidden: it also takes the content out of the page and the tab order (tasks.md P50-T25).
+        trigger.setAttribute("aria-expanded", "false");
+        content.hidden = true;
+        trigger.addEventListener("click", function () {
+          var expanded = trigger.getAttribute("aria-expanded") === "true";
+          trigger.setAttribute("aria-expanded", String(!expanded));
+          content.hidden = expanded;
+          el.setAttribute("data-expanded", String(!expanded));
+        });
+      }
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Tab to focus trigger, Enter or Space to toggle
+
+## Accessibility
+
+none of its own: a `<div>` cannot take a name

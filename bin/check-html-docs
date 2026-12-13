@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// bin/check-html-docs — the HTML catalog's usage notes agree with its markup, and its pages show that markup (tasks.md P79-T4).
+//
+// The HTML and Alpine packages ship markup to copy, each file headed by a comment whose Usage note is an example.
+// In 58 files that example had drifted from the markup below it: an <input> shown as a <div>, role="radiogroup" on
+// a time field, role="banner" for a region, required roles left out. This fails when, for the element carrying the
+// component's own class, the Usage example and the markup disagree on the element or its role.
+//
+// Each HTML component page (components/{slug}.md) repeats the markup under "## Markup"; that block must be the
+// file's markup as shipped (compared without whitespace, since Prettier may wrap it differently in Markdown).
+//
+//   bin/check-html-docs   check; exit 1 on any finding (in bin/test)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const findings = [];
+
+// The first element whose class list holds cls: its tag and attributes.
+function elementWithClass(markup, cls) {
+    for (const m of markup.matchAll(/<([a-z][\w-]*)\b([^>]*)>/g)) {
+        const attrs = {};
+        for (const a of m[2].matchAll(/([\w:.@-]+)(?:="([^"]*)")?/g)) attrs[a[1]] = a[2] ?? "";
+        if ((attrs.class || "").split(/\s+/).includes(cls)) return { tag: m[1], attrs };
+    }
+    return null;
+}
+
+function header(source) {
+    const m = source.match(/<!--\n([\s\S]*?)-->/);
+    return m ? { text: m[1], end: m.index + m[0].length } : null;
+}
+
+for (const pkg of ["lily-design-system-html-headless", "lily-design-system-alpine-headless"]) {
+    const dir = path.join(top, pkg, "components");
+    for (const file of fs
+        .readdirSync(dir)
+        .filter((f) => f.endsWith(".html"))
+        .sort()) {
+        const slug = file.slice(0, -5);
+        const source = fs.readFileSync(path.join(dir, file), "utf-8");
+        const h = header(source);
+        if (!h) continue;
+        const usage = h.text.match(/^ {2}Usage:\n([\s\S]*?)(?=^ {2}[A-Z][\w ]+:|$(?![\s\S]))/m);
+        if (!usage || !usage[1].includes("<")) continue;
+        const markup = source
+            .slice(h.end)
+            .replace(/<!--[\s\S]*?-->/g, "")
+            .replace(/<script[\s\S]*?<\/script>/g, "");
+        const shipped = elementWithClass(markup, slug);
+        if (!shipped) continue;
+        const shown = elementWithClass(usage[1], slug);
+        const where = pkg + "/components/" + file;
+        if (!shown) {
+            findings.push(where + ": the Usage example has no element with class " + slug);
+            continue;
+        }
+        if (shown.tag !== shipped.tag)
+            findings.push(
+                where +
+                    ": the Usage example is <" +
+                    shown.tag +
+                    ">, the markup <" +
+                    shipped.tag +
+                    ">",
+            );
+        // Alpine binds some roles (x-bind, :role); only a literal role is compared.
+        const dynamic = "x-bind" in shipped.attrs || ":role" in shipped.attrs;
+        if (!dynamic && (shown.attrs.role || "") !== (shipped.attrs.role || ""))
+            findings.push(
+                where +
+                    ': the Usage example has role="' +
+                    (shown.attrs.role || "") +
+                    '", the markup role="' +
+                    (shipped.attrs.role || "") +
+                    '"',
+            );
+    }
+}
+
+const htmlDir = path.join(top, "lily-design-system-html-headless", "components");
+// Prettier formats Markdown code blocks: it rewraps markup, closes void elements with "/>", and restyles the
+// script (quotes, trailing commas, parentheses). So the markup is compared without whitespace, "/>" or quote
+// style, and the script only by its presence.
+const squash = (s) =>
+    s
+        .replace(/<script[\s\S]*?<\/script>/g, "<script>")
+        .replace(/\s*\/>/g, ">")
+        .replace(/'/g, '"')
+        .replace(/\s+/g, "");
+let pages = 0;
+for (const doc of fs
+    .readdirSync(htmlDir)
+    .filter((f) => f.endsWith(".md"))
+    .sort()) {
+    pages++;
+    const text = fs.readFileSync(path.join(htmlDir, doc), "utf-8");
+    const block = text.match(/^## Markup\n[\s\S]*?^```html\n([\s\S]*?)^```/m);
+    const html = path.join(htmlDir, doc.slice(0, -3) + ".html");
+    if (!block || !fs.existsSync(html)) {
+        findings.push(
+            "lily-design-system-html-headless/components/" +
+                doc +
+                ": no Markup block, or no matching .html file",
+        );
+        continue;
+    }
+    const source = fs.readFileSync(html, "utf-8");
+    const h = header(source);
+    if (squash(block[1]) !== squash(h ? source.slice(h.end) : source))
+        findings.push(
+            "lily-design-system-html-headless/components/" +
+                doc +
+                ": the Markup block is not the markup the .html file ships; regenerate it",
+        );
+}
+
+for (const f of findings) console.log("Error: " + f);
+console.log("check-html-docs: " + pages + " HTML pages, " + findings.length + " finding(s)");
+process.exit(findings.length ? 1 : 0);

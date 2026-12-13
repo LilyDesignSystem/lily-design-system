@@ -1,0 +1,33 @@
+# DataTableTH
+
+A data table interactive grid column for displaying and sorting tabular data.
+
+- HTML tag: `<th>` wrapped in `<table>``<thead>``<tr>`
+- CSS class: `data-table-th`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<table>
+  <thead>
+    <tr>
+      <th
+        class="data-table-th"
+        aria-label="Example"
+      >
+        <!-- Consumer provides child content -->
+      </th>
+    </tr>
+  </thead>
+</table>
+```
+
+## Keyboard
+
+none; not interactive, and any interactive children handle their own keys
+
+## Accessibility
+
+aria-label for accessible name

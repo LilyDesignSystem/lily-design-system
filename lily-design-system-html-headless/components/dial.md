@@ -1,0 +1,87 @@
+# Dial
+
+A rotary dial control for selecting a value.
+
+- HTML tag: `<div>`
+- CSS class: `dial`
+
+## Usage
+
+```html
+<div
+  class="dial"
+  role="slider"
+  tabindex="0"
+  aria-label=""
+  aria-valuenow="0"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  data-step="1"
+></div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="dial"
+  role="slider"
+  tabindex="0"
+  aria-label=""
+  aria-valuenow="0"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  data-step="1"
+>
+  <!-- Consumer provides the visual -->
+</div>
+
+<script>
+  // Dial behavior
+  (function () {
+    "use strict";
+    document.querySelectorAll(".dial").forEach(function (el) {
+      function num(name, fallback) {
+        var n = parseFloat(el.getAttribute(name));
+        return isNaN(n) ? fallback : n;
+      }
+      el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (el.getAttribute("aria-disabled") === "true") return;
+        var min = num("aria-valuemin", 0);
+        var max = num("aria-valuemax", 100);
+        var step = num("data-step", 1) * (e.shiftKey ? 10 : 1);
+        var value = num("aria-valuenow", min);
+        var next = value;
+        // Right-to-left swaps the horizontal arrows, as the other components do (tasks.md P68-T2).
+        var key = e.key;
+        if (
+          (key === "ArrowLeft" || key === "ArrowRight") &&
+          getComputedStyle(el).direction === "rtl"
+        )
+          key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (key === "ArrowRight" || key === "ArrowUp") next = value + step;
+        else if (key === "ArrowLeft" || key === "ArrowDown") next = value - step;
+        else if (key === "Home") next = min;
+        else if (key === "End") next = max;
+        else return;
+        e.preventDefault();
+        next = Math.min(max, Math.max(min, next));
+        el.setAttribute("aria-valuenow", String(next));
+        el.dispatchEvent(new CustomEvent("change", { bubbles: true, detail: { value: next } }));
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+ArrowRight/ArrowUp increase and ArrowLeft/ArrowDown decrease by data-step (default 1), Left and Right swapped in right-to-left; Shift multiplies by 10; Home sets aria-valuemin, End sets aria-valuemax; aria-disabled="true" ignores keys
+
+## Accessibility
+
+role="slider", tabindex, aria-label, aria-valuenow/aria-valuemin/aria-valuemax, aria-disabled

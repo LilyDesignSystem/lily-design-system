@@ -1,0 +1,90 @@
+# TileMap
+
+A tile cartogram map.
+
+- HTML tag: `<div>`
+- CSS class: `tile-map`
+
+## Usage
+
+```html
+<div
+  class="tile-map"
+  role="group"
+  aria-label=""
+  aria-roledescription=""
+></div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="tile-map"
+  role="group"
+  aria-label=""
+  aria-roledescription=""
+>
+  <!-- Consumer provides [data-tile] tiles with tabindex -->
+</div>
+
+<script>
+  // TileMap behavior
+  (function () {
+    "use strict";
+    document.querySelectorAll(".tile-map").forEach(function (root) {
+      root.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        var tiles = Array.from(root.querySelectorAll("[data-tile]"));
+        if (tiles.length === 0) return;
+        var focused = document.activeElement;
+        var idx = tiles.indexOf(focused);
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          tiles[Math.min(tiles.length - 1, idx + 1)].focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          tiles[Math.max(0, idx - 1)].focus();
+        } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          if (idx === -1) return;
+          var rect = tiles[idx].getBoundingClientRect();
+          var targetX = rect.left + rect.width / 2;
+          var below = e.key === "ArrowDown";
+          var best = null;
+          var bestScore = Infinity;
+          tiles.forEach(function (t, i) {
+            if (i === idx) return;
+            var r = t.getBoundingClientRect();
+            if (below ? !(r.top > rect.top) : !(r.top < rect.top)) return;
+            var score = Math.abs(r.left + r.width / 2 - targetX) + Math.abs(r.top - rect.top);
+            if (score < bestScore) {
+              best = t;
+              bestScore = score;
+            }
+          });
+          if (best) best.focus();
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (idx !== -1)
+            focused.dispatchEvent(new CustomEvent("tile-activate", { bubbles: true }));
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          if (idx !== -1) focused.blur();
+        }
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Arrow keys move between [data-tile] elements (Up/Down pick the nearest tile above/below), Enter/Space dispatch a bubbling tile-activate event from the focused tile, Escape blurs it
+
+## Accessibility
+
+role="group", aria-label for accessible name, aria-roledescription (consumer supplies the localised text)

@@ -1,0 +1,122 @@
+# Coachmark
+
+An anchored popover that spotlights and explains a single feature.
+
+- HTML tag: `<div>` with role="dialog"
+- CSS class: `coachmark`
+
+## Usage
+
+```html
+<div
+  class="coachmark"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="coachmark-title-1"
+  aria-describedby="coachmark-desc-1"
+>
+  <h2
+    class="coachmark-title"
+    id="coachmark-title-1"
+  >
+    Title
+  </h2>
+  <p
+    class="coachmark-description"
+    id="coachmark-desc-1"
+  >
+    Description
+  </p>
+  <button
+    class="coachmark-dismiss"
+    type="button"
+    aria-label="Dismiss"
+  >
+    ×
+  </button>
+</div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="coachmark"
+  popover="manual"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="coachmark-title-1"
+  aria-describedby="coachmark-desc-1"
+>
+  <h2
+    class="coachmark-title"
+    id="coachmark-title-1"
+  ></h2>
+  <p
+    class="coachmark-description"
+    id="coachmark-desc-1"
+  ></p>
+  <button
+    class="coachmark-dismiss"
+    type="button"
+    aria-label=""
+  >
+    ×
+  </button>
+</div>
+
+<script>
+  // Coachmark behavior
+  // Wires each coachmark's dismiss button to hide the coachmark via the
+  // `hidden` attribute. Pure vanilla JavaScript — no framework, no styling.
+  (function () {
+    "use strict";
+    // P16-T4: the popup is popover="manual" (top layer); open and close it with the Popover API, or with the
+    // hidden attribute where the API is missing (then the popover attribute is dropped, which does nothing there).
+    function setOpen(el, open) {
+      if (typeof el.showPopover !== "function") {
+        el.removeAttribute("popover");
+        el.hidden = !open;
+        return;
+      }
+      try {
+        if (open) el.showPopover();
+        else el.hidePopover();
+      } catch (e) {
+        // Already in that state: nothing to do.
+      }
+    }
+
+    document.querySelectorAll(".coachmark").forEach(function (el) {
+      if (typeof el.showPopover !== "function") setOpen(el, false);
+    });
+
+    var coachmarks = document.querySelectorAll("div.coachmark");
+
+    coachmarks.forEach(function (coachmark) {
+      var dismiss = coachmark.querySelector(".coachmark-dismiss");
+      if (!dismiss) return;
+
+      dismiss.addEventListener("click", function () {
+        if (dismiss.disabled) return;
+        // Hide the coachmark dialog.
+        setOpen(coachmark, false);
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Tab to focus the dismiss button, Enter or Space to dismiss.
+
+## Accessibility
+
+role="dialog", aria-modal="false" (non-modal coachmark); aria-labelledby points at the title; aria-describedby points at the description when present; dismiss button has aria-label.
+
+## Behavior
+
+The embedded script wires the dismiss button to hide the coachmark by setting the `hidden` attribute on the root element.

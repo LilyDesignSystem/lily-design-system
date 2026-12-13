@@ -1,0 +1,108 @@
+# TransferList
+
+A dual list box for moving items between two lists.
+
+- HTML tag: `<div>` with role="group"
+- CSS class: `transfer-list`
+
+## Usage
+
+```html
+<div
+  class="transfer-list"
+  role="group"
+  aria-label="Choose features"
+>
+  <section
+    class="transfer-list-source"
+    aria-label="Available features"
+  >
+    … consumer-supplied source listbox …
+  </section>
+  <div class="transfer-list-actions">… consumer-supplied move-right and move-left buttons …</div>
+  <section
+    class="transfer-list-target"
+    aria-label="Selected features"
+  >
+    … consumer-supplied target listbox …
+  </section>
+</div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="transfer-list"
+  role="group"
+  aria-label=""
+>
+  <!-- Source list region: REQUIRED. -->
+  <section
+    class="transfer-list-source"
+    aria-label=""
+  >
+    <!-- Consumer provides the source list (typically a listbox) -->
+  </section>
+
+  <!-- Actions region: optional. Holds move-right / move-left buttons. -->
+  <div class="transfer-list-actions">
+    <!-- Consumer provides the action buttons (or remove this div if unused) -->
+  </div>
+
+  <!-- Target list region: REQUIRED. -->
+  <section
+    class="transfer-list-target"
+    aria-label=""
+  >
+    <!-- Consumer provides the target list (typically a listbox) -->
+  </section>
+</div>
+
+<script>
+  // TransferList behavior: focus after a move (tasks.md P75-T6)
+  (function () {
+    "use strict";
+    var FOCUSABLE =
+      '[role="listbox"], [tabindex="0"], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]';
+    document.querySelectorAll(".transfer-list").forEach(function (root) {
+      root.addEventListener("click", function (e) {
+        var button = e.target && e.target.closest ? e.target.closest("[data-transfer-to]") : null;
+        if (!button || !root.contains(button)) return;
+        var side = button.getAttribute("data-transfer-to") === "source" ? "source" : "target";
+        setTimeout(function () {
+          var done =
+            !button.isConnected ||
+            button.disabled ||
+            button.getAttribute("aria-disabled") === "true";
+          if (!done) return;
+          var active = document.activeElement;
+          if (active && active !== document.body && active !== button && root.contains(active))
+            return;
+          var list = root.querySelector(".transfer-list-" + side);
+          var next = list ? list.querySelector(FOCUSABLE) : null;
+          if (next) next.focus();
+        }, 0);
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+None directly — consumer controls (typically a Listbox in each section, plus action buttons in the middle) handle keyboard.
+
+## Accessibility
+
+- role="group" with aria-label — the entire transfer-list is a labeled group.
+- Each side is a `<section>` with aria-label so screen readers can navigate
+  directly to the source and target lists as landmarks.
+- The middle "transfer-list-actions" region holds the move-right /
+  move-left buttons that the consumer supplies.
+
+## Behavior
+
+Renders a `<div role="group">` containing three regions: - `<section class="transfer-list-source"  aria-label="…">` — REQUIRED - `<div     class="transfer-list-actions"             >` — optional - `<section class="transfer-list-target"  aria-label="…">` — REQUIRED Focus after a move (tasks.md P75-T6): mark each move button data-transfer-to="target" or "source". Focus stays on it while it still has work; when the move leaves it disabled, aria-disabled or gone, the script moves focus to that list's listbox, else its first focusable element, instead of letting it fall to the page.

@@ -1,0 +1,68 @@
+# SignaturePad
+
+A drawing area for capturing a handwritten signature.
+
+- HTML tag: `<div>`
+- CSS class: `signature-pad`
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="signature-pad"
+  role="group"
+  aria-label="Consent signature"
+  aria-describedby="signature-pad-1-attestation"
+>
+  <p
+    class="signature-pad-attestation"
+    id="signature-pad-1-attestation"
+  >
+    I confirm I have read and understood the information.
+  </p>
+  <!-- Consumer provides the drawing surface, for example <canvas class="signature-pad-canvas"> -->
+  <p class="signature-pad-typed">
+    <label for="signature-pad-1-typed">Or type your full name</label>
+    <input
+      id="signature-pad-1-typed"
+      type="text"
+      autocomplete="name"
+      name="signature"
+    />
+  </p>
+</div>
+
+<div
+  class="signature-pad"
+  role="group"
+  aria-label="Consent signature"
+  data-outcome="declined"
+>
+  <p class="signature-pad-outcome">Declined to sign</p>
+</div>
+
+<script>
+  // SignaturePad behavior
+  (function () {
+    "use strict";
+    // SignaturePad: consumer implements interactive behavior
+    document.querySelectorAll(".signature-pad").forEach(function (el) {
+      // Interactive behavior initialization
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Tab moves to the typed-name field; the consumer's drawing surface handles its own keys
+
+## Accessibility
+
+role="group" named by aria-label; the attestation is its aria-describedby; the typed-name field is a native `<input autocomplete="name">` with a `<label for>`, so drawing is never the only way to sign (WCAG 2.1.1)
+
+## Outcome
+
+data-outcome (signed, declined, unable, verbal, on-paper, pending, revoked) with the outcome in the consumer's words, as the second example shows

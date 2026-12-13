@@ -1,0 +1,44 @@
+# TimeoutDialog
+
+A modal dialog warning users before session timeout.
+
+- HTML tag: `<dialog>`
+- CSS class: `timeout-dialog`
+
+## Usage
+
+```html
+<dialog
+  class="timeout-dialog"
+  role="alertdialog"
+  aria-modal="true"
+  aria-label="Session timeout"
+>
+  <p>You will be signed out in 2 minutes.</p>
+  <button type="button">Stay signed in</button>
+</dialog>
+then, from the consumer's script: document.querySelector(".timeout-dialog").showModal()
+```
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<dialog
+  class="timeout-dialog"
+  role="alertdialog"
+  aria-modal="true"
+  aria-label=""
+>
+  <!-- Consumer provides content -->
+</dialog>
+```
+
+## Keyboard
+
+Tab cycles focus within the dialog (showModal()); Escape closes it unless the consumer prevents cancel
+
+## Accessibility
+
+role="alertdialog" (the warning needs a response), aria-label for the accessible name Opening (tasks.md P14-T4): open it with `el.showModal()` and close it with `el.close()` when the user chooses an action. showModal() puts it in the top layer, makes the page behind inert, traps Tab and moves focus in; close() returns focus to the element that had it. The label and the actions are the consumer's.

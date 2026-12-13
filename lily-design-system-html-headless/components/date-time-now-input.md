@@ -1,0 +1,96 @@
+# DateTimeNowInput
+
+An input for entering a date and time and "now" button.
+
+## Usage
+
+```html
+<div
+  class="date-time-now-input"
+  role="group"
+  aria-label="Event time"
+  data-date-label="Date"
+  data-time-label="Time"
+  data-now-label="Now"
+></div>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<div
+  class="date-time-now-input"
+  role="group"
+  aria-label=""
+  data-date-label=""
+  data-time-label=""
+  data-now-label=""
+>
+  <!-- Consumer provides content via JavaScript initialization -->
+</div>
+
+<script>
+  // DateTimeNowInput behavior
+  (function () {
+    "use strict";
+    document.querySelectorAll(".date-time-now-input").forEach(function (el) {
+      // No English defaults: a missing label leaves its control unnamed.
+      var dateLabel = el.getAttribute("data-date-label") || "";
+      var timeLabel = el.getAttribute("data-time-label") || "";
+      var nowLabel = el.getAttribute("data-now-label") || "";
+
+      // Create date input
+      var dateInput = el.querySelector('input[type="date"]');
+      if (!dateInput) {
+        dateInput = document.createElement("input");
+        dateInput.type = "date";
+        if (dateLabel) dateInput.setAttribute("aria-label", dateLabel);
+        el.appendChild(dateInput);
+      }
+
+      // Create time input
+      var timeInput = el.querySelector('input[type="time"]');
+      if (!timeInput) {
+        timeInput = document.createElement("input");
+        timeInput.type = "time";
+        if (timeLabel) timeInput.setAttribute("aria-label", timeLabel);
+        el.appendChild(timeInput);
+      }
+
+      // Create "Now" button
+      var nowButton = el.querySelector("button");
+      if (!nowButton) {
+        nowButton = document.createElement("button");
+        nowButton.type = "button";
+        if (nowLabel) nowButton.setAttribute("aria-label", nowLabel);
+        nowButton.textContent = nowLabel;
+        el.appendChild(nowButton);
+      }
+
+      // "Now" button click handler
+      nowButton.addEventListener("click", function () {
+        var now = new Date();
+        var year = now.getFullYear();
+        var month = String(now.getMonth() + 1).padStart(2, "0");
+        var day = String(now.getDate()).padStart(2, "0");
+        var hours = String(now.getHours()).padStart(2, "0");
+        var minutes = String(now.getMinutes()).padStart(2, "0");
+        dateInput.value = year + "-" + month + "-" + day;
+        timeInput.value = hours + ":" + minutes;
+        dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+        timeInput.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+  })();
+</script>
+```
+
+## Elements
+
+`<div>` wrapper with class="date-time-now-input" and role="group" aria-label `<input type="date">` for selecting a date `<input type="time">` for selecting a time `<button type="button">` for setting both inputs to the current date and time
+
+## Attributes
+
+class — CSS class name(s) provided by consumer aria-label — accessible label for the group data-date-label — accessible label for the date input data-time-label — accessible label for the time input data-now-label — accessible label and text for the "Now" button The three labels have no default (no English from us); dateTimeNowInputLabels(pack) in @lilydesignsystem/html-locale-translations gives them in 64 locales.

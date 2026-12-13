@@ -1,0 +1,76 @@
+# FileDialog
+
+A dialog for browsing and selecting files.
+
+- HTML tag: `<dialog>`
+- CSS class: `file-dialog`
+
+## Usage
+
+```html
+<dialog
+  class="file-dialog"
+  aria-label="Example"
+>
+  ...
+</dialog>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<dialog
+  class="file-dialog"
+  aria-label=""
+  aria-modal="true"
+>
+  <!-- Consumer provides dialog content -->
+</dialog>
+
+<script>
+  // FileDialog behavior
+  // Escape closes it (the native cancel event under showModal(), and a keydown where the
+  // dialog was shown some other way).
+  (function () {
+    "use strict";
+    document.querySelectorAll(".file-dialog").forEach(function (el) {
+      function close() {
+        if (typeof el.close === "function") el.close();
+        else el.removeAttribute("open");
+      }
+      // A popover="auto" open inside takes this Escape: the browser closes it, and the dialog stays open (tasks.md P76-T4a).
+      function popupTakesEscape() {
+        var popups = el.querySelectorAll("[popover]");
+        for (var i = 0; i < popups.length; i++) {
+          try {
+            if (popups[i].matches(":popover-open")) return true;
+          } catch (err) {
+            return false;
+          }
+        }
+        return false;
+      }
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !e.defaultPrevented && !popupTakesEscape()) {
+          e.preventDefault();
+          close();
+        }
+      });
+      el.addEventListener("cancel", function (e) {
+        e.preventDefault();
+        close();
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Tab to cycle focus within dialog, Escape to close
+
+## Accessibility
+
+Implicit dialog role, aria-label for accessible name Opening (tasks.md P14-T4): open it with `el.showModal()`, never by adding the `open` attribute. showModal() puts it in the top layer, makes the page behind inert, traps Tab, moves focus in and, on `el.close()`, returns focus to the element that opened it; `open` alone shows it non-modally while it still says aria-modal.

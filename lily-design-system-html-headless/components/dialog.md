@@ -1,0 +1,65 @@
+# Dialog
+
+A modal or non-modal dialog window.
+
+- HTML tag: `<dialog>`
+- CSS class: `dialog`
+
+## Usage
+
+```html
+<dialog
+  class="dialog"
+  role="dialog"
+  tabindex="-1"
+  aria-label=""
+  aria-modal="true"
+></dialog>
+```
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<dialog
+  class="dialog"
+  role="dialog"
+  tabindex="-1"
+  aria-label=""
+  aria-modal="true"
+>
+  <!-- Consumer provides dialog content -->
+</dialog>
+
+<script>
+  // Dialog behavior
+  (function () {
+    "use strict";
+    document.querySelectorAll(".dialog").forEach(function (el) {
+      function close() {
+        if (typeof el.close === "function") el.close();
+        else el.removeAttribute("open");
+      }
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !e.defaultPrevented) {
+          e.preventDefault();
+          close();
+        }
+      });
+      el.addEventListener("cancel", function (e) {
+        e.preventDefault();
+        close();
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+Escape closes (also the native cancel event); Tab is trapped by showModal()
+
+## Accessibility
+
+role="dialog", aria-label for accessible name, aria-modal, tabindex="-1"

@@ -1,0 +1,43 @@
+# MedicationRecordListItem
+
+One medicine in a medication record list, with its status and when it applies.
+
+- HTML tag: `<li>`
+- CSS class: `medication-record-list-item (parts: -subject, -status, -effective)`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<ul
+  class="medication-record-list"
+  data-status="known"
+  aria-label="Current medicines"
+>
+  <li
+    class="medication-record-list-item"
+    data-status="active"
+  >
+    ramipril 5 mg capsule, oral, once a day
+    <span class="medication-record-list-item-status">Active</span>
+    <time
+      class="medication-record-list-item-effective"
+      datetime="2025-03-03"
+      >Since 3 Mar 2025</time
+    >
+  </li>
+</ul>
+```
+
+## Subject
+
+when the record is not the patient's own (a relative's history, a fetus), put the consumer's words first, `<span class="medication-record-list-item-subject">`Mother`</span>`, so it is never read as the patient's.
+
+## Spec
+
+spec/healthcare-ui (tasks.md P28-T3)
+
+## Attributes
+
+data-status (active, completed, entered-in-error, intended, stopped, on-hold, unknown, not-taken). Each status is also text, in the consumer's words; a part with no text is left out. Dates are `<time datetime>`.

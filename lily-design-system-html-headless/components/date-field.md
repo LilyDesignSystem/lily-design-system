@@ -1,0 +1,82 @@
+# DateField
+
+A structured field for entering date components.
+
+- HTML tag: `<fieldset>`
+- CSS class: `date-field`
+
+## Usage
+
+```html
+<fieldset
+  class="date-field"
+  aria-describedby="dob-desc"
+>
+  <legend>Date of birth</legend>
+  <label for="dob-year">Year</label>
+  <input
+    class="date-field-year"
+    id="dob-year"
+    name="dob-year"
+    type="text"
+    inputmode="numeric"
+    maxlength="4"
+  />
+  ...
+  <p id="dob-desc">For example, 2007 3 27</p>
+</fieldset>
+```
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<fieldset class="date-field">
+  <legend><!-- Consumer provides the date's name --></legend>
+  <label for="date-field-year"><!-- Consumer provides the year label --></label>
+  <input
+    class="date-field-year"
+    id="date-field-year"
+    type="text"
+    inputmode="numeric"
+    maxlength="4"
+  />
+  <label for="date-field-month"><!-- Consumer provides the month label --></label>
+  <input
+    class="date-field-month"
+    id="date-field-month"
+    type="text"
+    inputmode="numeric"
+    maxlength="2"
+  />
+  <label for="date-field-day"><!-- Consumer provides the day label --></label>
+  <input
+    class="date-field-day"
+    id="date-field-day"
+    type="text"
+    inputmode="numeric"
+    maxlength="2"
+  />
+</fieldset>
+```
+
+## Keyboard
+
+Tab moves between the parts; each is a native text field
+
+## Accessibility
+
+a legend names the group, a label each part; the fieldset's aria-describedby links any hint
+
+## Order
+
+the consumer's. Year, month, day (ISO 8601) here; reorder the label and input pairs for day first or month first. The labels are the consumer's words.
+
+## Name
+
+each part is {name}-day, {name}-month, {name}-year, so the form submits without script.
+
+## Precision
+
+for a month and year ("onset: March 2019"), leave out the day's label and input and set data-precision="month" on the fieldset; for a year alone, leave out the month's too and set data-precision="year". Never pad a partial date with an invented day or month (openEHR DV_DATE, FHIR partial dates).

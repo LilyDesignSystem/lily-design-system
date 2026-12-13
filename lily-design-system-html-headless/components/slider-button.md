@@ -1,0 +1,70 @@
+# SliderButton
+
+A button with a slider.
+
+- HTML tag: `<button>`
+- CSS class: `slider-button`
+
+## Markup
+
+The markup to copy, as the package ships it, with the script that adds its behaviour.
+
+```html
+<button
+  class="slider-button"
+  role="slider"
+  aria-label=""
+  type="button"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  data-step="10"
+>
+  <!-- Consumer provides content -->
+</button>
+
+<script>
+  // SliderButton behavior: keyboard slide-to-confirm
+  (function () {
+    "use strict";
+    document.querySelectorAll(".slider-button").forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (el.disabled) return;
+        var position = parseFloat(el.getAttribute("aria-valuenow")) || 0;
+        var step = parseFloat(el.getAttribute("data-step"));
+        if (isNaN(step)) step = 10;
+        var next;
+        // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
+        var key = e.key;
+        if (
+          (key === "ArrowLeft" || key === "ArrowRight") &&
+          getComputedStyle(el).direction === "rtl"
+        )
+          key = key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (key === "ArrowRight") next = position + step;
+        else if (key === "ArrowLeft") next = position - step;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End" || e.key === "Enter" || e.key === " ") next = 100;
+        else return;
+        e.preventDefault();
+        if (next >= 100) {
+          el.setAttribute("aria-valuenow", "0");
+          el.dispatchEvent(new CustomEvent("confirm", { bubbles: true }));
+        } else {
+          el.setAttribute("aria-valuenow", String(Math.max(0, next)));
+        }
+      });
+    });
+  })();
+</script>
+```
+
+## Keyboard
+
+ArrowRight/ArrowLeft move the slider by data-step (default 10); Home returns it to 0; End, Enter or Space complete it. Reaching 100 dispatches a bubbling "confirm" event and resets to 0. A disabled button ignores keys.
+
+## Accessibility
+
+role="slider" with aria-label, aria-valuenow (the position), aria-valuemin 0, aria-valuemax 100 The consumer draws the track and thumb from aria-valuenow, and wires pointer drag through the same value.
