@@ -3871,8 +3871,9 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       handled. Alpine's lilyPopover and its menus (dropdown-menu, split-button, action-group, context-menu) closed
       without `preventDefault()`; the hide reaches the browser before the dialog's own Escape check, so the dialog
       found no open popup and closed too: always for the menus, about one Escape in seven for the popover. Both now
-      call `preventDefault()`, and the shared popover tests check it. Open: check the other catalogs' self-closing
-      popups for the same pattern.
+      call `preventDefault()`, and the shared popover tests check it. The other catalogs were swept on 2026-12-13:
+      every self-closing menu already called it (`shared/menu-keys.ts` too), except HTML's contextual-help fallback
+      for engines without the Popover API, now fixed and tested.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a
