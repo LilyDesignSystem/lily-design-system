@@ -12,6 +12,9 @@
 //   loading — "lazy" | "eager", default undefined. Controls native browser loading behavior.
 //   ...attrs — additional HTML attributes spread onto the <img> via v-bind="$attrs".
 //
+// Syntax:
+//   <BarcodeImage src="/barcode-image.svg" alt="Order number 12345" />
+//
 // Accessibility:
 //   - alt attribute provides the accessible name for the barcode-image (required)
 //

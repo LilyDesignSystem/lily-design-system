@@ -20,7 +20,8 @@
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:
-//   <TextInputWithSearch label="Site search" onSearch={handleSearch} />
+//   <TextInputWithSearch label="Site search" inputLabel="Search terms" searchLabel="Search"
+//       onSearch={handleSearch} />
 //
 // Keyboard:
 //   - Tab: Moves focus between input and search button

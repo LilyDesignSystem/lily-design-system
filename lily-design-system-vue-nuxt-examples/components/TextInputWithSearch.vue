@@ -19,7 +19,9 @@
 //   modelValue — string, default "". Bindable text input value.
 //
 // Syntax:
-//   <TextInputWithSearch label="Site search" @search="handleSearch" v-model="query" />
+//   <TextInputWithSearch label="Site search" input-label="Search terms" search-label="Search"
+//       :onsearch="handleSearch" v-model="query" />
+//   (onsearch is a prop, not an emitted event: @search does not reach it.)
 //
 // Keyboard:
 //   - Tab: Moves focus between input and search button

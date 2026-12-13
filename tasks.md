@@ -3947,6 +3947,12 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
 - [ ] **P79-T4 Written pages where a catalog has none.** Solid, Web Components, HTML and Alpine show the implementation
       in place of a page; React and Vue lack 19. Write them in the framework's own terms. Verify: the generator reports
       no component without a document.
+      Progress 2026-12-13: React and Vue are complete. Their 13 missing pages each (13, not 19) are written from each
+      implementation's own header comment, in that framework's terms. The props each comment lists were checked against
+      the props the code declares, and none had drifted. Three stale examples were fixed in the comments as well:
+      `TextInputWithSearch` in React and Vue left out its two required labels, and the Vue one bound `@search`, which
+      a test showed never reaches its `onsearch` prop. Vue `BarcodeImage` had no example. Left: Solid, Web Components,
+      HTML and Alpine, which have no pages at all.
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
 - [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.
