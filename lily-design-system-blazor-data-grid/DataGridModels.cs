@@ -270,6 +270,14 @@ public sealed record DataGridColumn
     /// <summary>Cells can be edited in place: F2 or Enter on a focused cell, a double click, or the button <c>Labels.EditCell</c> gates.</summary>
     public bool Editable { get; init; }
 
+    /// <summary>
+    /// With <c>Editable</c> and the text editor: a printable key on a focused cell opens the editor with that key as its draft,
+    /// as a spreadsheet does, and a key an input method is composing (<c>IsComposing</c>, or the key <c>"Process"</c>) opens it
+    /// empty, so the composition lands in the field. Type-ahead is off for the column. Off by default (tasks.md P80-T3). Keys
+    /// typed while a server-side circuit is still answering the first one are not queued by the grid.
+    /// </summary>
+    public bool EditOnType { get; init; }
+
     /// <summary>The editor's control. Default: the type picks.</summary>
     public DataGridEditor Editor { get; init; }
 

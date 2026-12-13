@@ -4004,11 +4004,13 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       Verified in the package's own Playwright harness (`e2e/edit-on-type.spec.ts`, `/?edit-on-type`), not the
       SvelteKit app, in Chromium, Firefox and WebKit: typed text and inserted composed text each arrive once through
       `onCellEdit`. Without the change the 6 browser tests and 4 of 6 jsdom tests fail.
-- [ ] **P80-T3b `editOnType` in the other nine data grids.** React, then Vue, Solid, Angular, Web Components, HTML,
+- [x] **P80-T3b `editOnType` in the other nine data grids.** React, then Vue, Solid, Angular, Web Components, HTML,
       Nunjucks, Alpine and Blazor, as P80-T3 did in Svelte. Verify: each catalog's own test types a letter and a
       composition on an editable text cell; the value arrives once.
       Progress 2026-12-13: React done (`data-grid-edit-on-type.test.tsx`, 6 tests, 4 fail without the change; the
-      package has no Playwright harness, so the real-browser check stays the Svelte one). Vue, Solid and Angular done the same way; HTML too, and Web Components generated from it by `bin/sync-web-components-helpers`. Nunjucks too (its own copy of `data-grid.ts`).
+      package has no Playwright harness, so the real-browser check stays the Svelte one). Vue, Solid and Angular done the same way; HTML too, and Web Components generated from it by `bin/sync-web-components-helpers`. Nunjucks too (its own copy of `data-grid.ts`). Blazor too (`EditOnType` on `DataGridColumn`;
+      bUnit, 4 tests, 2 fail without the change; keys typed while a server circuit is still answering are not queued).
+      Alpine needs nothing: its data grid has no cell editing at all. Done.
 - [x] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.

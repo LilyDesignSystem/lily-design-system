@@ -875,6 +875,75 @@ public class DataGridTests : TestContext
         Assert.Equal("Name is now Bea", Status(cut));
     }
 
+    // ---- EditOnType (P80-T3) ----
+
+    private static readonly IReadOnlyList<DataGridColumn> TypeColumns = new[]
+    {
+        new DataGridColumn { Id = "name", Header = "Name", Editable = true, EditOnType = true },
+        new DataGridColumn { Id = "age", Header = "Age", Editable = true, EditOnType = true, Editor = DataGridEditor.Number },
+        new DataGridColumn { Id = "note", Header = "Note", Editable = true },
+    };
+
+    private static readonly IReadOnlyList<DataGridRow> TypeRows = new[]
+    {
+        R(("name", "Ann"), ("age", 30), ("note", "n")),
+        R(("name", "Bob"), ("age", 40), ("note", "m")),
+    };
+
+    [Fact]
+    public void P80_T3_A_Letter_Opens_The_Editor_With_That_Letter_And_The_Value_Arrives_Once()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var cut = RenderEdit(edits, columns: TypeColumns, rows: TypeRows);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "B");
+        var input = cut.Find("input.data-grid-cell-editor");
+        Assert.Equal("B", input.GetAttribute("value"));
+        Assert.Equal("0", input.Closest("[data-row]")!.GetAttribute("data-row"));
+        Assert.Contains(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("setSelectionRange"));
+        input.Input("Bea");
+        input.KeyDown(Key("Enter"));
+        var edit = Assert.Single(edits);
+        Assert.Equal(("name", "Bea", "Ann"), (edit.ColumnId, edit.Value, edit.Previous));
+    }
+
+    [Fact]
+    public void P80_T3_A_Key_An_Input_Method_Is_Composing_Opens_The_Editor_Empty()
+    {
+        var cut = RenderEdit(new List<DataGridCellEdit>(), columns: TypeColumns, rows: TypeRows);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        DataCell(cut, 0, 0).KeyDown(new KeyboardEventArgs { Key = "Process" });
+        Assert.Equal("", cut.Find("input.data-grid-cell-editor").GetAttribute("value"));
+        var again = RenderEdit(new List<DataGridCellEdit>(), columns: TypeColumns, rows: TypeRows);
+        DataCell(again, 0, 0).FocusIn(new FocusEventArgs());
+        DataCell(again, 0, 0).KeyDown(new KeyboardEventArgs { Key = "n", IsComposing = true });
+        Assert.Equal("", again.Find("input.data-grid-cell-editor").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void P80_T3_A_Shortcut_A_Column_Without_EditOnType_And_A_Number_Editor_Do_Not_Open_It()
+    {
+        var cut = RenderEdit(new List<DataGridCellEdit>(), columns: TypeColumns, rows: TypeRows);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "b", ctrl: true);
+        DataCell(cut, 0, 1).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 1), "5");
+        DataCell(cut, 0, 2).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 2), "m");
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+    }
+
+    [Fact]
+    public void P80_T3_F2_Still_Selects_The_Whole_Value()
+    {
+        var cut = RenderEdit(new List<DataGridCellEdit>(), columns: TypeColumns, rows: TypeRows);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        Assert.Equal("Ann", cut.Find("input.data-grid-cell-editor").GetAttribute("value"));
+        Assert.Contains(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("e.select()"));
+        Assert.DoesNotContain(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("setSelectionRange"));
+    }
+
     [Fact]
     public void P80_T1_The_Number_Editor_Reads_The_Grids_Locale()
     {

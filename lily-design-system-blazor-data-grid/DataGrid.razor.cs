@@ -205,6 +205,8 @@ public partial class DataGrid : ComponentBase
     private int _lastSelectedIndex = -1;
     private bool _focusPending;
     private bool _focusEditorPending;
+    // Set when typing opened the editor (EditOnType), so the caret goes after the typed key instead of selecting it.
+    private bool _caretAtEnd;
     private bool _restored;
     private bool _indeterminateDirty = true;
     private double _scrollTop;
@@ -746,7 +748,13 @@ public partial class DataGrid : ComponentBase
         return true;
     }
 
-    private void StartEdit(Entry entry, DataGridColumn column)
+    /// <summary><c>EditOnType</c> (P80-T3): an editable column whose editor is the plain text field.</summary>
+    private static bool OpensOnType(DataGridColumn column)
+        => column.EditOnType && IsEditable(column)
+            && column.Editor is DataGridEditor.Default or DataGridEditor.Text
+            && column.Type is DataGridCellType.None or DataGridCellType.Text;
+
+    private void StartEdit(Entry entry, DataGridColumn column, string? typed = null)
     {
         if (!IsEditable(column)) return;
         // A formula's editor shows the expression the row holds, not the result.
@@ -765,8 +773,9 @@ public partial class DataGrid : ComponentBase
                 : column.Editor == DataGridEditor.Number && !string.IsNullOrEmpty(numberLocale) && raw is double or float or decimal or int or long or short
                     ? CellTypes.NumberDraft(raw, numberLocale)
                 : Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
-            _editing = new Editing(entry.Id, column.Id, text);
+            _editing = new Editing(entry.Id, column.Id, typed ?? text);
         }
+        _caretAtEnd = typed is not null;
         _focusEditorPending = true;
     }
 
@@ -936,6 +945,19 @@ public partial class DataGrid : ComponentBase
                 return;
             }
         }
+        // EditOnType (P80-T3): a printable key opens the editor with that key as the draft; a key an input method is
+        // composing opens it empty, so the composition lands in the field. Type-ahead is off for such a column.
+        if (ActiveRow >= 0)
+        {
+            var composing = args.IsComposing || args.Key == "Process";
+            var (entry, column) = CurrentCell();
+            if (entry is not null && column is not null && OpensOnType(column)
+                && (composing || (!args.AltKey && Typeahead.IsKey(args.Key, args.CtrlKey, args.AltKey, args.MetaKey))))
+            {
+                StartEdit(entry, column, composing ? "" : args.Key);
+                return;
+            }
+        }
         // Type-ahead: letters typed in quick succession move to the next row whose first cell starts with them.
         if (ActiveRow >= 0 && !args.AltKey && Typeahead.IsKey(args.Key, args.CtrlKey, args.AltKey, args.MetaKey))
         {
@@ -1089,7 +1111,9 @@ public partial class DataGrid : ComponentBase
             if (_focusEditorPending)
             {
                 _focusEditorPending = false;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text')e.select();}}}})()");
+                var place = _caretAtEnd ? "e.setSelectionRange(e.value.length,e.value.length)" : "e.select()";
+                _caretAtEnd = false;
+                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text'){place};}}}})()");
             }
             else if (_focusPending)
             {
