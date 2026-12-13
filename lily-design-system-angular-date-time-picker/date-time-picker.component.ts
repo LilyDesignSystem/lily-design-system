@@ -560,7 +560,8 @@ export function parseDisplayDate(text: string, locale?: string): string | null {
                 for (const p of parts) {
                     const value = clean(p.value).trim();
                     if (!value) continue;
-                    if (p.type === "month" && !/^\d+$/.test(value)) months.push({ name: value, month: m });
+                    if (p.type === "month" && !/^\d+$/.test(value))
+                        months.push({ name: value, month: m });
                     else if (p.type === "literal") literals.add(value);
                 }
             }
@@ -578,7 +579,8 @@ export function parseDisplayDate(text: string, locale?: string): string | null {
             break;
         }
     }
-    for (const literal of [...literals].sort((a, b) => b.length - a.length)) rest = rest.split(literal).join(" ");
+    for (const literal of [...literals].sort((a, b) => b.length - a.length))
+        rest = rest.split(literal).join(" ");
     const tokens = rest.split(/[\s,./-]+/).filter(Boolean);
     const fields = order.filter((t) => !(month && t === "month"));
     if (tokens.length !== fields.length || !tokens.every((t) => /^\d+$/.test(t))) return null;

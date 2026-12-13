@@ -41,7 +41,7 @@
  export type DateTimeMode = "date" | "time" | "datetime";
 
  /**
-@@ -976,11 +991,73 @@
+@@ -978,11 +993,73 @@
 
      readonly #baseId = nextDateTimePickerId();
 
@@ -116,7 +116,7 @@
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
      #statusEl: HTMLSpanElement | null = null;
-@@ -1430,7 +1507,7 @@
+@@ -1432,7 +1509,7 @@
          clearTimeout(this.#resetTimer);
          this.#resetForm?.removeEventListener("reset", this.#onFormReset);
          this.#resetForm = null;
@@ -125,7 +125,7 @@
          document.removeEventListener("click", this.#onDocumentClick);
      }
 
-@@ -2050,7 +2127,7 @@
+@@ -2052,7 +2129,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -134,7 +134,7 @@
 
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -2297,29 +2374,83 @@
+@@ -2301,29 +2378,83 @@
          fieldEl.addEventListener("keydown", this.#onFieldKeydown);
          fieldWrap.appendChild(fieldEl);
 
@@ -239,7 +239,7 @@
 
          root.appendChild(fieldWrap);
 
-@@ -2626,7 +2757,6 @@
+@@ -2630,7 +2761,6 @@
 
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -247,7 +247,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2643,109 +2773,11 @@
+@@ -2647,109 +2777,11 @@
          this.#zoneSelect = zoneSelect;
 
          this.replaceChildren(root);

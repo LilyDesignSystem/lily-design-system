@@ -1519,7 +1519,11 @@ describe("P72-T3", () => {
     const both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
 
     test("§7.94 a disabled picker submits nothing, neither its date nor its time zone; read-only still submits", () => {
-        const fixture = mount({ value: "2026-12-07", timeZone: "Europe/London", labels: { ...LABELS, timeZone: "Zone" } });
+        const fixture = mount({
+            value: "2026-12-07",
+            timeZone: "Europe/London",
+            labels: { ...LABELS, timeZone: "Zone" },
+        });
         document.body.appendChild(fixture.nativeElement);
         const set = (key: string, value: boolean) => {
             fixture.componentRef.setInput(key, value);
@@ -1538,7 +1542,8 @@ describe("P72-T3", () => {
 describe("P72-T1", () => {
     test("§7.95 a rejected typed edit fails native validation until Escape or a correction clears it", async () => {
         const fixture = mount({ value: "2026-12-07" });
-        const field = () => fixture.nativeElement.querySelector(".date-time-picker-input") as HTMLInputElement;
+        const field = () =>
+            fixture.nativeElement.querySelector(".date-time-picker-input") as HTMLInputElement;
         const valid = () => field().validity.valid;
         expect(valid()).toBe(true);
         typeInto(fixture, field(), "31/02/2026");
@@ -1576,7 +1581,72 @@ describe("P72-T5", () => {
 
 describe("P72-T6", () => {
     test("§7.97 the picker reads back its own display text: a round trip over the label-pack locales", () => {
-        const locales = ["ar-001","bg-001","bh-001","bn-001","cs-001","cy-001","da-001","de-001","el-001","en-001","es-001","et-001","eu-001","fa-001","fi-001","fr-001","ga-001","gd-001","gu-001","ha-001","he-001","hi-001","hr-001","hu-001","id-001","is-001","it-001","ja-001","jv-001","km-001","kn-001","ko-001","kw-001","lb-001","lo-001","lt-001","lv-001","mr-001","ms-001","mt-001","nb-001","nl-001","pa-001","pcm-001","pl-001","pt-001","ro-001","ru-001","sco-001","sk-001","sl-001","sv-001","sw-001","ta-001","te-001","th-001","tl-001","tr-001","uk-001","ur-001","vi-001","wuu-001","yue-001","zh-001"];
+        const locales = [
+            "ar-001",
+            "bg-001",
+            "bh-001",
+            "bn-001",
+            "cs-001",
+            "cy-001",
+            "da-001",
+            "de-001",
+            "el-001",
+            "en-001",
+            "es-001",
+            "et-001",
+            "eu-001",
+            "fa-001",
+            "fi-001",
+            "fr-001",
+            "ga-001",
+            "gd-001",
+            "gu-001",
+            "ha-001",
+            "he-001",
+            "hi-001",
+            "hr-001",
+            "hu-001",
+            "id-001",
+            "is-001",
+            "it-001",
+            "ja-001",
+            "jv-001",
+            "km-001",
+            "kn-001",
+            "ko-001",
+            "kw-001",
+            "lb-001",
+            "lo-001",
+            "lt-001",
+            "lv-001",
+            "mr-001",
+            "ms-001",
+            "mt-001",
+            "nb-001",
+            "nl-001",
+            "pa-001",
+            "pcm-001",
+            "pl-001",
+            "pt-001",
+            "ro-001",
+            "ru-001",
+            "sco-001",
+            "sk-001",
+            "sl-001",
+            "sv-001",
+            "sw-001",
+            "ta-001",
+            "te-001",
+            "th-001",
+            "tl-001",
+            "tr-001",
+            "uk-001",
+            "ur-001",
+            "vi-001",
+            "wuu-001",
+            "yue-001",
+            "zh-001",
+        ];
         for (const locale of locales) {
             for (let month = 0; month < 12; month++) {
                 const iso = `2026-${String(month + 1).padStart(2, "0")}-07`;
@@ -1586,7 +1656,11 @@ describe("P72-T6", () => {
                     year: "numeric",
                     timeZone: "UTC",
                 }).format(new Date(Date.UTC(2026, month, 7)));
-                expect([locale, shown, parseDateInput(shown, locale)]).toEqual([locale, shown, iso]);
+                expect([locale, shown, parseDateInput(shown, locale)]).toEqual([
+                    locale,
+                    shown,
+                    iso,
+                ]);
             }
         }
     });
