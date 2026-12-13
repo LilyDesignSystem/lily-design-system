@@ -128,7 +128,8 @@ public class ComboboxTests : TestContext
             .AddChildContent("body"));
         await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
         Assert.True(opened);
-        Assert.Equal("true", cut.Find("input").GetAttribute("aria-expanded"));
+        // The keys module set aria-expanded in the browser already; the render does not (tasks.md P76-T4).
+        Assert.Equal("false", cut.Find("input").GetAttribute("aria-expanded"));
         await cut.InvokeAsync(() => cut.Instance.OnComboboxChoose("Apple"));
         Assert.Equal("Apple", value);
         Assert.Equal("Apple", selected);
@@ -231,5 +232,55 @@ public class ComboboxTests : TestContext
         var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit"));
         await cut.Instance.DisposeAsync();
     }
-}
 
+    // tasks.md P76-T4: under Blazor Server a report from the keys module arrives a round trip late. Re-rendering
+    // aria-expanded from it, or pushing it back through the bridge, undid keys pressed since and could choose the wrong
+    // option. The module owns a change it made; the bridge is called only for a change the page makes.
+    [Fact]
+    public async Task A_change_the_module_reported_is_not_pushed_back_or_rendered()
+    {
+        var popoverModule = JSInterop.SetupModule(Popover.ModulePath);
+        var popoverHandle = popoverModule.SetupModule("attach", _ => true);
+        popoverHandle.SetupVoid("set", _ => true).SetVoidResult();
+        var keysModule = JSInterop.SetupModule(Combobox.ModulePath);
+        var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
+        keysHandle.SetupVoid("sync", _ => true).SetVoidResult();
+        var open = false;
+        var cut = RenderComponent<Combobox>(p => p
+            .Add(x => x.Label, "Clinic")
+            .Add(x => x.Open, open)
+            .Add(x => x.OpenChanged, v => open = v));
+
+        // Escape, then two arrows, reported in order but each handled a round trip later.
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(false));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+        await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+
+        Assert.True(open);
+        Assert.Empty(popoverHandle.Invocations.Where(i => i.Identifier == "set"));
+        Assert.Empty(keysHandle.Invocations.Where(i => i.Identifier == "sync"));
+        Assert.Equal("false", cut.Find("input").GetAttribute("aria-expanded"));
+    }
+
+    [Fact]
+    public void A_change_the_page_makes_reaches_the_list_and_the_input()
+    {
+        var popoverModule = JSInterop.SetupModule(Popover.ModulePath);
+        var popoverHandle = popoverModule.SetupModule("attach", _ => true);
+        popoverHandle.SetupVoid("set", _ => true).SetVoidResult();
+        var keysModule = JSInterop.SetupModule(Combobox.ModulePath);
+        var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
+        keysHandle.SetupVoid("sync", _ => true).SetVoidResult();
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Clinic").Add(x => x.Open, false));
+
+        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+
+        Assert.Equal("true", cut.Find("input").GetAttribute("aria-expanded"));
+        Assert.Single(popoverHandle.Invocations.Where(i => i.Identifier == "set"));
+        var sync = Assert.Single(keysHandle.Invocations.Where(i => i.Identifier == "sync"));
+        Assert.Equal(true, sync.Arguments[0]);
+    }
+}

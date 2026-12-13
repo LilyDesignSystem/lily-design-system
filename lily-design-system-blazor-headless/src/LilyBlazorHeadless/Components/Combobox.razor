@@ -53,7 +53,7 @@
         type="text"
         role="combobox"
         aria-label="@Label"
-        aria-expanded="@Open.ToString().ToLowerInvariant()"
+        aria-expanded="@_expanded.ToString().ToLowerInvariant()"
         aria-controls="@ListboxId"
         aria-autocomplete="list"
         @bind:get="Value"
@@ -93,6 +93,12 @@
 
     protected override void OnParametersSet()
     {
+        if (!_parametersSeen || Open != _openParameter)
+        {
+            _parametersSeen = true;
+            _openParameter = Open;
+            _expanded = Open;
+        }
         var words = Open ? StatusWords : "";
         if (words == _status) return;
         _statusTimer?.Cancel();
@@ -143,6 +149,15 @@
 
     // P16-T4: the listbox is popover="manual", opened from the Open state by the Popover API bridge
     // (Popover.razor.js; the hidden attribute where the API is missing). Skipped during prerender.
+    // Who owns the open state (tasks.md P76-T4). A key or a click in the browser opens or closes the list there at once
+    // and reports here (OnComboboxOpen). Under Blazor Server that report, and the render after it, arrive a round trip
+    // late, when the user may have pressed more keys; re-rendering aria-expanded or calling the bridge from it would undo
+    // them and could choose the wrong option. So aria-expanded is rendered only from the Open the page passes in, and
+    // the bridge is called only when the page changed Open itself.
+    private bool _expanded;
+    private bool _openParameter;
+    private bool _parametersSeen;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -158,8 +173,8 @@
         {
             _synced = Open;
             await _handle.InvokeVoidAsync("set", Open);
-            // Closed from outside: no highlight survives into the next opening.
-            if (!Open && _keys is not null) await _keys.InvokeVoidAsync("clear");
+            // Changed by the page: mirror it on the input, and drop the highlight on close.
+            if (_keys is not null) await _keys.InvokeVoidAsync("sync", Open);
         }
     }
 
@@ -173,6 +188,10 @@
     {
         if (Open == open) return;
         Open = open;
+        // The browser has already shown or hidden the list: nothing to push back, and the page's echo of this value
+        // through @bind-Open is not a change of its own.
+        _synced = open;
+        _openParameter = open;
         await OpenChanged.InvokeAsync(open);
         StateHasChanged();
     }
@@ -223,9 +242,13 @@
 
     private async Task HandleKeyDown(KeyboardEventArgs e)
     {
+        // In a browser the keys module has already closed the list and reported it (its report reaches the server before
+        // this event), so Open is false here and this does nothing. Without the module (prerender, bUnit) it closes.
         if (e.Key == "Escape" && Open)
         {
             Open = false;
+            _expanded = false;
+            _openParameter = false;
             await OpenChanged.InvokeAsync(false);
         }
     }

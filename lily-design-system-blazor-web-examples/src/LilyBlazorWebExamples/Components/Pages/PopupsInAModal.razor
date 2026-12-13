@@ -1,0 +1,44 @@
+@page "/popups-in-a-modal"
+<PageTitle>Popups inside a modal — Lily Blazor examples</PageTitle>
+
+@*
+    Popups opened inside a modal (tasks.md P76-T4), ported from the SvelteKit reference. A Dialog and a Drawer each hold a
+    select, a combobox, a dropdown menu, a popover and a tooltip (PopupsInAModalBody.razor). Each popup opens and closes
+    inside the modal: Escape closes the popup first and leaves the modal open with focus inside it; a second Escape closes
+    the modal and focus returns to its opener. e2e/popups-in-a-modal.spec.ts checks it by keyboard and pointer. The
+    date-time picker helper is not a dependency of this app, so it is not here; see tasks.md.
+*@
+<h1>Popups inside a modal</h1>
+
+<p>
+    Change an appointment in a dialog or a drawer. Each list, menu and note opens inside it; Escape closes the list or
+    menu first, and a second Escape closes the dialog or drawer.
+</p>
+
+@* data-interactive: set after the first interactive render, so a test can wait for the circuit before it presses. *@
+<div data-interactive="@(interactive ? "true" : null)">
+    <Button @onclick="() => dialogOpen = true">Change in a dialog</Button>
+    <Button @onclick="() => drawerOpen = true">Change in a drawer</Button>
+    <p role="status" class="popups-in-a-modal-status">@chosen</p>
+</div>
+
+<Dialog Label="Change your appointment" @bind-Open="dialogOpen">
+    <PopupsInAModalBody Place="dialog" OnChoose="v => chosen = v" OnClose="() => dialogOpen = false" />
+</Dialog>
+<Drawer Label="Change your appointment" Side="right" @bind-Open="drawerOpen">
+    <PopupsInAModalBody Place="drawer" OnChoose="v => chosen = v" OnClose="() => drawerOpen = false" />
+</Drawer>
+
+@code {
+    private bool interactive;
+    private bool dialogOpen;
+    private bool drawerOpen;
+    private string chosen = "";
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (!firstRender) return;
+        interactive = true;
+        StateHasChanged();
+    }
+}

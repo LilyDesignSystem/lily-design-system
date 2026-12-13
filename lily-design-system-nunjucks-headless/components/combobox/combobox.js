@@ -117,6 +117,14 @@ export function attach(input, list, host) {
     list.addEventListener("mousedown", onMousedown);
     list.addEventListener("click", onClick);
     return {
+        /**
+         * The host changed the open state itself (not from a key or a click here): mirror it on the input, and drop the
+         * highlight on close.
+         */
+        sync(open) {
+            input.setAttribute("aria-expanded", String(open));
+            if (!open) setActive(input, list, null);
+        },
         /** The host closed the list itself: drop the highlight. */
         clear() {
             // A late call from a close: the list may have been opened again since, and has its own highlight now.
@@ -133,10 +141,29 @@ export function attach(input, list, host) {
     };
 }
 
-/** Blazor: the state is C#'s, so the module reports to it. */
+function showList(list, open) {
+    if (list.hasAttribute("popover") && typeof list.showPopover === "function") {
+        try {
+            if (open) list.showPopover();
+            else list.hidePopover();
+        } catch {
+            // Already in that state.
+        }
+    } else list.hidden = !open;
+}
+
+/**
+ * Blazor: the state is C#'s, so the module reports to it. A key or a click here shows or hides the list at once and
+ * then reports, because a Blazor Server render arrives one round trip later: by then the user may have pressed more
+ * keys, and a render of the older state must not undo them (tasks.md P76-T4). C# echoes nothing back for these; it
+ * calls sync() only for a change the page made itself.
+ */
 export function attachDotNet(input, list, dotnet) {
     return attach(input, list, {
-        setOpen: (open) => dotnet.invokeMethodAsync("OnComboboxOpen", open),
+        setOpen: (open) => {
+            showList(list, open);
+            dotnet.invokeMethodAsync("OnComboboxOpen", open);
+        },
         choose: (value) => dotnet.invokeMethodAsync("OnComboboxChoose", value),
     });
 }
@@ -148,14 +175,7 @@ export function initCombobox(root, hook = "combobox") {
     if (!list) return null;
     return attach(input, list, {
         setOpen(open) {
-            if (list.hasAttribute("popover") && typeof list.showPopover === "function") {
-                try {
-                    if (open) list.showPopover();
-                    else list.hidePopover();
-                } catch {
-                    // Already in that state.
-                }
-            } else list.hidden = !open;
+            showList(list, open);
             if (!open) root.dispatchEvent(new CustomEvent(`${hook}-close`, { bubbles: true }));
         },
         choose(value) {

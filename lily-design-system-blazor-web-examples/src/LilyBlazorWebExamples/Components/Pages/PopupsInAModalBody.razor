@@ -1,0 +1,48 @@
+@*
+    One modal's contents on /popups-in-a-modal (tasks.md P76-T4). Each modal keeps its own state, so the dialog and the
+    drawer never share an open popup.
+*@
+<h2>Change your appointment</h2>
+<Select Label="Time" @bind-Value="time">
+    <option value="09:00">9:00</option>
+    <option value="10:30">10:30</option>
+    <option value="14:00">14:00</option>
+</Select>
+<Combobox Label="Clinic" @bind-Value="clinic" @bind-Open="clinicOpen" OnSelect="@(v => OnChoose.InvokeAsync($"Clinic: {v}"))">
+    @foreach (var name in Matches)
+    {
+        <div @key="name" role="option" aria-selected="false">@name</div>
+    }
+</Combobox>
+<DropdownMenu Label="More actions" @bind-Open="menuOpen">
+    <MenuItem @onclick="@(() => OnChoose.InvokeAsync("Added to calendar"))">Add to calendar</MenuItem>
+    <MenuItem @onclick="@(() => OnChoose.InvokeAsync("Directions shown"))">Show directions</MenuItem>
+</DropdownMenu>
+<Button aria-expanded="@(helpOpen ? "true" : "false")" @onclick="() => helpOpen = !helpOpen">Help with times</Button>
+<Popover Label="Help with times" @bind-Open="helpOpen">
+    <p>Morning times are kept for blood tests.</p>
+</Popover>
+<span role="group" aria-label="Save"
+      @onfocusin="() => tipShown = true" @onfocusout="() => tipShown = false"
+      @onmouseenter="() => tipShown = true" @onmouseleave="() => tipShown = false">
+    <Button aria-describedby="@($"{Place}-save-tip")">Save</Button>
+    <Tooltip Id="@($"{Place}-save-tip")" Label="Saves the new time and clinic" Visible="tipShown" />
+</span>
+<Button @onclick="() => OnClose.InvokeAsync()">Close</Button>
+
+@code {
+    [Parameter, EditorRequired] public string Place { get; set; } = "";
+    [Parameter] public EventCallback<string> OnChoose { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private static readonly string[] Clinics = ["Riverside Health Centre", "Hillview Surgery", "Harbour Clinic"];
+    private string time = "09:00";
+    private string clinic = "";
+    private bool clinicOpen;
+    private bool menuOpen;
+    private bool helpOpen;
+    private bool tipShown;
+
+    private IEnumerable<string> Matches =>
+        Clinics.Where(c => c.Contains(clinic, StringComparison.OrdinalIgnoreCase));
+}

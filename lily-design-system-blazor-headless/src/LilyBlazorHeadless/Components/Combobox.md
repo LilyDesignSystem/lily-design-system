@@ -26,3 +26,12 @@ See `components/combobox/index.md` for canonical documentation.
     }
 </Combobox>
 ```
+
+## Keys under Blazor Server
+
+The keys are a browser module (`Combobox.razor.js`). A key or a click opens or closes the list in the browser at once, then
+reports to C# through `@bind-Open`. Under Blazor Server that report arrives a round trip later, when the user may have
+pressed more keys, so the component does not render `aria-expanded` from it or push it back: Escape, Down, Down, Enter
+chooses the second option however slow the connection. A change to `Open` that your own code makes is sent to the
+browser as before. A key pressed before the module has loaded, in the first moments after the circuit starts, does
+nothing.
