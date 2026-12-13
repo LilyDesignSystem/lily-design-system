@@ -416,6 +416,33 @@ export default function lily(Alpine) {
         };
     }
 
+    // Unused means free (spec/headless, tasks.md P82-T2): an outside click is listened for on the document only while
+    // the popup is open (and only where `applies` says so, such as without the Popover API), and never once the
+    // component is gone. A closed popup keeps no document listener. Returns the clean-up for destroy().
+    function closeOnOutsideClick(component, inside, applies = () => true) {
+        let listener = null;
+        const update = () => {
+            const wanted = component.open && applies();
+            if (wanted && !listener) {
+                listener = (event) => {
+                    const box = inside();
+                    if (component.open && box && !box.contains(event.target))
+                        component.open = false;
+                };
+                document.addEventListener("click", listener);
+            } else if (!wanted && listener) {
+                document.removeEventListener("click", listener);
+                listener = null;
+            }
+        };
+        component.$watch("open", update);
+        update();
+        return () => {
+            if (listener) document.removeEventListener("click", listener);
+            listener = null;
+        };
+    }
+
     // Popover (popover, popup, contextual-help): non-modal. The panel is
     // popover="auto" and the trigger names it with command="toggle-popover"
     // commandfor (and popovertarget), so the browser opens it and closes it
@@ -435,6 +462,16 @@ export default function lily(Alpine) {
                 this.sync();
                 if (value && focus) this.$nextTick(() => this.focusIn());
             });
+            // Not `.outside`: Alpine skips elements with no layout box, so it would never fire in a layout-less test
+            // DOM. Fallback only: with the Popover API the browser light-dismisses.
+            this.outside = closeOnOutsideClick(
+                this,
+                () => this.$root,
+                () => !this.native(),
+            );
+        },
+        destroy() {
+            this.outside?.();
         },
         native: popoverNative,
         sync() {
@@ -458,13 +495,6 @@ export default function lily(Alpine) {
                 // Handled here, so a dialog or drawer around the popover stays open (tasks.md P76-T4).
                 event.preventDefault();
                 this.close();
-            },
-            // Not `.outside`: Alpine skips elements with no layout box, so it
-            // would never fire in a layout-less test DOM. Fallback only: with
-            // the Popover API the browser light-dismisses.
-            "@click.document"(event) {
-                if (this.open && !this.native() && !this.$el.contains(event.target))
-                    this.open = false;
             },
         },
         trigger: {
@@ -1151,6 +1181,15 @@ export default function lily(Alpine) {
                 this.sync();
                 if (value) this.$nextTick(() => this.items()[0]?.focus());
             });
+            // Fallback only: with the Popover API the browser light-dismisses.
+            this.outside = closeOnOutsideClick(
+                this,
+                () => this.$root,
+                () => !this.native(),
+            );
+        },
+        destroy() {
+            this.outside?.();
         },
         native: popoverNative,
         sync() {
@@ -1166,11 +1205,6 @@ export default function lily(Alpine) {
         root: {
             ":data-open"() {
                 return String(this.open);
-            },
-            // Fallback only: with the Popover API the browser light-dismisses.
-            "@click.document"(event) {
-                if (this.open && !this.native() && !this.$el.contains(event.target))
-                    this.open = false;
             },
         },
         trigger: {
@@ -1248,6 +1282,15 @@ export default function lily(Alpine) {
                 this.sync();
                 if (value) this.$nextTick(() => this.items()[0]?.focus());
             });
+            // Fallback only: with the Popover API the browser light-dismisses.
+            this.outside = closeOnOutsideClick(
+                this,
+                () => this.$refs.menu,
+                () => !this.native(),
+            );
+        },
+        destroy() {
+            this.outside?.();
         },
         native: popoverNative,
         sync() {
@@ -1291,11 +1334,6 @@ export default function lily(Alpine) {
             },
             ":style"() {
                 return { "--context-menu-x": `${this.x}px`, "--context-menu-y": `${this.y}px` };
-            },
-            // Fallback only: with the Popover API the browser light-dismisses.
-            "@click.document"(event) {
-                if (this.open && !this.native() && !this.$el.contains(event.target))
-                    this.open = false;
             },
             "@keydown"(event) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
@@ -1588,6 +1626,12 @@ export default function lily(Alpine) {
         value,
         open,
         active: "",
+        init() {
+            this.outside = closeOnOutsideClick(this, () => this.$root);
+        },
+        destroy() {
+            this.outside?.();
+        },
         visible() {
             return Array.from(this.$root.querySelectorAll('[role="option"]')).filter(
                 (o) => !o.hidden,
@@ -1605,9 +1649,6 @@ export default function lily(Alpine) {
         root: {
             ":data-open"() {
                 return String(this.open);
-            },
-            "@click.document"(event) {
-                if (this.open && !this.$el.contains(event.target)) this.open = false;
             },
         },
         input: {
@@ -1801,6 +1842,10 @@ export default function lily(Alpine) {
                             ),
                         );
                 });
+                this.outside = closeOnOutsideClick(this, () => this.$root);
+            },
+            destroy() {
+                this.outside?.();
             },
             choose(id) {
                 if (this.multiple) {
@@ -1825,9 +1870,6 @@ export default function lily(Alpine) {
                     if (!this.open) return;
                     this.open = false;
                     this.$refs.trigger?.focus();
-                },
-                "@click.document"(event) {
-                    if (this.open && !this.$el.contains(event.target)) this.open = false;
                 },
             },
             trigger: {

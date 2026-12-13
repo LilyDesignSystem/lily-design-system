@@ -4267,6 +4267,10 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       the Web Components element now clears it when removed). Tested: `unused-means-free` in Svelte, React, Solid and Vue
       (7 components each, fake timers, document and window listeners watched; removing the fix fails each). Left: the same
       test in Angular, Web Components, HTML, Nunjucks, Alpine and Blazor.
+      Progress 2026-12-13 (2): the test is in Angular, Web Components, Alpine and Nunjucks too. It found Alpine's combobox,
+      tree select, popover and menus holding a document click listener while closed (`@click.document`); the shared
+      `closeOnOutsideClick` now adds it only while open and removes it on close and destroy (an Alpine case checks both).
+      Left: HTML (WebdriverIO) and Blazor (bUnit cannot run the JS modules; needs a browser test).
 - [x] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
       stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
       telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,

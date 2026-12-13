@@ -79,10 +79,13 @@ elements are not counted: they cost nothing until the person reaches them.
   dismiss left to the Popover API; `tooltip`'s shared trigger adds its document `keydown` (Escape) only while shown.
 - **Fixed**: `combobox`'s `statusDelay` timer ran while the list was closed, once on mount and again after every change of
   value, only to clear an empty status. In Svelte, React, Solid, Vue, Angular and Web Components it now clears the status at
-  once when closed and schedules nothing; the Web Components element also clears it when removed.
+  once when closed and schedules nothing; the Web Components element also clears it when removed. In Alpine, the
+  combobox, tree select, popover and both menus listened for an outside click on the document for as long as they
+  existed (`@click.document`); `closeOnOutsideClick` now adds that listener when one opens and removes it when it closes
+  or is destroyed.
 - **One exception**: a `rail-nav` tooltip's `MutationObserver` watches its own rail's `data-state`, so a tooltip under the
   pointer follows the rail as it folds. It observes one attribute of its own container, never the document.
-- **Tested** (Svelte, React, Solid and Vue so far; Angular, Web Components, HTML, Nunjucks, Alpine and Blazor to follow):
+- **Tested** (Svelte, React, Solid, Vue, Angular, Web Components, Alpine and Nunjucks; HTML and Blazor to follow):
   each catalog's `unused-means-free` test renders every audited component at rest with the timers faked and
   `document.addEventListener` and `window.addEventListener` watched, and finds nothing outstanding. A framework's own
   shared listeners (Svelte's event delegation and form-reset listener, React DOM's dispatchers) are not the component's
