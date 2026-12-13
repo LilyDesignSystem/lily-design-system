@@ -3876,7 +3876,9 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       The spec passes in all three engines and fails in all three when the shared mover moves the pressed item itself.
       Nunjucks has it too (`/sortable-priorities/`, the catalog's macros and its sortable-list.js, copied by
       .eleventy.js), with the same result in all three engines.
-      Left: Solid (waits for the publish), Blazor and Alpine.
+      Alpine has it too (`/sortable-priorities/`, the plugin's `lilySortableList`, the status set from its `move`
+      event), in Chromium, the one engine that app runs; it fails there when the shared mover moves the pressed item.
+      Left: Solid (waits for the publish) and Blazor.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

@@ -15,6 +15,11 @@ export const PAGES = [
         description: "One destination list as a sidebar, a folded rail and a mobile drawer",
     },
     {
+        slug: "sortable-priorities",
+        title: "Put a list in order",
+        description: "A sortable list moved with buttons, focus kept, each move announced",
+    },
+    {
         slug: "tree-nav",
         title: "Tree navigation",
         description: "A handbook's pages as a tree: one Tab stop, arrows open and close sections",

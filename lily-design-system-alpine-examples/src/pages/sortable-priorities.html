@@ -1,0 +1,112 @@
+<!-- A list a person puts in order (tasks.md P77-T1 and P77-T2), ported from the SvelteKit reference. Each item has a
+     "Move up" and a "Move down" button, so nothing needs dragging (WCAG 2.5.7). The plugin's lilySortableList moves the
+     other items, never the pressed one, so the button keeps focus; the page says each move in the polite status line, in
+     its own words. e2e/sortable-priorities.spec.ts checks it by keyboard alone. -->
+<div x-data="{ status: '' }">
+  <p>
+    Put what you want to talk about in order, most important first. Each topic has a button to move
+    it up and a button to move it down. Focus stays on the button you press, so you can press it
+    again.
+  </p>
+  <ol
+    class="sortable-list"
+    aria-label="What you want to talk about, most important first"
+    x-data="lilySortableList()"
+    @move="
+      const items = $el.querySelectorAll(':scope > li');
+      status = items[$event.detail.to].querySelector('.sortable-priorities-topic').textContent +
+        ' moved to position ' + ($event.detail.to + 1) + ' of ' + items.length + '.'
+    "
+  >
+    <li class="sortable-list-item">
+      <span class="sortable-priorities-topic">My new tablets</span>
+      <button
+        type="button"
+        class="sortable-list-item-up"
+        aria-label="Move My new tablets up"
+      >
+        Move My new tablets up
+      </button>
+      <button
+        type="button"
+        class="sortable-list-item-down"
+        aria-label="Move My new tablets down"
+      >
+        Move My new tablets down
+      </button>
+    </li>
+    <li class="sortable-list-item">
+      <span class="sortable-priorities-topic">Trouble sleeping</span>
+      <button
+        type="button"
+        class="sortable-list-item-up"
+        aria-label="Move Trouble sleeping up"
+      >
+        Move Trouble sleeping up
+      </button>
+      <button
+        type="button"
+        class="sortable-list-item-down"
+        aria-label="Move Trouble sleeping down"
+      >
+        Move Trouble sleeping down
+      </button>
+    </li>
+    <li class="sortable-list-item">
+      <span class="sortable-priorities-topic">Blood test results</span>
+      <button
+        type="button"
+        class="sortable-list-item-up"
+        aria-label="Move Blood test results up"
+      >
+        Move Blood test results up
+      </button>
+      <button
+        type="button"
+        class="sortable-list-item-down"
+        aria-label="Move Blood test results down"
+      >
+        Move Blood test results down
+      </button>
+    </li>
+    <li class="sortable-list-item">
+      <span class="sortable-priorities-topic">Pain in my knee</span>
+      <button
+        type="button"
+        class="sortable-list-item-up"
+        aria-label="Move Pain in my knee up"
+      >
+        Move Pain in my knee up
+      </button>
+      <button
+        type="button"
+        class="sortable-list-item-down"
+        aria-label="Move Pain in my knee down"
+      >
+        Move Pain in my knee down
+      </button>
+    </li>
+    <li class="sortable-list-item">
+      <span class="sortable-priorities-topic">A letter for work</span>
+      <button
+        type="button"
+        class="sortable-list-item-up"
+        aria-label="Move A letter for work up"
+      >
+        Move A letter for work up
+      </button>
+      <button
+        type="button"
+        class="sortable-list-item-down"
+        aria-label="Move A letter for work down"
+      >
+        Move A letter for work down
+      </button>
+    </li>
+  </ol>
+  <p
+    role="status"
+    class="sortable-priorities-status"
+    x-text="status"
+  ></p>
+</div>
