@@ -16,6 +16,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const top = path.resolve(__dirname, "..");
+const PACKAGES = [
+    "lily-design-system-html-headless",
+    "lily-design-system-alpine-headless",
+    "lily-design-system-html-headless-identifiers",
+    "lily-design-system-alpine-headless-identifiers",
+];
 const findings = [];
 
 // The first element whose class list holds cls: its tag and attributes.
@@ -33,7 +39,7 @@ function header(source) {
     return m ? { text: m[1], end: m.index + m[0].length } : null;
 }
 
-for (const pkg of ["lily-design-system-html-headless", "lily-design-system-alpine-headless"]) {
+for (const pkg of PACKAGES) {
     const dir = path.join(top, pkg, "components");
     for (const file of fs
         .readdirSync(dir)
@@ -90,7 +96,7 @@ const squash = (s) =>
         .replace(/'/g, '"')
         .replace(/\s+/g, "");
 let pages = 0;
-for (const pkg of ["lily-design-system-html-headless", "lily-design-system-alpine-headless"]) {
+for (const pkg of PACKAGES) {
     const dir = path.join(top, pkg, "components");
     for (const doc of fs
         .readdirSync(dir)

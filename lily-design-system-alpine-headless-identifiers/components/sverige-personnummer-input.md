@@ -1,0 +1,32 @@
+# SverigePersonnummerInput
+
+An input for entering Sweden's Personnummer.
+
+- HTML tag: `<input>`
+- CSS class: `sverige-personnummer-input`
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<input
+  class="sverige-personnummer-input"
+  type="text"
+  aria-label="Personal Identity Number"
+  autocomplete="off"
+  spellcheck="false"
+/>
+```
+
+## Keyboard
+
+Tab to focus, standard input keyboard interactions
+
+## Accessibility
+
+Implicit input role, aria-label for accessible name
+
+## Requires
+
+Alpine.js with the Lily plugin (lily-alpine.js)

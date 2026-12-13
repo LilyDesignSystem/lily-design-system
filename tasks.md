@@ -3990,8 +3990,9 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       in the package's own suite) fails when a page's example no longer matches its story; changing one story's
       argument fails it. Solid identifiers done the same day: 188 pages in
       `lily-design-system-solid-headless-identifiers/components/`, from each component's header comment;
-      `bin/check-solid-docs` now type-checks both Solid packages (927 tsx blocks). Left: the 188 identifier components
-      in HTML, Alpine and Web Components.
+      `bin/check-solid-docs` now type-checks both Solid packages (927 tsx blocks). HTML and Alpine identifiers done the same
+      day: 376 pages, checked by `bin/check-html-docs` (now 1348 pages; a changed attribute in one file fails it). Left:
+      the 188 identifier components in Web Components.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:

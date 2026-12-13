@@ -1,0 +1,34 @@
+# KyprosNationalPassportNumberView
+
+A read-only display of Kypros's National Passport Number.
+
+- HTML tag: `<span>`
+- CSS class: `kypros-national-passport-number-view`
+
+## Usage
+
+```html
+<span class="kypros-national-passport-number-view">value-here</span>
+```
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<span class="kypros-national-passport-number-view"
+  ><span class="screen-reader-span">National Passport Number </span></span
+>
+```
+
+## Keyboard
+
+None (passive element)
+
+## Accessibility
+
+a visible caption names the value, or the screen-reader-span does. A plain span cannot take aria-label
+
+## Format
+
+passports before 13/12/2010 begin with 'E' followed by 6 digits (e.g. E123456); biometric passports issued after 13/12/2010 begin with 'K' followed by 8 digits (e.g. K12345678)

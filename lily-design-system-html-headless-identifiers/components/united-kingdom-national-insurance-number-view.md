@@ -1,0 +1,34 @@
+# UnitedKingdomNationalInsuranceNumberView
+
+A read-only display of United Kingdom's National Insurance Number (NINO).
+
+- HTML tag: `<span>`
+- CSS class: `united-kingdom-national-insurance-number-view`
+
+## Usage
+
+```html
+<span class="united-kingdom-national-insurance-number-view">value-here</span>
+```
+
+## Markup
+
+The markup to copy, as the package ships it.
+
+```html
+<span class="united-kingdom-national-insurance-number-view"
+  ><span class="screen-reader-span">National Insurance Number </span></span
+>
+```
+
+## Keyboard
+
+None (passive element)
+
+## Accessibility
+
+a visible caption names the value, or the screen-reader-span does. A plain span cannot take aria-label
+
+## Format
+
+two prefix letters, six digits, and a suffix letter (A, B, C, or D) — e.g. AB123456A; the letters D, F, I, Q, U, V and the prefix-2 letter O are excluded
