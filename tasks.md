@@ -3994,10 +3994,19 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       §8.153–§8.155 (all three fail in every port with the check taken out) and a README line; the Alpine and Blazor grids
       have no undo, so nothing to wire. `labels.undoSkipped` is not in the label packs yet: it is optional and announced
       only when given.
-- [ ] **P80-T3 Type to start editing, with input methods.** Opt-in `editOnType` on editable columns: a printable key
+- [x] **P80-T3 Type to start editing, with input methods.** Opt-in `editOnType` on editable columns: a printable key
       opens the editor with that key as the draft, `compositionstart` opens it for the composition, and type-ahead is off
       for those columns. Verify: a SvelteKit Playwright test types a letter and inserts composed text on an editable cell;
       the value arrives once.
+      Done 2026-12-13 in the Svelte data grid: `editOnType` on a column with `editable` and the text editor (a number
+      field cannot place its caret by script, so it is left out). A printable key opens the editor with that key, the
+      caret after it; `isComposing` or the key `"Process"` opens it empty and leaves the key to the input method.
+      Verified in the package's own Playwright harness (`e2e/edit-on-type.spec.ts`, `/?edit-on-type`), not the
+      SvelteKit app, in Chromium, Firefox and WebKit: typed text and inserted composed text each arrive once through
+      `onCellEdit`. Without the change the 6 browser tests and 4 of 6 jsdom tests fail.
+- [ ] **P80-T3b `editOnType` in the other nine data grids.** React, then Vue, Solid, Angular, Web Components, HTML,
+      Nunjucks, Alpine and Blazor, as P80-T3 did in Svelte. Verify: each catalog's own test types a letter and a
+      composition on an editable text cell; the value arrives once.
 - [x] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.

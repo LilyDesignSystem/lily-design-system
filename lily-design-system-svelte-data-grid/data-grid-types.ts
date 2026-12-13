@@ -91,6 +91,13 @@ export type DataGridColumn = {
     headerCell?: Snippet<[{ column: DataGridColumn }]>;
     /** Cells can be edited in place: F2 or Enter on a focused cell, a double click, or the button `labels.editCell` gates. Enter commits, Escape cancels, leaving the field commits. */
     editable?: boolean;
+    /**
+     * With `editable` and the text editor: a printable key on a focused cell opens the editor with that key as
+     * its draft, as a spreadsheet does, and a key an input method is composing (`isComposing`, or the key `"Process"`)
+     * opens it empty and leaves the key to the input method, so the composition lands in the field. Type-ahead is off
+     * for the column. Off by default (tasks.md P80-T3).
+     */
+    editOnType?: boolean;
     /** The editor's control. Default `"text"`; a `type` sets its own (`"number"`, `"link"`, `"date"`, `"time"`, `"time-zone"`, `"select"`, `"radio"`, `"person"`, `"formula"`). */
     editor?:
         | "text"

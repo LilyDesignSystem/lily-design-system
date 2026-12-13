@@ -828,9 +828,15 @@
     }
 
     /** Focus and select the editor's text as it appears. */
+    // Set when typing opened the editor (`editOnType`), so the caret goes after the typed key instead of selecting it.
+    let openedByTyping = false;
+
     function focusEditor(node: HTMLInputElement | HTMLSelectElement) {
         node.focus();
-        if (node instanceof HTMLInputElement && node.type === "text") node.select();
+        if (openedByTyping && node instanceof HTMLInputElement && node.type === "text") {
+            node.setSelectionRange(node.value.length, node.value.length);
+        } else if (node instanceof HTMLInputElement && node.type === "text") node.select();
+        openedByTyping = false;
     }
 
     function activateFocusedCell(): void {
@@ -948,6 +954,28 @@
             event.preventDefault();
             stepHistory(historyAction);
             return;
+        }
+        // `editOnType` (P80-T3): a printable key opens the editor with that key as the draft, and a key an input method is
+        // composing opens it empty and is left to the input method, so the composition lands in the field.
+        if (target === cell && cell.closest(".data-table-body")) {
+            const entry = pageEntries[Number(cell.dataset.row)];
+            const column = visibleColumns[Number(cell.dataset.col) - colOffset];
+            const composing = event.isComposing || event.key === "Process";
+            if (
+                entry &&
+                column?.editOnType &&
+                isEditableColumn(column) &&
+                (column.editor ?? "text") === "text" &&
+                (composing || isTypeaheadKey(event))
+            ) {
+                startEdit(entry, column);
+                if (editing) {
+                    if (!composing) event.preventDefault();
+                    editing = { ...editing, draft: composing ? "" : event.key };
+                    openedByTyping = true;
+                }
+                return;
+            }
         }
         // Type-ahead in the focused column: letters typed in quick succession move to the next row whose cell text starts with them.
         if (isTypeaheadKey(event) && target === cell && activeRow >= 0) {
