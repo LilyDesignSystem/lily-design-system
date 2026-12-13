@@ -35,3 +35,33 @@ for (const c of [
         await expect(trigger).toBeFocused();
     });
 }
+
+// tasks.md P76-T4a: with a popover="auto" open inside, the first Escape closes the popover and the dialog stays open.
+// The Dialog's own C# keydown handler would close it; Drawer.razor.js stops that Escape before it reaches .NET.
+test("dialog.dialog: the first Escape closes a popover inside, the second the dialog", async ({
+    page,
+}) => {
+    await page.goto(route);
+    const trigger = page.getByRole("button", { name: "Delete Account" });
+    const dialog = page.locator("dialog.dialog");
+    await expect(async () => {
+        await trigger.focus();
+        await page.keyboard.press("Enter");
+        await expect(dialog).toHaveCount(1, { timeout: 1000 });
+    }).toPass({ timeout: 20_000 });
+    await dialog.evaluate((d) =>
+        d.insertAdjacentHTML(
+            "beforeend",
+            '<button id="p76-help" popovertarget="p76-tip">Help</button><div id="p76-tip" popover="auto">Tip</div>',
+        ),
+    );
+    await page.locator("#p76-help").click();
+    const tip = page.locator("#p76-tip");
+    await expect.poll(() => tip.evaluate((t) => t.matches(":popover-open"))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect.poll(() => tip.evaluate((t) => t.matches(":popover-open"))).toBe(false);
+    await page.waitForTimeout(300);
+    await expect(dialog).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+});

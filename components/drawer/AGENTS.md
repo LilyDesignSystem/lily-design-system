@@ -32,7 +32,7 @@
 
 ## Keyboard
 
-- Escape: closes it by setting `open` to `false` — except while a popup inside it (a `popover="auto"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte, React, Vue, Solid, Angular and Web Components so far; Blazor, Nunjucks, HTML and Alpine are P76-T4a)
+- Escape: closes it by setting `open` to `false` — except while a popup inside it (a `popover="auto"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)
 - Tab / Shift+Tab: move between focusable elements inside it; focus cannot leave while it is open
 
 ## Props

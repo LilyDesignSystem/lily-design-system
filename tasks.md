@@ -3789,7 +3789,7 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       before the browser's light dismiss. Fixed in Svelte (`popupTakesEscape` in `Dialog/modal.ts`, used by Dialog,
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
-- [ ] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
+- [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
       that fails without the check, and the popups page in that catalog's example app.
@@ -3799,7 +3799,13 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       browser does not fire for an Escape that closes a popover) with the helper in `dialog.ts`, test fails 5 of 10
       without it, suite 3958; Solid's five with the helper in `Dialog.tsx`, fails 6 of 12, suite 3507. Angular and Web Components done: Angular's three keydown
       handlers (Dialog, Drawer, Sheet; FileDialog and SlideOutDrawer close on `cancel` only), helper in `Dialog.ts`, test
-      fails 4 of 8 without it, suite 3093; Web Components' five, helper in `lib/modal-dialog.ts`, fails 6 of 12, suite 4336. Left: Blazor, Nunjucks, HTML, Alpine.
+      fails 4 of 8 without it, suite 3093; Web Components' five, helper in `lib/modal-dialog.ts`, fails 6 of 12, suite 4336. Blazor, HTML and Alpine done, so every catalog: Blazor's `guardEscape`
+      in `Drawer.razor.js` (shared by its modals) now also stops an Escape that closes a popover inside, before Dialog's C#
+      keydown handler sees it; a Playwright test in `e2e/dialog-modality.spec.ts` fails without it. HTML's three keydown
+      handlers (file-dialog, alert-dialog, slide-out-drawer) inline the check; `components/popup-escape.test.js` (wdio, a
+      real browser) fails 3 of 3 without it. Alpine's `lilyDialog` and `lilyModalSurface` in `lily-alpine.js`; the
+      generated tests from `families/overlays.mjs` fail 5 without it; suite 1302. Nunjucks needs nothing: its modals close
+      on the native `cancel` only.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a

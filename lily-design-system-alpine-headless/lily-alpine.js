@@ -742,6 +742,20 @@ export default function lily(Alpine) {
         },
     }));
 
+    // Whether an open popover inside the dialog takes this Escape (tasks.md P76-T4a): the browser closes a
+    // popover="auto" popup on Escape, so the dialog stays open and a second Escape closes it. Where the browser has
+    // no Popover API (jsdom) nothing can be popover-open, and `:popover-open` does not parse.
+    function popupTakesEscape(dialog) {
+        for (const popup of dialog.querySelectorAll("[popover]")) {
+            try {
+                if (popup.matches(":popover-open")) return true;
+            } catch {
+                return false;
+            }
+        }
+        return false;
+    }
+
     // Dialog: native <dialog>; showModal() where the browser has it.
     Alpine.data("lilyDialog", (open = false) => ({
         open,
@@ -779,7 +793,8 @@ export default function lily(Alpine) {
                 this.open = false;
             },
             "@keydown.escape"(event) {
-                if (!event.defaultPrevented) this.open = false;
+                if (!event.defaultPrevented && !popupTakesEscape(event.currentTarget))
+                    this.open = false;
             },
         },
         closer: {
@@ -957,7 +972,7 @@ export default function lily(Alpine) {
             },
             // An Escape something inside has handled leaves the surface open (tasks.md P50-T25).
             "@keydown.escape"(event) {
-                if (event.defaultPrevented) return;
+                if (event.defaultPrevented || popupTakesEscape(event.currentTarget)) return;
                 event.preventDefault();
                 this.open = false;
             },

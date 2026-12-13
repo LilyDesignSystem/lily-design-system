@@ -11,8 +11,22 @@ const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabi
 // An Escape a widget inside the dialog handled (a combobox closing its list) must not close the dialog too. A .NET
 // handler cannot read defaultPrevented, but Blazor delegates events at the document, so stopping one here keeps it from
 // C#. A prevented Escape raises no native `cancel`, so the dialog stays open.
+// The same for an Escape that closes a popover="auto" open inside the dialog (a dropdown menu, a popover): the browser
+// closes the popup and raises no `cancel`, and Dialog's own keydown handler must not close the dialog (tasks.md P76-T4a).
+function popupTakesEscape(dialog) {
+    for (const popup of dialog.querySelectorAll("[popover]")) {
+        try {
+            if (popup.matches(":popover-open")) return true;
+        } catch {
+            return false;
+        }
+    }
+    return false;
+}
+
 function guardEscape(event) {
-    if (event.key === "Escape" && event.defaultPrevented) event.stopPropagation();
+    if (event.key !== "Escape") return;
+    if (event.defaultPrevented || popupTakesEscape(event.currentTarget)) event.stopPropagation();
 }
 
 // `modal` (default true) opens with showModal(); false, or a missing showModal, with the open attribute. Also used by
