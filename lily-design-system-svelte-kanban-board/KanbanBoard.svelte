@@ -24,6 +24,7 @@
     } from "./export-data";
     import { highlightSegments } from "./search-text";
     import { warnMissingProp } from "./dev-warning";
+    import { edgeScroll } from "./drag-edge-scroll";
     import {
         applyOptimistic,
         cellKey,
@@ -1113,6 +1114,8 @@
         colIndex: number,
     ): void {
         if (!draggingCardId || readonly) return;
+        // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4, spec §17).
+        edgeScroll(event, scrollEl);
         const card = cards.find((c) => c.id === draggingCardId);
         const slot = rowSlots[rowIndex];
         const blocked =

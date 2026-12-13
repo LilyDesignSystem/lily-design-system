@@ -4246,6 +4246,12 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       Done 2026-12-12: focus returns to the lane's new toggle; §8.153 in both ports fails without the fix.
 - [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
       `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
+      Progress 2026-12-13: Chromium scrolls the board when a dragged card is held at its edge; WebKit and Firefox do not
+      (measured on `/task-board` at 420 pixels). New `shared/drag-edge-scroll.ts` (4 unit tests) scrolls the nearest
+      scrollable container from each `dragover`; the Svelte board calls it (spec §17). `e2e/task-board-drag.spec.ts`
+      passes in all three engines against the Svelte source (9 runs, through a temporary Vite alias) and fails in WebKit
+      and Firefox without the call; committed, it runs in Chromium against the published 0.8.3. Left: the call in the other
+      nine ports, and, after a release, the spec in the cross-engine set.
 - [x] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an
       integer index, when several people edit a board. Verify: the line in all ten READMEs.
       Done 2026-12-12: a "Storing the order of cards" section in all ten kanban-board READMEs. The Alpine board reports

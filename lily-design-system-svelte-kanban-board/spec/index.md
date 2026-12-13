@@ -426,3 +426,19 @@ hold a press steady.
   whenever `cards` changed, so a move's own announcement was replaced by "3 of 3 match" at once. The search announcement
   now follows only a change of `search`; the test in the file above fails on the old code. React, Solid, Vue, Nunjucks
   and the others already announced only on a search change.
+
+## 17. Scrolling while dragging (P81-T4, 2026-12-13)
+
+A board wider than its container scrolls sideways (the reference themes give `.kanban-board` `overflow-x: auto`), and a
+virtualized board scrolls in `.kanban-board-scroll`. Chromium scrolls a container when a dragged card is held near its
+edge; WebKit and Firefox do not, so a card could not be dragged to a column out of view there.
+
+- §17.1 While a card is dragged, each `dragover` on a cell scrolls the nearest container that can scroll on each axis
+  (the board's scroll area, the board, a consumer's wrapper, or the page) when the pointer is near its edge. The edge band
+  is at most 48 CSS pixels and at most a quarter of the container; the step grows from 1 to 16 pixels as the pointer
+  nears the edge. Deltas are physical, so right-to-left needs nothing extra.
+- §17.2 The logic is the shared `drag-edge-scroll.ts` (`edgeScrollDelta`, `scrollContainer`, `edgeScroll`), with its
+  own unit tests. A keyboard or touch move does not need it: the Move menu lists every column.
+- Verified: `e2e/task-board-drag.spec.ts` in the SvelteKit app drags a card to a column out of view on a 420-pixel
+  window. Run against this source it passes in Chromium, WebKit and Firefox, and fails in WebKit and Firefox without the
+  call; in CI it runs in Chromium against the published package until the app installs the release with this change.
