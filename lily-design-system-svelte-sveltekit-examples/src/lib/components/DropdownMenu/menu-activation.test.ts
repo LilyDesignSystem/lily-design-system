@@ -57,5 +57,31 @@ for (const [name, Subject, isOpen] of menus) {
             expect(print).toHaveBeenCalledTimes(1);
             expect(isOpen()).toBe("false");
         });
+
+        test("a click on the menu outside any item, or on a disabled item, leaves it open", async () => {
+            const print = vi.fn();
+            render(Subject as any, {
+                props: { label: "Actions", open: true, children: items({ Print: print }) },
+            });
+            const user = userEvent.setup();
+            await user.click(screen.getByRole("menu", { hidden: true }));
+            expect(isOpen()).toBe("true");
+            screen.getByText("Print").setAttribute("aria-disabled", "true");
+            await user.click(screen.getByText("Print"));
+            expect(isOpen()).toBe("true");
+        });
+
+        test("Enter with no item focused does nothing", async () => {
+            const print = vi.fn();
+            render(Subject as any, {
+                props: { label: "Actions", open: true, children: items({ Print: print }) },
+            });
+            const menu = screen.getByRole("menu", { hidden: true });
+            menu.tabIndex = -1;
+            menu.focus();
+            await userEvent.setup().keyboard("{Enter}");
+            expect(print).not.toHaveBeenCalled();
+            expect(isOpen()).toBe("true");
+        });
     });
 }

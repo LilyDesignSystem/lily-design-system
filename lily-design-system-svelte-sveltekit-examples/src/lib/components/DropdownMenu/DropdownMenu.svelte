@@ -118,7 +118,7 @@
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onMenuClick(event: MouseEvent) {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element).closest("[role='menuitem']");
         if (item && item.getAttribute("aria-disabled") !== "true") open = false;
     }
 
