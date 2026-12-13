@@ -4254,7 +4254,7 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       195 pairs in 15 other themes are below, reported (lowest: retro 3.23:1, valentine 3.29:1, silk 3.44:1). No fixture
       directory exists for the checker, so the bite is a planted change, as for its other rules: `light` at 40% fails the
       gate (exit 1) and passes again restored.
-- [ ] **P82-T2 Unused means free.** Add a rule to [spec/headless](spec/headless/index.md): a closed popup, a hidden tooltip, a
+- [x] **P82-T2 Unused means free.** Add a rule to [spec/headless](spec/headless/index.md): a closed popup, a hidden tooltip, a
       collapsed panel or a paused autoplay keeps no timers, intervals, observers or document-level listeners. Audit the
       components that have timers or document listeners (`combobox` `statusDelay`, `tooltip`, `toast`,
       `timeout-dialog`, `carousel`, `dropdown-menu`, `context-menu`). Verify: a test per web catalog spies on
@@ -4270,7 +4270,11 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       Progress 2026-12-13 (2): the test is in Angular, Web Components, Alpine and Nunjucks too. It found Alpine's combobox,
       tree select, popover and menus holding a document click listener while closed (`@click.document`); the shared
       `closeOnOutsideClick` now adds it only while open and removes it on close and destroy (an Alpine case checks both).
-      Left: HTML (WebdriverIO) and Blazor (bUnit cannot run the JS modules; needs a browser test).
+      Done 2026-12-13: HTML's test runs in Chrome (the page written again with `document.open()` under the watch; a
+      document listener or a 10-second timer added to a snippet fails it). Blazor's bUnit cannot run its script modules;
+      its `Combobox.razor.js` and `Tooltip.razor.js` are generated from the same source as the Nunjucks modules the
+      Nunjucks test runs, `Popover.razor.js` listens only on its own elements, and its C# status timer already skips the
+      closed case. Recorded in spec/headless.
 - [x] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
       stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
       telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,
