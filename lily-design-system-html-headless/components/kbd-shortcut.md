@@ -25,6 +25,56 @@ A keyboard shortcut made of several keys, such as Ctrl + K.
 </kbd>
 ```
 
+## Several shortcuts for one action
+
+When an action has more than one shortcut (Redo is Ctrl + Y and also Ctrl + Shift + Z), render one `kbd-shortcut` per
+alternative and join them with your own text, such as "or", translated with the rest of the page. Never put both in one
+element: its keys or its `label` would read as one long chord. Each alternative keeps its own `label`.
+
+```html
+<kbd class="kbd-shortcut"
+  ><span class="screen-reader-span">Control Y </span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Ctrl</kbd
+  ><span
+    class="kbd-shortcut-separator"
+    aria-hidden="true"
+    >+</span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Y</kbd
+  ></kbd
+>
+or
+<kbd class="kbd-shortcut"
+  ><span class="screen-reader-span">Control Shift Z </span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Ctrl</kbd
+  ><span
+    class="kbd-shortcut-separator"
+    aria-hidden="true"
+    >+</span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Shift</kbd
+  ><span
+    class="kbd-shortcut-separator"
+    aria-hidden="true"
+    >+</span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Z</kbd
+  ></kbd
+>
+```
+
 ## Markup
 
 The markup to copy, as the package ships it.

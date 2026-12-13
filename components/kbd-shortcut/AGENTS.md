@@ -16,6 +16,7 @@
 - Outer `<kbd>` + one inner `<kbd>` per key
 - Decorative `aria-hidden` separators between keys
 - Optional `label` spoken form
+- Several shortcuts for one action are separate `kbd-shortcut`s joined by consumer text ("or"), each with its own `label`; never one element naming both (tasks.md P82-T8).
 
 ## ARIA
 

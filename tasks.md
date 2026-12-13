@@ -4276,6 +4276,10 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
 - [ ] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
       words, a `role="timer"` that is not live, and revoke per device with `device-record-list`. Scheduled message:
       `chat-composer` with `date-time-picker`, the time zone shown and never assumed. Verify: one spec each, with axe.
-- [ ] **P82-T8 Several shortcuts for one action.** Document in `kbd-shortcut` how to show alternatives: separate
+- [x] **P82-T8 Several shortcuts for one action.** Document in `kbd-shortcut` how to show alternatives: separate
       `kbd-shortcut`s joined by consumer text ("or"), never one element that names both. Verify: the docs example in
       every port's `kbd-shortcut` page.
+      Done 2026-12-13: a "Several shortcuts for one action" section (Redo as Ctrl + Y or Ctrl + Shift + Z, each with its own
+      `label`, joined by the consumer's "or") in `components/kbd-shortcut` (index.md, and a Key Behaviors line in AGENTS.md)
+      and in the Svelte, React, Solid, Vue, Angular, Blazor, Web Components, Nunjucks and HTML docs, each in its own syntax.
+      Alpine's doc is generated from the HTML snippet with no prose section, so the HTML doc covers its markup.

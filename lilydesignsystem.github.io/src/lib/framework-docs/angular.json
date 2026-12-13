@@ -6574,7 +6574,7 @@
    "story": "lily-design-system-angular-headless/components/KbdShortcut.stories.ts",
    "use": "import { KbdShortcut } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/KbdShortcut.md",
-   "doc": "# KbdShortcut\n\na keyboard shortcut made of one or more key caps, for example Ctrl plus K\n\nThis is the Angular headless implementation. See `components/kbd-shortcut/index.md`\nfor the full canonical documentation.\n\n`keys` required, `separator` default `+`, optional `label` (aria-label).\n"
+   "doc": "# KbdShortcut\n\na keyboard shortcut made of one or more key caps, for example Ctrl plus K\n\nThis is the Angular headless implementation. See `components/kbd-shortcut/index.md`\nfor the full canonical documentation.\n\n`keys` required, `separator` default `+`, optional `label` (aria-label).\n\n## Several shortcuts for one action\n\nWhen an action has more than one shortcut (Redo is Ctrl + Y and also Ctrl + Shift + Z), render one `kbd-shortcut` per\nalternative and join them with your own text, such as \"or\", translated with the rest of the page. Never put both in one\nelement: its keys or its `label` would read as one long chord. Each alternative keeps its own `label`.\n\n```html\n<lily-kbd-shortcut\n  [keys]=\"['Ctrl', 'Y']\"\n  label=\"Control Y\"\n/>\nor\n<lily-kbd-shortcut\n  [keys]=\"['Ctrl', 'Shift', 'Z']\"\n  label=\"Control Shift Z\"\n/>\n```\n"
   },
   "calendar-year-table": {
    "name": "CalendarYearTable",
