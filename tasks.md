@@ -4001,6 +4001,10 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.
+      Progress 2026-12-13: `lily-design-system-svelte-data-grid/model.test.ts`, four seeds of 40 steps through the props
+      (search and its field, sort and `thenBy`, page, selection, column order, `rows` replaced under the same ids),
+      each step compared with a fresh grid; with the search index built once and never rebuilt, 3 of 4 seeds fail at a
+      `rows` step. Left: hidden columns, edits, undo and redo, which are the grid's own state and need its controls.
 - [x] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
       column, a bad width, broken JSON and an old shape; then specify a version, drop invalid entries, ignore an unreadable
       value without an error, and add an upgrade hook. Verify: those four cases tested per port.
