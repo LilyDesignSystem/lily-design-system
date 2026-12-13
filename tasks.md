@@ -3511,9 +3511,13 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       the same test ids, skips and covered branches with `FAST_CHECK_SEED`.
 - [ ] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one
       invocation in `bin/ci`. Verify: `playwright test --list` matches (774 cases), and one report holds every failure.
-- [ ] **P72-T15 `bin/test` owns the five repeated checks; list C# projects once** (testing 5). Drop the repeats from
+- [x] **P72-T15 `bin/test` owns the five repeated checks; list C# projects once** (testing 5). Drop the repeats from
       `bin/ci --fast` and the verify job; `bin/check-package-metadata` finds `.csproj` files with `git ls-files`.
       Verify: the same 52 paths and diagnostics.
+      Done 2026-12-13: `bin/ci`'s fast tier and verify job no longer repeat check-links, the registries, check-coverage,
+      check-class-names and check-package-metadata, which `bin/test` runs. `bin/check-package-metadata` lists the C#
+      projects once with `git ls-files` instead of two recursive globs: the same 52 paths, identical output, and identical
+      diagnostics for a broken `<RepositoryUrl>`; 10.3 s down to 0.18 s locally.
 - [ ] **P72-T16 Shard the Eleventy sweeps** (testing 3), after T11 and T12. Deterministic slug batches as tests, two CI shards,
       the opened-widget threshold computed over the whole catalog. Verify: five comparable runs, the union of cases unchanged.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,

@@ -79,7 +79,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      # The junk guard, the root and docs-site installs, bin/test, check-links, the registries, coverage, class names and metadata.
+      # The junk guard, the root and docs-site installs, bin/test (which runs check-links, the registries, coverage, class names
+      # and metadata) and bin/new-component.test.
       - run: bin/ci --job verify
 
   lint:

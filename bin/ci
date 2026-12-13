@@ -114,12 +114,9 @@ no_junk() {
 fast_checks() {
     local failed=0
     step "no tracked node_modules or dist" no_junk || failed=1
+    # bin/test owns check-links, the registries, check-coverage, check-class-names and check-package-metadata; they are
+    # not run a second time here (tasks.md P72-T15).
     step "bin/test" bin/test || failed=1
-    step "bin/check-links" bin/check-links || failed=1
-    step "registries are freshly generated" bin/generate-registries --check || failed=1
-    step "bin/check-coverage" bin/check-coverage --quiet || failed=1
-    step "bin/check-class-names" bin/check-class-names || failed=1
-    step "bin/check-package-metadata" bin/check-package-metadata || failed=1
     # The generator formats with the root Prettier; without the root install the lint job runs it, as in bin/test.
     if test -e node_modules/prettier/package.json; then
         step "Alpine snippets match their generator" node lily-design-system-alpine-headless/generate-components.mjs --check || failed=1
@@ -140,11 +137,8 @@ job_verify() {
     step "verify: bin/test" bin/test || failed=1
     # About two minutes (a worktree of the whole repository), so here and not in bin/test.
     step "verify: bin/new-component.test" bin/new-component.test || failed=1
-    step "verify: bin/check-links" bin/check-links || failed=1
-    step "verify: registries are freshly generated" bin/generate-registries --check || failed=1
-    step "verify: bin/check-coverage" bin/check-coverage --quiet || failed=1
-    step "verify: bin/check-class-names" bin/check-class-names || failed=1
-    step "verify: bin/check-package-metadata" bin/check-package-metadata || failed=1
+    # check-links, the registries, check-coverage, check-class-names and check-package-metadata run inside bin/test
+    # (tasks.md P72-T15).
     return "$failed"
 }
 

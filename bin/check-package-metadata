@@ -24,7 +24,7 @@ subtree mirrors were deleted 2026-10-10). So:
 Usage: bin/check-package-metadata   (exit 1 and a list on any mismatch)
 Spec: spec/trusted-publishing/index.md § Monorepo publishing.
 """
-import glob, json, os, re, sys
+import glob, json, os, re, subprocess, sys
 
 MONO = "LilyDesignSystem/lily-design-system"
 NPM_URL = f"git+https://github.com/{MONO}.git"
@@ -44,11 +44,20 @@ for p in sorted(glob.glob("lily-design-system-*/package.json")):
     if not isinstance(r, dict) or r.get("url") != NPM_URL or r.get("directory") != want_dir:
         errors.append(f"{p}: repository must be {{\"type\": \"git\", \"url\": \"{NPM_URL}\", \"directory\": \"{want_dir}\"}}, found {json.dumps(r)}")
 
+# The C# projects, listed once from git (tasks.md P72-T15): a recursive glob walked every node_modules, bin and obj folder,
+# twice. Only tracked files can be published, so git's list is the right one.
+CSPROJ = sorted(
+    p
+    for p in subprocess.run(
+        ["git", "ls-files", "-z", "--", ":(glob)lily-design-system-*/**/*.csproj"],
+        capture_output=True, text=True, check=True,
+    ).stdout.split("\0")
+    if p and "/bin/" not in p and "/obj/" not in p
+)
+
 NUGET_LICENSE = "MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause"
 
-for p in sorted(glob.glob("lily-design-system-*/**/*.csproj", recursive=True)):
-    if "/bin/" in p or "/obj/" in p:
-        continue
+for p in CSPROJ:
     t = open(p).read()
     if "<PackageId>" not in t:
         continue
@@ -86,9 +95,7 @@ for p in sorted(glob.glob("lily-design-system-*/package.json")):
     if d.get("private") or not str(d.get("name", "")).startswith("@lilydesignsystem/"):
         continue
     changelog_has(os.path.dirname(p), d.get("version", ""), d["name"])
-for p in sorted(glob.glob("lily-design-system-*/**/*.csproj", recursive=True)):
-    if "/bin/" in p or "/obj/" in p:
-        continue
+for p in CSPROJ:
     t = open(p).read()
     if "<PackageId>" not in t:
         continue
