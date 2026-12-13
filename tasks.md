@@ -4005,7 +4005,13 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       `bin/check-vue-docs` now fails on `attr={`, `{#` or `{/` in a Vue comment (3 findings with the old `Menu.vue`).
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
-- [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.
+- [x] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs. Done
+      2026-12-13: `bin/generate-framework-docs` writes `swift.json` (46 components) and `kotlin.json` (47). A component is in
+      when its source declares the catalog name (or Lily + name), a source header names `components/{slug}`, or the examples
+      product has a worked example of it. Each page shows the platform's name for it (`LilyAlert`), the dependency line
+      (SwiftPM, or Gradle from source while Kotlin is unreleased), the worked example's code (28 Swift, 31 Kotlin) and the source
+      file. An example whose slug is not in the catalog fails the generator (bite-tested). `/swift/components/` and
+      `/kotlin/components/` point at `mobile/components-mobile.tsv` for the rest.
 - [x] **P79-T7 The packages' READMEs name imports that do not resolve.** The React and Vue READMEs imported from
       `lily-design-system-react-headless/components/Button`, a path the package does not export.
       Progress 2026-12-11: both now use the named import from the package root, as the framework pages do. Left: have

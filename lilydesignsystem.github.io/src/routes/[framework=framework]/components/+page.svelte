@@ -94,7 +94,14 @@
     </nav>
 
     <h2>Install</h2>
-    {#if data.framework.registry === "nuget"}
+    {#if data.framework.install}
+        <p>{data.framework.installNote}</p>
+        <!-- A code block scrolls sideways inside itself, so it must take keyboard focus (WCAG 2.1.1, 1.4.10). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre
+            tabindex="0"
+            aria-label="Dependency"><code>{data.framework.install}</code></pre>
+    {:else if data.framework.registry === "nuget"}
         <!-- A code block scrolls sideways inside itself, so it must take keyboard focus (WCAG 2.1.1, 1.4.10). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre
@@ -107,11 +114,22 @@
             packages={data.framework.package}
         />
     {/if}
-    <p>
-        The national identifiers are an add-on, <code>{data.framework.identifiersPackage}</code>
-        {data.framework.identifiersVersion}.
-    </p>
-    {#if missing.length}
+    {#if data.framework.identifiersPackage !== data.framework.package}
+        <p>
+            The national identifiers are an add-on, <code>{data.framework.identifiersPackage}</code>
+            {data.framework.identifiersVersion}.
+        </p>
+    {/if}
+    {#if missing.length && data.framework.install}
+        <p>
+            {data.framework.label} has a first slice of the catalog. For many of the other {missing.length}
+            components the platform has its own control; the
+            <a
+                href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/mobile/components-mobile.tsv"
+                >mobile decisions</a
+            > say which, and why.
+        </p>
+    {:else if missing.length}
         <p>
             {data.framework.label} leaves out {missing.length} catalog components that it cannot express,
             such as <code>{missing[0]}</code>. See the

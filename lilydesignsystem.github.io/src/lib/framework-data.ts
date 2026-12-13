@@ -18,6 +18,10 @@ export type FrameworkComponent = {
     doc?: string;
     /** Where a catalog has no written page: the implementation. */
     source?: string;
+    /** Swift and Kotlin: the type or function the platform names it (LilyAlert for alert). */
+    platformName?: string;
+    /** Swift and Kotlin: the worked example from the examples product, which its tests render. */
+    example?: { name: string; summary: string; code: string };
 };
 
 export type FrameworkData = {
@@ -29,7 +33,10 @@ export type FrameworkData = {
     version: string;
     identifiersVersion: string;
     supports: string;
-    registry: "npm" | "nuget";
+    registry: "npm" | "nuget" | "swiftpm" | "gradle";
+    /** Swift and Kotlin: the dependency line, and what to do with it. */
+    install?: string;
+    installNote?: string;
     components: Record<string, FrameworkComponent>;
 };
 

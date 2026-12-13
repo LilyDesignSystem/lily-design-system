@@ -42,7 +42,14 @@
     />
 
     <h2>Install</h2>
-    {#if framework.registry === "nuget"}
+    {#if framework.install}
+        <p>{framework.installNote}</p>
+        <!-- A code block scrolls sideways inside itself, so it must take keyboard focus (WCAG 2.1.1, 1.4.10). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre
+            tabindex="0"
+            aria-label="Dependency"><code>{framework.install}</code></pre>
+    {:else if framework.registry === "nuget"}
         <!-- A code block scrolls sideways inside itself, so it must take keyboard focus (WCAG 2.1.1, 1.4.10). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre
@@ -72,6 +79,19 @@
         {#if component.tag}
             <p>The element is <code>&lt;{component.tag}&gt;</code>.</p>
         {/if}
+        {#if component.platformName && component.platformName !== component.name}
+            <p>In {framework.label} it is <code>{component.platformName}</code>.</p>
+        {/if}
+    {/if}
+
+    {#if component.example}
+        <h2>Example</h2>
+        <p>{component.example.summary}</p>
+        <!-- A code block scrolls sideways inside itself, so it must take keyboard focus (WCAG 2.1.1, 1.4.10). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre
+            tabindex="0"
+            aria-label="{component.name} example"><code>{component.example.code}</code></pre>
     {/if}
 
     {#if data.html}
