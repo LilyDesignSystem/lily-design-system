@@ -8,6 +8,7 @@
  */
 import { gridMove } from "./grid-navigation.js";
 import { isRtl, logicalKey } from "./direction.js";
+import { edgeScroll } from "./drag-edge-scroll.js";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead.js";
 import type { TypeaheadState } from "./typeahead.js";
 
@@ -193,6 +194,8 @@ export function createKanbanBoard(options: KanbanOptions) {
         },
         dragOver(columnId: string, event: DragEvent): void {
             if (!this.dragging) return;
+            // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4).
+            edgeScroll(event, event.currentTarget instanceof Element ? event.currentTarget : null);
             if (this.accepts(this.dragging, columnId)) {
                 event.preventDefault();
                 if (event.dataTransfer) event.dataTransfer.dropEffect = "move";

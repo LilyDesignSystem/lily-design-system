@@ -244,8 +244,51 @@ public sealed record KanbanLabels
     public string? CopyFailed { get; init; }
 }
 
-public partial class KanbanBoard : ComponentBase
+public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 {
+    /// <summary>The browser module that scrolls the board while a card is dragged (tasks.md P81-T4), a static web asset of this library.</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.KanbanBoard/KanbanBoard.razor.js";
+
+    private ElementReference _rootRef;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _edgeScroll;
+
+    /// <summary>
+    /// Blazor runs dragover on the server, so a dragged card held near the edge of a scrolling container scrolls it from
+    /// the browser module. Chromium scrolls on its own; WebKit and Firefox do not. Static rendering has no module.
+    /// </summary>
+    private async Task AttachEdgeScrollAsync()
+    {
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            if (_module is not null) _edgeScroll = await _module.InvokeAsync<IJSObjectReference>("attach", _rootRef);
+        }
+        catch (Exception error) when (error is JSException or InvalidOperationException or JSDisconnectedException)
+        {
+            // prerender, or a renderer with no browser
+        }
+    }
+
+    /// <summary>Removes the browser module's listener.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_edgeScroll is not null)
+            {
+                await _edgeScroll.InvokeVoidAsync("dispose");
+                await _edgeScroll.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // the circuit is gone, and the page with it
+        }
+        GC.SuppressFinalize(this);
+    }
+
     /// <summary>Monotonic instance counter; SSR-safe (no randomness, no clock).</summary>
     private static int _uid;
 
@@ -1610,6 +1653,7 @@ public partial class KanbanBoard : ComponentBase
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender && DragPreviewText is not null) await InstallDragPreviewListenerAsync();
+        if (firstRender && !Readonly) await AttachEdgeScrollAsync();
         if (_scrollToPending is { } scrollTo)
         {
             _scrollToPending = null;

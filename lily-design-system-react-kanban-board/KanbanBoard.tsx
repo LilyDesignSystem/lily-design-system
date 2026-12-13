@@ -38,6 +38,7 @@ import {
     type BoardSlot,
 } from "./kanban-board-layout";
 import { isRtl, logicalKey } from "./direction";
+import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import {
     EMPTY_HISTORY,
@@ -1175,6 +1176,8 @@ export function KanbanBoard({
         colIndex: number,
     ): void {
         if (!draggingCardIdRef.current || readonly) return;
+        // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4).
+        edgeScroll(event.nativeEvent, event.currentTarget);
         const card = cards.find((c) => c.id === draggingCardIdRef.current);
         const slot = rowSlots[rowIndex];
         const blocked =

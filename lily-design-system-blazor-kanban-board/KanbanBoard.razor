@@ -29,7 +29,7 @@
 *@
 
 @{ var layout = BuildLayout(); var cols = Cols; }
-<div id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" data-field-layout="@(FieldLayout == "compact" ? "compact" : null)" @attributes="AdditionalAttributes">
+<div @ref="_rootRef" id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" data-field-layout="@(FieldLayout == "compact" ? "compact" : null)" @attributes="AdditionalAttributes">
     @if (Labels.Search is not null)
     {
         @if (ShowSearchLabel)

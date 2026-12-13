@@ -56,6 +56,7 @@ import {
     windowSlots,
 } from "./kanban-board-layout.js";
 import { isRtl, logicalKey } from "./direction.js";
+import { edgeScroll } from "./drag-edge-scroll.js";
 import { gridMove, pageStepFor } from "./grid-navigation.js";
 import {
     EMPTY_HISTORY,
@@ -2030,6 +2031,8 @@ export class KanbanBoard extends HTMLElement {
 
     #onColumnDragOver = (event: DragEvent, td: HTMLElement, column: KanbanColumn): void => {
         if (!this.#draggingCardId || this.readonly) return;
+        // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4).
+        edgeScroll(event, td);
         const card = this.#findCard(this.#draggingCardId);
         const dragging = this.querySelectorAll("[data-dragging]").length;
         const overSlot = this.#layout().rows[Number(td.getAttribute("data-row"))];

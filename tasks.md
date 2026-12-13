@@ -4250,8 +4250,13 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       (measured on `/task-board` at 420 pixels). New `shared/drag-edge-scroll.ts` (4 unit tests) scrolls the nearest
       scrollable container from each `dragover`; the Svelte board calls it (spec §17). `e2e/task-board-drag.spec.ts`
       passes in all three engines against the Svelte source (9 runs, through a temporary Vite alias) and fails in WebKit
-      and Firefox without the call; committed, it runs in Chromium against the published 0.8.3. Left: the call in the other
-      nine ports, and, after a release, the spec in the cross-engine set.
+      and Firefox without the call; committed, it runs in Chromium against the published 0.8.3. The other nine ports the same day:
+      React, Solid, Vue, Angular, Web Components, HTML, Nunjucks and Alpine call the shared module from their cell
+      `dragover` (each package's tests, type check and build pass; the module's tests run in each). Blazor runs
+      `dragover` on the server, so a new `KanbanBoard.razor.js`, its scrolling generated into it by
+      bin/sync-shared-modules, is attached to the root after the first render; a bUnit test checks the attach and the
+      detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. Left: after a
+      release, the spec in the cross-engine set, and a browser check of one more port.
 - [x] **P81-T5 Order that survives two people.** A docs note in every port's README: store a fractional order key, not an
       integer index, when several people edit a board. Verify: the line in all ten READMEs.
       Done 2026-12-12: a "Storing the order of cards" section in all ten kanban-board READMEs. The Alpine board reports

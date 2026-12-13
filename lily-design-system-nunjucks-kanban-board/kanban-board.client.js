@@ -49,6 +49,7 @@ import {
 } from "./export-data";
 import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { EMPTY_HISTORY, historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead";
@@ -1327,6 +1328,8 @@ export function initKanbanBoard(root, opts = {}) {
                 ? event.target.closest("[data-row][data-col]")
                 : null;
         if (!cell || isReadonly()) return;
+        // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4).
+        edgeScroll(event, cell);
         // Whether the cell a dragged card is over would refuse it (`canMove`, `allowedColumns`, a strict WIP limit): the live "can't drop here" cue.
         const group = Math.max(1, root.querySelectorAll("[data-dragging]").length);
         const blocked = isRefused(

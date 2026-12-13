@@ -70,6 +70,8 @@ lily-design-system-alpine-headless/nest-nav.js
 lily-design-system-alpine-headless/amount-text.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/NestNav.razor.js
 lily-design-system-nunjucks-headless/components/nest-nav/nest-nav-controller.js
+# Scrolling while dragging (P81-T4): its shared/drag-edge-scroll.ts region is written by bin/sync-shared-modules
+lily-design-system-blazor-kanban-board/KanbanBoard.razor.js
 # The five components of 2026-12-09 (P71): their behaviour, written from shared/*.ts by bin/sync-shared-modules
 lily-design-system-alpine-headless/cookie-banner.js
 lily-design-system-alpine-headless/lightbox-dialog.js

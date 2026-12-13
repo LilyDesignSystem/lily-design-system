@@ -300,6 +300,7 @@ import {
     type BoardSlot,
 } from "./kanban-board-layout";
 import { isRtl, logicalKey } from "./direction";
+import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import {
     EMPTY_HISTORY,
@@ -1205,6 +1206,8 @@ function onColumnDragOver(
     colIndex: number,
 ): void {
     if (!draggingCardId || props.readonly) return;
+    // Scroll a container the card is held near the edge of: WebKit and Firefox do not (P81-T4).
+    edgeScroll(event, event.currentTarget as Element | null);
     const card = props.cards.find((c) => c.id === draggingCardId);
     const slot = rowSlots.value[rowIndex];
     const blocked =

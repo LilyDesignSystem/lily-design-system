@@ -40,6 +40,15 @@ browsers, and a phone has no keyboard for Enter or Space on a card's cell, so wi
 cannot move a card at all (WCAG 2.5.7). A long-press pointer drag was not built. This package has no development-warning
 channel, so the rule is documented here and in the usage docs rather than warned at run time.
 
+## Scrolling while dragging (P81-T4, 2026-12-13)
+
+Chromium scrolls a container when a dragged card is held near its edge; WebKit and Firefox do not, so on a narrow window
+a card could not be dragged to a column out of view. While a card is dragged, the cell's `dragOver` handler calls `edgeScroll`. The scrolling is the shared `drag-edge-scroll.ts`: the nearest
+container that can scroll on each axis (the board, its scroll area, a consumer's wrapper, or the page) moves by a step
+that grows as the pointer nears its edge, within a band of at most 48 CSS pixels or a quarter of the container. Deltas are
+physical, so right-to-left needs nothing extra. Same behaviour as the Svelte package (its spec §17), which is checked in
+Chromium, WebKit and Firefox by the SvelteKit app's `e2e/task-board-drag.spec.ts`.
+
 ## Related topics
 
 [helpers](../../spec/helpers/index.md), [Alpine headless](../../lily-design-system-alpine-headless/spec/index.md).

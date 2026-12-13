@@ -42,7 +42,8 @@ function box(
     rect = { left: 0, top: 0, right: 400, bottom: 300 },
 ): HTMLElement {
     const el = document.createElement("div");
-    el.style.overflow = overflow;
+    el.style.overflowX = overflow;
+    el.style.overflowY = overflow;
     Object.defineProperty(el, "scrollWidth", { value: scroll[0] });
     Object.defineProperty(el, "scrollHeight", { value: scroll[1] });
     Object.defineProperty(el, "clientWidth", { value: client[0] });
@@ -134,11 +135,11 @@ describe("edgeScroll", () => {
             expect(scrollBy).toHaveBeenCalledWith(0, expect.any(Number));
             expect(scrollBy).toHaveBeenCalledWith(expect.any(Number), 0);
         } finally {
-            delete (document as unknown as Record<string, unknown>).scrollingElement;
-            delete (page as unknown as Record<string, unknown>).scrollHeight;
-            delete (page as unknown as Record<string, unknown>).clientHeight;
-            delete (page as unknown as Record<string, unknown>).scrollWidth;
-            delete (page as unknown as Record<string, unknown>).clientWidth;
+            Reflect.deleteProperty(document, "scrollingElement");
+            Reflect.deleteProperty(page, "scrollHeight");
+            Reflect.deleteProperty(page, "clientHeight");
+            Reflect.deleteProperty(page, "scrollWidth");
+            Reflect.deleteProperty(page, "clientWidth");
         }
     });
 });
