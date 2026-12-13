@@ -122,6 +122,24 @@ whether Lily offers this as a recipe on top of the data table, without `role="ap
 `<table>`-backed list of points, or `role="graphics-document"` with focusable `graphics-symbol` points). Record the
 decision beside the chart pattern in [components.md](../../../AGENTS/components.md) with a screen-reader test plan.
 
+**Decided 2026-12-13 (tasks.md P75-T7): a recipe on the data table, no new role.**
+
+- No `role="application"`: it turns off a screen reader's reading mode for the whole chart, for content that is mainly
+  read.
+- No focusable points inside the graphic: it is `role="img"`, whose descendants are presentational, so a focusable point
+  would lose its name and role (axe reports focusable presentational content).
+- Not `graphics-document` / `graphics-symbol`: the Graphics ARIA roles are not relied on until screen-reader support is
+  checked in the test plan below.
+- The chart pattern's sibling data table is the stepping surface. Its rows take a roving tab stop (one Tab into the
+  table; Up and Down move a row, Home and End to the first and last), each row read with its column headers, so every
+  value of a point is heard together. The focused row sets `data-active` on its point in the graphic, which the
+  consumer's CSS highlights, so a sighted keyboard user sees the point too (hover and focus parity).
+- Screen-reader test plan, VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome: (1) the graphic is announced
+  once, by its label; (2) the table is one tab stop; (3) the arrows move a row and each row is read with its headers;
+  (4) the screen reader's own table commands still work, and reading mode stays on for the rest of the page; (5) the
+  highlighted point follows the focused row; (6) at 320px and 400% zoom the table scrolls inside its own labelled region.
+  Follow-up: P75-T7a builds the recipe and its browser test.
+
 ### 8. Benchmarks of scrolling, not only rendering (low)
 
 human-kit's [BENCHMARKS.md](https://github.com/human-kit/ui/blob/main/BENCHMARKS.md) drives a table page with Playwright

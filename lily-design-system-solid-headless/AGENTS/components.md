@@ -184,6 +184,13 @@ accessible table is a **sibling**, because `role="img"` makes its descendants pr
 // </figure>
 ```
 
+Point-by-point exploration (decided 2026-12-13, [lessons/human-kit-ui](../spec/lessons/human-kit-ui/index.md) item 7): never
+`role="application"`, and no focusable points inside `role="img"` (its descendants are presentational). The data table is the
+stepping surface: its rows take a roving tab stop (Up, Down, Home, End) and the focused row sets `data-active` on its point in the
+graphic for the consumer's CSS. Screen-reader test plan: VoiceOver with Safari, NVDA with Firefox, JAWS with Chrome; the graphic is
+read once by its label, the table is one tab stop, each row is read with its headers, reading mode stays on, and at 320px the table
+scrolls in its own region.
+
 ### Tool-call pattern: ToolCall → name + status in the summary, input / output / error in the body
 
 ```tsx

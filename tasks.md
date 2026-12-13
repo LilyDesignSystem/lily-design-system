@@ -3721,9 +3721,17 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       `tests/js/transfer-list.test.mjs`), then HTML (the snippet's script), Nunjucks (`attachTransferList` in
       `widget-init.js`) and Alpine (`lilyTransferList`, from `families/selection.mjs`): all ten catalogs. Each catalog's
       "follows the items" test fails without it.
-- [ ] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
+- [x] **P75-T7 Point-by-point charts, decided.** Decide whether a recipe lets a keyboard user step through a chart's points
       without `role="application"`; record the decision and a screen-reader test plan beside the chart pattern in
       `AGENTS/components.md`.
+      Decided 2026-12-13: a recipe on the chart pattern's data table, never `role="application"` and no focusable points
+      inside `role="img"`; the rows take a roving tab stop and the focused row sets `data-active` on its point. Recorded
+      beside the chart pattern in `AGENTS/components.md` with the screen-reader test plan; detail in
+      spec/lessons/human-kit-ui item 7.
+- [ ] **P75-T7a A chart whose points are stepped through on its table.** Build the P75-T7 recipe in
+      `recipes/` and one example app: a line chart whose data table rows take a roving tab stop and set `data-active` on
+      the matching point. Verify: a Playwright test steps the rows with the arrows, checks one tab stop and the highlight,
+      and axe passes; then the screen-reader test plan in `AGENTS/components.md` (needs people).
 - [ ] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
       frames; add a frame-pacing scenario with a committed baseline when row virtualization is added.
 
