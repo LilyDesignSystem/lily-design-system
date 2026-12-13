@@ -378,10 +378,13 @@ eleventy_example() {
     cd lily-design-system-nunjucks-eleventy-examples
     pnpm install --frozen-lockfile
     pnpm run build
-    pnpm exec playwright test
+    # An optional shard, "1/2" or "2/2": CI runs the suite on two runners (tasks.md P72-T16). With none, the whole suite.
+    pnpm exec playwright test ${1:+--shard="$1"}
 }
 
-job_eleventy_example() { step "eleventy-example: nunjucks-eleventy-examples" eleventy_example; }
+job_eleventy_example() {
+    step "eleventy-example: nunjucks-eleventy-examples${1:+ (shard $1)}" eleventy_example "${1:-}"
+}
 
 alpine_examples() {
     cd lily-design-system-alpine-examples

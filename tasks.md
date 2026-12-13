@@ -3538,6 +3538,13 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       diagnostics for a broken `<RepositoryUrl>`; 10.3 s down to 0.18 s locally.
 - [ ] **P72-T16 Shard the Eleventy sweeps** (testing 3), after T11 and T12. Deterministic slug batches as tests, two CI shards,
       the opened-widget threshold computed over the whole catalog. Verify: five comparable runs, the union of cases unchanged.
+      Implemented 2026-12-13, open until the CI comparison: the sweeps are 8 fixed batches of consecutive slugs
+      (`e2e/sweep-batches.ts`), one test each; the opened-widget guard is one test over the whole catalog; colour contrast
+      moved to `wcag-contrast-sweep.spec.ts` so that Playwright's contiguous `--shard` split puts the WCAG sweep in shard 1 and
+      the contrast sweep in shard 2 (Playwright 1.65 cannot weight shards, and `--shuffle` does not change the split).
+      `ci.yml` runs the job as a two-shard matrix; `bin/ci --job eleventy-example 1/2` runs one shard. `--list`: 2,063 cases
+      with unchanged titles, shards of 1,032 and 1,031 whose union is the full list. The 25 sweep tests pass in Chromium
+      (3.5 min). Remaining: five CI runs compared with the single-job baseline (35 min 34 s in docs/ci-job-durations.md).
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
 - [x] **P72-T18 css-what 6.2.2 under css-select 4 and 5** (Dependabot, GHSA-2xp8-p559-r942, medium: deeply nested selectors
