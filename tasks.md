@@ -3863,7 +3863,9 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       fail with the old helper. Left: the same page and spec in the other nine example apps.
       Progress 2026-12-13: the React (Next) app has `/sortable-priorities` and the same spec, run in Chromium, Firefox and
       WebKit; it passes, and fails when the page keys each item by its index, so the item mounts afresh and focus is lost.
-      Left: Vue, Solid, Angular, Blazor, Web Components (none has an example app of its own), HTML, Nunjucks and Alpine.
+      The Vue (Nuxt) app has it too, in all three engines; there the spec fails in all three with the item's focus restore
+      removed, and it waits for hydration first (a key pressed on the server-rendered page reached no handler in WebKit).
+      Left: Solid, Angular, Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

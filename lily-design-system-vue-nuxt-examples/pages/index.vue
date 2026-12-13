@@ -39,6 +39,11 @@ const examples = [
         description: "Drawer, NestNav, NestList, NestButton, NestBackButton",
     },
     {
+        href: "/sortable-priorities",
+        title: "Put a List in Order",
+        description: "A sortable list moved with buttons, focus kept, each move announced",
+    },
+    {
         href: "/rail-nav",
         title: "Rail Navigation",
         description: "One destination list as a sidebar, a folded rail and a mobile drawer",
