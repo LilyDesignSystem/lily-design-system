@@ -3508,9 +3508,15 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       once and checks the status, then the H1, through `e2e/component-page-check.ts`, each failure naming the slug and what
       failed. The same 674 slugs; 675 tests instead of 1,349, so 674 fewer navigations; all pass in Chromium (58 s). A
       throwaway spec showed a missing route fails on the status message and a stubbed empty `<h1>` fails on the heading.
-- [ ] **P72-T12 Eleventy: reuse the closed axe result where nothing opens** (testing 2). Run axe again only when the opener
+- [x] **P72-T12 Eleventy: reuse the closed axe result where nothing opens** (testing 2). Run axe again only when the opener
       changed something; keep both contrast passes and the opened-widget guard. Verify: identical findings by slug, state and
       rule on one build, including a widget whose violation shows only when open.
+      Done 2026-12-13: the closed and opened sweeps are one test that loads each page once, scans it closed, opens it, and
+      scans again only when the opener changed something; otherwise the closed result stands for the open state. The four
+      assertions are kept (as `expect.soft`), with the opened-widget guard and both contrast passes. On one build, instrumented
+      copies of the old and new specs gave identical findings (none) and opened 110 elements each, 5.5 min down to 3.0 min in
+      Chromium. With planted violations (a visible `<img>` without alt on `card`, one inside a hidden panel on `button`)
+      both gave `card image-alt` closed and open and `button image-alt` open only.
 - [ ] **P72-T13 Shared pure-function tests in Node** (testing 6). Node for the 44 measured files, jsdom for DOM files. Verify:
       the same test ids, skips and covered branches with `FAST_CHECK_SEED`.
 - [x] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one

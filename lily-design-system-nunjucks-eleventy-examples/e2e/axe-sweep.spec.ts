@@ -21,35 +21,31 @@ const slugs = fs
     .filter(Boolean)
     .map((line) => line.split("\t")[0]);
 
-test("no component page fails a WCAG A or AA rule", async ({ page }) => {
-    test.setTimeout(SWEEP_TIMEOUT);
-    const found: string[] = [];
-    for (const slug of slugs) {
-        await page.goto(`/components/${slug}/`);
-        const { violations } = await new AxeBuilder({ page })
-            .include("main")
-            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-            .disableRules(["color-contrast"])
-            .analyze();
-        for (const violation of violations) found.push(`${slug} ${violation.id}`);
-    }
-    expect(
-        found.filter((key) => !allow[key]),
-        "new axe failures",
-    ).toEqual([]);
-    expect(
-        Object.keys(allow).filter((key) => !found.includes(key)),
-        "fixed: remove from axe-sweep.allow.json",
-    ).toEqual([]);
-});
+// One pass for both states (tasks.md P72-T12): each page is loaded once and run through axe closed; then its popovers,
+// dialogs, details and hidden panels are forced open, and axe runs again only when that changed something. A page with
+// nothing to open would give the same result twice, so its closed result stands for the open state.
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-test("no widget fails a WCAG A or AA rule once it is open", async ({ page }) => {
+test("no component page fails a WCAG A or AA rule, closed or with every widget open", async ({
+    page,
+}) => {
     test.setTimeout(SWEEP_TIMEOUT);
-    const found: string[] = [];
+    const closed: string[] = [];
+    const open: string[] = [];
     let opened = 0;
     for (const slug of slugs) {
         await page.goto(`/components/${slug}/`);
-        opened += await page.evaluate(() => {
+        const scan = async () =>
+            (
+                await new AxeBuilder({ page })
+                    .include("main")
+                    .withTags(WCAG_TAGS)
+                    .disableRules(["color-contrast"])
+                    .analyze()
+            ).violations;
+        const before = await scan();
+        for (const violation of before) closed.push(`${slug} ${violation.id}`);
+        const count = await page.evaluate(() => {
             let count = 0;
             const main = document.querySelector("main")!;
             for (const el of main.querySelectorAll<HTMLElement>("[popover]")) {
@@ -74,18 +70,29 @@ test("no widget fails a WCAG A or AA rule once it is open", async ({ page }) => 
             }
             return count;
         });
-        const { violations } = await new AxeBuilder({ page })
-            .include("main")
-            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-            .disableRules(["color-contrast"])
-            .analyze();
-        for (const violation of violations) found.push(`${slug} ${violation.id} open`);
+        opened += count;
+        const after = count > 0 ? await scan() : before;
+        for (const violation of after) open.push(`${slug} ${violation.id} open`);
     }
-    expect(opened, "the sweep opened something").toBeGreaterThan(50);
-    expect(
-        found.filter((key) => !allow[key]),
-        "new axe failures on an open widget",
-    ).toEqual([]);
+    expect
+        .soft(
+            closed.filter((key) => !allow[key]),
+            "new axe failures",
+        )
+        .toEqual([]);
+    expect
+        .soft(
+            Object.keys(allow).filter((key) => !closed.includes(key)),
+            "fixed: remove from axe-sweep.allow.json",
+        )
+        .toEqual([]);
+    expect.soft(opened, "the sweep opened something").toBeGreaterThan(50);
+    expect
+        .soft(
+            open.filter((key) => !allow[key]),
+            "new axe failures on an open widget",
+        )
+        .toEqual([]);
 });
 
 for (const theme of ["default", "dark"]) {
