@@ -3861,6 +3861,9 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       (Svelte, React, Vue, Solid, Angular; Blazor already restores after render). React was probed in three browsers and
       was never affected. `/sortable-priorities` and `e2e/sortable-priorities.spec.ts` in the SvelteKit app prove it and
       fail with the old helper. Left: the same page and spec in the other nine example apps.
+      Progress 2026-12-13: the React (Next) app has `/sortable-priorities` and the same spec, run in Chromium, Firefox and
+      WebKit; it passes, and fails when the page keys each item by its index, so the item mounts afresh and focus is lost.
+      Left: Vue, Solid, Angular, Blazor, Web Components (none has an example app of its own), HTML, Nunjucks and Alpine.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.
@@ -3944,7 +3947,7 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       behaviour change: tests that read options from a closed picker change); (2) a size budget for the built site in
       `bin/test` or `bin/ci`; (3) only if still needed, no framework pages for the 188 national identifiers (about
       110 MB). Verify: the built site is under 400 MB and a saved theme still restores.
-- [ ] **P79-T4 Written pages where a catalog has none.** Solid, Web Components, HTML and Alpine show the implementation
+- [x] **P79-T4 Written pages where a catalog has none.** Solid, Web Components, HTML and Alpine show the implementation
       in place of a page; React and Vue lack 19. Write them in the framework's own terms. Verify: the generator reports
       no component without a document.
       Progress 2026-12-13: React and Vue are complete. Their 13 missing pages each (13, not 19) are written from each
