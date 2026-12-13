@@ -3998,13 +3998,16 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
       opens the editor with that key as the draft, `compositionstart` opens it for the composition, and type-ahead is off
       for those columns. Verify: a SvelteKit Playwright test types a letter and inserts composed text on an editable cell;
       the value arrives once.
-- [ ] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
+- [x] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.
       Progress 2026-12-13: `lily-design-system-svelte-data-grid/model.test.ts`, four seeds of 40 steps through the props
       (search and its field, sort and `thenBy`, page, selection, column order, `rows` replaced under the same ids),
       each step compared with a fresh grid; with the search index built once and never rebuilt, 3 of 4 seeds fail at a
-      `rows` step. Left: hidden columns, edits, undo and redo, which are the grid's own state and need its controls.
+      `rows` step. Later the same day: hidden columns (the visibility checkboxes, mirrored on the fresh grid), edits (F2,
+      type, Enter; `onCellEdit` written into new rows, as a consumer's store would) and Ctrl+Z / Ctrl+Y join the steps,
+      with a guard that edits happened. Skipping the fresh grid's hidden columns fails every seed at a hide step; the
+      frozen search index now fails all four. Done.
 - [x] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
       column, a bad width, broken JSON and an old shape; then specify a version, drop invalid entries, ignore an unreadable
       value without an error, and add an upgrade hook. Verify: those four cases tested per port.
