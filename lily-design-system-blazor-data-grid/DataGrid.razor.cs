@@ -84,7 +84,7 @@ public partial class DataGrid : ComponentBase
     /// <summary>Row data.</summary>
     [Parameter, EditorRequired] public IReadOnlyList<DataGridRow> Rows { get; set; } = Array.Empty<DataGridRow>();
 
-    /// <summary>BCP 47 culture name for the typed columns' formatting and collation. Never defaulted: with none, values show as stored.</summary>
+    /// <summary>BCP 47 culture name for the typed columns' formatting, collation and the numbers typed into a number editor. Never defaulted: with none, values show as stored.</summary>
     [Parameter] public string? Locale { get; set; }
 
     /// <summary>Derives a stable id per row. Defaults to the row's index in <c>Rows</c>.</summary>
@@ -755,13 +755,19 @@ public partial class DataGrid : ComponentBase
         }
         else
         {
-            var text = column.Type == DataGridCellType.Link ? CellTypes.LinkParts(raw)?.Href ?? "" : raw is null ? "" : Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
+            var numberLocale = column.Locale ?? Locale;
+            var text = column.Type == DataGridCellType.Link ? CellTypes.LinkParts(raw)?.Href ?? ""
+                : raw is null ? ""
+                // P80-T1: a number in a locale starts with the locale's decimal sign, so it reads back as it was.
+                : column.Editor == DataGridEditor.Number && !string.IsNullOrEmpty(numberLocale) && raw is double or float or decimal or int or long or short
+                    ? CellTypes.NumberDraft(raw, numberLocale)
+                : Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
             _editing = new Editing(entry.Id, column.Id, text);
         }
         _focusEditorPending = true;
     }
 
-    private static object? ParseDraft(DataGridColumn column, DataGridRow row, string draft, string? zone)
+    private static object? ParseDraft(DataGridColumn column, DataGridRow row, string draft, string? zone, string? locale)
     {
         if (column.Parse is not null) return column.Parse(draft, row);
         if (column.Type == DataGridCellType.TimeZone) return draft.Length == 0 ? null : new DataGridZonedTime(draft, zone ?? "");
@@ -769,7 +775,7 @@ public partial class DataGrid : ComponentBase
         if (editor == DataGridEditor.Number)
         {
             if (draft.Trim().Length == 0) return null;
-            return double.TryParse(draft, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : double.NaN;
+            return CellTypes.ParseLocaleNumber(draft, column.Locale ?? locale);
         }
         if (editor is DataGridEditor.Date or DataGridEditor.Time or DataGridEditor.Select) return draft.Length == 0 ? null : draft;
         return draft;
@@ -820,7 +826,7 @@ public partial class DataGrid : ComponentBase
             _editing = null;
             return;
         }
-        if (await CommitValueAsync(entry, column, ParseDraft(column, entry.Row, current.Draft, current.Zone))) _focusPending = true;
+        if (await CommitValueAsync(entry, column, ParseDraft(column, entry.Row, current.Draft, current.Zone, Locale))) _focusPending = true;
     }
 
     private void CancelEdit()

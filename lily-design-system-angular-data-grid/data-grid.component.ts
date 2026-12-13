@@ -99,7 +99,14 @@ import {
     pinnedOffset,
     toggled,
 } from "./data-grid-state";
-import { draftFor, heldValue, isEditableColumn, parseDraft, sameValue } from "./data-grid-editing";
+import {
+    draftFor,
+    numberInputType,
+    heldValue,
+    isEditableColumn,
+    parseDraft,
+    sameValue,
+} from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
 import {
     enterCell,
@@ -209,7 +216,7 @@ export type DataGridColumn = {
         | "formula";
     /** The kind of value in this column: a bundle of defaults for `format`, `compare`, `filterText`, `exportValue`, `align` and `editor`. */
     type?: DataGridCellType;
-    /** BCP 47 locale for this column's formatting and collation. */
+    /** BCP 47 locale for this column's formatting, collation and the numbers typed into a number editor. */
     /** Shown instead of nothing when this column's value is missing (`null`, `undefined` or `""`). Overrides the grid's `emptyValue`. A missing value always carries `data-empty` on its cell. */
     emptyValue?: string;
     locale?: string;
@@ -760,7 +767,7 @@ export class DataGridAttrs {
         } @else {
           <input
             class="data-grid-cell-editor"
-            [type]="column.editor === 'number' ? 'number' : column.editor === 'date' ? 'date' : column.editor === 'time' ? 'time' : 'text'"
+            [type]="column.editor === 'number' ? numberInputType(column, locale()) : column.editor === 'date' ? 'date' : column.editor === 'time' ? 'time' : 'text'"
             [attr.step]="column.editor === 'time' ? 1 : null"
             [attr.inputmode]="column.editor === 'number' ? 'decimal' : null"
             [attr.aria-label]="(column.type === 'formula' ? labels().formulaEditor?.(column.header) : undefined) ?? labels().cellEditor?.(column.header) ?? column.header"
@@ -893,8 +900,10 @@ export class DataGrid {
     readonly columns = input.required<DataGridColumn[]>();
     /** Row data. */
     readonly rows = input.required<DataGridRow[]>();
-    /** BCP 47 locale for the typed columns' formatting and collation. Never defaulted: with none, values show as stored. */
+    /** BCP 47 locale for the typed columns' formatting, collation and the numbers typed into a number editor. Never defaulted: with none, values show as stored. */
     readonly locale = input<string | undefined>(undefined);
+    /** The number editor's input type, for the template (P80-T1). */
+    protected readonly numberInputType = numberInputType;
     /** What a cell shows when its value is missing (`null`, `undefined` or `""`), for example `"—"`. A column's own `emptyValue` wins. No default: Lily ships no text. The cell always carries `data-empty`, and an export is unaffected. */
     readonly emptyValue = input<string | undefined>(undefined);
     /** In development, log (once per grid) the labels the grid's features call for but `labels` leaves out. Default `true`; it never logs in production. */
@@ -1668,7 +1677,7 @@ export class DataGrid {
         this.editingState.set({
             rowId: entry.id,
             columnId: column.id,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale()),
         });
         afterNextRender(
             () => {
@@ -1775,7 +1784,7 @@ export class DataGrid {
             this.commitValue(
                 entry,
                 column,
-                parseDraft(column, entry.row, current.draft, current.zone),
+                parseDraft(column, entry.row, current.draft, current.zone, this.locale()),
             )
         )
             this.focusActiveCell();

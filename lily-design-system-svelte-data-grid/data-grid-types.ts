@@ -153,7 +153,7 @@ export type DataGridColumn = {
     type?: DataGridCellType;
     /** Shown instead of nothing when this column's value is missing (`null`, `undefined` or `""`). Overrides the grid's `emptyValue`. A missing value always carries `data-empty` on its cell. */
     emptyValue?: string;
-    /** BCP 47 locale for this column's formatting and collation. Falls back to the grid's `locale`; with neither, values show as stored. */
+    /** BCP 47 locale for this column's formatting, collation and the numbers typed into a number editor. Falls back to the grid's `locale`; with neither, values show as stored. */
     locale?: string;
     /** `select` and `radio`: the choices. The label is displayed, the id is stored. */
     options?: DataGridOption[];
@@ -277,7 +277,7 @@ export type Props = {
     columns: DataGridColumn[];
     /** Row data. */
     rows: DataGridRow[];
-    /** BCP 47 locale for the typed columns' formatting and collation, and for sorting plain text: with a locale, text sorts with `Intl.Collator(locale, { numeric: true })` ("Item 2" before "Item 10", "ä" with "a"). Never defaulted: with none, values show as stored and text sorts by code point. */
+    /** BCP 47 locale for the typed columns' formatting, collation and the numbers typed into a number editor, and for sorting plain text: with a locale, text sorts with `Intl.Collator(locale, { numeric: true })` ("Item 2" before "Item 10", "ä" with "a"). Never defaulted: with none, values show as stored and text sorts by code point. */
     locale?: string;
     /** What a cell shows when its value is missing (`null`, `undefined` or `""`), for example `"—"`. A column's own `emptyValue` wins. No default: Lily ships no text. The cell always carries `data-empty`, so CSS can style it, and an export is unaffected. */
     emptyValue?: string;

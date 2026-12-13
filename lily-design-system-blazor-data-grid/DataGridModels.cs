@@ -276,7 +276,7 @@ public sealed record DataGridColumn
     /// <summary>The kind of value in this column.</summary>
     public DataGridCellType Type { get; init; }
 
-    /// <summary>Culture name (BCP 47) for this column's formatting and collation. Falls back to the grid's <c>Locale</c>; with neither, values show as stored.</summary>
+    /// <summary>Culture name (BCP 47) for this column's formatting, collation and the numbers typed into a number editor. Falls back to the grid's <c>Locale</c>; with neither, values show as stored.</summary>
     public string? Locale { get; init; }
 
     /// <summary>`Select` and `Radio`: the choices.</summary>

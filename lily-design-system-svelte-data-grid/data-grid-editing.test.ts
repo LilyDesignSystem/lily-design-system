@@ -1,5 +1,13 @@
 import { describe, expect, test } from "vitest";
-import { draftFor, heldValue, isEditableColumn, parseDraft, sameValue } from "./data-grid-editing";
+import {
+    draftFor,
+    heldValue,
+    isEditableColumn,
+    parseDraft,
+    numberInputType,
+    parseLocaleNumber,
+    sameValue,
+} from "./data-grid-editing";
 
 describe("isEditableColumn", () => {
     test("only an editable column, and never a rollup, a file cell or a person cell with no editor", () => {
@@ -78,6 +86,13 @@ describe("parseDraft", () => {
         expect(parseDraft({ editor: "number" }, {}, " 4.5 ")).toBe(4.5);
         expect(parseDraft({ editor: "number" }, {}, "   ")).toBeNull();
     });
+    test("a number is read in the column's locale, else the grid's (P80-T1)", () => {
+        expect(parseDraft({ editor: "number" }, {}, "1,5", undefined, "de")).toBe(1.5);
+        expect(
+            parseDraft({ editor: "number", locale: "en" }, {}, "1,5", undefined, "de"),
+        ).toBeNaN();
+        expect(parseDraft({ editor: "number" }, {}, "1,5")).toBeNaN();
+    });
     test("an empty date, time or select is no value", () => {
         for (const editor of ["date", "time", "select"]) {
             expect(parseDraft({ editor }, {}, "")).toBeNull();
@@ -104,5 +119,105 @@ describe("sameValue", () => {
         expect(sameValue(null, {})).toBe(false);
         expect(sameValue(undefined, null)).toBe(false);
         expect(sameValue({}, 1)).toBe(false);
+    });
+});
+
+describe("parseLocaleNumber (P80-T1)", () => {
+    test("the four languages of the task", () => {
+        expect(parseLocaleNumber("1,5", "de")).toBe(1.5);
+        expect(parseLocaleNumber("1 234,5", "fr")).toBe(1234.5);
+        expect(parseLocaleNumber("1,234.5", "en")).toBe(1234.5);
+        expect(parseLocaleNumber("1,23,456.7", "hi")).toBe(123456.7);
+    });
+    test("without a locale, Number as before", () => {
+        expect(parseLocaleNumber(" 4.5 ")).toBe(4.5);
+        expect(parseLocaleNumber("1e3")).toBe(1000);
+        expect(parseLocaleNumber("1,5")).toBeNaN();
+        expect(parseLocaleNumber("1,5", "")).toBeNaN();
+    });
+    test("any space groups when the locale groups with a space", () => {
+        for (const space of [" ", "\u00a0", "\u202f", "\u2009"])
+            expect(parseLocaleNumber(`1${space}234,5`, "fr")).toBe(1234.5);
+    });
+    test("a point is a decimal point too, unless it sits where the locale's groups go", () => {
+        expect(parseLocaleNumber("1.5", "de")).toBe(1.5);
+        expect(parseLocaleNumber("1234.5", "fr")).toBe(1234.5);
+        expect(parseLocaleNumber("1.234", "de")).toBe(1234);
+        expect(parseLocaleNumber("1.234.567,89", "de")).toBe(1234567.89);
+        expect(parseLocaleNumber(",5", "de")).toBe(0.5);
+    });
+    test("an apostrophe for the Swiss group mark", () => {
+        expect(parseLocaleNumber("1'234.5", "de-CH")).toBe(1234.5);
+        expect(parseLocaleNumber("1\u2019234.5", "de-CH")).toBe(1234.5);
+    });
+    test("signs, native digits and direction marks", () => {
+        expect(parseLocaleNumber("-1,5", "de")).toBe(-1.5);
+        expect(parseLocaleNumber("\u22123,5", "sv")).toBe(-3.5);
+        expect(parseLocaleNumber("+7", "en")).toBe(7);
+        expect(parseLocaleNumber("\u0661\u0662\u066b\u0665", "ar-EG")).toBe(12.5);
+        expect(parseLocaleNumber("\u200e-1,234.5", "he")).toBe(-1234.5);
+    });
+    test("what each locale formats, it reads back", () => {
+        const locales = [
+            "ar-EG",
+            "bn",
+            "de",
+            "de-CH",
+            "en-IN",
+            "fa",
+            "fr",
+            "hi",
+            "ja",
+            "ps",
+            "pt-BR",
+            "sv",
+            "th-TH-u-nu-thai",
+        ];
+        for (const locale of locales) {
+            const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
+            for (const value of [7, -1234.5, 123456.75, 98765432.1, -0.25])
+                expect(parseLocaleNumber(format.format(value), locale), `${locale} ${value}`).toBe(
+                    value,
+                );
+        }
+    });
+    test("anything else is NaN, as Number gives", () => {
+        for (const text of [
+            "",
+            "abc",
+            "1,5",
+            "1,2,3",
+            "1,,234",
+            "12,3456",
+            "1e3",
+            "1.2.3",
+            "1,5.5,5",
+            "1,234.5x",
+            "12,3.5",
+        ])
+            expect(parseLocaleNumber(text, "en"), text).toBeNaN();
+        expect(parseLocaleNumber("1,5,5", "de")).toBeNaN();
+        expect(parseLocaleNumber("1.23", "de")).toBe(1.23);
+    });
+});
+
+describe("a number editor in a locale (P80-T1)", () => {
+    test("is a text box with a locale, the browser's number box without", () => {
+        expect(numberInputType({}, "de")).toBe("text");
+        expect(numberInputType({ locale: "fr" })).toBe("text");
+        expect(numberInputType({})).toBe("number");
+        expect(numberInputType({}, "")).toBe("number");
+    });
+    test("starts with the locale's decimal sign, and reads back as it was", () => {
+        const column = { editor: "number" };
+        expect(draftFor(column, 1.234, "de")).toEqual({ draft: "1,234" });
+        expect(parseDraft(column, {}, draftFor(column, 1.234, "de").draft, undefined, "de")).toBe(
+            1.234,
+        );
+        expect(draftFor({ editor: "number", locale: "fr" }, 1234.5)).toEqual({ draft: "1234,5" });
+        expect(draftFor(column, 1234.5, "en")).toEqual({ draft: "1234.5" });
+        expect(draftFor(column, 1.5)).toEqual({ draft: "1.5" });
+        expect(draftFor(column, 1e-25, "de")).toEqual({ draft: "1e-25" });
+        expect(draftFor(column, "7", "de")).toEqual({ draft: "7" });
     });
 });

@@ -73,6 +73,7 @@ import {
 } from "./data-grid-state.js";
 import {
     draftFor,
+    numberInputType,
     heldValue,
     isEditableColumn,
     parseDraft,
@@ -175,7 +176,7 @@ export type DataGridColumn = {
     type?: DataGridCellType;
     /** Shown instead of nothing when this column's value is missing (`null`, `undefined` or `""`). Overrides the grid's `emptyValue`. A missing value always carries `data-empty` on its cell. */
     emptyValue?: string;
-    /** BCP 47 locale for this column's formatting and collation. */
+    /** BCP 47 locale for this column's formatting, collation and the numbers typed into a number editor. */
     locale?: string;
     /** `select` and `radio`: the choices. */
     options?: DataGridOption[];
@@ -1295,7 +1296,7 @@ export class DataGrid extends HTMLElement {
         this.#editing = {
             rowId: entry.id,
             columnId: column.id,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), this.locale),
         };
         this.#pendingFocus = "editor";
         this.#render();
@@ -1399,7 +1400,7 @@ export class DataGrid extends HTMLElement {
         this.#commitValue(
             entry,
             column,
-            parseDraft(column, entry.row, current.draft, current.zone),
+            parseDraft(column, entry.row, current.draft, current.zone, this.locale),
         );
     }
 
@@ -2328,7 +2329,7 @@ export class DataGrid extends HTMLElement {
                 const input = el("input", "data-grid-cell-editor", {
                     type:
                         column.editor === "number"
-                            ? "number"
+                            ? numberInputType(column, this.locale)
                             : column.editor === "date"
                               ? "date"
                               : column.editor === "time"

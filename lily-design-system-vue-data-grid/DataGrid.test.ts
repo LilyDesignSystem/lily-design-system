@@ -1037,6 +1037,38 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
         expect(document.querySelector(".data-grid-status")!.textContent).toBe("Name is now Bea");
     });
 
+    test("P80-T1 with a locale, the number editor is a text box that reads the reader's decimal sign", async () => {
+        const onCellEdit = vi.fn();
+        const rows = [{ dose: 1.234 }];
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+                rows,
+                locale: "de",
+                onCellEdit,
+            },
+        });
+        await fireEvent.keyDown(cell(0), { key: "F2" });
+        const input = document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        expect(input.type).toBe("text");
+        expect(input.getAttribute("inputmode")).toBe("decimal");
+        expect(input.value).toBe("1,234");
+        await fireEvent.input(input, { target: { value: "1,5" } });
+        await fireEvent.keyDown(input, { key: "Enter" });
+        expect(onCellEdit).toHaveBeenCalledWith(
+            expect.objectContaining({ columnId: "dose", value: 1.5, previous: 1.234 }),
+        );
+    });
+
+    test("P80-T1 without a locale, the number editor is the browser's number box", async () => {
+        render(DataGrid, { props: { label: "G", columns: EDIT_COLS, rows: EDIT_ROWS } });
+        await fireEvent.keyDown(cell(1), { key: "F2" });
+        expect(document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!.type).toBe(
+            "number",
+        );
+    });
+
     test("§8.48 Enter on an editable cell starts editing (before row activation); a non-editable cell does not", async () => {
         const onRowActivate = vi.fn();
         render(DataGrid, {

@@ -834,6 +834,44 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void P80_T1_The_Number_Editor_Reads_The_Grids_Locale()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(EditColumns, EditRows, p =>
+        {
+            p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e)));
+            p.Add(x => x.Locale, "de");
+        });
+        DataCell(cut, 0, 1).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 1), "F2");
+        var input = cut.Find("input.data-grid-cell-editor");
+        Assert.Equal("text", input.GetAttribute("type"));
+        Assert.Equal("decimal", input.GetAttribute("inputmode"));
+        input.Input("1,5");
+        input.KeyDown(Key("Enter"));
+        Assert.Equal(1.5, Assert.Single(edits).Value);
+    }
+
+    [Fact]
+    public void P80_T1_A_Number_Starts_In_The_Locale_And_Without_One_Is_A_Number_Box()
+    {
+        var columns = new[] { new DataGridColumn { Id = "dose", Header = "Dose", Editable = true, Editor = DataGridEditor.Number, Locale = "de" } };
+        var rows = new[] { R(("dose", 1.234)) };
+        var edits = new List<DataGridCellEdit>();
+        var cut = Render(columns, rows, p => p.Add(x => x.OnCellEdit, EventCallback.Factory.Create<DataGridCellEdit>(this, e => edits.Add(e))));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        Assert.Equal("1,234", cut.Find("input.data-grid-cell-editor").GetAttribute("value"));
+        cut.Find("input.data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+
+        var plain = RenderEdit(new List<DataGridCellEdit>());
+        DataCell(plain, 0, 1).FocusIn(new FocusEventArgs());
+        Press(DataCell(plain, 0, 1), "F2");
+        Assert.Equal("number", plain.Find("input.data-grid-cell-editor").GetAttribute("type"));
+    }
+
+    [Fact]
     public void Section_8_48_Enter_On_An_Editable_Cell_Starts_Editing_Before_Row_Activation()
     {
         var activated = false;

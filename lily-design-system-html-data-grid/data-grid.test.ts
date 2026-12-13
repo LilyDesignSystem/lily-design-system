@@ -260,6 +260,36 @@ describe("editing", () => {
         });
         expect(grid.querySelector(".data-grid-cell-editor")).toBeNull();
     });
+    test("P80-T1 with a locale, the number editor is a text box that reads the reader's decimal sign", () => {
+        const fn = vi.fn();
+        mount({
+            columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+            rows: [{ dose: 1.234 }],
+            onCellEdit: fn,
+            locale: "de",
+        });
+        cell(0, 0).focus();
+        key(cell(0, 0), "F2");
+        const input = grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        expect(input.type).toBe("text");
+        expect(input.getAttribute("inputmode")).toBe("decimal");
+        expect(input.value).toBe("1,234");
+        input.value = "1,5";
+        input.dispatchEvent(new Event("input"));
+        key(input, "Enter");
+        expect(fn).toHaveBeenCalledWith(
+            expect.objectContaining({ columnId: "dose", value: 1.5, previous: 1.234 }),
+        );
+    });
+    test("P80-T1 without a locale, the number editor is the browser's number box", () => {
+        mount({
+            columns: [{ id: "dose", header: "Dose", editable: true, editor: "number" }],
+            rows: [{ dose: 1.5 }],
+        });
+        cell(0, 0).focus();
+        key(cell(0, 0), "F2");
+        expect(grid.querySelector<HTMLInputElement>(".data-grid-cell-editor")!.type).toBe("number");
+    });
     test("Escape cancels", () => {
         const fn = vi.fn();
         mount({ columns: edit(), rows: [{ name: "Ann" }], onCellEdit: fn });

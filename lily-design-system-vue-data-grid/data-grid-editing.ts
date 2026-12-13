@@ -14,6 +14,8 @@ export type EditableColumn<Row> = {
     source?: (row: Row) => unknown;
     parse?: (draft: string, row: Row) => unknown;
     timeZones?: readonly { id: string }[];
+    /** This column's BCP 47 locale; it wins over the grid's. */
+    locale?: string;
 };
 
 /** A cell a person can edit through the grid: not a rollup, a file cell (it has its own widgets) or a person cell with no editor. */
@@ -32,10 +34,14 @@ export function heldValue<Row, Column extends EditableColumn<Row>>(
     return column.type === "formula" && column.source ? column.source(row) : read(column, row);
 }
 
-/** What the editor starts with. A time with a zone keeps both; a link edits its address; nothing is an empty box. */
+/**
+ * What the editor starts with. A time with a zone keeps both; a link edits its address; nothing is an empty box. A number
+ * in a column with a locale (its own, else the grid's) starts with the locale's decimal sign, so it reads back as it was.
+ */
 export function draftFor<Row>(
     column: EditableColumn<Row>,
     held: unknown,
+    locale?: string,
 ): { draft: string; zone?: string } {
     if (column.type === "time-zone") {
         const zoned = isZonedTime(held) ? held : null;
@@ -45,20 +51,28 @@ export function draftFor<Row>(
         };
     }
     if (column.type === "link") return { draft: linkParts(held)?.href ?? "" };
+    const numberLocale = column.locale ?? locale;
+    if (column.editor === "number" && typeof held === "number" && numberLocale)
+        return { draft: numberDraft(held, numberLocale) };
     return { draft: held === null || held === undefined ? "" : String(held) };
 }
 
-/** The value a draft means. A column's own `parse` wins; an empty number, date, time, select or zoned time is no value. */
+/**
+ * The value a draft means. A column's own `parse` wins; an empty number, date, time, select or zoned time is no value. A
+ * number is read in the column's locale, else the grid's `locale` (`parseLocaleNumber`).
+ */
 export function parseDraft<Row>(
     column: EditableColumn<Row>,
     row: Row,
     draft: string,
     zone?: string,
+    locale?: string,
 ): unknown {
     if (column.parse) return column.parse(draft, row);
     if (column.type === "time-zone")
         return draft === "" ? null : { time: draft, timeZone: zone ?? "" };
-    if (column.editor === "number") return draft.trim() === "" ? null : Number(draft);
+    if (column.editor === "number")
+        return draft.trim() === "" ? null : parseLocaleNumber(draft, column.locale ?? locale);
     if (column.editor === "date" || column.editor === "time" || column.editor === "select")
         return draft === "" ? null : draft;
     return draft;
@@ -74,4 +88,86 @@ export function sameValue(a: unknown, b: unknown): boolean {
         b !== null &&
         JSON.stringify(a) === JSON.stringify(b)
     );
+}
+
+/**
+ * A number editor's input type (tasks.md P80-T1). With a locale, a text box with `inputmode="decimal"`, so the reader's "1,5"
+ * reaches `parseLocaleNumber`: a browser's number box drops what its own language does not read, and hands the script a
+ * point that a German grid would take as a group mark. Without one, the browser's number box, as before.
+ */
+export function numberInputType(column: { locale?: string }, locale?: string): "number" | "text" {
+    return (column.locale ?? locale) ? "text" : "number";
+}
+
+/** A number as its editor starts in a locale: its shortest form, with the locale's decimal sign; an exponent stays as it is. */
+function numberDraft(value: number, locale: string): string {
+    const text = String(value);
+    if (/[eE]/.test(text)) return text;
+    const decimal = new Intl.NumberFormat(locale)
+        .formatToParts(0.5)
+        .find((part) => part.type === "decimal")!.value;
+    return text.replace(".", decimal);
+}
+
+/** Apostrophes a Swiss number groups with, and space characters a number groups its digits with: space, no-break space, narrow no-break space, thin space. */
+const APOSTROPHES = ["'", "\u2019"];
+const SPACE_GROUPS = [" ", "\u00a0", "\u202f", "\u2009"];
+
+/**
+ * A number typed in the reader's language (tasks.md P80-T1). Without a `locale`, this is `Number(text)`, as before. With one,
+ * the decimal and group symbols, the minus sign and the digits come from `Intl.NumberFormat(locale)`: German "1,5" is 1.5,
+ * French "1 234,5" is 1234.5 (any space groups when the locale groups with a space), Hindi "1,23,456.7" is 123456.7. A `.`
+ * also reads as the decimal point, unless it is the locale's group symbol and sits where groups go ("1.234" in German is
+ * 1234, "1.5" is 1.5). Groups are checked: the first holds one to three digits, the last three, any between two or three.
+ * Anything else is NaN, the value `Number` gives for text it cannot read, so the grid rejects it the same way.
+ */
+export function parseLocaleNumber(text: string, locale?: string): number {
+    if (!locale) return Number(text);
+    const format = new Intl.NumberFormat(locale);
+    // Every locale has all three (checked for the 64 label-pack locales and more).
+    const symbol = Object.fromEntries(
+        format.formatToParts(-1234567.5).map((part) => [part.type, part.value]),
+    ) as Record<"decimal" | "group" | "minusSign", string>;
+    const decimal = symbol.decimal;
+    const group = symbol.group;
+    const groups = [SPACE_GROUPS, APOSTROPHES].find((marks) => marks.includes(group)) ?? [group];
+    // Direction marks: right-to-left locales format a minus sign with them, so a copied value carries them.
+    let body = text.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").trim();
+    for (let digit = 0; digit <= 9; digit++)
+        body = body.split(format.format(digit)).join(String(digit));
+    let sign = 1;
+    const minus = [symbol.minusSign, "-", "\u2212"];
+    const lead = [...minus, "+"].find((mark) => body.startsWith(mark));
+    if (lead) {
+        if (minus.includes(lead)) sign = -1;
+        body = body.slice(lead.length);
+    }
+    const grouped = (whole: string, marks: string[]): string | null => {
+        let chunks = [whole];
+        for (const mark of marks) chunks = chunks.flatMap((chunk) => chunk.split(mark));
+        if (!chunks.every((chunk) => /^[0-9]+$/.test(chunk))) return null;
+        if (chunks.length === 1) return chunks[0];
+        const ok = chunks.every((chunk, at) =>
+            at === 0
+                ? chunk.length <= 3
+                : at === chunks.length - 1
+                  ? chunk.length === 3
+                  : chunk.length === 2 || chunk.length === 3,
+        );
+        return ok ? chunks.join("") : null;
+    };
+    const read = (point: string): number => {
+        const at = body.indexOf(point);
+        if (body.indexOf(point, at + 1) >= 0) return NaN;
+        const fraction = body.slice(at + point.length);
+        const whole = body.slice(0, at);
+        if (!/^[0-9]+$/.test(fraction)) return NaN;
+        const digits = whole === "" ? "0" : grouped(whole, groups);
+        return digits === null ? NaN : sign * Number(digits + "." + fraction);
+    };
+    if (body.includes(decimal)) return read(decimal);
+    const whole = grouped(body, groups);
+    if (whole !== null && body !== "") return sign * Number(whole);
+    if (decimal !== "." && body.includes(".")) return read(".");
+    return NaN;
 }

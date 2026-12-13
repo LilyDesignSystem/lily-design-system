@@ -3859,11 +3859,20 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
 
 From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priority order. Nothing built yet.
 
-- [ ] **P80-T1 Numbers typed in the reader's language.** With the grid's `locale` set, the `data-grid` number editor reads
+- [x] **P80-T1 Numbers typed in the reader's language.** With the grid's `locale` set, the `data-grid` number editor reads
       the decimal and group symbols from `Intl.NumberFormat(locale).formatToParts` (today `Number("1,5")` is `NaN`),
       accepting `.` as well; without a `locale` it keeps today's behaviour and the docs say to pass one. One pure function
       in every port. Verify: unit tests for `de` "1,5", `fr` "1 234,5", `en` "1,234.5", `hi` "1,23,456.7"; a component test
       per port; `bin/check-port-parity` clean.
+      Done 2026-12-13: `parseLocaleNumber(text, locale)` in `shared/data-grid-editing.ts` (synced to the eight TypeScript
+      ports) and `CellTypes.ParseLocaleNumber` in Blazor; `parseDraft` reads a number in the column's locale, else the
+      grid's. Found on the way: the editor was `<input type="number">`, which drops a "1,5" the browser's own language cannot
+      read and hands the script "1.234" that a German grid would read as 1234. So with a locale the editor is a text box with
+      `inputmode="decimal"` (`numberInputType`), and its draft starts with the locale's decimal sign (`draftFor`), so an
+      unchanged value commits as it was; without a locale nothing changes. Direction marks are stripped (right-to-left
+      locales format a minus sign with them). Verified: shared unit tests at 100% branches; a round trip of 13 values in 100
+      locales; a component test per port (eight TypeScript, one bUnit), which fails on the old Svelte component;
+      `bin/check-port-parity` clean. Docs: each port's README and spec.
 - [x] **P80-T2 Undo never overwrites a later change.** `undoEdit` / `redoEdit` take the cell's current value and drop the
       step when it is not the value the record left, announcing `labels.undoSkipped` only if given. Write the rule in the
       data-grid spec. Verify: a pure test (edit, the row changes from outside, undo does nothing); a component test per port.

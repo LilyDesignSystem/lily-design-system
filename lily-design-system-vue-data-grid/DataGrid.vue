@@ -60,7 +60,14 @@ import {
     pinnedOffset,
     toggled,
 } from "./data-grid-state";
-import { draftFor, heldValue, isEditableColumn, parseDraft, sameValue } from "./data-grid-editing";
+import {
+    draftFor,
+    numberInputType,
+    heldValue,
+    isEditableColumn,
+    parseDraft,
+    sameValue,
+} from "./data-grid-editing";
 import { buildExportRows } from "./data-grid-export";
 import {
     enterCell,
@@ -167,7 +174,7 @@ export type DataGridColumn = {
     type?: DataGridCellType;
     /** Shown instead of nothing when this column's value is missing (`null`, `undefined` or `""`). Overrides the grid's `emptyValue`. A missing value always carries `data-empty` on its cell. */
     emptyValue?: string;
-    /** BCP 47 locale for this column's formatting and collation. */
+    /** BCP 47 locale for this column's formatting, collation and the numbers typed into a number editor. */
     locale?: string;
     /** `select` and `radio`: the choices. */
     options?: DataGridOption[];
@@ -318,7 +325,7 @@ export type Props = {
     columns: DataGridColumn[];
     /** Row data. */
     rows: DataGridRow[];
-    /** BCP 47 locale for the typed columns' formatting and collation, and for sorting plain text: with a locale, text sorts with `Intl.Collator(locale, { numeric: true })`. Never defaulted: with none, values show as stored and text sorts by code point. */
+    /** BCP 47 locale for the typed columns' formatting, collation and the numbers typed into a number editor, and for sorting plain text: with a locale, text sorts with `Intl.Collator(locale, { numeric: true })`. Never defaulted: with none, values show as stored and text sorts by code point. */
     locale?: string;
     /** What a cell shows when its value is missing (`null`, `undefined` or `""`), for example `"—"`. A column's own `emptyValue` wins. No default: Lily ships no text. The cell always carries `data-empty`, and an export is unaffected. */
     emptyValue?: string;
@@ -1037,7 +1044,7 @@ function startEdit(entry: Entry, column: DataGridColumn): void {
     editing.value = {
         rowId: entry.id,
         columnId: column.id,
-        ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+        ...draftFor(column, heldValue(column, entry.row, defaultAccessor), props.locale),
     };
 }
 
@@ -1123,7 +1130,13 @@ function commitEdit(): void {
         editing.value = null;
         return;
     }
-    if (commitValue(entry, column, parseDraft(column, entry.row, current.draft, current.zone)))
+    if (
+        commitValue(
+            entry,
+            column,
+            parseDraft(column, entry.row, current.draft, current.zone, props.locale),
+        )
+    )
         focusActiveCell();
 }
 
@@ -1943,7 +1956,7 @@ function entryById(id: string): Entry | undefined {
                                             class="data-grid-cell-editor"
                                             :type="
                                                 column.editor === 'number'
-                                                    ? 'number'
+                                                    ? numberInputType(column, props.locale)
                                                     : column.editor === 'date'
                                                       ? 'date'
                                                       : column.editor === 'time'

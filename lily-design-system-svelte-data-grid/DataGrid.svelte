@@ -35,6 +35,7 @@
     } from "./data-grid-state";
     import {
         draftFor,
+        numberInputType,
         heldValue,
         isEditableColumn,
         parseDraft,
@@ -704,7 +705,7 @@
         editing = {
             rowId: entry.id,
             columnId: column.id,
-            ...draftFor(column, heldValue(column, entry.row, defaultAccessor)),
+            ...draftFor(column, heldValue(column, entry.row, defaultAccessor), locale),
         };
     }
 
@@ -790,7 +791,13 @@
             editing = null;
             return;
         }
-        if (commitValue(entry, column, parseDraft(column, entry.row, current.draft, current.zone)))
+        if (
+            commitValue(
+                entry,
+                column,
+                parseDraft(column, entry.row, current.draft, current.zone, locale),
+            )
+        )
             focusActiveCell();
     }
 
@@ -1284,7 +1291,7 @@
                 <input
                     class="data-grid-cell-editor"
                     type={column.editor === "number"
-                        ? "number"
+                        ? numberInputType(column, locale)
                         : column.editor === "date"
                           ? "date"
                           : column.editor === "time"

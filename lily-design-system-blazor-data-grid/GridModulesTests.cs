@@ -1,3 +1,4 @@
+using System.Globalization;
 // GridModules tests — the C# port of the canonical Svelte shared/ test vectors (search-text, typeahead, edit-history, grid-navigation, direction).
 
 using System.Linq;
@@ -156,4 +157,57 @@ public class GridModulesTests
     [InlineData("Australia/Sydney", "2026-04-05", "03:30", "17:30")]
     public void Zoned_time_takes_the_offset_at_the_instant(string zone, string date, string time, string utc)
         => Assert.Equal(utc, CellTypes.ZonedUtcTime(new DataGridZonedTime(time, zone), date));
+
+    // P80-T1: a number typed in the reader's language.
+    [Theory]
+    [InlineData("1,5", "de", 1.5)]
+    [InlineData("1 234,5", "fr", 1234.5)]
+    [InlineData("1\u202f234,5", "fr", 1234.5)]
+    [InlineData("1\u00a0234,5", "fr", 1234.5)]
+    [InlineData("1,234.5", "en", 1234.5)]
+    [InlineData("1,23,456.7", "hi", 123456.7)]
+    [InlineData("1.5", "de", 1.5)]
+    [InlineData("1.234", "de", 1234)]
+    [InlineData("1.234.567,89", "de", 1234567.89)]
+    [InlineData(",5", "de", 0.5)]
+    [InlineData("1234.5", "fr", 1234.5)]
+    [InlineData("1'234.5", "de-CH", 1234.5)]
+    [InlineData("1\u2019234.5", "de-CH", 1234.5)]
+    [InlineData("-1,5", "de", -1.5)]
+    [InlineData("\u22123,5", "sv", -3.5)]
+    [InlineData("+7", "en", 7)]
+    [InlineData("\u0661\u0662\u066b\u0665", "ar-EG", 12.5)]
+    [InlineData("\u200e-1,234.5", "he", -1234.5)]
+    [InlineData(" 4.5 ", null, 4.5)]
+    [InlineData("1e3", null, 1000)]
+    public void A_number_is_read_in_the_locale(string text, string? locale, double expected)
+        => Assert.Equal(expected, CellTypes.ParseLocaleNumber(text, locale));
+
+    [Theory]
+    [InlineData("", "en")]
+    [InlineData("abc", "en")]
+    [InlineData("1,5", "en")]
+    [InlineData("1,2,3", "en")]
+    [InlineData("1,,234", "en")]
+    [InlineData("12,3456", "en")]
+    [InlineData("1e3", "en")]
+    [InlineData("1.2.3", "en")]
+    [InlineData("1,234.5x", "en")]
+    [InlineData("12,3.5", "en")]
+    [InlineData("1,5,5", "de")]
+    [InlineData("1,5", null)]
+    [InlineData("1,5", "")]
+    public void Anything_else_is_NaN(string text, string? locale)
+        => Assert.True(double.IsNaN(CellTypes.ParseLocaleNumber(text, locale)));
+
+    [Fact]
+    public void What_each_culture_formats_it_reads_back()
+    {
+        foreach (var locale in new[] { "ar-EG", "bn", "de", "de-CH", "en-IN", "fa", "fr", "hi", "ja", "ps", "pt-BR", "sv", "he", "ur" })
+        {
+            var culture = CultureInfo.GetCultureInfo(locale);
+            foreach (var value in new[] { 7, -1234.5, 123456.75, 98765432.1, -0.25 })
+                Assert.True(value == CellTypes.ParseLocaleNumber(value.ToString("#,##0.###", culture), locale), $"{locale} {value} {value.ToString("#,##0.###", culture)}");
+        }
+    }
 }

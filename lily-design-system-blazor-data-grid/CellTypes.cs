@@ -585,4 +585,84 @@ public static class CellTypes
         if (a is IComparable ca && b is not null && a.GetType() == b.GetType()) return ca.CompareTo(b);
         return string.CompareOrdinal(a?.ToString() ?? "", b?.ToString() ?? "");
     }
+
+    /// <summary>
+    /// A number editor's input type (tasks.md P80-T1): a text box with a locale (the column's, else the grid's), so the reader's
+    /// "1,5" reaches <see cref="ParseLocaleNumber"/>; the browser's number box without one, as before.
+    /// </summary>
+    public static string NumberInputType(DataGridColumn column, string? locale)
+        => string.IsNullOrEmpty(column.Locale ?? locale) ? "number" : "text";
+
+    /// <summary>A number as its editor starts in a locale: its shortest form with the locale's decimal sign; an exponent stays as it is.</summary>
+    public static string NumberDraft(object value, string locale)
+    {
+        var text = Convert.ToString(value, CultureInfo.InvariantCulture) ?? "";
+        if (text.Contains('E', StringComparison.OrdinalIgnoreCase)) return text;
+        return text.Replace(".", CultureInfo.GetCultureInfo(locale).NumberFormat.NumberDecimalSeparator, StringComparison.Ordinal);
+    }
+
+    private static readonly string[] Apostrophes = ["'", "\u2019"];
+    private static readonly string[] SpaceGroups = [" ", "\u00a0", "\u202f", "\u2009"];
+    private static readonly Regex DirectionMarks = new("[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]", RegexOptions.Compiled);
+
+    /// <summary>
+    /// A number typed in the reader's language (tasks.md P80-T1), as the TypeScript ports' <c>parseLocaleNumber</c>. Without a
+    /// locale it is today's invariant <c>double.TryParse</c>. With one, the decimal and group symbols, the minus sign and the
+    /// native digits come from the culture: German "1,5" is 1.5, French "1 234,5" is 1234.5 (any space groups when the culture
+    /// groups with a space), Hindi "1,23,456.7" is 123456.7. A "." also reads as the decimal point unless it is the culture's
+    /// group symbol and sits where groups go. Groups are checked: the first holds one to three digits, the last three, any
+    /// between two or three. Anything else is NaN, as before.
+    /// </summary>
+    public static double ParseLocaleNumber(string text, string? locale)
+    {
+        if (string.IsNullOrEmpty(locale))
+            return double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var plain) ? plain : double.NaN;
+        var format = CultureInfo.GetCultureInfo(locale).NumberFormat;
+        var decimalMark = format.NumberDecimalSeparator;
+        var group = format.NumberGroupSeparator;
+        var groups = SpaceGroups.Contains(group) ? SpaceGroups : Apostrophes.Contains(group) ? Apostrophes : [group];
+        var body = DirectionMarks.Replace(text, "").Trim();
+        for (var digit = 0; digit <= 9; digit++)
+            body = body.Replace(format.NativeDigits[digit], digit.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        var sign = 1;
+        string[] minus = [format.NegativeSign, "-", "\u2212"];
+        var lead = minus.Append("+").FirstOrDefault(mark => body.StartsWith(mark, StringComparison.Ordinal));
+        if (lead is not null)
+        {
+            if (minus.Contains(lead)) sign = -1;
+            body = body[lead.Length..];
+        }
+        if (body.Contains(decimalMark, StringComparison.Ordinal)) return ReadNumber(body, decimalMark, groups, sign);
+        var whole = Grouped(body, groups);
+        if (whole is not null && body.Length > 0) return sign * double.Parse(whole, CultureInfo.InvariantCulture);
+        if (decimalMark != "." && body.Contains('.')) return ReadNumber(body, ".", groups, sign);
+        return double.NaN;
+    }
+
+    private static bool AllDigits(string s) => s.Length > 0 && s.All(c => c is >= '0' and <= '9');
+
+    private static string? Grouped(string whole, string[] marks)
+    {
+        var chunks = whole.Split(marks, StringSplitOptions.None);
+        if (!chunks.All(AllDigits)) return null;
+        if (chunks.Length == 1) return chunks[0];
+        for (var at = 0; at < chunks.Length; at++)
+        {
+            var length = chunks[at].Length;
+            var ok = at == 0 ? length <= 3 : at == chunks.Length - 1 ? length == 3 : length is 2 or 3;
+            if (!ok) return null;
+        }
+        return string.Concat(chunks);
+    }
+
+    private static double ReadNumber(string body, string point, string[] groups, int sign)
+    {
+        var at = body.IndexOf(point, StringComparison.Ordinal);
+        if (body.IndexOf(point, at + 1, StringComparison.Ordinal) >= 0) return double.NaN;
+        var fraction = body[(at + point.Length)..];
+        var whole = body[..at];
+        if (!AllDigits(fraction)) return double.NaN;
+        var digits = whole.Length == 0 ? "0" : Grouped(whole, groups);
+        return digits is null ? double.NaN : sign * double.Parse(digits + "." + fraction, CultureInfo.InvariantCulture);
+    }
 }
