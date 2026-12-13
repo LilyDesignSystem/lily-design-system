@@ -137,3 +137,19 @@ axe-core / Playwright integration ships across all seven example apps. Rule set:
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Live regions in bars and menus (2026-12-13, tasks.md P75-T5)
+
+Badge, StatusLight, Loading, ProgressSpinner, Timer and TimerButton render their own `role="status"`, `role="timer"` or
+`aria-live`. Measured with axe 4.14 (`aria-required-children`) on the SvelteKit page `/demos/live-regions-in-bars`:
+
+| Where the status sits                    | Result                                                     |
+| ---------------------------------------- | ---------------------------------------------------------- |
+| Directly in a `tool-bar`                 | Passes: a toolbar requires no particular children.         |
+| Inside a `menu-item` or a tab            | Passes.                                                    |
+| As a direct child of a `menu` or tablist | Fails, as does any child that is not an item, live or not. |
+
+So no shared announcer is added. Put a status inside the item it describes ("Inbox" and its badge in one menu item) or
+beside the menu or tab bar, never between its items. `e2e/live-regions-in-bars.spec.ts` checks both the passing places and
+that a badge moved between the menu items fails. A test that moves nodes waits for hydration first: SvelteKit's hydration
+removed a node moved before it finished, and axe then saw nothing to report.
