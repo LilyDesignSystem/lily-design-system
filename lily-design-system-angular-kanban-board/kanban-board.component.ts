@@ -17,6 +17,7 @@ import {
     signal,
     TemplateRef,
     viewChild,
+    untracked,
 } from "@angular/core";
 import {
     IconButton,
@@ -1117,12 +1118,19 @@ export class KanbanBoard implements AfterViewInit, AfterViewChecked {
 
     private readonly searchAnnouncement = effect(() => {
         this.search();
-        const matched = [...this.shownByColumn().values()].reduce((n, list) => n + list.length, 0);
-        if (!this.searchAnnounced) {
-            this.searchAnnounced = true;
-            return;
-        }
-        this.announce(this.labels().searchAnnouncement?.(matched, this.cards().length));
+        // Only a change of search announces. Reading the cards untracked keeps a move (which changes `cards`) from
+        // replacing its own announcement with the match count (found 2026-12-13 by P81-T1).
+        untracked(() => {
+            const matched = [...this.shownByColumn().values()].reduce(
+                (n, list) => n + list.length,
+                0,
+            );
+            if (!this.searchAnnounced) {
+                this.searchAnnounced = true;
+                return;
+            }
+            this.announce(this.labels().searchAnnouncement?.(matched, this.cards().length));
+        });
     });
 
     // ---------------------------------------------------------------

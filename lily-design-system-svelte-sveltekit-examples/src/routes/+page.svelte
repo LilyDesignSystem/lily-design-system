@@ -71,6 +71,11 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/task-board",
+            title: "Task Board",
+            description: "Move a card by touch with its Move button; drag and keyboard work too",
+        },
+        {
             href: "/device-pairing",
             title: "Pair a Device",
             description:

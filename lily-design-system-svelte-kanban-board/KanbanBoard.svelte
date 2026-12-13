@@ -351,7 +351,7 @@
 </script>
 
 <script lang="ts">
-    import { tick, type Snippet } from "svelte";
+    import { tick, untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -464,12 +464,16 @@
     let searchAnnounced = $state(false);
     $effect(() => {
         void search;
-        const matched = [...shownByColumn.values()].reduce((n, list) => n + list.length, 0);
-        if (!searchAnnounced) {
-            searchAnnounced = true;
-            return;
-        }
-        announce(labels.searchAnnouncement?.(matched, cards.length));
+        // Only a change of search announces. Reading the cards untracked keeps a move (which changes `cards`) from
+        // replacing its own announcement with the match count (found 2026-12-13 by P81-T1).
+        untrack(() => {
+            const matched = [...shownByColumn.values()].reduce((n, list) => n + list.length, 0);
+            if (!searchAnnounced) {
+                searchAnnounced = true;
+                return;
+            }
+            announce(labels.searchAnnouncement?.(matched, cards.length));
+        });
     });
 
     // What the grid shows: the filtered, sorted view. Counts and WIP limits use `cardsByColumn` (every card).

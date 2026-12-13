@@ -49,3 +49,23 @@ describe("moving a card by touch (§16)", () => {
         expect(button?.getAttribute("aria-label")).toBe("Move Write the report");
     });
 });
+
+describe("a move keeps its announcement (found by P81-T1)", () => {
+    const searchLabels = {
+        moveButton: (card: KanbanCard) => `Move ${card.title}`,
+        searchAnnouncement: (matched: number, total: number) => `${matched} of ${total} match`,
+    };
+
+    test("a change of cards does not announce the search count; a change of search does", async () => {
+        const { rerender, container } = render(KanbanBoard, {
+            props: { label: "Sprint board", columns, cards, labels: searchLabels },
+        });
+        const status = () => container.querySelector(".kanban-board-status")?.textContent ?? "";
+        await rerender({
+            cards: [...cards, { id: "b", title: "Read the notes", columnId: "done" }],
+        });
+        expect(status()).not.toContain("match");
+        await rerender({ search: "notes" });
+        expect(status()).toContain("1 of 2 match");
+    });
+});

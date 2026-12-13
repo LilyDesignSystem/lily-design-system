@@ -4204,7 +4204,7 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 
 From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priority order. Nothing built yet.
 
-- [ ] **P81-T1 Moving a card by touch.** A SvelteKit Playwright test with touch emulation (Chromium mobile, WebKit) moves
+- [x] **P81-T1 Moving a card by touch.** A SvelteKit Playwright test with touch emulation (Chromium mobile, WebKit) moves
       a card. Where native drag fails, add a long-press pointer drag or require `labels.moveButton` (docs and a dev warning)
       whenever the board is not read-only; record the decision in the kanban-board spec. Verify: the touch test, or the
       warning in a test.
@@ -4213,8 +4213,12 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       development when a board that is not `readonly` has no `labels.moveButton` (`dev-warning.ts` now synced into the
       package); `move-by-touch.test.ts` (3 tests) fails without the check. React, Solid, Vue and Angular the same day, the same way (a `move-by-touch` test in each,
       each proved to fail without the check; full suites, builds and type checks pass), and the decision recorded in the
-      Web Components, HTML, Nunjucks, Alpine and Blazor specs, which have no development-warning channel. Left: the
-      touch Playwright test in the SvelteKit app (Chromium mobile and WebKit, tapping the Move button).
+      Web Components, HTML, Nunjucks, Alpine and Blazor specs, which have no development-warning channel. The touch test: `/task-board` in the SvelteKit app (the published
+      svelte-kanban-board 0.8.3, labels from the English pack) and `e2e/task-board.spec.ts`, with touch emulation in
+      Chromium and a phone-sized WebKit (the `webkit-touch` project): a tap on the Move button, then on a column, moves the card (12 runs; fails when the button has no
+      name). It found that Svelte and Angular replaced a move's announcement with the search count whenever `cards`
+      changed; both fixed, each with a test that fails on the old code. After the next release, the spec also checks the
+      move's announcement.
 - [x] **P81-T2 Where a moved card landed, in words.** `moveAnnouncement` gets optional `position` and `total`, as
       `reorderAnnouncement` has, in every port. Verify: a test per port reads the position after a drop on a card in
       another column.

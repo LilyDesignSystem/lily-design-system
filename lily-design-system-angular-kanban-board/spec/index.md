@@ -389,3 +389,7 @@ still need the button for anyone who cannot hold a press steady.
   and with `globalThis.lilyWarnings = false` (`dev-warning.ts`, shared).
 - A `readonly` board, or one with `labels.moveButton`, does not warn.
 - Tests: `move-by-touch.spec.ts`; without the check, the warning test fails.
+- Found while testing it: with `labels.searchAnnouncement` set (every label pack sets it), the search count was announced
+  whenever `cards` changed, so a move's own announcement was replaced by "3 of 3 match" at once. The search announcement
+  now follows only a change of `search`; the test in the file above fails on the old code. React, Solid, Vue, Nunjucks
+  and the others already announced only on a search change.
