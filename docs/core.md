@@ -885,7 +885,7 @@ Catalog component; keyboard contract: keys named.
 Catalog component; keyboard contract: keys named.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts](../lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts](../lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts), [lily-design-system-svelte-headless/components/ContextMenu/right-click-release.test.ts](../lily-design-system-svelte-headless/components/ContextMenu/right-click-release.test.ts)
   - React: met. [lily-design-system-react-headless/components/ContextMenu.test.tsx](../lily-design-system-react-headless/components/ContextMenu.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/ContextMenu.test.ts](../lily-design-system-vue-headless/components/ContextMenu.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/ContextMenu.spec.ts](../lily-design-system-angular-headless/components/ContextMenu.spec.ts)

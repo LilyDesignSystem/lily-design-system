@@ -57,6 +57,14 @@
 - Notes: No declarative trigger (right-click or long-press), so open calls showPopover(); top layer, Escape and light dismiss from the browser. Blazor was a bare stub, ported from Svelte with the focus code in Popover.razor.js (P18-T11, 2026-10-30).
 - Source: `spec/competitive-position/native-primitives.tsv` (P16-T4)
 
+## Opening on a right-click
+
+macOS fires `contextmenu` on the mouse button's press, not its release. A menu shown then was closed again by the same
+click's `pointerup`, the Popover API's light dismiss, so it flashed and vanished (seen in Firefox and WebKit in Vitest
+browser mode, tasks.md P75-T1). While a pointer button is held, the menu waits for it to come up before it shows; a
+menu already shown stays shown, so a press on an item still works. A keyboard opening (the Menu key, Shift+F10) shows
+at once. Done in Svelte (`browser-tests/more-overlays.browser.ts`); the other catalogs are not yet checked.
+
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="context-menu"

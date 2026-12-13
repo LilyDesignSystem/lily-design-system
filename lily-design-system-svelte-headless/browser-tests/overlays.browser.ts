@@ -4,7 +4,7 @@
 // modal, light dismiss, the browser's own focus return, and `:focus-visible`.
 import { type Component, flushSync, mount, unmount } from "svelte";
 import { afterEach, expect, inject, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { server, userEvent } from "vitest/browser";
 import DialogFixture from "./DialogFixture.svelte";
 import DropdownMenuFixture from "./DropdownMenuFixture.svelte";
 import PopoverFixture from "./PopoverFixture.svelte";
@@ -23,6 +23,12 @@ function $(selector: string): HTMLElement {
 }
 
 const state = () => $("#state").textContent;
+
+// Open from the keyboard, so the opener has focus to go back to: in WebKit a mouse click does not focus a button.
+async function pressEnterOn(element: HTMLElement): Promise<void> {
+    element.focus();
+    await userEvent.keyboard("{Enter}");
+}
 
 afterEach(async () => {
     if (mounted) await unmount(mounted);
@@ -53,7 +59,7 @@ test("dialog: opens in the top layer as a modal, and the page behind is inert", 
 
 test("dialog: Escape closes it, tells the consumer, and focus returns to the opener", async () => {
     show(DialogFixture);
-    await userEvent.click($("#opener"));
+    await pressEnterOn($("#opener"));
     expect(state()).toBe("open");
     await userEvent.keyboard("{Escape}");
     await expect.poll(state).toBe("closed");
@@ -63,7 +69,7 @@ test("dialog: Escape closes it, tells the consumer, and focus returns to the ope
 
 test("dialog: a button inside closes it and focus returns to the opener", async () => {
     show(DialogFixture);
-    await userEvent.click($("#opener"));
+    await pressEnterOn($("#opener"));
     await userEvent.click($("#close"));
     await expect.poll(state).toBe("closed");
     await expect.poll(() => document.activeElement).toBe($("#opener"));
@@ -103,12 +109,16 @@ test("popover: a press outside closes it (light dismiss), and a press inside doe
     await expect.poll(state).toBe("closed");
 });
 
-test("focus-visible: the keyboard shows the focus ring's state", async () => {
-    show(PopoverFixture);
-    await userEvent.tab();
-    expect(document.activeElement).toBe($("#trigger"));
-    expect($("#trigger").matches(":focus-visible")).toBe(true);
-});
+// WebKit's Tab skips buttons unless Option is held (the system setting), so this runs in Chromium and Firefox.
+test.skipIf(server.browser === "webkit")(
+    "focus-visible: the keyboard shows the focus ring's state",
+    async () => {
+        show(PopoverFixture);
+        await userEvent.tab();
+        expect(document.activeElement).toBe($("#trigger"));
+        expect($("#trigger").matches(":focus-visible")).toBe(true);
+    },
+);
 
 test("dropdown-menu: opens in the top layer with focus on the first item", async () => {
     show(DropdownMenuFixture);
@@ -134,7 +144,7 @@ test("dropdown-menu: the arrow keys move between items and wrap", async () => {
 test("dropdown-menu: Escape closes it and focus returns to the menu button", async () => {
     show(DropdownMenuFixture);
     const button = $(".dropdown-menu > button");
-    await userEvent.click(button);
+    await pressEnterOn(button);
     await expect.poll(() => document.activeElement?.textContent).toBe("Edit");
     await userEvent.keyboard("{Escape}");
     expect($("[role='menu']").matches(":popover-open")).toBe(false);

@@ -184,7 +184,8 @@ headless_one() {
     # A bundle that imports one component holds only it (React, Vue and Solid; others are skipped, tasks.md P50-T19).
     bin/check-tree-shaking "$dir" || return 1
     cd "$dir" && pnpm exec vitest run || return 1
-    # Component tests in a real browser, in the catalogs that have them (tasks.md P75-T1). Needs Playwright's Chromium.
+    # Component tests in a real browser, in the catalogs that have them (tasks.md P75-T1). Needs Playwright's Chromium,
+    # Firefox and WebKit.
     # Server rendering in plain Node (tasks.md P75-T3), where a package has it. It runs first: in Svelte it also writes
     # the server HTML that the browser suite's hydration test hydrates.
     if grep -q '"test:ssr"' package.json; then pnpm run test:ssr || return 1; fi

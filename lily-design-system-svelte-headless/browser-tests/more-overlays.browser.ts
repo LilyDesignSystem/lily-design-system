@@ -28,6 +28,12 @@ const state = () => $("#state").textContent;
 const focused = () => document.activeElement;
 const focusedText = () => document.activeElement?.textContent?.trim();
 
+// Open from the keyboard, so the opener has focus to go back to: in WebKit a mouse click does not focus a button.
+async function pressEnterOn(element: HTMLElement): Promise<void> {
+    element.focus();
+    await userEvent.keyboard("{Enter}");
+}
+
 afterEach(async () => {
     if (mounted) await unmount(mounted);
     mounted = undefined;
@@ -36,7 +42,7 @@ afterEach(async () => {
 
 test("drawer: opens as a modal, the page behind is inert, Escape closes it and focus returns", async () => {
     show(DrawerFixture);
-    await userEvent.click($("#open-drawer"));
+    await pressEnterOn($("#open-drawer"));
     expect($("dialog.drawer").matches(":modal")).toBe(true);
     $("#behind").focus();
     expect(focused()).not.toBe($("#behind"));
@@ -61,7 +67,7 @@ test("drawer: Escape with a popover open inside closes only the popover", async 
 
 test("sheet: opens as a modal, Escape closes it and focus returns", async () => {
     show(DrawerFixture);
-    await userEvent.click($("#open-sheet"));
+    await pressEnterOn($("#open-sheet"));
     expect($("dialog.sheet").matches(":modal")).toBe(true);
     await userEvent.keyboard("{Escape}");
     await expect.poll(state).toBe("closed");
@@ -70,7 +76,7 @@ test("sheet: opens as a modal, Escape closes it and focus returns", async () => 
 
 test("alert-dialog: opens as a modal with focus inside, Escape closes it and focus returns", async () => {
     show(AlertDialogFixture);
-    await userEvent.click($("#opener"));
+    await pressEnterOn($("#opener"));
     const dialog = $("[role='alertdialog']");
     expect(dialog.matches(":modal")).toBe(true);
     await expect.poll(() => dialog.contains(focused())).toBe(true);
@@ -79,6 +85,8 @@ test("alert-dialog: opens as a modal with focus inside, Escape closes it and foc
     await expect.poll(focused).toBe($("#opener"));
 });
 
+// macOS fires contextmenu on mousedown, and Firefox and WebKit then light-dismissed the menu on the same click's pointerup
+// until the menu waited for the button to come up.
 test("context-menu: a right-click opens it in the top layer with focus on the first item; the arrows wrap", async () => {
     show(ContextMenuFixture);
     await userEvent.click($("#target"), { button: "right" });
@@ -92,7 +100,10 @@ test("context-menu: a right-click opens it in the top layer with focus on the fi
 
 test("context-menu: Escape closes it and focus returns to what opened it", async () => {
     show(ContextMenuFixture);
-    await userEvent.click($("#target"), { button: "right" });
+    // Opened from the keyboard (the Menu key or Shift+F10 fires contextmenu on the focused target): in WebKit a mouse
+    // press clears focus, so after a right-click there is nothing to return to.
+    $("#target").focus();
+    $("#target").dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
     await expect.poll(focusedText).toBe("Open");
     await userEvent.keyboard("{Escape}");
     expect($(".context-menu").matches(":popover-open")).toBe(false);
@@ -112,14 +123,23 @@ test("context-menu: a press outside closes it (light dismiss)", async () => {
 test("split-button: the trigger opens the menu in the top layer; a choice closes it and focus returns to the trigger", async () => {
     show(SplitButtonFixture);
     const trigger = $(".split-button-menu-trigger");
-    await userEvent.click(trigger);
+    await pressEnterOn(trigger);
     expect($(".split-button-menu").matches(":popover-open")).toBe(true);
     await expect.poll(() => trigger.getAttribute("aria-expanded")).toBe("true");
-    await userEvent.click($("[role='menuitem']"));
+    await pressEnterOn($("[role='menuitem']"));
     expect($("#chosen").textContent).toBe("draft");
     expect($(".split-button-menu").matches(":popover-open")).toBe(false);
     await expect.poll(state).toBe("closed");
     await expect.poll(focused).toBe(trigger);
+});
+
+test("split-button: a pointer choice closes the menu", async () => {
+    show(SplitButtonFixture);
+    await userEvent.click($(".split-button-menu-trigger"));
+    await userEvent.click($("[role='menuitem']"));
+    expect($("#chosen").textContent).toBe("draft");
+    expect($(".split-button-menu").matches(":popover-open")).toBe(false);
+    await expect.poll(state).toBe("closed");
 });
 
 test("split-button: Escape closes the menu", async () => {

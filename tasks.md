@@ -3684,7 +3684,14 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       it; a split-button choice closes its menu and returns focus to the trigger; the action group is one tab stop with
       wrapping arrows and its overflow menu in the top layer; contextual help opens, and closes on Escape and outside. Each
       was seen to fail with its behaviour removed (`use:modal`, `popupTakesEscape`, `popover="auto"`, the first-item
-      focus, the choice's close, `attachToolbar`). Left: React; Firefox and WebKit.
+      focus, the choice's close, `attachToolbar`). Left: React.
+      Later the same day: the Svelte browser suite runs in Firefox and WebKit too (en-GB and UTC; Chromium keeps both
+      pinned settings), every file, hydration included: 2,055 tests pass, and CI installs all three engines. It found a
+      defect: on a right-click, macOS fires `contextmenu` on the press, and in Firefox and WebKit the same click's
+      `pointerup` light-dismissed the context menu just opened. Fixed in Svelte: the menu waits for a held pointer button
+      to come up (the right-click test fails in both engines without it). The focus-return tests open from the keyboard,
+      because in WebKit a mouse press clears focus; WebKit skips the Tab focus-ring test (Tab skips buttons there). Left:
+      React; the right-click defect in the other nine catalogs' ContextMenu.
 - [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
