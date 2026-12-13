@@ -47,4 +47,17 @@ export const popoverTests = (slug, triggerSel, panelSel) => `
       p.dispatchEvent(closed); await tick();
       expect(t.getAttribute("aria-expanded")).toBe("false");
     });
+
+    it("marks Escape handled, so a dialog or drawer around it stays open (tasks.md P76-T4)", async () => {
+      proto.showPopover = vi.fn();
+      proto.hidePopover = vi.fn();
+      await mount("${slug}");
+      const p = document.querySelector("${panelSel}");
+      const opened = new Event("toggle");
+      Object.assign(opened, { newState: "open", oldState: "closed" });
+      p.dispatchEvent(opened); await tick();
+      const escape = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+      p.dispatchEvent(escape);
+      expect(escape.defaultPrevented).toBe(true);
+    });
   });`;

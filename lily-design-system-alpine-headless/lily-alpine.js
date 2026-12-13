@@ -453,8 +453,11 @@ export default function lily(Alpine) {
             ":data-open"() {
                 return String(this.open);
             },
-            "@keydown.escape"() {
-                if (this.open) this.close();
+            "@keydown.escape"(event) {
+                if (!this.open) return;
+                // Handled here, so a dialog or drawer around the popover stays open (tasks.md P76-T4).
+                event.preventDefault();
+                this.close();
             },
             // Not `.outside`: Alpine skips elements with no layout box, so it
             // would never fire in a layout-less test DOM. Fallback only: with
@@ -1200,7 +1203,11 @@ export default function lily(Alpine) {
             "@keydown"(event) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                 if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (event.key === "Escape") return this.close();
+                if (event.key === "Escape") {
+                    // Handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4).
+                    event.preventDefault();
+                    return this.close();
+                }
                 if (event.key === "Tab") return this.close(false);
                 const items = this.items();
                 const target = menuTarget(
@@ -1293,7 +1300,11 @@ export default function lily(Alpine) {
             "@keydown"(event) {
                 // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                 if (event.altKey || event.ctrlKey || event.metaKey) return;
-                if (event.key === "Escape") return this.close();
+                if (event.key === "Escape") {
+                    // Handled here, so a dialog or drawer around the menu stays open (tasks.md P76-T4).
+                    event.preventDefault();
+                    return this.close();
+                }
                 if (event.key === "Tab") return this.close(false);
                 const items = this.items();
                 const target = menuTarget(
