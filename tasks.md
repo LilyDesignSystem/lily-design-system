@@ -3502,8 +3502,12 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       Done 2026-12-12: `addProperty` looks for a drawer at the top of the file as it does under a heading (one
       `intoDrawer` lookup in `shared/org-format.ts`, synced, and `IntoDrawer` in Blazor's `OrgFormat.cs`); the key is
       regex-escaped in TypeScript as it already was in C#. Tests in both fail on the old code.
-- [ ] **P72-T11 Eleventy: one visit per component page** (testing 1). Status and heading in one test, the slug in its title,
+- [x] **P72-T11 Eleventy: one visit per component page** (testing 1). Status and heading in one test, the slug in its title,
       distinct messages. Verify: the same slug set; a missing route and an empty heading still fail; about 666 fewer navigations.
+      Done 2026-12-13: `e2e/component-pages.spec.ts` has one test per slug (`component page: {slug}`) that loads the page
+      once and checks the status, then the H1, through `e2e/component-page-check.ts`, each failure naming the slug and what
+      failed. The same 674 slugs; 675 tests instead of 1,349, so 674 fewer navigations; all pass in Chromium (58 s). A
+      throwaway spec showed a missing route fails on the status message and a stubbed empty `<h1>` fails on the heading.
 - [ ] **P72-T12 Eleventy: reuse the closed axe result where nothing opens** (testing 2). Run axe again only when the opener
       changed something; keep both contrast passes and the opened-widget guard. Verify: identical findings by slug, state and
       rule on one build, including a widget whose violation shows only when open.
