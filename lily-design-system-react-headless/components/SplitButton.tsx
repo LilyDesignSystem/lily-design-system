@@ -95,6 +95,7 @@ export default function SplitButton({
     const reactId = useId();
     const menuId = `split-button-${reactId}-menu`;
     const menu = useRef<HTMLDivElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
     const [open, setOpen] = useState(menuOpen);
     useEffect(() => setOpen(menuOpen), [menuOpen]);
 
@@ -110,6 +111,22 @@ export default function SplitButton({
         onMenuToggle?.(event);
         if (event.defaultPrevented) return;
         if (menu.current && !popoverSupported(menu.current)) change(!open);
+    }
+
+    // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
+    // and Space click the item through the consumer's menu. A disabled item and a submenu's parent (aria-controls)
+    // leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+    function handleMenuClick(event: React.MouseEvent) {
+        const item = (event.target as Element).closest("[role='menuitem']");
+        if (
+            !item ||
+            item.getAttribute("aria-disabled") === "true" ||
+            item.hasAttribute("aria-controls")
+        )
+            return;
+        const hadFocus = menu.current?.contains(document.activeElement);
+        change(false);
+        if (hadFocus) trigger.current?.focus();
     }
 
     return (
@@ -128,6 +145,7 @@ export default function SplitButton({
                 {primaryLabel}
             </button>
             <button
+                ref={trigger}
                 className="split-button-menu-trigger"
                 type="button"
                 disabled={disabled}
@@ -144,6 +162,7 @@ export default function SplitButton({
                 className="split-button-menu"
                 id={menuId}
                 popover="auto"
+                onClick={handleMenuClick}
             >
                 {children}
             </div>

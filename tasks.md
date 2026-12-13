@@ -3700,7 +3700,8 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       Angular, Web Components, Nunjucks and HTML the same way: a click on a `role="menuitem"` that is not
       `aria-disabled="true"` and has no submenu closes the popover and returns focus to the trigger (WebKit does not
       hand it back itself). Verify: a test per catalog that fails without the fix. Svelte done 2026-12-13
-      (`SplitButton/choose.test.ts`, 2 of 4 fail without; suite 3634, coverage at its floor).
+      (`SplitButton/choose.test.ts`, 2 of 4 fail without; suite 3634, coverage at its floor). React, Vue
+      and Solid the same day (`split-button-choose` test, 2 of 3 fail without in each; suites 3559, 3967, 3516).
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's

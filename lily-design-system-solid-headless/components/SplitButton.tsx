@@ -99,6 +99,7 @@ export default function SplitButton(props: SplitButtonProps) {
     const reactId = createUniqueId();
     const menuId = () => `split-button-${reactId}-menu`;
     const menu: { current: HTMLDivElement | null } = { current: null };
+    let trigger: HTMLButtonElement | undefined;
     const [open, setOpen] = createSignal(() => p.menuOpen);
 
     function change(value: boolean) {
@@ -113,6 +114,22 @@ export default function SplitButton(props: SplitButtonProps) {
         p.onMenuToggle?.(event);
         if (event.defaultPrevented) return;
         if (menu.current && !popoverSupported(menu.current)) change(!open());
+    }
+
+    // A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
+    // and Space click the item through the consumer's menu. A disabled item and a submenu's parent (aria-controls)
+    // leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+    function handleMenuClick(event: MouseEvent) {
+        const item = (event.target as Element).closest("[role='menuitem']");
+        if (
+            !item ||
+            item.getAttribute("aria-disabled") === "true" ||
+            item.hasAttribute("aria-controls")
+        )
+            return;
+        const hadFocus = menu.current?.contains(document.activeElement);
+        change(false);
+        if (hadFocus) trigger?.focus();
     }
 
     return (
@@ -131,6 +148,7 @@ export default function SplitButton(props: SplitButtonProps) {
                 {p.primaryLabel}
             </button>
             <button
+                ref={trigger}
                 class="split-button-menu-trigger"
                 type="button"
                 disabled={p.disabled}
@@ -147,6 +165,7 @@ export default function SplitButton(props: SplitButtonProps) {
                 class="split-button-menu"
                 id={menuId()}
                 popover="auto"
+                onClick={handleMenuClick}
             >
                 {p.children}
             </div>

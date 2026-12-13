@@ -86,6 +86,7 @@ const menuOpen = defineModel<boolean>("menuOpen", { default: false });
 
 const menuId = `split-button-menu-${useId()}`;
 const menu = ref<HTMLElement | null>(null);
+const trigger = ref<HTMLButtonElement | null>(null);
 
 // popover="auto": the trigger's command="toggle-popover" opens and closes the menu and @toggle writes `menuOpen`
 // back. Without the API the click toggles `menuOpen` (unless a menuToggle listener prevents the default) and
@@ -96,6 +97,22 @@ function onMenuToggle(event: MouseEvent): void {
     emit("menuToggle", event);
     if (event.defaultPrevented) return;
     if (menu.value && !popoverSupported(menu.value)) menuOpen.value = !menuOpen.value;
+}
+
+// A chosen item closes the menu and focus goes back to the trigger (tasks.md P75-T2b, the APG menu button). Enter
+// and Space click the item through the consumer's menu. A disabled item and a submenu's parent (aria-controls)
+// leave it open. WebKit does not hand focus back when script hides a popover, so it is moved here.
+function onMenuClick(event: MouseEvent): void {
+    const item = (event.target as Element).closest("[role='menuitem']");
+    if (
+        !item ||
+        item.getAttribute("aria-disabled") === "true" ||
+        item.hasAttribute("aria-controls")
+    )
+        return;
+    const hadFocus = menu.value?.contains(document.activeElement);
+    menuOpen.value = false;
+    if (hadFocus) trigger.value?.focus();
 }
 </script>
 
@@ -116,6 +133,7 @@ function onMenuToggle(event: MouseEvent): void {
             {{ primaryLabel }}
         </button>
         <button
+            ref="trigger"
             class="split-button-menu-trigger"
             type="button"
             :disabled="disabled"
@@ -134,6 +152,7 @@ function onMenuToggle(event: MouseEvent): void {
             :id="menuId"
             popover="auto"
             @toggle="menuOpen = toggleOpened($event)"
+            @click="onMenuClick"
         >
             <slot />
         </div>
