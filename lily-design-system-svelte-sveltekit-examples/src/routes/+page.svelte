@@ -234,6 +234,11 @@
             description: "A sortable list moved with buttons, focus kept, each move announced",
         },
         {
+            href: "/chart-points",
+            title: "Step Through a Chart",
+            description: "A line chart read a day at a time on its data table, the point ringed",
+        },
+        {
             href: "/appointment-questions",
             title: "Questions for Your Appointment",
             description:

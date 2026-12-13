@@ -658,6 +658,82 @@
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
+        <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
+        <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Line chart: step through the points on the table markup"><code>&lt;!-- The graphic is role=&quot;img&quot; with nothing focusable in it; the data table beside it is where a keyboard user steps
+     through the points (decision beside the chart pattern in AGENTS/components.md). The rows take a roving tab stop:
+     the row in the tab order has tabindex=&quot;0&quot; and the rest tabindex=&quot;-1&quot;. The consumer&#x27;s script moves it: Up and Down
+     a row, Home and End to the first and last, focusing the new row; when a row has focus it sets data-active=&quot;true&quot; on
+     the point with the same index, and clears it on blur, so the consumer&#x27;s CSS can ring that point. A screen reader
+     keeps reading mode and its own table commands. Working example: /chart-points in the SvelteKit app. --&gt;
+&lt;figure class=&quot;line-chart&quot;&gt;
+  &lt;div
+    class=&quot;line-chart-graphic&quot;
+    role=&quot;img&quot;
+    aria-label=&quot;Resting heart rate over 3 days, from 61 to 64 beats per minute; the table below has each day&quot;
+  &gt;
+    &lt;svg
+      viewBox=&quot;0 0 120 60&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;
+      &lt;polyline
+        points=&quot;20,30 60,42 100,22&quot;
+        fill=&quot;none&quot;
+        stroke=&quot;currentColor&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;20&quot;
+        cy=&quot;30&quot;
+        r=&quot;4&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;60&quot;
+        cy=&quot;42&quot;
+        r=&quot;4&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;100&quot;
+        cy=&quot;22&quot;
+        r=&quot;4&quot;
+      /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;line-chart-data-table&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;caption&gt;
+        Resting heart rate, beats per minute
+      &lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Day&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Beats per minute&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr tabindex=&quot;0&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-07&quot;&gt;Monday 7 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;64&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr tabindex=&quot;-1&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-08&quot;&gt;Tuesday 8 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;61&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr tabindex=&quot;-1&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-09&quot;&gt;Wednesday 9 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;66&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="radio-group-conditional-question">
         <h2 id="radio-group-conditional-question">Radio group: a follow-up question shown for one answer</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>, <a href="/components/field/">field</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>. Tags: form, choice, conditional. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html">Source</a>.</p>

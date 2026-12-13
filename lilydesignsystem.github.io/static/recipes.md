@@ -642,6 +642,82 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
 </form>
 ```
 
+## Line chart: step through the points on the table
+
+Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](https://lilydesignsystem.com/components/table/). Tags: chart, keyboard, table. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html).
+
+```html
+<!-- The graphic is role="img" with nothing focusable in it; the data table beside it is where a keyboard user steps
+     through the points (decision beside the chart pattern in AGENTS/components.md). The rows take a roving tab stop:
+     the row in the tab order has tabindex="0" and the rest tabindex="-1". The consumer's script moves it: Up and Down
+     a row, Home and End to the first and last, focusing the new row; when a row has focus it sets data-active="true" on
+     the point with the same index, and clears it on blur, so the consumer's CSS can ring that point. A screen reader
+     keeps reading mode and its own table commands. Working example: /chart-points in the SvelteKit app. -->
+<figure class="line-chart">
+  <div
+    class="line-chart-graphic"
+    role="img"
+    aria-label="Resting heart rate over 3 days, from 61 to 64 beats per minute; the table below has each day"
+  >
+    <svg
+      viewBox="0 0 120 60"
+      aria-hidden="true"
+    >
+      <polyline
+        points="20,30 60,42 100,22"
+        fill="none"
+        stroke="currentColor"
+      />
+      <circle
+        class="line-chart-point"
+        cx="20"
+        cy="30"
+        r="4"
+      />
+      <circle
+        class="line-chart-point"
+        cx="60"
+        cy="42"
+        r="4"
+      />
+      <circle
+        class="line-chart-point"
+        cx="100"
+        cy="22"
+        r="4"
+      />
+    </svg>
+  </div>
+  <div class="line-chart-data-table">
+    <table class="table">
+      <caption>
+        Resting heart rate, beats per minute
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">Beats per minute</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr tabindex="0">
+          <th scope="row"><time datetime="2026-12-07">Monday 7 December</time></th>
+          <td>64</td>
+        </tr>
+        <tr tabindex="-1">
+          <th scope="row"><time datetime="2026-12-08">Tuesday 8 December</time></th>
+          <td>61</td>
+        </tr>
+        <tr tabindex="-1">
+          <th scope="row"><time datetime="2026-12-09">Wednesday 9 December</time></th>
+          <td>66</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+```
+
 ## Radio group: a follow-up question shown for one answer
 
 Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [label](https://lilydesignsystem.com/components/label/), [field](https://lilydesignsystem.com/components/field/), [hint](https://lilydesignsystem.com/components/hint/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: form, choice, conditional. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html).

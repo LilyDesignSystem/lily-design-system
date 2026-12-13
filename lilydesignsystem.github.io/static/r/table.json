@@ -42,5 +42,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/table/",
   "markdown": "https://lilydesignsystem.com/components/table.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Line chart: step through the points on the table",
+      "path": "recipes/line-chart/points-on-the-table.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html"
+    }
+  ]
 }

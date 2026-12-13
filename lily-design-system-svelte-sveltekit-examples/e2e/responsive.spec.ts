@@ -36,6 +36,7 @@ const routes = [
     "/time-wheels",
     "/sortable-priorities",
     "/appointment-questions",
+    "/chart-points",
     "/rail-nav",
     "/tree-nav",
 ];

@@ -3728,10 +3728,14 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       inside `role="img"`; the rows take a roving tab stop and the focused row sets `data-active` on its point. Recorded
       beside the chart pattern in `AGENTS/components.md` with the screen-reader test plan; detail in
       spec/lessons/human-kit-ui item 7.
-- [ ] **P75-T7a A chart whose points are stepped through on its table.** Build the P75-T7 recipe in
+- [x] **P75-T7a A chart whose points are stepped through on its table.** Build the P75-T7 recipe in
       `recipes/` and one example app: a line chart whose data table rows take a roving tab stop and set `data-active` on
       the matching point. Verify: a Playwright test steps the rows with the arrows, checks one tab stop and the highlight,
       and axe passes; then the screen-reader test plan in `AGENTS/components.md` (needs people).
+      Built 2026-12-13: `recipes/line-chart/points-on-the-table.html` and `/chart-points` in the SvelteKit app (a week of
+      resting heart rate); `e2e/chart-points.spec.ts` checks nothing focusable in the graphic, one tab stop, the arrows,
+      Home and End, the ringed point following, and axe; it fails with the key handler removed. The page is in the app's
+      accessibility and responsive sweeps. Left: the screen-reader pass (needs people).
 - [ ] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
       frames; add a frame-pacing scenario with a committed baseline when row virtualization is added.
 

@@ -97,5 +97,9 @@
       <li><code>children</code>: slot (required) -- table content including thead, tbody, tfoot, etc.</li>
       <li><code>...restProps</code>: any -- additional HTML attributes spread onto the <code>&lt;table&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Line chart: step through the points on the table</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
