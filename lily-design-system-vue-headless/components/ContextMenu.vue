@@ -54,6 +54,7 @@
 import { ref, useId, watchEffect, useAttrs } from "vue";
 import { toggleOpened, usePopoverState } from "./popover";
 import { warnMissingName } from "./dev-warning";
+import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
 const props = defineProps<{
     /** Accessible name for the context menu. */
@@ -133,6 +134,12 @@ function onkeydown(event: KeyboardEvent) {
         }
     }
 }
+
+// A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md P75-T1).
+// Watched only while the menu is open.
+watchEffect((onCleanup) => {
+    if (open.value && menuRef.value) onCleanup(keepOpenThroughOpeningRelease(menuRef.value));
+});
 
 watchEffect(() => {
     if (open.value && menuRef.value) {

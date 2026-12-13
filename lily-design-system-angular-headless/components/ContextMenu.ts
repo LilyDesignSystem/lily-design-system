@@ -15,6 +15,7 @@ import {
 import { warnMissingName } from "./dev-warning";
 
 import { syncPopover, toggleOpened } from "./Popover";
+import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
 /**
  * ContextMenu — a menu that appears on right-click or long-press
@@ -62,6 +63,12 @@ export class ContextMenu implements OnInit {
         afterRenderEffect(() => {
             const menu = this.menu()?.nativeElement;
             if (menu) syncPopover(menu, this.open());
+        });
+        // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
+        // P75-T1). Watched only while the menu is open, and only in the browser (afterRenderEffect never runs on the server).
+        afterRenderEffect((onCleanup) => {
+            const menu = this.menu()?.nativeElement;
+            if (this.open() && menu) onCleanup(keepOpenThroughOpeningRelease(menu));
         });
         const injector = inject(Injector);
         effect(() => {

@@ -54,6 +54,7 @@ import React, { useEffect, useId, useRef } from "react";
 
 import { usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
+import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
 export interface ContextMenuProps {
     className?: string;
@@ -91,6 +92,12 @@ export default function ContextMenu({
     // showPopover() in the top layer; Escape and light dismiss come from the browser and are reported through
     // onChange. Positioning at the pointer stays the consumer's CSS.
     usePopoverState(menuRef, open, onChange);
+
+    // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
+    // P75-T1). Watched only while the menu is open.
+    useEffect(() => {
+        if (open && menuRef.current) return keepOpenThroughOpeningRelease(menuRef.current);
+    }, [open]);
 
     // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
     useEffect(() => {

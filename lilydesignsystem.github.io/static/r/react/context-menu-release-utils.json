@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-release-utils",
+  "type": "registry:lib",
+  "title": "context-menu-release.ts",
+  "description": "Shared helper module context-menu-release.ts, used by Lily React headless components.",
+  "author": "Lily Design System <https://lilydesignsystem.com>",
+  "files": [
+    {
+      "path": "lily-design-system-react-headless/components/context-menu-release.ts",
+      "content": "// A right-click's own release does not close the context menu it opened (tasks.md P75-T1).\n//\n// macOS fires contextmenu on the right button's press, not its release. A popover=\"auto\" menu shown then is closed\n// again by the same click's pointerup, the Popover API's light dismiss, so it flashes and vanishes (seen in Firefox and\n// WebKit). Call this when the menu opens and the returned function when it closes: while the menu is open, a pointerup\n// with no pointerdown before it is the opening press's release, and the close it causes is undone before the\n// component's own toggle handler hears of it. Any other press or key ends the watch, and a closed menu keeps no\n// listeners.\n\nexport function keepOpenThroughOpeningRelease(menu: HTMLElement): () => void {\n    let pressed = false;\n    let release = false;\n    const down = (): void => {\n        pressed = true;\n        release = false;\n    };\n    const up = (): void => {\n        if (!pressed) release = true;\n        pressed = true;\n    };\n    // A capture listener on the menu runs before the component's own toggle listener on it.\n    const toggle = (event: Event): void => {\n        if (!release || (event as ToggleEvent).newState !== \"closed\") return;\n        release = false;\n        event.stopImmediatePropagation();\n        menu.showPopover?.();\n        menu.querySelector<HTMLElement>(\"[role='menuitem']\")?.focus();\n    };\n    document.addEventListener(\"pointerdown\", down, true);\n    document.addEventListener(\"keydown\", down, true);\n    document.addEventListener(\"pointerup\", up, true);\n    menu.addEventListener(\"toggle\", toggle, true);\n    return () => {\n        document.removeEventListener(\"pointerdown\", down, true);\n        document.removeEventListener(\"keydown\", down, true);\n        document.removeEventListener(\"pointerup\", up, true);\n        menu.removeEventListener(\"toggle\", toggle, true);\n    };\n}\n",
+      "type": "registry:lib",
+      "target": "@components/lily/context-menu-release.ts"
+    }
+  ]
+}

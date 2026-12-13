@@ -32,6 +32,7 @@
 
 import { applySelfClassName, nextId } from "../lib/dom-utils.js";
 import { syncPopover, toggleOpened } from "./popover.js";
+import { keepOpenThroughOpeningRelease } from "../lib/context-menu-release.js";
 
 /** Keep one non-interactive first part, .context-menu-subject, holding `subject-label`, and name the menu by it. */
 function syncSubject(
@@ -66,6 +67,8 @@ export class ContextMenu extends HTMLElement {
 
     #built = false;
     #wasOpen = false;
+    // Undoes the close a right-click's own release causes while the menu is open (tasks.md P75-T1).
+    #stopReleaseWatch: (() => void) | null = null;
     #subjectId = nextId("lily-context-menu-subject");
 
     connectedCallback(): void {
@@ -84,6 +87,16 @@ export class ContextMenu extends HTMLElement {
         this.#sync();
     }
 
+    disconnectedCallback(): void {
+        this.#stopWatching();
+        this.#wasOpen = false;
+    }
+
+    #stopWatching(): void {
+        this.#stopReleaseWatch?.();
+        this.#stopReleaseWatch = null;
+    }
+
     attributeChangedCallback(): void {
         this.#sync();
     }
@@ -97,8 +110,10 @@ export class ContextMenu extends HTMLElement {
         const open = this.hasAttribute("open");
         syncPopover(this, open);
         if (open && !this.#wasOpen) {
+            this.#stopReleaseWatch = keepOpenThroughOpeningRelease(this);
             this.querySelector<HTMLElement>("[role='menuitem']")?.focus();
         }
+        if (!open && this.#wasOpen) this.#stopWatching();
         this.#wasOpen = open;
     }
 

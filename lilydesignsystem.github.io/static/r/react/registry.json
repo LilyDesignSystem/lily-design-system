@@ -2535,6 +2535,7 @@
       "description": "A menu that appears on right-click or long-press.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/context-menu-release-utils",
         "@lily/dev-warning-utils",
         "@lily/popover"
       ],
@@ -2563,6 +2564,20 @@
           "path": "lily-design-system-react-headless/components/ContextMenuItem.tsx",
           "type": "registry:component",
           "target": "@components/lily/ContextMenuItem.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-release-utils",
+      "type": "registry:lib",
+      "title": "context-menu-release.ts",
+      "description": "Shared helper module context-menu-release.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/context-menu-release.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/context-menu-release.ts"
         }
       ]
     },

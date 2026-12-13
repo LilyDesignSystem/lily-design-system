@@ -53,7 +53,8 @@
 
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { popoverState, syncPopover, toggleOpened } from "../Popover/popover.js";
+    import { popoverState, toggleOpened } from "../Popover/popover.js";
+    import { keepOpenThroughOpeningRelease } from "./context-menu-release";
 
     let {
         class: className = "",
@@ -92,42 +93,11 @@
     // Reference to the menu element for focus management.
     let menuRef: HTMLElement | undefined = $state(undefined);
 
-    // macOS fires contextmenu on the right button's press, not its release, and in Firefox and WebKit the release that
-    // follows then light-dismissed the menu it had just opened, so it flashed and vanished (tasks.md P75-T1). While the
-    // menu is open, a pointerup with no pointerdown before it is that release: the close it causes is undone. Any other
-    // press or key ends the watch, and a closed menu keeps no listeners.
-    let releaseOfOpening = false;
+    // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
+    // P75-T1). Watched only while the menu is open.
     $effect(() => {
-        if (!open) return;
-        let pressed = false;
-        const down = () => {
-            pressed = true;
-            releaseOfOpening = false;
-        };
-        const up = () => {
-            if (!pressed) releaseOfOpening = true;
-            pressed = true;
-        };
-        document.addEventListener("pointerdown", down, true);
-        document.addEventListener("keydown", down, true);
-        document.addEventListener("pointerup", up, true);
-        return () => {
-            releaseOfOpening = false;
-            document.removeEventListener("pointerdown", down, true);
-            document.removeEventListener("keydown", down, true);
-            document.removeEventListener("pointerup", up, true);
-        };
+        if (open && menuRef) return keepOpenThroughOpeningRelease(menuRef);
     });
-
-    function ontoggle(event: Event) {
-        if (!toggleOpened(event) && releaseOfOpening && open) {
-            releaseOfOpening = false;
-            syncPopover(menuRef!, true);
-            menuRef!.querySelector<HTMLElement>("[role='menuitem']")?.focus();
-            return;
-        }
-        open = toggleOpened(event);
-    }
 
     // When the menu opens, focus the first menuitem.
     $effect(() => {
@@ -204,7 +174,7 @@
     popover="auto"
     bind:this={menuRef}
     use:popoverState={open}
-    {ontoggle}
+    ontoggle={(event) => (open = toggleOpened(event))}
     {onkeydown}
     {onclick}
     {...restProps}

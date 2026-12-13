@@ -886,11 +886,11 @@ Catalog component; keyboard contract: keys named.
 
 - (a) met, 8 of 8 libraries:
   - Svelte: met. [lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts](../lily-design-system-svelte-headless/components/ContextMenu/ContextMenu.test.ts), [lily-design-system-svelte-headless/components/ContextMenu/right-click-release.test.ts](../lily-design-system-svelte-headless/components/ContextMenu/right-click-release.test.ts)
-  - React: met. [lily-design-system-react-headless/components/ContextMenu.test.tsx](../lily-design-system-react-headless/components/ContextMenu.test.tsx)
-  - Vue: met. [lily-design-system-vue-headless/components/ContextMenu.test.ts](../lily-design-system-vue-headless/components/ContextMenu.test.ts)
-  - Angular: met. [lily-design-system-angular-headless/components/ContextMenu.spec.ts](../lily-design-system-angular-headless/components/ContextMenu.spec.ts)
+  - React: met. [lily-design-system-react-headless/components/ContextMenu.release.test.tsx](../lily-design-system-react-headless/components/ContextMenu.release.test.tsx), [lily-design-system-react-headless/components/ContextMenu.test.tsx](../lily-design-system-react-headless/components/ContextMenu.test.tsx)
+  - Vue: met. [lily-design-system-vue-headless/components/ContextMenu.release.test.ts](../lily-design-system-vue-headless/components/ContextMenu.release.test.ts), [lily-design-system-vue-headless/components/ContextMenu.test.ts](../lily-design-system-vue-headless/components/ContextMenu.test.ts)
+  - Angular: met. [lily-design-system-angular-headless/components/ContextMenu.release.spec.ts](../lily-design-system-angular-headless/components/ContextMenu.release.spec.ts), [lily-design-system-angular-headless/components/ContextMenu.spec.ts](../lily-design-system-angular-headless/components/ContextMenu.spec.ts)
   - HTML: met. [lily-design-system-html-headless/components/context-menu.test.js](../lily-design-system-html-headless/components/context-menu.test.js)
-  - Web Components: met. [lily-design-system-web-components-headless/components/context-menu.test.ts](../lily-design-system-web-components-headless/components/context-menu.test.ts)
+  - Web Components: met. [lily-design-system-web-components-headless/components/context-menu.release.test.ts](../lily-design-system-web-components-headless/components/context-menu.release.test.ts), [lily-design-system-web-components-headless/components/context-menu.test.ts](../lily-design-system-web-components-headless/components/context-menu.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/context-menu/keyboard.test.js](../lily-design-system-nunjucks-headless/components/context-menu/keyboard.test.js), [lily-design-system-nunjucks-headless/components/context-menu/macro.test.js](../lily-design-system-nunjucks-headless/components/context-menu/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ContextMenuTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ContextMenuTests.cs)
 - (b) met; browsers: Chromium, Firefox, WebKit; 9 covering spec(s):

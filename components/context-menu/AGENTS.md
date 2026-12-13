@@ -63,7 +63,7 @@ macOS fires `contextmenu` on the mouse button's press, not its release. A menu s
 click's `pointerup`, the Popover API's light dismiss, so it flashed and vanished (seen in Firefox and WebKit in Vitest
 browser mode, tasks.md P75-T1). While the menu is open, a `pointerup` with no `pointerdown` before it is that
 release, and the close it causes is undone; any other press or key ends the watch, and a closed menu keeps no
-listeners. Done in Svelte (`browser-tests/more-overlays.browser.ts`); the other catalogs are not yet checked.
+listeners. The watch is `shared/context-menu-release.ts`, wired in Svelte (browser-tested in Chromium, Firefox and WebKit, `browser-tests/more-overlays.browser.ts`), React, Vue, Solid, Angular and Web Components (jsdom tests that fail without the wiring). Left: HTML and Blazor, whose own scripts show the menu; Nunjucks and Alpine leave the showing to the consumer's script.
 
 ## Acceptance Criteria
 

@@ -3691,6 +3691,10 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       `pointerup` light-dismissed the context menu just opened. Fixed in Svelte: while the menu is open, a pointerup with no pointerdown before it is the opening press's release, and the close it causes is undone; a closed menu keeps no listeners (the right-click test fails in both engines without it, and `right-click-release.test.ts` in jsdom). The focus-return tests open from the keyboard,
       because in WebKit a mouse press clears focus; WebKit skips the Tab focus-ring test (Tab skips buttons there). Left:
       React; the right-click defect in the other nine catalogs' ContextMenu.
+      Progress 2026-12-13: the right-click fix is `shared/context-menu-release.ts` (7 jsdom tests), copied by
+      bin/sync-shared-modules into Svelte, React, Vue, Solid, Angular (an `afterRenderEffect`, so not on the server) and
+      Web Components, each wired while the menu is open and each with a test that fails without the wiring. Left: HTML
+      and Blazor, whose scripts show the menu; Nunjucks and Alpine, where the consumer's script does (to document).
 - [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return

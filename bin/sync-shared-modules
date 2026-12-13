@@ -44,6 +44,15 @@ for source in sorted((top / "shared").glob("*.ts")):
 # A shared module that a component (not a package root) imports is written to an explicit path. A ".js" target is the
 # module with its TypeScript types stripped (Node's own stripTypeScriptTypes), for packages that ship plain JavaScript.
 EXTRA_TARGETS = {
+    # A right-click's own release does not close the context menu it opened (tasks.md P75-T1).
+    "context-menu-release.ts": [
+        "lily-design-system-svelte-headless/components/ContextMenu/context-menu-release.ts",
+        "lily-design-system-react-headless/components/context-menu-release.ts",
+        "lily-design-system-vue-headless/components/context-menu-release.ts",
+        "lily-design-system-solid-headless/components/context-menu-release.ts",
+        "lily-design-system-angular-headless/components/context-menu-release.ts",
+        "lily-design-system-web-components-headless/lib/context-menu-release.ts",
+    ],
     "menu-keys.ts": [
         "lily-design-system-svelte-headless/components/Menu/menu-keys.ts",
         "lily-design-system-react-headless/components/menu-keys.ts",
