@@ -16,7 +16,7 @@
     "`data-side={side}` -- data attribute for consumer CSS styling based on position"
   ],
   "keyboard": [
-    "Escape: closes it by setting `open` to `false` — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte so far, the other catalogs are P76-T4a)",
+    "Escape: closes it by setting `open` to `false` — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte and React so far, the other catalogs are P76-T4a)",
     "Tab / Shift+Tab: move between focusable elements inside it; focus cannot leave while it is open"
   ],
   "props": [

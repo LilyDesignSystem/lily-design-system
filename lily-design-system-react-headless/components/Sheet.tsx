@@ -56,7 +56,7 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import React, { useEffect, useRef, useState } from "react";
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface SheetProps {
@@ -103,7 +103,11 @@ export default function Sheet({
     }
 
     function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget)
+        ) {
             event.preventDefault();
             dismiss();
         }

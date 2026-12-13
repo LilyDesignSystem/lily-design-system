@@ -33,7 +33,7 @@
 
 ## Keyboard
 
-- Escape: closes the dialog by setting `open` to false, unless something inside already handled it (`defaultPrevented`) — except while a popup inside it (a `popover="auto"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte so far, the other catalogs are P76-T4a)
+- Escape: closes the dialog by setting `open` to false, unless something inside already handled it (`defaultPrevented`) — except while a popup inside it (a `popover="auto"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4; Svelte and React so far, the other catalogs are P76-T4a)
 
 ## Props
 

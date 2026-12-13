@@ -60,7 +60,7 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import React, { useEffect, useRef, useState } from "react";
-import { useModalDialog } from "./Dialog";
+import { popupTakesEscape, useModalDialog } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 export interface SlideOutDrawerProps {
@@ -104,7 +104,11 @@ export default function SlideOutDrawer({
     }
 
     function handleKeyDown(event: React.KeyboardEvent) {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget)
+        ) {
             event.preventDefault();
             dismiss();
         }
