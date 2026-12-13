@@ -102,6 +102,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      `data-density` wins. Rule 5 keeps the section identical across themes;
      this keeps the switch in it.
 
+ 23. A field's boundary is the strong border (WCAG 1.4.11, tasks.md P76-T1).
+     A text field is identified by its boundary, so a rule for a field hook
+     (`-input`, `-search`, `-search-field`, `-textarea`) never draws its
+     border with --lily-border, the faint 20% rule for cards and dividers;
+     --lily-border-strong is the 3:1 one the contrast gate measures.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -224,6 +230,9 @@ STATE_SELECTOR_EXCEPTIONS = {
     ("inset-text", "data-tone"): "NHS Wales: a DHCW colour variant, set by the consumer; documented in the theme",
     ("tag", "data-tone"): "NHS Wales: DHCW's tag colours, set by the consumer (<span class=\"tag\" data-tone=\"purple\">); documented in the theme",
 }
+
+# Field hooks for rule 23: a text field is identified by its boundary.
+FIELD_HOOK = re.compile(r"\.[a-z0-9-]+-(?:input|search|search-field|textarea)(?![\w-])")
 
 _SVELTE_SLUGS = None
 _HELPER_SOURCE = None
@@ -906,6 +915,14 @@ def main() -> int:
         # 21. hover only where a pointer can hover (tasks.md P76-T3)
         for sel in bare_hover_rules(css):
             errors.append(f"{base}: `{sel}` styles :hover outside @media (hover: hover), so it sticks after a tap")
+
+        # 23. a field's boundary is the strong border (WCAG 1.4.11, tasks.md P76-T1)
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+            selector, body = m.group(1), m.group(2)
+            if not FIELD_HOOK.search(selector):
+                continue
+            if re.search(r"(?<![\w-])border(?:-[\w-]+)?\s*:[^;]*var\(--lily-border\)", body):
+                errors.append(f"{base}: `{' '.join(selector.split())[:80]}` draws a field's boundary with the faint --lily-border; use --lily-border-strong")
 
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:

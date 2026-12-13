@@ -36,6 +36,10 @@ It explicitly does **not** cover: the example apps' full stylesheets (see [examp
   themselves, so it may have pairs below AA: the check reports them, and `docs/theme-contrast.md` lists them, so the
   person can choose knowingly, but it never fails the build. A theme meant as an accessible default must pass as light
   and dark do. AAA (7:1) is reported, never gated.
+  Since 2026-12-13 `bin/check-theme` rule 23 also fails a rule for a field hook (`-input`, `-search`, `-search-field`,
+  `-textarea`) that draws its border with the faint `--lily-border` (20%, for cards and dividers): a text field is identified by
+  its boundary, so it uses `--lily-border-strong`, the pair the gate measures. It found the data-grid, kanban, Gantt and calendar
+  search fields and the markdown and org editor text areas on the faint border in all 65 themes; they now use the strong one.
 
 ## Reference palette (default examples)
 

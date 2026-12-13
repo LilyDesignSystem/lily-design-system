@@ -3545,8 +3545,13 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       `ci.yml` runs the job as a two-shard matrix; `bin/ci --job eleventy-example 1/2` runs one shard. `--list`: 2,063 cases
       with unchanged titles, shards of 1,032 and 1,031 whose union is the full list. The 25 sweep tests pass in Chromium
       (3.5 min). Remaining: five CI runs compared with the single-job baseline (35 min 34 s in docs/ci-job-durations.md).
+      Runs so far (2 of 5, 2026-12-13): bf4e8a4e0 shard 1 17 min 17 s, shard 2 16 min 9 s; cc2cdba98 shard 1 15 min 44 s,
+      shard 2 16 min 25 s. Both shards passed both times, within a minute of each other.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
+      Measured 2026-12-13, run 49052057170: with the Eleventy job in two shards (about 16 min each), consumer smoke
+      (15 min 5 s) is no longer the outlier; splitting it would shorten the run by about a minute. Held until it is the
+      longest job again.
 - [x] **P72-T18 css-what 6.2.2 under css-select 4 and 5** (Dependabot, GHSA-2xp8-p559-r942, medium: deeply nested selectors
       overflow the parser stack). 2026-12-10: every css-what 8.x copy moved to 8.1.0 (23 lockfiles); 6.2.2 is left in
       `angular-headless`, `angular-headless-identifiers`, `html-headless`, `html-headless-identifiers` and
@@ -3723,6 +3728,10 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       of the content colour, and the old 40% fails the gate. Reported, not gated: 5 themes' borders and 18 themes'
       primary fills. Left: a control drawn with `--lily-border` (a rule that fails it), a track against the page, and
       the 23 reported theme pairs.
+      Progress 2026-12-13: rule 23 in `bin/check-theme` fails a field hook (`-input`, `-search`, `-search-field`,
+      `-textarea`) whose border is `--lily-border`. It found 195 (three rules in each of the 65 themes: the data-grid,
+      kanban, Gantt and calendar search fields, the markdown and org editor text areas), now `--lily-border-strong`.
+      Left: a track against the page, and the 23 reported theme pairs.
 - [x] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
       wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
       `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.

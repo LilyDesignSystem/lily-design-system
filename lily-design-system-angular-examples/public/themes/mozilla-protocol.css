@@ -1214,7 +1214,7 @@
     }
     :where(.data-grid-search, .data-grid-search-field) {
         padding: var(--lily-space-xs) var(--lily-space-sm);
-        border: var(--border) solid var(--lily-border);
+        border: var(--border) solid var(--lily-border-strong);
         border-radius: var(--lily-radius-sm);
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -4918,7 +4918,7 @@
 
 :where(.kanban-board-search, .gantt-chart-search, .calendar-view-search) {
     padding: var(--lily-space-xs) var(--lily-space-sm);
-    border: var(--border) solid var(--lily-border);
+    border: var(--border) solid var(--lily-border-strong);
     border-radius: var(--lily-radius-sm);
     background-color: var(--lily-surface);
     color: var(--lily-text);
@@ -5945,7 +5945,7 @@
     inline-size: 100%;
     min-block-size: 10rem;
     padding: var(--lily-space-sm);
-    border: 1px solid var(--lily-border);
+    border: 1px solid var(--lily-border-strong);
     border-radius: var(--lily-radius-sm);
     font-family: var(--lily-font-mono);
     background: var(--lily-surface);
