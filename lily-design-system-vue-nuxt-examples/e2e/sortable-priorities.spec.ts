@@ -4,8 +4,9 @@ import { test, expect } from "@playwright/test";
 // keyed list, so the framework may move the focused item's <li>; Chromium then drops focus to <body>. The keys below are
 // pressed back to back, with nothing awaited between them: a press that lands on <body> moves nothing and fails the test.
 
-const order = (page: import("@playwright/test").Page) =>
-    page.locator(".sortable-priorities-topic").allTextContents();
+// A retrying check of the order: a framework may render the moves after the key presses return (zoneless Angular does).
+const topics = (page: import("@playwright/test").Page) =>
+    page.locator(".sortable-priorities-topic");
 
 test("focus stays on the move button, so repeated presses keep moving the item", async ({
     page,
@@ -24,7 +25,7 @@ test("focus stays on the move button, so repeated presses keep moving the item",
     await page.keyboard.press("Enter");
     await page.keyboard.press("Enter");
     await expect(down).toBeFocused();
-    expect(await order(page)).toEqual([
+    await expect(topics(page)).toHaveText([
         "My new tablets",
         "Blood test results",
         "Pain in my knee",
@@ -43,7 +44,7 @@ test("focus stays on the move button, so repeated presses keep moving the item",
     await page.keyboard.press("Space");
     await page.keyboard.press("Space");
     await expect(up).toBeFocused();
-    expect((await order(page))[0]).toBe("Trouble sleeping");
+    await expect(topics(page).first()).toHaveText("Trouble sleeping");
     await expect(up).toHaveAttribute("aria-disabled", "true");
 });
 

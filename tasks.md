@@ -3865,7 +3865,12 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       WebKit; it passes, and fails when the page keys each item by its index, so the item mounts afresh and focus is lost.
       The Vue (Nuxt) app has it too, in all three engines; there the spec fails in all three with the item's focus restore
       removed, and it waits for hydration first (a key pressed on the server-rendered page reached no handler in WebKit).
-      Left: Solid, Angular, Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
+      Angular has it too, in all three engines, and fails in all three with the item's focus restore removed. Zoneless
+      Angular renders after the click, so two things the other apps got away with did not hold: the page moves a topic by
+      name (a second press before the render carried the old index and moved a different topic back), and the spec's
+      order checks now retry (in all four apps), because the moves can land after the key presses return.
+      Left: Solid (its app installs solid-headless 0.7.0 from npm, which has no SortableList; waits for the 0.7.1
+      publish), Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

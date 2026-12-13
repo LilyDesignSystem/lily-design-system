@@ -41,6 +41,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/nest-nav").then((m) => m.default),
     },
     {
+        path: "sortable-priorities",
+        loadComponent: () => import("./views/sortable-priorities").then((m) => m.default),
+    },
+    {
         path: "rail-nav",
         loadComponent: () => import("./views/rail-nav").then((m) => m.default),
     },

@@ -31,6 +31,7 @@ const composedPages = [
     "/nest-nav",
     "/rail-nav",
     "/tree-nav",
+    "/sortable-priorities",
     "/file-upload-form",
     "/find-patient",
     "/flow-board",
