@@ -3821,7 +3821,7 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
       The React (Next) app has the page and spec too (14 checks pass in Chromium); with the Escape fix taken out of its
-      Dialog the popover check fails. Left: the date-time picker, and the page in Solid, Nunjucks and Alpine.
+      Dialog the popover check fails. Left: the date-time picker, and the page in Solid and Alpine.
       The Vue (Nuxt) app has it too (14 checks pass). It found that P76-T4a had missed Vue's own Dialog: its Escape
       keydown handler closed the dialog along with the popover (Drawer, Sheet, FileDialog and SlideOutDrawer were
       fixed). Fixed in `Dialog.vue`; `popup-escape.test.ts` now covers Dialog and fails without the fix. The other
@@ -3841,6 +3841,9 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       checks, 70 runs pass; without the page's Escape guard the dialog checks fail). Building it found that HTML's dialog,
       drawer and sheet snippets lacked the P76-T4a check (fixed separately). Its spec reaches Save with Tab, because the
       shared tooltip trigger shows on keyboard focus or hover, not on a focus set by script.
+      Nunjucks has it too, from the catalog's macros with no Escape handler of its own: the browser closes an open
+      popover="auto" first and fires no `cancel`, so the modal stays open (14 checks, 70 runs pass; a page handler that
+      closes on any Escape keydown fails them). The app now copies `combobox/combobox.js`.
 - [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog

@@ -81,6 +81,8 @@ export default function (eleventyConfig) {
             "assets/js/headless/tree-list/tree.js",
         "../lily-design-system-nunjucks-headless/components/rail-nav/rail-nav.js":
             "assets/js/headless/rail-nav/rail-nav.js",
+        "../lily-design-system-nunjucks-headless/components/combobox/combobox.js":
+            "assets/js/headless/combobox/combobox.js",
         "../lily-design-system-nunjucks-headless/components/sortable-list/sortable-list.js":
             "assets/js/headless/sortable-list/sortable-list.js",
         "../lily-design-system-nunjucks-headless/components/tooltip/tooltip-trigger.js":

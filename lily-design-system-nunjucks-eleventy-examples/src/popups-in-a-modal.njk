@@ -1,0 +1,113 @@
+---
+layout: layouts/page.njk
+title: Popups inside a modal
+---
+
+{# Popups opened inside a modal (tasks.md P76-T4), ported from the SvelteKit reference. A dialog and a drawer each hold a
+   select, a combobox, a dropdown menu, a popover and a tooltip, from the catalog's macros. The browser does the modal
+   part: showModal() makes the page behind inert, and Escape closes an open popover="auto" first, firing no cancel event,
+   so the dialog stays open; a second Escape cancels it and focus returns to the opener. The combobox is combobox.js, the
+   menu keys menu.js and the tooltip tooltip-trigger.js. e2e/popups-in-a-modal.spec.ts checks it by keyboard and pointer.
+   The date-time picker is not on this page; see tasks.md. #}
+{% from "components/dialog/macro.njk" import dialog %}
+{% from "components/drawer/macro.njk" import drawer %}
+{% from "components/select/macro.njk" import select %}
+{% from "components/combobox/macro.njk" import combobox %}
+{% from "components/dropdown-menu/macro.njk" import dropdownMenu %}
+{% from "components/popover/macro.njk" import popover %}
+{% from "components/tooltip/macro.njk" import tooltip %}
+{% from "components/button/macro.njk" import button %}
+
+<p>Change an appointment in a dialog or a drawer. Each list, menu and note opens inside it; Escape closes the list or menu first, and a second Escape closes the dialog or drawer.</p>
+
+{{ button({ id: "open-dialog", text: "Change in a dialog" }) }}
+{{ button({ id: "open-drawer", text: "Change in a drawer" }) }}
+<p role="status" class="popups-in-a-modal-status"></p>
+
+{% call dialog({ label: "Change your appointment", modal: true }) %}
+    <h2>Change your appointment</h2>
+    {{ select({ id: "dialog-time", label: "Time", options: [{ value: "09:00", text: "9:00" }, { value: "10:30", text: "10:30" }, { value: "14:00", text: "14:00" }] }) }}
+    {% call combobox({ id: "dialog-clinic", label: "Clinic" }) %}
+      <li role="option">Riverside Health Centre</li>
+      <li role="option">Hillview Surgery</li>
+      <li role="option">Harbour Clinic</li>
+    {% endcall %}
+    <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="More actions" aria-controls="dialog-actions" command="toggle-popover" commandfor="dialog-actions" popovertarget="dialog-actions">More actions</button>
+    {% call dropdownMenu({ id: "dialog-actions", label: "More actions" }) %}
+      <div class="menu-item" role="menuitem" tabindex="-1" data-status="Added to calendar">Add to calendar</div>
+      <div class="menu-item" role="menuitem" tabindex="-1" data-status="Directions shown">Show directions</div>
+    {% endcall %}
+    <button type="button" class="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="dialog-help" command="toggle-popover" commandfor="dialog-help" popovertarget="dialog-help">Help with times</button>
+    {% call popover({ id: "dialog-help", label: "Help with times" }) %}<p>Morning times are kept for blood tests.</p>{% endcall %}
+    {{ button({ id: "dialog-save", text: "Save", attributes: { "aria-describedby": "dialog-save-tip" } }) }}
+    {{ tooltip({ id: "dialog-save-tip", text: "Saves the new time and clinic", trigger: "dialog-save", attributes: { popover: "manual", "aria-hidden": "true" } }) }}
+    {{ button({ text: "Close", attributes: { "data-close": "" } }) }}
+{% endcall %}
+{% call drawer({ label: "Change your appointment", side: "right" }) %}
+    <h2>Change your appointment</h2>
+    {{ select({ id: "drawer-time", label: "Time", options: [{ value: "09:00", text: "9:00" }, { value: "10:30", text: "10:30" }, { value: "14:00", text: "14:00" }] }) }}
+    {% call combobox({ id: "drawer-clinic", label: "Clinic" }) %}
+      <li role="option">Riverside Health Centre</li>
+      <li role="option">Hillview Surgery</li>
+      <li role="option">Harbour Clinic</li>
+    {% endcall %}
+    <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="More actions" aria-controls="drawer-actions" command="toggle-popover" commandfor="drawer-actions" popovertarget="drawer-actions">More actions</button>
+    {% call dropdownMenu({ id: "drawer-actions", label: "More actions" }) %}
+      <div class="menu-item" role="menuitem" tabindex="-1" data-status="Added to calendar">Add to calendar</div>
+      <div class="menu-item" role="menuitem" tabindex="-1" data-status="Directions shown">Show directions</div>
+    {% endcall %}
+    <button type="button" class="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer-help" command="toggle-popover" commandfor="drawer-help" popovertarget="drawer-help">Help with times</button>
+    {% call popover({ id: "drawer-help", label: "Help with times" }) %}<p>Morning times are kept for blood tests.</p>{% endcall %}
+    {{ button({ id: "drawer-save", text: "Save", attributes: { "aria-describedby": "drawer-save-tip" } }) }}
+    {{ tooltip({ id: "drawer-save-tip", text: "Saves the new time and clinic", trigger: "drawer-save", attributes: { popover: "manual", "aria-hidden": "true" } }) }}
+    {{ button({ text: "Close", attributes: { "data-close": "" } }) }}
+{% endcall %}
+
+<script type="module">
+  import { autoInit as comboboxes } from "/assets/js/headless/combobox/combobox.js";
+  import { autoInit as menus } from "/assets/js/headless/menu/menu.js";
+  import { autoInit as tooltips } from "/assets/js/headless/tooltip/tooltip-trigger.js";
+
+  const status = document.querySelector(".popups-in-a-modal-status");
+  const dialog = document.querySelector("dialog.dialog");
+  const drawer = document.querySelector("dialog.drawer");
+  document.getElementById("open-dialog").addEventListener("click", () => dialog.showModal());
+  document.getElementById("open-drawer").addEventListener("click", () => drawer.showModal());
+  comboboxes();
+  menus();
+  tooltips();
+
+  for (const modal of [dialog, drawer]) {
+    modal.querySelector("[data-close]").addEventListener("click", () => modal.close());
+
+    // The page filters the clinics and says which was chosen.
+    const root = modal.querySelector(".combobox");
+    const input = root.querySelector("input");
+    input.addEventListener("input", () => {
+      const query = input.value.toLowerCase();
+      for (const option of root.querySelectorAll('[role="option"]'))
+        option.hidden = !option.textContent.toLowerCase().includes(query);
+    });
+    root.addEventListener("combobox-select", (e) => {
+      status.textContent = `Clinic: ${e.detail.value}`;
+    });
+
+    // The browser opens and light-dismisses the menu and the popover; keep each trigger's aria-expanded in step.
+    const menu = modal.querySelector('[role="menu"]');
+    const menuButton = modal.querySelector(`[commandfor="${menu.id}"]`);
+    menu.addEventListener("toggle", (e) => {
+      const open = e.newState === "open";
+      menuButton.setAttribute("aria-expanded", String(open));
+      if (open) menu.querySelector('[role="menuitem"]')?.focus();
+    });
+    menu.addEventListener("click", (e) => {
+      const item = e.target.closest('[role="menuitem"]');
+      if (item) status.textContent = item.dataset.status;
+    });
+    const help = modal.querySelector("div.popover");
+    const helpButton = modal.querySelector(`[commandfor="${help.id}"]`);
+    help.addEventListener("toggle", (e) => {
+      helpButton.setAttribute("aria-expanded", String(e.newState === "open"));
+    });
+  }
+</script>
