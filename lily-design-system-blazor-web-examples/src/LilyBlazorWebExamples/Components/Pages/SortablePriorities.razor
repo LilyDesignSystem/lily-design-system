@@ -1,0 +1,61 @@
+@page "/sortable-priorities"
+<PageTitle>Put a list in order — Lily Blazor examples</PageTitle>
+
+@*
+    A list a person puts in order (tasks.md P77-T1 and P77-T2), ported from the SvelteKit reference. Each item has a
+    "Move up" and a "Move down" button, so nothing needs dragging (WCAG 2.5.7). The page owns the list and reorders it;
+    the item keeps focus on the pressed button, so pressing again keeps moving the same item. Because focus does not move,
+    a screen reader does not re-read the item's place: the polite status line says it, in the page's own words.
+    Each press is a round trip to the server, so a topic is moved by name: a second press that arrives before the render
+    would carry the old index. e2e/sortable-priorities.spec.ts checks it by keyboard alone.
+*@
+<h1>Put a list in order</h1>
+
+<p>
+    Put what you want to talk about in order, most important first. Each topic has a button to move it up and a button
+    to move it down. Focus stays on the button you press, so you can press it again.
+</p>
+
+@* data-interactive: set after the first interactive render, so a test can wait for the circuit before it presses. *@
+<div data-interactive="@(interactive ? "true" : null)">
+    <SortableList Label="What you want to talk about, most important first">
+        @for (var i = 0; i < topics.Count; i++)
+        {
+            var topic = topics[i];
+            <SortableListItem @key="topic"
+                              MoveUpLabel="@($"Move {topic} up")"
+                              MoveDownLabel="@($"Move {topic} down")"
+                              First="i == 0"
+                              Last="i == topics.Count - 1"
+                              OnMoveUp="() => Move(topic, -1)"
+                              OnMoveDown="() => Move(topic, 1)">
+                <span class="sortable-priorities-topic">@topic</span>
+            </SortableListItem>
+        }
+    </SortableList>
+
+    <p role="status" class="sortable-priorities-status">@status</p>
+</div>
+
+@code {
+    private readonly List<string> topics = ["My new tablets", "Trouble sleeping", "Blood test results", "Pain in my knee", "A letter for work"];
+    private string status = "";
+    private bool interactive;
+
+    private void Move(string topic, int by)
+    {
+        var from = topics.IndexOf(topic);
+        var to = from + by;
+        if (from < 0 || to < 0 || to >= topics.Count) return;
+        topics.RemoveAt(from);
+        topics.Insert(to, topic);
+        status = $"{topic} moved to position {to + 1} of {topics.Count}.";
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (!firstRender) return;
+        interactive = true;
+        StateHasChanged();
+    }
+}

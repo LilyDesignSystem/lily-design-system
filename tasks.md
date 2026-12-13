@@ -3878,7 +3878,15 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       .eleventy.js), with the same result in all three engines.
       Alpine has it too (`/sortable-priorities/`, the plugin's `lilySortableList`, the status set from its `move`
       event), in Chromium, the one engine that app runs; it fails there when the shared mover moves the pressed item.
-      Left: Solid (waits for the publish) and Blazor.
+      Blazor has it too, in all three engines, and it found two defects in WebKit, where Blazor Server applies the render
+      one round trip after the press. A keyed move dropped focus to `<body>` until SortableListItem's FocusAsync came
+      back, so a key pressed in between was lost. And a Space press, which clicks on keyup, lost its click when the render
+      moved the button mid-press. The new SortableList.razor.js fixes both in the browser: a MutationObserver puts focus
+      back on the pressed button straight after the batch, and a Space press that ends on its button with no click is
+      clicked once. The page moves a topic by name, and the Blazor and Angular docs now say to. 72 of 72 runs pass; 6 of
+      24 fail without the script and 4 of 24 without the Space part.
+      Left: Solid, which waits for the solid-headless 0.7.1 publish (its app installs 0.7.0 from npm, which has no
+      SortableList).
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

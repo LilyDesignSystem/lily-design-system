@@ -28,11 +28,16 @@ one item in a sortable list, with move up and move down buttons
         var index = i;
         <SortableListItem @key="items[index].Id" MoveUpLabel="@($"Move {items[index].Name} up")"
                           MoveDownLabel="@($"Move {items[index].Name} down")" First="@(index == 0)"
-                          Last="@(index == items.Count - 1)" OnMoveUp="() => Move(index, index - 1)"
-                          OnMoveDown="() => Move(index, index + 1)">@items[index].Name</SortableListItem>
+                          Last="@(index == items.Count - 1)" OnMoveUp="() => Move(items[index], -1)"
+                          OnMoveDown="() => Move(items[index], 1)">@items[index].Name</SortableListItem>
     }
 </SortableList>
 ```
+
+Move an item by what it is, finding its index when the handler runs, not by the index of the render the press came from:
+each press is a round trip to the server, so a second press can arrive before that render. SortableList.razor.js keeps
+focus on the pressed button straight after a render moves the list, and sends a Space press whose click the browser
+dropped because the render moved the button mid-press.
 
 ## Keyboard
 

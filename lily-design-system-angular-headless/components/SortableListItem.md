@@ -23,21 +23,25 @@ one item in a sortable list, with move up and move down buttons
 
 ```html
 <lily-sortable-list label="Your priorities, most important first">
-  @for (item of items; track item.id; let i = $index, isFirst = $first, isLast = $last) {
+  @for (item of items; track item.id; let isFirst = $first, isLast = $last) {
   <li
     lily-sortable-list-item
     [moveUpLabel]="'Move ' + item.name + ' up'"
     [moveDownLabel]="'Move ' + item.name + ' down'"
     [first]="isFirst"
     [last]="isLast"
-    (moveUp)="move(i, i - 1)"
-    (moveDown)="move(i, i + 1)"
+    (moveUp)="move(item, -1)"
+    (moveDown)="move(item, 1)"
   >
     {{ item.name }}
   </li>
   }
 </lily-sortable-list>
 ```
+
+Move an item by what it is (`move(item, -1)`, finding its index when the handler runs), not by the `$index` the template last
+rendered: zoneless Angular renders after the click, so a second press that comes first would carry the old index and move
+a different item.
 
 ## Keyboard
 
