@@ -272,15 +272,15 @@ accessibility_examples() {
     local app="$1"
     cd "$app"
     pnpm install --frozen-lockfile
-    pnpm exec playwright test e2e/accessibility.spec.ts
-    # Controls that were missing or dead and that axe could not see: the dialog page's delete button (P65-T19) and the file
-    # upload page's file list (P65-T25).
-    local spec
+    # Besides the axe sweep: controls that were missing or dead and that axe could not see, the dialog page's delete
+    # button (P65-T19) and the file upload page's file list (P65-T25). One Playwright launch for all of them, so one report
+    # holds every failure (tasks.md P72-T14). No --project: the two extra specs are not in the configs' crossEngineSpecs,
+    # so they still run in Chromium only, and `playwright test --list` matches the three launches it replaced.
+    local specs=(e2e/accessibility.spec.ts) spec
     for spec in e2e/dialog-flow.spec.ts e2e/file-upload-form.spec.ts; do
-        if [ -f "$spec" ]; then
-            pnpm exec playwright test "$spec" --project chromium
-        fi
+        if [ -f "$spec" ]; then specs+=("$spec"); fi
     done
+    pnpm exec playwright test "${specs[@]}"
 }
 
 job_accessibility_examples() {

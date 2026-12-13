@@ -3509,8 +3509,12 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       rule on one build, including a widget whose violation shows only when open.
 - [ ] **P72-T13 Shared pure-function tests in Node** (testing 6). Node for the 44 measured files, jsdom for DOM files. Verify:
       the same test ids, skips and covered branches with `FAST_CHECK_SEED`.
-- [ ] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one
+- [x] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one
       invocation in `bin/ci`. Verify: `playwright test --list` matches (774 cases), and one report holds every failure.
+      Done 2026-12-13: `accessibility_examples` in `bin/ci` passes the axe spec and the dialog and file-upload specs to one
+      `playwright test` with no `--project`; the two extra specs are not in `crossEngineSpecs`, so they stay Chromium-only.
+      `--list` is identical, case for case, to the three launches it replaces in all six apps: 816 cases (127, 129, 156, 163,
+      157, 84; the task's 774 predates newer specs). The Solid app's job passed locally (84 cases, one launch); not yet run in CI.
 - [x] **P72-T15 `bin/test` owns the five repeated checks; list C# projects once** (testing 5). Drop the repeats from
       `bin/ci --fast` and the verify job; `bin/check-package-metadata` finds `.csproj` files with `git ls-files`.
       Verify: the same 52 paths and diagnostics.
