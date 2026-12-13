@@ -3546,7 +3546,7 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       with unchanged titles, shards of 1,032 and 1,031 whose union is the full list. The 25 sweep tests pass in Chromium
       (3.5 min). Remaining: five CI runs compared with the single-job baseline (35 min 34 s in docs/ci-job-durations.md).
       Runs so far (2 of 5, 2026-12-13): bf4e8a4e0 shard 1 17 min 17 s, shard 2 16 min 9 s; cc2cdba98 shard 1 15 min 44 s,
-      shard 2 16 min 25 s; b7c29452b (the first all-green run) shard 1 11 min 40 s, shard 2 16 min 6 s. The shards passed
+      shard 2 16 min 25 s; b7c29452b (the first all-green run) shard 1 11 min 40 s, shard 2 16 min 6 s; 9436bf1fe shard 1 12 min 46 s, shard 2 15 min 17 s. The shards passed
       every time; consumer smoke (15 min 53 s) is now as long as the longer shard.
 - [ ] **P72-T17 Split consumer-smoke preparation by framework** (testing 7), once it finishes last. Verify: the same manifests,
       tarball contents and render results, one required smoke result.
@@ -3697,9 +3697,13 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       failing on an Angular hydration error or a dropped server element. Table parts, attribute components on the real
       `tr` or `td`, are hosted inside a table. All pass, and a server/browser branch in `Badge` fails it. Every catalog
       that server-renders now has both tests.
-- [ ] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
+- [x] **P75-T4 Overflow navigation without a layout shift.** Measure the layout shift of `navigation-menu` overflow mode on
       first load in the example apps; above 0.1, add a pre-paint measure or a one-line CSS first state. Verify: a Playwright
       test reads the `layout-shift` entries.
+      Done 2026-12-13: `e2e/overflow-navigation.spec.ts` in the SvelteKit app collects every `layout-shift` entry from the
+      start of the page (Chromium; the other engines report none). First load shifts 0.037 at 320px and 0.021 at 420px
+      (the content below moves up when the wrapped links collapse into More) and 0 at 1200px: below 0.1, so no pre-paint
+      measure is added; the test fails if a change takes it to 0.1.
 - [ ] **P75-T5 One shared live region.** Audit components that render their own `aria-live` or `role="status"` and can sit
       inside a `tool-bar`, `tab-bar` or `menu`; where one can, offer a shared announcer in `shared/` with consumer text.
       Verify: axe `aria-required-children` passes with each inside a `tool-bar` and a `menu`.

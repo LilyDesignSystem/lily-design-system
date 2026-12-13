@@ -172,6 +172,49 @@ test("overflow navigation: labels that grow in a list of the same width move int
     expect(errors).toEqual([]);
 });
 
+// Layout shift on first load (tasks.md P75-T4). Every `layout-shift` entry from the start of the page is collected by
+// an init script, then summed as Cumulative Layout Shift does (shifts after user input excluded). Chromium only: Firefox
+// and WebKit do not report layout-shift entries. Measured 2026-12-13: 0.037 at 320px and 0.021 at 420px (the paragraph
+// and footer below move up once the wrapped links collapse into More), 0 at 1200px; below 0.1, so no pre-paint fix.
+for (const width of [320, 420, 1200]) {
+    test(`overflow navigation: first load shifts the layout by less than 0.1 at ${width}px`, async ({
+        page,
+        browserName,
+    }) => {
+        test.skip(browserName !== "chromium", "layout-shift entries are Chromium only");
+        await page.addInitScript(() => {
+            const w = window as unknown as { __shifts: { value: number; sources: string[] }[] };
+            w.__shifts = [];
+            new PerformanceObserver((list) => {
+                for (const entry of list.getEntries() as unknown as {
+                    value: number;
+                    hadRecentInput: boolean;
+                    sources?: { node?: Node | null }[];
+                }[]) {
+                    if (entry.hadRecentInput) continue;
+                    w.__shifts.push({
+                        value: entry.value,
+                        sources: (entry.sources ?? []).map((s) =>
+                            s.node instanceof Element ? s.node.className || s.node.tagName : "",
+                        ),
+                    });
+                }
+            }).observe({ type: "layout-shift", buffered: true });
+        });
+        await page.setViewportSize({ width, height: 800 });
+        await gotoSettled(page);
+        await page.waitForTimeout(500);
+        const shifts = await page.evaluate(
+            () =>
+                (window as unknown as { __shifts: { value: number; sources: string[] }[] })
+                    .__shifts,
+        );
+        const total = shifts.reduce((sum, s) => sum + s.value, 0);
+        console.log(`layout shift at ${width}px: ${total.toFixed(4)}`, JSON.stringify(shifts));
+        expect(total, JSON.stringify(shifts)).toBeLessThan(0.1);
+    });
+}
+
 test.describe("overflow navigation: no JavaScript", () => {
     test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
     test("at 320px the links wrap with no horizontal overflow", async ({ page }) => {
