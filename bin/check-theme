@@ -122,7 +122,7 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
 
 Exits non-zero listing every violation. Wired into bin/test.
 
-`bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
+`bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
 for each theme it computes the WCAG 2 contrast ratio of every declared
 text/background token pair (base content on the three base surfaces, each
 `-content` colour on its fill, and `--lily-error-text` on the page) and
@@ -392,6 +392,10 @@ NON_TEXT_PAIRS = [
     ("field border", "--lily-border-strong", "--color-base-100", ("--color-base-100", "--color-base-200")),
     ("value fill", "--color-primary", None, ("--color-base-100", "--color-base-200", "--color-base-300")),
 ]
+# Muted text (captions, help text, placeholders; tasks.md P82-T1): every theme writes --lily-text-muted as
+# --color-base-content at 70% over transparent, so it is composited over each base surface it sits on and judged
+# as text, at 4.5:1. The light and dark themes are gated; the rest are reported.
+MUTED_PAIRS = [("--lily-text-muted", s) for s in ("--color-base-100", "--color-base-200", "--color-base-300")]
 # The themes the contrast gate holds to AA text and a 3:1 focus ring; the rest are the user's choice.
 GATED_THEMES = {"light.css", "dark.css"}
 
@@ -539,12 +543,12 @@ def luminance(oklch):
 
 def contrast_report() -> int:
     files = sorted(glob.glob(os.path.join(TOP, "themes", "*.css")))
-    below_aaa = below_aa = unparsed = focus_below = non_text_below = 0
+    below_aaa = below_aa = unparsed = focus_below = non_text_below = muted_below = 0
     # Only the light and dark themes must pass (spec/theme, "Light and dark must pass"). Every other theme is one a
     # person chooses, so it is reported and never gated.
     gated_failures = []
     for f in files:
-        before = (below_aa, unparsed, focus_below, non_text_below)
+        before = (below_aa, unparsed, focus_below, non_text_below, muted_below)
         css = strip_comments(open(f).read())
         tokens = {}
         for name, value in re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", css):
@@ -598,7 +602,15 @@ def contrast_report() -> int:
                     f"  EDGE {ratio:5.2f}:1  {colour} ({what}) against {', '.join(beside)}: "
                     "below 3:1 for a non-text boundary or fill"
                 )
-        if os.path.basename(f) in GATED_THEMES and (below_aa, unparsed, focus_below, non_text_below) != before:
+        for fg, bg in MUTED_PAIRS:
+            ratio = non_text_ratio(tokens, fg, bg, (bg,))
+            if ratio is None:
+                muted_below += 1
+                lines.append(f"  ?      {fg} on {bg}: colour not parsed (muted text)")
+            elif ratio < AA:
+                muted_below += 1
+                lines.append(f"  MUTED {ratio:5.2f}:1  {fg} on {bg}: muted text below 4.5:1")
+        if os.path.basename(f) in GATED_THEMES and (below_aa, unparsed, focus_below, non_text_below, muted_below) != before:
             gated_failures.append(os.path.basename(f))
         if lines:
             print(os.path.basename(f))
@@ -611,6 +623,7 @@ def contrast_report() -> int:
         f"{below_aaa} below AAA (7:1), of which {below_aa} below AA (4.5:1); {unparsed} not parsed. "
         f"Focus ring: {focus_below} of {len(files) * len(FOCUS_PAIRS)} pairs below 3:1. "
         f"Field border and value fill: {non_text_below} of {len(files) * len(NON_TEXT_PAIRS)} below 3:1. "
+        f"Muted text: {muted_below} of {len(files) * len(MUTED_PAIRS)} below 4.5:1. "
         + (
             ("Gate (light and dark only): " + ("FAILED in " + ", ".join(gated_failures) if gate_failed else "OK") + ".")
             if gate

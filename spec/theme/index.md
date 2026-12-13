@@ -31,7 +31,10 @@ It explicitly does **not** cover: the example apps' full stylesheets (see [examp
   against the three base surfaces. `--lily-border-strong` is translucent, so the check composites it over the field's fill
   first, as a browser does. It found the border below 3:1 in 60 of the 65 themes (light was 2.37:1); the shared formula
   went from 40% to 60% of `--color-base-content`, which leaves 5 themes below, reported. 18 themes have a primary fill
-  below 3:1 against a base surface, also reported. Not checked: the unchecked `checkbox` and `radio` border (drawn by the
+  below 3:1 against a base surface, also reported. Since 2026-12-13 (tasks.md P82-T1, from the CresoEdit lessons) it also
+  measures muted text: `--lily-text-muted` is `--color-base-content` at 70% over transparent in every theme, so it is
+  composited over each of the three base surfaces and held to 4.5:1. Light and dark pass (gated); 15 themes have at least
+  one surface below, the lowest `retro` at 3.23:1, reported. A planted 40% in `light` fails the gate. Not checked: the unchecked `checkbox` and `radio` border (drawn by the
   browser from `accent-color`), the `switch-button` thumb (the consumer's) and a track against the page. Every other theme (a public-sector look, a brand, a playful palette) is one a person chooses for
   themselves, so it may have pairs below AA: the check reports them, and `docs/theme-contrast.md` lists them, so the
   person can choose knowingly, but it never fails the build. A theme meant as an accessible default must pass as light

@@ -4245,10 +4245,15 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
 From [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md), in priority order. Nothing built yet. Ideas only: CresoEdit
 is GPL-3.0-or-later, so no code, theme values or names are copied.
 
-- [ ] **P82-T1 Muted text in the contrast gate.** `bin/check-theme --contrast` measures each theme's muted text: `--color-base-content`
+- [x] **P82-T1 Muted text in the contrast gate.** `bin/check-theme --contrast` measures each theme's muted text: `--color-base-content`
       mixed toward each of the three base surfaces, as the themes build it. The `light` and `dark` themes are gated at 4.5:1, and the other
       themes are reported. CresoEdit's themes pass body text but fail comments in 15 of 19 and line numbers in 18 of 19.
       Verify: the gate fails when a test fixture mixes muted text too light.
+      Done 2026-12-13: `MUTED_PAIRS` in `bin/check-theme` composites `--lily-text-muted` (base content at 70% over
+      transparent, the same in all 65 themes) over base-100, -200 and -300 and holds it to 4.5:1. Light and dark pass; 29 of
+      195 pairs in 15 other themes are below, reported (lowest: retro 3.23:1, valentine 3.29:1, silk 3.44:1). No fixture
+      directory exists for the checker, so the bite is a planted change, as for its other rules: `light` at 40% fails the
+      gate (exit 1) and passes again restored.
 - [ ] **P82-T2 Unused means free.** Add a rule to [spec/headless](spec/headless/index.md): a closed popup, a hidden tooltip, a
       collapsed panel or a paused autoplay keeps no timers, intervals, observers or document-level listeners. Audit the
       components that have timers or document listeners (`combobox` `statusDelay`, `tooltip`, `toast`,
