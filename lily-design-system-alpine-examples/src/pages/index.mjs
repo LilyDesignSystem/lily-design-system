@@ -15,6 +15,12 @@ export const PAGES = [
         description: "One destination list as a sidebar, a folded rail and a mobile drawer",
     },
     {
+        slug: "popups-in-a-modal",
+        title: "Popups inside a modal",
+        description:
+            "A select, combobox, menu, popover and tooltip inside a dialog and a drawer; Escape closes the popup first",
+    },
+    {
         slug: "sortable-priorities",
         title: "Put a list in order",
         description: "A sortable list moved with buttons, focus kept, each move announced",

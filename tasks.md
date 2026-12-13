@@ -3821,7 +3821,7 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
       The React (Next) app has the page and spec too (14 checks pass in Chromium); with the Escape fix taken out of its
-      Dialog the popover check fails. Left: the date-time picker, and the page in Solid and Alpine.
+      Dialog the popover check fails. Left: the date-time picker, and the page in Solid.
       The Vue (Nuxt) app has it too (14 checks pass). It found that P76-T4a had missed Vue's own Dialog: its Escape
       keydown handler closed the dialog along with the popover (Drawer, Sheet, FileDialog and SlideOutDrawer were
       fixed). Fixed in `Dialog.vue`; `popup-escape.test.ts` now covers Dialog and fails without the fix. The other
@@ -3844,6 +3844,8 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Nunjucks has it too, from the catalog's macros with no Escape handler of its own: the browser closes an open
       popover="auto" first and fires no `cancel`, so the modal stays open (14 checks, 70 runs pass; a page handler that
       closes on any Escape keydown fails them). The app now copies `combobox/combobox.js`.
+      Alpine has it too, from the plugin's components (14 checks, 140 runs pass). Building it found the Alpine popover and
+      menu Escape bug above; without that fix the menu checks fail every time.
 - [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
@@ -3865,6 +3867,12 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       P76-T4 in Vue), and HTML's dialog, drawer and sheet snippets closed on any Escape keydown. They now inline the
       check; `components/popup-escape.test.js` covers all six HTML modals, and the dialog case fails without it. Nunjucks
       and Alpine have no keydown handler on their modals (checked).
+      A second gap, found by Alpine's /popups-in-a-modal: a popup that closes itself on Escape must also mark the key
+      handled. Alpine's lilyPopover and its menus (dropdown-menu, split-button, action-group, context-menu) closed
+      without `preventDefault()`; the hide reaches the browser before the dialog's own Escape check, so the dialog
+      found no open popup and closed too: always for the menus, about one Escape in seven for the popover. Both now
+      call `preventDefault()`, and the shared popover tests check it. Open: check the other catalogs' self-closing
+      popups for the same pattern.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a
