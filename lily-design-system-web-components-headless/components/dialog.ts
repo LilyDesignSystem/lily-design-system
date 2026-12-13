@@ -22,7 +22,7 @@
 //   - components/dialog/index.md (canonical contract)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
-import { ModalDialogState } from "../lib/modal-dialog.js";
+import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 
 const HANDLED = new Set(["open", "label", "modal"]);
 
@@ -79,7 +79,12 @@ export class Dialog extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            popupTakesEscape(event.currentTarget as Element)
+        )
+            return;
         event.preventDefault();
         this.#close();
     };

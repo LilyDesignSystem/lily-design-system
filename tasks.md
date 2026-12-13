@@ -3797,8 +3797,9 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       `components/popup-escape.test.tsx` fails 6 of 12 without it; suite 3550 passed). Vue and Solid done: Vue's four
       keydown handlers (Drawer, Sheet, FileDialog, SlideOutDrawer; its Dialog closes on the native `cancel` only, which the
       browser does not fire for an Escape that closes a popover) with the helper in `dialog.ts`, test fails 5 of 10
-      without it, suite 3958; Solid's five with the helper in `Dialog.tsx`, fails 6 of 12, suite 3507. Left: Angular, Web
-      Components, Blazor, Nunjucks, HTML, Alpine.
+      without it, suite 3958; Solid's five with the helper in `Dialog.tsx`, fails 6 of 12, suite 3507. Angular and Web Components done: Angular's three keydown
+      handlers (Dialog, Drawer, Sheet; FileDialog and SlideOutDrawer close on `cancel` only), helper in `Dialog.ts`, test
+      fails 4 of 8 without it, suite 3093; Web Components' five, helper in `lib/modal-dialog.ts`, fails 6 of 12, suite 4336. Left: Blazor, Nunjucks, HTML, Alpine.
 - [x] **P76-T5 Usage examples name only components their catalog has.** Done 2026-12-11. `bin/generate-examples`
       did not check. Every app it serves (Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks, HTML) has all 674
       components, and Web Components, the one catalog with gaps, has no generated examples, so the live risk was a

@@ -108,7 +108,11 @@ export class Dialog implements OnInit {
     }
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             this.open.set(false);
         }
@@ -123,4 +127,21 @@ export class Dialog implements OnInit {
             host.getAttribute("aria-labelledby"),
         );
     }
+}
+
+/**
+ * Whether an open popover inside the dialog takes this Escape (tasks.md P76-T4a). A popover="auto" popup inside a modal,
+ * such as a dropdown menu or a popover, is closed by the browser on Escape; the dialog's own Escape handler must then
+ * leave the dialog open, so the first Escape closes the popup and only a second one closes the dialog. Where the
+ * browser has no Popover API (jsdom) nothing can be popover-open, and `:popover-open` does not parse.
+ */
+export function popupTakesEscape(dialog: Element): boolean {
+    for (const popup of dialog.querySelectorAll("[popover]")) {
+        try {
+            if (popup.matches(":popover-open")) return true;
+        } catch {
+            return false;
+        }
+    }
+    return false;
 }

@@ -7,7 +7,7 @@ import {
     model,
     OnInit,
 } from "@angular/core";
-import { ModalDialog } from "./Dialog";
+import { ModalDialog, popupTakesEscape } from "./Dialog";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -51,7 +51,11 @@ export class Drawer implements OnInit {
     readonly className = input<string>("");
 
     protected onKeydown(event: KeyboardEvent): void {
-        if (event.key === "Escape" && !event.defaultPrevented) {
+        if (
+            event.key === "Escape" &&
+            !event.defaultPrevented &&
+            !popupTakesEscape(event.currentTarget as Element)
+        ) {
             event.preventDefault();
             this.open.set(false);
         }

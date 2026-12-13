@@ -21,7 +21,7 @@
 //   - components/slide-out-drawer/index.md (canonical contract)
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
-import { ModalDialogState } from "../lib/modal-dialog.js";
+import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["open", "label"]);
@@ -81,7 +81,12 @@ export class SlideOutDrawer extends HTMLElement {
     }
 
     #onKeydown = (event: KeyboardEvent): void => {
-        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (
+            event.key !== "Escape" ||
+            event.defaultPrevented ||
+            popupTakesEscape(event.currentTarget as Element)
+        )
+            return;
         event.preventDefault();
         this.#dismiss();
     };
