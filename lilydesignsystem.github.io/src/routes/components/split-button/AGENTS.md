@@ -34,6 +34,9 @@
 - Enter / Space on primary: fires onPrimaryClick
 - Enter / Space on trigger: toggles the menu (and fires onMenuToggle)
 - Escape and a click outside close the menu (the browser's popover light dismiss)
+- Choosing a `role="menuitem"` in the menu (a click, or Enter / Space through the consumer's menu) closes it and
+  returns focus to the trigger; a disabled item (`aria-disabled="true"`) and a submenu's parent (`aria-controls`)
+  leave it open (APG menu button; tasks.md P75-T2b: Svelte, Blazor and Alpine so far)
 
 ## Props
 

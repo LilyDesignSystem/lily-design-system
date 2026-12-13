@@ -23,7 +23,8 @@
     "Tab: focus primary, then trigger",
     "Enter / Space on primary: fires onPrimaryClick",
     "Enter / Space on trigger: toggles the menu (and fires onMenuToggle)",
-    "Escape and a click outside close the menu (the browser's popover light dismiss)"
+    "Escape and a click outside close the menu (the browser's popover light dismiss)",
+    "Choosing a `role=\"menuitem\"` in the menu (a click, or Enter / Space through the consumer's menu) closes it and"
   ],
   "props": [
     "`label`: string (required) -- aria-label for the group",

@@ -3699,7 +3699,8 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       (`Popover.razor.js`, `menu: true`) and Alpine (`lilyDropdownMenu`) already close it. Do Svelte, React, Vue, Solid,
       Angular, Web Components, Nunjucks and HTML the same way: a click on a `role="menuitem"` that is not
       `aria-disabled="true"` and has no submenu closes the popover and returns focus to the trigger (WebKit does not
-      hand it back itself). Verify: a test per catalog that fails without the fix.
+      hand it back itself). Verify: a test per catalog that fails without the fix. Svelte done 2026-12-13
+      (`SplitButton/choose.test.ts`, 2 of 4 fail without; suite 3634, coverage at its floor).
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's
