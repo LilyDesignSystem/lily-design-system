@@ -1,6 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 import { E2E_HOST, e2ePort, e2eURL } from "./e2e-port";
 
+// Fewer Firefox workers when bin/ci finds the machine busy (tasks.md P74-T3). Applied with .map() so each project stays on
+// one line, as bin/generate-browser-support and bin/generate-core read them.
+const busy = <P extends { name: string }>(project: P): P =>
+    project.name === "firefox" && process.env.LILY_CI_FIREFOX_WORKERS
+        ? { ...project, workers: Number(process.env.LILY_CI_FIREFOX_WORKERS) }
+        : project;
+
 const port = e2ePort();
 
 // Specs that also run in Firefox and WebKit (P18-T1).
@@ -25,17 +32,9 @@ export default defineConfig({
     // `npx playwright test --project=firefox`.
     projects: [
         { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-        {
-            name: "firefox",
-            use: { ...devices["Desktop Firefox"] },
-            testMatch: crossEngineSpecs,
-            // Fewer Firefox workers when bin/ci finds the machine busy (tasks.md P74-T3).
-            ...(process.env.LILY_CI_FIREFOX_WORKERS
-                ? { workers: Number(process.env.LILY_CI_FIREFOX_WORKERS) }
-                : {}),
-        },
+        { name: "firefox", use: { ...devices["Desktop Firefox"] }, testMatch: crossEngineSpecs },
         { name: "webkit", use: { ...devices["Desktop Safari"] }, testMatch: crossEngineSpecs },
-    ],
+    ].map(busy),
     webServer: {
         // The `pages/*.html` files reference `../assets/css/nhs.css` (one
         // level above `pages/`). `pages/assets` is a symlink to `../assets`
