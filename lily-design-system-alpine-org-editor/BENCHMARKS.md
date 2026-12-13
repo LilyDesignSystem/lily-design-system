@@ -38,6 +38,20 @@ rows, the critical path of 1,000 tasks, type-ahead over 5,000 options, and data-
 data-grid render benchmark. On the 2026-11-19 Apple M4 Max baseline, virtualizing 10,000 rows took about 18 ms while
 drawing 1,000 rows in full took about 890 ms. These machine-local comparisons do not run in CI.
 
+### Scrolling the data grid
+
+`bin/benchmark --suite scroll` scrolls the Svelte data grid in Chromium, 40 pixels per animation frame for 150 frames,
+and times the frames: drawn in full from 1,000 to 32,000 rows, and virtualized (`virtualize`) at 10,000 and 100,000
+rows, each at full speed and with the CPU slowed four times (Chromium's throttling, nearer a mid-range phone). A frame
+longer than 25 ms counts as dropped. The baseline, `lily-design-system-svelte-data-grid/scroll-benchmark-baseline.json`,
+holds the mean frame interval.
+
+On the 2026-12-13 baseline (Apple M4 Max, headless Chromium, four runs) no frame was dropped at full speed up to 32,000
+rows, bar one run's 0.7% at 24,000. With the CPU slowed four times, scrolling starts to drop frames at about **16,000 to
+24,000 rows drawn in full**: under 1% at 16,000 in one run of four, 2 to 4% at 24,000 and about 7% at 32,000. Virtualized,
+no frame was dropped at 100,000 rows. So virtualize a grid past about 10,000 rows. This measures a programmatic scroll of
+a plain grid; cells with rich content, a slower device or another browser will drop frames sooner.
+
 ### Package size
 
 For current packed and unpacked byte counts across all 196 npm packages, see the

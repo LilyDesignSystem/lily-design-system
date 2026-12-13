@@ -8,6 +8,10 @@
 //   render  lily-design-system-svelte-data-grid/DataGrid.render.bench.ts: the data grid component itself, mounted,
 //           sorted and given new rows, 1,000 rows drawn in full and 10,000 virtualized, in jsdom. About 35 seconds.
 //           Baseline: lily-design-system-svelte-data-grid/render-benchmark-baseline.json.
+//   scroll  lily-design-system-svelte-data-grid/e2e/scroll-benchmark.spec.ts: the data grid scrolled one step per frame
+//           in Chromium (Playwright), drawn in full up to 32,000 rows and virtualized up to 100,000, at full speed and
+//           with the CPU slowed four times; the mean frame interval and the share of dropped frames (tasks.md P75-T8).
+//           About 90 seconds. Baseline: lily-design-system-svelte-data-grid/scroll-benchmark-baseline.json.
 //
 // Timings depend on the machine, so the check is loose: it fails only when a case takes more than --tolerance times its
 // baseline (default 2). A baseline is only comparable on the machine that wrote it, which the file records.
@@ -28,6 +32,14 @@ import { fileURLToPath } from "node:url";
 
 const top = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+// The data grid imports the headless catalog's built dist/ (its vite alias).
+const buildHeadless = () => {
+    const headless = join(top, "lily-design-system-svelte-headless");
+    if (!existsSync(join(headless, "dist", "index.js"))) {
+        execFileSync("node", ["build.mjs"], { cwd: headless, stdio: "inherit" });
+    }
+};
+
 const SUITES = {
     shared: {
         dir: join(top, "shared"),
@@ -38,15 +50,40 @@ const SUITES = {
     render: {
         dir: join(top, "lily-design-system-svelte-data-grid"),
         report: "reports/render-benchmark.json",
-        baseline: join(top, "lily-design-system-svelte-data-grid", "render-benchmark-baseline.json"),
+        baseline: join(
+            top,
+            "lily-design-system-svelte-data-grid",
+            "render-benchmark-baseline.json",
+        ),
         needs: "tinybench",
-        // The grid imports the headless catalog's built dist/ (its vite alias).
-        before: () => {
-            const headless = join(top, "lily-design-system-svelte-headless");
-            if (!existsSync(join(headless, "dist", "index.js"))) {
-                execFileSync("node", ["build.mjs"], { cwd: headless, stdio: "inherit" });
-            }
-        },
+        before: buildHeadless,
+    },
+    scroll: {
+        dir: join(top, "lily-design-system-svelte-data-grid"),
+        report: "reports/scroll-benchmark.json",
+        baseline: join(
+            top,
+            "lily-design-system-svelte-data-grid",
+            "scroll-benchmark-baseline.json",
+        ),
+        needs: "@playwright/test",
+        before: buildHeadless,
+        run: (dir) =>
+            execFileSync(
+                "npx",
+                [
+                    "playwright",
+                    "test",
+                    "e2e/scroll-benchmark.spec.ts",
+                    "--project=chromium",
+                    "--workers=1",
+                ],
+                {
+                    cwd: dir,
+                    env: { ...process.env, LILY_SCROLL_BENCH: "1" },
+                    stdio: ["ignore", "ignore", "inherit"],
+                },
+            ),
     },
 };
 
@@ -68,21 +105,31 @@ let failed = false;
 for (const name of chosen) {
     const suite = SUITES[name];
     if (!existsSync(join(suite.dir, "node_modules", suite.needs))) {
-        execFileSync("pnpm", ["install", "--frozen-lockfile"], { cwd: suite.dir, stdio: "inherit" });
+        execFileSync("pnpm", ["install", "--frozen-lockfile"], {
+            cwd: suite.dir,
+            stdio: "inherit",
+        });
     }
     suite.before?.();
-    execFileSync("npx", ["vitest", "run", "--config", "vitest.bench.config.ts"], {
-        cwd: suite.dir,
-        stdio: ["ignore", "ignore", "inherit"],
-    });
+    if (suite.run) suite.run(suite.dir);
+    else
+        execFileSync("npx", ["vitest", "run", "--config", "vitest.bench.config.ts"], {
+            cwd: suite.dir,
+            stdio: ["ignore", "ignore", "inherit"],
+        });
     const results = JSON.parse(readFileSync(join(suite.dir, suite.report), "utf8"));
     const baseline = existsSync(suite.baseline)
         ? JSON.parse(readFileSync(suite.baseline, "utf8"))
         : { cases: {} };
 
     console.log(`\n== ${name}`);
-    console.log("case".padEnd(64), "mean ms".padStart(10), "baseline".padStart(10), "ratio".padStart(7));
-    for (const [caseName, { mean }] of Object.entries(results)) {
+    console.log(
+        "case".padEnd(64),
+        "mean ms".padStart(10),
+        "baseline".padStart(10),
+        "ratio".padStart(7),
+    );
+    for (const [caseName, { mean, dropped }] of Object.entries(results)) {
         const was = baseline.cases[caseName];
         const ratio = was ? mean / was : undefined;
         const slow = ratio !== undefined && ratio > tolerance;
@@ -93,6 +140,7 @@ for (const name of chosen) {
             ms(was).padStart(10),
             (ratio === undefined ? "-" : ratio.toFixed(2)).padStart(7),
             slow ? "  SLOWER" : "",
+            dropped === undefined ? "" : `  ${(dropped * 100).toFixed(1)}% of frames dropped`,
         );
     }
     if (baseline.machine && baseline.machine !== machine) {
@@ -102,7 +150,10 @@ for (const name of chosen) {
     }
     if (update) {
         const cases = Object.fromEntries(
-            Object.entries(results).map(([caseName, { mean }]) => [caseName, Number(mean.toPrecision(4))]),
+            Object.entries(results).map(([caseName, { mean }]) => [
+                caseName,
+                Number(mean.toPrecision(4)),
+            ]),
         );
         writeFileSync(suite.baseline, JSON.stringify({ machine, cases }, null, 2) + "\n");
         console.log(`bin/benchmark: ${name} baseline written (${Object.keys(cases).length} cases)`);
@@ -112,7 +163,9 @@ for (const name of chosen) {
 if (update) {
     // written above
 } else if (failed) {
-    console.error(`bin/benchmark: FAILED -- a case takes more than ${tolerance} times its baseline`);
+    console.error(
+        `bin/benchmark: FAILED -- a case takes more than ${tolerance} times its baseline`,
+    );
     process.exit(1);
 } else {
     console.log("bin/benchmark: OK");

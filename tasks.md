@@ -3776,8 +3776,12 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       resting heart rate); `e2e/chart-points.spec.ts` checks nothing focusable in the graphic, one tab stop, the arrows,
       Home and End, the ringed point following, and axe; it fails with the key handler removed. The page is in the app's
       accessibility and responsive sweeps. Left: the screen-reader pass (needs people).
-- [ ] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
+- [x] **P75-T8 Scrolling benchmark for `data-grid`.** Record in `BENCHMARKS.md` the row count at which scrolling drops
       frames; add a frame-pacing scenario with a committed baseline when row virtualization is added.
+      Done 2026-12-13: `bin/benchmark --suite scroll` (Playwright, Chromium,
+      `lily-design-system-svelte-data-grid/e2e/scroll-benchmark.spec.ts`, skipped unless `LILY_SCROLL_BENCH` is set) with
+      `scroll-benchmark-baseline.json`. Drawn in full, frames start to drop at 16,000 to 24,000 rows with the CPU slowed
+      four times (none to 32,000 at full speed); virtualized, none at 100,000. Recorded in `BENCHMARKS.md`.
 
 ## Phase 76 — Lessons from human-kit design (2026-12-10)
 
