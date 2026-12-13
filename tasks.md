@@ -4260,10 +4260,18 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       `timeout-dialog`, `carousel`, `dropdown-menu`, `context-menu`). Verify: a test per web catalog spies on
       `setTimeout`, `setInterval` and `document.addEventListener` while each audited component is closed, and finds none
       outstanding.
-- [ ] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
+- [x] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
       stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
       telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,
       or a `<link>` insertion the table does not list.
+      Done 2026-12-13: `docs/network-requests.md` says Lily sends no telemetry and lists the one request shipped code makes:
+      the theme picker's managed `<link rel="stylesheet">` to the app's own `themesUrl`, in nine web catalogs. It also
+      says what is not a request (packs come through the app's bundler, exports are `blob:` downloads, links and media
+      are the app's URLs, Swift and Kotlin make none) and that the example apps use no CDN, font service or analytics.
+      `bin/check-network-requests` (in `bin/test`) scans shipped source, without tests, examples or comments, for fetch,
+      XHR, beacons, sockets, `import()` of a URL or a computed path, a created `<link>` or `<script>`, `new Image()` and
+      native HTTP clients, and fails on one the page does not list or on a stale row. Bites: a `fetch` added to the
+      Svelte locale picker, or the page removed.
 - [x] **P82-T4 Tool permission request recipe.** Add a recipe on `tool-call`: the request names the action and its target in
       consumer text, with Allow and Deny buttons. Focus moves to the request when it appears, the answer is announced once,
       and a timeout never approves it. Verify: a Playwright spec in the SvelteKit app, by keyboard, with axe.

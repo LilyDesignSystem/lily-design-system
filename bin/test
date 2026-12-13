@@ -426,6 +426,11 @@ implemented_everywhere_or_err
     || check_err "a package README or index.md imports a path or name its package does not export; run bin/check-readme-imports"
 "$top/bin/check-recipes" >"$CHECKLOG" 2>&1 \
     || check_err "a recipe is not a sound composition of catalog components; run bin/check-recipes"
+
+# Every request that shipped code makes is listed in docs/network-requests.md, which says Lily sends no telemetry
+# (tasks.md P82-T3).
+"$top/bin/check-network-requests" >"$CHECKLOG" 2>&1 \
+    || check_err "shipped code makes a request docs/network-requests.md does not list, or a row is stale; run bin/check-network-requests"
 "$top/bin/check-theme-references" --offline >"$CHECKLOG" 2>&1 \
     || check_err "themes/references.tsv or themes/identity-changes.tsv is malformed; run bin/check-theme-references --offline"
 "$top/bin/generate-theme-tokens" --check >"$CHECKLOG" 2>&1 \

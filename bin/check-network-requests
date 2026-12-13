@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""bin/check-network-requests — every request that shipped code makes is listed (tasks.md P82-T3).
+
+docs/network-requests.md lists each request: what it is, where it goes, when, and how to turn it off. Its table's
+last column names, in backticks, the source files allowed to make it, each as `kind glob` (for example
+`link lily-design-system-*-theme-picker/ThemePicker.svelte`). This check scans the source that ships in the
+component, helper and shared packages (no tests, examples, stories, build output or comments) for code that reaches the
+network, and fails when:
+
+  * a match is not covered by a row of the table (new code that makes a request nobody listed);
+  * a row's `kind glob` matches no source any more (a stale row);
+  * the page is missing, or does not say that Lily sends no telemetry.
+
+Kinds: fetch, xhr, beacon, websocket, eventsource, import-url (import() of a URL or a computed specifier), link
+(a created <link>), script (a created <script>), image (new Image()), http-client (C# HttpClient, Swift URLSession,
+Kotlin HttpURLConnection or OkHttp).
+
+  bin/check-network-requests          check
+  bin/check-network-requests --list   print every match with its kind
+"""
+
+import fnmatch
+import os
+import re
+import sys
+from pathlib import Path
+
+top = Path(__file__).resolve().parent.parent
+page = top / "docs" / "network-requests.md"
+
+KINDS = [
+    ("fetch", re.compile(r"(?<![\w.])fetch\s*\(")),
+    ("xhr", re.compile(r"\bXMLHttpRequest\b")),
+    ("beacon", re.compile(r"\bsendBeacon\s*\(")),
+    ("websocket", re.compile(r"\bnew\s+WebSocket\b")),
+    ("eventsource", re.compile(r"\bnew\s+EventSource\b")),
+    ("import-url", re.compile(r"\bimport\s*\(\s*(?:[\"'`]https?:|[^\"'`\s)])")),
+    ("link", re.compile(r"createElement\s*\(\s*[\"']link[\"']\s*\)")),
+    ("script", re.compile(r"createElement\s*\(\s*[\"']script[\"']\s*\)")),
+    ("image", re.compile(r"\bnew\s+Image\s*\(")),
+    ("http-client", re.compile(r"\b(?:new\s+HttpClient|URLSession|HttpURLConnection|OkHttpClient)\b")),
+]
+EXTENSIONS = {".ts", ".js", ".mjs", ".svelte", ".vue", ".tsx", ".jsx", ".razor", ".cs", ".njk", ".html", ".swift", ".kt"}
+SKIP_DIRS = {"node_modules", "dist", "build", "obj", "bin", "examples", "e2e", "tests", "test", "__tests__", ".svelte-kit",
+             "androidTest", "storybook-static", ".storybook", "docs", "spec", "AGENTS", "Tests", "UITests"}
+SKIP_FILE = re.compile(r"(\.test\.|\.spec\.|\.stories\.|Tests?\.cs$|Tests?\.swift$|Test\.kt$|\.d\.ts$|vite\.config|vitest|playwright\.config|build\.js$)")
+COMMENT = re.compile(r"^\s*(//|\*|/\*|#|<!--)")
+
+
+def shipped_roots():
+    for d in sorted(top.iterdir()):
+        if not d.is_dir():
+            continue
+        name = d.name
+        if name == "shared" or (name.startswith("lily-design-system-") and not name.endswith(("-examples", "-skill"))
+                                and "github.io" not in name):
+            yield d
+
+
+def sources():
+    for root in shipped_roots():
+        for here, dirs, files in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+            for f in files:
+                p = Path(here) / f
+                if p.suffix in EXTENSIONS and not SKIP_FILE.search(f):
+                    yield p.relative_to(top)
+
+
+def matches():
+    found = []
+    for rel in sources():
+        try:
+            text = (top / rel).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            if COMMENT.match(line):
+                continue
+            for kind, rx in KINDS:
+                if rx.search(line):
+                    found.append((kind, rel.as_posix(), n, line.strip()[:120]))
+    return found
+
+
+def rows():
+    if not page.exists():
+        return None, []
+    allowed = []
+    for line in page.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or line.startswith("| ---") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        for entry in re.findall(r"`([a-z-]+) ([^`]+)`", cells[-1]):
+            if entry[0] in dict(KINDS):
+                allowed.append(entry)
+    return page.read_text(encoding="utf-8"), allowed
+
+
+def main():
+    found = matches()
+    if "--list" in sys.argv:
+        for kind, path, n, line in found:
+            print(f"{kind}\t{path}:{n}\t{line}")
+        return 0
+    text, allowed = rows()
+    errors = []
+    if text is None:
+        errors.append(f"{page.relative_to(top)} is missing")
+    else:
+        if "Lily sends no telemetry" not in text:
+            errors.append(f"{page.relative_to(top)} does not say \"Lily sends no telemetry\"")
+        for kind, path, n, line in found:
+            if not any(kind == k and fnmatch.fnmatch(path, g) for k, g in allowed):
+                errors.append(f"{path}:{n}: makes a request ({kind}) that {page.relative_to(top)} does not list: {line}")
+        for k, g in allowed:
+            if not any(kind == k and fnmatch.fnmatch(path, g) for kind, path, _, _ in found):
+                errors.append(f"{page.relative_to(top)}: `{k} {g}` matches no source any more")
+    for e in errors:
+        print(f"Error: {e}", file=sys.stderr)
+    if errors:
+        return 1
+    print(f"check-network-requests: OK ({len(found)} requests in shipped source, all listed)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
