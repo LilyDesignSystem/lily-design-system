@@ -10,14 +10,16 @@
 
     The context menu is opened from a right-click on the region below (the
     consumer's contextmenu handler sets Open); positioning at the pointer is
-    left to CSS, as the component documents.
+    left to CSS, as the component documents. Choosing Duplicate or Copy, by
+    Enter, Space or a click, writes it to the "Chosen" line and closes the menu
+    (tasks.md P75-T2a).
 *@
 
 <h1>Menu popovers</h1>
 
 <DropdownMenu Label="Record actions" @bind-Open="_dropdownOpen" data-testid="dropdown">
     <div role="menuitem" tabindex="-1">Edit</div>
-    <div role="menuitem" tabindex="-1">Duplicate</div>
+    <div role="menuitem" tabindex="-1" @onclick='() => _chosen = "Duplicate"'>Duplicate</div>
     <div role="menuitem" tabindex="-1">Delete</div>
 </DropdownMenu>
 <p data-testid="dropdown-state">Dropdown open: @(_dropdownOpen ? "yes" : "no")</p>
@@ -27,14 +29,16 @@
 </div>
 <ContextMenu Label="Text actions" @bind-Open="_contextOpen" data-testid="context">
     <div role="menuitem" tabindex="-1">Cut</div>
-    <div role="menuitem" tabindex="-1">Copy</div>
+    <div role="menuitem" tabindex="-1" @onclick='() => _chosen = "Copy"'>Copy</div>
     <div role="menuitem" tabindex="-1">Paste</div>
 </ContextMenu>
 <p data-testid="context-state">Context menu open: @(_contextOpen ? "yes" : "no")</p>
+<p data-testid="chosen">Chosen: @_chosen</p>
 
 @code {
     private bool _dropdownOpen;
     private bool _contextOpen;
+    private string _chosen = "";
 
     private void OpenContextMenu() => _contextOpen = true;
 }

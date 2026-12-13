@@ -10,6 +10,8 @@ import { test, expect } from "@playwright/test";
 //     item takes focus; ArrowDown wraps, Home and End jump; Escape closes it and the bound Open follows;
 //   - a click outside light-dismisses it;
 //   - the context menu opens from Open (a right-click), focuses its first item, and Escape writes Open back.
+//   - Enter and Space on a focused item activate it and close the menu, focus going back to the dropdown's trigger, and a
+//     click on an item closes the menu (tasks.md P75-T2a; the items are role="menuitem" elements, not buttons).
 // What is NOT asserted: positioning (consumer CSS).
 
 const route = "/demos/menu-popover";
@@ -70,5 +72,39 @@ test.describe("menu popovers (Blazor)", () => {
         await page.keyboard.press("Escape");
         await expect(state).toHaveText("Context menu open: no");
         expect(await menu.evaluate((m) => m.matches(":popover-open"))).toBe(false);
+    });
+
+    test("choosing an item: Enter, Space and a click activate it and close the menu (P75-T2a)", async ({
+        page,
+    }) => {
+        await page.goto(route);
+        const trigger = page.getByTestId("dropdown").locator("button");
+        const state = page.getByTestId("dropdown-state");
+        const chosen = page.getByTestId("chosen");
+        await expect(async () => {
+            await trigger.click();
+            await expect(state).toHaveText("Dropdown open: yes", { timeout: 1000 });
+        }).toPass({ timeout: 20_000 });
+        await expect.poll(() => focusedText(page)).toBe("Edit");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        await expect(chosen).toHaveText("Chosen: Duplicate");
+        await expect(state).toHaveText("Dropdown open: no");
+        await expect(trigger).toBeFocused();
+
+        const target = page.getByTestId("context-target");
+        const cstate = page.getByTestId("context-state");
+        await target.click({ button: "right" });
+        await expect(cstate).toHaveText("Context menu open: yes");
+        await expect.poll(() => focusedText(page)).toBe("Cut");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press(" ");
+        await expect(chosen).toHaveText("Chosen: Copy");
+        await expect(cstate).toHaveText("Context menu open: no");
+
+        await trigger.click();
+        await expect(state).toHaveText("Dropdown open: yes");
+        await page.getByTestId("dropdown").getByText("Duplicate").click();
+        await expect(state).toHaveText("Dropdown open: no");
     });
 });

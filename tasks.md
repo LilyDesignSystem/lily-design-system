@@ -3685,8 +3685,9 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       open. Svelte fixed 2026-12-13 (APG menu button: Enter or Space clicks the focused item; a click on an item closes the
       menu, and the browser returns focus to the opener; `DropdownMenu/menu-activation.test.ts` fails 6 of 6 without it).
       React, Vue and Solid fixed the same day (`menu-activation` test in each fails 6 of 6 without the fix; suites 3556,
-      3964, 3513). Angular and Web Components too (fail 6 of 6 without; suites 3099, 4342). Left: Blazor,
-      Nunjucks, HTML and Alpine, and `menu-bar`,
+      3964, 3513). Angular and Web Components too (fail 6 of 6 without; suites 3099, 4342). Blazor in
+      `Popover.razor.js`, which also moves focus to the trigger because WebKit does not (blazor-web-examples
+      `menu-popover.spec.ts`: 3 of 9 fail without). Left: Nunjucks, HTML and Alpine, and `menu-bar`,
       `menu` and `split-button` in each. Verify: a test per catalog that fails without the fix.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:

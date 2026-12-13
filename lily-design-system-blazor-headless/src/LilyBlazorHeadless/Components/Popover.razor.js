@@ -14,8 +14,9 @@
 // `options.menu` (DropdownMenu, SplitButton, ActionGroup, ContextMenu; tasks.md
 // P18-T11) adds the WAI-ARIA APG menu focus code the platform has no
 // equivalent for: opening focuses the first [role="menuitem"], ArrowDown /
-// ArrowUp move between the items (wrapping), Home / End jump; and, in the
-// fallback only, Escape closes and returns focus to the trigger.
+// ArrowUp move between the items (wrapping), Home / End jump, Enter and Space
+// activate the focused item and a chosen item closes the menu (P75-T2a); and, in
+// the fallback only, Escape closes and returns focus to the trigger.
 
 function supported(node) {
     return typeof node.showPopover === "function" && typeof node.hidePopover === "function";
@@ -63,7 +64,13 @@ export function attach(node, dotnet, open, trigger, options) {
         else if (event.key === "ArrowUp") next = index > 0 ? index - 1 : list.length - 1;
         else if (event.key === "Home") next = 0;
         else if (event.key === "End") next = list.length - 1;
-        else if (event.key === "Escape" && !supported(node) && !node.hidden) {
+        else if ((event.key === "Enter" || event.key === " ") && index !== -1) {
+            // APG menu button: Enter and Space activate the focused item, which is a role="menuitem" element and not a
+            // button, so the key does nothing by itself; the click closes the menu below (tasks.md P75-T2a).
+            event.preventDefault();
+            list[index].click();
+            return;
+        } else if (event.key === "Escape" && !supported(node) && !node.hidden) {
             event.preventDefault();
             sync(node, false);
             opened(false);
@@ -73,7 +80,19 @@ export function attach(node, dotnet, open, trigger, options) {
         event.preventDefault();
         list[next]?.focus();
     };
+    // A chosen item closes the menu, by pointer or key, and focus goes back to the trigger (tasks.md P75-T2a). WebKit
+    // does not hand focus back when script hides a popover, so it is moved here. With the Popover API the toggle event
+    // reports the change; the fallback reports it here.
+    const onMenuClick = (event) => {
+        const item = event.target.closest("[role='menuitem']");
+        if (!item || item.getAttribute("aria-disabled") === "true") return;
+        const hadFocus = node.contains(document.activeElement);
+        sync(node, false);
+        if (!supported(node)) opened(false);
+        if (hadFocus) trigger?.focus();
+    };
     if (menu) node.addEventListener("keydown", onKeydown);
+    if (menu) node.addEventListener("click", onMenuClick);
     if (trigger) trigger.addEventListener("click", onClick);
     sync(node, open);
     return {
@@ -85,6 +104,7 @@ export function attach(node, dotnet, open, trigger, options) {
         dispose() {
             node.removeEventListener("toggle", onToggle);
             node.removeEventListener("keydown", onKeydown);
+            node.removeEventListener("click", onMenuClick);
             if (trigger) trigger.removeEventListener("click", onClick);
         },
     };
