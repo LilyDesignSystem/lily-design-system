@@ -4208,3 +4208,38 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       integer index, when several people edit a board. Verify: the line in all ten READMEs.
       Done 2026-12-12: a "Storing the order of cards" section in all ten kanban-board READMEs. The Alpine board reports
       only moves between columns (`lily:move`), so its note says the key is for an order the app keeps itself.
+
+## Phase 82 — Lessons from CresoEdit (2026-12-13)
+
+From [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md), in priority order. Nothing built yet. Ideas only: CresoEdit
+is GPL-3.0-or-later, so no code, theme values or names are copied.
+
+- [ ] **P82-T1 Muted text in the contrast gate.** `bin/check-theme --contrast` measures each theme's muted text: `--color-base-content`
+      mixed toward each of the three base surfaces, as the themes build it. The `light` and `dark` themes are gated at 4.5:1, and the other
+      themes are reported. CresoEdit's themes pass body text but fail comments in 15 of 19 and line numbers in 18 of 19.
+      Verify: the gate fails when a test fixture mixes muted text too light.
+- [ ] **P82-T2 Unused means free.** Add a rule to [spec/headless](spec/headless/index.md): a closed popup, a hidden tooltip, a
+      collapsed panel or a paused autoplay keeps no timers, intervals, observers or document-level listeners. Audit the
+      components that have timers or document listeners (`combobox` `statusDelay`, `tooltip`, `toast`,
+      `timeout-dialog`, `carousel`, `dropdown-menu`, `context-menu`). Verify: a test per web catalog spies on
+      `setTimeout`, `setInterval` and `document.addEventListener` while each audited component is closed, and finds none
+      outstanding.
+- [ ] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
+      stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
+      telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,
+      or a `<link>` insertion the table does not list.
+- [ ] **P82-T4 Tool permission request recipe.** Add a recipe on `tool-call`: the request names the action and its target in
+      consumer text, with Allow and Deny buttons. Focus moves to the request when it appears, the answer is announced once,
+      and a timeout never approves it. Verify: a Playwright spec in the SvelteKit app, by keyboard, with axe.
+- [ ] **P82-T5 Changed files recipe.** Add a recipe for the files an agent reply changed: a list with each file's counts as text
+      from a consumer template ("12 lines added, 3 removed"), colour as decoration only, and one undo per reply. Verify: a
+      spec reads the counts by accessible name with colours turned off.
+- [ ] **P82-T6 Scoped command palette recipe.** Add a `command` recipe with consumer-supplied prefixes (for example `>` for
+      commands, `@` for symbols, `:` for a line). The active scope is announced politely and the listbox is relabelled.
+      Verify: a spec types each prefix and reads the scope and the list's name.
+- [ ] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
+      words, a `role="timer"` that is not live, and revoke per device with `device-record-list`. Scheduled message:
+      `chat-composer` with `date-time-picker`, the time zone shown and never assumed. Verify: one spec each, with axe.
+- [ ] **P82-T8 Several shortcuts for one action.** Document in `kbd-shortcut` how to show alternatives: separate
+      `kbd-shortcut`s joined by consumer text ("or"), never one element that names both. Verify: the docs example in
+      every port's `kbd-shortcut` page.

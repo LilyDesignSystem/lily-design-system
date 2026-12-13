@@ -155,6 +155,9 @@ Shanghainese
 solidjs
 stephcraft
 Nastaliq
+Creso
+cresoedit
+GPUI
 # Web/CSS/tooling terms not in the base dictionaries
 # Mobile (Apple, Android) terms, 2026-11-22
 autocapitalization

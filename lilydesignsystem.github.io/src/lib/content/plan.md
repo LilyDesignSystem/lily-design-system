@@ -768,6 +768,31 @@ Tasks: [tasks.md](tasks.md#phase-81--lessons-from-svelte-board-2026-12-11).
 
 Status (2026-12-11): researched; nothing built.
 
+## Phase 82 — Lessons from CresoEdit (2026-12-13)
+
+A review of CresoEdit, a GPL Rust/GPUI code editor that puts nine coding-agent CLIs in one chat interface. It is an
+application, so the lessons are rules and patterns, not components. The rules:
+
+- **Unused means free:** a closed component keeps no timers or listeners.
+- **A table of every network connection**, beside a plain "no telemetry" statement.
+- **Muted text in the contrast gate.** Its own themes pass body text but fail comments and line numbers in most themes,
+  which shows where themes slip.
+
+The patterns are agent-interface recipes on Lily's existing components: changed files, a tool permission request, a
+scheduled message, a pairing code, and a command palette scoped by prefix.
+
+Declined:
+
+- native rendering, as its documentation says nothing on accessibility;
+- capturing desktop shortcuts;
+- a file-size ratchet;
+- copying anything, as its licence is GPL-3.0-or-later.
+
+Findings: [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md). Tasks:
+[tasks.md](tasks.md#phase-82--lessons-from-cresoedit-2026-12-13).
+
+Status (2026-12-13): researched; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
