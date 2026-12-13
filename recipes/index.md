@@ -57,6 +57,7 @@ tags: [form, required]
 | [card/whole-card-link](card/whole-card-link.html)                                 | The whole card as one link, with a button that keeps its own target      |
 | [form/complete-form](form/complete-form.html)                                     | An error summary linking to the field in error, and a submit button      |
 | [line-chart/points-on-the-table](line-chart/points-on-the-table.html)             | A chart stepped through on its data table, the point ringed              |
+| [sortable-list/drag](sortable-list/drag.html)                                     | Dragging by a handle on top of the move buttons, with its limits         |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

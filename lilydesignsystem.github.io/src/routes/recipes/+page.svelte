@@ -860,4 +860,111 @@
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="sortable-list-drag">
+        <h2 id="sortable-list-drag">Sortable list: drag as well as the buttons</h2>
+        <p>Uses <a href="/components/sortable-list/">sortable-list</a>, <a href="/components/sortable-list-item/">sortable-list-item</a>. Tags: sortable, drag, pointer, keyboard. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Sortable list: drag as well as the buttons markup"><code>&lt;!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
+     focus and work from the keyboard, and the polite status line below says where an item went, once per move, as it
+     does for a button press. The handle is for a pointer only, so it is aria-hidden and not focusable; give it a target
+     of at least 24 by 24 CSS pixels (WCAG 2.5.8).
+
+     The consumer&#x27;s script, with Pointer Events (one code path for mouse, pen and touch):
+       pointerdown on a handle: note the item and its index, call handle.setPointerCapture(event.pointerId), and set
+         data-dragging=&quot;true&quot; on the item for the consumer&#x27;s CSS.
+       pointermove: move the item with a transform by the pointer&#x27;s offset, and work out the target index from the
+         other items&#x27; midpoints (getBoundingClientRect, read again on every move, since the list may have scrolled).
+       pointerup: move the li to the target index, the same way the buttons do (in HTML, Web Components, Nunjucks and
+         Alpine the list&#x27;s &quot;move&quot; event fires; in a framework, reorder the list), clear the transform and
+         data-dragging, and announce the new place once.
+       pointercancel, or Escape while dragging: put the item back where it started and announce nothing.
+
+     Limits to handle in the consumer&#x27;s code and CSS:
+       Stacking contexts: a dragged item with a transform can pass under a later sibling or an ancestor with its own
+         z-index, transform or opacity; give the dragged item position: relative and a z-index above its list, and keep
+         the list itself out of a clipping ancestor (overflow: hidden) while dragging.
+       Touch: set touch-action: none on the handle only, never on the whole item or list, so a swipe elsewhere still
+         scrolls the page; a long press on the handle can open the platform&#x27;s text selection or context menu, so
+         prevent the contextmenu event on the handle and set user-select: none on it.
+       A scrolling ancestor: pointer capture does not scroll. Near the top or bottom edge of the scroll container,
+         scroll it a little on each pointermove (scrollBy), and recompute the target index after it scrolls.
+       Reduced motion: under prefers-reduced-motion: reduce, move the item without an animated settle.
+
+     Example: /sortable-priorities in the SvelteKit app has the buttons and status; this recipe adds the handle. --&gt;
+&lt;ol
+  class=&quot;sortable-list&quot;
+  aria-label=&quot;Your priorities, most important first&quot;
+&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Sleep
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Sleep up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Sleep down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Walking
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Walking up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Walking down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Medication on time
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Medication on time up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Medication on time down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;p
+  class=&quot;sortable-list-status&quot;
+  role=&quot;status&quot;
+  aria-live=&quot;polite&quot;
+&gt;&lt;/p&gt;
+</code></pre>
+    </article>
 </section>

@@ -67,7 +67,9 @@ announcement = movedTemplate
 ## Known limitations
 
 - Not yet checked with a screen reader.
-- No dragging: a consumer can add pointer dragging on top, as long as the buttons stay.
+- No dragging: a consumer can add pointer dragging on top, as long as the buttons stay. The recipe
+  `recipes/sortable-list/drag.html` shows how, with Pointer Events, and lists the limits (stacking contexts, a long press
+  on touch, a scrolling ancestor).
 - The new position is not announced by the component; pair it with `status` and say it in the consumer's language (WCAG 4.1.3).
 - Without `moveFirstLabel` and `moveLastLabel`, moving an item to the top of a long list takes a press per place; give both for a long list.
 

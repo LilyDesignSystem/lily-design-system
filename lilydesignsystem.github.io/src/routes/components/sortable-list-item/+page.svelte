@@ -107,5 +107,9 @@
       <li><code>children</code>: slot (required) -- the item's content</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;li&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Sortable list: drag as well as the buttons</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

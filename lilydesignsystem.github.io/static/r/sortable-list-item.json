@@ -47,5 +47,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/sortable-list-item/",
   "markdown": "https://lilydesignsystem.com/components/sortable-list-item.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sortable-list-item/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/sortable-list-item/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Sortable list: drag as well as the buttons",
+      "path": "recipes/sortable-list/drag.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html"
+    }
+  ]
 }

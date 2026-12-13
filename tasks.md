@@ -3883,9 +3883,13 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       in each item) and `e2e/appointment-questions.spec.ts`: typing and Home/arrow keys stay in the field; after a remove
       focus goes to the next Remove button, the new last one, then "Add a question" (the spec fails with the focus step
       removed). The rule is the "Controls inside an item" section of the item's AGENTS.md.
-- [ ] **P77-T5 A dragging recipe that keeps the buttons.** `recipes/sortable-list/drag.html` with Pointer Events, the
+- [x] **P77-T5 A dragging recipe that keeps the buttons.** `recipes/sortable-list/drag.html` with Pointer Events, the
       buttons and the status kept, and the limits (stacking contexts, long press on touch, the scrolling ancestor) listed.
       Verify: `bin/check-recipes`.
+      Done 2026-12-13: a handle (`sortable-list-item-handle`, `aria-hidden`, pointer only) on each item beside the
+      buttons, the pointer steps and Escape to cancel in the comment, and the four limits (reduced motion as well).
+      `bin/check-recipes` (21 recipes) also now matches a class to the exact slug or the longest prefix, so
+      `sortable-list-item` is no longer taken for a sub-class of `sortable-list`.
 - [ ] **P77-T6 Screen-reader pass (needs people).** VoiceOver on macOS and iOS and NVDA on Windows: position read on each
       item, button names, aria-disabled ends, the status after a move. Record results in both `AGENTS.md` files; lift
       "experimental" only after they pass.

@@ -115,7 +115,10 @@ def check(path):
         classes = (attrs.get("class") or "").split()
         if classes:
             first = classes[0]
-            owner_slug = next((s for s in listed if first == s or first.startswith(s + "-")), None)
+            # An exact slug first, then the longest prefix: sortable-list-item is its own component, not a
+            # sub-class of sortable-list.
+            owner_slug = first if first in listed else max(
+                (s for s in listed if first.startswith(s + "-")), key=len, default=None)
             if owner_slug is None:
                 errors.append(f"{where}: <{tag} class=\"{first}\"> is not a listed component or a sub-class of one")
             elif first == owner_slug:
