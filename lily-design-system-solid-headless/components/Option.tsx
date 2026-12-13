@@ -10,7 +10,7 @@
 //   value — string, required. The option value submitted with the form.
 //   selected — boolean, default false. Whether this option is pre-selected.
 //   disabled — boolean, default false. Whether this option is disabled.
-//   children — ReactNode, required. The option label text content.
+//   children — JSX.Element, required. The option label text content.
 //   ...restProps — additional HTML attributes spread onto the <option>.
 //
 // Syntax:

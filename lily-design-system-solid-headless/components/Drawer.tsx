@@ -11,7 +11,7 @@
 //   open — boolean, default false. Whether the drawer is visible; bindable.
 //   label — string, required. Accessible name for the drawer.
 //   side — "left" | "right" | "top" | "bottom", default "left". Edge the drawer enters from.
-//   children — ReactNode, required. Drawer content.
+//   children — JSX.Element, required. Drawer content.
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
 // Syntax:

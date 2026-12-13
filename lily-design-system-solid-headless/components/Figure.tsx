@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the figure content.
-//   children — ReactNode, required. The figure visualization content.
+//   children — JSX.Element, required. The figure visualization content.
 //   ...restProps — additional HTML attributes spread onto the <figure> element.
 //
 // Syntax:

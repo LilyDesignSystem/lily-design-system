@@ -11,7 +11,7 @@
 //   editing — boolean, default false. Whether the form is in edit mode; bindable.
 //   onSubmit — (event: Event) => void, default undefined. Callback when the form is submitted.
 //   onCancel — () => void, default undefined. Callback when editing is cancelled.
-//   children — ReactNode, required. Form content (inputs, buttons, etc.).
+//   children — JSX.Element, required. Form content (inputs, buttons, etc.).
 //   ...restProps — additional HTML attributes spread onto the <form> element.
 //
 // Syntax:

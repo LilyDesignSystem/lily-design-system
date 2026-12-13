@@ -5,7 +5,7 @@
 // Inspired by the USWDS Banner component. Renders an <aside> containing a
 // header with the headline text and a toggle <button>, plus a details panel
 // that is shown or hidden based on the `expanded` prop. The panel id is
-// generated with React's useId() so the toggle's aria-controls reference
+// generated with Solid's createUniqueId() so the toggle's aria-controls reference
 // is stable across renders.
 //
 // Props:
@@ -16,7 +16,7 @@
 //   defaultExpanded — boolean, default false. Whether an uncontrolled banner starts open.
 //   expandLabel  — string, REQUIRED. Toggle button text (e.g., "Here's how you know").
 //   onToggle     — (expanded: boolean) => void, optional. Called with the new state when the toggle is pressed.
-//   children     — ReactNode, optional. Details panel content.
+//   children     — JSX.Element, optional. Details panel content.
 //   ...restProps — additional HTML attributes spread onto the <aside>.
 //
 // Syntax:

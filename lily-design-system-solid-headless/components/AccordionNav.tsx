@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label.
-//   children — ReactNode, required. AccordionList element.
+//   children — JSX.Element, required. AccordionList element.
 //   ...restProps — additional HTML attributes spread onto the <nav>.
 //
 // Syntax:

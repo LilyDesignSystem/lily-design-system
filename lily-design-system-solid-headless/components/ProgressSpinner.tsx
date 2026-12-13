@@ -10,7 +10,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the loading state via aria-label.
-//   children — ReactNode, optional. Content rendered inside (e.g., "Loading..." text).
+//   children — JSX.Element, optional. Content rendered inside (e.g., "Loading..." text).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

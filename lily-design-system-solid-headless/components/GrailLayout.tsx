@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Layout section elements to render.
+//   children — JSX.Element, required. Layout section elements to render.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

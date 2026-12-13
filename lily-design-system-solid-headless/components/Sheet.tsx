@@ -10,7 +10,7 @@
 //   label — string, required. Accessible label for the sheet dialog via aria-label.
 //   open — boolean, default false. Whether the sheet is visible; controlled via open + onChange.
 //   side — "left" | "right" | "top" | "bottom", default "right". Which edge the sheet appears from.
-//   children — ReactNode, required. Content to render inside the sheet.
+//   children — JSX.Element, required. Content to render inside the sheet.
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
 // Syntax:

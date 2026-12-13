@@ -10,7 +10,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Optional accessible name via aria-label.
-//   children — ReactNode, required. The warning content to display.
+//   children — JSX.Element, required. The warning content to display.
 //   ...restProps — additional HTML attributes spread onto the <aside>.
 //
 // Syntax:

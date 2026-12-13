@@ -50,7 +50,7 @@
 // References:
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
-import React, { useId, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 
 import { usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
@@ -91,6 +91,11 @@ export default function ContextMenu({
     // showPopover() in the top layer; Escape and light dismiss come from the browser and are reported through
     // onChange. Positioning at the pointer stays the consumer's CSS.
     usePopoverState(menuRef, open, onChange);
+
+    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    useEffect(() => {
+        if (open) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+    }, [open]);
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onMenuClick(event: React.MouseEvent) {

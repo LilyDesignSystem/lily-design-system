@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the sparkline data via aria-label.
-//   children — ReactNode, required. The visualization content (SVG, canvas, etc.).
+//   children — JSX.Element, required. The visualization content (SVG, canvas, etc.).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

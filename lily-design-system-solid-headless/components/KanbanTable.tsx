@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the board via aria-label.
 //   caption — string, optional. Visible caption text displayed above the table.
-//   children — ReactNode, required. KanbanTableHead, KanbanTableBody, KanbanTableFoot elements.
+//   children — JSX.Element, required. KanbanTableHead, KanbanTableBody, KanbanTableFoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:

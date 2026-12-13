@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   legend — string, required. Text for the <legend> element describing the group.
 //   disabled — boolean, default false. Whether all controls in the fieldset are disabled.
-//   children — ReactNode, required. Grouped form controls.
+//   children — JSX.Element, required. Grouped form controls.
 //   ...restProps — additional HTML attributes spread onto the <fieldset> element.
 //
 // Syntax:

@@ -5,7 +5,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, optional. Spoken form, read instead of the visible key.
-//   children — ReactNode, required. Component content.
+//   children — JSX.Element, required. Component content.
 //   ...restProps — additional HTML attributes spread onto the <kbd>.
 //
 // Accessibility:

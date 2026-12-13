@@ -11,7 +11,7 @@
 //   selectedCountLabel  — string, REQUIRED. Pre-formatted count display (e.g., "3 selected").
 //   clearSelectionLabel — string, optional. aria-label for the clear-selection button.
 //   onClearSelection    — () => void, optional. Clear-selection click handler.
-//   children            — ReactNode, optional. Action buttons inside the toolbar.
+//   children            — JSX.Element, optional. Action buttons inside the toolbar.
 //   ...restProps        — additional HTML attributes spread onto the root <div>.
 //
 // Behavior:

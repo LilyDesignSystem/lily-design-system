@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the table content.
 //   caption — string, optional. Visible caption text displayed above the table.
-//   children — ReactNode, required. DataTableHead, DataTableBody, DataTableFoot elements.
+//   children — JSX.Element, required. DataTableHead, DataTableBody, DataTableFoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:

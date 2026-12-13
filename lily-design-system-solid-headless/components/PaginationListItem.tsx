@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Item content, typically a link or button.
+//   children — JSX.Element, required. Item content, typically a link or button.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

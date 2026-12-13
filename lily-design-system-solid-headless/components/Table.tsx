@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the table via aria-label.
-//   children — ReactNode, required. Table content including thead, tbody, tfoot, etc.
+//   children — JSX.Element, required. Table content including thead, tbody, tfoot, etc.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:

@@ -8,8 +8,8 @@
 //   class    — string, optional. CSS class name.
 //   title        — string, REQUIRED. Statistic label/heading.
 //   value        — string, REQUIRED. Pre-formatted value text.
-//   prefix       — ReactNode, optional. Element before the value.
-//   suffix       — ReactNode, optional. Element after the value.
+//   prefix       — JSX.Element, optional. Element before the value.
+//   suffix       — JSX.Element, optional. Element after the value.
 //   label        — string, optional. aria-label override (defaults to "{title}: {value}").
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
@@ -26,7 +26,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - Required string props are non-optional in the interface
-//   - prefix and suffix are ReactNode props (named slots in other frameworks)
+//   - prefix and suffix are JSX.Element props (named slots in other frameworks)
 //
 // References:
 //   - Ant Design Statistic: https://ant.design/components/statistic

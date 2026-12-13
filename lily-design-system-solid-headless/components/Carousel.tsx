@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the carousel region.
-//   children — ReactNode, required. Slide content to render inside the carousel container.
+//   children — JSX.Element, required. Slide content to render inside the carousel container.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

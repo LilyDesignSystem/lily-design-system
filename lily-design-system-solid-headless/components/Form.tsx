@@ -10,7 +10,7 @@
 //   label — string, required. Accessible name for the form via aria-label.
 //   onSubmit — function, default undefined. Callback receiving FormEvent (default already prevented).
 //   onReset — function, default undefined. Callback receiving Event on form reset.
-//   children — ReactNode, required. Form content (inputs, buttons, etc.).
+//   children — JSX.Element, required. Form content (inputs, buttons, etc.).
 //   ...restProps — additional HTML attributes spread onto the form element.
 //
 // Syntax:

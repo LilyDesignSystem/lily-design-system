@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, required. Accessible name describing the comparison.
-//   children — ReactNode, required. The two items being compared.
+//   children — JSX.Element, required. The two items being compared.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

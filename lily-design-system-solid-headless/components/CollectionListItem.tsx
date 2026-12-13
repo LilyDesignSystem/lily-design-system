@@ -15,7 +15,7 @@
 //   imageAlt    — string, optional. Image alt text.
 //   href        — string, optional. When provided, heading is wrapped in <a>.
 //   label       — string, optional. aria-label override.
-//   children    — ReactNode, optional. Additional content rendered after defaults.
+//   children    — JSX.Element, optional. Additional content rendered after defaults.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

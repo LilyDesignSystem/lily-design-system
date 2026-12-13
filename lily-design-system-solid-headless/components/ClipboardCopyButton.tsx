@@ -12,7 +12,7 @@
 //   label — string, required. Accessible label for the copy button via aria-label.
 //   onSuccess — () => void, default undefined. Callback invoked after a successful copy.
 //   onError — (error: unknown) => void, default undefined. Callback invoked if the copy fails.
-//   children — ReactNode, default undefined. Optional custom button content.
+//   children — JSX.Element, default undefined. Optional custom button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

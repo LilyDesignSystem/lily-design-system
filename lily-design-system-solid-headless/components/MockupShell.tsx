@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible name.
-//   children — ReactNode, required. The content rendered inside the device frame.
+//   children — JSX.Element, required. The content rendered inside the device frame.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Keyboard:

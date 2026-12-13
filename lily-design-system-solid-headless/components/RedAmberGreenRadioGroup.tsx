@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the radio group via aria-label.
-//   children — ReactNode, required. Radio button elements to render inside the fieldset.
+//   children — JSX.Element, required. Radio button elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
 // Syntax:

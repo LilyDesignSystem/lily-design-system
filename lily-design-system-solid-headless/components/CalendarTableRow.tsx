@@ -6,7 +6,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. CalendarTableTD cells for each day in the row.
+//   children — JSX.Element, required. CalendarTableTD cells for each day in the row.
 //   ...restProps — additional HTML attributes spread onto the <tr>.
 //
 // Syntax:

@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Content to display inside the inset text block.
+//   children — JSX.Element, required. Content to display inside the inset text block.
 //   ...restProps — additional HTML attributes spread onto the container div.
 //
 // Syntax:

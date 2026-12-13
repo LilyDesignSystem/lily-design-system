@@ -9,7 +9,7 @@
 //   colSpan — number, optional. Number of columns this header cell spans.
 //   rowSpan — number, optional. Number of rows this header cell spans.
 //   scope — "col" | "row" | "colgroup" | "rowgroup", default "col". Header scope.
-//   children — ReactNode, optional. Header cell content.
+//   children — JSX.Element, optional. Header cell content.
 //   ...restProps — additional HTML attributes spread onto the <th>.
 //
 // Syntax:

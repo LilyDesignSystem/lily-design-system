@@ -12,7 +12,7 @@
 //   open      — boolean, default false. Whether the overlay is visible.
 //   label     — string, optional. aria-label.
 //   onClick   — (event: MouseEvent) => void, optional. Click handler (typically backdrop-close).
-//   children  — ReactNode, optional. Overlay content.
+//   children  — JSX.Element, optional. Overlay content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

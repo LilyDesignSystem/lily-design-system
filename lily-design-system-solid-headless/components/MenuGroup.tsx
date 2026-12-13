@@ -5,7 +5,7 @@
 // Props:
 //   class     — string, optional. CSS class name.
 //   label         — string, REQUIRED. Section heading text (also used as aria-label).
-//   children      — ReactNode, optional. The menu items.
+//   children      — JSX.Element, optional. The menu items.
 //   ...restProps  — additional HTML attributes spread onto the root <div>.
 //
 // Behavior:

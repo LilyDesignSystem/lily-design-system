@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   maxWidth  — string, default "1200px". Max width CSS value.
-//   children  — ReactNode, required. Content to display inside the container.
+//   children  — JSX.Element, required. Content to display inside the container.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

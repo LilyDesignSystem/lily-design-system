@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the region via aria-label.
 //   direction — "both" | "horizontal" | "vertical", default "both". Which directions resizing is allowed.
-//   children — ReactNode, required. Content to render inside the container.
+//   children — JSX.Element, required. Content to render inside the container.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

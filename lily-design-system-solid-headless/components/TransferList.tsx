@@ -10,9 +10,9 @@
 //   label        — string, REQUIRED. aria-label for the group.
 //   sourceLabel  — string, REQUIRED. aria-label for the source section.
 //   targetLabel  — string, REQUIRED. aria-label for the target section.
-//   source       — ReactNode, REQUIRED. Source list content.
-//   target       — ReactNode, REQUIRED. Target list content.
-//   actions      — ReactNode, optional. Action buttons between the two lists.
+//   source       — JSX.Element, REQUIRED. Source list content.
+//   target       — JSX.Element, REQUIRED. Target list content.
+//   actions      — JSX.Element, optional. Action buttons between the two lists.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:
@@ -39,7 +39,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles
-//   - Required string and ReactNode props are non-optional in the interface
+//   - Required string and JSX.Element props are non-optional in the interface
 //   - Source/target/actions are named slots (NOT children)
 //
 // References:

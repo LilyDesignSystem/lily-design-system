@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible description of the character for screen readers.
 //   decorative — boolean, default false. When true, hides the character from assistive technology.
-//   children — ReactNode, required. The character to display.
+//   children — JSX.Element, required. The character to display.
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:

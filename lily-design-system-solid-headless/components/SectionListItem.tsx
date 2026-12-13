@@ -25,7 +25,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders a `current` prop that sets data-current; this React component does not (the Svelte one is canonical)
+//   - Port gap: the Svelte catalog renders a `current` prop that sets data-current; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <li>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li

@@ -5,7 +5,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, optional. Hidden text read before the citation.
-//   children — ReactNode, required. Component content.
+//   children — JSX.Element, required. Component content.
 //   ...restProps — additional HTML attributes spread onto the <cite>.
 //
 // Accessibility:

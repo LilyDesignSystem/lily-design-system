@@ -7,7 +7,7 @@
 //   class — string, optional. CSS class name.
 //   colSpan — number, optional. Number of columns this cell spans.
 //   rowSpan — number, optional. Number of rows this cell spans.
-//   children — ReactNode, optional. Cell content.
+//   children — JSX.Element, optional. Cell content.
 //   ...restProps — additional HTML attributes spread onto the <td>.
 //
 // Claude rules:

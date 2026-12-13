@@ -8,7 +8,7 @@
 //   class — string, optional. CSS class name.
 //   active — boolean, optional. Marks the cell as the roving tab stop.
 //   label — string, optional. Accessible name for the cell via aria-label.
-//   children — ReactNode, optional. Cell content such as task cards or text.
+//   children — JSX.Element, optional. Cell content such as task cards or text.
 //   ...restProps — additional HTML attributes spread onto the <td>.
 //
 // Syntax:

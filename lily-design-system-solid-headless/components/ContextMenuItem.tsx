@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Menu item content (text, shortcut hint, etc.).
+//   children — JSX.Element, required. Menu item content (text, shortcut hint, etc.).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the dialog via aria-label.
 //   open — boolean, default false. Whether the drawer is visible; controlled via open + onOpenChange.
-//   children — ReactNode, required. The drawer content.
+//   children — JSX.Element, required. The drawer content.
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
 // Syntax:

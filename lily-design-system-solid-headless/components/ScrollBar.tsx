@@ -19,7 +19,7 @@
 //   controls — string, optional. The id of the scrolled element, via aria-controls.
 //   onChange — (value: number) => void, optional. Called with the new value on a key.
 //   label — string, required. Accessible name for the scrollbar via aria-label.
-//   children — ReactNode, required. ScrollBar content, typically the draggable thumb element.
+//   children — JSX.Element, required. ScrollBar content, typically the draggable thumb element.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

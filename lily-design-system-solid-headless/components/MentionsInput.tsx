@@ -13,7 +13,7 @@
 //   placeholder  — string, optional.
 //   disabled     — boolean, default false.
 //   onInput      — (event: Event & { currentTarget: HTMLInputElement }) => void, optional.
-//   children     — ReactNode, required. Suggestions panel content.
+//   children     — JSX.Element, required. Suggestions panel content.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

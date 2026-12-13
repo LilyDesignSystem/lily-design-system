@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Initials or short text (e.g., "JD").
+//   children — JSX.Element, required. Initials or short text (e.g., "JD").
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:

@@ -7,8 +7,8 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible name of the chart image.
-//   children — ReactNode, required. The inline <svg> (and any extra markup).
-//   dataTable — ReactNode, optional. The accessible table alternative, rendered
+//   children — JSX.Element, required. The inline <svg> (and any extra markup).
+//   dataTable — JSX.Element, optional. The accessible table alternative, rendered
 //     in <div class="scatter-chart-data-table">, a SIBLING of the role="img" graphic
 //     wrapper: role="img" makes descendants presentational, so a table inside
 //     it would be invisible to assistive technology.

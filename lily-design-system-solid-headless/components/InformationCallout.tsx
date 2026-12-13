@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the callout via aria-label (e.g., "Note", "Warning", "Tip").
-//   children — ReactNode, required. Callout content to display.
+//   children — JSX.Element, required. Callout content to display.
 //   ...restProps — additional HTML attributes spread onto the aside element.
 //
 // Syntax:

@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for screen readers via aria-label.
-//   children — ReactNode, required. The tag's visible content (text, etc.).
+//   children — JSX.Element, required. The tag's visible content (text, etc.).
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:

@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Optional accessible name via aria-label, useful when multiple footers exist.
-//   children — ReactNode, required. Footer content.
+//   children — JSX.Element, required. Footer content.
 //   ...restProps — additional HTML attributes spread onto the footer element.
 //
 // Syntax:

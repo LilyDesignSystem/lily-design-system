@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   datetime — string, optional. ISO date/time string for the <time> element.
 //   heading — string, optional. Visible date/time text rendered inside the <time> element.
-//   children — ReactNode, required. Event description content.
+//   children — JSX.Element, required. Event description content.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   ratio    — number, default 1. Aspect ratio as width/height.
 //              Common values: 16/9, 4/3, 1 (square), 21/9 (ultrawide).
-//   children — ReactNode, required. Content to display inside the container.
+//   children — JSX.Element, required. Content to display inside the container.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

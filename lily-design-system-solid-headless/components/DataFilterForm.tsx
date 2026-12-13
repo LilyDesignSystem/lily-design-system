@@ -11,7 +11,7 @@
 //   label — string, required. Accessible name for the filter region via aria-label.
 //   onSubmit — (event: Event) => void, default undefined. Called when the form is submitted.
 //   onReset — (event: Event) => void, default undefined. Called when the form is reset.
-//   children — ReactNode, required. Filter controls rendered inside the form.
+//   children — JSX.Element, required. Filter controls rendered inside the form.
 //   ...restProps — additional HTML attributes spread onto the <form>.
 //
 // Syntax:

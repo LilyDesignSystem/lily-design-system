@@ -15,7 +15,7 @@
 //   once       — boolean, default false. Stop observing after first intersection.
 //   threshold  — number, default 0. IntersectionObserver threshold (0..1).
 //   rootMargin — string, default "0px". IntersectionObserver rootMargin.
-//   children   — (visible: boolean) => ReactNode, required.
+//   children   — (visible: boolean) => JSX.Element, required.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Claude rules:

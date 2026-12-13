@@ -7,7 +7,7 @@
 //   class — string, optional. CSS class name.
 //   href     — string, required. The URL to navigate to.
 //   label    — string, optional. Accessible label override via aria-label.
-//   children — ReactNode, required. The link content.
+//   children — JSX.Element, required. The link content.
 //   ...restProps — additional HTML attributes spread onto <a>.
 //
 // Keyboard:

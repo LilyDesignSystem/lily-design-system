@@ -5,7 +5,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Content to render inside the center main section.
+//   children — JSX.Element, required. Content to render inside the center main section.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

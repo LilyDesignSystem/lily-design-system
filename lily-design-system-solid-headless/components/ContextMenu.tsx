@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the context menu via aria-label.
 //   open — boolean, default false. Whether the menu is visible; bindable for two-way control.
-//   children — ReactNode, required. Menu item content (should include role="menuitem" elements).
+//   children — JSX.Element, required. Menu item content (should include role="menuitem" elements).
 //   ...restProps — additional HTML attributes spread onto the menu <div>.
 //
 // Syntax:
@@ -36,7 +36,7 @@
 // Accessibility:
 //   - role="menu" identifies the container as a menu widget
 //   - aria-label provides an accessible name for the menu
-//   - Focus is automatically moved to the first menuitem when opened via useEffect
+//   - Focus is automatically moved to the first menuitem when opened, by a createEffect
 //
 // Internationalization:
 //   - The label prop provides the accessible name; no hardcoded strings
@@ -51,7 +51,7 @@
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createUniqueId } from "solid-js";
+import { omit, createEffect, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
@@ -89,6 +89,14 @@ export default function ContextMenu(props: ContextMenuProps) {
         menuRef,
         () => p.open,
         () => p.onChange,
+    );
+
+    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    createEffect(
+        () => p.open,
+        (isOpen) => {
+            if (isOpen) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+        },
     );
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.

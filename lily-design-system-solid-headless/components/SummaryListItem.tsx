@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   term — string, required. The key/label text rendered in the <dt> element.
-//   children — ReactNode, required. The value/description content rendered in the <dd>.
+//   children — JSX.Element, required. The value/description content rendered in the <dd>.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:

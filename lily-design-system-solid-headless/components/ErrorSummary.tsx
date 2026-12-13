@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   title — string, required. Heading text for the error summary (e.g., "There is a problem").
-//   children — ReactNode, required. Error list content, typically a <ul> with <li> anchor links.
+//   children — JSX.Element, required. Error list content, typically a <ul> with <li> anchor links.
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:

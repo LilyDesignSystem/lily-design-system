@@ -10,7 +10,7 @@
 //   checked — boolean, default false. Whether this segment is currently selected.
 //   value — string, default "". Value associated with this segment, exposed as data-value.
 //   disabled — boolean, default false. Whether the segment is disabled.
-//   children — ReactNode, required. Label content to render inside the button.
+//   children — JSX.Element, required. Label content to render inside the button.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   current — boolean, default false. Whether this item represents the current page.
-//   children — ReactNode, required. Breadcrumb content, typically an <a> link or plain text.
+//   children — JSX.Element, required. Breadcrumb content, typically an <a> link or plain text.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

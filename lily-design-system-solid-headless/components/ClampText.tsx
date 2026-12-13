@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   lines     — number, default 2. Maximum number of visible lines.
 //   label     — string, optional. aria-label for screen readers.
-//   children  — ReactNode, required. The text content to clamp.
+//   children  — JSX.Element, required. The text content to clamp.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

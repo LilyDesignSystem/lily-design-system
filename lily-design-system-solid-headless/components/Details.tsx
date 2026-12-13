@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   summary — string, required. Text displayed in the clickable summary toggle.
 //   open — boolean, default false. Whether the details section is expanded; bindable.
-//   children — ReactNode, required. Content revealed when expanded.
+//   children — JSX.Element, required. Content revealed when expanded.
 //   ...restProps — additional HTML attributes spread onto the <details> element.
 //
 // Syntax:

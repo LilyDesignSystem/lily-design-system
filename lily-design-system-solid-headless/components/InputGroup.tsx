@@ -8,9 +8,9 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label     — string, optional. aria-label for the group.
-//   prefix    — ReactNode, optional. Addon before the input.
-//   suffix    — ReactNode, optional. Addon after the input.
-//   children  — ReactNode, required. The input element(s).
+//   prefix    — JSX.Element, optional. Addon before the input.
+//   suffix    — JSX.Element, optional. Addon after the input.
+//   children  — JSX.Element, required. The input element(s).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

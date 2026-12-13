@@ -12,7 +12,7 @@
 //   placeholder  — string, optional. Placeholder shown on the trigger when no value.
 //   value        — string, optional. Display value on the trigger.
 //   onClick      — (event: MouseEvent) => void, optional. Trigger click handler.
-//   children     — ReactNode, required. Panel content (typically nested option lists).
+//   children     — JSX.Element, required. Panel content (typically nested option lists).
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

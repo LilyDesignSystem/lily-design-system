@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   disabled — boolean, default false. Whether the button is disabled.
-//   children — ReactNode, required. Button content.
+//   children — JSX.Element, required. Button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

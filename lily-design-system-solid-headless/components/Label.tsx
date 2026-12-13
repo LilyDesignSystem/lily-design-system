@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   for — string, optional. The id of the associated form control (HTML for attribute).
-//   children — ReactNode, required. The label text content.
+//   children — JSX.Element, required. The label text content.
 //   ...restProps — additional HTML attributes spread onto the <label>.
 //
 // Syntax:

@@ -12,9 +12,9 @@
 //   title         — string, required. Heading text.
 //   description   — string, optional. Body text.
 //   label         — string, optional. aria-label override (defaults to title).
-//   illustration  — ReactNode, optional. Visual element above title.
-//   action        — ReactNode, optional. Action area below description.
-//   children      — ReactNode, optional. Custom content (replaces title/description/action).
+//   illustration  — JSX.Element, optional. Visual element above title.
+//   action        — JSX.Element, optional. Action area below description.
+//   children      — JSX.Element, optional. Custom content (replaces title/description/action).
 //   ...restProps  — additional HTML attributes spread onto the <section>.
 //
 // Syntax:

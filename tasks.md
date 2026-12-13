@@ -3958,6 +3958,12 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       (`@close`, `@search`, `@cancel`) fell through to the root element and never ran. Each now also emits the event
       (`vue-events.test.ts`: 4 of 5 fail without it); the prop still works. `Form`, `DataFilterForm` and `FileUpload`
       are left as they are: their names are native events that bubble to the root, and `<Form @submit>` in the Nuxt app works.
+      Before writing Solid's pages, its comments were put in Solid's terms: 315 said `children` was a `ReactNode`
+      (now `JSX.Element`), and 13 described React (`useState`, `useId`, `useEffect`, `dateTime`, "this React
+      component"). Two of those described behaviour the code did not have: React and Solid `DropdownMenu` and
+      `ContextMenu` claimed focus moves to the first menuitem on open, as the spec and the WAI-ARIA menu pattern require,
+      but neither did it (focus stayed on the trigger, or on the page). Both now do (`menu-focus-on-open.test.tsx` in
+      each: 2 of 2 fail without the change). Vue, Angular, HTML, Web Components, Alpine and Blazor already did.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:

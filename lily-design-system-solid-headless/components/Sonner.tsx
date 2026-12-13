@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name identifying the notification area via aria-label.
-//   children — ReactNode, required. The toast notification content.
+//   children — JSX.Element, required. The toast notification content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

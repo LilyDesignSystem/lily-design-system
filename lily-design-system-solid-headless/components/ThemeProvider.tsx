@@ -14,7 +14,7 @@
 //   theme    — record, required. Theme object with nested keys; flattened
 //              into CSS custom properties named --theme-{path}.
 //   base     — "light" | "dark", default "light". Reflected as data-theme.
-//   children — ReactNode, required. Themed content.
+//   children — JSX.Element, required. Themed content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Claude rules:

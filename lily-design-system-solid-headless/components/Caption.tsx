@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. The caption text or content to display.
+//   children — JSX.Element, required. The caption text or content to display.
 //   ...restProps — additional HTML attributes spread onto the <figcaption>.
 //
 // Syntax:

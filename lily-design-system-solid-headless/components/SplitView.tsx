@@ -7,9 +7,9 @@
 //   class     — string, optional. CSS class name.
 //   label         — string, REQUIRED. aria-label for the container.
 //   orientation   — "horizontal" | "vertical", default "horizontal".
-//   primary       — ReactNode, REQUIRED. First panel content.
-//   secondary     — ReactNode, REQUIRED. Second panel content.
-//   divider       — ReactNode, optional. Custom divider content.
+//   primary       — JSX.Element, REQUIRED. First panel content.
+//   secondary     — JSX.Element, REQUIRED. Second panel content.
+//   divider       — JSX.Element, optional. Custom divider content.
 //   splitPercent  — number 0-100, default 50. Initial split position as percentage.
 //   ...restProps  — additional HTML attributes spread onto the root <div>.
 //

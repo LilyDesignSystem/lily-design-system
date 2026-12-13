@@ -12,9 +12,9 @@
 //   value — string, default "". Currently selected value; bindable with value + onChange.
 //   required — boolean, default false. Whether the select is required for form validation.
 //   disabled — boolean, default false. Whether the select is disabled.
-//   children — ReactNode, required. <option> elements for the select.
-//   before — ReactNode, optional. Content rendered before the select element.
-//   after — ReactNode, optional. Content rendered after the select element.
+//   children — JSX.Element, required. <option> elements for the select.
+//   before — JSX.Element, optional. Content rendered before the select element.
+//   after — JSX.Element, optional. Content rendered after the select element.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:

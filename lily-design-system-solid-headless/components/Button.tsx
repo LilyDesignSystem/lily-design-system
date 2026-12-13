@@ -12,7 +12,7 @@
 //   pressed — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
 //   label — string, optional. Accessible label override via aria-label.
 //   onClick — (event: MouseEvent) => void, optional. Click event handler.
-//   children — ReactNode, required. The button content.
+//   children — JSX.Element, required. The button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

@@ -20,7 +20,7 @@
 //   onIndexChange    — callback, optional.
 //   onProgressChange — callback, optional. Receives 0..1 and is also used
 //                      internally to drive video.currentTime.
-//   children — ReactNode, required. Foreground step content overlaid on video.
+//   children — JSX.Element, required. Foreground step content overlaid on video.
 //   ...restProps — additional HTML attributes spread onto the wrapper.
 //
 // Accessibility:

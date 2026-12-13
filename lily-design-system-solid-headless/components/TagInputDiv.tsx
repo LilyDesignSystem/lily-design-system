@@ -13,7 +13,7 @@
 //   onAdd — (value: string) => void, optional. Callback fired when Enter is pressed with non-empty trimmed value.
 //   disabled — boolean, default false. Whether the field is disabled.
 //   placeholder, name, required — set on the field.
-//   children — ReactNode, optional. The tags so far.
+//   children — JSX.Element, optional. The tags so far.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

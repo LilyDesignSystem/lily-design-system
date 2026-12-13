@@ -11,9 +11,9 @@
 //                 relative to content (exposed via data-layout).
 //   heading     — string, optional. Title text (rendered as <h3>).
 //   description — string, optional. Body text (rendered as <p>).
-//   icon        — ReactNode, REQUIRED. The icon/illustration node.
+//   icon        — JSX.Element, REQUIRED. The icon/illustration node.
 //   label       — string, optional. aria-label override.
-//   children    — ReactNode, optional. Additional content (overrides
+//   children    — JSX.Element, optional. Additional content (overrides
 //                 description if provided).
 //   ...restProps — additional HTML attributes spread onto the root.
 //
@@ -35,7 +35,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - icon is non-optional in the interface
-//   - icon is a ReactNode prop, NOT children
+//   - icon is a JSX.Element prop, NOT children
 
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";

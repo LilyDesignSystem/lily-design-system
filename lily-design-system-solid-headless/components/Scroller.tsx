@@ -15,8 +15,8 @@
 //   offset   — number, default 0.5. Step trigger position in the viewport.
 //   onIndexChange    — callback, optional. Fired when active step changes.
 //   onProgressChange — callback, optional. Fired with overall progress 0..1.
-//   children — ReactNode, required. Foreground step content.
-//   background — ReactNode, required. Sticky background that changes with steps.
+//   children — JSX.Element, required. Foreground step content.
+//   background — JSX.Element, required. Sticky background that changes with steps.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Accessibility:

@@ -13,7 +13,7 @@
 //   stepNumber — number, optional. 1-based step number (e.g. 1, 2, 3).
 //   totalSteps — number, optional. Total number of steps in the tour.
 //   stepTemplate — string, optional. The step's whole name, e.g. "{label} (Step {step} of {total})".
-//   children — ReactNode, required. Step content.
+//   children — JSX.Element, required. Step content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

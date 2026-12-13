@@ -10,7 +10,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   open — boolean, default false, bindable. Whether the item is expanded.
-//   children — ReactNode, required. A <summary> and content elements.
+//   children — JSX.Element, required. A <summary> and content elements.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

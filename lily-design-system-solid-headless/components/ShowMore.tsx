@@ -8,7 +8,7 @@
 //   class -- string, optional. CSS class name.
 //   moreLabel, lessLabel -- string, required. Button text per state (no default).
 //   expanded -- boolean, default false. Bindable; supports onChange.
-//   children -- ReactNode. The content.
+//   children -- JSX.Element. The content.
 //   ...restProps -- spread onto the root <div>.
 //
 // Keyboard: native <button> (Enter / Space).

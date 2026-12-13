@@ -8,9 +8,9 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   level    — 1 | 2 | 3 | 4 | 5 | 6, default 1. Heading level.
-//   children — ReactNode, required. Heading text.
-//   subtitle — ReactNode, optional. Subtitle/dek content.
-//   byline   — ReactNode, optional. Byline area.
+//   children — JSX.Element, required. Heading text.
+//   subtitle — JSX.Element, optional. Subtitle/dek content.
+//   byline   — JSX.Element, optional. Byline area.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

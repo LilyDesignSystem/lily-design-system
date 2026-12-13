@@ -12,7 +12,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, required. Accessible label describing the map.
-//   children — ReactNode, required. Tile layer content.
+//   children — JSX.Element, required. Tile layer content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

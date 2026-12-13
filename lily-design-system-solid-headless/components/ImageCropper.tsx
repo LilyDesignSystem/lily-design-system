@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible description of the cropping region via aria-label.
-//   children — ReactNode, required. Cropping surface (canvas, image with overlay, or other mechanism).
+//   children — JSX.Element, required. Cropping surface (canvas, image with overlay, or other mechanism).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

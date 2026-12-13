@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the navigation landmark.
-//   children — ReactNode, required. BreadcrumbList element.
+//   children — JSX.Element, required. BreadcrumbList element.
 //   ...restProps — additional HTML attributes spread onto the <nav>.
 //
 // Syntax:

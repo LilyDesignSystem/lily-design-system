@@ -4,7 +4,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. TableTH or TableTD cells.
+//   children — JSX.Element, required. TableTH or TableTD cells.
 //   ...restProps — additional HTML attributes spread onto the <tr>.
 //
 // Syntax:

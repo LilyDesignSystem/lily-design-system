@@ -8,7 +8,7 @@
 //   class — string, optional. Extra CSS class on the root.
 //   label — string, optional. Accessible name via aria-label.
 //   open — boolean, default false. Whether the dialog is shown.
-//   children — ReactNode, required. The warning and its actions, supplied by the consumer.
+//   children — JSX.Element, required. The warning and its actions, supplied by the consumer.
 //   ...restProps — spread onto the <dialog>.
 //
 // Accessibility:

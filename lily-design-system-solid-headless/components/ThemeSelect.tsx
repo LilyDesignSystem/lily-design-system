@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label.
 //   value — string, default "". Bindable selected theme; supports value + onChange.
-//   children — ReactNode, required. ThemeSelectOption elements representing available themes.
+//   children — JSX.Element, required. ThemeSelectOption elements representing available themes.
 //   ...restProps — additional HTML attributes spread onto the <select>.
 //
 // Syntax:

@@ -11,7 +11,7 @@
 //   citationText — string, optional. Visible attribution text rendered
 //                  inside a <footer> (e.g., "— Author Name, Source").
 //   label        — string, optional. aria-label override.
-//   children     — ReactNode, optional. The quotation content.
+//   children     — JSX.Element, optional. The quotation content.
 //   ...restProps — additional HTML attributes spread onto the root.
 //
 // Syntax:

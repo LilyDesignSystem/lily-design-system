@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. No default: the words are yours. Accessible name for the toggle button and navigation region.
 //   open — boolean, default false. Bindable boolean controlling whether the navigation panel is visible.
-//   children — ReactNode, required. Navigation content rendered when the menu is open.
+//   children — JSX.Element, required. Navigation content rendered when the menu is open.
 //   ...restProps — additional HTML attributes spread onto the outer div wrapper.
 //
 // Syntax:

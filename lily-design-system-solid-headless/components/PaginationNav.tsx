@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the navigation landmark.
-//   children — ReactNode, required. PaginationList element.
+//   children — JSX.Element, required. PaginationList element.
 //   ...restProps — additional HTML attributes spread onto the <nav>.
 //
 // Syntax:

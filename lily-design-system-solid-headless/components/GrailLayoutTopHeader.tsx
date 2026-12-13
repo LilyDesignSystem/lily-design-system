@@ -6,7 +6,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Content to render inside the top header section.
+//   children — JSX.Element, required. Content to render inside the top header section.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

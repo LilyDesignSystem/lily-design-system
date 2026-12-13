@@ -107,6 +107,11 @@ export default function DropdownMenu({
     // shows or hides the menu.
     usePopoverState(menuRef, open, change);
 
+    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    useEffect(() => {
+        if (open) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+    }, [open]);
+
     function toggleMenu() {
         if (menuRef.current && !popoverSupported(menuRef.current)) change(!open);
     }

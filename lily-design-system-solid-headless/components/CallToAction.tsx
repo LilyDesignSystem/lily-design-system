@@ -12,7 +12,7 @@
 //   label — string, optional. Accessible label override via aria-label.
 //   disabled — boolean, default false. Disables the button (button mode only).
 //   onClick — (event: MouseEvent) => void, optional. Click handler (button mode).
-//   children — ReactNode, required. The CTA content.
+//   children — JSX.Element, required. The CTA content.
 //   ...restProps — additional HTML attributes spread onto the <a> or <button>.
 //
 // Syntax:

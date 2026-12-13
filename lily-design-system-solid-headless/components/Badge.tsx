@@ -11,7 +11,7 @@
 //              default "default". Semantic variant exposed as data-type.
 //   label    — string, optional. Accessible label for screen readers
 //              when badge text alone is insufficient (e.g., "3 unread messages").
-//   children — ReactNode, required. The badge content (text, number, etc.).
+//   children — JSX.Element, required. The badge content (text, number, etc.).
 //   ...restProps — additional HTML attributes spread onto <span>.
 //
 // Syntax:

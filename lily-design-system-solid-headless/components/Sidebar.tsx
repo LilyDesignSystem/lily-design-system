@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the sidebar region via aria-label.
-//   children — ReactNode, required. Content to render inside the sidebar.
+//   children — JSX.Element, required. Content to render inside the sidebar.
 //   ...restProps — additional HTML attributes spread onto the <aside>.
 //
 // Syntax:

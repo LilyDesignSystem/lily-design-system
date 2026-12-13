@@ -8,7 +8,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Content of the menu bar item.
+//   children — JSX.Element, required. Content of the menu bar item.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

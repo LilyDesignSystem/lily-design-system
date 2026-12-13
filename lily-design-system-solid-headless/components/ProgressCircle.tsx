@@ -13,7 +13,7 @@
 //   value — number, default 0. Current progress value.
 //   min — number, default 0. Minimum value of the progress range.
 //   max — number, default 100. Maximum value of the progress range.
-//   children — ReactNode, optional. Content rendered inside (e.g., percentage text).
+//   children — JSX.Element, optional. Content rendered inside (e.g., percentage text).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

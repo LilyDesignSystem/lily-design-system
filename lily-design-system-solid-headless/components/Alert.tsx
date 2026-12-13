@@ -17,7 +17,7 @@
 //              "alert" for assertive (immediate), "status" for polite.
 //   live     — "assertive" | "polite" | "off", optional. Overrides the
 //              default aria-live value derived from the role.
-//   children — ReactNode, required. The alert content.
+//   children — JSX.Element, required. The alert content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

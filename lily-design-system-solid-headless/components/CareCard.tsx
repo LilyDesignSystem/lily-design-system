@@ -11,7 +11,7 @@
 //   type — "non-urgent" | "urgent" | "immediate", default "non-urgent". Urgency level.
 //   heading — string, required. Heading text describing the care action.
 //   label — string, optional. aria-label override; defaults to heading text.
-//   children — ReactNode, required. The care card body content.
+//   children — JSX.Element, required. The care card body content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -44,7 +44,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Uses internal useState() for visibility; not exposed as a prop
+//   - Uses an internal createSignal() for visibility; not exposed as a prop
 //   - restProps spread onto the wrapper <div>, not the <input>
 //
 // References:

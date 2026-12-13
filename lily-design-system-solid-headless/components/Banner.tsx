@@ -14,7 +14,7 @@
 //   onClose     — () => void, optional. Callback when the banner is dismissed.
 //   closeLabel  — string, optional. Accessible label for the dismiss button
 //                 (e.g., "Close banner" or "Dismiss").
-//   children    — ReactNode, required. The banner content.
+//   children    — JSX.Element, required. The banner content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -15,7 +15,7 @@
 //   step     — number, default 10. Percent step per Arrow press.
 //   disabled — boolean, default false.
 //   onConfirm — callback, optional. Called when the slider reaches 100%.
-//   children — ReactNode, optional. Visible label content.
+//   children — JSX.Element, optional. Visible label content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Accessibility:

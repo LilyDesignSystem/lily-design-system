@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   id — string, default undefined. ID for linking via aria-describedby on the associated form control.
-//   children — ReactNode, required. Hint text content.
+//   children — JSX.Element, required. Hint text content.
 //   ...restProps — additional HTML attributes spread onto the p element.
 //
 // Syntax:

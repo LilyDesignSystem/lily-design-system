@@ -8,7 +8,7 @@
 //   label — string, required. Accessible name for the chart.
 //   year — number, required. The calendar year shown (data-year).
 //   weekStart — number, required. First weekday row, 0 = Sunday … 6 = Saturday (data-week-start); no default, it is locale-dependent.
-//   children — ReactNode, required. The inline <svg> (and any extra markup).
+//   children — JSX.Element, required. The inline <svg> (and any extra markup).
 //   ...restProps — additional HTML attributes spread onto the <figure>
 //
 // Keyboard:

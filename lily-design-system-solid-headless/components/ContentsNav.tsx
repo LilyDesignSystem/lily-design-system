@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the navigation landmark (e.g., "Contents").
-//   children — ReactNode, required. Typically a ContentsList component.
+//   children — JSX.Element, required. Typically a ContentsList component.
 //   spy — boolean, default false. Scrollspy: mark the link of the section currently in view.
 //   offset — number, default 0. Activation line, px below the top of root (a fixed header's height).
 //   root — HTMLElement | null, default null (the viewport). A scrolling element other than the viewport.

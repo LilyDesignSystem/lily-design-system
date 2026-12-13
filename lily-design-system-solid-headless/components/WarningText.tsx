@@ -7,8 +7,8 @@
 //
 // Props:
 //   class — string, optional. CSS class name appended to the base class.
-//   icon      — ReactNode, optional. Decorative icon, rendered inside an aria-hidden span.
-//   children  — ReactNode, required. The hidden prefix, then the warning text.
+//   icon      — JSX.Element, optional. Decorative icon, rendered inside an aria-hidden span.
+//   children  — JSX.Element, required. The hidden prefix, then the warning text.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

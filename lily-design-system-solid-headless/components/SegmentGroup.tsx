@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the segment group via aria-label.
-//   children — ReactNode, required. Segment button elements to render inside the group.
+//   children — JSX.Element, required. Segment button elements to render inside the group.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. ContentsListItem components or <li> elements.
+//   children — JSX.Element, required. ContentsListItem components or <li> elements.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

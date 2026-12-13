@@ -5,7 +5,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Content to render inside the left aside.
+//   children — JSX.Element, required. Content to render inside the left aside.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

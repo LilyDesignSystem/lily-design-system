@@ -11,7 +11,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. The recommendation content.
+//   children — JSX.Element, required. The recommendation content.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

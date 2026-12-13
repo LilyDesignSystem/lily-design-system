@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name appended to the root.
 //   heading   — string, REQUIRED. Box heading.
 //   label     — string, optional. aria-label override (defaults to heading).
-//   children  — ReactNode, required. Body content.
+//   children  — JSX.Element, required. Body content.
 //   ...restProps — additional HTML attributes spread onto the <aside>.
 //
 // Syntax:

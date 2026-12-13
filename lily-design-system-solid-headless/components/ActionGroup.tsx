@@ -11,8 +11,8 @@
 //   overflowOpen      — boolean, default false. Whether the overflow menu is open.
 //   overflowLabel     — string, optional. aria-label for the overflow trigger button.
 //   onOverflowToggle  — overflow trigger click handler.
-//   children          — ReactNode, optional. The visible action buttons.
-//   overflow          — ReactNode, optional. Content for the overflow menu.
+//   children          — JSX.Element, optional. The visible action buttons.
+//   overflow          — JSX.Element, optional. Content for the overflow menu.
 //   ...restProps      — additional HTML attributes spread onto the root <div>.
 //
 // Behavior:

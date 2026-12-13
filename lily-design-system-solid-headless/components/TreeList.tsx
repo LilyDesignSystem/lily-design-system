@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the tree via aria-label.
-//   children — ReactNode, required. Tree item elements with role="treeitem".
+//   children — JSX.Element, required. Tree item elements with role="treeitem".
 //   ...restProps — additional HTML attributes spread onto the <ul>.
 //
 // Syntax:
@@ -40,7 +40,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
 //   - Queries [role='treeitem'] descendants for keyboard navigation, skipping items inside a collapsed (aria-expanded=false) item
-//   - Uses useState() for internal DOM reference
+//   - Keeps the tree element in a ref for keyboard navigation
 //
 // References:
 //   - WAI-ARIA Tree View Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/TreeList/

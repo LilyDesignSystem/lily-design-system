@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the group via aria-label.
-//   children — ReactNode, required. The panel content.
+//   children — JSX.Element, required. The panel content.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

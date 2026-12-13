@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Optional accessible name via aria-label, useful for distinguishing multiple headers.
-//   children — ReactNode, required. Content rendered inside the header element.
+//   children — JSX.Element, required. Content rendered inside the header element.
 //   ...restProps — additional HTML attributes spread onto the header element.
 //
 // Syntax:

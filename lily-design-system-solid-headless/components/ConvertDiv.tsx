@@ -7,7 +7,7 @@
 // Props:
 //   class    -- string, optional. CSS class name.
 //   label        -- string, required. Accessible name of the group (aria-label).
-//   children     -- ReactNode, optional. The content.
+//   children     -- JSX.Element, optional. The content.
 //   ...restProps -- additional HTML attributes spread onto the root.
 
 import type { JSX } from "@solidjs/web";

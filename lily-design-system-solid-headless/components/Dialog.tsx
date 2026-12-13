@@ -10,7 +10,7 @@
 //   open — boolean, default false. Whether the dialog is visible; bindable.
 //   label — string, required. Accessible name for the dialog.
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
-//   children — ReactNode, required. Dialog body content.
+//   children — JSX.Element, required. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
 // Syntax:

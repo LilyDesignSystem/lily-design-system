@@ -14,7 +14,7 @@
 //   onClick  — callback, optional. Called when the button activates,
 //              either manually or when the countdown reaches zero.
 //   disabled — boolean, default false.
-//   children — ReactNode, required. Button content; receives a render
+//   children — JSX.Element, required. Button content; receives a render
 //              prop or static content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //

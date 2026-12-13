@@ -11,7 +11,7 @@
 //   label — string, required. Accessible name via aria-label.
 //   pressed — boolean, default false. Whether the toggle is on. Bindable.
 //   disabled — boolean, default false. Whether the toggle is disabled.
-//   children — ReactNode, optional. Button content.
+//   children — JSX.Element, optional. Button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

@@ -7,7 +7,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, required. Accessible label for the group.
-//   children — ReactNode, required. Dial components.
+//   children — JSX.Element, required. Dial components.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

@@ -13,7 +13,7 @@
 //   wholeCardLink — boolean, default false. With href, marks the heading link data-lily-card-link, so the themes'
 //     "Whole-card link" section makes the whole card its target and draws the focus ring round the card.
 //   label — string, optional. Names the card, which then has role="group".
-//   children — ReactNode, required. Card body content.
+//   children — JSX.Element, required. Card body content.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

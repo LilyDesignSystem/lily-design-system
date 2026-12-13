@@ -17,7 +17,7 @@
 //   dismissLabel — string, REQUIRED. aria-label for the dismiss button.
 //   onDismiss    — (event: MouseEvent) => void, optional. When
 //                  provided, the dismiss button is rendered.
-//   children     — ReactNode, optional. Banner content.
+//   children     — JSX.Element, optional. Banner content.
 //   ...restProps — additional HTML attributes spread onto the root.
 //
 // Syntax:

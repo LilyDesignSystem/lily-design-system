@@ -11,7 +11,7 @@
 //   value — string, required. The theme identifier submitted when selected.
 //   selected — boolean, default false. Whether this option is pre-selected.
 //   disabled — boolean, default false. Whether this option is disabled.
-//   children — ReactNode, required. The visible label text for the theme option.
+//   children — JSX.Element, required. The visible label text for the theme option.
 //   ...restProps — additional HTML attributes spread onto the <option>.
 //
 // Syntax:

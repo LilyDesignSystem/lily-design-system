@@ -16,7 +16,7 @@
 //   disabled      — boolean, default false. Disables both buttons.
 //   onPrimaryClick — (event: MouseEvent) => void, optional. Primary action handler.
 //   onMenuToggle   — (event: MouseEvent) => void, optional. Menu toggle handler.
-//   children      — ReactNode, optional. The menu content.
+//   children      — JSX.Element, optional. The menu content.
 //   ...restProps  — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

@@ -12,7 +12,7 @@
 //   value — string, default "". Bindable current text input value.
 //   open — boolean, default false. Bindable dropdown visibility state: pass onOpenChange too, the keys ask through it.
 //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
-//   children — ReactNode, required. Option elements rendered inside the listbox dropdown.
+//   children — JSX.Element, required. Option elements rendered inside the listbox dropdown.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:

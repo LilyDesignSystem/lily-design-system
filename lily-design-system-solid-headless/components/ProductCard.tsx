@@ -13,7 +13,7 @@
 //   imageUrl  — string, optional. Product image src.
 //   imageAlt  — string, optional. Product image alt text.
 //   label     — string, optional. aria-label override (defaults to name).
-//   children  — ReactNode, optional. Additional content (description, actions).
+//   children  — JSX.Element, optional. Additional content (description, actions).
 //   ...restProps — additional HTML attributes spread onto the <article>.
 //
 // Syntax:

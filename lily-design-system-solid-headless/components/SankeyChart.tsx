@@ -6,7 +6,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the chart.
-//   children — ReactNode, required. The inline <svg> (and any extra markup).
+//   children — JSX.Element, required. The inline <svg> (and any extra markup).
 //   ...restProps — additional HTML attributes spread onto the <figure>
 //
 // Keyboard:

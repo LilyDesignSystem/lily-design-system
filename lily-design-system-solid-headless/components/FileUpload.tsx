@@ -43,7 +43,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Uses type="button" on trigger to prevent form submission
-//   - Tracks file count via useState() for the live status region
+//   - Tracks file count via createSignal() for the live status region
 //
 // References:
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file

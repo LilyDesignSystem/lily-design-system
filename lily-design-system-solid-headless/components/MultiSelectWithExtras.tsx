@@ -9,7 +9,7 @@
 //   value -- string[], default []. Selected values; onChange receives the array.
 //   size -- number, optional. Visible rows.
 //   required, disabled -- standard form props (on the select).
-//   before, after -- ReactNode, optional. Content around the select.
+//   before, after -- JSX.Element, optional. Content around the select.
 //   children -- Option elements.
 //   ...restProps -- spread onto the wrapper <div>.
 //

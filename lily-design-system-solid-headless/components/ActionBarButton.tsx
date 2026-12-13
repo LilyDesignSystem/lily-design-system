@@ -11,7 +11,7 @@
 //   type        — "button" | "submit" | "reset", default "button".
 //   disabled    — boolean, default false.
 //   onClick     — click handler.
-//   children    — ReactNode, optional. Button content (icon and/or text).
+//   children    — JSX.Element, optional. Button content (icon and/or text).
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Headless rules:

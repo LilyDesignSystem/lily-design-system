@@ -11,7 +11,7 @@
 //   href     — string, required. The URL the link points to.
 //   label    — string, optional. Accessible label override via aria-label
 //              for when visible link text is insufficient for screen readers.
-//   children — ReactNode, required. The link content (text or mixed content).
+//   children — JSX.Element, required. The link content (text or mixed content).
 //   ...restProps — additional HTML anchor attributes spread onto <a>.
 //
 // Syntax:

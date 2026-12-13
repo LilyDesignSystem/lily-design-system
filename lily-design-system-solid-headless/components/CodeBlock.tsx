@@ -5,7 +5,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label    — string, optional. Names the block, which becomes role="region".
-//   children — ReactNode, required. Component content.
+//   children — JSX.Element, required. Component content.
 //   ...restProps — additional HTML attributes spread onto the <pre>.
 //
 // Accessibility:

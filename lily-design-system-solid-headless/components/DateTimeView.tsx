@@ -12,7 +12,7 @@
 //   value     — string, required. ISO 8601 datetime string (machine-readable).
 //   format    — string, optional. Pre-formatted display text.
 //   label     — string, optional. aria-label override.
-//   children  — ReactNode, optional. Custom display content (overrides format).
+//   children  — JSX.Element, optional. Custom display content (overrides format).
 //   ...restProps — additional HTML attributes spread onto the <time>.
 //
 // Syntax:
@@ -39,7 +39,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles
-//   - The <time dateTime={value}> attribute uses React camelCase dateTime
+//   - The value is the <time datetime={value}> attribute (Solid writes the HTML attribute name)
 //
 // References:
 //   - HTML <time>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time

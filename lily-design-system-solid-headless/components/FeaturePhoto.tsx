@@ -11,8 +11,8 @@
 //   class — string, optional. CSS class name.
 //   src      — string, required. Image source URL.
 //   alt      — string, required. Alt text describing the image.
-//   caption  — ReactNode, optional. Caption rendered inside <figcaption>.
-//   credit   — ReactNode, optional. Photographer / source credit.
+//   caption  — JSX.Element, optional. Caption rendered inside <figcaption>.
+//   credit   — JSX.Element, optional. Photographer / source credit.
 //   loading  — "lazy" | "eager", default "lazy".
 //   width    — number, optional. Intrinsic image width for aspect ratio.
 //   height   — number, optional. Intrinsic image height for aspect ratio.

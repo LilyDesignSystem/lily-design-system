@@ -12,7 +12,7 @@
 //   imageUrl     — string, optional. Watermark image URL (alternative to text).
 //   gap          — string, default "100px". Spacing between repeats.
 //   rotate       — number (deg), default -22. Rotation angle.
-//   children     — ReactNode, optional. Content beneath the watermark.
+//   children     — JSX.Element, optional. Content beneath the watermark.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

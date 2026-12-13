@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible description of the signature field via aria-label.
-//   children — ReactNode, required. Drawing surface (canvas, SVG, or other input mechanism).
+//   children — JSX.Element, required. Drawing surface (canvas, SVG, or other input mechanism).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

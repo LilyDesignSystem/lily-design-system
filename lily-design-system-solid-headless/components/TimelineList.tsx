@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the timeline via aria-label.
-//   children — ReactNode, required. TimelineListItem elements.
+//   children — JSX.Element, required. TimelineListItem elements.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

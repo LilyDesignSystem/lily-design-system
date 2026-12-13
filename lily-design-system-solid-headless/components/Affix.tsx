@@ -10,7 +10,7 @@
 //   class     — string, optional. CSS class name.
 //   offsetTop     — number (px), optional. Distance from top edge when affixed.
 //   offsetBottom  — number (px), optional. Distance from bottom edge when affixed.
-//   children      — ReactNode, required. The pinned content.
+//   children      — JSX.Element, required. The pinned content.
 //   ...restProps  — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

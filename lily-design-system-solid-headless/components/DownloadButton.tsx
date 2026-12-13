@@ -16,7 +16,7 @@
 //   download     — string | boolean, optional. Native download attribute.
 //                  Boolean true sets the attribute with no filename;
 //                  string sets the filename.
-//   children     — ReactNode, optional. Visible button content (defaults
+//   children     — JSX.Element, optional. Visible button content (defaults
 //                  to label when omitted).
 //   ...restProps — additional HTML attributes spread onto the <a>.
 //

@@ -10,7 +10,7 @@
 //   gap       — string, default "1rem". CSS gap value.
 //   align     — string, optional. align-items value.
 //   justify   — string, optional. justify-content value.
-//   children  — ReactNode, required. Items to stack.
+//   children  — JSX.Element, required. Items to stack.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

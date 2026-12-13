@@ -6,7 +6,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible name for the list via aria-label.
-//   children — ReactNode, required. AccordionListItem elements.
+//   children — JSX.Element, required. AccordionListItem elements.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

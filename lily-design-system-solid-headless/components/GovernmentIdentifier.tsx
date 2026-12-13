@@ -15,7 +15,7 @@
 //   logoUrl     — string, optional. Agency logo image src.
 //   logoAlt     — string, optional. Logo alt text.
 //   description — string, optional. Agency description text.
-//   children    — ReactNode, optional. Required-links list/nav content.
+//   children    — JSX.Element, optional. Required-links list/nav content.
 //   ...restProps — additional HTML attributes spread onto the <section>.
 //
 // Syntax:

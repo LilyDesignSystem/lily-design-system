@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name appended to the root.
 //   status    — "pending" | "passed" | "failed", default "pending". Rule status.
 //   label     — string, optional. aria-label override.
-//   children  — ReactNode, required. Rule text.
+//   children  — JSX.Element, required. Rule text.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

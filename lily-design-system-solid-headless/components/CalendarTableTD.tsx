@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   selected — boolean, default false. Whether this day cell is selected.
 //   today — boolean, default false. Whether this day cell represents today's date.
-//   children — ReactNode, required. Day content, typically the day number.
+//   children — JSX.Element, required. Day content, typically the day number.
 //   ...restProps — additional HTML attributes spread onto the <td>.
 //
 // Syntax:

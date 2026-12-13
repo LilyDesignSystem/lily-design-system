@@ -4,7 +4,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. TableRow elements with data cells.
+//   children — JSX.Element, required. TableRow elements with data cells.
 //   ...restProps — additional HTML attributes spread onto the <tbody>.
 //
 // Syntax:

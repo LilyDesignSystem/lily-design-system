@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name applied via aria-label.
-//   children — ReactNode, required. TabBarButton elements.
+//   children — JSX.Element, required. TabBarButton elements.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

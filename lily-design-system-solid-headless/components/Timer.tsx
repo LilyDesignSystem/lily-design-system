@@ -11,7 +11,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for screen readers via aria-label.
-//   children — ReactNode, required. Formatted timer display content.
+//   children — JSX.Element, required. Formatted timer display content.
 //   ...restProps — additional HTML attributes spread onto the <time> (e.g. datetime="PT5M30S").
 //
 // Syntax:

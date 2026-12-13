@@ -11,7 +11,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible description of the QR code content via aria-label.
-//   children — ReactNode, required. QR code rendering (SVG, canvas, or other visual output).
+//   children — JSX.Element, required. QR code rendering (SVG, canvas, or other visual output).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

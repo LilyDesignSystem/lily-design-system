@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the menu button; also displayed as button text.
 //   open — boolean, default false. Whether the menu is visible; bindable.
-//   children — ReactNode, required. Menu items, each should have role="menuitem" and tabindex="-1".
+//   children — JSX.Element, required. Menu items, each should have role="menuitem" and tabindex="-1".
 //   ...restProps — additional HTML attributes spread onto the outer wrapper <div>.
 //
 // Syntax:
@@ -52,7 +52,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Auto-focuses first menuitem on open via useEffect
+//   - Auto-focuses first menuitem on open, by a createEffect
 //   - Menu items discovered dynamically via querySelectorAll("[role='menuitem']")
 //   - Arrow navigation wraps around from last to first and vice versa
 //
@@ -62,7 +62,7 @@
 //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popoverSupported, usePopoverState } from "./Popover";
@@ -101,6 +101,11 @@ export default function DropdownMenu(props: DropdownMenuProps) {
     // come from the browser; the toggle event reports each change. Without the API the click toggles and `hidden`
     // shows or hides the menu.
     usePopoverState(menuRef, open, () => change);
+
+    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    createEffect(open, (isOpen) => {
+        if (isOpen) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+    });
 
     function toggleMenu() {
         if (menuRef.current && !popoverSupported(menuRef.current)) change(!open());

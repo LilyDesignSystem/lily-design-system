@@ -7,9 +7,9 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Author names/links.
-//   published — ReactNode, optional. Publish date/time (typically a <time>).
-//   updated — ReactNode, optional. Last updated date/time (typically a <time>).
+//   children — JSX.Element, required. Author names/links.
+//   published — JSX.Element, optional. Publish date/time (typically a <time>).
+//   updated — JSX.Element, optional. Last updated date/time (typically a <time>).
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Claude rules:

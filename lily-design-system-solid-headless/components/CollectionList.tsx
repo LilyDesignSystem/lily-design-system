@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name appended to the root.
 //   label     — string, optional. aria-label for the list.
-//   children  — ReactNode, required. CollectionListItem children.
+//   children  — JSX.Element, required. CollectionListItem children.
 //   ...restProps — additional HTML attributes spread onto the <ul>.
 //
 // Syntax:

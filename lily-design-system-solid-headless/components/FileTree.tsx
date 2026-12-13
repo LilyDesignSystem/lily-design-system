@@ -9,7 +9,7 @@
 // Props:
 //   class -- string, optional. CSS class name.
 //   label -- string, required. Accessible name via aria-label.
-//   children -- ReactNode. Tree items.
+//   children -- JSX.Element. Tree items.
 //   ...restProps -- spread onto the root <ul>.
 //
 // Keyboard:
@@ -21,9 +21,9 @@
 //   printable characters -- typeahead on the item's own text
 //   Enter / Space -- activate (click) the focused item
 //
-// React note (deviation, same behaviour): open/close and the roving tabindex
+// Solid note (deviation, same behaviour): open/close and the roving tabindex
 // are applied to the consumer's rendered DOM nodes (setAttribute), exactly as
-// the Svelte canonical does; React does not reconcile attributes it does not
+// the Svelte canonical does; Solid does not reset attributes it does not
 // own. A consumer that wants to observe/own folder state should render
 // aria-expanded itself and listen for changes with its own MutationObserver
 // or click handlers; if it re-renders aria-expanded with a different value,

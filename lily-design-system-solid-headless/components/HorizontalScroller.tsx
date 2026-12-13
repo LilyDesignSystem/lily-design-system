@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label    — string, required. Accessible label for the scrollable region.
 //   step     — number, default 100. Pixels to scroll per Arrow key press.
-//   children — ReactNode, required. Horizontally arranged content.
+//   children — JSX.Element, required. Horizontally arranged content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

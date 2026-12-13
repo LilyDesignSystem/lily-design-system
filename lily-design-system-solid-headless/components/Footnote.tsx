@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   id — string, required. Unique footnote identifier, used for the element id.
-//   children — ReactNode, required. Footnote content (text, links, citations).
+//   children — JSX.Element, required. Footnote content (text, links, citations).
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:

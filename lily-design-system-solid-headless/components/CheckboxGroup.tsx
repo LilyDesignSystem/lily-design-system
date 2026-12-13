@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the checkbox group via aria-label.
 //   disabled — boolean, default false. Disables the entire group via fieldset disabled.
-//   children — ReactNode, required. Checkbox elements to render inside the fieldset.
+//   children — JSX.Element, required. Checkbox elements to render inside the fieldset.
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
 // Syntax:

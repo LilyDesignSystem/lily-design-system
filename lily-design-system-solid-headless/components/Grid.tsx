@@ -11,7 +11,7 @@
 //   minColumnWidth — string, optional. CSS length; when set, template is
 //             repeat(auto-fit, minmax(min(<W>, 100%), 1fr)) and wins over `columns`.
 //   gap       — string, default "1rem". CSS gap value.
-//   children  — ReactNode, required. Grid items.
+//   children  — JSX.Element, required. Grid items.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -9,7 +9,7 @@
 //   status       — "waiting" | "in-progress" | "finished" | "error", default "waiting".
 //   current      — boolean, default false. When true, sets data-current.
 //   label        — string, optional. aria-label override.
-//   children     — ReactNode, optional. Step content (typically title + description).
+//   children     — JSX.Element, optional. Step content (typically title + description).
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

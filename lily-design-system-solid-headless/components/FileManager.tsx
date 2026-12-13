@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the file manager.
-//   children — ReactNode, required. The file browser content.
+//   children — JSX.Element, required. The file browser content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

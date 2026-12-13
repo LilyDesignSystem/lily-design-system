@@ -7,7 +7,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label.
-//   children — ReactNode, required. The advice banner box content.
+//   children — JSX.Element, required. The advice banner box content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -13,7 +13,7 @@
 //   disabled     — boolean, default false.
 //   type         — "button" | "submit" | "reset", default "button".
 //   onClick      — (event: MouseEvent) => void, optional.
-//   children     — ReactNode, required. Icon content.
+//   children     — JSX.Element, required. Icon content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

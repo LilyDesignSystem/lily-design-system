@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   summary — string, required. The clickable summary text shown as the toggle trigger.
 //   open — boolean, default false. Whether the content is expanded; bindable for two-way control.
-//   children — ReactNode, required. The collapsible content revealed when expanded.
+//   children — JSX.Element, required. The collapsible content revealed when expanded.
 //   ...restProps — additional HTML attributes spread onto the <details>.
 //
 // Syntax:

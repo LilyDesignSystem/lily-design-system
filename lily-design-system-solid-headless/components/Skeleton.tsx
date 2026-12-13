@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, optional. Placeholder content such as skeleton line shapes.
+//   children — JSX.Element, optional. Placeholder content such as skeleton line shapes.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -11,7 +11,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the tour dialog via aria-label.
 //   active — boolean, default false. Whether the tour is visible; controlled via active + onChange.
-//   children — ReactNode, required. TourList and its TourListItem elements.
+//   children — JSX.Element, required. TourList and its TourListItem elements.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

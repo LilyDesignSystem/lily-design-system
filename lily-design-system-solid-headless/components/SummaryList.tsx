@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the description list via aria-label.
-//   children — ReactNode, required. List content, typically <dt>/<dd> pairs.
+//   children — JSX.Element, required. List content, typically <dt>/<dd> pairs.
 //   ...restProps — additional HTML attributes spread onto the <dl>.
 //
 // Syntax:
@@ -38,7 +38,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Uses React props rune for prop destructuring
+//   - Reads props through withDefaults, so they stay reactive
 //
 // References:
 //   - MDN dl element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl

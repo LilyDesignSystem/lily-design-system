@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. BreadcrumbListItem elements.
+//   children — JSX.Element, required. BreadcrumbListItem elements.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

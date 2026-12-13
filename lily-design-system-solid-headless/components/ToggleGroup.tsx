@@ -10,7 +10,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the group via aria-label.
-//   children — ReactNode, required. Toggle button elements.
+//   children — JSX.Element, required. Toggle button elements.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

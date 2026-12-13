@@ -31,7 +31,7 @@ import { warnMissingName } from "./dev-warning";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders role="group"; this React component does not (the Svelte one is canonical)
+//   - Port gap: the Svelte catalog renders role="group"; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group

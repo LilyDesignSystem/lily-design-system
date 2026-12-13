@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Hidden text read before the date.
 //   datetime — string, required. Machine-readable date/time in ISO 8601 format.
-//   children — ReactNode, required. Human-readable display text for the date.
+//   children — JSX.Element, required. Human-readable display text for the date.
 //   ...restProps — additional HTML attributes spread onto the <time>.
 //
 // Syntax:

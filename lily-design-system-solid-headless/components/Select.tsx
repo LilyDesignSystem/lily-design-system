@@ -11,7 +11,7 @@
 //   value — string, default "". Currently selected value; bindable with value + onChange.
 //   required — boolean, default false. Whether the select is required for form submission.
 //   disabled — boolean, default false. Whether the select is disabled.
-//   children — ReactNode, required. <option> elements to render inside the select.
+//   children — JSX.Element, required. <option> elements to render inside the select.
 //   ...restProps — additional HTML attributes spread onto the <select>.
 //
 // Syntax:

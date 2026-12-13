@@ -6,7 +6,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible name of the status region.
 //   streaming — boolean, default false. True while chunks are still arriving.
-//   children — ReactNode. The text so far.
+//   children — JSX.Element. The text so far.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Keyboard: none.

@@ -8,7 +8,7 @@
 //   class    — string, optional. CSS class name.
 //   label        — string, optional. aria-label for the list.
 //   current      — number, optional. Index of the current step (0-based) for `data-current`.
-//   children     — ReactNode, required. step-list-item children.
+//   children     — JSX.Element, required. step-list-item children.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

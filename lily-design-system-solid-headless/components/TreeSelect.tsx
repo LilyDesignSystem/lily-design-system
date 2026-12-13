@@ -13,7 +13,7 @@
 //   placeholder  — string, optional.
 //   value        — string, optional. Display value on the trigger.
 //   onClick      — (event: MouseEvent) => void, optional. Trigger click handler.
-//   children     — ReactNode, required. Tree content.
+//   children     — JSX.Element, required. Tree content.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

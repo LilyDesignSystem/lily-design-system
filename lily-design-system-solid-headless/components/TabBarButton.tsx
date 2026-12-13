@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   selected — boolean, default false. Whether this tab is currently active.
 //   controls — string, required. The id of the associated tabpanel element.
-//   children — ReactNode, required. Tab label content.
+//   children — JSX.Element, required. Tab label content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:

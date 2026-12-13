@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the hover card via aria-label.
 //   open — boolean, default false. Whether the hover card is visible; controlled via open + onChange.
-//   children — ReactNode, required. Content to display inside the hover card.
+//   children — JSX.Element, required. Content to display inside the hover card.
 //   ...restProps — additional HTML attributes spread onto the container div.
 //
 // Syntax:

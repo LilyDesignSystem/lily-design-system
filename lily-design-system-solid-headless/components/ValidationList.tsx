@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name appended to the root.
 //   label     — string, REQUIRED. aria-label for the list.
-//   children  — ReactNode, required. ValidationListItem children.
+//   children  — JSX.Element, required. ValidationListItem children.
 //   ...restProps — additional HTML attributes spread onto the <ul>.
 //
 // Syntax:

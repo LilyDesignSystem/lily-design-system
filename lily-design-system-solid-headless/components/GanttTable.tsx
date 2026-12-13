@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the Gantt table content.
 //   caption — string, optional. Visible caption text displayed above the table.
-//   children — ReactNode, required. GanttTableThead, GanttTableTbody, GanttTableTfoot elements.
+//   children — JSX.Element, required. GanttTableThead, GanttTableTbody, GanttTableTfoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:

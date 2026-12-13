@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, optional. Accessible name for the CheckList via aria-label.
-//   children — ReactNode, required. List items to render inside the <ul>.
+//   children — JSX.Element, required. List items to render inside the <ul>.
 //   ...restProps — additional HTML attributes spread onto the <ul>.
 //
 // Syntax:

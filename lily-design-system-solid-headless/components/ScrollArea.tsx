@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the scrollable region via aria-label.
-//   children — ReactNode, required. Scrollable content to render inside the container.
+//   children — JSX.Element, required. Scrollable content to render inside the container.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

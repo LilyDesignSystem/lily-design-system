@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Button text and accessible name for both the button and content region.
 //   expanded — boolean, default false. Whether the content is visible; bindable.
-//   children — ReactNode, required. Expandable content rendered when expanded is true.
+//   children — JSX.Element, required. Expandable content rendered when expanded is true.
 //   ...restProps — additional HTML attributes spread onto the outer <div> wrapper.
 //
 // Syntax:

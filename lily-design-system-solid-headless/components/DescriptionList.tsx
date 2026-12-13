@@ -26,7 +26,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders no aria-label; this React component does not (the Svelte one is canonical)
+//   - Port gap: the Svelte catalog renders no aria-label; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <dl>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl

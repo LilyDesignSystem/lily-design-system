@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. No default: the words are yours. Accessible name for the list.
-//   children — ReactNode, required. List items, each should be an <li> element.
+//   children — JSX.Element, required. List items, each should be an <li> element.
 //   ...restProps — additional HTML attributes spread onto the <ol> element.
 //
 // Syntax:

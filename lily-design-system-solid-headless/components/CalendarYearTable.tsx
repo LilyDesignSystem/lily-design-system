@@ -8,7 +8,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the period shown (e.g. "2025").
 //   caption — string, optional. Visible caption text displayed above the table.
-//   children — ReactNode, required. CalendarTableHead, CalendarTableBody, CalendarTableFoot elements.
+//   children — JSX.Element, required. CalendarTableHead, CalendarTableBody, CalendarTableFoot elements.
 //   ...restProps — additional HTML attributes spread onto the <table>.
 //
 // Syntax:

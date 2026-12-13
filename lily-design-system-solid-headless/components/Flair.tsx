@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Accessible label; omit for decorative flair, provide for meaningful flair.
-//   children — ReactNode, required. Flair content text.
+//   children — JSX.Element, required. Flair content text.
 //   ...restProps — additional HTML attributes spread onto the span.
 //
 // Syntax:

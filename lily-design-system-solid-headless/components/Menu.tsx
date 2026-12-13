@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name applied via aria-label.
-//   children — ReactNode, required. Menu item elements (should have role="menuitem" and tabindex="-1").
+//   children — JSX.Element, required. Menu item elements (should have role="menuitem" and tabindex="-1").
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

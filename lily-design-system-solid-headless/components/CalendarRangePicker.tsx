@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name describing the picker purpose.
-//   children — ReactNode, required. Calendar grid content including date cells and navigation controls.
+//   children — JSX.Element, required. Calendar grid content including date cells and navigation controls.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the toolbar via aria-label.
-//   children — ReactNode, required. TaskBarButton elements.
+//   children — JSX.Element, required. TaskBarButton elements.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

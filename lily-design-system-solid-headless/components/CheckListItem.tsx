@@ -8,7 +8,7 @@
 //   class — string, optional. CSS class name.
 //   checked — boolean, default false. Whether the checkbox is checked.
 //   disabled — boolean, default false. Whether the checkbox is disabled.
-//   children — ReactNode, required. The label content for this item.
+//   children — JSX.Element, required. The label content for this item.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
 // Syntax:

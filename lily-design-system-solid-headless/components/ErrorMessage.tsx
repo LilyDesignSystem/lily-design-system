@@ -7,7 +7,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. Error message text content.
+//   children — JSX.Element, required. Error message text content.
 //   ...restProps — additional HTML attributes spread onto the <p> element.
 //
 // Syntax:

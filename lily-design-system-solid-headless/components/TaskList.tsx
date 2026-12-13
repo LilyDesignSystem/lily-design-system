@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible label for the task list via aria-label.
-//   children — ReactNode, required. Task items (should be <li> elements).
+//   children — JSX.Element, required. Task items (should be <li> elements).
 //   ...restProps — additional HTML attributes spread onto the <ul>.
 //
 // Syntax:

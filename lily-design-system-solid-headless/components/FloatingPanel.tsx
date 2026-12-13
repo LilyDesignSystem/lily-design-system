@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   open — boolean, default false. Whether the panel is visible.
 //   label — string, required. Accessible name for the panel region via aria-label.
-//   children — ReactNode, required. Panel content to render inside.
+//   children — JSX.Element, required. Panel content to render inside.
 //   ...restProps — additional HTML attributes spread onto the div.
 //
 // Syntax:

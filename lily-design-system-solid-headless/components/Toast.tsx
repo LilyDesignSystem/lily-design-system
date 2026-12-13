@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Optional accessible label via aria-label.
 //   urgent — boolean, default false. When true, uses role="alert" and aria-live="assertive".
-//   children — ReactNode, required. The toast message content.
+//   children — JSX.Element, required. The toast message content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

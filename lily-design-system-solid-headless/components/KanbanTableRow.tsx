@@ -6,7 +6,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. KanbanTableTD cells and header cells.
+//   children — JSX.Element, required. KanbanTableTD cells and header cells.
 //   ...restProps — additional HTML attributes spread onto the <tr>.
 //
 // Syntax:

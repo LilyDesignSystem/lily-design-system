@@ -12,7 +12,7 @@
 //   title       — string, optional. Title displayed above the graphic.
 //   description — string, optional. Description text below the title.
 //   notes       — string, optional. Notes/source text below the graphic.
-//   children    — ReactNode, required. The graphic/chart content.
+//   children    — JSX.Element, required. The graphic/chart content.
 //   ...restProps — additional HTML attributes spread onto the <figure>.
 //
 // Accessibility:

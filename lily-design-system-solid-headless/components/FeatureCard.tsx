@@ -14,7 +14,7 @@
 //   description   — string, optional. Body text.
 //   label         — string, optional. aria-label override (defaults to
 //                   heading).
-//   children      — ReactNode, optional. Additional content (e.g., CTAs).
+//   children      — JSX.Element, optional. Additional content (e.g., CTAs).
 //   ...restProps  — additional HTML attributes spread onto the root.
 //
 // Syntax:

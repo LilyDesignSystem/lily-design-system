@@ -7,7 +7,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   active — boolean, default false. Whether this cell is the roving tab stop.
-//   children — ReactNode, required. Cell content.
+//   children — JSX.Element, required. Cell content.
 //   ...restProps — additional HTML attributes spread onto the <td>.
 //
 // Syntax:

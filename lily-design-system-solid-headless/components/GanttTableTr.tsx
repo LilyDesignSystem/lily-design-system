@@ -6,7 +6,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. GanttTableTD cells and header cells for this row.
+//   children — JSX.Element, required. GanttTableTD cells and header cells for this row.
 //   ...restProps — additional HTML attributes spread onto the <tr>.
 //
 // Syntax:

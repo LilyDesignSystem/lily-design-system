@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, default undefined. Accessible name for meaningful icons via aria-label.
 //   decorative — boolean, default false. When true, hides the icon from assistive technology.
-//   children — ReactNode, required. The icon content (text, SVG, or other markup).
+//   children — JSX.Element, required. The icon content (text, SVG, or other markup).
 //   ...restProps — additional HTML attributes spread onto the span element.
 //
 // Syntax:

@@ -11,7 +11,7 @@
 //   label — string, required. Accessible name for the search region and input.
 //   placeholder — string, default undefined. Placeholder text for the search input.
 //   value — string, default "". Current search text; bindable via value + onChange.
-//   children — ReactNode, required. Listbox content, typically option or command items.
+//   children — JSX.Element, required. Listbox content, typically option or command items.
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:

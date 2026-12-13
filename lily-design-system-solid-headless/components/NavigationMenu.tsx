@@ -14,7 +14,7 @@
 //     a disclosure. Publishes data-overflow="true" on the root. Without JavaScript the links simply wrap. The set of
 //     items must not change while mounted: give the component a new `key` when it does.
 //   moreLabel — string, required when overflow is set. The More button's accessible name (no English from us).
-//   children — ReactNode, required. Navigation content (links, lists, nested menus).
+//   children — JSX.Element, required. Navigation content (links, lists, nested menus).
 //   ...restProps — additional HTML attributes spread onto the <nav>.
 //
 // Syntax:

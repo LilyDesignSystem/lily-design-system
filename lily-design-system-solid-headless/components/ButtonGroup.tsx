@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name appended to the root.
 //   label     — string, REQUIRED. aria-label for the group.
-//   children  — ReactNode, required. The related buttons.
+//   children  — JSX.Element, required. The related buttons.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name for the dialog.
 //   open — boolean, default false. Whether the dialog is visible; bindable.
-//   children — ReactNode, required. Dialog content.
+//   children — JSX.Element, required. Dialog content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
 // Syntax:

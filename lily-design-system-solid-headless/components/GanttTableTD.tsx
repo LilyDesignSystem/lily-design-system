@@ -8,7 +8,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   active — boolean, default false. Whether this cell represents an active time period for the task.
-//   children — ReactNode, optional. Cell content such as bar indicators or duration text.
+//   children — JSX.Element, optional. Cell content such as bar indicators or duration text.
 //   ...restProps — additional HTML attributes spread onto the <td>.
 //
 // Syntax:

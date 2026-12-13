@@ -10,7 +10,7 @@
 //   class — string, optional. CSS class name.
 //   columns   — number, default 3. Number of columns.
 //   gap       — string, default "1rem". Column gap CSS value.
-//   children  — ReactNode, required. Items to lay out.
+//   children  — JSX.Element, required. Items to lay out.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

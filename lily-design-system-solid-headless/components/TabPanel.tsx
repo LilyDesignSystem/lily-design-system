@@ -11,7 +11,7 @@
 //                  omits aria-label.
 //   selected      — boolean, default false. Whether the panel is the
 //                  currently selected one.
-//   children      — ReactNode, optional. Panel content.
+//   children      — JSX.Element, optional. Panel content.
 //   ...restProps  — additional HTML attributes spread onto the root <div>.
 //
 // Behavior:

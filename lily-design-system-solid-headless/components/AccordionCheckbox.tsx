@@ -17,7 +17,7 @@
 //        auto-generated if not provided.
 //   onChange — (checked: boolean) => void, optional. Callback when checked
 //              changes.
-//   children — ReactNode, required. Content shown when checked.
+//   children — JSX.Element, required. Content shown when checked.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:

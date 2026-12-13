@@ -16,8 +16,8 @@
 //   muted    — boolean, default false.
 //   loop     — boolean, default false.
 //   controls — boolean, default true. Show native browser controls.
-//   caption  — ReactNode, optional. Caption rendered inside <figcaption>.
-//   children — ReactNode, optional. Custom controls overlay.
+//   caption  — JSX.Element, optional. Caption rendered inside <figcaption>.
+//   children — JSX.Element, optional. Custom controls overlay.
 //   ...restProps — additional HTML attributes spread onto the <figure>.
 //
 // Accessibility:

@@ -15,7 +15,7 @@
 //   dismissable — boolean, default false. Show a dismiss button.
 //   onDismiss   — callback, optional. Called when the dismiss button is clicked.
 //   dismissLabel — string, optional, no default. Accessible label for the dismiss button.
-//   children    — ReactNode, required. Banner content.
+//   children    — JSX.Element, required. Banner content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

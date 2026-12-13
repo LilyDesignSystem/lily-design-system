@@ -12,7 +12,7 @@
 //   onChange      — (value: boolean) => void. Called when the panel opens or closes (trigger,
 //                   Escape, light dismiss).
 //   onClick       — trigger click handler; event.preventDefault() stops the toggle.
-//   children      — ReactNode, optional. Popover content.
+//   children      — JSX.Element, optional. Popover content.
 //   ...restProps  — additional HTML attributes spread onto the root <div>.
 //
 // Behavior:

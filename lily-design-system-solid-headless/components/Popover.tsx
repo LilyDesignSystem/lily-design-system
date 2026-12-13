@@ -14,7 +14,7 @@
 //   onChange — (value: boolean) => void. Called when the browser opens or closes it
 //     (Escape, light dismiss, a command="toggle-popover" trigger).
 //   id — string, optional (rest prop). Give one so a trigger can name it with commandfor.
-//   children — ReactNode, required. The popover content.
+//   children — JSX.Element, required. The popover content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:

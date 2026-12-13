@@ -15,7 +15,7 @@
 //   offset      — number, default 0.5. Trigger position within the viewport.
 //   onIndexChange    — callback, optional. Called when the active step index changes.
 //   onProgressChange — callback, optional. Called when the scroll progress changes.
-//   children    — ReactNode, required. Step elements.
+//   children    — JSX.Element, required. Step elements.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

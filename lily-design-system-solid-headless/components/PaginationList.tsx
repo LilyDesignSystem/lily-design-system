@@ -10,7 +10,7 @@
 //   label — string, required. Accessible name for the list via aria-label.
 //                Usually omitted, since PaginationNav already supplies the
 //                navigation landmark label.
-//   children — ReactNode, required. PaginationListItem elements.
+//   children — JSX.Element, required. PaginationListItem elements.
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:

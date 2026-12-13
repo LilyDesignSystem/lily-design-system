@@ -5,7 +5,7 @@
 //
 // Props:
 //   class — string, optional. CSS class name.
-//   children — ReactNode, required. DataTableRow elements with footer cells.
+//   children — JSX.Element, required. DataTableRow elements with footer cells.
 //   ...restProps — additional HTML attributes spread onto the <tfoot>.
 //
 // Syntax:

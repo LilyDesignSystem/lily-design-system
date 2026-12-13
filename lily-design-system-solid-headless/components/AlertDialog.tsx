@@ -14,7 +14,7 @@
 //   open        — boolean, default false, bindable. Whether the dialog is visible.
 //   title       — string, required. Dialog heading, referenced by aria-labelledby.
 //   description — string, optional. Dialog message, referenced by aria-describedby.
-//   children    — ReactNode, required. Action buttons and additional content.
+//   children    — JSX.Element, required. Action buttons and additional content.
 //   ...restProps — additional HTML attributes spread onto <dialog>.
 //
 // Syntax:

@@ -9,7 +9,7 @@
 //   class — string, optional. CSS class name.
 //   label    — string, optional. Accessible label via aria-label.
 //   status   — string, optional. Stage of the draft, reflected as data-status.
-//   children — ReactNode, required. Component content.
+//   children — JSX.Element, required. Component content.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:

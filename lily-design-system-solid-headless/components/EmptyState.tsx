@@ -6,7 +6,7 @@
 // Props:
 //   class -- string, optional. CSS class name.
 //   label -- string, optional. When given: role="group" + aria-label.
-//   children -- ReactNode. Consumer content.
+//   children -- JSX.Element. Consumer content.
 //   ...restProps -- spread onto the root <div>.
 //
 // Accessibility: not a live region; role="group" only when labelled.

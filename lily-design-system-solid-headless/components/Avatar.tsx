@@ -9,7 +9,7 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   alt — string, required. Accessible description of the person via aria-label.
-//   children — ReactNode, required. AvatarImage and/or AvatarText elements.
+//   children — JSX.Element, required. AvatarImage and/or AvatarText elements.
 //   ...restProps — additional HTML attributes spread onto the outer <span>.
 //
 // Syntax:

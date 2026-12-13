@@ -9,7 +9,7 @@
 //   label -- string, required. Summary text.
 //   open -- boolean, default false. Bindable; supports onChange.
 //   streaming -- boolean, default false.
-//   children -- ReactNode. Reasoning content (inside .thinking-content).
+//   children -- JSX.Element. Reasoning content (inside .thinking-content).
 //   ...restProps -- spread onto the root <details>.
 //
 // Keyboard: native summary (Enter / Space).
