@@ -108,6 +108,18 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      border with --lily-border, the faint 20% rule for cards and dividers;
      --lily-border-strong is the 3:1 one the contrast gate measures.
 
+ 24. A track has a boundary (WCAG 1.4.11, tasks.md P76-T1). The switch,
+     progress and meter tracks are the sunken surface, about 1.3:1 against
+     the page, so an off switch or an empty bar would have no visible edge.
+     Each track rule draws an inset line in --lily-border-strong.
+
+ 25. No pseudo-element inside :where(). `:where(.a::backdrop)` never
+     matches: :where() takes compound selectors, so a browser drops the
+     item (and the whole rule when it is the only one). Write
+     `:where(.a)::backdrop`. All 65 themes once drew the dialog backdrop,
+     the menu-group rule and the progress and meter colours this way,
+     and the browser painted its own defaults.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -233,6 +245,10 @@ STATE_SELECTOR_EXCEPTIONS = {
 
 # Field hooks for rule 23: a text field is identified by its boundary.
 FIELD_HOOK = re.compile(r"\.[a-z0-9-]+-(?:input|search|search-field|textarea)(?![\w-])")
+
+# Track rules for rule 24: the sunken track needs a 3:1 boundary.
+TRACK_RULES = (":where(.switch-button)", ":where(.progress, .progress-bar, .meter)",
+               ":where(.progress)::-webkit-progress-bar, :where(.meter)::-webkit-meter-bar")
 
 _SVELTE_SLUGS = None
 _HELPER_SOURCE = None
@@ -923,6 +939,16 @@ def main() -> int:
                 continue
             if re.search(r"(?<![\w-])border(?:-[\w-]+)?\s*:[^;]*var\(--lily-border\)", body):
                 errors.append(f"{base}: `{' '.join(selector.split())[:80]}` draws a field's boundary with the faint --lily-border; use --lily-border-strong")
+
+        # 24. a track has a boundary (WCAG 1.4.11, tasks.md P76-T1)
+        for hook in TRACK_RULES:
+            m = re.search(re.escape(hook) + r"\s*\{([^{}]*)\}", css)
+            if m and "var(--lily-border-strong)" not in m.group(1):
+                errors.append(f"{base}: `{hook}` draws a track with no --lily-border-strong boundary (it is about 1.3:1 against the page)")
+
+        # 25. no pseudo-element inside :where(): the item never matches
+        for m in re.finditer(r":where\(([^()]*::[^()]*)\)", css):
+            errors.append(f"{base}: `{' '.join(m.group(0).split())[:80]}` puts a pseudo-element inside :where(), which never matches; write :where(.x)::pseudo")
 
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:

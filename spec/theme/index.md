@@ -40,6 +40,10 @@ It explicitly does **not** cover: the example apps' full stylesheets (see [examp
   `-textarea`) that draws its border with the faint `--lily-border` (20%, for cards and dividers): a text field is identified by
   its boundary, so it uses `--lily-border-strong`, the pair the gate measures. It found the data-grid, kanban, Gantt and calendar
   search fields and the markdown and org editor text areas on the faint border in all 65 themes; they now use the strong one.
+  Rule 24 gives the switch, progress and meter tracks (the sunken surface, about 1.3:1 against the page) an inset line in
+  `--lily-border-strong`, so an off switch or an empty bar has a visible edge. Rule 25 fails a pseudo-element inside `:where()`,
+  which never matches: all 65 themes had drawn the dialog backdrops, the `menu-group` rule, the progress and meter colours and
+  the reduced-motion rule's `::before` / `::after` part that way, so Chrome painted its own green bars and default backdrop.
 
 ## Reference palette (default examples)
 

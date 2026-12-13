@@ -3731,7 +3731,11 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Progress 2026-12-13: rule 23 in `bin/check-theme` fails a field hook (`-input`, `-search`, `-search-field`,
       `-textarea`) whose border is `--lily-border`. It found 195 (three rules in each of the 65 themes: the data-grid,
       kanban, Gantt and calendar search fields, the markdown and org editor text areas), now `--lily-border-strong`.
-      Left: a track against the page, and the 23 reported theme pairs.
+      Later the same day: rule 24 gives the switch, progress and meter tracks an inset `--lily-border-strong` line; rule 25
+      fails a pseudo-element inside `:where()`, which had silently dropped six rules in every theme (dialog backdrops,
+      `menu-group::before`, the progress and meter colours, reduced motion on `::before`/`::after`). Checked in Chromium:
+      progress and meter now take the theme's colours. Left: Chrome draws the meter's value thinner than its track (an inner
+      box the theme cannot size), and the 23 reported theme pairs.
 - [x] **P76-T2 A density the page can force.** Add `data-density="touch"` (forces the 44 px targets anywhere, nearest
       wins) to the themes' shared coarse-pointer section; `compact` never goes below 44 px under a coarse pointer. Verify:
       `bin/check-theme` pins the section in all 65 themes; an example-app test measures a button in each mode.

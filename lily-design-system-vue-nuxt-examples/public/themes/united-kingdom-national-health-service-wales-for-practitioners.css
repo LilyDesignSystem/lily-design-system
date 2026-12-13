@@ -1330,6 +1330,7 @@
         min-height: 1rem;
         padding: 0;
         background-color: var(--lily-surface-sunken);
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
         border-radius: 999px;
     }
     :where(.switch-button[aria-checked="true"]) {
@@ -2666,13 +2667,7 @@
         max-width: min(36rem, 90vw); /* cap on big screens, fit on small */
     }
     /* Backdrop — dim the page and blur slightly so focus stays on the dialog. */
-    :where(
-        .dialog::backdrop,
-        .alert-dialog::backdrop,
-        .timeout-dialog::backdrop,
-        .popconfirm-dialog::backdrop,
-        .file-dialog::backdrop
-    ) {
+    :where(.dialog, .alert-dialog, .timeout-dialog, .popconfirm-dialog, .file-dialog)::backdrop {
         background-color: color-mix(in oklch, black 50%, transparent);
         backdrop-filter: blur(2px);
     }
@@ -2779,7 +2774,7 @@
     :where(.menu-group) {
         padding: 0.125rem 0;
     }
-    :where(.menu-group::before) {
+    :where(.menu-group)::before {
         content: attr(aria-label);
         display: block;
         padding: 0.125rem 0.375rem;
@@ -2867,22 +2862,23 @@
         height: 0.25rem;
         appearance: none;
         background-color: var(--lily-surface-sunken);
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
         border: 0;
         border-radius: 999px;
         overflow: hidden;
     }
     /* Vendor pseudo-elements: track + value. */
-    :where(.progress::-webkit-progress-bar, .meter::-webkit-meter-bar) {
-        background-color: var(--lily-surface-sunken);
+    :where(.progress)::-webkit-progress-bar, :where(.meter)::-webkit-meter-bar {
+        background: var(--lily-surface-sunken);
+        border: 0;
+        block-size: 100%;
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
     }
-    :where(
-        .progress::-webkit-progress-value,
-        .meter::-webkit-meter-optimum-value
-    ) {
-        background-color: var(--color-primary);
+    :where(.progress)::-webkit-progress-value, :where(.meter)::-webkit-meter-optimum-value {
+        background: var(--color-primary);
     }
-    :where(.progress::-moz-progress-bar) {
-        background-color: var(--color-primary);
+    :where(.progress)::-moz-progress-bar {
+        background: var(--color-primary);
     }
 
     /* Progress circle — conic-gradient renders the sweep based on the
@@ -6460,7 +6456,7 @@
 :where(html[data-motion="reduce"]) {
     scroll-behavior: auto;
 }
-:where(html[data-motion="reduce"], html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after) {
+:where(html[data-motion="reduce"], html[data-motion="reduce"] *), :where(html[data-motion="reduce"] *)::before, :where(html[data-motion="reduce"] *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
