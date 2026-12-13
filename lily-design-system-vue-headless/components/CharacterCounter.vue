@@ -18,14 +18,14 @@
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:
-//   <CharacterCounter count={text.length} max={280} label="Characters" />
+//   <CharacterCounter :count="text.length" :max="280" label="Characters" />
 //
 // Examples:
 //   <!-- Counter with maximum limit -->
-//   <CharacterCounter count={text.length} max={280} label="Character count" />
+//   <CharacterCounter :count="text.length" :max="280" label="Character count" />
 //
 //   <!-- Counter without maximum (just shows count) -->
-//   <CharacterCounter count={text.length} label="Characters typed" />
+//   <CharacterCounter :count="text.length" label="Characters typed" />
 //
 // Keyboard:
 //   None — this component is a passive status display.

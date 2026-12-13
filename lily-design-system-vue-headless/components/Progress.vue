@@ -16,17 +16,17 @@
 //   ...restProps — additional HTML attributes spread onto the <progress>.
 //
 // Syntax:
-//   <Progress label="Upload progress" value={50} />
+//   <Progress label="Upload progress" :value="50" />
 //
 // Examples:
 //   <!-- Determinate progress at 50% -->
-//   <Progress label="Upload progress" value={50} max={100} />
+//   <Progress label="Upload progress" :value="50" :max="100" />
 //
 //   <!-- Indeterminate loading (no value) -->
 //   <Progress label="Loading" />
 //
 //   <!-- Step-based progress (3 of 5 steps) -->
-//   <Progress label="Installation" value={3} max={5} />
+//   <Progress label="Installation" :value="3" :max="5" />
 //
 // Keyboard:
 //   None — this is a passive display element that does not accept user input.

@@ -20,7 +20,7 @@
 //
 // Examples:
 //   <!-- Theme options inside a ThemeSelect -->
-//   <ThemeSelect label="Theme" v-model={theme}>
+//   <ThemeSelect label="Theme" v-model="theme">
 //     <ThemeSelectOption value="light">Light</ThemeSelectOption>
 //     <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
 //     <ThemeSelectOption value="high-contrast">High Contrast</ThemeSelectOption>

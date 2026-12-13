@@ -17,14 +17,14 @@
 //   ...restProps — additional HTML attributes spread onto the <input>.
 //
 // Syntax:
-//   <Slider label="Volume" v-model min={0} max={100} step={5} />
+//   <Slider label="Volume" v-model :min="0" :max="100" :step="5" />
 //
 // Examples:
 //   <!-- Brightness control -->
-//   <Slider label="Brightness" v-model={brightness} min={0} max={100} />
+//   <Slider label="Brightness" v-model="brightness" :min="0" :max="100" />
 //
 //   <!-- Price range with step -->
-//   <Slider label="Max price" v-model={maxPrice} min={0} max={1000} step={10} />
+//   <Slider label="Max price" v-model="maxPrice" :min="0" :max="1000" :step="10" />
 //
 // Keyboard:
 //   - Left Arrow/Down Arrow: decrease value by one step (native behavior)

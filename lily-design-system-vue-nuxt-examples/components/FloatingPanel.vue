@@ -16,16 +16,16 @@ import { usePopoverState } from "./popover";
 //   ...restProps — additional HTML attributes spread onto the div.
 //
 // Syntax:
-//   <FloatingPanel open={showPanel} label="Options">{children}</FloatingPanel>
+//   <FloatingPanel :open="showPanel" label="Options">...</FloatingPanel>
 //
 // Examples:
 //   <!-- Conditionally shown options panel -->
-//   <FloatingPanel open={showPanel} label="Options">
+//   <FloatingPanel :open="showPanel" label="Options">
 //     <p>Panel content</p>
 //   </FloatingPanel>
 //
 //   <!-- Floating filter panel -->
-//   <FloatingPanel open={filtersVisible} label="Filters">
+//   <FloatingPanel :open="filtersVisible" label="Filters">
 //     <form>...</form>
 //   </FloatingPanel>
 //
@@ -41,7 +41,7 @@ import { usePopoverState } from "./popover";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling and positioning
-//   - Uses {#if open} for conditional rendering (fully removed from DOM when closed)
+//   - Uses v-if="open" for conditional rendering (fully removed from DOM when closed)
 //   - Consumer manages show/hide logic externally
 //
 // References:

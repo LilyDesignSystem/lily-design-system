@@ -20,7 +20,7 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <Popover label="Info" v-model:open>{children}</Popover>
+//   <Popover label="Info" v-model:open>...</Popover>
 //
 // Examples:
 //   <button type="button" command="toggle-popover" commandfor="info">Toggle info</button>
@@ -45,7 +45,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Consumer provides the trigger (command="toggle-popover" commandfor={id})
+//   - Consumer provides the trigger (command="toggle-popover" :commandfor="id")
 //   - Native first: popover="auto"; where showPopover is missing, `hidden` instead
 //
 // References:

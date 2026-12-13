@@ -32,7 +32,7 @@
 //
 // Accessibility:
 //   - role="tree" identifies the container as a tree widget for hierarchical data
-//   - aria-label={label} provides an accessible name describing the tree
+//   - :aria-label="label" provides an accessible name describing the tree
 //
 // Internationalization:
 //   - The label prop accepts any translated string

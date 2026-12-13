@@ -13,14 +13,14 @@
 //   ...restProps — additional HTML attributes spread onto the outer span.
 //
 // Syntax:
-//   <FiveStarRatingView value={4} label="4 out of 5 stars" />
+//   <FiveStarRatingView :value="4" label="4 out of 5 stars" />
 //
 // Examples:
 //   <!-- Display a product rating -->
-//   <FiveStarRatingView value={4} label="4 out of 5 stars" />
+//   <FiveStarRatingView :value="4" label="4 out of 5 stars" />
 //
 //   <!-- Display an empty rating -->
-//   <FiveStarRatingView value={0} label="No rating" />
+//   <FiveStarRatingView :value="0" label="No rating" />
 //
 // Keyboard:
 //   - None — this is a passive, read-only display element

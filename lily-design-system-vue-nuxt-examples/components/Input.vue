@@ -26,7 +26,7 @@
 //   <Input label="Name" v-model type="text" required />
 //
 //   <!-- Email input with disabled state -->
-//   <Input label="Email address" v-model type="email" required disabled={isSubmitting} />
+//   <Input label="Email address" v-model type="email" required :disabled="isSubmitting" />
 //
 // Keyboard:
 //   - Tab: Focus the input (native browser behavior)

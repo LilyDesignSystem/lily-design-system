@@ -16,7 +16,7 @@ import { warnMissingName } from "./dev-warning";
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
 // Syntax:
-//   <FiveFaceRatingRadioGroup label="Size">{children}</FiveFaceRatingRadioGroup>
+//   <FiveFaceRatingRadioGroup label="Size">...</FiveFaceRatingRadioGroup>
 //
 // Examples:
 //   <!-- Radio group with labeled options -->

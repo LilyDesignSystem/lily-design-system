@@ -23,7 +23,7 @@ import { warnMissingName } from "./dev-warning";
 //   <Splitter label="Resize editor and preview" orientation="horizontal" />
 //
 //   <!-- Vertical splitter with custom aria-valuenow -->
-//   <Splitter label="Resize sidebar" orientation="vertical" aria-valuenow={splitPos} />
+//   <Splitter label="Resize sidebar" orientation="vertical" :aria-valuenow="splitPos" />
 //
 // Keyboard:
 //   - Tab: moves focus to the splitter

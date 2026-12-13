@@ -19,9 +19,7 @@
 //   <ErrorMessage>Password is required</ErrorMessage>
 //
 //   <!-- Conditional error display -->
-//   {#if error}
-//     <ErrorMessage>{error}</ErrorMessage>
-//   {/if}
+//   <ErrorMessage v-if="error">{{ error }}</ErrorMessage>
 //
 // Keyboard:
 //   - None — passive container for displaying error text

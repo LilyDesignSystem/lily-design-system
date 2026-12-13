@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- theme select with multiple schemes -->
-//   <ThemeSelect label="Color scheme" v-model={theme}>
+//   <ThemeSelect label="Color scheme" v-model="theme">
 //     <ThemeSelectOption value="light">Light</ThemeSelectOption>
 //     <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
 //     <ThemeSelectOption value="high-contrast">High Contrast</ThemeSelectOption>
@@ -33,7 +33,7 @@
 //   - Escape: closes the dropdown (native behavior)
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - :aria-label="label" provides an accessible name since no visible <label> is included
 //
 // Internationalization:
 //   - The label prop accepts any translated string

@@ -13,7 +13,7 @@
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
 // Syntax:
-//   <Panel label="Settings">{children}</Panel>
+//   <Panel label="Settings">...</Panel>
 //
 // Examples:
 //   <!-- Basic labeled panel -->

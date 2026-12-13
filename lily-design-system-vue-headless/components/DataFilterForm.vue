@@ -16,13 +16,13 @@
 //   ...restProps — additional HTML attributes spread onto the <form>.
 //
 // Syntax:
-//   <DataFilterForm label="Filter results" onsubmit={applyFilters}>
+//   <DataFilterForm label="Filter results" :onsubmit="applyFilters">
 //     <button type="submit">Apply</button>
 //   </DataFilterForm>
 //
 // Examples:
 //   <!-- Filter with category select, submit, and reset -->
-//   <DataFilterForm label="Filter results" onsubmit={applyFilters} onreset={clearFilters}>
+//   <DataFilterForm label="Filter results" :onsubmit="applyFilters" :onreset="clearFilters">
 //     <label>Category <select>...</select></label>
 //     <button type="submit">Apply</button>
 //     <button type="reset">Clear</button>

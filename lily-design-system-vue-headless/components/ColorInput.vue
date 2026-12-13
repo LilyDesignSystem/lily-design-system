@@ -16,11 +16,11 @@
 //   ...restProps — additional HTML attributes spread onto the <input>.
 //
 // Syntax:
-//   <ColorInput label="Background color" v-model={color} />
+//   <ColorInput label="Background color" v-model="color" />
 //
 // Examples:
 //   <!-- Disabled color input with form name -->
-//   <ColorInput label="Text color" v-model={textColor} disabled name="text_color" />
+//   <ColorInput label="Text color" v-model="textColor" disabled name="text_color" />
 //
 // Keyboard:
 //   - None — keyboard behavior is provided by the browser-native color input

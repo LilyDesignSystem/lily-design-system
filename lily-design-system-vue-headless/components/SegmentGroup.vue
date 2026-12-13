@@ -25,8 +25,8 @@ import { warnMissingName } from "./dev-warning";
 // Examples:
 //   <!-- With SegmentGroupItem children -->
 //   <SegmentGroup label="Display mode">
-//     <SegmentGroupItem checked={mode === 'grid'} value="grid">Grid</SegmentGroupItem>
-//     <SegmentGroupItem checked={mode === 'list'} value="list">List</SegmentGroupItem>
+//     <SegmentGroupItem :checked="mode === 'grid'" value="grid">Grid</SegmentGroupItem>
+//     <SegmentGroupItem :checked="mode === 'list'" value="list">List</SegmentGroupItem>
 //   </SegmentGroup>
 //
 // Keyboard:

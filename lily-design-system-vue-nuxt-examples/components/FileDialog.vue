@@ -27,7 +27,7 @@ import { warnMissingName } from "./dev-warning";
 //       <li>document.txt</li>
 //       <li>image.png</li>
 //     </ul>
-//     <button onclick={() => open = false}>Cancel</button>
+//     <button @click="() => open = false">Cancel</button>
 //   </FileDialog>
 //
 // Keyboard:

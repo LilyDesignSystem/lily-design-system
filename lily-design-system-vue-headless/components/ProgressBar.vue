@@ -13,10 +13,10 @@
 //   attrs — additional HTML attributes (v-bind="$attrs") on the root <div>.
 //
 // Syntax:
-//   <ProgressBar label="…" value={40} />
+//   <ProgressBar label="…" :value="40" />
 //
 // Examples:
-//   <ProgressBar label="Upload progress" value={40} max={100} />
+//   <ProgressBar label="Upload progress" :value="40" :max="100" />
 //
 // Keyboard:
 //   - None -- not interactive; any interactive children handle their own keys (a progress bar is not focusable)

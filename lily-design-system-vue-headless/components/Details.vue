@@ -23,7 +23,7 @@
 //   </Details>
 //
 //   <!-- Two-way binding with parent state -->
-//   <Details summary="Advanced options" v-model:open={showAdvanced}>
+//   <Details summary="Advanced options" v-model:open="showAdvanced">
 //     <p>Configure advanced settings here.</p>
 //   </Details>
 //

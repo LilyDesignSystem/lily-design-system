@@ -15,21 +15,21 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <AspectRatioContainer ratio={16/9}>content</AspectRatioContainer>
+//   <AspectRatioContainer :ratio="16/9">content</AspectRatioContainer>
 //
 // Examples:
 //   <!-- 16:9 video container -->
-//   <AspectRatioContainer ratio={16/9}>
+//   <AspectRatioContainer :ratio="16/9">
 //     <video src="video.mp4"></video>
 //   </AspectRatioContainer>
 //
 //   <!-- Square avatar frame -->
-//   <AspectRatioContainer ratio={1}>
+//   <AspectRatioContainer :ratio="1">
 //     <img src="avatar.jpg" alt="User avatar" />
 //   </AspectRatioContainer>
 //
 //   <!-- 4:3 card layout -->
-//   <AspectRatioContainer ratio={4/3} data-testid="card-frame">
+//   <AspectRatioContainer :ratio="4/3" data-testid="card-frame">
 //     <p>Card content</p>
 //   </AspectRatioContainer>
 //

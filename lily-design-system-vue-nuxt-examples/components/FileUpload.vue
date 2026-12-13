@@ -16,14 +16,14 @@
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
-//   <FileUpload label="Upload files" accept=".pdf" onchange={handleFiles} />
+//   <FileUpload label="Upload files" accept=".pdf" :onchange="handleFiles" />
 //
 // Examples:
 //   <!-- Basic file upload -->
-//   <FileUpload label="Upload files" accept=".pdf" onchange={handleFiles} />
+//   <FileUpload label="Upload files" accept=".pdf" :onchange="handleFiles" />
 //
 //   <!-- Multiple image upload -->
-//   <FileUpload label="Upload images" accept="image/*" multiple onchange={handleImages} />
+//   <FileUpload label="Upload images" accept="image/*" multiple :onchange="handleImages" />
 //
 // Keyboard:
 //   - Tab: focus the upload button

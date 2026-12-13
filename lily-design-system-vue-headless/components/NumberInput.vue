@@ -22,7 +22,7 @@
 //
 // Examples:
 //   <!-- Number input with constraints -->
-//   <NumberInput label="Quantity" v-model min={0} max={100} step={1} />
+//   <NumberInput label="Quantity" v-model :min="0" :max="100" :step="1" />
 //
 //   <!-- Required number input -->
 //   <NumberInput label="Age" v-model required />

@@ -25,7 +25,7 @@
 //   </Drawer>
 //
 //   <!-- Filters drawer from right -->
-//   <Drawer label="Filters" v-model:open={showFilters} side="right">
+//   <Drawer label="Filters" v-model:open="showFilters" side="right">
 //     <form>...</form>
 //   </Drawer>
 //

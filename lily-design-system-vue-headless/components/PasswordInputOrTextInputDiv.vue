@@ -25,7 +25,7 @@
 //   <PasswordInputOrTextInputDiv label="Password" v-model />
 //
 //   <!-- Password input without toggle -->
-//   <PasswordInputOrTextInputDiv label="Password" v-model showToggle={false} />
+//   <PasswordInputOrTextInputDiv label="Password" v-model :showToggle="false" />
 //
 //   <!-- Custom toggle label for internationalization -->
 //   <PasswordInputOrTextInputDiv label="Mot de passe" v-model toggleLabel="Afficher le mot de passe" />

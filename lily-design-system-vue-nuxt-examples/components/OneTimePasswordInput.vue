@@ -17,7 +17,7 @@
 //
 // Keyboard: none beyond native input behaviour.
 //
-// Accessibility: aria-label={label}; data-length={length} for consumer CSS.
+// Accessibility: :aria-label="label"; :data-length="length" for consumer CSS.
 //
 // Internationalization: label is consumer-supplied; no hardcoded strings.
 //

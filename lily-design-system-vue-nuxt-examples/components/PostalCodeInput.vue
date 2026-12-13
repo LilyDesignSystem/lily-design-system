@@ -24,10 +24,10 @@
 //   <PostalCodeInput label="Postal code" v-model />
 //
 //   <!-- Required ZIP code input -->
-//   <PostalCodeInput label="ZIP code" v-model={zipCode} required />
+//   <PostalCodeInput label="ZIP code" v-model="zipCode" required />
 //
 //   <!-- UK postcode with placeholder -->
-//   <PostalCodeInput label="Postcode" v-model={postcode} placeholder="SW1A 1AA" />
+//   <PostalCodeInput label="Postcode" v-model="postcode" placeholder="SW1A 1AA" />
 //
 // Keyboard:
 //   None beyond native input behavior — standard text editing keys

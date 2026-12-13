@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Display active theme in a status bar -->
-//   <ThemeView label="Active theme" value={currentTheme} />
+//   <ThemeView label="Active theme" :value="currentTheme" />
 //
 // Keyboard:
 //   - None -- passive display element with no interactive behavior

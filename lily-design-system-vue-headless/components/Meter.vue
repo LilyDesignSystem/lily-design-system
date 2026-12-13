@@ -19,20 +19,20 @@
 //   ...restProps — additional HTML attributes spread onto the <meter>.
 //
 // Syntax:
-//   <Meter label="Disk space" value={45} max={100} />
+//   <Meter label="Disk space" :value="45" :max="100" />
 //
 // Examples:
 //   <!-- Basic disk usage meter -->
-//   <Meter label="Disk space" value={45} max={100} />
+//   <Meter label="Disk space" :value="45" :max="100" />
 //
 //   <!-- Meter with thresholds -->
-//   <Meter label="Battery" value={20} min={0} max={100} low={25} high={75} optimum={100} />
+//   <Meter label="Battery" :value="20" :min="0" :max="100" :low="25" :high="75" :optimum="100" />
 //
 // Keyboard:
 //   - None — this is a passive display element with no interactive behavior.
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name describing what the meter measures
+//   - :aria-label="label" provides an accessible name describing what the meter measures
 //   - Native <meter> element provides built-in semantics for assistive technologies
 //   - Text content inside the element serves as a fallback for unsupported browsers
 //

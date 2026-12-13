@@ -14,7 +14,7 @@
 //   ...restProps — additional HTML attributes spread onto the header element.
 //
 // Syntax:
-//   <Header label="Site header">{children}</Header>
+//   <Header label="Site header">...</Header>
 //
 // Examples:
 //   <!-- Page header with heading -->

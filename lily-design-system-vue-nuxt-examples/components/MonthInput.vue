@@ -29,7 +29,7 @@
 //   - Native browser month input keyboard behavior (varies by browser).
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name describing the input purpose
+//   - :aria-label="label" provides an accessible name describing the input purpose
 //   - Supports required and disabled HTML states
 //
 // Internationalization:

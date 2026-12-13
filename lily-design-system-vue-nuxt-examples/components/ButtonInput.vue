@@ -16,7 +16,7 @@
 //   ...restProps — additional HTML attributes spread onto the <input>.
 //
 // Syntax:
-//   <ButtonInput value="Click me" onclick={handleClick} />
+//   <ButtonInput value="Click me" @click="handleClick" />
 //
 // Examples:
 //   <!-- Disabled button input -->

@@ -13,7 +13,7 @@
 //   ...restProps — additional HTML attributes spread onto the footer element.
 //
 // Syntax:
-//   <Footer label="Site footer">{children}</Footer>
+//   <Footer label="Site footer">...</Footer>
 //
 // Examples:
 //   <!-- Page footer with copyright -->

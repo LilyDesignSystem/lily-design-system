@@ -22,7 +22,7 @@
 //   <PostalCodeView text="SW1A 1AA" />
 //
 //   <!-- Inline with surrounding text -->
-//   <p>Your postal code: <PostalCodeView text={postalCode} /></p>
+//   <p>Your postal code: <PostalCodeView :text="postalCode" /></p>
 //
 // Keyboard:
 //   None — this is a passive display element with no interactive behavior.

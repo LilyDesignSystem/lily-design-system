@@ -22,14 +22,14 @@ import { warnMissingName } from "./dev-warning";
 //
 // Examples:
 //   <!-- Confirmation dialog -->
-//   <Dialog label="Confirm action" v-model:open={showDialog}>
+//   <Dialog label="Confirm action" v-model:open="showDialog">
 //     <p>Are you sure you want to proceed?</p>
-//     <button onclick={() => showDialog = false}>Cancel</button>
-//     <button onclick={() => { handleConfirm(); showDialog = false; }}>Confirm</button>
+//     <button @click="() => showDialog = false">Cancel</button>
+//     <button @click="() => { handleConfirm(); showDialog = false; }">Confirm</button>
 //   </Dialog>
 //
 //   <!-- Non-modal dialog -->
-//   <Dialog label="Notification" v-model:open={showNotice} modal={false}>
+//   <Dialog label="Notification" v-model:open="showNotice" :modal="false">
 //     <p>Your file has been saved.</p>
 //   </Dialog>
 //

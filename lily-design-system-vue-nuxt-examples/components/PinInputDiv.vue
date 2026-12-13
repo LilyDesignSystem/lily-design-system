@@ -21,10 +21,10 @@
 //
 // Examples:
 //   <!-- 4-digit PIN input -->
-//   <PinInputDiv label="Enter PIN" v-model={pin} />
+//   <PinInputDiv label="Enter PIN" v-model="pin" />
 //
 //   <!-- 6-digit verification code -->
-//   <PinInputDiv label="Verification Code" length={6} v-model={code} />
+//   <PinInputDiv label="Verification Code" :length="6" v-model="code" />
 //
 //   <!-- Disabled PIN input -->
 //   <PinInputDiv label="Locked PIN" disabled />

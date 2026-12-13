@@ -21,7 +21,7 @@
 //   <NetPromoterScoreView label="NPS Score" value="8" />
 //
 //   <!-- Display a dynamic score with reactive binding -->
-//   <NetPromoterScoreView label="Customer rating" value={score} />
+//   <NetPromoterScoreView label="Customer rating" :value="score" />
 //
 // Keyboard:
 //   - None — this is a passive informational display, not interactive.

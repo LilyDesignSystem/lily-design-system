@@ -17,7 +17,7 @@
 //
 // Examples:
 //   <!-- Display a dynamic status -->
-//   <RedAmberGreenView label="Health check" value={status} />
+//   <RedAmberGreenView label="Health check" :value="status" />
 //
 //   <!-- With extra attributes -->
 //   <RedAmberGreenView label="Risk level" value="amber" data-testid="risk" />

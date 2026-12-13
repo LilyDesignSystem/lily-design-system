@@ -18,7 +18,7 @@
 //
 // Examples:
 //   <!-- Dynamic date with formatted output -->
-//   <ReviewDate label="Last audit" datetime={isoDate}>{formattedDate}</ReviewDate>
+//   <ReviewDate label="Last audit" :datetime="isoDate">{{ formattedDate }}</ReviewDate>
 //
 //   <!-- With extra attributes -->
 //   <ReviewDate label="Due date" datetime="2025-12-31" data-urgency="high">Dec 31, 2025</ReviewDate>

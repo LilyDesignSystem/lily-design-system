@@ -17,14 +17,14 @@
 //   ...restProps — additional HTML attributes spread onto the <textarea>.
 //
 // Syntax:
-//   <TextAreaInput label="Comments" v-model rows={5} />
+//   <TextAreaInput label="Comments" v-model :rows="5" />
 //
 // Examples:
 //   <!-- Required description field -->
-//   <TextAreaInput label="Description" v-model={description} required />
+//   <TextAreaInput label="Description" v-model="description" required />
 //
 //   <!-- Read-only notes -->
-//   <TextAreaInput label="Notes" v-model disabled={isReadOnly} />
+//   <TextAreaInput label="Notes" v-model :disabled="isReadOnly" />
 //
 // Keyboard:
 //   - Tab: moves focus to and from the text-area-input (native behavior)
@@ -32,7 +32,7 @@
 //   - All standard text editing keys function normally
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - :aria-label="label" provides an accessible name since no visible <label> is included
 //
 // Internationalization:
 //   - The label prop accepts any translated string

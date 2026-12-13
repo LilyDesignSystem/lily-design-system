@@ -21,7 +21,7 @@ import { warnMissingName } from "./dev-warning";
 //
 // Examples:
 //   <!-- Dark mode switch with conditional disabled -->
-//   <SwitchButton label="Dark mode" v-model={darkMode} disabled={locked} />
+//   <SwitchButton label="Dark mode" v-model="darkMode" :disabled="locked" />
 //
 // Keyboard:
 //   - Space: toggles the switch between on and off states (custom handler with preventDefault)
@@ -29,8 +29,8 @@ import { warnMissingName } from "./dev-warning";
 //
 // Accessibility:
 //   - role="switch" identifies the element as a two-state toggle switch
-//   - aria-checked={checked} communicates whether the switch is on or off
-//   - aria-label={label} provides the accessible name for the switch control
+//   - :aria-checked="checked" communicates whether the switch is on or off
+//   - :aria-label="label" provides the accessible name for the switch control
 //
 // Internationalization:
 //   - The label prop accepts any translated string

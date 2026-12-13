@@ -28,7 +28,7 @@
 //   </AccordionListItem>
 //
 //   <!-- Pre-expanded with binding -->
-//   <AccordionListItem v-model:open={isOpen}>
+//   <AccordionListItem v-model:open="isOpen">
 //     <summary>Details</summary>
 //     <p>Expanded content.</p>
 //   </AccordionListItem>

@@ -22,10 +22,10 @@
 //
 // Examples:
 //   <!-- Volume slider -->
-//   <RangeInput label="Volume" v-model min={0} max={100} />
+//   <RangeInput label="Volume" v-model :min="0" :max="100" />
 //
 //   <!-- Price range with step -->
-//   <RangeInput label="Price range" v-model={price} min={10} max={500} step={10} />
+//   <RangeInput label="Price range" v-model="price" :min="10" :max="500" :step="10" />
 //
 // Keyboard:
 //   - Left Arrow / Down Arrow: decrease value by one step

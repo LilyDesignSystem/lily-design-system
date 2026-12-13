@@ -28,9 +28,9 @@
 //   </DropdownMenu>
 //
 //   <!-- With action handler -->
-//   <DropdownMenu label="Actions" v-model:open={menuOpen}>
-//     <li role="menuitem" tabindex="-1" onclick={() => handleAction('edit')}>Edit</li>
-//     <li role="menuitem" tabindex="-1" onclick={() => handleAction('delete')}>Delete</li>
+//   <DropdownMenu label="Actions" v-model:open="menuOpen">
+//     <li role="menuitem" tabindex="-1" @click="() => handleAction('edit')">Edit</li>
+//     <li role="menuitem" tabindex="-1" @click="() => handleAction('delete')">Delete</li>
 //   </DropdownMenu>
 //
 // Keyboard:

@@ -17,7 +17,7 @@
 //
 // Examples:
 //   <!-- Display a dynamic status -->
-//   <RedOrangeYellowGreenBlueView label="Alert status" value={level} />
+//   <RedOrangeYellowGreenBlueView label="Alert status" :value="level" />
 //
 //   <!-- With extra attributes for testing -->
 //   <RedOrangeYellowGreenBlueView label="System health" value="blue" data-testid="health" />

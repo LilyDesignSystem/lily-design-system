@@ -29,15 +29,15 @@ import { modalDialogRef } from "./dialog";
 //
 // Examples:
 //   <!-- Confirmation dialog with description -->
-//   <AlertDialog v-model:open={showDialog} title="Confirm Deletion"
+//   <AlertDialog v-model:open="showDialog" title="Confirm Deletion"
 //     description="This action cannot be undone.">
-//     <button onclick={handleConfirm}>Yes, delete</button>
-//     <button onclick={handleCancel}>Cancel</button>
+//     <button @click="handleConfirm">Yes, delete</button>
+//     <button @click="handleCancel">Cancel</button>
 //   </AlertDialog>
 //
 //   <!-- Simple acknowledgment dialog -->
-//   <AlertDialog v-model:open={showAlert} title="Session Expired">
-//     <button onclick={() => showAlert = false}>OK</button>
+//   <AlertDialog v-model:open="showAlert" title="Session Expired">
+//     <button @click="() => showAlert = false">OK</button>
 //   </AlertDialog>
 //
 // Keyboard:
@@ -49,7 +49,7 @@ import { modalDialogRef } from "./dialog";
 //   - aria-modal="true" indicates modal behavior to assistive technologies
 //   - aria-labelledby references the title element
 //   - aria-describedby references the description element (when present)
-//   - Conditionally rendered with {#if open} to remove from DOM when closed
+//   - Conditionally rendered with v-if="open" to remove from DOM when closed
 //
 // Internationalization:
 //   - Title and description come through props

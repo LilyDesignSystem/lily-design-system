@@ -28,7 +28,7 @@
 //   - ArrowLeft/ArrowRight: move between time segments
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name for the time input
+//   - :aria-label="label" provides an accessible name for the time input
 //
 // Internationalization:
 //   - The label prop accepts any translated string

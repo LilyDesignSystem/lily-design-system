@@ -23,7 +23,7 @@
 //   <ToggleButton label="Dark mode" v-model:pressed />
 //
 //   <!-- Mute toggle with disabled state -->
-//   <ToggleButton label="Mute audio" v-model:pressed={muted} disabled={locked} />
+//   <ToggleButton label="Mute audio" v-model:pressed="muted" :disabled="locked" />
 //
 // Keyboard:
 //   - Space: toggles between on and off states
@@ -31,8 +31,8 @@
 //
 // Accessibility:
 //   - A native <button>: no role is needed; a screen reader says "toggle button"
-//   - aria-pressed={pressed} communicates the current state ("pressed" / "not pressed")
-//   - aria-label={label} provides the accessible name
+//   - :aria-pressed="pressed" communicates the current state ("pressed" / "not pressed")
+//   - :aria-label="label" provides the accessible name
 //
 // Internationalization:
 //   - The label prop accepts any translated string

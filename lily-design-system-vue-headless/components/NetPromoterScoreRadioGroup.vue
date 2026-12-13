@@ -16,7 +16,7 @@ import { warnMissingName } from "./dev-warning";
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
 // Syntax:
-//   <NetPromoterScoreRadioGroup label="Size">{children}</NetPromoterScoreRadioGroup>
+//   <NetPromoterScoreRadioGroup label="Size">...</NetPromoterScoreRadioGroup>
 //
 // Examples:
 //   <!-- Radio group with labeled options -->

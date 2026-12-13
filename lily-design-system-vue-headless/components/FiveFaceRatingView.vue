@@ -14,14 +14,14 @@
 //   ...restProps — additional HTML attributes spread onto the span.
 //
 // Syntax:
-//   <FiveFaceRatingView value={4} label="Good rating" />
+//   <FiveFaceRatingView :value="4" label="Good rating" />
 //
 // Examples:
 //   <!-- Display a submitted face rating -->
-//   <FiveFaceRatingView value={3} label="Okay rating" />
+//   <FiveFaceRatingView :value="3" label="Okay rating" />
 //
 //   <!-- Custom face labels -->
-//   <FiveFaceRatingView value={5} label="Excellent" labels={["Terrible", "Poor", "Fair", "Great", "Excellent"]} />
+//   <FiveFaceRatingView :value="5" label="Excellent" :labels='["Terrible", "Poor", "Fair", "Great", "Excellent"]' />
 //
 // Keyboard:
 //   - None — this is a passive, read-only display element

@@ -20,7 +20,7 @@
 //   <ResetInput value="Clear form" />
 //
 //   <!-- Conditionally disabled -->
-//   <ResetInput value="Start over" disabled={!formDirty} />
+//   <ResetInput value="Start over" :disabled="!formDirty" />
 //
 // Keyboard:
 //   - Enter: activates the reset button (native behavior)

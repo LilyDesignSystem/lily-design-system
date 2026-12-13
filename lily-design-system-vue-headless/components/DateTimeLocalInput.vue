@@ -24,7 +24,7 @@
 //   <!-- DateTime input with min/max constraints -->
 //   <DateTimeLocalInput label="Appointment" v-model min="2024-01-01T08:00" max="2024-12-31T18:00" />
 //   <!-- Required and conditionally disabled -->
-//   <DateTimeLocalInput label="Departure time" v-model required disabled={isLocked} />
+//   <DateTimeLocalInput label="Departure time" v-model required :disabled="isLocked" />
 //
 // Keyboard:
 //   - Tab: Move focus to and from the datetime input (native browser behavior)

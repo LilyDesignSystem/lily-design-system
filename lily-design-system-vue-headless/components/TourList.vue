@@ -19,14 +19,14 @@
 // Examples:
 //   <!-- Multi-step tour -->
 //   <TourList label="Getting started" v-model:active>
-//     <TourListItem label="Welcome" current={step === 0} stepNumber={1} totalSteps={3}>
+//     <TourListItem label="Welcome" :current="step === 0" :stepNumber="1" :totalSteps="3">
 //       <p>Welcome to the app!</p>
-//       <button onclick={() => step++}>Next</button>
+//       <button @click="() => step++">Next</button>
 //     </TourListItem>
-//     <TourListItem label="Features" current={step === 1} stepNumber={2} totalSteps={3}>
+//     <TourListItem label="Features" :current="step === 1" :stepNumber="2" :totalSteps="3">
 //       <p>Here are the features.</p>
-//       <button onclick={() => step--}>Back</button>
-//       <button onclick={() => step++}>Next</button>
+//       <button @click="() => step--">Back</button>
+//       <button @click="() => step++">Next</button>
 //     </TourListItem>
 //   </TourList>
 //
@@ -36,7 +36,7 @@
 // Accessibility:
 //   - native <ol> list semantics: no role="dialog" (it would hide the list) and no aria-modal (not modal);
 //     dialog semantics belong to the enclosing Tour, which is non-modal
-//   - aria-label={label} provides an accessible name for the tour
+//   - :aria-label="label" provides an accessible name for the tour
 //   - tabindex="-1" allows the dialog to receive focus for keyboard events
 //
 // Internationalization:

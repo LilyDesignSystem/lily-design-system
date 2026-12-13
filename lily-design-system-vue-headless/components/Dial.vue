@@ -19,14 +19,14 @@ import { warnMissingName } from "./dev-warning";
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <Dial label="Volume" v-model min={0} max={100} />
+//   <Dial label="Volume" v-model :min="0" :max="100" />
 //
 // Examples:
 //   <!-- Brightness dial with step of 5 -->
-//   <Dial label="Brightness" v-model={brightness} min={0} max={100} step={5} />
+//   <Dial label="Brightness" v-model="brightness" :min="0" :max="100" :step="5" />
 //
 //   <!-- Disabled dial -->
-//   <Dial label="Disabled control" value={30} disabled />
+//   <Dial label="Disabled control" :value="30" disabled />
 //
 // Keyboard:
 //   - ArrowRight/ArrowUp: increase value by one step

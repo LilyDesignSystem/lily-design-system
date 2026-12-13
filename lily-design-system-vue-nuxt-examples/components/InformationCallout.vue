@@ -14,7 +14,7 @@
 //   ...restProps — additional HTML attributes spread onto the aside element.
 //
 // Syntax:
-//   <InformationCallout label="Note">{children}</InformationCallout>
+//   <InformationCallout label="Note">...</InformationCallout>
 //
 // Examples:
 //   <!-- Beta feature notice -->

@@ -20,13 +20,13 @@
 //
 // Examples:
 //   <!-- Time input with min/max constraints -->
-//   <TimeInput label="Deadline" v-model={deadline} min="09:00" max="17:00" />
+//   <TimeInput label="Deadline" v-model="deadline" min="09:00" max="17:00" />
 //
 // Keyboard:
 //   - Arrow keys: adjust hours/minutes, Tab between segments (native behavior)
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - :aria-label="label" provides an accessible name since no visible <label> is included
 //
 // Internationalization:
 //   - The label prop accepts any translated string

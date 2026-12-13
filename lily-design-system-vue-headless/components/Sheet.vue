@@ -21,12 +21,12 @@
 //
 // Examples:
 //   <!-- Left-side navigation sheet -->
-//   <Sheet label="Navigation" v-model:open={navOpen} side="left">
+//   <Sheet label="Navigation" v-model:open="navOpen" side="left">
 //     <nav><a href="/">Home</a></nav>
 //   </Sheet>
 //
 //   <!-- Bottom sheet for mobile actions -->
-//   <Sheet label="Actions" v-model:open={actionsOpen} side="bottom">
+//   <Sheet label="Actions" v-model:open="actionsOpen" side="bottom">
 //     <button>Share</button>
 //     <button>Delete</button>
 //   </Sheet>
@@ -51,7 +51,7 @@
 //   - Open uses defineModel() for two-way binding with v-model:open
 //   - Focus trapping comes from showModal() (open-attribute fallback where it is missing, e.g. jsdom);
 //     consumer implements slide-in animations via CSS
-//   - Completely removed from DOM when closed ({#if open})
+//   - Completely removed from DOM when closed (v-if="open")
 //
 // References:
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/

@@ -20,13 +20,13 @@
 //
 // Examples:
 //   <!-- Required portfolio URL -->
-//   <UrlInput label="Portfolio link" v-model={portfolioUrl} required />
+//   <UrlInput label="Portfolio link" v-model="portfolioUrl" required />
 //
 // Keyboard:
 //   - None beyond native text input behavior
 //
 // Accessibility:
-//   - aria-label={label} provides the accessible name since no visible label is associated
+//   - :aria-label="label" provides the accessible name since no visible label is associated
 //
 // Internationalization:
 //   - The label prop accepts any translated string

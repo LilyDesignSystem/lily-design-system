@@ -13,14 +13,14 @@
 //   ...restProps — additional HTML attributes spread onto the input element.
 //
 // Syntax:
-//   <HiddenInput name="csrf" value={token} />
+//   <HiddenInput name="csrf" :value="token" />
 //
 // Examples:
 //   <!-- CSRF token hidden input -->
-//   <HiddenInput name="csrf" value={token} />
+//   <HiddenInput name="csrf" :value="token" />
 //
 //   <!-- Record ID hidden input -->
-//   <HiddenInput name="record_id" value={id} />
+//   <HiddenInput name="record_id" :value="id" />
 //
 // Keyboard:
 //   - None — hidden inputs are not visible or focusable

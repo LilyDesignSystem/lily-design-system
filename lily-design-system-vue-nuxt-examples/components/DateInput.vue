@@ -24,7 +24,7 @@
 //   <!-- Date input with min/max constraints -->
 //   <DateInput label="Deadline" v-model min="2024-01-01" max="2024-12-31" />
 //   <!-- Required and conditionally disabled -->
-//   <DateInput label="Start date" v-model required disabled={isLocked} />
+//   <DateInput label="Start date" v-model required :disabled="isLocked" />
 //
 // Keyboard:
 //   - Tab: Move focus to and from the date input (native browser behavior)

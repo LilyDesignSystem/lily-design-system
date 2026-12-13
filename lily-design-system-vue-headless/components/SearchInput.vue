@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Required search with binding -->
-//   <SearchInput label="Filter products" v-model={query} required />
+//   <SearchInput label="Filter products" v-model="query" required />
 //
 //   <!-- With placeholder and name -->
 //   <SearchInput label="Search articles" v-model placeholder="Type to search..." name="q" />

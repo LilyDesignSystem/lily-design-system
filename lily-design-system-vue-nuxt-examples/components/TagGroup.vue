@@ -28,7 +28,7 @@
 //
 // Accessibility:
 //   - role="group" identifies the container as a semantic grouping of related elements
-//   - aria-label={label} provides an accessible name describing the tag collection
+//   - :aria-label="label" provides an accessible name describing the tag collection
 //
 // Internationalization:
 //   - The label prop accepts any translated string

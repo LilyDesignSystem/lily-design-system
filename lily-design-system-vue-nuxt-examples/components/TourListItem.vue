@@ -18,19 +18,19 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <TourListItem label="Welcome" current={step === 0} stepNumber={1} totalSteps={3}>...</TourListItem>
+//   <TourListItem label="Welcome" :current="step === 0" :stepNumber="1" :totalSteps="3">...</TourListItem>
 //
 // Examples:
 //   <!-- Multi-step tour with navigation -->
 //   <TourList label="Getting started" v-model:active>
-//     <TourListItem label="Welcome" current={step === 0} stepNumber={1} totalSteps={3}>
+//     <TourListItem label="Welcome" :current="step === 0" :stepNumber="1" :totalSteps="3">
 //       <p>Welcome to the app!</p>
-//       <button onclick={() => step++}>Next</button>
+//       <button @click="() => step++">Next</button>
 //     </TourListItem>
-//     <TourListItem label="Features" current={step === 1} stepNumber={2} totalSteps={3}>
+//     <TourListItem label="Features" :current="step === 1" :stepNumber="2" :totalSteps="3">
 //       <p>Here are the features.</p>
-//       <button onclick={() => step--}>Back</button>
-//       <button onclick={() => step++}>Next</button>
+//       <button @click="() => step--">Back</button>
+//       <button @click="() => step++">Next</button>
 //     </TourListItem>
 //   </TourList>
 //

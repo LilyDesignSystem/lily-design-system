@@ -19,14 +19,14 @@ import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger
 //   ...restProps — additional HTML attributes spread onto the tooltip <div>.
 //
 // Syntax:
-//   <Tooltip id="tip" label="Additional info" v-model:visible={showTip} />
+//   <Tooltip id="tip" label="Additional info" v-model:visible="showTip" />
 //
 // Examples:
 //   <!-- Tooltip linked to a trigger button -->
 //   <button aria-describedby="tip"
-//     onmouseenter={() => showTip = true}
-//     onmouseleave={() => showTip = false}>Hover me</button>
-//   <Tooltip id="tip" label="Additional info" v-model:visible={showTip} />
+//     @mouseenter="() => showTip = true"
+//     @mouseleave="() => showTip = false">Hover me</button>
+//   <Tooltip id="tip" label="Additional info" v-model:visible="showTip" />
 //
 // Keyboard:
 //   - Escape: consumer should hide the tooltip (not built into the component)
@@ -43,7 +43,7 @@ import { tooltipTrigger, type TooltipTriggerController } from "./tooltip-trigger
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Uses {#if visible} for conditional rendering
+//   - Uses v-if="visible" for conditional rendering
 //   - Consumer manages visibility (hover, focus, etc.)
 //
 // References:

@@ -16,7 +16,7 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <QrCodeImage label="Scan to visit example.com">{qrSvg}</QrCodeImage>
+//   <QrCodeImage label="Scan to visit example.com">{{ qrSvg }}</QrCodeImage>
 //
 // Examples:
 //   <!-- QR code with SVG rendering -->

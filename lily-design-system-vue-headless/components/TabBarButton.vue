@@ -15,15 +15,15 @@
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:
-//   <TabBarButton selected={true} controls="panel-1">Label</TabBarButton>
+//   <TabBarButton :selected="true" controls="panel-1">Label</TabBarButton>
 //
 // Examples:
 //   <!-- Tab buttons within a TabBar -->
 //   <TabBar label="Settings">
-//     <TabBarButton selected={activeTab === "general"} controls="panel-general"
-//       onclick={() => activeTab = "general"}>General</TabBarButton>
-//     <TabBarButton selected={activeTab === "advanced"} controls="panel-advanced"
-//       onclick={() => activeTab = "advanced"}>Advanced</TabBarButton>
+//     <TabBarButton :selected='activeTab === "general"' controls="panel-general"
+//       @click='() => activeTab = "general"'>General</TabBarButton>
+//     <TabBarButton :selected='activeTab === "advanced"' controls="panel-advanced"
+//       @click='() => activeTab = "advanced"'>Advanced</TabBarButton>
 //   </TabBar>
 //
 // Keyboard:

@@ -27,7 +27,7 @@
 //   </ul>
 //
 //   <!-- Bindable checked state -->
-//   <TaskListItem label="Accept terms" v-model={termsAccepted} />
+//   <TaskListItem label="Accept terms" v-model="termsAccepted" />
 //
 // Keyboard:
 //   - Tab: moves focus to the checkbox input

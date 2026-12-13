@@ -12,7 +12,7 @@
 //   default slot -- <option> elements (Option component or native).
 //   ...attrs -- fall through onto the <select>.
 //
-// Accessibility: aria-label={label}. Internationalization: label is a prop.
+// Accessibility: :aria-label="label". Internationalization: label is a prop.
 
 import { ref, useAttrs } from "vue";
 import { useFormReset } from "./form-reset";

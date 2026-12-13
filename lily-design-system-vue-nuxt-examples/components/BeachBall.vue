@@ -17,7 +17,7 @@
 //
 // Examples:
 //   <!-- Conditional loading indicator -->
-//   <BeachBall label="Processing request" active={isLoading} />
+//   <BeachBall label="Processing request" :active="isLoading" />
 //
 //   <!-- Always-visible loading indicator -->
 //   <BeachBall label="Fetching data" />

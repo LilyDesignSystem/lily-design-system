@@ -22,14 +22,14 @@
 //
 // Examples:
 //   <!-- Required select with placeholder -->
-//   <Select label="Priority" v-model={priority} required>
+//   <Select label="Priority" v-model="priority" required>
 //     <option value="">Select priority...</option>
 //     <option value="low">Low</option>
 //     <option value="high">High</option>
 //   </Select>
 //
 //   <!-- Disabled select -->
-//   <Select label="Status" v-model disabled={isReadOnly}>
+//   <Select label="Status" v-model :disabled="isReadOnly">
 //     <option value="active">Active</option>
 //     <option value="inactive">Inactive</option>
 //   </Select>

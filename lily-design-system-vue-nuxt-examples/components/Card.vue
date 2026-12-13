@@ -25,7 +25,7 @@
 //   <Card heading="Product" href="/products/1"><p>Description</p></Card>
 //
 //   <!-- Card with custom heading level and label -->
-//   <Card heading="Dashboard" headingLevel={2} label="Sales dashboard">
+//   <Card heading="Dashboard" :headingLevel="2" label="Sales dashboard">
 //     <p>Revenue metrics</p>
 //   </Card>
 //

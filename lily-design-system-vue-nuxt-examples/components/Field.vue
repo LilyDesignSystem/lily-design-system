@@ -35,7 +35,7 @@
 //   - None — passive container; clicking the label focuses the associated input via native for attribute
 //
 // Accessibility:
-//   - <label for={fieldId}> links the visible label to the input element
+//   - <label :for="fieldId"> links the visible label to the input element
 //   - role="alert" on the error paragraph announces errors to screen readers
 //   - aria-hidden="true" on the required asterisk prevents screen reader noise
 //   - data-required attribute on wrapper for consumer CSS styling

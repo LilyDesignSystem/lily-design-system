@@ -21,21 +21,21 @@
 //   ...restProps    — additional HTML attributes spread onto <input>.
 //
 // Syntax:
-//   <AngleSliderRangeInput label="Rotation" v-model={angle} />
+//   <AngleSliderRangeInput label="Rotation" v-model="angle" />
 //
 // Examples:
 //   <!-- Basic angle slider -->
-//   <AngleSliderRangeInput label="Rotation" v-model={angle} />
+//   <AngleSliderRangeInput label="Rotation" v-model="angle" />
 //
 //   <!-- Stepped compass direction -->
-//   <AngleSliderRangeInput label="Direction" value={90} step={15} />
+//   <AngleSliderRangeInput label="Direction" :value="90" :step="15" />
 //
 //   <!-- Custom range with suffix -->
-//   <AngleSliderRangeInput label="Hue" min={0} max={360}
-//     valueTextSuffix=" degrees" v-model={hue} />
+//   <AngleSliderRangeInput label="Hue" :min="0" :max="360"
+//     valueTextSuffix=" degrees" v-model="hue" />
 //
 //   <!-- Disabled slider -->
-//   <AngleSliderRangeInput label="Locked angle" value={45} disabled />
+//   <AngleSliderRangeInput label="Locked angle" :value="45" disabled />
 //
 // Keyboard:
 //   - Arrow Right / Arrow Up: Increase value by step

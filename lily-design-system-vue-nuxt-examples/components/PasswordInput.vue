@@ -34,7 +34,7 @@
 //   - None beyond native input behavior -- standard text editing keys
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - :aria-label="label" provides an accessible name since no visible <label> is included
 //   - autocomplete attribute enables browser password manager integration
 //
 // Internationalization:

@@ -23,7 +23,7 @@
 //   <Timer label="Session timeout" datetime="PT5M30S">5:30</Timer>
 //
 //   <!-- Dynamic elapsed time -->
-//   <Timer label="Elapsed time">{formatted}</Timer>
+//   <Timer label="Elapsed time">{{ formatted }}</Timer>
 //
 // Keyboard:
 //   - None -- informational display, not interactive

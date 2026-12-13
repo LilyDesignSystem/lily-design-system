@@ -17,7 +17,7 @@ import { warnMissingName } from "./dev-warning";
 //   ...restProps — additional HTML attributes spread onto the <fieldset>.
 //
 // Syntax:
-//   <CheckboxGroup label="Features">{children}</CheckboxGroup>
+//   <CheckboxGroup label="Features">...</CheckboxGroup>
 //
 // Examples:
 //   <!-- Checkbox group with labeled options -->

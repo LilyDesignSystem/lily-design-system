@@ -26,9 +26,7 @@
 //
 //   <!-- Multiple stacked toasts -->
 //   <Sonner label="Alerts">
-//     {#each toasts as toast}
-//       <div role="status">{toast.message}</div>
-//     {/each}
+//     <div v-for="toast in toasts" :key="toast.id" role="status">{{ toast.message }}</div>
 //   </Sonner>
 //
 // Keyboard:

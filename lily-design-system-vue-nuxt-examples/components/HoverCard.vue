@@ -16,15 +16,15 @@ import { usePopoverState } from "./popover";
 //   ...restProps — additional HTML attributes spread onto the container div.
 //
 // Syntax:
-//   <HoverCard label="User info" v-model:open>{children}</HoverCard>
+//   <HoverCard label="User info" v-model:open>...</HoverCard>
 //
 // Examples:
 //   <!-- Hover card triggered by mouse/focus events on a button -->
 //   <button
-//     onmouseenter={() => open = true}
-//     onmouseleave={() => open = false}
-//     onfocus={() => open = true}
-//     onblur={() => open = false}
+//     @mouseenter="() => open = true"
+//     @mouseleave="() => open = false"
+//     @focus="() => open = true"
+//     @blur="() => open = false"
 //   >Hover me</button>
 //   <HoverCard label="User info" v-model:open>
 //     <p>Profile details here</p>
@@ -46,7 +46,7 @@ import { usePopoverState } from "./popover";
 //   - Headless: no CSS, no styles — consumer provides all styling and positioning
 //   - Uses defineModel() for two-way binding on the open prop
 //   - Consumer is responsible for managing hover/focus events on the trigger element
-//   - Fully removed from DOM when closed via {#if open}
+//   - Fully removed from DOM when closed via v-if="open"
 //
 // References:
 //   - WAI-ARIA tooltip role: https://www.w3.org/TR/wai-aria-1.2/#tooltip

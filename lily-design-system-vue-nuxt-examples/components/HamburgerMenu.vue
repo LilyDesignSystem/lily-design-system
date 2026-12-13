@@ -14,7 +14,7 @@
 //   ...restProps — additional HTML attributes spread onto the outer div wrapper.
 //
 // Syntax:
-//   <HamburgerMenu label="Main menu" v-model:open>{children}</HamburgerMenu>
+//   <HamburgerMenu label="Main menu" v-model:open>...</HamburgerMenu>
 //
 // Examples:
 //   <!-- Basic hamburger menu with navigation links -->
@@ -28,7 +28,7 @@
 //   </HamburgerMenu>
 //
 //   <!-- Hamburger menu with external open state -->
-//   <HamburgerMenu v-model:open={menuOpen}>
+//   <HamburgerMenu v-model:open="menuOpen">
 //     <ul>
 //       <li><a href="/dashboard">Dashboard</a></li>
 //       <li><a href="/settings">Settings</a></li>
@@ -55,7 +55,7 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Uses defineModel() for two-way binding on the open prop
 //   - Generates a unique menuId for aria-controls/id linking
-//   - Navigation content is fully removed from DOM when closed via {#if open}
+//   - Navigation content is fully removed from DOM when closed via v-if="open"
 //
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/

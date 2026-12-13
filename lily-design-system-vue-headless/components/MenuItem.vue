@@ -23,13 +23,13 @@
 //   </Menu>
 //
 //   <!-- Menu item with click handler -->
-//   <MenuItem onclick={() => handleNew()}>New File</MenuItem>
+//   <MenuItem @click="() => handleNew()">New File</MenuItem>
 //
 //   <!-- Disabled menu item -->
 //   <MenuItem aria-disabled="true">Paste</MenuItem>
 //
 //   <!-- Submenu trigger -->
-//   <MenuItem aria-haspopup="true" aria-expanded={submenuOpen}>Recent Files</MenuItem>
+//   <MenuItem aria-haspopup="true" :aria-expanded="submenuOpen">Recent Files</MenuItem>
 //
 // Keyboard:
 //   - ArrowUp/ArrowDown: focus movement managed by parent Menu

@@ -20,7 +20,7 @@
 //   <SubmitInput value="Send" />
 //
 //   <!-- Conditionally disabled submit -->
-//   <SubmitInput value="Save changes" disabled={!formValid} />
+//   <SubmitInput value="Save changes" :disabled="!formValid" />
 //
 // Keyboard:
 //   - Enter: activates the submit button (native behavior)

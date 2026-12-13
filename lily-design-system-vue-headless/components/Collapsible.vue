@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Bindable open state for external control -->
-//   <Collapsible summary="Advanced settings" v-model:open={showAdvanced}>
+//   <Collapsible summary="Advanced settings" v-model:open="showAdvanced">
 //     <p>Advanced configuration options here.</p>
 //   </Collapsible>
 //

@@ -14,21 +14,21 @@
 //   ...restProps — additional HTML attributes spread onto the <dialog>.
 //
 // Syntax:
-//   <SlideOutDrawer label="Menu" v-model:open={isOpen}>
+//   <SlideOutDrawer label="Menu" v-model:open="isOpen">
 //     <nav>Menu content</nav>
 //   </SlideOutDrawer>
 //
 // Examples:
 //   <!-- Navigation drawer with close button -->
-//   <SlideOutDrawer label="Navigation menu" v-model:open={isOpen}>
+//   <SlideOutDrawer label="Navigation menu" v-model:open="isOpen">
 //     <nav>
 //       <ul><li><a href="/">Home</a></li></ul>
 //     </nav>
-//     <button onclick={() => isOpen = false}>Close</button>
+//     <button @click="() => isOpen = false">Close</button>
 //   </SlideOutDrawer>
 //
 //   <!-- Settings panel -->
-//   <SlideOutDrawer label="Settings panel" v-model:open={settingsOpen}>
+//   <SlideOutDrawer label="Settings panel" v-model:open="settingsOpen">
 //     <h2>Settings</h2>
 //     <form><label><input type="checkbox" /> Enable notifications</label></form>
 //   </SlideOutDrawer>
@@ -52,7 +52,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
 //   - Open uses defineModel() for two-way binding with v-model:open
-//   - Completely removed from DOM when closed ({#if open})
+//   - Completely removed from DOM when closed (v-if="open")
 //   - Focus trapping comes from showModal() (open-attribute fallback where it is missing, e.g. jsdom);
 //     consumer implements slide animations via CSS
 //

@@ -30,7 +30,7 @@
 //
 // Accessibility:
 //   - role="group" identifies the container as a semantic grouping
-//   - aria-label={label} provides an accessible name describing the toggle collection
+//   - :aria-label="label" provides an accessible name describing the toggle collection
 //
 // Internationalization:
 //   - The label prop accepts any translated string

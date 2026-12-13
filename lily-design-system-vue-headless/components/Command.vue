@@ -16,16 +16,14 @@
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
-//   <Command label="Command palette" placeholder="Search..." v-model={query}>
+//   <Command label="Command palette" placeholder="Search..." v-model="query">
 //     <div role="option">Action</div>
 //   </Command>
 //
 // Examples:
 //   <!-- Command palette with filtered commands -->
-//   <Command label="Command palette" placeholder="Search commands..." v-model={query}>
-//     {#each filteredCommands as cmd}
-//       <div role="option">{cmd.name}</div>
-//     {/each}
+//   <Command label="Command palette" placeholder="Search commands..." v-model="query">
+//     <div v-for="cmd in filteredCommands" :key="cmd.name" role="option">{{ cmd.name }}</div>
 //   </Command>
 //
 // Keyboard:

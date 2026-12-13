@@ -11,7 +11,7 @@
 //   className — string, optional. CSS class name.
 //   text — string, required. The text to copy to the clipboard.
 //   label — string, required. Accessible label for the copy button via aria-label.
-//   onsuccess — () => void, default undefined. Callback invoked after a successful copy.
+//   onSuccess — () => void, default undefined. Callback invoked after a successful copy.
 //   onerror — (error: unknown) => void, default undefined. Callback invoked if the copy fails.
 //   default slot. Optional custom button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
@@ -21,7 +21,7 @@
 //
 // Examples:
 //   <!-- Copy button with custom content and success callback -->
-//   <ClipboardCopyButton text={code} label="Copy code" onsuccess={handleCopied}>
+//   <ClipboardCopyButton :text="code" label="Copy code" @success="handleCopied">
 //     Copy to clipboard
 //   </ClipboardCopyButton>
 //

@@ -20,7 +20,7 @@
 //
 // Examples:
 //   <!-- Required report week selector -->
-//   <WeekInput label="Report week" v-model={selectedWeek} required />
+//   <WeekInput label="Report week" v-model="selectedWeek" required />
 //
 // Keyboard:
 //   - ArrowUp/ArrowDown: adjust the focused segment (year or week number)
@@ -28,7 +28,7 @@
 //   - Enter: confirm selection (native behavior, varies by browser)
 //
 // Accessibility:
-//   - aria-label={label} provides the accessible name since no visible label is associated
+//   - :aria-label="label" provides the accessible name since no visible label is associated
 //
 // Internationalization:
 //   - The label prop accepts any translated string

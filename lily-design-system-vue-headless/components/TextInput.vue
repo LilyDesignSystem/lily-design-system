@@ -19,16 +19,16 @@
 //
 // Examples:
 //   <!-- Required email field -->
-//   <TextInput label="Email" v-model={email} required />
+//   <TextInput label="Email" v-model="email" required />
 //
 //   <!-- Disabled notes field -->
-//   <TextInput label="Notes" v-model={notes} disabled />
+//   <TextInput label="Notes" v-model="notes" disabled />
 //
 // Keyboard:
 //   - None beyond native input behavior -- standard text editing keys
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - :aria-label="label" provides an accessible name since no visible <label> is included
 //
 // Internationalization:
 //   - The label prop accepts any translated string

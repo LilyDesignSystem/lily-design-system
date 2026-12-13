@@ -21,11 +21,10 @@
 // Examples:
 //   <!-- Carousel with labeled slides -->
 //   <Carousel label="Featured products">
-//     {#each slides as slide, i}
-//       <div role="group" aria-roledescription="slide" aria-label="Slide {i + 1} of {slides.length}">
-//         {slide.content}
-//       </div>
-//     {/each}
+//     <div v-for="(slide, i) in slides" :key="i" role="group" aria-roledescription="slide"
+//       :aria-label="`Slide ${i + 1} of ${slides.length}`">
+//       {{ slide.content }}
+//     </div>
 //   </Carousel>
 //
 // Keyboard:

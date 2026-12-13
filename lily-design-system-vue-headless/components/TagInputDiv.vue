@@ -31,8 +31,8 @@
 //     an IME composition confirms the composition, so it adds nothing.
 //
 // Accessibility:
-//   - role="group" with aria-label={label} names the tags and the field together
-//   - aria-label={label} names the text field
+//   - role="group" with :aria-label="label" names the tags and the field together
+//   - :aria-label="label" names the text field
 //
 // Internationalization:
 //   - The label prop accepts any translated string

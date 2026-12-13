@@ -18,16 +18,16 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <ProgressCircle label="Upload" value={75} />
+//   <ProgressCircle label="Upload" :value="75" />
 //
 // Examples:
 //   <!-- Progress circle with percentage text inside -->
-//   <ProgressCircle label="Upload" value={75}>
+//   <ProgressCircle label="Upload" :value="75">
 //     <span>75%</span>
 //   </ProgressCircle>
 //
 //   <!-- Progress circle without inner content -->
-//   <ProgressCircle label="Loading" value={30} />
+//   <ProgressCircle label="Loading" :value="30" />
 //
 // Keyboard:
 //   None — this is a passive, read-only display element.

@@ -22,12 +22,12 @@ import { warnMissingName } from "./dev-warning";
 // Examples:
 //   <!-- Chat messages area -->
 //   <ScrollArea label="Chat messages">
-//     {#each messages as msg}<p>{msg}</p>{/each}
+//     <p v-for="(msg, i) in messages" :key="i">{{ msg }}</p>
 //   </ScrollArea>
 //
 //   <!-- Code block with custom styling -->
 //   <ScrollArea label="Source code" style="overflow:auto; max-height:300px;">
-//     <pre><code>{source}</code></pre>
+//     <pre><code>{{ source }}</code></pre>
 //   </ScrollArea>
 //
 // Keyboard:

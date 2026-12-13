@@ -34,7 +34,7 @@
 // Keyboard: None — passive read-only view.
 //
 // Accessibility:
-//   - <time datetime={value}> provides machine-readable semantics
+//   - <time :datetime="value"> provides machine-readable semantics
 //   - aria-label optional
 //
 // Internationalization:

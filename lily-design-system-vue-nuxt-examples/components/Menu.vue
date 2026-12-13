@@ -28,11 +28,10 @@
 //
 //   <!-- Dynamic menu with click handlers -->
 //   <Menu label="File actions">
-//     {#each actions as action}
-//       <div role="menuitem" tabindex="-1" onclick={() => handleAction(action)}>
-//         {action.label}
-//       </div>
-//     {/each}
+//     <div v-for="action in actions" :key="action.label" role="menuitem" tabindex="-1"
+//       @click="handleAction(action)">
+//       {{ action.label }}
+//     </div>
 //   </Menu>
 //
 // Keyboard:

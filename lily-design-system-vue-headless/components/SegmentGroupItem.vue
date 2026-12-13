@@ -15,13 +15,13 @@
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:
-//   <SegmentGroupItem checked={true} value="grid">Grid</SegmentGroupItem>
+//   <SegmentGroupItem :checked="true" value="grid">Grid</SegmentGroupItem>
 //
 // Examples:
 //   <!-- Inside a SegmentGroup with click handlers -->
 //   <SegmentGroup label="View">
-//     <SegmentGroupItem checked={mode === 'grid'} value="grid" onclick={() => mode = 'grid'}>Grid</SegmentGroupItem>
-//     <SegmentGroupItem checked={mode === 'list'} value="list" onclick={() => mode = 'list'}>List</SegmentGroupItem>
+//     <SegmentGroupItem :checked="mode === 'grid'" value="grid" @click="() => mode = 'grid'">Grid</SegmentGroupItem>
+//     <SegmentGroupItem :checked="mode === 'list'" value="list" @click="() => mode = 'list'">List</SegmentGroupItem>
 //   </SegmentGroup>
 //
 // Keyboard:

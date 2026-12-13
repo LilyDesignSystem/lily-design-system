@@ -20,10 +20,10 @@
 // Examples:
 //   <!-- Tab bar with multiple tabs -->
 //   <TabBar label="Settings">
-//     <TabBarButton selected={activeTab === "general"} controls="panel-general"
-//       onclick={() => activeTab = "general"}>General</TabBarButton>
-//     <TabBarButton selected={activeTab === "advanced"} controls="panel-advanced"
-//       onclick={() => activeTab = "advanced"}>Advanced</TabBarButton>
+//     <TabBarButton :selected='activeTab === "general"' controls="panel-general"
+//       @click='() => activeTab = "general"'>General</TabBarButton>
+//     <TabBarButton :selected='activeTab === "advanced"' controls="panel-advanced"
+//       @click='() => activeTab = "advanced"'>Advanced</TabBarButton>
 //   </TabBar>
 //
 // Keyboard:

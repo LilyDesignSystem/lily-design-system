@@ -56,11 +56,24 @@ def block_file(name, code):
     return f'<script setup lang="ts">\n{imports}</script>\n\n{template}', True
 
 
+# Svelte syntax in a Vue component's comments (tasks.md P79-T9): `prop={value}` passes the text "{value}" in a Vue
+# template, and `{#if}` / `{#each}` are not Vue. The framework pages and the generated examples read these comments.
+SVELTE_IN_COMMENT = re.compile(r"\s[A-Za-z][\w:-]*=\{|\{[#/][a-z]")
+
+
+def svelte_comments():
+    for source in sorted(components.glob("*.vue")):
+        for n, line in enumerate(source.read_text().splitlines(), 1):
+            stripped = line.lstrip()
+            if stripped.startswith("//") and SVELTE_IN_COMMENT.search(stripped):
+                yield f"{source.name}:{n}: Svelte syntax in a comment: {stripped[:120]}"
+
+
 def main():
     vue_tsc = package / "node_modules/.bin/vue-tsc"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir()
-    findings, blocks = [], {}
+    findings, blocks = list(svelte_comments()), {}
     for doc in sorted(components.glob("*.md")):
         text = doc.read_text()
         findings += [f"{doc.name}:{n}: describes Svelte: {line[:120]}" for n, line in svelte_prose(text)]

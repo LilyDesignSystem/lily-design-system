@@ -24,7 +24,7 @@
 //
 // Examples:
 //   <!-- Checkbox with external label -->
-//   <CheckboxInput label="Subscribe to newsletter" v-model={subscribed} disabled={!hasEmail} />
+//   <CheckboxInput label="Subscribe to newsletter" v-model="subscribed" :disabled="!hasEmail" />
 //
 //   <!-- Required checkbox in a form -->
 //   <CheckboxInput label="Required field" v-model required name="agree" value="yes" />

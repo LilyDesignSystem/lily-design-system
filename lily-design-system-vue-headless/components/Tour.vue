@@ -18,7 +18,7 @@
 // Syntax:
 //   <Tour label="Getting started" v-model:active>
 //     <TourList label="Steps">
-//       <TourListItem label="Welcome" current={step === 0}>...</TourListItem>
+//       <TourListItem label="Welcome" :current="step === 0">...</TourListItem>
 //     </TourList>
 //   </Tour>
 //
@@ -26,18 +26,18 @@
 //   <!-- Multi-step tour with navigation -->
 //   <Tour label="Onboarding tour" v-model:active>
 //     <TourList label="Tour steps">
-//       <TourListItem label="Welcome" current={step === 0} stepNumber={1} totalSteps={3}>
+//       <TourListItem label="Welcome" :current="step === 0" :stepNumber="1" :totalSteps="3">
 //         <p>Welcome to the app!</p>
-//         <button onclick={() => step++}>Next</button>
+//         <button @click="() => step++">Next</button>
 //       </TourListItem>
-//       <TourListItem label="Features" current={step === 1} stepNumber={2} totalSteps={3}>
+//       <TourListItem label="Features" :current="step === 1" :stepNumber="2" :totalSteps="3">
 //         <p>Here are the features.</p>
-//         <button onclick={() => step--}>Back</button>
-//         <button onclick={() => step++}>Next</button>
+//         <button @click="() => step--">Back</button>
+//         <button @click="() => step++">Next</button>
 //       </TourListItem>
-//       <TourListItem label="Finish" current={step === 2} stepNumber={3} totalSteps={3}>
+//       <TourListItem label="Finish" :current="step === 2" :stepNumber="3" :totalSteps="3">
 //         <p>You're all set!</p>
-//         <button onclick={() => active = false}>Done</button>
+//         <button @click="() => active = false">Done</button>
 //       </TourListItem>
 //     </TourList>
 //   </Tour>
@@ -48,7 +48,7 @@
 // Accessibility:
 //   - role="dialog" identifies the overlay as a dialog window
 //   - no aria-modal: the tour is non-modal; it points at the live page, which must stay usable
-//   - aria-label={label} provides an accessible name for the tour
+//   - :aria-label="label" provides an accessible name for the tour
 //   - tabindex="-1" allows the dialog to receive focus for keyboard events
 //
 // Internationalization:

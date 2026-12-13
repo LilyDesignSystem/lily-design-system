@@ -27,7 +27,7 @@
 //   </Fieldset>
 //
 //   <!-- Conditionally disabled group -->
-//   <Fieldset legend="Shipping address" disabled={usesBillingAddress}>
+//   <Fieldset legend="Shipping address" :disabled="usesBillingAddress">
 //     <label>Street <input type="text" /></label>
 //     <label>City <input type="text" /></label>
 //   </Fieldset>

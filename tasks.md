@@ -3958,10 +3958,13 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       (`@close`, `@search`, `@cancel`) fell through to the root element and never ran. Each now also emits the event
       (`vue-events.test.ts`: 4 of 5 fail without it); the prop still works. `Form`, `DataFilterForm` and `FileUpload`
       are left as they are: their names are native events that bubble to the root, and `<Form @submit>` in the Nuxt app works.
-- [ ] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
+- [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:
       `bin/check-vue-docs` type-checks the comments' examples too, and a check fails on `={` in a Vue comment.
+      Done 2026-12-13: 108 Vue components' comments rewritten (`:prop="x"`, `@event="x"` where the component declares no
+      such callback prop or the tag is native, `v-model`, `{{ x }}`, `v-if`/`v-for` for `{#if}`/`{#each}`), and
+      `bin/check-vue-docs` now fails on `attr={`, `{#` or `{/` in a Vue comment (3 findings with the old `Menu.vue`).
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
 - [ ] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs.

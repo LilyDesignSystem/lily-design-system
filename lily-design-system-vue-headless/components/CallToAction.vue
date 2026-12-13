@@ -24,7 +24,7 @@
 //   <CallToAction href="/signup">Sign Up Now</CallToAction>
 //
 //   <!-- Action CTA (renders as <button>) -->
-//   <CallToAction onclick={handleAction}>Get Started</CallToAction>
+//   <CallToAction @click="handleAction">Get Started</CallToAction>
 //
 // Keyboard:
 //   - Tab: Focus the element

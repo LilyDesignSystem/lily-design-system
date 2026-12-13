@@ -15,17 +15,17 @@
 //   ...restProps — additional HTML attributes spread onto the form element.
 //
 // Syntax:
-//   <Form label="Login" onsubmit={handleLogin}>{children}</Form>
+//   <Form label="Login" :onsubmit="handleLogin">...</Form>
 //
 // Examples:
 //   <!-- Login form with submit handler -->
-//   <Form label="Login" onsubmit={handleLogin}>
+//   <Form label="Login" :onsubmit="handleLogin">
 //     <input name="email" />
 //     <button type="submit">Sign in</button>
 //   </Form>
 //
 //   <!-- Form with reset handler -->
-//   <Form label="Search filters" onsubmit={applyFilters} onreset={clearFilters}>
+//   <Form label="Search filters" :onsubmit="applyFilters" @reset="clearFilters">
 //     <input name="query" />
 //     <button type="submit">Apply</button>
 //     <button type="reset">Clear</button>
