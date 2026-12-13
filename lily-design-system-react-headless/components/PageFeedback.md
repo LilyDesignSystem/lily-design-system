@@ -21,20 +21,26 @@ a short question asking whether the page was useful, with yes and no buttons, th
 ## Usage
 
 ```tsx
-<PageFeedback
-  label="Page feedback"
-  yesLabel="Yes"
-  noLabel="No"
-  onAnswer={(answer) => record(answer)}
-  yesResponse={<p>Thank you for your feedback.</p>}
-  noResponse={
-    <p>
-      Thank you. <a href="/feedback">Tell us what was wrong with this page</a>.
-    </p>
-  }
->
-  <h2>Is this page useful?</h2>
-</PageFeedback>
+import PageFeedback, { type PageFeedbackAnswer } from "./PageFeedback";
+
+export function Feedback({ record }: { record: (answer: PageFeedbackAnswer) => void }) {
+  return (
+    <PageFeedback
+      label="Page feedback"
+      yesLabel="Yes"
+      noLabel="No"
+      onAnswer={record}
+      yesResponse={<p>Thank you for your feedback.</p>}
+      noResponse={
+        <p>
+          Thank you. <a href="/feedback">Tell us what was wrong with this page</a>.
+        </p>
+      }
+    >
+      <h2>Is this page useful?</h2>
+    </PageFeedback>
+  );
+}
 ```
 
 ## Keyboard

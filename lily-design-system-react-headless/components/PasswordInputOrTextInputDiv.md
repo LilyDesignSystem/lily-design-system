@@ -28,7 +28,12 @@ This component is useful for login forms, registration forms, account settings, 
 ## Usage
 
 ```tsx
-<PasswordInputOrTextInputDiv label="Password" value + onChange />
+<PasswordInputOrTextInputDiv
+  label="Password"
+  toggleLabel="Show password"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ## Keyboard Interactions

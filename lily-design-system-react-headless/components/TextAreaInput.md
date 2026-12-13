@@ -24,7 +24,12 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 ## Usage
 
 ```tsx
-<TextAreaInput label="Comments" value + onChange rows={5} />
+<TextAreaInput
+  label="Comments"
+  value={value}
+  onChange={setValue}
+  rows={5}
+/>
 ```
 
 ```tsx
@@ -37,7 +42,12 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 ```
 
 ```tsx
-<TextAreaInput label="Notes" value + onChange disabled={isReadOnly} />
+<TextAreaInput
+  label="Notes"
+  value={value}
+  onChange={setValue}
+  disabled={isReadOnly}
+/>
 ```
 
 ## Keyboard Interactions

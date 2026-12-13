@@ -17,9 +17,9 @@ AiLabel is a headless inline indicator that communicates the presence of AI-gene
 ## Usage
 
 ```tsx
-<AiLabel />
+<AiLabel text="AI" />
 <AiLabel text="AI generated" label="AI generated content" />
-<p>This summary was created by <AiLabel /> based on your documents.</p>
+<p>This summary was created by <AiLabel text="AI" label="artificial intelligence" /> based on your documents.</p>
 ```
 
 ## ARIA

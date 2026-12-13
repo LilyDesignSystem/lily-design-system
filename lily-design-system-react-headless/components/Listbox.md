@@ -25,13 +25,13 @@ The component manages focus movement between options via arrow keys, with Home a
 <Listbox label="Fruits">
   <div
     role="option"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Apple
   </div>
   <div
     role="option"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Banana
   </div>
@@ -43,7 +43,7 @@ The component manages focus movement between options via arrow keys, with Home a
   {colors.map((color) => (
     <div
       role="option"
-      tabindex="-1"
+      tabIndex={-1}
       aria-selected={selected === color}
       onClick={() => setSelected(color)}
       key={color}

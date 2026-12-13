@@ -20,7 +20,7 @@ A headless medical banner for displaying prominent medical information messages 
   <MedicalBannerBox>
     <strong>Sarah Mitchell</strong> | NHS number:
     <EnglandNationalHealthServiceNumberView value="9434765919" /> | Born:
-    <time datetime="1984-03-15">15 March 1984</time>
+    <time dateTime="1984-03-15">15 March 1984</time>
   </MedicalBannerBox>
   <MedicalBannerBoxForDanger label="Allergies and reactions">
     Allergies: Penicillin, Latex

@@ -28,7 +28,7 @@ immediately usable without configuration.
 ## Usage
 
 ```tsx
-<DontList>
+<DontList label="Don't">
   <li>Skip alt text</li>
   <li>Use only color for meaning</li>
 </DontList>

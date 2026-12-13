@@ -36,36 +36,38 @@ critical error messages that require acknowledgment.
 Basic confirmation dialog:
 
 ```tsx
+import { useState } from "react";
+import AlertDialog from "./AlertDialog";
 
-import AlertDialog from './AlertDialog';
+export function DeleteItem() {
+  const [showDialog, setShowDialog] = useState(false);
 
-const [showDialog, setShowDialog] = useState(false);
+  function handleConfirm() {
+    // perform action
+    setShowDialog(false);
+  }
 
-function handleConfirm() {
-  // perform action
-  setShowDialog(false);
+  return (
+    <>
+      <button onClick={() => setShowDialog(true)}>Delete item</button>
+      <AlertDialog
+        open={showDialog}
+        onChange={setShowDialog}
+        title="Confirm Deletion"
+        description="Are you sure you want to delete this item? This action cannot be undone."
+      >
+        <button onClick={handleConfirm}>Yes, delete</button>
+        <button onClick={() => setShowDialog(false)}>Cancel</button>
+      </AlertDialog>
+    </>
+  );
 }
-
-function handleCancel() {
-  setShowDialog(false);
-}
-
-<button onClick={() => setShowDialog(true)}>Delete item</button>
-
-<AlertDialog
-  open={showDialog}
-  onChange={setShowDialog}
-  title="Confirm Deletion"
-  description="Are you sure you want to delete this item? This action cannot be undone."
->
-  <button onClick={handleConfirm}>Yes, delete</button>
-  <button onClick={handleCancel}>Cancel</button>
-</AlertDialog>
 ```
 
 Simple acknowledgment dialog without description:
 
 ```tsx
+import { useState } from "react";
 import AlertDialog from "./AlertDialog";
 
 const [showAlert, setShowAlert] = useState(false);

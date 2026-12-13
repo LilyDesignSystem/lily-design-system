@@ -25,6 +25,7 @@ A help button that opens a popover with explanatory content. Inspired by Adobe S
 ```tsx
 <ContextualHelp
   label="What is a username?"
+  triggerLabel="Help: username"
   expanded={open}
   onClick={() => setOpen(!open)}
 >

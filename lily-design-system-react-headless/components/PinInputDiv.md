@@ -38,19 +38,28 @@ position (e.g., "Digit 1 of 4") to support screen reader users.
 Basic 4-digit PIN input:
 
 ```tsx
+import { useState } from "react";
+import PinInputDiv from "./PinInputDiv";
 
-  import PinInputDiv from './PinInputDiv';
-
+export function PinEntry() {
   const [pin, setPin] = useState("");
-
-
-<PinInputDiv label="Enter PIN" value={pin} onChange={setPin} />
-<p>Entered PIN: {pin}</p>
+  return (
+    <>
+      <PinInputDiv
+        label="Enter PIN"
+        value={pin}
+        onChange={setPin}
+      />
+      <p>Entered PIN: {pin}</p>
+    </>
+  );
+}
 ```
 
 6-digit verification code:
 
 ```tsx
+import { useState } from "react";
 import PinInputDiv from "./PinInputDiv";
 
 const [code, setCode] = useState("");

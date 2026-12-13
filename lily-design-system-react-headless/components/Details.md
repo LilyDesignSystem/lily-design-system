@@ -28,18 +28,23 @@ The native `<details>` element provides built-in accessibility support without r
 ```
 
 ```tsx
-const [showAdvanced, setShowAdvanced] = useState(false);
+import { useState } from "react";
+import Details from "./Details";
 
-<Details
-  summary="Advanced options"
-  open={showAdvanced}
-  onChange={setShowAdvanced}
->
-  <p>Configure advanced settings here.</p>
-</Details>;
-
-{
-  showAdvanced && <p>Advanced options are currently visible.</p>;
+export function AdvancedOptions() {
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  return (
+    <>
+      <Details
+        summary="Advanced options"
+        open={showAdvanced}
+        onChange={setShowAdvanced}
+      >
+        <p>Configure advanced settings here.</p>
+      </Details>
+      {showAdvanced && <p>Advanced options are currently visible.</p>}
+    </>
+  );
 }
 ```
 

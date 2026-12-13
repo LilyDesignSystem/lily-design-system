@@ -23,7 +23,7 @@ Use SkipLink as the very first focusable element on a page. When a keyboard user
 ## Usage
 
 ```tsx
-<SkipLink />
+<SkipLink label="Skip to main content" />
 ```
 
 ```tsx

@@ -23,14 +23,25 @@ Unlike tooltips, popovers can contain rich interactive content such as text, for
 ## Usage
 
 ```tsx
+import { useState } from "react";
+import Popover from "./Popover";
 
-const [showPopover, setShowPopover] = useState(false);
-
-<button onClick={() => setShowPopover(!showPopover)}>Toggle info</button>
-<Popover label="Additional information" open={showPopover} onChange={setShowPopover}>
-  <p>Here is some contextual information.</p>
-  <button onClick={() => setShowPopover(false)}>Close</button>
-</Popover>
+export function MoreInformation() {
+  const [showPopover, setShowPopover] = useState(false);
+  return (
+    <>
+      <button onClick={() => setShowPopover(!showPopover)}>Toggle info</button>
+      <Popover
+        label="Additional information"
+        open={showPopover}
+        onChange={setShowPopover}
+      >
+        <p>Here is some contextual information.</p>
+        <button onClick={() => setShowPopover(false)}>Close</button>
+      </Popover>
+    </>
+  );
+}
 ```
 
 ## Keyboard Interactions

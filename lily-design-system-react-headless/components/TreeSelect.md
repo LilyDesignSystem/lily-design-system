@@ -26,11 +26,11 @@ A select dropdown showing a tree of hierarchical options. The component is a `ro
 
 ```tsx
 <TreeSelect label="Category" expanded={open} value={selected} onClick={toggle}>
-  <TreeNav>…</TreeNav>
+  <TreeNav label="Categories">…</TreeNav>
 </TreeSelect>
 
 <TreeSelect label="Tags" multiple expanded={open} onClick={toggle}>
-  <TreeNav>…</TreeNav>
+  <TreeNav label="Categories">…</TreeNav>
 </TreeSelect>
 ```
 

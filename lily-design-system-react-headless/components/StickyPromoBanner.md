@@ -24,18 +24,24 @@ A fixed-position promotional banner pinned to the top or bottom of the viewport,
 ## Usage
 
 ```tsx
-const [open, setOpen] = useState(true);
+import { useState } from "react";
+import StickyPromoBanner from "./StickyPromoBanner";
 
-<StickyPromoBanner
-  label="Subscription promotion"
-  position="bottom"
-  open={open}
-  dismissLabel="Dismiss banner"
-  onDismiss={() => setOpen(false)}
->
-  <p>Subscribe and save 20% on your first order.</p>
-  <a href="/subscribe">Subscribe</a>
-</StickyPromoBanner>;
+export function Promotion() {
+  const [open, setOpen] = useState(true);
+  return (
+    <StickyPromoBanner
+      label="Subscription promotion"
+      position="bottom"
+      open={open}
+      dismissLabel="Dismiss banner"
+      onDismiss={() => setOpen(false)}
+    >
+      <p>Subscribe and save 20% on your first order.</p>
+      <a href="/subscribe">Subscribe</a>
+    </StickyPromoBanner>
+  );
+}
 ```
 
 ## ARIA

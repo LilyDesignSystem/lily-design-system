@@ -23,7 +23,14 @@ This headless component wraps a native `<input type="range">` element with confi
 ## Usage
 
 ```tsx
-<Slider label="Volume" value + onChange min={0} max={100} step={5} />
+<Slider
+  label="Volume"
+  value={value}
+  onChange={setValue}
+  min={0}
+  max={100}
+  step={5}
+/>
 ```
 
 ## Keyboard Interactions

@@ -21,11 +21,20 @@ This headless component wraps a native `<input type="time">` element with an acc
 ## Usage
 
 ```tsx
-<TimePickerInput label="Appointment time" value + onChange />
+<TimePickerInput
+  label="Appointment time"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<TimePickerInput label="Departure time" value + onChange required />
+<TimePickerInput
+  label="Departure time"
+  value={value}
+  onChange={setValue}
+  required
+/>
 ```
 
 ## Keyboard Interactions

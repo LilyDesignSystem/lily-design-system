@@ -17,7 +17,7 @@ A labeled section of menu items within a menu. Inspired by Adobe Spectrum.
 ## Usage
 
 ```tsx
-<Menu>
+<Menu label="Actions">
   <MenuGroup label="File actions">
     <MenuItem>New</MenuItem>
     <MenuItem>Open</MenuItem>

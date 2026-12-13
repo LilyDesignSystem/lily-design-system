@@ -23,7 +23,11 @@ URL inputs are commonly used in profile forms, link submission pages, and any co
 ## Usage
 
 ```tsx
-<UrlInput label="Website URL" value + onChange />
+<UrlInput
+  label="Website URL"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

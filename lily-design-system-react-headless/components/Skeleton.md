@@ -22,7 +22,7 @@ A skeleton is a loading placeholder that indicates content is in the process of 
 
 ```tsx
 <Skeleton>
-  <div class="skeleton-line"></div>
+  <div className="skeleton-line"></div>
 </Skeleton>
 ```
 

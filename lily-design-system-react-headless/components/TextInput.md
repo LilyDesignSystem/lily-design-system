@@ -24,7 +24,11 @@ This component is suitable for any form field requiring free-text entry. It supp
 ## Usage
 
 ```tsx
-<TextInput label="Full name" value + onChange />
+<TextInput
+  label="Full name"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

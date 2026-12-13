@@ -24,7 +24,11 @@ The consumer provides ThemeSelectOption elements as children to define the avail
 ## Usage
 
 ```tsx
-<ThemeSelect label="Theme" value + onChange>
+<ThemeSelect
+  label="Theme"
+  value={value}
+  onChange={setValue}
+>
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
 </ThemeSelect>

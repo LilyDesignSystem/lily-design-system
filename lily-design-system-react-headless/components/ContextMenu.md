@@ -29,19 +29,19 @@ This component manages menu visibility, keyboard navigation, and focus. When ope
 >
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Cut
   </li>
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Copy
   </li>
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Paste
   </li>

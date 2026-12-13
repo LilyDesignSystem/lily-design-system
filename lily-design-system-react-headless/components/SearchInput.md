@@ -23,7 +23,11 @@ Search inputs are commonly used for site-wide search bars, filtering lists, and 
 ## Usage
 
 ```tsx
-<SearchInput label="Search" value + onChange />
+<SearchInput
+  label="Search"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

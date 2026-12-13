@@ -26,14 +26,18 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 ## Usage
 
 ```tsx
-<Editable label="Name" value + onChange />
+<Editable
+  label="Name"
+  value={name}
+  onValueChange={setName}
+/>
 ```
 
 ```tsx
 <Editable
   label="Title"
   value={title}
-  onChange={setTitle}
+  onValueChange={setTitle}
   editing={isEditing}
   onEditingChange={setIsEditing}
 />

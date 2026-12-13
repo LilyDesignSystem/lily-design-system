@@ -24,26 +24,32 @@ A banner identifying a website as belonging to a government, with an expandable 
 ## Usage
 
 ```tsx
-const [open, setOpen] = useState(false);
+import { useState } from "react";
+import GovernmentBanner from "./GovernmentBanner";
 
-<GovernmentBanner
-  label="Official government website"
-  headerText="An official website of the United States government"
-  expandLabel="Here's how you know"
-  expanded={open}
-  onToggle={() => setOpen(!open)}
->
-  <div>
-    <p>
-      <strong>Official websites use .gov</strong> — A .gov website belongs to an official government
-      organization.
-    </p>
-    <p>
-      <strong>Secure .gov websites use HTTPS</strong> — A lock or HTTPS means you have securely
-      connected to the .gov website.
-    </p>
-  </div>
-</GovernmentBanner>;
+export function OfficialBanner() {
+  const [open, setOpen] = useState(false);
+  return (
+    <GovernmentBanner
+      label="Official government website"
+      headerText="An official website of the United States government"
+      expandLabel="Here's how you know"
+      expanded={open}
+      onToggle={setOpen}
+    >
+      <div>
+        <p>
+          <strong>Official websites use .gov</strong> — A .gov website belongs to an official
+          government organization.
+        </p>
+        <p>
+          <strong>Secure .gov websites use HTTPS</strong> — A lock or HTTPS means you have securely
+          connected to the .gov website.
+        </p>
+      </div>
+    </GovernmentBanner>
+  );
+}
 ```
 
 ## ARIA

@@ -25,15 +25,31 @@ This component is useful for scheduling interfaces, event creation forms, appoin
 ## Usage
 
 ```tsx
-<DateTimeLocalInput label="Event start" value + onChange />
+<DateTimeLocalInput
+  label="Event start"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<DateTimeLocalInput label="Appointment" value + onChange min="2024-01-01T08:00" max="2024-12-31T18:00" />
+<DateTimeLocalInput
+  label="Appointment"
+  value={value}
+  onChange={setValue}
+  min="2024-01-01T08:00"
+  max="2024-12-31T18:00"
+/>
 ```
 
 ```tsx
-<DateTimeLocalInput label="Departure time" value + onChange required disabled={isLocked} />
+<DateTimeLocalInput
+  label="Departure time"
+  value={value}
+  onChange={setValue}
+  required
+  disabled={isLocked}
+/>
 ```
 
 ## Keyboard Interactions

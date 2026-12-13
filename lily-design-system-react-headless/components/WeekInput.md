@@ -24,7 +24,11 @@ Week inputs are useful for scheduling applications, time tracking systems, repor
 ## Usage
 
 ```tsx
-<WeekInput label="Select week" value + onChange />
+<WeekInput
+  label="Select week"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

@@ -24,8 +24,8 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 ## Usage
 
 ```tsx
-<MeasurementSystemInput label="Measurement system" value + onChange />
-<MeasurementSystemInput label="System" value + onChange required />
+<MeasurementSystemInput label="Measurement system" value={value} onChange={setValue} />
+<MeasurementSystemInput label="System" value={value} onChange={setValue} required />
 ```
 
 ## Keyboard Interactions

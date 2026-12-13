@@ -10,8 +10,17 @@ See [components/picture/index.md](../../components/picture/index.md) for the ful
 
 ```tsx
 <Picture>
-  <source srcset="wide.webp" media="(min-width: 800px)" type="image/webp">
-  <img src="small.jpg" alt="A lily in bloom" width="320" height="200">
+  <source
+    srcSet="wide.webp"
+    media="(min-width: 800px)"
+    type="image/webp"
+  />
+  <img
+    src="small.jpg"
+    alt="A lily in bloom"
+    width="320"
+    height="200"
+  />
 </Picture>
 ```
 

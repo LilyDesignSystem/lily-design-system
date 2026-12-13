@@ -32,11 +32,19 @@ states, and provides accessible labeling for screen readers.
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import UnitedStatesSocialSecurityNumberInput from "./UnitedStatesSocialSecurityNumberInput";
 
-const [ssn, setSsn] = useState("");
-
-<UnitedStatesSocialSecurityNumberInput label="Social Security Number" />;
+export function UnitedStatesSocialSecurityNumberField() {
+  const [ssn, setSsn] = useState("");
+  return (
+    <UnitedStatesSocialSecurityNumberInput
+      label="Social Security Number"
+      value={ssn}
+      onChange={setSsn}
+    />
+  );
+}
 ```
 
 With two-way binding:

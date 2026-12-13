@@ -25,15 +25,31 @@ This component is useful in forms where users need to enter a calendar date. The
 ## Usage
 
 ```tsx
-<DateInput label="Birth date" value + onChange />
+<DateInput
+  label="Birth date"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<DateInput label="Deadline" value + onChange min="2024-01-01" max="2024-12-31" />
+<DateInput
+  label="Deadline"
+  value={value}
+  onChange={setValue}
+  min="2024-01-01"
+  max="2024-12-31"
+/>
 ```
 
 ```tsx
-<DateInput label="Start date" value + onChange required disabled={isLocked} />
+<DateInput
+  label="Start date"
+  value={value}
+  onChange={setValue}
+  required
+  disabled={isLocked}
+/>
 ```
 
 ## Keyboard Interactions

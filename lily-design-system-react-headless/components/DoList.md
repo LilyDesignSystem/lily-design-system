@@ -28,7 +28,7 @@ without configuration.
 ## Usage
 
 ```tsx
-<DoList>
+<DoList label="Do">
   <li>Write clear labels</li>
   <li>Use semantic HTML</li>
 </DoList>

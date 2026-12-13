@@ -5,6 +5,7 @@ A single task item within a task list, rendering a semantic `<li>` element conta
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import TaskListItem from "./TaskListItem";
 const [termsAccepted, setTermsAccepted] = useState(false);
 

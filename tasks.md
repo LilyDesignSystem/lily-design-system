@@ -4003,6 +4003,14 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       Done 2026-12-13: 108 Vue components' comments rewritten (`:prop="x"`, `@event="x"` where the component declares no
       such callback prop or the tag is native, `v-model`, `{{ x }}`, `v-if`/`v-for` for `{#if}`/`{#each}`), and
       `bin/check-vue-docs` now fails on `attr={`, `{#` or `{/` in a Vue comment (3 findings with the old `Menu.vue`).
+- [x] **P79-T10 The React pages' examples type-check.** Done 2026-12-13: `bin/check-react-docs` (in `bin/test`
+      and `bin/ci`) compiles the 581 `tsx` blocks of the React and React identifier pages, as `bin/check-solid-docs` does for
+      Solid; a block that imports is compiled as a module, and markup with statements before it is a finding. It found 81
+      pages wrong: `value + onChange` pseudo-code in 27, required props missing in 19 (often the accessible name:
+      `label`, `yearLabel`, `toggleLabel`, `triggerLabel`), statements outside a component in 13, HTML attribute names
+      React rejects (`tabindex`, `class`, `datetime`), a Svelte snippet in `SelectWithExtras`, and wrong callbacks
+      (`Editable` takes `onValueChange`, `SlideOutDrawer` `onOpenChange`). All fixed. Bite-tested: a removed `yearLabel`
+      and a bare `useState` each fail it. Limit: React props accept any other key, so a misnamed callback still passes.
 - [ ] **P79-T5 A live example in the framework.** Show the component running in that framework where the site can (Svelte
       now; the others through each example app's page). Verify: a test per framework.
 - [x] **P79-T6 Swift and Kotlin.** The same pages for the two mobile catalogs, from their own sources and docs. Done

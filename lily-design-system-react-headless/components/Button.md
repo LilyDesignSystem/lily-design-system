@@ -45,6 +45,7 @@ function handleClick() {
 Submit button in a form:
 
 ```tsx
+import { useState } from "react";
 import Button from "./Button";
 
 const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,6 +63,7 @@ const [isSubmitting, setIsSubmitting] = useState(false);
 Toggle button with pressed state:
 
 ```tsx
+import { useState } from "react";
 import Button from "./Button";
 
 const [isBold, setIsBold] = useState(false);

@@ -26,8 +26,8 @@ A dual list box for moving items between two lists. The component is a `role="gr
   label="Permissions"
   sourceLabel="Available"
   targetLabel="Selected"
-  source={<Listbox>…</Listbox>}
-  target={<Listbox>…</Listbox>}
+  source={<Listbox label="Available">…</Listbox>}
+  target={<Listbox label="Selected">…</Listbox>}
   actions={
     <>
       <button

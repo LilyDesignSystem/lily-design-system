@@ -24,28 +24,33 @@ The component renders three regions inside the wrapper:
 ## Usage
 
 ```tsx
-const [step, setStep] = useState(0);
-const visuals = [<Map zoom={1} />, <Map zoom={3} />, <Map zoom={5} />];
-return (
-  <Scroller
-    label="A scrolling map story"
-    background={visuals[step]}
-    onIndexChange={setStep}
-  >
-    <section>
-      <h2>Step 1</h2>
-      <p>...</p>
-    </section>
-    <section>
-      <h2>Step 2</h2>
-      <p>...</p>
-    </section>
-    <section>
-      <h2>Step 3</h2>
-      <p>...</p>
-    </section>
-  </Scroller>
-);
+import { useState, type ReactNode } from "react";
+import Scroller from "./Scroller";
+
+// visuals: your own graphic for each step, such as a map at three zoom levels.
+export function MapStory({ visuals }: { visuals: ReactNode[] }) {
+  const [step, setStep] = useState(0);
+  return (
+    <Scroller
+      label="A scrolling map story"
+      background={visuals[step]}
+      onIndexChange={setStep}
+    >
+      <section>
+        <h2>Step 1</h2>
+        <p>...</p>
+      </section>
+      <section>
+        <h2>Step 2</h2>
+        <p>...</p>
+      </section>
+      <section>
+        <h2>Step 3</h2>
+        <p>...</p>
+      </section>
+    </Scroller>
+  );
+}
 ```
 
 ## References

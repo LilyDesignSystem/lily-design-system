@@ -25,15 +25,39 @@ This component is ideal for forms that require date input with validation feedba
 ## Usage
 
 ```tsx
-<DateField label="Start date" value + onChange />
+<DateField
+  label="Start date"
+  dayLabel="Day"
+  monthLabel="Month"
+  yearLabel="Year"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<DateField label="End date" value + onChange error="Required" required />
+<DateField
+  label="End date"
+  dayLabel="Day"
+  monthLabel="Month"
+  yearLabel="Year"
+  value={value}
+  onChange={setValue}
+  error="Required"
+  required
+/>
 ```
 
 ```tsx
-<DateField label="Birthday" value + onChange description="Format: YYYY-MM-DD" />
+<DateField
+  label="Birthday"
+  dayLabel="Day"
+  monthLabel="Month"
+  yearLabel="Year"
+  value={value}
+  onChange={setValue}
+  description="Format: YYYY-MM-DD"
+/>
 ```
 
 ## Keyboard Interactions

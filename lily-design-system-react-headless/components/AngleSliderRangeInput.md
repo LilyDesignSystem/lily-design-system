@@ -37,19 +37,28 @@ like 15 or 45 degrees.
 Basic angle slider range input:
 
 ```tsx
+import { useState } from "react";
+import AngleSliderRangeInput from "./AngleSliderRangeInput";
 
-  import AngleSliderRangeInput from './AngleSliderRangeInput';
-
+export function RotationControl() {
   const [angle, setAngle] = useState(0);
-
-
-<AngleSliderRangeInput label="Rotation" value={angle} onChange={setAngle} />
-<p>Angle: {angle} degrees</p>
+  return (
+    <>
+      <AngleSliderRangeInput
+        label="Rotation"
+        value={angle}
+        onChange={setAngle}
+      />
+      <p>Angle: {angle} degrees</p>
+    </>
+  );
+}
 ```
 
 With step snapping (every 15 degrees):
 
 ```tsx
+import { useState } from "react";
 import AngleSliderRangeInput from "./AngleSliderRangeInput";
 
 const [direction, setDirection] = useState(90);

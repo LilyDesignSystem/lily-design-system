@@ -24,7 +24,12 @@ This component is commonly used alongside TagGroup to build tag management inter
 ## Usage
 
 ```tsx
-<TagInputDiv label="Add tag" value + onChange onAdd={(tag) => tags.push(tag)} />
+<TagInputDiv
+  label="Add tag"
+  value={value}
+  onChange={setValue}
+  onAdd={(tag) => tags.push(tag)}
+/>
 ```
 
 ## Keyboard Interactions

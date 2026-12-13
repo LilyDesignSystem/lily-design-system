@@ -17,13 +17,21 @@ Full documentation: [components/wheel-picker/index.md](../../components/wheel-pi
 ## Usage
 
 ```tsx
-const [month, setMonth] = useState("2");
-<WheelPicker
-  label="Month"
-  options={months}
-  value={month}
-  onChange={setMonth}
-/>;
+import { useState } from "react";
+import WheelPicker, { type WheelOption } from "./WheelPicker";
+
+// months: the month names in the reader's language, from Intl.DateTimeFormat.
+export function MonthWheel({ months }: { months: WheelOption[] }) {
+  const [month, setMonth] = useState("2");
+  return (
+    <WheelPicker
+      label="Month"
+      options={months}
+      value={month}
+      onChange={setMonth}
+    />
+  );
+}
 ```
 
 The keyboard model is `wheel-picker.ts`, a copy of `shared/wheel-picker.ts`.

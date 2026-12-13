@@ -25,7 +25,11 @@ This component is useful for scheduling interfaces, appointment forms, event pla
 ## Usage
 
 ```tsx
-<TimeInput label="Start time" value + onChange />
+<TimeInput
+  label="Start time"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

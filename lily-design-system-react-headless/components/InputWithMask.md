@@ -23,14 +23,20 @@ A text input that displays a format mask placeholder (such as `(___) ___-____` f
 ## Usage
 
 ```tsx
-const [phone, setPhone] = useState("");
+import { useState } from "react";
+import InputWithMask from "./InputWithMask";
 
-<InputWithMask
-  label="Phone number"
-  mask="(___) ___-____"
-  value={phone}
-  onInput={(e) => setPhone((e.target as HTMLInputElement).value)}
-/>;
+export function PhoneField() {
+  const [phone, setPhone] = useState("");
+  return (
+    <InputWithMask
+      label="Phone number"
+      mask="(___) ___-____"
+      value={phone}
+      onInput={(e) => setPhone(e.currentTarget.value)}
+    />
+  );
+}
 ```
 
 ## ARIA

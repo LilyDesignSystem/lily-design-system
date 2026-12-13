@@ -19,16 +19,21 @@ A locale-aware currency input rendered as `<input type="text" inputmode="decimal
 ## Usage
 
 ```tsx
-const [amount, setAmount] = useState<number | undefined>(undefined);
-return (
-  <CurrencyInput
-    label="Amount in USD"
-    value={amount}
-    onChange={setAmount}
-    currencyCode="USD"
-    min={0}
-  />
-);
+import { useState } from "react";
+import CurrencyInput from "./CurrencyInput";
+
+export function AmountField() {
+  const [amount, setAmount] = useState<number | undefined>(undefined);
+  return (
+    <CurrencyInput
+      label="Amount in USD"
+      value={amount}
+      onChange={setAmount}
+      currencyCode="USD"
+      min={0}
+    />
+  );
+}
 ```
 
 ## References

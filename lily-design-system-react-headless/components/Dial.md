@@ -26,16 +26,35 @@ The component renders as a `div` with `role="slider"` and full keyboard navigati
 ## Usage
 
 ```tsx
-<Dial label="Volume" value + onChange min={0} max={100} />
+<Dial
+  label="Volume"
+  value={value}
+  onChange={setValue}
+  min={0}
+  max={100}
+/>
 ```
 
 ```tsx
+import { useState } from "react";
+import Dial from "./Dial";
 
+export function BrightnessControl() {
   const [brightness, setBrightness] = useState(50);
-
-
-<Dial label="Brightness" value={brightness} onChange={setBrightness} min={0} max={100} step={5} />
-<p>Brightness: {brightness}%</p>
+  return (
+    <>
+      <Dial
+        label="Brightness"
+        value={brightness}
+        onChange={setBrightness}
+        min={0}
+        max={100}
+        step={5}
+      />
+      <p>Brightness: {brightness}%</p>
+    </>
+  );
+}
 ```
 
 ```tsx

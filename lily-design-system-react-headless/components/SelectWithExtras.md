@@ -27,8 +27,12 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 ## Usage
 
 ```tsx
-<SelectWithExtras label="Country" value + onChange>
-  {#snippet before()}<span>Flag:</span>{/snippet}
+<SelectWithExtras
+  label="Country"
+  value={value}
+  onChange={setValue}
+  before={<span>Flag:</span>}
+>
   <option value="us">USA</option>
   <option value="uk">United Kingdom</option>
 </SelectWithExtras>

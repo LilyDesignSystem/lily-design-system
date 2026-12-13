@@ -25,7 +25,11 @@ This component is useful in address forms, checkout flows, shipping calculators,
 ## Usage
 
 ```tsx
-<PostalCodeInput label="Postal code" value + onChange />
+<PostalCodeInput
+  label="Postal code"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx

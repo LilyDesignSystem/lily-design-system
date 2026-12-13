@@ -16,7 +16,7 @@ through the children snippet.
 - Children snippet provides the formatted timer display text
 - Not a live region (`role="timer"` is `aria-live="off"`): announce milestones ("one minute left") in a separate `role="status"` region, never every tick
 - Consumer manages timer logic (intervals, countdowns); this component only provides structure and accessibility
-- Optional `datetime` attribute can be passed via restProps for machine-readable duration (e.g. `datetime="PT5M30S"`)
+- Optional `dateTime` (React's name for the `datetime` attribute) can be passed via restProps for machine-readable duration (e.g. `dateTime="PT5M30S"`)
 
 ## Props
 
@@ -35,6 +35,7 @@ import Timer from "./Timer";
 With dynamic elapsed time:
 
 ```tsx
+import { useState, useMemo, useEffect } from "react";
 import Timer from "./Timer";
 
 const [elapsed, setElapsed] = useState(0);
@@ -54,12 +55,12 @@ useEffect(() => {
 <Timer label="Elapsed time">{formatted}</Timer>;
 ```
 
-With machine-readable datetime attribute:
+With a machine-readable `dateTime`:
 
 ```tsx
 <Timer
   label="Session timeout"
-  datetime="PT5M30S"
+  dateTime="PT5M30S"
 >
   5:30
 </Timer>

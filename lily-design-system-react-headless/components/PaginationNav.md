@@ -16,7 +16,7 @@ Compound component: use with PaginationList and PaginationListItem.
 
 ```tsx
 <PaginationNav label="Pagination">
-  <PaginationList>
+  <PaginationList label="Pages">
     <PaginationListItem>
       <a href="/page/1">Previous</a>
     </PaginationListItem>

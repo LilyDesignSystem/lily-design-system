@@ -26,16 +26,33 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 ## Usage
 
 ```tsx
+import { useState } from "react";
+import Dialog from "./Dialog";
 
-const [showDialog, setShowDialog] = useState(false);
-
-<button onClick={() => setShowDialog(true)}>Open Dialog</button>
-
-<Dialog label="Confirm action" open={showDialog} onChange={setShowDialog}>
-  <p>Are you sure you want to proceed?</p>
-  <button onClick={() => setShowDialog(false)}>Cancel</button>
-  <button onClick={() => { handleConfirm(); setShowDialog(false); }}>Confirm</button>
-</Dialog>
+export function ConfirmAction({ onConfirm }: { onConfirm: () => void }) {
+  const [showDialog, setShowDialog] = useState(false);
+  return (
+    <>
+      <button onClick={() => setShowDialog(true)}>Open Dialog</button>
+      <Dialog
+        label="Confirm action"
+        open={showDialog}
+        onChange={setShowDialog}
+      >
+        <p>Are you sure you want to proceed?</p>
+        <button onClick={() => setShowDialog(false)}>Cancel</button>
+        <button
+          onClick={() => {
+            onConfirm();
+            setShowDialog(false);
+          }}
+        >
+          Confirm
+        </button>
+      </Dialog>
+    </>
+  );
+}
 ```
 
 ```tsx

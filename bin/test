@@ -618,6 +618,8 @@ grep -l '"usage":{"lang":"svelte"' \
     || check_err "a Vue component doc shows another framework's code, or an example its component does not accept; run bin/check-vue-docs"
 "$top/bin/check-solid-docs" >"$CHECKLOG" 2>&1 \
     || check_err "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs"
+"$top/bin/check-react-docs" >"$CHECKLOG" 2>&1 \
+    || check_err "a React component page has an example that does not type-check; run bin/check-react-docs"
 "$top/bin/check-html-docs" >"$CHECKLOG" 2>&1 \
     || check_err "an HTML or Alpine Usage note disagrees with its markup, or an HTML or Alpine component page's Markup is stale; run bin/check-html-docs"
 "$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \

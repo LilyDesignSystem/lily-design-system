@@ -26,13 +26,13 @@ The component manages vertical focus movement between menu items via arrow keys,
 <Menu label="Actions">
   <div
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Cut
   </div>
   <div
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Copy
   </div>
@@ -44,7 +44,7 @@ The component manages vertical focus movement between menu items via arrow keys,
   {actions.map((action) => (
     <div
       role="menuitem"
-      tabindex="-1"
+      tabIndex={-1}
       onClick={() => handleAction(action)}
       key={action.label}
     >

@@ -17,17 +17,25 @@ The trigger line for "active step" sits at `offset` × viewport height from the 
 ## Usage
 
 ```tsx
-const [step, setStep] = useState(0);
-return (
-  <ScrollerBase
-    label="My story"
-    onIndexChange={setStep}
-  >
-    <section>Step 1</section>
-    <section>Step 2</section>
-    <section>Step 3</section>
-  </ScrollerBase>
-);
+import { useState } from "react";
+import ScrollerBase from "./ScrollerBase";
+
+export function Story() {
+  const [step, setStep] = useState(0);
+  return (
+    <>
+      <ScrollerBase
+        label="My story"
+        onIndexChange={setStep}
+      >
+        <section>Step 1</section>
+        <section>Step 2</section>
+        <section>Step 3</section>
+      </ScrollerBase>
+      <p>Step {step + 1} of 3</p>
+    </>
+  );
+}
 ```
 
 ## References

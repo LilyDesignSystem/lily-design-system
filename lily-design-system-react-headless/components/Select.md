@@ -24,7 +24,11 @@ The consumer provides `<option>` elements as children, giving full control over 
 ## Usage
 
 ```tsx
-<Select label="Country" value + onChange>
+<Select
+  label="Country"
+  value={value}
+  onChange={setValue}
+>
   <option value="us">United States</option>
   <option value="uk">United Kingdom</option>
 </Select>
@@ -45,7 +49,12 @@ The consumer provides `<option>` elements as children, giving full control over 
 ```
 
 ```tsx
-<Select label="Status" value + onChange disabled={isReadOnly}>
+<Select
+  label="Status"
+  value={value}
+  onChange={setValue}
+  disabled={isReadOnly}
+>
   <option value="active">Active</option>
   <option value="inactive">Inactive</option>
 </Select>

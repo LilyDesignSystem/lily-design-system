@@ -24,7 +24,11 @@ This component is useful for date-related forms where the user needs to select a
 ## Usage
 
 ```tsx
-<MonthInput label="Start month" value + onChange />
+<MonthInput
+  label="Start month"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ## Keyboard Interactions

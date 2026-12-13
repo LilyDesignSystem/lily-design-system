@@ -22,8 +22,8 @@ This component is useful for displaying categories, skills, technologies, or any
 
 ```tsx
 <TagGroup label="Technologies">
-  <Tag>React</Tag>
-  <Tag>TypeScript</Tag>
+  <Tag label="Technology: React">React</Tag>
+  <Tag label="Technology: TypeScript">TypeScript</Tag>
 </TagGroup>
 ```
 

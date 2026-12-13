@@ -29,7 +29,7 @@ A group of action buttons that can collapse to an overflow menu when space is co
   overflowOpen={menuOpen}
   onOverflowToggle={() => setMenuOpen(!menuOpen)}
   overflow={
-    <Menu>
+    <Menu label="More formatting">
       <MenuItem>Underline</MenuItem>
       <MenuItem>Strikethrough</MenuItem>
     </Menu>

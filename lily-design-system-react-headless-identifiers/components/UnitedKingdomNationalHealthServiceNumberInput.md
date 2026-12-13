@@ -32,11 +32,19 @@ accessible labeling for screen readers.
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import UnitedKingdomNationalHealthServiceNumberInput from "./UnitedKingdomNationalHealthServiceNumberInput";
 
-const [nhsNumber, setNhsNumber] = useState("");
-
-<UnitedKingdomNationalHealthServiceNumberInput label="NHS Number" />;
+export function UnitedKingdomNationalHealthServiceNumberField() {
+  const [nhsNumber, setNhsNumber] = useState("");
+  return (
+    <UnitedKingdomNationalHealthServiceNumberInput
+      label="NHS Number"
+      value={nhsNumber}
+      onChange={setNhsNumber}
+    />
+  );
+}
 ```
 
 With two-way binding:

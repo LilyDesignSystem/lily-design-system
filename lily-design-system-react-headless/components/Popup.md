@@ -23,15 +23,26 @@ The component is similar to Popover but is designed as a general-purpose overlay
 ## Usage
 
 ```tsx
+import { useState } from "react";
+import Popup from "./Popup";
 
-const [showPopup, setShowPopup] = useState(false);
-
-<button onClick={() => setShowPopup(!showPopup)}>Open popup</button>
-<Popup label="Confirmation" open={showPopup} onChange={setShowPopup}>
-  <p>Are you sure you want to proceed?</p>
-  <button onClick={() => setShowPopup(false)}>Yes</button>
-  <button onClick={() => setShowPopup(false)}>No</button>
-</Popup>
+export function Confirmation() {
+  const [showPopup, setShowPopup] = useState(false);
+  return (
+    <>
+      <button onClick={() => setShowPopup(!showPopup)}>Open popup</button>
+      <Popup
+        label="Confirmation"
+        open={showPopup}
+        onChange={setShowPopup}
+      >
+        <p>Are you sure you want to proceed?</p>
+        <button onClick={() => setShowPopup(false)}>Yes</button>
+        <button onClick={() => setShowPopup(false)}>No</button>
+      </Popup>
+    </>
+  );
+}
 ```
 
 ## Keyboard Interactions

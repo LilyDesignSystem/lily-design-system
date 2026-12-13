@@ -28,7 +28,14 @@ This component is useful for quantity selectors, age inputs, price fields, confi
 ## Usage
 
 ```tsx
-<NumberInput label="Quantity" value + onChange min={0} max={100} step={1} />
+<NumberInput
+  label="Quantity"
+  value={value}
+  onChange={setValue}
+  min={0}
+  max={100}
+  step={1}
+/>
 ```
 
 ## Keyboard Interactions

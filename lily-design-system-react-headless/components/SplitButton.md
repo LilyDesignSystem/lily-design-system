@@ -27,21 +27,37 @@ The component is fully controlled: pass `menuOpen` to reflect the dropdown state
 ## Usage
 
 ```tsx
-const [open, setOpen] = useState(false);
+import { useState } from "react";
+import Menu from "./Menu";
+import MenuItem from "./MenuItem";
+import SplitButton from "./SplitButton";
 
-<SplitButton
-  label="Save options"
-  primaryLabel="Save"
-  menuLabel="More save options"
-  menuOpen={open}
-  onPrimaryClick={handleSave}
-  onMenuToggle={() => setOpen((o) => !o)}
->
-  <Menu>
-    <MenuItem onClick={saveAs}>Save as...</MenuItem>
-    <MenuItem onClick={saveCopy}>Save a copy</MenuItem>
-  </Menu>
-</SplitButton>;
+export function SaveButton({
+  onSave,
+  onSaveAs,
+  onSaveCopy,
+}: {
+  onSave: () => void;
+  onSaveAs: () => void;
+  onSaveCopy: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <SplitButton
+      label="Save options"
+      primaryLabel="Save"
+      menuLabel="More save options"
+      menuOpen={open}
+      onPrimaryClick={onSave}
+      onMenuToggle={() => setOpen((o) => !o)}
+    >
+      <Menu label="More save options">
+        <MenuItem onClick={onSaveAs}>Save as...</MenuItem>
+        <MenuItem onClick={onSaveCopy}>Save a copy</MenuItem>
+      </Menu>
+    </SplitButton>
+  );
+}
 ```
 
 ## Keyboard Interactions

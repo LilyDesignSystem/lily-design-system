@@ -27,7 +27,7 @@ A two-panel resizable layout container with a draggable divider between them. In
   label="File browser"
   orientation="horizontal"
   splitPercent={30}
-  primary={<FileTree />}
+  primary={<FileTree label="Files">{files}</FileTree>}
   secondary={<FilePreview />}
 />
 ```

@@ -15,11 +15,20 @@ An email input wraps a native `<input type="email">` with accessible labeling. P
 ## Usage
 
 ```tsx
-<EmailInput label="Your email" value + onChange />
+<EmailInput
+  label="Your email"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<EmailInput label="Contact email" value + onChange required />
+<EmailInput
+  label="Contact email"
+  value={value}
+  onChange={setValue}
+  required
+/>
 ```
 
 ## Keyboard

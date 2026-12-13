@@ -21,12 +21,24 @@ chooses, Escape closes; blur closes too. Choosing writes the suggestion's `value
 ## Usage
 
 ```tsx
-const [suggestions, setSuggestions] = useState<AutosuggestSuggestion[]>([]);
+import { useState } from "react";
+import Autosuggest, { type AutosuggestSuggestion } from "./Autosuggest";
 
-<Autosuggest
-  label="Fruit"
-  suggestions={suggestions}
-  onInput={(query) => setSuggestions(search(query))}
-  onSelect={(value) => console.log(value)}
-/>;
+export function FruitSearch({
+  search,
+  onChoose,
+}: {
+  search: (query: string) => AutosuggestSuggestion[];
+  onChoose: (value: string) => void;
+}) {
+  const [suggestions, setSuggestions] = useState<AutosuggestSuggestion[]>([]);
+  return (
+    <Autosuggest
+      label="Fruit"
+      suggestions={suggestions}
+      onInput={(query) => setSuggestions(search(query))}
+      onSelect={onChoose}
+    />
+  );
+}
 ```

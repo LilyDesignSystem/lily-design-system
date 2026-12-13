@@ -44,6 +44,7 @@ When activated, the button toggles the visibility of a navigation region contain
 
 ```tsx
 <HamburgerMenu
+  label="Menu"
   open={menuOpen}
   onChange={setMenuOpen}
 >

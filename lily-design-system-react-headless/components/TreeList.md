@@ -26,13 +26,13 @@ This component manages keyboard navigation between tree items using ArrowDown, A
 <TreeList label="File browser">
   <li
     role="treeitem"
-    tabindex="0"
+    tabIndex={0}
   >
     Documents
   </li>
   <li
     role="treeitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Photos
   </li>

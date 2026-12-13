@@ -25,15 +25,32 @@ The component supports controlled value state, required and disabled attributes,
 ## Usage
 
 ```tsx
-<Input label="Search" value + onChange />
+<Input
+  label="Search"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<Input label="Name" value + onChange type="text" required />
+<Input
+  label="Name"
+  value={value}
+  onChange={setValue}
+  type="text"
+  required
+/>
 ```
 
 ```tsx
-<Input label="Email address" value + onChange type="email" required disabled={isSubmitting} />
+<Input
+  label="Email address"
+  value={value}
+  onChange={setValue}
+  type="email"
+  required
+  disabled={isSubmitting}
+/>
 ```
 
 ## Keyboard Interactions

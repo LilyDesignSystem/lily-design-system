@@ -25,7 +25,13 @@ Range inputs are commonly used for volume controls, brightness settings, price f
 ## Usage
 
 ```tsx
-<RangeInput label="Volume" value + onChange min={0} max={100} />
+<RangeInput
+  label="Volume"
+  value={value}
+  onChange={setValue}
+  min={0}
+  max={100}
+/>
 ```
 
 ```tsx

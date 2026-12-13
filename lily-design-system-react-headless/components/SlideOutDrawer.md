@@ -33,41 +33,65 @@ closes the drawer.
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import SlideOutDrawer from "./SlideOutDrawer";
 
-const [isOpen, setIsOpen] = useState(false);
-
-<button onClick={() => setIsOpen(true)}>Open menu</button>
-
-<SlideOutDrawer label="Navigation menu" open={isOpen} onChange={setIsOpen}>
-  <nav>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-  </nav>
-  <button onClick={() => setIsOpen(false)}>Close</button>
-</SlideOutDrawer>
+export function NavigationMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setIsOpen(true)}>Open menu</button>
+      <SlideOutDrawer
+        label="Navigation menu"
+        open={isOpen}
+        onOpenChange={setIsOpen}
+      >
+        <nav>
+          <ul>
+            <li>
+              <a href="/">Home</a>
+            </li>
+            <li>
+              <a href="/about">About</a>
+            </li>
+            <li>
+              <a href="/contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+        <button onClick={() => setIsOpen(false)}>Close</button>
+      </SlideOutDrawer>
+    </>
+  );
+}
 ```
 
 Settings panel:
 
 ```tsx
+import { useState } from "react";
 import SlideOutDrawer from "./SlideOutDrawer";
 
-const [settingsOpen, setSettingsOpen] = useState(false);
-
-<button onClick={() => setSettingsOpen(true)}>Settings</button>
-
-<SlideOutDrawer label="Settings panel" open={settingsOpen} onChange={setSettingsOpen}>
-  <h2>Settings</h2>
-  <form>
-    <label>
-      <input type="checkbox" /> Enable notifications
-    </label>
-  </form>
-</SlideOutDrawer>
+export function SettingsPanel() {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  return (
+    <>
+      <button onClick={() => setSettingsOpen(true)}>Settings</button>
+      <SlideOutDrawer
+        label="Settings panel"
+        open={settingsOpen}
+        onOpenChange={setSettingsOpen}
+      >
+        <h2>Settings</h2>
+        <form>
+          <label>
+            <input type="checkbox" /> Enable notifications
+          </label>
+        </form>
+      </SlideOutDrawer>
+    </>
+  );
+}
 ```
 
 ## Keyboard Interactions

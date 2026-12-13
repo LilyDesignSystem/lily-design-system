@@ -30,7 +30,7 @@ A text input with at-mention autocomplete suggestions. The component is a `<div>
   expanded={showSuggestions}
   onInput={(e) => setText(e.currentTarget.value)}
 >
-  <Listbox>…</Listbox>
+  <Listbox label="People">…</Listbox>
 </MentionsInput>
 ```
 

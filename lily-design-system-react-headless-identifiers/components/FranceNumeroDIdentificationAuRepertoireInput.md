@@ -32,11 +32,19 @@ screen readers.
 ## Usage
 
 ```tsx
+import { useState } from "react";
 import FranceNumeroDIdentificationAuRepertoireInput from "./FranceNumeroDIdentificationAuRepertoireInput";
 
-const [nir, setNir] = useState("");
-
-<FranceNumeroDIdentificationAuRepertoireInput label="NIR" />;
+export function FranceNumeroDIdentificationAuRepertoireField() {
+  const [nir, setNir] = useState("");
+  return (
+    <FranceNumeroDIdentificationAuRepertoireInput
+      label="NIR"
+      value={nir}
+      onChange={setNir}
+    />
+  );
+}
 ```
 
 With two-way binding:

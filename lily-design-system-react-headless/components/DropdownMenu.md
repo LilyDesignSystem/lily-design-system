@@ -33,19 +33,19 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 >
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Edit
   </li>
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Duplicate
   </li>
   <li
     role="menuitem"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Delete
   </li>
@@ -53,33 +53,40 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 ```
 
 ```tsx
-const [menuOpen, setMenuOpen] = useState(false);
+import { useState } from "react";
+import DropdownMenu from "./DropdownMenu";
 
-function handleAction(action: string) {
-  console.log(action);
-  setMenuOpen(false);
+export function ItemActions({ onAction }: { onAction: (action: string) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function handleAction(action: string) {
+    onAction(action);
+    setMenuOpen(false);
+  }
+
+  return (
+    <DropdownMenu
+      label="Actions"
+      open={menuOpen}
+      onChange={setMenuOpen}
+    >
+      <li
+        role="menuitem"
+        tabIndex={-1}
+        onClick={() => handleAction("edit")}
+      >
+        Edit
+      </li>
+      <li
+        role="menuitem"
+        tabIndex={-1}
+        onClick={() => handleAction("delete")}
+      >
+        Delete
+      </li>
+    </DropdownMenu>
+  );
 }
-
-<DropdownMenu
-  label="Actions"
-  open={menuOpen}
-  onChange={setMenuOpen}
->
-  <li
-    role="menuitem"
-    tabindex="-1"
-    onClick={() => handleAction("edit")}
-  >
-    Edit
-  </li>
-  <li
-    role="menuitem"
-    tabindex="-1"
-    onClick={() => handleAction("delete")}
-  >
-    Delete
-  </li>
-</DropdownMenu>;
 ```
 
 ## Keyboard Interactions

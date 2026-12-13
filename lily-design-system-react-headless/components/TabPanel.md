@@ -27,10 +27,10 @@ A content panel associated with a tab in a tab bar. Implements the WAI-ARIA Tabs
   <TabBarButton id="tab-account" controls="panel-account">Account</TabBarButton>
 </TabBar>
 
-<TabPanel id="panel-general" labelledBy="tab-general" selected>
+<TabPanel id="panel-general" label="General" labelledBy="tab-general" selected>
   <p>General settings content.</p>
 </TabPanel>
-<TabPanel id="panel-account" labelledBy="tab-account">
+<TabPanel id="panel-account" label="Account" labelledBy="tab-account">
   <p>Account settings content.</p>
 </TabPanel>
 ```

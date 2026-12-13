@@ -12,14 +12,14 @@
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible label for screen readers via aria-label.
 //   children — ReactNode, required. Formatted timer display content.
-//   ...restProps — additional HTML attributes spread onto the <time> (e.g. datetime="PT5M30S").
+//   ...restProps — additional HTML attributes spread onto the <time> (e.g. dateTime="PT5M30S", React's name for datetime).
 //
 // Syntax:
 //   <Timer label="Countdown">05:30</Timer>
 //
 // Examples:
 //
-//   <Timer label="Session timeout" datetime="PT5M30S">5:30</Timer>
+//   <Timer label="Session timeout" dateTime="PT5M30S">5:30</Timer>
 //
 //
 //   <Timer label="Elapsed time">{formatted}</Timer>
@@ -40,7 +40,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
 //   - Consumer manages timer logic; component only provides structure and accessibility
-//   - Optional datetime attribute via restProps for ISO 8601 duration format
+//   - Optional dateTime attribute via restProps for ISO 8601 duration format
 //
 // References:
 //   - WAI-ARIA timer role: https://www.w3.org/TR/wai-aria-1.2/#timer

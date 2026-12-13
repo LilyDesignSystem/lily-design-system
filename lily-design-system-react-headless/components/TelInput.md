@@ -24,11 +24,20 @@ The component supports two-way data binding through a controlled `value` prop, a
 ## Usage
 
 ```tsx
-<TelInput label="Phone number" value + onChange />
+<TelInput
+  label="Phone number"
+  value={value}
+  onChange={setValue}
+/>
 ```
 
 ```tsx
-<TelInput label="Mobile" value + onChange required />
+<TelInput
+  label="Mobile"
+  value={value}
+  onChange={setValue}
+  required
+/>
 ```
 
 ## Keyboard Interactions

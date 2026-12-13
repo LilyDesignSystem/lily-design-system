@@ -26,7 +26,9 @@ When any of `title` / `description` / `notes` is provided they are rendered toge
   <BarChart
     label="Q3 sales"
     categories={data}
-  />
+  >
+    <svg viewBox="0 0 320 200">{/* your bars */}</svg>
+  </BarChart>
 </GraphicBlock>
 ```
 

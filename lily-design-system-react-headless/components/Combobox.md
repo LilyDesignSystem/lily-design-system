@@ -35,7 +35,7 @@ The component manages the input value and dropdown open state as controlled prop
 >
   <div
     role="option"
-    tabindex="-1"
+    tabIndex={-1}
   >
     Option 1
   </div>
@@ -43,35 +43,43 @@ The component manages the input value and dropdown open state as controlled prop
 ```
 
 ```tsx
-const [value, setValue] = useState("");
-const [open, setOpen] = useState(false);
-const options = ["Apple", "Banana", "Cherry"];
-const filtered = useMemo(
-  () => options.filter((o) => o.toLowerCase().includes(value.toLowerCase())),
-  [value],
-);
+import { useMemo, useState } from "react";
+import Combobox from "./Combobox";
 
-<Combobox
-  label="Select a fruit"
-  value={value}
-  onChange={setValue}
-  open={open}
-  onOpenChange={setOpen}
->
-  {filtered.map((option) => (
-    <div
-      role="option"
-      tabindex="-1"
-      onClick={() => {
-        setValue(option);
-        setOpen(false);
-      }}
-      key={option}
+const options = ["Apple", "Banana", "Cherry"];
+
+export function FruitPicker() {
+  const [value, setValue] = useState("");
+  const [open, setOpen] = useState(false);
+  const filtered = useMemo(
+    () => options.filter((o) => o.toLowerCase().includes(value.toLowerCase())),
+    [value],
+  );
+
+  return (
+    <Combobox
+      label="Select a fruit"
+      value={value}
+      onChange={setValue}
+      open={open}
+      onOpenChange={setOpen}
     >
-      {option}
-    </div>
-  ))}
-</Combobox>;
+      {filtered.map((option) => (
+        <div
+          role="option"
+          tabIndex={-1}
+          onClick={() => {
+            setValue(option);
+            setOpen(false);
+          }}
+          key={option}
+        >
+          {option}
+        </div>
+      ))}
+    </Combobox>
+  );
+}
 ```
 
 ## Keyboard Interactions
