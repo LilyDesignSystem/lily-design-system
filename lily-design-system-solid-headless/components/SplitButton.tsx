@@ -148,7 +148,7 @@ export default function SplitButton(props: SplitButtonProps) {
                 {p.primaryLabel}
             </button>
             <button
-                ref={trigger}
+                ref={(el) => (trigger = el)}
                 class="split-button-menu-trigger"
                 type="button"
                 disabled={p.disabled}
