@@ -63,6 +63,19 @@ describe("ContextMenu", () => {
         expect(el().hidden).toBe(true);
         expect(document.activeElement).toBe(target());
     });
+    it("marks Escape handled, so a dialog or drawer around the menu stays open (tasks.md P76-T4)", async () => {
+        await mount("context-menu");
+        target().focus();
+        await press(target(), "ContextMenu");
+        await tick();
+        const escape = new KeyboardEvent("keydown", {
+            key: "Escape",
+            bubbles: true,
+            cancelable: true,
+        });
+        document.activeElement.dispatchEvent(escape);
+        expect(escape.defaultPrevented).toBe(true);
+    });
     it("arrows move through the items; choosing one closes", async () => {
         await mount("context-menu");
         await press(target(), "ContextMenu");
