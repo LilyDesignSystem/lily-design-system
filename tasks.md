@@ -3988,7 +3988,10 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       Storybook story renders. Four components had no story (`duration-view`, `quantity-input-div`,
       `record-provenance-view`, `repeatable-fieldset`) and now have one. `components/docs-usage.test.ts` (452 tests,
       in the package's own suite) fails when a page's example no longer matches its story; changing one story's
-      argument fails it. Left: the 188 identifier components in Solid, HTML, Alpine and Web Components.
+      argument fails it. Solid identifiers done the same day: 188 pages in
+      `lily-design-system-solid-headless-identifiers/components/`, from each component's header comment;
+      `bin/check-solid-docs` now type-checks both Solid packages (927 tsx blocks). Left: the 188 identifier components
+      in HTML, Alpine and Web Components.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:
