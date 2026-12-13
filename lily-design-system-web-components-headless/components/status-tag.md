@@ -1,0 +1,26 @@
+# StatusTag
+
+A tag showing the current status of a task. Wraps a real `<span>`. The semantics are conveyed by the visible text (and optionally aria-label) — colour alone is never the indicator.
+
+The status is `type`, rendered as data-type, as in Svelte and as on alert, badge and banner (decided 2026-11-09, tasks.md P22-T32). The older `tone` attribute this port took is still read, with its values mapped (neutral to default, danger to error), so existing markup keeps its colour.
+
+- Element: `<lily-status-tag>`
+
+## Usage
+
+From the Storybook story, `components/status-tag.stories.ts`.
+
+```html
+<lily-status-tag tone="success">Completed</lily-status-tag>
+```
+
+## Attributes
+
+- `label` — optional; hidden text read before the content, because a `<span>` cannot take a name.
+- `type` — "default" | "info" | "success" | "warning" | "error", default "default". Rendered as data-type.
+- `tone` — deprecated: the older name, read when `type` is absent.
+
+## References
+
+- `components/status-tag/index.md` (canonical contract)
+- GOV.UK Tag pattern: https://design-system.service.gov.uk/components/tag/

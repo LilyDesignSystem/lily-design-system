@@ -3983,7 +3983,12 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       Alpine Usage note's element or role differs from the markup's, or an HTML page's Markup block is stale.
       Alpine done the same day: 486 pages from the same header comments, each with its markup and the
       "Requires" line naming the Lily Alpine plugin; `bin/check-html-docs` now checks both catalogs' pages (972) and
-      runs in the Alpine CI job too. Left: Web Components, and the 188 identifier components in Solid, HTML and Alpine.
+      runs in the Alpine CI job too. Web Components done the same day: 451 pages (every Web Component outside
+      the identifier package), each from the component's header comment, with a Usage example that is the markup its
+      Storybook story renders. Four components had no story (`duration-view`, `quantity-input-div`,
+      `record-provenance-view`, `repeatable-fieldset`) and now have one. `components/docs-usage.test.ts` (452 tests,
+      in the package's own suite) fails when a page's example no longer matches its story; changing one story's
+      argument fails it. Left: the 188 identifier components in Solid, HTML, Alpine and Web Components.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:
