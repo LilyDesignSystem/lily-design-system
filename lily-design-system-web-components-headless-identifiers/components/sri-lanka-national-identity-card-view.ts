@@ -1,7 +1,10 @@
 // SriLankaNationalIdentityCardView component
 //
 // A headless read-only display of Sri Lanka's National Identity Card (NIC) number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Two forms. Before 2016: nine digits and a letter, V or X (742192757V): the two-digit year of birth,
+//   the day of the year (with 500 added for women), a serial and a check digit. Since 2016: twelve digits
+//   (197419202757): the four-digit year of birth, the same day of the year, a four-digit serial and the check
+//   digit. The check-digit algorithm is not published.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

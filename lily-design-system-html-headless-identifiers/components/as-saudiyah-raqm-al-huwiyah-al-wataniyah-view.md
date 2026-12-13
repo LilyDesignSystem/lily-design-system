@@ -31,4 +31,4 @@ a visible caption names the value, or the screen-reader-span does. A plain span 
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Ten digits. The first digit is 1 for a Saudi citizen and 2 for a resident (the iqama number), and the last digit is a check digit under the Luhn algorithm: counting from the right, every second digit is doubled (subtracting 9 when the result exceeds 9), and the total must be a multiple of 10.

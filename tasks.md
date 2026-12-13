@@ -3991,8 +3991,11 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       argument fails it. Solid identifiers done the same day: 188 pages in
       `lily-design-system-solid-headless-identifiers/components/`, from each component's header comment;
       `bin/check-solid-docs` now type-checks both Solid packages (927 tsx blocks). HTML and Alpine identifiers done the same
-      day: 376 pages, checked by `bin/check-html-docs` (now 1348 pages; a changed attribute in one file fails it). Left:
-      the 188 identifier components in Web Components.
+      day: 376 pages, checked by `bin/check-html-docs` (now 1348 pages; a changed attribute in one file fails it). Web Components identifiers done the
+      same day: 188 pages, with `components/docs-usage.test.ts` (189 tests) in that package too. Writing them found
+      48 HTML and 48 Web Components identifier files (24 countries) whose `Format` line was Chile's RUN ("7-8 digits
+      plus a Modulus-11 check character (0-9 or K)"), copied by mistake; each now has the format from the Solid
+      component. P79-T4 is complete: every component in every web catalog has a page.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:

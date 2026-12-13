@@ -40,4 +40,4 @@ Implicit input role, aria-label for accessible name
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Eleven digits, usually written 3-7-1 (001-1391820-5): a three-digit issuing office, a seven-digit sequence and a check digit computed with the Luhn algorithm over all eleven digits. A few early numbers fail the check and are still valid, so treat a Luhn failure as a warning, not a rejection.

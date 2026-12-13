@@ -1,7 +1,8 @@
 // AustraliaTaxFileNumberInput component
 //
 // A headless input for entering Australia's Tax File Number (TFN).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Nine digits, written 123 456 782 (older numbers have eight). The digits are multiplied by the
+//   weights 1,4,3,7,5,8,6,9,10 and summed, and the sum must be a multiple of 11.
 //
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label.

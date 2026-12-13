@@ -1,7 +1,9 @@
 // ItyopyaFaydaIdentificationNumberView component
 //
 // A headless read-only display of Ethiopia's Fayda Identification Number (FIN).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Twelve digits issued by the National ID Program (NIDP). The number encodes no personal attributes
+//   and no check-digit algorithm is published, so only the length and digits can be checked. Do not confuse
+//   it with the six-digit Fayda alternative number used to link bank accounts.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

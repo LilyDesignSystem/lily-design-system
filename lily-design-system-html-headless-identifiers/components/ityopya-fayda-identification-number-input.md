@@ -40,4 +40,4 @@ Implicit input role, aria-label for accessible name
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Twelve digits issued by the National ID Program (NIDP). The number encodes no personal attributes and no check-digit algorithm is published, so only the length and digits can be checked. Do not confuse it with the six-digit Fayda alternative number used to link bank accounts.

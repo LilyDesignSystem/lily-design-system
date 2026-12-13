@@ -40,4 +40,4 @@ Implicit input role, aria-label for accessible name
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Fifteen digits, written 784-YYYY-NNNNNNN-C: 784 (the country's ISO numeric code), four digits that are usually but not always the year of birth, a seven-digit serial and a check digit. Vendors document a Luhn check over the fifteen digits; the issuer does not publish it, so treat a failure as a warning.

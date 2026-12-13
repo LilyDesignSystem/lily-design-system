@@ -1,7 +1,8 @@
 // ColombiaCedulaDeCiudadaniaView component
 //
 // A headless read-only display of Colombia's Cedula de Ciudadania Number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Six to ten digits, usually written with dots as thousands separators (1.020.304.050). Newer cards
+//   carry the ten-digit Número Único de Identificación Personal (NUIP). There is no check digit.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

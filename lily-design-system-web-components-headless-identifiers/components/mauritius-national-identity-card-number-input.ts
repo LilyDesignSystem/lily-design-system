@@ -1,7 +1,10 @@
 // MauritiusNationalIdentityCardNumberInput component
 //
 // A headless input for entering Mauritius's National Identity Card number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Fourteen characters: the first letter of the surname at birth, the date of birth as DDMMYY, a
+//   six-digit serial and a check character. The check character comes from the alphabet 0-9A-Z: sum each of
+//   the first thirteen characters' positions in that alphabet times the weights 14 down to 2, and take the
+//   character at (17 - sum) modulo 17.
 //
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label.

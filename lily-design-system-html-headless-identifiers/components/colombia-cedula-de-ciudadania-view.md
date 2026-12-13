@@ -31,4 +31,4 @@ a visible caption names the value, or the screen-reader-span does. A plain span 
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Six to ten digits, usually written with dots as thousands separators (1.020.304.050). Newer cards carry the ten-digit Número Único de Identificación Personal (NUIP). There is no check digit.

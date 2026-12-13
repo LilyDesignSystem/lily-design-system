@@ -1,7 +1,10 @@
 // VietNamCanCuocCongDanInput component
 //
 // A headless input for entering Viet Nam's Citizen Identification Number (CCCD).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Twelve digits: a three-digit code for the province or country of registration, one digit for gender
+//   and century of birth (0 male and 1 female for the 1900s, 2 male and 3 female for the 2000s, and so on in
+//   pairs), the last two digits of the year of birth, and six random digits. There is no published check
+//   digit.
 //
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label.

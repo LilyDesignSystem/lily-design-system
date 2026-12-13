@@ -31,4 +31,4 @@ a visible caption names the value, or the screen-reader-span does. A plain span 
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Fourteen digits in five groups (Cabinet of Ministers Resolution No. 177 of 2022): a first digit from 1 to 6 for sex and century of birth, then groups for the date of birth and the issuing district, a three-digit sequence and a final check digit. The check-digit formula is not published, so check the length, the digits and the first digit's range.

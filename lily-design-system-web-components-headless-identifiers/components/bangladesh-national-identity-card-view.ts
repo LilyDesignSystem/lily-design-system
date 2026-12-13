@@ -1,7 +1,9 @@
 // BangladeshNationalIdentityCardView component
 //
 // A headless read-only display of Bangladesh's National ID (NID) number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Three lengths are in use: 13 digits on the older laminated cards, 17 digits (the 13-digit number
+//   with the four-digit year of birth in front) and 10 digits on the smart card since 2016, nine of them
+//   random and the last a check digit whose algorithm is not published. Accept all three lengths.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

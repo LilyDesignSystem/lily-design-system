@@ -40,4 +40,4 @@ Implicit input role, aria-label for accessible name
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Ten digits whose last digit is a check digit. The first nine digits are multiplied by 10,9,8,7,6,5,4,3,2 and summed; with r the sum's Modulus-11 remainder, the check digit is r when r is less than 2, otherwise 11 minus r. A number whose ten digits are all the same is never valid.

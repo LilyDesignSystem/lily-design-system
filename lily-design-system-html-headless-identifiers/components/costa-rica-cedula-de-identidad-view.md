@@ -31,4 +31,4 @@ a visible caption names the value, or the screen-reader-span does. A plain span 
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+A province digit, a volume (tomo) of up to four digits and an entry (asiento) of up to four digits, written P-TTTT-AAAA (1-0613-0584) and often stored as nine or ten digits with the leading zeroes padded. It has no check digit, so only the parts and their lengths can be checked.

@@ -31,4 +31,4 @@ a visible caption names the value, or the screen-reader-span does. A plain span 
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Twelve digits, usually written YYMMDD-PB-NNNG: the date of birth (year, month, day), a two-digit code for the place of birth (a state or a country), and a four-digit serial whose last digit is odd for a male and even for a female. There is no check digit.

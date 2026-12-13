@@ -40,4 +40,4 @@ Implicit input role, aria-label for accessible name
 
 ## Format
 
-7-8 digits plus a Modulus-11 check character (0-9 or K).
+Ten digits: a two-digit province code (01 to 24, or 30 for those born abroad), a third digit below 6 for a natural person, six more digits, and a check digit. The first nine digits are multiplied alternately by 2 and 1 (starting with 2), subtracting 9 from any product above 9, and the check digit brings the sum to the next multiple of 10.

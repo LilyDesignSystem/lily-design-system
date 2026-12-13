@@ -1,7 +1,11 @@
 // TaiwanGuominShenfenzhengTongyiBianhaoView component
 //
 // A headless read-only display of Taiwan's National Identification Card Number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: One uppercase letter for the household-registration office, then nine digits. The first digit is 1
+//   for a male and 2 for a female citizen (8 or 9 for a foreign resident), and the last digit is a check
+//   digit. The letter is converted to a two-digit number (A=10, B=11 and so on in the official order A-H,
+//   J-N, P-V, X, Y, W, Z, I, O), the eleven resulting digits are multiplied by the weights
+//   1,9,8,7,6,5,4,3,2,1,1, and the sum must be a multiple of 10.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

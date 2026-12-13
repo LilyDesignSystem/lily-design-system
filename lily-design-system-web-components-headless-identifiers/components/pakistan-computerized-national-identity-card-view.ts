@@ -1,7 +1,9 @@
 // PakistanComputerizedNationalIdentityCardView component
 //
 // A headless read-only display of Pakistan's Computerized National Identity Card Number (CNIC).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Thirteen digits, written 12345-1234567-1: a five-digit locality code (province, division, district
+//   and tehsil), a seven-digit family number, and a final digit that is odd for a male and even for a female.
+//   There is no check digit.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

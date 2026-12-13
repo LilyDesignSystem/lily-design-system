@@ -1,7 +1,10 @@
 // GhanaCardPersonalIdentificationNumberInput component
 //
 // A headless input for entering Ghana's Ghana Card PIN.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: A three-letter prefix (GHA for citizens), a hyphen, a run of digits and a hyphen before a final
+//   check character (GHA-123456789-1). Sources disagree on the length of the digit run (eight, nine or ten),
+//   and the National Identification Authority does not publish the check-character algorithm, so check the
+//   prefix and shape, not the checksum.
 //
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label.

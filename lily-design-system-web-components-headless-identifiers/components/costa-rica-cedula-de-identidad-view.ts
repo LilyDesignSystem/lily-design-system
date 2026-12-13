@@ -1,7 +1,9 @@
 // CostaRicaCedulaDeIdentidadView component
 //
 // A headless read-only display of Costa Rica's Cédula de Identidad.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: A province digit, a volume (tomo) of up to four digits and an entry (asiento) of up to four digits,
+//   written P-TTTT-AAAA (1-0613-0584) and often stored as nine or ten digits with the leading zeroes padded.
+//   It has no check digit, so only the parts and their lengths can be checked.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

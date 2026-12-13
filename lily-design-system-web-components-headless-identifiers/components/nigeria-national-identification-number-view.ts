@@ -1,7 +1,8 @@
 // NigeriaNationalIdentificationNumberView component
 //
 // A headless read-only display of Nigeria's National Identification Number (NIN).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Eleven digits issued by the National Identity Management Commission (NIMC). No check-digit
+//   algorithm is published, so only the length and digits can be checked.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

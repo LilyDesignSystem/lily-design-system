@@ -1,7 +1,10 @@
 // GuatemalaCodigoUnicoDeIdentificacionView component
 //
 // A headless read-only display of Guatemala's Código Único de Identificación (CUI).
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Thirteen digits, written 4-5-4 on the DPI card: eight assigned in sequence, one check digit, then
+//   two for the department and two for the municipality of birth (RENAP). RENAP does not publish the
+//   check-digit formula; open-source validators use weights 2 to 9 over the first eight digits, modulo 11,
+//   but that is not confirmed by the registry.
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.

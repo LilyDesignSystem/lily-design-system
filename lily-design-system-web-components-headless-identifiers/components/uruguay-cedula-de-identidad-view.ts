@@ -1,7 +1,9 @@
 // UruguayCedulaDeIdentidadView component
 //
 // A headless read-only display of Uruguay's Cedula de Identidad Number.
-// Format: 7-8 digits plus a Modulus-11 check character (0-9 or K).
+// Format: Six or seven digits plus a trailing check digit, written 1.234.567-2. The body is left-padded with
+//   zeros to seven digits, multiplied by the weights 2,9,8,7,6,3,4 and summed, and the check digit is the
+//   amount that brings the sum to the next multiple of 10 (0 when it already is one).
 //
 // Attributes:
 //   label — string, optional. Hidden text naming the value. Leave it out when a visible caption, such as a dt or a SummaryListItem term, already names it.
