@@ -32,6 +32,7 @@ const composedPages = [
     "/rail-nav",
     "/tree-nav",
     "/sortable-priorities",
+    "/popups-in-a-modal",
     "/file-upload-form",
     "/find-patient",
     "/flow-board",

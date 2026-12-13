@@ -29,6 +29,7 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/rail-nav">Rail navigation</a></li>
         <li><a routerLink="/tree-nav">Tree navigation</a></li>
         <li><a routerLink="/sortable-priorities">Put a list in order</a></li>
+        <li><a routerLink="/popups-in-a-modal">Popups inside a modal</a></li>
         <li><a routerLink="/file-upload-form">File upload form</a></li>
         <li><a routerLink="/find-patient">Find a patient</a></li>
         <li><a routerLink="/flow-board">Clinic flow board</a></li>

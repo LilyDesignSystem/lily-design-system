@@ -3821,11 +3821,15 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       Drawer, Sheet, FileDialog and SlideOutDrawer; `Dialog/popup-escape.test.ts` fails without it). Left: the
       `date-time-picker` (not a dependency of the SvelteKit app) and the page in the other example apps.
       The React (Next) app has the page and spec too (14 checks pass in Chromium); with the Escape fix taken out of its
-      Dialog the popover check fails. Left: the date-time picker, and the page in Solid, Angular, Blazor, HTML, Nunjucks and Alpine.
+      Dialog the popover check fails. Left: the date-time picker, and the page in Solid, Blazor, HTML, Nunjucks and Alpine.
       The Vue (Nuxt) app has it too (14 checks pass). It found that P76-T4a had missed Vue's own Dialog: its Escape
       keydown handler closed the dialog along with the popover (Drawer, Sheet, FileDialog and SlideOutDrawer were
       fixed). Fixed in `Dialog.vue`; `popup-escape.test.ts` now covers Dialog and fails without the fix. The other
       libraries' Dialogs were checked: each has the guard (Blazor's through the shared `Drawer.razor.js` open()).
+      The Angular app has it too (14 checks pass; without the Escape guard in its Dialog the popover check fails). A
+      follow-up it found: Angular's `lily-menu-item` host is an inline box around the block `menuitem`, and Playwright's
+      pointer click landed on the host (a real mouse click reached the item). The page sets `display: contents` on
+      it; whether every Angular wrapper host should do the same, as the headless rules allow, is not yet decided.
 - [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
