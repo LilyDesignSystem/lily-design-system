@@ -1087,18 +1087,33 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     private void OnFieldInput(ChangeEventArgs args) => _typed = args.Value?.ToString() ?? "";
 
-    private static readonly Regex DateTimeSplitRegex = new(@"^(.*?)[T\s]+([^\sT]+)$", RegexOptions.Compiled);
-
     /// <summary>Default text parsing, per mode.</summary>
     private string? ParseTypedForMode(string text)
     {
         if (Mode == DateTimeMode.Time) return ParseTimeInput(text, Locale);
         if (Mode == DateTimeMode.Date) return ParseDateInput(text, Locale);
-        var match = DateTimeSplitRegex.Match(text.Trim());
-        if (!match.Success) return null;
-        var date = ParseDateInput(match.Groups[1].Value, Locale);
-        var time = ParseTimeInput(match.Groups[2].Value, Locale);
-        return date is not null && time is not null ? $"{date}T{time}" : null;
+        return ParseDateTimeInput(text, Locale);
+    }
+
+    private static readonly Regex DateTimeCutRegex = new(@"\s+|(?<=\d)[Tt](?=\d)", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Parse typed date-and-time text (tasks.md P72-T7). Each split at a run of spaces, or at a literal <c>T</c> between
+    /// digits, is tried from the right, so the time keeps its day period (<c>4:30 PM</c>) and the date keeps its own spaces
+    /// (<c>Dec 07, 2026</c>). Both halves must parse; the first split from the right where they do wins.
+    /// </summary>
+    public static string? ParseDateTimeInput(string text, string? locale)
+    {
+        var trimmed = NormalizeDigits(text).Trim();
+        var cuts = DateTimeCutRegex.Matches(trimmed);
+        for (var i = cuts.Count - 1; i >= 0; i--)
+        {
+            var cut = cuts[i];
+            var date = ParseDateInput(trimmed[..cut.Index].TrimEnd(',', ' ', '\t'), locale);
+            var time = date is null ? null : ParseTimeInput(trimmed[(cut.Index + cut.Length)..], locale);
+            if (date is not null && time is not null) return $"{date}T{time}";
+        }
+        return null;
     }
 
     /// <summary>Resolve typed text on blur or Enter.</summary>
@@ -1789,6 +1804,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             minute = int.Parse(plain.Groups[2].Value, CultureInfo.InvariantCulture);
         }
 
+        // A 12-hour marker needs a 12-hour hour: "13:00 PM" and "0:30 AM" are malformed, not guessed at (tasks.md P72-T7).
+        if (meridiem is not null && (hour < 1 || hour > 12)) return null;
         if (meridiem == "p" && hour < 12) hour += 12;
         if (meridiem == "a" && hour == 12) hour = 0;
         if (hour > 23 || minute > 59) return null;

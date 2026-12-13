@@ -787,6 +787,27 @@ function dayPeriodWords(locale?: string): { am: string; pm: string } | null {
     }
 }
 
+/**
+ * Parse typed date-and-time text (tasks.md P72-T7). Each split at a run of spaces, or at a literal `T` between digits, is
+ * tried from the right, so the time keeps its day period (`4:30 PM`) and the date keeps its own spaces (`Dec 07, 2026`).
+ * Both halves must parse; the first split from the right where they do wins.
+ */
+export function parseDateTimeInput(text: string, locale?: string): string | null {
+    const trimmed = normalizeDigits(text).trim();
+    const cuts: [number, number][] = [];
+    for (const m of trimmed.matchAll(/\s+|(?<=\d)[Tt](?=\d)/g)) {
+        const start = m.index ?? 0;
+        cuts.push([start, start + m[0].length]);
+    }
+    for (let i = cuts.length - 1; i >= 0; i--) {
+        const [start, end] = cuts[i];
+        const date = parseDateInput(trimmed.slice(0, start).replace(/[,\s]+$/, ""), locale);
+        const time = date ? parseTimeInput(trimmed.slice(end), locale) : null;
+        if (date && time) return `${date}T${time}`;
+    }
+    return null;
+}
+
 /** Accepts `9:30`, `09:30`, `0930`, `9.30`, and a trailing am/pm. */
 export function parseTimeInput(text: string, locale?: string): string | null {
     let typed = normalizeDigits(text).trim().toLowerCase();
@@ -804,6 +825,8 @@ export function parseTimeInput(text: string, locale?: string): string | null {
     let hour = Number(m[1] ?? m[4]);
     const minute = Number(m[2] ?? m[5]);
     const meridiem = m[3];
+    // A 12-hour marker needs a 12-hour hour: "13:00 PM" and "0:30 AM" are malformed, not guessed at (tasks.md P72-T7).
+    if (meridiem && (hour < 1 || hour > 12)) return null;
     if (meridiem === "p" && hour < 12) hour += 12;
     if (meridiem === "a" && hour === 12) hour = 0;
     if (hour > 23 || minute > 59) return null;
@@ -1742,13 +1765,8 @@ export class DateTimePicker extends HTMLElement {
     #parseTypedForMode(text: string): string | null {
         if (this.mode === "time") return parseTimeInput(text, this.locale);
         if (this.mode === "date") return parseDateInput(text, this.locale);
-        // datetime: split on the last whitespace run or a literal T, and
-        // require both halves.
-        const m = /^(.*?)[T\s]+([^\sT]+)$/.exec(text.trim());
-        if (!m) return null;
-        const date = parseDateInput(m[1], this.locale);
-        const time = parseTimeInput(m[2], this.locale);
-        return date && time ? `${date}T${time}` : null;
+        // datetime: both halves, split by parseDateTimeInput (tasks.md P72-T7).
+        return parseDateTimeInput(text, this.locale);
     }
 
     /** Resolve typed text on blur or Enter. */

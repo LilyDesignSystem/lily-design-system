@@ -3474,8 +3474,14 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       which read Myanmar June as January; an exact match now comes first. §7.97 in each spec and suite (label-pack round
       trip, `Dec 08, 2026` commits); each fails on the old code. Known gap: Blazor displays `07 Dec 2026` where the JS
       ports show `Dec 07, 2026` (different formatters); both read back.
-- [ ] **P72-T7 Datetime mode accepts a separate AM/PM marker** (audit 7). Pass the whole time expression, day period
+- [x] **P72-T7 Datetime mode accepts a separate AM/PM marker** (audit 7). Pass the whole time expression, day period
       included, to the time parser. Verify: `2026-12-07 4:30 PM`, a literal `T`, noon and midnight with `hour12`.
+      Done 2026-12-13 in all nine catalogs: a new `parseDateTimeInput` tries each split (a run of spaces, or a `T` between
+      digits) from the right and needs both halves, replacing the last-whitespace split that cut `4:30 PM` into `4:30` and
+      `PM`. `parseTimeInput` now rejects a 12-hour marker with an hour outside 1 to 12 (`13:00 PM` was 13:00). §7.98 in each
+      spec and suite: AM/PM, a literal T, noon, midnight, the display form with a comma, half a value refused. On old code the
+      unit test fails only because the function is new; Svelte and React also have a field test (type, Enter, commits
+      16:30) that fails on the old code with nothing committed.
 - [x] **P72-T8 Filter: a first-century date is a date** (audit 8). Build the date with `setUTCFullYear` so 0099 is not 1999;
       a rule that fails validation must never become "match everything". Verify: equality in `0099` and `0100` for
       `toSql` and `toPredicate`, and an invalid leap day.

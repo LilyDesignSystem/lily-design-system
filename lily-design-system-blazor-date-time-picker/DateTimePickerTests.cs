@@ -1515,4 +1515,22 @@ public class DateTimePickerTests : TestContext, IDisposable
         await Field(cut).KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
         Assert.Equal("2026-12-08", changed);
     }
+
+    [Theory]
+    [InlineData("2026-12-07 4:30 PM", "en-US", "2026-12-07T16:30")]
+    [InlineData("2026-12-07 4:30 pm", "en-GB", "2026-12-07T16:30")]
+    [InlineData("2026-12-07T16:30", "en-GB", "2026-12-07T16:30")]
+    [InlineData("2026-12-07 12:00 AM", "en-US", "2026-12-07T00:00")]
+    [InlineData("2026-12-07 12:00 PM", "en-US", "2026-12-07T12:00")]
+    [InlineData("07 Dec 2026 4:30 PM", "en-US", "2026-12-07T16:30")]
+    [InlineData("Dec 07, 2026, 4:30 PM", "en-US", "2026-12-07T16:30")]
+    [InlineData("07/12/2026 09:15", "en-GB", "2026-12-07T09:15")]
+    [InlineData("2026-12-07", "en-GB", null)]
+    [InlineData("4:30 PM", "en-US", null)]
+    [InlineData("2026-12-07 13:00 PM", "en-US", null)]
+    public void Section_7_98_Datetime_Text_Keeps_A_Separate_Am_Pm_A_Literal_T_Noon_And_Midnight(string text, string locale, string? expected)
+    {
+        // tasks.md P72-T7.
+        Assert.Equal(expected, DateTimePicker.ParseDateTimeInput(text, locale));
+    }
 }

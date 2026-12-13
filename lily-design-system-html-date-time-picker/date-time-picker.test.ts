@@ -12,6 +12,7 @@ import {
     joinValue,
     monthMatrix,
     parseDateInput,
+    parseDateTimeInput,
     gregorian,
     parseIsoDate,
     parseTimeInput,
@@ -1642,5 +1643,22 @@ describe("P72-T6", () => {
         press(field(), "Enter");
         await flush();
         expect(onChange).toHaveBeenCalledWith("2026-12-08");
+    });
+});
+
+describe("P72-T7", () => {
+    test("§7.98 datetime text keeps a separate AM/PM, a literal T, noon and midnight", () => {
+        expect(parseDateTimeInput("2026-12-07 4:30 PM", "en-US")).toBe("2026-12-07T16:30");
+        expect(parseDateTimeInput("2026-12-07 4:30 pm", "en-GB")).toBe("2026-12-07T16:30");
+        expect(parseDateTimeInput("2026-12-07T16:30", "en-GB")).toBe("2026-12-07T16:30");
+        expect(parseDateTimeInput("2026-12-07 12:00 AM", "en-US")).toBe("2026-12-07T00:00");
+        expect(parseDateTimeInput("2026-12-07 12:00 PM", "en-US")).toBe("2026-12-07T12:00");
+        expect(parseDateTimeInput("Dec 07, 2026 4:30 PM", "en-US")).toBe("2026-12-07T16:30");
+        expect(parseDateTimeInput("Dec 07, 2026, 4:30 PM", "en-US")).toBe("2026-12-07T16:30");
+        expect(parseDateTimeInput("07/12/2026 09:15", "en-GB")).toBe("2026-12-07T09:15");
+        // Half a value is still refused.
+        expect(parseDateTimeInput("2026-12-07", "en-GB")).toBeNull();
+        expect(parseDateTimeInput("4:30 PM", "en-US")).toBeNull();
+        expect(parseDateTimeInput("2026-12-07 13:00 PM", "en-US")).toBeNull();
     });
 });
