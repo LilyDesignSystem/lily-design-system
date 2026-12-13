@@ -3651,6 +3651,15 @@ that a version bump should not.
       Seen once 2026-12-12 (load average about 45): the SvelteKit app's `e2e/nest-nav-theme.spec.ts` "a level slides in
       mirrored for right-to-left" read `--lily-nest-side` as 1, not -1, in Chromium; it passed 50 of 50 runs alone. Check
       whether something in the app (the locale picker restoring `dir`) resets the root's `dir` after the test sets it.
+      Progress 2026-12-13: the only writer of the root's `dir` is the locale picker's first apply, at hydration (a
+      setAttribute hook with stack traces; the server's `<html>` has none). In every run here it lands before
+      `networkidle` (also with the CPU throttled 20 times), so the one failure was a hydration that finished later, under
+      load. `nest-nav-theme.spec.ts` and `rail-nav.spec.ts` now wait for that write (`html[dir]`) before setting
+      `rtl`: a condition, not a retry; 50 of 50 runs pass. And the Firefox starvation: every Playwright config with a
+      Firefox project (11) takes `LILY_CI_FIREFOX_WORKERS` as that project's worker limit, which `bin/ci` sets to half
+      a lane's workers when the load average is above half the cores at the start of a run; checked by the tests'
+      parallel indexes (Firefox in one slot with the limit at 1, six without). Left: whether real Safari has the
+      pre-hydration keyboard gap.
 - [x] **P74-T4 The docs site type-checks, and CI checks it.** `pnpm run check` in `lilydesignsystem.github.io` reported one
       error, in `SitePreferences.svelte`: `sitePickerLabels` returned a partial set of names where the picker bar requires
       all of them. It is now generic in its fallback, so the site's complete strings stay complete. `bin/ci`'s lighthouse

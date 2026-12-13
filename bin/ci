@@ -772,6 +772,12 @@ full_parallel() {
     workers=$((cores / jobs))
     [ "$workers" -lt 2 ] && workers=2
     export LILY_CI_WORKERS="$workers" VITEST_MAX_WORKERS="$workers"
+    # Firefox's axe scans starve first on a busy machine: 30-second timeouts at a load average near 50 that pass alone in 2 to
+    # 6 s (tasks.md P74-T3). When the machine is already busy, its project gets half the lane's workers.
+    if node -e 'const os=require("node:os");process.exit(os.loadavg()[0]>os.availableParallelism()/2?0:1)'; then
+        export LILY_CI_FIREFOX_WORKERS=$(((workers + 1) / 2))
+        echo "busy machine (load $(node -p 'require("node:os").loadavg()[0].toFixed(1)')): Firefox gets $LILY_CI_FIREFOX_WORKERS workers"
+    fi
     for i in "${!UNIT_LANES[@]}"; do
         case "$seen" in *" ${UNIT_LANES[$i]} "*) ;; *) lanes+=("${UNIT_LANES[$i]}"); seen="$seen${UNIT_LANES[$i]} " ;; esac
     done

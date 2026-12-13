@@ -8,6 +8,9 @@ const NAV = ".nest-nav";
 async function openDrawer(page: Page, rtl = false) {
     await page.goto("/nest-nav");
     await page.waitForLoadState("networkidle");
+    // The locale picker writes the root's dir when the app hydrates (the server's <html> has none). A dir set before that
+    // write is reset to ltr, as seen once on a loaded machine (tasks.md P74-T3), so wait for it first.
+    await page.waitForFunction(() => document.documentElement.hasAttribute("dir"));
     if (rtl) await page.evaluate(() => (document.documentElement.dir = "rtl"));
     await page.getByRole("button", { name: "All services" }).click();
     return page

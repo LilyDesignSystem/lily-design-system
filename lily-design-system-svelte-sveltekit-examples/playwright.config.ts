@@ -28,7 +28,15 @@ export default defineConfig({
     // Run one engine with `npx playwright test --project=firefox`.
     projects: [
         { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-        { name: "firefox", use: { ...devices["Desktop Firefox"] }, testMatch: crossEngineSpecs },
+        {
+            name: "firefox",
+            use: { ...devices["Desktop Firefox"] },
+            testMatch: crossEngineSpecs,
+            // Fewer Firefox workers when bin/ci finds the machine busy (tasks.md P74-T3).
+            ...(process.env.LILY_CI_FIREFOX_WORKERS
+                ? { workers: Number(process.env.LILY_CI_FIREFOX_WORKERS) }
+                : {}),
+        },
         { name: "webkit", use: { ...devices["Desktop Safari"] }, testMatch: crossEngineSpecs },
         // Moving a Kanban card by touch (P81-T1) on a phone-sized WebKit with touch; Chromium runs it with touch emulation.
         {

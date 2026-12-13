@@ -15,7 +15,14 @@ export default defineConfig({
     use: { baseURL: e2eURL(port), trace: "on-first-retry" },
     projects: [
         { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-        { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+        {
+            name: "firefox",
+            use: { ...devices["Desktop Firefox"] },
+            // Fewer Firefox workers when bin/ci finds the machine busy (tasks.md P74-T3).
+            ...(process.env.LILY_CI_FIREFOX_WORKERS
+                ? { workers: Number(process.env.LILY_CI_FIREFOX_WORKERS) }
+                : {}),
+        },
         { name: "webkit", use: { ...devices["Desktop Safari"] } },
     ],
     webServer: {

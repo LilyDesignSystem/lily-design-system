@@ -12,6 +12,9 @@ async function open(page: Page, size = WIDE) {
     await page.setViewportSize(size);
     await page.goto("/rail-nav");
     await page.waitForLoadState("networkidle");
+    // The locale picker writes the root's dir when the app hydrates (the server's <html> has none). A dir set before that
+    // write is reset to ltr, as seen once on a loaded machine (tasks.md P74-T3), so wait for it first.
+    await page.waitForFunction(() => document.documentElement.hasAttribute("dir"));
 }
 
 const rail = (page: Page) => page.locator(".rail-demo-sidebar").getByRole("navigation");
