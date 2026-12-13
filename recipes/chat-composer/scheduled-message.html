@@ -1,0 +1,49 @@
+---
+title: "Chat composer: send a message later"
+components: [chat-composer, date-time-local-input, select]
+tags: [chat, schedule, time-zone, date]
+---
+
+<!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer's
+     slot, before the message. A datetime-local input has no zone, so the zone is its own required choice with nothing
+     selected: the person's own zone is never assumed (AGENTS/internationalization.md). Once both are set, a line says the
+     send time in words with the zone named; sending without a zone says what is missing instead of guessing. Zone
+     names can come from shared/zone-names (CLDR) or the time-zone picker helper. -->
+<form class="chat-composer">
+  <input
+    class="date-time-local-input"
+    type="datetime-local"
+    aria-label="Send at"
+    value="2026-12-14T09:00"
+  />
+  <select
+    class="select"
+    aria-label="Time zone"
+    required
+  >
+    <option
+      value=""
+      selected
+    >
+      Choose a time zone
+    </option>
+    <option value="Europe/London">London</option>
+    <option value="Africa/Lagos">Lagos</option>
+    <option value="Asia/Tokyo">Tokyo</option>
+    <option value="America/Sao_Paulo">São Paulo</option>
+  </select>
+  <p role="status">Choose a time zone to schedule this message.</p>
+  <textarea
+    class="chat-composer-input"
+    aria-label="Message"
+    rows="1"
+  >
+Happy birthday!</textarea>
+  <button
+    class="chat-composer-button"
+    type="submit"
+    data-state="send"
+  >
+    <span class="chat-composer-button-label">Schedule</span>
+  </button>
+</form>

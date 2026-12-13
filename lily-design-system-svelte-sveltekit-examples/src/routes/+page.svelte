@@ -71,6 +71,18 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/device-pairing",
+            title: "Pair a Device",
+            description:
+                "A pairing code as text beside its QR, a timer that is not live, revoke per device",
+        },
+        {
+            href: "/scheduled-message",
+            title: "Send a Message Later",
+            description:
+                "A chat composer with a send time whose time zone is chosen, never assumed",
+        },
+        {
             href: "/command-scopes",
             title: "Command Scopes",
             description:

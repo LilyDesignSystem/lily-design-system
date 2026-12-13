@@ -4288,9 +4288,18 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       prefixes, a polite status line) and `/command-scopes` in the SvelteKit app. Svelte's `command` takes one `label` for
       the region, input and listbox, so the page passes the scope's name to it; the status says the scope once per change,
       never per key. `e2e/command-scopes.spec.ts` (6 checks with axe) passes 18 runs; saying it on every key fails it.
-- [ ] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
+- [x] **P82-T7 Pairing code and scheduled message recipes.** Pairing: `qr-code-image` beside the code as text, the expiry in
       words, a `role="timer"` that is not live, and revoke per device with `device-record-list`. Scheduled message:
       `chat-composer` with `date-time-picker`, the time zone shown and never assumed. Verify: one spec each, with axe.
+      Done 2026-12-13: `recipes/qr-code-image/pairing-code.html` with `/device-pairing`, and
+      `recipes/chat-composer/scheduled-message.html` with `/scheduled-message`, in the SvelteKit app. Two changes from the
+      plan: the paired devices are a `collection-list`, because `device-record-list` is a patient's medical devices; and
+      the send time is `date-time-local-input` with a time zone `select` that starts unchosen, because `date-time-picker` is
+      a helper, not a catalog component a recipe can list, and the SvelteKit app does not depend on it. Pairing: the code as
+      text beside the QR image (whose name carries it), the expiry in words, a `role="timer"` that is not live, expiry and
+      revokes said once, focus to the list's heading after a revoke. Scheduled: scheduling with no zone says what is
+      missing; the send time names the zone. `e2e/device-pairing.spec.ts` and `e2e/scheduled-message.spec.ts` (7 checks
+      with axe, the browser in Asia/Tokyo) pass 21 runs; a live timer, or the browser's zone preselected, fails them.
 - [x] **P82-T8 Several shortcuts for one action.** Document in `kbd-shortcut` how to show alternatives: separate
       `kbd-shortcut`s joined by consumer text ("or"), never one element that names both. Verify: the docs example in
       every port's `kbd-shortcut` page.

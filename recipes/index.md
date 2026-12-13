@@ -51,10 +51,12 @@ tags: [form, required]
 | [field/slider](field/slider.html)                                                 | A range with its scale explained in the hint                                               |
 | [field/number-field](field/number-field.html)                                     | A number with limits                                                                       |
 | [checkbox-group/select-all-that-apply](checkbox-group/select-all-that-apply.html) | Several checkboxes in a fieldset with a hint                                               |
+| [qr-code-image/pairing-code](qr-code-image/pairing-code.html)                     | Pair a device: the code as text beside the QR, a timer that is not live, revoke per device |
 | [radio-group/one-choice](radio-group/one-choice.html)                             | One choice in a radio group                                                                |
 | [radio-group/conditional-question](radio-group/conditional-question.html)         | A follow-up question shown for one answer, with "Not sure"                                 |
 | [alert/restored-draft](alert/restored-draft.html)                                 | A notice that a saved draft filled in the form, with keep or start again                   |
 | [card/whole-card-link](card/whole-card-link.html)                                 | The whole card as one link, with a button that keeps its own target                        |
+| [chat-composer/scheduled-message](chat-composer/scheduled-message.html)           | Send a message later: the time zone is a choice, never assumed                             |
 | [command/scoped-search](command/scoped-search.html)                               | A prefix chooses what is searched: the listbox relabelled, the scope said once             |
 | [document-list/changed-files](document-list/changed-files.html)                   | The files an agent reply changed: counts as text, colour as decoration, one undo           |
 | [form/complete-form](form/complete-form.html)                                     | An error summary linking to the field in error, and a submit button                        |

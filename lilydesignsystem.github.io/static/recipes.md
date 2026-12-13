@@ -63,6 +63,56 @@ Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lil
 </div>
 ```
 
+## Chat composer: send a message later
+
+Uses [chat-composer](https://lilydesignsystem.com/components/chat-composer/), [date-time-local-input](https://lilydesignsystem.com/components/date-time-local-input/), [select](https://lilydesignsystem.com/components/select/). Tags: chat, schedule, time-zone, date. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html).
+
+```html
+<!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer's
+     slot, before the message. A datetime-local input has no zone, so the zone is its own required choice with nothing
+     selected: the person's own zone is never assumed (AGENTS/internationalization.md). Once both are set, a line says the
+     send time in words with the zone named; sending without a zone says what is missing instead of guessing. Zone
+     names can come from shared/zone-names (CLDR) or the time-zone picker helper. -->
+<form class="chat-composer">
+  <input
+    class="date-time-local-input"
+    type="datetime-local"
+    aria-label="Send at"
+    value="2026-12-14T09:00"
+  />
+  <select
+    class="select"
+    aria-label="Time zone"
+    required
+  >
+    <option
+      value=""
+      selected
+    >
+      Choose a time zone
+    </option>
+    <option value="Europe/London">London</option>
+    <option value="Africa/Lagos">Lagos</option>
+    <option value="Asia/Tokyo">Tokyo</option>
+    <option value="America/Sao_Paulo">São Paulo</option>
+  </select>
+  <p role="status">Choose a time zone to schedule this message.</p>
+  <textarea
+    class="chat-composer-input"
+    aria-label="Message"
+    rows="1"
+  >
+Happy birthday!</textarea>
+  <button
+    class="chat-composer-button"
+    type="submit"
+    data-state="send"
+  >
+    <span class="chat-composer-button-label">Schedule</span>
+  </button>
+</form>
+```
+
 ## Checkbox group: select all that apply
 
 Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html).
@@ -827,6 +877,68 @@ Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](
     </table>
   </div>
 </figure>
+```
+
+## QR code image: pair a device with a code
+
+Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [timer](https://lilydesignsystem.com/components/timer/), [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [button](https://lilydesignsystem.com/components/button/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: pairing, device, sign-in, qr-code, expiry. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html).
+
+```html
+<!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
+     side, so a person who cannot scan types it; the image's name carries the code too. The expiry is said in words, and
+     the countdown is a role="timer", which is not live: a screen reader reads it when asked, never every second. When
+     the code expires, a polite status line says so once and offers a new one. Each paired device has its own Revoke,
+     named with the device, and a revoke is said once. The QR drawing is the consumer's (any QR library's SVG). The
+     catalog's device-record-list is a patient's medical devices, so it is not used for signed-in devices. -->
+<div
+  class="qr-code-image"
+  role="img"
+  aria-label="QR code for the pairing code 4821 7390"
+>
+  <svg
+    viewBox="0 0 21 21"
+    aria-hidden="true"
+  ></svg>
+</div>
+<p>Or type this code on the new device: <strong>4821 7390</strong></p>
+<p>
+  This code works for 10 minutes. Time left:
+  <time
+    class="timer"
+    role="timer"
+    aria-label="Time left"
+    datetime="PT9M42S"
+    >9:42</time
+  >
+</p>
+<p role="status"></p>
+
+<h2 id="paired-devices">Paired devices</h2>
+<ul
+  class="collection-list"
+  aria-labelledby="paired-devices"
+>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Pixel 8</h3>
+    <p class="collection-list-item-meta">Paired 2 December 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Pixel 8</span>
+    </button>
+  </li>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Kitchen tablet</h3>
+    <p class="collection-list-item-meta">Paired 9 November 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Kitchen tablet</span>
+    </button>
+  </li>
+</ul>
 ```
 
 ## Radio group: a follow-up question shown for one answer

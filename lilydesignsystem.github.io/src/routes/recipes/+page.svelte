@@ -79,6 +79,56 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="chat-composer-scheduled-message">
+        <h2 id="chat-composer-scheduled-message">Chat composer: send a message later</h2>
+        <p>Uses <a href="/components/chat-composer/">chat-composer</a>, <a href="/components/date-time-local-input/">date-time-local-input</a>, <a href="/components/select/">select</a>. Tags: chat, schedule, time-zone, date. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Chat composer: send a message later markup"><code>&lt;!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer&#x27;s
+     slot, before the message. A datetime-local input has no zone, so the zone is its own required choice with nothing
+     selected: the person&#x27;s own zone is never assumed (AGENTS/internationalization.md). Once both are set, a line says the
+     send time in words with the zone named; sending without a zone says what is missing instead of guessing. Zone
+     names can come from shared/zone-names (CLDR) or the time-zone picker helper. --&gt;
+&lt;form class=&quot;chat-composer&quot;&gt;
+  &lt;input
+    class=&quot;date-time-local-input&quot;
+    type=&quot;datetime-local&quot;
+    aria-label=&quot;Send at&quot;
+    value=&quot;2026-12-14T09:00&quot;
+  /&gt;
+  &lt;select
+    class=&quot;select&quot;
+    aria-label=&quot;Time zone&quot;
+    required
+  &gt;
+    &lt;option
+      value=&quot;&quot;
+      selected
+    &gt;
+      Choose a time zone
+    &lt;/option&gt;
+    &lt;option value=&quot;Europe/London&quot;&gt;London&lt;/option&gt;
+    &lt;option value=&quot;Africa/Lagos&quot;&gt;Lagos&lt;/option&gt;
+    &lt;option value=&quot;Asia/Tokyo&quot;&gt;Tokyo&lt;/option&gt;
+    &lt;option value=&quot;America/Sao_Paulo&quot;&gt;São Paulo&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;p role=&quot;status&quot;&gt;Choose a time zone to schedule this message.&lt;/p&gt;
+  &lt;textarea
+    class=&quot;chat-composer-input&quot;
+    aria-label=&quot;Message&quot;
+    rows=&quot;1&quot;
+  &gt;
+Happy birthday!&lt;/textarea&gt;
+  &lt;button
+    class=&quot;chat-composer-button&quot;
+    type=&quot;submit&quot;
+    data-state=&quot;send&quot;
+  &gt;
+    &lt;span class=&quot;chat-composer-button-label&quot;&gt;Schedule&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="checkbox-group-select-all-that-apply">
         <h2 id="checkbox-group-select-all-that-apply">Checkbox group: select all that apply</h2>
         <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Source</a>.</p>
@@ -843,6 +893,68 @@
     &lt;/table&gt;
   &lt;/div&gt;
 &lt;/figure&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="qr-code-image-pairing-code">
+        <h2 id="qr-code-image-pairing-code">QR code image: pair a device with a code</h2>
+        <p>Uses <a href="/components/qr-code-image/">qr-code-image</a>, <a href="/components/timer/">timer</a>, <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: pairing, device, sign-in, qr-code, expiry. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="QR code image: pair a device with a code markup"><code>&lt;!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
+     side, so a person who cannot scan types it; the image&#x27;s name carries the code too. The expiry is said in words, and
+     the countdown is a role=&quot;timer&quot;, which is not live: a screen reader reads it when asked, never every second. When
+     the code expires, a polite status line says so once and offers a new one. Each paired device has its own Revoke,
+     named with the device, and a revoke is said once. The QR drawing is the consumer&#x27;s (any QR library&#x27;s SVG). The
+     catalog&#x27;s device-record-list is a patient&#x27;s medical devices, so it is not used for signed-in devices. --&gt;
+&lt;div
+  class=&quot;qr-code-image&quot;
+  role=&quot;img&quot;
+  aria-label=&quot;QR code for the pairing code 4821 7390&quot;
+&gt;
+  &lt;svg
+    viewBox=&quot;0 0 21 21&quot;
+    aria-hidden=&quot;true&quot;
+  &gt;&lt;/svg&gt;
+&lt;/div&gt;
+&lt;p&gt;Or type this code on the new device: &lt;strong&gt;4821 7390&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;
+  This code works for 10 minutes. Time left:
+  &lt;time
+    class=&quot;timer&quot;
+    role=&quot;timer&quot;
+    aria-label=&quot;Time left&quot;
+    datetime=&quot;PT9M42S&quot;
+    &gt;9:42&lt;/time
+  &gt;
+&lt;/p&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;paired-devices&quot;&gt;Paired devices&lt;/h2&gt;
+&lt;ul
+  class=&quot;collection-list&quot;
+  aria-labelledby=&quot;paired-devices&quot;
+&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3 class=&quot;collection-list-item-heading&quot;&gt;Pixel 8&lt;/h3&gt;
+    &lt;p class=&quot;collection-list-item-meta&quot;&gt;Paired 2 December 2026&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Pixel 8&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3 class=&quot;collection-list-item-heading&quot;&gt;Kitchen tablet&lt;/h3&gt;
+    &lt;p class=&quot;collection-list-item-meta&quot;&gt;Paired 9 November 2026&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Kitchen tablet&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="radio-group-conditional-question">

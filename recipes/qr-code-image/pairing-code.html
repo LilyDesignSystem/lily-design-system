@@ -1,0 +1,62 @@
+---
+title: "QR code image: pair a device with a code"
+components:
+  [qr-code-image, timer, collection-list, collection-list-item, button, screen-reader-span]
+tags: [pairing, device, sign-in, qr-code, expiry]
+---
+
+<!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
+     side, so a person who cannot scan types it; the image's name carries the code too. The expiry is said in words, and
+     the countdown is a role="timer", which is not live: a screen reader reads it when asked, never every second. When
+     the code expires, a polite status line says so once and offers a new one. Each paired device has its own Revoke,
+     named with the device, and a revoke is said once. The QR drawing is the consumer's (any QR library's SVG). The
+     catalog's device-record-list is a patient's medical devices, so it is not used for signed-in devices. -->
+<div
+  class="qr-code-image"
+  role="img"
+  aria-label="QR code for the pairing code 4821 7390"
+>
+  <svg
+    viewBox="0 0 21 21"
+    aria-hidden="true"
+  ></svg>
+</div>
+<p>Or type this code on the new device: <strong>4821 7390</strong></p>
+<p>
+  This code works for 10 minutes. Time left:
+  <time
+    class="timer"
+    role="timer"
+    aria-label="Time left"
+    datetime="PT9M42S"
+    >9:42</time
+  >
+</p>
+<p role="status"></p>
+
+<h2 id="paired-devices">Paired devices</h2>
+<ul
+  class="collection-list"
+  aria-labelledby="paired-devices"
+>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Pixel 8</h3>
+    <p class="collection-list-item-meta">Paired 2 December 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Pixel 8</span>
+    </button>
+  </li>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Kitchen tablet</h3>
+    <p class="collection-list-item-meta">Paired 9 November 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Kitchen tablet</span>
+    </button>
+  </li>
+</ul>

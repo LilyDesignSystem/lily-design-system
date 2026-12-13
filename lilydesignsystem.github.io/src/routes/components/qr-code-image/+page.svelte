@@ -95,5 +95,9 @@
       <li><code>label</code>: string (required) -- accessible description of the QR code content via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- QR code rendering (SVG, canvas, or other visual output)</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">QR code image: pair a device with a code</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

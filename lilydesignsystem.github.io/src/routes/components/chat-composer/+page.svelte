@@ -98,5 +98,9 @@
       <li><code>onSend(value)</code>, <code>onStop()</code> (or <code>send</code> / <code>stop</code> events)</li>
       <li><code>children</code>: slot before the textarea; <code>class</code>, <code>...restProps</code> on the <code>&lt;form&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html">Chat composer: send a message later</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

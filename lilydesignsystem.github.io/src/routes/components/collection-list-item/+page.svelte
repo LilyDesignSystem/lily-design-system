@@ -104,5 +104,9 @@
       <li><code>children</code>: slot -- additional content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">QR code image: pair a device with a code</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

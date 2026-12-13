@@ -73,6 +73,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
     },
     {
+      "title": "QR code image: pair a device with a code",
+      "path": "recipes/qr-code-image/pairing-code.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"
+    },
+    {
       "title": "Tool call: ask before acting",
       "path": "recipes/tool-call/permission-request.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"

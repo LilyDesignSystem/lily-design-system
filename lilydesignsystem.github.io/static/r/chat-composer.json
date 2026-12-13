@@ -45,5 +45,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/chat-composer/",
   "markdown": "https://lilydesignsystem.com/components/chat-composer.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/chat-composer/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/chat-composer/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Chat composer: send a message later",
+      "path": "recipes/chat-composer/scheduled-message.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html"
+    }
+  ]
 }
