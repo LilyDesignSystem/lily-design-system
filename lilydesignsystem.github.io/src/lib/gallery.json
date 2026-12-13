@@ -66,6 +66,17 @@
     "sha256": "83f1705fc5cacbc9391c9bee38f84f87f297fbf5477a52c64515aa33f0cbef3e"
   },
   {
+    "slug": "popups-in-a-modal",
+    "title": "Popups Inside a Modal",
+    "components": "A select, combobox, menu, popover and tooltip inside a dialog and a drawer; Escape closes the popup first",
+    "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/pages/popups-in-a-modal.html",
+    "image": "/gallery/popups-in-a-modal.jpg",
+    "width": 640,
+    "height": 400,
+    "bytes": 16257,
+    "sha256": "6cd254abd346a1bf92c48822ae6d545c826a0e00f9ebdabee6ef016c225523fa"
+  },
+  {
     "slug": "sortable-priorities",
     "title": "Put a List in Order",
     "components": "A sortable list moved with buttons, focus kept, each move announced",

@@ -541,6 +541,8 @@ EXTRA_TARGETS = {
     "combobox-client.js": [
         "lily-design-system-nunjucks-headless/components/combobox/combobox.js",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Combobox.razor.js",
+        # The HTML example's popups-in-a-modal page (tasks.md P76-T4).
+        "lily-design-system-html-css-js-examples/assets/js/combobox-client.js",
     ],
     # The published pattern testers (spec/testing): Lily's own tests import shared/ directly, adopters get this package.
     "pattern-tester.ts": ["lily-design-system-pattern-testers/pattern-tester.ts"],

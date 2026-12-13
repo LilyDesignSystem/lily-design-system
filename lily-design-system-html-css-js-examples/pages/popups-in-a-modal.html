@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Popups inside a modal — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <span class="site-header-pickers">
+        <theme-picker
+          label="Themes"
+          themes-url="/themes/"
+          themes="united-kingdom-national-health-service-england-for-patients,united-kingdom-national-health-service-england-for-practitioners,united-kingdom-national-health-service-scotland-for-patients,united-kingdom-national-health-service-wales-for-patients,united-kingdom-government-digital-service,united-states-web-design-system,adobe-spectrum,mozilla-protocol,light,dark"
+          theme-labels='{"united-kingdom-national-health-service-england-for-patients": "NHS England (patients)", "united-kingdom-national-health-service-england-for-practitioners": "NHS England (practitioners)", "united-kingdom-national-health-service-scotland-for-patients": "NHS Scotland (patients)", "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)", "united-kingdom-government-digital-service": "GOV.UK GDS", "united-states-web-design-system": "USWDS", "adobe-spectrum": "Adobe Spectrum", "mozilla-protocol": "Mozilla Protocol", "light": "Light", "dark": "Dark"}'
+          default-value="united-kingdom-national-health-service-england-for-patients"
+          storage-key="lily-theme"
+        ></theme-picker>
+        <locale-picker
+          label="Locales"
+          locales="en-GB,cy-GB,fr-FR,ar"
+          locale-labels='{"en-GB": "English (UK)", "cy-GB": "Cymraeg", "fr-FR": "Français", "ar": "العربية"}'
+          default-value="en-GB"
+          storage-key="lily-locale"
+        ></locale-picker>
+        <text-size-picker
+          label="Text Sizes"
+          sizes="small,medium,large"
+          size-labels='{"small": "Small", "medium": "Medium", "large": "Large"}'
+          default-value="medium"
+          storage-key="lily-text-size"
+        ></text-size-picker>
+      </span>
+      <h1>Popups inside a modal</h1>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="popups-in-a-modal.html"
+              aria-current="page"
+              >Popups inside a modal</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Popups opened inside a modal (tasks.md P76-T4), ported from the SvelteKit reference. A dialog and a drawer each hold
+      a select, a combobox, a dropdown menu, a popover and a tooltip, in the HTML headless library's markup. Escape closes
+      the popup first and leaves the modal open with focus inside it; a second Escape closes the modal and focus returns
+      to its opener. assets/js/pages/popups-in-a-modal.js wires them; e2e/popups-in-a-modal.spec.ts checks it by keyboard
+      and pointer. The date-time picker helper is not a dependency of this app, so it is not here; see tasks.md. -->
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <p>
+        Change an appointment in a dialog or a drawer. Each list, menu and note opens inside it;
+        Escape closes the list or menu first, and a second Escape closes the dialog or drawer.
+      </p>
+      <button
+        type="button"
+        class="button"
+        id="open-dialog"
+      >
+        Change in a dialog
+      </button>
+      <button
+        type="button"
+        class="button"
+        id="open-drawer"
+      >
+        Change in a drawer
+      </button>
+      <p
+        role="status"
+        class="popups-in-a-modal-status"
+      ></p>
+
+      <dialog
+        class="dialog"
+        role="dialog"
+        tabindex="-1"
+        aria-label="Change your appointment"
+        aria-modal="true"
+      >
+        <h2>Change your appointment</h2>
+        <select
+          class="select"
+          aria-label="Time"
+        >
+          <option value="09:00">9:00</option>
+          <option value="10:30">10:30</option>
+          <option value="14:00">14:00</option>
+        </select>
+        <div class="combobox">
+          <input
+            type="text"
+            role="combobox"
+            aria-label="Clinic"
+            aria-expanded="false"
+            aria-controls="dialog-clinic-list"
+            aria-autocomplete="list"
+          />
+          <div
+            role="listbox"
+            id="dialog-clinic-list"
+            aria-label="Clinic"
+            popover="manual"
+          >
+            <div role="option">Riverside Health Centre</div>
+            <div role="option">Hillview Surgery</div>
+            <div role="option">Harbour Clinic</div>
+          </div>
+        </div>
+        <div class="dropdown-menu">
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="More actions"
+            aria-controls="dialog-actions"
+            command="toggle-popover"
+            commandfor="dialog-actions"
+            popovertarget="dialog-actions"
+          >
+            More actions
+          </button>
+          <div
+            id="dialog-actions"
+            role="menu"
+            aria-label="More actions"
+            popover="auto"
+          >
+            <div
+              class="menu-item"
+              role="menuitem"
+              tabindex="-1"
+              data-status="Added to calendar"
+            >
+              Add to calendar
+            </div>
+            <div
+              class="menu-item"
+              role="menuitem"
+              tabindex="-1"
+              data-status="Directions shown"
+            >
+              Show directions
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="button"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="dialog-help"
+          command="toggle-popover"
+          commandfor="dialog-help"
+          popovertarget="dialog-help"
+        >
+          Help with times
+        </button>
+        <div
+          class="popover"
+          id="dialog-help"
+          popover="auto"
+          role="dialog"
+          aria-label="Help with times"
+        >
+          <p>Morning times are kept for blood tests.</p>
+        </div>
+        <button
+          type="button"
+          class="button"
+          id="dialog-save"
+          aria-describedby="dialog-save-tip"
+        >
+          Save
+        </button>
+        <div
+          class="tooltip"
+          id="dialog-save-tip"
+          popover="manual"
+          role="tooltip"
+          aria-hidden="true"
+          data-lily-tooltip-trigger="dialog-save"
+        >
+          Saves the new time and clinic
+        </div>
+        <button
+          type="button"
+          class="button"
+          data-close
+        >
+          Close
+        </button>
+      </dialog>
+
+      <dialog
+        class="drawer"
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+        aria-label="Change your appointment"
+        data-side="right"
+        data-open="false"
+      >
+        <h2>Change your appointment</h2>
+        <select
+          class="select"
+          aria-label="Time"
+        >
+          <option value="09:00">9:00</option>
+          <option value="10:30">10:30</option>
+          <option value="14:00">14:00</option>
+        </select>
+        <div class="combobox">
+          <input
+            type="text"
+            role="combobox"
+            aria-label="Clinic"
+            aria-expanded="false"
+            aria-controls="drawer-clinic-list"
+            aria-autocomplete="list"
+          />
+          <div
+            role="listbox"
+            id="drawer-clinic-list"
+            aria-label="Clinic"
+            popover="manual"
+          >
+            <div role="option">Riverside Health Centre</div>
+            <div role="option">Hillview Surgery</div>
+            <div role="option">Harbour Clinic</div>
+          </div>
+        </div>
+        <div class="dropdown-menu">
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="More actions"
+            aria-controls="drawer-actions"
+            command="toggle-popover"
+            commandfor="drawer-actions"
+            popovertarget="drawer-actions"
+          >
+            More actions
+          </button>
+          <div
+            id="drawer-actions"
+            role="menu"
+            aria-label="More actions"
+            popover="auto"
+          >
+            <div
+              class="menu-item"
+              role="menuitem"
+              tabindex="-1"
+              data-status="Added to calendar"
+            >
+              Add to calendar
+            </div>
+            <div
+              class="menu-item"
+              role="menuitem"
+              tabindex="-1"
+              data-status="Directions shown"
+            >
+              Show directions
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="button"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="drawer-help"
+          command="toggle-popover"
+          commandfor="drawer-help"
+          popovertarget="drawer-help"
+        >
+          Help with times
+        </button>
+        <div
+          class="popover"
+          id="drawer-help"
+          popover="auto"
+          role="dialog"
+          aria-label="Help with times"
+        >
+          <p>Morning times are kept for blood tests.</p>
+        </div>
+        <button
+          type="button"
+          class="button"
+          id="drawer-save"
+          aria-describedby="drawer-save-tip"
+        >
+          Save
+        </button>
+        <div
+          class="tooltip"
+          id="drawer-save-tip"
+          popover="manual"
+          role="tooltip"
+          aria-hidden="true"
+          data-lily-tooltip-trigger="drawer-save"
+        >
+          Saves the new time and clinic
+        </div>
+        <button
+          type="button"
+          class="button"
+          data-close
+        >
+          Close
+        </button>
+      </dialog>
+    </main>
+
+    <footer
+      class="footer"
+      aria-label="Site footer"
+    >
+      <p class="footer-trademark">Lily™ and Lily Design System™ are trademarks.</p>
+      <p>&copy; 2026 Lily Design System. All rights reserved.</p>
+    </footer>
+
+    <script
+      type="module"
+      src="assets/js/pages/popups-in-a-modal.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/theme-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/locale-picker.js"
+    ></script>
+    <script
+      type="module"
+      src="/assets/js/text-size-picker.js"
+    ></script>
+  </body>
+</html>
