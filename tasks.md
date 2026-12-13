@@ -3894,9 +3894,18 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 - [ ] **P80-T4 Kept state compared with fresh state.** A seeded model test for the Svelte `data-grid`: random sorts,
       filters, pages, selections, hidden columns, edits, undo and redo, and `rows` replaced; after each step the derived
       state equals a fresh grid's. Verify: it fails when one invalidation (the search index on a `rows` change) is removed.
-- [ ] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
+- [x] **P80-T5 Stored grid state survives a change of shape.** Check what each port's `storageKey` does with a removed
       column, a bad width, broken JSON and an old shape; then specify a version, drop invalid entries, ignore an unreadable
       value without an error, and add an upgrade hook. Verify: those four cases tested per port.
+      Done 2026-12-13. Found: the eight TypeScript ports took a saved view unchecked (a removed column's width, hide flag or
+      sort, a negative or text width, a sort of any shape went into the grid, and was saved back for good); broken JSON was
+      already ignored. Blazor deserialized into typed records, so one bad entry (a width of "wide", or 120.5) threw and lost
+      the whole view. Now `readViewState` in `shared/data-grid-view-state.ts` (synced) and `DataGridViewStates.Read` in
+      Blazor check entry by entry against the grid's column ids, the view is saved with `version: 1` (an unversioned one
+      reads as version 0), and `storageUpgrade(saved, version)` (Blazor `StorageUpgrade`) takes a view from another
+      version. Verified: shared unit tests at 100% branches, the same cases in C#, and in each of the nine ports a component
+      test for a removed column with a bad width, broken JSON and an old shape through the hook (the removed-column and
+      upgrade tests fail on the old Svelte reader). Docs: each port's README and spec.
 - [x] **P80-T6 A drawn surface is never the only way.** Write the rule in `spec/accessibility` with a table of every drawn
       component and its equivalent (`signature-pad` typed name, `body-map` checkboxes, the charts' data tables); a gap
       becomes its own task. Verify: a test fails on a new `*-chart`, `*-pad` or `*-map` slug missing from the table.

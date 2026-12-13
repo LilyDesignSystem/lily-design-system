@@ -76,7 +76,7 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState } from "./data-grid-view-state";
+import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 
@@ -345,6 +345,8 @@ export type Props = {
     pageSize?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
+    /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
+    storageUpgrade?: ViewStateUpgrade;
     /** User-facing strings. */
     labels?: DataGridLabels;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -438,6 +440,7 @@ const props = withDefaults(defineProps<Props>(), {
     selectionMode: "none",
     pageSize: undefined,
     storageKey: undefined,
+    storageUpgrade: undefined,
     labels: () => ({}),
     mode: "grid",
     rowClass: undefined,
@@ -1375,7 +1378,10 @@ let restored = false;
 function restoreView(): void {
     if (!props.storageKey || restored) return;
     restored = true;
-    const saved = loadViewState<DataGridSort>(props.storageKey);
+    const saved = loadViewState<DataGridSort>(props.storageKey, {
+        columnIds: props.columns.map((c) => c.id),
+        upgrade: props.storageUpgrade,
+    });
     if (!saved) return;
     if (saved.columnWidths) columnWidths.value = saved.columnWidths;
     if (saved.hiddenColumnIds) hiddenColumnIds.value = new Set(saved.hiddenColumnIds);

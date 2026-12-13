@@ -119,6 +119,9 @@ public partial class DataGrid : ComponentBase
     /// <summary>If set, persist column widths / hidden columns / sort to <c>localStorage</c> (restored after the first render, so server rendering is unaffected).</summary>
     [Parameter] public string? StorageKey { get; set; }
 
+    /// <summary>Turns a view saved by another version (given its version, 0 when it has none) into today's shape, or returns null to ignore it (P80-T5). What it returns is checked like any saved view.</summary>
+    [Parameter] public Func<System.Text.Json.Nodes.JsonObject, int, System.Text.Json.Nodes.JsonNode?>? StorageUpgrade { get; set; }
+
     /// <summary>User-facing strings. See <see cref="DataGridLabels"/> — presence gates each control.</summary>
     [Parameter] public DataGridLabels Labels { get; set; } = new();
 
@@ -1018,9 +1021,6 @@ public partial class DataGrid : ComponentBase
     // Persistence (view state only: widths, hidden columns, sort — never rows/selection)
     // -------------------------------------------------------------------
 
-    private sealed record SavedView(Dictionary<string, int>? ColumnWidths, List<string>? HiddenColumnIds, SavedSort? Sort, List<string>? ColumnOrder = null);
-    private sealed record SavedSort(string ColumnId, string Direction);
-
     private async Task RestoreAsync()
     {
         if (string.IsNullOrEmpty(StorageKey) || _restored) return;
@@ -1028,24 +1028,25 @@ public partial class DataGrid : ComponentBase
         try
         {
             var raw = await JS.InvokeAsync<string?>("eval", $"localStorage.getItem({JsonString(StorageKey)})");
-            if (!string.IsNullOrEmpty(raw))
+            // Checked entry by entry (P80-T5): one bad entry no longer costs the whole saved view.
+            var saved = DataGridViewStates.Read(raw, Columns.Select(c => c.Id).ToList(), StorageUpgrade);
+            if (saved is not null)
             {
-                var saved = JsonSerializer.Deserialize<SavedView>(raw, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-                if (saved?.ColumnWidths is not null) foreach (var (k, v) in saved.ColumnWidths) _columnWidths[k] = v;
-                if (saved?.HiddenColumnIds is not null) { _hiddenColumnIds.Clear(); foreach (var id in saved.HiddenColumnIds) _hiddenColumnIds.Add(id); }
-                if (saved?.Sort is { } s && Enum.TryParse<DataGridSortDirection>(s.Direction, true, out var direction))
+                foreach (var (k, v) in saved.ColumnWidths) _columnWidths[k] = v;
+                if (saved.HiddenColumnIds is not null) { _hiddenColumnIds.Clear(); foreach (var id in saved.HiddenColumnIds) _hiddenColumnIds.Add(id); }
+                if (saved.Sort is { } sort)
                 {
-                    Sort = new DataGridSort(s.ColumnId, direction);
+                    Sort = sort;
                     await SortChanged.InvokeAsync(Sort);
                 }
-                if (saved?.ColumnOrder is not null) ColumnOrder = saved.ColumnOrder;
+                if (saved.ColumnOrder is not null) ColumnOrder = saved.ColumnOrder;
                 Recompute();
                 StateHasChanged();
             }
         }
         catch
         {
-            // ignore quota / privacy / parse errors / prerender
+            // ignore quota / privacy errors / prerender
         }
         await PersistAsync();
     }
@@ -1057,6 +1058,7 @@ public partial class DataGrid : ComponentBase
         {
             var snapshot = JsonSerializer.Serialize(new
             {
+                version = DataGridViewStates.Version,
                 columnWidths = _columnWidths,
                 hiddenColumnIds = _hiddenColumnIds.ToList(),
                 sort = new { columnId = Sort.ColumnId, direction = Sort.Direction.ToString().ToLowerInvariant() },

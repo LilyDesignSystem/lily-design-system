@@ -188,6 +188,7 @@
         pageSize,
         page = $bindable(1),
         storageKey,
+        storageUpgrade,
         labels = {},
         mode = "grid",
         rowClass,
@@ -1035,7 +1036,10 @@
     $effect(() => {
         if (!storageKey || restored) return;
         restored = true;
-        const saved = loadViewState<DataGridSort>(storageKey);
+        const saved = loadViewState<DataGridSort>(storageKey, {
+            columnIds: columns.map((c) => c.id),
+            upgrade: storageUpgrade,
+        });
         if (!saved) return;
         if (saved.columnWidths) columnWidths = saved.columnWidths;
         if (saved.hiddenColumnIds) hiddenColumnIds = new Set(saved.hiddenColumnIds);

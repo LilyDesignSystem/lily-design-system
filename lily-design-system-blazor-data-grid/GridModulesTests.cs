@@ -210,4 +210,79 @@ public class GridModulesTests
                 Assert.True(value == CellTypes.ParseLocaleNumber(value.ToString("#,##0.###", culture), locale), $"{locale} {value} {value.ToString("#,##0.###", culture)}");
         }
     }
+
+    // P80-T5: a saved view survives a change of shape.
+    private static readonly string[] ViewColumns = ["a", "b"];
+
+    [Fact]
+    public void A_removed_columns_entries_are_dropped_the_rest_kept()
+    {
+        var view = DataGridViewStates.Read("""{"version":1,"columnWidths":{"a":80,"gone":90},"hiddenColumnIds":["gone","b","b"],"sort":{"columnId":"gone","direction":"ascending"},"columnOrder":["gone","b","a",7]}""", ViewColumns)!;
+        Assert.Equal(new Dictionary<string, int> { ["a"] = 80 }, view.ColumnWidths);
+        Assert.Equal(new[] { "b" }, view.HiddenColumnIds);
+        Assert.Null(view.Sort);
+        Assert.Equal(new[] { "b", "a" }, view.ColumnOrder);
+    }
+
+    [Fact]
+    public void A_width_that_is_not_a_positive_number_is_dropped()
+    {
+        var view = DataGridViewStates.Read("""{"columnWidths":{"a":-5,"b":"wide","c":0,"d":null,"e":120.4,"f":0.2}}""")!;
+        Assert.Equal(new Dictionary<string, int> { ["e"] = 120 }, view.ColumnWidths);
+        Assert.Empty(DataGridViewStates.Read("""{"columnWidths":[80]}""")!.ColumnWidths);
+    }
+
+    [Theory]
+    [InlineData("""{"sort":"a"}""")]
+    [InlineData("""{"sort":{"columnId":"a"}}""")]
+    [InlineData("""{"sort":{"columnId":"a","direction":"up"}}""")]
+    [InlineData("""{"sort":{"columnId":1,"direction":"none"}}""")]
+    public void A_sort_of_another_shape_is_dropped(string raw)
+        => Assert.Null(DataGridViewStates.Read(raw, ViewColumns)!.Sort);
+
+    [Fact]
+    public void A_good_sort_is_kept()
+        => Assert.Equal(new DataGridSort("a", DataGridSortDirection.Descending), DataGridViewStates.Read("""{"sort":{"columnId":"a","direction":"descending"}}""", ViewColumns)!.Sort);
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("{ not json")]
+    [InlineData("[]")]
+    [InlineData("3")]
+    [InlineData("null")]
+    public void Unreadable_or_not_a_view_is_null(string? raw)
+        => Assert.Null(DataGridViewStates.Read(raw, ViewColumns));
+
+    [Fact]
+    public void A_view_from_before_versions_is_version_0_and_another_version_needs_the_hook()
+    {
+        Assert.Equal(new[] { "a" }, DataGridViewStates.Read("""{"hiddenColumnIds":["a"]}""", ViewColumns)!.HiddenColumnIds);
+        Assert.Null(DataGridViewStates.Read("""{"version":2,"hiddenColumnIds":["a"]}""", ViewColumns));
+        Assert.Null(DataGridViewStates.Read("""{"version":"1","hiddenColumnIds":["a"]}""", ViewColumns));
+    }
+
+    [Fact]
+    public void The_upgrade_hook_turns_an_old_shape_into_todays_which_is_then_checked()
+    {
+        var calls = new List<int>();
+        System.Text.Json.Nodes.JsonNode? Upgrade(System.Text.Json.Nodes.JsonObject saved, int version)
+        {
+            calls.Add(version);
+            return new System.Text.Json.Nodes.JsonObject
+            {
+                ["hiddenColumnIds"] = saved["hidden"]?.DeepClone(),
+                ["columnWidths"] = new System.Text.Json.Nodes.JsonObject { ["a"] = 70, ["b"] = -1 },
+            };
+        }
+        var view = DataGridViewStates.Read("""{"hidden":["b","gone"]}""", ViewColumns, Upgrade)!;
+        Assert.Equal(new[] { "b" }, view.HiddenColumnIds);
+        Assert.Equal(new Dictionary<string, int> { ["a"] = 70 }, view.ColumnWidths);
+        DataGridViewStates.Read("""{"version":7}""", ViewColumns, Upgrade);
+        Assert.Equal(new[] { 0, 7 }, calls);
+        Assert.NotNull(DataGridViewStates.Read("""{"version":1}""", ViewColumns, (_, _) => throw new InvalidOperationException("not called")));
+        Assert.Null(DataGridViewStates.Read("{}", ViewColumns, (_, _) => null));
+        Assert.Null(DataGridViewStates.Read("{}", ViewColumns, (_, _) => new System.Text.Json.Nodes.JsonArray()));
+        Assert.Null(DataGridViewStates.Read("{}", ViewColumns, (_, _) => throw new InvalidOperationException("old")));
+    }
 }

@@ -98,7 +98,7 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState } from "./data-grid-view-state";
+import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 
@@ -431,6 +431,8 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
     onPageChange?: (page: number) => void;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
+    /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
+    storageUpgrade?: ViewStateUpgrade;
     /** User-facing strings. See DataGridLabels — presence gates each control. */
     labels?: DataGridLabels;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -585,6 +587,7 @@ export function DataGrid(props: Props) {
         "defaultPage",
         "onPageChange",
         "storageKey",
+        "storageUpgrade",
         "labels",
         "mode",
         "rowClass",
@@ -1567,7 +1570,10 @@ export function DataGrid(props: Props) {
         () =>
             untrack(() => {
                 if (!p.storageKey) return;
-                const saved = loadViewState<DataGridSort>(p.storageKey);
+                const saved = loadViewState<DataGridSort>(p.storageKey, {
+                    columnIds: p.columns.map((c) => c.id),
+                    upgrade: p.storageUpgrade,
+                });
                 if (saved) {
                     if (saved.columnWidths) setColumnWidths(saved.columnWidths);
                     if (saved.hiddenColumnIds) setHiddenColumnIds(new Set(saved.hiddenColumnIds));

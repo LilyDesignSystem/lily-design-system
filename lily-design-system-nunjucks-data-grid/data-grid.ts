@@ -87,7 +87,7 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells.js";
-import { loadViewState, saveViewState } from "./data-grid-view-state.js";
+import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state.js";
 
 export type DataGridSortDirection = "ascending" | "descending" | "none";
 export type DataGridSort = { columnId: string; direction: DataGridSortDirection };
@@ -344,6 +344,7 @@ export type DataGridProps = {
     pageSize?: number;
     page?: number;
     storageKey?: string;
+    storageUpgrade?: ViewStateUpgrade;
     labels?: DataGridLabels;
     mode?: "grid" | "table";
     rowClass?: (row: DataGridRow) => string;
@@ -470,6 +471,7 @@ export class DataGrid extends HTMLElement {
     #page = 1;
     #labels: DataGridLabels = {};
     #rowClass?: (row: DataGridRow) => string;
+    #storageUpgrade?: ViewStateUpgrade;
     #rowAttrs?: (row: DataGridRow) => Record<string, string>;
     #empty?: () => DataGridNode;
     #footer?: (ctx: DataGridFooterContext) => DataGridNode;
@@ -822,6 +824,13 @@ export class DataGrid extends HTMLElement {
     }
     set onCellEdit(fn: ((edit: DataGridCellEdit) => void) | undefined) {
         this.#onCellEdit = fn;
+    }
+    /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
+    get storageUpgrade(): ViewStateUpgrade | undefined {
+        return this.#storageUpgrade;
+    }
+    set storageUpgrade(fn: ViewStateUpgrade | undefined) {
+        this.#storageUpgrade = fn;
     }
     get onFilesSelected():
         | ((event: { rowId: string; row: DataGridRow; columnId: string; files: File[] }) => void)
@@ -1201,7 +1210,10 @@ export class DataGrid extends HTMLElement {
         const key = this.storageKey;
         if (!key || this.#restored) return;
         this.#restored = true;
-        const saved = loadViewState<DataGridSort>(key);
+        const saved = loadViewState<DataGridSort>(key, {
+            columnIds: this.columns.map((c) => c.id),
+            upgrade: this.#storageUpgrade,
+        });
         if (saved) {
             if (saved.columnWidths) this.#widths = saved.columnWidths;
             if (saved.hiddenColumnIds) this.#hidden = new Set(saved.hiddenColumnIds);

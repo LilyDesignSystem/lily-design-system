@@ -3600,3 +3600,69 @@ describe("DataGrid — a coverage statement (§8.152)", () => {
         expect(table.getAttribute("aria-describedby")).toBe(coverage.id);
     });
 });
+
+describe("a saved view survives a change of shape (P80-T5)", () => {
+    const cols = [
+        { id: "name", header: "Name", sortable: true, resizable: true },
+        { id: "email", header: "Email", hidable: true },
+    ];
+    const people = [
+        { name: "Bob", email: "bob@example.com" },
+        { name: "Alice", email: "alice@example.com" },
+    ];
+    const heads = () =>
+        Array.from(document.querySelectorAll(".data-table-head .data-table-th")).map(
+            (th) => th.textContent ?? "",
+        );
+    const firstCell = () =>
+        document.querySelector(".data-table-body .data-table-td")?.textContent?.trim();
+    afterEach(() => localStorage.clear());
+
+    test("a removed column's entries and a bad width are dropped, the rest kept", async () => {
+        localStorage.setItem(
+            "lily-p80-t5",
+            JSON.stringify({
+                columnWidths: { name: -5, gone: 300 },
+                hiddenColumnIds: ["gone", "email"],
+                sort: { columnId: "gone", direction: "ascending" },
+            }),
+        );
+        render(DataGrid, {
+            props: { label: "G", columns: cols, rows: people, storageKey: "lily-p80-t5" },
+        });
+        await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
+        expect(heads().some((h) => h.includes("Name"))).toBe(true);
+        expect(document.querySelector(".data-table-head")!.innerHTML).not.toContain("-5px");
+        expect(firstCell()).toBe("Bob");
+        await vi.waitFor(() => expect(localStorage.getItem("lily-p80-t5")).not.toMatch(/gone|-5/));
+    });
+
+    test("unreadable saved text is ignored, without an error", async () => {
+        localStorage.setItem("lily-p80-t5", "{ not json");
+        render(DataGrid, {
+            props: { label: "G", columns: cols, rows: people, storageKey: "lily-p80-t5" },
+        });
+        await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(true));
+    });
+
+    test("an old shape goes through storageUpgrade, and the view is saved with a version", async () => {
+        localStorage.setItem("lily-p80-t5", JSON.stringify({ hidden: ["email"] }));
+        const storageUpgrade = vi.fn((saved: Record<string, unknown>) => ({
+            hiddenColumnIds: saved["hidden"],
+        }));
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: cols,
+                rows: people,
+                storageKey: "lily-p80-t5",
+                storageUpgrade,
+            },
+        });
+        await vi.waitFor(() => expect(heads().some((h) => h.includes("Email"))).toBe(false));
+        expect(storageUpgrade).toHaveBeenCalledWith({ hidden: ["email"] }, 0);
+        await vi.waitFor(() =>
+            expect(JSON.parse(localStorage.getItem("lily-p80-t5")!).version).toBe(1),
+        );
+    });
+});

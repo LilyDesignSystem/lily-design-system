@@ -2,6 +2,7 @@
 // rendering and this holds the vocabulary (tasks.md P12-T11). `DataGrid.svelte` re-exports every name.
 import type { Snippet } from "svelte";
 import type { ExportFormat } from "./export-data";
+import type { ViewStateUpgrade } from "./data-grid-view-state";
 import type {
     DataGridAggregate,
     DataGridCellType,
@@ -323,6 +324,8 @@ export type Props = {
     page?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
+    /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
+    storageUpgrade?: ViewStateUpgrade;
     /** User-facing strings. See DataGridLabels — presence gates each control. */
     labels?: DataGridLabels;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */

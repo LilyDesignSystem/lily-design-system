@@ -518,6 +518,48 @@ public class DataGridTests : TestContext
     }
 
     [Fact]
+    public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
+    {
+        var writes = new List<string>();
+        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
+        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem"))
+            .SetResult("""{"columnWidths":{"name":"wide","email":150,"gone":300},"hiddenColumnIds":["gone"],"sort":{"columnId":"gone","direction":"ascending"},"columnOrder":["email","name"]}""");
+        var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-p80-t5"));
+        Assert.Equal("bob@example.com", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+        Assert.Contains("150px", cut.Markup);
+        Assert.DoesNotContain("gone", writes.Last());
+        Assert.Contains("version", writes.Last());
+    }
+
+    [Fact]
+    public void P80_T5_Unreadable_Saved_Text_Is_Ignored()
+    {
+        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem")).SetResult("{ not json");
+        var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-p80-t5"));
+        Assert.Equal("Bob", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+    }
+
+    [Fact]
+    public void P80_T5_An_Old_Shape_Goes_Through_StorageUpgrade()
+    {
+        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem")).SetResult("""{"order":["email","name"]}""");
+        var versions = new List<int>();
+        var cut = Render(configure: p =>
+        {
+            p.Add(x => x.StorageKey, "lily-p80-t5");
+            p.Add(x => x.StorageUpgrade, (System.Text.Json.Nodes.JsonObject saved, int version) =>
+            {
+                versions.Add(version);
+                return (System.Text.Json.Nodes.JsonNode?)new System.Text.Json.Nodes.JsonObject { ["columnOrder"] = saved["order"]?.DeepClone() };
+            });
+        });
+        Assert.Equal(new[] { 0 }, versions);
+        Assert.Equal("bob@example.com", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+    }
+
+    [Fact]
     public void Section_8_14_With_No_StorageKey_Nothing_Is_Written()
     {
         var touched = false;

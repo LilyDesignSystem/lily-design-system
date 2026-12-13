@@ -7,6 +7,7 @@
 
 using System.Globalization;
 using System.Text;
+using System.Text.Json.Nodes;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
@@ -200,4 +201,82 @@ public static class GridMotion
         }
         return new GridPosition(Math.Clamp(row, nav.FirstRow, Math.Max(nav.FirstRow, nav.LastRow)), Math.Clamp(col, 0, Math.Max(0, nav.LastCol)));
     }
+}
+
+/// <summary>A saved data grid view, checked: widths, hidden columns, sort and column order, each entry valid.</summary>
+public sealed record DataGridViewState(
+    IReadOnlyDictionary<string, int> ColumnWidths,
+    IReadOnlyList<string>? HiddenColumnIds,
+    DataGridSort? Sort,
+    IReadOnlyList<string>? ColumnOrder);
+
+/// <summary>
+/// Reading a saved data grid view entry by entry (tasks.md P80-T5), as the TypeScript ports' <c>readViewState</c>. A width that
+/// is not a positive number, an entry for a column the grid no longer has, and a sort that is not <c>{ columnId, direction }</c>
+/// are dropped, and the rest is kept. A view from another version goes to the consumer's upgrade hook, or is ignored when there
+/// is none; a view with no <c>version</c> (saved before versions) has today's fields and is read as version 0. Unreadable text is
+/// ignored. Never throws.
+/// </summary>
+public static class DataGridViewStates
+{
+    /// <summary>The version of the saved view this release writes.</summary>
+    public const int Version = 1;
+
+    private static readonly Dictionary<string, DataGridSortDirection> Directions = new()
+    {
+        ["ascending"] = DataGridSortDirection.Ascending,
+        ["descending"] = DataGridSortDirection.Descending,
+        ["none"] = DataGridSortDirection.None,
+    };
+
+    /// <summary>The view in <paramref name="raw"/>, checked, or null when it is not a view.</summary>
+    /// <param name="raw">The saved text.</param>
+    /// <param name="columnIds">The grid's column ids; empty or null, no entry is dropped for its id.</param>
+    /// <param name="upgrade">Turns a view saved by another version (given its version, 0 when it has none) into today's shape, or null to ignore it.</param>
+    public static DataGridViewState? Read(string? raw, IReadOnlyCollection<string>? columnIds = null, Func<JsonObject, int, JsonNode?>? upgrade = null)
+    {
+        if (string.IsNullOrEmpty(raw)) return null;
+        JsonObject? view;
+        try
+        {
+            view = JsonNode.Parse(raw) as JsonObject;
+            if (view is null) return null;
+            var hasVersion = view.TryGetPropertyValue("version", out var versionNode) && versionNode is not null;
+            var version = Number(versionNode) is { } n ? n : 0;
+            if (version != Version)
+            {
+                if (upgrade is not null) view = upgrade(view, (int)Math.Truncate(version)) as JsonObject;
+                else if (hasVersion) return null;
+                if (view is null) return null;
+            }
+        }
+        catch
+        {
+            return null;
+        }
+        var ids = columnIds is { Count: > 0 } ? new HashSet<string>(columnIds) : null;
+        bool Known(string? id) => id is not null && (ids is null || ids.Contains(id));
+        List<string>? IdList(JsonNode? node) => node is JsonArray list
+            ? list.Select(Text).Where(Known).Select(id => id!).Distinct().ToList()
+            : null;
+
+        var widths = new Dictionary<string, int>();
+        if (view["columnWidths"] is JsonObject saved)
+            foreach (var (id, node) in saved)
+                if (Known(id) && Number(node) is { } width && double.IsFinite(width) && width > 0 && (int)Math.Round(width) > 0)
+                    widths[id] = (int)Math.Round(width);
+        DataGridSort? sort = null;
+        if (view["sort"] is JsonObject s && Text(s["columnId"]) is { } columnId && Known(columnId)
+            && Text(s["direction"]) is { } direction && Directions.TryGetValue(direction, out var parsed))
+            sort = new DataGridSort(columnId, parsed);
+        return new DataGridViewState(widths, IdList(view["hiddenColumnIds"]), sort, IdList(view["columnOrder"]));
+    }
+
+    // By JSON kind, so a value an upgrade hook built from an int or a decimal reads as well as one parsed from text.
+    private static double? Number(JsonNode? node)
+        => node is JsonValue value && value.GetValueKind() == System.Text.Json.JsonValueKind.Number
+            && double.TryParse(value.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : null;
+
+    private static string? Text(JsonNode? node)
+        => node is JsonValue value && value.TryGetValue<string>(out var s) ? s : null;
 }

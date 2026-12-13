@@ -115,7 +115,7 @@ import {
     normaliseWidgets,
     WIDGET_SELECTOR,
 } from "./data-grid-cells";
-import { loadViewState, saveViewState } from "./data-grid-view-state";
+import { loadViewState, saveViewState, type ViewStateUpgrade } from "./data-grid-view-state";
 
 /** A missing value: `null`, `undefined` or an empty string. */
 const isMissing = (value: unknown): boolean =>
@@ -924,6 +924,8 @@ export class DataGrid {
     readonly pageSize = input<number | undefined>(undefined);
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     readonly storageKey = input<string | undefined>(undefined);
+    /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
+    readonly storageUpgrade = input<ViewStateUpgrade | undefined>(undefined);
     /** User-facing strings. */
     readonly labels = input<DataGridLabels>({});
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
@@ -2059,7 +2061,10 @@ export class DataGrid {
     // ---- Persistence ----
 
     private restoreView(key: string): void {
-        const saved = loadViewState<DataGridSort>(key);
+        const saved = loadViewState<DataGridSort>(key, {
+            columnIds: this.columns().map((c) => c.id),
+            upgrade: this.storageUpgrade(),
+        });
         if (!saved) return;
         if (saved.columnWidths) this.columnWidths.set(saved.columnWidths);
         if (saved.hiddenColumnIds) this.hiddenColumnIds.set(new Set(saved.hiddenColumnIds));
