@@ -17,16 +17,16 @@
 //   ...restProps — additional HTML attributes spread onto the <input>.
 //
 // Syntax:
-//   <ColorRadioInput label="Option A" name="choice" value="a" />
+//   <ColorRadioInput label="Blue" color="#005eb8" name="choice" value="blue" />
 //
 // Examples:
 //
-//   <ColorRadioInput label="Option A" name="choice" value="a" />
+//   <ColorRadioInput label="Blue" color="#005eb8" name="choice" value="blue" />
 //
 //
-//   <ColorRadioInput label="Small" name="size" value="small" checked />
-//   <ColorRadioInput label="Medium" name="size" value="medium" />
-//   <ColorRadioInput label="Large" name="size" value="large" />
+//   <ColorRadioInput label="Blue" color="#005eb8" name="colour" value="blue" checked />
+//   <ColorRadioInput label="Green" color="#007f3b" name="colour" value="green" />
+//   <ColorRadioInput label="Red" color="#d5281b" name="colour" value="red" />
 //
 // Keyboard:
 //   - Tab: moves focus to the selected radio in the group (or first if none selected)

@@ -616,6 +616,8 @@ grep -l '"usage":{"lang":"svelte"' \
     || check_err "a component contract documents a prop the component does not have; run bin/check-documented-props"
 "$top/bin/check-vue-docs" >"$CHECKLOG" 2>&1 \
     || check_err "a Vue component doc shows another framework's code, or an example its component does not accept; run bin/check-vue-docs"
+"$top/bin/check-solid-docs" >"$CHECKLOG" 2>&1 \
+    || check_err "a Solid component page has an example its component does not accept, or a Solid comment uses React's words; run bin/check-solid-docs"
 "$top/bin/check-dropped-children" >"$CHECKLOG" 2>&1 \
     || check_err "content is passed to a component that renders none; run bin/check-dropped-children"
 "$top/bin/check-coverage" --quiet >"$CHECKLOG" 2>&1 \

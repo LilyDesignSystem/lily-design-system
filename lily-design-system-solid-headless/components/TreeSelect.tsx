@@ -18,7 +18,7 @@
 //
 // Syntax:
 //   <TreeSelect label="Category" expanded={open} value={selected} onClick={toggle}>
-//     <TreeNav>…</TreeNav>
+//     <TreeNav label="Categories">…</TreeNav>
 //   </TreeSelect>
 //
 // Accessibility:

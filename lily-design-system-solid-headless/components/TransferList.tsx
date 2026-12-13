@@ -20,8 +20,8 @@
 //     label="Permissions"
 //     sourceLabel="Available"
 //     targetLabel="Selected"
-//     source={<Listbox>…</Listbox>}
-//     target={<Listbox>…</Listbox>}
+//     source={<Listbox label="Available">…</Listbox>}
+//     target={<Listbox label="Selected">…</Listbox>}
 //     actions={
 //       <>
 //         <button onClick={moveRight}>→</button>

@@ -17,14 +17,14 @@
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:
-//   <PasswordInputOrTextInputDiv label="Password" value={value} onChange={setValue} />
+//   <PasswordInputOrTextInputDiv label="Password" toggleLabel="Show password" value={value} onChange={setValue} />
 //
 // Examples:
 //
-//   <PasswordInputOrTextInputDiv label="Password" value={value} onChange={setValue} />
+//   <PasswordInputOrTextInputDiv label="Password" toggleLabel="Show password" value={value} onChange={setValue} />
 //
 //
-//   <PasswordInputOrTextInputDiv label="Password" value={value} onChange={setValue} showToggle={false} />
+//   <PasswordInputOrTextInputDiv label="Password" toggleLabel="Show password" value={value} onChange={setValue} showToggle={false} />
 //
 //
 //   <PasswordInputOrTextInputDiv label="Mot de passe" value={value} onChange={setValue} toggleLabel="Afficher le mot de passe" />

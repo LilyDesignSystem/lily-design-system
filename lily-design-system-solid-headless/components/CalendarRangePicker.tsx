@@ -12,16 +12,12 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Syntax:
-//   <CalendarRangePicker label="Select dates">
-//
-//   </CalendarRangePicker>
+//   <CalendarRangePicker label="Select dates">{calendar}</CalendarRangePicker>
 //
 // Examples:
 //
 //   <CalendarRangePicker label="Select travel dates">
-//     <CalendarTable label="January 2025">
-//
-//     </CalendarTable>
+//     <CalendarTable label="January 2025">{weeks}</CalendarTable>
 //   </CalendarRangePicker>
 //
 // Keyboard:

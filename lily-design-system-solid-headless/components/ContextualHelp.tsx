@@ -18,7 +18,7 @@
 // Behavior:
 //   - Renders a <button> trigger with aria-haspopup="dialog", aria-expanded, aria-controls, and
 //     command="toggle-popover" commandfor={panelId} (popovertarget for engines before command/commandfor)
-//   - Renders a <div role="dialog" popover="auto"> panel with the panel id from useId(): the native
+//   - Renders a <div role="dialog" popover="auto"> panel with the panel id from createUniqueId(): the native
 //     Popover API opens it, closes it on Escape and on a click outside (light dismiss), with no script
 //   - The panel's toggle event keeps aria-expanded in step
 //   - Where the Popover API is missing (jsdom, old engines) the click toggles and the panel uses `hidden`

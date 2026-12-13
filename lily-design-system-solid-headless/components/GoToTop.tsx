@@ -15,10 +15,10 @@ import { warnMissingName } from "./dev-warning";
 //   ...restProps — additional HTML attributes spread onto the root <a>.
 //
 // Syntax:
-//   <GoToTop href="…">…</GoToTop>
+//   <GoToTop href="…" label="…">…</GoToTop>
 //
 // Examples:
-//   <GoToTop href="#top">Back to top</GoToTop>
+//   <GoToTop href="#top" label="Back to top">Back to top</GoToTop>
 //
 // Keyboard:
 //   - Tab: moves focus onto the link

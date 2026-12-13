@@ -3,7 +3,7 @@
 // A popover dialog with confirm and cancel buttons (e.g. "Are you sure?").
 // Unlike Dialog/AlertDialog this one is NOT modal — it floats next to its
 // trigger and aria-modal="false". Stable IDs for the title and description
-// are generated with `useId()` so aria-labelledby and aria-describedby work
+// are generated with `createUniqueId()` so aria-labelledby and aria-describedby work
 // across renders.
 //
 // Props:
@@ -39,7 +39,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - Required string props are non-optional in the interface
-//   - Use useId() for stable id generation
+//   - Use createUniqueId() for stable id generation
 //
 // References:
 //   - Ant Design Popconfirm: https://ant.design/components/popconfirm

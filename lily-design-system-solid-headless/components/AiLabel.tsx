@@ -13,11 +13,11 @@
 //   ...restProps — additional HTML attributes spread onto the <span>.
 //
 // Syntax:
-//   <AiLabel />
+//   <AiLabel text="AI" label="AI generated content" />
 //   <AiLabel text="AI generated" label="AI generated content" />
 //
 // Examples:
-//   <p>This summary was created by <AiLabel /> based on your documents.</p>
+//   <p>This summary was created by <AiLabel text="AI" label="Artificial intelligence" /> based on your documents.</p>
 //
 // Keyboard:
 //   - None at component level; wrap in <button> for interactive explainability

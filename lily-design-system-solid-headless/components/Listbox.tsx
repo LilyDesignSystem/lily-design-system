@@ -72,7 +72,7 @@
 //     onActivate={(i) => choose(fruits[i])}
 //   >
 //     {fruits.map((fruit, i) => (
-//       <div role="option" id={`fruit-${i}`} aria-selected={i === activeIndex}
+//       <div role="option" id={`fruit-${i}`} aria-selected={i === activeIndex ? "true" : "false"}
 //         data-active={i === activeIndex ? "" : undefined}>{fruit}</div>
 //     ))}
 //   </Listbox>

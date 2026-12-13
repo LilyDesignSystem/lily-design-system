@@ -28,7 +28,7 @@
 //     onPrimaryClick={handleSave}
 //     onMenuToggle={() => setOpen(!open)}
 //   >
-//     <Menu>…</Menu>
+//     <Menu label="More save options">…</Menu>
 //   </SplitButton>
 //
 // Keyboard:

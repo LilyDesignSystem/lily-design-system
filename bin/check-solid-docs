@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+// bin/check-solid-docs — the Solid component pages show Solid, and their examples type-check (tasks.md P79-T4).
+//
+// Each components/*.md page in lily-design-system-solid-headless is checked two ways:
+//   - every `tsx` block is compiled against the components with tsc. A component a block names is imported; a name the
+//     reader supplies (a handler, a value, an icon of their own) is declared as `any`, so what remains is a prop the
+//     component does not have, a required prop left out, a misnamed component, or an attribute Solid types reject;
+//   - no Solid component's comments use React's words (ReactNode, useState, useEffect, useId, useRef), which is how
+//     the comments read when they were ported from React.
+//
+//   bin/check-solid-docs          check; exit 1 on any finding
+//   bin/check-solid-docs --keep   leave the generated files in lily-design-system-solid-headless/.docs-check
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const top = path.resolve(__dirname, "..");
+const pkg = path.join(top, "lily-design-system-solid-headless");
+const components = path.join(pkg, "components");
+const work = path.join(pkg, ".docs-check");
+const tsc = path.join(pkg, "node_modules/.bin/tsc");
+const KEYWORDS = new Set(
+    "true false null undefined new typeof return const let if else of in for function this void instanceof async await class".split(
+        " ",
+    ),
+);
+const REACT_WORDS = /\b(ReactNode|useState|useEffect|useId|useRef)\b/;
+
+const findings = [];
+const names = new Set(
+    fs
+        .readdirSync(components)
+        .filter((f) => /^[A-Z]\w*\.tsx$/.test(f))
+        .map((f) => f.slice(0, -4)),
+);
+
+for (const name of [...names].sort()) {
+    fs.readFileSync(path.join(components, name + ".tsx"), "utf-8")
+        .split("\n")
+        .forEach((line, i) => {
+            if (/^\s*\/\//.test(line) && REACT_WORDS.test(line))
+                findings.push(
+                    name +
+                        ".tsx:" +
+                        (i + 1) +
+                        ": React's words in a Solid comment: " +
+                        line.trim().slice(0, 120),
+                );
+        });
+}
+
+// Names inside {…} expressions that are not property accesses, keywords or components: the reader's own values.
+function freeNames(code) {
+    const found = new Set();
+    for (const m of code.matchAll(/\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g)) {
+        const inner = m[1].replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "");
+        for (const w of inner.matchAll(/(?<![.\w$])([A-Za-z_$][\w$]*)/g))
+            if (!KEYWORDS.has(w[1]) && !/^[A-Z]/.test(w[1])) found.add(w[1]);
+    }
+    return [...found];
+}
+
+const blocks = []; // { file, where, page, code }
+for (const doc of fs
+    .readdirSync(components)
+    .filter((f) => f.endsWith(".md"))
+    .sort()) {
+    const text = fs.readFileSync(path.join(components, doc), "utf-8");
+    const page = doc.slice(0, -3);
+    let n = 0;
+    for (const m of text.matchAll(/^```tsx\n([\s\S]*?)^```/gm)) {
+        const line = text.slice(0, m.index).split("\n").length;
+        blocks.push({
+            file: "B" + blocks.length + ".tsx",
+            where: doc + ":" + line,
+            page,
+            code: m[1],
+            n: n++,
+        });
+    }
+}
+
+function writeBlocks(extra) {
+    fs.rmSync(work, { recursive: true, force: true });
+    fs.mkdirSync(work);
+    for (const b of blocks) {
+        const body = b.code
+            .split("\n")
+            .filter((l) => !/^\s*\/\//.test(l))
+            .join("\n");
+        const tags = [...new Set([...body.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))];
+        // A tag that is not a component is the reader's (an icon of their own), unless it looks like one of this
+        // component's family under a wrong name (GrailLayoutTop for GrailLayoutTopHeader).
+        const stem = b.page.replace(/(Nav|List|Group|Table|Layout)$/, "");
+        const reader = tags.filter((t) => !names.has(t) && !t.startsWith(stem));
+        const declared = [
+            ...new Set([...freeNames(body), ...reader, ...(extra.get(b.file) || [])]),
+        ];
+        fs.writeFileSync(
+            path.join(work, b.file),
+            tags
+                .filter((t) => names.has(t))
+                .map((t) => "import " + t + ' from "../components/' + t + '";\n')
+                .join("") +
+                "export const Example = () => {\n" +
+                (declared.length
+                    ? "    let " + declared.map((d) => d + ": any").join(", ") + ";\n"
+                    : "") +
+                "    return (\n<>\n" +
+                body +
+                "\n</>\n    );\n};\n",
+        );
+    }
+    fs.writeFileSync(
+        path.join(work, "tsconfig.json"),
+        JSON.stringify({
+            extends: "../tsconfig.json",
+            compilerOptions: { types: [], noImplicitAny: false },
+            include: ["*.tsx"],
+        }),
+    );
+}
+
+function compile() {
+    const run = spawnSync(
+        tsc,
+        ["--noEmit", "--pretty", "false", "-p", path.join(work, "tsconfig.json")],
+        {
+            cwd: pkg,
+            encoding: "utf-8",
+        },
+    );
+    return run.stdout.split(/\n(?=\.docs-check\/B\d+\.tsx)/).filter((e) => /error TS/.test(e));
+}
+
+if (fs.existsSync(tsc)) {
+    // Two passes: a lower-case name tsc cannot find is the reader's own (a value the example leaves to them).
+    const extra = new Map();
+    writeBlocks(extra);
+    for (const e of compile()) {
+        const m = e.match(/(B\d+\.tsx).*Cannot find name '([a-z]\w*)'/);
+        if (m) extra.set(m[1], [...(extra.get(m[1]) || []), m[2]]);
+    }
+    writeBlocks(extra);
+    const byFile = new Map(blocks.map((b) => [b.file, b]));
+    for (const e of compile()) {
+        const b = byFile.get(e.match(/(B\d+\.tsx)/)[1]);
+        findings.push(
+            b.where +
+                ": " +
+                e
+                    .replace(/^[^]*?error /, "")
+                    .replace(/\s+/g, " ")
+                    .slice(0, 260),
+        );
+    }
+    if (!process.argv.includes("--keep")) fs.rmSync(work, { recursive: true, force: true });
+} else {
+    console.log(
+        "check-solid-docs: tsc is not installed in lily-design-system-solid-headless, types not checked",
+    );
+}
+
+for (const f of findings) console.log("Error: " + f);
+console.log(
+    "check-solid-docs: " + blocks.length + " tsx blocks, " + findings.length + " finding(s)",
+);
+process.exit(findings.length ? 1 : 0);

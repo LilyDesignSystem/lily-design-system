@@ -20,8 +20,8 @@
 // Examples:
 //   <TreeNav label="Documentation">
 //     <TreeList label="Topics">
-//       <li role="treeitem" tabIndex={0}>Getting started</li>
-//       <li role="treeitem" tabIndex={-1}>Components</li>
+//       <li role="treeitem" tabindex={0}>Getting started</li>
+//       <li role="treeitem" tabindex={-1}>Components</li>
 //     </TreeList>
 //   </TreeNav>
 //

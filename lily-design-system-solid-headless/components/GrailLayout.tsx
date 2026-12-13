@@ -16,11 +16,11 @@
 // Examples:
 //
 //   <GrailLayout>
-//     <GrailLayoutTop>Header</GrailLayoutTop>
-//     <GrailLayoutLeft>Left sidebar</GrailLayoutLeft>
-//     <GrailLayoutCenter>Main content</GrailLayoutCenter>
-//     <GrailLayoutRight>Right sidebar</GrailLayoutRight>
-//     <GrailLayoutBottom>Footer</GrailLayoutBottom>
+//     <GrailLayoutTopHeader>Header</GrailLayoutTopHeader>
+//     <GrailLayoutLeftAside>Left sidebar</GrailLayoutLeftAside>
+//     <GrailLayoutCenterMain>Main content</GrailLayoutCenterMain>
+//     <GrailLayoutRightAside>Right sidebar</GrailLayoutRightAside>
+//     <GrailLayoutBottomFooter>Footer</GrailLayoutBottomFooter>
 //   </GrailLayout>
 //
 // Keyboard:

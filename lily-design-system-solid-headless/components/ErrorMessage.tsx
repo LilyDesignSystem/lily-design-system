@@ -18,9 +18,9 @@
 //   <ErrorMessage>Password is required</ErrorMessage>
 //
 //
-//   {error && (
+//   <Show when={error}>
 //     <ErrorMessage>{error}</ErrorMessage>
-//   )}
+//   </Show>
 //
 // Keyboard:
 //   - None — passive container for displaying error text

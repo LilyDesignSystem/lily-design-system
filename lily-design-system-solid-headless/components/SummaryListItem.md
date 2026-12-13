@@ -1,0 +1,47 @@
+# SummaryListItem
+
+A single key-value row within a SummaryList (`<dl>`). Renders a `<div>` wrapper containing a `<dt>` (term) and `<dd>` (description) pair. The HTML spec permits `<div>` as a direct child of `<dl>` for grouping dt/dd pairs, enabling per-row styling and attribute targeting without breaking list semantics.
+
+## Props
+
+- `class` — string, optional. CSS class name.
+- `term` — string, required. The key/label text rendered in the `<dt>` element.
+- `children` — JSX.Element, required. The value/description content rendered in the `<dd>`.
+- `...restProps` — additional HTML attributes spread onto the wrapper `<div>`.
+
+## Usage
+
+```tsx
+<SummaryListItem term="Label">Value</SummaryListItem>
+```
+
+```tsx
+<SummaryList label="Order summary">
+  <SummaryListItem term="Product">Widget</SummaryListItem>
+  <SummaryListItem term="Quantity">3</SummaryListItem>
+  <SummaryListItem term="Total">$29.97</SummaryListItem>
+</SummaryList>
+```
+
+## Keyboard
+
+- None -- passive informational display, not interactive
+
+## Accessibility
+
+- Semantic `<dt>` and `<dd>` elements provide description list semantics
+- Screen readers announce term-description pairs naturally
+- The `<div>` wrapper is transparent to assistive technology
+
+## Internationalization
+
+- The term prop externalizes the key/label string for translation
+- The children prop allows localized description content
+- No hardcoded strings in the component
+
+## References
+
+- MDN dl element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
+- MDN dt element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dt
+- MDN dd element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dd
+- HTML spec div in dl: https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element

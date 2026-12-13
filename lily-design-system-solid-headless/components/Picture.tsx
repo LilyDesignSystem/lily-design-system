@@ -10,7 +10,6 @@
 //   ...restProps — additional HTML attributes spread onto the root <picture>.
 //
 // Syntax:
-//   <Picture><source … /><img … /></Picture>
 //
 // Examples:
 //   <Picture><source srcset="wide.avif" media="(min-width: 48rem)" type="image/avif" /><img src="narrow.jpg" alt="Description" width="640" height="360" /></Picture>

@@ -10,7 +10,7 @@
 //   ...restProps — additional HTML attributes spread onto the <ol>.
 //
 // Syntax:
-//   <AccordionNav>
+//   <AccordionNav label="Questions">
 //     <AccordionList>
 //       <AccordionListItem>...</AccordionListItem>
 //     </AccordionList>

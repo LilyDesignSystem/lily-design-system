@@ -18,7 +18,7 @@
 //
 // Syntax:
 //   <MentionsInput label="Comment" value={text} expanded={open} onInput={handle}>
-//     <Listbox>…</Listbox>
+//     <Listbox label="People">…</Listbox>
 //   </MentionsInput>
 //
 // Accessibility:

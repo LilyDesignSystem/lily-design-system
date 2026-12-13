@@ -43,7 +43,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - label, headerText, expandLabel are non-optional in the interface
-//   - useId() generates a stable id for aria-controls
+//   - createUniqueId() generates a stable id for aria-controls
 //
 // References:
 //   - USWDS Banner: https://designsystem.digital.gov/components/banner/

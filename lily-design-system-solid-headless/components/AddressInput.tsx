@@ -5,7 +5,7 @@ import { warnMissingName } from "./dev-warning";
 // AddressInput component
 //
 // A group for the parts of a postal address (line 1, line 2, town, postcode, ...). Renders a <div>
-// with the `address-input` hook; it adds no role, so pass role="group" through restProps.
+// with the `address-input` hook and role="group", named by `label`.
 //
 // Props:
 //   class — string, optional. CSS class name.
@@ -23,15 +23,14 @@ import { warnMissingName } from "./dev-warning";
 //   - Tab moves between the inputs inside the group (native)
 //
 // Accessibility:
-//   - aria-label comes from `label` when given
-//   - No role is rendered; pass role="group" through restProps so the label is announced
+//   - aria-label comes from `label`
+//   - role="group" on the root, so the label is announced with the group
 //
 // Internationalization:
 //   - No hardcoded user-facing strings
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders role="group"; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group

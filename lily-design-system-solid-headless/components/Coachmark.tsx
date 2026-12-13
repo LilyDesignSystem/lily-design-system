@@ -14,7 +14,7 @@
 //
 // Behavior:
 //   - Renders <div role="dialog" aria-modal="false">
-//   - Generates stable ids with useId() for aria-labelledby and aria-describedby
+//   - Generates stable ids with createUniqueId() for aria-labelledby and aria-describedby
 //   - aria-describedby is only set when `description` is provided
 //
 // Headless rules:

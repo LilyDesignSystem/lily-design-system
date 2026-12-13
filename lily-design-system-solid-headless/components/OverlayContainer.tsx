@@ -17,7 +17,7 @@
 //
 // Syntax:
 //   <OverlayContainer open={isOpen} onClick={handleBackdropClick}>
-//     <Dialog>…</Dialog>
+//     <Dialog label="Settings">…</Dialog>
 //   </OverlayContainer>
 //
 // Examples:

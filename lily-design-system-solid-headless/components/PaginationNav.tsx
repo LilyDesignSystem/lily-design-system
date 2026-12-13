@@ -14,13 +14,13 @@
 //
 // Syntax:
 //   <PaginationNav label="Pagination">
-//     <PaginationList>...</PaginationList>
+//     <PaginationList label="Pages">...</PaginationList>
 //   </PaginationNav>
 //
 // Examples:
 //
 //   <PaginationNav label="Pagination">
-//     <PaginationList>
+//     <PaginationList label="Pages">
 //       <PaginationListItem><a href="/page/1">Previous</a></PaginationListItem>
 //       <PaginationListItem><a href="/page/1">1</a></PaginationListItem>
 //       <PaginationListItem><a href="/page/2" aria-current="page">2</a></PaginationListItem>

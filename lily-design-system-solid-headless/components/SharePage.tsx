@@ -4,7 +4,8 @@ import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 // SharePage component
 //
-// A group of controls for sharing the current page. Renders a <div> with the `share-page` hook; it
+// A group of controls for sharing the current page. Renders a <div role="group"> with the `share-page` hook,
+// named by `label`.
 //
 // Props:
 //   class — string, optional. CSS class name.
@@ -22,7 +23,7 @@ import { warnMissingName } from "./dev-warning";
 //   - None -- not interactive; any interactive children handle their own keys
 //
 // Accessibility:
-//   - aria-label comes from `label` when given
+//   - aria-label comes from `label`
 //   - role="group" on the root, so the label is valid
 //
 // Internationalization:

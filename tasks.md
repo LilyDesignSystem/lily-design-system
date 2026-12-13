@@ -3964,6 +3964,16 @@ Contract: [spec/examples](spec/examples/index.md#framework-pages-on-the-docs-sit
       `ContextMenu` claimed focus moves to the first menuitem on open, as the spec and the WAI-ARIA menu pattern require,
       but neither did it (focus stayed on the trigger, or on the page). Both now do (`menu-focus-on-open.test.tsx` in
       each: 2 of 2 fail without the change). Vue, Angular, HTML, Web Components, Alpine and Blazor already did.
+      Solid done the same day: 486 pages, one per Solid component outside the identifier package, each generated from
+      the component's header comment in Solid's terms (Props, Usage, Keyboard, Accessibility, Internationalization,
+      References; "Claude rules" left out). Their 727 examples are type-checked by a new `bin/check-solid-docs` (in
+      `bin/test` and the Solid CI job), which also fails on React's words in a Solid comment. It found 30 broken
+      examples, fixed in the comments: required props left out (`label` on `AccordionNav`, `PaginationList`,
+      `Listbox`, `Dialog`, `Menu`, `TreeNav`, `GoToTop`; `color` on `ColorRadioInput`; `text` on `AiLabel`;
+      `toggleLabel`; `inputLabel` and `searchLabel`), five `GrailLayout` parts under names that do not exist
+      (`GrailLayoutTop` for `GrailLayoutTopHeader`, and so on), React's `tabIndex`, a boolean `aria-selected`, and
+      a placeholder `Picture`. `AddressInput`'s comment said it rendered no role, but it renders `role="group"`.
+      Left: Web Components, HTML and Alpine, and the 188 Solid identifier components.
 - [x] **P79-T9 Vue comments written in Svelte syntax.** 63 Vue components' header comments show examples such as
       `onclose={handler}` or `value={name}`, which in a Vue template pass a literal string. The framework pages and the
       generated examples read these comments. Rewrite them as Vue (`:prop="x"`, `@event="x"`, `v-model`). Verify:
