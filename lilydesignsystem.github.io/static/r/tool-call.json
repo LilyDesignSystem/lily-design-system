@@ -59,5 +59,12 @@
     "decision": "native",
     "uses": "<details>/<summary>",
     "could_use": "none"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Tool call: ask before acting",
+      "path": "recipes/tool-call/permission-request.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"
+    }
+  ]
 }

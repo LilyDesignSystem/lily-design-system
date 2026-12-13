@@ -950,3 +950,65 @@ Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [s
   aria-live="polite"
 ></p>
 ```
+
+## Tool call: ask before acting
+
+Uses [tool-call](https://lilydesignsystem.com/components/tool-call/), [tool-call-name](https://lilydesignsystem.com/components/tool-call-name/), [tool-call-status](https://lilydesignsystem.com/components/tool-call-status/), [tool-call-input](https://lilydesignsystem.com/components/tool-call-input/), [button-group](https://lilydesignsystem.com/components/button-group/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, permission, confirmation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html).
+
+```html
+<!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its
+     target in the consumer's words ("Delete 3 files in the Drafts folder?"), never a bare "Allow this tool?", and the
+     input lists exactly what would change. Allow and Deny are real buttons in a group named by the question.
+     - When the request appears, move focus to the group (tabindex="-1"), so a keyboard or screen-reader user is at it.
+     - When it is answered, remove the buttons, move focus to the summary, and write the outcome once into the polite
+       status line after the record. The status word in the summary changes too.
+     - A request that times out is denied, never approved: the outcome says nothing was done. -->
+<details
+  class="tool-call"
+  data-status="pending"
+  open
+>
+  <summary class="tool-call-summary">
+    <span class="tool-call-name">delete_files</span>
+    <span
+      class="tool-call-status"
+      data-status="pending"
+      >Waiting for you</span
+    >
+  </summary>
+  <div class="tool-call-content">
+    <div
+      class="tool-call-input"
+      role="group"
+      aria-label="Files"
+    >
+      <ul>
+        <li>drafts/budget-2025-old.txt</li>
+        <li>drafts/notes-copy.txt</li>
+        <li>drafts/untitled-3.txt</li>
+      </ul>
+    </div>
+    <p id="permission-question">Delete 3 files in the Drafts folder?</p>
+    <div
+      class="button-group"
+      role="group"
+      aria-labelledby="permission-question"
+      tabindex="-1"
+    >
+      <button
+        class="button"
+        type="button"
+      >
+        Allow
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Deny
+      </button>
+    </div>
+  </div>
+</details>
+<p role="status"></p>
+```

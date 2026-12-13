@@ -4264,9 +4264,15 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
       telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,
       or a `<link>` insertion the table does not list.
-- [ ] **P82-T4 Tool permission request recipe.** Add a recipe on `tool-call`: the request names the action and its target in
+- [x] **P82-T4 Tool permission request recipe.** Add a recipe on `tool-call`: the request names the action and its target in
       consumer text, with Allow and Deny buttons. Focus moves to the request when it appears, the answer is announced once,
       and a timeout never approves it. Verify: a Playwright spec in the SvelteKit app, by keyboard, with axe.
+      Done 2026-12-13: `recipes/tool-call/permission-request.html` (tool-call with the files as its input, the question in
+      a paragraph naming a `button-group` of Allow and Deny) and `/tool-permission` in the SvelteKit app. Focus moves to the
+      group when the request appears and to the record's summary once it is answered; the outcome is written once into a
+      polite status line; with no answer in a minute it is "Not answered" and nothing is done. `e2e/tool-permission.spec.ts`
+      (5 checks by keyboard, axe while asking and answered, the minute run on Playwright's clock) passes 15 runs; a timeout
+      that approves fails it.
 - [ ] **P82-T5 Changed files recipe.** Add a recipe for the files an agent reply changed: a list with each file's counts as text
       from a consumer template ("12 lines added, 3 removed"), colour as decoration only, and one undo per reply. Verify: a
       spec reads the counts by accessible name with colours turned off.

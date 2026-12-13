@@ -967,4 +967,66 @@
 &gt;&lt;/p&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="tool-call-permission-request">
+        <h2 id="tool-call-permission-request">Tool call: ask before acting</h2>
+        <p>Uses <a href="/components/tool-call/">tool-call</a>, <a href="/components/tool-call-name/">tool-call-name</a>, <a href="/components/tool-call-status/">tool-call-status</a>, <a href="/components/tool-call-input/">tool-call-input</a>, <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>. Tags: ai, agent, permission, confirmation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Tool call: ask before acting markup"><code>&lt;!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its
+     target in the consumer&#x27;s words (&quot;Delete 3 files in the Drafts folder?&quot;), never a bare &quot;Allow this tool?&quot;, and the
+     input lists exactly what would change. Allow and Deny are real buttons in a group named by the question.
+     - When the request appears, move focus to the group (tabindex=&quot;-1&quot;), so a keyboard or screen-reader user is at it.
+     - When it is answered, remove the buttons, move focus to the summary, and write the outcome once into the polite
+       status line after the record. The status word in the summary changes too.
+     - A request that times out is denied, never approved: the outcome says nothing was done. --&gt;
+&lt;details
+  class=&quot;tool-call&quot;
+  data-status=&quot;pending&quot;
+  open
+&gt;
+  &lt;summary class=&quot;tool-call-summary&quot;&gt;
+    &lt;span class=&quot;tool-call-name&quot;&gt;delete_files&lt;/span&gt;
+    &lt;span
+      class=&quot;tool-call-status&quot;
+      data-status=&quot;pending&quot;
+      &gt;Waiting for you&lt;/span
+    &gt;
+  &lt;/summary&gt;
+  &lt;div class=&quot;tool-call-content&quot;&gt;
+    &lt;div
+      class=&quot;tool-call-input&quot;
+      role=&quot;group&quot;
+      aria-label=&quot;Files&quot;
+    &gt;
+      &lt;ul&gt;
+        &lt;li&gt;drafts/budget-2025-old.txt&lt;/li&gt;
+        &lt;li&gt;drafts/notes-copy.txt&lt;/li&gt;
+        &lt;li&gt;drafts/untitled-3.txt&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;p id=&quot;permission-question&quot;&gt;Delete 3 files in the Drafts folder?&lt;/p&gt;
+    &lt;div
+      class=&quot;button-group&quot;
+      role=&quot;group&quot;
+      aria-labelledby=&quot;permission-question&quot;
+      tabindex=&quot;-1&quot;
+    &gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Allow
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Deny
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/details&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+</code></pre>
+    </article>
 </section>

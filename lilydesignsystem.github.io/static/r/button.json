@@ -66,6 +66,11 @@
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
+    },
+    {
+      "title": "Tool call: ask before acting",
+      "path": "recipes/tool-call/permission-request.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"
     }
   ]
 }

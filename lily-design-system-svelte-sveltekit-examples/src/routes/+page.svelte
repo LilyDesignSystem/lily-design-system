@@ -71,6 +71,12 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/tool-permission",
+            title: "Ask Before Acting",
+            description:
+                "An agent asks before deleting files: the action named, Allow and Deny, a timeout denies",
+        },
+        {
             href: "/chat-interface",
             title: "Chat Interface",
             description:

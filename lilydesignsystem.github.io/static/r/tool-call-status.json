@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/tool-call-status/",
   "markdown": "https://lilydesignsystem.com/components/tool-call-status.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tool-call-status/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tool-call-status/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Tool call: ask before acting",
+      "path": "recipes/tool-call/permission-request.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"
+    }
+  ]
 }

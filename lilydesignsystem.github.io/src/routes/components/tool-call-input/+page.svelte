@@ -97,5 +97,9 @@
       <li><code>children</code>: slot -- The arguments</li>
       <li><code>...restProps</code>: HTML attributes -- Spread onto the root <code>&lt;div&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Tool call: ask before acting</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
