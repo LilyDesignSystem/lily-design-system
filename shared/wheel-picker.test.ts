@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, test, vi } from "vitest";
 import {
     WHEEL_SCROLL_SETTLE_MS,

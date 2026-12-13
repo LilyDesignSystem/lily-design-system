@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { applyThemeColor, applyThemeColorWhenLoaded, brandColor } from "./theme-color";
 

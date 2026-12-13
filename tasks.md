@@ -3517,8 +3517,12 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       copies of the old and new specs gave identical findings (none) and opened 110 elements each, 5.5 min down to 3.0 min in
       Chromium. With planted violations (a visible `<img>` without alt on `card`, one inside a hidden panel on `button`)
       both gave `card image-alt` closed and open and `button image-alt` open only.
-- [ ] **P72-T13 Shared pure-function tests in Node** (testing 6). Node for the 44 measured files, jsdom for DOM files. Verify:
+- [x] **P72-T13 Shared pure-function tests in Node** (testing 6). Node for the 44 measured files, jsdom for DOM files. Verify:
       the same test ids, skips and covered branches with `FAST_CHECK_SEED`.
+      Done 2026-12-13: `shared/vitest.config.ts` defaults to Node; the 29 DOM test files carry `// @vitest-environment jsdom`
+      (17 already did, 10 added, and their 27 package copies synced). With `FAST_CHECK_SEED=12345` the run has the same 2,253
+      test ids and states (2,251 passed, 2 skipped), and the v8 coverage maps are identical statement by statement and branch
+      by branch across all 65 measured files. 3.7 s down to about 2 s locally. The copies' packages pass, Angular included.
 - [x] **P72-T14 One Playwright launch per example app in the accessibility job** (testing 4). Pass the spec paths to one
       invocation in `bin/ci`. Verify: `playwright test --list` matches (774 cases), and one report holds every failure.
       Done 2026-12-13: `accessibility_examples` in `bin/ci` passes the axe spec and the dialog and file-upload specs to one
