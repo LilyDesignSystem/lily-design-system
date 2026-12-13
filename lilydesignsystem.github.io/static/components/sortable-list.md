@@ -37,6 +37,27 @@ SortableList is an ordered list the person can reorder with move up and move dow
 <Status>{announcement}</Status>
 ```
 
+## Announcing a move
+
+Focus stays on the pressed button, so a screen reader does not re-read the item's new place. Say it in a polite `status`,
+once per move, in the consumer's language (WCAG 4.1.3):
+
+```js
+// The consumer's words: a template with the item and its new place filled in.
+const movedTemplate = "{item} moved to position {position} of {count}.";
+const number = new Intl.NumberFormat(locale);
+announcement = movedTemplate
+  .replace("{item}", item.name)
+  .replace("{position}", number.format(to + 1))
+  .replace("{count}", number.format(items.length));
+```
+
+- One message per move: never announce each place an item passes on its way to the top.
+- Format the numbers with `Intl.NumberFormat` for the reader's locale, and keep the word order in the template, since
+  languages put the item, the position and the count in different places.
+- A remove is said the same way ("Question removed."), and focus moves as in "Controls inside an item" on `sortable-list-item`.
+- Examples: `/sortable-priorities` and `/appointment-questions` in the SvelteKit app; their specs read the status after a move.
+
 ## Keyboard Interactions
 
 - Tab: move to each item's move-up and move-down buttons

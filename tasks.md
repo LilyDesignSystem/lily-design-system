@@ -3793,6 +3793,10 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       Verify: the example-app spec reads the status after a move.
       Progress 2026-12-10: the SvelteKit `/sortable-priorities` page pairs the list with a polite status line and its spec
       reads it. Left: the component docs, the other apps and the label packs.
+      Progress 2026-12-13: "Announcing a move" in `components/sortable-list` (index.md and AGENTS.md): a position template
+      with the numbers through `Intl.NumberFormat`, one message per move; `/appointment-questions` also says removes. Left:
+      the other apps, and a `sortable` label-pack section, which needs a labels type in every port (bin/check-label-packs
+      checks pack keys against them) before 63 draft translations.
 - [x] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
       at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
       Done 2026-12-13: `sortable-list-item-first` before move up and `sortable-list-item-last` after move down, each only
