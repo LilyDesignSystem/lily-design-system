@@ -96,5 +96,9 @@
       <li><code>children</code>: slot (required) (default: —) — The document link and its details</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;li&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Document list: the files an agent reply changed</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

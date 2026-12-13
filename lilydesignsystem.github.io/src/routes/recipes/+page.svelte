@@ -134,6 +134,68 @@
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="document-list-changed-files">
+        <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
+        <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Document list: the files an agent reply changed markup"><code>&lt;!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
+     and its counts are text from the consumer&#x27;s own template (&quot;12 lines added, 3 removed&quot;), linked to the link with
+     aria-describedby, so a screen reader hears them with the file and a forced-colours or colour-blind reader still
+     reads them. The bar beside them is decoration only: aria-hidden, drawn by the consumer&#x27;s CSS from data-added and
+     data-removed. One Undo per reply, after its list, described by the reply&#x27;s heading. Once
+     it is used, its button goes, focus moves to that heading (tabindex=&quot;-1&quot;) and the status line says once what was
+     undone. --&gt;
+&lt;ul
+  class=&quot;document-list&quot;
+  aria-label=&quot;Files changed in this reply&quot;
+&gt;
+  &lt;li class=&quot;document-list-item&quot;&gt;
+    &lt;a
+      href=&quot;/changes/412/src/budget.ts&quot;
+      aria-describedby=&quot;changed-file-1-counts&quot;
+      &gt;src/budget.ts&lt;/a
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-counts&quot;
+      id=&quot;changed-file-1-counts&quot;
+      &gt;12 lines added, 3 removed&lt;/span
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-bar&quot;
+      aria-hidden=&quot;true&quot;
+      data-added=&quot;12&quot;
+      data-removed=&quot;3&quot;
+    &gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;document-list-item&quot;&gt;
+    &lt;a
+      href=&quot;/changes/412/README.md&quot;
+      aria-describedby=&quot;changed-file-2-counts&quot;
+      &gt;README.md&lt;/a
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-counts&quot;
+      id=&quot;changed-file-2-counts&quot;
+      &gt;1 line added, 0 removed&lt;/span
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-bar&quot;
+      aria-hidden=&quot;true&quot;
+      data-added=&quot;1&quot;
+      data-removed=&quot;0&quot;
+    &gt;&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Undo the changes from this reply
+&lt;/button&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="field-autocomplete">
         <h2 id="field-autocomplete">Field: browser autocomplete</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: form, autocomplete. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html">Source</a>.</p>

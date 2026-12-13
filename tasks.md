@@ -4273,9 +4273,14 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       polite status line; with no answer in a minute it is "Not answered" and nothing is done. `e2e/tool-permission.spec.ts`
       (5 checks by keyboard, axe while asking and answered, the minute run on Playwright's clock) passes 15 runs; a timeout
       that approves fails it.
-- [ ] **P82-T5 Changed files recipe.** Add a recipe for the files an agent reply changed: a list with each file's counts as text
+- [x] **P82-T5 Changed files recipe.** Add a recipe for the files an agent reply changed: a list with each file's counts as text
       from a consumer template ("12 lines added, 3 removed"), colour as decoration only, and one undo per reply. Verify: a
       spec reads the counts by accessible name with colours turned off.
+      Done 2026-12-13: `recipes/document-list/changed-files.html` and `/changed-files` in the SvelteKit app. Each file's link
+      is described by its counts (the page's own template with `Intl.PluralRules`); the bar is `aria-hidden`, drawn from
+      `data-added` and `data-removed`; each reply has one Undo, described by the reply's heading, and after it focus moves
+      to that heading and the status line says once what was undone. `e2e/changed-files.spec.ts` runs with
+      `forcedColors: "active"` (3 checks with axe, 9 runs pass); without the description the counts check fails.
 - [ ] **P82-T6 Scoped command palette recipe.** Add a `command` recipe with consumer-supplied prefixes (for example `>` for
       commands, `@` for symbols, `:` for a line). The active scope is announced politely and the listbox is relabelled.
       Verify: a spec types each prefix and reads the scope and the list's name.

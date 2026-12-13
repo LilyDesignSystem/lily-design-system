@@ -55,6 +55,7 @@ tags: [form, required]
 | [radio-group/conditional-question](radio-group/conditional-question.html)         | A follow-up question shown for one answer, with "Not sure"                                 |
 | [alert/restored-draft](alert/restored-draft.html)                                 | A notice that a saved draft filled in the form, with keep or start again                   |
 | [card/whole-card-link](card/whole-card-link.html)                                 | The whole card as one link, with a button that keeps its own target                        |
+| [document-list/changed-files](document-list/changed-files.html)                   | The files an agent reply changed: counts as text, colour as decoration, one undo           |
 | [form/complete-form](form/complete-form.html)                                     | An error summary linking to the field in error, and a submit button                        |
 | [line-chart/points-on-the-table](line-chart/points-on-the-table.html)             | A chart stepped through on its data table, the point ringed                                |
 | [sortable-list/drag](sortable-list/drag.html)                                     | Dragging by a handle on top of the move buttons, with its limits                           |

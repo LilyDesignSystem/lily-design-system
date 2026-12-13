@@ -36,5 +36,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/document-list-item/",
   "markdown": "https://lilydesignsystem.com/components/document-list-item.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/document-list-item/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/document-list-item/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Document list: the files an agent reply changed",
+      "path": "recipes/document-list/changed-files.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html"
+    }
+  ]
 }

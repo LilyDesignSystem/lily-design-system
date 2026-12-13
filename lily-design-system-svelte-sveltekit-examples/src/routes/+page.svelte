@@ -71,6 +71,12 @@
                 "Select and act on results together; flags, priority and review state in words",
         },
         {
+            href: "/changed-files",
+            title: "Files a Reply Changed",
+            description:
+                "Each file's line counts as text, colour as decoration, one undo per reply",
+        },
+        {
             href: "/tool-permission",
             title: "Ask Before Acting",
             description:

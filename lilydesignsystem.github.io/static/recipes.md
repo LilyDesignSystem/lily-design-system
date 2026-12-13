@@ -118,6 +118,68 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
+## Document list: the files an agent reply changed
+
+Uses [document-list](https://lilydesignsystem.com/components/document-list/), [document-list-item](https://lilydesignsystem.com/components/document-list-item/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, files, diff, undo. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html).
+
+```html
+<!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
+     and its counts are text from the consumer's own template ("12 lines added, 3 removed"), linked to the link with
+     aria-describedby, so a screen reader hears them with the file and a forced-colours or colour-blind reader still
+     reads them. The bar beside them is decoration only: aria-hidden, drawn by the consumer's CSS from data-added and
+     data-removed. One Undo per reply, after its list, described by the reply's heading. Once
+     it is used, its button goes, focus moves to that heading (tabindex="-1") and the status line says once what was
+     undone. -->
+<ul
+  class="document-list"
+  aria-label="Files changed in this reply"
+>
+  <li class="document-list-item">
+    <a
+      href="/changes/412/src/budget.ts"
+      aria-describedby="changed-file-1-counts"
+      >src/budget.ts</a
+    >
+    <span
+      class="document-list-item-counts"
+      id="changed-file-1-counts"
+      >12 lines added, 3 removed</span
+    >
+    <span
+      class="document-list-item-bar"
+      aria-hidden="true"
+      data-added="12"
+      data-removed="3"
+    ></span>
+  </li>
+  <li class="document-list-item">
+    <a
+      href="/changes/412/README.md"
+      aria-describedby="changed-file-2-counts"
+      >README.md</a
+    >
+    <span
+      class="document-list-item-counts"
+      id="changed-file-2-counts"
+      >1 line added, 0 removed</span
+    >
+    <span
+      class="document-list-item-bar"
+      aria-hidden="true"
+      data-added="1"
+      data-removed="0"
+    ></span>
+  </li>
+</ul>
+<button
+  class="button"
+  type="button"
+>
+  Undo the changes from this reply
+</button>
+<p role="status"></p>
+```
+
 ## Field: browser autocomplete
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: form, autocomplete. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html).
