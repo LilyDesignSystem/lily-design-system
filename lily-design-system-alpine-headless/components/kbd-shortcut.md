@@ -34,7 +34,8 @@ None (passive element)
 
 ## Accessibility
 
-separators are aria-hidden so they are not read; an optional aria-label on the
+An optional spoken form is hidden text (`screen-reader-span`) with the keys `aria-hidden`, because a name on `<kbd>` is not
+reliably read; without one, screen readers read the keys. Separators are `aria-hidden`; the default "+" is decorative.
 
 ## Requires
 

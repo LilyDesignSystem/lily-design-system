@@ -8,11 +8,12 @@ A keyboard shortcut made of several keys, such as Ctrl + K.
 ## Usage
 
 ```html
-<kbd
-  class="kbd-shortcut"
-  aria-label="Control K"
->
-  <kbd class="kbd-shortcut-key">Ctrl</kbd
+<kbd class="kbd-shortcut"
+  ><span class="screen-reader-span">Control K </span
+  ><kbd
+    class="kbd-shortcut-key"
+    aria-hidden="true"
+    >Ctrl</kbd
   ><span
     class="kbd-shortcut-separator"
     aria-hidden="true"
@@ -21,8 +22,8 @@ A keyboard shortcut made of several keys, such as Ctrl + K.
     class="kbd-shortcut-key"
     aria-hidden="true"
     >K</kbd
-  >
-</kbd>
+  ></kbd
+>
 ```
 
 ## Several shortcuts for one action
@@ -104,4 +105,4 @@ None (passive element)
 
 ## Accessibility
 
-separators are aria-hidden so they are not read; an optional aria-label on the root gives a spoken form, otherwise screen readers read the keys. The separator default is "+" and is decorative.
+separators are aria-hidden so they are not read; an optional spoken form is hidden text in a screen-reader-span, with the keys aria-hidden, because a name on `<kbd>` is not reliably read; otherwise screen readers read the keys. The separator default is "+" and is decorative.

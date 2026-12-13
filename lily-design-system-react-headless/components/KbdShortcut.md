@@ -7,7 +7,7 @@ Displays a keyboard shortcut: an outer `<kbd class="kbd-shortcut">` with one inn
 - `className`: string (optional)
 - `keys`: string[] (required)
 - `separator`: string (default `"+"`)
-- `label`: string (optional) -- spoken form via `aria-label`; absent means screen readers read the keys
+- `label`: string (optional) -- spoken form: hidden text in a `screen-reader-span`, with the keys `aria-hidden`; absent means screen readers read the keys
 - `...restProps` -- spread onto the root `<kbd>`
 
 ## Usage

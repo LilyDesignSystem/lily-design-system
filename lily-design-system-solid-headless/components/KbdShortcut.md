@@ -7,7 +7,7 @@ A headless keyboard-shortcut display: an outer `<kbd>` holding one inner `<kbd c
 - `class` — string, optional. CSS class name.
 - `keys` — string[], required. Key names in order.
 - `separator` — string, default "+". Decorative; aria-hidden.
-- `label` — string, optional. Spoken form via aria-label; absent = keys are read.
+- `label` — string, optional. Spoken form: hidden text in a `screen-reader-span`, with the keys aria-hidden; absent = keys are read.
 - `...restProps` — spread onto the root `<kbd>`.
 
 ## Several shortcuts for one action
