@@ -15,7 +15,8 @@
     "`tabindex=\"-1\"` -- allows the dialog element itself to receive focus for keyboard event handling"
   ],
   "keyboard": [
-    "Escape: closes the dialog by setting `open` to false, unless something inside already handled it (`defaultPrevented`) — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)"
+    "Escape: closes the dialog by setting `open` to false, unless something inside already handled it (`defaultPrevented`) — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)",
+    "Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside. The table is in `components/popover/spec/index.md`."
   ],
   "props": [
     "`open`: boolean (default: false) -- whether the dialog is visible; bindable",

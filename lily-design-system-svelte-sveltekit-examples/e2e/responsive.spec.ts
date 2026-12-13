@@ -38,6 +38,7 @@ const routes = [
     "/appointment-questions",
     "/chart-points",
     "/popups-in-a-modal",
+    "/overlay-focus",
     "/rail-nav",
     "/tree-nav",
 ];

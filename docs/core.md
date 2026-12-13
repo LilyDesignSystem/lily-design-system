@@ -860,7 +860,7 @@ Catalog component; keyboard contract: keys named.
 Catalog component; keyboard contract: keys named.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts), [lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts)
   - React: met. [lily-design-system-react-headless/components/DropdownMenu.test.tsx](../lily-design-system-react-headless/components/DropdownMenu.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/DropdownMenu.test.ts](../lily-design-system-vue-headless/components/DropdownMenu.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/DropdownMenu.spec.ts](../lily-design-system-angular-headless/components/DropdownMenu.spec.ts)
@@ -868,8 +868,9 @@ Catalog component; keyboard contract: keys named.
   - Web Components: met. [lily-design-system-web-components-headless/components/dropdown-menu.test.ts](../lily-design-system-web-components-headless/components/dropdown-menu.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js), [lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/DropdownMenuTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/DropdownMenuTests.cs)
-- (b) met; browsers: Chromium, Firefox, WebKit; 8 covering spec(s):
+- (b) met; browsers: Chromium, Firefox, WebKit; 9 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/dropdown-menu.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/dropdown-menu.spec.ts) (Chromium)
+  - [lily-design-system-svelte-sveltekit-examples/e2e/overlay-focus.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/overlay-focus.spec.ts) (Chromium, Firefox, WebKit)
   - [lily-design-system-react-next-examples/e2e/components/dropdown-menu.spec.ts](../lily-design-system-react-next-examples/e2e/components/dropdown-menu.spec.ts) (Chromium)
   - [lily-design-system-vue-nuxt-examples/e2e/components/dropdown-menu.spec.ts](../lily-design-system-vue-nuxt-examples/e2e/components/dropdown-menu.spec.ts) (Chromium)
   - [lily-design-system-angular-examples/e2e/components/dropdown-menu.spec.ts](../lily-design-system-angular-examples/e2e/components/dropdown-menu.spec.ts) (Chromium)
@@ -892,8 +893,9 @@ Catalog component; keyboard contract: keys named.
   - Web Components: met. [lily-design-system-web-components-headless/components/context-menu.test.ts](../lily-design-system-web-components-headless/components/context-menu.test.ts)
   - Nunjucks: met. [lily-design-system-nunjucks-headless/components/context-menu/keyboard.test.js](../lily-design-system-nunjucks-headless/components/context-menu/keyboard.test.js), [lily-design-system-nunjucks-headless/components/context-menu/macro.test.js](../lily-design-system-nunjucks-headless/components/context-menu/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ContextMenuTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/ContextMenuTests.cs)
-- (b) met; browsers: Chromium, Firefox, WebKit; 8 covering spec(s):
+- (b) met; browsers: Chromium, Firefox, WebKit; 9 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/context-menu.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/context-menu.spec.ts) (Chromium)
+  - [lily-design-system-svelte-sveltekit-examples/e2e/overlay-focus.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/overlay-focus.spec.ts) (Chromium, Firefox, WebKit)
   - [lily-design-system-react-next-examples/e2e/components/context-menu.spec.ts](../lily-design-system-react-next-examples/e2e/components/context-menu.spec.ts) (Chromium)
   - [lily-design-system-vue-nuxt-examples/e2e/components/context-menu.spec.ts](../lily-design-system-vue-nuxt-examples/e2e/components/context-menu.spec.ts) (Chromium)
   - [lily-design-system-angular-examples/e2e/components/context-menu.spec.ts](../lily-design-system-angular-examples/e2e/components/context-menu.spec.ts) (Chromium)

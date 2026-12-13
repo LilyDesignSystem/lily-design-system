@@ -3668,11 +3668,24 @@ From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priorit
       twice (en-GB and UTC, then `ar` and Asia/Kolkata) for `dialog`, `popover` and `dropdown-menu`, in the headless job
       of `bin/ci` and of GitHub; each was seen to fail with its behaviour removed. Left: React; Firefox and WebKit;
       `context-menu`, `drawer`, `sheet`, `alert-dialog`, `split-button`, `action-group`, `contextual-help`.
-- [ ] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
+- [x] **P75-T2 Where focus goes when an overlay closes.** In Chrome, Firefox and Safari, record what light dismiss and
       `<dialog>` close do with focus for each reason (Escape, close button, script, outside press on a focusable element,
       outside press on nothing). Write the table in `components/popover/spec/index.md` and each popup's `AGENTS.md`; return
       focus to the trigger only where it falls to `<body>`. Verify: a browser test per reason for `popover`,
       `dropdown-menu`, `context-menu` and `dialog`.
+      Done 2026-12-13: measured in Chromium, Firefox and WebKit, native and Lily (`/overlay-focus` and
+      `e2e/overlay-focus.spec.ts` in the SvelteKit app, 78 checks, in the cross-engine set). Every keyboard and script close
+      returns focus to the trigger natively; a press elsewhere leaves it there (on `<body>` after plain text, and in WebKit
+      after a control, which macOS does not focus), and a modal dialog stays open. Decision: Lily moves no focus of its own,
+      not even where it falls to `<body>` after a press, since Tab continues from the press and returning it would scroll
+      the page back. Table in `components/popover/spec/index.md` and each of the four `AGENTS.md`. It found P75-T2a.
+- [ ] **P75-T2a Choosing a menu item activates it and closes the menu, in every catalog.** Found by P75-T2: in Svelte's
+      `dropdown-menu` and `context-menu`, Enter and Space on a focused item did nothing (the items are `role="menuitem"`
+      elements, not buttons, so a keyboard user could not choose anything, WCAG 2.1.1), and a chosen item left the menu
+      open. Svelte fixed 2026-12-13 (APG menu button: Enter or Space clicks the focused item; a click on an item closes the
+      menu, and the browser returns focus to the opener; `DropdownMenu/menu-activation.test.ts` fails 6 of 6 without it).
+      Left: check and fix React, Vue, Solid, Angular, Web Components, Blazor, Nunjucks, HTML and Alpine, and `menu-bar`,
+      `menu` and `split-button` in each. Verify: a test per catalog that fails without the fix.
 - [x] **P75-T3 Server-render and hydration tests.** Server render is done in every catalog that has one, each
       rendering all 486 components in plain Node with no `window` or `document`, with the fewest props each needs:
       Svelte (`svelte/server`), React (`react-dom/server`), Vue (`vue/server-renderer`) and Solid (Solid 2's

@@ -56,3 +56,19 @@ Implement the Popover component: a floating content box anchored to a trigger el
 - [ ] Add screen reader announcement tests
 - [ ] Add integration tests with parent/child components
 - [ ] Cross-check against css-style-sheet-template.css
+
+## Where focus goes when it closes (decided 2026-12-13, tasks.md P75-T2)
+
+Measured in Chromium, Firefox and WebKit, on the native `popover="auto"` and `<dialog>` and on Lily's `popover`,
+`dropdown-menu`, `context-menu` and `dialog` (`e2e/overlay-focus.spec.ts` and `/overlay-focus` in the SvelteKit app).
+
+| How it closes                      | A popup (`popover`, `dropdown-menu`, `context-menu`)                                          | A modal `dialog`               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------ |
+| Escape                             | Closed; focus on the trigger                                                                  | Closed; focus on the trigger   |
+| Its own close control, or a choice | Closed; focus on the trigger                                                                  | Closed; focus on the trigger   |
+| Script (`open` set to false)       | Closed; focus on the trigger                                                                  | Closed; focus on the trigger   |
+| A press on another control         | Closed; focus on that control (WebKit: on `<body>`, as macOS does not focus a pressed button) | Stays open; focus stays inside |
+| A press on plain text              | Closed; focus on `<body>`, and Tab continues from the press (Chromium, Firefox)               | Stays open; focus stays inside |
+
+Lily moves no focus of its own: the browser returns it to the trigger on every keyboard or script close, and after a
+pointer press sending it back to the trigger would scroll the page away from where the person pressed.

@@ -116,6 +116,12 @@
         if (menuRef && !popoverSupported(menuRef)) open = !open;
     }
 
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    function onMenuClick(event: MouseEvent) {
+        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        if (item && item.getAttribute("aria-disabled") !== "true") open = false;
+    }
+
     function onMenuKeydown(event: KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -144,6 +150,16 @@
             case "End": {
                 event.preventDefault();
                 items[items.length - 1]?.focus();
+                break;
+            }
+            case "Enter":
+            case " ": {
+                // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
+                // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
+                // nothing by itself.
+                if (index === -1) break;
+                event.preventDefault();
+                current.click();
                 break;
             }
             case "Escape": {
@@ -186,6 +202,7 @@
         use:popoverState={open}
         ontoggle={(event) => (open = toggleOpened(event))}
         onkeydown={onMenuKeydown}
+        onclick={onMenuClick}
     >
         {#if subjectLabel}<div
                 class="dropdown-menu-subject"

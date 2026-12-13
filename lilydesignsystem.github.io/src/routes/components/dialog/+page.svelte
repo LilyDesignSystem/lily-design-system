@@ -91,6 +91,7 @@
     <h3>Keyboard</h3>
     <ul>
       <li>Escape: closes the dialog by setting <code>open</code> to false, unless something inside already handled it (<code>defaultPrevented</code>) — except while a popup inside it (a <code>popover="auto"</code> such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)</li>
+      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside. The table is in <code>components/popover/spec/index.md</code>.</li>
     </ul>
     <h3>Props</h3>
     <ul>

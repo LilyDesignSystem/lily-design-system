@@ -92,6 +92,7 @@
       <li>Enter / Space on the trigger: the browser toggles the popover (command / popovertarget)</li>
       <li>Escape: the browser closes it (Popover API); <code>open</code> becomes false</li>
       <li>Tab: not trapped -- a popover is non-modal</li>
+      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press elsewhere leaves it where the person pressed (on <code>&lt;body&gt;</code> after plain text, and in WebKit after a control). The table is in <code>components/popover/spec/index.md</code>.</li>
     </ul>
     <h3>Props</h3>
     <ul>

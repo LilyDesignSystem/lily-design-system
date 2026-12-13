@@ -117,6 +117,7 @@ const composedPages = [
     "/appointment-questions",
     "/chart-points",
     "/popups-in-a-modal",
+    "/overlay-focus",
     "/color-picker",
     "/chat-interface",
 ];

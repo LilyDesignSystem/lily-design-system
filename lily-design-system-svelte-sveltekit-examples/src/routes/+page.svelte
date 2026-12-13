@@ -234,6 +234,12 @@
             description: "A sortable list moved with buttons, focus kept, each move announced",
         },
         {
+            href: "/overlay-focus",
+            title: "Focus When an Overlay Closes",
+            description:
+                "A popover, two menus and a dialog, and where focus goes on each way they close",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",
