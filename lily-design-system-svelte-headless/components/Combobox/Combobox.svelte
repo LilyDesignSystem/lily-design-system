@@ -130,7 +130,12 @@
                   : (resultsLabel?.(count) ?? "");
         const isOpen = open;
         void value;
-        const timer = setTimeout(() => (status = isOpen ? words : ""), statusDelay);
+        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+        if (!isOpen) {
+            status = "";
+            return;
+        }
+        const timer = setTimeout(() => (status = words), statusDelay);
         return () => clearTimeout(timer);
     });
 

@@ -126,7 +126,13 @@ watch(
                 : count === 0
                   ? (props.noResultsLabel ?? "")
                   : (props.resultsLabel?.(count) ?? "");
-        statusTimer = setTimeout(() => (status.value = open.value ? words : ""), props.statusDelay);
+        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+        if (!open.value) {
+            statusTimer = undefined;
+            status.value = "";
+            return;
+        }
+        statusTimer = setTimeout(() => (status.value = words), props.statusDelay);
     },
     { immediate: true },
 );

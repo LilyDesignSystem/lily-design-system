@@ -4260,6 +4260,13 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       `timeout-dialog`, `carousel`, `dropdown-menu`, `context-menu`). Verify: a test per web catalog spies on
       `setTimeout`, `setInterval` and `document.addEventListener` while each audited component is closed, and finds none
       outstanding.
+      Progress 2026-12-13: the rule is in spec/headless ("Unused means free") and AGENTS/headless.md. Audit: toast, carousel
+      and timeout-dialog keep no timers; the menus listen only on their own elements; the tooltip's document keydown is
+      added only while shown; a rail-nav tooltip's MutationObserver on its own rail is the one documented exception.
+      Fixed: combobox's statusDelay timer ran while closed in Svelte, React, Solid, Vue, Angular and Web Components (and
+      the Web Components element now clears it when removed). Tested: `unused-means-free` in Svelte, React, Solid and Vue
+      (7 components each, fake timers, document and window listeners watched; removing the fix fails each). Left: the same
+      test in Angular, Web Components, HTML, Nunjucks, Alpine and Blazor.
 - [x] **P82-T3 Where the network goes.** Add a docs page listing every request that shipped code makes (helpers loading theme
       stylesheets or locale packs, the example apps): what, where, when, and how to turn it off, with "Lily sends no
       telemetry". Verify: the page exists, and a check fails when helper source gains a `fetch`, an `import()` of a URL,

@@ -101,7 +101,12 @@ export class Combobox implements OnInit, AfterViewInit {
                   : (this.resultsLabel()?.(count) ?? "");
         const open = this.open();
         this.value();
-        const timer = setTimeout(() => this.status.set(open ? words : ""), this.statusDelay());
+        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+        if (!open) {
+            this.status.set("");
+            return;
+        }
+        const timer = setTimeout(() => this.status.set(words), this.statusDelay());
         onCleanup(() => clearTimeout(timer));
     });
 

@@ -24,6 +24,7 @@ All components are unstyled and focus on semantic HTML, ARIA accessibility, and 
 ### Behavior boundaries
 
 - Components handle: focus management inside the component, keyboard navigation between own children, opening/closing internal state with bindable props, and IntersectionObserver / scroll listeners that belong to the component (`Visible`, `Scroller*`, `VideoPlayer.autoplay`).
+- Unused means free: a closed popup, a hidden tooltip, a collapsed panel or a paused carousel keeps no timers, intervals, observers or document- or window-level listeners; start them when the component is in use and stop them when it is not ([spec/headless](../spec/headless/index.md#unused-means-free-2026-12-13-tasksmd-p82-t2)).
 - Components do not handle: data fetching, network state, locale-specific formatting, persistence, animation choreography, or page-level routing. Those belong to the consumer.
 - Components catch no errors and render no fallback: an error thrown by a child reaches the consumer's error boundary unchanged (React, Vue, Svelte and Solid tested; [spec/headless](../spec/headless/index.md#render-errors)).
 

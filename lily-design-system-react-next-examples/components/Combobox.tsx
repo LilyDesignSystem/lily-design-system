@@ -134,7 +134,12 @@ export default function Combobox({
               ? (noResultsLabel ?? "")
               : (resultsLabel?.(resultCount) ?? "");
     React.useEffect(() => {
-        const timer = setTimeout(() => setStatus(open ? words : ""), statusDelay);
+        // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+        if (!open) {
+            setStatus("");
+            return;
+        }
+        const timer = setTimeout(() => setStatus(words), statusDelay);
         return () => clearTimeout(timer);
     }, [words, open, value, statusDelay]);
 

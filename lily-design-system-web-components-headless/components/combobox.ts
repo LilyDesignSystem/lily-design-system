@@ -54,6 +54,12 @@ export class Combobox extends HTMLElement {
     #status: HTMLParagraphElement | null = null;
     #statusTimer: ReturnType<typeof setTimeout> | undefined;
 
+    disconnectedCallback(): void {
+        // Removed is free: no status timer outlives the element (spec/headless, unused means free).
+        clearTimeout(this.#statusTimer);
+        this.#statusTimer = undefined;
+    }
+
     connectedCallback(): void {
         if (this.#built) return;
         this.#built = true;
@@ -136,10 +142,14 @@ export class Combobox extends HTMLElement {
                       : (this.getAttribute("results-label") ?? "").replaceAll("{n}", String(count));
             const open = this.hasAttribute("open");
             clearTimeout(this.#statusTimer);
-            this.#statusTimer = setTimeout(
-                () => (status.textContent = open ? words : ""),
-                Number(this.getAttribute("status-delay") ?? "500"),
-            );
+            this.#statusTimer = undefined;
+            // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+            if (!open) status.textContent = "";
+            else
+                this.#statusTimer = setTimeout(
+                    () => (status.textContent = words),
+                    Number(this.getAttribute("status-delay") ?? "500"),
+                );
         }
 
         const label = this.getAttribute("label");

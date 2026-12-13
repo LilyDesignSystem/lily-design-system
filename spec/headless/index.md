@@ -67,6 +67,27 @@ The framework-specific rest-props mechanism:
 | `IntersectionObserver` / scroll listeners that belong to the component (`Visible`, `Scroller*`, `VideoPlayer.autoplay`) | Animation choreography       |
 | ARIA, roles, states, properties on its own elements                                                                     | Page-level routing           |
 
+### Unused means free (2026-12-13, tasks.md P82-T2)
+
+A component at rest costs nothing. A closed popup, a hidden tooltip, a collapsed panel or a paused carousel keeps no
+timers, no intervals, no observers and no document- or window-level listeners. Each starts when the component is in use
+(open, shown, playing) and stops when it is not, or when the component leaves the page. Listeners on the component's own
+elements are not counted: they cost nothing until the person reaches them.
+
+- **Audit** (all ten web catalogs): `toast`, `carousel` and `timeout-dialog` keep no timers at all (the consumer drives
+  dismissal, slides and the countdown); `dropdown-menu` and `context-menu` listen only on their own elements, with light
+  dismiss left to the Popover API; `tooltip`'s shared trigger adds its document `keydown` (Escape) only while shown.
+- **Fixed**: `combobox`'s `statusDelay` timer ran while the list was closed, once on mount and again after every change of
+  value, only to clear an empty status. In Svelte, React, Solid, Vue, Angular and Web Components it now clears the status at
+  once when closed and schedules nothing; the Web Components element also clears it when removed.
+- **One exception**: a `rail-nav` tooltip's `MutationObserver` watches its own rail's `data-state`, so a tooltip under the
+  pointer follows the rail as it folds. It observes one attribute of its own container, never the document.
+- **Tested** (Svelte, React, Solid and Vue so far; Angular, Web Components, HTML, Nunjucks, Alpine and Blazor to follow):
+  each catalog's `unused-means-free` test renders every audited component at rest with the timers faked and
+  `document.addEventListener` and `window.addEventListener` watched, and finds nothing outstanding. A framework's own
+  shared listeners (Svelte's event delegation and form-reset listener, React DOM's dispatchers) are not the component's
+  and are left out by name.
+
 ## Render errors
 
 Lily catches nothing (tasks.md P50-T24). A headless component renders no fallback of its own and wraps no child in an error

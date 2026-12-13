@@ -154,7 +154,12 @@ export default function Combobox(props: ComboboxProps) {
         () => [words(), p.open, p.value, p.statusDelay],
         () =>
             untrack(() => {
-                const timer = setTimeout(() => setStatus(p.open ? words() : ""), p.statusDelay);
+                // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
+                if (!p.open) {
+                    setStatus("");
+                    return;
+                }
+                const timer = setTimeout(() => setStatus(words()), p.statusDelay);
                 return () => clearTimeout(timer);
             }),
     );
