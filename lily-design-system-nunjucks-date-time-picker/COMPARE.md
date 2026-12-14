@@ -77,7 +77,7 @@ Most systems pick one side. Radix, Base UI, React Aria, Bits, Melt, and Ark ship
 you the visuals. DaisyUI, Flowbite, Ant, Carbon, and Spectrum ship the visuals
 and their opinions with them. Lily ships an unstyled layer with zero CSS, plus
 nine complete styled web applications (and native Swift and .NET MAUI examples)
-and 66 theme stylesheets, so you can see the
+and 67 theme stylesheets, so you can see the
 end state before adopting the primitives.
 
 **3. Internationalisation as a hard rule, not a feature.**
@@ -87,7 +87,7 @@ and gender logic belongs to the consumer. Most component libraries ship English
 defaults and a translation mechanism bolted on afterwards.
 
 **4. Public-sector reference coverage.**
-66 themes covering NHS England, Scotland and Wales in patient and practitioner
+67 themes covering NHS England, Scotland and Wales in patient and practitioner
 variants, GOV.UK GDS, and USWDS, plus 188 national personal identifier components
 across 77 countries with normalization and validation. Nothing else in the table
 addresses this, and it is the one area where Lily's breadth is not just breadth.

@@ -72,8 +72,8 @@ afterEach(() => {
 });
 
 describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
-    test("has all 66 Lily reference theme slugs", () => {
-        expect(DEFAULT_THEMES).toHaveLength(66);
+    test("has all 67 Lily reference theme slugs", () => {
+        expect(DEFAULT_THEMES).toHaveLength(67);
     });
 
     const labelOf = (slug: string) =>
@@ -83,8 +83,8 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
             .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
             .join(" ");
 
-    test("lists all 66 themes in one list, alphabetically by the name shown", () => {
-        expect(new Set(DEFAULT_THEMES).size).toBe(66);
+    test("lists all 67 themes in one list, alphabetically by the name shown", () => {
+        expect(new Set(DEFAULT_THEMES).size).toBe(67);
         const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
         const names = DEFAULT_THEMES.map(labelOf);
         expect(names).toEqual([...names].sort((a, b) => collator.compare(a, b)));
@@ -166,11 +166,11 @@ describe("PickerBar — theme-picker wiring (§5.1, §7.3, §7.6)", () => {
         const wrapper = build();
         await buttons(wrapper).theme.trigger("click");
         const options = wrapper.findAll(".theme-picker-option");
-        expect(options).toHaveLength(66);
+        expect(options).toHaveLength(67);
         expect(options[0].text()).toBe("Abyss");
         expect(options[2].text()).toBe("Adobe Spectrum");
         expect(options[34].text()).toBe("IBM Carbon");
-        expect(options[65].text()).toBe("Wireframe");
+        expect(options[66].text()).toBe("Wireframe");
     });
 
     test("§7.6 an explicit `themes` prop overrides the default", async () => {

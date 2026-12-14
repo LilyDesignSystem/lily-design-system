@@ -8,7 +8,7 @@ with or endorsed by them._
 ## Before you convert markup
 
 - **Start from the theme.** Load `themes/united-kingdom-national-health-service-wales-dhcw-design-system.css` ("NHS Wales
-  (DHCW)" in the theme picker). It follows DHCW 1.8.0 token for token: navy `#1B365D` actions, NHS Blue links and header,
+  DHCW Light" in the theme picker). It follows DHCW 1.8.0 token for token: navy `#1B365D` actions, NHS Blue links and header,
   the gold inset rail, the yellow focus block with its dark bar, the eleven-tone tag palette and Roboto. It does not ship
   Roboto, the NHS Wales lozenge or the DHCW logo; you supply your own mark, as DHCW asks.
 - **One class per component, no BEM.** A DHCW block such as `nhsw-card` with `nhsw-card__title` and `nhsw-card--flat`
@@ -140,7 +140,9 @@ with or endorsed by them._
 - DHCW's documentation-site parts (`nhsw-colour-swatch`, `nhsw-type-specimen`, `nhsw-example-preview`,
   `nhsw-example-screenshot`, `nhsw-screenshot-placeholder`, `nhsw-template`, `nhsw-back-to-top`) are for its own
   docs site, not for services.
-- DHCW's dark palette is marked a placeholder not agreed with users, so the theme does not adopt it.
+- DHCW's dark palette is marked a placeholder not agreed with users, so the light theme does not adopt it. For a dark page,
+  load `themes/united-kingdom-national-health-service-wales-dhcw-design-system-dark.css` ("NHS Wales DHCW Dark"), which
+  follows the dark theme of DHCW's own roadmaps app: navy page, light text, light blue links, the same yellow focus.
 
 ## What Lily adds for a Welsh service
 

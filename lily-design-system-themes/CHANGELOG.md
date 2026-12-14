@@ -5,9 +5,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 anything that can change how an existing page lays out. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
-## 0.13.0 — 2026-12-14 (published under `next`)
+## 0.13.0 — 2026-12-14
 
-- **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system.css`, "NHS Wales (DHCW)": the DHCW Design System (dhcw-design-system 1.8.0) token for token, with warning #FFEB3B on #FFF9C4, focus text #212B32, info #004281, primary hover #32598A, and Roboto. DHCW's placeholder dark palette is not adopted. 66 themes.
+- **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system.css`, "NHS Wales DHCW Light": the DHCW Design System (dhcw-design-system 1.8.0) token for token, with warning #FFEB3B on #FFF9C4, focus text #212B32, info #004281, primary hover #32598A, and Roboto. DHCW's placeholder dark palette is not adopted.
+- **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system-dark.css`, "NHS Wales DHCW Dark": the dark theme of DHCW's roadmaps app (commit 2ced396), which DHCW built from its own colours because the design system has none. Page #0E1B2F, cards #13233C, text #F0F4F5, links #8AB8E6, the tag palette inverted, the same yellow focus. The primary is #4970A3, DHCW's #32598A lightened so a filled control is 3:1 on the page. 67 themes.
 - Includes everything listed under 0.12.0, which was not published on its own.
 
 ## 0.12.0 — 2026-12-10 (published under `next`)

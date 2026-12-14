@@ -1,0 +1,571 @@
+{
+  "$extensions": {
+    "com.lilydesignsystem": {
+      "colorScheme": "dark",
+      "order": [
+        "--color-base-100",
+        "--color-base-200",
+        "--color-base-300",
+        "--color-base-content",
+        "--color-primary",
+        "--color-primary-content",
+        "--color-secondary",
+        "--color-secondary-content",
+        "--color-accent",
+        "--color-accent-content",
+        "--color-neutral",
+        "--color-neutral-content",
+        "--color-info",
+        "--color-info-content",
+        "--color-success",
+        "--color-success-content",
+        "--color-warning",
+        "--color-warning-content",
+        "--color-error",
+        "--color-error-content",
+        "--lily-focus-ring",
+        "--lily-focus-text",
+        "--lily-accent-deep",
+        "--lily-primary-hover",
+        "--lily-accent-soft",
+        "--lily-warning-surface",
+        "--lily-action-green",
+        "--lily-link",
+        "--lily-link-active",
+        "--lily-link-visited",
+        "--lily-link-hover",
+        "--lily-support-aqua",
+        "--lily-page-width",
+        "--radius-selector",
+        "--radius-field",
+        "--radius-box",
+        "--size-selector",
+        "--size-field",
+        "--border",
+        "--depth",
+        "--noise",
+        "--space-fluid-gutter",
+        "--space-fluid-section"
+      ]
+    }
+  },
+  "color": {
+    "base-100": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.222,
+          0.043,
+          258.7
+        ]
+      },
+      "$description": "#0E1B2F — the page: DHCW `nhswales-primary-button-shadow`, the darkest navy, as the roadmaps app's dark `--background`."
+    },
+    "base-200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.256,
+          0.052,
+          259.0
+        ]
+      },
+      "$description": "#13233C — cards and menus, a step above the page: the roadmaps app's `--app-dark-surface`."
+    },
+    "base-300": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.191,
+          0.043,
+          257.5
+        ]
+      },
+      "$description": "#071427 — sunken wells, progress tracks and the darkest step: DHCW's page navy #0E1B2F darkened in OKLCH (L 22% to 19%), below the page as in Lily's dark theme. The roadmaps app's muted #1B365D is not used: no primary fill can be 3:1 on it while white on that fill keeps 4.5:1."
+    },
+    "base-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.964,
+          0.004,
+          214.3
+        ]
+      },
+      "$description": "#F0F4F5 — body text: DHCW background grey `nhswales-page-background-grey`, the roadmaps app's dark `--foreground`. 15.6:1 on the page."
+    },
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.539,
+          0.092,
+          255.6
+        ]
+      },
+      "$description": "#4970A3 — DHCW button-hover navy #32598A lightened in OKLCH (L 46% to 54%, same chroma and hue) so a filled control is 3.4:1 on the page (WCAG 1.4.11); the roadmaps app keeps #32598A, 2.4:1. White label 5.1:1."
+    },
+    "primary-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — DHCW `nhswales-exceptional-text-colour`."
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.489,
+          0.161,
+          254.9
+        ]
+      },
+      "$description": "#005EB8 — NHS Blue, the header band and brand chrome, as in the light theme. White 6.4:1."
+    },
+    "secondary-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — white on NHS Blue."
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.638,
+          0.111,
+          85.5
+        ]
+      },
+      "$description": "#AA8630 — DHCW gold, a rail and border colour only: 5.1:1 on the page."
+    },
+    "accent-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.244,
+          0.006,
+          0.6
+        ]
+      },
+      "$description": "#231F20 — NHS Black, for the rare fill with the accent."
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.484,
+          0.037,
+          240.1
+        ]
+      },
+      "$description": "#4C6272 — DHCW secondary slate as a fill; white 6.4:1."
+    },
+    "neutral-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — white on slate."
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.382,
+          0.121,
+          254.0
+        ]
+      },
+      "$description": "#004281 — DHCW notification blue, a fill with white (10.0:1), as the roadmaps app's dark info tag."
+    },
+    "info-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — white on notification blue."
+    },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.478,
+          0.121,
+          154.1
+        ]
+      },
+      "$description": "#00703C — DHCW notification success, a fill with white (6.2:1). Success text on the page mixes it into the body text, as error text does."
+    },
+    "success-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — white on success green."
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.928,
+          0.18,
+          102.5
+        ]
+      },
+      "$description": "#FFEB3B — DHCW warning yellow, the same in both themes."
+    },
+    "warning-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.283,
+          0.019,
+          238.9
+        ]
+      },
+      "$description": "#212B32 — DHCW text primary on the yellow."
+    },
+    "error": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.565,
+          0.209,
+          29.6
+        ]
+      },
+      "$description": "#D5281B — DHCW delete red, the solid destructive fill in both themes (the roadmaps app's `--destructive-fill`). White 5.1:1."
+    },
+    "error-content": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "#FFFFFF — white on delete red."
+    }
+  },
+  "lily": {
+    "focus-ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.928,
+          0.18,
+          102.5
+        ]
+      },
+      "$description": "#FFEB3B — DHCW focus yellow. Kept from the light theme: on navy the yellow is the part that contrasts (14.1:1 on the page)."
+    },
+    "focus-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.283,
+          0.019,
+          238.9
+        ]
+      },
+      "$description": "#212B32 — DHCW focus text, the text in a focus block and the bar under it."
+    },
+    "accent-deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.393,
+          0.064,
+          86.1
+        ]
+      },
+      "$description": "#554318 — DHCW dark gold, behind small white text where the bright gold cannot carry it."
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.459,
+          0.092,
+          255.0
+        ]
+      },
+      "$description": "#32598A — DHCW `nhsw-colour-button-primary-hover`. On navy a hovered button darkens, as in the roadmaps app, where the light theme lightens. White 7.2:1."
+    },
+    "accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.828,
+          0.122,
+          75.2
+        ]
+      },
+      "$description": "#F5BB66 — DHCW exceptional button, a warm gold fill with dark text."
+    },
+    "warning-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.393,
+          0.071,
+          102.8
+        ]
+      },
+      "$description": "#4D4712 — the warning panel: DHCW yellow tag ink, the roadmaps app's dark warning background. Body text 8.5:1 on it."
+    },
+    "action-green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.522,
+          0.141,
+          150.8
+        ]
+      },
+      "$description": "#007F3B — DHCW action-link green, kept: 3.4:1 on the page, enough for the chevron (WCAG 1.4.11)."
+    },
+    "link": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.767,
+          0.083,
+          248.9
+        ]
+      },
+      "$description": "#8AB8E6 — DHCW link blue lightened to read on navy: the roadmaps app's `--app-dark-link`. 8.3:1 on the page."
+    },
+    "link-active": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.895,
+          0.032,
+          246.7
+        ]
+      },
+      "$description": "#CCDFF1 — DHCW blue tag tint, for a pressed link."
+    },
+    "link-visited": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.86,
+          0.033,
+          305.3
+        ]
+      },
+      "$description": "#D6CCE3 — DHCW purple tag tint, the light counterpart of visited #330072."
+    },
+    "link-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.895,
+          0.037,
+          342.5
+        ]
+      },
+      "$description": "#EFD3E3 — DHCW pink tag tint, the roadmaps app's dark `--link-hover`, the light counterpart of hover #7C2855."
+    },
+    "support-aqua": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.647,
+          0.113,
+          186.4
+        ]
+      },
+      "$description": "#00A499 — NHS Aqua Green, decorative fills and chart series only."
+    },
+    "page-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 60.0,
+        "unit": "rem"
+      },
+      "$description": "960px — `$nhsw-page-width`. The DHCW measure. Narrower than the 1200px this theme's chart-escape width assumes, because DHCW targets a single reading column rather than a dashboard."
+    }
+  },
+  "radius": {
+    "selector": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "----------------------------------------------------------- --------- * Geometry * * NHS digital surfaces are restrained: small radii, single-pixel * borders, no drop shadows, no surface noise. This matches the NHS * digital service manual examples and keeps the theme professional / * institutional rather than consumer-product. * * Selector radius is 0.25rem here (the England theme uses 0rem). The * slightly softer corner on checkbox / radio surfaces nudges the NHS * Wales theme toward a marginally warmer feel — consistent with the * aqua-green accent shift above — without departing from NHS norms. * ----------------------- -------------------------------------------"
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "box": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "size": {
+    "selector": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    }
+  },
+  "border": {
+    "border": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.0,
+        "unit": "px"
+      }
+    }
+  },
+  "depth": {
+    "depth": {
+      "$type": "number",
+      "$value": 0.0
+    }
+  },
+  "noise": {
+    "noise": {
+      "$type": "number",
+      "$value": 0.0
+    }
+  },
+  "space": {
+    "fluid-gutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.0,
+        "unit": "rem"
+      },
+      "$description": "Fluid inline gutter for page containers and the main region: grows with the viewport from a 1rem floor to a 2rem ceiling. Spacing only, never text.",
+      "$extensions": {
+        "com.lilydesignsystem": {
+          "fluid": {
+            "floor": {
+              "value": 1.0,
+              "unit": "rem"
+            },
+            "base": {
+              "value": 0.5,
+              "unit": "rem"
+            },
+            "grow": {
+              "value": 2.0,
+              "unit": "vw"
+            },
+            "ceiling": {
+              "value": 2.0,
+              "unit": "rem"
+            }
+          }
+        }
+      }
+    },
+    "fluid-section": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.0,
+        "unit": "rem"
+      },
+      "$description": "Fluid gap between sections (stacks and grids): grows with the viewport from a 1rem floor to a 2rem ceiling. Spacing only, never text.",
+      "$extensions": {
+        "com.lilydesignsystem": {
+          "fluid": {
+            "floor": {
+              "value": 1.0,
+              "unit": "rem"
+            },
+            "base": {
+              "value": 0.75,
+              "unit": "rem"
+            },
+            "grow": {
+              "value": 1.0,
+              "unit": "vw"
+            },
+            "ceiling": {
+              "value": 2.0,
+              "unit": "rem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

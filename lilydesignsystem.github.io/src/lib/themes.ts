@@ -58,9 +58,10 @@ const THEME_SLUGS: string[] = [
     "united-kingdom-national-health-service-england-for-practitioners",
     "united-kingdom-national-health-service-scotland-for-patients",
     "united-kingdom-national-health-service-scotland-for-practitioners",
-    "united-kingdom-national-health-service-wales-dhcw-design-system",
     "united-kingdom-national-health-service-wales-for-patients",
     "united-kingdom-national-health-service-wales-for-practitioners",
+    "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
     "notion",
     "salesforce",
     "sap-fiori",
@@ -90,7 +91,8 @@ export const THEME_LABELS: Record<string, string> = {
         "NHS Scotland (practitioners)",
     "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)",
     "united-kingdom-national-health-service-wales-for-practitioners": "NHS Wales (practitioners)",
-    "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales (DHCW)",
+    "united-kingdom-national-health-service-wales-dhcw-design-system-dark": "NHS Wales DHCW Dark",
+    "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales DHCW Light",
     "united-states-web-design-system": "U.S. Web Design System",
 };
 

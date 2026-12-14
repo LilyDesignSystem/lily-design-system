@@ -302,6 +302,11 @@
             "$ref": "united-kingdom-national-health-service-wales-dhcw-design-system.json"
           }
         ],
+        "united-kingdom-national-health-service-wales-dhcw-design-system-dark": [
+          {
+            "$ref": "united-kingdom-national-health-service-wales-dhcw-design-system-dark.json"
+          }
+        ],
         "united-kingdom-national-health-service-wales-for-patients": [
           {
             "$ref": "united-kingdom-national-health-service-wales-for-patients.json"
@@ -372,7 +377,8 @@
               "luxury",
               "night",
               "sunset",
-              "synthwave"
+              "synthwave",
+              "united-kingdom-national-health-service-wales-dhcw-design-system-dark"
             ],
             "light": [
               "acid",

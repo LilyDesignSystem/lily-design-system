@@ -21,7 +21,7 @@
     import type { Props as LinkPickerProps, LinkItem } from "@lilydesignsystem/svelte-link-picker";
 
     /**
-     * All 66 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name
+     * All 67 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name
      * shown (`DEFAULT_THEME_LABELS`, else the title-cased slug), so "IBM Carbon" sorts under I and "NHS England
      * (patients)" under N. Generic and company or public-sector themes are not grouped apart (spec/theme-picker, "Order
      * of themes"). The theme picker sorts its options the same way whatever order it is given.
@@ -74,9 +74,10 @@
         "united-kingdom-national-health-service-england-for-practitioners",
         "united-kingdom-national-health-service-scotland-for-patients",
         "united-kingdom-national-health-service-scotland-for-practitioners",
-        "united-kingdom-national-health-service-wales-dhcw-design-system",
         "united-kingdom-national-health-service-wales-for-patients",
         "united-kingdom-national-health-service-wales-for-practitioners",
+        "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+        "united-kingdom-national-health-service-wales-dhcw-design-system",
         "night",
         "nord",
         "notion",
@@ -121,7 +122,9 @@
         "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)",
         "united-kingdom-national-health-service-wales-for-practitioners":
             "NHS Wales (practitioners)",
-        "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales (DHCW)",
+        "united-kingdom-national-health-service-wales-dhcw-design-system-dark":
+            "NHS Wales DHCW Dark",
+        "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales DHCW Light",
         "united-states-web-design-system": "U.S. Web Design System",
     };
 

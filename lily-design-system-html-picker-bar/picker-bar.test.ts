@@ -68,8 +68,8 @@ afterEach(() => {
 });
 
 describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
-    test("has all 66 Lily reference theme slugs", () => {
-        expect(DEFAULT_THEMES).toHaveLength(66);
+    test("has all 67 Lily reference theme slugs", () => {
+        expect(DEFAULT_THEMES).toHaveLength(67);
     });
 
     const labelOf = (slug: string) =>
@@ -79,8 +79,8 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
             .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
             .join(" ");
 
-    test("lists all 66 themes in one list, alphabetically by the name shown", () => {
-        expect(new Set(DEFAULT_THEMES).size).toBe(66);
+    test("lists all 67 themes in one list, alphabetically by the name shown", () => {
+        expect(new Set(DEFAULT_THEMES).size).toBe(67);
         const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
         const names = DEFAULT_THEMES.map(labelOf);
         expect(names).toEqual([...names].sort((a, b) => collator.compare(a, b)));
@@ -103,11 +103,11 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
         const shown = [...el.querySelectorAll("li.theme-picker-option")].map((o) =>
             o.textContent?.trim(),
         );
-        expect(shown).toHaveLength(66);
+        expect(shown).toHaveLength(67);
         expect(shown[0]).toBe("Abyss");
         expect(shown[2]).toBe("Adobe Spectrum");
         expect(shown[34]).toBe("IBM Carbon");
-        expect(shown[65]).toBe("Wireframe");
+        expect(shown[66]).toBe("Wireframe");
         el.remove();
     });
 

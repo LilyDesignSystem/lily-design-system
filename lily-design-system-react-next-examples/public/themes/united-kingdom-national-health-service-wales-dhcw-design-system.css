@@ -1,6 +1,6 @@
 /* ============================================================================
  * Theme: united-kingdom-national-health-service-wales-dhcw-design-system
- * Brand: NHS Wales (DHCW) / GIG Cymru — the DHCW Design System
+ * Brand: NHS Wales DHCW Light / GIG Cymru — the DHCW Design System
  * Format: Lily standalone theme
  *
  * Upstream tracked: DHCW Design System dhcw-design-system@1.8.0 (commit 3f71fd1, 2026-12-11; read 2026-12-14).
@@ -53,7 +53,10 @@
  * Not included: DHCW's dark palette (`colours.dark.tokens.json`). DHCW marks
  * it a placeholder, "not yet agreed with the User Centred Design community or
  * tested with users", so this theme does not adopt it. Re-check when DHCW
- * publishes an agreed dark mode.
+ * publishes an agreed dark mode. For a dark page, use the companion theme
+ * `united-kingdom-national-health-service-wales-dhcw-design-system-dark`
+ * ("NHS Wales DHCW Dark"), which follows the dark theme of DHCW's own
+ * roadmaps app.
  *
  * Accessibility (against #FFFFFF unless stated)
  *   - Body text #212B32: 14.4:1. Secondary text #4C6272: 6.4:1.

@@ -6,7 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## 0.9.0 — 2026-12-14
 
-- **Added:** `PickerBar.DefaultThemes` has 66 entries: it gains "NHS Wales (DHCW)" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, sorted with the rest by the name shown.
+- **Added:** `PickerBar.DefaultThemes` has 67 entries: it gains "NHS Wales DHCW Light" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, and "NHS Wales DHCW Dark" (`united-kingdom-national-health-service-wales-dhcw-design-system-dark`), its dark companion from the dark theme of DHCW's roadmaps app, sorted with the rest by the name shown.
 
 ## 0.8.0 — 2026-11-24
 

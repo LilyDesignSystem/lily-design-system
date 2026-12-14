@@ -142,7 +142,7 @@ outside any bar. See §3.3.
 
 ### 5.1 `DEFAULT_THEMES`
 
-Every Lily reference theme slug (`themes/` at the repo root, 65), in one
+Every Lily reference theme slug (`themes/` at the repo root, 67), in one
 list sorted alphabetically by the name a person sees, so "IBM Carbon"
 sorts under I, "NHS England (patients)" under N and "GOV.UK Design
 System" under G. Generic themes and those that follow a company's or a

@@ -50,7 +50,7 @@ public sealed record PickerBarLabels
 public partial class PickerBar : ComponentBase
 {
     /// <summary>
-    /// All 66 Lily reference theme slugs (see <c>themes/</c> at the repo
+    /// All 67 Lily reference theme slugs (see <c>themes/</c> at the repo
     /// root), in one list sorted alphabetically by the name shown
     /// (<see cref="DefaultThemeLabels"/>, else the title-cased slug), so "IBM
     /// Carbon" sorts under I and "NHS England (patients)" under N. Generic and
@@ -107,9 +107,10 @@ public partial class PickerBar : ComponentBase
         "united-kingdom-national-health-service-england-for-practitioners",
         "united-kingdom-national-health-service-scotland-for-patients",
         "united-kingdom-national-health-service-scotland-for-practitioners",
-        "united-kingdom-national-health-service-wales-dhcw-design-system",
         "united-kingdom-national-health-service-wales-for-patients",
         "united-kingdom-national-health-service-wales-for-practitioners",
+        "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+        "united-kingdom-national-health-service-wales-dhcw-design-system",
         "night",
         "nord",
         "notion",
@@ -153,7 +154,8 @@ public partial class PickerBar : ComponentBase
             ["united-kingdom-national-health-service-scotland-for-practitioners"] = "NHS Scotland (practitioners)",
             ["united-kingdom-national-health-service-wales-for-patients"] = "NHS Wales (patients)",
             ["united-kingdom-national-health-service-wales-for-practitioners"] = "NHS Wales (practitioners)",
-            ["united-kingdom-national-health-service-wales-dhcw-design-system"] = "NHS Wales (DHCW)",
+            ["united-kingdom-national-health-service-wales-dhcw-design-system-dark"] = "NHS Wales DHCW Dark",
+            ["united-kingdom-national-health-service-wales-dhcw-design-system"] = "NHS Wales DHCW Light",
             ["united-states-web-design-system"] = "U.S. Web Design System",
         };
 

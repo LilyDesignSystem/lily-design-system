@@ -279,7 +279,7 @@ Every component has a card image, `assets/images/components/{slug}/{slug}@600x40
   `::after` covers the card so the whole card is one target.
 
 The form follows DaisyUI's component images (abstract shapes on gray). DHCW's previews are screenshots of one theme, which
-Lily cannot use: it is headless, and a screenshot would show one of 66 themes and English text.
+Lily cannot use: it is headless, and a screenshot would show one of 67 themes and English text.
 
 ## Acceptance criteria
 
