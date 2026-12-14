@@ -4016,7 +4016,7 @@ Contract: [spec/components](spec/components/index.md#card-images).
       `/assets/images/components/alert/alert@600x400.svg` returns 200.
 - [ ] **P78-T4 A national identifier image per country or kind.** Replace the shared image: at least one per kind (health,
       tax, passport, identity card), with an `-input` and a `-view` form. Verify: `--check` then requires them unique.
-- [ ] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
+- [x] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
       `assets/` tree. Verify: each app's components-index test.
       Progress 2026-12-14 (SvelteKit): `bin/generate-component-images` also writes the tree to
       `lily-design-system-svelte-sveltekit-examples/static/assets/images/components/` (its `--check` covers the copy), and
