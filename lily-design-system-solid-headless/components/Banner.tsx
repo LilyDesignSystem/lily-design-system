@@ -66,6 +66,12 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface BannerProps {
     class?: string;
+    /** Accessible name for the region, via aria-label; a region with no name is not a landmark. */
+    label?: string;
+    /** aria-live politeness: "polite" (default) waits for a pause, "assertive" interrupts, "off" is silent. */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Banner variant for semantic meaning */
     type?: "info" | "success" | "warning" | "error";
     /** Whether the banner can be dismissed */
@@ -81,10 +87,21 @@ export interface BannerProps {
 
 export default function Banner(props: BannerProps) {
     const p = withDefaults(
-        { class: "" as const, type: "info" as const, dismissible: false },
+        { class: "" as const, live: "polite" as const, type: "info" as const, dismissible: false },
         props,
     );
-    const restProps = omit(p, "class", "type", "dismissible", "onClose", "closeLabel", "children");
+    const restProps = omit(
+        p,
+        "class",
+        "atomic",
+        "label",
+        "live",
+        "type",
+        "dismissible",
+        "onClose",
+        "closeLabel",
+        "children",
+    );
     const [visible, setVisible] = createSignal(true);
 
     function dismiss() {
@@ -99,7 +116,9 @@ export default function Banner(props: BannerProps) {
                     <div
                         class={`banner ${p.class}`}
                         role="region"
-                        aria-live="polite"
+                        aria-live={p.live}
+                        aria-atomic={attr(p.atomic)}
+                        aria-label={attr(p.label)}
                         data-type={attr(p.type)}
                         {...restProps}
                     >

@@ -22,7 +22,7 @@ import { warnMissingName } from "./dev-warning";
             <div
                 class="medical-banner {{ className() }}"
                 role="region"
-                aria-live="polite"
+                [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
                 [attr.aria-label]="label() || null"
                 [attr.data-type]="type()"
                 data-context="medical"
@@ -36,6 +36,10 @@ import { warnMissingName } from "./dev-warning";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MedicalBanner implements OnInit {
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     private readonly lilyHost = inject(ElementRef);
 
     readonly label = input<string>("");

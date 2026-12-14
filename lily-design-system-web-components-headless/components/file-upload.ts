@@ -22,6 +22,7 @@
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 /** The files a drop carries: all of them with `multiple`, else the first. */
 function droppedFiles(files: FileList, multiple: boolean): FileList {
@@ -41,10 +42,12 @@ export class FileUpload extends HTMLElement {
 
     // A change to label, disabled, accept, multiple, drop-zone or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "disabled", "accept", "multiple", "drop-zone", "class"];
+        return ["atomic", "live", "label", "disabled", "accept", "multiple", "drop-zone", "class"];
     }
 
     attributeChangedCallback(): void {
+        const liveRegion = this.#status;
+        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
         const button = this.#button;
         const input = this.#input;
         if (!this.#built || !button || !input) return;
@@ -87,7 +90,7 @@ export class FileUpload extends HTMLElement {
         this.#input = input;
 
         const status = document.createElement("span");
-        status.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, status, "polite");
         status.setAttribute("data-file-count", "0");
         this.#status = status;
 

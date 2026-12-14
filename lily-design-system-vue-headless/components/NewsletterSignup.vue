@@ -24,7 +24,7 @@
 //
 // Accessibility:
 //   - Form has aria-label
-//   - Success message uses role="status" + aria-live="polite"
+//   - Success message uses role="status" + :aria-live="live"
 //   - Error message uses role="alert"
 //   - Both messages are conditionally hidden via the `hidden` attribute
 //
@@ -38,6 +38,10 @@
 
 withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** aria-label for the form (REQUIRED). */
         label: string;
         /** Visible heading. */
@@ -58,6 +62,8 @@ withDefaults(
         errorMessage?: string;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         heading: undefined,
         description: undefined,
         emailPlaceholder: undefined,
@@ -116,7 +122,8 @@ defineEmits<{
         <p
             class="newsletter-signup-success"
             role="status"
-            aria-live="polite"
+            :aria-live="live"
+            :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
             :hidden="state !== 'success'"
         >
             {{ successMessage }}

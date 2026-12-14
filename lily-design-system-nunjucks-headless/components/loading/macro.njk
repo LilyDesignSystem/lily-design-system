@@ -32,7 +32,8 @@
 <div
   class="loading{% if p.classes %} {{ p.classes }}{% endif %}"
   role="status"
-  {%- if p.polite or p.polite is not defined %} aria-live="polite"{% endif %}
+  {%- if p.live %} aria-live="{{ p.live }}"{% elif p.polite or p.polite is not defined %} aria-live="polite"{% endif %}
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   aria-busy="true"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}

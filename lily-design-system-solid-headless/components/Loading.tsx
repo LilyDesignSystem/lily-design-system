@@ -21,8 +21,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { attr } from "./attr";
 export interface LoadingProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Optional accessible label set on aria-label. */
     label?: string;
     /** Component content. */
@@ -31,13 +36,14 @@ export interface LoadingProps {
 }
 
 export default function Loading(props: LoadingProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "label", "children");
+    const p = withDefaults({ class: "" as const, live: "polite" as const }, props);
+    const restProps = omit(p, "class", "atomic", "live", "label", "children");
     return (
         <div
             class={`loading ${p.class}`}
             role="status"
-            aria-live="polite"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             aria-label={p.label}
             {...restProps}
         >

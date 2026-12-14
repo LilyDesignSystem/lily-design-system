@@ -22,6 +22,8 @@ The component renders a `<div role="status" aria-live="polite" aria-atomic="true
 | `streaming`    | boolean           | `false` | True while chunks are still arriving |
 | `children`     | slot              | —       | The text so far                      |
 | `...restProps` | HTML attributes   | —       | Spread onto the root `<div>`         |
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (default: `true`) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed
 
 ## Usage
 

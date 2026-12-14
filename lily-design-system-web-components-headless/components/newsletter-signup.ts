@@ -28,6 +28,8 @@
 import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
+    "atomic",
+    "live",
     "label",
     "heading",
     "description",
@@ -38,6 +40,7 @@ const HANDLED = new Set([
     "success-message",
     "error-message",
 ]);
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class NewsletterSignup extends HTMLElement {
     #form: HTMLFormElement | null = null;
@@ -47,7 +50,7 @@ export class NewsletterSignup extends HTMLElement {
     #error: HTMLParagraphElement | null = null;
 
     static get observedAttributes(): string[] {
-        return ["state"];
+        return ["atomic", "live", "state"];
     }
 
     connectedCallback(): void {
@@ -99,7 +102,7 @@ export class NewsletterSignup extends HTMLElement {
         const success = document.createElement("p");
         success.className = "newsletter-signup-success";
         success.setAttribute("role", "status");
-        success.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, success, "polite");
         success.textContent = this.getAttribute("success-message") ?? "";
         form.appendChild(success);
 
@@ -120,6 +123,8 @@ export class NewsletterSignup extends HTMLElement {
     }
 
     attributeChangedCallback(name: string): void {
+        const liveRegion = this.querySelector(".newsletter-signup-success");
+        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
         if (name === "state" && this.#form) this.#applyState();
     }
 

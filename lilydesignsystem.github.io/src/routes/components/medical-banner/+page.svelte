@@ -99,6 +99,8 @@
       <li><code>dismissible</code>: boolean (default: <code>false</code>) -- whether the banner can be dismissed</li>
       <li><code>onclose</code>: <code>() =&gt; void</code> (optional) -- callback invoked when the banner is dismissed</li>
       <li><code>closeLabel</code>: string (optional) -- accessible label for the dismiss button via <code>aria-label</code></li>
+      <li><code>live</code>: <code>"polite"</code> | <code>"assertive"</code> | <code>"off"</code> (default: <code>"polite"</code>) -- the live region's <code>aria-live</code>: <code>"assertive"</code> interrupts the screen reader, for a message the user must hear at once; <code>"off"</code> announces nothing</li>
+      <li><code>atomic</code>: boolean (optional) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed; left out by default</li>
       <li><code>children</code>: slot (required) -- the banner content</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the root <code>&lt;div&gt;</code> element</li>
       <li>Closing (<code>dismissible</code>, default false): the dismiss button hides the banner and calls <code>onclose</code>; without it nothing closes.</li>

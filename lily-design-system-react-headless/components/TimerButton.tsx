@@ -4,7 +4,7 @@
 // "auto-confirm in 5 seconds" or "session continuing in 30 seconds"
 // flows where the user can click to act immediately or let the timer
 // expire to act for them. The component announces the countdown via an
-// aria-live="polite" region and exposes the remaining seconds via the
+// aria-live={live} region and exposes the remaining seconds via the
 // `remainingSeconds` value passed back to the consumer's render callback.
 //
 // Props:
@@ -21,7 +21,7 @@
 // Accessibility:
 //   - Native <button> semantics
 //   - aria-label describes the action
-//   - aria-live="polite" announces countdown updates without interruption
+//   - aria-live={live} announces countdown updates without interruption
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
@@ -32,6 +32,10 @@ import { warnMissingName } from "./dev-warning";
 
 export interface TimerButtonProps {
     className?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label describing the action. */
     label: string;
     /** Countdown duration in seconds. */
@@ -47,6 +51,8 @@ export interface TimerButtonProps {
 
 export default function TimerButton({
     className = "",
+    live = "polite",
+    atomic = undefined,
     label,
     duration,
     onClick = undefined,
@@ -85,7 +91,8 @@ export default function TimerButton({
             type="button"
             className={`timer-button ${className}`}
             aria-label={label}
-            aria-live="polite"
+            aria-live={live}
+            aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
             data-remaining-seconds={remainingSeconds}
             disabled={disabled}
             onClick={handleClick}

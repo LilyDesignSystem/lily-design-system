@@ -4,7 +4,7 @@
 // "auto-confirm in 5 seconds" or "session continuing in 30 seconds"
 // flows where the user can click to act immediately or let the timer
 // expire to act for them. The component announces the countdown via an
-// aria-live="polite" region and exposes the remaining seconds via the
+// aria-live={p.live} region and exposes the remaining seconds via the
 // `remainingSeconds` value passed back to the consumer's render callback.
 //
 // Props:
@@ -21,7 +21,7 @@
 // Accessibility:
 //   - Native <button> semantics
 //   - aria-label describes the action
-//   - aria-live="polite" announces countdown updates without interruption
+//   - aria-live={p.live} announces countdown updates without interruption
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
@@ -35,6 +35,10 @@ import { warnMissingName } from "./dev-warning";
 
 export interface TimerButtonProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label describing the action. */
     label: string;
     /** Countdown duration in seconds. */
@@ -49,8 +53,18 @@ export interface TimerButtonProps {
 }
 
 export default function TimerButton(props: TimerButtonProps) {
-    const p = withDefaults({ class: "" as const, disabled: false }, props);
-    const restProps = omit(p, "class", "label", "duration", "onClick", "disabled", "children");
+    const p = withDefaults({ class: "" as const, live: "polite" as const, disabled: false }, props);
+    const restProps = omit(
+        p,
+        "class",
+        "atomic",
+        "live",
+        "label",
+        "duration",
+        "onClick",
+        "disabled",
+        "children",
+    );
     warnMissingName("TimerButton", p.label, p["aria-label"], p["aria-labelledby"]);
     const [remainingSeconds, setRemainingSeconds] = createSignal(untrack(() => p.duration));
     const firedRef = { current: false };
@@ -86,7 +100,8 @@ export default function TimerButton(props: TimerButtonProps) {
             type="button"
             class={`timer-button ${p.class}`}
             aria-label={p.label}
-            aria-live="polite"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             data-remaining-seconds={attr(remainingSeconds())}
             disabled={p.disabled}
             onClick={handleClick}

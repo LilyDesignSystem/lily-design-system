@@ -12,10 +12,11 @@
 //   - components/loading/index.md (canonical contract)
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class Loading extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label"];
+        return ["atomic", "live", "label"];
     }
 
     #built = false;
@@ -25,12 +26,13 @@ export class Loading extends HTMLElement {
             this.#built = true;
             applySelfClassName(this, "loading");
             this.setAttribute("role", "status");
-            this.setAttribute("aria-live", "polite");
+            applyLiveRegion(this, this, "polite");
         }
         this.#sync();
     }
 
     attributeChangedCallback(): void {
+        if (this.#built) applyLiveRegion(this, this, "polite");
         this.#sync();
     }
 

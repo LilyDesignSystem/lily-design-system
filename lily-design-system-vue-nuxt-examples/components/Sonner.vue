@@ -3,7 +3,7 @@
 //
 // A headless toast notification region that provides a designated area where
 // brief, non-intrusive messages appear to inform users of events, confirmations,
-// or status updates. Renders a <div> with role="region" and aria-live="polite"
+// or status updates. Renders a <div> with role="region" and :aria-live="live"
 // so screen readers announce new notifications without interrupting current output.
 // Used for success confirmations, error alerts, progress updates, and system messages.
 //
@@ -35,7 +35,7 @@
 // Accessibility:
 //   - role="region" defines the notification area as a named landmark
 //   - aria-label identifies the notification area
-//   - aria-live="polite" ensures new content is announced after current screen reader output
+//   - :aria-live="live" ensures new content is announced after current screen reader output
 //
 // Internationalization:
 //   - The label prop externalizes the region name for localization
@@ -50,9 +50,19 @@
 //   - WAI-ARIA Live Regions: https://www.w3.org/TR/wai-aria-1.2/#aria-live
 //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
-defineProps<{
-    label: string;
-}>();
+withDefaults(
+    defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
+        label: string;
+    }>(),
+    {
+        atomic: undefined,
+        live: "polite",
+    },
+);
 </script>
 
 <template>
@@ -61,7 +71,8 @@ defineProps<{
         class="sonner"
         role="region"
         :aria-label="label"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
     >
         <slot />
     </div>

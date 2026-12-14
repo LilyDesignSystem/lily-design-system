@@ -36,11 +36,15 @@
         <input class="newsletter-signup-input" type="email" disabled="@IsSubmitting" placeholder="@EmailPlaceholder" @bind:get="Email" @bind:set="SetEmailAsync" @bind:event="oninput" />
     </label>
     <button class="newsletter-signup-submit" type="submit" disabled="@IsSubmitting">@SubmitLabel</button>
-    <p class="newsletter-signup-success" role="status" aria-live="polite" hidden="@(State != "success")">@SuccessMessage</p>
+    <p class="newsletter-signup-success" role="status" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" hidden="@(State != "success")">@SuccessMessage</p>
     <p class="newsletter-signup-error" role="alert" hidden="@(State != "error")">@ErrorMessage</p>
 </form>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public string? Heading { get; set; }
     [Parameter] public string? Description { get; set; }

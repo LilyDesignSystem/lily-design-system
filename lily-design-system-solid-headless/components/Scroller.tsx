@@ -21,7 +21,7 @@
 //
 // Accessibility:
 //   - aria-label on the wrapper (when label provided)
-//   - aria-live="polite" on the background so screen readers are notified
+//   - aria-live={p.live} on the background so screen readers are notified
 //     when the background visualisation changes
 //
 // Claude rules:
@@ -32,9 +32,14 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import ScrollerBase from "./ScrollerBase";
+import { attr } from "./attr";
 
 export interface ScrollerProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label for the scroller region. */
     label?: string;
     /** Step trigger position in the viewport (0..1). */
@@ -51,10 +56,12 @@ export interface ScrollerProps {
 }
 
 export default function Scroller(props: ScrollerProps) {
-    const p = withDefaults({ class: "" as const, offset: 0.5 }, props);
+    const p = withDefaults({ class: "" as const, live: "polite" as const, offset: 0.5 }, props);
     const restProps = omit(
         p,
         "class",
+        "atomic",
+        "live",
         "label",
         "offset",
         "onIndexChange",
@@ -71,7 +78,8 @@ export default function Scroller(props: ScrollerProps) {
         >
             <div
                 class="scroller-background"
-                aria-live="polite"
+                aria-live={p.live}
+                aria-atomic={attr(p.atomic)}
             >
                 {p.background}
             </div>

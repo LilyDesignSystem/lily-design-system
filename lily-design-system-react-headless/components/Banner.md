@@ -18,6 +18,8 @@ Banners may be persistent or dismissible, depending on the message's importance.
 
 ## Props
 
+- `label`: string (optional) -- accessible name for the region via `aria-label`; a region with no name is not exposed as a landmark
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `type`: `"info"` | `"success"` | `"warning"` | `"error"` (default: `"info"`) -- banner variant for semantic meaning, exposed as `data-type`
 - `dismissible`: boolean (default: `false`) -- whether the banner can be dismissed
 - `onclose`: `() => void` (optional) -- callback invoked when the banner is dismissed

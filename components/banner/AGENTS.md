@@ -26,7 +26,8 @@
 ## ARIA
 
 - `role="region"` -- establishes the banner as a landmark region for assistive technology navigation
-- `aria-live="polite"` -- ensures screen readers announce banner content without interrupting the current reading
+- `aria-live={live}` (default `"polite"`) -- ensures screen readers announce banner content without interrupting the current reading
+- `aria-label={label}` -- names the region, so it is listed as a landmark
 - `aria-label={closeLabel}` -- provides the accessible name for the dismiss button when present
 
 ## Keyboard
@@ -36,10 +37,13 @@
 
 ## Props
 
+- `label`: string (optional) -- accessible name for the region via `aria-label`; a region with no name is not exposed as a landmark
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `type`: `"info"` | `"success"` | `"warning"` | `"error"` (default: `"info"`) -- banner variant for semantic meaning, exposed as `data-type`
 - `dismissible`: boolean (default: `false`) -- whether the banner can be dismissed
 - `onclose`: `() => void` (optional) -- callback invoked when the banner is dismissed
 - `closeLabel`: string (optional) -- accessible label for the dismiss button via `aria-label`
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- the banner content
 - `...restProps`: any additional HTML attributes spread onto the root `<div>` element
 - Closing (`dismissible`, default false): the dismiss button hides the banner and calls `onclose`; without it nothing closes.

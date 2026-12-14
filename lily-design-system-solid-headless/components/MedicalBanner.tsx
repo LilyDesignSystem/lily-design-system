@@ -2,7 +2,7 @@
 //
 // A headless medical banner for displaying prominent medical information
 // messages at the top of a page. Renders as a <div role="region"> with
-// aria-live="polite", data-type for variants, and data-context="medical".
+// aria-live={p.live}, data-type for variants, and data-context="medical".
 // Supports optional dismiss functionality.
 //
 // Props:
@@ -24,7 +24,7 @@
 //
 // Accessibility:
 //   - role="region" for landmark identification
-//   - aria-live="polite" for announcing content changes
+//   - aria-live={p.live} for announcing content changes
 //   - data-context="medical" for medical context
 //
 // Claude rules:
@@ -38,6 +38,10 @@ import { warnMissingName } from "./dev-warning";
 
 export interface MedicalBannerProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible name for the banner */
     label: string;
     /** Banner variant for semantic meaning */
@@ -55,12 +59,14 @@ export interface MedicalBannerProps {
 
 export default function MedicalBanner(props: MedicalBannerProps) {
     const p = withDefaults(
-        { class: "" as const, type: "info" as const, dismissible: false },
+        { class: "" as const, live: "polite" as const, type: "info" as const, dismissible: false },
         props,
     );
     const restProps = omit(
         p,
         "class",
+        "atomic",
+        "live",
         "label",
         "type",
         "dismissible",
@@ -83,7 +89,8 @@ export default function MedicalBanner(props: MedicalBannerProps) {
                     <div
                         class={`medical-banner ${p.class}`}
                         role="region"
-                        aria-live="polite"
+                        aria-live={p.live}
+                        aria-atomic={attr(p.atomic)}
                         aria-label={p.label}
                         data-type={attr(p.type)}
                         data-context="medical"

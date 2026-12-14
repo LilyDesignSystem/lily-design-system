@@ -16,6 +16,27 @@ function render(html: string): HTMLElement {
 }
 
 describe("Banner", () => {
+    test("live sets aria-live, polite by default and when removed", async () => {
+        const host = render('<lily-banner live="assertive">Now</lily-banner>');
+
+        expect(host.getAttribute("aria-live")).toBe("assertive");
+        host.removeAttribute("live");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(host.getAttribute("aria-live")).toBe("polite");
+    });
+
+    test("label names the region; changing or removing it is shown", async () => {
+        const host = render('<lily-banner label="Service update">Planned work</lily-banner>');
+
+        expect(host.getAttribute("aria-label")).toBe("Service update");
+        host.setAttribute("label", "Diweddariad i'r gwasanaeth");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(host.getAttribute("aria-label")).toBe("Diweddariad i'r gwasanaeth");
+        host.removeAttribute("label");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(host.hasAttribute("aria-label")).toBe(false);
+    });
+
     test("the custom element itself is the landmark region (self-is-the-wrapper)", () => {
         const host = render("<lily-banner>New version available.</lily-banner>");
 

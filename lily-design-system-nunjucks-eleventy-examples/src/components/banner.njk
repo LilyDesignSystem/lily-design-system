@@ -29,7 +29,10 @@ description: a prominent message bar across the top of a page
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
 <pre tabindex="0"><code>{% raw %}&lt;!-- Information banner for a service-wide delay --&gt;
-&lt;Banner type="info"&gt;
+&lt;Banner
+  type="info"
+  label="Service update"
+&gt;
   &lt;p&gt;
     You have 7 days left to send your application. &lt;a href="/applications"&gt;View application&lt;/a&gt;.
   &lt;/p&gt;

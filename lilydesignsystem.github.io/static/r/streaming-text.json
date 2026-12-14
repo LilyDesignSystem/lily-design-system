@@ -19,6 +19,8 @@
     "`class`: string (default: `\"\"`) -- appended to the base class",
     "`label`: string (optional) -- accessible name",
     "`streaming`: boolean (default: `false`) -- true while chunks are still arriving",
+    "`live`: `\"polite\"` | `\"assertive\"` | `\"off\"` (default: `\"polite\"`) -- the live region's `aria-live`: `\"assertive\"` interrupts the screen reader, for a message the user must hear at once; `\"off\"` announces nothing",
+    "`atomic`: boolean (default: `true`) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed",
     "`children`: slot -- the text so far",
     "`...restProps`: HTML attributes -- spread onto the root `<div>`"
   ],

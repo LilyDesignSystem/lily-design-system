@@ -31,7 +31,7 @@
 //
 // Accessibility:
 //   - aria-label on the button provides the accessible name
-//   - aria-live="polite" on the status span announces file count changes
+//   - :aria-live="live" on the status span announces file count changes
 //   - data-file-count attribute for consumer CSS or testing
 //   - Hidden file input is triggered via button click
 //
@@ -51,6 +51,10 @@ import { ref } from "vue";
 
 const props = withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label for the button. */
         label: string;
         /** Accepted file types. */
@@ -67,6 +71,8 @@ const props = withDefaults(
         dropZone?: boolean;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         dropZone: false,
         accept: undefined,
         multiple: false,
@@ -143,7 +149,8 @@ function handleChange(event: Event) {
             @change="handleChange"
         />
         <span
-            aria-live="polite"
+            :aria-live="live"
+            :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
             :data-file-count="fileCount"
         >
             <template v-if="fileCount > 0 && selectedLabel">{{

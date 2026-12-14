@@ -17,9 +17,13 @@
         ChildContent, CssClass, AdditionalAttributes (spread onto the button).
 *@
 
-<button class="@($"timer-button {CssClass}".Trim())" type="button" aria-label="@Label" aria-live="polite" data-remaining-seconds="@_remaining" disabled="@Disabled" @onclick="FireAsync" @attributes="AdditionalAttributes">@ChildContent</button>
+<button class="@($"timer-button {CssClass}".Trim())" type="button" aria-label="@Label" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" data-remaining-seconds="@_remaining" disabled="@Disabled" @onclick="FireAsync" @attributes="AdditionalAttributes">@ChildContent</button>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public int Duration { get; set; }
     [Parameter] public bool Disabled { get; set; }

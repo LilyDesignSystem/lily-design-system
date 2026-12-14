@@ -25,12 +25,18 @@ import ScrollerBase from "./ScrollerBase.vue";
 
 withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label for the scroller region. */
         label?: string;
         /** Step trigger position in viewport (0..1). */
         offset?: number;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         label: undefined,
         offset: 0.5,
     },
@@ -51,7 +57,8 @@ const emit = defineEmits<{
     >
         <div
             class="scroller-background"
-            aria-live="polite"
+            :aria-live="live"
+            :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
         >
             <slot name="background" />
         </div>

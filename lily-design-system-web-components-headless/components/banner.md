@@ -18,6 +18,8 @@ From the Storybook story, `components/banner.stories.ts`.
 
 ## Attributes
 
+- `live` — "polite" (default), "assertive" or "off", rendered as aria-live; "assertive" interrupts.
+- `label` — accessible name for the region, via aria-label; a region with no name is not a landmark.
 - `type` — "info" | "success" | "warning" | "error", default "info". Exposed as data-type.
 - `dismissible` — presence-based boolean; renders a dismiss button.
 - `close-label` — accessible name for the dismiss button, via aria-label.

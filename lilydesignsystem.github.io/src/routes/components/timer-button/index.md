@@ -21,6 +21,8 @@ This headless component uses a `<button>` element with a visible countdown timer
 - `label`: string (required) -- accessible label describing the action
 - `disabled`: boolean (default: false) -- whether the button is disabled
 - `onclick`: callback (optional) -- handler called when activated (manually or by timer)
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot -- button content
 - `...restProps`: Any additional HTML attributes
 

@@ -370,7 +370,7 @@
    "story": "lily-design-system-angular-headless/components/Banner.stories.ts",
    "use": "import { Banner } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/Banner.md",
-   "doc": "# Banner\n\na prominent message bar across the top of a page\n\nThis is the Angular headless implementation. See `components/banner/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-banner\n  label=\"Notice\"\n  [dismissible]=\"true\"\n  closeLabel=\"Dismiss\"\n  (closed)=\"onClosed()\"\n  >...</lily-banner\n>\n```\n\n## Files\n\n- `Banner.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Banner.spec.ts` — vitest + TestBed render test\n"
+   "doc": "# Banner\n\na prominent message bar across the top of a page\n\nThis is the Angular headless implementation. See `components/banner/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-banner\n  label=\"Notice\"\n  live=\"polite\"\n  [dismissible]=\"true\"\n  closeLabel=\"Dismiss\"\n  (closed)=\"onClosed()\"\n  >...</lily-banner\n>\n```\n\n## Files\n\n- `Banner.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Banner.spec.ts` — vitest + TestBed render test\n"
   },
   "banner-box": {
    "name": "BannerBox",

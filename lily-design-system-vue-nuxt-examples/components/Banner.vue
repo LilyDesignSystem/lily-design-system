@@ -68,6 +68,12 @@ import { ref } from "vue";
 
 const props = withDefaults(
     defineProps<{
+        /** Accessible name for the region, via aria-label; a region with no name is not a landmark. */
+        label?: string;
+        /** aria-live politeness: "polite" (default) waits for a pause, "assertive" interrupts, "off" is silent. */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Banner variant for semantic meaning */
         type?: "info" | "success" | "warning" | "error";
         /** Whether the banner can be dismissed */
@@ -78,6 +84,9 @@ const props = withDefaults(
         onclose?: () => void;
     }>(),
     {
+        atomic: undefined,
+        label: undefined,
+        live: "polite",
         type: "info",
         dismissible: false,
         closeLabel: undefined,
@@ -101,7 +110,9 @@ function dismiss() {
         v-if="visible"
         class="banner"
         role="region"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
+        :aria-label="label"
         :data-type="type"
     >
         <slot />

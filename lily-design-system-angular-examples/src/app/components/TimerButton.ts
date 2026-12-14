@@ -27,7 +27,7 @@ import { warnMissingName } from "./dev-warning";
         class="timer-button {{ className() }}"
         type="button"
         [attr.aria-label]="label() || null"
-        aria-live="polite"
+        [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
         [attr.data-remaining-seconds]="remaining()"
         [disabled]="disabled()"
         (click)="press()"
@@ -35,6 +35,10 @@ import { warnMissingName } from "./dev-warning";
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimerButton implements OnInit {
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     private readonly lilyHost = inject(ElementRef);
 
     /** Accessible name. */

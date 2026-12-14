@@ -21,6 +21,7 @@
     "`heading`: string (optional) -- heading text for the alert",
     "`role`: \"alert\" | \"status\" (default: \"alert\") -- ARIA role",
     "`live`: \"assertive\" | \"polite\" | \"off\" (optional) -- override for aria-live politeness",
+    "`atomic`: boolean (default: `true`) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed",
     "`children`: slot (required) -- the alert content",
     "`...restProps`: Any additional HTML attributes spread onto the `<div>`"
   ],

@@ -18,7 +18,7 @@
 // Accessibility:
 //   - Native <button> semantics
 //   - aria-label describes the action
-//   - aria-live="polite" announces countdown updates without interruption
+//   - :aria-live="live" announces countdown updates without interruption
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
@@ -29,6 +29,10 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label describing the action. */
         label: string;
         /** Countdown duration in seconds. */
@@ -37,6 +41,8 @@ const props = withDefaults(
         disabled?: boolean;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         disabled: false,
     },
 );
@@ -96,7 +102,8 @@ function onClick() {
         type="button"
         class="timer-button"
         :aria-label="label"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
         :data-remaining-seconds="remainingSeconds"
         :disabled="disabled"
         @click="onClick"

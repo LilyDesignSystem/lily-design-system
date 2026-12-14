@@ -3,7 +3,7 @@
 @*
     StreamingText component
 
-    A polite live region for text that grows over time. While `streaming` is true the region is marked busy (`aria-busy="true"`, `data-streaming="true"`) so assistive technology waits instead of announcing every chunk; when it flips to false the finished text is announced once (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`). The component never splits, times, reveals or animates the text: the consumer appends chunks to the children, and owns any caret or reduced-motion CSS.
+    A polite live region for text that grows over time. While `streaming` is true the region is marked busy (`aria-busy="true"`, `data-streaming="true"`) so assistive technology waits instead of announcing every chunk; when it flips to false the finished text is announced once (`role="status"`, `aria-live="@Live"`, `aria-atomic="@(Atomic ? "true" : "false")"`). The component never splits, times, reveals or animates the text: the consumer appends chunks to the children, and owns any caret or reduced-motion CSS.
 
     Props:
       CssClass — string, optional. CSS class name.
@@ -18,9 +18,13 @@
       - Headless: no CSS, no animation, no timing, no hardcoded strings
 *@
 
-<div class="@($"streaming-text {CssClass}".Trim())" role="status" aria-live="polite" aria-atomic="true" aria-label="@Label" aria-busy="@(Streaming ? "true" : null)" data-streaming="@(Streaming ? "true" : null)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"streaming-text {CssClass}".Trim())" role="status" aria-live="@Live" aria-atomic="@(Atomic ? "true" : "false")" aria-label="@Label" aria-busy="@(Streaming ? "true" : null)" data-streaming="@(Streaming ? "true" : null)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true (default) reads the whole region on a change; false reads only what changed.</summary>
+    [Parameter] public bool Atomic { get; set; } = true;
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter] public string? Label { get; set; }
     /// <summary>True while chunks are still arriving.</summary>
     [Parameter] public bool Streaming { get; set; }

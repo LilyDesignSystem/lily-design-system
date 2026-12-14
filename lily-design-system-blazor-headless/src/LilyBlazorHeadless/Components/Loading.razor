@@ -5,9 +5,13 @@
     a loading indicator, such as text, or image, or animation
 *@
 
-<div class="@($"loading {CssClass}".Trim())" aria-live="polite" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"loading {CssClass}".Trim())" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";

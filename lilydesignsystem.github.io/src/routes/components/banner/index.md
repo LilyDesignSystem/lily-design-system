@@ -20,10 +20,13 @@ Banners may be persistent or dismissible, depending on the message's importance.
 
 ## Props
 
+- `label`: string (optional) -- accessible name for the region via `aria-label`; a region with no name is not exposed as a landmark
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `type`: `"info"` | `"success"` | `"warning"` | `"error"` (default: `"info"`) -- banner variant for semantic meaning, exposed as `data-type`
 - `dismissible`: boolean (default: `false`) -- whether the banner can be dismissed
 - `onclose`: `() => void` (optional) -- callback invoked when the banner is dismissed
 - `closeLabel`: string (optional) -- accessible label for the dismiss button via `aria-label`
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- the banner content
 - `...restProps`: any additional HTML attributes spread onto the root `<div>` element
 
@@ -31,7 +34,10 @@ Banners may be persistent or dismissible, depending on the message's importance.
 
 ```html
 <!-- Information banner for a service-wide delay -->
-<Banner type="info">
+<Banner
+  type="info"
+  label="Service update"
+>
   <p>
     You have 7 days left to send your application. <a href="/applications">View application</a>.
   </p>
@@ -61,7 +67,8 @@ Banners may be persistent or dismissible, depending on the message's importance.
 ## ARIA
 
 - `role="region"` -- establishes the banner as a landmark region for assistive technology navigation
-- `aria-live="polite"` -- ensures screen readers announce banner content without interrupting the current reading
+- `aria-live={live}` -- `"polite"` by default, so screen readers announce banner content without interrupting the current reading; `"assertive"` interrupts
+- `aria-label={label}` -- names the region, so it is listed as a landmark
 - `aria-label={closeLabel}` -- provides the accessible name for the dismiss button when present
 
 ## When to Use
@@ -91,6 +98,7 @@ The consumer provides all CSS styling. The component renders with a `.banner` cl
 
 - Verify the component renders a `<div>` element with class `banner`
 - Verify role="region"` -- establishes the banner as a landmark region for assistive technology navigation
+- Verify `aria-label={label}` names the region when `label` is given
 - Verify aria-label={closeLabel}` -- provides the accessible name for the dismiss button when present
 - Verify keyboard interactions work correctly
 - Verify pass-through attributes are applied
@@ -98,7 +106,7 @@ The consumer provides all CSS styling. The component renders with a `.banner` cl
 ## Advice
 
 - **Designers**: Ensure the dismiss button has a minimum 44x44px touch target and is visually distinct. Use color and an icon together so meaning is not conveyed by color alone.
-- **Developers**: Provide a meaningful `closeLabel` prop for the dismiss button so screen reader users understand its purpose. Handle the `onclose` callback to persist dismissal state if needed.
+- **Developers**: Give every banner a short `label`, such as "Service update", so screen reader users can find it in the landmarks list. Provide a meaningful `closeLabel` prop for the dismiss button so screen reader users understand its purpose. Handle the `onclose` callback to persist dismissal state if needed.
 
 ## Related components
 

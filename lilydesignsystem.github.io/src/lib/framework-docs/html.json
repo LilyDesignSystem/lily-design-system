@@ -370,7 +370,7 @@
    "story": "lily-design-system-html-headless/components/banner.stories.ts",
    "use": "node_modules/@lilydesignsystem/html-headless/components/banner.html",
    "docPath": "lily-design-system-html-headless/components/banner.md",
-   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\n- HTML tag: `<div>`\n- CSS class: `banner`\n\n## Usage\n\n```html\n<div\n  class=\"banner\"\n  role=\"region\"\n  aria-live=\"polite\"\n>\n  ...\n</div>\n```\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div\n  class=\"banner\"\n  data-type=\"info\"\n  role=\"region\"\n  aria-live=\"polite\"\n>\n  <!-- Consumer provides content -->\n</div>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"region\" with aria-live=\"polite\", so a change is announced without interrupting\n"
+   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\n- HTML tag: `<div>`\n- CSS class: `banner`\n\n## Usage\n\n```html\n<div\n  class=\"banner\"\n  role=\"region\"\n  aria-live=\"polite\"\n>\n  ...\n</div>\n```\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div\n  class=\"banner\"\n  data-type=\"info\"\n  role=\"region\"\n  aria-live=\"polite\"\n  aria-label=\"\"\n>\n  <!-- Consumer provides content -->\n</div>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"region\" with aria-live=\"polite\", so a change is announced without interrupting\n"
   },
   "banner-box": {
    "name": "BannerBox",

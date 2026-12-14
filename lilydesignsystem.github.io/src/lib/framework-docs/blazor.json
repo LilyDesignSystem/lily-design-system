@@ -337,7 +337,7 @@
    "test": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/BannerTests.cs",
    "use": "@using LilyBlazorHeadless.Components",
    "docPath": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Banner.md",
-   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\nSee `components/banner/index.md` for canonical documentation.\n\nDismissing removes it for good.\n\n## Parameters\n\n- `Label`: string — names the region\n- `Type`: `info`, `success`, `warning` or `error`, rendered as `data-type`\n- `Dismissible`: bool; `CloseLabel`: string — the button's `aria-label`\n- `OnClose`: EventCallback\n- `ChildContent`, `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<Banner Label=\"Notice\" Dismissible=\"true\" CloseLabel=\"Dismiss\" OnClose=\"Closed\">...</Banner>\n```\n"
+   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\nSee `components/banner/index.md` for canonical documentation.\n\nDismissing removes it for good.\n\n## Parameters\n\n- `Label`: string — names the region\n- `Live`: `polite` (default), `assertive` or `off`, rendered as `aria-live`\n- `Type`: `info`, `success`, `warning` or `error`, rendered as `data-type`\n- `Dismissible`: bool; `CloseLabel`: string — the button's `aria-label`\n- `OnClose`: EventCallback\n- `ChildContent`, `CssClass`, `AdditionalAttributes`\n\n## Usage\n\n```razor\n<Banner Label=\"Notice\" Dismissible=\"true\" CloseLabel=\"Dismiss\" OnClose=\"Closed\">...</Banner>\n```\n"
   },
   "banner-box": {
    "name": "BannerBox",

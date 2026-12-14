@@ -20,6 +20,8 @@
   "props": [
     "`label`: string (required) -- accessible description of what is loading, via `aria-label`",
     "`active`: boolean (default: `true`) -- whether the loading indicator is currently active",
+    "`live`: `\"polite\"` | `\"assertive\"` | `\"off\"` (default: `\"polite\"`) -- the live region's `aria-live`: `\"assertive\"` interrupts the screen reader, for a message the user must hear at once; `\"off\"` announces nothing",
+    "`atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default",
     "`...restProps`: any -- additional HTML attributes spread onto the `<div>` element"
   ],
   "related": [

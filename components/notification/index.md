@@ -19,6 +19,8 @@ The component uses `role="status"` with `aria-live="polite"` for standard notifi
 
 - `label`: string (optional) -- accessible name for the notification region via `aria-label`
 - `urgent`: boolean (default: false) -- when true, uses `role="alert"` and `aria-live="assertive"` instead of `role="status"` and `aria-live="polite"`
+- `live`: `"polite"` | `"assertive"` | `"off"` (optional) -- overrides `aria-live`; without it, `urgent` decides (`"assertive"` when urgent, else `"polite"`)
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- the notification message content
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 

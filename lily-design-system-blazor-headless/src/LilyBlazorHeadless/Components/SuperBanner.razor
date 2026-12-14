@@ -5,9 +5,13 @@
     a super-banner communicates a high-priority state that affects an entire app, experience, process, or system
 *@
 
-<div class="@($"super-banner {CssClass}".Trim())" role="alert" aria-live="assertive" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"super-banner {CssClass}".Trim())" role="alert" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: assertive (default), or polite or off.</summary>
+    [Parameter] public string Live { get; set; } = "assertive";
     [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";

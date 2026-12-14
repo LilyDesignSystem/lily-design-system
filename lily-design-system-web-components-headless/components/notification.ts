@@ -16,19 +16,19 @@
 //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { LiveElement, setOrRemove } from "../lib/live-element.js";
+import { LiveElement, setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 // A change to urgent, label or class is shown (tasks.md P50-T28); the message is the consumer's children.
 export class Notification extends LiveElement {
     static get observedAttributes(): string[] {
-        return ["urgent", "label", "class"];
+        return ["atomic", "live", "urgent", "label", "class"];
     }
 
     protected update(): void {
         applySelfClassName(this, "notification");
         const urgent = this.hasAttribute("urgent");
         this.setAttribute("role", urgent ? "alert" : "status");
-        this.setAttribute("aria-live", urgent ? "assertive" : "polite");
+        applyLiveRegion(this, this, urgent ? "assertive" : "polite");
         setOrRemove(this, "aria-label", this.getAttribute("label"));
     }
 }

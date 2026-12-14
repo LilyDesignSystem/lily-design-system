@@ -19,7 +19,7 @@
 //   - components/medical-banner/index.md (canonical contract)
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { LiveElement, setOrRemove } from "../lib/live-element.js";
+import { LiveElement, setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 // A change to type, label, dismissible, close-label or class is shown (tasks.md P50-T28): dismissible added later
 // brings the close button, and removed takes it away. The message is the consumer's children.
@@ -27,13 +27,13 @@ export class MedicalBanner extends LiveElement {
     #dismiss: HTMLButtonElement | null = null;
 
     static get observedAttributes(): string[] {
-        return ["type", "label", "dismissible", "close-label", "class"];
+        return ["atomic", "live", "type", "label", "dismissible", "close-label", "class"];
     }
 
     protected update(): void {
         applySelfClassName(this, "medical-banner");
         this.setAttribute("role", "region");
-        this.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, this, "polite");
         this.setAttribute("data-context", "medical");
         setOrRemove(this, "aria-label", this.getAttribute("label"));
         this.setAttribute("data-type", this.getAttribute("type") ?? "info");

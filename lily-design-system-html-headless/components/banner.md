@@ -27,6 +27,7 @@ The markup to copy, as the package ships it.
   data-type="info"
   role="region"
   aria-live="polite"
+  aria-label=""
 >
   <!-- Consumer provides content -->
 </div>

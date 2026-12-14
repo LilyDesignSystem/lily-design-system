@@ -17,10 +17,11 @@
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class BeachBall extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["active", "label"];
+        return ["atomic", "live", "active", "label"];
     }
 
     #built = false;
@@ -30,12 +31,13 @@ export class BeachBall extends HTMLElement {
             this.#built = true;
             applySelfClassName(this, "beach-ball");
             this.setAttribute("role", "status");
-            this.setAttribute("aria-live", "polite");
+            applyLiveRegion(this, this, "polite");
         }
         this.#sync();
     }
 
     attributeChangedCallback(): void {
+        if (this.#built) applyLiveRegion(this, this, "polite");
         this.#sync();
     }
 

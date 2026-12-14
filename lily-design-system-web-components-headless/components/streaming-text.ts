@@ -4,6 +4,7 @@
 //
 // Attributes:
 //   label — optional. Accessible name of the status region, via aria-label.
+//   live — "polite" (default), "assertive" or "off", rendered as aria-live.
 //   streaming — boolean attribute. While present the region is busy
 //     (aria-busy="true", data-streaming="true"). Adding or removing it later
 //     updates the region, so a consumer can end the stream by removing it.
@@ -16,11 +17,12 @@
 //   - components/streaming-text/index.md (canonical contract)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { applyLiveRegion } from "../lib/live-element.js";
 
-const HANDLED = new Set(["label", "streaming"]);
+const HANDLED = new Set(["atomic", "label", "live", "streaming"]);
 
 export class StreamingText extends HTMLElement {
-    static observedAttributes = ["label", "streaming"];
+    static observedAttributes = ["atomic", "label", "live", "streaming"];
 
     #region: HTMLElement | null = null;
 
@@ -29,8 +31,6 @@ export class StreamingText extends HTMLElement {
         const div = document.createElement("div");
         div.className = rootClassName(this, "streaming-text");
         div.setAttribute("role", "status");
-        div.setAttribute("aria-live", "polite");
-        div.setAttribute("aria-atomic", "true");
         passThroughAttributes(this, div, HANDLED);
         moveChildrenInto(this, div);
         this.appendChild(div);
@@ -45,6 +45,7 @@ export class StreamingText extends HTMLElement {
     #sync(): void {
         const div = this.#region;
         if (!div) return;
+        applyLiveRegion(this, div, "polite", "true");
         const label = this.getAttribute("label");
         if (label !== null) div.setAttribute("aria-label", label);
         else div.removeAttribute("aria-label");

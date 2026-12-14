@@ -15,16 +15,18 @@
 //   - WAI-ARIA status role: https://www.w3.org/WAI/ARIA/apd/roles/status/
 
 import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class ProgressSpinner extends HTMLElement {
     #built = false;
 
     // A change to label or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "class"];
+        return ["atomic", "live", "label", "class"];
     }
 
     attributeChangedCallback(name: string): void {
+        if (this.#built) applyLiveRegion(this, this, "polite");
         if (this.#built) followSelf(this, "progress-spinner", name);
     }
 
@@ -34,7 +36,7 @@ export class ProgressSpinner extends HTMLElement {
 
         applySelfClassName(this, "progress-spinner");
         this.setAttribute("role", "status");
-        this.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, this, "polite");
         const label = this.getAttribute("label");
         if (label !== null) this.setAttribute("aria-label", label);
     }

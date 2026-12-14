@@ -26,7 +26,8 @@ Implement the Banner component: a prominent message bar across the top of a page
 
 - [ ] Renders <div> with class="banner"
 - [ ] `role="region"` -- establishes the banner as a landmark region for assistive technology navigation
-- [ ] `aria-live="polite"` -- ensures screen readers announce banner content without interrupting the current reading
+- [ ] `aria-live={live}`, default `"polite"`, also `"assertive"` or `"off"` -- ensures screen readers announce banner content without interrupting the current reading
+- [ ] `aria-label={label}` -- names the region, so it is listed as a landmark
 - [ ] `aria-label={closeLabel}` -- provides the accessible name for the dismiss button when present
 - [ ] Keyboard: Tab: Focus the dismiss button (when `dismissible` is `true`)
 - [ ] Keyboard: Enter/Space: Activate the dismiss button to hide the banner

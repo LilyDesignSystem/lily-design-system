@@ -37,10 +37,14 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-super-banner",
     standalone: true,
-    template: `<div class="super-banner {{ className() }}" role="alert" aria-live="assertive" [attr.aria-label]="label() || null"><ng-content /></div>`,
+    template: `<div class="super-banner {{ className() }}" role="alert" [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'" [attr.aria-label]="label() || null"><ng-content /></div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SuperBanner {
+    /** aria-live politeness: "assertive" (default), or "polite" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("assertive");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly label = input<string>("");
     readonly className = input<string>("");
 }

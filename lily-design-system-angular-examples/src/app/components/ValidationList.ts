@@ -10,10 +10,14 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-validation-list",
     standalone: true,
-    template: `<ul class="validation-list {{ className() }}" aria-live="polite" [attr.aria-label]="label() || null"><ng-content /></ul>`,
+    template: `<ul class="validation-list {{ className() }}" [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'" [attr.aria-label]="label() || null"><ng-content /></ul>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ValidationList {
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly label = input<string>("");
     readonly className = input<string>("");
 }

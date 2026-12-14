@@ -56,11 +56,17 @@
 
     let {
         class: className = "",
+        live = undefined,
+        atomic = undefined,
         label = undefined,
         urgent = false,
         children,
         ...restProps
     }: {
+        /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         urgent?: boolean;
         children: Snippet;
@@ -73,7 +79,8 @@
     class={`notification ${className}`}
     role={urgent ? "alert" : "status"}
     aria-label={label}
-    aria-live={urgent ? "assertive" : "polite"}
+    aria-live={live ?? (urgent ? "assertive" : "polite")}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     {...restProps}
 >
     {@render children?.()}

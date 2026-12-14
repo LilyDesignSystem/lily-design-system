@@ -8,6 +8,7 @@
 
     Parameters:
         Label — string. aria-label; a region with no name is not a landmark.
+        Live — "polite" (default), "assertive" or "off". Rendered as aria-live.
         Type — "info", "success", "warning" or "error", default "info". Rendered as data-type.
         Dismissible — bool. Adds a button named by CloseLabel; its content is the consumer's CSS.
         CloseLabel — string. The button's aria-label.
@@ -17,7 +18,7 @@
 
 @if (_visible)
 {
-    <div class="@($"banner {CssClass}".Trim())" role="region" aria-live="polite" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" data-type="@Type" @attributes="AdditionalAttributes">
+    <div class="@($"banner {CssClass}".Trim())" role="region" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" data-type="@Type" @attributes="AdditionalAttributes">
         @ChildContent
         @if (Dismissible)
         {
@@ -27,7 +28,10 @@
 }
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
     [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter] public string Type { get; set; } = "info";
     [Parameter] public bool Dismissible { get; set; }
     [Parameter] public string? CloseLabel { get; set; }

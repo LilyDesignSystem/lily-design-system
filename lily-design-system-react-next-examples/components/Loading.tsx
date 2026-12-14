@@ -22,6 +22,10 @@ import React from "react";
 
 export interface LoadingProps {
     className?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Optional accessible label set on aria-label. */
     label?: string;
     /** Component content. */
@@ -31,6 +35,8 @@ export interface LoadingProps {
 
 export default function Loading({
     className = "",
+    live = "polite",
+    atomic = undefined,
     label = undefined,
     children,
     ...restProps
@@ -39,7 +45,8 @@ export default function Loading({
         <div
             className={`loading ${className}`}
             role="status"
-            aria-live="polite"
+            aria-live={live}
+            aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
             aria-label={label}
             {...restProps}
         >

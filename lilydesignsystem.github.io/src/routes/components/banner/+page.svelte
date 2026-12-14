@@ -84,7 +84,8 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="region"</code> -- establishes the banner as a landmark region for assistive technology navigation</li>
-      <li><code>aria-live="polite"</code> -- ensures screen readers announce banner content without interrupting the current reading</li>
+      <li><code>aria-live=&#123;live&#125;</code> (default <code>"polite"</code>) -- ensures screen readers announce banner content without interrupting the current reading</li>
+      <li><code>aria-label=&#123;label&#125;</code> -- names the region, so it is listed as a landmark</li>
       <li><code>aria-label=&#123;closeLabel&#125;</code> -- provides the accessible name for the dismiss button when present</li>
     </ul>
     <h3>Keyboard</h3>
@@ -94,10 +95,13 @@
     </ul>
     <h3>Props</h3>
     <ul>
+      <li><code>label</code>: string (optional) -- accessible name for the region via <code>aria-label</code>; a region with no name is not exposed as a landmark</li>
+      <li><code>live</code>: <code>"polite"</code> | <code>"assertive"</code> | <code>"off"</code> (default: <code>"polite"</code>) -- the region's <code>aria-live</code>: <code>"assertive"</code> interrupts the screen reader, for a message the user must hear at once; <code>"off"</code> announces nothing</li>
       <li><code>type</code>: <code>"info"</code> | <code>"success"</code> | <code>"warning"</code> | <code>"error"</code> (default: <code>"info"</code>) -- banner variant for semantic meaning, exposed as <code>data-type</code></li>
       <li><code>dismissible</code>: boolean (default: <code>false</code>) -- whether the banner can be dismissed</li>
       <li><code>onclose</code>: <code>() =&gt; void</code> (optional) -- callback invoked when the banner is dismissed</li>
       <li><code>closeLabel</code>: string (optional) -- accessible label for the dismiss button via <code>aria-label</code></li>
+      <li><code>atomic</code>: boolean (optional) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed; left out by default</li>
       <li><code>children</code>: slot (required) -- the banner content</li>
       <li><code>...restProps</code>: any additional HTML attributes spread onto the root <code>&lt;div&gt;</code> element</li>
       <li>Closing (<code>dismissible</code>, default false): the dismiss button hides the banner and calls <code>onclose</code>; without it nothing closes.</li>

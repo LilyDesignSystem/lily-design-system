@@ -5,9 +5,13 @@
     a decorative animated beach ball element
 *@
 
-<div class="@($"beach-ball {CssClass}".Trim())" data-active="@(Active ? "true" : "false")" aria-live="polite" aria-busy="true" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"beach-ball {CssClass}".Trim())" data-active="@(Active ? "true" : "false")" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" aria-busy="true" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>As data-active, as in Svelte.</summary>

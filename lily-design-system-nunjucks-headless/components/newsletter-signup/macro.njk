@@ -82,7 +82,8 @@
   <p
     class="newsletter-signup-success"
     role="status"
-    aria-live="polite"
+    aria-live="{{ params.live if params and params.live else 'polite' }}"
+    {%- if (params or {}).atomic === true or (params or {}).atomic === false %} aria-atomic="{{ 'true' if (params or {}).atomic else 'false' }}"{% endif %}
     {%- if state != "success" %} hidden{% endif %}
   >{% if params.successMessage %}{{ params.successMessage }}{% endif %}</p>
   <p

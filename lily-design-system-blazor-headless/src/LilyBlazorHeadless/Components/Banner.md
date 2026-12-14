@@ -9,6 +9,7 @@ Dismissing removes it for good.
 ## Parameters
 
 - `Label`: string — names the region
+- `Live`: `polite` (default), `assertive` or `off`, rendered as `aria-live`
 - `Type`: `info`, `success`, `warning` or `error`, rendered as `data-type`
 - `Dismissible`: bool; `CloseLabel`: string — the button's `aria-label`
 - `OnClose`: EventCallback

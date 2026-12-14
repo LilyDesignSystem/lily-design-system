@@ -30,7 +30,8 @@
   class="medical-banner{% if p.classes %} {{ p.classes }}{% endif %}"
   data-type="{{ p.type | default('info') }}"
   data-context="medical"
-  aria-live="polite"
+  aria-live="{{ p.live | default('polite') }}"
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   role="region"
   {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"
   {%- elif p.label %} aria-label="{{ p.label }}"{% endif %}

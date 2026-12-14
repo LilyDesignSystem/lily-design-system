@@ -14,6 +14,17 @@ describe("banner", () => {
         expect(el.getAttribute("aria-label")).toBe("Site banner");
     });
 
+    it("aria-live is polite by default and follows live", () => {
+        expect(
+            render("banner", {}).document.querySelector("div.banner").getAttribute("aria-live"),
+        ).toBe("polite");
+        expect(
+            render("banner", { live: "assertive" })
+                .document.querySelector("div.banner")
+                .getAttribute("aria-live"),
+        ).toBe("assertive");
+    });
+
     it("omits role when no label is given", () => {
         const { document } = render("banner", {});
         expect(document.querySelector("div.banner").hasAttribute("role")).toBe(false);

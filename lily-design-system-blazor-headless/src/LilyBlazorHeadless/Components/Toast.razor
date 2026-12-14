@@ -5,9 +5,13 @@
     a brief auto-dismissing notification message
 *@
 
-<div class="@($"toast {CssClass}".Trim())" aria-live="@(Urgent ? "assertive" : "polite")" role="@(Urgent ? "alert" : "status")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"toast {CssClass}".Trim())" aria-live="@(Live ?? (Urgent ? "assertive" : "polite"))" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" role="@(Urgent ? "alert" : "status")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live override: polite, assertive or off; without it, Urgent decides.</summary>
+    [Parameter] public string? Live { get; set; }
     [Parameter] public string Label { get; set; } = "";
     /// <summary>An alert, which interrupts, instead of a status.</summary>
     [Parameter] public bool Urgent { get; set; }

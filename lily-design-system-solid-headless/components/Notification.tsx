@@ -57,6 +57,10 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface NotificationProps {
     class?: string;
+    /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     label?: string;
     urgent?: boolean;
     children: JSX.Element;
@@ -65,13 +69,14 @@ export interface NotificationProps {
 
 export default function Notification(props: NotificationProps) {
     const p = withDefaults({ class: "" as const, urgent: false }, props);
-    const restProps = omit(p, "class", "label", "urgent", "children");
+    const restProps = omit(p, "class", "atomic", "live", "label", "urgent", "children");
     return (
         <div
             class={`notification ${p.class}`}
             role={p.urgent ? "alert" : "status"}
             aria-label={p.label}
-            aria-live={attr(p.urgent ? "assertive" : "polite")}
+            aria-live={attr(p.live ?? (p.urgent ? "assertive" : "polite"))}
+            aria-atomic={attr(p.atomic)}
             {...restProps}
         >
             {p.children}

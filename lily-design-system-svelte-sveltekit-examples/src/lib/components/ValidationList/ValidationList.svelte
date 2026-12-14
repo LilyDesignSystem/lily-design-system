@@ -3,7 +3,7 @@
     //
     // A headless `<ul>` that hosts a live-feedback list of validation rules.
     // Each child is typically a `ValidationListItem`. The list applies a
-    // REQUIRED `aria-label` and `aria-live="polite"` so that status changes
+    // REQUIRED `aria-label` and `aria-live={live}` so that status changes
     // on its descendants are announced unobtrusively by screen readers.
     //
     // Props:
@@ -18,7 +18,7 @@
     // Accessibility:
     //   - <ul> conveys list semantics
     //   - aria-label names the list
-    //   - aria-live="polite" announces dynamic changes
+    //   - aria-live={live} announces dynamic changes
     //
     // Internationalization:
     //   - label is consumer-supplied
@@ -26,16 +26,22 @@
     // Claude rules:
     //   - Headless: no styles
     //   - label is REQUIRED
-    //   - aria-live="polite" is the headless contract
+    //   - aria-live={live} is the headless contract
 
     import type { Snippet } from "svelte";
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         children,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Optional CSS class appended to the base class */
         class?: string;
         /** Accessible label naming the list (REQUIRED) */
@@ -50,7 +56,8 @@
 <ul
     class={`validation-list ${className}`}
     aria-label={label}
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     {...restProps}
 >
     {@render children?.()}

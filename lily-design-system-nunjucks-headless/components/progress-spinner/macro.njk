@@ -26,7 +26,8 @@
 <div
   class="progress-spinner{% if p.classes %} {{ p.classes }}{% endif %}"
   role="status"
-  aria-live="polite"
+  aria-live="{{ p.live | default('polite') }}"
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   aria-busy="true"
   {%- if label %} aria-label="{{ label }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}

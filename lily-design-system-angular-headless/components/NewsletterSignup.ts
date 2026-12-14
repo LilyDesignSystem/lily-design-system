@@ -22,12 +22,16 @@ import { ChangeDetectionStrategy, Component, input, output, computed } from "@an
             <input class="newsletter-signup-input" type="email" [disabled]="isSubmitting()" [attr.placeholder]="emailPlaceholder() ?? null" />
         </label>
         <button class="newsletter-signup-submit" type="submit" [disabled]="isSubmitting()">{{ submitLabel() }}</button>
-        <p class="newsletter-signup-success" role="status" aria-live="polite" [hidden]="state() !== 'success'">{{ successMessage() ?? "" }}</p>
+        <p class="newsletter-signup-success" role="status" [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'" [hidden]="state() !== 'success'">{{ successMessage() ?? "" }}</p>
         <p class="newsletter-signup-error" role="alert" [hidden]="state() !== 'error'">{{ errorMessage() ?? "" }}</p>
     </form>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewsletterSignup {
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly label = input<string>("");
     readonly className = input<string>("");
     /** Title. */

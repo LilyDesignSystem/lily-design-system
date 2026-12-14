@@ -5,7 +5,7 @@
   HTML tag: <div>
   CSS class: banner
   Keyboard: None (passive element)
-  Accessibility: role="region" with aria-live="polite", so a change is announced without interrupting
+  Accessibility: role="region" with aria-live="polite", so a change is announced without interrupting; aria-label names the region, so it is listed as a landmark. aria-live may be "polite" (default), "assertive" (interrupts; for urgent messages) or "off"
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
@@ -14,6 +14,7 @@
   data-type="info"
   role="region"
   aria-live="polite"
+  aria-label=""
 >
   <!-- Consumer provides content -->
 </div>

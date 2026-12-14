@@ -5,6 +5,24 @@ import { describe, expect, test, vi } from "vitest";
 import Subject from "../../components/Banner.vue";
 
 describe("Banner", () => {
+    test("label names the region, so it is a landmark", () => {
+        render(Subject, { props: { label: "Service update" }, slots: { default: "Planned work" } });
+
+        expect(screen.getByRole("region", { name: "Service update" })).toBeTruthy();
+    });
+
+    test("live sets aria-live, polite by default", () => {
+        render(Subject, { props: { live: "assertive" }, slots: { default: "Now" } });
+
+        expect(screen.getByRole("region").getAttribute("aria-live")).toBe("assertive");
+    });
+
+    test("without label, no aria-label is rendered", () => {
+        const { container } = render(Subject, { slots: { default: "Planned work" } });
+
+        expect(container.querySelector(".banner")?.hasAttribute("aria-label")).toBe(false);
+    });
+
     test("renders with region role", () => {
         render(Subject, { slots: { default: "Announcement" } });
 

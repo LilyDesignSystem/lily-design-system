@@ -2,7 +2,7 @@
 //
 // A high-priority page-level banner that interrupts the user with a
 // system-wide message: outage, security alert, regulatory notice. Renders
-// a <div role="alert" aria-live="assertive"> so assistive tech announces
+// a <div role="alert" aria-live={p.live}> so assistive tech announces
 // it immediately when it appears.
 //
 // Optional dismissable mode renders a close <button> that calls onDismiss
@@ -19,7 +19,7 @@
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
 // Accessibility:
-//   - role="alert" + aria-live="assertive" announces the banner immediately
+//   - role="alert" + aria-live={p.live} announces the banner immediately
 //   - aria-label optional; the visible text usually serves as the name
 //
 // Claude rules:
@@ -32,8 +32,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { attr } from "./attr";
 export interface SuperBannerProps {
     class?: string;
+    /** aria-live politeness: "assertive" (default), or "polite" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Optional accessible label override. */
     label?: string;
     /** Show a dismiss button. */
@@ -48,10 +53,15 @@ export interface SuperBannerProps {
 }
 
 export default function SuperBanner(props: SuperBannerProps) {
-    const p = withDefaults({ class: "" as const, dismissable: false }, props);
+    const p = withDefaults(
+        { class: "" as const, live: "assertive" as const, dismissable: false },
+        props,
+    );
     const restProps = omit(
         p,
         "class",
+        "atomic",
+        "live",
         "label",
         "dismissable",
         "onDismiss",
@@ -62,7 +72,8 @@ export default function SuperBanner(props: SuperBannerProps) {
         <div
             class={`super-banner ${p.class}`}
             role="alert"
-            aria-live="assertive"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             aria-label={p.label}
             {...restProps}
         >

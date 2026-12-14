@@ -97,6 +97,7 @@
       <li><code>heading</code>: string (optional) -- heading text for the alert</li>
       <li><code>role</code>: "alert" | "status" (default: "alert") -- ARIA role</li>
       <li><code>live</code>: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness</li>
+      <li><code>atomic</code>: boolean (default: <code>true</code>) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed</li>
       <li><code>children</code>: slot (required) -- the alert content</li>
       <li><code>...restProps</code>: Any additional HTML attributes spread onto the <code>&lt;div&gt;</code></li>
     </ul>

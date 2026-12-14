@@ -46,7 +46,7 @@
 // Accessibility:
 //   - role="alert" with aria-live="assertive" for immediate announcements
 //   - role="status" with aria-live="polite" for less urgent messages
-//   - aria-atomic="true" ensures the entire region is re-read on change
+//   - :aria-atomic="atomic ? 'true' : 'false'" ensures the entire region is re-read on change
 //   - data-type exposes severity for consumer styling (not for assistive tech)
 //
 // Internationalization:
@@ -76,8 +76,11 @@ const props = withDefaults(
         role?: "alert" | "status";
         /** ARIA live region politeness override */
         live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
+        atomic?: boolean;
     }>(),
     {
+        atomic: true,
         type: "info",
         heading: undefined,
         role: "alert",
@@ -94,7 +97,7 @@ const ariaLive = computed(() => props.live ?? (props.role === "alert" ? "asserti
         class="alert"
         :role="role"
         :aria-live="ariaLive"
-        aria-atomic="true"
+        :aria-atomic="atomic ? 'true' : 'false'"
         :data-type="type"
     >
         <p v-if="heading">

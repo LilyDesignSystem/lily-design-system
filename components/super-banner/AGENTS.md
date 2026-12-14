@@ -33,6 +33,8 @@
 - `label`: string (optional) -- accessible label for the super banner
 - `dismissable`: boolean (default: false) -- whether the banner can be dismissed
 - `ondismiss`: callback (optional) -- handler called when dismissed
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"assertive"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- banner content
 - `...restProps`: Any additional HTML attributes
 - Closing (fixed): the React, Vue, Solid and Web Components versions render a dismiss button; in the others nothing closes it (tasks.md P65-T30).

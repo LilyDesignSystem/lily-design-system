@@ -12,7 +12,7 @@ import { ChangeDetectionStrategy, Component, input, output, signal } from "@angu
             <div
                 class="banner {{ className() }}"
                 role="region"
-                aria-live="polite"
+                [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
                 [attr.aria-label]="label() || null"
                 [attr.data-type]="type()"
             >
@@ -26,6 +26,10 @@ import { ChangeDetectionStrategy, Component, input, output, signal } from "@angu
 })
 export class Banner {
     readonly label = input<string>("");
+    /** aria-live politeness: "polite" (default) waits for a pause, "assertive" interrupts, "off" is silent. */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly type = input<"info" | "success" | "warning" | "error">("info");
     readonly dismissible = input<boolean>(false);
     readonly closeLabel = input<string>("");

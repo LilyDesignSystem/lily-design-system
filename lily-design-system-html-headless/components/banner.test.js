@@ -21,6 +21,11 @@ describe("Banner", function () {
         expect(roleAttr).toBe("region");
     });
 
+    it("has an aria-label for the consumer's name for the region", async function () {
+        const el = await $("div.banner");
+        expect(await el.getAttribute("aria-label")).not.toBeNull();
+    });
+
     it("announces politely", async function () {
         const el = await $("div.banner");
         expect(await el.getAttribute("aria-live")).toBe("polite");

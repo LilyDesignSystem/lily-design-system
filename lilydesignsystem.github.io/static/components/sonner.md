@@ -18,6 +18,8 @@ Unlike modal dialogs that interrupt workflow, toast notifications communicate fe
 ## Props
 
 - `label`: string (required) -- accessible name identifying the notification area, applied via `aria-label`
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- the toast notification content
 
 ## Usage

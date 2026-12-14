@@ -2,7 +2,7 @@
 // SuperBanner component
 //
 // A high-priority page-level banner that interrupts the user with a
-// system-wide message. Renders <div role="alert" aria-live="assertive">
+// system-wide message. Renders <div role="alert" :aria-live="live">
 // so assistive tech announces it immediately.
 //
 // Optional dismissable mode renders a close <button> that emits
@@ -20,7 +20,7 @@
 //   dismiss — fired when the dismiss button is clicked.
 //
 // Accessibility:
-//   - role="alert" + aria-live="assertive" announces the banner immediately
+//   - role="alert" + :aria-live="live" announces the banner immediately
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
@@ -31,6 +31,10 @@
 
 withDefaults(
     defineProps<{
+        /** aria-live politeness: "assertive" (default), or "polite" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Optional accessible label override. */
         label?: string;
         /** Show a dismiss button. */
@@ -39,6 +43,8 @@ withDefaults(
         dismissLabel?: string;
     }>(),
     {
+        atomic: undefined,
+        live: "assertive",
         label: undefined,
         dismissable: false,
     },
@@ -54,7 +60,8 @@ const emit = defineEmits<{
     <div
         class="super-banner"
         role="alert"
-        aria-live="assertive"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
         :aria-label="label"
     >
         <slot />

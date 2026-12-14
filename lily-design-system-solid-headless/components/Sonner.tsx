@@ -2,7 +2,7 @@
 //
 // A headless toast notification region that provides a designated area where
 // brief, non-intrusive messages appear to inform users of events, confirmations,
-// or status updates. Renders a <div> with role="region" and aria-live="polite"
+// or status updates. Renders a <div> with role="region" and aria-live={p.live}
 // so screen readers announce new notifications without interrupting current output.
 // Used for success confirmations, error alerts, progress updates, and system messages.
 //
@@ -36,7 +36,7 @@
 // Accessibility:
 //   - role="region" defines the notification area as a named landmark
 //   - aria-label identifies the notification area
-//   - aria-live="polite" ensures new content is announced after current screen reader output
+//   - aria-live={p.live} ensures new content is announced after current screen reader output
 //
 // Internationalization:
 //   - The label prop externalizes the region name for localization
@@ -54,8 +54,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { attr } from "./attr";
 export interface SonnerProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label */
     label?: string;
     /** The component content */
@@ -64,14 +69,15 @@ export interface SonnerProps {
 }
 
 export default function Sonner(props: SonnerProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "label", "children");
+    const p = withDefaults({ class: "" as const, live: "polite" as const }, props);
+    const restProps = omit(p, "class", "atomic", "live", "label", "children");
     return (
         <div
             class={`sonner ${p.class}`}
             role="region"
             aria-label={p.label}
-            aria-live="polite"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             {...restProps}
         >
             {p.children}

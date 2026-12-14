@@ -26,6 +26,8 @@ Pair it with `ValidationListItem` children to render the rule set.
 ## Props
 
 - `label`: string (**required**) -- aria-label describing the field
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot -- `validation-list-item` children
 - `...restProps`: any additional HTML attributes
 

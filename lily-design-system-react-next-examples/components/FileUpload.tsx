@@ -32,7 +32,7 @@
 //
 // Accessibility:
 //   - aria-label on the button provides the accessible name
-//   - aria-live="polite" on the status span announces file count changes
+//   - aria-live={live} on the status span announces file count changes
 //   - data-file-count attribute for consumer CSS or testing
 //   - Hidden file input is triggered via button click
 //
@@ -53,6 +53,10 @@ import { useFormReset } from "./form-reset";
 
 export interface FileUploadProps {
     className?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label for the button. */
     label: string;
     /** Accepted file types. */
@@ -80,6 +84,8 @@ function droppedFiles(files: FileList, multiple: boolean): FileList {
 
 export default function FileUpload({
     className = "",
+    live = "polite",
+    atomic = undefined,
     label,
     accept = undefined,
     multiple = false,
@@ -149,7 +155,8 @@ export default function FileUpload({
                 onChange={handleChange}
             />
             <span
-                aria-live="polite"
+                aria-live={live}
+                aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
                 data-file-count={fileCount}
             >
                 {fileCount > 0 && selectedLabel ? selectedLabel(fileCount) : null}

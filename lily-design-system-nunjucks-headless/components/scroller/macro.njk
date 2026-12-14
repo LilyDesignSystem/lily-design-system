@@ -25,7 +25,7 @@
   {%- if params.label %} role="group" aria-label="{{ params.label }}"{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
-  <div class="scroller-background" aria-live="polite">
+  <div class="scroller-background" aria-live="{{ params.live if params and params.live else 'polite' }}"{% if (params or {}).atomic === true or (params or {}).atomic === false %} aria-atomic="{{ 'true' if (params or {}).atomic else 'false' }}"{% endif %}>
     {%- if params.backgroundHtml -%}
       {{ params.backgroundHtml | safe }}
     {%- endif -%}

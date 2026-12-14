@@ -1,7 +1,7 @@
 {#
   StreamingText macro -- text that arrives in chunks, as an AI answer streams in, announced once to screen readers when complete.
 
-  A polite live region for text that grows over time. While `streaming` is true the region is marked busy (`aria-busy="true"`, `data-streaming="true"`) so assistive technology waits instead of announcing every chunk; when it flips to false the finished text is announced once (`role="status"`, `aria-live="polite"`, `aria-atomic="true"`). The component never splits, times, reveals or animates the text: the consumer appends chunks to the children, and owns any caret or reduced-motion CSS.
+  A polite live region for text that grows over time. While `streaming` is true the region is marked busy (`aria-busy="true"`, `data-streaming="true"`) so assistive technology waits instead of announcing every chunk; when it flips to false the finished text is announced once (`role="status"`, `aria-live="polite"`, `aria-atomic="{{ 'false' if p.atomic === false else 'true' }}"`). The component never splits, times, reveals or animates the text: the consumer appends chunks to the children, and owns any caret or reduced-motion CSS.
 
   HTML tag: <div role="status">
   CSS class: streaming-text
@@ -24,8 +24,8 @@
 <div
   class="streaming-text{% if p.classes %} {{ p.classes }}{% endif %}"
   role="status"
-  aria-live="polite"
-  aria-atomic="true"
+  aria-live="{{ p.live | default('polite') }}"
+  aria-atomic="{{ 'false' if p.atomic === false else 'true' }}"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
   {%- if p.streaming %} aria-busy="true" data-streaming="true"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}

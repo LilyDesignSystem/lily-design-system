@@ -60,3 +60,28 @@ export function setOrRemove(el: Element, name: string, value: string | null | un
     if (value) el.setAttribute(name, value);
     else el.removeAttribute(name);
 }
+
+/**
+ * Sets el's aria-live from the host's `live` attribute ("polite", "assertive" or "off"; anything else is the fallback), and its aria-atomic from the host's `atomic`
+ * attribute: present means "true", atomic="false" means "false", absent means atomicFallback (null leaves it out). Call
+ * it when the region is built and again from attributeChangedCallback, so a later change is shown.
+ */
+export function applyLiveRegion(
+    host: Element,
+    el: Element,
+    fallback: string,
+    atomicFallback: string | null = null,
+): void {
+    // Like a native enumerated attribute, a value that is not one of the three keeps the default.
+    const live = host.getAttribute("live");
+    el.setAttribute(
+        "aria-live",
+        live === "polite" || live === "assertive" || live === "off" ? live : fallback,
+    );
+    const atomic = host.getAttribute("atomic");
+    setOrRemove(
+        el,
+        "aria-atomic",
+        atomic === null ? atomicFallback : atomic === "false" ? "false" : "true",
+    );
+}

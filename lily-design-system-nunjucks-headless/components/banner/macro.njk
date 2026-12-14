@@ -9,6 +9,7 @@
 
   Params:
     label        string   Accessible name (aria-label).
+    live         string   aria-live: "polite" (default), "assertive" or "off".
     labelledBy   string   aria-labelledby target.
     id           string
     classes      string
@@ -27,7 +28,8 @@
 <div
   class="banner{% if p.classes %} {{ p.classes }}{% endif %}"
   data-type="{{ p.type | default('info') }}"
-  aria-live="polite"
+  aria-live="{{ p.live | default('polite') }}"
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   {%- if hasName %} role="region"
     {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"
     {%- elif p.label %} aria-label="{{ p.label }}"{% endif -%}

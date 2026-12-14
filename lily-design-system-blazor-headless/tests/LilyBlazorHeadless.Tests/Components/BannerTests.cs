@@ -36,6 +36,10 @@ public class BannerTests : TestContext
     }
 
     [Fact]
+    public void Live_sets_aria_live() =>
+        Assert.Equal("assertive", Make(p => p.Add(x => x.Live, "assertive")).Find("div").GetAttribute("aria-live"));
+
+    [Fact]
     public void Type_defaults_to_info() => Assert.Equal("info", Make().Find("div").GetAttribute("data-type"));
 
     [Fact]

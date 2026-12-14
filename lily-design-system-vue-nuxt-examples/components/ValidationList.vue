@@ -2,7 +2,7 @@
 // ValidationList component
 //
 // A live-feedback list of input validation rules with pending, passed, and
-// failed states. Renders <ul class="validation-list" aria-live="polite">.
+// failed states. Renders <ul class="validation-list" :aria-live="live">.
 // The aria-live polite region is the headless contract that makes status
 // changes announced to screen readers.
 //
@@ -18,7 +18,7 @@
 //
 // Accessibility:
 //   - aria-label REQUIRED to name the rule list
-//   - aria-live="polite" announces status changes
+//   - :aria-live="live" announces status changes
 //
 // Internationalization:
 //   - The label prop accepts any string; consumers provide localized text
@@ -26,17 +26,24 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - label is required
-//   - aria-live="polite" is always present
+//   - :aria-live="live" is always present
 //
 // References:
 //   - USWDS Validation: https://designsystem.digital.gov/components/validation/
 
 withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible list label (REQUIRED). */
         label: string;
     }>(),
-    {},
+    {
+        atomic: undefined,
+        live: "polite",
+    },
 );
 </script>
 
@@ -45,7 +52,8 @@ withDefaults(
     <ul
         class="validation-list"
         :aria-label="label"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
     >
         <slot />
     </ul>

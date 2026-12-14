@@ -14,7 +14,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from "@angular/co
         class="alert {{ className() }}"
         [attr.role]="role()"
         [attr.aria-live]="ariaLive()"
-        aria-atomic="true"
+        [attr.aria-atomic]="atomic() ? 'true' : 'false'"
         [attr.data-type]="type()"
         [attr.aria-label]="label() || null"
     >
@@ -36,6 +36,8 @@ export class Alert {
     readonly role = input<string>("alert");
     /** aria-live value; defaults to follow the role. */
     readonly live = input<string | undefined>(undefined);
+    /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
+    readonly atomic = input<boolean>(true);
 
     protected readonly ariaLive = computed(
         () => this.live() ?? (this.role() === "alert" ? "assertive" : "polite"),

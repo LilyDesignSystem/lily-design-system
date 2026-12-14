@@ -10,10 +10,14 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-sonner",
     standalone: true,
-    template: `<div class="sonner {{ className() }}" role="region" aria-live="polite" [attr.aria-label]="label() || null"><ng-content /></div>`,
+    template: `<div class="sonner {{ className() }}" role="region" [attr.aria-live]="live()" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'" [attr.aria-label]="label() || null"><ng-content /></div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sonner {
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    readonly live = input<"assertive" | "polite" | "off">("polite");
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly label = input<string>("");
     readonly className = input<string>("");
 }

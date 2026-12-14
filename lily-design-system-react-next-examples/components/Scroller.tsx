@@ -21,7 +21,7 @@
 //
 // Accessibility:
 //   - aria-label on the wrapper (when label provided)
-//   - aria-live="polite" on the background so screen readers are notified
+//   - aria-live={live} on the background so screen readers are notified
 //     when the background visualisation changes
 //
 // Claude rules:
@@ -33,6 +33,10 @@ import ScrollerBase from "./ScrollerBase";
 
 export interface ScrollerProps {
     className?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label for the scroller region. */
     label?: string;
     /** Step trigger position in the viewport (0..1). */
@@ -50,6 +54,8 @@ export interface ScrollerProps {
 
 export default function Scroller({
     className = "",
+    live = "polite",
+    atomic = undefined,
     label = undefined,
     offset = 0.5,
     onIndexChange = undefined,
@@ -67,7 +73,8 @@ export default function Scroller({
         >
             <div
                 className="scroller-background"
-                aria-live="polite"
+                aria-live={live}
+                aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
             >
                 {background}
             </div>

@@ -5,6 +5,8 @@ A headless banner for displaying prominent messages at the top or bottom of an i
 ## Props
 
 - `class` — string, optional. CSS class name.
+- `live` — "polite" | "assertive" | "off", default "polite". Rendered as aria-live; "assertive" interrupts.
+- `label` — string, optional. Accessible name for the region, via aria-label; a region with no name is not a landmark.
 - `type` — "info" | "success" | "warning" | "error", default "info". Semantic variant exposed as data-type.
 - `dismissible` — boolean, default false. Whether the banner can be dismissed.
 - `onClose` — () => void, optional. Callback when the banner is dismissed.
@@ -50,7 +52,7 @@ A headless banner for displaying prominent messages at the top or bottom of an i
 
 ## Accessibility
 
-- role="region" for landmark identification
+- role="region" for landmark identification, named by the `label` prop
 - aria-live="polite" for announcing content changes
 - Dismiss button has aria-label from closeLabel prop
 - data-type exposes variant for consumer styling

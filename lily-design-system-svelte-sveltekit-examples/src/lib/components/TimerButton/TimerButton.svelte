@@ -3,7 +3,7 @@
     //
     // A button that counts down `duration` seconds and then activates itself; a click (or Enter or Space,
     // natively) activates it at once. It activates once only. The countdown is exposed as data-remaining-
-    // seconds for the consumer's display, and aria-live="polite" announces the consumer's text as it
+    // seconds for the consumer's display, and aria-live={live} announces the consumer's text as it
     // changes.
     //
     // Props:
@@ -27,7 +27,7 @@
     //
     // Accessibility:
     //   - aria-label comes from `label`; keep it containing the visible text (WCAG 2.5.3)
-    //   - aria-live="polite" announces changes to the children; avoid updating them every second, which floods a screen reader
+    //   - aria-live={live} announces changes to the children; avoid updating them every second, which floods a screen reader
     //   - An automatic action should be cancellable or extendable (WCAG 2.2.1 Timing Adjustable)
     //
     // Internationalization:
@@ -46,6 +46,8 @@
     import { onMount, type Snippet } from "svelte";
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label,
         duration,
         disabled = false,
@@ -53,6 +55,10 @@
         children = undefined,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Accessible label describing the action. */
         label: string;
         /** Countdown duration in seconds. */
@@ -106,7 +112,8 @@
     type="button"
     class={`timer-button ${className}`}
     aria-label={label}
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     data-remaining-seconds={remaining}
     {disabled}
     onclick={handleClick}

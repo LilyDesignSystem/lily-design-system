@@ -5,6 +5,24 @@ import { describe, expect, test, vi } from "vitest";
 import Subject from "./Banner";
 
 describe("Banner", () => {
+    test("label names the region, so it is a landmark", () => {
+        render(<Subject label="Service update">Planned work</Subject>);
+
+        expect(screen.getByRole("region", { name: "Service update" })).toBeTruthy();
+    });
+
+    test("live sets aria-live, polite by default", () => {
+        render(<Subject live="assertive">Now</Subject>);
+
+        expect(screen.getByRole("region").getAttribute("aria-live")).toBe("assertive");
+    });
+
+    test("without label, no aria-label is rendered", () => {
+        const { container } = render(<Subject>Planned work</Subject>);
+
+        expect(container.querySelector(".banner")?.hasAttribute("aria-label")).toBe(false);
+    });
+
     test("renders with region role", () => {
         render(<Subject>Announcement</Subject>);
 

@@ -26,6 +26,14 @@ describe("Banner", () => {
         expect(root.getAttribute("data-type")).toBe("warning");
     });
 
+    test("live sets aria-live", () => {
+        expect(
+            make({ live: "assertive" })
+                .nativeElement.querySelector("div")
+                .getAttribute("aria-live"),
+        ).toBe("assertive");
+    });
+
     test("type defaults to info", () => {
         expect(make().nativeElement.querySelector("div").getAttribute("data-type")).toBe("info");
     });

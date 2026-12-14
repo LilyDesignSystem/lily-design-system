@@ -5,6 +5,9 @@
 // lib/dom-utils.applySelfClassName).
 //
 // Attributes:
+//   label — accessible name for the region, via aria-label; a region with no
+//     name is not a landmark.
+//   live — "polite" (default), "assertive" or "off", rendered as aria-live.
 //   type — "info" | "success" | "warning" | "error", default "info".
 //     Exposed as data-type.
 //   dismissible — presence-based boolean; renders a dismiss button.
@@ -17,7 +20,7 @@
 //   - components/banner/index.md (canonical contract)
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { LiveElement, setOrRemove } from "../lib/live-element.js";
+import { LiveElement, setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 // A change to type, dismissible, close-label or class is shown (tasks.md P50-T28): dismissible added later
 // brings the close button, and removed takes it away. The message is the consumer's children.
@@ -25,13 +28,14 @@ export class Banner extends LiveElement {
     #dismiss: HTMLButtonElement | null = null;
 
     static get observedAttributes(): string[] {
-        return ["type", "dismissible", "close-label", "class"];
+        return ["atomic", "label", "live", "type", "dismissible", "close-label", "class"];
     }
 
     protected update(): void {
         applySelfClassName(this, "banner");
         this.setAttribute("role", "region");
-        this.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, this, "polite");
+        setOrRemove(this, "aria-label", this.getAttribute("label"));
         this.setAttribute("data-type", this.getAttribute("type") ?? "info");
 
         if (!this.hasAttribute("dismissible")) {

@@ -2,7 +2,7 @@
 //
 // A live-feedback list of input validation rules with pending, passed, and
 // failed states. Inspired by the USWDS Validation component. Renders a <ul>
-// with `aria-live="polite"` so that when child rule statuses change, screen
+// with `aria-live={p.live}` so that when child rule statuses change, screen
 // readers announce the updated text. Each child is typically a
 // ValidationListItem.
 //
@@ -21,7 +21,7 @@
 // Accessibility:
 //   - The native <ul> provides list semantics
 //   - aria-label provides the accessible name
-//   - aria-live="polite" announces status changes to screen readers
+//   - aria-live={p.live} announces status changes to screen readers
 //
 // Internationalization:
 //   - label is consumer-supplied for localized accessible names
@@ -29,7 +29,7 @@
 // Claude rules:
 //   - Headless: no CSS, no styles
 //   - label is non-optional in the interface
-//   - aria-live="polite" is the headless contract for live announcements
+//   - aria-live={p.live} is the headless contract for live announcements
 //
 // References:
 //   - USWDS Validation: https://designsystem.digital.gov/components/validation/
@@ -38,8 +38,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { attr } from "./attr";
 export interface ValidationListProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** aria-label for the list (required) */
     label: string;
     /** ValidationListItem children */
@@ -48,13 +53,14 @@ export interface ValidationListProps {
 }
 
 export default function ValidationList(props: ValidationListProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "label", "children");
+    const p = withDefaults({ class: "" as const, live: "polite" as const }, props);
+    const restProps = omit(p, "class", "atomic", "live", "label", "children");
     return (
         <ul
             class={`validation-list ${p.class}`}
             aria-label={p.label}
-            aria-live="polite"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             {...restProps}
         >
             {p.children}

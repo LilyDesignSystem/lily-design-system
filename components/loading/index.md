@@ -16,6 +16,8 @@ This headless component uses a `<div>` element with `role="status"` and `aria-li
 ## Props
 
 - `label`: string (default: "Loading") -- accessible label for the loading state
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (optional) -- loading indicator content (text, spinner, etc.)
 - `...restProps`: Any additional HTML attributes
 

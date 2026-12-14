@@ -32,6 +32,8 @@
 ## Props
 
 - `label`: string (required) -- accessible name describing the loading state via `aria-label`
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (default: `undefined`) -- optional content rendered inside (e.g., "Loading...")
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 

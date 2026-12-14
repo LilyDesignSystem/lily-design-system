@@ -35,10 +35,16 @@
     import type { Snippet } from "svelte";
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label = undefined,
         children,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         children: Snippet;
         [key: string]: unknown;
@@ -49,7 +55,8 @@
 <div
     class={`loading ${className}`}
     role="status"
-    aria-live="polite"
+    aria-live={live}
+    aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     aria-label={label}
     {...restProps}
 >

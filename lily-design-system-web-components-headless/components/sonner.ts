@@ -16,16 +16,18 @@
 //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
 import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class Sonner extends HTMLElement {
     #built = false;
 
     // A change to label or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["label", "class"];
+        return ["atomic", "live", "label", "class"];
     }
 
     attributeChangedCallback(name: string): void {
+        if (this.#built) applyLiveRegion(this, this, "polite");
         if (this.#built) followSelf(this, "sonner", name);
     }
 
@@ -37,6 +39,6 @@ export class Sonner extends HTMLElement {
         this.setAttribute("role", "region");
         const label = this.getAttribute("label");
         if (label !== null) this.setAttribute("aria-label", label);
-        this.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, this, "polite");
     }
 }

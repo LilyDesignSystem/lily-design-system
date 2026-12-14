@@ -45,7 +45,7 @@
 // Accessibility:
 //   - role="alert" with aria-live="assertive" for immediate announcements
 //   - role="status" with aria-live="polite" for less urgent messages
-//   - aria-atomic="true" ensures the entire region is re-read on change
+//   - aria-atomic={attr(p.atomic)} ensures the entire region is re-read on change
 //   - data-type exposes severity for consumer styling (not for assistive tech)
 //
 // Internationalization:
@@ -77,6 +77,8 @@ export interface AlertProps {
     role?: "alert" | "status";
     /** ARIA live region politeness override */
     live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
+    atomic?: boolean;
     /** The alert content */
     children: JSX.Element;
     [key: string]: unknown;
@@ -84,10 +86,10 @@ export interface AlertProps {
 
 export default function Alert(props: AlertProps) {
     const p = withDefaults(
-        { class: "" as const, type: "info" as const, role: "alert" as const },
+        { class: "" as const, atomic: true, type: "info" as const, role: "alert" as const },
         props,
     );
-    const restProps = omit(p, "class", "type", "heading", "role", "live", "children");
+    const restProps = omit(p, "class", "atomic", "type", "heading", "role", "live", "children");
     const ariaLive = () => p.live ?? (p.role === "alert" ? "assertive" : "polite");
 
     return (
@@ -95,7 +97,7 @@ export default function Alert(props: AlertProps) {
             class={`alert ${p.class}`}
             role={p.role}
             aria-live={attr(ariaLive())}
-            aria-atomic="true"
+            aria-atomic={attr(p.atomic)}
             data-type={attr(p.type)}
             {...restProps}
         >

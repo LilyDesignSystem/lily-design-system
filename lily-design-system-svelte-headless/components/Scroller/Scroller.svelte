@@ -26,7 +26,7 @@
     //   - None of its own; the page scrolls with the usual keys (arrows, Page Up/Down, Space)
     //
     // Accessibility:
-    //   - The background layer is aria-live="polite", so changes to it are announced; keep its text short or move it out of the live region
+    //   - The background layer is aria-live={live}, so changes to it are announced; keep its text short or move it out of the live region
     //   - Content must be reachable without scrolling effects: every step is a normal block in the document
     //   - With a label the root is role="group", because a plain <div> cannot be named
     //
@@ -46,6 +46,8 @@
 
     let {
         class: className = "",
+        live = "polite",
+        atomic = undefined,
         label = undefined,
         offset = 0.5,
         onIndexChange = undefined,
@@ -54,6 +56,10 @@
         background,
         ...restProps
     }: {
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label?: string;
         offset?: number;
         onIndexChange?: (index: number) => void;
@@ -73,7 +79,8 @@
 >
     <div
         class="scroller-background"
-        aria-live="polite"
+        aria-live={live}
+        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
     >
         {@render background?.()}
     </div>

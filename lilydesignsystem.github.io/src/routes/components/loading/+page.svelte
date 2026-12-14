@@ -94,6 +94,8 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (default: "Loading") -- accessible label for the loading state</li>
+      <li><code>live</code>: <code>"polite"</code> | <code>"assertive"</code> | <code>"off"</code> (default: <code>"polite"</code>) -- the live region's <code>aria-live</code>: <code>"assertive"</code> interrupts the screen reader, for a message the user must hear at once; <code>"off"</code> announces nothing</li>
+      <li><code>atomic</code>: boolean (optional) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed; left out by default</li>
       <li><code>children</code>: slot (optional) -- loading indicator content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>

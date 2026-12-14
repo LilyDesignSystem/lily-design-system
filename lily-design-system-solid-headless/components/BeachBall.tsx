@@ -26,7 +26,7 @@
 //
 // Accessibility:
 //   - role="status" identifies this as a status region for screen readers
-//   - aria-live="polite" announces loading state changes without interrupting the user
+//   - aria-live={p.live} announces loading state changes without interrupting the user
 //   - aria-busy reflects the active prop, signaling loading in progress
 //   - aria-label describes what is loading, set from the label prop
 //   - data-active attribute mirrors the active state for CSS selectors
@@ -48,6 +48,10 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface BeachBallProps {
     class?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Accessible label describing what is loading */
     label: string;
     /** Whether the loading indicator is active */
@@ -56,15 +60,16 @@ export interface BeachBallProps {
 }
 
 export default function BeachBall(props: BeachBallProps) {
-    const p = withDefaults({ class: "" as const, active: true }, props);
-    const restProps = omit(p, "class", "label", "active");
+    const p = withDefaults({ class: "" as const, live: "polite" as const, active: true }, props);
+    const restProps = omit(p, "class", "atomic", "live", "label", "active");
     return (
         <div
             class={`beach-ball ${p.class}`}
             role="status"
             aria-label={p.label}
             aria-busy={attr(p.active)}
-            aria-live="polite"
+            aria-live={p.live}
+            aria-atomic={attr(p.atomic)}
             data-active={attr(p.active)}
             {...restProps}
         >

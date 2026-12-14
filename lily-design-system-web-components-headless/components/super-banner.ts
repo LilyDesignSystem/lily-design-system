@@ -17,7 +17,7 @@
 //   - components/super-banner/index.md (canonical contract)
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { setOrRemove } from "../lib/live-element.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class SuperBanner extends HTMLElement {
     #built = false;
@@ -25,10 +25,11 @@ export class SuperBanner extends HTMLElement {
 
     // A change to label, dismissable or class is shown (tasks.md P50-T28): dismissable added later brings the close button.
     static get observedAttributes(): string[] {
-        return ["label", "dismissable", "class"];
+        return ["atomic", "live", "label", "dismissable", "class"];
     }
 
     attributeChangedCallback(): void {
+        if (this.#built) applyLiveRegion(this, this, "assertive");
         if (this.#built) this.#show();
     }
 
@@ -36,7 +37,7 @@ export class SuperBanner extends HTMLElement {
         if (this.#built) return;
         this.#built = true;
         this.setAttribute("role", "alert");
-        this.setAttribute("aria-live", "assertive");
+        applyLiveRegion(this, this, "assertive");
         this.#show();
     }
 

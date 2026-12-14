@@ -64,6 +64,12 @@ import React, { useState } from "react";
 
 export interface BannerProps {
     className?: string;
+    /** Accessible name for the region, via aria-label; a region with no name is not a landmark. */
+    label?: string;
+    /** aria-live politeness: "polite" (default) waits for a pause, "assertive" interrupts, "off" is silent. */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** Banner variant for semantic meaning */
     type?: "info" | "success" | "warning" | "error";
     /** Whether the banner can be dismissed */
@@ -79,6 +85,9 @@ export interface BannerProps {
 
 export default function Banner({
     className = "",
+    label = undefined,
+    live = "polite",
+    atomic = undefined,
     type = "info",
     dismissible = false,
     onClose = undefined,
@@ -100,7 +109,9 @@ export default function Banner({
                     <div
                         className={`banner ${className}`}
                         role="region"
-                        aria-live="polite"
+                        aria-live={live}
+                        aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
+                        aria-label={label}
                         data-type={type}
                         {...restProps}
                     >

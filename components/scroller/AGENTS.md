@@ -32,6 +32,8 @@
 
 ## Props
 
+- `live`: `"polite"` | `"assertive"` | `"off"` (default: `"polite"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
+- `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- foreground step content
 - `background`: slot (required) -- sticky background content that changes with steps
 - `offset`: number (default: 0.5) -- viewport offset where step triggers

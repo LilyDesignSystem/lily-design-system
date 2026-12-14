@@ -14,13 +14,17 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
         class="notification {{ className() }}"
         [attr.role]="urgent() ? 'alert' : 'status'"
         [attr.aria-label]="label() || null"
-        [attr.aria-live]="urgent() ? 'assertive' : 'polite'"
+        [attr.aria-live]="live() ?? (urgent() ? 'assertive' : 'polite')" [attr.aria-atomic]="atomic() === undefined ? null : atomic() ? 'true' : 'false'"
     >
         <ng-content />
     </div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Notification {
+    /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
+    readonly live = input<"assertive" | "polite" | "off" | undefined>(undefined);
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    readonly atomic = input<boolean | undefined>(undefined);
     readonly label = input<string>("");
     readonly className = input<string>("");
     /** Interrupt the user, rather than wait for a pause. */

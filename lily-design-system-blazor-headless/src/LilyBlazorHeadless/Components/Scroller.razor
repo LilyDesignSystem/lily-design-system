@@ -7,7 +7,7 @@
 
 <div class="@($"scroller {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Background is not null)
 {
-    <div class="scroller-background" aria-live="polite">@Background</div>
+    <div class="scroller-background" aria-live="@Live" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")">@Background</div>
     <ScrollerBase CssClass="scroller-foreground" Offset="@Offset" OnIndexChange="@OnIndexChange" OnProgressChange="@OnProgressChange">@ChildContent</ScrollerBase>
 }
 else
@@ -16,6 +16,10 @@ else
 }</div>
 
 @code {
+    /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
+    [Parameter] public bool? Atomic { get; set; }
+    /// <summary>aria-live politeness: polite (default), or assertive or off.</summary>
+    [Parameter] public string Live { get; set; } = "polite";
     [Parameter] public string Label { get; set; } = "";
     /// <summary>The sticky background, as Svelte's <c>background</c>: with it the scroller composes <c>div.scroller-background</c>
     /// (a polite live region) and a <c>ScrollerBase</c> foreground of the children, which reports the step.</summary>

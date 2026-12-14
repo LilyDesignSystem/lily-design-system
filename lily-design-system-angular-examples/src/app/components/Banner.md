@@ -10,6 +10,7 @@ in the canonical repo root for the cross-framework documentation.
 ```html
 <lily-banner
   label="Notice"
+  live="polite"
   [dismissible]="true"
   closeLabel="Dismiss"
   (closed)="onClosed()"

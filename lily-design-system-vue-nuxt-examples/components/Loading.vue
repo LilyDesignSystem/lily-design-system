@@ -19,10 +19,16 @@
 
 withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         /** Optional accessible label set on aria-label. */
         label?: string;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         label: undefined,
     },
 );
@@ -33,7 +39,8 @@ withDefaults(
     <div
         class="loading"
         role="status"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
         :aria-label="label"
     >
         <slot />

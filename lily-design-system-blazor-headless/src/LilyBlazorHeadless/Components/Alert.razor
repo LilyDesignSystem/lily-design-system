@@ -5,9 +5,11 @@
     a status message for important information or feedback
 *@
 
-<div class="@($"alert {CssClass}".Trim())" data-type="@Type" aria-live="@(Live ?? (Role == "alert" ? "assertive" : "polite"))" aria-atomic="true" role="@Role" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading)) {<p><strong>@Heading</strong></p>}@ChildContent</div>
+<div class="@($"alert {CssClass}".Trim())" data-type="@Type" aria-live="@(Live ?? (Role == "alert" ? "assertive" : "polite"))" aria-atomic="@(Atomic ? "true" : "false")" role="@Role" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading)) {<p><strong>@Heading</strong></p>}@ChildContent</div>
 
 @code {
+    /// <summary>aria-atomic: true (default) reads the whole region on a change; false reads only what changed.</summary>
+    [Parameter] public bool Atomic { get; set; } = true;
     [Parameter] public string Label { get; set; } = "";
     /// <summary>Heading text, shown first.</summary>
     [Parameter] public string? Heading { get; set; }

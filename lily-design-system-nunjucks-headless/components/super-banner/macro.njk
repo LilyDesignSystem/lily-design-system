@@ -16,7 +16,8 @@
 {%- set p = params | default({}) -%}
 <div
   class="super-banner{% if p.classes %} {{ p.classes }}{% endif %}"
-  aria-live="assertive"
+  aria-live="{{ p.live | default('assertive') }}"
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   role="alert"
   data-level="{{ p.level | default('warning') }}"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}

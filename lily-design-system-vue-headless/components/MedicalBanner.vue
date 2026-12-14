@@ -3,7 +3,7 @@
 //
 // A headless medical banner for displaying prominent medical information
 // messages at the top of a page. Renders as a <div role="region"> with
-// aria-live="polite", data-type for variants, and data-context="medical".
+// :aria-live="live", data-type for variants, and data-context="medical".
 // Supports optional dismiss functionality.
 //
 // Props:
@@ -25,7 +25,7 @@
 //
 // Accessibility:
 //   - role="region" for landmark identification
-//   - aria-live="polite" for announcing content changes
+//   - :aria-live="live" for announcing content changes
 //   - data-context="medical" for medical context
 //
 // Claude rules:
@@ -36,6 +36,10 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
+        /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+        live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+        atomic?: boolean;
         label: string;
         type?: "info" | "success" | "warning" | "error";
         dismissible?: boolean;
@@ -43,6 +47,8 @@ const props = withDefaults(
         onclose?: () => void;
     }>(),
     {
+        atomic: undefined,
+        live: "polite",
         type: "info",
         dismissible: false,
         closeLabel: undefined,
@@ -73,7 +79,8 @@ function dismiss() {
         v-if="visible"
         class="medical-banner"
         role="region"
-        aria-live="polite"
+        :aria-live="live"
+        :aria-atomic="atomic === undefined ? undefined : atomic ? 'true' : 'false'"
         :aria-label="label"
         :data-type="type"
         data-context="medical"

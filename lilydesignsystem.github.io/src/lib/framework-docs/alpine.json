@@ -370,7 +370,7 @@
    "story": "lily-design-system-alpine-headless/components/banner.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/banner.html",
    "docPath": "lily-design-system-alpine-headless/components/banner.md",
-   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\n- HTML tag: `<div>`\n- CSS class: `banner`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div\n  class=\"banner\"\n  data-type=\"info\"\n  role=\"region\"\n  aria-live=\"polite\"\n>\n  <!-- Consumer provides content -->\n</div>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"region\" with aria-live=\"polite\", so a change is announced without interrupting\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# Banner\n\nA prominent message bar across the top of a page.\n\n- HTML tag: `<div>`\n- CSS class: `banner`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div\n  class=\"banner\"\n  data-type=\"info\"\n  role=\"region\"\n  aria-live=\"polite\"\n  aria-label=\"\"\n>\n  <!-- Consumer provides content -->\n</div>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"region\" with aria-live=\"polite\", so a change is announced without interrupting\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "banner-box": {
    "name": "BannerBox",

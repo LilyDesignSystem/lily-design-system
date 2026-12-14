@@ -17,23 +17,21 @@
 //   - components/alert/index.md (canonical contract)
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { LiveElement } from "../lib/live-element.js";
+import { LiveElement, applyLiveRegion } from "../lib/live-element.js";
 
 // A change to type, heading, live or class is shown (tasks.md P50-T28); the content is the consumer's children.
 export class Alert extends LiveElement {
     #heading: HTMLParagraphElement | null = null;
 
     static get observedAttributes(): string[] {
-        return ["type", "heading", "live", "class"];
+        return ["atomic", "type", "heading", "live", "class"];
     }
 
     protected update(): void {
         applySelfClassName(this, "alert");
         const role = this.getAttribute("role") ?? "alert";
         this.setAttribute("role", role);
-        this.setAttribute("aria-atomic", "true");
-        const live = this.getAttribute("live") ?? (role === "status" ? "polite" : "assertive");
-        this.setAttribute("aria-live", live);
+        applyLiveRegion(this, this, role === "status" ? "polite" : "assertive", "true");
         this.setAttribute("data-type", this.getAttribute("type") ?? "info");
 
         const heading = this.getAttribute("heading");

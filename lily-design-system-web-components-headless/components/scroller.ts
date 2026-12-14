@@ -34,6 +34,7 @@
 //   - Reuters Graphics Scroller
 
 import { applySelfClassName } from "../lib/dom-utils.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class Scroller extends HTMLElement {
     #built = false;
@@ -44,10 +45,12 @@ export class Scroller extends HTMLElement {
 
     // A change to label, offset or class is shown (tasks.md P50-T28): a new offset tracks the steps again.
     static get observedAttributes(): string[] {
-        return ["label", "offset", "class"];
+        return ["atomic", "live", "label", "offset", "class"];
     }
 
     attributeChangedCallback(name: string): void {
+        const liveRegion = this.querySelector(":scope > .scroller-background");
+        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
         if (!this.#built) return;
         if (name === "class") {
             if (!this.classList.contains("scroller")) applySelfClassName(this, "scroller");
@@ -85,7 +88,7 @@ export class Scroller extends HTMLElement {
 
         const background = document.createElement("div");
         background.className = "scroller-background";
-        background.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, background, "polite");
         if (backgroundContent) background.appendChild(backgroundContent);
 
         const foreground = document.createElement("div");

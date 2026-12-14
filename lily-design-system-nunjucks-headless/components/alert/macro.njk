@@ -15,6 +15,8 @@
                          for the consumer's styles. Default "info".
     role        string   ARIA role. Default "alert".
                          Valid: "alert", "status", "log".
+    live        string   aria-live: "polite", "assertive" or "off"; default follows role.
+    atomic      boolean  aria-atomic; default true.
     label       string   Accessible name (aria-label).
     id          string   Element id.
     classes     string   Consumer-provided extra CSS classes.
@@ -28,8 +30,8 @@
 <div
   class="alert{% if params.classes %} {{ params.classes }}{% endif %}"
   data-type="{{ params.type | default('info') }}"
-  aria-live="{{ 'polite' if params.role == 'status' else 'assertive' }}"
-  aria-atomic="true"
+  aria-live="{{ params.live if params and params.live else ('polite' if params.role == 'status' else 'assertive') }}"
+  aria-atomic="{{ 'false' if (params or {}).atomic === false else 'true' }}"
   role="{{ params.role | default('alert') }}"
   {%- if params.id %} id="{{ params.id }}"{% endif %}
   {%- if params.label %} aria-label="{{ params.label }}"{% endif %}

@@ -20,15 +20,18 @@ import {
     followLabel,
 } from "../lib/dom-utils.js";
 
-const HANDLED = new Set(["label"]);
+const HANDLED = new Set(["atomic", "live", "label"]);
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class ValidationList extends HTMLElement {
     // A change to label or class is shown (tasks.md P50-T28); the content is the consumer's children.
     static get observedAttributes(): string[] {
-        return ["label", "class"];
+        return ["atomic", "live", "label", "class"];
     }
 
     attributeChangedCallback(): void {
+        const liveRegion = this.querySelector(":scope > ul.validation-list");
+        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
         followLabel(this, "ul.validation-list", "validation-list");
     }
 
@@ -39,7 +42,7 @@ export class ValidationList extends HTMLElement {
         ul.className = rootClassName(this, "validation-list");
         const label = this.getAttribute("label");
         if (label !== null) ul.setAttribute("aria-label", label);
-        ul.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, ul, "polite");
         passThroughAttributes(this, ul, HANDLED);
 
         moveChildrenInto(this, ul);

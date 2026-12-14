@@ -19,9 +19,9 @@
 //   - components/timer-button/index.md (canonical contract)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
-import { setOrRemove } from "../lib/live-element.js";
+import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
-const HANDLED = new Set(["label", "disabled", "duration"]);
+const HANDLED = new Set(["atomic", "live", "label", "disabled", "duration"]);
 
 export class TimerButton extends HTMLElement {
     #button: HTMLButtonElement | null = null;
@@ -32,10 +32,12 @@ export class TimerButton extends HTMLElement {
     // A change to label, disabled or class is shown (tasks.md P50-T28). A new duration starts the count again from it, unless the
     // button has already fired: it fires once.
     static get observedAttributes(): string[] {
-        return [...HANDLED, "class"];
+        return ["atomic", "live", ...HANDLED, "class"];
     }
 
     attributeChangedCallback(name: string): void {
+        const liveRegion = this.#button;
+        if (liveRegion) applyLiveRegion(this, liveRegion, "polite");
         const button = this.#button;
         if (!button) return;
         button.className = rootClassName(this, "timer-button");
@@ -55,7 +57,7 @@ export class TimerButton extends HTMLElement {
         const button = document.createElement("button");
         button.type = "button";
         button.className = rootClassName(this, "timer-button");
-        button.setAttribute("aria-live", "polite");
+        applyLiveRegion(this, button, "polite");
         const label = this.getAttribute("label");
         if (label !== null) button.setAttribute("aria-label", label);
         if (this.hasAttribute("disabled")) button.disabled = true;

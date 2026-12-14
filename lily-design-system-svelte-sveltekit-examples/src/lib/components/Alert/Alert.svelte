@@ -46,7 +46,7 @@
     // Accessibility:
     //   - role="alert" with aria-live="assertive" for immediate announcements
     //   - role="status" with aria-live="polite" for less urgent messages
-    //   - aria-atomic="true" ensures the entire region is re-read on change
+    //   - aria-atomic={atomic ? "true" : "false"} ensures the entire region is re-read on change
     //   - data-type exposes severity for consumer styling (not for assistive tech)
     //
     // Internationalization:
@@ -72,6 +72,7 @@
         heading = undefined,
         role = "alert",
         live = undefined,
+        atomic = true,
         children,
         ...restProps
     }: {
@@ -83,6 +84,8 @@
         role?: "alert" | "status";
         /** ARIA live region politeness override */
         live?: "assertive" | "polite" | "off";
+        /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
+        atomic?: boolean;
         /** The alert content */
         children: Snippet;
         [key: string]: unknown;
@@ -97,7 +100,7 @@
     class={`alert ${className}`}
     {role}
     aria-live={ariaLive}
-    aria-atomic="true"
+    aria-atomic={atomic ? "true" : "false"}
     data-type={type}
     {...restProps}
 >

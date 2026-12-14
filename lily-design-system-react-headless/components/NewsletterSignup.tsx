@@ -16,7 +16,7 @@
 //   state            — "idle" | "submitting" | "success" | "error",
 //                      default "idle". Exposed via data-state.
 //   successMessage   — string, optional. Message shown when state is
-//                      "success" via role="status" + aria-live="polite".
+//                      "success" via role="status" + aria-live={live}.
 //   errorMessage     — string, optional. Message shown when state is
 //                      "error" via role="alert".
 //   onSubmit         — submit handler.
@@ -37,7 +37,7 @@
 //
 // Accessibility:
 //   - <form> has an aria-label
-//   - Success message uses role="status" + aria-live="polite"
+//   - Success message uses role="status" + aria-live={live}
 //   - Error message uses role="alert"
 //   - Both status nodes are conditionally hidden when not active
 //
@@ -54,6 +54,10 @@ export type NewsletterSignupState = "idle" | "submitting" | "success" | "error";
 
 export interface NewsletterSignupProps {
     className?: string;
+    /** aria-live politeness: "polite" (default), or "assertive" or "off". */
+    live?: "assertive" | "polite" | "off";
+    /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
+    atomic?: boolean;
     /** aria-label for the form */
     label: string;
     /** Visible heading text */
@@ -79,6 +83,8 @@ export interface NewsletterSignupProps {
 
 export default function NewsletterSignup({
     className = "",
+    live = "polite",
+    atomic = undefined,
     label,
     heading = undefined,
     description = undefined,
@@ -125,7 +131,8 @@ export default function NewsletterSignup({
             <p
                 className="newsletter-signup-success"
                 role="status"
-                aria-live="polite"
+                aria-live={live}
+                aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}
                 hidden={state !== "success"}
             >
                 {successMessage}

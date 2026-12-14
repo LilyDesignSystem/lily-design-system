@@ -31,7 +31,8 @@
 <ul
   class="validation-list{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
-  aria-live="polite"
+  aria-live="{{ p.live | default('polite') }}"
+  {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
