@@ -162,7 +162,7 @@ const es: UiStrings = {
     home: {
         heroTitle: "Diseña mejor para la web.",
         heroTagline:
-            "Lily es un sistema de diseño gratuito, de código abierto y centrado en el usuario, con cientos de componentes para 13 frameworks principales.",
+            "Lily es un sistema de diseño gratuito, de código abierto y centrado en el usuario, con cientos de componentes, decenas de temas y todos los frameworks principales.",
         frameworks: "Frameworks compatibles",
         tutorials: {
             heading: "Tutoriales",
@@ -226,7 +226,7 @@ const fr: UiStrings = {
     home: {
         heroTitle: "Concevez mieux pour le web.",
         heroTagline:
-            "Lily est un système de conception gratuit, open source et centré sur l’utilisateur, avec des centaines de composants pour 13 frameworks majeurs.",
+            "Lily est un système de conception gratuit, open source et centré sur l’utilisateur, avec des centaines de composants, des dizaines de thèmes et tous les frameworks majeurs.",
         frameworks: "Frameworks pris en charge",
         tutorials: {
             heading: "Tutoriels",
@@ -292,7 +292,7 @@ const pt: UiStrings = {
     home: {
         heroTitle: "Crie designs melhores para a web.",
         heroTagline:
-            "Lily é um sistema de design gratuito, de código aberto e centrado em quem o usa, com centenas de componentes para 13 frameworks principais.",
+            "Lily é um sistema de design gratuito, de código aberto e centrado em quem o usa, com centenas de componentes, dezenas de temas e todos os principais frameworks.",
         frameworks: "Frameworks compatíveis",
         tutorials: {
             heading: "Tutoriais",
@@ -356,7 +356,7 @@ const ru: UiStrings = {
     home: {
         heroTitle: "Создавайте веб-дизайн лучше.",
         heroTagline:
-            "Lily — бесплатная, ориентированная на пользователя система дизайна с открытым исходным кодом и сотнями компонентов для 13 основных фреймворков.",
+            "Lily — бесплатная, ориентированная на пользователя система дизайна с открытым исходным кодом: сотни компонентов, десятки тем и все основные фреймворки.",
         frameworks: "Поддерживаемые фреймворки",
         tutorials: {
             heading: "Уроки",
@@ -419,7 +419,7 @@ const hi: UiStrings = {
     home: {
         heroTitle: "वेब डिज़ाइन को बेहतर बनाइए।",
         heroTagline:
-            "Lily एक निःशुल्क, ओपन-सोर्स, उपयोगकर्ता-केंद्रित डिज़ाइन सिस्टम है जिसमें 13 प्रमुख फ्रेमवर्क के लिए सैकड़ों कॉम्पोनेंट्स हैं।",
+            "Lily एक निःशुल्क, ओपन-सोर्स, उपयोगकर्ता-केंद्रित डिज़ाइन सिस्टम है जिसमें सैकड़ों कॉम्पोनेंट्स, दर्जनों थीम और सभी प्रमुख फ्रेमवर्क हैं।",
         frameworks: "समर्थित फ़्रेमवर्क",
         tutorials: {
             heading: "ट्यूटोरियल",
@@ -482,7 +482,7 @@ const id: UiStrings = {
     home: {
         heroTitle: "Rancang desain web yang lebih baik.",
         heroTagline:
-            "Lily adalah sistem desain gratis, sumber terbuka, dan berpusat pada pengguna dengan ratusan komponen untuk 13 framework utama.",
+            "Lily adalah sistem desain gratis, sumber terbuka, dan berpusat pada pengguna dengan ratusan komponen, puluhan tema, dan semua framework utama.",
         frameworks: "Framework yang didukung",
         tutorials: {
             heading: "Tutorial",
@@ -545,7 +545,7 @@ const cy: UiStrings = {
     home: {
         heroTitle: "Dylunio gwefannau yn well.",
         heroTagline:
-            "Mae Lily yn system ddylunio ffynhonnell agored am ddim sy’n canolbwyntio ar y defnyddiwr, gyda channoedd o gydrannau ar gyfer 13 o brif fframweithiau.",
+            "Mae Lily yn system ddylunio ffynhonnell agored am ddim sy’n canolbwyntio ar y defnyddiwr, gyda channoedd o gydrannau, dwsinau o themâu, a’r holl brif fframweithiau.",
         frameworks: "Fframweithiau a gefnogir",
         tutorials: {
             heading: "Tiwtorialau",
@@ -609,7 +609,7 @@ const ar: UiStrings = {
     home: {
         heroTitle: "صمّم الويب بشكل أفضل.",
         heroTagline:
-            "Lily نظام تصميم مجاني ومفتوح المصدر ويتمحور حول المستخدم، يضم مئات المكوّنات لـ13 إطار عمل رئيسيًا.",
+            "Lily نظام تصميم مجاني ومفتوح المصدر ويتمحور حول المستخدم، يضم مئات المكوّنات وعشرات السمات وجميع أطر العمل الرئيسية.",
         frameworks: "أطر العمل المدعومة",
         tutorials: {
             heading: "الدروس",
@@ -671,7 +671,7 @@ const ur: UiStrings = {
     home: {
         heroTitle: "ویب ڈیزائن کو بہتر بنائیں۔",
         heroTagline:
-            "Lily ایک مفت، اوپن سورس اور صارف مرکوز ڈیزائن سسٹم ہے جس میں 13 بڑے فریم ورکس کے لیے سیکڑوں اجزاء شامل ہیں۔",
+            "Lily ایک مفت، اوپن سورس اور صارف مرکوز ڈیزائن سسٹم ہے جس میں سیکڑوں اجزاء، درجنوں تھیمز اور تمام بڑے فریم ورکس شامل ہیں۔",
         frameworks: "معاون فریم ورکس",
         tutorials: {
             heading: "سبق",
@@ -733,7 +733,7 @@ const bn: UiStrings = {
     home: {
         heroTitle: "ওয়েব ডিজাইন আরও ভালো করুন।",
         heroTagline:
-            "Lily একটি বিনামূল্যের, ওপেন-সোর্স, ব্যবহারকারী-কেন্দ্রিক ডিজাইন সিস্টেম, যাতে ১৩টি প্রধান ফ্রেমওয়ার্কের জন্য শত শত কম্পোনেন্ট রয়েছে।",
+            "Lily একটি বিনামূল্যের, ওপেন-সোর্স, ব্যবহারকারী-কেন্দ্রিক ডিজাইন সিস্টেম, যাতে শত শত কম্পোনেন্ট, কয়েক ডজন থিম এবং সব প্রধান ফ্রেমওয়ার্ক রয়েছে।",
         frameworks: "সমর্থিত ফ্রেমওয়ার্ক",
         tutorials: {
             heading: "টিউটোরিয়াল",
@@ -796,7 +796,7 @@ const zh: UiStrings = {
     home: {
         heroTitle: "更好地设计网页。",
         heroTagline:
-            "Lily 是一个免费、开源、以用户为中心的设计系统,为 13 种主流框架提供数百个组件。",
+            "Lily 是一个免费、开源、以用户为中心的设计系统,提供数百个组件、数十种主题,并支持所有主流框架。",
         frameworks: "支持的框架",
         tutorials: {
             heading: "教程",
@@ -851,7 +851,7 @@ const ja: UiStrings = {
     home: {
         heroTitle: "ウェブデザインをもっと良く。",
         heroTagline:
-            "Lily は、13 の主要フレームワーク向けに数百のコンポーネントを備えた、無料でオープンソースの、ユーザー中心のデザインシステムです。",
+            "Lily は、数百のコンポーネントと数十のテーマを備え、すべての主要フレームワークに対応した、無料でオープンソースの、ユーザー中心のデザインシステムです。",
         frameworks: "対応フレームワーク",
         tutorials: {
             heading: "チュートリアル",
@@ -914,7 +914,7 @@ const ko: UiStrings = {
     home: {
         heroTitle: "웹 디자인을 더 잘 만드세요.",
         heroTagline:
-            "Lily는 13가지 주요 프레임워크를 위한 수백 개의 컴포넌트를 갖춘 무료 오픈 소스 사용자 중심 디자인 시스템입니다.",
+            "Lily는 수백 개의 컴포넌트와 수십 가지 테마를 갖추고 모든 주요 프레임워크를 지원하는 무료 오픈 소스 사용자 중심 디자인 시스템입니다.",
         frameworks: "지원 프레임워크",
         tutorials: {
             heading: "튜토리얼",
@@ -976,7 +976,7 @@ const sw: UiStrings = {
     home: {
         heroTitle: "Buni tovuti kwa ubora zaidi.",
         heroTagline:
-            "Lily ni mfumo wa usanifu huria, wa chanzo wazi na unaomlenga mtumiaji, wenye mamia ya vipengele kwa mifumo mikuu 13 ya kazi.",
+            "Lily ni mfumo wa usanifu huria, wa chanzo wazi na unaomlenga mtumiaji, wenye mamia ya vipengele, makumi ya mandhari, na mifumo mikuu yote ya kazi.",
         frameworks: "Mifumo ya kazi inayotumika",
         tutorials: {
             heading: "Mafunzo",
@@ -1039,7 +1039,7 @@ const sv: UiStrings = {
     home: {
         heroTitle: "Bygg bättre webbdesign.",
         heroTagline:
-            "Lily är ett gratis, användarcentrerat designsystem med öppen källkod och hundratals komponenter för 13 stora ramverk.",
+            "Lily är ett gratis, användarcentrerat designsystem med öppen källkod, hundratals komponenter, dussintals teman och alla stora ramverk.",
         frameworks: "Ramverk som stöds",
         tutorials: {
             heading: "Handledningar",
@@ -1103,7 +1103,7 @@ const nl: UiStrings = {
     home: {
         heroTitle: "Ontwerp betere websites.",
         heroTagline:
-            "Lily is een gratis, gebruikersgericht designsysteem met open source en honderden componenten voor 13 grote frameworks.",
+            "Lily is een gratis, gebruikersgericht designsysteem met open source, honderden componenten, tientallen thema’s en alle grote frameworks.",
         frameworks: "Ondersteunde frameworks",
         tutorials: {
             heading: "Handleidingen",
@@ -1167,7 +1167,7 @@ const de: UiStrings = {
     home: {
         heroTitle: "Webdesign besser machen.",
         heroTagline:
-            "Lily ist ein kostenloses, nutzerzentriertes Open-Source-Designsystem mit Hunderten von Komponenten für 13 wichtige Frameworks.",
+            "Lily ist ein kostenloses, nutzerzentriertes Open-Source-Designsystem mit Hunderten von Komponenten, Dutzenden von Designs und allen wichtigen Frameworks.",
         frameworks: "Unterstützte Frameworks",
         tutorials: {
             heading: "Anleitungen",
@@ -1231,7 +1231,7 @@ const da: UiStrings = {
     home: {
         heroTitle: "Design bedre til nettet.",
         heroTagline:
-            "Lily er et gratis, brugercentreret designsystem med åben kildekode og hundredvis af komponenter til 13 store frameworks.",
+            "Lily er et gratis, brugercentreret designsystem med åben kildekode, hundredvis af komponenter, snesevis af temaer og alle de store frameworks.",
         frameworks: "Understøttede frameworks",
         tutorials: {
             heading: "Vejledninger",
@@ -1295,7 +1295,7 @@ const th: UiStrings = {
     home: {
         heroTitle: "ออกแบบเว็บให้ดียิ่งขึ้น",
         heroTagline:
-            "Lily เป็นระบบการออกแบบโอเพนซอร์สฟรีที่ยึดผู้ใช้เป็นศูนย์กลาง พร้อมคอมโพเนนต์หลายร้อยรายการสำหรับ 13 เฟรมเวิร์กหลัก",
+            "Lily เป็นระบบการออกแบบโอเพนซอร์สฟรีที่ยึดผู้ใช้เป็นศูนย์กลาง พร้อมคอมโพเนนต์หลายร้อยรายการ ธีมหลายสิบแบบ และเฟรมเวิร์กหลักทั้งหมด",
         frameworks: "เฟรมเวิร์กที่รองรับ",
         tutorials: {
             heading: "บทเรียน",
@@ -1357,7 +1357,7 @@ const et: UiStrings = {
     home: {
         heroTitle: "Kujunda veebi paremini.",
         heroTagline:
-            "Lily on tasuta ja avatud lähtekoodiga kasutajakeskne disainisüsteem sadade komponentidega 13 peamisele raamistikule.",
+            "Lily on tasuta ja avatud lähtekoodiga kasutajakeskne disainisüsteem sadade komponentide, kümnete teemade ja kõigi peamiste raamistikega.",
         frameworks: "Toetatud raamistikud",
         tutorials: {
             heading: "Õpetused",
@@ -1420,7 +1420,7 @@ const fi: UiStrings = {
     home: {
         heroTitle: "Suunnittele verkkoa paremmin.",
         heroTagline:
-            "Lily on ilmainen, avoimen lähdekoodin käyttäjäkeskeinen suunnittelujärjestelmä, jossa on satoja komponentteja 13 tärkeälle kehykselle.",
+            "Lily on ilmainen, avoimen lähdekoodin käyttäjäkeskeinen suunnittelujärjestelmä, jossa on satoja komponentteja, kymmeniä teemoja ja kaikki tärkeimmät kehykset.",
         frameworks: "Tuetut kehykset",
         tutorials: {
             heading: "Opetusohjelmat",
@@ -1484,7 +1484,7 @@ const it: UiStrings = {
     home: {
         heroTitle: "Progetta meglio per il web.",
         heroTagline:
-            "Lily è un design system gratuito, open source e incentrato sull’utente, con centinaia di componenti per 13 framework principali.",
+            "Lily è un design system gratuito, open source e incentrato sull’utente, con centinaia di componenti, decine di temi e tutti i principali framework.",
         frameworks: "Framework supportati",
         tutorials: {
             heading: "Tutorial",
@@ -1547,7 +1547,7 @@ const tr: UiStrings = {
     home: {
         heroTitle: "Web tasarımını daha iyi yapın.",
         heroTagline:
-            "Lily, 13 büyük çerçeve için yüzlerce bileşen sunan ücretsiz, açık kaynaklı ve kullanıcı odaklı bir tasarım sistemidir.",
+            "Lily, yüzlerce bileşen, onlarca tema ve tüm büyük çerçeveleri sunan ücretsiz, açık kaynaklı ve kullanıcı odaklı bir tasarım sistemidir.",
         frameworks: "Desteklenen çerçeveler",
         tutorials: {
             heading: "Eğitimler",
@@ -1612,7 +1612,7 @@ const vi: UiStrings = {
     home: {
         heroTitle: "Thiết kế web tốt hơn.",
         heroTagline:
-            "Lily là hệ thống thiết kế miễn phí, mã nguồn mở và lấy người dùng làm trung tâm, với hàng trăm thành phần cho 13 framework chính.",
+            "Lily là hệ thống thiết kế miễn phí, mã nguồn mở và lấy người dùng làm trung tâm, với hàng trăm thành phần, hàng chục giao diện và mọi framework chính.",
         frameworks: "Các framework được hỗ trợ",
         tutorials: {
             heading: "Hướng dẫn",
@@ -1676,7 +1676,7 @@ const pl: UiStrings = {
     home: {
         heroTitle: "Projektuj lepsze strony internetowe.",
         heroTagline:
-            "Lily to darmowy, zorientowany na użytkownika system projektowy open source z setkami komponentów dla 13 głównych frameworków.",
+            "Lily to darmowy, zorientowany na użytkownika system projektowy open source z setkami komponentów, dziesiątkami motywów i wszystkimi głównymi frameworkami.",
         frameworks: "Obsługiwane frameworki",
         tutorials: {
             heading: "Samouczki",
@@ -1739,7 +1739,7 @@ const ro: UiStrings = {
     home: {
         heroTitle: "Proiectează mai bine pentru web.",
         heroTagline:
-            "Lily este un sistem de design gratuit, open source și centrat pe utilizator, cu sute de componente pentru 13 framework-uri importante.",
+            "Lily este un sistem de design gratuit, open source și centrat pe utilizator, cu sute de componente, zeci de teme și toate framework-urile importante.",
         frameworks: "Framework-uri acceptate",
         tutorials: {
             heading: "Tutoriale",
@@ -1803,7 +1803,7 @@ const cs: UiStrings = {
     home: {
         heroTitle: "Navrhujte weby lépe.",
         heroTagline:
-            "Lily je bezplatný, na uživatele zaměřený designový systém s otevřeným zdrojovým kódem a stovkami komponent pro 13 hlavních frameworků.",
+            "Lily je bezplatný, na uživatele zaměřený designový systém s otevřeným zdrojovým kódem, se stovkami komponent, desítkami motivů a všemi hlavními frameworky.",
         frameworks: "Podporované frameworky",
         tutorials: {
             heading: "Návody",
@@ -1866,7 +1866,7 @@ const hu: UiStrings = {
     home: {
         heroTitle: "Tervezz jobb weboldalakat.",
         heroTagline:
-            "A Lily ingyenes, nyílt forráskódú, felhasználóközpontú tervezőrendszer, több száz komponenssel 13 fő keretrendszerhez.",
+            "A Lily ingyenes, nyílt forráskódú, felhasználóközpontú tervezőrendszer több száz komponenssel, több tucat témával és az összes fő keretrendszerrel.",
         frameworks: "Támogatott keretrendszerek",
         tutorials: {
             heading: "Oktatóanyagok",
@@ -1930,7 +1930,7 @@ const el: UiStrings = {
     home: {
         heroTitle: "Σχεδιάστε καλύτερα για το διαδίκτυο.",
         heroTagline:
-            "Το Lily είναι ένα δωρεάν, χρηστοκεντρικό σύστημα σχεδίασης ανοιχτού κώδικα με εκατοντάδες στοιχεία για 13 κύρια πλαίσια.",
+            "Το Lily είναι ένα δωρεάν, χρηστοκεντρικό σύστημα σχεδίασης ανοιχτού κώδικα με εκατοντάδες στοιχεία, δεκάδες θέματα και όλα τα κύρια πλαίσια.",
         frameworks: "Υποστηριζόμενα πλαίσια",
         tutorials: {
             heading: "Οδηγοί",
@@ -1993,7 +1993,7 @@ const bg: UiStrings = {
     home: {
         heroTitle: "Проектирайте по-добре за уеб.",
         heroTagline:
-            "Lily е безплатна, ориентирана към потребителя дизайн система с отворен код със стотици компоненти за 13 основни фреймуърка.",
+            "Lily е безплатна, ориентирана към потребителя дизайн система с отворен код със стотици компоненти, десетки теми и всички основни фреймуърци.",
         frameworks: "Поддържани фреймуърци",
         tutorials: {
             heading: "Уроци",
@@ -2056,7 +2056,7 @@ const sk: UiStrings = {
     home: {
         heroTitle: "Navrhujte weby lepšie.",
         heroTagline:
-            "Lily je bezplatný, na používateľa zameraný dizajnový systém s otvoreným zdrojovým kódom a stovkami komponentov pre 13 hlavných frameworkov.",
+            "Lily je bezplatný, na používateľa zameraný dizajnový systém s otvoreným zdrojovým kódom, so stovkami komponentov, desiatkami motívov a všetkými hlavnými frameworkmi.",
         frameworks: "Podporované frameworky",
         tutorials: {
             heading: "Návody",
@@ -2119,7 +2119,7 @@ const hr: UiStrings = {
     home: {
         heroTitle: "Dizajnirajte bolje za web.",
         heroTagline:
-            "Lily je besplatan, korisnički usmjeren dizajnerski sustav otvorenog koda sa stotinama komponenti za 13 glavnih okvira.",
+            "Lily je besplatan, korisnički usmjeren dizajnerski sustav otvorenog koda sa stotinama komponenti, desecima tema i svim glavnim okvirima.",
         frameworks: "Podržani okviri",
         tutorials: {
             heading: "Vodiči",
@@ -2182,7 +2182,7 @@ const lt: UiStrings = {
     home: {
         heroTitle: "Kurkite geresnį žiniatinklį.",
         heroTagline:
-            "Lily yra nemokama, į naudotoją orientuota atvirojo kodo dizaino sistema su šimtais komponentų trylikai pagrindinių karkasų.",
+            "Lily yra nemokama, į naudotoją orientuota atvirojo kodo dizaino sistema su šimtais komponentų, dešimtimis temų ir visais pagrindiniais karkasais.",
         frameworks: "Palaikomi karkasai",
         tutorials: {
             heading: "Vadovėliai",
@@ -2246,7 +2246,7 @@ const sl: UiStrings = {
     home: {
         heroTitle: "Oblikujte boljša spletna mesta.",
         heroTagline:
-            "Lily je brezplačen, na uporabnika osredotočen odprtokodni oblikovalski sistem s stotinami komponent za 13 glavnih ogrodij.",
+            "Lily je brezplačen, na uporabnika osredotočen odprtokodni oblikovalski sistem s stotinami komponent, desetinami tem in vsemi glavnimi ogrodji.",
         frameworks: "Podprta ogrodja",
         tutorials: {
             heading: "Vodniki",
@@ -2310,7 +2310,7 @@ const lv: UiStrings = {
     home: {
         heroTitle: "Veidojiet labāku tīmekli.",
         heroTagline:
-            "Lily ir bezmaksas, uz lietotāju orientēta atvērtā koda dizaina sistēma ar simtiem komponentu 13 galvenajiem ietvariem.",
+            "Lily ir bezmaksas, uz lietotāju orientēta atvērtā koda dizaina sistēma ar simtiem komponentu, desmitiem motīvu un visiem galvenajiem ietvariem.",
         frameworks: "Atbalstītie ietvari",
         tutorials: {
             heading: "Pamācības",
@@ -2373,7 +2373,7 @@ const mt: UiStrings = {
     home: {
         heroTitle: "Iddisinja aħjar għall-web.",
         heroTagline:
-            "Lily hija sistema tad-disinn b’xejn, iċċentrata fuq l-utent u b’sors miftuħ, b’mijiet ta’ komponenti għal 13-il framework ewlieni.",
+            "Lily hija sistema tad-disinn b’xejn, iċċentrata fuq l-utent u b’sors miftuħ, b’mijiet ta’ komponenti, għexieren ta’ temi u l-frameworks ewlenin kollha.",
         frameworks: "Frameworks appoġġjati",
         tutorials: {
             heading: "Tutorjals",
@@ -2424,7 +2424,7 @@ const ga: UiStrings = {
     home: {
         heroTitle: "Dear don ghréasán níos fearr.",
         heroTagline:
-            "Is córas dearaidh saor in aisce, dírithe ar an úsáideoir, foinse oscailte é Lily, le céadta comhpháirteanna do 13 phríomhchreat.",
+            "Is córas dearaidh saor in aisce, dírithe ar an úsáideoir, foinse oscailte é Lily, le céadta comhpháirteanna, scórtha téamaí agus gach príomhchreat.",
         frameworks: "Creataí tacaithe",
         tutorials: {
             heading: "Teagasc",
@@ -2488,7 +2488,7 @@ const lb: UiStrings = {
     home: {
         heroTitle: "Besser Webdesign maachen.",
         heroTagline:
-            "Lily ass en gratis, benotzerzentréiert Open-Source-Designsystem mat Honnerte vu Komponenten fir 13 wichteg Frameworks.",
+            "Lily ass en gratis, benotzerzentréiert Open-Source-Designsystem mat Honnerte vu Komponenten, Dosende vun Themen an alle wichtege Frameworks.",
         frameworks: "Ënnerstëtzte Frameworks",
         tutorials: {
             heading: "Tutorialen",
@@ -2539,7 +2539,7 @@ const pa: UiStrings = {
     home: {
         heroTitle: "ਵੈੱਬ ਲਈ ਬਿਹਤਰ ਡਿਜ਼ਾਈਨ ਕਰੋ।",
         heroTagline:
-            "Lily ਇੱਕ ਮੁਫ਼ਤ, ਓਪਨ-ਸੋਰਸ, ਵਰਤੋਂਕਾਰ-ਕੇਂਦਰਿਤ ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ ਹੈ, ਜਿਸ ਵਿੱਚ 13 ਪ੍ਰਮੁੱਖ ਫ੍ਰੇਮਵਰਕਾਂ ਲਈ ਸੈਂਕੜੇ ਕੰਪੋਨੈਂਟ ਹਨ।",
+            "Lily ਇੱਕ ਮੁਫ਼ਤ, ਓਪਨ-ਸੋਰਸ, ਵਰਤੋਂਕਾਰ-ਕੇਂਦਰਿਤ ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ ਹੈ, ਜਿਸ ਵਿੱਚ ਸੈਂਕੜੇ ਕੰਪੋਨੈਂਟ, ਦਰਜਨਾਂ ਥੀਮ ਅਤੇ ਸਾਰੇ ਪ੍ਰਮੁੱਖ ਫ੍ਰੇਮਵਰਕ ਹਨ।",
         frameworks: "ਸਮਰਥਿਤ ਫ੍ਰੇਮਵਰਕ",
         tutorials: {
             heading: "ਟਿਊਟੋਰਿਅਲ",
@@ -2601,7 +2601,7 @@ const mr: UiStrings = {
     home: {
         heroTitle: "वेबसाठी अधिक चांगले डिझाइन करा.",
         heroTagline:
-            "Lily ही मोफत, ओपन-सोर्स, वापरकर्ता-केंद्रित डिझाइन प्रणाली आहे, ज्यात 13 प्रमुख फ्रेमवर्कसाठी शेकडो घटक आहेत.",
+            "Lily ही मोफत, ओपन-सोर्स, वापरकर्ता-केंद्रित डिझाइन प्रणाली आहे, ज्यात शेकडो घटक, डझनभर थीम आणि सर्व प्रमुख फ्रेमवर्क आहेत.",
         frameworks: "समर्थित फ्रेमवर्क",
         tutorials: {
             heading: "ट्यूटोरियल",
@@ -2663,7 +2663,7 @@ const te: UiStrings = {
     home: {
         heroTitle: "వెబ్ కోసం మెరుగ్గా డిజైన్ చేయండి.",
         heroTagline:
-            "Lily అనేది 13 ప్రధాన ఫ్రేమ్‌వర్క్‌ల కోసం వందలాది భాగాలతో కూడిన ఉచిత, ఓపెన్ సోర్స్, వినియోగదారు-కేంద్రిత డిజైన్ సిస్టమ్.",
+            "Lily అనేది వందలాది భాగాలు, డజన్ల కొద్దీ థీమ్‌లు మరియు అన్ని ప్రధాన ఫ్రేమ్‌వర్క్‌లతో కూడిన ఉచిత, ఓపెన్ సోర్స్, వినియోగదారు-కేంద్రిత డిజైన్ సిస్టమ్.",
         frameworks: "మద్దతు ఉన్న ఫ్రేమ్‌వర్క్‌లు",
         tutorials: {
             heading: "ట్యుటోరియల్స్",
@@ -2726,7 +2726,7 @@ const ha: UiStrings = {
     home: {
         heroTitle: "Ƙera ƙirar yanar gizo da kyau.",
         heroTagline:
-            "Lily tsarin ƙira ne na kyauta, mai buɗaɗɗen tushe, kuma mai mayar da hankali kan mai amfani, mai ɗauke da ɗaruruwan abubuwan haɗawa don manyan tsare-tsare 13.",
+            "Lily tsarin ƙira ne na kyauta, mai buɗaɗɗen tushe, kuma mai mayar da hankali kan mai amfani, mai ɗauke da ɗaruruwan abubuwan haɗawa, jigogi da dama, da dukkan manyan tsare-tsare.",
         frameworks: "Tsare-tsaren da ake tallafawa",
         tutorials: {
             heading: "Darussa",
@@ -2777,7 +2777,7 @@ const ta: UiStrings = {
     home: {
         heroTitle: "இணையத்திற்கு சிறப்பாக வடிவமைக்கவும்.",
         heroTagline:
-            "Lily என்பது 13 முக்கிய கட்டமைப்புகளுக்கான நூற்றுக்கணக்கான கூறுகளுடன் கூடிய இலவச, திறந்த மூல, பயனர் மையமான வடிவமைப்பு அமைப்பு.",
+            "Lily என்பது நூற்றுக்கணக்கான கூறுகள், டஜன் கணக்கான தீம்கள் மற்றும் அனைத்து முக்கிய கட்டமைப்புகளுடன் கூடிய இலவச, திறந்த மூல, பயனர் மையமான வடிவமைப்பு அமைப்பு.",
         frameworks: "ஆதரிக்கப்படும் கட்டமைப்புகள்",
         tutorials: {
             heading: "பயிற்சிகள்",
@@ -2843,7 +2843,7 @@ const fa: UiStrings = {
     home: {
         heroTitle: "وب را بهتر طراحی کنید.",
         heroTagline:
-            "Lily یک سیستم طراحی رایگان، متن‌باز و کاربرمحور است با صدها مؤلفه برای ۱۳ چارچوب اصلی.",
+            "Lily یک سیستم طراحی رایگان، متن‌باز و کاربرمحور است با صدها مؤلفه، ده‌ها زمینه و همهٔ چارچوب‌های اصلی.",
         frameworks: "چارچوب‌های پشتیبانی‌شده",
         tutorials: {
             heading: "آموزش‌ها",
@@ -2905,7 +2905,7 @@ const jv: UiStrings = {
     home: {
         heroTitle: "Rancang web luwih becik.",
         heroTagline:
-            "Lily iku sistem desain gratis, sumber terbuka, lan fokus marang pangguna, kanthi atusan komponen kanggo 13 framework utama.",
+            "Lily iku sistem desain gratis, sumber terbuka, lan fokus marang pangguna, kanthi atusan komponen, puluhan tema, lan kabeh framework utama.",
         frameworks: "Framework sing didhukung",
         tutorials: {
             heading: "Tutorial",
@@ -2956,7 +2956,7 @@ const gu: UiStrings = {
     home: {
         heroTitle: "વેબ માટે વધુ સારી ડિઝાઇન કરો.",
         heroTagline:
-            "Lily એ 13 મુખ્ય ફ્રેમવર્ક માટે સેંકડો ઘટકો ધરાવતી મફત, ઓપન-સોર્સ, વપરાશકર્તા-કેન્દ્રિત ડિઝાઇન સિસ્ટમ છે.",
+            "Lily એ સેંકડો ઘટકો, ડઝનબંધ થીમ્સ અને તમામ મુખ્ય ફ્રેમવર્ક ધરાવતી મફત, ઓપન-સોર્સ, વપરાશકર્તા-કેન્દ્રિત ડિઝાઇન સિસ્ટમ છે.",
         frameworks: "સમર્થિત ફ્રેમવર્ક",
         tutorials: {
             heading: "ટ્યુટોરિયલ",
@@ -3019,7 +3019,7 @@ const bh: UiStrings = {
     home: {
         heroTitle: "वेब खातिर बढ़िया डिजाइन करीं।",
         heroTagline:
-            "Lily एगो मुफ्त, ओपन-सोर्स, उपयोगकर्ता-केंद्रित डिजाइन सिस्टम हs, जेमें 13 प्रमुख फ्रेमवर्क खातिर सैकड़न घटक बाड़ें।",
+            "Lily एगो मुफ्त, ओपन-सोर्स, उपयोगकर्ता-केंद्रित डिजाइन सिस्टम हs, जेमें सैकड़न घटक, दर्जनन थीम आ सगरी प्रमुख फ्रेमवर्क बाड़ें।",
         frameworks: "समर्थित फ्रेमवर्क",
         tutorials: {
             heading: "ट्यूटोरियल",
@@ -3069,7 +3069,7 @@ const gd: UiStrings = {
     home: {
         heroTitle: "Dèan dealbhadh-lìn nas fheàrr.",
         heroTagline:
-            "’S e siostam dealbhaidh an-asgaidh, le tùs fosgailte agus stèidhichte air a’ chleachdaiche a th’ ann an Lily le ceudan de cho-phàirtean airson 13 prìomh fhrèamaichean.",
+            "’S e siostam dealbhaidh an-asgaidh, le tùs fosgailte agus stèidhichte air a’ chleachdaiche a th’ ann an Lily le ceudan de cho-phàirtean, dusanan de dh’ùrlaran agus a h-uile prìomh fhrèam.",
         frameworks: "Frèamaichean le taic",
         tutorials: {
             heading: "Oideachaidhean",
@@ -3120,7 +3120,7 @@ const is: UiStrings = {
     home: {
         heroTitle: "Hannaðu vefinn betur.",
         heroTagline:
-            "Lily er ókeypis, opið og notendamiðað hönnunarkerfi með hundruðum íhluta fyrir 13 helstu rammaforrit.",
+            "Lily er ókeypis, opið og notendamiðað hönnunarkerfi með hundruðum íhluta, tugum þema og öllum helstu rammaforritum.",
         frameworks: "Rammar sem eru studdir",
         tutorials: {
             heading: "Kennsluefni",
@@ -3182,7 +3182,7 @@ const eu: UiStrings = {
     home: {
         heroTitle: "Diseinatu weba hobeto.",
         heroTagline:
-            "Lily diseinu-sistema librea, irekia eta erabiltzailean zentratua da, ehunka osagai dituena 13 framework nagusitarako.",
+            "Lily diseinu-sistema librea, irekia eta erabiltzailean zentratua da, ehunka osagai, dozenaka gai eta framework nagusi guztiak dituena.",
         frameworks: "Onartutako framework-ak",
         tutorials: {
             heading: "Tutorialak",
@@ -3247,7 +3247,7 @@ const uk: UiStrings = {
     home: {
         heroTitle: "Створюйте вебдизайн краще.",
         heroTagline:
-            "Lily — безкоштовна, відкрита та орієнтована на користувача дизайн-система з сотнями компонентів для 13 основних фреймворків.",
+            "Lily — безкоштовна, відкрита та орієнтована на користувача дизайн-система із сотнями компонентів, десятками тем і всіма основними фреймворками.",
         frameworks: "Підтримувані фреймворки",
         tutorials: {
             heading: "Посібники",
@@ -3311,7 +3311,7 @@ const ms: UiStrings = {
     home: {
         heroTitle: "Bina reka bentuk web dengan lebih baik.",
         heroTagline:
-            "Lily ialah sistem reka bentuk percuma, sumber terbuka dan berpusatkan pengguna dengan beratus-ratus komponen untuk 13 rangka kerja utama.",
+            "Lily ialah sistem reka bentuk percuma, sumber terbuka dan berpusatkan pengguna dengan beratus-ratus komponen, berpuluh-puluh tema dan semua rangka kerja utama.",
         frameworks: "Rangka kerja yang disokong",
         tutorials: {
             heading: "Tutorial",
@@ -3376,7 +3376,7 @@ const he: UiStrings = {
     home: {
         heroTitle: "בנו עיצובי אינטרנט טוב יותר.",
         heroTagline:
-            "Lily היא מערכת עיצוב חופשית, בקוד פתוח וממוקדת משתמש, עם מאות רכיבים ל-13 מסגרות עבודה מרכזיות.",
+            "Lily היא מערכת עיצוב חופשית, בקוד פתוח וממוקדת משתמש, עם מאות רכיבים, עשרות ערכות נושא וכל מסגרות העבודה המרכזיות.",
         frameworks: "מסגרות נתמכות",
         tutorials: {
             heading: "מדריכים",
@@ -3434,7 +3434,7 @@ const pcm: UiStrings = {
     home: {
         heroTitle: "Build web design well well.",
         heroTagline:
-            "Lily na free open-source design system wey put users for centre, wey get hundreds of components for 13 major frameworks.",
+            "Lily na free open-source design system wey put users for centre, wey get hundreds of components, plenty themes, and all di major frameworks.",
         frameworks: "Frameworks wey we support",
         tutorials: {
             heading: "Tutorials",
@@ -3484,7 +3484,7 @@ const yue: UiStrings = {
     home: {
         heroTitle: "令網頁設計做得更好。",
         heroTagline:
-            "Lily 係一套免費、開源、以用戶為中心嘅設計系統,有幾百個元件,支援 13 個主流框架。",
+            "Lily 係一套免費、開源、以用戶為中心嘅設計系統,有幾百個元件、幾十個主題,支援所有主流框架。",
         frameworks: "支援嘅框架",
         tutorials: { heading: "教學", description: "一步一步學 Lily,你用邊個框架都得。" },
         components: {
@@ -3533,7 +3533,7 @@ const tl: UiStrings = {
     home: {
         heroTitle: "Gawing mas mahusay ang disenyo ng web.",
         heroTagline:
-            "Ang Lily ay libre, open-source, at user-centered na design system na may daan-daang component para sa 13 pangunahing framework.",
+            "Ang Lily ay libre, open-source, at user-centered na design system na may daan-daang component, dose-dosenang tema, at lahat ng pangunahing framework.",
         frameworks: "Mga sinusuportahang framework",
         tutorials: {
             heading: "Mga Tutorial",
@@ -3597,7 +3597,7 @@ const kn: UiStrings = {
     home: {
         heroTitle: "ವೆಬ್ ವಿನ್ಯಾಸವನ್ನು ಉತ್ತಮವಾಗಿ ರೂಪಿಸಿ.",
         heroTagline:
-            "Lily 13 ಪ್ರಮುಖ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳಿಗೆ ನೂರಾರು ಘಟಕಗಳನ್ನು ಹೊಂದಿರುವ ಉಚಿತ, ಮುಕ್ತ ಮೂಲ, ಬಳಕೆದಾರ-ಕೇಂದ್ರಿತ ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ.",
+            "Lily ನೂರಾರು ಘಟಕಗಳು, ಡಜನ್‌ಗಟ್ಟಲೆ ಥೀಮ್‌ಗಳು ಮತ್ತು ಎಲ್ಲಾ ಪ್ರಮುಖ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಉಚಿತ, ಮುಕ್ತ ಮೂಲ, ಬಳಕೆದಾರ-ಕೇಂದ್ರಿತ ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ.",
         frameworks: "ಬೆಂಬಲಿತ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು",
         tutorials: {
             heading: "ಟ್ಯುಟೋರಿಯಲ್‌ಗಳು",
@@ -3662,7 +3662,7 @@ const nb: UiStrings = {
     home: {
         heroTitle: "Bygg nettdesign bedre.",
         heroTagline:
-            "Lily er et gratis, åpen kildekode og brukersentrert designsystem med hundrevis av komponenter for 13 store rammeverk.",
+            "Lily er et gratis, åpen kildekode og brukersentrert designsystem med hundrevis av komponenter, dusinvis av temaer og alle de store rammeverkene.",
         frameworks: "Støttede rammeverk",
         tutorials: {
             heading: "Veiledninger",
@@ -3725,7 +3725,7 @@ const km: UiStrings = {
     home: {
         heroTitle: "បង្កើតការរចនាគេហទំព័រឱ្យកាន់តែប្រសើរ។",
         heroTagline:
-            "Lily ជាប្រព័ន្ធរចនាឥតគិតថ្លៃ ប្រភពបើកចំហ និងផ្តោតលើអ្នកប្រើ ដែលមានសមាសភាគរាប់រយសម្រាប់ក្របខណ្ឌសំខាន់ៗចំនួន ១៣។",
+            "Lily ជាប្រព័ន្ធរចនាឥតគិតថ្លៃ ប្រភពបើកចំហ និងផ្តោតលើអ្នកប្រើ ដែលមានសមាសភាគរាប់រយ ស្បែករាប់សិប និងក្របខណ្ឌសំខាន់ៗទាំងអស់។",
         frameworks: "ក្របខណ្ឌដែលគាំទ្រ",
         tutorials: {
             heading: "មេរៀន",
@@ -3775,7 +3775,7 @@ const lo: UiStrings = {
     home: {
         heroTitle: "ສ້າງການອອກແບບເວັບໃຫ້ດີຂຶ້ນ.",
         heroTagline:
-            "Lily ແມ່ນລະບົບການອອກແບບຟຣີ, ໂອເພນຊອດ ແລະເນັ້ນຜູ້ໃຊ້ເປັນສູນກາງ ທີ່ມີອົງປະກອບຫຼາຍຮ້ອຍອັນສຳລັບ 13 ເຟຣມເວີກຫຼັກ.",
+            "Lily ແມ່ນລະບົບການອອກແບບຟຣີ, ໂອເພນຊອດ ແລະເນັ້ນຜູ້ໃຊ້ເປັນສູນກາງ ທີ່ມີອົງປະກອບຫຼາຍຮ້ອຍອັນ, ຮູບແບບສີສັນຫຼາຍສິບແບບ ແລະເຟຣມເວີກຫຼັກທັງໝົດ.",
         frameworks: "ເຟຣມເວີກທີ່ຮອງຮັບ",
         tutorials: {
             heading: "ບົດສອນ",
@@ -3826,7 +3826,7 @@ const wuu: UiStrings = {
     home: {
         heroTitle: "拿网页设计做得更好。",
         heroTagline:
-            "Lily 是一套免费、开源、以用户为中心个设计系统,有几百个组件,支持 13 个主流框架。",
+            "Lily 是一套免费、开源、以用户为中心个设计系统,有几百个组件、几十个主题,支持所有主流框架。",
         frameworks: "支持个框架",
         tutorials: { heading: "教程", description: "一步一步学 Lily,侬用啥框架都可以。" },
         components: {
@@ -3869,7 +3869,7 @@ const sco: UiStrings = {
     home: {
         heroTitle: "Big wab design better.",
         heroTagline:
-            "Lily is a free open-source uiser-centred design system wi hunders o components for 13 major frameworks.",
+            "Lily is a free open-source uiser-centred design system wi hunders o components, dizzens o themes, an aw the major frameworks.",
         frameworks: "Supportit frameworks",
         tutorials: {
             heading: "Tutorials",
@@ -3919,7 +3919,7 @@ const kw: UiStrings = {
     home: {
         heroTitle: "Gwruwgh dyllans an gwiasva yn wella.",
         heroTagline:
-            "Lily yw system dyllans rydh, ygor-fenten ha kresennys war an devnydhyer gans cans darnow rag 13 framwyth meur.",
+            "Lily yw system dyllans rydh, ygor-fenten ha kresennys war an devnydhyer gans cans darnow, lies tebel ha pub framwyth meur.",
         frameworks: "Framwyth skoodhys",
         tutorials: {
             heading: "Dyskansow",
