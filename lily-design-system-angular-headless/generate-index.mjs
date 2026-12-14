@@ -38,6 +38,7 @@ function isComponentSource(name) {
             "attr-when-set.ts",
             "combobox-keys.ts",
             "command-keys.ts",
+            "context-menu-release.ts",
             "dev-warning.ts",
             "menu-keys.ts",
             "print-open.ts",

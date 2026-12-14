@@ -56,6 +56,10 @@ EXTRA_TARGETS = {
         "lily-design-system-alpine-headless/context-menu-release.js",
         "lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
+        # The example apps that copy ContextMenu (bin/sync-example-components) need the module it imports.
+        "lily-design-system-react-next-examples/components/context-menu-release.ts",
+        "lily-design-system-vue-nuxt-examples/components/context-menu-release.ts",
+        "lily-design-system-angular-examples/src/app/components/context-menu-release.ts",
     ],
     "menu-keys.ts": [
         "lily-design-system-svelte-headless/components/Menu/menu-keys.ts",
