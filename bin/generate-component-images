@@ -199,6 +199,7 @@ const roots = opts.out.length
           // The example apps' /components cards (tasks.md P78-T5).
           "lily-design-system-svelte-sveltekit-examples/static/assets/images/components",
           "lily-design-system-react-next-examples/public/assets/images/components",
+          "lily-design-system-vue-nuxt-examples/public/assets/images/components",
       ].map((r) => path.join(top, r));
 
 // ------------------------------------------------------------------------------------------------------------

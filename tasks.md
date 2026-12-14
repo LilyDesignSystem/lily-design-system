@@ -4023,7 +4023,8 @@ Contract: [spec/components](spec/components/index.md#card-images).
       `/components` is a grid of cards: the image (empty `alt`, lazy), the name as the link, whose `::after` covers the card,
       and the description. Verified: `e2e/components-index.spec.ts` (every card has its image, it loads, a click on the image
       opens the component, no overflow at 320px; fails with a wrong image path). React (Next.js) the same, 2026-12-14:
-      `public/assets/images/components/`, styles in `assets/css/app-shell.css`. Left: the other web example apps.
+      `public/assets/images/components/`, styles in `assets/css/app-shell.css`. Vue (Nuxt) the same, 2026-12-14,
+      `public/assets/images/components/`. Left: the other web example apps.
 - [x] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
       does in Chromium; where it does not, say so on the page's spec.
       Done 2026-12-13: in Playwright, Chromium and Firefox follow the page's `color-scheme` in an `<img>`; WebKit follows

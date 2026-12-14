@@ -192,6 +192,16 @@ function resetFilters() {
                 :key="component.slug"
                 class="component-index-list-item"
             >
+                <!-- Decoration: the link names the card (tasks.md P78-T5, spec/components#card-images). -->
+                <img
+                    class="component-index-list-item-image"
+                    :src="`/assets/images/components/${component.slug}/${component.slug}@600x400.svg`"
+                    alt=""
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                />
                 <NuxtLink :to="`/components/${component.slug}`">{{ component.name }}</NuxtLink>
                 <span class="component-index-list-item-description">{{
                     component.description
@@ -202,23 +212,55 @@ function resetFilters() {
 </template>
 
 <style scoped>
+/* Cards (tasks.md P78-T5): the image, the name as the link, the description. The link's ::after covers the
+   card, so the whole card is one target while a screen reader hears only the name. */
 .component-index-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: var(--nhs-space-3, 0.75rem);
 }
 
 .component-index-list-item {
-    border-bottom: 1px solid var(--nhs-color-border, #d8dde0);
-    padding: var(--nhs-space-3, 0.75rem) 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--nhs-color-border, #d8dde0);
+    overflow: hidden;
+}
+
+.component-index-list-item-image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    border-block-end: 1px solid var(--nhs-color-border, #d8dde0);
 }
 
 .component-index-list-item a {
     font-weight: 700;
+    padding: var(--nhs-space-3, 0.75rem) var(--nhs-space-3, 0.75rem) 0;
+}
+
+.component-index-list-item a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.component-index-list-item a:focus-visible {
+    outline: none;
+}
+
+.component-index-list-item:has(a:focus-visible) {
+    outline: 2px solid var(--lily-focus-ring, currentColor);
+    outline-offset: 2px;
 }
 
 .component-index-list-item-description {
     color: var(--nhs-color-secondary, #4c6272);
-    margin-inline-start: 0.5rem;
+    padding: 0.25rem var(--nhs-space-3, 0.75rem) var(--nhs-space-3, 0.75rem);
 }
 </style>
