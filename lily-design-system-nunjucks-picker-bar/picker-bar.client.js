@@ -42,7 +42,7 @@ import {
 } from "@lilydesignsystem/nunjucks-share-picker";
 
 /**
- * All 65 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
+ * All 66 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
  * (`DEFAULT_THEME_LABELS`, else the title-cased slug), so "IBM Carbon" sorts under I and "NHS England (patients)" under N.
  * Generic and company or public-sector themes are not grouped apart (spec/theme-picker, "Order of themes"). The theme picker
  * sorts its options the same way whatever order it is given.
@@ -97,6 +97,7 @@ export const DEFAULT_THEMES = [
     "united-kingdom-national-health-service-england-for-practitioners",
     "united-kingdom-national-health-service-scotland-for-patients",
     "united-kingdom-national-health-service-scotland-for-practitioners",
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
     "united-kingdom-national-health-service-wales-for-patients",
     "united-kingdom-national-health-service-wales-for-practitioners",
     "night",
@@ -142,6 +143,7 @@ export const DEFAULT_THEME_LABELS = {
         "NHS Scotland (practitioners)",
     "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)",
     "united-kingdom-national-health-service-wales-for-practitioners": "NHS Wales (practitioners)",
+    "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales (DHCW)",
     "united-states-web-design-system": "U.S. Web Design System",
 };
 

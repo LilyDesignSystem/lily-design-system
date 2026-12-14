@@ -1,4 +1,4 @@
-// Every stylesheet in static/assets/themes (65), in one list sorted alphabetically by the name shown (spec/theme-picker,
+// Every stylesheet in static/assets/themes (66), in one list sorted alphabetically by the name shown (spec/theme-picker,
 // "Order of themes"), sorted below with the platform's collation. Shared by the site header and the /demo/ pages.
 const THEME_SLUGS: string[] = [
     "abyss",
@@ -58,6 +58,7 @@ const THEME_SLUGS: string[] = [
     "united-kingdom-national-health-service-england-for-practitioners",
     "united-kingdom-national-health-service-scotland-for-patients",
     "united-kingdom-national-health-service-scotland-for-practitioners",
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
     "united-kingdom-national-health-service-wales-for-patients",
     "united-kingdom-national-health-service-wales-for-practitioners",
     "notion",
@@ -89,6 +90,7 @@ export const THEME_LABELS: Record<string, string> = {
         "NHS Scotland (practitioners)",
     "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)",
     "united-kingdom-national-health-service-wales-for-practitioners": "NHS Wales (practitioners)",
+    "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales (DHCW)",
     "united-states-web-design-system": "U.S. Web Design System",
 };
 

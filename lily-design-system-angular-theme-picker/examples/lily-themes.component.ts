@@ -79,6 +79,7 @@ export class LilyThemesExample {
         "united-kingdom-national-health-service-england-for-practitioners",
         "united-kingdom-national-health-service-scotland-for-patients",
         "united-kingdom-national-health-service-scotland-for-practitioners",
+        "united-kingdom-national-health-service-wales-dhcw-design-system",
         "united-kingdom-national-health-service-wales-for-patients",
         "united-kingdom-national-health-service-wales-for-practitioners",
         "notion",

@@ -57,6 +57,7 @@ united-kingdom-national-health-service-england-for-patients	system-ui	system	non
 united-kingdom-national-health-service-england-for-practitioners	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-scotland-for-patients	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-scotland-for-practitioners	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
+united-kingdom-national-health-service-wales-dhcw-design-system	Roboto	named, not shipped	SIL OFL 1.1 (earlier releases Apache 2.0)	unverified	From DHCW nhsw-font-family-base (Roboto, Arial, sans-serif) on 2026-12-14; the licence file was not read. Verify before bundling the font.
 united-kingdom-national-health-service-wales-for-patients	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-wales-for-practitioners	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-states-web-design-system	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.

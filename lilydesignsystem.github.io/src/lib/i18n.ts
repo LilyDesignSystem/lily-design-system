@@ -83,7 +83,7 @@ const en: UiStrings = {
     home: {
         heroTitle: "Build web designs better.",
         heroTagline:
-            "Lily is a free open-source user-centred design system with hundreds of components for 13 major frameworks.",
+            "Lily is a free open-source user-centred design system with hundreds of components, dozens of themes, and all major frameworks.",
         frameworks: "Supported frameworks",
         tutorials: {
             heading: "Tutorials",
@@ -126,7 +126,7 @@ const enUs: UiStrings = {
     home: {
         ...en.home,
         heroTagline:
-            "Lily is a free open-source user-centered design system with hundreds of components for 13 major frameworks.",
+            "Lily is a free open-source user-centered design system with hundreds of components, dozens of themes, and all major frameworks.",
     },
 };
 
