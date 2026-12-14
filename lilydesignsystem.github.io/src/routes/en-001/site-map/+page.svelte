@@ -24,7 +24,8 @@
         { href: '/recipes/', label: 'Recipes' },
         { href: '/patterns/motion/', label: 'Motion patterns' },
         { href: '/label-packs/', label: 'Label packs' },
-        { href: '/markdown-editor/', label: 'Markdown editor' }
+        { href: '/markdown-editor/', label: 'Markdown editor' },
+        { href: '/org-editor/', label: 'Org editor' }
       ]
     },
     {

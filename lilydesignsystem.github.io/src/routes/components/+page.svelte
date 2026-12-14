@@ -2,6 +2,7 @@
     import { LILY_COMPONENTS, PURPOSE_LABEL, type LilyComponent } from "#lib/components.js";
     import { LILY_FRAMEWORKS } from "#lib/frameworks.js";
     import { page } from "$app/state";
+    import HELPERS from "#lib/helpers.json";
 
     let query = $state("");
     let purpose = $state("");
@@ -36,6 +37,19 @@
     // The national identifiers share one image and are many, so they follow the core components in their own list.
     const core = $derived(matches.filter((c) => c.category !== "national"));
     const national = $derived(matches.filter((c) => c.category === "national"));
+    // The helper packages (pickers, grid-like helpers, editors) are not catalog components, but people search for them
+    // here, so the same query finds them (bin/generate-site-helpers). They have no purpose, so a purpose filter hides them.
+    const helpers = $derived.by(() => {
+        const q = query.trim().toLowerCase();
+        if (purpose !== "") return [];
+        return HELPERS.filter(
+            (h) =>
+                !q ||
+                h.slug.includes(q) ||
+                h.package.includes(q) ||
+                h.description.toLowerCase().includes(q),
+        );
+    });
 </script>
 
 {#snippet cards(components: LilyComponent[], label: string)}
@@ -121,5 +135,24 @@
     {#if national.length}
         <h2 class="component-card-heading">National identifiers</h2>
         {@render cards(national, "National identifier list")}
+    {/if}
+    {#if helpers.length}
+        <h2 class="component-card-heading">Helper packages</h2>
+        <ul
+            class="component-list helper-list"
+            aria-label="Helper package list"
+        >
+            {#each helpers as helper (helper.slug)}
+                <li class="component-list-item">
+                    <a
+                        class="component-list-item-link"
+                        href={helper.page}
+                        ><span class="component-list-item-name">{helper.slug}</span></a
+                    >
+                    <code>{helper.package}</code>
+                    <span class="component-list-item-description">{helper.description}</span>
+                </li>
+            {/each}
+        </ul>
     {/if}
 </section>

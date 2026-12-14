@@ -40,7 +40,7 @@
     "reason": "Hand-written English policy, navigation and interest-area pages, not yet part of the translation pipeline that generates Markdown twins."
   },
   {
-    "pattern": "^/markdown-editor/$",
+    "pattern": "^/(markdown|org)-editor/$",
     "reason": "This is an interactive editor demo; its component and helper documentation have Markdown sources."
   },
   {

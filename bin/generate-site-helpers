@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// bin/generate-site-helpers — the helper packages (the pickers, the grid-like helpers, the editors) for the docs site's
+// components search, so /components/ finds "editor" as well as the catalog components (tasks.md P83-T2).
+//
+// One entry per Svelte helper package (bin/list-helper-packages svelte), read from its package.json: the slug, the npm
+// name and the description with the "Lily Design System Svelte 5" prefix taken off. A helper with its own site page
+// (src/routes/{slug}/+page.svelte) links there; any other links to its subproject on GitHub. Nothing is typed by hand.
+//
+//   bin/generate-site-helpers           write lilydesignsystem.github.io/src/lib/helpers.json
+//   bin/generate-site-helpers --check   exit 1 if it is out of date (bin/test runs this)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const top = path.resolve(__dirname, "..");
+const OUT = path.join(top, "lilydesignsystem.github.io/src/lib/helpers.json");
+const ROUTES = path.join(top, "lilydesignsystem.github.io/src/routes");
+const REPO = "https://github.com/LilyDesignSystem/lily-design-system/tree/main/";
+const CHECK = process.argv.includes("--check");
+
+const dirs = execFileSync(path.join(top, "bin/list-helper-packages"), ["svelte"], {
+    cwd: top,
+    encoding: "utf8",
+})
+    .split("\n")
+    .filter(Boolean);
+const helpers = dirs
+    .map((dir) => {
+        const pkg = JSON.parse(fs.readFileSync(path.join(top, dir, "package.json"), "utf8"));
+        const slug = dir.replace(/^lily-design-system-svelte-/, "");
+        const description = String(pkg.description ?? "")
+            .replace(/^Lily Design System( -)? Svelte( 5)?:? ?/, "")
+            .replace(/^headless /, "")
+            .replace(/^./, (c) => c.toUpperCase());
+        const page = fs.existsSync(path.join(ROUTES, slug, "+page.svelte"))
+            ? `/${slug}/`
+            : REPO + dir;
+        return { slug, package: pkg.name, description, page };
+    })
+    .sort((a, b) => a.slug.localeCompare(b.slug, "en"));
+
+const text = JSON.stringify(helpers, null, 4) + "\n";
+const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
+if (CHECK) {
+    if (current !== text) {
+        console.error(
+            "generate-site-helpers: stale: lilydesignsystem.github.io/src/lib/helpers.json; run bin/generate-site-helpers",
+        );
+        process.exit(1);
+    }
+    console.log(`generate-site-helpers: OK (${helpers.length} helpers)`);
+} else {
+    if (current !== text) fs.writeFileSync(OUT, text);
+    console.log(
+        `generate-site-helpers: ${current === text ? "current" : "wrote"} ${helpers.length} helpers`,
+    );
+}

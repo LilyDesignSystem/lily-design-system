@@ -4426,3 +4426,10 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       migration page and in the DHCW lessons' catalog gaps. Unlike DHCW's macro, the row stays clickable when it has a
       location link. An item holding a nested list with item links of its own is not stretched.
   - Follow-up (2026-12-14): `collection-list-item` takes `wholeItemLink` in Svelte, React, Vue, Solid, Angular and Nunjucks, `whole-item-link` in Web Components and `WholeItemLink` in Blazor: with `href`, the heading link carries `data-lily-item-link`. Each catalog tests it with and without the prop. HTML and Alpine document the attribute in their snippet; the Svelte story "Whole item link" shows it.
+- [x] P83-T2 The components search finds the helper packages (2026-12-14). Searching /components/ for "editor" found
+      nothing: the search covered only the 674 catalog components, and the Markdown and Org editors are helper packages.
+      `bin/generate-site-helpers` (checked by `bin/test`) writes `src/lib/helpers.json` from the Svelte helper packages'
+      `package.json`, and /components/ lists the matching helpers under "Helper packages", each linking to its site page or
+      its subproject. A purpose filter hides them. New /org-editor/ page beside /markdown-editor/, which no longer says the
+      editors are unpublished (both are 0.1.0 on npm, and on NuGet). Tests: `tests/components-helpers.spec.ts`,
+      `tests/org-editor.spec.ts`.

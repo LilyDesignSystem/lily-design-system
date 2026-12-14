@@ -99,7 +99,5 @@
     The Blazor port is a C# translation of the formatting logic and cannot decide <code>preventDefault</code> per key, so
     it has no keyboard shortcuts, and <kbd>Home</kbd>/<kbd>End</kbd> on its toolbar also scroll the page.
   </p>
-  <p>
-    <strong>Not published yet.</strong> The packages are in the monorepo; none is on npm or NuGet yet.
-  </p>
+  <p>Published on npm and NuGet under the names above. Its sibling for Emacs Org mode is the <a href="/org-editor/">Org editor</a>.</p>
 </section>

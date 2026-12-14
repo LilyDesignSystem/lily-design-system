@@ -1,0 +1,128 @@
+[
+    {
+        "slug": "calendar",
+        "package": "@lilydesignsystem/svelte-calendar",
+        "description": "Calendar view (week / four-week / month browse over CalendarTable, civil-date arithmetic via date-time-picker)",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-calendar"
+    },
+    {
+        "slug": "color-picker",
+        "package": "@lilydesignsystem/svelte-color-picker",
+        "description": "Colour picker: recent colours, a palette of swatches with Transparent, and colour entry by hex, CSS name, HSL, HSB, RGB or CMYK. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-color-picker"
+    },
+    {
+        "slug": "data-grid",
+        "package": "@lilydesignsystem/svelte-data-grid",
+        "description": "Data grid (sort, filter, select, resize, paginate over DataTable)",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-data-grid"
+    },
+    {
+        "slug": "date-time-picker",
+        "package": "@lilydesignsystem/svelte-date-time-picker",
+        "description": "Date and time picker",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-date-time-picker"
+    },
+    {
+        "slug": "filter",
+        "package": "@lilydesignsystem/svelte-filter",
+        "description": "Filter builder: rules and groups over typed fields (text, number range, date range, upper/lower limit, choices), output as JSON, SQL, MongoDB or OData, or a predicate",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-filter"
+    },
+    {
+        "slug": "gantt-chart",
+        "package": "@lilydesignsystem/svelte-gantt-chart",
+        "description": "Gantt chart (column-span task bars over GanttTable, keyboard-accessible editing via date-time-picker)",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-gantt-chart"
+    },
+    {
+        "slug": "kanban-board",
+        "package": "@lilydesignsystem/svelte-kanban-board",
+        "description": "Kanban board (pointer + keyboard-accessible card move over KanbanTable)",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-kanban-board"
+    },
+    {
+        "slug": "link-picker",
+        "package": "@lilydesignsystem/svelte-link-picker",
+        "description": "Link picker: an icon button (a home icon) opening a disclosure of app-defined page links. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-link-picker"
+    },
+    {
+        "slug": "locale-picker",
+        "package": "@lilydesignsystem/svelte-locale-picker",
+        "description": "Locale picker: an icon button opening an APG listbox that sets lang and dir on the document. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-locale-picker"
+    },
+    {
+        "slug": "locale-translations",
+        "package": "@lilydesignsystem/svelte-locale-translations",
+        "description": "Per-locale label packs and CLDR time zone names (64 locales) and the loader for the data grid, kanban board, calendar, Gantt chart and filter helpers",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-locale-translations"
+    },
+    {
+        "slug": "markdown-editor",
+        "package": "@lilydesignsystem/svelte-markdown-editor",
+        "description": "Markdown editor: a textarea with a toolbar of rich-text buttons (bold, italic, link, headings, lists, quote, code) that write Markdown. Headless, SSR-safe, no CSS.",
+        "page": "/markdown-editor/"
+    },
+    {
+        "slug": "menu-picker",
+        "package": "@lilydesignsystem/svelte-menu-picker",
+        "description": "Menu picker: an icon button (a hamburger icon) opening a dropdown of whatever the app provides. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-menu-picker"
+    },
+    {
+        "slug": "motion-picker",
+        "package": "@lilydesignsystem/svelte-motion-picker",
+        "description": "Motion (reduced-motion) picker",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-motion-picker"
+    },
+    {
+        "slug": "org-editor",
+        "package": "@lilydesignsystem/svelte-org-editor",
+        "description": "Org editor: a textarea with a toolbar of buttons for Emacs Org mode text effects, tasks, priorities, planning, properties, drawers and contacts. Headless, SSR-safe, no CSS.",
+        "page": "/org-editor/"
+    },
+    {
+        "slug": "picker-bar",
+        "package": "@lilydesignsystem/svelte-picker-bar",
+        "description": "Picker bar: composes link-picker (optional), search-picker, theme-picker, locale-picker, time-zone-picker (optional), text-size-picker, and share-picker into one page-header row. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-picker-bar"
+    },
+    {
+        "slug": "search-picker",
+        "package": "@lilydesignsystem/svelte-search-picker",
+        "description": "Search picker: a magnifying-glass icon button opening a search field with a ⏎ submit button that navigates to /?<query>. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-search-picker"
+    },
+    {
+        "slug": "settings-picker",
+        "package": "@lilydesignsystem/svelte-settings-picker",
+        "description": "Settings picker: an icon button (a cog icon) opening a dropdown of whatever the app provides. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-settings-picker"
+    },
+    {
+        "slug": "share-picker",
+        "package": "@lilydesignsystem/svelte-share-picker",
+        "description": "Share picker: an icon button opening the native share sheet, or a disclosure of consumer-supplied links plus copy-to-clipboard. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-share-picker"
+    },
+    {
+        "slug": "text-size-picker",
+        "package": "@lilydesignsystem/svelte-text-size-picker",
+        "description": "Text size picker",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-text-size-picker"
+    },
+    {
+        "slug": "theme-picker",
+        "package": "@lilydesignsystem/svelte-theme-picker",
+        "description": "Theme picker: an icon button opening an APG listbox that swaps a theme stylesheet and sets data-theme. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-theme-picker"
+    },
+    {
+        "slug": "time-zone-picker",
+        "package": "@lilydesignsystem/svelte-time-zone-picker",
+        "description": "Time zone picker: an icon button opening a listbox of time zones ordered by UTC offset, each with its offset and its full name in the reader's language. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-time-zone-picker"
+    }
+]
