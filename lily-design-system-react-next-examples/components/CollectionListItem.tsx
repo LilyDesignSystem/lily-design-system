@@ -58,6 +58,8 @@ export interface CollectionListItemProps {
     imageAlt?: string;
     /** When provided, heading is wrapped in <a> */
     href?: string;
+    /** With href, the heading link carries data-lily-item-link, so the whole item is its target */
+    wholeItemLink?: boolean;
     /** Optional aria-label override */
     label?: string;
     /** Additional content rendered after defaults */
@@ -73,6 +75,7 @@ export default function CollectionListItem({
     imageUrl,
     imageAlt = "",
     href,
+    wholeItemLink = false,
     label,
     children,
     ...restProps
@@ -91,7 +94,16 @@ export default function CollectionListItem({
                 />
             )}
             <h3 className="collection-list-item-heading">
-                {href ? <a href={href}>{heading}</a> : heading}
+                {href ? (
+                    <a
+                        href={href}
+                        data-lily-item-link={wholeItemLink ? "" : undefined}
+                    >
+                        {heading}
+                    </a>
+                ) : (
+                    heading
+                )}
             </h3>
             {meta && <p className="collection-list-item-meta">{meta}</p>}
             {description && <p className="collection-list-item-description">{description}</p>}

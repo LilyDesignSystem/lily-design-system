@@ -13,6 +13,12 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased — 2026-12-14
+
+- **Added:** `live` and `atomic` attributes on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`), applied when the region is built and again when either changes. A `live` value other than `polite`, `assertive` or `off` keeps the default. Defaults are unchanged.
+- **Added:** `banner` takes a `label` attribute, its `aria-label`, so its region is a named landmark.
+- **Added:** `collection-list-item` takes `whole-item-link`: with `href`, the heading link carries `data-lily-item-link`, so the themes' "Whole-item link" section makes the whole item its target (tasks.md P83-T1).
+
 ## 0.18.0 — 2026-12-10 (behaviour changes; published under `next`)
 
 - **Fixed:** `currency-input`'s `min` and `max` constrained nothing. An amount beyond one now sets `data-amount-out-of-range`, and with the new `min-error` / `max-error` attributes the form does not submit; the value is kept, never clamped (tasks.md P65-T18).

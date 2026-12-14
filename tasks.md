@@ -4425,3 +4425,4 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       Chromium, Firefox and WebKit pass; without the theme section, the hit and focus checks fail); a row on the DHCW
       migration page and in the DHCW lessons' catalog gaps. Unlike DHCW's macro, the row stays clickable when it has a
       location link. An item holding a nested list with item links of its own is not stretched.
+  - Follow-up (2026-12-14): `collection-list-item` takes `wholeItemLink` in Svelte, React, Vue, Solid, Angular and Nunjucks, `whole-item-link` in Web Components and `WholeItemLink` in Blazor: with `href`, the heading link carries `data-lily-item-link`. Each catalog tests it with and without the prop. HTML and Alpine document the attribute in their snippet; the Svelte story "Whole item link" shows it.

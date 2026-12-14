@@ -13,6 +13,11 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased — 2026-12-14
+
+- **Added:** `Live` and `Atomic` parameters on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`). Defaults are unchanged.
+- **Added:** `CollectionListItem` takes `WholeItemLink`: with `Href`, the heading link carries `data-lily-item-link`, so the themes' "Whole-item link" section makes the whole item its target (tasks.md P83-T1).
+
 ## 0.14.0 — 2026-12-10 (behaviour changes)
 
 - **Fixed:** `CurrencyInput` has `Min` and `Max`: an amount beyond one sets `data-amount-out-of-range` and `aria-invalid="true"`, and keeps its value (tasks.md P65-T18).

@@ -55,6 +55,8 @@ withDefaults(
         imageAlt?: string;
         /** Optional link. */
         href?: string;
+        /** With href, the heading link carries data-lily-item-link, so the whole item is its target. */
+        wholeItemLink?: boolean;
         /** aria-label override. */
         label?: string;
     }>(),
@@ -64,6 +66,7 @@ withDefaults(
         imageUrl: undefined,
         imageAlt: undefined,
         href: undefined,
+        wholeItemLink: false,
         label: undefined,
     },
 );
@@ -85,6 +88,7 @@ withDefaults(
             <a
                 v-if="href"
                 :href="href"
+                :data-lily-item-link="wholeItemLink ? '' : undefined"
                 >{{ heading }}</a
             >
             <template v-else>{{ heading }}</template>

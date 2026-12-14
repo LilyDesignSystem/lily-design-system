@@ -49,4 +49,17 @@ describe("CollectionListItem", () => {
         expect(el.querySelector(".collection-list-item-description").textContent).toBe("Bulbs");
         expect(el.querySelector(".collection-list-item-image").getAttribute("alt")).toBe("A tulip");
     });
+
+    // P83-T1: the whole-item link.
+    test("wholeItemLink marks the title link data-lily-item-link, and only with the input", () => {
+        const fixture = TestBed.createComponent(CollectionListItem);
+        fixture.componentRef.setInput("heading", "Spring");
+        fixture.componentRef.setInput("href", "/s");
+        fixture.detectChanges();
+        const a = () => fixture.nativeElement.querySelector(".collection-list-item-heading a");
+        expect(a().hasAttribute("data-lily-item-link")).toBe(false);
+        fixture.componentRef.setInput("wholeItemLink", true);
+        fixture.detectChanges();
+        expect(a().hasAttribute("data-lily-item-link")).toBe(true);
+    });
 });

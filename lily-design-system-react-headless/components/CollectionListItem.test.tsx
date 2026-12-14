@@ -62,6 +62,31 @@ describe("CollectionListItem", () => {
         expect(anchor).toBeNull();
     });
 
+    // P83-T1: the whole-item link.
+    test("wholeItemLink marks the heading link data-lily-item-link, and only with the prop", () => {
+        const on = render(
+            <ul>
+                <Subject
+                    heading="Article one"
+                    href="/articles/1"
+                    wholeItemLink
+                />
+            </ul>,
+        );
+        expect(on.container.querySelector("h3 a")!.hasAttribute("data-lily-item-link")).toBe(true);
+        const off = render(
+            <ul>
+                <Subject
+                    heading="Article two"
+                    href="/articles/2"
+                />
+            </ul>,
+        );
+        expect(off.container.querySelector("h3 a")!.hasAttribute("data-lily-item-link")).toBe(
+            false,
+        );
+    });
+
     test("renders an image when imageUrl is provided", () => {
         render(
             <ul>

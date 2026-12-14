@@ -23,6 +23,7 @@ import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/d
 const HANDLED = new Set([
     "heading",
     "href",
+    "whole-item-link",
     "meta",
     "description",
     "image-url",
@@ -56,6 +57,7 @@ export class CollectionListItem extends HTMLElement {
         if (href !== null) {
             const a = document.createElement("a");
             a.href = href;
+            if (this.hasAttribute("whole-item-link")) a.setAttribute("data-lily-item-link", "");
             a.textContent = headingText;
             heading.appendChild(a);
         } else {

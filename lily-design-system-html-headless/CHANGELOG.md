@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## Unreleased — 2026-12-14
+
+- **Docs:** `banner.html` shows the `aria-label` that names its region; `collection-list-item.html` says to add `data-lily-item-link` to the heading link for a whole-item link (tasks.md P83-T1).
+
 ## 0.17.0 — 2026-12-10 (new components and fixes; published under `next`)
 
 - **Fixed:** `timeout-dialog` did not say it was modal: it now carries `aria-modal="true"` (tasks.md P50-T31).

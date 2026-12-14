@@ -12,6 +12,8 @@
     imageUrl     string   Optional thumbnail image src.
     imageAlt     string   Optional thumbnail alt text.
     href         string   When provided, heading is wrapped in <a>.
+    wholeItemLink boolean With href, the heading link carries data-lily-item-link, so the
+                          themes' "Whole-item link" section makes the whole item its target.
     label        string   Optional aria-label override.
     text         string   Optional fallback text.
     html         string   Raw additional HTML appended after defaults.
@@ -43,7 +45,7 @@
   {%- endif %}
   {%- if p.heading %}
   <h3 class="collection-list-item-heading">
-    {%- if p.href -%}<a href="{{ p.href }}">{{ p.heading }}</a>
+    {%- if p.href -%}<a href="{{ p.href }}"{% if p.wholeItemLink %} data-lily-item-link{% endif %}>{{ p.heading }}</a>
     {%- else -%}{{ p.heading }}
     {%- endif -%}
   </h3>

@@ -179,7 +179,8 @@ Uses [collection-list](https://lilydesignsystem.com/components/collection-list/)
      item, such as the series and location links here, stays above it and keeps its own target. The status tags are
      text, not part of the link's name. The chevron is decoration (the link already says where it goes), so it is
      aria-hidden; mirror it for right-to-left in your own CSS. A list, not a stack of divs, so a screen reader says
-     how many items there are. -->
+     how many items there are. In a framework catalog, collection-list-item's own heading does the same with href and
+     wholeItemLink. -->
 <ul class="collection-list">
   <li class="collection-list-item">
     <h3>

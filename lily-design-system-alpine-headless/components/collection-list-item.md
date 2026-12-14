@@ -19,7 +19,8 @@ The markup to copy, as the package ships it.
 
   <h3 class="collection-list-item-heading">
     <!-- When href is provided, wrap heading text in <a href="…"></a>;
-         otherwise plain text content is used. -->
+         otherwise plain text content is used. Add data-lily-item-link to
+         that <a> to make the whole item its target (the whole-item link). -->
   </h3>
 
   <!-- Optional meta line:

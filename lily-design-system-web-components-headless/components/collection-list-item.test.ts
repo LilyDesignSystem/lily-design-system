@@ -115,4 +115,17 @@ describe("CollectionListItem (upgrade in place)", () => {
 
         expect(results.violations).toEqual([]);
     });
+
+    // P83-T1: the whole-item link.
+    test("whole-item-link marks the heading link data-lily-item-link, and only with the attribute", () => {
+        document.body.innerHTML =
+            '<ul class="collection-list" aria-label="Sessions">' +
+            '<lily-collection-list-item heading="Morning" href="/s/1" whole-item-link></lily-collection-list-item>' +
+            '<lily-collection-list-item heading="Afternoon" href="/s/2"></lily-collection-list-item>' +
+            "</ul>";
+        const links = document.querySelectorAll("li.collection-list-item h3 a");
+        expect(links[0]!.hasAttribute("data-lily-item-link")).toBe(true);
+        expect(links[1]!.hasAttribute("data-lily-item-link")).toBe(false);
+        expect(document.querySelector("li")!.hasAttribute("whole-item-link")).toBe(false);
+    });
 });

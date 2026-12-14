@@ -16,7 +16,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
     selector: "li[lily-collection-list-item]",
     standalone: true,
     template: `@if (imageUrl()) {<img class="collection-list-item-image" [attr.src]="imageUrl()" [attr.alt]="imageAlt()" />}
-        <h3 class="collection-list-item-heading">@if (href()) {<a [attr.href]="href()">{{ heading() }}</a>} @else {{{ heading() }}}</h3>
+        <h3 class="collection-list-item-heading">@if (href()) {<a [attr.href]="href()" [attr.data-lily-item-link]="wholeItemLink() ? '' : null">{{ heading() }}</a>} @else {{{ heading() }}}</h3>
         @if (meta()) {<p class="collection-list-item-meta">{{ meta() }}</p>}
         @if (description()) {<p class="collection-list-item-description">{{ description() }}</p>}
         <ng-content />`,
@@ -42,4 +42,6 @@ export class CollectionListItem {
     readonly imageAlt = input<string>("");
     /** Makes the title a link. */
     readonly href = input<string | undefined>(undefined);
+    /** With href, the title link carries data-lily-item-link, so the whole item is its target. */
+    readonly wholeItemLink = input<boolean>(false);
 }

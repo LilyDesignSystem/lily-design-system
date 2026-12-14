@@ -100,6 +100,11 @@
       <li><code>imageUrl</code>: string (optional) -- thumbnail image src</li>
       <li><code>imageAlt</code>: string (optional) -- thumbnail image alt</li>
       <li><code>href</code>: string (optional) -- wraps heading in &lt;a&gt;</li>
+      <li><code>wholeItemLink</code>: boolean (optional, default false) -- with <code>href</code>, the heading link carries <code>data-lily-item-link</code></li>
+    </ul>
+    <p>  (<code>whole-item-link</code> attribute in Web Components, <code>WholeItemLink</code> in Blazor; in HTML and Alpine, add the attribute to</p>
+    <p>  your own link)</p>
+    <ul>
       <li><code>label</code>: string (optional) -- aria-label override</li>
       <li><code>children</code>: slot -- additional content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>

@@ -16,6 +16,8 @@
 - Renders a `<li>` with class `collection-list-item`
 - `heading` prop is REQUIRED and rendered as an `<h3>`
 - When `href` is provided, heading text is wrapped in an `<a>`; otherwise plain text
+- With `href` and `wholeItemLink`, the heading link carries `data-lily-item-link`, so the themes' shared "Whole-item link"
+  section makes the whole item its target (the whole-item link pattern, `AGENTS/components.md`)
 - Optional `imageUrl` + `imageAlt` render an `<img class="collection-list-item-image">`
 - Optional `meta` renders `<p class="collection-list-item-meta">`
 - Optional `description` renders `<p class="collection-list-item-description">`
@@ -41,6 +43,9 @@
 - `imageUrl`: string (optional) -- thumbnail image src
 - `imageAlt`: string (optional) -- thumbnail image alt
 - `href`: string (optional) -- wraps heading in <a>
+- `wholeItemLink`: boolean (optional, default false) -- with `href`, the heading link carries `data-lily-item-link`
+  (`whole-item-link` attribute in Web Components, `WholeItemLink` in Blazor; in HTML and Alpine, add the attribute to
+  your own link)
 - `label`: string (optional) -- aria-label override
 - `children`: slot -- additional content
 - `...restProps`: any additional HTML attributes
@@ -51,6 +56,7 @@
 - [ ] heading text appears inside an <h3> element
 - [ ] heading is wrapped in <a> when href is provided
 - [ ] heading is plain text when href is omitted
+- [ ] the heading link carries data-lily-item-link only when wholeItemLink is set
 - [ ] image renders only when imageUrl is provided
 - [ ] meta paragraph renders only when meta is provided
 - [ ] description paragraph renders only when description is provided

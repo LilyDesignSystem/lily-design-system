@@ -14,6 +14,8 @@ articles, events, search results, or news entries.
 - Renders a native `<li>` element with class `collection-list-item`
 - `heading` prop is **required** — it is rendered as an `<h3>` heading inside the item
 - When `href` is provided, the heading text is wrapped in an `<a>` element
+- With `href` and `wholeItemLink`, that link carries `data-lily-item-link`, so the themes make the whole item its target
+  while other links in the item keep their own (the whole-item link pattern)
 - Optional `imageUrl` + `imageAlt` render a leading `<img>` thumbnail
 - Optional `meta` renders a meta paragraph (e.g., date or category)
 - Optional `description` renders a body paragraph
@@ -33,6 +35,8 @@ It must be a child of `CollectionList`.
 - `imageUrl`: string (optional) -- thumbnail image src
 - `imageAlt`: string (optional) -- thumbnail image alt text
 - `href`: string (optional) -- when provided, the heading is wrapped in an `<a>`
+- `wholeItemLink`: boolean (optional, default false) -- with `href`, the heading link carries `data-lily-item-link`
+  (`whole-item-link` in Web Components, `WholeItemLink` in Blazor)
 - `label`: string (optional) -- aria-label override
 - `children`: slot -- additional content rendered after the description
 - `...restProps`: any additional HTML attributes
@@ -104,6 +108,7 @@ classes for fine-grained control.
 - Verify the heading text appears inside an `<h3>` element
 - Verify the heading is wrapped in an `<a>` when `href` is provided
 - Verify the heading is plain text when `href` is omitted
+- Verify the heading link carries `data-lily-item-link` only when `wholeItemLink` is set
 - Verify the image renders only when `imageUrl` is provided
 - Verify the meta paragraph renders only when `meta` is provided
 - Verify the description paragraph renders only when `description` is provided

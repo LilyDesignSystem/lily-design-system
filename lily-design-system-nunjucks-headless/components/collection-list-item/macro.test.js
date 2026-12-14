@@ -31,6 +31,18 @@ describe("collection-list-item", () => {
         expect(document.querySelector("li.collection-list-item h3 a")).toBeNull();
     });
 
+    // P83-T1: the whole-item link.
+    it("marks the heading link data-lily-item-link with wholeItemLink, and only then", () => {
+        const on = render("collection-list-item", {
+            heading: "Title",
+            href: "/path",
+            wholeItemLink: true,
+        });
+        expect(on.document.querySelector("h3 a").hasAttribute("data-lily-item-link")).toBe(true);
+        const off = render("collection-list-item", { heading: "Title", href: "/path" });
+        expect(off.document.querySelector("h3 a").hasAttribute("data-lily-item-link")).toBe(false);
+    });
+
     it("renders the meta line when provided", () => {
         const { document } = render("collection-list-item", {
             heading: "Title",

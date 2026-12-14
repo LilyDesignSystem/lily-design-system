@@ -383,6 +383,9 @@ links, buttons and fields inside the item above it, and draws the focus ring rou
   nested list has item links of its own is not stretched, so each nested item stays its own target.
 - A chevron or other arrow is decoration: `aria-hidden="true"`, mirrored for right-to-left in the consumer's CSS.
 - Never wrap the whole item in an `<a>`: links inside it would be nested links, which HTML does not allow.
+- With `collection-list-item`'s own heading, pass `href` and `wholeItemLink` (`whole-item-link` in Web Components;
+  `Href` and `WholeItemLink` in Blazor; `wholeItemLink` in the Nunjucks macro); in HTML and Alpine, write the link
+  yourself as above.
 - Recipe: `recipes/collection-list/whole-item-link.html`; example `pages/whole-item-link.html` in the HTML examples
   app, with `e2e/whole-item-link.spec.ts`. Source: DHCW's session row (`nhsw-session-row`), whose title stretches
   only when the row has no location link; here it stretches in both cases.

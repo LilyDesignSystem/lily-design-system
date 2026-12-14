@@ -5,6 +5,11 @@ and the package follows [Semantic Versioning](https://semver.org/).
 The canonical monorepo history is in the root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md).
 
+## Unreleased — 2026-12-14
+
+- **Added:** `live` and `atomic` params on every macro with a live region; `alert` gains `live`. Defaults are unchanged.
+- **Added:** `collectionListItem` takes `wholeItemLink`: with `href`, the heading link carries `data-lily-item-link`, so the themes' "Whole-item link" section makes the whole item its target (tasks.md P83-T1).
+
 ## 0.14.0 — 2026-12-10 (new components and fixes; published under `next`)
 
 - **Fixed:** `dialog`, `alert-dialog`, `file-dialog` and `timeout-dialog` with `modal` did not carry `aria-modal="true"` (tasks.md P50-T31).

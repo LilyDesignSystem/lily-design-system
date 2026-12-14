@@ -51,4 +51,14 @@ public class CollectionListItemTests : TestContext
         Assert.Equal("Item", plain.Find("li").GetAttribute("aria-label"));
         Assert.Empty(RenderComponent<CollectionListItem>(p => p.AddChildContent("x")).FindAll("h3"));
     }
+
+    // P83-T1: the whole-item link.
+    [Fact]
+    public void WholeItemLink_marks_the_heading_link()
+    {
+        var on = RenderComponent<CollectionListItem>(p => p.Add(x => x.Heading, "Morning").Add(x => x.Href, "/s/1").Add(x => x.WholeItemLink, true));
+        Assert.True(on.Find(".collection-list-item-heading > a").HasAttribute("data-lily-item-link"));
+        var off = RenderComponent<CollectionListItem>(p => p.Add(x => x.Heading, "Morning").Add(x => x.Href, "/s/1"));
+        Assert.False(off.Find(".collection-list-item-heading > a").HasAttribute("data-lily-item-link"));
+    }
 }
