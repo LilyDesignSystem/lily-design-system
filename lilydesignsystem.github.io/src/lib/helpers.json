@@ -90,6 +90,12 @@
         "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-picker-bar"
     },
     {
+        "slug": "record-editor",
+        "package": "@lilydesignsystem/svelte-record-editor",
+        "description": "Record editor: the fields of one record in a form, a local draft that returns only what changed, and a modal or side-panel dialog. No data source access. Headless, SSR-safe, no CSS.",
+        "page": "https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-record-editor"
+    },
+    {
         "slug": "search-picker",
         "package": "@lilydesignsystem/svelte-search-picker",
         "description": "Search picker: a magnifying-glass icon button opening a search field with a ⏎ submit button that navigates to /?<query>. Headless, SSR-safe, no CSS.",

@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 268 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 196 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
+**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 269 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 197 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
 
 ## Scope
 
@@ -32,7 +32,7 @@ lily-design-system/                              ← canonical catalog + tools
 ├── spec/index.md, spec/{topic}/index.md         ← spec + modular topic docs
 ├── lily-design-system-{framework}-headless/     ← 10 web headless libraries: html, svelte, react, vue, angular, blazor, nunjucks, web-components, alpine, solid
 ├── lily-design-system-{framework}-headless-identifiers/ ← 10 national-identifier add-ons (188 national identifier components each)
-├── lily-design-system-{framework}-{package}/    ← 196 helper packages, one subproject each (bin/list-helper-packages <framework>)
+├── lily-design-system-{framework}-{package}/    ← 197 helper packages, one subproject each (bin/list-helper-packages <framework>)
 ├── lily-design-system-html-css-js-examples/     ← examples: vanilla HTML+CSS+JS
 ├── lily-design-system-svelte-sveltekit-examples/ ← examples: SvelteKit
 ├── lily-design-system-react-next-examples/      ← examples: Next.js
@@ -88,7 +88,7 @@ of the nine full-helper frameworks (Svelte, React, Vue, Angular, HTML, Web Compo
 - `markdown-editor` and `org-editor` (added 2026-10-24): a textarea with a toolbar that writes Markdown or Emacs Org text;
 - `locale-translations`: the label packs, CLDR zone names and locale data for that framework.
 
-That is 189 packages; Nunjucks adds `nunjucks-listbox-behavior` (190), and Alpine.js ships six (196 helper packages in all). The
+That is 189 packages; Nunjucks adds `nunjucks-listbox-behavior` (190), and Alpine.js ships six (196); the Svelte-only `record-editor` makes 197 helper packages in all. The
 framework-neutral `lily-design-system-locale-translations`, `lily-design-system-pattern-testers`, and `lily-design-system-themes` packages are counted
 separately. See [helpers](../helpers/index.md).
 
@@ -133,7 +133,7 @@ Every `components/{slug}/` directory (661 of them) carries:
 
 - [x] All 10 headless libraries and 9 web example apps exist at the documented paths.
 - [x] `@lilydesignsystem/web-components-headless` exists at the documented path and its `spec/index.md` states its final (2026-09-06: 456/491; 626/661 as of 2026-10-25 — the full achievable scope) accounting.
-- [x] Helper packages exist across all ten web frameworks, one top-level subproject each (196 helper packages in all; the per-framework catalogs were dissolved into them 2026-10-10).
+- [x] Helper packages exist across all ten web frameworks, one top-level subproject each (197 helper packages in all; the per-framework catalogs were dissolved into them 2026-10-10).
 - [x] All 661 component directories carry the required component files (`index.md`, `README.md` symlink, `AGENTS.md`, `spec/index.md`; `CLAUDE.md` was retired 2026-09-19).
 - [x] Every subproject carries `index.md`, `README.md` symlink, `AGENTS.md`, and spec/plan/tasks.
 - [x] `AGENTS.md` / `AGENTS/*.md` are canonical at the root and rsynced (not symlinked) into subprojects.

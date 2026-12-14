@@ -7,9 +7,9 @@ test runs in its engine. The unit tests run in jsdom, which is not a browser, so
 
 | Engine | Browsers | Configurations that run it |
 | --- | --- | --- |
-| Chromium | Chrome, Edge, Opera | 16 of 16 |
-| Firefox | Firefox | 11 of 16 |
-| WebKit | Safari | 11 of 16 |
+| Chromium | Chrome, Edge, Opera | 17 of 17 |
+| Firefox | Firefox | 12 of 17 |
+| WebKit | Safari | 12 of 17 |
 
 Desktop engines only, at the versions the Playwright release named in each package installs. No configuration runs a
 mobile device profile (Chrome on Android, Safari on iOS and iPadOS), and no older browser version is tested.
@@ -31,6 +31,7 @@ mobile device profile (Chrome on Android, Safari on iOS and iPadOS), and no olde
 | `lily-design-system-svelte-data-grid` | Playwright | `^1.65.2` | every spec | every spec | every spec |
 | `lily-design-system-svelte-markdown-editor` | Playwright | `^1.65.2` | every spec | every spec | every spec |
 | `lily-design-system-svelte-org-editor` | Playwright | `^1.65.2` | every spec | every spec | every spec |
+| `lily-design-system-svelte-record-editor` | Playwright | `^1.65.2` | every spec | every spec | every spec |
 | `lily-design-system-svelte-sveltekit-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
 | `lily-design-system-vue-nuxt-examples` | Playwright | `^1.65.2` | every spec | named specs | named specs |
 | `lilydesignsystem.github.io` | Playwright | `^1.65.2` | every spec | — | — |

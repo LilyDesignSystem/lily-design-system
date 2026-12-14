@@ -107,7 +107,7 @@ Small, opinionated helper packages for every framework, one top-level
 subproject each.
 Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components, Solid) ships twelve `*-picker` helpers (including `color-picker`) plus `picker-bar`, the grid-like `data-grid`, `kanban-board`,
 `gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, and `locale-translations` (21 per framework; with
-`nunjucks-listbox-behavior` and the six Alpine.js packages, 196 helper packages in all), and each owns one complete interaction end to end:
+`nunjucks-listbox-behavior` and the six Alpine.js packages, 197 helper packages in all), and each owns one complete interaction end to end:
 
 - **theme-picker**, **locale-picker**, **text-size-picker**, **motion-picker**
   and **time-zone-picker** own a user preference: selection, DOM application (`data-theme`,

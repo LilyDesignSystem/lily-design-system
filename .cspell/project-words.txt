@@ -573,3 +573,9 @@ CECILL
 CeCILL
 klementine
 tldraw
+Betsi
+Cadwaladr
+eprs
+onconfirm
+onrequestclose
+SVAR

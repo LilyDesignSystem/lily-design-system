@@ -1,0 +1,353 @@
+// record-draft.ts — the draft of one record while it is edited, with no framework and no network.
+//
+// One opening of a record editor: the values read when it opened (`opened`), the values the person is typing
+// (`draft`), and the errors of the last confirmation. Nothing here reads or writes a data source: confirm() returns a
+// patch of only the fields the person changed, and the caller decides what to do with it (stage it, save it later).
+//
+// Rules (spec/index.md):
+// - The draft is captured once, when the editor opens. Incoming data (a refresh) never changes it; the caller can
+//   show newer data beside it, and `opened` stays available as the base for conflict review.
+// - confirm() validates in field order and returns the first invalid field, or a patch of the changed fields only.
+//   A deliberate clear of a populated field is in the patch as "". An unchanged field, or a fixed one, never is.
+// - Equality is per field kind: text is compared after trimming (when the field trims), a set ignores order.
+// - Validators see whether the value changed, so a limit can apply to new or changed values only and an untouched
+//   legacy value over its limit does not block an unrelated edit.
+
+/** The closed set of field kinds. A field descriptor cannot name an arbitrary component. */
+export type RecordFieldKind =
+    "text" | "paragraph" | "date" | "choice" | "set" | "list" | "custom" | "fixed";
+
+export const RECORD_FIELD_KINDS: readonly RecordFieldKind[] = [
+    "text",
+    "paragraph",
+    "date",
+    "choice",
+    "set",
+    "list",
+    "custom",
+    "fixed",
+];
+
+/** What a validator is told about the value it checks. */
+export interface ValidationContext<K extends string> {
+    /** The field's key. */
+    key: K;
+    /** Whether the value differs from the opening value (by the field's equality). */
+    changed: boolean;
+    /** The value when the editor opened. */
+    opened: string;
+    /** The whole draft, after trimming, for rules that span fields. */
+    draft: Readonly<Record<K, string>>;
+}
+
+/** Returns an error message (the consumer's own words) or undefined when the value is valid. */
+export type Validator<K extends string> = (
+    value: string,
+    context: ValidationContext<K>,
+) => string | undefined;
+
+export interface RecordChoice {
+    value: string;
+    label: string;
+    disabled?: boolean;
+}
+
+/** One field of the record. Labels, hints and messages are the consumer's: the package ships no English. */
+export interface RecordField<K extends string> {
+    key: K;
+    kind: RecordFieldKind;
+    /** The visible label, which is also the control's accessible name. */
+    label: string;
+    /** Help text, linked to the control with aria-describedby. */
+    hint?: string;
+    /** The choices of a `choice` or `set` field. */
+    options?: readonly RecordChoice[];
+    /** How a `choice` field shows a current value that is no longer among the options (a retired choice). */
+    unlistedLabel?: (value: string) => string;
+    /** Trim the value before comparing and returning it. Default: true for `text`, false otherwise. */
+    trim?: boolean;
+    /** Checked in order on confirm; the first message wins. */
+    validate?: Validator<K> | readonly Validator<K>[];
+    /** The message when the browser reports input it cannot read (an incomplete date). */
+    badInputMessage?: string;
+    /** Replaces the kind's equality. */
+    equals?: (a: string, b: string) => boolean;
+    /** Passed to the control: `rows` for a paragraph, `autocomplete`, `inputmode` and so on. */
+    attributes?: Record<string, string | number | boolean>;
+}
+
+export type RecordValues<K extends string> = Record<K, string>;
+
+export type RecordDraftResult<K extends string> =
+    | { kind: "invalid"; first: K; errors: Partial<Record<K, string>> }
+    | {
+          kind: "done";
+          /** Only the fields the person changed, with their new values ("" for a deliberate clear). */
+          patch: Partial<Record<K, string>>;
+          /** The opening value of each field in the patch: the base for conflict review. */
+          base: Partial<Record<K, string>>;
+      };
+
+export interface RecordDraftSnapshot<K extends string> {
+    readonly draft: Readonly<RecordValues<K>>;
+    readonly errors: Readonly<Partial<Record<K, string>>>;
+    /** Keys whose draft value differs from the opening value, in field order. */
+    readonly changed: readonly K[];
+}
+
+export interface ConfirmOptions<K extends string> {
+    /** Fields whose control reports input the browser cannot read (`validity.badInput`). */
+    badInput?: Iterable<K>;
+}
+
+export interface RecordDraft<K extends string> {
+    readonly fields: readonly RecordField<K>[];
+    readonly opened: Readonly<RecordValues<K>>;
+    readonly draft: Readonly<RecordValues<K>>;
+    readonly errors: Readonly<Partial<Record<K, string>>>;
+    readonly changed: readonly K[];
+    /** Sets one field's draft value. A fixed field, or a key that is not a field, is ignored. */
+    change(key: K, value: string): void;
+    /** Validates in field order; returns the first invalid field or the patch. Never writes anywhere. */
+    confirm(options?: ConfirmOptions<K>): RecordDraftResult<K>;
+    /** Discards this draft (only this one). */
+    cancel(): { kind: "cancel" };
+    /** Starts again from new opening values, as "Add and start another" does; clears the errors. */
+    reset(values: Partial<RecordValues<K>>): void;
+    /** The current state, a new object after every change, for useSyncExternalStore-style bindings. */
+    snapshot(): RecordDraftSnapshot<K>;
+    /** Called after every change; returns the function that unsubscribes. */
+    subscribe(listener: () => void): () => void;
+}
+
+/** The items of a `set` or `list` value: one per line, blank lines left out. */
+export function itemsOf(value: string): string[] {
+    return value
+        .split("\n")
+        .map((item) => item.trim())
+        .filter((item) => item !== "");
+}
+
+/** The value of a `set` or `list` field from its items. */
+export function valueOf(items: Iterable<string>): string {
+    return [...items].join("\n");
+}
+
+function setEquals(a: string, b: string): boolean {
+    const x = [...new Set(itemsOf(a))].sort();
+    const y = [...new Set(itemsOf(b))].sort();
+    return x.length === y.length && x.every((item, index) => item === y[index]);
+}
+
+function trims<K extends string>(field: RecordField<K>): boolean {
+    return field.trim ?? field.kind === "text";
+}
+
+function equalsFor<K extends string>(field: RecordField<K>): (a: string, b: string) => boolean {
+    if (field.equals) return field.equals;
+    if (field.kind === "set") return setEquals;
+    if (field.kind === "list") return (a, b) => valueOf(itemsOf(a)) === valueOf(itemsOf(b));
+    return (a, b) => a === b;
+}
+
+function validatorsOf<K extends string>(field: RecordField<K>): readonly Validator<K>[] {
+    if (!field.validate) return [];
+    return typeof field.validate === "function" ? [field.validate] : field.validate;
+}
+
+/**
+ * Captures a draft from the opening values. A field missing from `values` opens as "".
+ * Throws on a duplicate key, because two controls would write one value.
+ */
+export function createRecordDraft<K extends string>(
+    fields: readonly RecordField<K>[],
+    values: Partial<RecordValues<K>>,
+): RecordDraft<K> {
+    const keys = new Set<string>();
+    for (const field of fields) {
+        if (keys.has(field.key))
+            throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
+        keys.add(field.key);
+    }
+    const byKey = new Map(fields.map((field) => [field.key, field] as const));
+    const capture = (from: Partial<RecordValues<K>>) =>
+        Object.fromEntries(
+            fields.map((field) => [field.key, from[field.key] ?? ""]),
+        ) as RecordValues<K>;
+
+    let opened = Object.freeze(capture(values));
+    let draft = capture(values);
+    let errors: Partial<Record<K, string>> = {};
+    const listeners = new Set<() => void>();
+
+    const normalised = (field: RecordField<K>, value: string) =>
+        trims(field) ? value.trim() : value;
+    const isChanged = (field: RecordField<K>, value: string) =>
+        !equalsFor(field)(normalised(field, value), normalised(field, opened[field.key]));
+    const changedKeys = () =>
+        fields.filter((field) => isChanged(field, draft[field.key])).map((field) => field.key);
+
+    let current: RecordDraftSnapshot<K> = {
+        draft: { ...draft },
+        errors: {} as Partial<Record<K, string>>,
+        changed: [],
+    };
+    const publish = () => {
+        current = Object.freeze({
+            draft: Object.freeze({ ...draft }),
+            errors: Object.freeze({ ...errors }),
+            changed: Object.freeze(changedKeys()),
+        });
+        for (const listener of [...listeners]) listener();
+    };
+    publish();
+
+    return {
+        fields,
+        get opened() {
+            return opened;
+        },
+        get draft() {
+            return current.draft;
+        },
+        get errors() {
+            return current.errors;
+        },
+        get changed() {
+            return current.changed;
+        },
+        change(key, value) {
+            const field = byKey.get(key);
+            if (!field || field.kind === "fixed" || draft[key] === value) return;
+            draft = { ...draft, [key]: value };
+            publish();
+        },
+        confirm(options = {}) {
+            const bad = new Set<K>(options.badInput ?? []);
+            const trimmed = Object.fromEntries(
+                fields.map((field) => [field.key, normalised(field, draft[field.key])]),
+            ) as RecordValues<K>;
+            const found: Partial<Record<K, string>> = {};
+            let first: K | undefined;
+            for (const field of fields) {
+                if (field.kind === "fixed") continue;
+                const value = trimmed[field.key];
+                let message: string | undefined;
+                if (bad.has(field.key)) {
+                    message = field.badInputMessage;
+                    if (message === undefined)
+                        throw new Error(
+                            `createRecordDraft: field "${field.key}" reported bad input and has no badInputMessage`,
+                        );
+                } else {
+                    const context: ValidationContext<K> = {
+                        key: field.key,
+                        changed: isChanged(field, value),
+                        opened: opened[field.key],
+                        draft: trimmed,
+                    };
+                    for (const validator of validatorsOf(field)) {
+                        message = validator(value, context);
+                        if (message !== undefined) break;
+                    }
+                }
+                if (message !== undefined) {
+                    found[field.key] = message;
+                    first ??= field.key;
+                }
+            }
+            errors = found;
+            publish();
+            if (first !== undefined) return { kind: "invalid", first, errors: { ...found } };
+            const patch: Partial<Record<K, string>> = {};
+            const base: Partial<Record<K, string>> = {};
+            for (const field of fields) {
+                if (!isChanged(field, trimmed[field.key])) continue;
+                patch[field.key] = trimmed[field.key];
+                base[field.key] = opened[field.key];
+            }
+            return { kind: "done", patch, base };
+        },
+        cancel() {
+            draft = { ...opened };
+            errors = {};
+            publish();
+            return { kind: "cancel" };
+        },
+        reset(values) {
+            opened = Object.freeze(capture(values));
+            draft = capture(values);
+            errors = {};
+            publish();
+        },
+        snapshot() {
+            return current;
+        },
+        subscribe(listener) {
+            listeners.add(listener);
+            return () => listeners.delete(listener);
+        },
+    };
+}
+
+// The arguments of RecordEditor's snippets.
+
+export interface RecordEditorCustomField<K extends string> {
+    field: RecordField<K>;
+    value: string;
+    change: (value: string) => void;
+    /** Put this id on the control that takes focus; the label points at it. */
+    id: string;
+    /** The ids of the hint and error, for aria-describedby. */
+    describedBy: string | undefined;
+    invalid: boolean;
+    error: string | undefined;
+}
+
+export interface RecordEditorActions {
+    busy: boolean;
+    /** Validates and, when valid, calls onconfirm. */
+    confirm: () => void;
+    /** Discards the draft and calls oncancel. */
+    cancel: () => void;
+}
+
+// Validators. Each takes the consumer's message: the package ships no English.
+
+/** The value must not be empty (after trimming, for a trimming field). */
+export function required<K extends string>(message: string): Validator<K> {
+    return (value) => (value === "" ? message : undefined);
+}
+
+/** At most `limit` code points (not UTF-16 units), checked only when the value changed. */
+export function maxCodePoints<K extends string>(limit: number, message: string): Validator<K> {
+    return (value, { changed }) => (changed && [...value].length > limit ? message : undefined);
+}
+
+/** Each item of a `set` or `list` that is new since opening has at most `limit` code points. */
+export function maxItemCodePoints<K extends string>(limit: number, message: string): Validator<K> {
+    return (value, { opened }) => {
+        const before = new Set(itemsOf(opened));
+        return itemsOf(value).some((item) => !before.has(item) && [...item].length > limit)
+            ? message
+            : undefined;
+    };
+}
+
+/**
+ * A changed date (YYYY-MM-DD) is not after `today()`. `today` is called at each confirmation, so a form left open
+ * across midnight checks against the new day.
+ */
+export function notAfterToday<K extends string>(
+    today: () => string,
+    message: string,
+): Validator<K> {
+    return (value, { changed }) =>
+        changed && value !== "" && value > today() ? message : undefined;
+}
+
+/** The local date as YYYY-MM-DD, for `notAfterToday(localToday, …)`. */
+export function localToday(now: Date = new Date()): string {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}

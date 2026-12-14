@@ -64,6 +64,7 @@ build order, which CI and `bin/publish-helpers` follow.
 - [`lily-design-system-svelte-menu-picker`](../../lily-design-system-svelte-menu-picker/) — `@lilydesignsystem/svelte-menu-picker`
 - [`lily-design-system-svelte-motion-picker`](../../lily-design-system-svelte-motion-picker/) — `@lilydesignsystem/svelte-motion-picker`
 - [`lily-design-system-svelte-org-editor`](../../lily-design-system-svelte-org-editor/) — `@lilydesignsystem/svelte-org-editor` — an Emacs Org editor: a textarea with a toolbar for text effects, tasks, priorities, planning, properties, drawers and contacts (added 2026-10-24; ported to the other eight catalogs the same day)
+- [`lily-design-system-svelte-record-editor`](../../lily-design-system-svelte-record-editor/) — `@lilydesignsystem/svelte-record-editor` — a record editor: the fields of one record in a form, a local draft whose Done returns only what changed, and a modal or side-panel dialog; never reads or writes a data source (Svelte only so far; tasks.md P84-T1).
 - [`lily-design-system-svelte-search-picker`](../../lily-design-system-svelte-search-picker/) — `@lilydesignsystem/svelte-search-picker`
 - [`lily-design-system-svelte-settings-picker`](../../lily-design-system-svelte-settings-picker/) — `@lilydesignsystem/svelte-settings-picker`
 - [`lily-design-system-svelte-share-picker`](../../lily-design-system-svelte-share-picker/) — `@lilydesignsystem/svelte-share-picker`

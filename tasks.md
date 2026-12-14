@@ -4433,3 +4433,27 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       its subproject. A purpose filter hides them. New /org-editor/ page beside /markdown-editor/, which no longer says the
       editors are unpublished (both are 0.1.0 on npm, and on NuGet). Tests: `tests/components-helpers.spec.ts`,
       `tests/org-editor.spec.ts`.
+
+## Phase 84 — A record editor for the Roadmaps staff editor (2026-12-14)
+
+Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily-svelte-editor/index.md`, not yet in the repository), whose
+"reusable form" proposes two Lily pieces: a form with a local draft (`EditorForm`) and its surface (`EditorSurface`).
+
+- [x] P84-T1 `@lilydesignsystem/svelte-record-editor` (2026-12-14). Named `record-editor` because Lily's `*-editor`
+      names say what is edited, and `form-editor` read as a form builder; the surface is `RecordEditorDialog` by the
+      suffix table. `createRecordDraft` is a framework-free draft: captured once at opening, Done returns only the
+      changed fields (`""` for a deliberate clear) with their opening values as the base for conflict review, field-order
+      validation with the first invalid field, validators that know whether a value changed (legacy over-limit values,
+      code points, today at each confirmation). `RecordEditor` renders a closed set of field kinds (text, paragraph,
+      date, choice, set, list, custom, fixed) with linked hints and errors and focus on the first invalid field; busy
+      is `aria-disabled`, so focus stays. `RecordEditorDialog` is a modal `<dialog>`, centred or side, that requests
+      closing with a reason, never light-dismisses, lets a nested widget keep its Escape, and returns focus to the
+      opener or a fallback. Never reads or writes a data source. Tests: 35 in Vitest (one in a server environment),
+      21 in Playwright (Chromium, Firefox, WebKit); five behaviours mutation-checked. Svelte only for now.
+- [ ] P84-T2 Port `record-editor` to React, Vue, Solid, Angular, Web Components, HTML, Nunjucks, Alpine.js and Blazor,
+      sharing `record-draft.ts` through `shared/` and `bin/sync-shared-modules` as the editors share their formatters.
+- [ ] P84-T3 `bin/sync-special-files` writes "This is the Svelte 5 example application" into every Svelte helper
+      package's `INSTALL.md` and `CITATION.cff` (the Org and record editors included): give helper packages their own text.
+- [ ] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with
+      `EditableForm` as a deprecated alias for one minor release, a redirect from /components/editable-form/, and its
+      Escape fixed so a nested widget's Escape does not cancel the whole form.

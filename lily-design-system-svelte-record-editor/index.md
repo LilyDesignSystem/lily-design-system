@@ -1,0 +1,245 @@
+# RecordEditor (Svelte helper)
+
+A headless Svelte 5 editor for one record, such as a roadmap or an item: its fields in a form, a **local draft** that
+returns only what the person changed, and a **modal dialog** to open it in, centred or as a side panel. It never
+reads or writes a data source. Done stages a patch; saving it is the caller's separate, confirmed action.
+
+The single source of truth is [spec/index.md](./spec/index.md); this file is the human-readable guide. The
+design comes from the Roadmaps staff editor specification
+(a draft of 2026-12-14),
+which takes its ideas, not its code, from SVAR Editor.
+
+## Install
+
+```sh
+npm install @lilydesignsystem/svelte-record-editor
+```
+
+## Quick start
+
+```svelte
+<script lang="ts">
+  import {
+    RecordEditor,
+    RecordEditorDialog,
+    createRecordDraft,
+    required,
+    maxCodePoints,
+    type RecordDraft,
+    type RecordField,
+  } from "@lilydesignsystem/svelte-record-editor";
+
+  type Key = "shortName" | "title" | "statusLabel" | "vision";
+  const fields: RecordField<Key>[] = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+      key: "title",
+      kind: "text",
+      label: "Product name",
+      validate: [required("Enter a product name"), maxCodePoints(80, "Use 80 characters or fewer")],
+    },
+    { key: "statusLabel", kind: "text", label: "Status" },
+    { key: "vision", kind: "paragraph", label: "Vision", attributes: { rows: 6 } },
+  ];
+
+  let { roadmap, stage } = $props();
+  let open = $state(false);
+  let draft: RecordDraft<Key> | undefined = $state();
+
+  function edit() {
+    // A fresh draft on an explicit open only; a refresh of `roadmap` never replaces it.
+    draft = createRecordDraft(fields, roadmap);
+    open = true;
+  }
+</script>
+
+<button
+  type="button"
+  onclick={edit}>Edit product details</button
+>
+
+<RecordEditorDialog
+  bind:open
+  heading="Product details"
+  closeLabel="Close"
+  placement="side"
+  onrequestclose={() => (open = false)}
+>
+  {#if draft}
+    <RecordEditor
+      {draft}
+      label="Product details"
+      confirmLabel="Done"
+      cancelLabel="Cancel"
+      onconfirm={({ patch, base }) => {
+        if (Object.keys(patch).length) stage(patch, base); // no network write here
+        open = false;
+      }}
+      oncancel={() => (open = false)}
+    />
+  {/if}
+</RecordEditorDialog>
+```
+
+Every word is the consumer's: labels, hints, messages, button text. The package ships no English.
+
+## Three pieces
+
+| Export                              | What it does                                                                                                                            |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `createRecordDraft(fields, values)` | The draft controller, with no framework and no DOM: `opened`, `draft`, `change`, `confirm`, `cancel`, `reset`, `subscribe`, `snapshot`. |
+| `RecordEditor`                      | The form body: one labelled control per field, hints and errors linked, focus on the first invalid field, Done and Cancel.              |
+| `RecordEditorDialog`                | The surface: a modal `<dialog>` with a heading and a close button that _requests_ closing with a reason and returns focus.              |
+
+Use the draft alone (in a test, or in another framework), the form alone (inline on a page), or the two together.
+
+## Field kinds
+
+A closed set. A field descriptor cannot name an arbitrary component or write a dotted path into a domain object.
+
+| Kind        | Control                                                                   | Equality                       |
+| ----------- | ------------------------------------------------------------------------- | ------------------------------ |
+| `text`      | `<input type="text">`, trimmed by default                                 | after trimming                 |
+| `paragraph` | `<textarea>`                                                              | exact                          |
+| `date`      | `<input type="date">`; an unreadable date is `badInputMessage`            | exact (`YYYY-MM-DD`)           |
+| `choice`    | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
+| `set`       | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
+| `list`      | the `custom` snippet (tags)                                               | order counts                   |
+| `custom`    | the `custom` snippet (an outline)                                         | exact, or the field's `equals` |
+| `fixed`     | read-only text; never validated or patched                                | —                              |
+
+`set` and `list` values are one item per line (`itemsOf`, `valueOf`).
+
+## What Done returns
+
+`{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated
+field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
+An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
+
+## Validators
+
+`required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
+value over its limit does not block an unrelated edit), `maxItemCodePoints(limit, message)` (each new tag),
+`notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
+validator is `(value, { key, changed, opened, draft }) => message | undefined`.
+
+## Props
+
+### RecordEditor
+
+| Prop                          | Type                                    | Required                   | Default | Purpose                                                      |
+| ----------------------------- | --------------------------------------- | -------------------------- | ------- | ------------------------------------------------------------ |
+| `draft`                       | `RecordDraft<K>`                        | yes                        | —       | From `createRecordDraft`, made when the editor opens.        |
+| `label`                       | `string`                                | yes                        | —       | Accessible name of the form.                                 |
+| `confirmLabel`, `cancelLabel` | `string`                                | without `actions`          | —       | The two buttons' text.                                       |
+| `busy`                        | `boolean`                               | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
+| `onconfirm`                   | `(result) => void`                      | no                         | —       | After a valid confirmation.                                  |
+| `oninvalid`                   | `(result) => void`                      | no                         | —       | After an invalid one.                                        |
+| `oncancel`                    | `() => void`                            | no                         | —       | After Cancel; the draft is back to its opening values.       |
+| `custom`                      | `Snippet<[RecordEditorCustomField<K>]>` | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
+| `actions`                     | `Snippet<[RecordEditorActions]>`        | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
+| `children`, `class`, rest     |                                         | no                         |         | After the fields; onto the `<form>`.                         |
+
+Instance methods: `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this).
+
+### RecordEditorDialog
+
+| Prop                                              | Type                                    | Required | Default                        | Purpose                                                     |
+| ------------------------------------------------- | --------------------------------------- | -------- | ------------------------------ | ----------------------------------------------------------- |
+| `open`                                            | `boolean` (bindable)                    | no       | `false`                        | `showModal()` when true; close and return focus when false. |
+| `heading`                                         | `string`                                | yes      | —                              | Visible heading and accessible name.                        |
+| `headingLevel`                                    | `2`–`6`                                 | no       | `2`                            |                                                             |
+| `closeLabel`                                      | `string`                                | yes      | —                              | Accessible name of the close button.                        |
+| `placement`                                       | `"center" \| "side"`                    | no       | `"center"`                     | `data-placement`; switching keeps the DOM, draft and focus. |
+| `busy`                                            | `boolean`                               | no       | `false`                        | Escape and Close do nothing while a write is in flight.     |
+| `onrequestclose`                                  | `(reason: "escape" \| "close") => void` | no       | —                              | The caller sets `open` to false to close.                   |
+| `opener`                                          | `HTMLElement \| null`                   | no       | the focused element at opening | Where focus returns.                                        |
+| `returnFocus`                                     | `() => HTMLElement \| null`             | no       | —                              | Where focus goes when the opener is gone.                   |
+| `closeIcon`, `actions`, `children`, `class`, rest |                                         |          |                                | The icon, a footer, the body; onto the `<dialog>`.          |
+
+## Markup
+
+```html
+<dialog
+  class="record-editor-dialog"
+  aria-labelledby
+  aria-modal="true"
+  data-placement="side"
+>
+  <div class="record-editor-dialog-header">
+    <h2 class="record-editor-dialog-heading">…</h2>
+    <button
+      class="record-editor-dialog-close"
+      type="button"
+      aria-label
+    >
+      …
+    </button>
+  </div>
+  <div class="record-editor-dialog-body">
+    <form
+      class="record-editor"
+      aria-label
+      novalidate
+    >
+      <div
+        class="record-editor-field"
+        data-key
+        data-kind
+        data-invalid
+      >
+        <label
+          class="record-editor-label"
+          for
+          >…</label
+        >
+        <p
+          class="record-editor-hint"
+          id
+        >
+          …
+        </p>
+        <p
+          class="record-editor-error"
+          id
+        >
+          …
+        </p>
+        <input
+          class="record-editor-input"
+          aria-describedby
+          aria-invalid
+        />
+      </div>
+      <div class="record-editor-actions">
+        <button
+          class="record-editor-confirm"
+          type="submit"
+        >
+          …
+        </button>
+        <button
+          class="record-editor-cancel"
+          type="button"
+        >
+          …
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+```
+
+## Keyboard
+
+| Where        | Key      | Action                                                                  |
+| ------------ | -------- | ----------------------------------------------------------------------- |
+| A text field | `Enter`  | Done (native form submission).                                          |
+| The dialog   | `Escape` | Requests closing (`"escape"`), unless a nested widget handled it first. |
+| The dialog   | `Tab`    | Stays inside: the page behind is inert.                                 |
+
+## What it is not
+
+- **A data layer.** No fetching, saving, retries, conflict resolution or permissions: those are the application's.
+- **Autosave.** A field change updates the draft; nothing else.
+- **`editable-form`.** That catalog component is a thin in-place form; this owns a draft, validation and a surface.
