@@ -112,9 +112,47 @@ Rendered markup (the component renders this; a script only moves the items):
 - **Static items.** The set of items must not change while mounted (the script moves the nodes the framework rendered). Give the component a new `key` (React, Vue, Svelte `{#key}`, Blazor `@key`) when the items change.
 - **Per library.** Svelte, React, Vue, Angular, Web Components (`overflow` and `more-label` attributes) and Alpine (`x-data="lilyNavigationMenu"`) measure and move. Blazor does it through a collocated JS module loaded after first render (skipped during prerender; static SSR gets the wrapping fallback). The HTML snippet's script measures and moves every `.navigation-menu[data-overflow="true"]` on the page when it loads (the shared module inlined by `bin/sync-shared-modules`). Nunjucks renders and documents the markup only (it ships no component scripts); call `setupOverflowNavigation(nav)` from your own script to enhance it.
 
+## Icon navigation rail
+
+Use a rail when people move between familiar destinations and need more room for the page they are working on. Start with icons and visible labels so people can learn the destinations. Let them fold the navigation when they need the space.
+
+| Form             | Layout                                                                                                               | Interaction                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Expanded sidebar | Place a labelled `NavigationMenu` at the inline start of the page. Show an icon and the full name on each row.       | A “Collapse navigation” `IconButton` folds the sidebar. Keep this button in place and change its name to “Expand navigation”.                                                               |
+| Folded rail      | Centre the same icons in a single column. Visually hide each link's text while keeping it in the accessibility tree. | Each icon still follows its link directly. Show the full name alongside the rail on hover and keyboard focus.                                                                               |
+| Narrow screen    | Put a “Menu” button in the header. Open the same labelled list inside a modal `Drawer`.                              | Move focus inside on open. Escape or Close returns focus to Menu. After a same-window navigation in a client-routed app, close the drawer and focus the destination heading or main region. |
+
+Build all three forms from one ordered list of destinations. Each entry supplies its URL, translated name and icon. For example, this is the rendered link for a workspace's overview. The icon comes from the application's own SVG sprite.
+
+```html
+<a
+  href="/overview"
+  aria-current="page"
+>
+  <svg
+    width="24"
+    height="24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <use href="#icon-overview"></use>
+  </svg>
+  <span class="destination-name">Overview</span>
+</a>
+```
+
+- Put each link in a list item inside the named navigation landmark. Leave horizontal overflow mode off. Keep native Tab order and Enter activation. Use buttons for actions such as folding or opening search. If search is available from the rail, expand the sidebar and focus the search field in one action.
+- Keep the fold preference in the application shell. A first visit opens with labels. The app can remember the desktop choice locally and track the mobile drawer separately. Expose only the active navigation to keyboard and assistive technology users.
+- Use the theme's focus ring and give the current link a persistent visible marker, such as an inline-start bar, alongside `aria-current="page"`. Make each link or button at least 44 × 44 CSS pixels. For folded labels, use Lily's `Tooltip` beside the trigger. Keep it visible while hovered or focused and dismiss it on Escape. The link keeps its accessible name even when the tooltip is closed.
+- Lay out the sidebar and main region in adjacent columns so folding gives the freed space to the page. Keep the fold control in view and let the list scroll independently. Roadmaps uses a 4rem rail, a sidebar initially 256 CSS pixels wide, and a drawer below 64rem. Treat these as starting dimensions for the consuming app. Choose the breakpoint where its labelled sidebar and main content both fit.
+
+Check the composition by tabbing to the current link, folding and reopening with the keyboard, and reaching the last link in a short viewport. At 320 CSS pixels, open and dismiss the drawer, then open it again and follow a link. Repeat with long translated labels and a right-to-left locale. Check that focus stays visible, each icon has its destination's name, and the page fits without horizontal scrolling.
+
+The DHCW Roadmaps editor shows how the shell selects each form and how a destination retains its name when folded. [App shell](https://github.com/DHCW-Digital-Health-and-Care-Wales/roadmaps/blob/9ea09928780c6b413286f9080fb8dce17474a3a2/apps/editor/src/components/layout/app-shell.tsx) · [Navigation entries](https://github.com/DHCW-Digital-Health-and-Care-Wales/roadmaps/blob/9ea09928780c6b413286f9080fb8dce17474a3a2/apps/editor/src/features/roadmaps/navigation/navigation-link.tsx)
+
 ## Keyboard Interactions
 
-Default: none -- this component is a passive container. Navigation links inside use standard Tab key focus and Enter/Space key activation provided by the browser.
+In the default mode, Tab and Shift+Tab move between links. Enter follows the focused link.
 
 Overflow mode:
 
