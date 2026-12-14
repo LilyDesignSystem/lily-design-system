@@ -290,7 +290,7 @@ export function createRecordDraft<K extends string>(
     };
 }
 
-// The arguments of RecordEditor's snippets.
+// The arguments RecordEditor passes to the parts the consumer draws (a custom field, the actions).
 
 export interface RecordEditorCustomField<K extends string> {
     field: RecordField<K>;
@@ -306,9 +306,9 @@ export interface RecordEditorCustomField<K extends string> {
 
 export interface RecordEditorActions {
     busy: boolean;
-    /** Validates and, when valid, calls onconfirm. */
+    /** Validates and, when valid, calls the confirm callback. */
     confirm: () => void;
-    /** Discards the draft and calls oncancel. */
+    /** Discards the draft and calls the cancel callback. */
     cancel: () => void;
 }
 

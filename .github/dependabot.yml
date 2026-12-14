@@ -586,6 +586,7 @@ updates:
       - "/lily-design-system-svelte-motion-picker"
       - "/lily-design-system-svelte-org-editor"
       - "/lily-design-system-svelte-record-editor"
+      - "/lily-design-system-react-record-editor"
       - "/lily-design-system-svelte-search-picker"
       - "/lily-design-system-svelte-settings-picker"
       - "/lily-design-system-svelte-share-picker"
