@@ -4026,7 +4026,8 @@ Contract: [spec/components](spec/components/index.md#card-images).
       `public/assets/images/components/`, styles in `assets/css/app-shell.css`. Vue (Nuxt) the same, 2026-12-14,
       `public/assets/images/components/`. Angular (Analog) the same, styles in `src/styles/app-shell.css`. Solid the same, its old
       `component-index` list classes renamed to the shared `component-index-list` ones. HTML the same: its script builds each
-      card, images in `assets/images/components/`. Left: Nunjucks, Alpine and Blazor.
+      card, images in `assets/images/components/`. Nunjucks (Eleventy) the same: images in `src/assets/images/components/`,
+      styles in `src/assets/css/pages/components-index.css`. Left: Alpine and Blazor.
 - [x] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
       does in Chromium; where it does not, say so on the page's spec.
       Done 2026-12-13: in Playwright, Chromium and Firefox follow the page's `color-scheme` in an `<img>`; WebKit follows

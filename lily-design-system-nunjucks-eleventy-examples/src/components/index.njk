@@ -48,6 +48,8 @@ description: All Lily Design System components, rendered via Nunjucks macros and
   <ul class="component-index-list" id="component-index-list">
     {% for c in components %}
     <li class="component-index-list-item" data-category="{{ c.category }}" data-purpose="{{ c.purpose }}">
+      {# Decoration: the link names the card (tasks.md P78-T5, spec/components#card-images). #}
+      <img class="component-index-list-item-image" src="/assets/images/components/{{ c.kebab }}/{{ c.kebab }}@600x400.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
       <a href="/components/{{ c.kebab }}/">{{ c.title }}</a>
     </li>
     {% endfor %}
