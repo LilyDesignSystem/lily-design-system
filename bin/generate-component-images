@@ -10,7 +10,8 @@
 //
 //     assets/images/components/{slug}/{slug}@600x400.svg
 //
-// and the same file again under the docs site, lilydesignsystem.github.io/static/assets/images/components/.
+// and the same file again under the docs site, lilydesignsystem.github.io/static/assets/images/components/, and under
+// each web example app that shows the cards (tasks.md P78-T5).
 // Those two trees are the defaults; --out replaces them (see "Options").
 //
 // Every image is 600 by 400, abstract and wordless: a gray canvas, white surfaces with a soft shadow, gray bars standing
@@ -192,7 +193,12 @@ if (!pattern.includes("{slug}") && !pattern.includes("{pascal}"))
     usageError("--pattern must contain {slug} or {pascal}, or every image would go to the same file");
 const roots = opts.out.length
     ? opts.out.map(fromCwd)
-    : ["assets/images/components", "lilydesignsystem.github.io/static/assets/images/components"].map((r) => path.join(top, r));
+    : [
+          "assets/images/components",
+          "lilydesignsystem.github.io/static/assets/images/components",
+          // The example apps' /components cards (tasks.md P78-T5).
+          "lily-design-system-svelte-sveltekit-examples/static/assets/images/components",
+      ].map((r) => path.join(top, r));
 
 // ------------------------------------------------------------------------------------------------------------
 // Recipes: every recipes-*.mjs in bin/component-images/, then in each --recipes DIR, in file-name order.

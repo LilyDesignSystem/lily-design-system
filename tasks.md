@@ -3669,7 +3669,7 @@ that a version bump should not.
 
 From [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md), in priority order. Nothing built yet.
 
-- [ ] **P75-T1 Component tests in a real browser.** Add a Vitest browser-mode project (Playwright Chromium) for the Svelte
+- [x] **P75-T1 Component tests in a real browser.** Add a Vitest browser-mode project (Playwright Chromium) for the Svelte
       headless overlay and focus components, on the native path (`showModal`, `showPopover`, `:focus-visible`), then React.
       Pin the locale and time zone, and add a second run in `ar` and `Asia/Kolkata`. Verify: a `bin/ci` job; each new test
       fails with its behaviour removed.
@@ -4018,6 +4018,11 @@ Contract: [spec/components](spec/components/index.md#card-images).
       tax, passport, identity card), with an `-input` and a `-view` form. Verify: `--check` then requires them unique.
 - [ ] **P78-T5 The images in the example apps.** Show the card image on each app's `/components` index, from the same
       `assets/` tree. Verify: each app's components-index test.
+      Progress 2026-12-14 (SvelteKit): `bin/generate-component-images` also writes the tree to
+      `lily-design-system-svelte-sveltekit-examples/static/assets/images/components/` (its `--check` covers the copy), and
+      `/components` is a grid of cards: the image (empty `alt`, lazy), the name as the link, whose `::after` covers the card,
+      and the description. Verified: `e2e/components-index.spec.ts` (every card has its image, it loads, a click on the image
+      opens the component, no overflow at 320px; fails with a wrong image path). Left: the other web example apps.
 - [x] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
       does in Chromium; where it does not, say so on the page's spec.
       Done 2026-12-13: in Playwright, Chromium and Firefox follow the page's `color-scheme` in an `<img>`; WebKit follows
