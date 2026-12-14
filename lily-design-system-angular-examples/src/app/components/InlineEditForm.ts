@@ -1,0 +1,70 @@
+import {
+    ChangeDetectionStrategy,
+    Component,
+    input,
+    model,
+    output,
+    ElementRef,
+    OnInit,
+    inject,
+} from "@angular/core";
+import { warnMissingName } from "./dev-warning";
+
+/**
+ * InlineEditForm — a form wrapper for inline editing of content
+ *
+ * Headless Angular component. Renders the semantic HTML root with the
+ * kebab-case class hook `inline-edit-form` and the consumer-provided `className`.
+ * Ships zero CSS; the consumer styles via the class hook.
+ */
+@Component({
+    // lily-editable-form is the deprecated old name, kept for one minor release (renamed 2026-12-14).
+    selector: "lily-inline-edit-form, lily-editable-form",
+    standalone: true,
+    template: `@if (editing()) {
+    <form
+      class="inline-edit-form {{ className() }}"
+      tabindex="-1"
+      [attr.aria-label]="label() || null"
+      (submit)="onSubmit($event)"
+      (keydown)="onKeydown($event)"
+    ><ng-content /></form>
+  }`,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class InlineEditForm implements OnInit {
+    private readonly lilyHost = inject(ElementRef);
+
+    readonly label = input<string>("");
+    /** Whether the form is showing. Two-way bindable; submit and Escape set it to false. */
+    readonly editing = model<boolean>(false);
+    readonly className = input<string>("");
+    /** Emitted after the form is submitted (the native submit is prevented). */
+    readonly submitted = output<SubmitEvent>();
+    /** Emitted when Escape cancels editing. */
+    readonly cancelled = output<void>();
+
+    protected onSubmit(event: Event): void {
+        event.preventDefault();
+        this.editing.set(false);
+        this.submitted.emit(event as SubmitEvent);
+    }
+
+    protected onKeydown(event: KeyboardEvent): void {
+        if (event.key === "Escape" && !event.defaultPrevented) {
+            event.preventDefault();
+            this.editing.set(false);
+            this.cancelled.emit();
+        }
+    }
+
+    ngOnInit(): void {
+        const host: HTMLElement = this.lilyHost.nativeElement;
+        warnMissingName(
+            "InlineEditForm",
+            this.label(),
+            host.getAttribute("aria-label"),
+            host.getAttribute("aria-labelledby"),
+        );
+    }
+}

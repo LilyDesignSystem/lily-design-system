@@ -86,7 +86,7 @@ In edit mode:
 - Do not use for complex forms with multiple fields -- use Form with Field components instead.
 - Do not use for multi-line editing -- use TextAreaInput instead.
 - Do not use when the field should always be in edit mode -- use TextInput instead.
-- Do not use when form submission semantics are needed -- use EditableForm instead.
+- Do not use when form submission semantics are needed -- use InlineEditForm instead.
 
 ## Headless
 
@@ -111,7 +111,7 @@ The consumer provides all CSS styling. The component renders with a `.editable` 
 
 ## Related components
 
-- `editable-form` — a form wrapper for inline editing of content
+- `inline-edit-form` — a form wrapper for inline editing of content
 - `text-input` — a single-line text input field <input type="text">
 
 ## Known limitations

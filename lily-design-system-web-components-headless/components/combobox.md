@@ -27,7 +27,7 @@ From the Storybook story, `components/combobox.stories.ts`.
 - `open` — presence-based boolean; bindable dropdown visibility. Also a live `open` property.
 - `...rest` — spread onto the outer wrapper (the host itself).
 
-The listbox stays in the DOM at all times (toggled via the `hidden` content attribute rather than added/removed) — equivalent for both the accessibility tree and visual rendering, matching this catalog's EditableForm precedent, and it keeps the listbox's id valid for aria-controls even while closed.
+The listbox stays in the DOM at all times (toggled via the `hidden` content attribute rather than added/removed) — equivalent for both the accessibility tree and visual rendering, matching this catalog's InlineEditForm precedent, and it keeps the listbox's id valid for aria-controls even while closed.
 
 Consumer's children are option elements (any element carrying role="option") moved into the listbox once, at connect time.
 

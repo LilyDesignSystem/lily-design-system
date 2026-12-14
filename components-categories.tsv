@@ -146,7 +146,7 @@ draft	div	content	show
 drawer	dialog	overlays	act
 dropdown-menu	div	navigation	navigate
 editable	div	content	show
-editable-form	form	forms	collect
+inline-edit-form	form	forms	collect
 eesti-isikukood-input	input	national	collect
 eesti-isikukood-view	span	national	show
 ellada-dematerialised-securities-system-input	input	national	collect

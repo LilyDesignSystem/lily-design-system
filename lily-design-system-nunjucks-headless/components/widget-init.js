@@ -24,7 +24,7 @@ import {
     attachDial,
     attachExpander,
     attachEditable,
-    attachEditableForm,
+    attachInlineEditForm,
     attachFileTree,
     attachHorizontalScroller,
     attachListbox,
@@ -82,7 +82,7 @@ export function autoInit(doc = document) {
         ...all(".text-area-input-with-character-counter", attachCountedTextarea),
         ...all(".horizontal-scroller", attachHorizontalScroller),
         ...all(".editable", attachEditable),
-        ...all(".editable-form", attachEditableForm),
+        ...all(".inline-edit-form", attachInlineEditForm),
         ...all(".tour", attachTour),
         ...all("[role='listbox'].listbox", attachListbox),
         ...all(".tree-menu", (el) => {

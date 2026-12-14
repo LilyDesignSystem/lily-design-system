@@ -29,7 +29,7 @@
     "`disabled`: boolean (default: false) -- whether editing is disabled"
   ],
   "related": [
-    "editable-form",
+    "inline-edit-form",
     "text-input"
   ],
   "files": {

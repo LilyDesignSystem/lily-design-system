@@ -7,7 +7,7 @@
 // inside it, a native display <button type="button" class="editable-button">
 // and an edit <input type="text" class="editable-input"> are both built once and toggled via the `hidden`
 // content attribute (only one is ever visible), matching this
-// catalog's EditableForm/Drawer precedent for "hidden is equivalent to
+// catalog's InlineEditForm/Drawer precedent for "hidden is equivalent to
 // conditional mount."
 //
 // Attributes:

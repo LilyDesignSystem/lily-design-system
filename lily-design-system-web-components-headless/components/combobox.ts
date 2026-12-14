@@ -25,7 +25,7 @@
 // The listbox stays in the DOM at all times (toggled via the `hidden`
 // content attribute rather than added/removed) — equivalent for both
 // the accessibility tree and visual rendering, matching this catalog's
-// EditableForm precedent, and it keeps the listbox's id valid for
+// InlineEditForm precedent, and it keeps the listbox's id valid for
 // aria-controls even while closed.
 //
 // Consumer's children are option elements (any element carrying

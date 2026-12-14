@@ -162,7 +162,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "drawer", pascal: "Drawer", description: "a panel that slides in from the edge of the screen", purpose: "act", category: "overlays", status: "stable" },
   { name: "dropdown-menu", pascal: "DropdownMenu", description: "a menu that opens below a trigger button", purpose: "navigate", category: "navigation", status: "stable" },
   { name: "editable", pascal: "Editable", description: "an inline-editable text element that toggles between view and edit modes", purpose: "show", category: "content", status: "stable" },
-  { name: "editable-form", pascal: "EditableForm", description: "a form wrapper for inline editing of content", purpose: "collect", category: "forms", status: "beta" },
+  { name: "inline-edit-form", pascal: "InlineEditForm", description: "a form wrapper for inline editing of content", purpose: "collect", category: "forms", status: "beta" },
   { name: "eesti-isikukood-input", pascal: "EestiIsikukoodInput", description: "an input for entering Estonia's Isikukood (IK)", purpose: "collect", category: "national", status: "beta" },
   { name: "eesti-isikukood-view", pascal: "EestiIsikukoodView", description: "a read-only display of Estonia's Isikukood (IK)", purpose: "show", category: "national", status: "beta" },
   { name: "ellada-dematerialised-securities-system-input", pascal: "ElladaDematerialisedSecuritiesSystemInput", description: "an input for entering Greece's Dematerialised Securities System (DSS)", purpose: "collect", category: "national", status: "beta" },

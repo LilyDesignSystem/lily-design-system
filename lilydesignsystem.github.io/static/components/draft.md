@@ -59,7 +59,7 @@ With editorial state:
 - Do not use for finished, published content — render the bare content without a wrapper.
 - Do not use as a placeholder for loading content — use `skeleton` or `loading` instead.
 - Do not use for a generic content container — use `container` or `content-block`.
-- Do not use to mark form input drafts in progress — use `editable` or `editable-form`.
+- Do not use to mark form input drafts in progress — use `editable` or `inline-edit-form`.
 
 ## Headless
 
@@ -88,7 +88,7 @@ The consumer provides all CSS styling. The component renders with a `.draft` cla
 - `answer` — an answer is anything that responds to a question, request, action, etc.
 - `comment` — a comment is anything that expresses an opinion, observation, explanation, etc.
 - `editable` — an inline-editable text element that toggles between view and edit modes
-- `editable-form` — a form wrapper for inline editing of content
+- `inline-edit-form` — a form wrapper for inline editing of content
 
 ## Known limitations
 

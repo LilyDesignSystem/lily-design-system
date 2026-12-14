@@ -8,7 +8,7 @@
 // the region once, at connect time; visibility after that is toggled
 // via the `hidden` content attribute rather than truly removing the
 // region — equivalent for the accessibility tree, matching this
-// catalog's EditableForm precedent, and it avoids repeatedly
+// catalog's InlineEditForm precedent, and it avoids repeatedly
 // reparenting the consumer's content.
 //
 // Attributes:

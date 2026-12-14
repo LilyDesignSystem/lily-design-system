@@ -1637,16 +1637,16 @@
    "docPath": "lily-design-system-nunjucks-headless/components/editable/index.md",
    "doc": "# Editable\n\nAn inline-editable text element that toggles between view and edit modes.\n\n## Canonical documentation\n\nSee [components/editable/index.md](../../../components/editable/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/editable/macro.njk\" import editable %}\n\n{{ editable({ }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
-  "editable-form": {
-   "name": "EditableForm",
+  "inline-edit-form": {
+   "name": "InlineEditForm",
    "description": "a form wrapper for inline editing of content",
    "national": false,
-   "impl": "lily-design-system-nunjucks-headless/components/editable-form/macro.njk",
-   "test": "lily-design-system-nunjucks-headless/components/editable-form/macro.test.js",
-   "story": "lily-design-system-nunjucks-headless/components/editable-form/macro.stories.ts",
-   "use": "{% from \"components/editable-form/macro.njk\" import editableForm %}",
-   "docPath": "lily-design-system-nunjucks-headless/components/editable-form/index.md",
-   "doc": "# EditableForm\n\nA form wrapper for inline editing of content.\n\n## Canonical documentation\n\nSee [components/editable-form/index.md](../../../components/editable-form/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/editable-form/macro.njk\" import editableForm %}\n\n{{ editableForm({ }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
+   "impl": "lily-design-system-nunjucks-headless/components/inline-edit-form/macro.njk",
+   "test": "lily-design-system-nunjucks-headless/components/inline-edit-form/macro.test.js",
+   "story": "lily-design-system-nunjucks-headless/components/inline-edit-form/macro.stories.ts",
+   "use": "{% from \"components/inline-edit-form/macro.njk\" import inlineEditForm %}",
+   "docPath": "lily-design-system-nunjucks-headless/components/inline-edit-form/index.md",
+   "doc": "# InlineEditForm\n\nA form wrapper for inline editing of content.\n\n## Canonical documentation\n\nSee [components/inline-edit-form/index.md](../../../components/inline-edit-form/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/inline-edit-form/macro.njk\" import inlineEditForm %}\n\n{{ inlineEditForm({ }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
   "eesti-isikukood-input": {
    "name": "EestiIsikukoodInput",

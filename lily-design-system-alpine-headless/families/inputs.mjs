@@ -1,7 +1,7 @@
 // Family: text and form inputs. character-counter, text-area-input-with-
 // character-counter, password-input-or-text-input-div, pin-input-div,
 // tag-input-div, currency-input, text-input-with-search, mentions-input,
-// editable, editable-form, data-filter-form, newsletter-signup,
+// editable, inline-edit-form, data-filter-form, newsletter-signup,
 // date-time-now-input, time-picker-input, range-fieldset.
 
 const press = `const press = async (target, key, init = {}) => {
@@ -481,35 +481,35 @@ const named = (args) => snippet("editable").replace("lilyEditable('', false, '')
   });`,
     },
 
-    "editable-form": {
+    "inline-edit-form": {
         tag: "form",
         keyboard: "Enter submits and leaves edit mode; Escape cancels and leaves edit mode",
         aria: "aria-label names the form; the form is tabindex -1 and takes focus when it opens",
-        markup: `<div x-data="lilyEditableForm()">
-  <button class="editable-form-edit" x-bind="editButton"><!-- Consumer provides edit label --></button>
-  <form class="editable-form" aria-label="" hidden x-bind="form">
+        markup: `<div x-data="lilyInlineEditForm()">
+  <button class="inline-edit-form-edit" x-bind="editButton"><!-- Consumer provides edit label --></button>
+  <form class="inline-edit-form" aria-label="" hidden x-bind="form">
     <input name="title" aria-label="">
     <button type="submit"><!-- Consumer provides save label --></button>
   </form>
 </div>`,
-        sel: "form.editable-form",
-        extra: `${press}\nconst edit = () => document.querySelector(".editable-form-edit");`,
+        sel: "form.inline-edit-form",
+        extra: `${press}\nconst edit = () => document.querySelector(".inline-edit-form-edit");`,
         test: `
   it("starts as a hidden form with an edit button", async () => {
-    await mount("editable-form");
+    await mount("inline-edit-form");
     expect(el().hidden).toBe(true);
     expect(el().getAttribute("tabindex")).toBe("-1");
     expect(edit().hidden).toBe(false);
   });
   it("the edit button opens the form and moves focus to it", async () => {
-    await mount("editable-form");
+    await mount("inline-edit-form");
     edit().click(); await tick(); await tick();
     expect(el().hidden).toBe(false);
     expect(edit().hidden).toBe(true);
     expect(document.activeElement).toBe(el());
   });
   it("submit is prevented, announces the values and leaves edit mode", async () => {
-    await mount("editable-form");
+    await mount("inline-edit-form");
     const seen = vi.fn();
     document.body.addEventListener("lily:submit", (e) => seen(e.detail));
     edit().click(); await tick();
@@ -521,7 +521,7 @@ const named = (args) => snippet("editable").replace("lilyEditable('', false, '')
     expect(el().hidden).toBe(true);
   });
   it("Escape cancels and leaves edit mode", async () => {
-    await mount("editable-form");
+    await mount("inline-edit-form");
     const cancelled = vi.fn();
     document.body.addEventListener("lily:cancel", cancelled);
     edit().click(); await tick();

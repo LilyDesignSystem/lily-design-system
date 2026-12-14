@@ -146,7 +146,7 @@ draft	Draft	an early preliminary version of content such as an article, email, r
 drawer	Drawer	a panel that slides in from the edge of the screen
 dropdown-menu	DropdownMenu	a menu that opens below a trigger button
 editable	Editable	an inline-editable text element that toggles between view and edit modes
-editable-form	EditableForm	a form wrapper for inline editing of content
+inline-edit-form	InlineEditForm	a form wrapper for inline editing of content
 eesti-isikukood-input	EestiIsikukoodInput	an input for entering Estonia's Isikukood (IK)
 eesti-isikukood-view	EestiIsikukoodView	a read-only display of Estonia's Isikukood (IK)
 ellada-dematerialised-securities-system-input	ElladaDematerialisedSecuritiesSystemInput	an input for entering Greece's Dematerialised Securities System (DSS)

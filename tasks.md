@@ -4454,6 +4454,6 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
       sharing `record-draft.ts` through `shared/` and `bin/sync-shared-modules` as the editors share their formatters.
 - [ ] P84-T3 `bin/sync-special-files` writes "This is the Svelte 5 example application" into every Svelte helper
       package's `INSTALL.md` and `CITATION.cff` (the Org and record editors included): give helper packages their own text.
-- [ ] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with
+- [x] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with
       `EditableForm` as a deprecated alias for one minor release, a redirect from /components/editable-form/, and its
       Escape fixed so a nested widget's Escape does not cancel the whole form.

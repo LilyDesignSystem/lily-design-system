@@ -1575,7 +1575,7 @@
      * consistent gap so consumer markup stays brief.
      * ====================================================================== */
 
-    :where(.form, .editable-form) {
+    :where(.form, .inline-edit-form) {
         display: flex;
         flex-direction: column;
         gap: 1rem;
@@ -4876,7 +4876,7 @@
     .summary-list-item,
     .description-list,
     .form,
-    .editable-form,
+    .inline-edit-form,
     .field,
     .input-group,
     .button-group,

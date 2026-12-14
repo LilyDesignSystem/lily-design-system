@@ -2370,10 +2370,10 @@ export default function lily(Alpine) {
         },
     }));
 
-    // EditableForm: a form shown only while editing. Submit saves (the consumer
+    // InlineEditForm: a form shown only while editing. Submit saves (the consumer
     // handles `lily:submit`) and closes; Escape cancels and closes. The form is
     // tabindex -1 and takes focus when it opens.
-    Alpine.data("lilyEditableForm", (editing = false) => ({
+    const lilyInlineEditForm = (editing = false) => ({
         editing,
         edit() {
             this.editing = true;
@@ -2404,11 +2404,16 @@ export default function lily(Alpine) {
                     values: Object.fromEntries(new FormData(this.$el)),
                 });
             },
-            "@keydown.escape"() {
+            // A nested widget that handled its own Escape (preventDefault) keeps the form open.
+            "@keydown.escape"(event) {
+                if (event.defaultPrevented) return;
                 this.cancel();
             },
         },
-    }));
+    });
+    Alpine.data("lilyInlineEditForm", lilyInlineEditForm);
+    // Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release.
+    Alpine.data("lilyEditableForm", lilyInlineEditForm);
 
     // DataFilterForm: a role="search" form that never navigates. Submit emits
     // `lily:filter` with the field values; reset emits `lily:reset`.

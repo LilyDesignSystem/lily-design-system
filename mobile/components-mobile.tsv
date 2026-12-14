@@ -147,7 +147,7 @@ draft	none		none		Web layout, editorial or desktop-only component.
 drawer	native	.sheet	native	ModalBottomSheet / ModalNavigationDrawer (Material 3)	Use the platform presentation; never a hand-rolled modal.
 dropdown-menu	native	Menu	native	DropdownMenu (Material 3)	Use the platform menu.
 editable	none		none		Web layout, editorial or desktop-only component.
-editable-form	pattern	Form	pattern	Column of fields	A composition: fields, an error summary and a submit button.
+inline-edit-form	pattern	Form	pattern	Column of fields	A composition: fields, an error summary and a submit button.
 eesti-isikukood-input	lily		lily		Validation, normalisation, grouping, keyboard type and spoken form are Lily's; the platform has none.
 eesti-isikukood-view	lily		lily		Validation, normalisation, grouping, keyboard type and spoken form are Lily's; the platform has none.
 ellada-dematerialised-securities-system-input	lily		lily		Validation, normalisation, grouping, keyboard type and spoken form are Lily's; the platform has none.

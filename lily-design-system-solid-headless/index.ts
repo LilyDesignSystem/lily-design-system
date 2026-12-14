@@ -307,8 +307,12 @@ export { default as EarlyWarningScoreView } from "./components/EarlyWarningScore
 export type { EarlyWarningScoreViewProps } from "./components/EarlyWarningScoreView";
 export { default as Editable } from "./components/Editable";
 export type { EditableProps } from "./components/Editable";
-export { default as EditableForm } from "./components/EditableForm";
-export type { EditableFormProps } from "./components/EditableForm";
+export { default as InlineEditForm } from "./components/InlineEditForm";
+export type { InlineEditFormProps } from "./components/InlineEditForm";
+/** @deprecated Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release. */
+export { default as EditableForm } from "./components/InlineEditForm";
+/** @deprecated Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release. */
+export type { InlineEditFormProps as EditableFormProps } from "./components/InlineEditForm";
 export { default as EmailInput } from "./components/EmailInput";
 export type { EmailInputProps } from "./components/EmailInput";
 export { default as EmailLink } from "./components/EmailLink";

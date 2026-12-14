@@ -26,7 +26,7 @@
     "answer",
     "comment",
     "editable",
-    "editable-form"
+    "inline-edit-form"
   ],
   "files": {
     "html": "lily-design-system-html-headless/components/draft.html",

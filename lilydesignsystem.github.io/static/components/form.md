@@ -104,7 +104,7 @@ None beyond native form behavior -- Enter key submits the form when a text input
 ## When Not to Use
 
 - Do not use for read-only data display -- use SummaryList instead.
-- Do not use for inline editing -- use EditableForm instead.
+- Do not use for inline editing -- use InlineEditForm instead.
 - Do not use to wrap unrelated input groups; use separate Form components for distinct submission actions.
 
 ## Headless

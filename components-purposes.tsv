@@ -147,7 +147,7 @@ draft	show
 drawer	act
 dropdown-menu	navigate
 editable	show
-editable-form	collect
+inline-edit-form	collect
 eesti-isikukood-input	collect
 eesti-isikukood-view	show
 ellada-dematerialised-securities-system-input	collect

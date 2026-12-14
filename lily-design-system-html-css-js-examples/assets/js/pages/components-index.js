@@ -1187,8 +1187,8 @@
                         purpose: "show",
                     },
                     {
-                        slug: "editable-form",
-                        name: "EditableForm",
+                        slug: "inline-edit-form",
+                        name: "InlineEditForm",
                         description: "a form wrapper for inline editing of content",
                         tag: "form",
                         category: "forms",

@@ -448,7 +448,7 @@ slug below links to the per-component documentation.
 - [drawer](components/drawer): a panel that slides in from the edge of the screen
 - [dropdown-menu](components/dropdown-menu): a menu that opens below a trigger button
 - [editable](components/editable): an inline-editable text element that toggles between view and edit modes
-- [editable-form](components/editable-form): a form wrapper for inline editing of content
+- [inline-edit-form](components/inline-edit-form): a form wrapper for inline editing of content
 - [email-input](components/email-input): an input for entering an email address <input type="email">
 - [email-link](components/email-link): a mailto hyperlink for an email address
 - [emoji](components/emoji): a single emoji character with accessible name

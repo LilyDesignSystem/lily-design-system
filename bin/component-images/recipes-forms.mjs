@@ -505,7 +505,7 @@ export default {
         ln(250, 195, 60) +
         button(378, 172, 126, 56) +
         path("wk", "M420 190h42l-15 16v12l-12-6v-6z", 4),
-    "editable-form": () =>
+    "inline-edit-form": () =>
         panel(360, 240) +
         [0, 1].map((i) => ln(148, 116 + i * 70, 80, "d") + ln(148, 138 + i * 70, 170)).join("") +
         rect("af", 140, 172, 320, 60, 8) +

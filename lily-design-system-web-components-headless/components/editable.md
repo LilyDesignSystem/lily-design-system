@@ -1,6 +1,6 @@
 # Editable
 
-An inline-editable text element that toggles between a read-only display and an edit field. The canonical contract's own "HTML tag: `<div>`" is honoured as the wrapper (this catalog's autonomous custom elements always introduce one host node — see lib/dom-utils.ts); inside it, a native display `<button type="button" class="editable-button">` and an edit `<input type="text" class="editable-input">` are both built once and toggled via the `hidden` content attribute (only one is ever visible), matching this catalog's EditableForm/Drawer precedent for "hidden is equivalent to conditional mount."
+An inline-editable text element that toggles between a read-only display and an edit field. The canonical contract's own "HTML tag: `<div>`" is honoured as the wrapper (this catalog's autonomous custom elements always introduce one host node — see lib/dom-utils.ts); inside it, a native display `<button type="button" class="editable-button">` and an edit `<input type="text" class="editable-input">` are both built once and toggled via the `hidden` content attribute (only one is ever visible), matching this catalog's InlineEditForm/Drawer precedent for "hidden is equivalent to conditional mount."
 
 - Element: `<lily-editable>`
 

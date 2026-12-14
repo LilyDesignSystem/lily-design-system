@@ -1637,16 +1637,16 @@
    "docPath": "lily-design-system-angular-headless/components/Editable.md",
    "doc": "# Editable\n\nan inline-editable text element that toggles between view and edit modes\n\nThis is the Angular headless implementation. See `components/editable/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-editable></lily-editable>\n```\n\n## Files\n\n- `Editable.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `Editable.spec.ts` — vitest + TestBed render test\n"
   },
-  "editable-form": {
-   "name": "EditableForm",
+  "inline-edit-form": {
+   "name": "InlineEditForm",
    "description": "a form wrapper for inline editing of content",
    "national": false,
-   "impl": "lily-design-system-angular-headless/components/EditableForm.ts",
-   "test": "lily-design-system-angular-headless/components/EditableForm.spec.ts",
-   "story": "lily-design-system-angular-headless/components/EditableForm.stories.ts",
-   "use": "import { EditableForm } from \"@lilydesignsystem/angular-headless\";",
-   "docPath": "lily-design-system-angular-headless/components/EditableForm.md",
-   "doc": "# EditableForm\n\na form wrapper for inline editing of content\n\nThis is the Angular headless implementation. See `components/editable-form/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-editable-form></lily-editable-form>\n```\n\n## Files\n\n- `EditableForm.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `EditableForm.spec.ts` — vitest + TestBed render test\n"
+   "impl": "lily-design-system-angular-headless/components/InlineEditForm.ts",
+   "test": "lily-design-system-angular-headless/components/InlineEditForm.spec.ts",
+   "story": "lily-design-system-angular-headless/components/InlineEditForm.stories.ts",
+   "use": "import { InlineEditForm } from \"@lilydesignsystem/angular-headless\";",
+   "docPath": "lily-design-system-angular-headless/components/InlineEditForm.md",
+   "doc": "# InlineEditForm\n\na form wrapper for inline editing of content\n\nThis is the Angular headless implementation. See `components/inline-edit-form/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-inline-edit-form></lily-inline-edit-form>\n```\n\n## Files\n\n- `InlineEditForm.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `InlineEditForm.spec.ts` — vitest + TestBed render test\n"
   },
   "eesti-isikukood-input": {
    "name": "EestiIsikukoodInput",

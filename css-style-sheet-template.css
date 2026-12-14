@@ -636,8 +636,8 @@
 .editable {
 }
 
-/* editable-form: a form wrapper for inline editing of content */
-.editable-form {
+/* inline-edit-form: a form wrapper for inline editing of content */
+.inline-edit-form {
 }
 
 /* eesti-isikukood-input: an input for entering Estonia's Isikukood (IK) */

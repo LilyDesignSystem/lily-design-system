@@ -242,4 +242,4 @@ Instance methods: `focusField(key)`, `focusFirst()` (after "Add and start anothe
 
 - **A data layer.** No fetching, saving, retries, conflict resolution or permissions: those are the application's.
 - **Autosave.** A field change updates the draft; nothing else.
-- **`editable-form`.** That catalog component is a thin in-place form; this owns a draft, validation and a surface.
+- **`inline-edit-form`.** That catalog component is a thin in-place form; this owns a draft, validation and a surface.

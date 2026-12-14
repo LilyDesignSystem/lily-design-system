@@ -50,7 +50,7 @@ See `AGENTS.md` for the full architecture, component pattern, testing convention
 
 Native elements are keyboard-operable by default. The Arrow, Home/End, Escape and similar patterns (WAI-ARIA APG) are
 implemented, ported from the Svelte reference, in the 23 components whose `AGENTS.md` names them: `ColorRadioGroup`,
-`ContextMenu`, `Dial`, `Dialog`, `Drawer`, `DropdownMenu`, `Editable`, `EditableForm`, `HorizontalScroller`, `Menu`,
+`ContextMenu`, `Dial`, `Dialog`, `Drawer`, `DropdownMenu`, `Editable`, `InlineEditForm`, `HorizontalScroller`, `Menu`,
 `MenuBar`, `PinInputDiv`, `Sheet`, `SlideOutDrawer`, `SwitchButton`, `TabBar`, `TaskBar`, `TileMap`, `ToggleButton`,
 `ToolBar`, `Tour`, `TourList`, `TreeList`, each with key tests; and `Listbox` (the shared listbox machine). The
 popover menus (`SplitButton`, `ActionGroup`, `DropdownMenu`, `ContextMenu`) get Escape and light dismiss from the

@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. `EditableForm` stays as a deprecated alias for one minor release. HTML has no alias: rename the class `editable-form` to `inline-edit-form` in your markup and CSS.
+- **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Docs:** `banner.html` shows the `aria-label` that names its region; `collection-list-item.html` says to add `data-lily-item-link` to the heading link for a whole-item link (tasks.md P83-T1).
 
 ## 0.17.0 — 2026-12-10 (new components and fixes; published under `next`)

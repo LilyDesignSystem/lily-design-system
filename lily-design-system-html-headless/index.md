@@ -113,7 +113,7 @@ A headless plain HTML component library with 608 components. All components are 
 - **dont-list-item**: a discouraged-practice item in a dont-list guideline list
 - **drawer**: a panel that slides in from the edge of the screen
 - **dropdown-menu**: a menu that opens below a trigger button
-- **editable-form**: a form wrapper for inline editing of content
+- **inline-edit-form**: a form wrapper for inline editing of content
 - **editable**: an inline-editable text element that toggles between view and edit modes
 - **email-link**: a mailto hyperlink for an email address
 - **email-input**: an input for entering an email address
@@ -586,7 +586,7 @@ All components follow WCAG 2.2 AAA guidelines:
 
 - **Semantic HTML**: Proper element usage (`<button>`, `<nav>`, `<dialog>`, etc.)
 - **ARIA attributes**: Roles, labels, states, and properties
-- **Keyboard**: native elements are keyboard-operable by default. Arrow-key, Home/End, Escape and similar patterns (APG) ship as an embedded script in the 23 components whose `AGENTS.md` names them (`color-radio-group`, `context-menu`, `dial`, `dialog`, `drawer`, `dropdown-menu`, `editable`, `editable-form`, `horizontal-scroller`, `menu`, `menu-bar`, `pin-input-div`, `sheet`, `slide-out-drawer`, `switch-button`, `tab-bar`, `task-bar`, `tile-map`, `toggle-button`, `tool-bar`, `tour`, `tour-list`, `tree-list`), each with real-key tests; other components rely on native element behaviour (type-ahead is not implemented outside the `*-picker` helpers)
+- **Keyboard**: native elements are keyboard-operable by default. Arrow-key, Home/End, Escape and similar patterns (APG) ship as an embedded script in the 23 components whose `AGENTS.md` names them (`color-radio-group`, `context-menu`, `dial`, `dialog`, `drawer`, `dropdown-menu`, `editable`, `inline-edit-form`, `horizontal-scroller`, `menu`, `menu-bar`, `pin-input-div`, `sheet`, `slide-out-drawer`, `switch-button`, `tab-bar`, `task-bar`, `tile-map`, `toggle-button`, `tool-bar`, `tour`, `tour-list`, `tree-list`), each with real-key tests; other components rely on native element behaviour (type-ahead is not implemented outside the `*-picker` helpers)
 - **Screen readers**: Proper announcements via aria-live, role="alert", etc.
 - **Focus management**: Logical focus order and visible focus indicators
 

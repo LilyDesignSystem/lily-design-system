@@ -3659,26 +3659,6 @@
       ]
     },
     {
-      "name": "editable-form",
-      "type": "registry:component",
-      "title": "EditableForm",
-      "description": "A form wrapper for inline editing of content.",
-      "author": "Lily Design System <https://lilydesignsystem.com>",
-      "registryDependencies": [
-        "@lily/dev-warning-utils"
-      ],
-      "categories": [
-        "forms"
-      ],
-      "files": [
-        {
-          "path": "lily-design-system-react-headless/components/EditableForm.tsx",
-          "type": "registry:component",
-          "target": "@components/lily/EditableForm.tsx"
-        }
-      ]
-    },
-    {
       "name": "eesti-isikukood-input",
       "type": "registry:component",
       "title": "EestiIsikukoodInput",
@@ -5627,6 +5607,26 @@
           "path": "lily-design-system-react-headless/components/InformationCallout.tsx",
           "type": "registry:component",
           "target": "@components/lily/InformationCallout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit-form",
+      "type": "registry:component",
+      "title": "InlineEditForm",
+      "description": "A form wrapper for inline editing of content.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/InlineEditForm.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/InlineEditForm.tsx"
         }
       ]
     },

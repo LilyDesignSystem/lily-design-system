@@ -1381,13 +1381,6 @@
       "markdown": "https://lilydesignsystem.com/components/editable.md"
     },
     {
-      "slug": "editable-form",
-      "name": "EditableForm",
-      "description": "a form wrapper for inline editing of content",
-      "manifest": "https://lilydesignsystem.com/r/editable-form.json",
-      "markdown": "https://lilydesignsystem.com/components/editable-form.md"
-    },
-    {
       "slug": "eesti-isikukood-input",
       "name": "EestiIsikukoodInput",
       "description": "an input for entering Estonia's Isikukood (IK)",
@@ -2142,6 +2135,13 @@
       "description": "a callout box highlighting informational content",
       "manifest": "https://lilydesignsystem.com/r/information-callout.json",
       "markdown": "https://lilydesignsystem.com/components/information-callout.md"
+    },
+    {
+      "slug": "inline-edit-form",
+      "name": "InlineEditForm",
+      "description": "a form wrapper for inline editing of content",
+      "manifest": "https://lilydesignsystem.com/r/inline-edit-form.json",
+      "markdown": "https://lilydesignsystem.com/components/inline-edit-form.md"
     },
     {
       "slug": "input",

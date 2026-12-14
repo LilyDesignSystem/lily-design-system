@@ -3,7 +3,7 @@ import { defineComponent } from "vue";
 import { describe, expect, test, vi } from "vitest";
 
 import Banner from "./Banner.vue";
-import EditableForm from "./EditableForm.vue";
+import InlineEditForm from "./InlineEditForm.vue";
 import MedicalBanner from "./MedicalBanner.vue";
 import TextInputWithSearch from "./TextInputWithSearch.vue";
 
@@ -12,7 +12,7 @@ import TextInputWithSearch from "./TextInputWithSearch.vue";
 
 function mount(template: string, handler: ReturnType<typeof vi.fn>) {
     const Host = defineComponent({
-        components: { Banner, EditableForm, MedicalBanner, TextInputWithSearch },
+        components: { Banner, InlineEditForm, MedicalBanner, TextInputWithSearch },
         setup: () => ({ handler }),
         template,
     });
@@ -58,10 +58,10 @@ describe("Vue listeners on callback props", () => {
         expect(handler).toHaveBeenCalledTimes(1);
     });
 
-    test("EditableForm @cancel runs on Escape", async () => {
+    test("InlineEditForm @cancel runs on Escape", async () => {
         const handler = vi.fn();
         const { container } = mount(
-            '<EditableForm label="Profile" :editing="true" @cancel="handler"><input aria-label="Name" /></EditableForm>',
+            '<InlineEditForm label="Profile" :editing="true" @cancel="handler"><input aria-label="Name" /></InlineEditForm>',
             handler,
         );
         await fireEvent.keyDown(container.querySelector("form")!, { key: "Escape" });

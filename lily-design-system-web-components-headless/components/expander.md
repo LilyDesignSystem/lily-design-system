@@ -1,6 +1,6 @@
 # Expander
 
-A disclosure control that shows or hides additional content. The custom element stands in for the wrapper div directly (see lib/dom-utils.applySelfClassName), and builds a real `<button>` trigger plus a `<div role="region">` content wrapper as its own children. The consumer's light-DOM children (the expandable content) are moved into the region once, at connect time; visibility after that is toggled via the `hidden` content attribute rather than truly removing the region — equivalent for the accessibility tree, matching this catalog's EditableForm precedent, and it avoids repeatedly reparenting the consumer's content.
+A disclosure control that shows or hides additional content. The custom element stands in for the wrapper div directly (see lib/dom-utils.applySelfClassName), and builds a real `<button>` trigger plus a `<div role="region">` content wrapper as its own children. The consumer's light-DOM children (the expandable content) are moved into the region once, at connect time; visibility after that is toggled via the `hidden` content attribute rather than truly removing the region — equivalent for the accessibility tree, matching this catalog's InlineEditForm precedent, and it avoids repeatedly reparenting the consumer's content.
 
 - Element: `<lily-expander>`
 

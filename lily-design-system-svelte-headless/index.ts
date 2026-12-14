@@ -154,7 +154,9 @@ export { default as DropdownMenu } from "./components/DropdownMenu/DropdownMenu.
 export { default as DurationView } from "./components/DurationView/DurationView.svelte";
 export { default as EarlyWarningScoreView } from "./components/EarlyWarningScoreView/EarlyWarningScoreView.svelte";
 export { default as Editable } from "./components/Editable/Editable.svelte";
-export { default as EditableForm } from "./components/EditableForm/EditableForm.svelte";
+export { default as InlineEditForm } from "./components/InlineEditForm/InlineEditForm.svelte";
+/** @deprecated Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release. */
+export { default as EditableForm } from "./components/InlineEditForm/InlineEditForm.svelte";
 export { default as EmailInput } from "./components/EmailInput/EmailInput.svelte";
 export { default as EmailLink } from "./components/EmailLink/EmailLink.svelte";
 export { default as Emoji } from "./components/Emoji/Emoji.svelte";

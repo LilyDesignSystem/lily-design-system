@@ -1637,16 +1637,16 @@
    "docPath": "lily-design-system-alpine-headless/components/editable.md",
    "doc": "# Editable\n\nAn inline-editable text element that toggles between view and edit modes.\n\n- HTML tag: `<div>`\n- CSS class: `editable`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div\n  class=\"editable\"\n  x-data=\"lilyEditable('', false, '')\"\n>\n  <button\n    class=\"editable-button\"\n    x-bind=\"display\"\n  ></button>\n  <input\n    class=\"editable-input\"\n    x-bind=\"input\"\n    hidden\n  />\n</div>\n```\n\n## Keyboard\n\nEnter, Space (the button's own keys) or a click edits; Enter confirms; Escape cancels\n\n## Accessibility\n\nthe display is a native button named \"value, label\", disabled when the editable is; the field is named by the label\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
-  "editable-form": {
-   "name": "EditableForm",
+  "inline-edit-form": {
+   "name": "InlineEditForm",
    "description": "a form wrapper for inline editing of content",
    "national": false,
-   "impl": "lily-design-system-alpine-headless/components/editable-form.html",
-   "test": "lily-design-system-alpine-headless/components/editable-form.test.js",
-   "story": "lily-design-system-alpine-headless/components/editable-form.stories.ts",
-   "use": "node_modules/@lilydesignsystem/alpine-headless/components/editable-form.html",
-   "docPath": "lily-design-system-alpine-headless/components/editable-form.md",
-   "doc": "# EditableForm\n\nA form wrapper for inline editing of content.\n\n- HTML tag: `<form>`\n- CSS class: `editable-form`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div x-data=\"lilyEditableForm()\">\n  <button\n    class=\"editable-form-edit\"\n    x-bind=\"editButton\"\n  >\n    <!-- Consumer provides edit label -->\n  </button>\n  <form\n    class=\"editable-form\"\n    aria-label=\"\"\n    hidden\n    x-bind=\"form\"\n  >\n    <input\n      name=\"title\"\n      aria-label=\"\"\n    />\n    <button type=\"submit\"><!-- Consumer provides save label --></button>\n  </form>\n</div>\n```\n\n## Keyboard\n\nEnter submits and leaves edit mode; Escape cancels and leaves edit mode\n\n## Accessibility\n\naria-label names the form; the form is tabindex -1 and takes focus when it opens\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "impl": "lily-design-system-alpine-headless/components/inline-edit-form.html",
+   "test": "lily-design-system-alpine-headless/components/inline-edit-form.test.js",
+   "story": "lily-design-system-alpine-headless/components/inline-edit-form.stories.ts",
+   "use": "node_modules/@lilydesignsystem/alpine-headless/components/inline-edit-form.html",
+   "docPath": "lily-design-system-alpine-headless/components/inline-edit-form.md",
+   "doc": "# InlineEditForm\n\nA form wrapper for inline editing of content.\n\n- HTML tag: `<form>`\n- CSS class: `inline-edit-form`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<div x-data=\"lilyInlineEditForm()\">\n  <button\n    class=\"inline-edit-form-edit\"\n    x-bind=\"editButton\"\n  >\n    <!-- Consumer provides edit label -->\n  </button>\n  <form\n    class=\"inline-edit-form\"\n    aria-label=\"\"\n    hidden\n    x-bind=\"form\"\n  >\n    <input\n      name=\"title\"\n      aria-label=\"\"\n    />\n    <button type=\"submit\"><!-- Consumer provides save label --></button>\n  </form>\n</div>\n```\n\n## Keyboard\n\nEnter submits and leaves edit mode; Escape cancels and leaves edit mode\n\n## Accessibility\n\naria-label names the form; the form is tabindex -1 and takes focus when it opens\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "eesti-isikukood-input": {
    "name": "EestiIsikukoodInput",

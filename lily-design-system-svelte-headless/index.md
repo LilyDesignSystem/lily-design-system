@@ -100,7 +100,7 @@ A headless Svelte 5 component library with 608 components. All components are he
 - **dont-list-item**: a discouraged-practice item in a dont-list guideline list
 - **drawer**: a panel that slides in from the edge of the screen
 - **dropdown-menu**: a menu that opens below a trigger button
-- **editable-form**: a form wrapper for inline editing of content
+- **inline-edit-form**: a form wrapper for inline editing of content
 - **editable**: an inline-editable text element that toggles between view and edit modes
 - **email-link**: a mailto hyperlink for an email address
 - **email-input**: an input for entering an email address

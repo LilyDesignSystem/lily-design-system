@@ -44,7 +44,7 @@ function getTag(name) {
     if (name === "text-area-input") return "text-area-input";
     if (name === "caption") return "caption";
     if (name === "label") return "label";
-    if (name === "form" || name === "editable-form" || name === "data-filter-form") return "form";
+    if (name === "form" || name === "inline-edit-form" || name === "data-filter-form") return "form";
     if (name.endsWith("-picker")) return "div";
     if (name.endsWith("-div")) return "div";
     if (name.endsWith("-link")) return "a";
@@ -213,7 +213,7 @@ const COMPONENTS = [
     ["dont-list-item", "a discouraged-practice item in a dont-list guideline list"],
     ["drawer", "a panel that slides in from the edge of the screen"],
     ["dropdown-menu", "a menu that opens below a trigger button"],
-    ["editable-form", "a form wrapper for inline editing of content"],
+    ["inline-edit-form", "a form wrapper for inline editing of content"],
     ["editable", "an inline-editable text element that toggles between view and edit modes"],
     ["email-link", "a mailto hyperlink for an email address"],
     ["email-input", "an input for entering an email address"],
@@ -831,7 +831,7 @@ function needsScript(name) {
         "drawer",
         "dropdown-menu",
         "editable",
-        "editable-form",
+        "inline-edit-form",
         "expander",
         "file-dialog",
         "file-manager",

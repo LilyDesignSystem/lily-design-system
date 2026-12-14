@@ -455,7 +455,7 @@ export function attachEditable(root) {
 }
 
 /** Escape leaves edit mode: data-editing="false", hidden, and a bubbling "cancel". Enter is the browser's submit. */
-export function attachEditableForm(form) {
+export function attachInlineEditForm(form) {
     return listen(form, "keydown", (event) => {
         if (event.key !== "Escape" || event.defaultPrevented || form.hidden) return;
         event.preventDefault();

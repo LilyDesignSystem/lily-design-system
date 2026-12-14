@@ -406,7 +406,7 @@ Every component's root element includes a semantic CSS class matching its kebab-
 | AngleSliderRangeInput       | Angle selection range input                   |
 | DateRange                   | Start/end date range display                  |
 | Editable                    | Inline-editable text element                  |
-| EditableForm                | Inline editing form wrapper                   |
+| InlineEditForm                | Inline editing form wrapper                   |
 | FileDialog                  | File browser dialog                           |
 | FileManager                 | File navigation manager                       |
 | FileUpload                  | Drag-and-drop file upload                     |

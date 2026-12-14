@@ -311,7 +311,7 @@ const explicitDemos = {
   'splitter': '<div class="splitter" role="separator" aria-label="Resize panels"></div>',
   'timer': '<div class="timer" role="timer" aria-label="Time remaining">05:00</div>',
   'data-filter-form': '<form class="data-filter-form" aria-label="Filter"><label>Status: <select><option>All</option><option>Active</option></select></label><button type="submit">Apply</button></form>',
-  'editable-form': '<form class="editable-form" aria-label="Edit"><input type="text" value="Editable content" /><button type="submit">Save</button></form>',
+  'inline-edit-form': '<form class="inline-edit-form" aria-label="Edit"><input type="text" value="Editable content" /><button type="submit">Save</button></form>',
   'select-with-extras': '<div class="select-with-extras"><input type="text" placeholder="Search..." /><select><option>Option 1</option><option>Option 2</option></select></div>',
   'currency-input': '<label class="label" for="demo-currency">Amount</label><input class="currency-input" type="text" id="demo-currency" value="$1,234.56" />',
   'tag-group': '<div class="tag-group"><span class="tag">Design</span><span class="tag">Development</span><span class="tag">Testing</span></div>',

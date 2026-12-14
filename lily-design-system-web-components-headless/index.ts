@@ -546,10 +546,6 @@ export { EarlyWarningScoreView } from "./components/early-warning-score-view.js"
 import { EarlyWarningScoreView as _EarlyWarningScoreView } from "./components/early-warning-score-view.js";
 if (!customElements.get("lily-early-warning-score-view")) customElements.define("lily-early-warning-score-view", _EarlyWarningScoreView);
 
-export { EditableForm } from "./components/editable-form.js";
-import { EditableForm as _EditableForm } from "./components/editable-form.js";
-if (!customElements.get("lily-editable-form")) customElements.define("lily-editable-form", _EditableForm);
-
 export { Editable } from "./components/editable.js";
 import { Editable as _Editable } from "./components/editable.js";
 if (!customElements.get("lily-editable")) customElements.define("lily-editable", _Editable);
@@ -857,6 +853,10 @@ if (!customElements.get("lily-info-state")) customElements.define("lily-info-sta
 export { InformationCallout } from "./components/information-callout.js";
 import { InformationCallout as _InformationCallout } from "./components/information-callout.js";
 if (!customElements.get("lily-information-callout")) customElements.define("lily-information-callout", _InformationCallout);
+
+export { InlineEditForm } from "./components/inline-edit-form.js";
+import { InlineEditForm as _InlineEditForm } from "./components/inline-edit-form.js";
+if (!customElements.get("lily-inline-edit-form")) customElements.define("lily-inline-edit-form", _InlineEditForm);
 
 export { InputGroup } from "./components/input-group.js";
 import { InputGroup as _InputGroup } from "./components/input-group.js";
@@ -1805,4 +1805,8 @@ if (!customElements.get("lily-week-input")) customElements.define("lily-week-inp
 export { WheelPicker } from "./components/wheel-picker.js";
 import { WheelPicker as _WheelPicker } from "./components/wheel-picker.js";
 if (!customElements.get("lily-wheel-picker")) customElements.define("lily-wheel-picker", _WheelPicker);
+
+/** @deprecated Renamed InlineEditForm; this alias is removed in the next minor release. */
+export class EditableForm extends _InlineEditForm {}
+if (!customElements.get("lily-editable-form")) customElements.define("lily-editable-form", EditableForm);
 
