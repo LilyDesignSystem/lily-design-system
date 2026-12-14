@@ -72,9 +72,9 @@
 -export type { ShareTarget, LinkItem };
 -
  /**
-  * All 65 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
+  * All 66 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
   * (`DEFAULT_THEME_LABELS`, else the title-cased slug), so "IBM Carbon" sorts under I and "NHS England (patients)" under N.
-@@ -140,9 +161,8 @@
+@@ -142,9 +163,8 @@
  
  /**
   * The seven-step text-size scale. Each slug title-cases to exactly the
@@ -86,7 +86,7 @@
   */
  export const DEFAULT_SIZES: string[] = [
      "largest",
-@@ -154,7 +174,7 @@
+@@ -156,7 +176,7 @@
      "smallest",
  ];
  
@@ -95,7 +95,7 @@
  export type PickerBarLabels = {
      /**
       * Accessible name for the link picker's button and list. Needed only when `links` is
-@@ -186,6 +206,11 @@
+@@ -188,6 +208,11 @@
      share: string;
  };
  
@@ -107,7 +107,7 @@
  const DEFAULT_LABELS: PickerBarLabels = {
      search: "",
      searchInput: "",
-@@ -196,90 +221,74 @@
+@@ -198,90 +223,74 @@
      share: "",
  };
  
@@ -239,7 +239,7 @@
      get themesUrl(): string {
          return this.getAttribute("themes-url") ?? "";
      }
-@@ -291,13 +300,13 @@
+@@ -293,13 +302,13 @@
          return [...this.#themes];
      }
      set themes(v: string[]) {
@@ -256,7 +256,7 @@
      }
  
      get locales(): string[] {
-@@ -310,127 +319,168 @@
+@@ -312,127 +321,168 @@
              this.setAttribute("locales", csv);
              return;
          }
@@ -277,8 +277,8 @@
          }
 -        this.#render();
 +        if (this.#textSizeEl) this.#textSizeEl.sizes = this.#sizes;
-     }
- 
++    }
++
 +    /** Property-only. No English default — see `spec/index.md` §4.3. */
 +    get labels(): PickerBarLabels {
 +        return { ...this.#labels };
@@ -296,8 +296,8 @@
 +        if (this.#localeEl) this.#localeEl.label = this.#labels.locale;
 +        if (this.#textSizeEl) this.#textSizeEl.label = this.#labels.textSize;
 +        if (this.#shareEl) this.#shareEl.label = this.#labels.share;
-+    }
-+
+     }
+ 
 +    /** Property-only — `ShareTarget.href` is a function. */
      get shareTargets(): ShareTarget[] {
          return [...this.#shareTargets];
@@ -328,15 +328,12 @@
          this.#linkProps = v ?? {};
 -        this.#render();
 +        if (this.#linkEl) Object.assign(this.#linkEl, this.#linkProps);
-     }
- 
--    get searchProps(): SearchPickerExtra {
--        return this.#searchProps;
++    }
++
 +    /** The rendered `<lily-link-picker>` instance (null when no links). */
 +    get linkPicker(): LinkPicker | null {
 +        return this.#linkEl;
-     }
--    set searchProps(v: SearchPickerExtra) {
++    }
 +
 +    /**
 +     * Create, update or remove the link picker so it is the root's first child exactly when
@@ -358,11 +355,14 @@
 +        this.#linkEl.label = this.#labels.link as string;
 +        this.#linkEl.links = this.#links;
 +        Object.assign(this.#linkEl, this.#linkProps);
-+    }
-+
+     }
+ 
+-    get searchProps(): SearchPickerExtra {
+-        return this.#searchProps;
 +    get searchProps(): Partial<SearchPickerProps> {
 +        return { ...this.#searchProps };
-+    }
+     }
+-    set searchProps(v: SearchPickerExtra) {
 +    set searchProps(v: Partial<SearchPickerProps>) {
          this.#searchProps = v ?? {};
 -        this.#render();
@@ -488,7 +488,7 @@
          const themesAttr = this.getAttribute("themes");
          if (themesAttr !== null) this.#themes = parseCsv(themesAttr);
          const localesAttr = this.getAttribute("locales");
-@@ -438,54 +488,57 @@
+@@ -440,54 +490,57 @@
          const sizesAttr = this.getAttribute("sizes");
          if (sizesAttr !== null) this.#sizes = parseCsv(sizesAttr);
  
@@ -569,7 +569,7 @@
          // Only when the app names it: a client-side app can leave search out (tasks.md P28-T7).
          let searchEl: SearchPicker | null = null;
          if (this.#labels.search) {
-@@ -511,24 +564,12 @@
+@@ -513,24 +566,12 @@
          Object.assign(localeEl, this.#localeProps);
          root.appendChild(localeEl);
  
@@ -597,7 +597,7 @@
          textSizeEl.defaultValue = "normal";
          Object.assign(textSizeEl, this.#textSizeProps);
          root.appendChild(textSizeEl);
-@@ -539,20 +580,15 @@
+@@ -541,20 +582,15 @@
          Object.assign(shareEl, this.#shareProps);
          root.appendChild(shareEl);
  
@@ -627,3 +627,4 @@
 -        .map((p) => p.trim())
 -        .filter((p) => p.length > 0);
 -}
+\ No newline at end of file

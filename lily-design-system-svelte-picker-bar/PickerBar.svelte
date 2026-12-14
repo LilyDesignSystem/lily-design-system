@@ -121,8 +121,7 @@
         "united-kingdom-national-health-service-wales-for-patients": "NHS Wales (patients)",
         "united-kingdom-national-health-service-wales-for-practitioners":
             "NHS Wales (practitioners)",
-        "united-kingdom-national-health-service-wales-dhcw-design-system":
-            "NHS Wales (DHCW)",
+        "united-kingdom-national-health-service-wales-dhcw-design-system": "NHS Wales (DHCW)",
         "united-states-web-design-system": "U.S. Web Design System",
     };
 

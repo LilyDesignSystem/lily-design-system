@@ -107,7 +107,7 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
         expect(shown[0]).toBe("Abyss");
         expect(shown[2]).toBe("Adobe Spectrum");
         expect(shown[34]).toBe("IBM Carbon");
-        expect(shown[64]).toBe("Wireframe");
+        expect(shown[65]).toBe("Wireframe");
         el.remove();
     });
 

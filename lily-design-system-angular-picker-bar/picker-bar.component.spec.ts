@@ -186,7 +186,7 @@ describe("PickerBar — theme-picker wiring (§5.1, §7.3, §7.6)", () => {
         expect(options[0].textContent?.trim()).toBe("Abyss");
         expect(options[2].textContent?.trim()).toBe("Adobe Spectrum");
         expect(options[34].textContent?.trim()).toBe("IBM Carbon");
-        expect(options[64].textContent?.trim()).toBe("Wireframe");
+        expect(options[65].textContent?.trim()).toBe("Wireframe");
     });
 
     test("§7.6 an explicit `themes` prop overrides the default", async () => {
