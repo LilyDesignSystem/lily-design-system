@@ -5595,23 +5595,30 @@
                     for (var i = 0; i < list.length; i++) {
                         var c = list[i];
                         var li = document.createElement("li");
-                        li.style.borderBottom = "1px solid var(--nhs-color-border, #d8dde0)";
-                        li.style.padding = "var(--nhs-space-3) 0";
+                        li.className = "component-index-list-item";
+                        // The card image is decoration: the link names the card (tasks.md P78-T5).
+                        var img = document.createElement("img");
+                        img.className = "component-index-list-item-image";
+                        img.src = "/assets/images/components/" + c.slug + "/" + c.slug + "@600x400.svg";
+                        img.alt = "";
+                        img.width = 600;
+                        img.height = 400;
+                        img.loading = "lazy";
+                        img.decoding = "async";
                         // Build with DOM API so descriptions containing literal
                         // HTML fragments like `<dl>` or `<input type="...">`
                         // render as text rather than as actual elements that
                         // axe-core then flags as orphan/unlabeled.
                         var a = document.createElement("a");
                         a.href = "component.html?slug=" + encodeURIComponent(c.slug);
-                        a.style.fontWeight = "700";
                         a.textContent = c.name;
                         var span = document.createElement("span");
-                        span.style.color = "var(--nhs-color-secondary, #4c6272)";
-                        span.style.marginLeft = "0.5rem";
+                        span.className = "component-index-list-item-description";
                         span.textContent =
                             c.description.charAt(0).toUpperCase() +
                             c.description.slice(1) +
                             ".";
+                        li.appendChild(img);
                         li.appendChild(a);
                         li.appendChild(span);
                         list_el.appendChild(li);

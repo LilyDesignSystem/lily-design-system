@@ -202,6 +202,7 @@ const roots = opts.out.length
           "lily-design-system-vue-nuxt-examples/public/assets/images/components",
           "lily-design-system-angular-examples/public/assets/images/components",
           "lily-design-system-solid-examples/public/assets/images/components",
+          "lily-design-system-html-css-js-examples/assets/images/components",
       ].map((r) => path.join(top, r));
 
 // ------------------------------------------------------------------------------------------------------------
