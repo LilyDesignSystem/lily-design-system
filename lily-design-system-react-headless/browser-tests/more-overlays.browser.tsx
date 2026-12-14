@@ -62,6 +62,11 @@ test("drawer: opens as a modal, the page behind is inert, Escape closes it and f
 test("drawer: Escape with a popover open inside closes only the popover", async () => {
     show(DrawerPage);
     await userEvent.click($("#open-drawer"));
+    // React renders the drawer's content after the click; on a slow machine it is not there yet.
+    await expect
+        .poll(() => document.querySelector("dialog.drawer")?.matches(":modal") ?? false)
+        .toBe(true);
+    await expect.poll(() => document.querySelector("#drawer-tip")).not.toBeNull();
     await userEvent.click($("#drawer-tip"));
     await expect.poll(() => $("#drawer-info").matches(":popover-open")).toBe(true);
     await userEvent.click($("#drawer-tip-inside"));
