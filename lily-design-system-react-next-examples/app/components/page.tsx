@@ -204,27 +204,24 @@ export default function ComponentsPage() {
                 {filtered.length} of {components.length} components
             </p>
 
-            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            {/* Cards (tasks.md P78-T5): the image is decoration; the link names the card and its ::after covers it. */}
+            <ul className="component-index-list">
                 {filtered.map((c) => (
                     <li
                         key={c.slug}
-                        style={{
-                            borderBottom: "1px solid var(--nhs-color-border, #d8dde0)",
-                            padding: "var(--nhs-space-3) 0",
-                        }}
+                        className="component-index-list-item"
                     >
-                        <Link
-                            href={`/components/${c.slug}`}
-                            style={{ fontWeight: 700 }}
-                        >
-                            {c.name}
-                        </Link>
-                        <span
-                            style={{
-                                color: "var(--nhs-color-secondary, #4c6272)",
-                                marginLeft: "0.5rem",
-                            }}
-                        >
+                        <img
+                            className="component-index-list-item-image"
+                            src={`/assets/images/components/${c.slug}/${c.slug}@600x400.svg`}
+                            alt=""
+                            width={600}
+                            height={400}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                        <Link href={`/components/${c.slug}`}>{c.name}</Link>
+                        <span className="component-index-list-item-description">
                             {c.description}
                         </span>
                     </li>
