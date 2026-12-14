@@ -190,12 +190,24 @@ export default function Components(): JSX.Element {
                 {filtered().length} of {components.length} components
             </p>
 
-            <ul class="component-index">
+            {/* Cards (tasks.md P78-T5): the image is decoration; the link names the card and its ::after covers it. */}
+            <ul class="component-index-list">
                 <For each={filtered()}>
                     {(c) => (
-                        <li>
-                            <a href={`/components/${c.slug}`}>{c.name}</a>{" "}
-                            <span class="component-index-description">{c.description}</span>
+                        <li class="component-index-list-item">
+                            <img
+                                class="component-index-list-item-image"
+                                src={`/assets/images/components/${c.slug}/${c.slug}@600x400.svg`}
+                                alt=""
+                                width={600}
+                                height={400}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <a href={`/components/${c.slug}`}>{c.name}</a>
+                            <span class="component-index-list-item-description">
+                                {c.description}
+                            </span>
                         </li>
                     )}
                 </For>
