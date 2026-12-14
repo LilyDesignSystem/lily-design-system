@@ -1,0 +1,385 @@
+// RecordEditor — the form body of a record editor: the fields of one record, a local draft, and a confirmation
+// that returns only what changed. It never reads or writes a data source.
+//
+// Props:
+//   draft — RecordDraft<K>, REQUIRED. From createRecordDraft(fields, values), made by the caller when the editor
+//     opens. Pass a new draft to start again; a refresh of the caller's data must not make a new one.
+//   label — string, REQUIRED. Accessible name of the <form>.
+//   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `renderActions` is given.
+//   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
+//     buttons are aria-disabled, not disabled), and sets aria-busy.
+//   onConfirm — (result: { kind: "done"; patch; base }) => void. After a valid confirmation. An unchanged edit has
+//     an empty patch: stage nothing.
+//   onInvalid — (result: { kind: "invalid"; first; errors }) => void. After an invalid one; focus is already on the
+//     first invalid control.
+//   onCancel — () => void. After Cancel; the draft is back to its opening values.
+//   renderCustom — (field: RecordEditorCustomField<K>) => JSX.Element. Draws `custom` and `list` fields.
+//   renderActions — (actions: RecordEditorActions) => JSX.Element. Replaces the two default buttons.
+//   children — content after the fields, before the actions.
+//   ref — (handle: RecordEditorHandle<K>) => void. focusField(key), focusFirst().
+//   class, ...rest — onto the <form>.
+//
+// Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
+// no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
+//
+// Accessibility: each control has a <label for>, its hint and error linked with aria-describedby, and aria-invalid
+// when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control,
+// which reads its error once.
+
+import type { JSX } from "@solidjs/web";
+import { createEffect, createSignal, createUniqueId, flush, omit } from "solid-js";
+import {
+    itemsOf,
+    valueOf,
+    type RecordDraft,
+    type RecordDraftResult,
+    type RecordEditorActions,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft";
+
+export interface RecordEditorHandle<K extends string = string> {
+    /** Moves focus to a field's control (the first checkbox of a set). */
+    focusField(key: K): void;
+    /** Moves focus to the first field that is not fixed, as after "Add and start another". */
+    focusFirst(): void;
+}
+
+export interface RecordEditorProps<K extends string> {
+    draft: RecordDraft<K>;
+    label: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    busy?: boolean;
+    onConfirm?: (result: Extract<RecordDraftResult<K>, { kind: "done" }>) => void;
+    onInvalid?: (result: Extract<RecordDraftResult<K>, { kind: "invalid" }>) => void;
+    onCancel?: () => void;
+    renderCustom?: (field: RecordEditorCustomField<K>) => JSX.Element;
+    renderActions?: (actions: RecordEditorActions) => JSX.Element;
+    children?: JSX.Element;
+    ref?: (handle: RecordEditorHandle<K>) => void;
+    class?: string;
+    [key: string]: unknown;
+}
+
+export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
+    const rest = omit(
+        props,
+        "draft",
+        "label",
+        "confirmLabel",
+        "cancelLabel",
+        "busy",
+        "onConfirm",
+        "onInvalid",
+        "onCancel",
+        "renderCustom",
+        "renderActions",
+        "children",
+        "ref",
+        "class",
+    );
+
+    // A field drawn by the consumer needs the function that draws it; rendering nothing would hide the field.
+    const undrawn = props.draft.fields.find(
+        (field) => (field.kind === "custom" || field.kind === "list") && !props.renderCustom,
+    );
+    if (undrawn)
+        throw new Error(
+            `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no renderCustom draws it`,
+        );
+    if (
+        !props.renderActions &&
+        (props.confirmLabel === undefined || props.cancelLabel === undefined)
+    )
+        throw new Error(
+            "RecordEditor: confirmLabel and cancelLabel are required without renderActions",
+        );
+
+    // createUniqueId is stable across server and client render, so the ids survive hydration.
+    const uid = `record-editor-${createUniqueId()}`;
+    let form: HTMLFormElement | undefined;
+
+    // The draft is an external store: a signal derived from the draft prop (a new draft starts over), written on
+    // every change, so the form shows draft.change() from anywhere.
+    const [snap, setSnap] = createSignal(() => props.draft.snapshot());
+    createEffect(
+        () => props.draft,
+        (draft) => draft.subscribe(() => setSnap(draft.snapshot())),
+    );
+
+    const busy = () => props.busy ?? false;
+    const idOf = (key: string) => `${uid}-${key}`;
+    const describedBy = (field: RecordField<K>) =>
+        [
+            field.hint ? `${idOf(field.key)}-hint` : "",
+            snap().errors[field.key] ? `${idOf(field.key)}-error` : "",
+        ]
+            .filter(Boolean)
+            .join(" ") || undefined;
+    const listed = (field: RecordField<K>, value: string) =>
+        value === "" || (field.options ?? []).some((option) => option.value === value);
+
+    // Apply the pending update first, so a control's new error is in its description when focus reads it.
+    function focusField(key: K) {
+        flush();
+        form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+    }
+    function focusFirst() {
+        const first = props.draft.fields.find((field) => field.kind !== "fixed");
+        if (first) focusField(first.key);
+    }
+    props.ref?.({ focusField, focusFirst });
+
+    function confirm() {
+        if (busy()) return;
+        const badInput: K[] = [];
+        for (const field of props.draft.fields) {
+            if (field.kind !== "date") continue;
+            const input = form?.querySelector<HTMLInputElement>(`#${CSS.escape(idOf(field.key))}`);
+            if (input?.validity.badInput) badInput.push(field.key);
+        }
+        const result = props.draft.confirm({ badInput });
+        if (result.kind === "invalid") {
+            focusField(result.first);
+            props.onInvalid?.(result);
+        } else {
+            props.onConfirm?.(result);
+        }
+    }
+
+    function cancel() {
+        if (busy()) return;
+        props.draft.cancel();
+        props.onCancel?.();
+    }
+
+    function toggle(field: RecordField<K>, item: string, checked: boolean) {
+        const items = new Set(itemsOf(snap().draft[field.key]));
+        if (checked) items.add(item);
+        else items.delete(item);
+        // Keep the options' order, so the value is stable whatever order the boxes were ticked in.
+        const order = (field.options ?? []).map((option) => option.value);
+        props.draft.change(
+            field.key,
+            valueOf([...items].sort((a, b) => order.indexOf(a) - order.indexOf(b))),
+        );
+    }
+
+    const change = (key: K) => (event: Event) =>
+        props.draft.change(
+            key,
+            (event.currentTarget as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement)
+                .value,
+        );
+
+    function renderField(field: RecordField<K>) {
+        const id = idOf(field.key);
+        const value = () => snap().draft[field.key];
+        const error = () => snap().errors[field.key];
+        const hint = field.hint ? (
+            <p
+                class="record-editor-hint"
+                id={`${id}-hint`}
+            >
+                {field.hint}
+            </p>
+        ) : null;
+        const errorText = () =>
+            error() ? (
+                <p
+                    class="record-editor-error"
+                    id={`${id}-error`}
+                >
+                    {error()}
+                </p>
+            ) : null;
+        if (field.kind === "set") {
+            return (
+                <fieldset
+                    class="record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                    data-invalid={error() ? "" : undefined}
+                    aria-describedby={describedBy(field)}
+                >
+                    <legend class="record-editor-label">{field.label}</legend>
+                    {hint}
+                    {errorText()}
+                    {(field.options ?? []).map((option, index) => (
+                        <label class="record-editor-option">
+                            <input
+                                type="checkbox"
+                                id={index === 0 ? id : undefined}
+                                value={option.value}
+                                checked={itemsOf(value()).includes(option.value)}
+                                defaultChecked={itemsOf(value()).includes(option.value)}
+                                disabled={option.disabled}
+                                onChange={(event) =>
+                                    toggle(field, option.value, event.currentTarget.checked)
+                                }
+                            />
+                            {option.label}
+                        </label>
+                    ))}
+                </fieldset>
+            );
+        }
+        if (field.kind === "fixed") {
+            return (
+                <div
+                    class="record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                >
+                    <span
+                        class="record-editor-label"
+                        id={`${id}-label`}
+                    >
+                        {field.label}
+                    </span>
+                    <span
+                        class="record-editor-fixed"
+                        id={id}
+                        aria-labelledby={`${id}-label ${id}`}
+                    >
+                        {value()}
+                    </span>
+                    {hint}
+                </div>
+            );
+        }
+        const control = () => ({
+            id,
+            "aria-describedby": describedBy(field),
+            "aria-invalid": error() ? ("true" as const) : undefined,
+        });
+        return (
+            <div
+                class="record-editor-field"
+                data-key={field.key}
+                data-kind={field.kind}
+                data-invalid={error() ? "" : undefined}
+            >
+                <label
+                    class="record-editor-label"
+                    for={id}
+                >
+                    {field.label}
+                </label>
+                {hint}
+                {errorText()}
+                {field.kind === "text" || field.kind === "date" ? (
+                    <input
+                        class="record-editor-input"
+                        type={field.kind}
+                        {...control()}
+                        value={value()}
+                        defaultValue={value()}
+                        onInput={change(field.key)}
+                        {...field.attributes}
+                    />
+                ) : field.kind === "paragraph" ? (
+                    <textarea
+                        class="record-editor-textarea"
+                        {...control()}
+                        value={value()}
+                        defaultValue={value()}
+                        onInput={change(field.key)}
+                        {...field.attributes}
+                    />
+                ) : field.kind === "choice" ? (
+                    <select
+                        class="record-editor-select"
+                        {...control()}
+                        value={value()}
+                        onChange={change(field.key)}
+                        {...field.attributes}
+                    >
+                        {!listed(field, value()) && (
+                            <option
+                                value={value()}
+                                data-unlisted=""
+                            >
+                                {field.unlistedLabel?.(value()) ?? value()}
+                            </option>
+                        )}
+                        {(field.options ?? []).map((option) => (
+                            <option
+                                value={option.value}
+                                disabled={option.disabled}
+                            >
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                ) : (
+                    props.renderCustom?.({
+                        field,
+                        get value() {
+                            return value();
+                        },
+                        change: (next: string) => props.draft.change(field.key, next),
+                        id,
+                        get describedBy() {
+                            return describedBy(field);
+                        },
+                        get invalid() {
+                            return Boolean(error());
+                        },
+                        get error() {
+                            return error();
+                        },
+                    })
+                )}
+            </div>
+        );
+    }
+
+    return (
+        <form
+            ref={form}
+            class={`record-editor ${props.class ?? ""}`}
+            aria-label={props.label}
+            aria-busy={busy() ? "true" : undefined}
+            novalidate
+            onSubmit={(event) => {
+                event.preventDefault();
+                confirm();
+            }}
+            {...rest}
+        >
+            {props.draft.fields.map(renderField)}
+            {props.children}
+            {props.renderActions ? (
+                props.renderActions({
+                    get busy() {
+                        return busy();
+                    },
+                    confirm,
+                    cancel,
+                })
+            ) : (
+                <div class="record-editor-actions">
+                    <button
+                        class="record-editor-confirm"
+                        type="submit"
+                        aria-disabled={busy() ? "true" : undefined}
+                    >
+                        {props.confirmLabel}
+                    </button>
+                    <button
+                        class="record-editor-cancel"
+                        type="button"
+                        aria-disabled={busy() ? "true" : undefined}
+                        onClick={cancel}
+                    >
+                        {props.cancelLabel}
+                    </button>
+                </div>
+            )}
+        </form>
+    );
+}
+
+export default RecordEditor;

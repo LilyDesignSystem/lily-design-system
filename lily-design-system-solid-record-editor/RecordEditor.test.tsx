@@ -1,0 +1,270 @@
+import { describe, expect, test, vi } from "vitest";
+import { render, screen } from "./test-utils";
+import { act } from "./test-act";
+import { Errored } from "solid-js";
+import userEvent from "@testing-library/user-event";
+import { RecordEditor, type RecordEditorHandle, type RecordEditorProps } from "./RecordEditor";
+import { createRecordDraft, required, type RecordField } from "./record-draft";
+
+type Key = "shortName" | "title" | "vision" | "family" | "organisations" | "date";
+
+const fields: RecordField<Key>[] = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+        key: "title",
+        kind: "text",
+        label: "Title",
+        hint: "As people say it",
+        validate: required("Enter a title"),
+    },
+    { key: "vision", kind: "paragraph", label: "Vision" },
+    {
+        key: "family",
+        kind: "choice",
+        label: "Family",
+        options: [
+            { value: "", label: "None" },
+            { value: "f1", label: "Clinical" },
+        ],
+        unlistedLabel: (value) => `Unlisted: ${value}`,
+    },
+    {
+        key: "organisations",
+        kind: "set",
+        label: "Organisations",
+        options: [
+            { value: "o1", label: "Board one" },
+            { value: "o2", label: "Board two" },
+        ],
+    },
+    { key: "date", kind: "date", label: "Last updated", badInputMessage: "Enter a real date" },
+];
+const values = {
+    shortName: "eprs",
+    title: "Records",
+    vision: "Saved",
+    family: "f9",
+    organisations: "o2",
+    date: "",
+};
+
+function setup(props: Partial<RecordEditorProps<Key>> = {}) {
+    const draft = createRecordDraft(fields, values);
+    const onConfirm = vi.fn();
+    const onInvalid = vi.fn();
+    const onCancel = vi.fn();
+    const result = render(() => (
+        <RecordEditor
+            draft={draft}
+            label="Edit roadmap"
+            confirmLabel="Done"
+            cancelLabel="Cancel"
+            onConfirm={onConfirm}
+            onInvalid={onInvalid}
+            onCancel={onCancel}
+            {...props}
+        />
+    ));
+    return { draft, onConfirm, onInvalid, onCancel, ...result };
+}
+
+describe("RecordEditor", () => {
+    test("a named form with a labelled control per field, the hint linked, the fixed field read-only", () => {
+        const { container } = setup();
+        const form = screen.getByRole("form", { name: "Edit roadmap" });
+        expect(form.className).toContain("record-editor");
+        const title = screen.getByRole("textbox", { name: "Title" });
+        expect(title.getAttribute("aria-describedby")).toBe(
+            container.querySelector(".record-editor-hint")!.id,
+        );
+        expect(screen.getByRole("textbox", { name: "Vision" }).tagName).toBe("TEXTAREA");
+        expect(container.querySelector(".record-editor-fixed")!.textContent).toBe("eprs");
+        expect(screen.queryByRole("textbox", { name: "Short name" })).toBeNull();
+        expect(screen.getByRole("group", { name: "Organisations" })).toBeTruthy();
+        expect(
+            (screen.getByRole("checkbox", { name: "Board two" }) as HTMLInputElement).checked,
+        ).toBe(true);
+    });
+
+    test("a retired choice stays shown as unlisted, distinct from none", () => {
+        setup();
+        const select = screen.getByRole("combobox", { name: "Family" }) as HTMLSelectElement;
+        expect(select.value).toBe("f9");
+        expect(select.selectedOptions[0].textContent).toBe("Unlisted: f9");
+    });
+
+    test("Done returns only the changed fields", async () => {
+        const user = userEvent.setup();
+        const { onConfirm } = setup();
+        await user.clear(screen.getByRole("textbox", { name: "Vision" }));
+        await user.click(screen.getByRole("checkbox", { name: "Board one" }));
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        expect(onConfirm).toHaveBeenCalledWith({
+            kind: "done",
+            patch: { vision: "", organisations: "o1\no2" },
+            base: { vision: "Saved", organisations: "o2" },
+        });
+    });
+
+    test("an invalid confirmation links the error and focuses the first invalid field", async () => {
+        const user = userEvent.setup();
+        const { onConfirm, onInvalid } = setup();
+        const title = screen.getByRole("textbox", { name: "Title" });
+        await user.clear(title);
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        expect(onConfirm).not.toHaveBeenCalled();
+        expect(onInvalid).toHaveBeenCalledWith(
+            expect.objectContaining({ kind: "invalid", first: "title" }),
+        );
+        await vi.waitFor(() => expect(document.activeElement).toBe(title));
+        expect(title.getAttribute("aria-invalid")).toBe("true");
+        const error = screen.getByText("Enter a title");
+        expect(title.getAttribute("aria-describedby")).toContain(error.id);
+        // Not a live region: focus reads it, once.
+        expect(error.closest("[aria-live], [role=alert]")).toBeNull();
+    });
+
+    test("focus reaches the invalid field after its error is linked, so it is read with the error", async () => {
+        const user = userEvent.setup();
+        setup();
+        const title = screen.getByRole("textbox", { name: "Title" });
+        await user.clear(title);
+        const describedAtFocus: (string | null)[] = [];
+        title.addEventListener("focus", () =>
+            describedAtFocus.push(title.getAttribute("aria-describedby")),
+        );
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        await vi.waitFor(() => expect(describedAtFocus).toHaveLength(1));
+        expect(describedAtFocus[0]).toContain(screen.getByText("Enter a title").id);
+    });
+
+    test("Enter in a text field confirms", async () => {
+        const user = userEvent.setup();
+        const { onConfirm } = setup();
+        await user.type(screen.getByRole("textbox", { name: "Title" }), "!{Enter}");
+        expect(onConfirm).toHaveBeenCalledWith(
+            expect.objectContaining({ patch: { title: "Records!" } }),
+        );
+    });
+
+    test("Cancel discards only this draft", async () => {
+        const user = userEvent.setup();
+        const { draft, onCancel } = setup();
+        await user.type(screen.getByRole("textbox", { name: "Title" }), " more");
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(onCancel).toHaveBeenCalledOnce();
+        expect(draft.draft.title).toBe("Records");
+        expect((screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement).value).toBe(
+            "Records",
+        );
+    });
+
+    test("busy ignores confirm and cancel by keyboard and pointer, and keeps the buttons focusable", async () => {
+        const user = userEvent.setup();
+        const { onConfirm, onCancel } = setup({ busy: true });
+        const done = screen.getByRole("button", { name: "Done" });
+        expect(done.hasAttribute("disabled")).toBe(false);
+        expect(done.getAttribute("aria-disabled")).toBe("true");
+        expect(screen.getByRole("form").getAttribute("aria-busy")).toBe("true");
+        await user.click(done);
+        done.focus();
+        await user.keyboard("{Enter}");
+        await user.click(screen.getByRole("button", { name: "Cancel" }));
+        expect(onConfirm).not.toHaveBeenCalled();
+        expect(onCancel).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(screen.getByRole("button", { name: "Cancel" }));
+    });
+
+    test("a change from outside the form (draft.change) shows in the control", () => {
+        const { draft } = setup();
+        act(() => draft.change("title", "From code"));
+        expect((screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement).value).toBe(
+            "From code",
+        );
+    });
+
+    test("renderActions replaces the buttons and needs no labels", () => {
+        const draft = createRecordDraft(fields, values);
+        const { container } = render(() => (
+            <RecordEditor
+                draft={draft}
+                label="Edit"
+                renderActions={() => <p class="mine">mine</p>}
+            />
+        ));
+        expect(container.querySelector(".mine")).toBeTruthy();
+        expect(container.querySelector(".record-editor-actions")).toBeNull();
+    });
+
+    test("renderCustom draws a list field with the id its label points at", () => {
+        const draft = createRecordDraft<"tags">([{ key: "tags", kind: "list", label: "Tags" }], {
+            tags: "a\nb",
+        });
+        render(() => (
+            <RecordEditor
+                draft={draft}
+                label="Edit"
+                confirmLabel="Done"
+                cancelLabel="Cancel"
+                renderCustom={({ id, value, change }) => (
+                    <textarea
+                        id={id}
+                        value={value}
+                        onInput={(event) => change(event.currentTarget.value)}
+                    />
+                )}
+            />
+        ));
+        expect((screen.getByRole("textbox", { name: "Tags" }) as HTMLTextAreaElement).value).toBe(
+            "a\nb",
+        );
+    });
+
+    test("the ref's focusFirst skips the fixed field", async () => {
+        let handle: RecordEditorHandle<Key> | undefined;
+        const draft = createRecordDraft(fields, values);
+        render(() => (
+            <RecordEditor
+                ref={(h) => (handle = h)}
+                draft={draft}
+                label="Edit"
+                confirmLabel="Done"
+                cancelLabel="Cancel"
+            />
+        ));
+        act(() => handle!.focusFirst());
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Title" })),
+        );
+    });
+
+    test("a custom field with nothing to draw it is a defect", () => {
+        const draft = createRecordDraft<"tags">([{ key: "tags", kind: "list", label: "Tags" }], {});
+        const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+        // The error reaches the consumer's Errored boundary (Solid 2's ErrorBoundary), unchanged.
+        const seen: unknown[] = [];
+        render(() => (
+            <Errored
+                fallback={(error: () => unknown) => {
+                    seen.push(error());
+                    return null;
+                }}
+            >
+                <RecordEditor
+                    draft={draft}
+                    label="Edit"
+                    confirmLabel="Done"
+                    cancelLabel="Cancel"
+                />
+            </Errored>
+        ));
+        expect(String(seen[0])).toMatch(/no renderCustom/);
+        quiet.mockRestore();
+    });
+
+    test("ships no style and no English", () => {
+        const { container } = setup();
+        expect(container.querySelector("style, [style]")).toBeNull();
+        expect(container.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});

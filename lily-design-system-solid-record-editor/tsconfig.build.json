@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "outDir": "dist/source",
+    "rootDir": ".",
+    "types": ["node"],
+    "paths": {}
+  },
+  "include": ["index.ts", "*.ts", "*.tsx"],
+  "exclude": [
+    "*.test.ts",
+    "*.test.tsx",
+    "vite.config.ts",
+    "vitest-setup.ts",
+    "test-act.ts",
+    "test-utils.ts",
+    "node_modules",
+    "dist"
+  ]
+}

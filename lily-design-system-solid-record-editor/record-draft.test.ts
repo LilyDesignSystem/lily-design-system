@@ -1,0 +1,224 @@
+import { describe, expect, test, vi } from "vitest";
+import {
+    createRecordDraft,
+    itemsOf,
+    localToday,
+    maxCodePoints,
+    maxItemCodePoints,
+    notAfterToday,
+    required,
+    valueOf,
+    type RecordField,
+} from "./record-draft.js";
+
+type Key =
+    | "title"
+    | "statusLabel"
+    | "vision"
+    | "shortName"
+    | "family"
+    | "organisations"
+    | "tags"
+    | "lastUpdated";
+
+const fields: RecordField<Key>[] = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+        key: "title",
+        kind: "text",
+        label: "Title",
+        validate: [required("Enter a title"), maxCodePoints(10, "Too long")],
+    },
+    { key: "statusLabel", kind: "text", label: "Status" },
+    { key: "vision", kind: "paragraph", label: "Vision" },
+    { key: "family", kind: "choice", label: "Family", options: [{ value: "f1", label: "One" }] },
+    { key: "organisations", kind: "set", label: "Organisations" },
+    { key: "tags", kind: "list", label: "Tags" },
+    {
+        key: "lastUpdated",
+        kind: "date",
+        label: "Last updated",
+        badInputMessage: "Enter a real date",
+    },
+];
+
+const opening = {
+    shortName: "eprs",
+    title: "Records",
+    statusLabel: "Beta",
+    vision: "Saved vision",
+    family: "f1",
+    organisations: "a\nb",
+    tags: "x\ny",
+    lastUpdated: "2026-01-01",
+};
+
+describe("createRecordDraft", () => {
+    // The spec's example: a lead clears the status; a refresh delivers another lead's revised vision; Done returns
+    // only the clear, and the base for conflict review is still the opening value.
+    test("a deliberate clear is the whole patch, and a refresh does not enter the draft", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("statusLabel", "");
+        const refreshed = { ...opening, vision: "Another lead's vision" };
+        expect(draft.draft.vision).toBe("Saved vision");
+        expect(refreshed.vision).not.toBe(draft.draft.vision);
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { statusLabel: "" },
+            base: { statusLabel: "Beta" },
+        });
+    });
+
+    test("an unchanged edit has an empty patch; trimming and set order do not count as changes", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("title", "  Records ");
+        draft.change("organisations", "b\na");
+        expect(draft.changed).toEqual([]);
+        expect(draft.confirm()).toEqual({ kind: "done", patch: {}, base: {} });
+    });
+
+    test("list order counts; the trimmed value is returned", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("tags", "y\nx");
+        draft.change("title", " Notes ");
+        expect(draft.confirm()).toMatchObject({
+            kind: "done",
+            patch: { title: "Notes", tags: "y\nx" },
+        });
+    });
+
+    test("a fixed field never changes and never enters the patch", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("shortName", "other");
+        expect(draft.draft.shortName).toBe("eprs");
+        expect(draft.confirm()).toEqual({ kind: "done", patch: {}, base: {} });
+    });
+
+    test("a fixed field is never validated: the person cannot correct it", () => {
+        const draft = createRecordDraft<"id" | "t">(
+            [
+                { key: "id", kind: "fixed", label: "ID", validate: () => "never shown" },
+                { key: "t", kind: "text", label: "T" },
+            ],
+            { id: "legacy", t: "a" },
+        );
+        expect(draft.confirm()).toEqual({ kind: "done", patch: {}, base: {} });
+    });
+
+    test("validates in field order and reports the first invalid field", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("title", "   ");
+        const result = draft.confirm({ badInput: ["lastUpdated"] });
+        expect(result).toEqual({
+            kind: "invalid",
+            first: "title",
+            errors: { title: "Enter a title", lastUpdated: "Enter a real date" },
+        });
+        expect(draft.errors.title).toBe("Enter a title");
+    });
+
+    test("an untouched legacy value over its limit does not block an unrelated edit", () => {
+        const draft = createRecordDraft(fields, { ...opening, title: "A very long legacy title" });
+        draft.change("statusLabel", "Live");
+        expect(draft.confirm()).toMatchObject({ kind: "done", patch: { statusLabel: "Live" } });
+        draft.change("title", "A very long legacy title!");
+        expect(draft.confirm()).toMatchObject({
+            kind: "invalid",
+            first: "title",
+            errors: { title: "Too long" },
+        });
+    });
+
+    test("code points, not UTF-16 units: an emoji is one", () => {
+        const check = maxCodePoints<"t">(2, "Too long");
+        const context = { key: "t" as const, changed: true, opened: "", draft: { t: "" } };
+        expect(check("🌷🌷", context)).toBeUndefined();
+        expect(check("🌷🌷🌷", context)).toBe("Too long");
+    });
+
+    test("each new item has a limit; an old long item is allowed", () => {
+        const check = maxItemCodePoints<"t">(3, "Tag too long");
+        const context = { key: "t" as const, changed: true, opened: "legacy", draft: { t: "" } };
+        expect(check("legacy\nabc", context)).toBeUndefined();
+        expect(check("legacy\nabcd", context)).toBe("Tag too long");
+    });
+
+    test("notAfterToday asks for today at each confirmation, so midnight counts", () => {
+        let today = "2026-12-14";
+        const draft = createRecordDraft<"d">(
+            [
+                {
+                    key: "d",
+                    kind: "date",
+                    label: "Date",
+                    validate: notAfterToday(() => today, "Not in the future"),
+                },
+            ],
+            { d: "2026-12-01" },
+        );
+        draft.change("d", "2026-12-15");
+        expect(draft.confirm().kind).toBe("invalid");
+        today = "2026-12-15";
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { d: "2026-12-15" },
+            base: { d: "2026-12-01" },
+        });
+    });
+
+    test("a field with bad input and no message is a defect, not a silent pass", () => {
+        const draft = createRecordDraft<"d">([{ key: "d", kind: "date", label: "Date" }], {});
+        expect(() => draft.confirm({ badInput: ["d"] })).toThrow(/badInputMessage/);
+    });
+
+    test("cancel restores the opening values and clears errors", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("title", "");
+        draft.confirm();
+        expect(draft.cancel()).toEqual({ kind: "cancel" });
+        expect(draft.draft.title).toBe("Records");
+        expect(draft.errors).toEqual({});
+    });
+
+    test("reset starts again from new values, as Add and start another does", () => {
+        const draft = createRecordDraft(fields, opening);
+        draft.change("title", "First");
+        draft.reset({ title: "" });
+        expect(draft.opened.title).toBe("");
+        expect(draft.draft.vision).toBe("");
+        expect(draft.changed).toEqual([]);
+    });
+
+    test("subscribers hear every change, a no-op change is silent, and unsubscribing stops it", () => {
+        const draft = createRecordDraft(fields, opening);
+        const listener = vi.fn();
+        const stop = draft.subscribe(listener);
+        draft.change("title", "Records");
+        expect(listener).not.toHaveBeenCalled();
+        draft.change("title", "New");
+        expect(listener).toHaveBeenCalledTimes(1);
+        const before = draft.snapshot();
+        stop();
+        draft.change("title", "Newer");
+        expect(listener).toHaveBeenCalledTimes(1);
+        expect(draft.snapshot()).not.toBe(before);
+    });
+
+    test("a duplicate key is refused", () => {
+        expect(() =>
+            createRecordDraft<"a">(
+                [
+                    { key: "a", kind: "text", label: "A" },
+                    { key: "a", kind: "text", label: "B" },
+                ],
+                {},
+            ),
+        ).toThrow(/duplicate/);
+    });
+
+    test("helpers", () => {
+        expect(itemsOf(" a \n\n b")).toEqual(["a", "b"]);
+        expect(valueOf(["a", "b"])).toBe("a\nb");
+        expect(localToday(new Date(2026, 0, 5))).toBe("2026-01-05");
+    });
+});
