@@ -4028,7 +4028,9 @@ Contract: [spec/components](spec/components/index.md#card-images).
       `component-index` list classes renamed to the shared `component-index-list` ones. HTML the same: its script builds each
       card, images in `assets/images/components/`. Nunjucks (Eleventy) the same: images in `src/assets/images/components/`,
       styles in `src/assets/css/pages/components-index.css`. Alpine the same: `build.mjs` writes each card, images in
-      `assets/images/components/`, a new `e2e/components-index.spec.ts`. Left: Blazor.
+      `assets/images/components/`, a new `e2e/components-index.spec.ts`. Blazor the same:
+      `Components.razor`, `wwwroot/css/app-shell.css`, images in `wwwroot/assets/images/components/`; the filter tests now wait
+      for the circuit's websocket, since the larger page connects later. Done in all nine web example apps.
 - [x] **P78-T6 Firefox and Safari.** Confirm an image follows a dark theme picked on the site in Firefox and Safari, as it
       does in Chromium; where it does not, say so on the page's spec.
       Done 2026-12-13: in Playwright, Chromium and Firefox follow the page's `color-scheme` in an `<img>`; WebKit follows

@@ -62,12 +62,14 @@
 
 <p role="status" aria-live="polite">@filtered.Count() of @ComponentData.Components.Count components</p>
 
-<ul class="component-index-list" style="list-style: none; padding: 0; margin: 0;">
+@* Cards (tasks.md P78-T5): the image is decoration; the link names the card and its ::after covers it. *@
+<ul class="component-index-list">
     @foreach (var c in filtered)
     {
-        <li class="component-index-list-item" style="border-bottom: 1px solid var(--nhs-color-border, #d8dde0); padding: var(--nhs-space-3) 0;">
-            <a href="/components/@c.Slug" style="font-weight: 700;">@c.Name</a>
-            <span class="component-index-list-item-description" style="color: var(--nhs-color-secondary, #4c6272); margin-left: 0.5rem;">@c.Description</span>
+        <li class="component-index-list-item">
+            <img class="component-index-list-item-image" src="/assets/images/components/@c.Slug/@(c.Slug)@@600x400.svg" alt="" width="600" height="400" loading="lazy" decoding="async" />
+            <a href="/components/@c.Slug">@c.Name</a>
+            <span class="component-index-list-item-description">@c.Description</span>
         </li>
     }
 </ul>
