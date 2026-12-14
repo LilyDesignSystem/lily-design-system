@@ -128,6 +128,16 @@ const suffixOptions: FilterOption[] = Object.entries(SUFFIX_LABEL)
       <ul class="component-index-list">
         @for (e of filtered(); track e.slug) {
           <li class="component-index-list-item">
+            <!-- Decoration: the link names the card (tasks.md P78-T5, spec/components#card-images). -->
+            <img
+              class="component-index-list-item-image"
+              [src]="'/assets/images/components/' + e.slug + '/' + e.slug + '@600x400.svg'"
+              alt=""
+              width="600"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
             <a [routerLink]="['/components', e.slug]">
               <strong>{{ e.pascal }}</strong>
               <span> — {{ e.slug }}</span>

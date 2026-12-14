@@ -200,6 +200,7 @@ const roots = opts.out.length
           "lily-design-system-svelte-sveltekit-examples/static/assets/images/components",
           "lily-design-system-react-next-examples/public/assets/images/components",
           "lily-design-system-vue-nuxt-examples/public/assets/images/components",
+          "lily-design-system-angular-examples/public/assets/images/components",
       ].map((r) => path.join(top, r));
 
 // ------------------------------------------------------------------------------------------------------------
