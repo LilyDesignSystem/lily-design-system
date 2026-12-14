@@ -94,14 +94,4 @@ public class InlineEditFormTests : TestContext
         Assert.Equal((0, 1), (submitted, cancelled));
         Assert.Empty(cut.FindAll("form"));
     }
-
-    // P84-T4: the old name renders the same form, for one minor release.
-#pragma warning disable CS0618
-    [Fact]
-    public void EditableForm_is_a_deprecated_alias()
-    {
-        var cut = RenderComponent<EditableForm>(p => p.Add(x => x.Editing, true).Add(x => x.Label, "Address").AddChildContent("body"));
-        Assert.Equal("Address", cut.Find("form.inline-edit-form").GetAttribute("aria-label"));
-    }
-#pragma warning restore CS0618
 }

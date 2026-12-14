@@ -59,9 +59,4 @@ describe("inline-edit-form keys", () => {
         expect(cancelled).toBe(0);
         expect(form.hidden).toBe(false);
     });
-
-    it("the deprecated editable-form macro renders an inline-edit-form", () => {
-        const { document } = render("editable-form", { label: "Edit", editing: true }, "<input>");
-        expect(document.querySelector("form.inline-edit-form")).toBeTruthy();
-    });
 });

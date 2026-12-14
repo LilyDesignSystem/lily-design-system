@@ -15,7 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
-- **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. `EditableForm` stays as a deprecated alias for one minor release. `lily-editable-form` is still defined, as a subclass.
+- **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.
 - **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Added:** `live` and `atomic` attributes on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`), applied when the region is built and again when either changes. A `live` value other than `polite`, `assertive` or `off` keeps the default. Defaults are unchanged.
 - **Added:** `banner` takes a `label` attribute, its `aria-label`, so its region is a named landmark.

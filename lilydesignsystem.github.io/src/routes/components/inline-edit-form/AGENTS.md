@@ -10,7 +10,7 @@
 - HTML tag: <form>
 - CSS class: .inline-edit-form
 - Interactive: yes
-- Renamed: from `editable-form` (`EditableForm`) on 2026-12-14 (tasks.md P84-T4), because it is a form for editing in place, beside `editable`, not a form that can itself be edited. `EditableForm` stays as a deprecated alias for one minor release in every catalog that has one (an export, `lily-editable-form`, `lilyEditableForm`, the `editable-form` Nunjucks macro, the Blazor `[Obsolete]` class); HTML users rename the class. `/components/editable-form/` on the site redirects here.
+- Renamed: from `editable-form` (`EditableForm`) on 2026-12-14 (tasks.md P84-T4), because it is a form for editing in place, beside `editable`, not a form that can itself be edited. There is no alias: rename `EditableForm`, `editable-form`, `lily-editable-form`, `lilyEditableForm` and the `editable-form` Nunjucks macro in your code. `/components/editable-form/` on the site redirects here.
 
 ## Key Behaviors
 

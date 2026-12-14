@@ -102,13 +102,4 @@ describe("InlineEditForm", () => {
         expect(cancelled).toBe(false);
         expect(form.hidden).toBe(false);
     });
-
-    test("lily-editable-form is a deprecated alias that still upgrades", async () => {
-        await import("../index");
-        expect(customElements.get("lily-editable-form")).toBeTruthy();
-        const host = render(
-            '<lily-editable-form label="Edit profile" editing></lily-editable-form>',
-        );
-        expect(host.querySelector("form.inline-edit-form")).toBeTruthy();
-    });
 });

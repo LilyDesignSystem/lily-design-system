@@ -193,8 +193,7 @@ describe("prerendering", () => {
             .trim()
             .split("\n")
             .filter((row) => row.split("\t")[2] !== "national").length;
-        // Distinct classes, so a deprecated alias (EditableForm, the old name of InlineEditForm) is not counted twice.
-        expect(new Set(components.map((c) => c.type)).size).toBe(catalog);
+        expect(components.length).toBe(catalog);
     });
 
     const STATES = {

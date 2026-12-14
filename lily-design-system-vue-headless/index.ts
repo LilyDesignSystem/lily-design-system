@@ -155,8 +155,6 @@ export { default as DurationView } from "./components/DurationView.vue";
 export { default as EarlyWarningScoreView } from "./components/EarlyWarningScoreView.vue";
 export { default as Editable } from "./components/Editable.vue";
 export { default as InlineEditForm } from "./components/InlineEditForm.vue";
-/** @deprecated Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release. */
-export { default as EditableForm } from "./components/InlineEditForm.vue";
 export { default as EmailInput } from "./components/EmailInput.vue";
 export { default as EmailLink } from "./components/EmailLink.vue";
 export { default as Emoji } from "./components/Emoji.vue";

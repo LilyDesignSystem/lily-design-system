@@ -7,7 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
-- **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. `EditableForm` stays as a deprecated alias for one minor release. The old macro `components/editable-form/macro.njk` (`editableForm`) forwards to the new one.
+- **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.
 - **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Added:** `live` and `atomic` params on every macro with a live region; `alert` gains `live`. Defaults are unchanged.
 - **Added:** `collectionListItem` takes `wholeItemLink`: with `href`, the heading link carries `data-lily-item-link`, so the themes' "Whole-item link" section makes the whole item its target (tasks.md P83-T1).

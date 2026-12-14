@@ -11,7 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
-- Breaking rename (P84-T4): `editable-form` is now `inline-edit-form` in all ten catalogs, with a deprecated `EditableForm` alias for one minor release and redirects from the old site pages. Escape that a nested widget already handled no longer cancels the form.
+- Breaking rename (P84-T4): `editable-form` is now `inline-edit-form` in all ten catalogs, with no alias (rename the old name in your code) and redirects from the old site pages. Escape that a nested widget already handled no longer cancels the form.
 - New helper: `@lilydesignsystem/svelte-record-editor` (P84-T1), the form and surface the Roadmaps staff editor specification proposes for Lily: `createRecordDraft`, a framework-free draft whose Done returns only what changed; `RecordEditor`, the form; `RecordEditorDialog`, a modal or side-panel dialog that requests closing and returns focus. Never reads or writes a data source. Svelte only for now.
 - Site: the /components/ search finds the helper packages too (P83-T2), so "editor" lists the Markdown and Org editors; new /org-editor/ page.
 - Components: `live` and `atomic` on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`), in every catalog that renders one: `live` sets `aria-live` and `atomic` sets `aria-atomic`, with unchanged defaults. `banner` takes `label`, so its region is a named landmark. `collection-list-item` takes `wholeItemLink` (`whole-item-link` in Web Components, `WholeItemLink` in Blazor) for the whole-item link (P83-T1).

@@ -18,8 +18,7 @@ import { warnMissingName } from "./dev-warning";
  * Ships zero CSS; the consumer styles via the class hook.
  */
 @Component({
-    // lily-editable-form is the deprecated old name, kept for one minor release (renamed 2026-12-14).
-    selector: "lily-inline-edit-form, lily-editable-form",
+    selector: "lily-inline-edit-form",
     standalone: true,
     template: `@if (editing()) {
     <form

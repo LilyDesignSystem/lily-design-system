@@ -156,8 +156,6 @@ export { DurationView } from "./components/DurationView";
 export { EarlyWarningScoreView } from "./components/EarlyWarningScoreView";
 export { Editable } from "./components/Editable";
 export { InlineEditForm } from "./components/InlineEditForm";
-/** @deprecated Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release. */
-export { InlineEditForm as EditableForm } from "./components/InlineEditForm";
 export { EmailInput } from "./components/EmailInput";
 export { EmailLink } from "./components/EmailLink";
 export { Emoji } from "./components/Emoji";

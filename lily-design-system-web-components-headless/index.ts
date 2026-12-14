@@ -1806,7 +1806,3 @@ export { WheelPicker } from "./components/wheel-picker.js";
 import { WheelPicker as _WheelPicker } from "./components/wheel-picker.js";
 if (!customElements.get("lily-wheel-picker")) customElements.define("lily-wheel-picker", _WheelPicker);
 
-/** @deprecated Renamed InlineEditForm; this alias is removed in the next minor release. */
-export class EditableForm extends _InlineEditForm {}
-if (!customElements.get("lily-editable-form")) customElements.define("lily-editable-form", EditableForm);
-

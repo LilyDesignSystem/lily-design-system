@@ -2412,8 +2412,6 @@ export default function lily(Alpine) {
         },
     });
     Alpine.data("lilyInlineEditForm", lilyInlineEditForm);
-    // Deprecated: renamed InlineEditForm (inline-edit-form) on 2026-12-14; this alias is removed in the next minor release.
-    Alpine.data("lilyEditableForm", lilyInlineEditForm);
 
     // DataFilterForm: a role="search" form that never navigates. Submit emits
     // `lily:filter` with the field values; reset emits `lily:reset`.
