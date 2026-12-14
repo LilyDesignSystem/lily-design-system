@@ -345,6 +345,48 @@ links, buttons and fields inside the card above it, and draws the focus ring rou
 - Recipe: `recipes/card/whole-card-link.html`; example `pages/whole-card-link.html` in the HTML examples app, with
   `e2e/whole-card-link.spec.ts`.
 
+### Whole-item link pattern
+
+A composition, not a component: one link, in a list item's heading, makes the whole `<li>` its target. It is the
+whole-card link for a list of rows, such as clinic sessions, appointments or messages. The link carries
+`data-lily-item-link`; the themes' shared "Whole-item link" section stretches its `::after` over the item, keeps other
+links, buttons and fields inside the item above it, and draws the focus ring round the item.
+
+```html
+<ul class="collection-list">
+  <li class="collection-list-item">
+    <h3>
+      <a
+        href="/sessions/2026-12-15-morning"
+        data-lily-item-link
+        >Children's routine immunisations, morning</a
+      >
+    </h3>
+    <p>8am to 5pm. <a href="/series/childrens-routine-immunisations">Recurring session</a></p>
+    <p><a href="/locations/four-elms">Four Elms Medical Centre</a></p>
+    <p><strong class="tag">To do: 21 of 87</strong></p>
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+    >
+      …
+    </svg>
+  </li>
+</ul>
+```
+
+- Use a real list (`ul` or `ol`), so a screen reader says how many items there are; the item is the `<li>`.
+- One item link per item. Its text is the item's name, so a screen reader hears one short link, not the whole row
+  read as a link; times, details and status tags stay outside it.
+- Other links in the item (a series, a location) keep their own targets and their own tab stops. An item whose
+  nested list has item links of its own is not stretched, so each nested item stays its own target.
+- A chevron or other arrow is decoration: `aria-hidden="true"`, mirrored for right-to-left in the consumer's CSS.
+- Never wrap the whole item in an `<a>`: links inside it would be nested links, which HTML does not allow.
+- Recipe: `recipes/collection-list/whole-item-link.html`; example `pages/whole-item-link.html` in the HTML examples
+  app, with `e2e/whole-item-link.spec.ts`. Source: DHCW's session row (`nhsw-session-row`), whose title stretches
+  only when the row has no location link; here it stretches in both cases.
+
 ### Several wheels pattern
 
 A composition, not a component: one value asked for in parts, such as a time, with one `WheelPicker` per part inside a

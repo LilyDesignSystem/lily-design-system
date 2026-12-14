@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Whole-item link — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <!-- The adopter's own mark. This one is a fictional organisation, drawn inline. -->
+      <a
+        href="index.html"
+        data-lily-logo
+      >
+        <svg
+          role="img"
+          aria-label="Example Organisation"
+          viewBox="0 0 160 40"
+          width="160"
+          height="40"
+        >
+          <rect
+            width="40"
+            height="40"
+            rx="8"
+            fill="currentColor"
+          ></rect>
+          <text
+            x="50"
+            y="27"
+            font-size="20"
+            font-family="system-ui, sans-serif"
+            fill="currentColor"
+          >
+            Example Org
+          </text>
+        </svg>
+      </a>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="logo-slot.html"
+              aria-current="page"
+              >Logo slot</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <h1>Whole-item link</h1>
+      <p>
+        Each item's heading link carries data-lily-item-link, so the whole item is its target and
+        the item shows its focus ring. The series and location links inside the first item keep
+        their own targets. Recipe: recipes/collection-list/whole-item-link.html.
+      </p>
+      <h2>Sessions on 15 December</h2>
+      <ul class="collection-list">
+        <li class="collection-list-item">
+          <h3>
+            <a
+              href="#session-morning"
+              data-lily-item-link
+              >Children's routine immunisations, morning</a
+            >
+          </h3>
+          <p>
+            8am to 5pm.
+            <a href="#series">Recurring session</a>
+          </p>
+          <p>
+            Diphtheria, tetanus, pertussis, polio, Hib and hepatitis B; pneumococcal; rotavirus.
+          </p>
+          <p><a href="#four-elms">Four Elms Medical Centre</a></p>
+          <p>
+            <strong class="tag">To do: 21 of 87</strong>
+            <strong class="tag">Free: 11</strong>
+          </p>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 6l6 6-6 6"></path>
+          </svg>
+        </li>
+        <li class="collection-list-item">
+          <h3>
+            <a
+              href="#session-afternoon"
+              data-lily-item-link
+              >Flu vaccinations, afternoon</a
+            >
+          </h3>
+          <p>1pm to 4pm.</p>
+          <p>
+            <strong class="tag">To do: 40 of 40</strong>
+          </p>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M9 6l6 6-6 6"></path>
+          </svg>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

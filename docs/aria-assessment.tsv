@@ -86,7 +86,7 @@ code	automated evidence complete	no	no	no	no	1	8	no	-
 code-block	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
 collapsible	key evidence incomplete	no	yes	no	no	2	8	no	-
 collection-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
-collection-list-item	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
+collection-list-item	ARIA evidence incomplete	no	no	no	yes	1	6	yes	-
 color-input	ARIA evidence incomplete	no	no	no	yes	8	3	no	-
 color-radio-group	automated evidence complete	no	yes	yes	yes	8	8	no	-
 color-radio-input	automated evidence complete	no	yes	yes	yes	8	8	no	-

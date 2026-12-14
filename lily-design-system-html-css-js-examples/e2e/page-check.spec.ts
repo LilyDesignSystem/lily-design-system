@@ -18,6 +18,7 @@ const COMPOSED = [
     "/logo-slot.html",
     "/filter.html",
     "/whole-card-link.html",
+    "/whole-item-link.html",
     "/navigation-and-menus.html",
     "/page-layout.html",
     "/funding.html",

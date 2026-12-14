@@ -5225,6 +5225,41 @@
 }
 
 /* ============================================================================
+ * Whole-item link — shared verbatim by all themes (tasks.md P83-T1).
+ *
+ * One link, in a list item, makes the whole item its target: the link carries
+ * data-lily-item-link and its ::after covers the <li>. Other links, buttons
+ * and fields inside the item stay above it and keep their own targets. The
+ * item draws the link's focus ring, because the link's own outline would
+ * surround only its text. An item that holds a nested list with its own item
+ * links is left alone, so each nested item stays its own target. Recipe:
+ * recipes/collection-list/whole-item-link.html.
+ * ========================================================================== */
+
+@layer lily {
+    :where(li:has([data-lily-item-link]):not(:has(li [data-lily-item-link]))) {
+        position: relative;
+    }
+
+    :where([data-lily-item-link])::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    :where(li:has([data-lily-item-link]):not(:has(li [data-lily-item-link])))
+        :where(a, button, input, select, textarea, summary, [tabindex]):not([data-lily-item-link]) {
+        position: relative;
+        z-index: 1;
+    }
+
+    :where(li:has([data-lily-item-link]:focus-visible):not(:has(li [data-lily-item-link]))) {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+    }
+}
+
+/* ============================================================================
  * Nest navigation — shared verbatim by all themes (tasks.md P66-T3).
  *
  * One level of a hierarchy at a time. The component hides the other levels and

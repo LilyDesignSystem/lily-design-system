@@ -120,6 +120,7 @@ const composedPages = [
     "/logo-slot.html",
     "/filter.html",
     "/whole-card-link.html",
+    "/whole-item-link.html",
     "/file-upload-form.html",
     "/navigation-and-menus.html",
     "/page-layout.html",

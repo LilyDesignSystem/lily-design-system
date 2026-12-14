@@ -40,5 +40,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/tag/",
   "markdown": "https://lilydesignsystem.com/components/tag.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tag/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tag/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Collection list: each item as one link",
+      "path": "recipes/collection-list/whole-item-link.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html"
+    }
+  ]
 }

@@ -4411,3 +4411,17 @@ is GPL-3.0-or-later, so no code, theme values or names are copied.
       `label`, joined by the consumer's "or") in `components/kbd-shortcut` (index.md, and a Key Behaviors line in AGENTS.md)
       and in the Svelte, React, Solid, Vue, Angular, Blazor, Web Components, Nunjucks and HTML docs, each in its own syntax.
       Alpine's doc is generated from the HTML snippet with no prose section, so the HTML doc covers its markup.
+
+## Phase 83 — Lessons from the DHCW session row (2026-12-14)
+
+- [x] **P83-T1 Whole-item link pattern.** DHCW's session row (`nhsw-session-row`) is a list row that is a link as a whole,
+      with a time, a recurring link, a location link, status tags and a chevron. Make it a pattern beside the whole-card
+      link: one link in a list item, marked `data-lily-item-link`, whose `::after` covers the `<li>`; other links stay
+      above it; the item draws the focus ring. Verify: an e2e spec hits the item's text, tags and chevron as the item
+      link and the other links as themselves, and finds the ring round the item, in three engines.
+      Done 2026-12-14: a "Whole-item link" section shared verbatim by all 67 themes and pinned by `bin/check-theme`;
+      `recipes/collection-list/whole-item-link.html`; the "Whole-item link pattern" in `AGENTS/components.md`;
+      `pages/whole-item-link.html` with `e2e/whole-item-link.spec.ts` in the HTML examples app (4 checks, 12 runs in
+      Chromium, Firefox and WebKit pass; without the theme section, the hit and focus checks fail); a row on the DHCW
+      migration page and in the DHCW lessons' catalog gaps. Unlike DHCW's macro, the row stays clickable when it has a
+      location link. An item holding a nested list with item links of its own is not stretched.

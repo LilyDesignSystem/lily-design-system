@@ -217,6 +217,7 @@ Where DHCW has something Lily does not (and where Lily's version should adopt a 
 | Mobile bottom navigation            | `tab-bar`                           | Pattern on `tab-bar` and `navigation-menu`; carries item 5.                                    |
 | Dashboard page templates (left nav) | `grail-layout`, `sidebar`           | A composed page demo for staff pages; DHCW also splits public pages (top nav) from staff ones. |
 | Phase banner, notification banners  | `phase-banner`, `notification`      | Already present; compare behaviour when a notification-banner topic is next opened.            |
+| Session row                         | `collection-list`                   | A pattern, not a component: the whole-item link (P83-T1, 2026-12-14).                          |
 
 ## Not adopted
 

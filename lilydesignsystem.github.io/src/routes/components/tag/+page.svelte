@@ -97,5 +97,9 @@
       <li><code>children</code>: slot (required) -- the tag's visible content (text, etc.)</li>
       <li><code>...restProps</code>: any -- additional HTML attributes spread onto the <code>&lt;span&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html">Collection list: each item as one link</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

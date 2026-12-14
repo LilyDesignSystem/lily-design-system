@@ -168,6 +168,78 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
 </fieldset>
 ```
 
+## Collection list: each item as one link
+
+Uses [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [tag](https://lilydesignsystem.com/components/tag/). Tags: list, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html).
+
+```html
+<!-- One link per item, in its heading, carries data-lily-item-link: the theme's shared "Whole-item link" section
+     stretches its target over the <li> and draws the focus ring round the item. The link's text is the item's name,
+     so a screen reader hears one short link, not the whole row read as a link. Anything else interactive in the
+     item, such as the series and location links here, stays above it and keeps its own target. The status tags are
+     text, not part of the link's name. The chevron is decoration (the link already says where it goes), so it is
+     aria-hidden; mirror it for right-to-left in your own CSS. A list, not a stack of divs, so a screen reader says
+     how many items there are. -->
+<ul class="collection-list">
+  <li class="collection-list-item">
+    <h3>
+      <a
+        href="/sessions/2026-12-15-morning"
+        data-lily-item-link
+        >Children's routine immunisations, morning</a
+      >
+    </h3>
+    <p>
+      8am to 5pm.
+      <a href="/series/childrens-routine-immunisations">Recurring session</a>
+    </p>
+    <p>Diphtheria, tetanus, pertussis, polio, Hib and hepatitis B; pneumococcal; rotavirus.</p>
+    <p><a href="/locations/four-elms">Four Elms Medical Centre</a></p>
+    <p>
+      <strong class="tag">To do: 21 of 87</strong>
+      <strong class="tag">Free: 11</strong>
+    </p>
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+  </li>
+  <li class="collection-list-item">
+    <h3>
+      <a
+        href="/sessions/2026-12-15-afternoon"
+        data-lily-item-link
+        >Flu vaccinations, afternoon</a
+      >
+    </h3>
+    <p>1pm to 4pm.</p>
+    <p>
+      <strong class="tag">To do: 40 of 40</strong>
+    </p>
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+  </li>
+</ul>
+```
+
 ## Command palette: a prefix chooses what is searched
 
 Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-palette, search, scope, prefix. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html).

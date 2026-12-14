@@ -181,6 +181,7 @@ SHARED_SECTIONS = (
     "Link colour",
     "Hero content",
     "Whole-card link",
+    "Whole-item link",
     "Nest navigation",
     "Rail navigation",
     "Quick exit",

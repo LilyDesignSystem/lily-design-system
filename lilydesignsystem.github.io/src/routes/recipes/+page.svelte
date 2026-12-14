@@ -184,6 +184,78 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="collection-list-whole-item-link">
+        <h2 id="collection-list-whole-item-link">Collection list: each item as one link</h2>
+        <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/tag/">tag</a>. Tags: list, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Collection list: each item as one link markup"><code>&lt;!-- One link per item, in its heading, carries data-lily-item-link: the theme&#x27;s shared &quot;Whole-item link&quot; section
+     stretches its target over the &lt;li&gt; and draws the focus ring round the item. The link&#x27;s text is the item&#x27;s name,
+     so a screen reader hears one short link, not the whole row read as a link. Anything else interactive in the
+     item, such as the series and location links here, stays above it and keeps its own target. The status tags are
+     text, not part of the link&#x27;s name. The chevron is decoration (the link already says where it goes), so it is
+     aria-hidden; mirror it for right-to-left in your own CSS. A list, not a stack of divs, so a screen reader says
+     how many items there are. --&gt;
+&lt;ul class=&quot;collection-list&quot;&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3&gt;
+      &lt;a
+        href=&quot;/sessions/2026-12-15-morning&quot;
+        data-lily-item-link
+        &gt;Children&#x27;s routine immunisations, morning&lt;/a
+      &gt;
+    &lt;/h3&gt;
+    &lt;p&gt;
+      8am to 5pm.
+      &lt;a href=&quot;/series/childrens-routine-immunisations&quot;&gt;Recurring session&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;p&gt;Diphtheria, tetanus, pertussis, polio, Hib and hepatitis B; pneumococcal; rotavirus.&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;/locations/four-elms&quot;&gt;Four Elms Medical Centre&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;
+      &lt;strong class=&quot;tag&quot;&gt;To do: 21 of 87&lt;/strong&gt;
+      &lt;strong class=&quot;tag&quot;&gt;Free: 11&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;svg
+      aria-hidden=&quot;true&quot;
+      focusable=&quot;false&quot;
+      viewBox=&quot;0 0 24 24&quot;
+      width=&quot;24&quot;
+      height=&quot;24&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;2&quot;
+    &gt;
+      &lt;path d=&quot;M9 6l6 6-6 6&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3&gt;
+      &lt;a
+        href=&quot;/sessions/2026-12-15-afternoon&quot;
+        data-lily-item-link
+        &gt;Flu vaccinations, afternoon&lt;/a
+      &gt;
+    &lt;/h3&gt;
+    &lt;p&gt;1pm to 4pm.&lt;/p&gt;
+    &lt;p&gt;
+      &lt;strong class=&quot;tag&quot;&gt;To do: 40 of 40&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;svg
+      aria-hidden=&quot;true&quot;
+      focusable=&quot;false&quot;
+      viewBox=&quot;0 0 24 24&quot;
+      width=&quot;24&quot;
+      height=&quot;24&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;2&quot;
+    &gt;
+      &lt;path d=&quot;M9 6l6 6-6 6&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="command-scoped-search">
         <h2 id="command-scoped-search">Command palette: a prefix chooses what is searched</h2>
         <p>Uses <a href="/components/command/">command</a>. Tags: command-palette, search, scope, prefix. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Source</a>.</p>
