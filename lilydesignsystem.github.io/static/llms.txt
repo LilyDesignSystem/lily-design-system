@@ -99,7 +99,7 @@ actually live.
   the canonical 674-component catalog (slug, PascalCase name, description).
 - [Canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system):
   268 `lily-design-system-*` subprojects (10 web headless libraries, 10 national
-  identifier add-ons, 9 web + 2 native example apps, 198 helper packages, 3
+  identifier add-ons, 9 web + 2 native example apps, 199 helper packages, 3
   native mobile libraries, 3 framework-neutral packages, and 35 Claude Skills),
   the `bin/` tooling, and full change history.
 

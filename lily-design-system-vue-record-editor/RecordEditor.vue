@@ -1,0 +1,368 @@
+<script setup lang="ts" generic="K extends string">
+// RecordEditor — the form body of a record editor: the fields of one record, a local draft, and a confirmation
+// that returns only what changed. It never reads or writes a data source.
+//
+// Props:
+//   draft — RecordDraft<K>, REQUIRED. From createRecordDraft(fields, values), made by the caller when the editor
+//     opens. Pass a new draft to start again; a refresh of the caller's data must not make a new one.
+//   label — string, REQUIRED. Accessible name of the <form>.
+//   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless the `actions` slot is given.
+//   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
+//     buttons are aria-disabled, not disabled), and sets aria-busy.
+//
+// Events:
+//   confirm — ({ kind: "done"; patch; base }). After a valid confirmation. An unchanged edit has an empty patch:
+//     stage nothing.
+//   invalid — ({ kind: "invalid"; first; errors }). After an invalid one; focus is already on the first invalid
+//     control.
+//   cancel — (). After Cancel; the draft is back to its opening values.
+//
+// Slots:
+//   custom — scoped, RecordEditorCustomField<K>. Draws `custom` and `list` fields (tags, an outline).
+//   actions — scoped, RecordEditorActions. Replaces the two default buttons.
+//   default — content after the fields, before the actions.
+//   Attributes (class, id, data-*) fall through onto the <form>.
+//
+// Exposed: focusField(key), focusFirst().
+//
+// Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
+// no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
+//
+// Accessibility: each control has a <label for>, its hint and error linked with aria-describedby, and aria-invalid
+// when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control,
+// which reads its error once.
+
+import { nextTick, ref, shallowRef, useId, useSlots, watchEffect } from "vue";
+import {
+    itemsOf,
+    valueOf,
+    type RecordDraft,
+    type RecordDraftResult,
+    type RecordDraftSnapshot,
+    type RecordEditorActions,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft";
+
+const props = withDefaults(
+    defineProps<{
+        draft: RecordDraft<K>;
+        label: string;
+        confirmLabel?: string;
+        cancelLabel?: string;
+        busy?: boolean;
+    }>(),
+    { confirmLabel: undefined, cancelLabel: undefined, busy: false },
+);
+
+const emit = defineEmits<{
+    confirm: [result: Extract<RecordDraftResult<K>, { kind: "done" }>];
+    invalid: [result: Extract<RecordDraftResult<K>, { kind: "invalid" }>];
+    cancel: [];
+}>();
+
+defineSlots<{
+    custom?(props: RecordEditorCustomField<K>): unknown;
+    actions?(props: RecordEditorActions): unknown;
+    default?(): unknown;
+}>();
+
+const slots = useSlots();
+const uid = useId();
+const form = ref<HTMLFormElement>();
+
+// A field drawn by the consumer needs the slot that draws it; rendering nothing would hide the field.
+watchEffect(() => {
+    const undrawn = props.draft.fields.find(
+        (field) => (field.kind === "custom" || field.kind === "list") && !slots.custom,
+    );
+    if (undrawn)
+        throw new Error(
+            `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no custom slot draws it`,
+        );
+    if (!slots.actions && (props.confirmLabel === undefined || props.cancelLabel === undefined))
+        throw new Error(
+            "RecordEditor: confirmLabel and cancelLabel are required without an actions slot",
+        );
+});
+
+// The draft is an external store: follow its snapshot, so the form shows draft.change() from anywhere and a new
+// draft prop starts over.
+const snap = shallowRef<RecordDraftSnapshot<K>>(props.draft.snapshot());
+watchEffect((onCleanup) => {
+    const draft = props.draft;
+    snap.value = draft.snapshot();
+    onCleanup(
+        draft.subscribe(() => {
+            snap.value = draft.snapshot();
+        }),
+    );
+});
+
+const idOf = (key: string) => `${uid}-${key}`;
+const describedBy = (field: RecordField<K>) =>
+    [
+        field.hint ? `${idOf(field.key)}-hint` : "",
+        snap.value.errors[field.key] ? `${idOf(field.key)}-error` : "",
+    ]
+        .filter(Boolean)
+        .join(" ") || undefined;
+const listed = (field: RecordField<K>, value: string) =>
+    value === "" || (field.options ?? []).some((option) => option.value === value);
+
+/** Moves focus to a field's control (the first checkbox of a set), after the next render. */
+async function focusField(key: K) {
+    await nextTick();
+    form.value?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
+}
+
+/** Moves focus to the first field that is not fixed, as after "Add and start another". */
+function focusFirst() {
+    const first = props.draft.fields.find((field) => field.kind !== "fixed");
+    if (first) void focusField(first.key);
+}
+
+defineExpose({ focusField, focusFirst });
+
+function confirm() {
+    if (props.busy) return;
+    const badInput: K[] = [];
+    for (const field of props.draft.fields) {
+        if (field.kind !== "date") continue;
+        const input = form.value?.querySelector<HTMLInputElement>(
+            `#${CSS.escape(idOf(field.key))}`,
+        );
+        if (input?.validity.badInput) badInput.push(field.key);
+    }
+    const result = props.draft.confirm({ badInput });
+    if (result.kind === "invalid") {
+        void focusField(result.first);
+        emit("invalid", result);
+    } else {
+        emit("confirm", result);
+    }
+}
+
+function cancel() {
+    if (props.busy) return;
+    props.draft.cancel();
+    emit("cancel");
+}
+
+function toggle(field: RecordField<K>, item: string, checked: boolean) {
+    const items = new Set(itemsOf(snap.value.draft[field.key]));
+    if (checked) items.add(item);
+    else items.delete(item);
+    // Keep the options' order, so the value is stable whatever order the boxes were ticked in.
+    const order = (field.options ?? []).map((option) => option.value);
+    props.draft.change(
+        field.key,
+        valueOf([...items].sort((a, b) => order.indexOf(a) - order.indexOf(b))),
+    );
+}
+
+// One object, so the slot's props keep their exact names (describedBy) whatever the template compiler does.
+const customField = (field: RecordField<K>): RecordEditorCustomField<K> => ({
+    field,
+    value: snap.value.draft[field.key],
+    change: (next: string) => props.draft.change(field.key, next),
+    id: idOf(field.key),
+    describedBy: describedBy(field),
+    invalid: Boolean(snap.value.errors[field.key]),
+    error: snap.value.errors[field.key],
+});
+
+const valueOfEvent = (event: Event) =>
+    (event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value;
+</script>
+
+<!-- RecordEditor.vue -->
+<template>
+    <form
+        ref="form"
+        class="record-editor"
+        :aria-label="label"
+        :aria-busy="busy ? 'true' : undefined"
+        novalidate
+        @submit.prevent="confirm"
+    >
+        <template
+            v-for="field in draft.fields"
+            :key="field.key"
+        >
+            <fieldset
+                v-if="field.kind === 'set'"
+                class="record-editor-field"
+                :data-key="field.key"
+                :data-kind="field.kind"
+                :data-invalid="snap.errors[field.key] ? '' : undefined"
+                :aria-describedby="describedBy(field)"
+            >
+                <legend class="record-editor-label">{{ field.label }}</legend>
+                <p
+                    v-if="field.hint"
+                    class="record-editor-hint"
+                    :id="`${idOf(field.key)}-hint`"
+                >
+                    {{ field.hint }}
+                </p>
+                <p
+                    v-if="snap.errors[field.key]"
+                    class="record-editor-error"
+                    :id="`${idOf(field.key)}-error`"
+                >
+                    {{ snap.errors[field.key] }}
+                </p>
+                <label
+                    v-for="(option, index) in field.options ?? []"
+                    :key="option.value"
+                    class="record-editor-option"
+                >
+                    <input
+                        type="checkbox"
+                        :id="index === 0 ? idOf(field.key) : undefined"
+                        :value="option.value"
+                        :checked="itemsOf(snap.draft[field.key]).includes(option.value)"
+                        :disabled="option.disabled"
+                        @change="
+                            toggle(field, option.value, ($event.target as HTMLInputElement).checked)
+                        "
+                    />
+                    {{ option.label }}
+                </label>
+            </fieldset>
+            <div
+                v-else
+                class="record-editor-field"
+                :data-key="field.key"
+                :data-kind="field.kind"
+                :data-invalid="snap.errors[field.key] ? '' : undefined"
+            >
+                <template v-if="field.kind === 'fixed'">
+                    <span
+                        class="record-editor-label"
+                        :id="`${idOf(field.key)}-label`"
+                        >{{ field.label }}</span
+                    >
+                    <span
+                        class="record-editor-fixed"
+                        :id="idOf(field.key)"
+                        :aria-labelledby="`${idOf(field.key)}-label ${idOf(field.key)}`"
+                        >{{ snap.draft[field.key] }}</span
+                    >
+                    <p
+                        v-if="field.hint"
+                        class="record-editor-hint"
+                        :id="`${idOf(field.key)}-hint`"
+                    >
+                        {{ field.hint }}
+                    </p>
+                </template>
+                <template v-else>
+                    <label
+                        class="record-editor-label"
+                        :for="idOf(field.key)"
+                        >{{ field.label }}</label
+                    >
+                    <p
+                        v-if="field.hint"
+                        class="record-editor-hint"
+                        :id="`${idOf(field.key)}-hint`"
+                    >
+                        {{ field.hint }}
+                    </p>
+                    <p
+                        v-if="snap.errors[field.key]"
+                        class="record-editor-error"
+                        :id="`${idOf(field.key)}-error`"
+                    >
+                        {{ snap.errors[field.key] }}
+                    </p>
+                    <input
+                        v-if="field.kind === 'text' || field.kind === 'date'"
+                        class="record-editor-input"
+                        :type="field.kind"
+                        :id="idOf(field.key)"
+                        :value="snap.draft[field.key]"
+                        :aria-describedby="describedBy(field)"
+                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                        v-bind="field.attributes"
+                        @input="draft.change(field.key, valueOfEvent($event))"
+                    />
+                    <textarea
+                        v-else-if="field.kind === 'paragraph'"
+                        class="record-editor-textarea"
+                        :id="idOf(field.key)"
+                        :value="snap.draft[field.key]"
+                        :aria-describedby="describedBy(field)"
+                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                        v-bind="field.attributes"
+                        @input="draft.change(field.key, valueOfEvent($event))"
+                    ></textarea>
+                    <select
+                        v-else-if="field.kind === 'choice'"
+                        class="record-editor-select"
+                        :id="idOf(field.key)"
+                        :value="snap.draft[field.key]"
+                        :aria-describedby="describedBy(field)"
+                        :aria-invalid="snap.errors[field.key] ? 'true' : undefined"
+                        v-bind="field.attributes"
+                        @change="draft.change(field.key, valueOfEvent($event))"
+                    >
+                        <option
+                            v-if="!listed(field, snap.draft[field.key])"
+                            :value="snap.draft[field.key]"
+                            data-unlisted=""
+                        >
+                            {{
+                                field.unlistedLabel?.(snap.draft[field.key]) ??
+                                snap.draft[field.key]
+                            }}
+                        </option>
+                        <option
+                            v-for="option in field.options ?? []"
+                            :key="option.value"
+                            :value="option.value"
+                            :disabled="option.disabled"
+                        >
+                            {{ option.label }}
+                        </option>
+                    </select>
+                    <slot
+                        v-else
+                        name="custom"
+                        v-bind="customField(field)"
+                    />
+                </template>
+            </div>
+        </template>
+        <slot />
+        <slot
+            v-if="$slots.actions"
+            name="actions"
+            :busy="busy"
+            :confirm="confirm"
+            :cancel="cancel"
+        />
+        <div
+            v-else
+            class="record-editor-actions"
+        >
+            <button
+                class="record-editor-confirm"
+                type="submit"
+                :aria-disabled="busy ? 'true' : undefined"
+            >
+                {{ confirmLabel }}
+            </button>
+            <button
+                class="record-editor-cancel"
+                type="button"
+                :aria-disabled="busy ? 'true' : undefined"
+                @click="cancel"
+            >
+                {{ cancelLabel }}
+            </button>
+        </div>
+    </form>
+</template>

@@ -126,7 +126,7 @@ committing.
   component class hook.
 - Component documentation per component (`components/{slug}/index.md`,
   `AGENTS.md`, `spec/index.md`).
-- Helper packages across ten frameworks (198 helper packages in all), one top-level subproject per
+- Helper packages across ten frameworks (199 helper packages in all), one top-level subproject per
   package (since 2026-10-10) — each of the nine full-helper frameworks shipping the
   `theme-picker`, `locale-picker`, `text-size-picker`, `motion-picker`,
   `share-picker`, `search-picker`, `link-picker`, `menu-picker`, `settings-picker`, `time-zone-picker`, `date-time-picker`, and `color-picker` helpers, plus `picker-bar`, `data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`, `markdown-editor`, `org-editor`, and `locale-translations` (Nunjucks adds `listbox-behavior`; Alpine ships six helpers).
@@ -155,7 +155,7 @@ achievable scope (Web Components, 639/674), 1 Alpine.js headless library
 (674/674 as markup snippets plus one plugin; added 2026-10-21), and since 2026-11-18 each headless library ships the
 486 core components while its 188 national personal identifier components are a separate add-on package (10
 `-headless-identifiers` subprojects; [spec/headless-identifiers](headless-identifiers/index.md)), 9 web example apps (Solid
-since 2026-11-18; plus Swift and .NET MAUI native example apps) and 198 helper packages, one top-level
+since 2026-11-18; plus Swift and .NET MAUI native example apps) and 199 helper packages, one top-level
 subproject each (the per-framework catalogs were dissolved into them 2026-10-10;
 `bin/list-helper-packages <framework>`). Packages publish from this
 monorepo; the per-subproject subtree mirrors were deleted 2026-10-10, and
@@ -170,7 +170,7 @@ multi-forge source hosting: [spec/architecture/](architecture/index.md).
   (Web Components mirrors 626 of it): unstyled, accessible, zero CSS.
 - **Examples** (9 web subprojects + 2 native mobile apps) — complete styled reference applications
   demonstrating every component with the NHS UK visual reference.
-- **Helpers** (198 helper packages) — opinionated packages,
+- **Helpers** (199 helper packages) — opinionated packages,
   each owning one complete interaction end to end: `theme-picker`,
   `locale-picker`, `text-size-picker`, `motion-picker`, `time-zone-picker` (icon button +
   APG listbox, own a user preference), `share-picker`, `search-picker`, `link-picker`, `menu-picker` and `settings-picker`
@@ -510,7 +510,7 @@ completed epochs:
 
 - **Catalog & infrastructure** — canonical list (674 components), CSS
   class-hook template, `bin/` toolchain, modular AGENTS docs, all 10
-  web headless libraries + 10 identifier add-ons + 9 web example apps + 198 helper packages.
+  web headless libraries + 10 identifier add-ons + 9 web example apps + 199 helper packages.
 - **Per-component docs** — all components carry `index.md` with
   When-to-Use / When-Not-to-Use guidance (NHS-researched where an NHS
   equivalent exists), plus canonical `AGENTS.md` metadata and a

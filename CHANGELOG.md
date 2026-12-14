@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- New helper: `@lilydesignsystem/vue-record-editor` (P84-T2), the Vue 3 port of `svelte-record-editor`: events, `v-model:open` and scoped slots, the same `shared/` draft.
 - New helper: `@lilydesignsystem/react-record-editor` (P84-T2), the React port of `svelte-record-editor`. `record-draft.ts` and its test moved to `shared/`, so both packages carry the same draft (`bin/sync-shared-modules`).
 - Breaking rename (P84-T4): `editable-form` is now `inline-edit-form` in all ten catalogs, with no alias (rename the old name in your code) and redirects from the old site pages. Escape that a nested widget already handled no longer cancels the form.
 - New helper: `@lilydesignsystem/svelte-record-editor` (P84-T1), the form and surface the Roadmaps staff editor specification proposes for Lily: `createRecordDraft`, a framework-free draft whose Done returns only what changed; `RecordEditor`, the form; `RecordEditorDialog`, a modal or side-panel dialog that requests closing and returns focus. Never reads or writes a data source. Svelte only for now.
