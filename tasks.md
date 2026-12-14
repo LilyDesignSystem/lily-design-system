@@ -19,19 +19,26 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
-## Work in progress handoff — 2026-12-10
+## Work in progress handoff — 2026-12-14
 
-Nothing is half-edited: every change is committed and pushed. A `/loop continue backlog` session was stopped here.
+Nothing is half-edited: every change is committed and pushed (`3c292216f` on all three remotes). A
+`/loop continue improving` session was stopped here.
 
-**Done since 2026-12-07** (see `git log`): P50-T31 and P50-T35 (both now closed), P50-T9, P50-T14, P50-T16, P71-T1 to
-T5, the shared kanban and gantt layout modules (P12-T11), and the first part of P50-T6 (ten clinical transitions run in
-Svelte, React, Vue, Solid and Web Components). **Check the CI runs for `ad51a0579` and earlier.**
+**Done since 2026-12-10** (see `git log`): P75-T1 (context-menu right-click in every library, React browser tests in
+Chromium, Firefox and WebKit), P78-T5 (card images on `/components` in all nine web example apps), 107 SvelteKit visual
+baselines re-taken after the P76-T1 theme changes, the docs site deployed (Pages repo `0d64bbad2`), and CI fixes.
 
-**Two sessions, one backlog.** On 2026-12-09 a second session redid P50-T35 from a stale checkout and threw it away. The
-main checkout's `main` was ~30 commits behind origin and held uncommitted dependency bumps (~420 `package.json` and
-`pnpm-lock.yaml` files, Playwright 1.65.2, Angular 22.3, and an icon navigation rail section in
-`components/navigation-menu/index.md`), whose owner is unknown. Before choosing a task, `git fetch`, read
-`origin/main:tasks.md`, and work in a worktree at `origin/main`.
+**Release in flight.** The real publish (target both, tag `next`) is run 49297320430 on `deb9cc9b5`, waiting for
+production approval: <https://github.com/LilyDesignSystem/lily-design-system/actions/runs/49297320430>. The first try,
+run 49246778098, published nothing: npm's `--tag next` reached the Svelte builds' `npx` as `npm_config_tag`, which
+installed svelte@next (5.0.0-next.272). `deb9cc9b5` strips it; `bin/publish-headless --dry-run --tag next` and
+`bin/publish-helpers --dry-run --tag next` pass. The stale 8 December run (48103588296) was cancelled. After the
+publish, check each package's `next` dist-tag, then do the deprecations below.
+
+**The network dropped several times on 2026-12-14**; a push or `gh run watch` that died then was retried, but confirm
+`git ls-remote` on all three remotes before assuming a push landed.
+
+**Carried from 2026-12-10** (check `git log` before starting; another session may have done them):
 
 **Next, for an agent:**
 
@@ -51,6 +58,8 @@ main checkout's `main` was ~30 commits behind origin and held uncommitted depend
   Check `npm view {package} dist-tags` first.
 - **Decide** whether to split the Svelte data grid's template into sub-components (the rest of P12-T11).
 - The tasks marked as needing a person or a release stay as they are (P44-T2, P48-T14b, P66-T3, P67-T7, P68-T2).
+
+**Backlog noted this session:** P77-T2 (sortable label-pack section), P78-T4, P78-T7.
 
 ## Archived phases
 
