@@ -5,6 +5,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 anything that can change how an existing page lays out. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
+## 0.13.0 — 2026-12-14 (published under `next`)
+
+- **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system.css`, "NHS Wales (DHCW)": the DHCW Design System (dhcw-design-system 1.8.0) token for token, with warning #FFEB3B on #FFF9C4, focus text #212B32, info #004281, primary hover #32598A, and Roboto. DHCW's placeholder dark palette is not adopted. 66 themes.
+- Includes everything listed under 0.12.0, which was not published on its own.
+
 ## 0.12.0 — 2026-12-10 (published under `next`)
 
 - **Fixed:** a field's border was below the 3:1 that WCAG 1.4.11 asks of a control's boundary in 60 of the 65 themes (2.37:1 in `light`). `--lily-border-strong` is now the content colour at 60%, not 40%, in every theme; `bin/check-theme --contrast --gate` checks it for `light` and `dark` (tasks.md P76-T1). Every bordered field looks a little darker.

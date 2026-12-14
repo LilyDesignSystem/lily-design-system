@@ -13,6 +13,10 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## 0.6.0 — 2026-12-14
+
+- **Added:** the default `themes` list has 66 entries: it gains "NHS Wales (DHCW)" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, sorted with the rest by the name shown. Its stylesheet is in `@lilydesignsystem/themes` 0.13.0. Pickers: `theme-picker`.
+
 ## 0.5.0 — 2026-11-24
 
 - **Behaviour change**, from `@lilydesignsystem/solid-theme-picker` 0.3.0: the theme cookie is off by default (tasks.md P41-T5c). Pass the cookie name through `themeProps` (for example `cookieName: "lily-theme"`) to keep it for a server-rendered page.
