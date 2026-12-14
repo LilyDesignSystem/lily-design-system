@@ -104,6 +104,7 @@
       links: [
         { href: '/compare/', label: 'Comparisons with other design systems' },
         { href: '/migrating/from-bootstrap/', label: 'Migrating from Bootstrap' },
+        { href: '/en-gb/migrating/dhcw-design-system/', label: 'Migrating from the DHCW Design System' },
         { href: '/skills/', label: 'Agent skills' },
         { href: '/lily-figma/', label: 'Lily in Figma' },
         { href: '/lily-claude-design/', label: 'Lily in Claude Design' },

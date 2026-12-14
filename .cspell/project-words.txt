@@ -2,6 +2,8 @@
 # Regenerate candidates with: npx cspell --words-only <paths> | sort -u
 # then re-categorise by hand -- do not bulk-append unreviewed output.
 # Coined or technical English (not in general dictionaries)
+editability
+indegree
 MLKEM
 Temurin
 gpgsign
@@ -99,6 +101,8 @@ DSFR
 ELFA
 SGDS
 # Tools, platforms, and brand names
+inbn
+Melzer
 androidx
 kotlinx
 Robolectric

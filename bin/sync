@@ -103,6 +103,7 @@ same(top / "docs/faq/index.md", top / "lilydesignsystem.github.io/src/lib/conten
 same(top / "phi-attributes.tsv", top / "lily-design-system-web-components-headless/phi-attributes.tsv")
 same(top / "docs/best-practices/index.md", top / "lilydesignsystem.github.io/src/lib/content/best-practices.md")
 same(top / "docs/accessibility-recipes/index.md", top / "lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md")
+same(top / "locales/en-gb/migrating/dhcw-design-system/index.md", top / "lilydesignsystem.github.io/src/lib/content/migrating-dhcw-design-system.md")
 for name in NAMES:
     file = vendored / f"{name}.js"
     text = file.read_text(encoding="utf-8") if file.is_file() else ""
@@ -171,6 +172,8 @@ cp "$top/phi-attributes.tsv" "$top/lily-design-system-web-components-headless/ph
 # And /best-practices and /accessibility-recipes, the adopters' guides (tasks.md P50-T16).
 cp "$top/docs/best-practices/index.md" "$top/lilydesignsystem.github.io/src/lib/content/best-practices.md"
 cp "$top/docs/accessibility-recipes/index.md" "$top/lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md"
+# And /en-gb/migrating/dhcw-design-system/, the DHCW class map (2026-12-14).
+cp "$top/locales/en-gb/migrating/dhcw-design-system/index.md" "$top/lilydesignsystem.github.io/src/lib/content/migrating-dhcw-design-system.md"
 
 # Preserve the docs site's standalone component documentation without allowing
 # its per-route hand-off copies to drift from the canonical component docs.

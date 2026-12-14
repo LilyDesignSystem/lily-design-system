@@ -247,6 +247,18 @@ output(
         fs.readFileSync(path.join(top, "docs/theme-contrast.md"), "utf8"),
 );
 
+// The DHCW migration page is canonical Markdown too; its repository-relative component links become site URLs.
+output(
+    "en-gb/migrating/dhcw-design-system.md",
+    "<!-- Copied by bin/generate-page-markdown from locales/en-gb/migrating/dhcw-design-system/index.md — do not edit. -->\n\n" +
+        fs
+            .readFileSync(
+                path.join(top, "locales/en-gb/migrating/dhcw-design-system/index.md"),
+                "utf8",
+            )
+            .replaceAll("](../../../../components/", `](${ORIGIN}/components/`),
+);
+
 function routesUnder(dir, prefix = "") {
     const found = [];
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
