@@ -100,6 +100,13 @@ for (const file of fs.readdirSync(componentsDir)) {
     }
 }
 
+// A publish with --tag next runs this build with npm_config_tag=next in its environment, and npx then installs every peer
+// it resolves at that tag: svelte@next is 5.0.0-next.272, a 2024 preview whose parser rejects today's components ("Attribute
+// shorthand cannot be empty"). The tag is for npm publish only, so the packager's npx never sees it (publish run
+// 49246778098, 2026-12-14).
+const npxEnv = { ...process.env };
+delete npxEnv.npm_config_tag;
+
 try {
     // TypeScript and svelte2tsx are pinned with the packager. Left to npx, svelte2tsx 0.7.64 (2026-12-01) accepts TypeScript 7
     // as its peer, npx installs the 7.1 dev build, and svelte2tsx's own emitDts then refuses it: the build failed in CI.
@@ -122,6 +129,7 @@ try {
         {
             cwd: root,
             stdio: "inherit",
+            env: npxEnv,
         },
     );
 } finally {
