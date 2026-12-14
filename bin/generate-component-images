@@ -204,6 +204,7 @@ const roots = opts.out.length
           "lily-design-system-solid-examples/public/assets/images/components",
           "lily-design-system-html-css-js-examples/assets/images/components",
           "lily-design-system-nunjucks-eleventy-examples/src/assets/images/components",
+          "lily-design-system-alpine-examples/assets/images/components",
       ].map((r) => path.join(top, r));
 
 // ------------------------------------------------------------------------------------------------------------

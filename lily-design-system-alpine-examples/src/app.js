@@ -41,7 +41,7 @@ Alpine.data("lilyComponentFilter", () => ({
         return terms.every((t) => folded.includes(t));
     },
     count() {
-        return [...document.querySelectorAll(".component-index li")].filter((li) =>
+        return [...document.querySelectorAll(".component-index-list > li")].filter((li) =>
             this.matches(li.dataset.text),
         ).length;
     },

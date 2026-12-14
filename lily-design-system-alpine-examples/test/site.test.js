@@ -34,7 +34,9 @@ describe("the three required routes", () => {
         const html = read("components/index.html");
         const all = catalog();
         expect(all).toHaveLength(components);
-        expect((html.match(/<li data-text=/g) ?? []).length).toBe(all.length);
+        expect((html.match(/<li class="component-index-list-item" data-text=/g) ?? []).length).toBe(
+            all.length,
+        );
         for (const c of all) expect(html).toContain(`href="/components/${c.slug}/"`);
         expect(html).toContain('type="search"');
         expect(html).toContain('role="status"');

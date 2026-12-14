@@ -117,7 +117,7 @@ function componentsIndex(components) {
     const items = components
         .map(
             (c) =>
-                `    <li data-text="${esc(`${c.name} ${c.description}`)}" x-show="matches($el.dataset.text)"><a href="/components/${c.slug}/">${esc(c.name)}</a> <span>${esc(c.description)}</span></li>`,
+                `    <li class="component-index-list-item" data-text="${esc(`${c.name} ${c.description}`)}" x-show="matches($el.dataset.text)"><img class="component-index-list-item-image" src="/assets/images/components/${c.slug}/${c.slug}@600x400.svg" alt="" width="600" height="400" loading="lazy" decoding="async"><a href="/components/${c.slug}/">${esc(c.name)}</a> <span class="component-index-list-item-description">${esc(c.description)}</span></li>`,
         )
         .join("\n");
     return shell({
@@ -128,7 +128,8 @@ function componentsIndex(components) {
   <label for="component-search">Search components</label>
   <input id="component-search" type="search" x-model="query" autocomplete="off">
   <p role="status" aria-live="polite"><span x-text="count()">${components.length}</span> of ${components.length} components</p>
-  <ul class="component-index">
+  <!-- Cards (tasks.md P78-T5): the image is decoration; the link names the card and its ::after covers it. -->
+  <ul class="component-index-list">
 ${items}
   </ul>
 </div>`,
