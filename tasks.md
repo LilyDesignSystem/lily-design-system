@@ -4523,7 +4523,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite
       checks each fail a test. `dismissible` also in Angular and Blazor (bin/check-port-logic), one test each.
 - [ ] P85-T20 Port P85-T19 to the other nine catalogs, and check each for the name-change defect; Playwright in three
-      engines for a recovery dialog above a form (native `showModal`), and the second-Escape rule.
+      engines for a recovery dialog above a form (native `showModal`), and the second-Escape rule. - [x] React (2026-12-15): focus kept in a dialog on top, `dismissible`, `label` optional with no empty
+      `aria-label`; no name-change defect (no `open` attribute rendered) and no late-close guard needed (React
+      detaches a deleted element's handlers; 7 regression tests keep it so). 10 tests; three bite checks fail.
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.

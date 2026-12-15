@@ -8,8 +8,11 @@
 // Props:
 //   className — string, optional. CSS class name.
 //   open — boolean, default false. Whether the dialog is visible; bindable.
-//   label — string, required. Accessible name for the dialog.
+//   label — string. Accessible name for the dialog. Required unless aria-labelledby names it from a visible
+//     heading inside it; an empty label renders no aria-label.
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
+//   dismissible — boolean, default true. When false, Escape and the native cancel request leave the dialog open,
+//     for a mandatory action; the caller closes it by setting open to false.
 //   children — ReactNode, required. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
@@ -89,7 +92,11 @@ export function useModalDialog(
                 if (typeof node.close === "function") node.close();
                 else node.removeAttribute("open");
             }
-            if (opener && opener !== document.body && opener.isConnected) opener.focus();
+            if (!opener || opener === document.body || !opener.isConnected) return;
+            // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
+            // above a form), closing the one beneath must leave focus where it is (tasks.md P85-T20).
+            const active = document.activeElement;
+            if (!active || active === document.body || node.contains(active)) opener.focus();
         };
     }, [ref, active, modal]);
 }
@@ -98,10 +105,12 @@ export interface DialogProps {
     className?: string;
     /** Whether the dialog is visible. Bindable. */
     open?: boolean;
-    /** Accessible name for the dialog. */
-    label: string;
+    /** Accessible name for the dialog. Required unless aria-labelledby names it. */
+    label?: string;
     /** Whether the dialog is modal. */
     modal?: boolean;
+    /** When false, Escape and the native cancel request do not close it. */
+    dismissible?: boolean;
     /** Dialog content. */
     children: React.ReactNode;
     /** Callback when open changes. */
@@ -114,6 +123,7 @@ export default function Dialog({
     open: openProp = false,
     label,
     modal = true,
+    dismissible = true,
     onChange,
     children,
     ...restProps
@@ -141,13 +151,13 @@ export default function Dialog({
             !popupTakesEscape(event.currentTarget)
         ) {
             event.preventDefault();
-            dismiss();
+            if (dismissible) dismiss();
         }
     }
 
     function handleCancel(event: React.SyntheticEvent) {
         event.preventDefault();
-        dismiss();
+        if (dismissible) dismiss();
     }
 
     return (
@@ -157,7 +167,7 @@ export default function Dialog({
                     ref={ref}
                     className={`dialog ${className}`}
                     tabIndex={-1}
-                    aria-label={label}
+                    aria-label={label || undefined}
                     aria-modal={modal || undefined}
                     onKeyDown={handleKeyDown}
                     onCancel={handleCancel}
