@@ -37,7 +37,7 @@
 
 - `label`: string (default: undefined) -- optional accessible label applied via `aria-label`
 - `urgent`: boolean (default: false) -- when true, uses `role="alert"` and `aria-live="assertive"` instead of `role="status"` and `aria-live="polite"`
-- `live`: `"polite"` | `"assertive"` | `"off"` (optional) -- overrides `aria-live`; without it, `urgent` decides (`"assertive"` when urgent, else `"polite"`)
+- `live`: `"polite"` | `"assertive"` | `"off"` (optional) -- overrides `aria-live`; without it, `urgent` decides (`"assertive"` when urgent, else `"polite"`). `null` (`"none"` in Web Components, Blazor and Nunjucks; leave `aria-live` out in HTML and Alpine.js) keeps the role and renders no `aria-live`, so a modal manager can hide the region (tasks.md P85-T5).
 - `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- the toast message content
 - `...restProps`: spread onto the `<div>` element

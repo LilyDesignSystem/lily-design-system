@@ -75,7 +75,7 @@ const props = withDefaults(
         /** ARIA role: "alert" for assertive, "status" for polite */
         role?: "alert" | "status";
         /** ARIA live region politeness override */
-        live?: "assertive" | "polite" | "off";
+        live?: "assertive" | "polite" | "off" | null;
         /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
         atomic?: boolean;
     }>(),
@@ -88,7 +88,12 @@ const props = withDefaults(
     },
 );
 
-const ariaLive = computed(() => props.live ?? (props.role === "alert" ? "assertive" : "polite"));
+// null keeps the role and leaves aria-live out, so a modal manager can hide the region (tasks.md P85-T5).
+const ariaLive = computed(() =>
+    props.live === null
+        ? undefined
+        : (props.live ?? (props.role === "alert" ? "assertive" : "polite")),
+);
 </script>
 
 <template>

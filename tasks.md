@@ -4489,10 +4489,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Today button); seven bite checks each fail a test. The other five editors pass the new custom-field arguments;
       their features follow in P85-T4.
 - [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
-- [ ] P85-T5 Live regions [11, 16, 20]: `Badge` `live` prop (`role="status"` only when live; done 2026-12-15 in all ten
-      catalogs, breaking, approved: a static badge has no role, or `role="img"` with a `label`; Apple's and Android's
-      Badge are still always live, a follow-up); no whitespace in an empty `Alert`, `Notification` or `Toast`; `live={null}` omits `aria-live` and
-      keeps the role. All catalogs.
+- [x] P85-T5 Live regions [11, 16, 20] (2026-12-15, all ten catalogs): `Badge` `live` prop (`role="status"` only when
+      live; breaking, approved: a static badge has no role, or `role="img"` with a `label`); no whitespace in an empty
+      `Alert` (only Svelte's had a space; `Notification` and `Toast` were already empty); `live={null}` keeps the role and
+      omits `aria-live` on `Alert`, `Notification` and `Toast` (`"none"` in Web Components, Blazor and Nunjucks, whose
+      attributes cannot be null). Follow-up: Apple's and Android's Badge are still always live.
 - [ ] P85-T6 Visible names [29, 34]: `label` optional on `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and
       `Table` when `aria-labelledby`, an associated `<label for>` or a `<caption>` names it. All catalogs.
 - [ ] P85-T7 Alert heading level and actions [21]; Collapsible summary snippet [27]; Expander mounted

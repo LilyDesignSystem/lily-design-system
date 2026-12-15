@@ -14,7 +14,7 @@
 {%- set p = params | default({}) -%}
 <div
   class="toast{% if p.classes %} {{ p.classes }}{% endif %}"
-  aria-live="{{ p.live | default('polite') }}"
+  {%- if p.live != 'none' %} aria-live="{{ p.live | default('polite') }}"{% endif %}
   {%- if p.atomic === true or p.atomic === false %} aria-atomic="{{ 'true' if p.atomic else 'false' }}"{% endif %}
   role="status"
   {%- if p.label %} aria-label="{{ p.label }}"{% endif %}

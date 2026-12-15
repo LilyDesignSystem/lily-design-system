@@ -5,7 +5,7 @@
     a status message for important information or feedback
 *@
 
-<div class="@($"alert {CssClass}".Trim())" data-type="@Type" aria-live="@(Live ?? (Role == "alert" ? "assertive" : "polite"))" aria-atomic="@(Atomic ? "true" : "false")" role="@Role" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading)) {<p><strong>@Heading</strong></p>}@ChildContent</div>
+<div class="@($"alert {CssClass}".Trim())" data-type="@Type" aria-live="@(Live == "none" ? null : Live ?? (Role == "alert" ? "assertive" : "polite"))" aria-atomic="@(Atomic ? "true" : "false")" role="@Role" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Heading)) {<p><strong>@Heading</strong></p>}@ChildContent</div>
 
 @code {
     /// <summary>aria-atomic: true (default) reads the whole region on a change; false reads only what changed.</summary>
@@ -16,6 +16,7 @@
     /// <summary>"alert" (interrupts) or "status" (polite).</summary>
     [Parameter] public string Role { get; set; } = "alert";
     /// <summary>aria-live, when it should differ from what Role implies.</summary>
+    /// <remarks>"none" keeps the role and renders no aria-live, so a modal manager can hide the region (tasks.md P85-T5).</remarks>
     [Parameter] public string? Live { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>"info", "success", "warning" or "error", as data-type for the consumer's styles.</summary>

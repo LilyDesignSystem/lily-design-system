@@ -55,7 +55,7 @@ import { attr } from "./attr";
 export interface ToastProps {
     class?: string;
     /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
-    live?: "assertive" | "polite" | "off";
+    live?: "assertive" | "polite" | "off" | null;
     /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
     atomic?: boolean;
     /** Optional accessible label. */
@@ -75,7 +75,9 @@ export default function Toast(props: ToastProps) {
             class={`toast ${p.class}`}
             role={p.urgent ? "alert" : "status"}
             aria-label={p.label}
-            aria-live={attr(p.live ?? (p.urgent ? "assertive" : "polite"))}
+            aria-live={attr(
+                p.live === null ? undefined : (p.live ?? (p.urgent ? "assertive" : "polite")),
+            )}
             aria-atomic={attr(p.atomic)}
             {...restProps}
         >

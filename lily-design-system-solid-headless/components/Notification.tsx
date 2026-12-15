@@ -58,7 +58,7 @@ import { attr } from "./attr";
 export interface NotificationProps {
     class?: string;
     /** aria-live override: "polite", "assertive" or "off"; without it, urgent decides. */
-    live?: "assertive" | "polite" | "off";
+    live?: "assertive" | "polite" | "off" | null;
     /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
     atomic?: boolean;
     label?: string;
@@ -75,7 +75,9 @@ export default function Notification(props: NotificationProps) {
             class={`notification ${p.class}`}
             role={p.urgent ? "alert" : "status"}
             aria-label={p.label}
-            aria-live={attr(p.live ?? (p.urgent ? "assertive" : "polite"))}
+            aria-live={attr(
+                p.live === null ? undefined : (p.live ?? (p.urgent ? "assertive" : "polite")),
+            )}
             aria-atomic={attr(p.atomic)}
             {...restProps}
         >

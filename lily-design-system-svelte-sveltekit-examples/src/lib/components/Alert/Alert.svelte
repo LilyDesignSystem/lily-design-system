@@ -83,7 +83,7 @@
         /** ARIA role: "alert" for assertive, "status" for polite */
         role?: "alert" | "status";
         /** ARIA live region politeness override */
-        live?: "assertive" | "polite" | "off";
+        live?: "assertive" | "polite" | "off" | null;
         /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
         atomic?: boolean;
         /** The alert content */
@@ -92,7 +92,12 @@
     } = $props();
 
     // Default aria-live based on role if not explicitly set
-    let ariaLive = $derived(live ?? (role === "alert" ? "assertive" : "polite"));
+    // The markup has no whitespace between the heading and the children: an empty alert stays empty, so a note added
+    // later is announced (tasks.md P85-T5).
+    // null keeps the role and leaves aria-live out, so a modal manager can hide the region (tasks.md P85-T5).
+    let ariaLive = $derived(
+        live === null ? undefined : (live ?? (role === "alert" ? "assertive" : "polite")),
+    );
 </script>
 
 <!-- Alert.svelte -->
@@ -104,8 +109,5 @@
     data-type={type}
     {...restProps}
 >
-    {#if heading}
-        <p><strong>{heading}</strong></p>
-    {/if}
-    {@render children?.()}
+    {#if heading}<p><strong>{heading}</strong></p>{/if}{@render children?.()}
 </div>

@@ -5,12 +5,13 @@
     a brief auto-dismissing notification message
 *@
 
-<div class="@($"toast {CssClass}".Trim())" aria-live="@(Live ?? (Urgent ? "assertive" : "polite"))" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" role="@(Urgent ? "alert" : "status")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"toast {CssClass}".Trim())" aria-live="@(Live == "none" ? null : Live ?? (Urgent ? "assertive" : "polite"))" aria-atomic="@(Atomic is null ? null : Atomic.Value ? "true" : "false")" role="@(Urgent ? "alert" : "status")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     /// <summary>aria-atomic: true reads the whole region on a change, false only what changed; null leaves it out.</summary>
     [Parameter] public bool? Atomic { get; set; }
     /// <summary>aria-live override: polite, assertive or off; without it, Urgent decides.</summary>
+    /// <remarks>"none" keeps the role and renders no aria-live, so a modal manager can hide the region (tasks.md P85-T5).</remarks>
     [Parameter] public string? Live { get; set; }
     [Parameter] public string Label { get; set; } = "";
     /// <summary>An alert, which interrupts, instead of a status.</summary>

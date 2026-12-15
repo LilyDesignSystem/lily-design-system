@@ -96,7 +96,7 @@
       <li><code>type</code>: "info" | "success" | "warning" | "error" (default: "info") -- severity type</li>
       <li><code>heading</code>: string (optional) -- heading text for the alert</li>
       <li><code>role</code>: "alert" | "status" (default: "alert") -- ARIA role</li>
-      <li><code>live</code>: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness</li>
+      <li><code>live</code>: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness. <code>null</code> (<code>"none"</code> in Web Components, Blazor and Nunjucks; leave <code>aria-live</code> out in HTML and Alpine.js) keeps the role and renders no <code>aria-live</code>, so a modal manager can hide the region (tasks.md P85-T5). An empty alert has no text at all, not even whitespace, so a note added later is announced.</li>
       <li><code>atomic</code>: boolean (default: <code>true</code>) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed</li>
       <li><code>children</code>: slot (required) -- the alert content</li>
       <li><code>...restProps</code>: Any additional HTML attributes spread onto the <code>&lt;div&gt;</code></li>

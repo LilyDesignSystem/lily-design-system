@@ -97,7 +97,7 @@
     <ul>
       <li><code>label</code>: string (optional) -- accessible name for the notification region via <code>aria-label</code></li>
       <li><code>urgent</code>: boolean (default: false) -- when true, uses <code>role="alert"</code> and <code>aria-live="assertive"</code> instead of <code>role="status"</code> and <code>aria-live="polite"</code></li>
-      <li><code>live</code>: <code>"polite"</code> | <code>"assertive"</code> | <code>"off"</code> (optional) -- overrides <code>aria-live</code>; without it, <code>urgent</code> decides (<code>"assertive"</code> when urgent, else <code>"polite"</code>)</li>
+      <li><code>live</code>: <code>"polite"</code> | <code>"assertive"</code> | <code>"off"</code> (optional) -- overrides <code>aria-live</code>; without it, <code>urgent</code> decides (<code>"assertive"</code> when urgent, else <code>"polite"</code>). <code>null</code> (<code>"none"</code> in Web Components, Blazor and Nunjucks; leave <code>aria-live</code> out in HTML and Alpine.js) keeps the role and renders no <code>aria-live</code>, so a modal manager can hide the region (tasks.md P85-T5).</li>
       <li><code>atomic</code>: boolean (optional) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed; left out by default</li>
       <li><code>children</code>: slot (required) -- the notification message content</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>

@@ -72,11 +72,17 @@ export function applyLiveRegion(
     fallback: string,
     atomicFallback: string | null = null,
 ): void {
-    // Like a native enumerated attribute, a value that is not one of the three keeps the default.
+    // Like a native enumerated attribute, a value that is not one of the three keeps the default. "none" keeps the
+    // role and leaves aria-live out, so a modal manager can hide the region (tasks.md P85-T5).
     const live = host.getAttribute("live");
-    el.setAttribute(
+    setOrRemove(
+        el,
         "aria-live",
-        live === "polite" || live === "assertive" || live === "off" ? live : fallback,
+        live === "none"
+            ? null
+            : live === "polite" || live === "assertive" || live === "off"
+              ? live
+              : fallback,
     );
     const atomic = host.getAttribute("atomic");
     setOrRemove(

@@ -76,7 +76,7 @@ export interface AlertProps {
     /** ARIA role: "alert" for assertive, "status" for polite */
     role?: "alert" | "status";
     /** ARIA live region politeness override */
-    live?: "assertive" | "polite" | "off";
+    live?: "assertive" | "polite" | "off" | null;
     /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
     atomic?: boolean;
     /** The alert content */
@@ -90,7 +90,9 @@ export default function Alert(props: AlertProps) {
         props,
     );
     const restProps = omit(p, "class", "atomic", "type", "heading", "role", "live", "children");
-    const ariaLive = () => p.live ?? (p.role === "alert" ? "assertive" : "polite");
+    // null keeps the role and leaves aria-live out, so a modal manager can hide the region (tasks.md P85-T5).
+    const ariaLive = () =>
+        p.live === null ? undefined : (p.live ?? (p.role === "alert" ? "assertive" : "polite"));
 
     return (
         <div
