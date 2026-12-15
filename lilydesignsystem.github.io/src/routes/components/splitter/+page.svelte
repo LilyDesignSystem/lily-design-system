@@ -97,11 +97,14 @@
       <li>Home: Moves to the minimum position</li>
       <li>End: Moves to the maximum position</li>
       <li>Enter: Collapses to the minimum, and restores</li>
+      <li>Arrow keys for the orientation: move by <code>step</code>; Shift moves ten steps</li>
     </ul>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible label for the splitter, applied via <code>aria-label</code></li>
       <li><code>orientation</code>: <code>"horizontal" | "vertical"</code> (default: <code>"vertical"</code>) -- the orientation of the split direction</li>
+      <li><code>step</code>: number (default: 1) -- how far one arrow press moves it; read when the keys attach (<code>step</code> attribute in Web Components, <code>data-step</code> in HTML and Nunjucks, <code>Step</code> in Blazor). A step that is not a positive number is an error</li>
+      <li><code>onCommit</code>: (value) =&gt; void (optional) -- the settled value, after a moving key press or at the end of a drag (tasks.md P85-T9)</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
     </ul>
 </section>

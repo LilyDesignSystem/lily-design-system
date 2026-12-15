@@ -63,8 +63,15 @@ export interface SplitterProps {
     min?: number;
     /** Largest position. */
     max?: number;
+    /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
+    step?: number;
     /** Called with each new position. */
     onChange?: (value: number) => void;
+    /**
+     * Called with the settled position: once per key press that moves it, once at the end of a pointer drag
+     * (pointerup, pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
+     */
+    onCommit?: (value: number) => void;
     [key: string]: unknown;
 }
 
@@ -75,16 +82,25 @@ export default function Splitter({
     value = 50,
     min = 0,
     max = 100,
+    step = 1,
     onChange = undefined,
+    onCommit = undefined,
     ...restProps
 }: SplitterProps) {
     warnMissingName("Splitter", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const separator = useRef<HTMLDivElement>(null);
     const latest = useRef(onChange);
     latest.current = onChange;
+    const latestCommit = useRef(onCommit);
+    latestCommit.current = onCommit;
     useEffect(
-        () => attachSplitter(separator.current!, { onChange: (next) => latest.current?.(next) }),
-        [],
+        () =>
+            attachSplitter(separator.current!, {
+                step,
+                onChange: (next) => latest.current?.(next),
+                onCommit: (next) => latestCommit.current?.(next),
+            }),
+        [step],
     );
 
     return (

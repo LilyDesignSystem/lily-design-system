@@ -7,6 +7,7 @@ import {
     inject,
     input,
     model,
+    output,
 } from "@angular/core";
 import { attachSplitter } from "./widget-keys";
 import { warnMissingName } from "./dev-warning";
@@ -42,11 +43,22 @@ export class Splitter implements OnInit {
     readonly value = model<number>(50);
     readonly min = input<number>(0);
     readonly max = input<number>(100);
+    /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
+    readonly step = input<number>(1);
+    /**
+     * The settled position: once per key press that moves it, once at the end of a pointer drag (pointerup,
+     * pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
+     */
+    readonly commit = output<number>();
 
     ngAfterViewInit(): void {
         const separator = this.keysHost.nativeElement.querySelector(".splitter");
         this.keysDestroy.onDestroy(
-            attachSplitter(separator, { onChange: (next) => this.value.set(next) }),
+            attachSplitter(separator, {
+                step: this.step(),
+                onChange: (next) => this.value.set(next),
+                onCommit: (next) => this.commit.emit(next),
+            }),
         );
     }
 

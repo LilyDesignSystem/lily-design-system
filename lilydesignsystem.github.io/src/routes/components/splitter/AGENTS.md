@@ -17,8 +17,9 @@
 - Sets `tabindex="0"` to make the separator keyboard-focusable
 - Includes `aria-orientation` to indicate whether the split is horizontal or vertical
 - Includes `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` for communicating the current split position as a percentage (default: 50, min: 0, max: 100)
-- Consumer should update `aria-valuenow` dynamically as the user drags the splitter
-- The keys are built in, from `shared/widget-keys.ts`. Dragging is the consumer's. Each change sets `--splitter-position` and reports the value; applying it to the panes is the consumer's CSS
+- The keys and a pointer drag are built in, from `shared/widget-keys.ts` (Alpine has its own, alike). Each change sets `--splitter-position` and reports the value; applying it to the panes is the consumer's CSS
+- Dragging (tasks.md P85-T9): pressing the main button on the separator focuses it and takes pointer capture; the position is the pointer's place across the separator's parent element, as a percentage, from the inline start (the right in right-to-left) for a vertical separator and from the top for a horizontal one, kept within `min` and `max`. The move, up, cancel and lost-capture listeners are on the separator and exist only while a drag is under way
+- The settled value (`onCommit`, the `commit` event in Vue and Angular, `OnCommit` in Blazor, `splitter-commit` in Web Components and HTML, `lily:commit` in Alpine): once per key press that moves it, and once at the end of a drag that moved it, whether it ends by pointerup, pointercancel or lost capture. Save the layout there, not on every change
 - Spreads `restProps` onto the div for consumer customization
 
 ## ARIA
@@ -37,11 +38,14 @@
 - Home: Moves to the minimum position
 - End: Moves to the maximum position
 - Enter: Collapses to the minimum, and restores
+- Arrow keys for the orientation: move by `step`; Shift moves ten steps
 
 ## Props
 
 - `label`: string (required) -- accessible label for the splitter, applied via `aria-label`
 - `orientation`: `"horizontal" | "vertical"` (default: `"vertical"`) -- the orientation of the split direction
+- `step`: number (default: 1) -- how far one arrow press moves it; read when the keys attach (`step` attribute in Web Components, `data-step` in HTML and Nunjucks, `Step` in Blazor). A step that is not a positive number is an error
+- `onCommit`: (value) => void (optional) -- the settled value, after a moving key press or at the end of a drag (tasks.md P85-T9)
 - `...restProps`: unknown -- additional attributes spread onto the `<div>` element
 
 ## Acceptance Criteria

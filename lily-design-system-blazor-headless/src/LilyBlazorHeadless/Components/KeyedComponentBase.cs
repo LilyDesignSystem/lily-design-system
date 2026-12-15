@@ -44,6 +44,10 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
     [JSInvokable]
     public Task OnKeyedChange(double value) => KeyedChange(value);
 
+    /// <summary>Called from JS: a splitter's value settled, after a moving key press or at the end of a drag.</summary>
+    [JSInvokable]
+    public Task OnKeyedCommit(double value) => KeyedCommit(value);
+
     /// <summary>Called from JS: the keys moved a crop rectangle.</summary>
     [JSInvokable]
     public Task OnKeyedCrop(CropRect crop) => KeyedCrop(crop);
@@ -62,6 +66,9 @@ public abstract class KeyedComponentBase : ComponentBase, IAsyncDisposable
 
     /// <summary>The keys changed a value; a derived component that holds one overrides this.</summary>
     protected virtual Task KeyedChange(double value) => Task.CompletedTask;
+
+    /// <summary>A value settled; a derived component that reports it overrides this.</summary>
+    protected virtual Task KeyedCommit(double value) => Task.CompletedTask;
 
     /// <summary>The keys moved a crop rectangle.</summary>
     protected virtual Task KeyedCrop(CropRect crop) => Task.CompletedTask;

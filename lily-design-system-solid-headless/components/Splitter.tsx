@@ -65,17 +65,24 @@ export interface SplitterProps {
     min?: number;
     /** Largest position. */
     max?: number;
+    /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
+    step?: number;
     /** Called with each new position. */
     onChange?: (value: number) => void;
+    /**
+     * Called with the settled position: once per key press that moves it, once at the end of a pointer drag
+     * (pointerup, pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
+     */
+    onCommit?: (value: number) => void;
     [key: string]: unknown;
 }
 
 export default function Splitter(props: SplitterProps) {
     const p = withDefaults(
-        { class: "" as const, orientation: "vertical" as const, value: 50, min: 0, max: 100 },
+        { class: "" as const, orientation: "vertical" as const, value: 50, min: 0, max: 100, step: 1 },
         props,
     );
-    const restProps = omit(p, "class", "label", "orientation", "value", "min", "max", "onChange");
+    const restProps = omit(p, "class", "label", "orientation", "value", "min", "max", "step", "onChange", "onCommit");
     warnMissingName("Splitter", p.label, p["aria-label"], p["aria-labelledby"]);
     const separator: { current: HTMLDivElement | null } = { current: null };
     // The latest props, read live: a Solid component body runs once.
@@ -86,7 +93,11 @@ export default function Splitter(props: SplitterProps) {
     };
     onSettled(() =>
         untrack(() =>
-            attachSplitter(separator.current!, { onChange: (next) => latest.current?.(next) }),
+            attachSplitter(separator.current!, {
+                step: p.step,
+                onChange: (next) => latest.current?.(next),
+                onCommit: (next) => p.onCommit?.(next),
+            }),
         ),
     );
 

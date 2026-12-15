@@ -2814,9 +2814,14 @@ export default function lily(Alpine) {
             step,
             set(next) {
                 next = Math.min(this.max, Math.max(this.min, next));
-                if (next === this.value) return;
+                if (next === this.value) return false;
                 this.value = next;
                 this.$dispatch("lily:change", { value: next });
+                return true;
+            },
+            // The settled value, once per key press that moves it and once at the end of a drag (tasks.md P85-T9).
+            commit() {
+                this.$dispatch("lily:commit", { value: this.value });
             },
             separator: {
                 role: "separator",
@@ -2842,8 +2847,6 @@ export default function lily(Alpine) {
                 "@keydown"(event) {
                     // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
                     if (event.altKey || event.ctrlKey || event.metaKey) return;
-                    // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
-                    if (event.altKey || event.ctrlKey || event.metaKey) return;
                     const sideBySide = this.orientation === "vertical";
                     const keys = sideBySide
                         ? ["ArrowLeft", "ArrowRight"]
@@ -2851,36 +2854,59 @@ export default function lily(Alpine) {
                     if (sideBySide && getComputedStyle(this.$el).direction === "rtl")
                         keys.reverse();
                     const big = event.shiftKey ? 10 : 1;
-                    if (event.key === keys[0]) this.set(this.value - this.step * big);
-                    else if (event.key === keys[1]) this.set(this.value + this.step * big);
-                    else if (event.key === "Home") this.set(this.min);
-                    else if (event.key === "End") this.set(this.max);
+                    let moved;
+                    if (event.key === keys[0]) moved = this.set(this.value - this.step * big);
+                    else if (event.key === keys[1]) moved = this.set(this.value + this.step * big);
+                    else if (event.key === "Home") moved = this.set(this.min);
+                    else if (event.key === "End") moved = this.set(this.max);
                     else if (event.key === "Enter") {
                         // Collapse to the minimum, and restore.
                         if (this.value > this.min) {
                             this.restore = this.value;
-                            this.set(this.min);
-                        } else this.set(this.restore ?? this.max);
+                            moved = this.set(this.min);
+                        } else moved = this.set(this.restore ?? this.max);
                     } else return;
                     event.preventDefault();
+                    if (moved) this.commit();
                 },
+                // Dragging (tasks.md P85-T9, as shared/widget-keys.ts): the pointer's place across the parent, as a
+                // percentage, from the inline start (right in right-to-left) or the top. The move, up, cancel and
+                // lost-capture listeners are on the separator, and only while the drag lasts; lily:commit fires once
+                // at its end when it moved.
                 "@pointerdown"(event) {
-                    const parent = this.$el.parentElement;
+                    if (event.button !== 0) return;
+                    const separator = this.$el;
+                    const parent = separator.parentElement;
                     const sideBySide = this.orientation === "vertical";
+                    const rtl = sideBySide && getComputedStyle(separator).direction === "rtl";
+                    const id = event.pointerId;
+                    let moved = false;
                     const move = (e) => {
+                        if (e.pointerId !== id || !parent) return;
                         const box = parent.getBoundingClientRect();
                         const size = sideBySide ? box.width : box.height;
                         if (!size) return;
-                        const at = sideBySide ? e.clientX - box.left : e.clientY - box.top;
-                        this.set(Math.round(this.min + (at / size) * (this.max - this.min)));
+                        const at = sideBySide
+                            ? rtl
+                                ? box.right - e.clientX
+                                : e.clientX - box.left
+                            : e.clientY - box.top;
+                        if (this.set(Math.round((at / size) * 100))) moved = true;
                     };
-                    const stop = () => {
-                        document.removeEventListener("pointermove", move);
-                        document.removeEventListener("pointerup", stop);
+                    const stop = (e) => {
+                        if (e.pointerId !== id) return;
+                        for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+                            separator.removeEventListener(type, stop);
+                        separator.removeEventListener("pointermove", move);
+                        if (separator.hasPointerCapture?.(id)) separator.releasePointerCapture(id);
+                        if (moved) this.commit();
                     };
                     event.preventDefault();
-                    document.addEventListener("pointermove", move);
-                    document.addEventListener("pointerup", stop);
+                    separator.focus();
+                    separator.setPointerCapture?.(id);
+                    separator.addEventListener("pointermove", move);
+                    for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+                        separator.addEventListener(type, stop);
                 },
             },
         }),

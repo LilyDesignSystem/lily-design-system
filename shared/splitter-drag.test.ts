@@ -1,0 +1,169 @@
+// @vitest-environment jsdom
+// Splitter dragging and the settled value (tasks.md P85-T9, finding 33 of the Roadmaps integration): a drag moves the
+// separator to the pointer's place across its parent, onCommit fires once when it ends (pointerup, pointercancel or lost
+// capture), a key press that moves it commits at once, and the drag listeners exist only while a drag is under way.
+import { afterEach, expect, test, vi } from "vitest";
+
+import { attachSplitter } from "./widget-keys";
+
+afterEach(() => {
+    document.body.innerHTML = "";
+});
+
+const PE = (globalThis.PointerEvent ?? MouseEvent) as typeof PointerEvent;
+function pointer(el: Element, type: string, init: PointerEventInit = {}): PointerEvent {
+    const event = new PE(type, { bubbles: true, cancelable: true, button: 0, ...init });
+    // jsdom's MouseEvent stand-in has no pointerId.
+    if (!("pointerId" in event) || (event as PointerEvent).pointerId === undefined)
+        Object.defineProperty(event, "pointerId", { value: init.pointerId ?? 0 });
+    el.dispatchEvent(event);
+    return event as PointerEvent;
+}
+
+function setup(
+    attrs = "",
+    parentAttrs = "",
+    box = { left: 100, top: 50, width: 200, height: 400 },
+) {
+    document.body.innerHTML = `<div id="p" ${parentAttrs}><div role="separator" tabindex="0" aria-valuenow="50" aria-valuemin="10" aria-valuemax="90" ${attrs}></div></div>`;
+    const parent = document.getElementById("p")!;
+    const separator = parent.firstElementChild as HTMLElement;
+    parent.getBoundingClientRect = () =>
+        ({ ...box, right: box.left + box.width, bottom: box.top + box.height }) as DOMRect;
+    const onChange = vi.fn();
+    const onCommit = vi.fn();
+    const commits: number[] = [];
+    separator.addEventListener("splitter-commit", (e) =>
+        commits.push((e as CustomEvent).detail.value),
+    );
+    const detach = attachSplitter(separator, { onChange, onCommit });
+    return { parent, separator, onChange, onCommit, commits, detach };
+}
+
+test("a drag follows the pointer across the parent and commits once on pointerup", () => {
+    const { separator, onChange, onCommit, commits } = setup();
+    const add = vi.spyOn(separator, "addEventListener");
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 150 });
+    expect(document.activeElement).toBe(separator);
+    expect(add.mock.calls.map((c) => c[0])).toEqual([
+        "pointermove",
+        "pointerup",
+        "pointercancel",
+        "lostpointercapture",
+    ]);
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 160 }); // 30%
+    pointer(separator, "pointermove", { pointerId: 2, clientX: 250 }); // another pointer: ignored
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 299 }); // 100%, held at the maximum 90
+    expect(onChange.mock.calls.map((c) => c[0])).toEqual([30, 90]);
+    expect(separator.getAttribute("aria-valuenow")).toBe("90");
+    pointer(separator, "pointerup", { pointerId: 2 }); // another pointer: the drag goes on
+    expect(onCommit).not.toHaveBeenCalled();
+    pointer(separator, "pointerup", { pointerId: 1 });
+    pointer(separator, "lostpointercapture", { pointerId: 1 }); // after the end: nothing
+    expect(onCommit.mock.calls).toEqual([[90]]);
+    expect(commits).toEqual([90]);
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 160 });
+    expect(onChange).toHaveBeenCalledTimes(2);
+});
+
+test("pointercancel and lost capture end a drag too, and a drag that moved nothing commits nothing", () => {
+    const { separator, onCommit } = setup();
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 200 }); // already at 50
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 200 });
+    pointer(separator, "pointercancel", { pointerId: 1 });
+    expect(onCommit).not.toHaveBeenCalled();
+    pointer(separator, "pointerdown", { pointerId: 3, clientX: 200 });
+    pointer(separator, "pointermove", { pointerId: 3, clientX: 140 }); // 20%
+    pointer(separator, "lostpointercapture", { pointerId: 3 });
+    expect(onCommit.mock.calls).toEqual([[20]]);
+});
+
+test("pointer capture is taken and given back where the element has it", () => {
+    const { separator } = setup();
+    const captured = new Set<number>();
+    separator.setPointerCapture = (id: number) => void captured.add(id);
+    separator.hasPointerCapture = (id: number) => captured.has(id);
+    separator.releasePointerCapture = (id: number) => void captured.delete(id);
+    pointer(separator, "pointerdown", { pointerId: 4, clientX: 200 });
+    expect(captured.has(4)).toBe(true);
+    pointer(separator, "pointerup", { pointerId: 4 });
+    expect(captured.size).toBe(0);
+    // Capture already lost (pointercancel after the browser took it): nothing to release.
+    pointer(separator, "pointerdown", { pointerId: 5, clientX: 200 });
+    captured.clear();
+    pointer(separator, "pointercancel", { pointerId: 5 });
+    expect(captured.size).toBe(0);
+});
+
+test("only the main button starts a drag, and a second press during a drag is ignored", () => {
+    const { separator, onChange } = setup();
+    pointer(separator, "pointerdown", { pointerId: 1, button: 2, clientX: 150 });
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 150 });
+    expect(onChange).not.toHaveBeenCalled();
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 150 });
+    pointer(separator, "pointerdown", { pointerId: 2, clientX: 150 });
+    pointer(separator, "pointermove", { pointerId: 2, clientX: 160 });
+    expect(onChange).not.toHaveBeenCalled();
+});
+
+test("a horizontal separator follows the pointer down the parent; right-to-left measures from the right", () => {
+    const horizontal = setup('aria-orientation="horizontal"');
+    pointer(horizontal.separator, "pointerdown", { pointerId: 1, clientY: 150 });
+    pointer(horizontal.separator, "pointermove", { pointerId: 1, clientY: 150 }); // 100 of 400 = 25%
+    expect(horizontal.onChange).toHaveBeenLastCalledWith(25);
+    horizontal.detach();
+
+    const rtl = setup("", 'dir="rtl"');
+    pointer(rtl.separator, "pointerdown", { pointerId: 1, clientX: 250 });
+    pointer(rtl.separator, "pointermove", { pointerId: 1, clientX: 250 }); // 50 from the right of 200 = 25%
+    expect(rtl.onChange).toHaveBeenLastCalledWith(25);
+});
+
+test("a parent with no size, or no parent, moves nothing", () => {
+    const flat = setup("", "", { left: 0, top: 0, width: 0, height: 0 });
+    pointer(flat.separator, "pointerdown", { pointerId: 1, clientX: 10 });
+    pointer(flat.separator, "pointermove", { pointerId: 1, clientX: 10 });
+    expect(flat.onChange).not.toHaveBeenCalled();
+    flat.detach();
+
+    const lone = document.createElement("div");
+    lone.setAttribute("aria-valuenow", "50");
+    const onChange = vi.fn();
+    attachSplitter(lone, { onChange });
+    pointer(lone, "pointerdown", { pointerId: 1, clientX: 10 });
+    pointer(lone, "pointermove", { pointerId: 1, clientX: 10 });
+    expect(onChange).not.toHaveBeenCalled();
+});
+
+test("a key press that moves the separator commits at once; one that moves nothing does not", () => {
+    const { separator, onCommit, commits } = setup();
+    separator.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", cancelable: true }));
+    expect(onCommit.mock.calls).toEqual([[51]]);
+    separator.dispatchEvent(new KeyboardEvent("keydown", { key: "End", cancelable: true }));
+    separator.dispatchEvent(new KeyboardEvent("keydown", { key: "End", cancelable: true })); // already there
+    expect(commits).toEqual([51, 90]);
+});
+
+test("detaching mid-drag removes every listener", () => {
+    const { separator, onChange, onCommit, detach } = setup();
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 150 });
+    detach();
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 160 });
+    pointer(separator, "pointerup", { pointerId: 1 });
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 150 });
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 170 });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onCommit).not.toHaveBeenCalled();
+});
+
+test("without callbacks a drag still moves the separator", () => {
+    document.body.innerHTML = '<div><div role="separator" aria-valuenow="50"></div></div>';
+    const separator = document.querySelector<HTMLElement>("[role=separator]")!;
+    separator.parentElement!.getBoundingClientRect = () =>
+        ({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100 }) as DOMRect;
+    attachSplitter(separator);
+    pointer(separator, "pointerdown", { pointerId: 1, clientX: 40 });
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 40 });
+    pointer(separator, "pointerup", { pointerId: 1 });
+    expect(separator.getAttribute("aria-valuenow")).toBe("40");
+});

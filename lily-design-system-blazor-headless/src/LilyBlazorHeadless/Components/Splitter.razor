@@ -4,8 +4,10 @@
 @*
     Splitter component
     a focusable separator between two regions. The keys are ActionBar.razor.js,
-    generated from shared/widget-keys.ts: the arrows for its orientation, Shift
-    for ten steps, Home, End, and Enter to collapse and restore.
+    generated from shared/widget-keys.ts: the arrows for its orientation (Step
+    each, Shift for ten), Home, End, Enter to collapse and restore, and a
+    pointer drag across the parent. OnCommit gets the settled value once per
+    moving key press and once at the end of a drag (tasks.md P85-T9).
 *@
 
 <div @ref="Root" class="@($"splitter {CssClass}".Trim())" role="separator" aria-label="@Label" aria-orientation="@Orientation" aria-valuenow="@Value" aria-valuemin="@Min" aria-valuemax="@Max" tabindex="0" @attributes="AdditionalAttributes"></div>
@@ -19,10 +21,18 @@
     [Parameter] public EventCallback<double> ValueChanged { get; set; }
     [Parameter] public double Min { get; set; }
     [Parameter] public double Max { get; set; } = 100;
+    /// <summary>How far one arrow press moves it; Shift moves ten. Read when the keys attach.</summary>
+    [Parameter] public double Step { get; set; } = 1;
+    /// <summary>The settled value: once per key press that moves it, once at the end of a drag. The place to save it.</summary>
+    [Parameter] public EventCallback<double> OnCommit { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     protected override string Kind => "splitter";
+
+    protected override object? KeyOptions => new { step = Step };
+
+    protected override Task KeyedCommit(double value) => OnCommit.InvokeAsync(value);
 
     protected override async Task KeyedChange(double value)
     {

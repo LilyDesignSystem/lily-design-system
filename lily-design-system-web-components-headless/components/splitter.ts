@@ -37,7 +37,13 @@ export class Splitter extends HTMLElement {
             this.setAttribute("aria-valuenow", this.getAttribute("value") ?? "50");
             this.setAttribute("aria-valuemin", this.getAttribute("min") ?? "0");
             this.setAttribute("aria-valuemax", this.getAttribute("max") ?? "100");
-            attachSplitter(this);
+            // step: how far one arrow press moves it, read when the keys attach. A moving key press and the end of a
+            // pointer drag dispatch "splitter-commit" with detail.value, the place to save the layout (tasks.md P85-T9).
+            const raw = this.getAttribute("step");
+            const step = raw === null ? undefined : Number(raw);
+            if (step !== undefined && !(step > 0))
+                throw new RangeError("lily-splitter: step must be a positive number");
+            attachSplitter(this, { step });
         }
         this.#sync();
     }

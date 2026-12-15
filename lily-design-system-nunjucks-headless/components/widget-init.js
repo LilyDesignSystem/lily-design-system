@@ -40,6 +40,17 @@ import {
 import { setupOverflowNavigation } from "./navigation-menu/overflow-navigation.js";
 import { initTreeList } from "./tree-list/tree.js";
 
+/** A splitter's data-step, how far one arrow press moves it (tasks.md P85-T9); a value that is not positive is an error. */
+function splitterStep(el) {
+    if (el.dataset.step === undefined) return undefined;
+    const step = Number(el.dataset.step);
+    if (!(step > 0))
+        throw new RangeError(
+            `splitter: data-step must be a positive number, not "${el.dataset.step}"`,
+        );
+    return step;
+}
+
 /** `open` alone renders a dialog that is not modal. With `modal` it is made modal here, which is what gives it its keys. */
 function showModal(dialog) {
     dialog.close();
@@ -63,7 +74,8 @@ export function autoInit(doc = document) {
         ...all(".task-bar", (el) => attachToolbar(el)),
         ...all(".tool-bar", (el) => attachToolbar(el)),
         ...all(".segment-group", attachRadioGroup),
-        ...all(".splitter", (el) => attachSplitter(el)),
+        // data-step: how far one arrow press moves it; "splitter-commit" reports the settled value (tasks.md P85-T9).
+        ...all(".splitter", (el) => attachSplitter(el, { step: splitterStep(el) })),
         ...all(".split-view", (el) => attachSplitView(el)),
         ...all(".cascader", (el) => attachTreePopup(el, { exclusive: true })),
         ...all(".tree-select", (el) => attachTreePopup(el)),

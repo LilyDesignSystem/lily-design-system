@@ -42,7 +42,8 @@ const sliderKeys = (slug, readout) => `
 const splitterTests = `
   const parent = () => el().parentElement;
   const rect = (width, height) => { parent().getBoundingClientRect = () => ({ left: 0, top: 0, width, height }); };
-  const fire = (type, init) => document.dispatchEvent(new MouseEvent(type, { bubbles: true, ...init }));
+  // The drag listeners are on the separator, which holds pointer capture, so the moves arrive there (tasks.md P85-T9).
+  const fire = (type, init) => el().dispatchEvent(new MouseEvent(type, { bubbles: true, ...init }));
   it("is a focusable separator reporting its position and orientation", async () => {
     await mount("splitter");
     expect(el().getAttribute("role")).toBe("separator");

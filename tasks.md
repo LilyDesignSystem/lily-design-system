@@ -4513,6 +4513,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       opening before. HTML tested in Chrome.
 - [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
       fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.
+      Splitter done 2026-12-15: Home, End and Enter were already in `shared/widget-keys.ts`; added a pointer drag
+      (capture; pointerup, pointercancel and lost capture end it; listeners only while dragging), `step` on every
+      component, and `onCommit` once per moving key press and once per drag. Alpine's own drag brought in line.
+      ClipboardCopyButton and TagInputDiv remain.
 - [ ] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded.
 - [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,

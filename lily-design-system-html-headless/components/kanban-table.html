@@ -251,18 +251,74 @@ function attachSplitter(separator             , options                  = {})  
     const step = options.step ?? 1;
     let restore                = null;
 
-    function set(value        )       {
+    /** Moves the separator; true when the value changed. */
+    function set(value        )          {
         const next = Math.min(
             number("aria-valuemax", 100),
             Math.max(number("aria-valuemin", 0), value),
         );
-        if (next === number("aria-valuenow", 50)) return;
+        if (next === number("aria-valuenow", 50)) return false;
         separator.setAttribute("aria-valuenow", String(next));
         separator.style.setProperty("--splitter-position", `${next}%`);
         options.onChange?.(next);
         separator.dispatchEvent(
             new CustomEvent("splitter-change", { bubbles: true, detail: { value: next } }),
         );
+        return true;
+    }
+
+    function commit()       {
+        const value = number("aria-valuenow", 50);
+        options.onCommit?.(value);
+        separator.dispatchEvent(
+            new CustomEvent("splitter-commit", { bubbles: true, detail: { value } }),
+        );
+    }
+
+    // Dragging (tasks.md P85-T9): the position is the pointer's place across the separator's parent, as a percentage,
+    // from the inline start (right in right-to-left) for a vertical separator and from the top for a horizontal one.
+    // The move, up, cancel and lost-capture listeners exist only while a drag is under way (unused means free).
+    let dragging                                        = null;
+    function position(event              )                {
+        const box = separator.parentElement?.getBoundingClientRect();
+        if (!box) return null;
+        const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
+        const size = vertical ? box.width : box.height;
+        if (!(size > 0)) return null;
+        const offset = vertical
+            ? isRtl(separator)
+                ? box.right - event.clientX
+                : event.clientX - box.left
+            : event.clientY - box.top;
+        return Math.round((offset / size) * 100);
+    }
+    function onPointermove(event              )       {
+        if (!dragging || event.pointerId !== dragging.id) return;
+        const value = position(event);
+        if (value !== null && set(value)) dragging.moved = true;
+    }
+    function endDrag(event              )       {
+        if (!dragging || event.pointerId !== dragging.id) return;
+        const moved = dragging.moved;
+        dragging = null;
+        separator.removeEventListener("pointermove", onPointermove);
+        separator.removeEventListener("pointerup", endDrag);
+        separator.removeEventListener("pointercancel", endDrag);
+        separator.removeEventListener("lostpointercapture", endDrag);
+        if (separator.hasPointerCapture?.(event.pointerId))
+            separator.releasePointerCapture(event.pointerId);
+        if (moved) commit();
+    }
+    function onPointerdown(event              )       {
+        if (dragging || event.button !== 0) return;
+        event.preventDefault();
+        separator.focus();
+        dragging = { id: event.pointerId, moved: false };
+        separator.setPointerCapture?.(event.pointerId);
+        separator.addEventListener("pointermove", onPointermove);
+        separator.addEventListener("pointerup", endDrag);
+        separator.addEventListener("pointercancel", endDrag);
+        separator.addEventListener("lostpointercapture", endDrag);
     }
 
     function onKeydown(event               )       {
@@ -274,21 +330,32 @@ function attachSplitter(separator             , options                  = {})  
         const now = number("aria-valuenow", 50);
         const min = number("aria-valuemin", 0);
         const stride = step * (event.shiftKey ? 10 : 1);
-        if (event.key === up) set(now + stride);
-        else if (event.key === down) set(now - stride);
-        else if (event.key === "Home") set(min);
-        else if (event.key === "End") set(number("aria-valuemax", 100));
+        let moved         ;
+        if (event.key === up) moved = set(now + stride);
+        else if (event.key === down) moved = set(now - stride);
+        else if (event.key === "Home") moved = set(min);
+        else if (event.key === "End") moved = set(number("aria-valuemax", 100));
         else if (event.key === "Enter") {
             if (now > min) {
                 restore = now;
-                set(min);
-            } else set(restore ?? number("aria-valuemax", 100));
+                moved = set(min);
+            } else moved = set(restore ?? number("aria-valuemax", 100));
         } else return;
         event.preventDefault();
+        if (moved) commit();
     }
 
     separator.addEventListener("keydown", onKeydown);
-    return () => separator.removeEventListener("keydown", onKeydown);
+    separator.addEventListener("pointerdown", onPointerdown);
+    return () => {
+        separator.removeEventListener("keydown", onKeydown);
+        separator.removeEventListener("pointerdown", onPointerdown);
+        separator.removeEventListener("pointermove", onPointermove);
+        separator.removeEventListener("pointerup", endDrag);
+        separator.removeEventListener("pointercancel", endDrag);
+        separator.removeEventListener("lostpointercapture", endDrag);
+        dragging = null;
+    };
 }
 
 function attachSplitView(root             , options                  = {})             {
@@ -813,6 +880,8 @@ function attach(
     const host = {
         onChange: (value         ) =>
             typeof value === "number" ? call("OnKeyedChange", value) : call("OnKeyedCrop", value),
+        // The settled value of a splitter (tasks.md P85-T9): once per moving key press, once at the end of a drag.
+        onCommit: (value        ) => call("OnKeyedCommit", value),
         onOpen: (open         ) => call("OnKeyedOpen", open),
         // The text after a mention trigger (tasks.md P49-T15): MentionsInput's OnQuery, so the consumer can filter.
         onQuery: (query        ) => call("OnKeyedQuery", query),

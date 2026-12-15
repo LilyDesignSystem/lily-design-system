@@ -10,6 +10,9 @@
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible label for the splitter via aria-label.
     //   orientation — "horizontal" | "vertical", default "vertical". The split direction.
+    //   step — number, default 1. How far one arrow press moves it; Shift moves ten.
+    //   onCommit — (value) => void, optional. The settled value: once per key press that moves it, and once at the end
+    //     of a pointer drag (pointerup, pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
     //   ...restProps — additional HTML attributes spread onto the <div>.
     //
     // Syntax:
@@ -58,7 +61,9 @@
         value = $bindable(50),
         min = 0,
         max = 100,
+        step = 1,
         onChange = undefined,
+        onCommit = undefined,
         ...restProps
     }: {
         /** Accessible label. */
@@ -71,8 +76,12 @@
         min?: number;
         /** Largest position. */
         max?: number;
+        /** How far one arrow press moves it; Shift moves ten. */
+        step?: number;
         /** Called with each new position. */
         onChange?: (value: number) => void;
+        /** Called with the settled position: once per moving key press, once at the end of a drag. */
+        onCommit?: (value: number) => void;
         [key: string]: unknown;
     } = $props();
 
@@ -84,10 +93,12 @@
 
     $effect(() =>
         attachSplitter(separator!, {
+            step,
             onChange(next) {
                 value = next;
                 onChange?.(next);
             },
+            onCommit: (next) => onCommit?.(next),
         }),
     );
 </script>

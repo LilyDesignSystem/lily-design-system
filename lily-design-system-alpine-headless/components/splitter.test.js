@@ -23,8 +23,9 @@ describe("Splitter", () => {
     const rect = (width, height) => {
         parent().getBoundingClientRect = () => ({ left: 0, top: 0, width, height });
     };
+    // The drag listeners are on the separator, which holds pointer capture, so the moves arrive there (tasks.md P85-T9).
     const fire = (type, init) =>
-        document.dispatchEvent(new MouseEvent(type, { bubbles: true, ...init }));
+        el().dispatchEvent(new MouseEvent(type, { bubbles: true, ...init }));
     it("is a focusable separator reporting its position and orientation", async () => {
         await mount("splitter");
         expect(el().getAttribute("role")).toBe("separator");

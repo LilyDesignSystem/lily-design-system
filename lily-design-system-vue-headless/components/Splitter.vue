@@ -61,13 +61,22 @@ const props = withDefaults(
         min?: number;
         /** Largest position. */
         max?: number;
+        /** How far one arrow press moves it; Shift moves ten. Read when the keys attach. */
+        step?: number;
     }>(),
     {
         orientation: "vertical",
         min: 0,
         max: 100,
+        step: 1,
     },
 );
+
+/**
+ * commit: the settled position, once per key press that moves it and once at the end of a pointer drag (pointerup,
+ * pointercancel or lost capture). The place to save the layout (tasks.md P85-T9).
+ */
+const emit = defineEmits<{ commit: [value: number] }>();
 
 /** Position, v-model. */
 const value = defineModel<number>({ default: 50 });
@@ -75,9 +84,11 @@ const separator = ref<HTMLElement | null>(null);
 let detach: (() => void) | undefined;
 onMounted(() => {
     detach = attachSplitter(separator.value!, {
+        step: props.step,
         onChange(next) {
             value.value = next;
         },
+        onCommit: (next) => emit("commit", next),
     });
 });
 onBeforeUnmount(() => detach?.());
