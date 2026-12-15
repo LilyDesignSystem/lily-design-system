@@ -47,6 +47,13 @@ function showModal(dialog) {
     return () => dialog.close();
 }
 
+/** `dismissible: false`: Escape and the native cancel request leave the dialog open, for a mandatory action (P85-T20). */
+function keepOpen(dialog) {
+    const cancel = (event) => event.preventDefault();
+    dialog.addEventListener("cancel", cancel);
+    return () => dialog.removeEventListener("cancel", cancel);
+}
+
 /** Wire every widget on the page, once. Returns the cleanups. */
 export function autoInit(doc = document) {
     const all = (selector, wire) => [...doc.querySelectorAll(selector)].map(wire);
@@ -92,6 +99,7 @@ export function autoInit(doc = document) {
         ...all(".file-tree", attachFileTree),
         ...all(".chat-composer", attachChatComposer),
         ...all(".show-more", attachShowMore),
+        ...all("dialog[data-dismissible='false']", keepOpen),
         ...all("dialog[data-modal][open]", showModal),
         ...all(".navigation-menu[data-overflow='true']", (el) => {
             const overflow = setupOverflowNavigation(el);

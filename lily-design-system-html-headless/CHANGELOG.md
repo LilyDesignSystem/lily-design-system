@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `dialog.html` honours `data-dismissible="false"`: Escape and the native cancel request leave the dialog open, for a mandatory action (tasks.md P85-T20).
 - **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.
 - **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Docs:** `banner.html` shows the `aria-label` that names its region; `collection-list-item.html` says to add `data-lily-item-link` to the heading link for a whole-item link (tasks.md P83-T1).

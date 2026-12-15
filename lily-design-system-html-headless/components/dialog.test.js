@@ -69,6 +69,19 @@ describe("Dialog keyboard", function () {
         await browser.keys("Escape");
         expect(await browser.execute(() => document.querySelector(".dialog").open)).toBe(false);
     });
+    // A mandatory dialog (tasks.md P85-T20, from the Roadmaps integration).
+    it('data-dismissible="false": Escape leaves an open modal dialog open', async function () {
+        await load();
+        await browser.execute(() => {
+            const d = document.querySelector(".dialog");
+            d.setAttribute("data-dismissible", "false");
+            d.showModal();
+        });
+        await browser.keys("Escape");
+        expect(await browser.execute(() => document.querySelector(".dialog").open)).toBe(true);
+        await browser.execute(() => document.querySelector(".dialog").close());
+        expect(await browser.execute(() => document.querySelector(".dialog").open)).toBe(false);
+    });
     it("is focusable and modal", async function () {
         await load();
         expect(await attr(".dialog", "tabindex")).toBe("-1");

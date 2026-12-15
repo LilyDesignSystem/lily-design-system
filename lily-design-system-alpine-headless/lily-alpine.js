@@ -790,9 +790,11 @@ export default function lily(Alpine) {
         return false;
     }
 
-    // Dialog: native <dialog>; showModal() where the browser has it.
-    Alpine.data("lilyDialog", (open = false) => ({
+    // Dialog: native <dialog>; showModal() where the browser has it. `dismissible` false leaves it open on Escape and
+    // the native cancel request, for a mandatory action; the page closes it by setting `open` (tasks.md P85-T20).
+    Alpine.data("lilyDialog", (open = false, dismissible = true) => ({
         open,
+        dismissible,
         init() {
             this.$watch("open", (value) => this.sync(value));
             if (open) this.$nextTick(() => this.sync(true));
@@ -820,15 +822,18 @@ export default function lily(Alpine) {
         dialog: {
             "x-ref": "dialog",
             "aria-modal": "true",
-            "@close"() {
-                this.open = false;
+            // close() queues the close event: a dialog opened again before it arrives is open, and stays so (P85-T20).
+            "@close"(event) {
+                if (!event.currentTarget.open) this.open = false;
             },
-            "@cancel"() {
-                this.open = false;
+            "@cancel"(event) {
+                if (!this.dismissible) event.preventDefault();
+                else this.open = false;
             },
             "@keydown.escape"(event) {
-                if (!event.defaultPrevented && !popupTakesEscape(event.currentTarget))
-                    this.open = false;
+                if (event.defaultPrevented || popupTakesEscape(event.currentTarget)) return;
+                if (!this.dismissible) event.preventDefault();
+                else this.open = false;
             },
         },
         closer: {
@@ -973,12 +978,16 @@ export default function lily(Alpine) {
                     (dialog.querySelector(FOCUSABLE) || dialog).focus();
                 }
             } else if (!value && dialog.open) {
+                // Only when focus is with this surface: when another dialog is on top and holds focus, closing the
+                // one beneath leaves focus there (tasks.md P85-T20).
+                const active = document.activeElement;
+                const hadFocus = !active || active === document.body || dialog.contains(active);
                 typeof dialog.close === "function"
                     ? dialog.close()
                     : dialog.removeAttribute("open");
                 const back = this.opener || this.$refs.trigger;
                 this.opener = null;
-                if (back && back !== document.body && back.isConnected) back.focus();
+                if (back && back !== document.body && back.isConnected && hadFocus) back.focus();
             }
         },
         trigger: {
@@ -998,8 +1007,8 @@ export default function lily(Alpine) {
             ":data-open"() {
                 return String(this.open);
             },
-            "@close"() {
-                this.open = false;
+            "@close"(event) {
+                if (!event.currentTarget.open) this.open = false;
             },
             "@cancel.prevent"() {
                 this.open = false;

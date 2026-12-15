@@ -5,7 +5,10 @@
   HTML tag: <dialog>
   CSS class: dialog
   Keyboard: Escape closes (also the native cancel event); Tab is trapped by showModal()
-  Accessibility: role="dialog", aria-label for accessible name, aria-modal, tabindex="-1"
+  Accessibility: role="dialog", aria-label for accessible name (or aria-labelledby a visible heading, with no
+    aria-label), aria-modal, tabindex="-1"
+  Mandatory dialog: data-dismissible="false" keeps it open on Escape and the native cancel request; the page
+    closes it with el.close() (tasks.md P85-T20)
   Usage:
     <dialog
       class="dialog"
@@ -48,15 +51,18 @@
         }
         return false;
       }
+      function dismissible() {
+        return el.getAttribute('data-dismissible') !== 'false';
+      }
       el.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && !e.defaultPrevented && !popupTakesEscape()) {
           e.preventDefault();
-          close();
+          if (dismissible()) close();
         }
       });
       el.addEventListener('cancel', function(e) {
         e.preventDefault();
-        close();
+        if (dismissible()) close();
       });
     });
   })();

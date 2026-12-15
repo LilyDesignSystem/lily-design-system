@@ -4532,7 +4532,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       checks), Angular (focus kept on top; its dialogs stay mounted, so a late `close` after a quick reopen is ignored
       while the dialog is open again, in all seven overlays; 2 tests, two bite checks) and Blazor (focus kept on top in
       `Drawer.razor.js`; Blazor removes its dialog and a removed element's close never reaches its document-level
-      handlers; 3 Node tests, one bite check). To do: HTML, Nunjucks and Alpine.js.
+      handlers; 3 Node tests, one bite check), HTML and Nunjucks (`data-dismissible="false"`; the native `close()`
+      returns focus only from a dialog holding it; 1 WebdriverIO and 2 vitest tests, two bite checks) and Alpine.js
+      (`lilyDialog(open, dismissible)`; focus kept on top in `lilyModalSurface`; a late `close` after a quick reopen
+      ignored in both; 5 tests, four bite checks). Still to do: Playwright in three engines for a recovery dialog
+      above a form, and the second-Escape rule.
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.

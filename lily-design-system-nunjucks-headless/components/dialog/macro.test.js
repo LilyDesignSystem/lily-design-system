@@ -68,3 +68,30 @@ describe("dialog keys", () => {
         expect(modal).toBe(0);
     });
 });
+
+// A mandatory dialog (tasks.md P85-T20, from the Roadmaps integration).
+describe("dialog dismissible", () => {
+    it("dismissible false renders data-dismissible, and autoInit keeps it open on the native cancel request", () => {
+        const { document } = render("dialog", { label: "Session expired", dismissible: false });
+        const dialog = document.querySelector("dialog");
+        expect(dialog.getAttribute("data-dismissible")).toBe("false");
+        const cleanups = autoInit(document);
+        const cancel = new document.defaultView.Event("cancel", { cancelable: true });
+        dialog.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(true);
+        for (const cleanup of cleanups) cleanup?.();
+        const again = new document.defaultView.Event("cancel", { cancelable: true });
+        dialog.dispatchEvent(again);
+        expect(again.defaultPrevented).toBe(false);
+    });
+
+    it("by default renders no data-dismissible and leaves the cancel request alone", () => {
+        const { document } = render("dialog", { label: "Member" });
+        const dialog = document.querySelector("dialog");
+        expect(dialog.hasAttribute("data-dismissible")).toBe(false);
+        autoInit(document);
+        const cancel = new document.defaultView.Event("cancel", { cancelable: true });
+        dialog.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(false);
+    });
+});
