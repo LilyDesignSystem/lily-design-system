@@ -49,13 +49,14 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import { ref, useAttrs } from "vue";
+import { ref, useAttrs, onMounted } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+        label?: string;
         disabled?: boolean;
         required?: boolean;
         name?: string;
@@ -71,15 +72,19 @@ const props = withDefaults(
     },
 );
 
-warnMissingName(
-    "CheckboxInput",
-    props.label,
-    useAttrs()["aria-label"],
-    useAttrs()["aria-labelledby"],
-);
-
 const checked = defineModel<boolean>("checked", { default: false });
 const field = ref<HTMLInputElement | null>(null);
+const attrs = useAttrs();
+// After mount, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T6).
+onMounted(() =>
+    warnMissingName(
+        "CheckboxInput",
+        props.label,
+        attrs["aria-label"],
+        attrs["aria-labelledby"],
+        field.value?.labels?.length,
+    ),
+);
 useFormReset(checked, field);
 </script>
 
@@ -90,7 +95,7 @@ useFormReset(checked, field);
         type="checkbox"
         ref="field"
         v-model="checked"
-        :aria-label="label"
+        :aria-label="label || undefined"
         :disabled="disabled"
         :required="required"
         :name="name"

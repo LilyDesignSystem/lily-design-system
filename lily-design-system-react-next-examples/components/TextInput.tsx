@@ -27,7 +27,8 @@
 //   - None beyond native input behavior -- standard text editing keys
 //
 // Accessibility:
-//   - aria-label={label} provides an accessible name since no visible <label> is included
+//   - aria-label={label || undefined} names it; leave label empty when a <label for>, a wrapping <label> or
+//     aria-labelledby names it, so visible text is not overridden (tasks.md P85-T6)
 //
 // Internationalization:
 //   - The label prop accepts any translated string
@@ -45,8 +46,8 @@ import React from "react";
 
 export interface TextInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Current value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -71,7 +72,7 @@ export default function TextInput({
         <input
             className={`text-input ${className}`}
             type="text"
-            aria-label={label}
+            aria-label={label || undefined}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
             required={required}

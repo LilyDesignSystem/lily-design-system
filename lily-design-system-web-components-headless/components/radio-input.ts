@@ -17,6 +17,7 @@
 //   - components/radio-input/index.md (canonical contract)
 
 import { passThroughAttributes, rootClassName, followChoice } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "name", "value", "checked", "disabled"]);
 
@@ -36,8 +37,8 @@ export class RadioInput extends HTMLElement {
         const input = document.createElement("input");
         input.type = "radio";
         input.className = rootClassName(this, "radio-input");
-        const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        // An empty label renders no aria-label, so a <label for> or aria-labelledby names it (tasks.md P85-T6).
+        setOrRemove(input, "aria-label", this.getAttribute("label"));
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         const value = this.getAttribute("value");

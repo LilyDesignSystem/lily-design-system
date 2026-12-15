@@ -30,7 +30,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- `label`: string (optional) -- accessible name via `aria-label`. Optional when an associated `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).
 - `value`: string (default: `""`, bindable) -- current text value, supports two-way binding
 - `required`: boolean (default: `false`) -- whether the field is required
 - `disabled`: boolean (default: `false`) -- whether the field is disabled

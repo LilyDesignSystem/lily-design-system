@@ -49,8 +49,8 @@ import React from "react";
 
 export interface TableProps {
     className?: string;
-    /** Accessible label for the table */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Table content (thead, tbody, tfoot, caption, colgroup, etc.) */
     children: React.ReactNode;
     /** Additional HTML attributes */
@@ -61,7 +61,7 @@ export default function Table({ className = "", label, children, ...restProps }:
     return (
         <table
             className={`table ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             {...restProps}
         >
             {children}

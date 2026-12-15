@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible label for the table via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional) -- accessible label for the table via <code>aria-label</code>. Optional when a <code>&lt;caption&gt;</code> or <code>aria-labelledby</code> names it; an empty label renders no <code>aria-label</code>, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).</li>
       <li><code>children</code>: slot (required) -- table content including thead, tbody, tfoot, etc.</li>
       <li><code>...restProps</code>: any -- additional HTML attributes spread onto the <code>&lt;table&gt;</code> element</li>
     </ul>

@@ -94,7 +94,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional) -- accessible name via <code>aria-label</code>. Optional when an associated <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; an empty label renders no <code>aria-label</code>, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).</li>
       <li><code>name</code>: string (default: <code>undefined</code>) -- radio group name for mutual exclusion</li>
       <li><code>value</code>: string (default: <code>undefined</code>) -- the value representing this radio option</li>
       <li><code>checked</code>: boolean (default: <code>false</code>) -- whether this radio button is currently selected</li>

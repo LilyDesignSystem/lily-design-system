@@ -34,7 +34,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- `label`: string (optional) -- accessible name via `aria-label`. Optional when an associated `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).
 - `name`: string (default: `undefined`) -- radio group name for mutual exclusion
 - `value`: string (default: `undefined`) -- the value representing this radio option
 - `checked`: boolean (default: `false`) -- whether this radio button is currently selected

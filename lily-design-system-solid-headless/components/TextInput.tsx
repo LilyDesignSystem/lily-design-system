@@ -45,8 +45,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface TextInputProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Current value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -68,7 +68,7 @@ export default function TextInput(props: TextInputProps) {
         <input
             class={`text-input ${p.class}`}
             type="text"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             value={p.value}
             defaultValue={p.value}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}

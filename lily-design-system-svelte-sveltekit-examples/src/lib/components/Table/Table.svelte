@@ -54,8 +54,8 @@
         children,
         ...restProps
     }: {
-        /** Accessible label for the table */
-        label: string;
+        /** Accessible label for the table (optional when a <caption> or aria-labelledby names it; tasks.md P85-T6) */
+        label?: string;
         /** Table content (thead, tbody, tfoot, caption, colgroup, etc.) */
         children: Snippet;
         /** Additional HTML attributes */
@@ -66,7 +66,7 @@
 <!-- Table: a semantic table element with accessible labeling -->
 <table
     class={`table ${className}`}
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {@render children?.()}

@@ -11,7 +11,7 @@
 
     Props:
       CssClass — string, optional. CSS class name, added after the base class hook on the root.
-      Label — string, required. Accessible label for the table via aria-label.
+      Label — string, optional when a <label for>, a caption or aria-labelledby names it (P85-T6). Accessible label for the table via aria-label.
       ChildContent — RenderFragment, required. Table content including thead, tbody, tfoot, etc.
       AdditionalAttributes — Dictionary<string, object>, captures unmatched attributes and splats them onto the root with @attributes.
 
@@ -49,10 +49,10 @@
       - HTML Table Element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table
 *@
 
-<table class="@($"table {CssClass}".Trim())" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</table>
+<table class="@($"table {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</table>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

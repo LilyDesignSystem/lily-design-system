@@ -50,8 +50,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface TableProps {
     class?: string;
-    /** Accessible label for the table */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Table content (thead, tbody, tfoot, caption, colgroup, etc.) */
     children: JSX.Element;
     /** Additional HTML attributes */
@@ -64,7 +64,7 @@ export default function Table(props: TableProps) {
     return (
         <table
             class={`table ${p.class}`}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             {...restProps}
         >
             {p.children}

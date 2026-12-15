@@ -51,8 +51,8 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 
 const props = defineProps<{
-    /** Accessible name. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Callback when the form is submitted. */
     onsubmit?: (event: SubmitEvent) => void;
 }>();
@@ -67,7 +67,7 @@ function handleSubmit(event: SubmitEvent) {
     <!-- Form.vue -->
     <form
         class="form"
-        :aria-label="label"
+        :aria-label="label || undefined"
         @submit="handleSubmit"
     >
         <slot />

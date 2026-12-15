@@ -56,7 +56,8 @@ import { warnMissingName } from "./dev-warning";
 export interface CheckboxInputProps {
     class?: string;
     checked?: boolean;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     disabled?: boolean;
     required?: boolean;
     name?: string;
@@ -84,7 +85,6 @@ export default function CheckboxInput(props: CheckboxInputProps) {
         "value",
         "onChange",
     );
-    warnMissingName("CheckboxInput", p.label, p["aria-label"], p["aria-labelledby"]);
     const [internalChecked, setInternalChecked] = createSignal(() => p.checked);
     const inputRef: { current: HTMLInputElement | null } = { current: null };
     const initialChecked = { current: p.checked };
@@ -108,13 +108,25 @@ export default function CheckboxInput(props: CheckboxInputProps) {
 
     return (
         <input
-            ref={(el) => (inputRef.current = el)}
+            ref={(el) => {
+                inputRef.current = el;
+                // Once it is in the page, so a <label for> or a wrapping <label> counts as a name too (P85-T6).
+                queueMicrotask(() =>
+                    warnMissingName(
+                        "CheckboxInput",
+                        p.label,
+                        p["aria-label"],
+                        p["aria-labelledby"],
+                        el.labels?.length,
+                    ),
+                );
+            }}
             class={`checkbox-input ${p.class}`}
             type="checkbox"
             checked={internalChecked()}
             defaultChecked={internalChecked()}
             onChange={handleChange}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             disabled={p.disabled}
             required={p.required}
             name={p.name}

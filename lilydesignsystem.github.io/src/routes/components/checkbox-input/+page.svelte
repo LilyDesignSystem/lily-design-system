@@ -93,7 +93,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>checked</code>: boolean (default: false) -- bindable boolean indicating whether the checkbox is checked</li>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional) -- accessible name applied via <code>aria-label</code>. Optional when an associated <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; an empty label renders no <code>aria-label</code>, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the checkbox is disabled</li>
       <li><code>required</code>: boolean (default: false) -- whether the checkbox is required for form submission</li>
       <li><code>name</code>: string (default: undefined) -- form field name attribute</li>

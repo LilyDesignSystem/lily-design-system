@@ -53,8 +53,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface RadioInputProps {
     class?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Radio group name. */
     name?: string;
     /** Value for this option. */
@@ -82,7 +82,7 @@ export default function RadioInput(props: RadioInputProps) {
         <input
             class={`radio-input ${p.class}`}
             type="radio"
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             name={p.name}
             value={p.value}
             defaultChecked={p.checked}

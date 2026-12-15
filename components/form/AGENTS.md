@@ -29,7 +29,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the form via `aria-label`
+- `label`: string (optional) -- accessible name for the form via `aria-label`. Optional when `aria-labelledby` (a visible heading) names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).
 - `onsubmit`: function (default: `undefined`) -- callback receiving `SubmitEvent` (default already prevented)
 - `onreset`: function (default: `undefined`) -- callback receiving `Event` on form reset
 - `children`: slot (required) -- form content to render inside

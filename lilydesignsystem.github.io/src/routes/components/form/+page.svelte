@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the form via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional) -- accessible name for the form via <code>aria-label</code>. Optional when <code>aria-labelledby</code> (a visible heading) names it; an empty label renders no <code>aria-label</code>, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).</li>
       <li><code>onsubmit</code>: function (default: <code>undefined</code>) -- callback receiving <code>SubmitEvent</code> (default already prevented)</li>
       <li><code>onreset</code>: function (default: <code>undefined</code>) -- callback receiving <code>Event</code> on form reset</li>
       <li><code>children</code>: slot (required) -- form content to render inside</li>

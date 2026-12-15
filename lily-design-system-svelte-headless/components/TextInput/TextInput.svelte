@@ -50,8 +50,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T6). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Whether required. */
@@ -66,7 +66,7 @@
 <input
     class={`text-input ${className}`}
     type="text"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}

@@ -59,8 +59,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T6). */
+        label?: string;
         /** Radio group name. */
         name?: string;
         /** Value for this option. */
@@ -77,7 +77,7 @@
 <input
     class={`radio-input ${className}`}
     type="radio"
-    aria-label={label}
+    aria-label={label || undefined}
     {name}
     {value}
     {checked}

@@ -55,7 +55,8 @@ import { warnMissingName } from "./dev-warning";
 export interface CheckboxInputProps {
     className?: string;
     checked?: boolean;
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     disabled?: boolean;
     required?: boolean;
     name?: string;
@@ -78,9 +79,19 @@ export default function CheckboxInput({
     onChange,
     ...restProps
 }: CheckboxInputProps) {
-    warnMissingName("CheckboxInput", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const [internalChecked, setInternalChecked] = useState(checked);
     const inputRef = useRef<HTMLInputElement>(null);
+    // After mount, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T6).
+    useEffect(() => {
+        warnMissingName(
+            "CheckboxInput",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+            inputRef.current?.labels?.length,
+        );
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     const initialChecked = useRef(checked);
 
     // Form reset: restore the initial state and tell the consumer.
@@ -108,7 +119,7 @@ export default function CheckboxInput({
             type="checkbox"
             checked={internalChecked}
             onChange={handleChange}
-            aria-label={label}
+            aria-label={label || undefined}
             disabled={disabled}
             required={required}
             name={name}

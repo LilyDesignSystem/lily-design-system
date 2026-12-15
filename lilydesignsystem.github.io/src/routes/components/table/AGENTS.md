@@ -37,7 +37,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible label for the table via `aria-label`
+- `label`: string (optional) -- accessible label for the table via `aria-label`. Optional when a `<caption>` or `aria-labelledby` names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).
 - `children`: slot (required) -- table content including thead, tbody, tfoot, etc.
 - `...restProps`: any -- additional HTML attributes spread onto the `<table>` element
 

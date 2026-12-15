@@ -61,7 +61,8 @@
         ...restProps
     }: {
         /** Accessible name. */
-        label: string;
+        /** Accessible name (optional when aria-labelledby names it from a visible heading; tasks.md P85-T6). */
+        label?: string;
         /** Submit callback. */
         onsubmit?: (event: SubmitEvent) => void;
         /** Reset callback. */
@@ -80,7 +81,7 @@
 <!-- Form.svelte -->
 <form
     class={`form ${className}`}
-    aria-label={label}
+    aria-label={label || undefined}
     onsubmit={handleSubmit}
     {onreset}
     {...restProps}

@@ -53,8 +53,8 @@ import React from "react";
 
 export interface FormProps {
     className?: string;
-    /** Accessible name. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Submit callback. */
     onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
     /** Reset callback. */
@@ -80,7 +80,7 @@ export default function Form({
     return (
         <form
             className={`form ${className}`}
-            aria-label={label}
+            aria-label={label || undefined}
             onSubmit={handleSubmit}
             onReset={onReset}
             {...restProps}

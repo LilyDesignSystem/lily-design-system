@@ -5,10 +5,10 @@
     a checkbox input for toggling a boolean value <input type="checkbox">
 *@
 
-<input class="@($"checkbox-input {CssClass}".Trim())" type="checkbox" aria-label="@Label" @bind:get="Checked" @bind:set="SetCheckedAsync" @attributes="AdditionalAttributes" />
+<input class="@($"checkbox-input {CssClass}".Trim())" type="checkbox" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Checked" @bind:set="SetCheckedAsync" @attributes="AdditionalAttributes" />
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     /// <summary>Whether it is checked.</summary>
     [Parameter] public bool Checked { get; set; }
     [Parameter] public EventCallback<bool> CheckedChanged { get; set; }

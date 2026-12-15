@@ -30,7 +30,7 @@
 ## Props
 
 - `checked`: boolean (default: false) -- bindable boolean indicating whether the checkbox is checked
-- `label`: string (required) -- accessible name applied via `aria-label`
+- `label`: string (optional) -- accessible name applied via `aria-label`. Optional when an associated `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).
 - `disabled`: boolean (default: false) -- whether the checkbox is disabled
 - `required`: boolean (default: false) -- whether the checkbox is required for form submission
 - `name`: string (default: undefined) -- form field name attribute

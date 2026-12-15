@@ -28,7 +28,8 @@
 //   - None beyond native input behavior -- standard text editing keys
 //
 // Accessibility:
-//   - :aria-label="label" provides an accessible name since no visible <label> is included
+//   - :aria-label="label || undefined" names it; leave label empty when a <label for>, a wrapping <label> or
+//     aria-labelledby names it, so visible text is not overridden (tasks.md P85-T6)
 //
 // Internationalization:
 //   - The label prop accepts any translated string
@@ -47,8 +48,8 @@ import { useFormReset } from "./form-reset";
 
 withDefaults(
     defineProps<{
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+        label?: string;
         /** Whether required. */
         required?: boolean;
         /** Whether disabled. */
@@ -70,7 +71,7 @@ useFormReset(modelValue, field);
     <input
         class="text-input"
         type="text"
-        :aria-label="label"
+        :aria-label="label || undefined"
         ref="field"
         v-model="modelValue"
         :required="required"

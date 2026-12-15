@@ -47,8 +47,8 @@
 //   - HTML Table Element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table
 
 defineProps<{
-    /** Accessible label for the table */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
 }>();
 </script>
 
@@ -56,7 +56,7 @@ defineProps<{
     <!-- Table: a semantic table element with accessible labeling -->
     <table
         class="table"
-        :aria-label="label"
+        :aria-label="label || undefined"
     >
         <slot />
     </table>

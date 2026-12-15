@@ -22,6 +22,7 @@ import {
     rootClassName,
     followLabel,
 } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label"]);
 
@@ -40,8 +41,8 @@ export class Form extends HTMLElement {
 
         const form = document.createElement("form");
         form.className = rootClassName(this, "form");
-        const label = this.getAttribute("label");
-        if (label !== null) form.setAttribute("aria-label", label);
+        // An empty label renders no aria-label, so a <label for> or aria-labelledby names it (tasks.md P85-T6).
+        setOrRemove(form, "aria-label", this.getAttribute("label"));
         passThroughAttributes(this, form, HANDLED);
         form.addEventListener("submit", (event) => event.preventDefault());
 

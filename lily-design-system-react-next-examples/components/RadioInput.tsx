@@ -53,8 +53,8 @@ import React from "react";
 
 export interface RadioInputProps {
     className?: string;
-    /** Accessible label. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Radio group name. */
     name?: string;
     /** Value for this option. */
@@ -89,7 +89,7 @@ export default function RadioInput({
         <input
             className={`radio-input ${className}`}
             type="radio"
-            aria-label={label}
+            aria-label={label || undefined}
             name={name}
             value={value}
             defaultChecked={checkedProp}

@@ -8,16 +8,16 @@
     @bind-Value on the inputs: the event has no form data in C#.
 
     Parameters:
-        Label — string, required. aria-label.
+        Label — string, optional when a <label for>, a caption or aria-labelledby names it (P85-T6). aria-label.
         OnSubmit — EventCallback<EventArgs>. Also matches @onsubmit, as Blazor parameter names ignore case.
         OnReset — EventCallback<EventArgs>. Also matches @onreset. The native reset still happens.
         ChildContent, CssClass, AdditionalAttributes (spread onto the form).
 *@
 
-<form class="@($"form {CssClass}".Trim())" aria-label="@Label" @onsubmit="OnSubmit" @onsubmit:preventDefault @onreset="OnReset" @attributes="AdditionalAttributes">@ChildContent</form>
+<form class="@($"form {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @onsubmit="OnSubmit" @onsubmit:preventDefault @onreset="OnReset" @attributes="AdditionalAttributes">@ChildContent</form>
 
 @code {
-    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
     [Parameter] public EventCallback<EventArgs> OnSubmit { get; set; }
     [Parameter] public EventCallback<EventArgs> OnReset { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }

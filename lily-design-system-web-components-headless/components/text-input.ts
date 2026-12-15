@@ -18,6 +18,7 @@
 //   - components/text-input/index.md (canonical contract)
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled"]);
 
@@ -39,8 +40,8 @@ export class TextInput extends HTMLElement {
         const input = document.createElement("input");
         input.type = "text";
         input.className = rootClassName(this, "text-input");
-        const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        // An empty label renders no aria-label, so a <label for> or aria-labelledby names it (tasks.md P85-T6).
+        setOrRemove(input, "aria-label", this.getAttribute("label"));
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

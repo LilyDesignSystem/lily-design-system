@@ -36,6 +36,7 @@ import {
     rootClassName,
     followLabel,
 } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label"]);
 
@@ -54,8 +55,8 @@ export class Table extends HTMLElement {
 
         const table = document.createElement("table");
         table.className = rootClassName(this, "table");
-        const label = this.getAttribute("label");
-        if (label !== null) table.setAttribute("aria-label", label);
+        // An empty label renders no aria-label, so a <label for> or aria-labelledby names it (tasks.md P85-T6).
+        setOrRemove(table, "aria-label", this.getAttribute("label"));
         passThroughAttributes(this, table, HANDLED);
 
         moveChildrenInto(this, table);

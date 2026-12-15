@@ -54,8 +54,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface FormProps {
     class?: string;
-    /** Accessible name. */
-    label: string;
+    /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label; tasks.md P85-T6). */
+    label?: string;
     /** Submit callback. */
     onSubmit?: (event: Event) => void;
     /** Reset callback. */
@@ -76,7 +76,7 @@ export default function Form(props: FormProps) {
     return (
         <form
             class={`form ${p.class}`}
-            aria-label={p.label}
+            aria-label={p.label || undefined}
             onSubmit={handleSubmit}
             onReset={p.onReset}
             {...restProps}

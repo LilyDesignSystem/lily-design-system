@@ -4494,8 +4494,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `Alert` (only Svelte's had a space; `Notification` and `Toast` were already empty); `live={null}` keeps the role and
       omits `aria-live` on `Alert`, `Notification` and `Toast` (`"none"` in Web Components, Blazor and Nunjucks, whose
       attributes cannot be null). Follow-up: Apple's and Android's Badge are still always live.
-- [ ] P85-T6 Visible names [29, 34]: `label` optional on `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and
+- [x] P85-T6 Visible names [29, 34]: `label` optional on `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and
       `Table` when `aria-labelledby`, an associated `<label for>` or a `<caption>` names it. All catalogs.
+      Done 2026-12-15: `label` optional in the typed catalogs; an empty one renders no `aria-label` in all of them (React,
+      Vue, Solid, Web Components and Blazor rendered `aria-label=""`); CheckboxInput's missing-name warning runs after
+      mount and counts the input's `labels`, so a `<label for>` is a name. A test in each catalog.
 - [ ] P85-T7 Alert heading level and actions [21]; Collapsible summary snippet [27]; Expander mounted
       `aria-controls` and focus option [9]. All catalogs.
 - [ ] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.

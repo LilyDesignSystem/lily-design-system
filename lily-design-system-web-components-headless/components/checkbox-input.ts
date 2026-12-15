@@ -47,8 +47,7 @@ export class CheckboxInput extends HTMLElement {
         const input = document.createElement("input");
         input.type = "checkbox";
         input.className = rootClassName(this, "checkbox-input");
-        const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        setOrRemove(input, "aria-label", this.getAttribute("label"));
         // defaultChecked, not checked: a form reset restores the checkbox to its default.
         if (this.hasAttribute("checked")) input.defaultChecked = true;
         if (this.hasAttribute("required")) input.required = true;
