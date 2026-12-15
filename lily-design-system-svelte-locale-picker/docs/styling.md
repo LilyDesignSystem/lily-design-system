@@ -87,6 +87,24 @@ Notes:
   declaration on a styled `<ul>` overrides the UA's `[hidden]` rule.
   Getting this wrong leaves the closed list permanently visible.
 
+### Keep the tooltip and the list out of the layout
+
+The `.locale-picker-tooltip` is shown on hover and focus, and the `.locale-picker-list` on opening. Left in the normal
+flow, showing either widens `.locale-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.locale-picker {
+  position: relative;
+}
+
+.locale-picker-tooltip,
+.locale-picker-list {
+  position: absolute;
+}
+```
+
 ## RTL and logical properties
 
 Every rule you write for this control should use logical properties, so

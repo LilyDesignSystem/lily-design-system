@@ -61,6 +61,26 @@ platform's `(prefers-reduced-motion: reduce)` preference (mapped to
 `"reduce"` / `"no-preference"` if either is in `motions`) > `motions[0]`.
 All DOM writes happen inside `$effect`, so the component is SSR-safe.
 
+## Styling
+
+### Keep the tooltip and the list out of the layout
+
+The `.motion-picker-tooltip` is shown on hover and focus, and the `.motion-picker-list` on opening. Left in the normal
+flow, showing either widens `.motion-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.motion-picker {
+  position: relative;
+}
+
+.motion-picker-tooltip,
+.motion-picker-list {
+  position: absolute;
+}
+```
+
 ## Accessibility
 
 - WCAG 2.2 AAA target; directly supports 2.3.3 (Animation from

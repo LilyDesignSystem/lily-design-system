@@ -161,6 +161,24 @@ Full table in [spec/index.md §4.1](./spec/index.md#41-props). Required:
 
 ## Styling
 
+### Keep the tooltip and the list out of the layout
+
+The `.share-picker-tooltip` is shown on hover and focus, and the `.share-picker-list` on opening. Left in the normal
+flow, showing either widens `.share-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.share-picker {
+  position: relative;
+}
+
+.share-picker-tooltip,
+.share-picker-list {
+  position: absolute;
+}
+```
+
 Class hooks: `.share-picker` (root), `.share-picker-button`,
 `.share-picker-icon`, `.share-picker-list`, `.share-picker-list-item`,
 `.share-picker-target`, `.share-picker-copy`, `.share-picker-status`.

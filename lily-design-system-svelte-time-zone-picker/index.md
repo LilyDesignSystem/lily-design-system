@@ -93,6 +93,26 @@ their packs are empty. See [spec/zone-names](../spec/zone-names/index.md).
   re-sorts under the pointer. Pass a `date` to show the offsets for a specific day.
 - SSR-safe: all DOM writes happen inside `$effect`; the zone list is computed without the DOM.
 
+## Styling
+
+### Keep the tooltip and the list out of the layout
+
+The `.time-zone-picker-tooltip` is shown on hover and focus, and the `.time-zone-picker-list` on opening. Left in the normal
+flow, showing either widens `.time-zone-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.time-zone-picker {
+  position: relative;
+}
+
+.time-zone-picker-tooltip,
+.time-zone-picker-list {
+  position: absolute;
+}
+```
+
 ## Accessibility
 
 - WCAG 2.2 AAA target.

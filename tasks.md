@@ -4640,6 +4640,12 @@ P2, ergonomics and the rest of P85:
       trailing space. Then P85-T11, T15, T16, T24 and T26, and `defaultValue="normal"` on the SvelteKit example's
       TextSizePicker.
 
+Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
+
+- [x] P86-T9 CodeBlock leaked its template's newline and indent into the `<pre>`: nothing between the tags now, with a
+      test. Pickers' tooltips in the normal flow moved the button from under the pointer: every Svelte picker's styling
+      docs say to position the root and take the tooltip and the popup out of the flow (the themes already do).
+
 Clinical safety (DCB0129, DCB0160):
 
 - [ ] P86-T8 Pre-hydration conflict (HC-C17, spec/healthcare-ui/requirements.md): AllergyRecordList and

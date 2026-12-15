@@ -96,6 +96,24 @@ user-facing string is yours to localise. Optional: `placeholder`,
 
 ## Styling
 
+### Keep the tooltip and the panel out of the layout
+
+The `.search-picker-tooltip` is shown on hover and focus, and the `.search-picker-panel` on opening. Left in the normal
+flow, showing either widens `.search-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.search-picker {
+  position: relative;
+}
+
+.search-picker-tooltip,
+.search-picker-panel {
+  position: absolute;
+}
+```
+
 Class hooks: `.search-picker` (root), `.search-picker-button`,
 `.search-picker-icon`, `.search-picker-panel`, `.search-picker-form`,
 `.search-picker-input`, `.search-picker-submit`,

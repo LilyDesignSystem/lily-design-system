@@ -203,6 +203,23 @@ element opened the dialog — the button, or the field after `Alt` + `↓`.
 
 ## You must supply the CSS
 
+### Keep the tooltip out of the layout
+
+The `.date-time-picker-tooltip` is shown on hover and focus. Left in the normal
+flow, showing it widens `.date-time-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.date-time-picker {
+  position: relative;
+}
+
+.date-time-picker-tooltip {
+  position: absolute;
+}
+```
+
 The package is headless. Nothing positions the dialog for you — without
 your CSS it renders in normal flow rather than as an overlay:
 

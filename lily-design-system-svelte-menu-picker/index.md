@@ -68,6 +68,24 @@ By default, activating a link, a button or a `[role="menuitem"]` inside the pane
 
 ## Styling
 
+### Keep the tooltip and the panel out of the layout
+
+The `.menu-picker-tooltip` is shown on hover and focus, and the `.menu-picker-panel` on opening. Left in the normal
+flow, showing either widens `.menu-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.menu-picker {
+  position: relative;
+}
+
+.menu-picker-tooltip,
+.menu-picker-panel {
+  position: absolute;
+}
+```
+
 Headless: no CSS ships. Target `.menu-picker`, `.menu-picker-button`, `.menu-picker-icon`, `.menu-picker-tooltip`,
 `.menu-picker-panel`. The 63 reference themes in the monorepo's `themes/` style all of them, including the popup placement.
 

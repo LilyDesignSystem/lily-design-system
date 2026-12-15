@@ -5,6 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.3.1 — 2026-12-15
+
+- **Docs:** styling says to position `.time-zone-picker` and take `.time-zone-picker-tooltip` and `.time-zone-picker-list` out of the layout; left in the flow, showing the tooltip widened the picker in a flex bar and moved the button from under the pointer before the click (reported 2026-12-15).
 - **Fixed:** `TimeZonePicker`'s element ids come from `$props.id()`, so they are the same on the server and in the browser and hydrate. A module-level counter ran on across server requests while the browser started again at 1, breaking `id`, `aria-controls` and `aria-activedescendant` from the second request on (tasks.md P86-T1). The exported `next…Id()` function is deprecated and no longer used by the component.
 
 ## 0.3.0 — 2026-12-08

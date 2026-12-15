@@ -63,6 +63,26 @@ Initial value resolves from `value` > storage > `defaultValue` >
 `"medium"` (if present) > `sizes[0]`. All DOM writes happen inside
 `$effect`, so the component is SSR-safe.
 
+## Styling
+
+### Keep the tooltip and the list out of the layout
+
+The `.text-size-picker-tooltip` is shown on hover and focus, and the `.text-size-picker-list` on opening. Left in the normal
+flow, showing either widens `.text-size-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.text-size-picker {
+  position: relative;
+}
+
+.text-size-picker-tooltip,
+.text-size-picker-list {
+  position: absolute;
+}
+```
+
 ## Accessibility
 
 - WCAG 2.2 AAA target.

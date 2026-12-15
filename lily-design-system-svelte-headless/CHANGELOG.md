@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-15
+
+- **Fixed:** `CodeBlock` puts nothing of its own between `<pre>` and its children. A `<pre>` keeps whitespace, so the template's newline and indent showed as a 4-space indent and a trailing blank line in every code block (reported 2026-12-15 against 0.13.1).
 - **Fixed:** `TimeoutDialog`'s `open` is bindable and goes back to false whenever the dialog closes itself (Escape, `<form method="dialog">`, `close()`), then `onclose` runs. Before, Escape left `open` true, so the next session warning, which sets it true again, never opened (tasks.md P86-T3).
 - **Changed:** `Field` passes `{ id, describedBy, invalid }` to its `children` snippet, so the control can take the label's id, `aria-describedby` and `aria-invalid`; a snippet with no parameter still works. The error paragraph is no longer `role="alert"`: several fields failing at once each interrupted the screen reader; the `error-summary` announces on submit (tasks.md P86-T3).
 - **Changed:** the build uses its own pinned `@sveltejs/package`, `svelte2tsx` and `typescript` devDependencies instead of fetching them with `npx --yes`, so it builds offline (tasks.md P86-T4).

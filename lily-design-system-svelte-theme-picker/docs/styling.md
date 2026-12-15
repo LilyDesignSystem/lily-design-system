@@ -81,6 +81,24 @@ Notes:
   declaration on a styled `<ul>` overrides the UA's `[hidden]` rule.
   Getting this wrong leaves the closed list permanently visible.
 
+### Keep the tooltip and the list out of the layout
+
+The `.theme-picker-tooltip` is shown on hover and focus, and the `.theme-picker-list` on opening. Left in the normal
+flow, showing either widens `.theme-picker`, so in a flex bar such as a page header the button moves from under the
+pointer just before the click, which then misses (reported 2026-12-15). The reference themes already do this; with CSS of your
+own, position the root and take them out of the flow:
+
+```css
+.theme-picker {
+  position: relative;
+}
+
+.theme-picker-tooltip,
+.theme-picker-list {
+  position: absolute;
+}
+```
+
 ## Suggested baseline CSS
 
 ```css
