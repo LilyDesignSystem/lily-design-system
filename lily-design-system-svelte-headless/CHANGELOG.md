@@ -5,7 +5,11 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-## 0.17.0 — 2026-12-15 (behaviour changes; published under `next`)
+- **Fixed:** `TimeoutDialog`'s `open` is bindable and goes back to false whenever the dialog closes itself (Escape, `<form method="dialog">`, `close()`), then `onclose` runs. Before, Escape left `open` true, so the next session warning, which sets it true again, never opened (tasks.md P86-T3).
+- **Changed:** `Field` passes `{ id, describedBy, invalid }` to its `children` snippet, so the control can take the label's id, `aria-describedby` and `aria-invalid`; a snippet with no parameter still works. The error paragraph is no longer `role="alert"`: several fields failing at once each interrupted the screen reader; the `error-summary` announces on submit (tasks.md P86-T3).
+- **Changed:** the build uses its own pinned `@sveltejs/package`, `svelte2tsx` and `typescript` devDependencies instead of fetching them with `npx --yes`, so it builds offline (tasks.md P86-T4).
+
+## 0.17.0 — 2026-12-15 (behaviour changes; published under `latest`)
 
 - **Added:** `Splitter` drags with a pointer (capture, cancel and lost capture handled, listeners only while dragging), takes `step`, and reports the settled value once per moving key press and once per drag through `onCommit` (tasks.md P85-T9).
 - **Added:** `DropdownMenu` opens as the APG menu button does: Enter, Space and ArrowDown on the trigger open it on the checked item or the first, ArrowUp on the last, and a pointer opening focuses the menu itself (tasks.md P85-T8). Its trigger takes custom content, and the trigger and menu carry the `dropdown-menu-trigger` and `dropdown-menu-popup` hooks for anchor positioning.

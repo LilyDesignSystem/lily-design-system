@@ -97,10 +97,10 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (optional) (default: —) — Accessible name, rendered as <code>aria-label</code>; or pass <code>aria-labelledby</code></li>
-      <li><code>open</code>: boolean (default: false) — Shows the modal while true; Escape closes the element without writing <code>open</code> back, so update it from a <code>close</code> handler</li>
+      <li><code>open</code>: boolean (default: false) — Shows the modal while true. Whenever the dialog closes itself (Escape, a <code>&lt;form method="dialog"&gt;</code>, <code>close()</code>), <code>open</code> goes back to false (Svelte: bindable, then <code>onclose</code>), so the next warning opens it again (P86-T3, 2026-12-15; Angular already reports it through <code>openChange</code>; the other catalogs follow)</li>
       <li><code>children</code>: slot (required) (default: —) — The heading, warning, countdown and buttons</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;dialog&gt;</code></li>
-      <li>Closing (fixed): Escape closes the element without writing <code>open</code> back; nothing closes it on a timer.</li>
+      <li>Closing (fixed): Escape closes the element and sets <code>open</code> back to false; nothing closes it on a timer. Before P86-T3, Svelte left <code>open</code> true, so on a shared workstation the next session warning never opened.</li>
       <li>Hearing of it: Angular reports it through <code>openChange</code> (<code>[(open)]</code>), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends <code>lily-cancel</code>, which the app closes it on.</li>
     </ul>
 </section>

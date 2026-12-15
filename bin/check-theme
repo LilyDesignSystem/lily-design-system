@@ -1004,6 +1004,29 @@ def main() -> int:
                 errors.append(f"{base}: `{' '.join(sel.split())[:80]}` sets display on a class family; add :not([hidden])")
                 break
 
+        # 28. a theme's token layers never set what the unlayered shared sections set (tasks.md P86-T2): an unlayered
+        # declaration beats every layered one, so NHS Wales for patients and for practitioners lost #005AA8 to the shared
+        # link rule. Give the theme's value its own name, as --lily-theme-link, and let the shared rule read it.
+        layered, rest, pos = [], [], 0
+        for m in re.finditer(r"@layer\s+lily-theme-[\w-]+\s*\{", css):
+            if m.start() < pos:
+                continue
+            depth, i = 1, m.end()
+            while depth and i < len(css):
+                depth += {"{": 1, "}": -1}.get(css[i], 0)
+                i += 1
+            rest.append(css[pos:m.start()])
+            layered.append(css[m.end():i])
+            pos = i
+        rest.append(css[pos:])
+        unlayered_text = re.sub(r"/\*.*?\*/", "", "".join(rest), flags=re.S)
+        shared = set()
+        for m in re.finditer(r"(?:\A|(?<=\}))\s*:where\(:root\)\s*\{([^{}]*)\}", unlayered_text):
+            shared.update(re.findall(r"(--[\w-]+)\s*:", m.group(1)))
+        theme_set = set(re.findall(r"(--[\w-]+)\s*:", re.sub(r"/\*.*?\*/", "", "".join(layered), flags=re.S)))
+        for prop in sorted(shared & theme_set):
+            errors.append(f"{base}: its token layers set {prop}, which an unlayered shared section also sets and so replaces; give the theme's value its own name (--lily-theme-*) and read it there")
+
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:
             errors.append(f"{base}: uses @container but sets no container-type")

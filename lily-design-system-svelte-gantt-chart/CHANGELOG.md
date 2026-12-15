@@ -74,6 +74,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-10-13
 
+- **Fixed:** `GanttChart`'s element ids come from `$props.id()`, so they are the same on the server and in the browser and hydrate. A module-level counter ran on across server requests while the browser started again at 1, breaking `id`, `aria-controls` and `aria-activedescendant` from the second request on (tasks.md P86-T1). The exported `next…Id()` function is deprecated and no longer used by the component.
+
 Docs only: `spec/index.md` §11 records a survey of SVAR Svelte Gantt and fifteen ranked ideas (`readonly`, `markers`,
 `isNonWorking`, task `type`/`critical`/`slack` data, richer `dependsOn`, zoom as a controlled prop, unscheduled tasks,
 baselines, split tasks, rollups, and what stays a non-goal). No code change.

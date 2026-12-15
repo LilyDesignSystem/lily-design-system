@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>&lt;label for=&#123;fieldId&#125;&gt;</code> -- links the visible label to the input element</li>
-      <li><code>role="alert"</code> -- on the error paragraph, announces the error message to screen readers</li>
+      <li><code>aria-describedby</code> on the control -- the description and the error shown, passed to the control by the component (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>)</li>
       <li><code>aria-hidden="true"</code> -- on the required asterisk, prevents screen readers from reading the decorative indicator</li>
       <li><code>data-required</code> -- data attribute on the wrapper for consumer CSS styling</li>
     </ul>
@@ -99,7 +99,7 @@
       <li><code>error</code>: string (default: undefined) -- error message displayed below the input</li>
       <li><code>required</code>: boolean (default: false) -- whether the field is required, adds a visual asterisk</li>
       <li><code>inputId</code>: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted</li>
-      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.)</li>
+      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it <code>&#123; id, describedBy, invalid &#125;</code> to spread onto the control</li>
     </ul>
     <h3>Recipes</h3>
     <ul>

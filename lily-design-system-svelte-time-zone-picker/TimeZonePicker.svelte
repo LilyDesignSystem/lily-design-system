@@ -63,7 +63,8 @@
     };
 
     let uid = 0;
-    /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
+    /** @deprecated Not SSR-safe: the counter runs on across server requests while the browser starts again, so ids from it do
+     *  not hydrate. The component no longer uses it (P86-T1, `$props.id()`); kept so existing imports still work. */
     export function nextTimeZonePickerId(): string {
         uid += 1;
         return `time-zone-picker-${uid}`;
@@ -94,7 +95,10 @@
         ...restProps
     }: Props = $props();
 
-    const baseId = nextTimeZonePickerId();
+    // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
+    // across server requests while the browser started again at 1 (P86-T1).
+    const instanceId = $props.id();
+    const baseId = `time-zone-picker-${instanceId}`;
     const listId = `${baseId}-list`;
     const tooltipId = `${baseId}-tooltip`;
     const optionId = (i: number) => `${baseId}-option-${i}`;

@@ -10,7 +10,7 @@
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`<label for={fieldId}>` -- links the visible label to the input element",
-    "`role=\"alert\"` -- on the error paragraph, announces the error message to screen readers",
+    "`aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)",
     "`aria-hidden=\"true\"` -- on the required asterisk, prevents screen readers from reading the decorative indicator",
     "`data-required` -- data attribute on the wrapper for consumer CSS styling"
   ],
@@ -23,7 +23,7 @@
     "`error`: string (default: undefined) -- error message displayed below the input",
     "`required`: boolean (default: false) -- whether the field is required, adds a visual asterisk",
     "`inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted",
-    "`children`: slot (required) -- form control (input, select, text-area-input, etc.)"
+    "`children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control"
   ],
   "related": [
     "form",

@@ -43,7 +43,8 @@
     };
 
     let uid = 0;
-    /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
+    /** @deprecated Not SSR-safe: the counter runs on across server requests while the browser starts again, so ids from it do
+     *  not hydrate. The component no longer uses it (P86-T1, `$props.id()`); kept so existing imports still work. */
     export function nextMenuPickerId(): string {
         uid += 1;
         return `menu-picker-${uid}`;
@@ -66,7 +67,10 @@
         ...restProps
     }: Props = $props();
 
-    const baseId = nextMenuPickerId();
+    // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
+    // across server requests while the browser started again at 1 (P86-T1).
+    const instanceId = $props.id();
+    const baseId = `menu-picker-${instanceId}`;
     const panelId = `${baseId}-panel`;
     const tooltipId = `${baseId}-tooltip`;
 

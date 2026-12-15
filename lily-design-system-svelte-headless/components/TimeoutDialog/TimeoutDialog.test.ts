@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/svelte";
-import { createRawSnippet } from "svelte";
+import { createRawSnippet, tick } from "svelte";
 import TimeoutDialog from "./TimeoutDialog.svelte";
+import TimeoutDialogTestHost from "./TimeoutDialogTestHost.svelte";
 
 function textSnippet(text: string) {
     return createRawSnippet(() => ({
@@ -29,4 +30,58 @@ describe("TimeoutDialog", () => {
         await rerender({ open: false });
         expect(dialog.open).toBe(false);
     });
+});
+
+// P0 (2026-12-15): Escape closed the native dialog but left `open` true, so the next session warning never opened.
+describe("TimeoutDialog keeps open in step with the dialog", () => {
+    it("a native close writes open back to false, calls onclose, and the next warning opens it again", async () => {
+        const closes: Event[] = [];
+        const { container, rerender } = render(TimeoutDialog, {
+            props: {
+                label: "Session about to expire",
+                open: true,
+                onclose: (e: Event) => closes.push(e),
+                children: textSnippet("Soon"),
+            },
+        });
+        const dialog = container.querySelector("dialog") as HTMLDialogElement;
+        expect(dialog.open).toBe(true);
+        dialog.removeAttribute("open"); // jsdom has no close(); a browser closes it on Escape
+        dialog.dispatchEvent(new Event("close"));
+        expect(closes).toHaveLength(1);
+        expect(dialog.open).toBe(false);
+        await rerender({ open: false });
+        await rerender({ open: true });
+        expect(dialog.open).toBe(true);
+    });
+
+    it("ignores a close event from a dialog no longer in the page", () => {
+        const closes: Event[] = [];
+        const { container } = render(TimeoutDialog, {
+            props: {
+                label: "x",
+                open: true,
+                onclose: (e: Event) => closes.push(e),
+                children: textSnippet("x"),
+            },
+        });
+        const dialog = container.querySelector("dialog") as HTMLDialogElement;
+        dialog.remove();
+        dialog.dispatchEvent(new Event("close"));
+        expect(closes).toHaveLength(0);
+    });
+});
+
+it("a bound parent's open becomes false when the dialog closes itself, and its next warning reopens it", async () => {
+    const { container, getByTestId, getByText } = render(TimeoutDialogTestHost);
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog.open).toBe(true);
+    dialog.removeAttribute("open");
+    dialog.dispatchEvent(new Event("close"));
+    await tick();
+    expect(getByTestId("parent-open").textContent).toBe("false");
+    getByText("warn").click();
+    await tick();
+    expect(getByTestId("parent-open").textContent).toBe("true");
+    expect(dialog.open).toBe(true);
 });

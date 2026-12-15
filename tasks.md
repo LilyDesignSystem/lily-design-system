@@ -4565,6 +4565,17 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
 - [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
+- [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
+      cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
+      files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
+- [ ] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
+      `bin/release` already reads) and the other jobs skip. `bin/check-ci-green` accepts a job skipped as unaffected, or a
+      release commit always gets the full run, so a publish still rests on full CI for what it ships.
+- [ ] P85-T29 Faster CI, 3 of 4: shorten the critical path. Consumer smoke (22m) as a matrix per framework; the SvelteKit
+      Playwright smoke (18m) sharded; Nunjucks in three shards (16-17m each with two); the lint job (11m) split into
+      eslint, prettier (339s) and dotnet format, with `--cache` kept by `actions/cache`. Target: a full run in 10-12 minutes.
+- [ ] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
+      and .NET packages are cached.
 - [ ] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
       browser test): script focus, and Tab past the body, reach the form field in the dialog beneath, where Chromium and
       Firefox, following the HTML standard, block both. Decide whether the modal helpers in all ten catalogs set `inert`
@@ -4576,3 +4587,63 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
       and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
       catalogs.
+
+## Phase 86 — Svelte review (2026-12-15)
+
+A review of the Svelte packages, pasted by the maintainer on 2026-12-15 in three priorities. Each claim is checked
+against the code before it is fixed; the P0 claims were confirmed. Svelte first, then the other catalogs where they share
+the defect.
+
+P0, critical:
+
+- [x] P86-T1 Svelte helpers' DOM ids: fifteen helpers count ids with a module-level `let uid = 0`, which runs on across
+      server requests while the client starts again, so `id`, `aria-controls` and `aria-activedescendant` do not hydrate.
+      Use `$props.id()` (as `svelte-record-editor` does), with an SSR-then-client id test over several renders.
+      Done 2026-12-15: all fifteen use `$props.id()`; each has `ssr-ids.test.ts` rendering twice on the server (the old
+      counter fails it: theme-picker-2 against theme-picker-1). The exported `next…Id()` functions are kept, deprecated.
+- [x] P86-T2 NHS Wales for patients and for practitioners set `--lily-link` and `--lily-link-visited` in their token
+      layers, which the shared unlayered link rule overrides, losing #005AA8 (P85-T23 fixed only the DHCW themes). Rename to
+      `--lily-theme-link` / `--lily-theme-link-visited` in every theme, with a `bin/check-theme` rule that a layered block
+      never sets a property the unlayered sections derive. OKLCH precision is P85-T25.
+      Done 2026-12-15: `--lily-theme-link` in both themes and their token JSON; `bin/check-theme` rule 28. Only
+      `--lily-link` was affected: no shared section sets `--lily-link-visited`.
+- [ ] P86-T3 TimeoutDialog: `open` not bindable and not written back on Escape, so the next session warning never opened.
+      Field: `children` got no id or describedBy, and every error was `role="alert"`. Pass `{ id, describedBy, invalid }` to
+      `children` and drop the role from field errors.
+      Svelte done 2026-12-15 (TimeoutDialog bindable `open` and `onclose`; Field children arguments, no alert). The
+      other catalogs remain: their Field errors are `role="alert"` too, and their TimeoutDialog `open` is not written back
+      (Angular's `openChange` aside).
+- [ ] P86-T4 `svelte-headless/build.mjs` downloads the packager with `npx --yes` at build time; use the workspace's own
+      devDependencies, as `svelte-record-editor` does. Add `svelte-record-editor` to the publish pipeline (P85-T13). npm:
+      0.17.0 is `latest` (done 2026-12-15); deprecating versions below 0.15.0 with a clinical safety notice needs the
+      maintainer's npm login.
+      Done 2026-12-15: build.mjs runs the local svelte-package (exact devDependencies). svelte-record-editor was already
+      published by publish.yml (`bin/publish-helpers --only`; the dry run skips 0.1.0 as published). Deprecation remains.
+
+P1, svelte-record-editor for healthcare forms:
+
+- [ ] P86-T5 One spec: `spec/record-editor/index.md` (typed values, sections, visibleWhen, readOnly, cross-field
+      validators, issue codes) and the package's own string-only `createRecordDraft` spec disagree; write one normative v1
+      and a staged v1.1. Export `RecordEditorDone`, `RecordEditorInvalid`, `RecordDraftOptions`, `RecordAttributeValue` and
+      `resolveAttributes`. List record-editor in README.md, AGENTS/helpers.md and spec/helpers, and correct the misfiled
+      entries in AGENTS/lily.md.
+- [ ] P86-T6 Healthcare forms: `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`; an
+      `errorSummary` snippet focused on an invalid submit; a `record-editor-control-row` wrapper and `.record-editor` rules
+      in the 67 themes; a three-part date with partial precision (P29-T1), maxLength with a character count, a form-less
+      `RecordEditorFields`, sections, visibleWhen, readOnly and record validators; RecordEditorDialog mounted only while open,
+      a `closeIcon` snippet instead of the built-in SVG, checked radios in `focusInitial()`, and a focusable scrolling body.
+
+P2, ergonomics and the rest of P85:
+
+- [ ] P86-T7 Generated subpath exports (`./Button`, …) beside "."; rest props typed from `svelte/elements`
+      (HTMLButtonAttributes and the like) instead of `[key: string]: unknown`; `class={["button", className]}` so no
+      trailing space. Then P85-T11, T15, T16, T24 and T26, and `defaultValue="normal"` on the SvelteKit example's
+      TextSizePicker.
+
+Clinical safety (DCB0129, DCB0160):
+
+- [ ] P86-T8 Pre-hydration conflict (HC-C17, spec/healthcare-ui/requirements.md): AllergyRecordList and
+      MedicationRecordList find a "none known" beside active entries only after hydration, in an `$effect` that reads the
+      DOM, so server HTML, a printed ward summary or a page whose script failed shows both with no conflict. Take an
+      `entryCount` (or typed entries) prop so the server renders `conflictLabel` at once; the DOM check stays for children
+      the count does not describe.

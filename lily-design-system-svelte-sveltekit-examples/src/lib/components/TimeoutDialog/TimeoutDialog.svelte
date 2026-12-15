@@ -8,18 +8,21 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   label — string, optional. Accessible name, rendered as aria-label on the root.
-    //   open — boolean, default false. Opens the modal when true and closes it when false.
+    //   open — boolean, default false; bindable. Opens the modal when true and closes it when false. Whenever the dialog
+    //     closes itself (Escape, a <form method="dialog">, close()), open is written back to false, so the next warning
+    //     opens it again (P0, 2026-12-15).
+    //   onclose — function, optional. Called after open is set back to false.
     //   children — Snippet, required. The content.
     //   ...restProps — additional HTML attributes spread onto the root <dialog>.
     //
     // Syntax:
-    //   <TimeoutDialog label="…" {open}>…</TimeoutDialog>
+    //   <TimeoutDialog label="…" bind:open>…</TimeoutDialog>
     //
     // Examples:
-    //   <TimeoutDialog label="Session about to expire" open={warning}><p>You will be signed out in 2 minutes.</p><button onclick={stay}>Stay signed in</button></TimeoutDialog>
+    //   <TimeoutDialog label="Session about to expire" bind:open={warning}><p>You will be signed out in 2 minutes.</p><button onclick={stay}>Stay signed in</button></TimeoutDialog>
     //
     // Keyboard:
-    //   - Escape: closes the modal (native <dialog> behaviour); the `open` prop is not written back, so update it from a close handler
+    //   - Escape: closes the modal (native <dialog> behaviour) and sets `open` back to false
     //   - Tab: stays inside the dialog while it is modal
     //
     // Accessibility:
@@ -43,12 +46,14 @@
     let {
         class: className = "",
         label = undefined,
-        open = false,
+        open = $bindable(false),
+        onclose = undefined,
         children,
         ...restProps
     }: {
         label?: string;
         open?: boolean;
+        onclose?: (event: Event) => void;
         children: Snippet;
         [key: string]: unknown;
     } = $props();
@@ -65,6 +70,14 @@
             else dialog.removeAttribute("open");
         }
     });
+
+    // Before, Escape closed the native dialog and left `open` true, so a later warning, which sets it true again, never
+    // reopened it. A detached dialog's late close event is ignored, as in Dialog.
+    function handleClose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
+        open = false;
+        onclose?.(event);
+    }
 </script>
 
 <!-- TimeoutDialog.svelte -->
@@ -75,6 +88,7 @@
     aria-label={label}
     bind:this={el}
     {...restProps}
+    onclose={handleClose}
 >
     {@render children?.()}
 </dialog>

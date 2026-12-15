@@ -14,11 +14,14 @@
     //   error — string, default undefined. Error message displayed below the input.
     //   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
     //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
-    //   children — Snippet, required. Form control (input, select, text-area-input, etc.).
+    //   children — Snippet<[{ id, describedBy, invalid }]>, required. Form control (input, select, text-area-input, etc.).
+    //     It receives the id the label points at, the ids of the description and the error shown (describedBy, or
+    //     undefined), and whether there is an error, to spread onto the control: id={f.id} aria-describedby={f.describedBy}
+    //     aria-invalid={f.invalid || undefined} (P86-T3). A snippet that takes no argument still works.
     //   ...restProps — additional HTML attributes spread onto the outer <div>.
     //
     // Syntax:
-    //   <Field label="Name"><input id="name-input" /></Field>
+    //   <Field label="Name">{#snippet children(f)}<input id={f.id} aria-describedby={f.describedBy} />{/snippet}</Field>
     //
     // Examples:
     //   <!-- Field with description -->
@@ -36,7 +39,9 @@
     //
     // Accessibility:
     //   - <label for={fieldId}> links the visible label to the input element
-    //   - role="alert" on the error paragraph announces errors to screen readers
+    //   - The error paragraph is static text, not role="alert": several fields failing at once would each interrupt the
+    //     screen reader. The control names it through aria-describedby, and on submit the error-summary takes focus and is
+    //     read (P86-T3)
     //   - aria-hidden="true" on the required asterisk prevents screen reader noise
     //   - data-required attribute on wrapper for consumer CSS styling
     //
@@ -75,7 +80,7 @@
         /** ID of the input to link the label to. */
         inputId?: string;
         /** Form control. */
-        children: Snippet;
+        children: Snippet<[{ id: string; describedBy: string | undefined; invalid: boolean }]>;
         [key: string]: unknown;
     } = $props();
 
@@ -84,6 +89,10 @@
     let fieldId = $derived(inputId ?? generatedId);
     let descId = $derived(`${fieldId}-desc`);
     let errorId = $derived(`${fieldId}-error`);
+    let describedBy = $derived(
+        [description ? descId : undefined, error ? errorId : undefined].filter(Boolean).join(" ") ||
+            undefined,
+    );
 </script>
 
 <div
@@ -97,12 +106,9 @@
     {#if description}
         <p id={descId}>{description}</p>
     {/if}
-    {@render children?.()}
+    {@render children?.({ id: fieldId, describedBy, invalid: Boolean(error) })}
     {#if error}
-        <p
-            id={errorId}
-            role="alert"
-        >
+        <p id={errorId}>
             {error}
         </p>
     {/if}

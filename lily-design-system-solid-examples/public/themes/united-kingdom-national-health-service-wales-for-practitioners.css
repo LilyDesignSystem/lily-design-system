@@ -459,7 +459,7 @@
            (private beta, 2026-10-23). 6.94:1 on white, 6.26:1 on
            #F0F4F5: AA, just short of AAA. NHS Blue #005EB8 stays on
            --color-secondary for the header band and brand chrome. */
-        --lily-link: oklch(46.8% 0.145 253.1);
+        --lily-theme-link: oklch(46.8% 0.145 253.1);
         /* #002F5C — `$nhswales-link-active-colour`. 13.45:1 on white. */
         --lily-link-active: oklch(30.5% 0.093 252.7);
         /* #330072 — `$nhswales-link-visited-colour`. 15.18:1 on
@@ -540,7 +540,7 @@
         --lily-accent-soft: oklch(83% 0.122 75);
         --lily-warning-surface: oklch(97% 0.069 103);
         --lily-action-green: oklch(52% 0.141 151);
-        --lily-link: oklch(46.8% 0.145 253.1);
+        --lily-theme-link: oklch(46.8% 0.145 253.1);
         --lily-link-active: oklch(30.5% 0.093 252.7);
         --lily-link-visited: oklch(29% 0.162 292.2);
         --lily-link-hover: oklch(41.8% 0.126 350.8);

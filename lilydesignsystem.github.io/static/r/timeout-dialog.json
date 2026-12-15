@@ -21,10 +21,10 @@
   ],
   "props": [
     "`label`: string (optional) (default: —) — Accessible name, rendered as `aria-label`; or pass `aria-labelledby`",
-    "`open`: boolean (default: false) — Shows the modal while true; Escape closes the element without writing `open` back, so update it from a `close` handler",
+    "`open`: boolean (default: false) — Shows the modal while true. Whenever the dialog closes itself (Escape, a `<form method=\"dialog\">`, `close()`), `open` goes back to false (Svelte: bindable, then `onclose`), so the next warning opens it again (P86-T3, 2026-12-15; Angular already reports it through `openChange`; the other catalogs follow)",
     "`children`: slot (required) (default: —) — The heading, warning, countdown and buttons",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`",
-    "Closing (fixed): Escape closes the element without writing `open` back; nothing closes it on a timer.",
+    "Closing (fixed): Escape closes the element and sets `open` back to false; nothing closes it on a timer. Before P86-T3, Svelte left `open` true, so on a shared workstation the next session warning never opened.",
     "Hearing of it: Angular reports it through `openChange` (`[(open)]`), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends `lily-cancel`, which the app closes it on."
   ],
   "related": [

@@ -120,13 +120,6 @@
         Props,
     } from "./data-grid-types";
 
-    let uid = 0;
-    /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
-    function nextDataGridId(): string {
-        uid += 1;
-        return `data-grid-${uid}`;
-    }
-
     /** What counts as a widget inside a cell: something a person can operate. */
     const MIN_COLUMN_WIDTH = 40;
     const RESIZE_STEP = 16;
@@ -215,7 +208,10 @@
     // Each column with its type's defaults filled in under its own props.
     const columns = $derived(columnsProp.map((c) => resolveColumn(c, locale, rows)));
 
-    const gridId = nextDataGridId();
+    // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
+    // across server requests while the browser started again at 1 (P86-T1).
+    const instanceId = $props.id();
+    const gridId = `data-grid-${instanceId}`;
 
     const isGrid = $derived(mode === "grid");
 

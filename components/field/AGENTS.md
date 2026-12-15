@@ -18,13 +18,13 @@
 - Derives `descId` and `errorId` from the field ID for ARIA linking
 - The `<label>` uses `for={fieldId}` to link to the consumer's input element
 - Required indicator asterisk uses `aria-hidden="true"` to avoid screen reader noise
-- Error paragraph uses `role="alert"` for live announcement
+- The error paragraph is static text named by the control's `aria-describedby`, not `role="alert"`: several fields failing at once would each interrupt a screen reader; on submit the `error-summary` takes focus and is read (P86-T3; Svelte done 2026-12-15, the other catalogs follow)
 - Sets `data-required` attribute on the wrapper div when `required` is true
 
 ## ARIA
 
 - `<label for={fieldId}>` -- links the visible label to the input element
-- `role="alert"` -- on the error paragraph, announces the error message to screen readers
+- `aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)
 - `aria-hidden="true"` -- on the required asterisk, prevents screen readers from reading the decorative indicator
 - `data-required` -- data attribute on the wrapper for consumer CSS styling
 
@@ -39,7 +39,7 @@
 - `error`: string (default: undefined) -- error message displayed below the input
 - `required`: boolean (default: false) -- whether the field is required, adds a visual asterisk
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
-- `children`: slot (required) -- form control (input, select, text-area-input, etc.)
+- `children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control
 
 ## Mobile
 
@@ -51,7 +51,7 @@ Decisions: [mobile/components-mobile.tsv](../../mobile/components-mobile.tsv) (`
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="field"
-- [ ] Has role="alert"
+- [ ] The error has no role="alert"; the control's aria-describedby names it
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 

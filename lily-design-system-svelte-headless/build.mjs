@@ -100,38 +100,22 @@ for (const file of fs.readdirSync(componentsDir)) {
     }
 }
 
-// A publish with --tag next runs this build with npm_config_tag=next in its environment, and npx then installs every peer
-// it resolves at that tag: svelte@next is 5.0.0-next.272, a 2024 preview whose parser rejects today's components ("Attribute
-// shorthand cannot be empty"). The tag is for npm publish only, so the packager's npx never sees it (publish run
-// 49246778098, 2026-12-14).
-const npxEnv = { ...process.env };
-delete npxEnv.npm_config_tag;
+// The packager, svelte2tsx and TypeScript are this package's own devDependencies, pinned exactly (P86-T4). The build used
+// to fetch them with `npx --yes`, so it needed the network, broke where builds run offline, and took whatever versions npx
+// resolved: svelte2tsx 0.7.64 accepted TypeScript 7 as its peer and its emitDts then refused the 7.1 dev build (CI), and
+// a publish with --tag next made npx install svelte@next, a 2024 preview (publish run 49246778098, 2026-12-14).
+const sveltePackageBin = path.join(
+    root,
+    "node_modules",
+    ".bin",
+    process.platform === "win32" ? "svelte-package.cmd" : "svelte-package",
+);
 
 try {
-    // TypeScript and svelte2tsx are pinned with the packager. Left to npx, svelte2tsx 0.7.64 (2026-12-01) accepts TypeScript 7
-    // as its peer, npx installs the 7.1 dev build, and svelte2tsx's own emitDts then refuses it: the build failed in CI.
-    execFileSync(
-        "npx",
-        [
-            "--yes",
-            "-p",
-            "typescript@6.0.3",
-            "-p",
-            "svelte2tsx@0.7.61",
-            "-p",
-            "@sveltejs/package@2.5.8",
-            "svelte-package",
-            "-i",
-            stageDir,
-            "-o",
-            distDir,
-        ],
-        {
-            cwd: root,
-            stdio: "inherit",
-            env: npxEnv,
-        },
-    );
+    execFileSync(sveltePackageBin, ["-i", stageDir, "-o", distDir], {
+        cwd: root,
+        stdio: "inherit",
+    });
 } finally {
     fs.rmSync(stageDir, { recursive: true, force: true });
     // svelte-package leaves its d.ts temp dir next to cwd.

@@ -29,7 +29,7 @@
         "--lily-accent-soft",
         "--lily-warning-surface",
         "--lily-action-green",
-        "--lily-link",
+        "--lily-theme-link",
         "--lily-link-active",
         "--lily-link-visited",
         "--lily-link-hover",
@@ -355,7 +355,7 @@
       },
       "$description": "#007F3B — the DHCW action-link green. Not NHS Green: it is a shade darker so the chevron reads at 5.1:1 on white."
     },
-    "link": {
+    "theme-link": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",

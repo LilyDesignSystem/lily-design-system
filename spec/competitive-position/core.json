@@ -2965,6 +2965,7 @@
               "lily-design-system-svelte-theme-picker/ThemePicker.pattern.test.ts",
               "lily-design-system-svelte-theme-picker/ThemePicker.system.test.ts",
               "lily-design-system-svelte-theme-picker/ThemePicker.test.ts",
+              "lily-design-system-svelte-theme-picker/ssr-ids.test.ts",
               "lily-design-system-svelte-theme-picker/theme-choice.test.ts",
               "lily-design-system-svelte-theme-picker/theme-color.test.ts",
               "lily-design-system-svelte-theme-picker/view-transition.test.ts"
@@ -3155,7 +3156,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-locale-picker/LocalePicker.pattern.test.ts",
-              "lily-design-system-svelte-locale-picker/LocalePicker.test.ts"
+              "lily-design-system-svelte-locale-picker/LocalePicker.test.ts",
+              "lily-design-system-svelte-locale-picker/ssr-ids.test.ts"
             ],
             "keyEvent": "lily-design-system-svelte-locale-picker/LocalePicker.pattern.test.ts",
             "ariaAssertion": "lily-design-system-svelte-locale-picker/LocalePicker.pattern.test.ts"
@@ -3299,7 +3301,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-text-size-picker/TextSizePicker.pattern.test.ts",
-              "lily-design-system-svelte-text-size-picker/TextSizePicker.test.ts"
+              "lily-design-system-svelte-text-size-picker/TextSizePicker.test.ts",
+              "lily-design-system-svelte-text-size-picker/ssr-ids.test.ts"
             ],
             "keyEvent": "lily-design-system-svelte-text-size-picker/TextSizePicker.pattern.test.ts",
             "ariaAssertion": "lily-design-system-svelte-text-size-picker/TextSizePicker.pattern.test.ts"
@@ -3443,7 +3446,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-share-picker/SharePicker.pattern.test.ts",
-              "lily-design-system-svelte-share-picker/SharePicker.test.ts"
+              "lily-design-system-svelte-share-picker/SharePicker.test.ts",
+              "lily-design-system-svelte-share-picker/ssr-ids.test.ts"
             ],
             "keyEvent": "lily-design-system-svelte-share-picker/SharePicker.pattern.test.ts",
             "ariaAssertion": "lily-design-system-svelte-share-picker/SharePicker.pattern.test.ts"
@@ -3580,7 +3584,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-date-time-picker/DateTimePicker.calendar.test.ts",
-              "lily-design-system-svelte-date-time-picker/DateTimePicker.test.ts"
+              "lily-design-system-svelte-date-time-picker/DateTimePicker.test.ts",
+              "lily-design-system-svelte-date-time-picker/ssr-ids.test.ts"
             ],
             "keyEvent": "lily-design-system-svelte-date-time-picker/DateTimePicker.test.ts",
             "ariaAssertion": "lily-design-system-svelte-date-time-picker/DateTimePicker.test.ts"
