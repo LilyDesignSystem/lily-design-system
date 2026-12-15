@@ -71,7 +71,8 @@ describe("live and atomic", () => {
         });
 
         test(`${name} renders atomic true`, () => {
-            const { container } = render(Component as never, {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const { container } = render(Component as any, {
                 props: { ...props, ...content, atomic: true },
             });
             const el = container.querySelector("[aria-live]")!;
