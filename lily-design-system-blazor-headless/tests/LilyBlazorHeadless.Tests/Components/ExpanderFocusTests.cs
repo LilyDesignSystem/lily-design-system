@@ -1,4 +1,6 @@
 using Bunit;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.JSInterop;
 using LilyBlazorHeadless.Components;
 using Xunit;
 
@@ -30,5 +32,31 @@ public class ExpanderFocusTests : TestContext
         cut.SetParametersAndRender(p => p.Add(x => x.FocusOnOpen, false));
         cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
         DisposeComponents();
+    }
+
+    // Blazor can render again while the module is still loading: the change waits, and nothing calls a missing module.
+    [Fact]
+    public void A_render_before_the_module_attaches_does_not_reach_it()
+    {
+        var js = new PendingJs();
+        Services.AddSingleton<IJSRuntime>(js);
+        var cut = RenderComponent<Expander>(p => p.Add(x => x.Label, "Details"));
+        cut.SetParametersAndRender(p => p.Add(x => x.FocusOnOpen, true));
+        Assert.Equal(["import"], js.Calls);
+    }
+
+    // A runtime whose calls never complete, as when the module is still loading.
+    private sealed class PendingJs : IJSRuntime
+    {
+        public List<string> Calls { get; } = [];
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) =>
+            InvokeAsync<TValue>(identifier, CancellationToken.None, args);
+
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args)
+        {
+            Calls.Add(identifier);
+            return new ValueTask<TValue>(new TaskCompletionSource<TValue>().Task);
+        }
     }
 }
