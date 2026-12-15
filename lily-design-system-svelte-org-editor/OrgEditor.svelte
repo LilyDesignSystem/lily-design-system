@@ -5,7 +5,7 @@
     import type { Snippet } from "svelte";
     import { TOOL_IDS, type ToolId } from "./org-format.js";
 
-    export type Labels = Partial<Record<ToolId, string>>;
+    export type Messages = Partial<Record<ToolId, string>>;
 
     export type Props = {
         /** The text, as Emacs Org mode. Bindable. */
@@ -18,7 +18,7 @@
          * The accessible name of each tool. A tool with no label is not rendered:
          * an unnamed button is worse than no button.
          */
-        labels: Labels;
+        messages: Messages;
         /** Which tools to show, in order. Default: all 23. */
         tools?: ToolId[];
         /** Stars the heading tool writes on a plain line (1 to 6). Default 1. */
@@ -50,7 +50,6 @@
         class?: string;
         [key: string]: unknown;
     };
-
 
     /** Stroke icons on a shared 16x16 grid, drawn in `currentColor`. */
     const ICONS: Record<ToolId, string> = {
@@ -98,7 +97,7 @@
         value = $bindable(""),
         label,
         toolbarLabel,
-        labels,
+        messages: labels,
         tools = [...TOOL_IDS],
         headingLevel = 1,
         todoKeywords,

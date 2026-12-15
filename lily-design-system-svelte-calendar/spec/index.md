@@ -122,7 +122,7 @@ type CalendarEvent = {
   [key: string]: unknown;
 };
 
-type CalendarViewLabels = {
+type CalendarViewMessages = {
   weekView?: string;
   fourWeekView?: string;
   monthView?: string;
@@ -142,7 +142,7 @@ type Props = {
   events?: CalendarEvent[];
   today?: string; // ISO date; never computed internally (SSR-safe), mirrors gantt-chart's own `today` prop
   locale?: string; // BCP 47, passed to firstDayOfWeekFor
-  labels?: CalendarViewLabels;
+  messages?: CalendarViewMessages;
   onNavigate?: (view: CalendarView, anchorStart: string, anchorEnd: string) => void;
   selectedDate?: string; // bindable; the picked day, distinct from the keyboard cursor
   minDate?: string;
@@ -160,7 +160,7 @@ type Props = {
 
 Every label prop gates the control it names, per the project-wide
 label-presence-gates-control convention (`share-picker`'s
-`copyLabel`, `date-time-picker`'s `labels`): the view switcher renders
+`copyLabel`, `date-time-picker`'s `messages`): the view switcher renders
 only the buttons whose own `*View` label is supplied, and the status
 region only announces when `periodAnnouncement` is supplied.
 
@@ -188,7 +188,7 @@ fdow + 7) % 7))`.
   Renders only when `today` is supplied (no client-only "today"
   assumption — see `today` in §5).
 - Every navigation calls `onNavigate(view, start, end)` and updates
-  the status region via `labels.periodAnnouncement`.
+  the status region via `messages.periodAnnouncement`.
 
 ### 6.3 Keyboard (roving tabindex over `CalendarTableTD`'s `selected` prop)
 
@@ -229,7 +229,7 @@ never visual event-card design (see §9).
 - WAI-ARIA APG Grid pattern via `CalendarTable`'s own `role="grid"`.
 - Roving tabindex via `CalendarTableTD`'s `selected` prop — one cell
   `tabindex="0"` at a time.
-- Every cell's accessible name comes from `labels.day` (e.g. "11,
+- Every cell's accessible name comes from `messages.day` (e.g. "11,
   Tuesday, 6 January 2026") — a full, unambiguous name per cell,
   never a bare day number, per the accessibility research cited in
   spec/helpers/index.md § calendar contract.
@@ -237,7 +237,7 @@ never visual event-card design (see §9).
 - View-switcher buttons carry `aria-pressed` (or `aria-selected` for a
   tablist rendering) reflecting the active view.
 - One `calendar-view-status` `aria-live="polite"` region announces
-  every navigation via `labels.periodAnnouncement`.
+  every navigation via `messages.periodAnnouncement`.
 
 ## 8. Acceptance criteria
 
@@ -249,13 +249,13 @@ Each clause below gets one or more tests in `CalendarView.test.ts`.
 - §8.4 `view="month"` renders exactly 42 day cells (6 rows); leading/trailing days from adjacent months carry `data-outside-period`.
 - §8.5 The day matching `today` carries `aria-current="date"`.
 - §8.6 Previous/Next step by the view's own length and call `onNavigate` with the new period's start/end.
-- §8.7 Today (when `labels.today` is supplied) sets `anchorDate` to the `today` prop without changing `view`.
+- §8.7 Today (when `messages.today` is supplied) sets `anchorDate` to the `today` prop without changing `view`.
 - §8.8 The view switcher renders only the buttons whose label is supplied, and marks the active one `aria-pressed="true"`.
 - §8.9 Exactly one day cell carries `tabindex="0"` at a time; arrow keys move it by day/week; `Home`/`End` clamp to the focused row.
 - §8.10 `PageUp`/`PageDown` step the cursor by the view's own length and re-page when the new cursor falls outside the visible days.
 - §8.11 `Enter`/`Space` on the focused cell calls `onDayClick` with that cell's date.
 - §8.12 A single-day event (`date`) renders inside exactly one day's snippet slot; a multi-day event (`start`/`end`) renders inside every day in that inclusive range.
-- §8.13 Every navigation announces the new period via the `calendar-view-status` region, built from `labels.periodAnnouncement`.
+- §8.13 Every navigation announces the new period via the `calendar-view-status` region, built from `messages.periodAnnouncement`.
 - §8.14 `locale` changes the computed week start (`firstDayOfWeekFor`) and therefore which day each view starts on.
 - §8.15 Omitting `today` renders no `aria-current="date"` anywhere and disables the Today button.
 - §8.16 Extra attributes spread onto the root.
@@ -316,7 +316,7 @@ Ideas, ranked, not yet built:
    day, Enter to drop via `onEventMove(event, newStart)`, Escape to cancel,
    announced in the status region. The consumer applies the move.
 3. **Pointer drag** with the same `onEventMove`, built on the keyboard path.
-4. **"+N more"** overflow per cell, with a `labels.more(count)` button.
+4. **"+N more"** overflow per cell, with a `messages.more(count)` button.
 5. **Day view** with a time axis, **now indicator**, and snapping.
 6. **Event resize** by keyboard and edge drag (multi-day events first).
 7. **Create by selecting** a range, firing `onCreate(start, end)`.
@@ -329,7 +329,7 @@ Non-goals stay as §9: no event editor UI, no recurrence, no timezones.
 
 Ideas 1, 8 and 9 of §11. Each has tests in `CalendarView.test.ts` (§8.22–§8.30).
 
-- **Week numbers** (`showWeekNumbers`): a leading header (`labels.weekNumberHeader`) and a `scope="row"` header per week; the week's
+- **Week numbers** (`showWeekNumbers`): a leading header (`messages.weekNumberHeader`) and a `scope="row"` header per week; the week's
   Thursday decides its ISO number. Off by default.
 - **Marked ranges** (`ranges: { start, end, kind?, label? }[]`): `data-range="{kind}"` on each day inside, and the ranges are passed to the
   `day` snippet so it can render `label` as text (never colour alone).
@@ -342,21 +342,21 @@ Ideas 1, 8 and 9 of §11. Each has tests in `CalendarView.test.ts` (§8.22–§8
 
 Tests §8.31–§8.50.
 
-- **Day view**: `view="day"` shows one day under one weekday header; `labels.dayView` gates its switcher button; previous/next and
+- **Day view**: `view="day"` shows one day under one weekday header; `messages.dayView` gates its switcher button; previous/next and
   the arrow and Page keys step one day; `periodRange` is `[anchor, anchor]`.
 - **`maxEvents`**: caps events per day. The `day` snippet gets `visibleEvents` (the first `maxEvents`) and `hiddenCount` for a "+N more"
   control; default rendering is unchanged.
 - **Event drag-and-drop**: `onEventMove(event, toDate)` turns it on. The `day` snippet's `eventProps(ev)` is spread onto an event element
   to make it draggable (`data-event-id`); dropping on a day calls `onEventMove`; Alt+ArrowLeft/Right (a day) and Alt+ArrowUp/Down (a week)
-  on a focused event element is the keyboard alternative (WCAG 2.5.7). Disabled days refuse a move. `labels.eventMoveAnnouncement`.
-- **`labels.periodTitle(view, start, end, anchorDate)`**: a visible title (`.calendar-view-title`) between the previous and next buttons.
+  on a focused event element is the keyboard alternative (WCAG 2.5.7). Disabled days refuse a move. `messages.eventMoveAnnouncement`.
+- **`messages.periodTitle(view, start, end, anchorDate)`**: a visible title (`.calendar-view-title`) between the previous and next buttons.
 - **`hideOutsideDays`**: month view leaves outside days empty (the cell stays in the grid with `data-outside-period`).
 - **`weekendDays`**: weekday numbers whose cells get `data-weekend`; none by default, weekends differ by country.
 - **`selectionMode="multiple"`**: a click or Enter/Space toggles a day in the bindable `selectedDates` (each `data-selected`); `onDayClick` still fires.
 
 ## 15. Agenda view (0.4.0, 2026-10-16)
 
-Tests §8.64–§8.68. `view="agenda"` is the list counterpart of the month grid and covers the same period (`periodRange` treats it as the month; `periodDays` is empty). It is a plain `<ol class="calendar-view-agenda" aria-label={label}>` — ordinary tab stops, no roving cursor, no selection or range keys. Each `<li class="calendar-view-agenda-day" data-date>` carries `data-today` / `aria-current="date"` (when `today` is set), `data-weekend` and `data-range`, a `<time class="calendar-view-agenda-date" datetime>` heading (`labels.day(date, weekday, false)`, the ISO date without it) and the day's events: the `day` snippet when given (with the usual `DayArgs`), otherwise one `.calendar-view-event` button per event (its `title` when a string, else its id) that fires `onEventClick`. Only days with events are listed unless `agendaEmptyDays`; `labels.agendaEmpty` shows when there are none. Drag-to-move is a grid feature and does not apply.
+Tests §8.64–§8.68. `view="agenda"` is the list counterpart of the month grid and covers the same period (`periodRange` treats it as the month; `periodDays` is empty). It is a plain `<ol class="calendar-view-agenda" aria-label={label}>` — ordinary tab stops, no roving cursor, no selection or range keys. Each `<li class="calendar-view-agenda-day" data-date>` carries `data-today` / `aria-current="date"` (when `today` is set), `data-weekend` and `data-range`, a `<time class="calendar-view-agenda-date" datetime>` heading (`messages.day(date, weekday, false)`, the ISO date without it) and the day's events: the `day` snippet when given (with the usual `DayArgs`), otherwise one `.calendar-view-event` button per event (its `title` when a string, else its id) that fires `onEventClick`. Only days with events are listed unless `agendaEmptyDays`; `messages.agendaEmpty` shows when there are none. Drag-to-move is a grid feature and does not apply.
 
 ## 16. Typed event fields, inline editing, export, hot-path caching (0.5.0, 2026-10-16)
 
@@ -369,13 +369,13 @@ Tests §8.69–§8.82. The data grid's cell types and export, applied to events.
 - **Inline editing (agenda)**: `onFieldEdit({ eventId, fieldId, value, previous })` turns it on. `text`, `number`, `link`, `date`, `time`, `select` and `radio` fields edit; the others display and export only.
   The value becomes a `.calendar-view-field-button` (an ordinary tab stop, named by the header plus the value); clicking or activating it opens `.calendar-view-field-editor` (an `<input>` of the type, or a `<select>`
   of `options`). **Enter** commits, **Escape** cancels, blur commits, **Tab** / **Shift+Tab** commit and move to the event's next / previous editable field. The editor owns its keys, and while an IME is composing
-  (`isComposing`, or `keyCode` 229) Enter, Escape and Tab belong to the IME. A value that does not fit the type is refused (the editor stays open, `labels.editInvalid`); an unchanged value reports nothing;
-  `labels.editAnnouncement(title, header, text)`. After a commit or cancel focus returns to the field's button. Editing is agenda-only: the grid views have a roving date cursor and the consumer's `day` snippet owns the
+  (`isComposing`, or `keyCode` 229) Enter, Escape and Tab belong to the IME. A value that does not fit the type is refused (the editor stays open, `messages.editInvalid`); an unchanged value reports nothing;
+  `messages.editAnnouncement(title, header, text)`. After a commit or cancel focus returns to the field's button. Editing is agenda-only: the grid views have a roving date cursor and the consumer's `day` snippet owns the
   events inside the cells.
-- **Export**: `labels.exportCsv` / `exportTsv` / `exportExcel` each gate a `.calendar-view-export-button` (`data-calendar-export-format`) in a `.calendar-view-export` group named by `labels.export`; none renders without
-  `labels.exportHeaders` (`title`, `start`, `end`). One row per dated event, by start date: title (its `title` when a string, else its id), first and last day (real dates in Excel; a single-day event repeats its date),
+- **Export**: `messages.exportCsv` / `exportTsv` / `exportExcel` each gate a `.calendar-view-export-button` (`data-calendar-export-format`) in a `.calendar-view-export` group named by `messages.export`; none renders without
+  `messages.exportHeaders` (`title`, `start`, `end`). One row per dated event, by start date: title (its `title` when a string, else its id), first and last day (real dates in Excel; a single-day event repeats its date),
   then every `exportable` field. `exportScope` `"period"` (default: the events that touch the shown period) or `"all"`. Events with neither `date` nor `start`/`end` are left out. Formula-looking text is defused.
-  `onExport({ format, filename, eventCount, blob })` may return `false` to take over; otherwise the file is saved and `labels.exportAnnouncement` is announced. The buttons are disabled with nothing to export.
+  `onExport({ format, filename, eventCount, blob })` may return `false` to take over; otherwise the file is saved and `messages.exportAnnouncement` is announced. The buttons are disabled with nothing to export.
 - **Virtualization**: deliberately not added. A calendar period is at most 42 day cells (or 31 agenda days), so windowing would only cost the keyboard cursor; `maxEvents` is the per-day cap that bounds a busy day.
 - **Hot path**: the marked ranges per visible day, the selected-date set and the event-by-id map are built once per change, so a render does no per-cell `filter` over `ranges`, `includes` over `selectedDates` or `find` over `events`.
 
@@ -384,15 +384,15 @@ Tests §8.69–§8.82. The data grid's cell types and export, applied to events.
 Tests §8.83–§8.92. Shared across the data grid, kanban board, Gantt chart and calendar (`search-text.ts`, a pure module with its own tests: `foldText`, `searchTerms`, `matchesSearch`, `highlightSegments`).
 
 - **Words**: a query is split on whitespace; every word must appear (AND), in any order, ignoring case and diacritics ("cafe" finds "Café"). A blank query matches everything.
-- **In the calendar**: `search` (bindable; `labels.search` names the field) narrows the events. New: the calendar had no search. Only matching events show, in every view (week, four-week, month, agenda); the default text is the event title and every field's text (`searchText` replaces it). The agenda wraps matches in `<mark class="calendar-view-match">`; `labels.searchAnnouncement(matches, total)` is announced; Escape clears. Exports hold what the search leaves.
+- **In the calendar**: `search` (bindable; `messages.search` names the field) narrows the events. New: the calendar had no search. Only matching events show, in every view (week, four-week, month, agenda); the default text is the event title and every field's text (`searchText` replaces it). The agenda wraps matches in `<mark class="calendar-view-match">`; `messages.searchAnnouncement(matches, total)` is announced; Escape clears. Exports hold what the search leaves.
 - Highlighting uses `<mark>` only while a search is active and works on the original text (never the folded one); where folding would change a string's length it marks nothing rather than the wrong span.
 
 ## 18. Period announcements and navigation limits (0.6.0, 2026-10-17)
 
 Tests §8.93–§8.104.
 
-- **Announcing the period**: whenever the shown period changes — Previous, Next, Today, a view switch, a keyboard move across the edge, or the consumer setting `anchorDate` or `view` — `labels.periodAnnouncement(view, start, end)` is written to the polite `.calendar-view-status` region. One effect watches `view | periodStart | periodEnd`, so no path can forget to announce, and the first render says nothing. (Before, only the buttons and keyboard paths announced; a prop-driven change was silent.)
-- **`minDate` / `maxDate` bound navigation**, not just picking: Previous is `aria-disabled="true"` once the period starts on or before `minDate` (Next likewise at `maxDate`) — `aria-disabled`, not `disabled`, so focus is not lost when the button reaches the limit — and activating it does nothing but announce `labels.rangeLimit(limit, date)` ("min" or "max"). Today is `aria-disabled` and inert when today is outside the range. Keyboard moves (arrows, Home/End, PageUp/PageDown) are clamped into the range and announce the same limit. Days outside the range still carry `aria-disabled` and stay focusable, as before. Without `labels.rangeLimit` a stopped move is silent but still stops.
+- **Announcing the period**: whenever the shown period changes — Previous, Next, Today, a view switch, a keyboard move across the edge, or the consumer setting `anchorDate` or `view` — `messages.periodAnnouncement(view, start, end)` is written to the polite `.calendar-view-status` region. One effect watches `view | periodStart | periodEnd`, so no path can forget to announce, and the first render says nothing. (Before, only the buttons and keyboard paths announced; a prop-driven change was silent.)
+- **`minDate` / `maxDate` bound navigation**, not just picking: Previous is `aria-disabled="true"` once the period starts on or before `minDate` (Next likewise at `maxDate`) — `aria-disabled`, not `disabled`, so focus is not lost when the button reaches the limit — and activating it does nothing but announce `messages.rangeLimit(limit, date)` ("min" or "max"). Today is `aria-disabled` and inert when today is outside the range. Keyboard moves (arrows, Home/End, PageUp/PageDown) are clamped into the range and announce the same limit. Days outside the range still carry `aria-disabled` and stay focusable, as before. Without `messages.rangeLimit` a stopped move is silent but still stops.
 
 ## Filtering and sorting (0.6.0, 2026-10-17)
 
@@ -401,12 +401,12 @@ Tests §8.93–§8.104.
 
 ## Export: copy to clipboard (0.6.0, 2026-10-17)
 
-- **Copy to clipboard**: `labels.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `labels.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same events, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `labels.copyAnnouncement(rowCount)` is announced, `labels.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
+- **Copy to clipboard**: `messages.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `messages.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same events, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `messages.copyAnnouncement(rowCount)` is announced, `messages.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
 
 ## In-place edit: validation, undo and redo (0.6.0, 2026-10-17)
 
-- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable: return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `labels.editRefused(event, header, reason)` is announced, falling back to `labels.editInvalid`. Undo and redo work from anywhere in the calendar.
-- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `labels.undoAnnouncement(event, header, text)` / `labels.redoAnnouncement(event, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable: return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `messages.editRefused(event, header, reason)` is announced, falling back to `messages.editInvalid`. Undo and redo work from anywhere in the calendar.
+- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `messages.undoAnnouncement(event, header, text)` / `messages.redoAnnouncement(event, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
 
 ## Weekend, holiday and time-off indicators (0.6.0, 2026-10-17)
 
@@ -441,4 +441,4 @@ finding is a pattern that already works, a test, or a non-goal.
 ## Known limitations
 
 - **Week numbers are ISO 8601 only.** `showWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
-- **The column header is yours.** The visible header (`labels.weekNumberHeader`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
+- **The column header is yours.** The visible header (`messages.weekNumberHeader`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.

@@ -8,7 +8,7 @@ export type {
     CalendarFieldEdit,
     CalendarRange,
     SelectedRange,
-    CalendarViewLabels,
+    CalendarViewMessages,
     DayArgs,
 } from "./CalendarView.svelte";
 export {

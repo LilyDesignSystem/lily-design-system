@@ -31,7 +31,7 @@ npm install @lilydesignsystem/svelte-color-picker
 </script>
 
 <ColorPicker
-  labels={{
+  messages={{
     picker: "Text colour",
     recent: "Recent colours",
     palette: "Colours",
@@ -66,7 +66,7 @@ npm install @lilydesignsystem/svelte-color-picker
 
 | Prop         | Type                        | Default            | What it does                                                                            |
 | ------------ | --------------------------- | ------------------ | --------------------------------------------------------------------------------------- |
-| `labels`     | `Labels`                    | required           | Every word: the group, the two radio groups, Transparent, the fields. No English ships. |
+| `messages`   | `Messages`                  | required           | Every word: the group, the two radio groups, Transparent, the fields. No English ships. |
 | `value`      | `string` (bindable)         | `""`               | `"#rrggbb"`, `"transparent"`, or `""` for none.                                         |
 | `recent`     | `string[]` (bindable)       | `[]`               | Recent choices, newest first.                                                           |
 | `maxRecent`  | `number`                    | `10`               | How many recent colours to keep.                                                        |
@@ -77,7 +77,7 @@ npm install @lilydesignsystem/svelte-color-picker
 | `disabled`   | `boolean`                   | `false`            | Disables every control.                                                                 |
 | `onchange`   | `(value: string) => void`   | none               | Called once for each new choice.                                                        |
 
-`Labels` has, all required, `picker`, `recent`, `palette`, `transparent`, `custom`, `hex` and `name`; the four group names
+`Messages` has, all required, `picker`, `recent`, `palette`, `transparent`, `custom`, `hex` and `name`; the four group names
 `hsl`, `hsb`, `rgb` and `cmyk`; and the field names `hue`, `saturation`, `lightness`, `brightness`, `red`, `green`, `blue`,
 `cyan`, `magenta`, `yellow` and `key`. `invalid` (optional) is the message beside a hex or name
 field that holds no colour).
@@ -126,7 +126,7 @@ The package also exports its colour model: `parseColor` (hex, CSS name, `rgb()`,
 
 ## Accessibility
 
-- The whole control is one group named by `labels.picker`; the recent row and the palette are radio groups, so a screen reader
+- The whole control is one group named by `messages.picker`; the recent row and the palette are radio groups, so a screen reader
   says, for example, "tomato, radio, 3 of 80".
 - A swatch is never colour alone: each has a name, from `colorLabel`, its CSS name, or its hex value.
 - The default names are CSS keywords or hex values. For people who do not read English colour words, pass `colorLabel`.

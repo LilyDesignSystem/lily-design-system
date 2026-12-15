@@ -37,7 +37,7 @@ catalog ports it yet.
 - Type exports: `Props`, `CalendarViewMode` (the `"week" | "four-week"
 | "month"` union — renamed on export from the component's own
   `CalendarView` type to avoid colliding with the component's own
-  name), `CalendarEvent`, `CalendarViewLabels`, `DayArgs`.
+  name), `CalendarEvent`, `CalendarViewMessages`, `DayArgs`.
 - Utility exports: `weekStart`, `periodDays`, `periodRange`,
   `isOutsidePeriod`, `eventsByDay` — pure period-computation and
   event-placement helpers, exported because they are independently
@@ -66,7 +66,7 @@ Down`, `Home/End`, `PageUp/PageDown`), including its re-paging
 behaviour when the moved-to cursor date falls outside the currently
 visible days. Every navigation announces the new period through one
 `.calendar-view-status aria-live="polite"` region built from
-`labels.periodAnnouncement`.
+`messages.periodAnnouncement`.
 
 ## HTML
 
@@ -85,7 +85,7 @@ family, and a status region.
   is on-label usage, not an overload requiring a workaround (unlike
   `GanttTableTD`'s `active` prop, which `gantt-chart` found genuinely
   overloaded).
-- Every day cell's accessible name comes from `labels.day` — a full
+- Every day cell's accessible name comes from `messages.day` — a full
   name per cell (e.g. "11, Tuesday, 6 January 2026"), never a bare day
   number, per the accessibility research cited in
   spec/helpers/index.md § calendar contract.
@@ -104,7 +104,7 @@ family, and a status region.
   own exports — never local-midnight `Date` construction (DST-bug-
   prone, an established Lily convention).
 - No bundled CSS, fonts, or images.
-- Every user-facing string is a `labels.*` prop; a label's presence
+- Every user-facing string is a `messages.*` prop; a label's presence
   gates the control it names — the toolbar itself renders only when at
   least one view-switcher label is supplied. No baked-in English
   fallback.

@@ -1,6 +1,6 @@
 # PickerBar — Specification (Svelte helper)
 
-> **Time zone picker (0.5.0).** Pass `labels.timeZone` and `timeZoneProps={{ locale: "fr" }}` (plus any `TimeZonePicker` prop, e.g. `names={zoneNamesFrom(pack)}`) to add a `time-zone-picker` — time zones by UTC offset with their full names — right after the locale picker. It renders only when both the label and the locale are given. To name the text sizes in the reader's language pass `sizeLabels` through the text-size props (`textSizeLabels(pack)` / `LocaleTranslations.TextSizeLabels(locale)` from the locale-translations package).
+> **Time zone picker (0.5.0).** Pass `messages.timeZone` and `timeZoneProps={{ locale: "fr" }}` (plus any `TimeZonePicker` prop, e.g. `names={zoneNamesFrom(pack)}`) to add a `time-zone-picker` — time zones by UTC offset with their full names — right after the locale picker. It renders only when both the label and the locale are given. To name the text sizes in the reader's language pass `sizeLabels` through the text-size props (`textSizeLabels(pack)` / `LocaleTranslations.TextSizeLabels(locale)` from the locale-translations package).
 
 Canonical contract for `@lilydesignsystem/svelte-picker-bar`. The
 other framework catalogs (react, vue, angular, blazor, html, nunjucks,
@@ -37,7 +37,7 @@ DOM application beyond what the five wrapped pickers already do —
   ...restProps
 >
   <div class="link-picker">…</div>
-  <!-- only when `links` is non-empty and `labels.link` is set -->
+  <!-- only when `links` is non-empty and `messages.link` is set -->
   <div class="search-picker">…</div>
   <div class="theme-picker">…</div>
   <div class="locale-picker">…</div>
@@ -55,7 +55,7 @@ markup of its own beyond the root wrapper.
 
 | Prop            | Type                                                                              | Required | Default                 |
 | --------------- | --------------------------------------------------------------------------------- | -------- | ----------------------- |
-| `labels`        | `{ link?, search?, searchInput?, searchSubmit?, theme, locale, textSize, share }` | yes      | —                       |
+| `messages`      | `{ link?, search?, searchInput?, searchSubmit?, theme, locale, textSize, share }` | yes      | —                       |
 | `links`         | `LinkItem[]`                                                                      | no       | `[]` (no link picker)   |
 | `linkProps`     | `Partial<LinkPicker Props>`                                                       | no       | `{}`                    |
 | `searchProps`   | `Partial<SearchPicker Props>`                                                     | no       | `{}`                    |
@@ -70,9 +70,9 @@ markup of its own beyond the root wrapper.
 | `shareProps`    | `Partial<SharePicker Props>`                                                      | no       | `{}`                    |
 | `class`         | `string`                                                                          | no       | `""`                    |
 
-Search is optional (2026-11-14, tasks.md P28-T7): without `labels.search` the bar renders no search picker, and the theme picker comes first after any link picker. A client-side app, such as a viewer that holds a document in memory, leaves it out, because submitting a search navigates to `/?text`, which drops the app's state and can put typed text into the URL and history. When `labels.search` is given, `searchInput` and `searchSubmit` are needed too.
+Search is optional (2026-11-14, tasks.md P28-T7): without `messages.search` the bar renders no search picker, and the theme picker comes first after any link picker. A client-side app, such as a viewer that holds a document in memory, leaves it out, because submitting a search navigates to `/?text`, which drops the app's state and can put typed text into the URL and history. When `messages.search` is given, `searchInput` and `searchSubmit` are needed too.
 
-`labels` carries the seven accessible names as one object, following
+`messages` carries the seven accessible names as one object, following
 `date-time-picker`'s precedent (AGENTS/helpers.md): structural labels
 this catalog did not invent get no English default. Search needs three
 — `search` (its icon button and search landmark), `searchInput` (the
@@ -138,7 +138,7 @@ unless `textSizeProps.defaultValue` overrides it.
 WCAG 2.2 AAA target, unchanged from each wrapped picker's own
 contract (§6 of `search-picker`, `theme-picker`, `locale-picker`,
 `text-size-picker`, and `share-picker`'s respective specs) — `PickerBar` introduces no new
-interaction, so it introduces no new accessibility surface. `labels`
+interaction, so it introduces no new accessibility surface. `messages`
 supplies all seven accessible names; there is no default that would
 hardcode English text.
 
@@ -147,7 +147,7 @@ hardcode English text.
 - §7.1 Renders a `<div class="picker-bar {class}">` root, extra
   attributes spread onto it.
 - §7.2 Renders exactly the five pickers — search, theme, locale,
-  text-size, share — in that order, each accessibly named from `labels`.
+  text-size, share — in that order, each accessibly named from `messages`.
 - §7.3 Forwards `themesUrl` to `ThemePicker`; `themes` omitted resolves
   to `DEFAULT_THEMES` (63 entries, `abyss` first, the 8 UK/US themes
   last as a group).
@@ -164,13 +164,13 @@ hardcode English text.
 - §7.11 `localeProps`, `shareProps` reach their respective pickers, the
   same way `themeProps` and `textSizeProps` do (§7.7, §7.9).
 - §7.12 Search is the first picker; its field and `⏎` button are
-  named from `labels.searchInput` and `labels.searchSubmit`.
+  named from `messages.searchInput` and `messages.searchSubmit`.
 - §7.13 `searchProps` (e.g. `action`, `navigate`) reaches the nested
   `SearchPicker`: with `action: "/search"`, a search for `foo`
   navigates to `/search?foo`.
-- §L1 With `links` non-empty and `labels.link` set, a `link-picker` renders
-  FIRST — before search — named from `labels.link`, listing exactly `links`.
-- §L2 With `links` omitted or empty, or `labels.link` missing, no link picker
+- §L1 With `links` non-empty and `messages.link` set, a `link-picker` renders
+  FIRST — before search — named from `messages.link`, listing exactly `links`.
+- §L2 With `links` omitted or empty, or `messages.link` missing, no link picker
   renders and search is first (§7.2, §7.12 unchanged).
 - §L3 `linkProps` (e.g. `navigate`, `onNavigate`) reaches the nested `LinkPicker`.
 - §L4 The link picker's links are real `<a href>` elements (not a menu).

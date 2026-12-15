@@ -33,9 +33,9 @@ See the Rules below for why.
 
 ## Label packs (added 2026-10-18)
 
-The grid-like helpers (`data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`) take a large `labels` object and ship no
-English. [`shared/label-packs/`](../shared/label-packs/index.md) holds one JSON pack per locale (64: English plus 63 **unreviewed
-machine drafts**); `labelsFor(helper, pack)` builds a ready `labels`, `nunjucksLabelsFor()` does it for the Nunjucks macros and clients,
+The grid-like helpers (`data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`) take a large messages object and ship no
+English (the prop is `messages` in Svelte, renamed from `labels` 2026-12-15, tasks.md P87-T5; `labels` in the other catalogs until they follow). [`shared/label-packs/`](../shared/label-packs/index.md) holds one JSON pack per locale (64: English plus 63 **unreviewed
+machine drafts**); `labelsFor(helper, pack)` builds a ready messages object, `nunjucksLabelsFor()` does it for the Nunjucks macros and clients,
 and Blazor's `LabelPack` + `ToXLabels()` for the typed records. A key a pack lacks leaves the label unset, never another language;
 dates stay out of packs (use `Intl`). Never edit one pack alone: add a string to `en-001` first, then every locale, and run
 `bin/check-label-packs`. Full contract: [spec/label-packs](../spec/label-packs/index.md).
@@ -46,7 +46,7 @@ dates stay out of packs (use `Intl`). Never edit one pack alone: add a string to
   lists a shipped prop as a non-goal. Ports follow Svelte; do not add a prop to a port first.
 - **Shared pure modules** live in `shared/` (search, type-ahead, edit history, export, typed fields, filter model, `critical-path.ts`, …)
   and are copied by `bin/sync-shared-modules`; edit `shared/`, never a package's copy.
-- **Critical path is optional.** The Gantt chart renders `critical` / `slack` (and `labels.criticalLabel` as visible text) and computes
+- **Critical path is optional.** The Gantt chart renders `critical` / `slack` (and `criticalLabel` from its messages as visible text) and computes
   nothing; `criticalPath()` / `applyCriticalPath()` fill them, with dependency lag in calendar days or `{ lagUnit: "working-days" }`.
 - **Release check.** After `bin/publish-helpers`, run `bin/verify-published --wait 900`: a publish can succeed while the registry answers
   404 for ten minutes.
@@ -57,8 +57,8 @@ dates stay out of packs (use `Intl`). Never edit one pack alone: add a string to
 ported to all seven other catalogs the same day) is a
 `<div class="picker-bar {class}">` that renders `link-picker` (a home icon
 opening the app's page links — the **leftmost** icon, added 2026-10-07, only
-when the app passes `links` and `labels.link`), `search-picker`
-(next, added 2026-10-02), `theme-picker`, `locale-picker`, `time-zone-picker` (optional, after locale; 0.5.0, 2026-10-25: only when `labels.timeZone` and a time-zone locale are given),
+when the app passes `links` and a `link` message), `search-picker`
+(next, added 2026-10-02), `theme-picker`, `locale-picker`, `time-zone-picker` (optional, after locale; 0.5.0, 2026-10-25: only when a `timeZone` message and a time-zone locale are given),
 `text-size-picker`, and `share-picker` — each depended on as a real
 npm package, not vendored — in that order, with
 two defaults pre-wired: `themes` defaults to all 65 root `themes/`
@@ -71,9 +71,9 @@ seven-step scale `largest`, `larger`, `large`, `normal`, `small`,
 `smaller`, `smallest`, starting on `normal`. It excludes `motion-picker`
 (no natural spot in this row) and `date-time-picker` (a form control,
 not a page-header control). Its accessible names arrive as one
-required `labels` object (`{ link?, search?, searchInput?, searchSubmit?, theme,
+required messages object (`messages` in Svelte, `labels` elsewhere: `{ link?, search?, searchInput?, searchSubmit?, theme,
 locale, timeZone?, textSize, share }` — `link` only when `links` is given, `timeZone` only with `timeZoneProps.locale`; search needs three: its button, its field,
-and its `⏎` button; search is optional since 2026-11-14 — without `search` the bar has no search picker), no English default — same reasoning as `date-time-picker`'s `labels`.
+and its `⏎` button; search is optional since 2026-11-14 — without `search` the bar has no search picker), no English default — same reasoning as `date-time-picker`'s messages.
 Full contract: [spec/helpers/index.md § picker-bar contract](../spec/helpers/index.md).
 
 ## Rules

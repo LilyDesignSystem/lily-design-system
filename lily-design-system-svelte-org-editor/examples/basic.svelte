@@ -34,7 +34,7 @@
         bind:value={notes}
         label="Notes"
         toolbarLabel="Formatting"
-        {labels}
+        messages={labels}
         todoKeywords={["TODO", "NEXT", "DONE"]}
         name="notes"
         rows={12}

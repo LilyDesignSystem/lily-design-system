@@ -7,6 +7,7 @@ change what a page shows. The monorepo's root
 
 ## Unreleased
 
+- **Breaking:** the `labels` prop is renamed `messages`, and its type `PickerBarLabels` → `PickerBarMessages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`.
 - **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
 
 ## 0.12.0 — 2026-12-14

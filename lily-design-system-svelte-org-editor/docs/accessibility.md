@@ -7,7 +7,7 @@ WCAG 2.2 AAA is the target. This states what the control does and what it costs.
 - **Real controls.** The text is a native `<textarea>` and every tool is a native `<button type="button">`: form
   participation, `required`, spellcheck, IME and assistive-technology support come from the platform.
 - **Names are supplied.** The textarea, the toolbar and every button take their names from `label`,
-  `toolbarLabel` and `labels`. Icons are `aria-hidden`; no name is ever an icon.
+  `toolbarLabel` and `messages`. Icons are `aria-hidden`; no name is ever an icon.
 - **Toolbar pattern.** `role="toolbar"` with a roving tabindex (APG toolbar): one tab stop, `←`/`→` move
   between buttons, `Home`/`End` jump, arrows clamp. The toolbar `aria-controls` the textarea. With 23 tools
   that one tab stop matters: a keyboard user crosses the toolbar in one Tab, not twenty-three.

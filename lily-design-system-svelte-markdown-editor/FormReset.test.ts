@@ -15,7 +15,7 @@ function inForm(props: Record<string, unknown> = {}) {
         props: {
             label: "Message",
             toolbarLabel: "Formatting",
-            labels: {},
+            messages: {},
             name: "body",
             value: "hello",
             ...props,

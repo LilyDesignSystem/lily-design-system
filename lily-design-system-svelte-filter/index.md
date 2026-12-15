@@ -47,13 +47,13 @@ npm install @lilydesignsystem/svelte-filter
   label="Filter people"
   {fields}
   bind:value={filter}
-  {labels}
+  messages={labels}
   format="sql"
   dialect="postgres"
 />
 ```
 
-`labels` is required and has no default (see [Labels](#labels)).
+`messages` is required and has no default (see [Messages](#messages)).
 
 ## Fields and operators
 
@@ -93,10 +93,10 @@ An **incomplete** condition (no value yet, a bad date, a range the wrong way rou
 
 Values are always parameters. Column names come only from the declared `fields`, and must be plain identifiers (letters, digits, `_`, dots) or `toSql` throws `FilterError`. `LIKE` text has `%`, `_` and `\` escaped. `inline: true` writes the values into the text with quotes doubled — **for showing and logging only, never for running against a database**.
 
-## Labels
+## Messages
 
 ```ts
-const labels: FilterLabels = {
+const labels: FilterMessages = {
   rule: (n) => `Condition ${n}`,
   group: (depth) => `Group, level ${depth}`,
   field: "Field",
@@ -119,7 +119,7 @@ const labels: FilterLabels = {
 
 ## Behaviour
 
-- Markup: a labelled `group` per level; each condition a `group` named by `labels.rule(n)` holding named `<select>`s and an input of the type's kind (`text`, `number`, `date`, a `<select>`, or a checkbox list for _is one of_); add and remove are real buttons.
+- Markup: a labelled `group` per level; each condition a `group` named by `messages.rule(n)` holding named `<select>`s and an input of the type's kind (`text`, `number`, `date`, a `<select>`, or a checkbox list for _is one of_); add and remove are real buttons.
 - Focus: adding a condition focuses its field select; removing one returns focus to the group's _Add condition_.
 - Announcements through a polite status region, only when the label is given.
 - `readonly` shows the filter without controls to change it; `maxDepth` (default 3) bounds nesting.

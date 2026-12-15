@@ -40,7 +40,7 @@ composing `date-time-picker` gives this package for free.
   {tasks}
   today="2026-10-08"
   onTaskChange={handleTaskChange}
-  labels={{
+  messages={{
     columnLabel: (start) => start,
     startLabel: "Start date",
     endLabel: "End date",
@@ -50,7 +50,7 @@ composing `date-time-picker` gives this package for free.
     dateAnnouncement: (title, start, end) => `${title} rescheduled to ${start} – ${end}`,
     collapseButton: (task, collapsed) =>
       collapsed ? `Expand ${task.label}` : `Collapse ${task.label}`,
-    dateTimePickerLabels: {
+    dateTimePickerMessages: {
       previousYear: "Previous year",
       previousMonth: "Previous month",
       previousWeek: "Previous week",
@@ -69,9 +69,9 @@ composing `date-time-picker` gives this package for free.
 ## Props
 
 See [spec/index.md §5](./spec/index.md#5-props) for the full table.
-Required: `label`, `range`, `tasks`. Every optional `labels.*` field
+Required: `label`, `range`, `tasks`. Every optional `messages.*` field
 gates the control it names — editing itself is gated on
-`labels.dateTimePickerLabels` being supplied, since `date-time-picker`
+`messages.dateTimePickerMessages` being supplied, since `date-time-picker`
 requires it too.
 
 ## Behaviour
@@ -95,7 +95,7 @@ requires it too.
 - **Keyboard**: WAI-ARIA APG Grid roving-tabindex, the same model
   `data-grid` and `kanban-board` use.
 - **Typed fields and editing** (0.5.0): `fields` + `task.values` add typed columns; `onFieldEdit` edits them in place (click, F2, Tab). See [spec §16](./spec/index.md#16-typed-fields-inline-editing-export-virtualization-050-2026-10-16).
-- **Export and virtualization** (0.5.0): `labels.exportCsv` / `exportTsv` / `exportExcel` plus `labels.exportHeaders` add CSV, TSV and Excel buttons; `virtualize` windows long task lists.
+- **Export and virtualization** (0.5.0): `messages.exportCsv` / `exportTsv` / `exportExcel` plus `messages.exportHeaders` add CSV, TSV and Excel buttons; `virtualize` windows long task lists.
 - **Announcements**: every successful edit announces via one
   `aria-live="polite"` region.
 
@@ -106,7 +106,7 @@ requires it too.
 
 ## Export: copy to clipboard (0.7.0)
 
-- **Copy to clipboard**: `labels.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `labels.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same tasks, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `labels.copyAnnouncement(rowCount)` is announced, `labels.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
+- **Copy to clipboard**: `messages.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `messages.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same tasks, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `messages.copyAnnouncement(rowCount)` is announced, `messages.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
 
 ## Keyboard: page keys and type-ahead (0.7.0)
 
@@ -115,8 +115,8 @@ requires it too.
 
 ## In-place edit: validation, undo and redo (0.7.0)
 
-- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate, an end before the start): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `labels.editRefused(task, header, reason)` is announced, falling back to `labels.editInvalid`.
-- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `labels.undoAnnouncement(task, header, text)` / `labels.redoAnnouncement(task, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate, an end before the start): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `messages.editRefused(task, header, reason)` is announced, falling back to `messages.editInvalid`.
+- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `messages.undoAnnouncement(task, header, text)` / `messages.redoAnnouncement(task, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
 
 ## Weekend, holiday and time-off indicators (0.7.0)
 
@@ -126,16 +126,16 @@ requires it too.
 ## Direction and labels (0.7.0)
 
 - **Right-to-left.** The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes to the next day, and Alt+ArrowLeft/Right shifts a task (and Alt+Shift+Arrow moves only its end) the way the arrow points. Vertical keys, Home, End, page keys and type-ahead are unchanged. `isRtl` / `logicalKey` are exported.
-- **No English left over.** A complete Chinese bundle (labels, tasks, markers, unavailable days) is tested to leave no English text or `aria-label` in the DOM; every string is in `labels`.
+- **No English left over.** A complete Chinese bundle (labels, tasks, markers, unavailable days) is tested to leave no English text or `aria-label` in the DOM; every string is in `messages`.
 - Tests §18.43–§18.48.
 
 ## Search (0.7.0)
 
-`search` (bindable; the field renders when `labels.search` names it) narrows the tasks: every word must appear, in any order, ignoring case and diacritics. New: the Gantt had no search. Matching tasks show with their ancestors (so the hierarchy stays readable); searching ignores collapse so a match under a collapsed parent is found, and clearing the search restores it. The default text is the task label and every field's text (`searchText` replaces it). Matches in the label are wrapped in `<mark class="gantt-chart-match">`; `labels.searchAnnouncement(matches, total)` is announced; Escape clears. `exportScope: "visible"` exports only what the search leaves. See spec §18.
+`search` (bindable; the field renders when `messages.search` names it) narrows the tasks: every word must appear, in any order, ignoring case and diacritics. New: the Gantt had no search. Matching tasks show with their ancestors (so the hierarchy stays readable); searching ignores collapse so a match under a collapsed parent is found, and clearing the search restores it. The default text is the task label and every field's text (`searchText` replaces it). Matches in the label are wrapped in `<mark class="gantt-chart-match">`; `messages.searchAnnouncement(matches, total)` is announced; Escape clears. `exportScope: "visible"` exports only what the search leaves. See spec §18.
 
 ## Critical path (optional helper)
 
-The chart renders `critical` and `slack`; it computes nothing. `applyCriticalPath(tasks)` (or `criticalPath(tasks)` for the raw result) fills them in: a forward and backward pass over leaf tasks, all four dependency kinds (`e2s`, `s2s`, `e2e`, `s2e`) with lags and leads in calendar days. A task's own `start` is a floor, so dependencies only push tasks later; summary rows, unscheduled tasks (including one whose date is not a real day, such as `2026-02-30`) and unknown ids are ignored; a dependency cycle is reported in `cycle` and left out. Show it with `labels.criticalLabel`.
+The chart renders `critical` and `slack`; it computes nothing. `applyCriticalPath(tasks)` (or `criticalPath(tasks)` for the raw result) fills them in: a forward and backward pass over leaf tasks, all four dependency kinds (`e2s`, `s2s`, `e2e`, `s2e`) with lags and leads in calendar days. A task's own `start` is a floor, so dependencies only push tasks later; summary rows, unscheduled tasks (including one whose date is not a real day, such as `2026-02-30`) and unknown ids are ignored; a dependency cycle is reported in `cycle` and left out. Show it with `messages.criticalLabel`.
 
 Lag is in calendar days by default. For schedules that count business days, pass `{ lagUnit: "working-days", weekends, unavailable }` (the same `weekends` and `unavailable` you give the chart for shading): a lag of N then moves N working days, skipping the `weekends` you pass (required, never defaulted: weekends differ by country; omitting it, or naming all seven days, throws) and the listed holidays, and the backward pass keeps a predecessor off non-working days so a weekend is never reported as slack. Task spans stay as dated; only the gaps between tasks change.
 

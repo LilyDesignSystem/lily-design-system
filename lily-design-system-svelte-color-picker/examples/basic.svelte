@@ -6,7 +6,7 @@
 </script>
 
 <ColorPicker
-    labels={{
+    messages={{
         picker: "Text colour",
         recent: "Recent colours",
         palette: "Colours",

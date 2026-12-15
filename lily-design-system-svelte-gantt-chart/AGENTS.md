@@ -33,7 +33,7 @@ ports it yet.
 
 - Default export: `GanttChart` component.
 - Named export: `GanttChart`.
-- Type exports: `Props`, `GanttTask`, `GanttTimeUnit`, `GanttLabels`,
+- Type exports: `Props`, `GanttTask`, `GanttTimeUnit`, `GanttMessages`,
   `GanttColumn`.
 - Utility exports: `addDays`, `compareISO`, `effectiveRange`,
   `endOfMonth`, `flattenTasks`, `generateColumns` — UTC/epoch-day civil
@@ -58,7 +58,7 @@ renders as an `aria-describedby` text summary, never a drawn arrow
 dependency-arrow rendering as an unsolved problem industry-wide, not
 something Lily is uniquely skipping). Editing is never drag-only:
 Enter/Space on a focused task row opens an inline region composing two
-`DateTimePicker` instances, gated on `labels.dateTimePickerLabels`
+`DateTimePicker` instances, gated on `messages.dateTimePickerMessages`
 being supplied (mirrors `date-time-picker`'s own label-presence-gates
 convention). Pointer drag-and-drop (native HTML5) reschedules a task,
 preserving its duration; supplementary, never the only path — per
@@ -68,7 +68,7 @@ keyboard shortcut for dragging a bar. Keyboard follows the same
 WAI-ARIA APG Grid roving-tabindex model as `data-grid` and
 `kanban-board`. Every successful edit announces through one
 `.gantt-chart-status aria-live="polite"` region built from
-`labels.dateAnnouncement`.
+`messages.dateAnnouncement`.
 
 ## HTML
 
@@ -105,9 +105,9 @@ edited.
 - UTC/epoch-day date arithmetic throughout — never local-midnight
   `Date` construction (DST-bug-prone, an established Lily convention).
 - No bundled CSS, fonts, or images.
-- Every user-facing string is a `labels.*` prop; a label's presence
+- Every user-facing string is a `messages.*` prop; a label's presence
   gates the control it names — editing itself is gated on
-  `labels.dateTimePickerLabels`, since `date-time-picker` requires it
+  `messages.dateTimePickerMessages`, since `date-time-picker` requires it
   too. No baked-in English fallback.
 - Non-goals (dependency-arrow rendering, virtualization, critical-path
   calculation, dependency types beyond finish-to-start, interactive

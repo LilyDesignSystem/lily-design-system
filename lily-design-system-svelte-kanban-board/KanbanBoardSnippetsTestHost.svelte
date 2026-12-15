@@ -4,19 +4,19 @@
 -->
 <script lang="ts">
     import KanbanBoard from "./KanbanBoard.svelte";
-    import type { KanbanCard, KanbanColumn, KanbanLabels } from "./KanbanBoard.svelte";
+    import type { KanbanCard, KanbanColumn, KanbanMessages } from "./KanbanBoard.svelte";
 
     let {
         columns,
         cards,
-        labels,
+        messages: labels,
         withCard = false,
         withHeader = false,
         withFooter = false,
     }: {
         columns: KanbanColumn[];
         cards: KanbanCard[];
-        labels?: KanbanLabels;
+        messages?: KanbanMessages;
         withCard?: boolean;
         withHeader?: boolean;
         withFooter?: boolean;
@@ -28,7 +28,7 @@
         label="Board"
         {columns}
         {cards}
-        {labels}
+        messages={labels}
     >
         {#snippet card({ card, label, pending })}
             <b
@@ -45,7 +45,7 @@
         label="Board"
         {columns}
         {cards}
-        {labels}
+        messages={labels}
     >
         {#snippet card({ card, label })}
             <b data-custom-card={card.id}>{label}!</b>
@@ -56,7 +56,7 @@
         label="Board"
         {columns}
         {cards}
-        {labels}
+        messages={labels}
     >
         {#snippet columnHeader({ column, count })}
             <i data-header={column.id}>{count}</i>
@@ -67,7 +67,7 @@
         label="Board"
         {columns}
         {cards}
-        {labels}
+        messages={labels}
     >
         {#snippet columnFooter({ column, cards, count })}
             <i data-footer={column.id}>{count}:{cards.map((c) => c.id).join(",")}</i>

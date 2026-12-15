@@ -35,9 +35,9 @@ glyph constant, and the civil-date arithmetic
 `formatIsoTime`, `splitValue`, `joinValue`, `withinRange`, `monthMatrix`,
 `firstDayOfWeekFor`, `monthNames`, `numericFieldOrder`, `parseDateInput`,
 `parseTimeInput`). Types: `Props`, `ChildArgs`, `CivilDate`, `CivilTime`,
-`DateTimeMode`, `DateTimeShortcut`, `DateTimePickerLabels`.
+`DateTimeMode`, `DateTimeShortcut`, `DateTimePickerMessages`.
 
-Required props: `label`, `labels`.
+Required props: `label`, `messages`.
 
 ## Behaviour contract (one paragraph)
 
@@ -88,10 +88,10 @@ These each encode a bug that was avoided on purpose.
 `<div class="date-time-picker" data-mode>` → hidden input → `<div
 class="date-time-picker-field">` with `<input class="date-time-picker-input">`
 and `<button class="date-time-picker-button" aria-haspopup="dialog">` →
-optional `role="status"` live region (gated on `labels.invalid`) →
+optional `role="status"` live region (gated on `messages.invalid`) →
 `<div class="date-time-picker-dialog" role="dialog" aria-modal="true"
 tabindex="-1" hidden>` containing optional keyboard help (gated on
-`labels.instructions`, described-by the dialog), the header, a
+`messages.instructions`, described-by the dialog), the header, a
 `role="grid"` `<table>` of `date-time-picker-day` buttons with roving
 tabindex (vetoed days `aria-disabled`, not `disabled`), optional time
 selects, optional shortcuts, and the footer.
@@ -113,7 +113,7 @@ Two, both deliberate and both noted in spec §3:
 1. **It is a form control, not a page-header preference control.** So it
    has a text field, and the "one shape: icon button opening a popup" rule
    in `AGENTS/helpers.md` applies only to its trigger.
-2. **Strings arrive as one `labels` object**, not a dozen flat `*Label`
+2. **Strings arrive as one `messages` object**, not a dozen flat `*Label`
    props. The siblings need two or three strings; this needs up to a
    dozen (six required, plus the optional `hour`, `minute`, `meridiem`,
    `week`, `clear`, `invalid`, `instructions`).

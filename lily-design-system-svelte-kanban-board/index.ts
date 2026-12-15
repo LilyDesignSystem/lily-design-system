@@ -10,7 +10,7 @@ export type {
     KanbanFieldEdit,
     KanbanTitleEdit,
     KanbanLane,
-    KanbanLabels,
+    KanbanMessages,
 } from "./KanbanBoard.svelte";
 export {
     MIME_TYPES,

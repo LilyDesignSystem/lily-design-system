@@ -12,7 +12,7 @@ the human-readable guide.
 ## Install
 
 ```ts
-import { MarkdownEditor, type Labels } from "./lily-design-system-svelte-markdown-editor";
+import { MarkdownEditor, type Messages } from "./lily-design-system-svelte-markdown-editor";
 ```
 
 ## Quick start
@@ -37,14 +37,14 @@ import { MarkdownEditor, type Labels } from "./lily-design-system-svelte-markdow
   bind:value={body}
   label="Message"
   toolbarLabel="Formatting"
-  {labels}
+  messages={labels}
   name="body"
   rows={8}
 />
 ```
 
 Every name is a prop, because the component ships no English. A tool with no
-entry in `labels` is not rendered: an unnamed button is worse than no button.
+entry in `messages` is not rendered: an unnamed button is worse than no button.
 
 ## Props
 
@@ -53,7 +53,7 @@ entry in `labels` is not rendered: an unnamed button is worse than no button.
 | `value`                                                                 | `string` (bindable)              | no       | `""`         | The text, as Markdown.                                       |
 | `label`                                                                 | `string`                         | yes      | —            | Accessible name of the textarea.                             |
 | `toolbarLabel`                                                          | `string`                         | yes      | —            | Accessible name of the toolbar.                              |
-| `labels`                                                                | `Partial<Record<ToolId,string>>` | yes      | —            | Accessible name per tool; a tool without one is not shown.   |
+| `messages`                                                              | `Partial<Record<ToolId,string>>` | yes      | —            | Accessible name per tool; a tool without one is not shown.   |
 | `tools`                                                                 | `ToolId[]`                       | no       | all nine     | Which tools to show, and in what order.                      |
 | `headingLevel`                                                          | `1`–`6`                          | no       | `2`          | How many `#` the heading tool writes.                        |
 | `name`, `id`, `rows`, `placeholder`, `disabled`, `readonly`, `required` |                                  | no       |              | Passed to the `<textarea>`.                                  |

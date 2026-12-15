@@ -142,7 +142,7 @@
      * names — no baked-in English fallback, matching share-picker's
      * `copyLabel` and data-grid's label-gated toolbar. See spec/index.md §5.
      */
-    export type KanbanLabels = {
+    export type KanbanMessages = {
         /** Accessible name of a card's title editor: (the card's current title). Defaults to the title. */
         titleEditor?: (cardTitle: string) => string;
         /** Announced after a title edit: (previous title, new title). */
@@ -320,8 +320,8 @@
         showSearchLabel?: boolean;
         /** How typed fields sit under a card's title. `compact` sets `data-field-layout="compact"` on the board so CSS can put each field's name and value on one line; the markup is the same either way. Default stacked. */
         fieldLayout?: "stacked" | "compact";
-        /** User-facing strings. See KanbanLabels — presence gates each control. */
-        labels?: KanbanLabels;
+        /** User-facing strings. See KanbanMessages — presence gates each control. */
+        messages?: KanbanMessages;
         /** Typed fields shown under each card's title, read from `card.values`. Editable types edit in place (click the value, or F2 on the card for the first editable field). */
         fields?: KanbanField[];
         /** Locale for number and date fields. Never defaulted. */
@@ -342,7 +342,6 @@
         class?: string;
         [key: string]: unknown;
     };
-
 </script>
 
 <script lang="ts">
@@ -385,7 +384,7 @@
         readonly = false,
         showSearchLabel = false,
         fieldLayout = "stacked",
-        labels = {},
+        messages: labels = {},
         fields = undefined,
         locale = undefined,
         onFieldEdit = undefined,

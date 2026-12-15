@@ -19,7 +19,7 @@ Today a column is described by hooks — `accessor`, `format`, `compare`, `filte
 These bind every type; they come from [AGENTS/headless.md](../../../AGENTS/headless.md), [AGENTS/internationalization.md](../../../AGENTS/internationalization.md) and [AGENTS/accessibility.md](../../../AGENTS/accessibility.md).
 
 1. **Data is plain, display is derived.** A cell's _value_ is JSON-able (string, number, boolean, `null`, plain object or array) so rows survive serialisation, `localStorage` and the server. Everything a person reads is _derived_ from the value by `format`, never stored.
-2. **No hardcoded strings, no default locale.** A type never writes English ("Yes", "No file", "Today"). Labels come from `labels.*`; formatting comes from a consumer-supplied `format` or from `Intl.*` configured by a `locale` prop. With no `locale` and no `format` a type shows its raw value (ISO date, plain number): it never guesses the locale.
+2. **No hardcoded strings, no default locale.** A type never writes English ("Yes", "No file", "Today"). Labels come from `messages.*`; formatting comes from a consumer-supplied `format` or from `Intl.*` configured by a `locale` prop. With no `locale` and no `format` a type shows its raw value (ISO date, plain number): it never guesses the locale.
 3. **Headless.** No icons, avatars, fonts, colours or inline styles. A type emits semantic elements, class hooks (`data-grid-{type}`), `data-cell-type`, and `data-*` state. Images (an avatar, a file icon) are the consumer's, supplied through snippets.
 4. **Semantics before ARIA.** A link is an `<a>`, a select is a `<select>`, radios are `<input type="radio">` in a `<fieldset>`, a date is a `<time datetime>`. ARIA only where a native element does not exist.
 5. **Non-colour meaning.** Status carried by a select option, a rollup or a formula error is always text as well; colour is a consumer's hook, never the only signal.
@@ -27,7 +27,7 @@ These bind every type; they come from [AGENTS/headless.md](../../../AGENTS/headl
 7. **Edit model is the grid's.** Editable types use the §13 model: F2 / Enter / double click starts editing, Enter commits, Escape cancels, blur commits, `validate` can refuse, `onCellEdit({ rowId, row, columnId, value, previous })` reports, and the grid never mutates `rows`. Composition (IME) keys are ignored by every text-entry editor ([../excel-export/index.md §2](../excel-export/index.md)).
 8. **Hot path.** Sort keys, filter text and rollup/formula results are computed **once per `rows`/`columns` change**, never per comparison or keystroke (the grid's existing hot-path rule).
 9. **Typed export.** Each type says what it exports; numbers, booleans and dates stay typed in `.xlsx`, strings are defused in CSV/TSV, and a type may override with `exportValue`.
-10. **Empty is a value.** `null` / `undefined` is empty: it sorts last in both directions (the grid's rule), displays as empty text, filters as `""`, and exports as an empty cell. A type never shows a placeholder word for it; `labels.emptyCell` (optional) supplies visually-hidden text if a screen reader needs one.
+10. **Empty is a value.** `null` / `undefined` is empty: it sorts last in both directions (the grid's rule), displays as empty text, filters as `""`, and exports as an empty cell. A type never shows a placeholder word for it; `messages.emptyCell` (optional) supplies visually-hidden text if a screen reader needs one.
 
 ## 2. The common contract
 
@@ -82,7 +82,7 @@ What a type supplies (each one overridable by the column's own prop of the same 
 - **Value**: `string`. `null`/`undefined` is empty.
 - **Display**: the string, as text (never `{@html}`); whitespace is the consumer's CSS.
 - **Sort / filter**: string order by default is `<`/`>` on code units; for real text supply `compare: new Intl.Collator(locale).compare`. Filter is the case-insensitive substring match on the string.
-- **Edit**: `editor: "text"`, a single-line `<input type="text">` named by the column header (`labels.cellEditor(header)`). A multi-line text is a separate editor (`"textarea"`, Enter inserts a line, Ctrl/Cmd+Enter commits) — proposed.
+- **Edit**: `editor: "text"`, a single-line `<input type="text">` named by the column header (`messages.cellEditor(header)`). A multi-line text is a separate editor (`"textarea"`, Enter inserts a line, Ctrl/Cmd+Enter commits) — proposed.
 - **Export**: the string; a string starting `=`, `+`, `-`, `@`, tab or CR is defused in CSV/TSV and stored as text in `.xlsx`.
 - **Accessibility**: nothing beyond the grid cell; long text is not truncated by Lily (CSS `text-overflow` loses content for AT only if `aria-label` is also set, so do not).
 - **Status**: shipped (0.8.0 as `type: "text"`: start-aligned, `Intl.Collator` ordering with a locale).
@@ -100,12 +100,12 @@ What a type supplies (each one overridable by the column's own prop of the same 
 ### 3.3 Link
 
 - **Value**: a URL `string`, or `{ href: string, label?: string, external?: boolean }`.
-- **Display**: `<a class="data-grid-link" href>` with the label (the href when no label). Only `http:`, `https:`, `mailto:` and `tel:` hrefs (and same-origin relative ones) become links; anything else — notably `javascript:` and `data:` — renders as plain text. `external` adds `target="_blank"` with `rel="noopener noreferrer"`; opening in a new tab is stated to assistive technology through `labels.opensInNewTab(label)` appended as visually-hidden text, since a screen reader cannot see the target.
+- **Display**: `<a class="data-grid-link" href>` with the label (the href when no label). Only `http:`, `https:`, `mailto:` and `tel:` hrefs (and same-origin relative ones) become links; anything else — notably `javascript:` and `data:` — renders as plain text. `external` adds `target="_blank"` with `rel="noopener noreferrer"`; opening in a new tab is stated to assistive technology through `messages.opensInNewTab(label)` appended as visually-hidden text, since a screen reader cannot see the target.
 - **Keyboard**: the link is a widget in the cell: Enter on the cell enters it, Enter on the link follows it (`onRowActivate` is _not_ fired). Middle-click and "copy link address" work because it is a real anchor.
 - **Sort**: by label text (collator). **Filter**: label and href.
 - **Edit**: two text inputs in one editor (label, address), or a single address input when the value is a string; `validate` refuses a disallowed scheme.
 - **Export**: the label text. `exportHref: true` adds a second column "`{header}` URL" holding the address; native `.xlsx` hyperlinks (`<hyperlink>` + relationship) are proposed as a writer extension.
-- **Accessibility**: the link's name is its text; an icon-only link must supply `labels.linkName(row)`; never "click here". Focus is visible (consumer CSS).
+- **Accessibility**: the link's name is its text; an icon-only link must supply `messages.linkName(row)`; never "click here". Focus is visible (consumer CSS).
 - **Status**: shipped (0.8.0). Differences from the design above: `exportHref` and native `.xlsx` hyperlinks are not implemented (a link exports its label); the editor edits the address only and keeps the label.
 
 ### 3.4 Date
@@ -150,7 +150,7 @@ What a type supplies (each one overridable by the column's own prop of the same 
 - **Edit**: a time field plus a zone select (the grid's `timeZone` choices come from the column, like `date-time-picker`'s `timeZones` / `timeZoneLabels`). Both are named; changing the zone does not change the stated time.
 - **Export**: text `14:30 Europe/London` (lossless and sortable by a person); with a `referenceDate`, an additional UTC column is optional.
 - **Accessibility**: the zone is read as text, never icon or colour only; the zone select's options carry the consumer's labels (no English city names bundled).
-- **Status**: shipped (0.9.0) as `type: "time-zone"`. Differences: with a `locale` and a `referenceDate` the zone is its short name (`BST`), otherwise the zone id as given (a short name depends on the date, and the grid never computes one); `exportUtc` adds the extra UTC column (the time of day at `referenceDate`, headed by `labels.exportUtcHeader`).
+- **Status**: shipped (0.9.0) as `type: "time-zone"`. Differences: with a `locale` and a `referenceDate` the zone is its short name (`BST`), otherwise the zone id as given (a short name depends on the date, and the grid never computes one); `exportUtc` adds the extra UTC column (the time of day at `referenceDate`, headed by `messages.exportUtcHeader`).
 
 ### 3.7 Select option
 
@@ -178,7 +178,7 @@ What a type supplies (each one overridable by the column's own prop of the same 
 ### 3.9 Person
 
 - **Value**: `{ id: string, name: string, email?: string, avatarUrl?: string }`, or an array of them for a multi-person cell.
-- **Display**: the **name as text**, always. An avatar, when `avatarUrl` and a consumer `avatar` snippet exist, is decorative (`alt=""`) because the name is adjacent — an avatar is never the only identifier. Several people are an `<ul>` of names; a cap (`maxPeople`) shows "+N" through `labels.morePeople(n)`.
+- **Display**: the **name as text**, always. An avatar, when `avatarUrl` and a consumer `avatar` snippet exist, is decorative (`alt=""`) because the name is adjacent — an avatar is never the only identifier. Several people are an `<ul>` of names; a cap (`maxPeople`) shows "+N" through `messages.morePeople(n)`.
 - **Sort**: by name (collator); an array by its first name, then count. **Filter**: name and email.
 - **Edit**: choosing a person means a _lookup_, which Lily cannot do (it does no data fetching). The editor is a consumer snippet (`personEditor`) given `{ value, commit, cancel }`; Lily provides the surrounding edit model (focus, Enter/Escape, validate, announcement). The consumer builds the search as an APG combobox.
 - **Export**: the name (`; `-joined); `exportAs: "email"` or an extra email column when needed.
@@ -190,9 +190,9 @@ What a type supplies (each one overridable by the column's own prop of the same 
 - **Value**: `{ id: string, name: string, size?: number, type?: string, href?: string }[]` — metadata only. The bytes live elsewhere.
 - **Display**: the file names as a list; each a link when it has an `href` (same safe-scheme rule as §3.3), otherwise text. `size` is shown when a consumer `formatSize(bytes)` exists (no unit strings bundled). A file-type icon is the consumer's snippet.
 - **Sort**: by first file name, then by count. **Filter**: the names.
-- **Edit**: a native `<input type="file">` (with `multiple`/`accept` from the column) named by the header. Lily **does not upload**: the chosen `File` objects go to `onFilesSelected({ rowId, row, columnId, files })`, and the consumer uploads, then updates `rows`. A remove control per file (a real button with `labels.removeFile(name)`) calls `onFileRemove`. Drag-and-drop onto the cell is a supplementary path, never the only one.
+- **Edit**: a native `<input type="file">` (with `multiple`/`accept` from the column) named by the header. Lily **does not upload**: the chosen `File` objects go to `onFilesSelected({ rowId, row, columnId, files })`, and the consumer uploads, then updates `rows`. A remove control per file (a real button with `messages.removeFile(name)`) calls `onFileRemove`. Drag-and-drop onto the cell is a supplementary path, never the only one.
 - **Export**: the names, `; `-joined (no bytes, no paths).
-- **Accessibility**: the input has a visible/accessible name; progress and failure are the consumer's to announce through `labels`; the file list is a list so counts are announced.
+- **Accessibility**: the input has a visible/accessible name; progress and failure are the consumer's to announce through `messages`; the file list is a list so counts are announced.
 - **Status**: shipped (0.9.0). `onFilesSelected` and `onFileRemove` report; the file input and remove buttons are shown inline in an `editable` file cell (no separate edit mode). Files dropped on an editable file cell are reported through `onFilesSelected` like the input's.
 
 ### 3.11 Rollup
@@ -202,8 +202,8 @@ What a type supplies (each one overridable by the column's own prop of the same 
 - **Display**: the result through the type of the result (`resultType: "number" | "date" | "text"`), so a rollup of dates formats like a date.
 - **Sort / filter / export**: on the **result**, typed (a numeric rollup exports a number). It is computed once per `rows` change with the hot-path rule and cached per row.
 - **Edit**: none. The cell carries `aria-readonly="true"` and `data-readonly`; F2, Enter and a double click do nothing, and an edit button is not rendered.
-- **Accessibility**: say what it is. `labels.rollupDescription?(column)` (for example "Sum of hours") is attached to the header as `aria-describedby` text, because "42" alone does not tell a screen-reader user that the number is derived.
-- **Status**: shipped (0.9.0) as `type: "rollup"` with `aggregate`, `reduce`, `relation` and `resultType`. `labels.rollupDescription(header)` is a visually hidden description on the header.
+- **Accessibility**: say what it is. `messages.rollupDescription?(column)` (for example "Sum of hours") is attached to the header as `aria-describedby` text, because "42" alone does not tell a screen-reader user that the number is derived.
+- **Status**: shipped (0.9.0) as `type: "rollup"` with `aggregate`, `reduce`, `relation` and `resultType`. `messages.rollupDescription(header)` is a visually hidden description on the header.
 
 ### 3.12 Formulas
 
@@ -213,7 +213,7 @@ What a type supplies (each one overridable by the column's own prop of the same 
 - **Sort / filter / export**: on the result. Export writes the typed result (a string result is defused in CSV/TSV); `exportFormulas: true` additionally writes `.xlsx` cells as `<f>expression</f>` with the computed `<v>` cached, so a spreadsheet user keeps the live formula — proposed writer extension. CSV/TSV carry only results.
 - **Edit**: `F2` / Enter opens the editor showing the **expression**, not the result (as a spreadsheet does); commit stores the expression and recomputes; `validate` runs the engine's parse and refuses an invalid expression with `aria-invalid` and the engine's message. The editor is a text input; autocomplete of function names is out of scope.
 - **Dependencies**: recomputation order and invalidation are the engine's; the grid re-derives a cell's result when `rows`, the expression or `evaluate` changes, once per change.
-- **Accessibility**: the cell announces its result; the editor is named `labels.formulaEditor(header)`. A cell whose result is an error says so in text. `aria-readonly` is not set on editable formula cells.
+- **Accessibility**: the cell announces its result; the editor is named `messages.formulaEditor(header)`. A cell whose result is an error says so in text. `aria-readonly` is not set on editable formula cells.
 - **Status**: shipped (0.9.0) as `type: "formula"` with `evaluate`, `resultType`; the result is derived once per row, the editor shows the expression. `exportFormulas` writes `.xlsx` formula cells (`<f>` with the result cached); CSV and TSV carry the result.
 
 ## 4. Behaviour across the grid's features
@@ -247,7 +247,7 @@ Fetch people or files, upload or store files, evaluate formulas, ship locale dat
 - [x] Select uses a native `<select>`; radio group's inputs share a per-row, per-column `name` (§8.88–§8.93).
 - [x] Person shows the name as text and treats an avatar as decoration; file never uploads (§8.101–§8.104, §8.114).
 - [x] Rollup and formula cells are derived once per change, read-only (`aria-readonly`) for rollups, and formula errors are text (§8.105–§8.113).
-- [x] No shipped type writes a user-facing string of its own; every label is a `labels.*` prop (`opensInNewTab`, `invalidValue`, `radioGroup`, `cellEditor`).
+- [x] No shipped type writes a user-facing string of its own; every label is a `messages.*` prop (`opensInNewTab`, `invalidValue`, `radioGroup`, `cellEditor`).
 
 ## Related topics
 

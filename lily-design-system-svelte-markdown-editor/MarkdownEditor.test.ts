@@ -20,7 +20,7 @@ function setup(props: Record<string, unknown> = {}) {
         props: {
             label: "Message",
             toolbarLabel: "Formatting",
-            labels,
+            messages: labels,
             value: "hello world",
             ...props,
         },
@@ -52,7 +52,7 @@ describe("structure", () => {
     });
 
     it("omits a tool that has no label", () => {
-        setup({ labels: { bold: "Bold" } });
+        setup({ messages: { bold: "Bold" } });
         expect(screen.getAllByRole("button").length).toBe(1);
     });
 
@@ -97,7 +97,7 @@ describe("structure", () => {
     });
 
     it("ships no English of its own: no tool labels, no placeholder text", () => {
-        const { container } = setup({ labels: {} });
+        const { container } = setup({ messages: {} });
         expect(container.querySelectorAll("button").length).toBe(0);
         expect(container.querySelector("textarea")!.getAttribute("placeholder")).toBeNull();
     });
@@ -255,10 +255,20 @@ describe("icon snippet", () => {
 // Two instances never share an id (with $props.id(), P86-T1).
 test("two instances on one page get distinct ids", () => {
     render(MarkdownEditor, {
-        props: { label: "Message", toolbarLabel: "Formatting", labels, value: "hello world" },
+        props: {
+            label: "Message",
+            toolbarLabel: "Formatting",
+            messages: labels,
+            value: "hello world",
+        },
     });
     render(MarkdownEditor, {
-        props: { label: "Message", toolbarLabel: "Formatting", labels, value: "hello world" },
+        props: {
+            label: "Message",
+            toolbarLabel: "Formatting",
+            messages: labels,
+            value: "hello world",
+        },
     });
     const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
     expect(ids.length).toBeGreaterThan(0);

@@ -15,9 +15,9 @@ An export is a plain, native-control interaction that never depends on what happ
 
 ### Principles and rules
 
-- **Real controls.** Each export button is a native `<button type="button">` with visible text from `labels.exportCsv` / `exportTsv` / `exportExcel`, so its accessible name is its text. There is no icon-only button and no English default: a button whose label is absent is not rendered (the repository's rule that a label gates its control).
-- **A named group.** The buttons sit in `div.data-grid-export[role="group"]` with `aria-label` from `labels.export`. Without `labels.export` the group has no name; supply it when the grid has more than one toolbar control.
-- **The result is announced.** Saving a file produces no page change, and a browser's download notice is not reliably spoken, so after a save the grid writes `labels.exportAnnouncement(format, rowCount, filename)` into its single `aria-live="polite"` status region (`.data-grid-status`) — the same region sort, filter, selection and page changes use. The announcement should say how many rows and which file. It is **not** written when `onExport` returns `false`, because the consumer then owns what happens to the file (upload, preview) and the grid cannot say it was saved.
+- **Real controls.** Each export button is a native `<button type="button">` with visible text from `messages.exportCsv` / `exportTsv` / `exportExcel`, so its accessible name is its text. There is no icon-only button and no English default: a button whose label is absent is not rendered (the repository's rule that a label gates its control).
+- **A named group.** The buttons sit in `div.data-grid-export[role="group"]` with `aria-label` from `messages.export`. Without `messages.export` the group has no name; supply it when the grid has more than one toolbar control.
+- **The result is announced.** Saving a file produces no page change, and a browser's download notice is not reliably spoken, so after a save the grid writes `messages.exportAnnouncement(format, rowCount, filename)` into its single `aria-live="polite"` status region (`.data-grid-status`) — the same region sort, filter, selection and page changes use. The announcement should say how many rows and which file. It is **not** written when `onExport` returns `false`, because the consumer then owns what happens to the file (upload, preview) and the grid cannot say it was saved.
 - **Nothing to export is stated, not silent.** With no row to export the buttons are `disabled` (the native attribute), which removes them from the tab order and announces them as unavailable. If that gap matters for your page, pair it with an `empty` snippet explaining why the grid has no rows.
 - **Focus stays put.** An export does not move focus: the button that was pressed keeps it, so a keyboard user can press another format straight away.
 - **Keyboard.** The buttons are ordinary tab stops in the toolbar, outside the grid's roving-tabindex cells; Enter and Space operate them. They are **not** inside the grid, so exporting never disturbs the grid cursor.
@@ -28,8 +28,8 @@ An export is a plain, native-control interaction that never depends on what happ
 ### Acceptance
 
 - [x] Each format button is a labelled native button; absent labels render no button (§8.67).
-- [x] The group is named by `labels.export` (§8.67).
-- [x] After saving, `labels.exportAnnouncement` is announced in the live region (§8.74).
+- [x] The group is named by `messages.export` (§8.67).
+- [x] After saving, `messages.exportAnnouncement` is announced in the live region (§8.74).
 - [x] No announcement and no save when `onExport` returns `false` (§8.74).
 - [x] Buttons are `disabled` with nothing to export (§8.74).
 - [x] Header row first; text stays text; types preserved (§8.57, §8.63, §8.64).
@@ -44,7 +44,7 @@ An input method (for Japanese, Chinese, Korean and other scripts, and some dicta
 - **The editor owns its keys.** Every keydown in the editor stops propagation, so none reaches the grid's arrow, Home/End, Page and typeahead handling while text is being composed.
 - **The draft is never rewritten while composing.** `oninput` copies the field's text into the draft, and the field's `value` is bound back from it, so setting it again is a no-op (the two are equal) and a re-render cannot reset the composition string. Validation runs on commit, not per keystroke, for the same reason.
 - **Blur commits the composed text.** Leaving the field (including the browser finishing a composition on blur) commits what is there, as for any edit.
-- **The filter field** (`labels.search`) updates the filter on every `input` event, which fires during composition too. That is deliberate — the rows narrow as the person types — and harmless because filtering is a pure read. The grid does not debounce or wait for composition end.
+- **The filter field** (`messages.search`) updates the filter on every `input` event, which fires during composition too. That is deliberate — the rows narrow as the person types — and harmless because filtering is a pure read. The grid does not debounce or wait for composition end.
 - **Text goes out as it came in.** Export does no Unicode normalisation, case folding or transliteration: what the cell holds is what the file holds. CSV and TSV are UTF-8 and begin with a byte-order mark so Excel decodes them as UTF-8 rather than the system code page; the `.xlsx` is UTF-8 XML. Characters XML 1.0 forbids (most C0 controls) are dropped from the `.xlsx` and nothing else is.
 - **File names.** `exportFilename` may be any Unicode text. Only `\ / : * ? " < > |` and control characters are replaced (with `-`), because those are illegal on common file systems; the `download` attribute carries the rest as is. A sheet name drops `[ ] : * ? / \`, collapses spaces and is cut to 31 **UTF-16 code units** (Excel's limit).
 - **Left-to-right is not assumed.** Cells are written in logical order; the file carries no direction marks. Right-to-left rendering is the spreadsheet application's.

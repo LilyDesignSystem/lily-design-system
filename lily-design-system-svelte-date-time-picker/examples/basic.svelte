@@ -32,7 +32,7 @@
     locale="en-GB"
     placeholder="DD MMM YYYY"
     bind:value={appointment}
-    {labels}
+    messages={labels}
 />
 
 <p>Value posted to the server: <code>{appointment || "(empty)"}</code></p>

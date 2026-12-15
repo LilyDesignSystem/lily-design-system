@@ -1,6 +1,6 @@
 # AGENTS — PickerBar (Svelte helper)
 
-> **Link picker (0.3.0).** Pass `links` (and `labels.link`) to add a `link-picker` — a home icon opening the page links your app defines — as the leftmost icon. It renders only when both are given.
+> **Link picker (0.3.0).** Pass `links` (and `messages.link`) to add a `link-picker` — a home icon opening the page links your app defines — as the leftmost icon. It renders only when both are given.
 
 Single source of truth: [spec/index.md](./spec/index.md). Read it first; everything
 below is a fast index.
@@ -33,9 +33,9 @@ not included — see spec §1.
 
 - Default export: `PickerBar` component.
 - Named exports: `PickerBar`, `DEFAULT_THEMES`, `DEFAULT_SIZES`.
-- Type exports: `Props`, `PickerBarLabels`.
+- Type exports: `Props`, `PickerBarMessages`.
 
-Required props: `labels`, `themesUrl`, `locales`. Full table in
+Required props: `messages`, `themesUrl`, `locales`. Full table in
 [spec/index.md §4](./spec/index.md#4-props).
 
 ## Behaviour contract (one paragraph)
@@ -75,7 +75,7 @@ contract. `PickerBar` contributes only the `picker-bar` root class.
 ## Accessibility
 
 WCAG 2.2 AAA target — unchanged from each wrapped picker, since
-`PickerBar` adds no new interaction. `labels` supplies all seven
+`PickerBar` adds no new interaction. `messages` supplies all seven
 accessible names (three for search: button, field, `⏎`); there is no English default (see
 `date-time-picker`'s precedent in AGENTS/helpers.md for why a bar of
 structural labels this catalog invented gets none).
@@ -87,7 +87,7 @@ structural labels this catalog invented gets none).
 - Depends on the five wrapped pickers as real npm `dependencies` —
   the same way any consumer would — not vendored or duplicated source.
 - No bundled CSS, fonts, icons, or images.
-- All user-facing strings come from props (`labels`, and whatever each
+- All user-facing strings come from props (`messages`, and whatever each
   wrapped picker's own props require).
 
 ## Local development note

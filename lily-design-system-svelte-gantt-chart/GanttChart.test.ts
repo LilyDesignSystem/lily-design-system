@@ -9,7 +9,7 @@ import GanttChart, {
     flattenTasks,
     generateColumns,
 } from "./GanttChart.svelte";
-import type { GanttLabels, GanttTask } from "./GanttChart.svelte";
+import type { GanttMessages, GanttTask } from "./GanttChart.svelte";
 
 const RANGE = { start: "2026-10-01", end: "2026-10-10" };
 
@@ -42,11 +42,11 @@ const DTP_LABELS = {
     cancel: "Cancel",
 };
 
-const LABELS: GanttLabels = {
+const LABELS: GanttMessages = {
     columnLabel: (start) => start,
     startLabel: "Start date",
     endLabel: "End date",
-    dateTimePickerLabels: DTP_LABELS,
+    dateTimePickerMessages: DTP_LABELS,
     saveLabel: "Save",
     cancelLabel: "Cancel",
     dependencySummary: (preds) => `Blocked by: ${preds.join(", ")}`,
@@ -148,7 +148,7 @@ describe("GanttChart — markup (§8.1, §8.2, §8.3, §8.4)", () => {
 
     test("§8.2 renders one column header per day across the range", () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         const headers = document.querySelectorAll(".gantt-table-thead .gantt-table-th");
         expect(headers).toHaveLength(11); // 10 day columns + 1 leading blank column
@@ -193,7 +193,7 @@ describe("GanttChart — row hierarchy (§8.5, §8.6)", () => {
 
     test("§8.6 collapsing a parent removes its descendant rows from the DOM outright", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         expect(rows()).toHaveLength(6);
         const collapseButton = screen.getByRole("button", { name: "Collapse Phase 1" });
@@ -210,7 +210,7 @@ describe("GanttChart — row hierarchy (§8.5, §8.6)", () => {
 describe("GanttChart — dependencies (§8.7)", () => {
     test("§8.7 a task with dependsOn carries aria-describedby to a generated summary", () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         const buildRow = rows()[1];
         const describedCell = buildRow.querySelector(".gantt-table-td[aria-describedby]");
@@ -221,7 +221,7 @@ describe("GanttChart — dependencies (§8.7)", () => {
 
     test("§8.7 a task with no dependencies carries no aria-describedby", () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         const designRow = rows()[0];
         expect(designRow.querySelector(".gantt-table-td[aria-describedby]")).toBeNull();
@@ -254,14 +254,14 @@ describe("GanttChart — roving-tabindex keyboard navigation (§8.8)", () => {
 describe("GanttChart — edit region (§8.9, §8.10, §8.11)", () => {
     test("§8.9 Enter on a focused non-parent row opens an edit region with two date pickers", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         expect(screen.getByRole("button", { name: "Start date" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "End date" })).toBeTruthy();
     });
 
-    test("§8.9 editing does not open when labels.dateTimePickerLabels is absent", async () => {
+    test("§8.9 editing does not open when labels.dateTimePickerMessages is absent", async () => {
         render(GanttChart, { props: { label: "Q4 plan", range: RANGE, tasks: TASKS } });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         expect(document.querySelector(".gantt-chart-edit-row")).toBeNull();
@@ -269,7 +269,7 @@ describe("GanttChart — edit region (§8.9, §8.10, §8.11)", () => {
 
     test("§8.9 Enter on a parent row does not open an edit region", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         // Move focus down to the parent row (index 3).
         for (let i = 0; i < 3; i++) {
@@ -283,7 +283,7 @@ describe("GanttChart — edit region (§8.9, §8.10, §8.11)", () => {
     test("§8.10 Save calls onTaskChange with the task's id and edited dates, then closes", async () => {
         const onTaskChange = vi.fn();
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS, onTaskChange },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS, onTaskChange },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -294,7 +294,7 @@ describe("GanttChart — edit region (§8.9, §8.10, §8.11)", () => {
     test("§8.11 Cancel closes the edit region without calling onTaskChange", async () => {
         const onTaskChange = vi.fn();
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS, onTaskChange },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS, onTaskChange },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
@@ -321,7 +321,7 @@ describe("GanttChart — pointer drag and announcements (§8.12, §8.13, §8.14)
 
     test("§8.13 a successful edit announces via labels.dateAnnouncement", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -385,7 +385,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
 
     test("§8.8 when collapsing removes the row under the cursor, one cell stays tabbable", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "End", ctrlKey: true });
         expect(tabbableCells()[0].getAttribute("data-row")).toBe("5");
@@ -403,7 +403,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
 
     test("§8.9 opening the edit region moves focus to the start date's field", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await waitFor(() =>
@@ -416,7 +416,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
     test("§8.11 Escape cancels the edit region and returns focus to the task's cell", async () => {
         const onTaskChange = vi.fn();
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS, onTaskChange },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS, onTaskChange },
         });
         const cell = tabbableCells()[0];
         await fireEvent.keyDown(cell, { key: "Enter" });
@@ -431,7 +431,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
 
     test("§8.10 Save returns focus to the grid", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -441,7 +441,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
     test("§8.10 a range entered end-first is saved start-first", async () => {
         const onTaskChange = vi.fn();
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS, onTaskChange },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS, onTaskChange },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         const [startField, endField] = document.querySelectorAll<HTMLInputElement>(
@@ -461,7 +461,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { dateTimePickerLabels: DTP_LABELS },
+                messages: { dateTimePickerMessages: DTP_LABELS },
             },
         });
         expect(document.querySelector(".gantt-chart-collapse-button")).toBeNull();
@@ -475,7 +475,7 @@ describe("GanttChart — focus, tab stop, hierarchy and edit edge cases", () => 
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { ...LABELS, taskColumnHeader: "Task" },
+                messages: { ...LABELS, taskColumnHeader: "Task" },
             },
         });
         expect(document.querySelector(".gantt-table-thead .gantt-table-th")?.textContent).toBe(
@@ -491,7 +491,7 @@ describe("GanttChart — markers, working calendar, task data, readonly", () => 
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 markers: [{ date: "2026-10-05", kind: "holiday", label: "Bank holiday" }],
             },
         });
@@ -513,7 +513,7 @@ describe("GanttChart — markers, working calendar, task data, readonly", () => 
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 isNonWorking: weekend,
             },
         });
@@ -567,7 +567,7 @@ describe("GanttChart — markers, working calendar, task data, readonly", () => 
                 label: "Plan",
                 range: RANGE,
                 tasks,
-                labels: {
+                messages: {
                     criticalLabel: "Critical path",
                     dependencySummary: (l: string[]) => `Depends on ${l.join(", ")}`,
                 },
@@ -596,7 +596,7 @@ describe("GanttChart — markers, working calendar, task data, readonly", () => 
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 readonly: true,
                 onTaskChange,
             },
@@ -620,7 +620,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
 
     test("percentLabel adds a progress field to the edit region; without it none renders", async () => {
         const a = render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         expect(document.querySelector(".gantt-chart-percent-input")).toBeNull();
@@ -630,7 +630,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { ...LABELS, percentLabel: "Percent complete" },
+                messages: { ...LABELS, percentLabel: "Percent complete" },
             },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
@@ -644,7 +644,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { ...LABELS, percentLabel: "Percent complete" },
+                messages: { ...LABELS, percentLabel: "Percent complete" },
                 onTaskChange,
             },
         });
@@ -664,7 +664,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { ...LABELS, percentLabel: "Percent complete" },
+                messages: { ...LABELS, percentLabel: "Percent complete" },
                 onTaskChange,
             },
         });
@@ -679,7 +679,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
     test("without percentLabel Save keeps the three-argument call", async () => {
         const onTaskChange = vi.fn();
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS, onTaskChange },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS, onTaskChange },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -715,10 +715,10 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 baseline: { start: "2026-10-02", end: "2026-10-04" },
             },
         ];
-        const labels: GanttLabels = {
+        const labels: GanttMessages = {
             baselineSummary: (t, b, v) => `${t}: planned ${b.start} to ${b.end}, ${v} days late`,
         };
-        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, labels } });
+        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, messages: labels } });
         const summary = document.querySelector(".gantt-chart-baseline-summary") as HTMLElement;
         expect(summary.hidden).toBe(true);
         expect(summary.textContent!.trim()).toBe(
@@ -733,7 +733,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 label: "Q4 plan",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { baselineSummary: () => "x" },
+                messages: { baselineSummary: () => "x" },
             },
         });
         expect(document.querySelector("[data-baseline]")).toBeNull();
@@ -751,11 +751,11 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 dependsOn: [{ id: "a", type: "s2s", lag: 2 }, "a"],
             },
         ];
-        const labels: GanttLabels = {
+        const labels: GanttMessages = {
             dependencySummary: (preds) => `After: ${preds.join("; ")}`,
             dependencyDetail: (label, type, lag) => `${label} (${type}, lag ${lag})`,
         };
-        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, labels } });
+        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, messages: labels } });
         expect(document.querySelector(".gantt-chart-dependency-summary")!.textContent!.trim()).toBe(
             "After: Design (s2s, lag 2); Design",
         );
@@ -772,11 +772,11 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
                 dependsOn: [{ id: "a" }],
             },
         ];
-        const labels: GanttLabels = {
+        const labels: GanttMessages = {
             dependencySummary: (p) => p.join(),
             dependencyDetail: (l, t, g) => `${l}/${t}/${g}`,
         };
-        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, labels } });
+        render(GanttChart, { props: { label: "Plan", range: RANGE, tasks, messages: labels } });
         expect(document.querySelector(".gantt-chart-dependency-summary")!.textContent!.trim()).toBe(
             "Design/e2s/0",
         );
@@ -784,7 +784,7 @@ describe("GanttChart — progress field, baselines, typed dependencies", () => {
 });
 
 describe("GanttChart — zoom control (§14.1–§14.4)", () => {
-    const zl: GanttLabels = {
+    const zl: GanttMessages = {
         ...LABELS,
         zoomIn: "Zoom in",
         zoomOut: "Zoom out",
@@ -795,14 +795,14 @@ describe("GanttChart — zoom control (§14.1–§14.4)", () => {
 
     test("§14.1 no zoom buttons without labels.zoomIn / zoomOut", () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: LABELS },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: LABELS },
         });
         expect(document.querySelector(".gantt-chart-zoom")).toBeNull();
     });
 
     test("§14.2 zoom in steps to finer columns and out to coarser, announcing each unit", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: zl, timeUnit: "week" },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: zl, timeUnit: "week" },
         });
         const week = cols();
         await fireEvent.click(btn("Zoom in"));
@@ -815,7 +815,7 @@ describe("GanttChart — zoom control (§14.1–§14.4)", () => {
 
     test("§14.3 the buttons disable at the ends: day cannot zoom in, month cannot zoom out", async () => {
         render(GanttChart, {
-            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, labels: zl, timeUnit: "day" },
+            props: { label: "Q4 plan", range: RANGE, tasks: TASKS, messages: zl, timeUnit: "day" },
         });
         expect(btn("Zoom in").disabled).toBe(true);
         await fireEvent.click(btn("Zoom out"));
@@ -989,9 +989,9 @@ describe("GanttChart — unscheduled tasks and collapse-all (§14.18–§14.24)"
     });
 
     test("§14.20 Enter on an unscheduled task opens the edit region with empty dates; Save is disabled until both are set", async () => {
-        const labels: GanttLabels = { ...LABELS };
+        const labels: GanttMessages = { ...LABELS };
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: withUnscheduled, labels },
+            props: { label: "Q4", range: RANGE, tasks: withUnscheduled, messages: labels },
         });
         const cell = document.querySelector<HTMLElement>(
             '[data-task-id="u"] [data-row][data-col="0"]',
@@ -1022,7 +1022,7 @@ describe("GanttChart — unscheduled tasks and collapse-all (§14.18–§14.24)"
                 range: RANGE,
                 tasks: TASKS,
                 collapsedTaskIds: ["parent"],
-                labels: {
+                messages: {
                     collapseButton: (t: GanttTask, c: boolean) =>
                         `${c ? "Expand" : "Collapse"} ${t.label}`,
                 },
@@ -1040,7 +1040,7 @@ describe("GanttChart — unscheduled tasks and collapse-all (§14.18–§14.24)"
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: { expandAll: "Expand all", collapseAll: "Collapse all" },
+                messages: { expandAll: "Expand all", collapseAll: "Collapse all" },
             },
         });
         const collapse = screen.getByRole("button", { name: "Collapse all" }) as HTMLButtonElement;
@@ -1062,7 +1062,7 @@ describe("GanttChart — unscheduled tasks and collapse-all (§14.18–§14.24)"
                 label: "Q4",
                 range: RANGE,
                 tasks: [TASKS[0]],
-                labels: { expandAll: "Expand all", collapseAll: "Collapse all" },
+                messages: { expandAll: "Expand all", collapseAll: "Collapse all" },
             },
         });
         expect(document.querySelector(".gantt-chart-collapse-all")).toBeNull();
@@ -1107,7 +1107,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
         { id: "p", label: "Phase", parentId: undefined },
         { id: "k", label: "Kid", start: "2026-10-08", end: "2026-10-09", parentId: "p" },
     ];
-    const EXPORT_LABELS: GanttLabels = {
+    const EXPORT_LABELS: GanttMessages = {
         export: "Export",
         exportCsv: "CSV",
         exportTsv: "TSV",
@@ -1147,7 +1147,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
 
     test("§14.27 clicking a value opens a typed editor; Enter commits the parsed value and announces", async () => {
         const onFieldEdit = vi.fn();
-        render(GanttChart, { props: { ...base, onFieldEdit, labels: EXPORT_LABELS } });
+        render(GanttChart, { props: { ...base, onFieldEdit, messages: EXPORT_LABELS } });
         await fireEvent.click(
             rowOf("t1").querySelectorAll<HTMLElement>(".gantt-chart-field-button")[1],
         );
@@ -1214,7 +1214,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
                 fields: [{ id: "p", header: "P", type: "number", parse: () => Number.NaN }],
                 tasks: [{ ...FT[0], values: { p: 1 } }],
                 onFieldEdit,
-                labels: EXPORT_LABELS,
+                messages: EXPORT_LABELS,
             },
         });
         await fireEvent.click(document.querySelector(".gantt-chart-field-button")!);
@@ -1279,7 +1279,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
             (_file: { format: string; filename: string; taskCount: number; blob: Blob }) =>
                 false as const,
         );
-        render(GanttChart, { props: { ...base, labels: EXPORT_LABELS, onExport, ...props } });
+        render(GanttChart, { props: { ...base, messages: EXPORT_LABELS, onExport, ...props } });
         await fireEvent.click(document.querySelector(`[data-gantt-export-format="${format}"]`)!);
         const file = onExport.mock.calls[0][0];
         const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -1292,13 +1292,13 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
         render(GanttChart, { props: base });
         expect(document.querySelector(".gantt-chart-export")).toBeNull();
         document.body.innerHTML = "";
-        render(GanttChart, { props: { ...base, labels: { exportCsv: "CSV" } } });
+        render(GanttChart, { props: { ...base, messages: { exportCsv: "CSV" } } });
         expect(document.querySelector(".gantt-chart-export")).toBeNull();
         document.body.innerHTML = "";
         render(GanttChart, {
             props: {
                 ...base,
-                labels: {
+                messages: {
                     export: "Export",
                     exportExcel: "Excel",
                     exportHeaders: EXPORT_LABELS.exportHeaders,
@@ -1330,7 +1330,7 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
     test("§14.36 baseline columns and exportable false", async () => {
         const { text } = await exported({
             fields: [{ ...FIELDS[0], exportable: false }, FIELDS[1]],
-            labels: {
+            messages: {
                 ...EXPORT_LABELS,
                 exportHeaders: {
                     ...EXPORT_LABELS.exportHeaders!,
@@ -1350,14 +1350,14 @@ describe("GanttChart — typed fields, editing, export, virtualization (§14.25�
         URL.createObjectURL = (b: Blob | MediaSource) => (created.push(b as Blob), "blob:test");
         URL.revokeObjectURL = () => {};
         try {
-            render(GanttChart, { props: { ...base, labels: EXPORT_LABELS } });
+            render(GanttChart, { props: { ...base, messages: EXPORT_LABELS } });
             await fireEvent.click(document.querySelector('[data-gantt-export-format="tsv"]')!);
             expect(created).toHaveLength(1);
             expect(document.querySelector(".gantt-chart-status")!.textContent).toBe(
                 "4 tasks as tsv: gantt-chart.tsv",
             );
             document.body.innerHTML = "";
-            render(GanttChart, { props: { ...base, tasks: [], labels: EXPORT_LABELS } });
+            render(GanttChart, { props: { ...base, tasks: [], messages: EXPORT_LABELS } });
             expect(
                 (document.querySelector('[data-gantt-export-format="csv"]') as HTMLButtonElement)
                     .disabled,
@@ -1431,7 +1431,7 @@ describe("weekend shading and dependency arrows", () => {
     // 2026-10-03 is a Saturday, 2026-10-04 a Sunday.
     test("§17.1 weekends marks day columns on the header and every cell, and nothing without it", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, weekends: [0, 6] },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, weekends: [0, 6] },
         });
         const headers = document.querySelectorAll("thead th[data-weekend]");
         expect(Array.from(headers).map((h) => h.textContent?.trim())).toEqual([
@@ -1443,13 +1443,15 @@ describe("weekend shading and dependency arrows", () => {
     });
 
     test("§17.2 with no weekends nothing is shaded, and the weekend is never defaulted", () => {
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS } });
+        render(GanttChart, {
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS },
+        });
         expect(document.querySelector("[data-weekend]")).toBeNull();
     });
 
     test("§17.3 a Friday-Saturday weekend shades those days instead", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, weekends: [5, 6] },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, weekends: [5, 6] },
         });
         expect(
             Array.from(document.querySelectorAll("thead th[data-weekend]")).map((h) =>
@@ -1464,7 +1466,7 @@ describe("weekend shading and dependency arrows", () => {
                 label: "Q4",
                 range: { start: "2026-10-01", end: "2026-12-31" },
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 weekends: [0, 6],
                 timeUnit: "week",
             },
@@ -1478,7 +1480,7 @@ describe("weekend shading and dependency arrows", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 weekends: [6],
                 isNonWorking: (d) => d === "2026-10-03",
             },
@@ -1519,7 +1521,7 @@ describe("weekend shading and dependency arrows", () => {
                     label: "Q4",
                     range: RANGE,
                     tasks: TASKS,
-                    labels: LABELS,
+                    messages: LABELS,
                     dependencyArrows: true,
                 },
             });
@@ -1547,7 +1549,7 @@ describe("weekend shading and dependency arrows", () => {
                     label: "Q4",
                     range: RANGE,
                     tasks: TASKS,
-                    labels: LABELS,
+                    messages: LABELS,
                     dependencyArrows: true,
                 },
             });
@@ -1576,7 +1578,13 @@ describe("weekend shading and dependency arrows", () => {
                 },
             ];
             render(GanttChart, {
-                props: { label: "Q4", range: RANGE, tasks, labels: LABELS, dependencyArrows: true },
+                props: {
+                    label: "Q4",
+                    range: RANGE,
+                    tasks,
+                    messages: LABELS,
+                    dependencyArrows: true,
+                },
             });
             await waitFor(() =>
                 expect(document.querySelectorAll(".gantt-chart-dependency-arrow")).toHaveLength(1),
@@ -1592,7 +1600,9 @@ describe("weekend shading and dependency arrows", () => {
     });
 
     test("§17.9 without dependencyArrows there is no overlay", () => {
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS } });
+        render(GanttChart, {
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS },
+        });
         expect(document.querySelector(".gantt-chart-dependency-arrows")).toBeNull();
     });
 
@@ -1609,7 +1619,7 @@ describe("weekend shading and dependency arrows", () => {
                     label: "Q4",
                     range: RANGE,
                     tasks,
-                    labels: LABELS,
+                    messages: LABELS,
                     dependencyArrows: true,
                     collapsedTaskIds: ["p"],
                 },
@@ -1627,7 +1637,7 @@ describe("weekend shading and dependency arrows", () => {
 // =====================================================================
 
 describe("search", () => {
-    const SEARCH_LABELS: GanttLabels = {
+    const SEARCH_LABELS: GanttMessages = {
         ...LABELS,
         search: "Search tasks",
         searchAnnouncement: (m, t) => `${m} of ${t} tasks`,
@@ -1638,13 +1648,15 @@ describe("search", () => {
         );
 
     test("§18.1 the field renders only when labels.search names it", () => {
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS } });
+        render(GanttChart, {
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS },
+        });
         expect(document.querySelector(".gantt-chart-search")).toBeNull();
     });
 
     test("§18.2 typing shows only matching tasks (every word, any order, ignoring case)", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: SEARCH_LABELS },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: SEARCH_LABELS },
         });
         const input = screen.getByRole("searchbox", { name: "Search tasks" });
         await fireEvent.input(input, { target: { value: "LAUNCH" } });
@@ -1659,7 +1671,7 @@ describe("search", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: SEARCH_LABELS,
+                messages: SEARCH_LABELS,
                 collapsedTaskIds: ["parent"],
             },
         });
@@ -1669,7 +1681,7 @@ describe("search", () => {
 
     test("§18.4 matches are wrapped in <mark class=gantt-chart-match>, and only while searching", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: SEARCH_LABELS },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: SEARCH_LABELS },
         });
         expect(document.querySelector("mark")).toBeNull();
         await fireEvent.input(screen.getByRole("searchbox"), { target: { value: "des" } });
@@ -1683,7 +1695,7 @@ describe("search", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks,
-                labels: SEARCH_LABELS,
+                messages: SEARCH_LABELS,
                 fields: [{ id: "owner", header: "Owner" }],
             },
         });
@@ -1697,7 +1709,7 @@ describe("search", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: SEARCH_LABELS,
+                messages: SEARCH_LABELS,
                 searchText: (t: GanttTask) => t.id.toUpperCase(),
             },
         });
@@ -1709,7 +1721,7 @@ describe("search", () => {
 
     test("§18.7 the result count is announced, and clearing announces everything again", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: SEARCH_LABELS },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: SEARCH_LABELS },
         });
         const input = screen.getByRole("searchbox");
         await fireEvent.input(input, { target: { value: "child" } });
@@ -1728,7 +1740,7 @@ describe("search", () => {
 
     test("§18.8 Escape in the field clears the search", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: SEARCH_LABELS },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: SEARCH_LABELS },
         });
         const input = screen.getByRole("searchbox") as HTMLInputElement;
         await fireEvent.input(input, { target: { value: "launch" } });
@@ -1744,7 +1756,7 @@ describe("search", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: {
+                messages: {
                     ...SEARCH_LABELS,
                     export: "Export",
                     exportCsv: "CSV",
@@ -1761,7 +1773,7 @@ describe("search", () => {
 
     test("§18.10 the search prop works without the field", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, search: "launch" },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, search: "launch" },
         });
         expect(ids()).toEqual(["launch"]);
     });
@@ -1779,7 +1791,7 @@ describe("filter", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 filter: (t: GanttTask) => t.id === "child2",
             },
         });
@@ -1792,7 +1804,7 @@ describe("filter", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 filter: (t: GanttTask) => t.id !== "design",
                 search: "d",
             },
@@ -1811,7 +1823,7 @@ describe("filter", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks,
-                labels: LABELS,
+                messages: LABELS,
                 filter: (t: GanttTask) => t.values?.status === "done",
             },
         });
@@ -1819,7 +1831,9 @@ describe("filter", () => {
     });
 
     test("§18.14 no filter and no search shows every task as before", () => {
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS } });
+        render(GanttChart, {
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS },
+        });
         expect(ids()).toHaveLength(TASKS.length);
     });
 });
@@ -1836,7 +1850,7 @@ describe("compare", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 compare: (a: GanttTask, b: GanttTask) => b.label.localeCompare(a.label),
             },
         });
@@ -1845,7 +1859,7 @@ describe("compare", () => {
 
     test("§18.16 the sort is stable: equal tasks keep their input order", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, compare: () => 0 },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, compare: () => 0 },
         });
         expect(ids()).toEqual(["design", "build", "launch", "parent", "child1", "child2"]);
     });
@@ -1857,7 +1871,7 @@ describe("compare", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks,
-                labels: LABELS,
+                messages: LABELS,
                 compare: (a: GanttTask, b: GanttTask) =>
                     Number(a.values?.rank) - Number(b.values?.rank),
             },
@@ -1872,7 +1886,7 @@ describe("compare", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: {
+                messages: {
                     ...LABELS,
                     export: "Export",
                     exportCsv: "CSV",
@@ -1889,7 +1903,7 @@ describe("compare", () => {
 });
 
 describe("copy to clipboard", () => {
-    const L: GanttLabels = {
+    const L: GanttMessages = {
         ...LABELS,
         export: "Export",
         copy: "Copy",
@@ -1901,7 +1915,12 @@ describe("copy to clipboard", () => {
 
     test("§18.19 copy needs labels.copy and exportHeaders", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: { ...LABELS, copy: "Copy" } },
+            props: {
+                label: "Q4",
+                range: RANGE,
+                tasks: TASKS,
+                messages: { ...LABELS, copy: "Copy" },
+            },
         });
         expect(document.querySelector('[data-gantt-export-format="copy"]')).toBeNull();
     });
@@ -1909,7 +1928,7 @@ describe("copy to clipboard", () => {
     test("§18.20 copy puts the tasks on the clipboard, tab-separated with a header row, and announces", async () => {
         const writeText = vi.fn(async () => {});
         vi.stubGlobal("navigator", { clipboard: { writeText } });
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: L } });
+        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, messages: L } });
         await fireEvent.click(screen.getByText("Copy"));
         await wait();
         const text = (writeText.mock.calls[0] as unknown as [string])[0];
@@ -1926,7 +1945,7 @@ describe("copy to clipboard", () => {
         vi.stubGlobal("navigator", { clipboard: { writeText } });
         const onCopy = vi.fn(() => false);
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: L, onCopy },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: L, onCopy },
         });
         await fireEvent.click(screen.getByText("Copy"));
         await wait();
@@ -1937,7 +1956,7 @@ describe("copy to clipboard", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: L,
+                messages: L,
                 exportScope: "visible",
                 search: "launch",
             },
@@ -1964,7 +1983,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
 
     test("§18.22 PageDown moves ten rows, PageUp moves back, both clamp", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, labels: LABELS },
+            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(first(), { key: "PageDown" });
         expect(activeRowIndex()).toBe(10);
@@ -1984,7 +2003,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: MANY_ROWS,
-                labels: LABELS,
+                messages: LABELS,
                 virtualize: { rowHeight: 20, height: 100 },
             },
         });
@@ -1994,7 +2013,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
 
     test("§18.24 typing a letter moves to the next task whose label starts with it", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, labels: LABELS },
+            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(first(), { key: "b" });
         expect(activeRowIndex()).toBe(1);
@@ -2011,7 +2030,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
             { id: "b", label: "Deploy", start: "2026-10-01", end: "2026-10-02" },
             { id: "c", label: "Docs", start: "2026-10-01", end: "2026-10-02" },
         ];
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks, labels: LABELS } });
+        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks, messages: LABELS } });
         await fireEvent.keyDown(first(), { key: "d" });
         await fireEvent.keyDown(document.querySelector('.gantt-table-td[tabindex="0"]')!, {
             key: "e",
@@ -2027,7 +2046,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
             { id: "a", label: "Alpha", start: "2026-10-01", end: "2026-10-02" },
             { id: "b", label: "Sprint", start: "2026-10-01", end: "2026-10-02" },
         ];
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks, labels: LABELS } });
+        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks, messages: LABELS } });
         await fireEvent.keyDown(first(), { key: "s" });
         expect(activeRowIndex()).toBe(0);
         expect(document.querySelector('[data-task-id="a"]')?.getAttribute("aria-selected")).toBe(
@@ -2037,7 +2056,7 @@ describe("keyboard: PageUp / PageDown and type-ahead", () => {
 
     test("§18.27 a key with Ctrl or Alt is never type-ahead, and an unmatched prefix does nothing", async () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, labels: LABELS },
+            props: { label: "Q4", range: RANGE, tasks: MANY_ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(first(), { key: "b", ctrlKey: true });
         expect(activeRowIndex()).toBe(0);
@@ -2056,7 +2075,7 @@ describe("in-place edit: validate, undo, redo", () => {
             values: { points: 3 },
         },
     ];
-    const L: GanttLabels = {
+    const L: GanttMessages = {
         ...LABELS,
         editAnnouncement: (t, h, text) => `${t} ${h} is ${text}`,
         editInvalid: (t, h) => `${t}: bad ${h}`,
@@ -2092,7 +2111,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await fireEvent.click(button());
@@ -2115,7 +2134,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await fireEvent.click(button());
@@ -2141,7 +2160,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [{ ...FIELD, parse: () => Number.NaN }],
                 onFieldEdit: vi.fn(),
-                labels: L,
+                messages: L,
             },
         });
         await edit("x");
@@ -2157,7 +2176,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await edit("8");
@@ -2180,7 +2199,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await edit("8");
@@ -2212,7 +2231,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await edit("5");
@@ -2242,7 +2261,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 tasks: TASKS2,
                 fields: [FIELD],
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -2265,7 +2284,7 @@ describe("in-place edit: validate, undo, redo", () => {
                 fields: [FIELD],
                 readonly: true,
                 onFieldEdit,
-                labels: L,
+                messages: L,
             },
         });
         await fireEvent.keyDown(cell(), { key: "z", ctrlKey: true });
@@ -2283,7 +2302,7 @@ describe("unavailable days: holidays and time off", () => {
 
     test("§18.36 a day column fully covered is data-unavailable with its kind, on the header and every cell", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, unavailable: UN },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, unavailable: UN },
         });
         expect(headOf("2026-10-03").getAttribute("data-unavailable")).toBe("holiday");
         expect(headOf("2026-10-06").getAttribute("data-unavailable")).toBe("leave");
@@ -2296,7 +2315,7 @@ describe("unavailable days: holidays and time off", () => {
 
     test("§18.37 the label is real text in the header, so a day is never colour-only", () => {
         render(GanttChart, {
-            props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS, unavailable: UN },
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS, unavailable: UN },
         });
         expect(
             headOf("2026-10-03").querySelector(".gantt-chart-unavailable-label")?.textContent,
@@ -2310,7 +2329,7 @@ describe("unavailable days: holidays and time off", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 unavailable: [{ start: "2026-10-05" }],
             },
         });
@@ -2323,7 +2342,7 @@ describe("unavailable days: holidays and time off", () => {
                 label: "Q4",
                 range: { start: "2026-10-01", end: "2026-10-31" },
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 timeUnit: "week",
                 unavailable: [{ start: "2026-10-03", kind: "holiday", label: "Founders' Day" }],
             },
@@ -2343,7 +2362,7 @@ describe("unavailable days: holidays and time off", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 unavailable: [
                     { start: "2026-10-06", kind: "holiday" },
                     { start: "2026-10-06", kind: "leave" },
@@ -2359,7 +2378,7 @@ describe("unavailable days: holidays and time off", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 weekends: [6],
                 unavailable: [{ start: "2026-10-03", kind: "holiday" }],
             },
@@ -2367,7 +2386,9 @@ describe("unavailable days: holidays and time off", () => {
         const h = headOf("2026-10-03");
         expect(h.hasAttribute("data-weekend") && h.hasAttribute("data-unavailable")).toBe(true);
         document.body.innerHTML = "";
-        render(GanttChart, { props: { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS } });
+        render(GanttChart, {
+            props: { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS },
+        });
         expect(document.querySelector("[data-unavailable], [data-partly-unavailable]")).toBeNull();
     });
 
@@ -2377,7 +2398,7 @@ describe("unavailable days: holidays and time off", () => {
                 label: "Q4",
                 range: RANGE,
                 tasks: TASKS,
-                labels: LABELS,
+                messages: LABELS,
                 unavailable: [{ start: "2026-13-40" }],
             },
         });
@@ -2388,7 +2409,7 @@ describe("unavailable days: holidays and time off", () => {
 describe("right-to-left keys and no English left over", () => {
     const active = () => document.querySelector<HTMLElement>('.gantt-table-td[tabindex="0"]')!;
     const colOf = (el: HTMLElement) => Number(el.dataset.col);
-    const base = { label: "Q4", range: RANGE, tasks: TASKS, labels: LABELS };
+    const base = { label: "Q4", range: RANGE, tasks: TASKS, messages: LABELS };
 
     test("§18.43 left to right: ArrowRight goes to the next day, ArrowLeft back", async () => {
         render(GanttChart, { props: base });
@@ -2448,12 +2469,12 @@ describe("right-to-left keys and no English left over", () => {
     });
 
     // A complete Simplified Chinese bundle; the data is Chinese too, so any English in the DOM is Lily's.
-    const ZH: GanttLabels = {
+    const ZH: GanttMessages = {
         columnLabel: (s) => s.slice(5),
         taskColumnHeader: "任务",
         startLabel: "开始日期",
         endLabel: "结束日期",
-        dateTimePickerLabels: {
+        dateTimePickerMessages: {
             previousYear: "上一年",
             previousMonth: "上个月",
             previousWeek: "上一周",
@@ -2513,7 +2534,7 @@ describe("right-to-left keys and no English left over", () => {
                 label: "项目计划",
                 range: RANGE,
                 tasks: zhTasks,
-                labels: ZH,
+                messages: ZH,
                 weekends: [0, 6],
                 unavailable: [{ start: "2026-10-01", kind: "holiday", label: "国庆节" }],
                 timeUnit: "day",
@@ -2524,7 +2545,7 @@ describe("right-to-left keys and no English left over", () => {
 
     test("§18.48 the search announcement is the bundle's", async () => {
         render(GanttChart, {
-            props: { label: "项目计划", range: RANGE, tasks: zhTasks, labels: ZH },
+            props: { label: "项目计划", range: RANGE, tasks: zhTasks, messages: ZH },
         });
         await fireEvent.input(screen.getByRole("searchbox", { name: "搜索任务" }), {
             target: { value: "设计" },

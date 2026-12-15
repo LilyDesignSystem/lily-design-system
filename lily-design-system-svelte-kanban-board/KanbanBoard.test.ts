@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import KanbanBoard from "./KanbanBoard.svelte";
-import type { KanbanCard, KanbanColumn, KanbanLabels } from "./KanbanBoard.svelte";
+import type { KanbanCard, KanbanColumn, KanbanMessages } from "./KanbanBoard.svelte";
 
 const COLUMNS: KanbanColumn[] = [
     { id: "todo", title: "To Do" },
@@ -18,7 +18,7 @@ const CARDS: KanbanCard[] = [
     { id: "c4", columnId: "doing", title: "Card Four" },
 ];
 
-const LABELS: KanbanLabels = {
+const LABELS: KanbanMessages = {
     cardCount: (count) => `${count} cards`,
     overLimit: (count, limit) => `Over limit: ${count}/${limit}`,
     moveButton: (card) => `Move ${card.title}`,
@@ -45,7 +45,7 @@ describe("KanbanBoard — markup (§8.1, §8.2, §8.3, §8.4)", () => {
 
     test("§8.2 renders column titles and, when labels.cardCount is set, a derived count", () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         expect(screen.getByText("To Do")).toBeTruthy();
         const headers = document.querySelectorAll(".kanban-table-th");
@@ -60,7 +60,7 @@ describe("KanbanBoard — markup (§8.1, §8.2, §8.3, §8.4)", () => {
 
     test("§8.3 a column over its wipLimit carries data-over-limit and the warning text", () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         const headers = document.querySelectorAll(".kanban-table-th");
         expect(headers[1].hasAttribute("data-over-limit")).toBe(true);
@@ -121,7 +121,7 @@ describe("KanbanBoard — roving-tabindex keyboard navigation (§8.5, §8.6)", (
 describe("KanbanBoard — move menu (§8.7, §8.8, §8.9)", () => {
     test("§8.7 Enter on a focused card opens its move menu", async () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         const button = screen.getByRole("button", { name: "Move Card One" });
@@ -137,7 +137,7 @@ describe("KanbanBoard — move menu (§8.7, §8.8, §8.9)", () => {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS,
-                labels: LABELS,
+                messages: LABELS,
                 onMove,
             },
         });
@@ -162,7 +162,7 @@ describe("KanbanBoard — move menu (§8.7, §8.8, §8.9)", () => {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS,
-                labels: LABELS,
+                messages: LABELS,
                 onMove,
             },
         });
@@ -193,7 +193,7 @@ describe("KanbanBoard — pointer drag-and-drop (§8.10)", () => {
 describe("KanbanBoard — announcements and extra attributes (§8.11, §8.12)", () => {
     test("§8.11 a successful move announces via labels.moveAnnouncement", async () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("option", { name: "Done" }));
@@ -235,7 +235,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards,
-                labels: LABELS,
+                messages: LABELS,
                 onMove: (id: string, col: string) => {
                     cards = moved(cards, id, col);
                     void rerender({ cards });
@@ -255,7 +255,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
 
     test("§8.5 keys pressed in the open move menu do not move the grid cursor or focus", async () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         const listbox = await screen.findByRole("listbox");
@@ -268,7 +268,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
 
     test("§8.8 choosing a destination in the menu does not reopen it", async () => {
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS },
+            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         const listbox = await screen.findByRole("listbox");
@@ -284,7 +284,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS,
-                labels: LABELS,
+                messages: LABELS,
                 onMove,
             },
         });
@@ -336,7 +336,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS.filter((c) => c.id !== "c4"),
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         expect(
@@ -348,9 +348,15 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
 describe("KanbanBoard — reorder, veto and read-only (§8.17–§8.21)", () => {
     test("§8.17 Alt+ArrowDown reorders the card within its column via onReorder and announces it", async () => {
         const onReorder = vi.fn();
-        const labels: KanbanLabels = { reorderAnnouncement: (t, p, n) => `${t} is ${p} of ${n}` };
+        const labels: KanbanMessages = { reorderAnnouncement: (t, p, n) => `${t} is ${p} of ${n}` };
         render(KanbanBoard, {
-            props: { label: "Sprint board", columns: COLUMNS, cards: CARDS, onReorder, labels },
+            props: {
+                label: "Sprint board",
+                columns: COLUMNS,
+                cards: CARDS,
+                onReorder,
+                messages: labels,
+            },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown", altKey: true });
         expect(onReorder).toHaveBeenCalledWith("c1", 1);
@@ -370,14 +376,17 @@ describe("KanbanBoard — reorder, veto and read-only (§8.17–§8.21)", () => 
 
     test("§8.19 canMove refuses a move: no onMove, an announcement, and the option is aria-disabled", async () => {
         const onMove = vi.fn();
-        const labels: KanbanLabels = { ...LABELS, moveBlocked: (t, c) => `${t} cannot go to ${c}` };
+        const labels: KanbanMessages = {
+            ...LABELS,
+            moveBlocked: (t, c) => `${t} cannot go to ${c}`,
+        };
         render(KanbanBoard, {
             props: {
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS,
                 onMove,
-                labels,
+                messages: labels,
                 canMove: (_c: KanbanCard, to: KanbanColumn) => to.id !== "done",
             },
         });
@@ -398,7 +407,7 @@ describe("KanbanBoard — reorder, veto and read-only (§8.17–§8.21)", () => 
                 label: "Sprint board",
                 columns: COLUMNS,
                 cards: CARDS,
-                labels: LABELS,
+                messages: LABELS,
                 readonly: true,
                 onReorder,
             },
@@ -432,11 +441,11 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
     });
 
     test("§8.23 the toggle collapses a column: aria-expanded flips, its cards are not rendered, its count remains", async () => {
-        const labels: KanbanLabels = {
+        const labels: KanbanMessages = {
             ...LABELS,
             collapseColumn: (c, collapsed) => `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
         };
-        render(KanbanBoard, { props: { ...base, labels } });
+        render(KanbanBoard, { props: { ...base, messages: labels } });
         expect(toggle("Collapse To Do").getAttribute("aria-expanded")).toBe("true");
         expect(screen.getByText("Card One")).toBeTruthy();
         await fireEvent.click(toggle("Collapse To Do"));
@@ -449,7 +458,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
     });
 
     test("§8.24 collapsedColumns starts a column collapsed, and cells of a collapsed column carry data-collapsed", () => {
-        render(KanbanBoard, { props: { ...base, collapsedColumns: ["todo"], labels: LABELS } });
+        render(KanbanBoard, { props: { ...base, collapsedColumns: ["todo"], messages: LABELS } });
         expect(screen.queryByText("Card One")).toBeNull();
         expect(
             cells()
@@ -460,11 +469,11 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
 
     test("§8.151 collapsing a column by keyboard keeps focus on its toggle, and the grid keeps one tab stop (P81-T3)", async () => {
         const user = userEvent.setup();
-        const labels: KanbanLabels = {
+        const labels: KanbanMessages = {
             ...LABELS,
             collapseColumn: (c, collapsed) => `${collapsed ? "Expand" : "Collapse"} ${c.title}`,
         };
-        render(KanbanBoard, { props: { ...base, labels } });
+        render(KanbanBoard, { props: { ...base, messages: labels } });
         toggle("Collapse To Do").focus();
         await user.keyboard("{Enter}");
         expect(document.activeElement).toBe(toggle("Expand To Do"));
@@ -476,7 +485,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
     test("§8.152 a drop on a collapsed column joins its end: no hidden card's place is used (P81-T3)", async () => {
         const onMove = vi.fn();
         render(KanbanBoard, {
-            props: { ...base, collapsedColumns: ["todo"], labels: LABELS, onMove },
+            props: { ...base, collapsedColumns: ["todo"], messages: LABELS, onMove },
         });
         const ev = (type: string, d: unknown) => {
             const e = new Event(type, { bubbles: true, cancelable: true });
@@ -502,8 +511,8 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
 
     test("§8.26 addCard gates an add button per column that fires onAddCard with the column id", async () => {
         const onAddCard = vi.fn();
-        const labels: KanbanLabels = { addCard: (c) => `Add to ${c.title}` };
-        render(KanbanBoard, { props: { ...base, labels, onAddCard } });
+        const labels: KanbanMessages = { addCard: (c) => `Add to ${c.title}` };
+        render(KanbanBoard, { props: { ...base, messages: labels, onAddCard } });
         await fireEvent.click(screen.getByRole("button", { name: "Add to In Progress" }));
         expect(onAddCard).toHaveBeenCalledWith("doing");
     });
@@ -516,7 +525,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
             props: {
                 ...base,
                 readonly: true,
-                labels: { addCard: (c: KanbanColumn) => `Add to ${c.title}` },
+                messages: { addCard: (c: KanbanColumn) => `Add to ${c.title}` },
             },
         });
         expect(document.querySelector(".kanban-board-add-button")).toBeNull();
@@ -528,8 +537,11 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
             { id: "todo", title: "To Do" },
             { id: "doing", title: "In Progress", wipLimit: 2, strictLimit: true },
         ];
-        const labels: KanbanLabels = { ...LABELS, moveBlocked: (t, c) => `${t} cannot go to ${c}` };
-        render(KanbanBoard, { props: { ...base, columns, onMove, labels } });
+        const labels: KanbanMessages = {
+            ...LABELS,
+            moveBlocked: (t, c) => `${t} cannot go to ${c}`,
+        };
+        render(KanbanBoard, { props: { ...base, columns, onMove, messages: labels } });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         const option = screen.getByRole("option", { name: "In Progress" });
         expect(option.getAttribute("aria-disabled")).toBe("true");
@@ -546,7 +558,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
             { id: "todo", title: "To Do" },
             { id: "doing", title: "In Progress", wipLimit: 3, strictLimit: true },
         ];
-        render(KanbanBoard, { props: { ...base, columns, onMove, labels: LABELS } });
+        render(KanbanBoard, { props: { ...base, columns, onMove, messages: LABELS } });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("option", { name: "In Progress" }));
         expect(onMove).toHaveBeenCalledWith("c1", "doing");
@@ -554,7 +566,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
 
     test("§8.30 without strictLimit a full column still accepts moves (the WIP limit is only a warning)", async () => {
         const onMove = vi.fn();
-        render(KanbanBoard, { props: { ...base, onMove, labels: LABELS } });
+        render(KanbanBoard, { props: { ...base, onMove, messages: LABELS } });
         await fireEvent.keyDown(tabbableCells()[0], { key: "Enter" });
         await fireEvent.click(screen.getByRole("option", { name: "In Progress" }));
         expect(onMove).toHaveBeenCalledWith("c1", "doing");
@@ -562,7 +574,7 @@ describe("KanbanBoard — collapse, add card, hard limits (§8.22–§8.30)", ()
 });
 
 describe("KanbanBoard — filter and sort (§8.31–§8.34)", () => {
-    const base = { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS };
+    const base = { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS };
     const titles = () =>
         Array.from(document.querySelectorAll(".kanban-board-card-title")).map((e) =>
             e.textContent?.trim(),
@@ -636,7 +648,7 @@ describe("KanbanBoard — drop position (§8.35–§8.38)", () => {
             props: {
                 ...base,
                 onMove,
-                labels: {
+                messages: {
                     moveAnnouncement: (
                         title: string,
                         column: string,
@@ -659,7 +671,7 @@ describe("KanbanBoard — drop position (§8.35–§8.38)", () => {
             props: {
                 ...base,
                 onMove: vi.fn(),
-                labels: {
+                messages: {
                     moveAnnouncement: (
                         title: string,
                         column: string,
@@ -708,7 +720,7 @@ describe("KanbanBoard — drop position (§8.35–§8.38)", () => {
 
 describe("KanbanBoard — locked cards (§8.39–§8.43)", () => {
     const cards: KanbanCard[] = CARDS.map((c) => (c.id === "c1" ? { ...c, locked: true } : c));
-    const base = { label: "Sprint board", columns: COLUMNS, cards, labels: LABELS };
+    const base = { label: "Sprint board", columns: COLUMNS, cards, messages: LABELS };
     const cell = (row: number, col: number) =>
         document.querySelector<HTMLElement>(
             `.kanban-table-td[data-row="${row}"][data-col="${col}"]`,
@@ -743,7 +755,7 @@ describe("KanbanBoard — locked cards (§8.39–§8.43)", () => {
 });
 
 describe("KanbanBoard — Alt+Arrow column move (§8.44–§8.46)", () => {
-    const base = { label: "Sprint board", columns: COLUMNS, cards: CARDS, labels: LABELS };
+    const base = { label: "Sprint board", columns: COLUMNS, cards: CARDS, messages: LABELS };
     const cell = (row: number, col: number) =>
         document.querySelector<HTMLElement>(
             `.kanban-table-td[data-row="${row}"][data-col="${col}"]`,
@@ -777,7 +789,7 @@ describe("KanbanBoard — Alt+Arrow column move (§8.44–§8.46)", () => {
                 ...base,
                 columns: cols,
                 onMove,
-                labels: {
+                messages: {
                     ...LABELS,
                     moveBlocked: (t: string, c: string) => `${t} cannot go to ${c}`,
                 },
@@ -829,7 +841,7 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
         { id: "doing", title: "In Progress" },
         { id: "done", title: "Done" },
     ];
-    const base = { label: "Board", columns: cols, cards: rich, labels: LABELS };
+    const base = { label: "Board", columns: cols, cards: rich, messages: LABELS };
     const cell = (id: string) => document.querySelector<HTMLElement>(`[data-card-id="${id}"]`)!;
     const deferred = <T>() => {
         let resolve!: (v: T) => void;
@@ -906,7 +918,7 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
                 ...base,
                 onMove,
                 allowedColumns: () => ["done"],
-                labels: {
+                messages: {
                     ...LABELS,
                     moveBlocked: (t: string, c: string) => `${t} cannot go to ${c}`,
                 },
@@ -936,7 +948,10 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
             props: {
                 ...base,
                 onMove: () => d.promise,
-                labels: { ...LABELS, movePending: (t: string, c: string) => `Moving ${t} to ${c}` },
+                messages: {
+                    ...LABELS,
+                    movePending: (t: string, c: string) => `Moving ${t} to ${c}`,
+                },
             },
         });
         await fireEvent.focusIn(cell("c2"));
@@ -959,7 +974,7 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
                 ...base,
                 onMove: () => d.promise,
                 onMoveError,
-                labels: {
+                messages: {
                     ...LABELS,
                     moveFailed: (t: string, c: string) => `Could not move ${t} to ${c}`,
                 },
@@ -1014,7 +1029,7 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
         render(KanbanBoard, {
             props: {
                 ...base,
-                labels: { ...LABELS, emptyColumn: (c: KanbanColumn) => `No cards in ${c.title}` },
+                messages: { ...LABELS, emptyColumn: (c: KanbanColumn) => `No cards in ${c.title}` },
             },
         });
         expect(document.querySelector(".kanban-board-empty")!.textContent).toBe("No cards in Done");
@@ -1023,7 +1038,7 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
             props: {
                 ...base,
                 cards: [],
-                labels: { ...LABELS, emptyColumn: (c: KanbanColumn) => `No cards in ${c.title}` },
+                messages: { ...LABELS, emptyColumn: (c: KanbanColumn) => `No cards in ${c.title}` },
             },
         });
         expect(document.querySelectorAll(".kanban-board-empty")).toHaveLength(3);
@@ -1036,7 +1051,9 @@ describe("KanbanBoard — card body, flags, allowed columns, async move, footers
     });
 
     test("§8.62 labels.search adds a search field that filters by label, subtitle and badges", async () => {
-        render(KanbanBoard, { props: { ...base, labels: { ...LABELS, search: "Search cards" } } });
+        render(KanbanBoard, {
+            props: { ...base, messages: { ...LABELS, search: "Search cards" } },
+        });
         const input = screen.getByRole("searchbox", { name: "Search cards" });
         await fireEvent.input(input, { target: { value: "vip" } });
         expect(document.querySelectorAll(".kanban-board-card-title")).toHaveLength(1);
@@ -1102,7 +1119,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                 onMove,
                 onSelectionChange,
                 selected: ["c1", "c2"],
-                labels: {
+                messages: {
                     ...LABELS,
                     moveManyAnnouncement: (n: number, c: string) => `${n} cards moved to ${c}`,
                 },
@@ -1130,7 +1147,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                 selectable: true,
                 onMove,
                 selected: ["c1", "c2"],
-                labels: {
+                messages: {
                     ...LABELS,
                     moveBlocked: (t: string, c: string) => `${t} cannot go to ${c}`,
                 },
@@ -1187,7 +1204,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                 ...base,
                 undoable: true,
                 onMove,
-                labels: {
+                messages: {
                     ...LABELS,
                     undoAnnouncement: (t: string, c: string) => `${t} back to ${c}`,
                 },
@@ -1207,7 +1224,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                 ...base,
                 undoable: true,
                 onMove,
-                labels: {
+                messages: {
                     ...LABELS,
                     undo: "Undo",
                     undoAnnouncement: (t: string, c: string) => `${t} back to ${c}`,
@@ -1222,7 +1239,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
             cards: cards3.map((c) => (c.id === "c1" ? { ...c, columnId: "doing" } : c)),
             undoable: true,
             onMove,
-            labels: {
+            messages: {
                 ...LABELS,
                 undo: "Undo",
                 undoAnnouncement: (t: string, c: string) => `${t} back to ${c}`,
@@ -1237,7 +1254,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
 
     test("§8.71 without undoable Ctrl+Z does nothing and no undo button shows", async () => {
         const onMove = vi.fn();
-        render(KanbanBoard, { props: { ...base, onMove, labels: { ...LABELS, undo: "Undo" } } });
+        render(KanbanBoard, { props: { ...base, onMove, messages: { ...LABELS, undo: "Undo" } } });
         await fireEvent.keyDown(cell("c1"), { key: "z", ctrlKey: true });
         expect(onMove).not.toHaveBeenCalled();
         expect(document.querySelector(".kanban-board-undo-button")).toBeNull();
@@ -1255,7 +1272,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                 ...base,
                 movableColumns: true,
                 onColumnOrderChange,
-                labels: {
+                messages: {
                     columnMoveAnnouncement: (t: string, p: number, n: number) =>
                         `${t} is column ${p} of ${n}`,
                 },
@@ -1400,7 +1417,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
 
     test("showSearchLabel renders labels.search as visible text tied to the search field", () => {
         render(KanbanBoard, {
-            props: { ...base, labels: { search: "Search cards" }, showSearchLabel: true },
+            props: { ...base, messages: { search: "Search cards" }, showSearchLabel: true },
         });
         const visible = document.querySelector(".kanban-board-search-label")!;
         const input = document.querySelector("input.kanban-board-search") as HTMLInputElement;
@@ -1410,7 +1427,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
     });
 
     test("without showSearchLabel there is no visible label text", () => {
-        render(KanbanBoard, { props: { ...base, labels: { search: "Search cards" } } });
+        render(KanbanBoard, { props: { ...base, messages: { search: "Search cards" } } });
         expect(document.querySelector(".kanban-board-search-label")).toBeNull();
     });
 
@@ -1427,7 +1444,7 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
                     ...base,
                     cards: titled,
                     onTitleEdit,
-                    labels: {
+                    messages: {
                         titleEditAnnouncement: (p: string, t: string) => `${p} -> ${t}`,
                         titleEditor: (t: string) => `Title of ${t}`,
                     },
@@ -1607,7 +1624,7 @@ describe("KanbanBoard — collapsible lanes (§8.91–§8.94)", () => {
         render(KanbanBoard, {
             props: {
                 ...laneProps,
-                labels: {
+                messages: {
                     collapseLane: (lane, collapsed) =>
                         `${collapsed ? "Expand" : "Collapse"} ${lane.title}`,
                 },
@@ -1633,7 +1650,7 @@ describe("KanbanBoard — collapsible lanes (§8.91–§8.94)", () => {
             props: {
                 ...laneProps,
                 collapsedLanes: ["bo"],
-                labels: { laneCount: (lane, n) => `${n} cards in ${lane.title}` },
+                messages: { laneCount: (lane, n) => `${n} cards in ${lane.title}` },
             },
         });
         expect(document.querySelector('[data-card-id="c2"]')).toBeNull();
@@ -1680,7 +1697,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
         { id: "c2", columnId: "todo", title: "Two", values: { points: 5 } },
         { id: "c3", columnId: "done", title: "Three =cmd", values: { owner: "b" } },
     ];
-    const EXPORT_LABELS: KanbanLabels = {
+    const EXPORT_LABELS: KanbanMessages = {
         export: "Export",
         exportCsv: "CSV",
         exportTsv: "TSV",
@@ -1720,7 +1737,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
 
     test("§8.97 clicking a value opens a typed editor; Enter commits the parsed value", async () => {
         const onFieldEdit = vi.fn();
-        render(KanbanBoard, { props: { ...base, onFieldEdit, labels: EXPORT_LABELS } });
+        render(KanbanBoard, { props: { ...base, onFieldEdit, messages: EXPORT_LABELS } });
         await fireEvent.click(
             cellOf("c1").querySelectorAll<HTMLElement>(".kanban-board-field-button")[1],
         );
@@ -1781,7 +1798,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
 
     test("§8.100 a date field edits through a date input and commits the ISO date", async () => {
         const onFieldEdit = vi.fn();
-        render(KanbanBoard, { props: { ...base, onFieldEdit, labels: EXPORT_LABELS } });
+        render(KanbanBoard, { props: { ...base, onFieldEdit, messages: EXPORT_LABELS } });
         await fireEvent.click(
             cellOf("c1").querySelectorAll<HTMLElement>(".kanban-board-field-button")[2],
         );
@@ -1806,7 +1823,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
                 fields: [{ id: "p", header: "P", type: "number", parse: () => Number.NaN }],
                 cards: [{ id: "c1", columnId: "todo", title: "One", values: { p: 1 } }],
                 onFieldEdit,
-                labels: EXPORT_LABELS,
+                messages: EXPORT_LABELS,
             },
         });
         await fireEvent.click(document.querySelector(".kanban-board-field-button")!);
@@ -1886,7 +1903,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
             (_file: { format: string; filename: string; cardCount: number; blob: Blob }) =>
                 false as const,
         );
-        render(KanbanBoard, { props: { ...base, labels: EXPORT_LABELS, onExport, ...props } });
+        render(KanbanBoard, { props: { ...base, messages: EXPORT_LABELS, onExport, ...props } });
         await fireEvent.click(document.querySelector(`[data-kanban-export-format="${format}"]`)!);
         const file = onExport.mock.calls[0][0];
         const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -1899,13 +1916,13 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
         render(KanbanBoard, { props: base });
         expect(document.querySelector(".kanban-board-export")).toBeNull();
         document.body.innerHTML = "";
-        render(KanbanBoard, { props: { ...base, labels: { exportCsv: "CSV" } } });
+        render(KanbanBoard, { props: { ...base, messages: { exportCsv: "CSV" } } });
         expect(document.querySelector(".kanban-board-export")).toBeNull();
         document.body.innerHTML = "";
         render(KanbanBoard, {
             props: {
                 ...base,
-                labels: {
+                messages: {
                     export: "Export",
                     exportExcel: "Excel",
                     exportHeaders: EXPORT_LABELS.exportHeaders,
@@ -1949,7 +1966,7 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
         const lanes = [{ id: "l1", title: "Lane 1" }];
         const withLane = await exported({
             lanes,
-            labels: {
+            messages: {
                 ...EXPORT_LABELS,
                 exportHeaders: { ...EXPORT_LABELS.exportHeaders!, lane: "Lane" },
             },
@@ -1963,14 +1980,14 @@ describe("KanbanBoard — typed fields, editing, export (§8.95–§8.108)", () 
         URL.createObjectURL = (b: Blob | MediaSource) => (created.push(b as Blob), "blob:test");
         URL.revokeObjectURL = () => {};
         try {
-            render(KanbanBoard, { props: { ...base, labels: EXPORT_LABELS } });
+            render(KanbanBoard, { props: { ...base, messages: EXPORT_LABELS } });
             await fireEvent.click(document.querySelector('[data-kanban-export-format="tsv"]')!);
             expect(created).toHaveLength(1);
             expect(document.querySelector(".kanban-board-status")!.textContent).toBe(
                 "3 cards as tsv: kanban-board.tsv",
             );
             document.body.innerHTML = "";
-            render(KanbanBoard, { props: { ...base, cards: [], labels: EXPORT_LABELS } });
+            render(KanbanBoard, { props: { ...base, cards: [], messages: EXPORT_LABELS } });
             expect(
                 (document.querySelector('[data-kanban-export-format="csv"]') as HTMLButtonElement)
                     .disabled,
@@ -1992,12 +2009,12 @@ describe("KanbanBoard — search: words, diacritics, fields, highlight, announce
         { id: "c2", columnId: "todo", title: "Café menu", subtitle: "vip" },
         { id: "c3", columnId: "doing", title: "Write docs" },
     ];
-    const L: KanbanLabels = {
+    const L: KanbanMessages = {
         ...LABELS,
         search: "Search cards",
         searchAnnouncement: (m, t) => `${m} of ${t} cards`,
     };
-    const base = { label: "Board", columns: cols, cards, labels: L };
+    const base = { label: "Board", columns: cols, cards, messages: L };
     const ids = () =>
         Array.from(document.querySelectorAll("[data-card-id]")).map((e) =>
             e.getAttribute("data-card-id"),
@@ -2062,7 +2079,7 @@ describe("KanbanBoard — search: words, diacritics, fields, highlight, announce
     });
 
     test("§8.118 the search prop works without the field", () => {
-        render(KanbanBoard, { props: { ...base, labels: LABELS, search: "docs" } });
+        render(KanbanBoard, { props: { ...base, messages: LABELS, search: "docs" } });
         expect(ids()).toEqual(["c3"]);
     });
 });
@@ -2076,7 +2093,7 @@ describe("KanbanBoard — copy to clipboard (§8.119–§8.121)", () => {
         { id: "c1", columnId: "todo", title: "One" },
         { id: "c2", columnId: "doing", title: "Two" },
     ];
-    const L: KanbanLabels = {
+    const L: KanbanMessages = {
         ...LABELS,
         export: "Export",
         copy: "Copy",
@@ -2084,11 +2101,11 @@ describe("KanbanBoard — copy to clipboard (§8.119–§8.121)", () => {
         copyAnnouncement: (n) => `${n} cards copied`,
         copyFailed: "Copy failed",
     };
-    const base = { label: "Board", columns: cols, cards, labels: L };
+    const base = { label: "Board", columns: cols, cards, messages: L };
     const wait = () => new Promise((r) => setTimeout(r, 0));
 
     test("§8.119 copy needs labels.copy and exportHeaders", () => {
-        render(KanbanBoard, { props: { ...base, labels: { ...LABELS, copy: "Copy" } } });
+        render(KanbanBoard, { props: { ...base, messages: { ...LABELS, copy: "Copy" } } });
         expect(document.querySelector('[data-kanban-export-format="copy"]')).toBeNull();
     });
 
@@ -2134,7 +2151,7 @@ describe("KanbanBoard — PageUp / PageDown and type-ahead (§8.122–§8.127)",
         columnId: "todo",
         title: i % 2 ? `Beta ${i}` : `Alpha ${i}`,
     }));
-    const base = { label: "Board", columns: cols, cards: many, labels: LABELS };
+    const base = { label: "Board", columns: cols, cards: many, messages: LABELS };
     const cells = () => Array.from(document.querySelectorAll<HTMLElement>("[data-row][data-col]"));
     const active = () => document.querySelector<HTMLElement>('[data-row][data-col][tabindex="0"]')!;
     const rowOf = (el: HTMLElement) => Number(el.dataset.row);
@@ -2212,7 +2229,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
         validate: (v: unknown) =>
             typeof v === "number" && v < 0 ? "Must not be negative" : undefined,
     };
-    const L: KanbanLabels = {
+    const L: KanbanMessages = {
         ...LABELS,
         editAnnouncement: (t, h, text) => `${t} ${h} is ${text}`,
         editInvalid: (t, h) => `${t}: bad ${h}`,
@@ -2220,7 +2237,7 @@ describe("KanbanBoard — in-place edit: validate, undo, redo (§8.128–§8.136
         fieldUndoAnnouncement: (t, h, text) => `Undid ${t} ${h}: ${text}`,
         fieldRedoAnnouncement: (t, h, text) => `Redid ${t} ${h}: ${text}`,
     };
-    const base = { label: "Board", columns: cols, cards, fields: [FIELD], labels: L };
+    const base = { label: "Board", columns: cols, cards, fields: [FIELD], messages: L };
     const status = () => document.querySelector(".kanban-board-status")?.textContent;
     const button = () => document.querySelector<HTMLElement>(".kanban-board-field-button")!;
     const cell = () => document.querySelector<HTMLElement>("[data-row][data-col]")!;
@@ -2526,7 +2543,7 @@ describe("KanbanBoard — live drop cue, right-to-left keys, no English left ove
     });
 
     // A complete Simplified Chinese bundle; the data is Chinese too, so any English in the DOM is Lily's.
-    const ZH: KanbanLabels = {
+    const ZH: KanbanMessages = {
         cardCount: (n) => `${n} 张卡片`,
         overLimit: (n, l) => `超出上限：${n}/${l}`,
         moveButton: (c) => `移动${c.title}`,
@@ -2569,7 +2586,7 @@ describe("KanbanBoard — live drop cue, right-to-left keys, no English left ove
             { id: "c2", columnId: "todo", title: "做评审" },
         ];
         const { container } = render(KanbanBoard, {
-            props: { label: "看板", columns: zhCols, cards: zhCards, labels: ZH },
+            props: { label: "看板", columns: zhCols, cards: zhCards, messages: ZH },
         });
         expect(english(readable(container))).toEqual([]);
     });
@@ -2581,7 +2598,13 @@ describe("KanbanBoard — live drop cue, right-to-left keys, no English left ove
         ];
         const zhCards: KanbanCard[] = [{ id: "c1", columnId: "todo", title: "写文档" }];
         render(KanbanBoard, {
-            props: { label: "看板", columns: zhCols, cards: zhCards, labels: ZH, onMove: () => {} },
+            props: {
+                label: "看板",
+                columns: zhCols,
+                cards: zhCards,
+                messages: ZH,
+                onMove: () => {},
+            },
         });
         await fireEvent.input(screen.getByRole("searchbox", { name: "搜索卡片" }), {
             target: { value: "写" },

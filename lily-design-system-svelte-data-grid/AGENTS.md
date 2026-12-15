@@ -40,7 +40,7 @@ No other framework catalog ports it yet.
 - Default export: `DataGrid` component.
 - Named export: `DataGrid`.
 - Type exports: `Props`, `DataGridColumn`, `DataGridRow`,
-  `DataGridLabels`, `DataGridCellContext`, `DataGridSelectionMode`, `DataGridSort`,
+  `DataGridMessages`, `DataGridCellContext`, `DataGridSelectionMode`, `DataGridSort`,
   `DataGridSortDirection`.
 
 Required props: `label`, `columns`, `rows`.
@@ -50,7 +50,7 @@ Required props: `label`, `columns`, `rows`.
 Sort is single-column, tri-state (`ascending → descending → none`),
 triggered by a column's `data-grid-sort-button`. Filter is a
 client-side case-insensitive substring match across `filterable`
-columns, rendered only when `labels.search` is set. Selection
+columns, rendered only when `messages.search` is set. Selection
 (`"none" | "single" | "multiple"`) is two-way bindable via `selected`
 and fires `onSelectionChange`. Column resize accepts pointer drag and,
 independently, arrow keys on its own resize-handle tab stop. Hiding a
@@ -60,7 +60,7 @@ WAI-ARIA APG Grid pattern's roving-tabindex model — one cell
 `tabindex="0"` at a time, everything else `-1"` — never
 `aria-activedescendant`. Every state change announces through one
 `data-grid-status` `aria-live="polite"` region built from a
-caller-supplied `labels.*` function. `storageKey`, when set, persists
+caller-supplied `messages.*` function. `storageKey`, when set, persists
 only column widths, hidden columns, and sort state — never row data or
 selection.
 
@@ -101,9 +101,9 @@ footer.
 - Depends on `@lilydesignsystem/svelte-headless` as a real dependency —
   never vendors `DataTable`'s markup.
 - No bundled CSS, fonts, or images.
-- Every user-facing string is a `labels.*` prop; a label's presence
+- Every user-facing string is a `messages.*` prop; a label's presence
   gates the control it names (mirrors `share-picker`'s `copyLabel` and
-  `date-time-picker`'s `labels`) — no baked-in English fallback.
+  `date-time-picker`'s `messages`) — no baked-in English fallback.
 - Non-goals (virtualization, inline editing, column reorder/pin, row
   grouping, server-side data, CSV export, row drag-reorder) are
   documented, not silently missing — see spec/index.md §9.

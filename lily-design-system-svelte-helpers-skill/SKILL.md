@@ -113,7 +113,7 @@ conventions this repository follows.
 - `time-zone-picker` (2026-10-24): an icon button (clock) opening a listbox of IANA zones labelled `UTC±HH:MM – name`, names from Unicode
   CLDR packs (`zoneNamesFrom(pack)`); sets `data-time-zone` on a target element; a `locale` is required.
 - `theme-picker` `variant="select"` (2026-10-30, opt-in): a native `<select class="theme-picker-select">` in place of the button and listbox.
-- `picker-bar` renders `time-zone-picker` after `locale-picker` when given `labels.timeZone` and a time-zone locale.
+- `picker-bar` renders `time-zone-picker` after `locale-picker` when given `messages.timeZone` and a time-zone locale.
 - `markdown-editor` and `org-editor` (2026-10-24): a textarea with a toolbar of buttons that write Markdown or Emacs Org markup.
 - `locale-translations`: the 64 label packs and the CLDR zone-name packs, per locale.
 
@@ -124,12 +124,12 @@ output is JSON, SQL, MongoDB, OData or a predicate) as separate packages (@lilyd
 `bin/list-helper-packages svelte` lists them in build order). They follow the Svelte package's contract: where Svelte and Svelte disagree,
 Svelte wins.
 
-They take a large `labels` object and ship no English, so do not write it by hand per locale. `shared/label-packs/` holds one JSON
+They take a large `messages` object and ship no English, so do not write it by hand per locale. `shared/label-packs/` holds one JSON
 pack for each of 64 locales (English plus 63 **unreviewed machine drafts**; have a native speaker check screen-reader wording).
-`labelsFor("data-grid", pack)` from `shared/label-pack.ts` gives a drop-in `labels`. A string a pack lacks leaves the label unset rather than showing another language, and date-dependent labels (weekday names,
+`labelsFor("data-grid", pack)` from `shared/label-pack.ts` gives a drop-in `messages`. A string a pack lacks leaves the label unset rather than showing another language, and date-dependent labels (weekday names,
 period titles) come from `Intl`. Full contract: `spec/label-packs/index.md`.
 
-The Gantt chart can render a critical path (`critical`, `slack`, `labels.criticalLabel`); the optional calculation (`criticalPath()`,
+The Gantt chart can render a critical path (`critical`, `slack`, `messages.criticalLabel`); the optional calculation (`criticalPath()`,
 with lag in calendar or working days) ships in the Svelte Gantt package (the pure module is `shared/critical-path.ts`), and every other catalog's Gantt package ports it.
 
 ## When NOT this skill

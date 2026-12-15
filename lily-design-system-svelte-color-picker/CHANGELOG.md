@@ -5,6 +5,7 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+- **Breaking:** the `labels` prop is renamed `messages`, and its type `Labels` → `Messages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`.
 - **Fixed, breaking:** ids come from `$props.id()`, so a server-rendered picker hydrates with the same ids (a module counter gave the server and the browser different ones, P86-T1). `nextColorPickerId()` is removed (P87-T4).
 - **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
 

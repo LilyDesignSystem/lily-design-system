@@ -41,7 +41,7 @@ describe("moving a card by touch (§16)", () => {
                 label: "Sprint board",
                 columns,
                 cards,
-                labels: { moveButton: (card: KanbanCard) => `Move ${card.title}` },
+                messages: { moveButton: (card: KanbanCard) => `Move ${card.title}` },
             },
         });
         expect(moveWarnings()).toHaveLength(0);
@@ -58,7 +58,7 @@ describe("a move keeps its announcement (found by P81-T1)", () => {
 
     test("a change of cards does not announce the search count; a change of search does", async () => {
         const { rerender, container } = render(KanbanBoard, {
-            props: { label: "Sprint board", columns, cards, labels: searchLabels },
+            props: { label: "Sprint board", columns, cards, messages: searchLabels },
         });
         const status = () => container.querySelector(".kanban-board-status")?.textContent ?? "";
         await rerender({

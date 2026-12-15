@@ -32,12 +32,12 @@ rich-text effects, whose value stays plain Markdown text.
   therefore has only a `svelte` peer dependency.
 - **Undo is preserved** by editing through `execCommand("insertText")` where the
   browser has it, falling back to setting `value` and dispatching `input`.
-- **Names gate rendering.** A tool with no `labels` entry is not rendered.
+- **Names gate rendering.** A tool with no `messages` entry is not rendered.
 
 ## 4. Public API
 
 See [index.md § Props](../index.md#props). Exports: `MarkdownEditor` (default), `applyTool`, `toggleWrap`, `toggleLines`, `insertLink`,
-`TOOL_IDS`, `WRAP_MARKERS`, and the types `Props`, `Labels`, `ToolId`,
+`TOOL_IDS`, `WRAP_MARKERS`, and the types `Props`, `Messages`, `ToolId`,
 `WrapTool`, `LineTool`, `Edit`.
 
 ## 5. Markup and class hooks

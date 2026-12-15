@@ -21,7 +21,7 @@ document and persists nothing.
 <div
   class="color-picker {class}"
   role="group"
-  aria-label="{labels.picker}"
+  aria-label="{messages.picker}"
   data-value="{value}"
 >
   <input
@@ -33,7 +33,7 @@ document and persists nothing.
   <fieldset
     class="color-picker-recent"
     role="radiogroup"
-    aria-label="{labels.recent}"
+    aria-label="{messages.recent}"
   >
     <input
       class="color-picker-swatch"
@@ -50,7 +50,7 @@ document and persists nothing.
   <fieldset
     class="color-picker-palette"
     role="radiogroup"
-    aria-label="{labels.palette}"
+    aria-label="{messages.palette}"
   >
     <div class="color-picker-palette-row">…{columns} swatches…</div>
     <!-- one per row -->
@@ -65,13 +65,13 @@ document and persists nothing.
       aria-hidden="true"
       …
     ></svg
-    >{labels.transparent}
+    >{messages.transparent}
   </button>
   <hr class="color-picker-separator" />
   <div
     class="color-picker-custom"
     role="group"
-    aria-label="{labels.custom}"
+    aria-label="{messages.custom}"
   >
     hex field, name field (with a datalist of the 148 CSS names), and four fieldsets: HSL, HSB, RGB
     and CMYK, each a legend and its number fields
@@ -81,14 +81,14 @@ document and persists nothing.
 
 ## 4. Rules
 
-1. Every word comes from `labels`; nothing English ships.
-2. A swatch's accessible name is `colorLabel(color)`, else its CSS name, else its hex value; Transparent's is `labels.transparent`.
+1. Every word comes from `messages`; nothing English ships.
+2. A swatch's accessible name is `colorLabel(color)`, else its CSS name, else its hex value; Transparent's is `messages.transparent`.
 3. Choosing a colour sets `value`, puts it first in `recent` (no repeats, at most `maxRecent`) and calls `onchange` once.
    Choosing the current value again does nothing.
 4. Swatches are native radios: Left and Right move and choose; in the palette, Up and Down move by `columns`, at the edges they
    stay.
 5. The hex and name fields apply on change (Enter or leaving the field). A non-empty entry that is not a colour sets
-   `aria-invalid="true"`, and with `labels.invalid` a message linked by `aria-describedby`; the value does not change.
+   `aria-invalid="true"`, and with `messages.invalid` a message linked by `aria-describedby`; the value does not change.
 6. The entry area has four colour-model groups, each a `fieldset` named by its `legend`: HSL (hue 0 to 360, saturation and
    lightness 0 to 100), HSB (hue, saturation and brightness), RGB (0 to 255) and CMYK (0 to 100; the simple formula from RGB,
    not a print conversion). Every field shows the current value and applies on change; a field's name is read with its group's.

@@ -15,7 +15,7 @@
      * Every string the filter shows. There are no English defaults: the consumer supplies all of it, in its own language.
      * The functions take the ordinal the user sees (1 = first) so a screen reader hears "Condition 2" rather than the same name twice.
      */
-    export type FilterLabels = {
+    export type FilterMessages = {
         /** Names a condition: "Condition 2". Wraps its controls in a labelled group. */
         rule: (n: number) => string;
         /** Names a group: "Group, level 2" (depth 1 is the whole filter). */
@@ -74,7 +74,7 @@
         value?: FilterGroup;
         /** Called with the new filter after every change. */
         onChange?: (group: FilterGroup) => void;
-        labels: FilterLabels;
+        messages: FilterMessages;
         /** Show the filter written out in this format under the builder (JSON, SQL, MongoDB or OData). Needs `labels.output`. */
         format?: FilterOutputFormat;
         /** SQL dialect for `format="sql"`. Default `ansi`. */
@@ -111,7 +111,7 @@
         fields,
         value = $bindable(EMPTY_FILTER()),
         onChange = undefined,
-        labels,
+        messages: labels,
         format = undefined,
         dialect = "ansi",
         maxDepth = 3,

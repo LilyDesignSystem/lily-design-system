@@ -79,7 +79,7 @@
      * name we invented in English is precisely the defect this package
      * exists to avoid. The rest gate optional UI.
      */
-    export type DateTimePickerLabels = {
+    export type DateTimePickerMessages = {
         /** Accessible name for the previous-year button. */
         previousYear: string;
         /** Accessible name for the previous-month button. */
@@ -148,7 +148,7 @@
         /** Accessible name for the trigger button and the dialog. */
         label: string;
         /** Every other user-facing string. */
-        labels: DateTimePickerLabels;
+        messages: DateTimePickerMessages;
         /** What to collect: a date, a time, or both. */
         mode?: DateTimeMode;
         /** ISO value: `YYYY-MM-DD`, `HH:MM`, or `YYYY-MM-DDTHH:MM`. Bindable. */
@@ -885,7 +885,6 @@
         if (hour > 23 || minute > 59) return null;
         return formatIsoTime({ hour, minute });
     }
-
 </script>
 
 <script lang="ts">
@@ -903,7 +902,7 @@
     let {
         class: className = "",
         label,
-        labels,
+        messages: labels,
         mode = "date",
         value = $bindable(""),
         locale,

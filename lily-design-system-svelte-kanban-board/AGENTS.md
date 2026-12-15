@@ -31,7 +31,7 @@ ports it yet.
 
 - Default export: `KanbanBoard` component.
 - Named export: `KanbanBoard`.
-- Type exports: `Props`, `KanbanColumn`, `KanbanCard`, `KanbanLabels`.
+- Type exports: `Props`, `KanbanColumn`, `KanbanCard`, `KanbanMessages`.
 
 Required props: `label`, `columns`, `cards`.
 
@@ -52,7 +52,7 @@ column's `wipLimit`, once exceeded, marks the column
 `data-over-limit` — a styling hook, not an enforced block. Every
 successful move announces through one `.kanban-board-status
 aria-live="polite"` region built from a caller-supplied
-`labels.moveAnnouncement`.
+`messages.moveAnnouncement`.
 
 ## HTML
 
@@ -80,9 +80,9 @@ renders inline near the focused card.
 - Depends on `@lilydesignsystem/svelte-headless` as a real dependency —
   never vendors `KanbanTable`'s or `Listbox`'s markup.
 - No bundled CSS, fonts, or images.
-- Every user-facing string is a `labels.*` prop; a label's presence
+- Every user-facing string is a `messages.*` prop; a label's presence
   gates the control it names (mirrors `share-picker`'s `copyLabel` and
-  `date-time-picker`'s `labels`) — no baked-in English fallback.
+  `date-time-picker`'s `messages`) — no baked-in English fallback.
 - Non-goals (multi-select/bulk move, swimlanes, card detail editing,
   virtualization, column reorder, card sub-tasks) are documented, not
   silently missing — see spec/index.md §9.

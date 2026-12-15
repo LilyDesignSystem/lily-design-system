@@ -44,11 +44,11 @@ never re-implements a `<table>`.
 
 ```
 <div class="data-grid {class}">
-  <div class="data-grid-toolbar">                 <!-- only if labels.search or a hidable column is set -->
-    <input class="data-grid-search" type="search" aria-label="{labels.search}">
+  <div class="data-grid-toolbar">                 <!-- only if messages.search or a hidable column is set -->
+    <input class="data-grid-search" type="search" aria-label="{messages.search}">
     <fieldset class="data-grid-column-visibility">  <!-- only if any column is hidable -->
-      <legend>{labels.columnVisibility}</legend>
-      <label><input type="checkbox"> {labels.columnVisibilityOption(header)}</label>
+      <legend>{messages.columnVisibility}</legend>
+      <label><input type="checkbox"> {messages.columnVisibilityOption(header)}</label>
     </fieldset>
   </div>
 
@@ -73,9 +73,9 @@ never re-implements a `<table>`.
   </DataTable>
 
   <div class="data-grid-pagination">              <!-- only if pageSize is set -->
-    <button class="data-grid-page-previous">{labels.previousPage}</button>
-    <span class="data-grid-page-status">{labels.pageStatus(page, pageCount, rowCount)}</span>
-    <button class="data-grid-page-next">{labels.nextPage}</button>
+    <button class="data-grid-page-previous">{messages.previousPage}</button>
+    <span class="data-grid-page-status">{messages.pageStatus(page, pageCount, rowCount)}</span>
+    <button class="data-grid-page-next">{messages.nextPage}</button>
   </div>
 
   <p class="data-grid-status" aria-live="polite"></p>
@@ -110,7 +110,7 @@ cells are `<DataTableTH scope="row">`.
 | `page`              | `number`, bindable                                                                                                                                                                                                         | no       | `1`                                   |
 | `storageKey`        | `string`                                                                                                                                                                                                                   | no       | —                                     |
 | `storageUpgrade`    | `(saved, version) => unknown`                                                                                                                                                                                              | no       | —                                     |
-| `labels`            | `DataGridLabels`                                                                                                                                                                                                           | no       | `{}`                                  |
+| `messages`          | `DataGridMessages`                                                                                                                                                                                                         | no       | `{}`                                  |
 | `mode`              | `"grid" \| "table"` — `"table"` is a plain sortable/filterable/pageable table with ordinary tab stops and no grid keyboard model (§6 "Table mode")                                                                         | no       | `"grid"`                              |
 | `rowClass`          | `(row) => string` — extra class on each body row                                                                                                                                                                           | no       | —                                     |
 | `rowAttrs`          | `(row) => Record<string, unknown>` — extra attributes on each body row (e.g. `data-testid`)                                                                                                                                | no       | —                                     |
@@ -144,7 +144,7 @@ so a consumer's link, badge, or icon cell typechecks against the row
 type end to end, and `format` still feeds the filter (§6) even when
 `cell` replaces what is shown.
 
-`DataGridLabels` — every field optional, but **its presence gates the
+`DataGridMessages` — every field optional, but **its presence gates the
 control it names**, matching `share-picker`'s `copyLabel` and
 `date-time-picker`'s `clear`/`timeZone` pattern; there is no baked-in
 English fallback for any of them: `search`, `columnVisibility`,
@@ -169,7 +169,7 @@ times); non-sortable columns never carry the attribute.
 
 **Filtering** is client-side, case-insensitive substring match against
 every `filterable` column's formatted cell value (default
-`filterable: true`). It renders only when `labels.search` is set — an
+`filterable: true`). It renders only when `messages.search` is set — an
 unlabelled search box is worse than none.
 
 **Row identity.** Each row's id is computed once, as `rowId(row,
@@ -313,7 +313,7 @@ predates the fix.
 
 **Announcements.** Every sort, filter, selection, and page change writes a
 string to a single `data-grid-status` `aria-live="polite"` region,
-built from the matching `labels.*` function — never a hardcoded
+built from the matching `messages.*` function — never a hardcoded
 sentence. No announcement is attempted for a control whose label
 (and therefore the control itself) is absent.
 
@@ -360,7 +360,7 @@ Keys pressed on a widget inside a cell are never swallowed (§6).
   carries `aria-sort`.
 - §8.3 Sorting reorders `DataTableBody` rows by the active column's
   value (via `accessor` when supplied); `"none"` restores filtered-but-unsorted order.
-- §8.4 `data-grid-search` renders only when `labels.search` is set,
+- §8.4 `data-grid-search` renders only when `messages.search` is set,
   and filters rows by case-insensitive substring match across every
   `filterable !== false` column's formatted value.
 - §8.5 `selectionMode="single"` keeps at most one id in `selected`,
@@ -388,7 +388,7 @@ Keys pressed on a widget inside a cell are never swallowed (§6).
   move to the grid's first/last cell.
 - §8.13 Sort, filter, and selection changes each write an announcement
   to `data-grid-status` (`aria-live="polite"`) built from the matching
-  `labels.*` function; no announcement fires for a control whose label
+  `messages.*` function; no announcement fires for a control whose label
   is absent.
 - §8.14 `storageKey` persists column widths, hidden columns, and sort
   state to `localStorage` and restores them on a fresh mount; it never
@@ -413,7 +413,7 @@ Keys pressed on a widget inside a cell are never swallowed (§6).
   cell carries `aria-selected`.
 - §8.21 With `pageSize` set, the grid carries `aria-rowcount` (rows plus
   header) and each row its `aria-rowindex` in the whole list.
-- §8.22 Changing page writes `labels.pageAnnouncement(page, pageCount)`
+- §8.22 Changing page writes `messages.pageAnnouncement(page, pageCount)`
   to `data-grid-status`.
 - §8.23 The resize handle carries `aria-valuemin="40"`.
 - §8.24 A column's `compare` orders its sort.
@@ -477,7 +477,7 @@ headless dependency). It reuses `DataTableTD`'s existing `active` prop
 for body-cell roving tabindex rather than re-deriving that logic, and
 follows every other helper's established rules: headless (no bundled
 CSS), SSR-safe, i18n-clean (§5's label-gating pattern mirrors
-`share-picker`'s `copyLabel` and `date-time-picker`'s `labels`),
+`share-picker`'s `copyLabel` and `date-time-picker`'s `messages`),
 try/catch-guarded `localStorage`, and Svelte-canonical-first.
 
 ## 11. Research notes
@@ -529,14 +529,14 @@ Tests §8.40–§8.46.
 
 - **Column reordering**: `column.movable` headers are draggable and Alt+ArrowLeft/Right on a focused header moves the column (the keyboard
   alternative, WCAG 2.5.7). `columnOrder` is bindable; columns it does not name follow in their `columns` order; hidden columns keep their
-  place when a visible one moves. `onColumnOrderChange(order)`; `labels.columnMoveAnnouncement(header, position, count)`.
+  place when a visible one moves. `onColumnOrderChange(order)`; `messages.columnMoveAnnouncement(header, position, count)`.
 - **Pinned columns**: `column.pinned` puts `data-pinned="start" | "end"` on the header and cells. Lily sets no sticky offsets.
 
 ## 13. Cell editing and virtualization (0.6.0, 2026-10-16)
 
 Tests §8.47–§8.56. Both were listed as non-goals in §9; the accessibility objection to virtualization (exact `aria-rowcount` / `aria-rowindex`) is met by always setting them, as `kanban-board` does.
 
-- **Cell editing**: `column.editable`. F2 on a focused cell, Enter on one (before row activation and widget entry), a double click, or the `labels.editCell` button (the one path in `mode="table"`) opens a text or number input named `labels.cellEditor(header)` (the header by default). Enter commits, Escape cancels, blur commits. The value is `parse(draft, row)` (`Number(draft)` or `null` for the number editor, the text otherwise); `validate(value, row)` returning a message keeps the cell editing with `aria-invalid`, the message in `.data-grid-cell-error`, `labels.editError` announced. `onCellEdit({ rowId, row, columnId, value, previous })` fires only when the value changed; the grid never writes to `rows`.
+- **Cell editing**: `column.editable`. F2 on a focused cell, Enter on one (before row activation and widget entry), a double click, or the `messages.editCell` button (the one path in `mode="table"`) opens a text or number input named `messages.cellEditor(header)` (the header by default). Enter commits, Escape cancels, blur commits. The value is `parse(draft, row)` (`Number(draft)` or `null` for the number editor, the text otherwise); `validate(value, row)` returning a message keeps the cell editing with `aria-invalid`, the message in `.data-grid-cell-error`, `messages.editError` announced. `onCellEdit({ rowId, row, columnId, value, previous })` fires only when the value changed; the grid never writes to `rows`.
 - **Virtualization**: `virtualize: { rowHeight, height, overscan = 3 }` (needs `scroll`) gives `.data-grid-scroll` an inline `height` and `overflow:auto` and renders only the window plus the roving tab stop's row, with `.data-grid-spacer` rows (`aria-hidden`) holding the height of the rest. Rows are assumed `rowHeight` tall; Lily measures nothing. Combines with `pageSize`.
 
 ## 14. Export to CSV, TSV and Excel (0.7.0, 2026-10-16)
@@ -544,7 +544,7 @@ Tests §8.47–§8.56. Both were listed as non-goals in §9; the accessibility o
 Tests §8.57–§8.74 (`export-data.test.ts` and `DataGrid.test.ts`). The format code is `export-data.ts`, free of the grid and exported for reuse; the grid adds a thin layer of buttons.
 
 - **What is exported**: the visible columns, in display order, minus `exportable: false` ones; the rows the filter leaves, in the current sort, across **every page** (`exportScope="selected"`: only the selected rows). Hidden columns are never exported. A cell is its `column.exportValue(row)` when given; otherwise a number, boolean or `Date` as itself and anything else as the text the grid shows (so `format` applies to text, while numbers stay numbers in Excel and are never locale-formatted).
-- **Buttons**: `labels.exportCsv`, `exportTsv`, `exportExcel` each gate one `button.data-grid-export-button[data-grid-export-format]` in `div.data-grid-export[role=group]` named by `labels.export`, inside the toolbar. They are disabled with no rows. After the file is built `onExport({ format, filename, rowCount, blob })` runs; returning `false` stops the save (to upload the blob, say); otherwise the file is saved through a temporary link and `labels.exportAnnouncement(format, rowCount, filename)` is announced. File name: `exportFilename` (default `data-grid`) plus the extension, never doubled, with `\/:*?"<>|` replaced.
+- **Buttons**: `messages.exportCsv`, `exportTsv`, `exportExcel` each gate one `button.data-grid-export-button[data-grid-export-format]` in `div.data-grid-export[role=group]` named by `messages.export`, inside the toolbar. They are disabled with no rows. After the file is built `onExport({ format, filename, rowCount, blob })` runs; returning `false` stops the save (to upload the blob, say); otherwise the file is saved through a temporary link and `messages.exportAnnouncement(format, rowCount, filename)` is announced. File name: `exportFilename` (default `data-grid`) plus the extension, never doubled, with `\/:*?"<>|` replaced.
 - **CSV / TSV** (RFC 4180): CRLF lines; a field is quoted when it holds the delimiter, a quote or a line break; quotes double. The grid's files start with a UTF-8 byte-order mark so Excel reads accents correctly (`bom` is off in the pure functions). **Formula injection**: a _string_ starting with `=`, `+`, `-`, `@`, tab or CR gets a leading `'` (`safe`, default on); numbers and booleans, being typed, are never touched.
 - **Excel**: a real .xlsx — a ZIP, stored without compression, of `[Content_Types].xml`, `_rels/.rels`, `xl/workbook.xml` (+ rels), `xl/styles.xml` and one worksheet; no dependency and a fixed ZIP timestamp, so the same table gives the same bytes. Text is an inline string (so `=1+1` stays text), numbers are numeric, booleans typed, a `Date` is a serial number with a date or date-time format, and empty cells are omitted. The header row is bold and frozen; the sheet name is `exportFilename` cleaned of `[]:*?/\` and cut to 31 characters. Verified against openpyxl.
 - **Not included**: multiple sheets, column widths, number formats beyond dates, CSV import, copy-to-clipboard.
@@ -562,17 +562,17 @@ Implements §3.6 and §3.9–§3.12 of [cell-types](cell-types/index.md) (tests 
 Tests §8.90–§8.94. Shared across the data grid, kanban board, Gantt chart and calendar (`search-text.ts`, a pure module with its own tests: `foldText`, `searchTerms`, `matchesSearch`, `highlightSegments`).
 
 - **Words**: a query is split on whitespace; every word must appear (AND), in any order, ignoring case and diacritics ("cafe" finds "Café"). A blank query matches everything.
-- **In the data grid**: the filter (`filter`, bindable; `labels.search` names the field) narrows the rows. Every word must appear somewhere in the row (any order, any filterable cells), ignoring case and diacritics; `filterText` still sets a column's text. No match highlighting: cells are rendered by their cell type, so the grid marks nothing inside them.
+- **In the data grid**: the filter (`filter`, bindable; `messages.search` names the field) narrows the rows. Every word must appear somewhere in the row (any order, any filterable cells), ignoring case and diacritics; `filterText` still sets a column's text. No match highlighting: cells are rendered by their cell type, so the grid marks nothing inside them.
 - Highlighting uses `<mark>` only while a search is active and works on the original text (never the folded one); where folding would change a string's length it marks nothing rather than the wrong span.
 
 ## Filtering and sorting (0.10.0, 2026-10-17)
 
 - **`rowFilter(row)`** hides rows it rejects, combining with the text `filter` (both must pass).
-- **Multi-column sort**: `thenBy` (bindable, with `onThenByChange`) holds further sort keys after `sort`. Shift+click on another sortable header adds it (ascending → descending → off); a plain click sets `sort` alone and clears `thenBy`. Each sort is read once per row per key and ties fall to the next key; missing values still sort last. Headers carry `aria-sort` for every key and `data-sort-order` (1 = primary) while more than one key is set; `labels.sortAnnouncement` announces the change.
+- **Multi-column sort**: `thenBy` (bindable, with `onThenByChange`) holds further sort keys after `sort`. Shift+click on another sortable header adds it (ascending → descending → off); a plain click sets `sort` alone and clears `thenBy`. Each sort is read once per row per key and ties fall to the next key; missing values still sort last. Headers carry `aria-sort` for every key and `data-sort-order` (1 = primary) while more than one key is set; `messages.sortAnnouncement` announces the change.
 
 ## Export: copy to clipboard (0.10.0, 2026-10-17)
 
-- **Copy to clipboard**: `labels.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `labels.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same rows, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `labels.copyAnnouncement(rowCount)` is announced, `labels.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
+- **Copy to clipboard**: `messages.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `messages.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same rows, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `messages.copyAnnouncement(rowCount)` is announced, `messages.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
 
 ## Keyboard: page keys and type-ahead (0.10.0, 2026-10-17)
 
@@ -583,8 +583,8 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 ## In-place edit: validation, undo and redo (0.10.0, 2026-10-17)
 
 - `validate` and `aria-invalid` on a refused cell were already there; undo and redo are new.
-- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onCellEdit`. `labels.undoAnnouncement(header, text)` / `labels.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
-- **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). Otherwise the row was changed since, by someone else or from outside, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `labels.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; the Alpine and Blazor grids have no undo.
+- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onCellEdit`. `messages.undoAnnouncement(header, text)` / `messages.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). Otherwise the row was changed since, by someone else or from outside, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `messages.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; the Alpine and Blazor grids have no undo.
 
 ## Defaults, locale, fields, labels and direction (0.10.0, 2026-10-17)
 
@@ -592,10 +592,10 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Locale-aware sorting.** With a `locale` (or a column's own), plain text sorts with `Intl.Collator(locale, { numeric: true })` — "Item 2" before "Item 10", an accented letter with its base letter. Without a locale text sorts by code point, as before. A column's own `compare` always wins; typed columns keep their type's comparison.
 - **Numbers typed in the reader's language** (tasks.md P80-T1). With a `locale` (or a column's own), a number editor is a text box with `inputmode="decimal"` that starts with the locale's decimal sign and reads what is typed with the locale's decimal and group signs, minus sign and digits (`parseLocaleNumber`): German "1,5" is 1.5, French "1 234,5" is 1234.5, Hindi "1,23,456.7" is 123456.7, and a "." is a decimal point too unless it sits where the locale's groups go. Without one it is the browser's number box, read as before. Pass a locale wherever people type numbers: the browser's number box follows the browser's language, not the page's, and drops a "1,5" it cannot read.
 - **A saved view survives a change of shape** (tasks.md P80-T5). What `storageKey` restores is checked entry by entry (`readViewState`): a width that is not a positive number, an entry for a column the grid no longer has, and a sort that is not `{ columnId, direction }` are dropped, and the rest is kept; unreadable text is ignored without an error. The view is saved with `version: 1`. A view saved before versions has the same fields and is read as version 0; one from another version goes to `storageUpgrade(saved, version)`, which returns it in today's shape (checked like any saved view) or null to ignore it, and is ignored when there is no hook.
-- **Field-specific search.** `filterField` (bindable, `onFilterFieldChange`) limits the text filter to one column; `labels.searchField` (the select's name) with `labels.searchAllFields` (its first option) shows the select, listing the filterable columns. Without a field the whole row is searched.
+- **Field-specific search.** `filterField` (bindable, `onFilterFieldChange`) limits the text filter to one column; `messages.searchField` (the select's name) with `messages.searchAllFields` (its first option) shows the select, listing the filterable columns. Without a field the whole row is searched.
 - **`movableColumns`** makes every column movable (Alt+Arrow on the header, or drag), unless a column's `movable` is `false`.
 - **Right-to-left.** The horizontal arrows are visual, so in a right-to-left layout (the nearest `dir`, else the computed direction) ArrowLeft goes to the next cell and ArrowRight to the previous, and Alt+Arrow moves a column the way the arrow points. Vertical keys, Home, End and the page keys do not change. The pure `isRtl` / `logicalKey` are exported.
-- **Labels.** `DataGridLabels` is the one bundle of every string. What each feature needs is listed in `CONTROL_LABELS` (labels that _name a control_) and `ANNOUNCEMENT_LABELS` (live-region messages), and `requiredLabels(features)` / `missingLabels(features, labels)` compute it, so an app can assert in a test that its bundle for a locale is complete. In development the grid logs once, naming the labels its features call for that `labels` leaves out (`warnMissingLabels={false}` silences it; it never logs in production). Lily has no English fallback: a missing label is a control with no name or an announcement never made. `sortAnnouncement` receives the ARIA token (`ascending`, `descending`, `none`), which the bundle turns into its own words.
+- **Labels.** `DataGridMessages` is the one bundle of every string. What each feature needs is listed in `CONTROL_LABELS` (labels that _name a control_) and `ANNOUNCEMENT_LABELS` (live-region messages), and `requiredLabels(features)` / `missingLabels(features, labels)` compute it, so an app can assert in a test that its bundle for a locale is complete. In development the grid logs once, naming the labels its features call for that `messages` leaves out (`warnMissingLabels={false}` silences it; it never logs in production). Lily has no English fallback: a missing label is a control with no name or an announcement never made. `sortAnnouncement` receives the ARIA token (`ascending`, `descending`, `none`), which the bundle turns into its own words.
 - **Row attributes.** `rowAttrs(row)` returns attributes spread onto each body row — the way to put test ids (`data-testid`), data attributes and other hooks on rows (`rowAttrs={(row) => ({ "data-testid": `row-${row.id}` })}`); `rowClass` does the same for classes, and a column's `cellAttrs` / `cellClass` for cells.
 
 Tests §8.117–§8.148.

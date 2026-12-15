@@ -22,7 +22,7 @@ A headless Svelte 5 filter builder (`Filter.svelte`) and the pure functions behi
 
 - Every output is made from the **normalised** tree: incomplete conditions never reach one.
 - SQL values are parameters; column names come only from declared fields and must be plain identifiers; `inline` is for display.
-- No default English: add a string by adding it to `FilterLabels`.
+- No default English: add a string by adding it to `FilterMessages`.
 - Immutable value: edits return new objects and share what did not change.
 
 ## Verify

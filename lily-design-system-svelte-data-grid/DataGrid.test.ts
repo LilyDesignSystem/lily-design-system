@@ -3,7 +3,7 @@ import { createRawSnippet, tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import DataGrid from "./DataGrid.svelte";
-import type { DataGridColumn, DataGridLabels, DataGridRow } from "./DataGrid.svelte";
+import type { DataGridColumn, DataGridMessages, DataGridRow } from "./DataGrid.svelte";
 
 const COLUMNS: DataGridColumn[] = [
     { id: "name", header: "Name", sortable: true, resizable: true, filterable: true },
@@ -15,7 +15,7 @@ const ROWS = [
     { name: "Alice", email: "alice@example.com" },
 ];
 
-const LABELS: DataGridLabels = {
+const LABELS: DataGridMessages = {
     search: "Search rows",
     columnVisibility: "Columns",
     columnVisibilityOption: (header) => `Show ${header}`,
@@ -103,14 +103,14 @@ describe("DataGrid — filtering (§8.4)", () => {
         unmount();
 
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         expect(document.querySelector(".data-grid-search")).toBeTruthy();
     });
 
     test("§8.4 filters rows by case-insensitive substring across filterable columns", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         const search = screen.getByRole("searchbox", { name: "Search rows" });
         await fireEvent.input(search, { target: { value: "ALI" } });
@@ -128,7 +128,7 @@ describe("DataGrid — selection (§8.5, §8.6, §8.7)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -148,7 +148,7 @@ describe("DataGrid — selection (§8.5, §8.6, §8.7)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "multiple",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -167,7 +167,7 @@ describe("DataGrid — selection (§8.5, §8.6, §8.7)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "multiple",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         const selectAll = screen.getByRole("checkbox", {
@@ -188,7 +188,7 @@ describe("DataGrid — selection (§8.5, §8.6, §8.7)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -200,7 +200,7 @@ describe("DataGrid — selection (§8.5, §8.6, §8.7)", () => {
 describe("DataGrid — column resize (§8.8)", () => {
     test("§8.8 ArrowRight/ArrowLeft on a focused resize handle adjusts the column width", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         const handle = screen.getByRole("separator", { name: "Resize Name" });
         expect(handle.getAttribute("aria-valuenow")).toBe("120");
@@ -215,7 +215,7 @@ describe("DataGrid — column resize (§8.8)", () => {
 describe("DataGrid — column visibility (§8.9)", () => {
     test("§8.9 hiding a column removes its th and every row's td outright", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         expect(screen.getByText("Email")).toBeTruthy();
         const toggle = screen.getByRole("checkbox", { name: "Show Email" });
@@ -230,7 +230,7 @@ describe("DataGrid — column visibility (§8.9)", () => {
 describe("DataGrid — pagination (§8.10)", () => {
     test("§8.10 pageSize renders a pagination footer and slices body rows", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, pageSize: 1, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, pageSize: 1, messages: LABELS },
         });
         expect(bodyRows()).toHaveLength(1);
         expect(document.querySelector(".data-grid-page-status")?.textContent).toBe(
@@ -249,7 +249,7 @@ describe("DataGrid — pagination (§8.10)", () => {
 describe("DataGrid — roving-tabindex keyboard navigation (§8.11, §8.12)", () => {
     test("§8.11 exactly one grid cell carries tabindex=0, and arrows move it and clamp", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         expect(tabbableCells()).toHaveLength(1);
 
@@ -270,7 +270,7 @@ describe("DataGrid — roving-tabindex keyboard navigation (§8.11, §8.12)", ()
 
     test("§8.12 Home/End move within the row; Ctrl+Home/Ctrl+End move to the grid's ends", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight" });
         await fireEvent.keyDown(tabbableCells()[0], { key: "End" });
@@ -293,7 +293,7 @@ describe("DataGrid — announcements (§8.13)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         const status = document.querySelector(".data-grid-status")!;
@@ -323,7 +323,7 @@ describe("DataGrid — persistence (§8.14)", () => {
                 label: "Users",
                 columns: COLUMNS,
                 rows: ROWS,
-                labels: LABELS,
+                messages: LABELS,
                 storageKey: "lily-data-grid-test",
             },
         });
@@ -342,7 +342,7 @@ describe("DataGrid — persistence (§8.14)", () => {
                 label: "Users",
                 columns: COLUMNS,
                 rows: ROWS,
-                labels: LABELS,
+                messages: LABELS,
                 storageKey: "lily-data-grid-test",
             },
         });
@@ -359,7 +359,7 @@ describe("DataGrid — persistence (§8.14)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
                 storageKey: "lily-data-grid-test-2",
             },
         });
@@ -373,7 +373,7 @@ describe("DataGrid — persistence (§8.14)", () => {
         const getSpy = vi.spyOn(Storage.prototype, "getItem");
         const setSpy = vi.spyOn(Storage.prototype, "setItem");
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         expect(getSpy).not.toHaveBeenCalled();
         expect(setSpy).not.toHaveBeenCalled();
@@ -408,7 +408,7 @@ describe("DataGrid — row identity (§8.17)", () => {
                 rows: ROWS,
                 pageSize: 1,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -425,7 +425,7 @@ describe("DataGrid — row identity (§8.17)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 selectionMode: "single",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -447,7 +447,7 @@ describe("DataGrid — row identity (§8.17)", () => {
                 rows,
                 pageSize: 2,
                 selectionMode: "multiple",
-                labels: LABELS,
+                messages: LABELS,
                 onSelectionChange,
             },
         });
@@ -482,7 +482,7 @@ describe("DataGrid — hot-path cost (§8.18)", () => {
     test("§8.18 successive filter keystrokes reuse one search index instead of reformatting every cell", async () => {
         const format = vi.fn((value: unknown) => String(value));
         const columns: DataGridColumn[] = [{ id: "name", header: "Name", format }];
-        render(DataGrid, { props: { label: "Users", columns, rows: MANY, labels: LABELS } });
+        render(DataGrid, { props: { label: "Users", columns, rows: MANY, messages: LABELS } });
         format.mockClear();
         const search = screen.getByRole("searchbox", { name: "Search rows" });
         for (const text of ["r", "ro", "row", "row "]) {
@@ -516,7 +516,7 @@ describe("DataGrid — cell snippet (§8.19)", () => {
 describe("DataGrid — focus integrity (§8.20)", () => {
     test("§8.20 focusing a cell by pointer moves the roving position there, so arrows move from it", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         const cell = bodyRows()[1].querySelectorAll<HTMLElement>(".data-table-td")[1];
         await fireEvent.focusIn(cell);
@@ -527,7 +527,7 @@ describe("DataGrid — focus integrity (§8.20)", () => {
 
     test("§8.20 filtering away the focused row still leaves exactly one tabbable cell", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" }); // row 2 of 2
@@ -539,7 +539,7 @@ describe("DataGrid — focus integrity (§8.20)", () => {
 
     test("§8.20 hiding the focused column still leaves exactly one tabbable cell", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight" }); // the Email cell
@@ -550,7 +550,7 @@ describe("DataGrid — focus integrity (§8.20)", () => {
 
     test("§8.20 keyboard focus is not announced as selection: no body cell carries aria-selected", async () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
         expect(tabbableCells()[0].classList.contains("data-table-td")).toBe(true);
@@ -565,7 +565,7 @@ describe("DataGrid — row position for assistive technology (§8.21)", () => {
             email: `r${i}@example.com`,
         }));
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows, pageSize: 2, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows, pageSize: 2, messages: LABELS },
         });
         expect(screen.getByRole("grid").getAttribute("aria-rowcount")).toBe("6"); // 5 rows + header
         expect(
@@ -586,7 +586,7 @@ describe("DataGrid — page announcement (§8.22)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 pageSize: 1,
-                labels: {
+                messages: {
                     ...LABELS,
                     pageAnnouncement: (page: number, count: number) => `Page ${page} of ${count}`,
                 },
@@ -600,7 +600,7 @@ describe("DataGrid — page announcement (§8.22)", () => {
 describe("DataGrid — resize handle range (§8.23)", () => {
     test("§8.23 the resize handle exposes its minimum width as aria-valuemin", () => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: ROWS, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, messages: LABELS },
         });
         expect(screen.getByRole("separator").getAttribute("aria-valuemin")).toBe("40");
     });
@@ -667,7 +667,7 @@ describe("DataGrid — widgets inside cells (§8.25, §8.26)", () => {
                 columns: WIDGET_COLUMNS,
                 rows: ROWS,
                 selectionMode: "multiple",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         const selectAll = screen.getByLabelText("Select all rows");
@@ -704,7 +704,7 @@ describe("DataGrid — table mode (§8.27)", () => {
                 rows: ROWS,
                 mode: "table",
                 selectionMode: "multiple",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         const table = screen.getByRole("table", { name: "Users" });
@@ -780,7 +780,7 @@ describe("DataGrid — header content (§8.30)", () => {
         const columns: DataGridColumn[] = [
             { id: "name", header: "Name", sortable: true, hidable: true, headerCell },
         ];
-        render(DataGrid, { props: { label: "Users", columns, rows: ROWS, labels: LABELS } });
+        render(DataGrid, { props: { label: "Users", columns, rows: ROWS, messages: LABELS } });
         const button = document.querySelector(".data-grid-sort-button")!;
         expect(button.querySelector(".h-icon")?.textContent).toBe("★ Name");
         expect(screen.getByLabelText("Show Name")).toBeTruthy();
@@ -809,7 +809,7 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
                 columns: COLUMNS,
                 rows: ROWS,
                 empty,
-                labels: LABELS,
+                messages: LABELS,
                 filter: "zzz",
             },
         });
@@ -904,7 +904,7 @@ describe("DataGrid — column reordering (§8.40–§8.45)", () => {
         { id: "c", header: "C" },
     ];
     const rows3 = [{ a: "a1", b: "b1", c: "c1" }];
-    const labels: DataGridLabels = {
+    const labels: DataGridMessages = {
         ...LABELS,
         columnMoveAnnouncement: (h, p, n) => `${h} is column ${p} of ${n}`,
     };
@@ -927,7 +927,13 @@ describe("DataGrid — column reordering (§8.40–§8.45)", () => {
     test("§8.41 Alt+ArrowRight on a movable header moves the column, calls onColumnOrderChange and announces", async () => {
         const onColumnOrderChange = vi.fn();
         render(DataGrid, {
-            props: { label: "G", columns: cols, rows: rows3, labels, onColumnOrderChange },
+            props: {
+                label: "G",
+                columns: cols,
+                rows: rows3,
+                messages: labels,
+                onColumnOrderChange,
+            },
         });
         await fireEvent.focusIn(header("A"));
         await fireEvent.keyDown(header("A"), { key: "ArrowRight", altKey: true });
@@ -972,7 +978,7 @@ describe("DataGrid — column reordering (§8.40–§8.45)", () => {
             { id: "c", header: "C", movable: true },
         ];
         render(DataGrid, {
-            props: { label: "G", columns: hid, rows: rows3, labels, onColumnOrderChange },
+            props: { label: "G", columns: hid, rows: rows3, messages: labels, onColumnOrderChange },
         });
         await fireEvent.click(screen.getByRole("checkbox", { name: "Show B" }));
         await fireEvent.focusIn(header("A"));
@@ -1011,7 +1017,7 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
                 columns: EDIT_COLS,
                 rows: EDIT_ROWS,
                 onCellEdit,
-                labels: { editAnnouncement: (h, v) => `${h} is now ${v}` },
+                messages: { editAnnouncement: (h, v) => `${h} is now ${v}` },
             },
         });
         await fireEvent.keyDown(cell(0), { key: "F2" });
@@ -1085,7 +1091,7 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
                 columns: EDIT_COLS,
                 rows: EDIT_ROWS,
                 onCellEdit,
-                labels: { editCancelAnnouncement: (h) => `${h} edit cancelled` },
+                messages: { editCancelAnnouncement: (h) => `${h} edit cancelled` },
             },
         });
         await fireEvent.keyDown(cell(0), { key: "F2" });
@@ -1132,7 +1138,7 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
                 columns: cols,
                 rows: [{ name: "Ann" }],
                 onCellEdit,
-                labels: { editError: (h, m) => `${h}: ${m}` },
+                messages: { editError: (h, m) => `${h}: ${m}` },
             },
         });
         await fireEvent.keyDown(cell(0), { key: "F2" });
@@ -1167,7 +1173,7 @@ describe("DataGrid — cell editing (§8.47–§8.53)", () => {
                 label: "G",
                 columns: EDIT_COLS,
                 rows: EDIT_ROWS,
-                labels: { editCell: (h, r) => `Edit ${h} of ${r}` },
+                messages: { editCell: (h, r) => `Edit ${h} of ${r}` },
             },
         });
         expect(document.querySelectorAll(".data-grid-edit-button")).toHaveLength(2);
@@ -1238,7 +1244,7 @@ describe("DataGrid — virtualize (§8.54–§8.56)", () => {
 });
 
 describe("DataGrid — export (§8.67–§8.74)", () => {
-    const EXPORT_LABELS: DataGridLabels = {
+    const EXPORT_LABELS: DataGridMessages = {
         export: "Export",
         exportCsv: "CSV",
         exportTsv: "TSV",
@@ -1270,7 +1276,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
                 label: "G",
                 columns: COLS,
                 rows: DATA,
-                labels: EXPORT_LABELS,
+                messages: EXPORT_LABELS,
                 onExport,
                 ...props,
             },
@@ -1292,7 +1298,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
                 label: "G",
                 columns: COLS,
                 rows: DATA,
-                labels: { export: "Export", exportExcel: "Excel" },
+                messages: { export: "Export", exportExcel: "Excel" },
             },
         });
         expect(screen.getByRole("group", { name: "Export" })).toBeTruthy();
@@ -1318,7 +1324,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
                 columns: COLS,
                 rows: DATA,
                 onExport,
-                labels: {
+                messages: {
                     ...EXPORT_LABELS,
                     columnVisibility: "Columns",
                     columnVisibilityOption: (h) => `Show ${h}`,
@@ -1339,7 +1345,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
             pageSize: 1,
             sort: { columnId: "name", direction: "ascending" },
             filter: "x",
-            labels: { ...EXPORT_LABELS, pageStatus: () => "" },
+            messages: { ...EXPORT_LABELS, pageStatus: () => "" },
         });
         expect(file.rowCount).toBe(3);
         expect(text.split("\r\n").slice(1, 4)).toEqual(["Ann,3,ann@x", "Bo,2,bo@x", "Cy,1,cy@x"]);
@@ -1353,7 +1359,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
             exportScope: "selected",
             selectionMode: "multiple",
             selected: ["1"],
-            labels: { ...EXPORT_LABELS, selectRow: (r: string) => r },
+            messages: { ...EXPORT_LABELS, selectRow: (r: string) => r },
         });
         expect(file.rowCount).toBe(1);
         expect(text).toContain("Ann,3,ann@x");
@@ -1388,7 +1394,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
         URL.revokeObjectURL = () => {};
         try {
             render(DataGrid, {
-                props: { label: "G", columns: COLS, rows: DATA, labels: EXPORT_LABELS },
+                props: { label: "G", columns: COLS, rows: DATA, messages: EXPORT_LABELS },
             });
             await fireEvent.click(document.querySelector('[data-grid-export-format="csv"]')!);
             expect(created).toHaveLength(1);
@@ -1397,7 +1403,7 @@ describe("DataGrid — export (§8.67–§8.74)", () => {
             );
             document.body.innerHTML = "";
             render(DataGrid, {
-                props: { label: "G", columns: COLS, rows: [], labels: EXPORT_LABELS },
+                props: { label: "G", columns: COLS, rows: [], messages: EXPORT_LABELS },
             });
             expect(
                 (document.querySelector('[data-grid-export-format="csv"]') as HTMLButtonElement)
@@ -1457,7 +1463,7 @@ describe("DataGrid — export with virtualization (§8.77)", () => {
                 columns: [{ id: "name", header: "Name" }],
                 rows: big,
                 virtualize: { rowHeight: 20, height: 100 },
-                labels: { exportCsv: "CSV" },
+                messages: { exportCsv: "CSV" },
                 onExport,
             },
         });
@@ -1543,7 +1549,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
         mount(
             [{ id: "l", header: "L", type: "link" }],
             [{ l: { href: "https://example.com", label: "Ex", external: true } }],
-            { labels: { opensInNewTab: (t: string) => `${t} opens in a new tab` } },
+            { messages: { opensInNewTab: (t: string) => `${t} opens in a new tab` } },
         );
         const a = dataCell(0, 0).querySelector("a")!;
         expect(a.getAttribute("target")).toBe("_blank");
@@ -1561,7 +1567,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
                 { l: { href: "https://b.test", label: "Zed" } },
                 { l: { href: "https://a.test/special", label: "Amy" } },
             ],
-            { labels: { search: "Search" } },
+            { messages: { search: "Search" } },
         );
         await fireEvent.click(screen.getByRole("button", { name: "L" }));
         expect(text(dataCell(0, 0))).toBe("Amy");
@@ -1672,7 +1678,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
         const rows = [{ s: "a" }, { s: "z" }];
         mount([{ id: "s", header: "S", type: "select", options, sortable: true }], rows, {
             sort: { columnId: "s", direction: "ascending" },
-            labels: { search: "Search" },
+            messages: { search: "Search" },
         });
         expect(text(dataCell(0, 0))).toBe("Aardvark");
         await fireEvent.input(screen.getByRole("searchbox", { name: "Search" }), {
@@ -1702,7 +1708,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
             document.body.innerHTML = "";
             const onExport = vi.fn((_f: { blob: Blob }) => false as const);
             mount([{ id: "s", header: "S", type: "select", options, exportAs }], [{ s: "a" }], {
-                labels: { exportCsv: "CSV" },
+                messages: { exportCsv: "CSV" },
                 onExport,
             });
             await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
@@ -1764,7 +1770,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
         const onCellEdit = vi.fn();
         mount(cols, [{ n: 1 }], {
             onCellEdit,
-            labels: { editError: (h: string, m: string) => `${h}: ${m}` },
+            messages: { editError: (h: string, m: string) => `${h}: ${m}` },
         });
         await fireEvent.keyDown(dataCell(0, 0), { key: "F2" });
         const input = document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
@@ -1781,7 +1787,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
             [{ l: { href: "https://a.test", label: "A" } }],
             {
                 onCellEdit,
-                labels: { invalidValue: (h: string, t: string) => `${h} is not a valid ${t}` },
+                messages: { invalidValue: (h: string, t: string) => `${h} is not a valid ${t}` },
             },
         );
         await fireEvent.keyDown(dataCell(0, 0), { key: "F2" });
@@ -1808,7 +1814,7 @@ describe("DataGrid — cell types (§8.79–§8.97)", () => {
                 { id: "l", header: "L", type: "link" },
             ],
             [{ d: "2026-10-16", t: "09:05", l: { href: "https://a.test", label: "Home" } }],
-            { labels: { exportCsv: "CSV" }, onExport },
+            { messages: { exportCsv: "CSV" }, onExport },
         );
         await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
         const out = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -1910,7 +1916,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         mount(
             [{ id: "t", header: "Start", type: "time-zone", editable: true, timeZones: zones }],
             [{ t: { time: "09:00", timeZone: "Europe/London" } }],
-            { onCellEdit, labels: { timeZone: (h: string) => `${h} zone` } },
+            { onCellEdit, messages: { timeZone: (h: string) => `${h} zone` } },
         );
         await fireEvent.keyDown(dataCell(0, 0), { key: "F2" });
         const time = document.querySelector<HTMLInputElement>('input[type="time"]')!;
@@ -1934,7 +1940,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         mount(
             [{ id: "p", header: "P", type: "person", maxPeople: 2 }],
             [{ p: people }, { p: { id: "z", name: "Zed" } }],
-            { labels: { morePeople: (n: number) => `+${n} more`, search: "Search" } },
+            { messages: { morePeople: (n: number) => `+${n} more`, search: "Search" } },
         );
         const names = Array.from(dataCell(0, 0).querySelectorAll(".data-grid-person-name")).map(
             (e) => e.textContent,
@@ -1952,7 +1958,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         mount(
             [{ id: "p", header: "P", type: "person" }],
             [{ p: [{ id: "a", name: "Ann" }, { id: "u7" }] }],
-            { labels: { exportCsv: "CSV" }, onExport },
+            { messages: { exportCsv: "CSV" }, onExport },
         );
         expect(text(dataCell(0, 0))).toBe("Annu7");
         await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
@@ -1980,7 +1986,11 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
                 },
             ],
             [{ f: files }],
-            { onFilesSelected, onFileRemove, labels: { removeFile: (n: string) => `Remove ${n}` } },
+            {
+                onFilesSelected,
+                onFileRemove,
+                messages: { removeFile: (n: string) => `Remove ${n}` },
+            },
         );
         const links = dataCell(0, 0).querySelectorAll("a");
         expect(links).toHaveLength(1);
@@ -2084,7 +2094,12 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         mount(
             [{ id: "h", header: "Hours", type: "rollup", aggregate: "sum", editable: true }],
             [{ h: [1, 2] }],
-            { labels: { rollupDescription: (h: string) => `Sum of ${h}`, editCell: () => "Edit" } },
+            {
+                messages: {
+                    rollupDescription: (h: string) => `Sum of ${h}`,
+                    editCell: () => "Edit",
+                },
+            },
         );
         const cell = dataCell(0, 0);
         expect(cell.getAttribute("aria-readonly")).toBe("true");
@@ -2114,7 +2129,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
             [{ h: [5] }, { h: [1, 1] }],
             {
                 sort: { columnId: "h", direction: "ascending" },
-                labels: { exportCsv: "CSV" },
+                messages: { exportCsv: "CSV" },
                 onExport,
             },
         );
@@ -2167,7 +2182,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         mount(
             [{ id: "f", header: "F", type: "formula", evaluate, editable: true }],
             [{ f: "=6/3" }],
-            { onCellEdit, labels: { formulaEditor: (h: string) => `${h} expression` } },
+            { onCellEdit, messages: { formulaEditor: (h: string) => `${h} expression` } },
         );
         await fireEvent.keyDown(dataCell(0, 0), { key: "F2" });
         const input = screen.getByRole("textbox", { name: "F expression" }) as HTMLInputElement;
@@ -2219,7 +2234,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
             [{ f: "=9/3" }, { f: "=1/0" }, { f: "=4/2" }],
             {
                 sort: { columnId: "f", direction: "ascending" },
-                labels: { exportCsv: "CSV", search: "Search" },
+                messages: { exportCsv: "CSV", search: "Search" },
                 onExport,
             },
         );
@@ -2277,7 +2292,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
             mount(
                 [{ id: "t", header: "Start", type: "time-zone", ...column } as DataGridColumn],
                 rows,
-                { labels: { exportCsv: "CSV", ...labels }, onExport },
+                { messages: { exportCsv: "CSV", ...labels }, onExport },
             );
             await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
             const out = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -2311,7 +2326,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
                 },
                 { p: [{ id: "c", name: "Cy" }] },
             ],
-            { labels: { exportCsv: "CSV" }, onExport },
+            { messages: { exportCsv: "CSV" }, onExport },
         );
         await fireEvent.click(screen.getByRole("button", { name: "CSV" }));
         const out = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -2347,7 +2362,7 @@ describe("DataGrid — time zone, person, file, rollup and formula types (§8.98
         const grab = async (format: "csv" | "xlsx", extra: Record<string, unknown>) => {
             const onExport = vi.fn((_f: { blob: Blob }) => false as const);
             mount([{ id: "f", header: "F", type: "formula", evaluate }], [{ f: "=21" }], {
-                labels: { exportCsv: "CSV", exportExcel: "Excel" },
+                messages: { exportCsv: "CSV", exportExcel: "Excel" },
                 onExport,
                 ...extra,
             });
@@ -2383,7 +2398,7 @@ describe("DataGrid — multi-word, diacritic-blind search; Escape clears (§8.90
     ];
     const run = async (value: string) => {
         render(DataGrid, {
-            props: { label: "Users", columns: COLUMNS, rows: WORLD, labels: LABELS },
+            props: { label: "Users", columns: COLUMNS, rows: WORLD, messages: LABELS },
         });
         await fireEvent.input(screen.getByRole("searchbox", { name: "Search rows" }), {
             target: { value },
@@ -2418,7 +2433,7 @@ describe("DataGrid — multi-word, diacritic-blind search; Escape clears (§8.90
                 label: "Users",
                 columns: COLUMNS,
                 rows: WORLD,
-                labels: LABELS,
+                messages: LABELS,
                 onFilterChange,
             },
         });
@@ -2473,14 +2488,14 @@ describe("DataGrid — rowFilter and multi-column sort (§8.95–§8.105)", () =
     });
 
     test("§8.97 Shift+click adds a secondary sort key that breaks ties", async () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, labels: LABELS } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, messages: LABELS } });
         await fireEvent.click(header("Team")); // team ascending
         await fireEvent.click(header("Age"), { shiftKey: true }); // then age ascending
         expect(names()).toEqual(["Cara", "Alice", "Bob", "Dan"]);
     });
 
     test("§8.98 the secondary key cycles ascending → descending → off", async () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, labels: LABELS } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, messages: LABELS } });
         await fireEvent.click(header("Team"));
         await fireEvent.click(header("Age"), { shiftKey: true });
         await fireEvent.click(header("Age"), { shiftKey: true });
@@ -2490,7 +2505,7 @@ describe("DataGrid — rowFilter and multi-column sort (§8.95–§8.105)", () =
     });
 
     test("§8.99 headers carry aria-sort for every key and data-sort-order while more than one is set", async () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, labels: LABELS } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, messages: LABELS } });
         const th = (id: string) =>
             document.querySelector(`th:nth-child(${["name", "team", "age"].indexOf(id) + 1})`)!;
         await fireEvent.click(header("Team"));
@@ -2505,7 +2520,7 @@ describe("DataGrid — rowFilter and multi-column sort (§8.95–§8.105)", () =
     test("§8.100 a plain click sets the primary key alone and clears the secondary ones", async () => {
         const onThenByChange = vi.fn();
         render(DataGrid, {
-            props: { label: "P", columns: cols, rows: ppl, labels: LABELS, onThenByChange },
+            props: { label: "P", columns: cols, rows: ppl, messages: LABELS, onThenByChange },
         });
         await fireEvent.click(header("Team"));
         await fireEvent.click(header("Age"), { shiftKey: true });
@@ -2515,7 +2530,7 @@ describe("DataGrid — rowFilter and multi-column sort (§8.95–§8.105)", () =
     });
 
     test("§8.101 Shift+click with no primary key behaves as a plain click", async () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, labels: LABELS } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: ppl, messages: LABELS } });
         await fireEvent.click(header("Name"), { shiftKey: true });
         expect(names()).toEqual(["Alice", "Bob", "Cara", "Dan"]);
     });
@@ -2543,14 +2558,14 @@ describe("DataGrid — copy to clipboard (§8.103–§8.106)", () => {
     };
 
     test("§8.103 the copy button renders only when labels.copy names it", () => {
-        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, labels: LABELS } });
+        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, messages: LABELS } });
         expect(document.querySelector('[data-grid-export-format="copy"]')).toBeNull();
     });
 
     test("§8.104 copy puts the export on the clipboard (header first, tab-separated) and announces", async () => {
         const writeText = vi.fn(async () => {});
         vi.stubGlobal("navigator", { clipboard: { writeText } });
-        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, labels: L } });
+        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, messages: L } });
         await fireEvent.click(screen.getByText("Copy"));
         await tick();
         await new Promise((r) => setTimeout(r, 0));
@@ -2565,7 +2580,7 @@ describe("DataGrid — copy to clipboard (§8.103–§8.106)", () => {
         const writeText = vi.fn(async () => {});
         vi.stubGlobal("navigator", { clipboard: { writeText } });
         render(DataGrid, {
-            props: { label: "U", columns: COLUMNS, rows: ROWS, labels: L, filter: "alice" },
+            props: { label: "U", columns: COLUMNS, rows: ROWS, messages: L, filter: "alice" },
         });
         await fireEvent.click(screen.getByText("Copy"));
         await new Promise((r) => setTimeout(r, 0));
@@ -2580,7 +2595,7 @@ describe("DataGrid — copy to clipboard (§8.103–§8.106)", () => {
         vi.stubGlobal("navigator", { clipboard: { writeText } });
         const onCopy = vi.fn(() => false);
         render(DataGrid, {
-            props: { label: "U", columns: COLUMNS, rows: ROWS, labels: L, onCopy },
+            props: { label: "U", columns: COLUMNS, rows: ROWS, messages: L, onCopy },
         });
         await fireEvent.click(screen.getByText("Copy"));
         await new Promise((r) => setTimeout(r, 0));
@@ -2597,7 +2612,7 @@ describe("DataGrid — copy to clipboard (§8.103–§8.106)", () => {
         });
         (document as unknown as { execCommand: unknown }).execCommand = () => false;
         document.body.innerHTML = "";
-        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, labels: L } });
+        render(DataGrid, { props: { label: "U", columns: COLUMNS, rows: ROWS, messages: L } });
         await fireEvent.click(screen.getByText("Copy"));
         await new Promise((r) => setTimeout(r, 0));
         expect(document.querySelector(".data-grid-status")?.textContent).toBe("Copy failed");
@@ -2703,7 +2718,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.111 Ctrl+Z reports the earlier value through onCellEdit and announces it", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2720,7 +2735,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.112 Ctrl+Shift+Z and Ctrl+Y redo", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2747,7 +2762,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.113 undo walks back across cells, newest first", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(0, 0, "Bea", "Name");
         await edit(1, 1, "41", "Age");
@@ -2772,7 +2787,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.114 with nothing to undo Ctrl+Z does nothing, and a new edit ends the redo chain", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
         expect(onCellEdit).not.toHaveBeenCalled();
@@ -2787,7 +2802,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.115 an undo is not itself recorded, so redo returns to the edit", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(0, 0, "Bea", "Name");
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
@@ -2796,7 +2811,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     });
 
     test("§8.116 without onCellEdit, Ctrl+Z does nothing", async () => {
-        render(DataGrid, { props: { label: "G", columns: COLS, rows: ROWS2, labels: L } });
+        render(DataGrid, { props: { label: "G", columns: COLS, rows: ROWS2, messages: L } });
         await fireEvent.keyDown(cell(0, 0), { key: "z", ctrlKey: true });
         expect(status() ?? "").toBe("");
     });
@@ -2809,7 +2824,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
                 columns: COLS,
                 rows: ROWS2,
                 onCellEdit,
-                labels: { ...L, undoSkipped: (h: string) => `${h} changed since; not undone` },
+                messages: { ...L, undoSkipped: (h: string) => `${h} changed since; not undone` },
             },
         });
         await edit(0, 0, "Bea", "Name");
@@ -2826,7 +2841,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.154 a redo is dropped when the cell no longer holds what the undo left", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(1, 1, "41", "Age");
         await fireEvent.keyDown(cell(1, 1), { key: "z", ctrlKey: true });
@@ -2841,7 +2856,7 @@ describe("DataGrid — undo and redo of cell edits (§8.111–§8.116)", () => {
     test("§8.155 a dropped step does not block the earlier ones, and with no undoSkipped nothing is announced", async () => {
         const onCellEdit = applies();
         render(DataGrid, {
-            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, labels: L },
+            props: { label: "G", columns: COLS, rows: ROWS2, onCellEdit, messages: L },
         });
         await edit(0, 0, "Bea", "Name");
         await edit(1, 1, "41", "Age");
@@ -2910,7 +2925,7 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
                 rows: rows3,
                 emptyValue: "—",
                 onCopy,
-                labels: { ...LABELS, copy: "Copy" },
+                messages: { ...LABELS, copy: "Copy" },
             },
         });
         await fireEvent.click(screen.getByText("Copy"));
@@ -2918,7 +2933,7 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
     });
 
     test("§8.121 missing values sort last in both directions by default", async () => {
-        render(DataGrid, { props: { label: "G", columns: cols, rows: rows3, labels: LABELS } });
+        render(DataGrid, { props: { label: "G", columns: cols, rows: rows3, messages: LABELS } });
         await sortBy("Name");
         expect(col0().at(-1)).toBe("");
         await sortBy("Name");
@@ -2927,7 +2942,7 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
 
     test("§8.122 nulls=first puts them first in both directions", async () => {
         render(DataGrid, {
-            props: { label: "G", columns: cols, rows: rows3, nulls: "first", labels: LABELS },
+            props: { label: "G", columns: cols, rows: rows3, nulls: "first", messages: LABELS },
         });
         await sortBy("Name");
         expect(col0()[0]).toBe("");
@@ -2936,14 +2951,14 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
     });
 
     test("§8.123 without a locale text sorts by code point", async () => {
-        render(DataGrid, { props: { label: "G", columns: cols, rows: rows3, labels: LABELS } });
+        render(DataGrid, { props: { label: "G", columns: cols, rows: rows3, messages: LABELS } });
         await sortBy("Name");
         expect(col0()).toEqual(["Item 10", "Item 2", "Äpfel", ""]);
     });
 
     test("§8.124 with a locale text sorts with Intl.Collator: numbers by value, accents with their letter", async () => {
         render(DataGrid, {
-            props: { label: "G", columns: cols, rows: rows3, locale: "de", labels: LABELS },
+            props: { label: "G", columns: cols, rows: rows3, locale: "de", messages: LABELS },
         });
         await sortBy("Name");
         expect(col0()).toEqual(["Äpfel", "Item 2", "Item 10", ""]);
@@ -2959,7 +2974,7 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
                 columns: [{ ...cols[0], locale: "sv" }],
                 rows: swedish,
                 locale: "de",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         await sortBy("Name");
@@ -2973,7 +2988,7 @@ describe("DataGrid — empty values, nulls first or last, locale-aware text sort
                 columns: [{ ...cols[0], compare: (a, b) => String(b).length - String(a).length }],
                 rows: [{ name: "aa" }, { name: "a" }, { name: "aaa" }],
                 locale: "de",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         await sortBy("Name");
@@ -3043,7 +3058,7 @@ describe("DataGrid — missing-label warning (§8.127–§8.131)", () => {
                 rows: rows1,
                 selectionMode: "multiple",
                 pageSize: 5,
-                labels,
+                messages: labels,
             },
         });
         await tick();
@@ -3093,7 +3108,7 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
     const active = () => document.querySelector<HTMLElement>('[data-row][data-col][tabindex="0"]')!;
 
     test("§8.132 the field select shows only when labels.searchField and searchAllFields name it", () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: people, labels: LABELS } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: people, messages: LABELS } });
         expect(document.querySelector(".data-grid-search-field")).toBeNull();
         document.body.innerHTML = "";
         render(DataGrid, {
@@ -3101,14 +3116,14 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
                 label: "P",
                 columns: cols,
                 rows: people,
-                labels: { ...LABELS, searchField: "Search in" },
+                messages: { ...LABELS, searchField: "Search in" },
             },
         });
         expect(document.querySelector(".data-grid-search-field")).toBeNull();
     });
 
     test("§8.133 it offers every column after an all-columns option, named by its label", () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: people, labels: L } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: people, messages: L } });
         const select = screen.getByRole("combobox", { name: "Search in" }) as HTMLSelectElement;
         expect(Array.from(select.options).map((o) => o.textContent)).toEqual([
             "All columns",
@@ -3119,7 +3134,7 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
     });
 
     test("§8.134 choosing a column limits the search to it; all columns searches the row", async () => {
-        render(DataGrid, { props: { label: "P", columns: cols, rows: people, labels: L } });
+        render(DataGrid, { props: { label: "P", columns: cols, rows: people, messages: L } });
         await fireEvent.input(screen.getByRole("searchbox", { name: "Search rows" }), {
             target: { value: "lee" },
         });
@@ -3141,7 +3156,7 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
                 label: "P",
                 columns: cols,
                 rows: people,
-                labels: L,
+                messages: L,
                 onFilterFieldChange,
                 filter: "lee",
             },
@@ -3159,7 +3174,7 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
                 label: "P",
                 columns: [cols[0], { ...cols[1], filterable: false }],
                 rows: people,
-                labels: L,
+                messages: L,
                 filterField: "name",
                 filter: "bob",
             },
@@ -3316,7 +3331,7 @@ describe("DataGrid — field-specific search, movable columns, right-to-left key
 
 describe("DataGrid — renders in another language with no English left over (§8.147–§8.148)", () => {
     // A complete Simplified Chinese bundle, data and headers in Chinese too: any English left in the DOM is Lily's.
-    const ZH: DataGridLabels = {
+    const ZH: DataGridMessages = {
         search: "搜索行",
         searchField: "搜索范围",
         searchAllFields: "所有列",
@@ -3384,7 +3399,7 @@ describe("DataGrid — renders in another language with no English left over (§
                 label: "用户",
                 columns: cols,
                 rows: rows3,
-                labels: ZH,
+                messages: ZH,
                 locale: "zh-CN",
                 selectionMode: "multiple",
                 pageSize: 2,
@@ -3399,7 +3414,7 @@ describe("DataGrid — renders in another language with no English left over (§
 
     test("§8.148 every announcement is the bundle's own text, so none is English", async () => {
         render(DataGrid, {
-            props: { label: "用户", columns: cols, rows: rows3, labels: ZH, locale: "zh-CN" },
+            props: { label: "用户", columns: cols, rows: rows3, messages: ZH, locale: "zh-CN" },
         });
         await fireEvent.click(screen.getByRole("button", { name: "姓名" }));
         // `sortAnnouncement` is handed the ARIA token ("ascending" / "descending" / "none"); the bundle decides what to say with it.
@@ -3419,7 +3434,7 @@ describe("DataGrid — a labelled pager landmark from the headless PaginationNav
                 columns: COLUMNS,
                 rows: ROWS,
                 pageSize: 1,
-                labels: { ...LABELS, ...labels },
+                messages: { ...LABELS, ...labels },
             },
         });
 
@@ -3474,7 +3489,7 @@ describe("DataGrid — footer totals, empty numbers, pinned offset, remembered o
                 pageSize: 2,
                 footer: totalFooter,
                 filter: "a",
-                labels: { ...LABELS, pagination: "Pages" },
+                messages: { ...LABELS, pagination: "Pages" },
             },
         });
         expect(document.querySelector(".f-page")!.textContent).toBe("2");

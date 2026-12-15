@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import Filter from "./Filter.svelte";
-import type { FilterLabels } from "./Filter.svelte";
+import type { FilterMessages } from "./Filter.svelte";
 import {
     ALL_OPERATORS,
     createGroup,
@@ -54,7 +54,7 @@ const OPERATOR_NAMES: Record<string, string> = {
     "is-false": "is no",
 };
 
-const LABELS: FilterLabels = {
+const LABELS: FilterMessages = {
     rule: (n) => `Condition ${n}`,
     group: (d) => `Group, level ${d}`,
     field: "Field",
@@ -92,7 +92,7 @@ const start = (...children: FilterGroup["children"]): FilterGroup => ({
     combinator: "and",
     children,
 });
-const base = { label: "Filter people", fields: FIELDS, labels: LABELS };
+const base = { label: "Filter people", fields: FIELDS, messages: LABELS };
 const status = () => document.querySelector(".filter-status")?.textContent;
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
@@ -377,7 +377,7 @@ describe("Filter — output and use", () => {
         expect(document.querySelector(".filter-output")).toBeNull();
         document.body.innerHTML = "";
         render(Filter, {
-            props: { ...base, value, format: "sql", labels: { ...LABELS, output: undefined } },
+            props: { ...base, value, format: "sql", messages: { ...LABELS, output: undefined } },
         });
         expect(document.querySelector(".filter-output")).toBeNull();
     });
@@ -449,7 +449,7 @@ describe("Filter — another language and right-to-left (§8.26–§8.29)", () =
         "is-true": "为是",
         "is-false": "为否",
     };
-    const ZH: FilterLabels = {
+    const ZH: FilterMessages = {
         rule: (n) => `条件 ${n}`,
         group: (d) => `第 ${d} 层分组`,
         field: "字段",
@@ -496,7 +496,7 @@ describe("Filter — another language and right-to-left (§8.26–§8.29)", () =
             createGroup("or", [rule("age", "gt", 30)]),
         );
         const { container } = render(Filter, {
-            props: { label: "筛选人员", fields: ZH_FIELDS, labels: ZH, value, format: "sql" },
+            props: { label: "筛选人员", fields: ZH_FIELDS, messages: ZH, value, format: "sql" },
         });
         // The SQL output is code; everything else a user reads or hears must have no English word in it.
         const texts = readable(container).filter(
@@ -508,7 +508,7 @@ describe("Filter — another language and right-to-left (§8.26–§8.29)", () =
     });
 
     test("§8.27 announcements are the bundle's own words", async () => {
-        render(Filter, { props: { label: "筛选人员", fields: ZH_FIELDS, labels: ZH } });
+        render(Filter, { props: { label: "筛选人员", fields: ZH_FIELDS, messages: ZH } });
         await fireEvent.click(screen.getByText("添加条件"));
         await tick();
         expect(status()).toBe("已添加条件 1");
@@ -522,7 +522,7 @@ describe("Filter — another language and right-to-left (§8.26–§8.29)", () =
         try {
             const onChange = vi.fn();
             render(Filter, {
-                props: { label: "筛选人员", fields: ZH_FIELDS, labels: ZH, onChange },
+                props: { label: "筛选人员", fields: ZH_FIELDS, messages: ZH, onChange },
             });
             await fireEvent.click(screen.getByText("添加条件"));
             expect(rulesOf(onChange.mock.calls[0][0])).toHaveLength(1);
@@ -552,7 +552,7 @@ describe("Filter — another language and right-to-left (§8.26–§8.29)", () =
 
 // P10-T9: inside a <form>, a reset puts the filter back to the one it started with, every field included.
 describe("Filter — summary and remove all (P40-T10)", () => {
-    const labels: FilterLabels = {
+    const labels: FilterMessages = {
         ...LABELS,
         summary: (count) => `Conditions: ${count}`,
         clearAll: "Remove all conditions",
@@ -562,7 +562,7 @@ describe("Filter — summary and remove all (P40-T10)", () => {
         start(rule("name", "contains", "a"), createGroup("or", [rule("age", "gt", 3)]));
 
     test("§8.30 the summary counts every condition in the filter, nested ones too, and follows edits", async () => {
-        render(Filter, { props: { ...base, labels, value: nested() } });
+        render(Filter, { props: { ...base, messages: labels, value: nested() } });
         expect(document.querySelector(".filter-summary")?.textContent).toBe("Conditions: 2");
         await fireEvent.click(screen.getByRole("button", { name: "Remove condition 1" }));
         expect(document.querySelector(".filter-summary")?.textContent).toBe("Conditions: 1");
@@ -573,7 +573,7 @@ describe("Filter — summary and remove all (P40-T10)", () => {
         render(Filter, {
             props: {
                 ...base,
-                labels,
+                messages: labels,
                 onChange,
                 value: { ...nested(), combinator: "or", not: true },
             },
@@ -597,19 +597,19 @@ describe("Filter — summary and remove all (P40-T10)", () => {
         expect(document.querySelector(".filter-clear-all")).toBeNull();
         unmount();
         const second = render(Filter, {
-            props: { ...base, labels, readonly: true, value: nested() },
+            props: { ...base, messages: labels, readonly: true, value: nested() },
         });
         expect(document.querySelector(".filter-summary")?.textContent).toBe("Conditions: 2");
         expect(document.querySelector(".filter-clear-all")).toBeNull();
         second.unmount();
-        render(Filter, { props: { ...base, labels, value: start() } });
+        render(Filter, { props: { ...base, messages: labels, value: start() } });
         expect(document.querySelector(".filter-clear-all")).toBeNull();
     });
 });
 
 // tasks.md P48-T11: one level of undo for "remove all", by keyboard, announced.
 describe("Filter — undo remove all (P48-T11)", () => {
-    const labels: FilterLabels = {
+    const labels: FilterMessages = {
         ...LABELS,
         clearAll: "Remove all conditions",
         allRemoved: "All conditions removed",
@@ -627,7 +627,7 @@ describe("Filter — undo remove all (P48-T11)", () => {
         const user = userEvent.setup();
         const onChange = vi.fn();
         const before = nested();
-        render(Filter, { props: { ...base, labels, onChange, value: before } });
+        render(Filter, { props: { ...base, messages: labels, onChange, value: before } });
         screen.getByRole("button", { name: "Remove all conditions" }).focus();
         await user.keyboard("{Enter}");
         await tick();
@@ -645,7 +645,7 @@ describe("Filter — undo remove all (P48-T11)", () => {
     });
 
     test("§8.34 one level: any change after remove all takes Undo away, and so does a second undo", async () => {
-        render(Filter, { props: { ...base, labels, value: nested() } });
+        render(Filter, { props: { ...base, messages: labels, value: nested() } });
         await fireEvent.click(screen.getByRole("button", { name: "Remove all conditions" }));
         await tick();
         expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
@@ -656,7 +656,7 @@ describe("Filter — undo remove all (P48-T11)", () => {
 
     test("§8.35 without its label there is no Undo (readonly has no Remove all to undo)", async () => {
         const { unmount } = render(Filter, {
-            props: { ...base, labels: { ...labels, undoClearAll: undefined }, value: nested() },
+            props: { ...base, messages: { ...labels, undoClearAll: undefined }, value: nested() },
         });
         await fireEvent.click(screen.getByRole("button", { name: "Remove all conditions" }));
         await tick();

@@ -71,7 +71,7 @@
         onreset={() => (submitted = "")}
     >
         <ColorPicker
-            {labels}
+            messages={labels}
             bind:value={colour}
             bind:recent
             name="highlight"

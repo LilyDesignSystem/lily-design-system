@@ -35,7 +35,7 @@ function setup(props: Record<string, unknown> = {}) {
         props: {
             label: "Notes",
             toolbarLabel: "Formatting",
-            labels,
+            messages: labels,
             value: "hello world",
             today: "2026-10-24",
             ...props,
@@ -82,7 +82,7 @@ describe("structure", () => {
     });
 
     it("omits a tool that has no label", () => {
-        setup({ labels: { todo: "Task" } });
+        setup({ messages: { todo: "Task" } });
         expect(screen.getAllByRole("button").length).toBe(1);
     });
 
@@ -128,7 +128,7 @@ describe("structure", () => {
     });
 
     it("ships no English of its own: no labels, no buttons, no placeholder", () => {
-        const { container } = setup({ labels: {} });
+        const { container } = setup({ messages: {} });
         expect(container.querySelectorAll("button").length).toBe(0);
         expect(container.querySelector("textarea")!.getAttribute("placeholder")).toBeNull();
     });
@@ -413,7 +413,7 @@ test("two instances on one page get distinct ids", () => {
         props: {
             label: "Notes",
             toolbarLabel: "Formatting",
-            labels,
+            messages: labels,
             value: "hello world",
             today: "2026-10-24",
         },
@@ -422,7 +422,7 @@ test("two instances on one page get distinct ids", () => {
         props: {
             label: "Notes",
             toolbarLabel: "Formatting",
-            labels,
+            messages: labels,
             value: "hello world",
             today: "2026-10-24",
         },

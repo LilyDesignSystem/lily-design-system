@@ -65,12 +65,12 @@ The Lily catalog's `date-input` component is that pattern.
 - **Closing returns focus to the opener.** The trigger button after a
   click; the _text field_ after `Alt`+`↓`. The APG rule is "the element
   that invoked the dialog", not "the button".
-- **Refused input can be announced.** Supply `labels.invalid` and a
+- **Refused input can be announced.** Supply `messages.invalid` and a
   `role="status"` live region fills when typed text is refused, wired to
   the field via `aria-errormessage` and `aria-describedby`. Without it
   `aria-invalid` flips silently — set the label.
 - **The dialog can explain its own keyboard.** Supply
-  `labels.instructions` and the dialog's `aria-describedby` points at it,
+  `messages.instructions` and the dialog's `aria-describedby` points at it,
   so a screen reader speaks the help once on open — the affordance the
   APG example ships.
 - **Typed entry always works.** The calendar is never the only route in.
@@ -114,9 +114,9 @@ entry difficult regardless of the widget. Mitigations that actually help:
 - supply `shortcuts` for the common answers;
 - set `placeholder` to a real example in your format;
 - use `describedBy` to point at a hint that shows the format;
-- set `labels.invalid` so a refused date is announced, and word it as a
+- set `messages.invalid` so a refused date is announced, and word it as a
   correction ("Enter a date like 21 3 2026"), not a verdict ("Invalid");
-- set `labels.instructions` so the dialog explains its own keyboard;
+- set `messages.instructions` so the dialog explains its own keyboard;
 - keep `min`/`max` tight so wrong answers are impossible rather than
   merely discouraged;
 - never make the calendar the only route — the text field is there for a
@@ -146,7 +146,7 @@ on small screens. That is a CSS decision, and it is yours.
 
 - [ ] Tab to the field, type a date, press Enter. Value commits.
 - [ ] Type junk, press Enter. The field marks invalid and — with
-      `labels.invalid` set — the message is announced.
+      `messages.invalid` set — the message is announced.
 - [ ] `Escape` in the field restores the committed value.
 - [ ] `Alt` + `↓` opens the dialog; focus lands on a day; `Escape` returns
       focus to the _field_.
@@ -159,6 +159,6 @@ on small screens. That is a CSS decision, and it is yours.
       button; the value is unchanged.
 - [ ] With a screen reader: the day cell announces the full date, the month
       heading announces on page, disabled days announce as unavailable
-      (dimmed), and the dialog reads `labels.instructions` on open.
+      (dimmed), and the dialog reads `messages.instructions` on open.
 - [ ] At 200% zoom and at 320px width, the dialog is usable.
 - [ ] In forced-colours mode, selected and today are still distinguishable.

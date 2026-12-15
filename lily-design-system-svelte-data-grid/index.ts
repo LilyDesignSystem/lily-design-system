@@ -5,7 +5,7 @@ export type {
     DataGridCellEdit,
     DataGridExport,
     DataGridColumn,
-    DataGridLabels,
+    DataGridMessages,
     DataGridRow,
     DataGridSelectionMode,
     DataGridSort,

@@ -8,7 +8,7 @@ WCAG 2.2 AAA is the target. This states what the control does and what it costs.
   `<button type="button">`: form participation, `required`, spellcheck, IME and
   assistive-technology support all come from the platform.
 - **Names are supplied.** The textarea and the toolbar take `label` and
-  `toolbarLabel`; each button takes its name from `labels`. Icons are
+  `toolbarLabel`; each button takes its name from `messages`. Icons are
   `aria-hidden`; no name is ever an icon. Localise them with the rest of your UI.
 - **Toolbar pattern.** `role="toolbar"` with a roving tabindex (APG toolbar):
   one tab stop, `←`/`→` move between buttons, `Home`/`End` jump. The toolbar

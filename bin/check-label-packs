@@ -78,10 +78,10 @@ const MAIN = {
   html: { "data-grid": "data-grid.ts", "kanban-board": "kanban-board.ts", calendar: "calendar-view.ts", "gantt-chart": "gantt-chart.ts", filter: "filter-builder.ts" },
   "web-components": { "data-grid": "data-grid.ts", "kanban-board": "kanban-board.ts", calendar: "calendar-view.ts", "gantt-chart": "gantt-chart.ts", filter: "filter-builder.ts" },
 };
-/** The top-level properties of every `...Labels` type in a source file: name -> its type text. */
+/** The top-level properties of every `...Labels` or `...Messages` type (Svelte renamed them, P87-T5) in a source file: name -> its type text. */
 function labelProps(src) {
   const props = {};
-  for (const m of src.matchAll(/(?:type|interface)\s+\w*Labels\w*\s*(?:=\s*)?\{/g)) {
+  for (const m of src.matchAll(/(?:type|interface)\s+\w*(?:Labels|Messages)\w*\s*(?:=\s*)?\{/g)) {
     let depth = 1, j = m.index + m[0].length;
     const start = j;
     while (depth && j < src.length) { const c = src[j++]; depth += (c === "{") - (c === "}"); }

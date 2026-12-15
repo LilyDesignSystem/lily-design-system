@@ -10,7 +10,7 @@ const render = () =>
     renderOnServer(KanbanBoard, {
         props: {
             label: "Board",
-            labels: { search: "Search cards" },
+            messages: { search: "Search cards" },
             columns: [{ id: "todo", title: "To do" }],
             cards: [{ id: "c1", columnId: "todo", title: "Card" }],
         },

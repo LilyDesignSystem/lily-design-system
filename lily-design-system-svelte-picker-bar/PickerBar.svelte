@@ -144,7 +144,7 @@
     ];
 
     /** Accessible names for the pickers. Required — no English default (`link` only when `links` is given). */
-    export type PickerBarLabels = {
+    export type PickerBarMessages = {
         /**
          * Accessible name for the link picker's button and list. Needed only when `links` is
          * supplied; the link picker renders only when both are present.
@@ -178,7 +178,7 @@
     /** Public props for PickerBar. See `spec/index.md` §4 for the contract. */
     export type Props = {
         /** Accessible names for each picker. */
-        labels: PickerBarLabels;
+        messages: PickerBarMessages;
 
         /**
          * Page links for the link picker (a home icon), which renders FIRST — leftmost — in the bar.
@@ -229,7 +229,7 @@
 <script lang="ts">
     let {
         class: className = "",
-        labels,
+        messages: labels,
         links = [],
         linkProps = {},
         searchProps = {},

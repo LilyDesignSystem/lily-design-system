@@ -1,8 +1,8 @@
 # Lily Design System™ — Svelte PickerBar
 
-> **Link picker (0.3.0).** Pass `links` (and `labels.link`) to add a `link-picker` — a home icon opening the page links your app defines — as the leftmost icon. It renders only when both are given.
+> **Link picker (0.3.0).** Pass `links` (and `messages.link`) to add a `link-picker` — a home icon opening the page links your app defines — as the leftmost icon. It renders only when both are given.
 
-> **Time zone picker (0.5.0).** Pass `labels.timeZone` and `timeZoneProps={{ locale: "fr" }}` (plus any `TimeZonePicker` prop, e.g. `names={zoneNamesFrom(pack)}`) to add a `time-zone-picker` — time zones by UTC offset with their full names — right after the locale picker. It renders only when both the label and the locale are given. To name the text sizes in the reader's language pass `sizeLabels` through the text-size props (`textSizeLabels(pack)` / `LocaleTranslations.TextSizeLabels(locale)` from the locale-translations package).
+> **Time zone picker (0.5.0).** Pass `messages.timeZone` and `timeZoneProps={{ locale: "fr" }}` (plus any `TimeZonePicker` prop, e.g. `names={zoneNamesFrom(pack)}`) to add a `time-zone-picker` — time zones by UTC offset with their full names — right after the locale picker. It renders only when both the label and the locale are given. To name the text sizes in the reader's language pass `sizeLabels` through the text-size props (`textSizeLabels(pack)` / `LocaleTranslations.TextSizeLabels(locale)` from the locale-translations package).
 
 A single page-header row that composes five of the Lily
 [`*-picker` helpers](../index.md) — search, theme, locale, text size,
@@ -33,7 +33,7 @@ a reimplementation.
 </script>
 
 <PickerBar
-  labels={{
+  messages={{
     search: "Search this site",
     searchInput: "Search terms",
     searchSubmit: "Search",
@@ -88,7 +88,7 @@ detection, a `*Labels` override map, a custom glyph:
 
 ```svelte
 <PickerBar
-  labels={{
+  messages={{
     search: "Search this site",
     searchInput: "Search terms",
     searchSubmit: "Search",
@@ -130,7 +130,7 @@ see each package's own `index.md`). A typical header layout:
 
 ## Accessibility
 
-Every accessible name comes from `labels` — there is no English
+Every accessible name comes from `messages` — there is no English
 default, because a set of names this catalog invented is exactly the
 case the rest of Lily's i18n rule exists for. Each wrapped picker keeps
 its own WAI-ARIA APG contract unchanged; see that picker's own `index.md`.

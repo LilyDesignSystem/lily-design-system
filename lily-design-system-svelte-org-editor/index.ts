@@ -1,5 +1,5 @@
 export { default, default as OrgEditor } from "./OrgEditor.svelte";
-export type { Props, Labels } from "./OrgEditor.svelte";
+export type { Props, Messages } from "./OrgEditor.svelte";
 export {
     applyTool,
     toggleWrap,

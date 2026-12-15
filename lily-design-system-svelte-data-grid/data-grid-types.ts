@@ -196,7 +196,7 @@ export type DataGridColumn = {
  * names — no baked-in English fallback, matching share-picker's
  * `copyLabel` and date-time-picker's `labels`. See spec/index.md §5.
  */
-export type DataGridLabels = {
+export type DataGridMessages = {
     search?: string;
     /** Accessible name of the select that limits the search to one column. Gates the select (needs `searchAllFields` too). */
     searchField?: string;
@@ -333,8 +333,8 @@ export type Props = {
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
     storageUpgrade?: ViewStateUpgrade;
-    /** User-facing strings. See DataGridLabels — presence gates each control. */
-    labels?: DataGridLabels;
+    /** User-facing strings. See DataGridMessages — presence gates each control. */
+    messages?: DataGridMessages;
     /** `"grid"` (default): roving-tabindex grid. `"table"`: a plain table with ordinary tab stops. */
     mode?: "grid" | "table";
     /** Extra class on each body row. */

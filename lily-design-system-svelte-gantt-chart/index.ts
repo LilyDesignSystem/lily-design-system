@@ -6,7 +6,7 @@ export type {
     GanttExport,
     GanttField,
     GanttFieldEdit,
-    GanttLabels,
+    GanttMessages,
     GanttMarker,
     GanttTask,
     GanttTimeUnit,

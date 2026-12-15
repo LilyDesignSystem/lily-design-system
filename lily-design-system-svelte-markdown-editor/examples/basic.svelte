@@ -28,7 +28,7 @@
         bind:value={body}
         label="Message"
         toolbarLabel="Formatting"
-        {labels}
+        messages={labels}
         name="body"
         rows={8}
     />

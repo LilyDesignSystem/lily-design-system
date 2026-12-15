@@ -55,8 +55,8 @@ never `aria-selected` since 2026-10-10) is reused as-is for body cells, the same
       <KanbanTableRow>
         <KanbanTableTH data-over-limit>            <!-- only when column.wipLimit is exceeded -->
           {column.title}
-          <span class="kanban-board-count">{labels.cardCount(count)}</span>
-          <span class="kanban-board-wip-warning">{labels.overLimit(count, limit)}</span>  <!-- only when over limit -->
+          <span class="kanban-board-count">{messages.cardCount(count)}</span>
+          <span class="kanban-board-wip-warning">{messages.overLimit(count, limit)}</span>  <!-- only when over limit -->
         </KanbanTableTH>
       </KanbanTableRow>
     </KanbanTableHead>
@@ -64,7 +64,7 @@ never `aria-selected` since 2026-10-10) is reused as-is for body cells, the same
       <KanbanTableRow>
         <KanbanTableTD>                             <!-- active = the roving-tabindex cursor -->
           <span class="kanban-board-card-title">{cardLabel(card)}</span>
-          <button class="kanban-board-move-button" aria-haspopup="listbox" aria-expanded aria-controls>…</button>  <!-- only if labels.moveButton -->
+          <button class="kanban-board-move-button" aria-haspopup="listbox" aria-expanded aria-controls>…</button>  <!-- only if messages.moveButton -->
           <Listbox class="kanban-board-move-list" role="listbox" hidden>  <!-- only while open -->
             <li role="option">{destinationColumn.title}</li>
           </Listbox>
@@ -86,7 +86,7 @@ never `aria-selected` since 2026-10-10) is reused as-is for body cells, the same
 | `caption`   | `string`                                       | no       | —            |
 | `cardLabel` | `(card: KanbanCard) => string`                 | no       | `card.title` |
 | `onMove`    | `(cardId: string, toColumnId: string) => void` | no       | —            |
-| `labels`    | `KanbanLabels`                                 | no       | `{}`         |
+| `messages`  | `KanbanMessages`                               | no       | `{}`         |
 | `class`     | `string`                                       | no       | `""`         |
 
 `KanbanColumn`: `id` (required), `title` (required), `wipLimit?: number`.
@@ -95,7 +95,7 @@ never `aria-selected` since 2026-10-10) is reused as-is for body cells, the same
 (required). Card order within a column follows the order cards appear
 in the `cards` array.
 
-`KanbanLabels` — every field optional, but its presence gates the
+`KanbanMessages` — every field optional, but its presence gates the
 control it names, matching every other helper's label-gating
 convention (`share-picker`'s `copyLabel`, `data-grid`'s label-gated
 toolbar): `cardCount(count)`, `overLimit(count, limit)`,
@@ -143,12 +143,12 @@ open menu and reopen it after a move.
 **WIP limits.** `column.wipLimit`, when set, is compared against that
 column's current card count; a column over its limit (more cards than
 the limit — a column exactly at its limit is full, not in breach) carries
-`data-over-limit` on its header cell and renders `labels.overLimit`'s
-text — rendered only when `labels.overLimit` is supplied.
+`data-over-limit` on its header cell and renders `messages.overLimit`'s
+text — rendered only when `messages.overLimit` is supplied.
 
 **Announcements.** Every move writes a string to a single
 `kanban-board-status` `aria-live="polite"` region, built from
-`labels.moveAnnouncement` — never a hardcoded sentence, matching every
+`messages.moveAnnouncement` — never a hardcoded sentence, matching every
 other helper's i18n-clean rule.
 
 **Keyboard.** WAI-ARIA APG Grid pattern, the same roving-tabindex
@@ -181,9 +181,9 @@ open listbox). State changes are announced through one live region.
 - §8.1 Renders `<div class="kanban-board">` wrapping a `KanbanTable`
   whose `role="grid"` and `aria-label` come from `label`.
 - §8.2 Renders one `KanbanTableTH` per column with its title and, when
-  `labels.cardCount` is supplied, a derived card count.
+  `messages.cardCount` is supplied, a derived card count.
 - §8.3 A column over `wipLimit` carries `data-over-limit` and
-  renders `labels.overLimit`'s text; a column at or under its limit, or with
+  renders `messages.overLimit`'s text; a column at or under its limit, or with
   no `wipLimit` set, carries neither.
 - §8.4 Cards render as a rectangular grid: the body has as many rows
   as the largest column's card count, and shorter columns pad with
@@ -205,11 +205,11 @@ open listbox). State changes are announced through one live region.
   calls `onMove` the same way the keyboard path does.
 - §8.11 Every successful move writes an announcement to
   `kanban-board-status` (`aria-live="polite"`) built from
-  `labels.moveAnnouncement`; no announcement fires when that label is
+  `messages.moveAnnouncement`; no announcement fires when that label is
   absent.
 - §8.12 Extra attributes spread onto the root `<div>`.
 - §8.13 No hardcoded user-facing strings: every label comes from a
-  prop or a `labels.*` function; without `labels.moveButton` no unnamed
+  prop or a `messages.*` function; without `messages.moveButton` no unnamed
   move button renders.
 - §8.14 Keys pressed inside the open move menu never move the grid
   cursor, and choosing a destination does not reopen the menu.
@@ -217,9 +217,9 @@ open listbox). State changes are announced through one live region.
   calls no `onMove` and announces nothing.
 - §8.16 Focusing a cell by pointer moves the roving cursor there; when the
   board shrinks under the cursor, exactly one cell stays tabbable.
-- §8.17 Alt+ArrowUp/Down moves the focused card within its column via `onReorder(cardId, toIndex)` and announces `labels.reorderAnnouncement`.
+- §8.17 Alt+ArrowUp/Down moves the focused card within its column via `onReorder(cardId, toIndex)` and announces `messages.reorderAnnouncement`.
 - §8.18 Alt+Arrow at the column edge, or on an empty cell, calls nothing.
-- §8.19 `canMove` can refuse a move: no `onMove`, `labels.moveBlocked` is announced, and the refused column's option is `aria-disabled`.
+- §8.19 `canMove` can refuse a move: no `onMove`, `messages.moveBlocked` is announced, and the refused column's option is `aria-disabled`.
 - §8.20 `readonly`: no move button, no move menu, no drag, no reorder, `data-readonly` on the root.
 - §8.21 `readonly` keeps arrow-key navigation.
 
@@ -288,12 +288,12 @@ Still non-goals: the editor UI, export, undo/redo, REST adapter.
 
 Ideas 1, 3 and 7 of §11 (tests §8.22–§8.30).
 
-- **Collapsible columns**: `collapsedColumns` (bindable); `labels.collapseColumn` gates a header toggle (`aria-expanded`). A collapsed
+- **Collapsible columns**: `collapsedColumns` (bindable); `messages.collapseColumn` gates a header toggle (`aria-expanded`). A collapsed
   column keeps its header, count and warning but its cells are empty (`data-collapsed`) and it does not count towards the board's height.
   Collapsing or expanding by keyboard leaves focus on that column's toggle (§8.151; a port that rebuilds its header puts focus back on
   the new toggle). A collapsed column still takes a drop, at its end: its cells show no cards, so a drop there names no place and
   passes no index, never a hidden card's (§8.152, P81-T3).
-- **Add card**: `labels.addCard` gates a `+` button per column; `onAddCard(columnId)`. Lily ships no editor. Never rendered when read-only.
+- **Add card**: `messages.addCard` gates a `+` button per column; `onAddCard(columnId)`. Lily ships no editor. Never rendered when read-only.
 - **Hard limits**: `column.strictLimit` with `wipLimit` refuses a move into a full column (menu option `aria-disabled`, drops announce
   `moveBlocked`). Without it the limit stays a warning.
   Not built: drop position, card snippet, filter/sort, grouping, virtualization (§11 ideas 2, 4, 5, 6, 8).
@@ -321,11 +321,11 @@ Tests §8.48–§8.62. Requested from a real app (tickets, leads, deals); the da
   linked to its cell with `aria-describedby`, so a screen reader announces it. `column.accent` is a hook (`data-accent`) for per-column colour.
 - **Allowed targets**: `allowedColumns(card)` returns the column ids a card may move to; the move menu lists only those and the card's own column, and a drop or
   Alt+Arrow elsewhere is refused (`moveBlocked`). `card.locked` stops all moves; `card.draggable=false` stops pointer dragging only.
-- **Async move**: `onMove` may return a promise. The card shows in its new column at once (`data-pending`, `aria-busy`, `labels.movePending`), a pending card cannot be moved
-  again, and on rejection it goes back with `labels.moveFailed` and `onMoveError`; `labels.moveAnnouncement` is announced on success.
+- **Async move**: `onMove` may return a promise. The card shows in its new column at once (`data-pending`, `aria-busy`, `messages.movePending`), a pending card cannot be moved
+  again, and on rejection it goes back with `messages.moveFailed` and `onMoveError`; `messages.moveAnnouncement` is announced on success.
 - **Column header and footer**: `columnHeader` and `columnFooter` snippets get `{ column, cards, count }` (every card, unfiltered), the footer in a `<tfoot>`: sums per stage.
-- **Empty column**: `labels.emptyColumn(column)` shows a message in the first cell of a column with nothing to show (a row is added if every column is empty).
-- **Search**: `search` (bindable) filters by label, subtitle and badges, or `searchText(card)`; `labels.search` gates a `type="search"` field. It combines with `filter`.
+- **Empty column**: `messages.emptyColumn(column)` shows a message in the first cell of a column with nothing to show (a row is added if every column is empty).
+- **Search**: `search` (bindable) filters by label, subtitle and badges, or `searchText(card)`; `messages.search` gates a `type="search"` field. It combines with `filter`.
 
 ## 15. Multi-select, undo, column reordering, swimlanes, drag preview, virtualization (0.4.0, 2026-10-14)
 
@@ -334,12 +334,12 @@ Tests §8.63–§8.83. The consumer's list of what was still missing; a card edi
 - **Multi-select**: `selectable` turns it on. Ctrl/Cmd+click, or the `x` key on the card under the cursor, toggles a card (`data-selected`, `aria-selected="true"`; the table
   is `aria-multiselectable`). `selected` is bindable and `onSelectionChange` reports it. Moving any selected card (menu, Alt+Arrow, drop) moves the whole selection:
   `onMove` is called once per card, locked and refused cards stay behind (each announced through `moveBlocked`), a hard WIP limit admits only as many as fit, and
-  `labels.moveManyAnnouncement(count, column)` is announced once. The selection clears after the move.
-- **Undo**: `undoable` keeps the last 50 successful moves (a selection move is one step; a rejected async move is never recorded). Ctrl/Cmd+Z, or the button `labels.undo`
+  `messages.moveManyAnnouncement(count, column)` is announced once. The selection clears after the move.
+- **Undo**: `undoable` keeps the last 50 successful moves (a selection move is one step; a rejected async move is never recorded). Ctrl/Cmd+Z, or the button `messages.undo`
   gates (disabled while there is nothing to undo), moves the step's cards back to the columns they came from through `onMove`; a card that is no longer where the move left it is skipped,
-  and an undo is not itself undoable. `labels.undoAnnouncement(card, column)` / `labels.undoManyAnnouncement(count)`.
+  and an undo is not itself undoable. `messages.undoAnnouncement(card, column)` / `messages.undoManyAnnouncement(count)`.
 - **Column reordering**: `movableColumns` makes headers draggable and adds Alt+Shift+ArrowLeft/Right on any cell of the column (WCAG 2.5.7). `columnOrder` is bindable,
-  unnamed columns follow in their own order, `onColumnOrderChange(order)`, `labels.columnMoveAnnouncement(title, position, count)`; focus follows the moved column.
+  unnamed columns follow in their own order, `onColumnOrderChange(order)`, `messages.columnMoveAnnouncement(title, position, count)`; focus follows the moved column.
 - **Swimlanes**: `lanes` splits the body into bands, each led by a `.kanban-board-lane` header row (`th scope="rowgroup"`). A card sits in the lane its `laneId` names (the first lane
   when absent). Every lane keeps at least one row so it is a drop target; `data-row` runs across lanes so the grid keyboard model is unchanged. Dropping a card into another lane's
   cell of its own column changes only the lane — `onMove(cardId, columnId, undefined, laneId)`; into another column's cell it passes the lane as the fourth argument.
@@ -351,7 +351,7 @@ Tests §8.63–§8.83. The consumer's list of what was still missing; a card edi
 
 ## 16. Collapsible lanes (0.5.0, 2026-10-16)
 
-Tests §8.91–§8.94. `collapsedLanes` (bindable ids) collapses swimlanes the way `collapsedColumns` collapses columns: the lane's header row stays (`data-collapsed` on `.kanban-board-lane`), its card rows are not rendered, so they leave the keyboard grid and cannot be dropped into. `labels.collapseLane(lane, collapsed)` gates a `.kanban-board-lane-toggle` button (`aria-expanded`) in the header; `labels.laneCount(lane, count)` gates a `.kanban-board-lane-count` with the lane's shown card count (collapsed or not). The lane title is in `.kanban-board-lane-title`; the header's own text node is no longer the bare title.
+Tests §8.91–§8.94. `collapsedLanes` (bindable ids) collapses swimlanes the way `collapsedColumns` collapses columns: the lane's header row stays (`data-collapsed` on `.kanban-board-lane`), its card rows are not rendered, so they leave the keyboard grid and cannot be dropped into. `messages.collapseLane(lane, collapsed)` gates a `.kanban-board-lane-toggle` button (`aria-expanded`) in the header; `messages.laneCount(lane, count)` gates a `.kanban-board-lane-count` with the lane's shown card count (collapsed or not). The lane title is in `.kanban-board-lane-title`; the header's own text node is no longer the bare title.
 
 ## 17. Typed fields, inline editing, export, hot-path caching (0.6.0, 2026-10-16)
 
@@ -366,13 +366,13 @@ Tests §8.95–§8.108. The data grid's cell types and export, applied to cards.
   `radio` fields edit; the others display and export only. The value becomes a `.kanban-board-field-button` (`tabindex="-1"`, named by the header plus the value); clicking it, or **F2** on the card
   (first editable field), opens `.kanban-board-field-editor` (an `<input>` of the type, or a `<select>` of `options`). **Enter** commits, **Escape** cancels, blur commits, **Tab** / **Shift+Tab** commit and move to the card's next / previous editable field.
   The editor owns its keys (they never reach the grid), and while an IME is composing (`isComposing`, or `keyCode` 229) Enter and Escape belong to the IME. A value that does not fit the
-  type (`isInvalidForType`) is refused: the editor stays open and `labels.editInvalid` is announced. An unchanged value reports nothing. `labels.editAnnouncement(card, header, text)`.
+  type (`isInvalidForType`) is refused: the editor stays open and `messages.editInvalid` is announced. An unchanged value reports nothing. `messages.editAnnouncement(card, header, text)`.
   After commit or cancel focus returns to the card.
-- **Export**: `labels.exportCsv` / `exportTsv` / `exportExcel` each gate a `.kanban-board-export-button` (`data-kanban-export-format`) inside a `.kanban-board-export` group named by `labels.export`;
-  none renders without `labels.exportHeaders` (there is no English header). The file holds one row per card, column by column in display order: title, column, then — when given — lane (with `lanes`),
+- **Export**: `messages.exportCsv` / `exportTsv` / `exportExcel` each gate a `.kanban-board-export-button` (`data-kanban-export-format`) inside a `.kanban-board-export` group named by `messages.export`;
+  none renders without `messages.exportHeaders` (there is no English header). The file holds one row per card, column by column in display order: title, column, then — when given — lane (with `lanes`),
   subtitle, badges (`; ` joined) and flag, then every `exportable` field (typed values stay numbers, booleans and dates; the rest is the text shown). `exportScope`: `"view"` (default, what the search and filter leave)
   or `"selected"`. `exportFilename` is the base name. Spreadsheet-formula text is defused. `onExport({ format, filename, cardCount, blob })` may return `false` to take over the download;
-  otherwise the file is saved and `labels.exportAnnouncement(format, cardCount, filename)` is announced. The buttons are disabled with nothing to export. `export-data.ts` and `cell-types.ts` are copies of the data grid's.
+  otherwise the file is saved and `messages.exportAnnouncement(format, cardCount, filename)` is announced. The buttons are disabled with nothing to export. `export-data.ts` and `cell-types.ts` are copies of the data grid's.
 - **Hot path**: selection is a `Set`, and a row's slot index comes from a map built once per layout, so a render does no per-cell scan of `selected` or `slots`.
 
 ## 18. Search (0.7.0, 2026-10-17)
@@ -380,12 +380,12 @@ Tests §8.95–§8.108. The data grid's cell types and export, applied to cards.
 Tests §8.110–§8.118. Shared across the data grid, kanban board, Gantt chart and calendar (`search-text.ts`, a pure module with its own tests: `foldText`, `searchTerms`, `matchesSearch`, `highlightSegments`).
 
 - **Words**: a query is split on whitespace; every word must appear (AND), in any order, ignoring case and diacritics ("cafe" finds "Café"). A blank query matches everything.
-- **In the kanban board**: `search` (bindable; `labels.search` names the field) narrows the cards. The default text is the card's label, subtitle, badges and every typed field's text. Matches in the title are wrapped in `<mark class="kanban-board-match">` (link titles too); `labels.searchAnnouncement(matches, total)` is announced; Escape in the field clears it.
+- **In the kanban board**: `search` (bindable; `messages.search` names the field) narrows the cards. The default text is the card's label, subtitle, badges and every typed field's text. Matches in the title are wrapped in `<mark class="kanban-board-match">` (link titles too); `messages.searchAnnouncement(matches, total)` is announced; Escape in the field clears it.
 - Highlighting uses `<mark>` only while a search is active and works on the original text (never the folded one); where folding would change a string's length it marks nothing rather than the wrong span.
 
 ## Export: copy to clipboard (0.7.0, 2026-10-17)
 
-- **Copy to clipboard**: `labels.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `labels.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same cards, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `labels.copyAnnouncement(rowCount)` is announced, `labels.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
+- **Copy to clipboard**: `messages.copy` names a button (`data-…-export-format="copy"`; for the kanban board, Gantt chart and calendar it also needs `messages.exportHeaders`, like the downloads) that puts exactly what a download would hold — the same cards, scope and order, header row first — on the clipboard as tab-separated text (`toClipboardText`: no byte-order mark, formula text defused), ready to paste into a spreadsheet. `copyToClipboard` uses the async Clipboard API and falls back to a hidden, selected `<textarea>` with `execCommand("copy")`; it never throws. `messages.copyAnnouncement(rowCount)` is announced, `messages.copyFailed` when neither path worked, and `onCopy({ text, rowCount })` may return `false` to take over (nothing is copied).
 
 ## Keyboard: page keys and type-ahead (0.7.0, 2026-10-17)
 
@@ -396,14 +396,14 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 
 ## In-place edit: validation, undo and redo (0.7.0, 2026-10-17)
 
-- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `labels.editRefused(card, header, reason)` is announced, falling back to `labels.editInvalid`.
+- **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `messages.editRefused(card, header, reason)` is announced, falling back to `messages.editInvalid`.
 - With `undoable`, Ctrl/Cmd+Z takes back a **move** first while there is one, then field edits.
-- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `labels.fieldUndoAnnouncement(card, header, text)` / `labels.fieldRedoAnnouncement(card, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit`. `messages.fieldUndoAnnouncement(card, header, text)` / `messages.fieldRedoAnnouncement(card, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
 
 ## Drop cue, labels and direction (0.7.0, 2026-10-17)
 
-- **A live "can't drop here" cue.** While a card is dragged, the cell under the pointer carries `data-drop-target` if it would accept the card, and `data-drop-blocked` (not `data-drop-target`) if `canMove`, `allowedColumns` or a full strict WIP limit would refuse it. A refused `dragover` is not cancelled and sets `dropEffect` to `none`, so the browser shows its own not-allowed cursor; an accepted one is cancelled and sets `move`. The cues clear on leave, drop and drag end. The reference themes outline an accepted cell with a dashed ring and stripe a refused one. This is the live twin of the announcement `labels.moveBlocked` makes after a refused keyboard move; a server-side refusal (a 422) still snaps the card back through `onMove` rejecting.
-- **Every label is overridable.** All visible and spoken text is in `labels` (`emptyColumn`, `addCard`, `collapseColumn`, `laneCount`, the announcements and the rest); the only literal in the markup is the decorative `+` glyph of the add-card button, which has its accessible name from `labels.addCard`. A complete Chinese bundle is tested to leave no English in the DOM.
+- **A live "can't drop here" cue.** While a card is dragged, the cell under the pointer carries `data-drop-target` if it would accept the card, and `data-drop-blocked` (not `data-drop-target`) if `canMove`, `allowedColumns` or a full strict WIP limit would refuse it. A refused `dragover` is not cancelled and sets `dropEffect` to `none`, so the browser shows its own not-allowed cursor; an accepted one is cancelled and sets `move`. The cues clear on leave, drop and drag end. The reference themes outline an accepted cell with a dashed ring and stripe a refused one. This is the live twin of the announcement `messages.moveBlocked` makes after a refused keyboard move; a server-side refusal (a 422) still snaps the card back through `onMove` rejecting.
+- **Every label is overridable.** All visible and spoken text is in `messages` (`emptyColumn`, `addCard`, `collapseColumn`, `laneCount`, the announcements and the rest); the only literal in the markup is the decorative `+` glyph of the add-card button, which has its accessible name from `messages.addCard`. A complete Chinese bundle is tested to leave no English in the DOM.
 - **Right-to-left.** The horizontal arrows are visual: in a right-to-left layout ArrowLeft goes to the next column, and Alt+ArrowLeft/Right (move the card) and Alt+Shift+ArrowLeft/Right (move the column) follow the arrow. Vertical keys, Home, End and the page keys are unchanged. `isRtl` / `logicalKey` are exported.
 - Tests §8.137–§8.148.
 
@@ -411,18 +411,18 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 
 Decision: **the Move button is the touch path, and a board that can move cards must name it.** Native HTML5 drag and
 drop does not start from a touch in most phone browsers, and a phone has no keyboard for Enter or Space on a card's
-cell, so without `labels.moveButton` a touch-screen user cannot move a card at all (WCAG 2.5.7 asks for a single-pointer
+cell, so without `messages.moveButton` a touch-screen user cannot move a card at all (WCAG 2.5.7 asks for a single-pointer
 way to do what a drag does). A long-press pointer drag was considered and not built: it would reimplement drag and drop
 for one input type, fight the page's own scrolling and text selection, and still need the button for anyone who cannot
 hold a press steady.
 
-- §16.1 A board that is not `readonly` and has no `labels.moveButton` prints one development warning,
-  `[Lily] KanbanBoard has no labels.moveButton. …`, naming the touch problem and the two ways out (set the label, or set
+- §16.1 A board that is not `readonly` and has no `messages.moveButton` prints one development warning,
+  `[Lily] KanbanBoard has no messages.moveButton. …`, naming the touch problem and the two ways out (set the label, or set
   `readonly`). Silent in production and with `globalThis.lilyWarnings = false` (`dev-warning.ts`, shared).
-- §16.2 A `readonly` board, or one with `labels.moveButton`, does not warn; each movable card then has a named Move
+- §16.2 A `readonly` board, or one with `messages.moveButton`, does not warn; each movable card then has a named Move
   button whose listbox moves it with a tap.
 - Tests: `move-by-touch.test.ts`; without the check, the warning test fails.
-- Found while testing it: with `labels.searchAnnouncement` set (every label pack sets it), the search count was announced
+- Found while testing it: with `messages.searchAnnouncement` set (every label pack sets it), the search count was announced
   whenever `cards` changed, so a move's own announcement was replaced by "3 of 3 match" at once. The search announcement
   now follows only a change of `search`; the test in the file above fails on the old code. React, Solid, Vue, Nunjucks
   and the others already announced only on a search change.

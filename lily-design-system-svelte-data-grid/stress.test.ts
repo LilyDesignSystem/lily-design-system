@@ -3,7 +3,7 @@ import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 
 import DataGrid from "./DataGrid.svelte";
-import type { DataGridColumn, DataGridLabels, DataGridRow } from "./DataGrid.svelte";
+import type { DataGridColumn, DataGridMessages, DataGridRow } from "./DataGrid.svelte";
 
 // Large data and rapid change (tasks.md P50-T23): beyond the benchmarks, which time these sizes, check that what is shown is
 // still right. 10,000 rows replaced 30 times in a row, with the sort and the filter changing between, never awaited: the
@@ -13,7 +13,7 @@ const COLUMNS: DataGridColumn[] = [
     { id: "name", header: "Name", sortable: true, filterable: true },
     { id: "ward", header: "Ward", sortable: true },
 ];
-const LABELS: Partial<DataGridLabels> = {
+const LABELS: Partial<DataGridMessages> = {
     pageStatus: (page, pageCount, rowCount) => `Page ${page} of ${pageCount} (${rowCount})`,
 };
 const SIZE = 10_000;
@@ -49,7 +49,7 @@ describe("DataGrid under large data and rapid change (P50-T23)", () => {
             label: "Patients",
             columns: COLUMNS,
             pageSize: PAGE,
-            labels: LABELS,
+            messages: LABELS,
             rowId: (r: DataGridRow) => String(r.id),
         };
         const { rerender } = render(DataGrid, { props: { ...base, rows: makeRows(1) } });
@@ -98,7 +98,7 @@ describe("DataGrid under large data and rapid change (P50-T23)", () => {
             label: "Patients",
             columns: COLUMNS,
             pageSize: PAGE,
-            labels: LABELS,
+            messages: LABELS,
             rowId: (r: DataGridRow) => String(r.id),
             sort: { columnId: "name", direction: "ascending" as const },
         };

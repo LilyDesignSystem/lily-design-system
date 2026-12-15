@@ -36,5 +36,5 @@ export type {
     CivilTime,
     DateTimeMode,
     DateTimeShortcut,
-    DateTimePickerLabels,
+    DateTimePickerMessages,
 } from "./DateTimePicker.svelte";

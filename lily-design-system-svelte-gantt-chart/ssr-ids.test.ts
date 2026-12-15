@@ -10,7 +10,7 @@ const render = () =>
     renderOnServer(GanttChart, {
         props: {
             label: "Plan",
-            labels: { dependencySummary: (names: string[]) => `After ${names.join(", ")}` },
+            messages: { dependencySummary: (names: string[]) => `After ${names.join(", ")}` },
             range: { start: "2026-10-01", end: "2026-10-03" },
             tasks: [
                 { id: "a", name: "Design", start: "2026-10-01", end: "2026-10-02" },

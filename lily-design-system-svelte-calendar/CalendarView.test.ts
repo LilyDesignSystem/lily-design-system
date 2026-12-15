@@ -8,11 +8,11 @@ import CalendarView, {
     periodRange,
     weekStart,
 } from "./CalendarView.svelte";
-import type { CalendarEvent, CalendarRange, CalendarViewLabels } from "./CalendarView.svelte";
+import type { CalendarEvent, CalendarRange, CalendarViewMessages } from "./CalendarView.svelte";
 import CalendarViewEventsTestHost from "./CalendarViewEventsTestHost.svelte";
 import { addDays } from "@lilydesignsystem/svelte-date-time-picker";
 
-const LABELS: CalendarViewLabels = {
+const LABELS: CalendarViewMessages = {
     weekView: "Week",
     fourWeekView: "4 weeks",
     monthView: "Month",
@@ -166,7 +166,7 @@ describe("CalendarView — markup", () => {
                 label: "Appointments",
                 view: "week",
                 anchorDate: "2026-01-06",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         expect(dayCells().some((c) => c.getAttribute("aria-current") === "date")).toBe(false);
@@ -199,7 +199,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 label: "Appointments",
                 view: "week",
                 anchorDate: "2026-01-06",
-                labels: { weekView: "Week", monthView: "Month" }, // fourWeekView omitted
+                messages: { weekView: "Week", monthView: "Month" }, // fourWeekView omitted
             },
         });
         expect(screen.getByRole("button", { name: "Week" }).getAttribute("aria-pressed")).toBe(
@@ -218,7 +218,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 label: "Appointments",
                 view: "week",
                 anchorDate: "2026-01-06",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -238,7 +238,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 label: "Appointments",
                 view: "four-week",
                 anchorDate: "2026-01-06",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -252,7 +252,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 label: "Appointments",
                 view: "month",
                 anchorDate: "2026-01-15",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -268,7 +268,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 view: "week",
                 anchorDate: "2026-02-20",
                 today: "2026-01-08",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -283,7 +283,7 @@ describe("CalendarView — view switcher and navigation", () => {
                 label: "Appointments",
                 view: "week",
                 anchorDate: "2026-01-06",
-                labels: LABELS,
+                messages: LABELS,
             },
         });
         await fireEvent.click(screen.getByRole("button", { name: "Next week" }));
@@ -339,7 +339,7 @@ describe("CalendarView — keyboard", () => {
                 label: "Appointments",
                 view: "week",
                 anchorDate: "2026-01-06",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -355,7 +355,7 @@ describe("CalendarView — keyboard", () => {
                 label: "Appointments",
                 view: "month",
                 anchorDate: "2026-01-01",
-                labels: LABELS,
+                messages: LABELS,
                 onNavigate,
             },
         });
@@ -502,7 +502,7 @@ describe("CalendarView — week numbers, marked ranges and range selection", () 
         anchorDate: "2026-01-15",
         today: "2026-01-08",
     };
-    const rangeLabels: CalendarViewLabels = {
+    const rangeLabels: CalendarViewMessages = {
         ...LABELS,
         weekNumberHeader: "Wk",
         weekNumber: (n) => `Week ${n}`,
@@ -510,7 +510,7 @@ describe("CalendarView — week numbers, marked ranges and range selection", () 
     };
 
     test("§8.22 showWeekNumbers adds a leading header and a row header per week with the ISO week number", () => {
-        render(CalendarView, { props: { ...base, showWeekNumbers: true, labels: rangeLabels } });
+        render(CalendarView, { props: { ...base, showWeekNumbers: true, messages: rangeLabels } });
         expect(document.querySelector("[data-week-number-header]")!.textContent).toBe("Wk");
         const rowHeaders = Array.from(document.querySelectorAll("[data-week-number]"));
         expect(rowHeaders).toHaveLength(6);
@@ -544,7 +544,7 @@ describe("CalendarView — week numbers, marked ranges and range selection", () 
     });
 
     test("§8.24 Shift+ArrowRight extends a range from the cursor, marking data-in-range, start and end", async () => {
-        render(CalendarView, { props: { ...base, labels: rangeLabels } });
+        render(CalendarView, { props: { ...base, messages: rangeLabels } });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
         await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowRight", shiftKey: true });
         // Cursor started on the anchor 2026-01-15.
@@ -639,7 +639,7 @@ describe("CalendarView — day view (§8.33–§8.37)", () => {
         view: "day" as const,
         anchorDate: "2026-01-06",
         today: "2026-01-08",
-        labels: { ...LABELS, dayView: "Day" },
+        messages: { ...LABELS, dayView: "Day" },
     };
     const cells = () => Array.from(document.querySelectorAll<HTMLElement>(".calendar-table-td"));
     const headers = () =>
@@ -739,7 +739,7 @@ describe("CalendarView — period title and hideOutsideDays (§8.42–§8.45)", 
     const title = (v: string, s: string, e: string) => `${v}:${s}..${e}`;
 
     test("§8.42 labels.periodTitle renders the shown period's title, updating on navigation", async () => {
-        render(CalendarView, { props: { ...month, labels: { ...LABELS, periodTitle: title } } });
+        render(CalendarView, { props: { ...month, messages: { ...LABELS, periodTitle: title } } });
         expect(document.querySelector(".calendar-view-title")!.textContent).toBe(
             "month:2026-01-01..2026-01-31",
         );
@@ -754,7 +754,7 @@ describe("CalendarView — period title and hideOutsideDays (§8.42–§8.45)", 
         render(CalendarView, {
             props: {
                 ...month,
-                labels: {
+                messages: {
                     ...LABELS,
                     periodTitle: (_v: string, _s: string, _e: string, anchor: string) => {
                         seen.push(anchor);
@@ -770,7 +770,7 @@ describe("CalendarView — period title and hideOutsideDays (§8.42–§8.45)", 
     });
 
     test("§8.43 no title without labels.periodTitle", () => {
-        render(CalendarView, { props: { ...month, labels: LABELS } });
+        render(CalendarView, { props: { ...month, messages: LABELS } });
         expect(document.querySelector(".calendar-view-title")).toBeNull();
     });
 
@@ -851,7 +851,7 @@ describe("CalendarView — agenda view (§8.64–§8.68)", () => {
     };
 
     test("§8.64 lists only the days with events, as an ordered list of <time> headings", () => {
-        render(CalendarView, { props: { ...agendaProps, labels: LABELS } });
+        render(CalendarView, { props: { ...agendaProps, messages: LABELS } });
         const items = Array.from(document.querySelectorAll(".calendar-view-agenda-day"));
         expect(items.map((li) => li.getAttribute("data-date"))).toEqual([
             "2026-01-06",
@@ -887,7 +887,7 @@ describe("CalendarView — agenda view (§8.64–§8.68)", () => {
             props: {
                 ...agendaProps,
                 events: [],
-                labels: { ...LABELS, agendaView: "Agenda", agendaEmpty: "Nothing this month" },
+                messages: { ...LABELS, agendaView: "Agenda", agendaEmpty: "Nothing this month" },
                 onNavigate,
             },
         });
@@ -931,7 +931,7 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
         },
         { id: "e3", date: "2026-03-01", title: "Later" },
     ];
-    const XL: CalendarViewLabels = {
+    const XL: CalendarViewMessages = {
         ...LABELS,
         agendaView: "Agenda",
         export: "Export",
@@ -988,7 +988,7 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
 
     test("§8.72 clicking a value opens a typed editor; Enter commits the parsed value and announces", async () => {
         const onFieldEdit = vi.fn();
-        render(CalendarView, { props: { ...base, onFieldEdit, labels: XL } });
+        render(CalendarView, { props: { ...base, onFieldEdit, messages: XL } });
         await fireEvent.click(
             eventLi("e1").querySelectorAll<HTMLElement>(".calendar-view-field-button")[1],
         );
@@ -1055,7 +1055,7 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
                 eventFields: [{ id: "c", header: "C", type: "number", parse: () => Number.NaN }],
                 events: [{ id: "e1", date: "2026-01-06", title: "Standup", values: { c: 1 } }],
                 onFieldEdit,
-                labels: XL,
+                messages: XL,
             },
         });
         await fireEvent.click(document.querySelector(".calendar-view-field-button")!);
@@ -1118,7 +1118,7 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
             (_file: { format: string; filename: string; eventCount: number; blob: Blob }) =>
                 false as const,
         );
-        render(CalendarView, { props: { ...base, labels: XL, onExport, ...props } });
+        render(CalendarView, { props: { ...base, messages: XL, onExport, ...props } });
         await fireEvent.click(document.querySelector(`[data-calendar-export-format="${format}"]`)!);
         const file = onExport.mock.calls[0][0];
         const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(
@@ -1131,13 +1131,17 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
         render(CalendarView, { props: base });
         expect(document.querySelector(".calendar-view-export")).toBeNull();
         document.body.innerHTML = "";
-        render(CalendarView, { props: { ...base, labels: { exportCsv: "CSV" } } });
+        render(CalendarView, { props: { ...base, messages: { exportCsv: "CSV" } } });
         expect(document.querySelector(".calendar-view-export")).toBeNull();
         document.body.innerHTML = "";
         render(CalendarView, {
             props: {
                 ...base,
-                labels: { export: "Export", exportExcel: "Excel", exportHeaders: XL.exportHeaders },
+                messages: {
+                    export: "Export",
+                    exportExcel: "Excel",
+                    exportHeaders: XL.exportHeaders,
+                },
             },
         });
         expect(screen.getByRole("group", { name: "Export" })).toBeTruthy();
@@ -1176,14 +1180,14 @@ describe("CalendarView — typed event fields, editing, export (§8.69–§8.82)
         URL.createObjectURL = (b: Blob | MediaSource) => (created.push(b as Blob), "blob:test");
         URL.revokeObjectURL = () => {};
         try {
-            render(CalendarView, { props: { ...base, labels: XL } });
+            render(CalendarView, { props: { ...base, messages: XL } });
             await fireEvent.click(document.querySelector('[data-calendar-export-format="tsv"]')!);
             expect(created).toHaveLength(1);
             expect(document.querySelector(".calendar-view-status")!.textContent).toBe(
                 "2 events as tsv: calendar.tsv",
             );
             document.body.innerHTML = "";
-            render(CalendarView, { props: { ...base, events: [], labels: XL } });
+            render(CalendarView, { props: { ...base, events: [], messages: XL } });
             expect(
                 (document.querySelector('[data-calendar-export-format="csv"]') as HTMLButtonElement)
                     .disabled,
@@ -1205,7 +1209,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
         { id: "e2", start: "2026-01-09", end: "2026-01-11", title: "Offsite" },
         { id: "e3", date: "2026-01-20", title: "Café review" },
     ];
-    const L: CalendarViewLabels = {
+    const L: CalendarViewMessages = {
         ...LABELS,
         search: "Search events",
         searchAnnouncement: (m, t) => `${m} of ${t} events`,
@@ -1215,7 +1219,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
         view: "agenda" as const,
         anchorDate: "2026-01-15",
         events: SEARCH_EVENTS,
-        labels: L,
+        messages: L,
     };
     const keys = () => [
         ...new Set(
@@ -1226,7 +1230,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
     ];
 
     test("§8.83 the field renders only when labels.search names it", () => {
-        render(CalendarView, { props: { ...base, labels: LABELS } });
+        render(CalendarView, { props: { ...base, messages: LABELS } });
         expect(document.querySelector(".calendar-view-search")).toBeNull();
     });
 
@@ -1290,7 +1294,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
                 ...base,
                 exportScope: "all" as const,
                 onExport,
-                labels: {
+                messages: {
                     ...L,
                     export: "Export",
                     exportCsv: "CSV",
@@ -1306,7 +1310,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
     });
 
     test("§8.92 the search prop works without the field", () => {
-        render(CalendarView, { props: { ...base, labels: LABELS, search: "offsite" } });
+        render(CalendarView, { props: { ...base, messages: LABELS, search: "offsite" } });
         expect(keys()).toEqual(["e2"]);
     });
 });
@@ -1316,7 +1320,7 @@ describe("CalendarView — search (§8.83–§8.92)", () => {
 // =====================================================================
 
 describe("CalendarView — period announcements and minDate / maxDate limits (§8.93–§8.104)", () => {
-    const L: CalendarViewLabels = {
+    const L: CalendarViewMessages = {
         ...LABELS,
         rangeLimit: (limit, date) => `${limit === "min" ? "Earliest" : "Latest"} date is ${date}`,
     };
@@ -1326,7 +1330,7 @@ describe("CalendarView — period announcements and minDate / maxDate limits (§
         anchorDate: "2026-02-15",
         events: [] as CalendarEvent[],
         today: "2026-02-10",
-        labels: L,
+        messages: L,
     };
     const status = () => document.querySelector(".calendar-view-status")?.textContent;
     const prev = () => document.querySelector<HTMLElement>(".calendar-view-previous-button")!;
@@ -1430,7 +1434,7 @@ describe("CalendarView — period announcements and minDate / maxDate limits (§
     });
 
     test("§8.104 without labels.rangeLimit a stopped move is silent but still stops", async () => {
-        render(CalendarView, { props: { ...base, labels: LABELS, maxDate: "2026-02-20" } });
+        render(CalendarView, { props: { ...base, messages: LABELS, maxDate: "2026-02-20" } });
         await fireEvent.click(next());
         expect(status()).toBe("");
         expect(next().getAttribute("aria-disabled")).toBe("true");
@@ -1448,7 +1452,7 @@ describe("CalendarView — filter predicate (§8.105–§8.108)", () => {
         view: "agenda" as const,
         anchorDate: "2026-01-15",
         events: EVS,
-        labels: LABELS,
+        messages: LABELS,
     };
     const keys = () =>
         Array.from(
@@ -1501,7 +1505,7 @@ describe("CalendarView — eventCompare (§8.109–§8.111)", () => {
         view: "agenda" as const,
         anchorDate: "2026-01-15",
         events: EVS,
-        labels: LABELS,
+        messages: LABELS,
     };
     const order = () =>
         Array.from(document.querySelectorAll("[data-event-key]")).map((e) =>
@@ -1537,7 +1541,7 @@ describe("CalendarView — copy to clipboard (§8.112–§8.114)", () => {
         { id: "e1", date: "2026-01-06", title: "Standup" },
         { id: "e2", date: "2026-01-09", title: "Offsite" },
     ];
-    const L: CalendarViewLabels = {
+    const L: CalendarViewMessages = {
         ...LABELS,
         export: "Export",
         copy: "Copy",
@@ -1550,12 +1554,12 @@ describe("CalendarView — copy to clipboard (§8.112–§8.114)", () => {
         view: "agenda" as const,
         anchorDate: "2026-01-15",
         events: EVS,
-        labels: L,
+        messages: L,
     };
     const wait = () => new Promise((r) => setTimeout(r, 0));
 
     test("§8.112 copy needs labels.copy and exportHeaders", () => {
-        render(CalendarView, { props: { ...base, labels: { ...LABELS, copy: "Copy" } } });
+        render(CalendarView, { props: { ...base, messages: { ...LABELS, copy: "Copy" } } });
         expect(document.querySelector('[data-calendar-export-format="copy"]')).toBeNull();
     });
 
@@ -1604,7 +1608,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
         validate: (v: unknown) =>
             typeof v === "number" && v < 0 ? "Must not be negative" : undefined,
     };
-    const L: CalendarViewLabels = {
+    const L: CalendarViewMessages = {
         ...LABELS,
         editAnnouncement: (t, h, text) => `${t} ${h} is ${text}`,
         editInvalid: (t, h) => `${t}: bad ${h}`,
@@ -1618,7 +1622,7 @@ describe("CalendarView — in-place edit: validate, undo, redo (§8.115–§8.12
         anchorDate: "2026-01-15",
         events: EVS,
         eventFields: [FIELD],
-        labels: L,
+        messages: L,
     };
     const status = () => document.querySelector(".calendar-view-status")?.textContent;
     const fieldButton = () => document.querySelector<HTMLElement>(".calendar-view-field-button")!;
@@ -1758,7 +1762,7 @@ describe("CalendarView — weekend, holiday and time-off indicators (§8.123–�
         label: "Cal",
         view: "month" as const,
         anchorDate: "2026-01-15",
-        labels: LABELS,
+        messages: LABELS,
         ranges: RANGES,
         weekendDays: [0, 6],
     };
@@ -1864,7 +1868,7 @@ describe("CalendarView — agenda on a narrow screen, hidden agenda dates, right
         };
     }
     const EVS: CalendarEvent[] = [{ id: "e1", date: "2026-01-06", title: "Standup" }];
-    const base = { label: "Cal", anchorDate: "2026-01-15", events: EVS, labels: LABELS };
+    const base = { label: "Cal", anchorDate: "2026-01-15", events: EVS, messages: LABELS };
     const isAgenda = () =>
         !!document.querySelector(".calendar-view-agenda-day, .calendar-view-agenda");
     const tick2 = () => new Promise((r) => setTimeout(r, 0));
@@ -1915,7 +1919,7 @@ describe("CalendarView — agenda on a narrow screen, hidden agenda dates, right
                 ...base,
                 view: "month" as const,
                 agendaBelow: 640,
-                labels: { ...LABELS, weekView: "Week", agendaView: "Agenda" },
+                messages: { ...LABELS, weekView: "Week", agendaView: "Agenda" },
             },
         });
         await tick2();
@@ -2056,7 +2060,7 @@ describe("CalendarView — agenda on a narrow screen, hidden agenda dates, right
 describe("CalendarView — renders in another language with no English left over (§8.145–§8.146)", () => {
     const WEEKDAYS = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
     // A complete Simplified Chinese bundle; the data is Chinese too, so any English in the DOM is Lily's.
-    const ZH: CalendarViewLabels = {
+    const ZH: CalendarViewMessages = {
         dayView: "日",
         weekView: "周",
         fourWeekView: "四周",
@@ -2109,7 +2113,7 @@ describe("CalendarView — renders in another language with no English left over
                 anchorDate: "2026-01-15",
                 today: "2026-01-08",
                 events: EVS,
-                labels: ZH,
+                messages: ZH,
                 ranges: [
                     { start: "2026-01-12", end: "2026-01-12", kind: "holiday", label: "休息日" },
                 ],
@@ -2126,7 +2130,7 @@ describe("CalendarView — renders in another language with no English left over
                 view: "agenda" as const,
                 anchorDate: "2026-01-15",
                 events: EVS,
-                labels: ZH,
+                messages: ZH,
             },
         });
         expect(english(readable(container))).toEqual([]);
@@ -2144,7 +2148,7 @@ describe("CalendarView — clinic scheduling: free slots, categories and repeats
                 label: "Clinic",
                 view: "month" as const,
                 anchorDate: "2026-01-15",
-                labels: LABELS,
+                messages: LABELS,
                 ranges: [
                     {
                         start: "2026-01-16",
@@ -2173,7 +2177,7 @@ describe("CalendarView — clinic scheduling: free slots, categories and repeats
                 label: "Clinic",
                 view: "agenda" as const,
                 anchorDate: "2026-01-15",
-                labels: LABELS,
+                messages: LABELS,
                 eventFields: [
                     { id: "category", header: "Category", type: "text" },
                     { id: "repeats", header: "Repeats", type: "text" },
@@ -2207,7 +2211,7 @@ describe("CalendarView — events with no day snippet (tasks.md P51-T7)", () => 
                     view,
                     anchorDate: "2026-01-06",
                     events: EVENTS,
-                    labels: LABELS,
+                    messages: LABELS,
                     label: "Calendar",
                     onEventClick: (e: CalendarEvent) => opened.push(e.id),
                 },
@@ -2231,7 +2235,7 @@ describe("CalendarView — events with no day snippet (tasks.md P51-T7)", () => 
                 view: "week",
                 anchorDate: "2026-01-06",
                 events: [],
-                labels: LABELS,
+                messages: LABELS,
                 label: "Calendar",
             },
         });

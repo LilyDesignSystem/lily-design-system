@@ -3,7 +3,12 @@ import { tick } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 
 import DataGrid from "./DataGrid.svelte";
-import type { DataGridColumn, DataGridLabels, DataGridRow, DataGridSort } from "./DataGrid.svelte";
+import type {
+    DataGridColumn,
+    DataGridMessages,
+    DataGridRow,
+    DataGridSort,
+} from "./DataGrid.svelte";
 
 // Kept state compared with fresh state (tasks.md P80-T4). A grid is driven through a seeded run of random steps: the
 // search and its field, the sort and the sorts after it, the page, the selection, the column order, and `rows`
@@ -16,7 +21,7 @@ const COLUMNS: DataGridColumn[] = [
     { id: "ward", header: "Ward", sortable: true, filterable: true, hidable: true },
     { id: "age", header: "Age", sortable: true, filterable: false, hidable: true },
 ];
-const LABELS: Partial<DataGridLabels> = {
+const LABELS: Partial<DataGridMessages> = {
     pageStatus: (page, pageCount, rowCount) => `Page ${page} of ${pageCount} (${rowCount})`,
     columnVisibility: "Columns",
 };
@@ -190,7 +195,7 @@ const base = {
     label: "Patients",
     columns: COLUMNS,
     pageSize: PAGE_SIZE,
-    labels: LABELS,
+    messages: LABELS,
     selectionMode: "multiple" as const,
     warnMissingLabels: false,
     rowId: (r: DataGridRow) => String(r.id),

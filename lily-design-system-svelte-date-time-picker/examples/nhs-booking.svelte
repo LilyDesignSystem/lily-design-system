@@ -105,7 +105,7 @@
     name="appointment"
     label={welsh ? "Dewiswch ddyddiad ac amser" : "Choose a date and time"}
     locale={welsh ? "cy-GB" : "en-GB"}
-    labels={welsh ? CY : EN}
+    messages={welsh ? CY : EN}
     {min}
     {max}
     isDateDisabled={closed}

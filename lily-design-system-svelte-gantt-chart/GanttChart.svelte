@@ -13,6 +13,7 @@
         SearchInput,
     } from "@lilydesignsystem/svelte-headless";
     import DateTimePicker from "@lilydesignsystem/svelte-date-time-picker";
+    // The published date-time-picker (0.2.x) still names its type and prop `labels`; switch with its messages release (P87-T5).
     import type { DateTimePickerLabels } from "@lilydesignsystem/svelte-date-time-picker";
     import {
         copyToClipboard,
@@ -162,7 +163,7 @@
      * names — no baked-in English fallback, matching every other
      * helper's label-gating convention. See spec/index.md §5.
      */
-    export type GanttLabels = {
+    export type GanttMessages = {
         /** Header for the leading task-label column; an empty header cell otherwise. */
         taskColumnHeader?: string;
         columnLabel?: (start: string, end: string, timeUnit: GanttTimeUnit) => string;
@@ -173,7 +174,7 @@
          * Reused for both composed DateTimePicker instances. Editing is gated on
          * this, together with `startLabel`, `endLabel`, `saveLabel` and `cancelLabel`.
          */
-        dateTimePickerLabels?: DateTimePickerLabels;
+        dateTimePickerMessages?: DateTimePickerLabels;
         saveLabel?: string;
         cancelLabel?: string;
         /** Visible text on a task with `critical: true` (e.g. "Critical path"), beside its label: the state is never colour-only, and the task label itself (also used in "depends on" text) stays unchanged. */
@@ -292,8 +293,8 @@
         searchText?: (task: GanttTask) => string;
         /** Suppress editing, drag and the edit region; navigation and collapse still work. */
         readonly?: boolean;
-        /** User-facing strings. See GanttLabels — presence gates each control. */
-        labels?: GanttLabels;
+        /** User-facing strings. See GanttMessages — presence gates each control. */
+        messages?: GanttMessages;
         /** Typed fields: a column per field between the task name and the timeline, read from `task.values`. Editable types edit in place (click the value, or F2 on the task's row for the first editable field; Tab moves to the next). */
         fields?: GanttField[];
         /** Locale for number and date fields. Never defaulted. */
@@ -314,7 +315,6 @@
         class?: string;
         [key: string]: unknown;
     };
-
 </script>
 
 <script lang="ts">
@@ -344,7 +344,7 @@
         selectedTaskId = $bindable(undefined),
         taskAttrs = undefined,
         onTaskSelect = undefined,
-        labels = {},
+        messages: labels = {},
         fields = undefined,
         locale = undefined,
         onFieldEdit = undefined,
@@ -412,7 +412,7 @@
     /** Editing needs every label its controls show; an unnamed Save is worse than none. */
     const canEdit = $derived(
         !readonly &&
-            !!labels.dateTimePickerLabels &&
+            !!labels.dateTimePickerMessages &&
             !!labels.startLabel &&
             !!labels.endLabel &&
             !!labels.saveLabel &&
@@ -1453,7 +1453,7 @@
                                 </GanttTableTD>
                             {/each}
                         </GanttTableTr>
-                        {#if editingTaskId === row.task.id && canEdit && labels.dateTimePickerLabels}
+                        {#if editingTaskId === row.task.id && canEdit && labels.dateTimePickerMessages}
                             <tr class="gantt-chart-edit-row">
                                 <td
                                     colspan={columns.length + 1 + resolvedFields.length}
@@ -1461,13 +1461,13 @@
                                 >
                                     <DateTimePicker
                                         label={labels.startLabel ?? ""}
-                                        labels={labels.dateTimePickerLabels}
+                                        labels={labels.dateTimePickerMessages}
                                         mode="date"
                                         bind:value={editStart}
                                     />
                                     <DateTimePicker
                                         label={labels.endLabel ?? ""}
-                                        labels={labels.dateTimePickerLabels}
+                                        labels={labels.dateTimePickerMessages}
                                         mode="date"
                                         bind:value={editEnd}
                                     />

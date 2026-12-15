@@ -2,7 +2,7 @@
     module
     lang="ts"
 >
-    export interface Labels {
+    export interface Messages {
         /** The whole control's accessible name. */
         picker: string;
         /** The recent colours row. */
@@ -42,7 +42,7 @@
 
     export interface Props {
         /** Every visible and accessible word. Required: the helper ships no English. */
-        labels: Labels;
+        messages: Messages;
         /** The chosen colour: "#rrggbb", "transparent", or "" for none. Bindable. */
         value?: string;
         /** Recent choices, newest first, at most `maxRecent`. Bindable, so the app can keep them. */
@@ -97,7 +97,7 @@
     } from "./colors";
 
     let {
-        labels,
+        messages: labels,
         value = $bindable(""),
         recent = $bindable([]),
         maxRecent = 10,

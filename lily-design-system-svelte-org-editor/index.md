@@ -12,7 +12,7 @@ file is the human-readable guide.
 ## Install
 
 ```ts
-import { OrgEditor, type Labels } from "./lily-design-system-svelte-org-editor";
+import { OrgEditor, type Messages } from "./lily-design-system-svelte-org-editor";
 ```
 
 ## Quick start
@@ -40,13 +40,13 @@ import { OrgEditor, type Labels } from "./lily-design-system-svelte-org-editor";
   bind:value={notes}
   label="Notes"
   toolbarLabel="Formatting"
-  {labels}
+  messages={labels}
   name="notes"
   rows={12}
 />
 ```
 
-Every name is a prop, because the component ships no English. A tool with no entry in `labels` is not
+Every name is a prop, because the component ships no English. A tool with no entry in `messages` is not
 rendered: an unnamed button is worse than no button.
 
 ## The tools
@@ -79,7 +79,7 @@ are.
 | `value`                                                                 | `string` (bindable)              | no       | `""`                                     | The text, as Org.                                                                                          |
 | `label`                                                                 | `string`                         | yes      | —                                        | Accessible name of the textarea.                                                                           |
 | `toolbarLabel`                                                          | `string`                         | yes      | —                                        | Accessible name of the toolbar.                                                                            |
-| `labels`                                                                | `Partial<Record<ToolId,string>>` | yes      | —                                        | Accessible name per tool; a tool without one is not shown.                                                 |
+| `messages`                                                              | `Partial<Record<ToolId,string>>` | yes      | —                                        | Accessible name per tool; a tool without one is not shown.                                                 |
 | `tools`                                                                 | `ToolId[]`                       | no       | all 23                                   | Which tools to show, and in what order.                                                                    |
 | `headingLevel`                                                          | `1`–`6`                          | no       | `1`                                      | Stars the heading tool, and a `todo` on a plain line, write.                                               |
 | `todoKeywords`                                                          | `string[]`                       | no       | `["TODO","DONE"]`                        | The cycle `todo` walks, e.g. `["TODO","NEXT","WAIT","DONE"]`.                                              |

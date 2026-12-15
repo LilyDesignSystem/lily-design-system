@@ -94,7 +94,7 @@ each of which fixes a defect rather than adding taste, are in §9.
 | Prop               | Type                               | Required | Default                              | Purpose                                                                                        |
 | ------------------ | ---------------------------------- | -------- | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | `label`            | `string`                           | yes      | —                                    | Accessible name for **both** the trigger button and the dialog.                                |
-| `labels`           | `DateTimePickerLabels`             | yes      | —                                    | Every other user-facing string. See §4.2.                                                      |
+| `messages`         | `DateTimePickerMessages`           | yes      | —                                    | Every other user-facing string. See §4.2.                                                      |
 | `mode`             | `"date" \| "time" \| "datetime"`   | no       | `"date"`                             | What to collect.                                                                               |
 | `value`            | `string` (bindable)                | no       | `""`                                 | ISO value.                                                                                     |
 | `locale`           | `string`                           | no       | runtime default                      | BCP 47 tag driving all formatting.                                                             |
@@ -128,10 +128,10 @@ each of which fixes a defect rather than adding taste, are in §9.
 | `class`            | `string`                           | no       | `""`                                 | Extra CSS class on the root `<div>`.                                                           |
 | `...restProps`     | any HTML attributes                | no       | —                                    | Spread onto the root `<div>`.                                                                  |
 
-### 4.2 `DateTimePickerLabels`
+### 4.2 `DateTimePickerMessages`
 
 ```ts
-type DateTimePickerLabels = {
+type DateTimePickerMessages = {
   previousYear: string; // required — names an always-rendered button
   previousMonth: string; // required
   previousWeek: string; // required
@@ -177,7 +177,7 @@ Supplying both is strongly recommended.
     value="{value}"
     disabled="{disabled}"
   />
-  <!-- Only when labels.timeZone: the zone's own form participation. -->
+  <!-- Only when messages.timeZone: the zone's own form participation. -->
   <input
     type="hidden"
     name="{name}-time-zone"
@@ -193,7 +193,7 @@ Supplying both is strongly recommended.
       autocomplete="off"
       value="{display}"
       aria-invalid="true|absent"
-      aria-errormessage="{statusId} while invalid, when labels.invalid"
+      aria-errormessage="{statusId} while invalid, when messages.invalid"
     />
     <button
       type="button"
@@ -219,7 +219,7 @@ Supplying both is strongly recommended.
     </div>
   </div>
 
-  <!-- Only when labels.invalid: always present, empty while valid. -->
+  <!-- Only when messages.invalid: always present, empty while valid. -->
   <span
     class="date-time-picker-status"
     id="{statusId}"
@@ -234,9 +234,9 @@ Supplying both is strongly recommended.
     aria-label="{label}"
     tabindex="-1"
     hidden
-    aria-describedby="{instructionsId} when labels.instructions"
+    aria-describedby="{instructionsId} when messages.instructions"
   >
-    <!-- Only when labels.instructions: keyboard help, spoken on open. -->
+    <!-- Only when messages.instructions: keyboard help, spoken on open. -->
     <p
       class="date-time-picker-instructions"
       id="{instructionsId}"
@@ -301,7 +301,7 @@ Supplying both is strongly recommended.
       </button>
     </div>
 
-    <!-- Only when labels.timeZone. Before the grid: the zone is chosen
+    <!-- Only when messages.timeZone. Before the grid: the zone is chosen
          before the instant. The empty first option is the "no zone" state. -->
     <div class="date-time-picker-time-zone">
       <label
@@ -485,15 +485,15 @@ cursor — or, in `"time"` mode, to the first control in the dialog.
 
 ### 5.3 Committing and discarding
 
-| Action                                    | Effect                                                                                                                                                                                                                                 |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Click a day, `confirmOnSelect` true       | Commit and close.                                                                                                                                                                                                                      |
-| Click a day, `confirmOnSelect` false      | Update the pending selection only.                                                                                                                                                                                                     |
-| Confirm button                            | Commit the pending selection and close.                                                                                                                                                                                                |
-| Cancel button                             | Close. `value` untouched.                                                                                                                                                                                                              |
-| `Escape`                                  | Close. `value` untouched.                                                                                                                                                                                                              |
-| Clear button (when `labels.clear` is set) | Set `value` to `""`, fire `onChange("")`, close.                                                                                                                                                                                       |
-| Click outside the dialog                  | Close without committing. This includes the component's own text field: the dialog claims `aria-modal="true"`, and a modal that stays open while the user edits behind it is telling assistive technology one thing and doing another. |
+| Action                                      | Effect                                                                                                                                                                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Click a day, `confirmOnSelect` true         | Commit and close.                                                                                                                                                                                                                      |
+| Click a day, `confirmOnSelect` false        | Update the pending selection only.                                                                                                                                                                                                     |
+| Confirm button                              | Commit the pending selection and close.                                                                                                                                                                                                |
+| Cancel button                               | Close. `value` untouched.                                                                                                                                                                                                              |
+| `Escape`                                    | Close. `value` untouched.                                                                                                                                                                                                              |
+| Clear button (when `messages.clear` is set) | Set `value` to `""`, fire `onChange("")`, close.                                                                                                                                                                                       |
+| Click outside the dialog                    | Close without committing. This includes the component's own text field: the dialog claims `aria-modal="true"`, and a modal that stays open while the user edits behind it is telling assistive technology one thing and doing another. |
 
 Closing returns focus to whichever element opened the dialog — the
 trigger button after a click, the **text field** after `Alt` + `Arrow
@@ -525,7 +525,7 @@ Text that will not parse, **or that parses to a date outside `min`/`max`
 or vetoed by `isDateDisabled`**, leaves the text in place, sets
 `aria-invalid="true"`, and fires `onInvalidInput`. It is never silently
 snapped to a nearby legal date the user did not type. When
-`labels.invalid` is supplied, the refusal is also _announced_: the
+`messages.invalid` is supplied, the refusal is also _announced_: the
 `role="status"` region fills with the message, and the field points at it
 via `aria-errormessage` plus `aria-describedby` (appended after the
 consumer's `describedBy`). Without an announcement, a screen-reader user
@@ -605,8 +605,8 @@ all eight announce through the single `aria-live="polite"` period label.
 
 ### 5.9 Time zone
 
-An opt-in native `<select>` of IANA zones, gated on `labels.timeZone`
-exactly as the clear button is gated on `labels.clear`. It sits before
+An opt-in native `<select>` of IANA zones, gated on `messages.timeZone`
+exactly as the clear button is gated on `messages.clear`. It sits before
 the grid so the zone is chosen before the instant.
 
 - The list is `Intl.supportedValuesOf("timeZone")` at render time (418
@@ -638,20 +638,20 @@ first rendered — in the visible field, in the bound `value`, and in the hidden
 
 ### 6.1 Roles and properties
 
-| Element                          | Role / property                                                                                                                 | Source                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| trigger `<button>`               | `aria-label`, `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`                                                        | Component                          |
-| glyph `<span>`                   | `aria-hidden="true"`                                                                                                            | Component                          |
-| dialog `<div>`                   | `role="dialog"`, `aria-modal="true"`, `aria-label`, `aria-describedby` → instructions when `labels.instructions`                | Component                          |
-| instructions `<p>`               | plain text, id target of the dialog's `aria-describedby`                                                                        | Consumer via `labels.instructions` |
-| period `<span>`                  | `aria-live="polite"`                                                                                                            | Component                          |
-| time-zone `<label>` / `<select>` | `for` → the select's id; the label's text is `labels.timeZone`                                                                  | Component + consumer               |
-| `<table>`                        | `role="grid"`, `aria-labelledby` → the period                                                                                   | Component                          |
-| `<th scope="col">`               | `abbr` = full weekday name                                                                                                      | Intl                               |
-| `<td>`                           | `role="gridcell"`, `aria-selected`                                                                                              | Component                          |
-| day `<button>`                   | `aria-label` = full date, `aria-current="date"` on today, `aria-disabled="true"` on vetoed days (focusable, refuses activation) | Component + Intl                   |
-| text `<input>`                   | `aria-invalid`, `aria-describedby`, `aria-errormessage` → the status region while invalid                                       | Component + consumer               |
-| status `<span>`                  | `role="status"` live region, filled with `labels.invalid` while invalid                                                         | Consumer via `labels.invalid`      |
+| Element                          | Role / property                                                                                                                 | Source                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| trigger `<button>`               | `aria-label`, `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`                                                        | Component                            |
+| glyph `<span>`                   | `aria-hidden="true"`                                                                                                            | Component                            |
+| dialog `<div>`                   | `role="dialog"`, `aria-modal="true"`, `aria-label`, `aria-describedby` → instructions when `messages.instructions`              | Component                            |
+| instructions `<p>`               | plain text, id target of the dialog's `aria-describedby`                                                                        | Consumer via `messages.instructions` |
+| period `<span>`                  | `aria-live="polite"`                                                                                                            | Component                            |
+| time-zone `<label>` / `<select>` | `for` → the select's id; the label's text is `messages.timeZone`                                                                | Component + consumer                 |
+| `<table>`                        | `role="grid"`, `aria-labelledby` → the period                                                                                   | Component                            |
+| `<th scope="col">`               | `abbr` = full weekday name                                                                                                      | Intl                                 |
+| `<td>`                           | `role="gridcell"`, `aria-selected`                                                                                              | Component                            |
+| day `<button>`                   | `aria-label` = full date, `aria-current="date"` on today, `aria-disabled="true"` on vetoed days (focusable, refuses activation) | Component + Intl                     |
+| text `<input>`                   | `aria-invalid`, `aria-describedby`, `aria-errormessage` → the status region while invalid                                       | Component + consumer                 |
+| status `<span>`                  | `role="status"` live region, filled with `messages.invalid` while invalid                                                       | Consumer via `messages.invalid`      |
 
 Follows the **WAI-ARIA APG Date Picker Dialog** pattern.
 
@@ -697,7 +697,7 @@ or text field — per §5.3.
 
 ### 6.3 Internationalisation
 
-`label` and every entry of `labels` pass through verbatim. No user-facing
+`label` and every entry of `messages` pass through verbatim. No user-facing
 string is hardcoded — including AM/PM, which comes from the locale's own
 `dayPeriod` names. `dir` inherits from the document.
 
@@ -760,7 +760,7 @@ carries its clause number.
 | §7.19  | With `confirmOnSelect={false}`, clicking a day does **not** commit; Confirm does. |
 | §7.20  | Cancel closes without changing `value`.                                           |
 | §7.21  | `Escape` closes without changing `value`.                                         |
-| §7.22  | The clear button renders only when `labels.clear` is set, and commits `""`.       |
+| §7.22  | The clear button renders only when `messages.clear` is set, and commits `""`.     |
 | §7.23  | `onChange` does not fire when the committed value is unchanged.                   |
 
 ### Keyboard (mirrors §6.2)
@@ -817,28 +817,28 @@ carries its clause number.
 | §7.92  | Typed times accept native digits and the locale's own day-period words, as well as `am`/`pm`.                                                                                                                                                                                                                                                                                                     |
 | §7.93  | In a right-to-left layout the grid's ArrowLeft and ArrowRight swap (`logicalKey`).                                                                                                                                                                                                                                                                                                                |
 | §7.94  | `disabled` also disables both hidden inputs (the date and `{name}-time-zone`), so a disabled picker submits nothing; `readonly` still submits (P72-T3).                                                                                                                                                                                                                                           |
-| §7.95  | A rejected typed edit (an impossible or out-of-range day) sets the field's custom validity (`labels.invalid`, else the rejected text), so the form will not submit the last committed date behind it; Escape, a correction and a form reset clear it (P72-T1).                                                                                                                                    |
+| §7.95  | A rejected typed edit (an impossible or out-of-range day) sets the field's custom validity (`messages.invalid`, else the rejected text), so the form will not submit the last committed date behind it; Escape, a correction and a form reset clear it (P72-T1).                                                                                                                                  |
 | §7.96  | Typed years are checked as written: `2e3` and a five-digit year are rejected, `0099` is the year 99, only a two-digit year pivots at 70, and every date it commits passes the ISO parser (P72-T5).                                                                                                                                                                                                |
 | §7.97  | The field reads back its own display text in every locale: after the separated forms, `parseDisplayDate` takes the locale's literals, month names (short, long and genitive) and field order from the display format itself, so `Dec 07, 2026` (en-US), `2026年12月07日` and `07 дек. 2026 г.` parse; a round trip over the 64 label-pack locales and the edit to `Dec 08, 2026` commit (P72-T6). |
 | §7.98  | Datetime text is split by `parseDateTimeInput`: each split at a run of spaces or a `T` between digits is tried from the right and both halves must parse, so `2026-12-07 4:30 PM`, `2026-12-07T16:30` and `Dec 07, 2026, 4:30 PM` commit; `12:00 AM` is midnight and `12:00 PM` noon; a 12-hour marker with an hour outside 1 to 12 (`13:00 PM`) is rejected (P72-T7).                            |
 
 ### Assistive technology (mirrors §4.3, §5.3, §5.4, §6.2)
 
-| Clause | Test asserts                                                                                                                                                                            |
-| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §7.49  | The cursor lands on a vetoed day with real focus; the day is `aria-disabled`, still tabbable, refuses `Enter`, and the cursor can continue past it.                                     |
-| §7.50  | `Escape` in the field discards the pending edit, restores the committed display, clears `aria-invalid`, and commits nothing.                                                            |
-| §7.51  | `labels.invalid` renders an empty `role="status"` region that fills on refusal, wired via `aria-errormessage` and appended to `aria-describedby`; absent without the label.             |
-| §7.52  | Closing returns focus to the field when opened by `Alt`+`Arrow Down`, and to the button when opened by click.                                                                           |
-| §7.53  | Paging from a header button keeps focus on that button while the cursor carries; paging from the grid moves focus with the cursor.                                                      |
-| §7.54  | `labels.instructions` renders keyboard help referenced by the dialog's `aria-describedby`; absent without the label.                                                                    |
-| §7.55  | Clicking the text field while the dialog is open closes it without committing.                                                                                                          |
-| §7.56  | The header renders eight step buttons in coarse-to-fine order around the period label, each named only by its label.                                                                    |
-| §7.57  | Day steps move the pending day ±1 civil day, keep the grid on the shown month, keep focus on the button, and commit nothing until Confirm.                                              |
-| §7.58  | Week steps move the pending day ±7 civil days and page the grid only when leaving the shown month.                                                                                      |
-| §7.59  | A step past `min`/`max` is refused; a step onto a vetoed day moves the cursor but not the pending selection.                                                                            |
-| §7.60  | The time-zone select renders only with `labels.timeZone`, is labelled by it, lists the runtime's zones after an empty option by default, sits before the grid, and starts with no zone. |
-| §7.61  | Choosing a zone updates `{name}-time-zone`, `data-time-zone`, and `onTimeZoneChange` once; `timeZones`/`timeZoneLabels` are honoured; the value and `onChange` are untouched.           |
+| Clause | Test asserts                                                                                                                                                                              |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §7.49  | The cursor lands on a vetoed day with real focus; the day is `aria-disabled`, still tabbable, refuses `Enter`, and the cursor can continue past it.                                       |
+| §7.50  | `Escape` in the field discards the pending edit, restores the committed display, clears `aria-invalid`, and commits nothing.                                                              |
+| §7.51  | `messages.invalid` renders an empty `role="status"` region that fills on refusal, wired via `aria-errormessage` and appended to `aria-describedby`; absent without the label.             |
+| §7.52  | Closing returns focus to the field when opened by `Alt`+`Arrow Down`, and to the button when opened by click.                                                                             |
+| §7.53  | Paging from a header button keeps focus on that button while the cursor carries; paging from the grid moves focus with the cursor.                                                        |
+| §7.54  | `messages.instructions` renders keyboard help referenced by the dialog's `aria-describedby`; absent without the label.                                                                    |
+| §7.55  | Clicking the text field while the dialog is open closes it without committing.                                                                                                            |
+| §7.56  | The header renders eight step buttons in coarse-to-fine order around the period label, each named only by its label.                                                                      |
+| §7.57  | Day steps move the pending day ±1 civil day, keep the grid on the shown month, keep focus on the button, and commit nothing until Confirm.                                                |
+| §7.58  | Week steps move the pending day ±7 civil days and page the grid only when leaving the shown month.                                                                                        |
+| §7.59  | A step past `min`/`max` is refused; a step onto a vetoed day moves the cursor but not the pending selection.                                                                              |
+| §7.60  | The time-zone select renders only with `messages.timeZone`, is labelled by it, lists the runtime's zones after an empty option by default, sits before the grid, and starts with no zone. |
+| §7.61  | Choosing a zone updates `{name}-time-zone`, `data-time-zone`, and `onTimeZoneChange` once; `timeZones`/`timeZoneLabels` are honoured; the value and `onChange` are untouched.             |
 
 ### Tooltip
 
@@ -869,7 +869,7 @@ Everything the `nhsw-date-picker` does, and where it lives here.
 | Today / other-month / pending day states                       | `data-today` / `data-outside` / `data-selected`                                                 |
 | Arrow, Home/End, PageUp/Down, Shift+PageUp/Down, Enter, Escape | §6.2                                                                                            |
 | Shortcut buttons with day and month offsets                    | `shortcuts`, §5.5                                                                               |
-| Cancel / OK footer                                             | `labels.cancel` / `labels.confirm`                                                              |
+| Cancel / OK footer                                             | `messages.cancel` / `messages.confirm`                                                          |
 | Parse the input value on open                                  | §5.2                                                                                            |
 | Emit a change event on confirm                                 | `onChange`                                                                                      |
 | Pre-populated value                                            | `value`                                                                                         |
@@ -933,4 +933,4 @@ Each fixes a defect. None is a matter of taste.
 ## Known limitations
 
 - **Week numbers are ISO 8601 only.** `showWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
-- **The column header is yours.** The visible header (`labels.week`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
+- **The column header is yours.** The visible header (`messages.week`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.

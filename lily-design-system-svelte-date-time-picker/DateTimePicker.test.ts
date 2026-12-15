@@ -45,7 +45,7 @@ const TIME_LABELS = { ...LABELS, hour: "Hr", minute: "Min", meridiem: "Half" };
 const TODAY = new Date(2026, 2, 15, 10, 30);
 
 function base(overrides: Record<string, unknown> = {}) {
-    return { label: "Pick a date", labels: LABELS, locale: "en-GB", ...overrides };
+    return { label: "Pick a date", messages: LABELS, locale: "en-GB", ...overrides };
 }
 
 const root = () => document.querySelector(".date-time-picker") as HTMLElement;
@@ -284,7 +284,7 @@ describe("DateTimePicker — markup", () => {
 
     test("§7.16 rest props spread onto the root and data-mode reflects mode", () => {
         render(DateTimePicker, {
-            props: base({ "data-testid": "dtp", mode: "datetime", labels: TIME_LABELS }),
+            props: base({ "data-testid": "dtp", mode: "datetime", messages: TIME_LABELS }),
         });
         expect(root().getAttribute("data-testid")).toBe("dtp");
         expect(root().getAttribute("data-mode")).toBe("datetime");
@@ -367,7 +367,7 @@ describe("DateTimePicker — commit and discard", () => {
         render(DateTimePicker, {
             props: base({
                 value: "2026-03-15",
-                labels: { ...LABELS, clear: "Wipe" },
+                messages: { ...LABELS, clear: "Wipe" },
                 onChange,
             }),
         });
@@ -636,7 +636,7 @@ describe("DateTimePicker — typed input", () => {
 describe("DateTimePicker — time and datetime", () => {
     test("§7.40 time mode renders hour and minute selects and no grid", async () => {
         render(DateTimePicker, {
-            props: base({ mode: "time", labels: TIME_LABELS, value: "09:30" }),
+            props: base({ mode: "time", messages: TIME_LABELS, value: "09:30" }),
         });
         await open();
         expect(document.querySelector(".date-time-picker-calendar")).toBeNull();
@@ -650,7 +650,7 @@ describe("DateTimePicker — time and datetime", () => {
         render(DateTimePicker, {
             props: base({
                 mode: "time",
-                labels: TIME_LABELS,
+                messages: TIME_LABELS,
                 value: "09:30",
                 minuteStep: 15,
             }),
@@ -666,7 +666,7 @@ describe("DateTimePicker — time and datetime", () => {
         render(DateTimePicker, {
             props: base({
                 mode: "datetime",
-                labels: TIME_LABELS,
+                messages: TIME_LABELS,
                 value: "2026-03-15T09:30",
             }),
         });
@@ -680,7 +680,7 @@ describe("DateTimePicker — time and datetime", () => {
         render(DateTimePicker, {
             props: base({
                 mode: "datetime",
-                labels: TIME_LABELS,
+                messages: TIME_LABELS,
                 value: "2026-03-15T09:30",
                 onChange,
             }),
@@ -698,7 +698,7 @@ describe("DateTimePicker — time and datetime", () => {
         render(DateTimePicker, {
             props: base({
                 mode: "time",
-                labels: TIME_LABELS,
+                messages: TIME_LABELS,
                 value: "13:30",
                 hour12: true,
                 locale: "en-US",
@@ -772,7 +772,7 @@ describe("DateTimePicker — locale", () => {
             props: base({
                 value: "2026-03-15",
                 showWeekNumbers: true,
-                labels: { ...LABELS, week: "Wk" },
+                messages: { ...LABELS, week: "Wk" },
             }),
         });
         await open();
@@ -848,7 +848,7 @@ describe("DateTimePicker — assistive technology", () => {
         render(DateTimePicker, {
             props: base({
                 describedBy: "hint",
-                labels: { ...LABELS, invalid: "DimDyddiad" },
+                messages: { ...LABELS, invalid: "DimDyddiad" },
             }),
         });
         const status = document.querySelector(".date-time-picker-status") as HTMLElement;
@@ -923,7 +923,7 @@ describe("DateTimePicker — assistive technology", () => {
 
         render(DateTimePicker, {
             props: base({
-                labels: { ...LABELS, instructions: "SaethauSymud" },
+                messages: { ...LABELS, instructions: "SaethauSymud" },
             }),
         });
         const help = document.querySelector(".date-time-picker-instructions") as HTMLElement;
@@ -1061,7 +1061,7 @@ describe("DateTimePicker — assistive technology", () => {
         expect(document.querySelector('input[name="date-time-time-zone"]')).toBeNull();
         unmount();
 
-        render(DateTimePicker, { props: base({ labels: { ...LABELS, timeZone: "Zone" } }) });
+        render(DateTimePicker, { props: base({ messages: { ...LABELS, timeZone: "Zone" } }) });
         await open();
         const select = document.querySelector(
             ".date-time-picker-time-zone-select",
@@ -1095,7 +1095,7 @@ describe("DateTimePicker — assistive technology", () => {
             props: base({
                 value: "2026-03-15",
                 name: "when",
-                labels: { ...LABELS, timeZone: "Zone" },
+                messages: { ...LABELS, timeZone: "Zone" },
                 timeZones: ["Europe/London", "Asia/Tokyo"],
                 timeZoneLabels: { "Asia/Tokyo": "Tokyo" },
                 timeZone: "Europe/London",
@@ -1369,7 +1369,7 @@ describe("P72-T3", () => {
         const props = base({
             value: "2026-12-07",
             timeZone: "Europe/London",
-            labels: { ...LABELS, timeZone: "Zone" },
+            messages: { ...LABELS, timeZone: "Zone" },
         });
         const { rerender } = render(DateTimePicker, props);
         expect(submitted()).toEqual(both);

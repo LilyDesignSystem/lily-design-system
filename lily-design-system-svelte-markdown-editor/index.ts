@@ -1,5 +1,5 @@
 export { default, default as MarkdownEditor } from "./MarkdownEditor.svelte";
-export type { Props, Labels } from "./MarkdownEditor.svelte";
+export type { Props, Messages } from "./MarkdownEditor.svelte";
 export {
     applyTool,
     toggleWrap,

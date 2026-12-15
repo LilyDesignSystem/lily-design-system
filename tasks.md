@@ -4696,6 +4696,15 @@ Breaking work, before 1.0:
       Done 2026-12-15: the 14 deprecated `next…Id()` exports removed, and the same counter found and replaced with `$props.id()` in color-picker, markdown-editor and org-editor, which P86-T1 had missed. The counter-equality tests became two-instance tests (no id rendered twice; bites with a fixed id). The theme-picker and locale-picker docs that called the counter "SSR-safe" are corrected.
 - [ ] P87-T5 Naming pass over the 486 components and the helpers' props: renames still wanted, and the shared prop names
       in AGENTS/internationalization.md (`label`, `description`, `dismissLabel`, …) used consistently.
+      Done 2026-12-15 (maintainer's decision): the helpers' `labels` prop is `messages` and each `*Labels` type
+      `*Messages` in the ten Svelte packages that had it (data-grid, calendar, gantt-chart, kanban-board, filter,
+      picker-bar, date-time-picker, color-picker, markdown-editor, org-editor), with no deprecated alias. The other nine
+      catalogs, the example app and the site (which install the published packages) follow; `labelsFor()` keeps its name.
+- [ ] P87-T13 Plurals in the label packs (maintainer, 2026-12-15): a message whose argument is a count may hold CLDR plural
+      forms (`{"one": …, "other": …}`), chosen with `Intl.PluralRules` for the pack's locale by `labelsFor`, so the
+      component still gets a finished string and holds no plural logic. A plain string stays valid. Blazor needs CLDR
+      plural data of its own (.NET has none) and the Nunjucks macros cannot choose, so a pack holds plural forms only once
+      every loader reads them.
 - [ ] P87-T6 Subpath exports (`./Button`, …) beside "." (P86-T7). Additive, but the export map is contract from 1.0.
 
 Quality, before the release candidate:

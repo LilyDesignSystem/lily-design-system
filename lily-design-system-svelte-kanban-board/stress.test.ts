@@ -3,7 +3,7 @@ import { tick } from "svelte";
 import { describe, expect, test } from "vitest";
 
 import KanbanBoard from "./KanbanBoard.svelte";
-import type { KanbanCard, KanbanColumn, KanbanLabels } from "./KanbanBoard.svelte";
+import type { KanbanCard, KanbanColumn, KanbanMessages } from "./KanbanBoard.svelte";
 
 // Large data and rapid change (tasks.md P50-T23): beyond the benchmarks, check that what is shown is still right. 1,000
 // cards moved between columns 50 times in a row, never awaited: each column's count is the count of its cards at the end.
@@ -14,7 +14,7 @@ const COLUMNS: KanbanColumn[] = [
     { id: "review", title: "Review" },
     { id: "done", title: "Done" },
 ];
-const LABELS: Partial<KanbanLabels> = { cardCount: (count) => `${count} cards` };
+const LABELS: Partial<KanbanMessages> = { cardCount: (count) => `${count} cards` };
 const SIZE = 1_000;
 
 const cardsAt = (round: number): KanbanCard[] =>
@@ -27,7 +27,7 @@ const cardsAt = (round: number): KanbanCard[] =>
 describe("KanbanBoard under large data and rapid change (P50-T23)", () => {
     test("1,000 cards moved 50 times show the right count in every column", async () => {
         const { rerender } = render(KanbanBoard, {
-            props: { label: "Board", columns: COLUMNS, cards: cardsAt(0), labels: LABELS },
+            props: { label: "Board", columns: COLUMNS, cards: cardsAt(0), messages: LABELS },
         });
         await tick();
         const pending: Promise<void>[] = [];
@@ -37,7 +37,7 @@ describe("KanbanBoard under large data and rapid change (P50-T23)", () => {
                     label: "Board",
                     columns: COLUMNS,
                     cards: cardsAt(round),
-                    labels: LABELS,
+                    messages: LABELS,
                 }),
             );
         await Promise.all(pending);

@@ -104,7 +104,7 @@
         DataGridCellContext,
         DataGridCellEdit,
         DataGridColumn,
-        DataGridLabels,
+        DataGridMessages,
         Props,
     } from "./data-grid-types";
     import type {
@@ -116,7 +116,7 @@
         DataGridCellContext,
         DataGridCellEdit,
         DataGridColumn,
-        DataGridLabels,
+        DataGridMessages,
         Props,
     } from "./data-grid-types";
 
@@ -182,7 +182,7 @@
         page = $bindable(1),
         storageKey,
         storageUpgrade,
-        labels = {},
+        messages: labels = {},
         mode = "grid",
         rowClass,
         rowAttrs,

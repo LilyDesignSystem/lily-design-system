@@ -1,5 +1,5 @@
 export { default, default as ColorPicker } from "./ColorPicker.svelte";
-export type { Props, Labels } from "./ColorPicker.svelte";
+export type { Props, Messages } from "./ColorPicker.svelte";
 export {
     CSS_NAMED_COLORS,
     TRANSPARENT,

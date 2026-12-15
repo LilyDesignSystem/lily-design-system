@@ -20,7 +20,7 @@ const LABELS = {
 
 const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 const render = () =>
-    renderOnServer(DateTimePicker, { props: { labels: LABELS, label: "Date" } } as never).body;
+    renderOnServer(DateTimePicker, { props: { messages: LABELS, label: "Date" } } as never).body;
 
 test("the server renders the same ids for every request, and every reference points at one of them", () => {
     const first = render();

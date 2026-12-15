@@ -32,7 +32,7 @@ npm install @lilydesignsystem/svelte-date-time-picker
   label="Choose an appointment date"
   locale="en-GB"
   bind:value={appointment}
-  labels={{
+  messages={{
     previousYear: "Previous year",
     previousMonth: "Previous month",
     previousWeek: "Previous week",
@@ -72,7 +72,7 @@ your own code, deliberately.
 ```svelte
 <DateTimePicker
   {label}
-  {labels}
+  messages={labels}
   min="2026-03-01"
   max="2026-09-30"
   isDateDisabled={(iso) => weekdayOf(iso) === 0 || weekdayOf(iso) === 6}
@@ -91,7 +91,7 @@ going silent — but they refuse selection.
 ```svelte
 <DateTimePicker
   {label}
-  {labels}
+  messages={labels}
   shortcuts={[
     { id: "today", label: "Today", days: 0 },
     { id: "week", label: "In 1 week", days: 7 },
@@ -112,7 +112,7 @@ nothing rather than landing near it.
   mode="datetime"
   minuteStep={15}
   {label}
-  labels={{ ...labels, hour: "Hour", minute: "Minute" }}
+  messages={{ ...labels, hour: "Hour", minute: "Minute" }}
 />
 ```
 
@@ -125,7 +125,7 @@ incomplete datetime is never committed.
 ```svelte
 <DateTimePicker
   {label}
-  labels={{ ...labels, week: "Wk" }}
+  messages={{ ...labels, week: "Wk" }}
   showWeekNumbers
 />
 ```
@@ -154,7 +154,7 @@ reader; supply both:
 ```svelte
 <DateTimePicker
   {label}
-  labels={{
+  messages={{
     ...labels,
     invalid: "Enter a date like 21 3 2026",
     instructions: "Use the arrow keys to choose a date, Enter to select",
@@ -175,7 +175,7 @@ once on open — hide it visually with your own CSS if you prefer.
 ```svelte
 <DateTimePicker
   {label}
-  {labels}
+  messages={labels}
 >
   {#snippet children({ open, display })}
     <MyCalendarIcon expanded={open} />
@@ -277,7 +277,7 @@ joel@joelparkerhenderson.com for other terms.
 ## Known limitations
 
 - **Week numbers are ISO 8601 only.** `showWeekNumbers` numbers weeks the ISO 8601 way: weeks start on Monday and week 1 is the week containing the year's first Thursday. Other systems are not available yet: the US, Canada and Japan number from a Sunday-first week containing 1 January, and some countries use a Saturday-first week. This is a documented gap against the worldwide target, not a decision; it is planned as `weekNumbering: "iso" | "us" | "locale"` (tasks.md P17-T4, worldwide audit (`spec/internationalization/worldwide-audit.md` in the monorepo) finding 4). Until then, leave week numbers off for an audience that does not use ISO weeks, or compute them yourself and show them in your own markup.
-- **The column header is yours.** The visible header (`labels.week`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
+- **The column header is yours.** The visible header (`messages.week`) and any accessible name for a week number are supplied by the app, never English defaults, so you can label the column "Wk", "KW" or "Week (ISO)" and make it clear which system is shown.
 
 ---
 

@@ -14,7 +14,7 @@
     bind:value={comment}
     label="Comment"
     toolbarLabel="Formatting"
-    {labels}
+    messages={labels}
     tools={["link", "bold", "italic"]}
 >
     {#snippet icon(tool)}

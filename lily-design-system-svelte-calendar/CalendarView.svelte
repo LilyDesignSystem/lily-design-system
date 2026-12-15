@@ -106,7 +106,7 @@
      * names — no baked-in English fallback, matching every other
      * helper's label-gating convention. See spec/index.md §5.
      */
-    export type CalendarViewLabels = {
+    export type CalendarViewMessages = {
         /** Switcher label for the one-day view. Gates its button. */
         dayView?: string;
         weekView?: string;
@@ -210,7 +210,7 @@
         today?: string;
         /** BCP 47 locale, passed to firstDayOfWeekFor. */
         locale?: string;
-        labels?: CalendarViewLabels;
+        messages?: CalendarViewMessages;
         /** Fired whenever the visible period changes: view switch, previous/next/today, or a keyboard re-page. */
         onNavigate?: (view: CalendarView, start: string, end: string) => void;
         /** ISO date the user has picked (Enter/Space or click). Bindable; distinct from the keyboard cursor. */
@@ -274,7 +274,6 @@
         /** Spread onto an event's element to make it draggable and keyboard-movable: `{...eventProps(ev)}`. Empty without `onEventMove`. */
         eventProps: (calendarEvent: CalendarEvent) => Record<string, unknown>;
     };
-
 
     /** Start of the week containing `isoDate`, for a given first-day-of-week (0 = Sunday). */
     export function weekStart(isoDate: string, firstDayOfWeek: number): string {
@@ -397,7 +396,7 @@
         selectedRange = $bindable(undefined),
         onRangeSelect = undefined,
         locale = undefined,
-        labels = undefined,
+        messages: labels = undefined,
         onNavigate = undefined,
         onDayClick = undefined,
         onEventClick = undefined,

@@ -38,7 +38,7 @@ afterEach(() => {
 function renderBar(extraProps: Record<string, unknown> = {}) {
     return render(PickerBar, {
         props: {
-            labels: LABELS,
+            messages: LABELS,
             themesUrl: THEMES_URL,
             locales: LOCALES,
             ...extraProps,
@@ -271,7 +271,7 @@ const LINKS = [
 
 describe("PickerBar — link-picker wiring (§L1–§L4)", () => {
     test("§L1 a link picker renders FIRST when `links` and `labels.link` are given", async () => {
-        const { container } = renderBar({ links: LINKS, labels: { ...LABELS, link: "Pages" } });
+        const { container } = renderBar({ links: LINKS, messages: { ...LABELS, link: "Pages" } });
         const children = Array.from(container.querySelectorAll(".picker-bar > div")).map(
             (d) => d.className.split(" ")[0],
         );
@@ -294,7 +294,7 @@ describe("PickerBar — link-picker wiring (§L1–§L4)", () => {
     test("§L2 no link picker without links, with empty links, or without labels.link", () => {
         for (const extra of [
             {},
-            { links: [], labels: { ...LABELS, link: "Pages" } },
+            { links: [], messages: { ...LABELS, link: "Pages" } },
             { links: LINKS },
         ]) {
             const { container, unmount } = renderBar(extra);
@@ -308,7 +308,11 @@ describe("PickerBar — link-picker wiring (§L1–§L4)", () => {
 
     test("§L3 `linkProps` reaches LinkPicker (navigate)", async () => {
         const navigate = vi.fn();
-        renderBar({ links: LINKS, labels: { ...LABELS, link: "Pages" }, linkProps: { navigate } });
+        renderBar({
+            links: LINKS,
+            messages: { ...LABELS, link: "Pages" },
+            linkProps: { navigate },
+        });
         await fireEvent.click(screen.getByRole("button", { name: "Pages" }));
         const about = document.querySelector<HTMLAnchorElement>(
             '.link-picker-link[href="/about/"]',
@@ -320,7 +324,7 @@ describe("PickerBar — link-picker wiring (§L1–§L4)", () => {
     });
 
     test("§L4 the links are real anchors, not menu items", async () => {
-        renderBar({ links: LINKS, labels: { ...LABELS, link: "Pages" } });
+        renderBar({ links: LINKS, messages: { ...LABELS, link: "Pages" } });
         await fireEvent.click(screen.getByRole("button", { name: "Pages" }));
         expect(document.querySelectorAll(".link-picker-list a[href]")).toHaveLength(4);
         expect(document.querySelector('.link-picker-list [role="menuitem"]')).toBeNull();
@@ -336,7 +340,7 @@ describe("PickerBar — time-zone-picker wiring (§T1–§T4)", () => {
 
     test("§T1 a time-zone picker renders after the locale picker when `labels.timeZone` and `timeZoneProps.locale` are given", () => {
         const { container } = renderBar({
-            labels: { ...LABELS, timeZone: "Time zone" },
+            messages: { ...LABELS, timeZone: "Time zone" },
             timeZoneProps: TZ,
         });
         const children = Array.from(container.querySelector(".picker-bar")!.children).map(
@@ -359,7 +363,7 @@ describe("PickerBar — time-zone-picker wiring (§T1–§T4)", () => {
         for (const extra of [
             {},
             { timeZoneProps: TZ },
-            { labels: { ...LABELS, timeZone: "Time zone" } },
+            { messages: { ...LABELS, timeZone: "Time zone" } },
         ]) {
             const { container, unmount } = renderBar(extra);
             expect(container.querySelector(".time-zone-picker")).toBeNull();
@@ -369,7 +373,7 @@ describe("PickerBar — time-zone-picker wiring (§T1–§T4)", () => {
 
     test("§T3 `timeZoneProps` reaches TimeZonePicker (zones)", () => {
         const { container } = renderBar({
-            labels: { ...LABELS, timeZone: "Time zone" },
+            messages: { ...LABELS, timeZone: "Time zone" },
             timeZoneProps: TZ,
         });
         expect(container.querySelectorAll(".time-zone-picker-option")).toHaveLength(2);
@@ -391,7 +395,7 @@ describe("PickerBar — search is optional (tasks.md P28-T7)", () => {
             textSize: "Text size",
             share: "Share",
         };
-        renderBar({ labels: NO_SEARCH });
+        renderBar({ messages: NO_SEARCH });
         expect(document.querySelector(".search-picker")).toBeNull();
         expect(
             document

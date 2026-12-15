@@ -19,7 +19,14 @@ afterEach(cleanup);
 
 async function openOn(calendar: string, value: string): Promise<HTMLElement> {
     const { container } = render(DateTimePicker, {
-        props: { label: "Date", name: "d", value, locale: "en", calendar, labels } as never,
+        props: {
+            label: "Date",
+            name: "d",
+            value,
+            locale: "en",
+            calendar,
+            messages: labels,
+        } as never,
     });
     await fireEvent.click(container.querySelector(".date-time-picker-button")!);
     return container;
@@ -58,7 +65,7 @@ describe("DateTimePicker — calendar systems", () => {
                 locale: "en",
                 calendar: "persian",
                 confirmOnSelect: true,
-                labels,
+                messages: labels,
             } as never,
         });
         await fireEvent.click(container.querySelector(".date-time-picker-button")!);

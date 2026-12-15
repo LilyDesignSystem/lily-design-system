@@ -3,9 +3,9 @@ import { userEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
 import ColorPicker from "./ColorPicker.svelte";
-import type { Labels } from "./ColorPicker.svelte";
+import type { Messages } from "./ColorPicker.svelte";
 
-const labels: Labels = {
+const labels: Messages = {
     picker: "Text colour",
     recent: "Recent colours",
     palette: "Colours",
@@ -36,7 +36,7 @@ const recentGroup = () => screen.getByRole("radiogroup", { name: "Recent colours
 
 describe("ColorPicker", () => {
     test("is one named group of four areas: recent, palette with Transparent, and entry fields, split by two separators", () => {
-        const { container } = render(ColorPicker, { props: { labels } });
+        const { container } = render(ColorPicker, { props: { messages: labels } });
         const root = container.querySelector(".color-picker")!;
         expect(root.getAttribute("role")).toBe("group");
         expect(root.getAttribute("aria-label")).toBe("Text colour");
@@ -48,7 +48,7 @@ describe("ColorPicker", () => {
     });
 
     test("the palette is 8 rows of 10 native radios, each painted by its custom property", () => {
-        const { container } = render(ColorPicker, { props: { labels } });
+        const { container } = render(ColorPicker, { props: { messages: labels } });
         const rows = container.querySelectorAll(".color-picker-palette-row");
         expect(rows).toHaveLength(8);
         for (const row of rows) expect(row.querySelectorAll("input[type=radio]")).toHaveLength(10);
@@ -59,7 +59,9 @@ describe("ColorPicker", () => {
     });
 
     test("a swatch is named by colorLabel when given, else its CSS name, else its hex", () => {
-        render(ColorPicker, { props: { labels, palette: ["#ff0000", "#005eb8"], columns: 2 } });
+        render(ColorPicker, {
+            props: { messages: labels, palette: ["#ff0000", "#005eb8"], columns: 2 },
+        });
         const [red, blue] = within(palette()).getAllByRole("radio");
         expect(red.getAttribute("aria-label")).toBe("red");
         expect(blue.getAttribute("aria-label")).toBe("#005eb8");
@@ -67,7 +69,7 @@ describe("ColorPicker", () => {
 
     test("choosing a swatch sets the value, adds it to recent and calls onchange once", async () => {
         const onchange = vi.fn();
-        const { container } = render(ColorPicker, { props: { labels, onchange } });
+        const { container } = render(ColorPicker, { props: { messages: labels, onchange } });
         const swatch = within(palette()).getAllByRole("radio")[12] as HTMLInputElement;
         await userEvent.setup().click(swatch);
         expect(onchange).toHaveBeenCalledOnce();
@@ -81,7 +83,7 @@ describe("ColorPicker", () => {
     });
 
     test("recent keeps the newest first and at most maxRecent", async () => {
-        render(ColorPicker, { props: { labels, maxRecent: 3 } });
+        render(ColorPicker, { props: { messages: labels, maxRecent: 3 } });
         const user = userEvent.setup();
         const radios = within(palette()).getAllByRole("radio") as HTMLInputElement[];
         for (const i of [10, 11, 12, 13]) await user.click(radios[i]);
@@ -93,7 +95,7 @@ describe("ColorPicker", () => {
     });
 
     test("ArrowDown and ArrowUp move a whole row; Left and Right stay the browser's", async () => {
-        render(ColorPicker, { props: { labels } });
+        render(ColorPicker, { props: { messages: labels } });
         const radios = within(palette()).getAllByRole("radio") as HTMLInputElement[];
         radios[3].focus();
         await fireEvent.keyDown(radios[3], { key: "ArrowDown" });
@@ -107,7 +109,7 @@ describe("ColorPicker", () => {
     });
 
     test("Transparent chooses transparent and says so with aria-pressed", async () => {
-        const { container } = render(ColorPicker, { props: { labels } });
+        const { container } = render(ColorPicker, { props: { messages: labels } });
         const button = screen.getByRole("button", { name: "Transparent" });
         expect(button.getAttribute("aria-pressed")).toBe("false");
         await userEvent.setup().click(button);
@@ -121,7 +123,7 @@ describe("ColorPicker", () => {
 
     test("a hex value is entered on Enter; a wrong one is marked invalid and changes nothing", async () => {
         const onchange = vi.fn();
-        render(ColorPicker, { props: { labels, onchange } });
+        render(ColorPicker, { props: { messages: labels, onchange } });
         const user = userEvent.setup();
         const hex = screen.getByLabelText("Hex") as HTMLInputElement;
         await user.type(hex, "#zz{Enter}");
@@ -137,7 +139,7 @@ describe("ColorPicker", () => {
 
     test("a CSS colour name is entered, offered from a datalist of all 148", async () => {
         const onchange = vi.fn();
-        render(ColorPicker, { props: { labels, onchange } });
+        render(ColorPicker, { props: { messages: labels, onchange } });
         const field = screen.getByLabelText("Colour name") as HTMLInputElement;
         const list = document.getElementById(field.getAttribute("list")!)!;
         expect(list.querySelectorAll("option")).toHaveLength(148);
@@ -150,7 +152,7 @@ describe("ColorPicker", () => {
         within(screen.getByRole("group", { name: group })).getByLabelText(name) as HTMLInputElement;
 
     test("the entry area has HSL, HSB, RGB and CMYK groups, each showing the current value", () => {
-        render(ColorPicker, { props: { labels, value: "#ff0000" } });
+        render(ColorPicker, { props: { messages: labels, value: "#ff0000" } });
         expect([
             field("HSL", "Hue").value,
             field("HSL", "Saturation").value,
@@ -176,7 +178,7 @@ describe("ColorPicker", () => {
 
     test("each colour model's fields change the value", async () => {
         const onchange = vi.fn();
-        render(ColorPicker, { props: { labels, value: "#ff0000", onchange } });
+        render(ColorPicker, { props: { messages: labels, value: "#ff0000", onchange } });
         await fireEvent.change(field("HSL", "Hue"), { target: { value: "120" } });
         expect(onchange).toHaveBeenLastCalledWith("#00ff00");
         await fireEvent.change(field("HSB", "Brightness"), { target: { value: "50" } });
@@ -189,7 +191,7 @@ describe("ColorPicker", () => {
 
     test("with a name, a hidden input carries the value for the form", async () => {
         const { container } = render(ColorPicker, {
-            props: { labels, name: "colour", value: "#ff0000" },
+            props: { messages: labels, name: "colour", value: "#ff0000" },
         });
         const hidden = container.querySelector("input[type=hidden]") as HTMLInputElement;
         expect(hidden.name).toBe("colour");
@@ -197,7 +199,7 @@ describe("ColorPicker", () => {
     });
 
     test("disabled disables every control", () => {
-        render(ColorPicker, { props: { labels, disabled: true } });
+        render(ColorPicker, { props: { messages: labels, disabled: true } });
         expect(
             (screen.getByRole("button", { name: "Transparent" }) as HTMLButtonElement).disabled,
         ).toBe(true);
@@ -207,7 +209,7 @@ describe("ColorPicker", () => {
 
     test("passes other attributes to the root and adds the consumer's class", () => {
         const { container } = render(ColorPicker, {
-            props: { labels, class: "mine", "data-testid": "cp" },
+            props: { messages: labels, class: "mine", "data-testid": "cp" },
         });
         const root = container.querySelector(".color-picker")!;
         expect(root.classList.contains("mine")).toBe(true);

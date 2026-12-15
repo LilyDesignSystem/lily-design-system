@@ -10,14 +10,14 @@
     import type {
         CalendarEvent,
         CalendarEventField,
-        CalendarViewLabels,
+        CalendarViewMessages,
     } from "./CalendarView.svelte";
 
     let {
         view = "week",
         anchorDate = "2026-01-06",
         events,
-        labels,
+        messages: labels,
         onEventClick,
         selectedDate,
         minDate,
@@ -29,7 +29,7 @@
         view?: "day" | "week" | "four-week" | "month";
         anchorDate?: string;
         events: CalendarEvent[];
-        labels?: CalendarViewLabels;
+        messages?: CalendarViewMessages;
         onEventClick?: (e: CalendarEvent) => void;
         selectedDate?: string;
         minDate?: string;
@@ -45,7 +45,7 @@
     {view}
     {anchorDate}
     {events}
-    {labels}
+    messages={labels}
     {onEventClick}
     {selectedDate}
     {minDate}

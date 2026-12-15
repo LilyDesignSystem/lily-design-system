@@ -25,11 +25,11 @@ with a popup: put it in a `popover` or `dialog` if you want one.
 ## Public surface
 
 Default export `ColorPicker`; named `ColorPicker` and the colour functions in `colors.ts`; types `Props`,
-`Labels`, `Rgb`, `Hsl`, `Hsb`, `Cmyk`. Required prop: `labels`.
+`Messages`, `Rgb`, `Hsl`, `Hsb`, `Cmyk`. Required prop: `messages`.
 
 ## Rules worth knowing
 
-- No English: every word is in `labels`; a swatch's default name is its CSS keyword or hex value, and `colorLabel` replaces it.
+- No English: every word is in `messages`; a swatch's default name is its CSS keyword or hex value, and `colorLabel` replaces it.
 - Swatches are native radios with `data-color` and `--color-picker-swatch`; Up and Down move a palette row.
 - `value` is lowercase `#rrggbb`, `transparent` or empty.
 - This package is canonical: the seven ports follow it, not the other way round. Edit the colour model in `shared/colors.ts`.
