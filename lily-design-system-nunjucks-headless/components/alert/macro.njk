@@ -19,6 +19,9 @@
                          "none" keeps the role and renders no aria-live (P85-T5).
     atomic      boolean  aria-atomic; default true.
     label       string   Accessible name (aria-label).
+    heading     string   Heading text, rendered as <p><strong>.
+    headingLevel number  1 to 6: render the heading as <h1>…<h6 class="alert-heading"> (P85-T7).
+    actionsHtml string   Raw HTML for actions after the message, in <div class="alert-actions"> (P85-T7).
     id          string   Element id.
     classes     string   Consumer-provided extra CSS classes.
     attributes  object   Extra HTML attributes as key/value pairs.
@@ -38,9 +41,14 @@
   {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
+  {%- if params.heading -%}
+    {%- if params.headingLevel in [1, 2, 3, 4, 5, 6] -%}<h{{ params.headingLevel }} class="alert-heading">{{ params.heading }}</h{{ params.headingLevel }}>
+    {%- else -%}<p><strong>{{ params.heading }}</strong></p>{%- endif -%}
+  {%- endif -%}
   {%- if params.html -%}{{ params.html | safe }}
   {%- elif params.text -%}{{ params.text }}
   {%- elif caller -%}{{ caller() }}
   {%- endif -%}
+  {%- if params.actionsHtml -%}<div class="alert-actions">{{ params.actionsHtml | safe }}</div>{%- endif -%}
 </div>
 {%- endmacro -%}

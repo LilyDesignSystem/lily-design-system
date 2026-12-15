@@ -54,7 +54,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Do not use heading elements (h1-h6); use <p><strong> for the heading
+//   - <p><strong> for the heading by default; a heading element only when headingLevel asks for one (P85-T7)
 //   - The live prop overrides the default; omit it to use role-based defaults
 //   - data-type is for styling hooks, not semantics
 //
@@ -63,7 +63,7 @@
 //   - WAI-ARIA alert role: https://www.w3.org/TR/wai-aria-1.2/#alert
 //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
-import type { JSX } from "@solidjs/web";
+import { Dynamic, type JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -73,6 +73,10 @@ export interface AlertProps {
     type?: "info" | "success" | "warning" | "error";
     /** Optional heading text for the alert */
     heading?: string;
+    /** Render the heading as <h1>…<h6 class="alert-heading"> (tasks.md P85-T7); without it, <p><strong>. */
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** Actions after the message, such as a retry button, in <div class="alert-actions"> (tasks.md P85-T7). */
+    actions?: JSX.Element;
     /** ARIA role: "alert" for assertive, "status" for polite */
     role?: "alert" | "status";
     /** ARIA live region politeness override */
@@ -89,7 +93,18 @@ export default function Alert(props: AlertProps) {
         { class: "" as const, atomic: true, type: "info" as const, role: "alert" as const },
         props,
     );
-    const restProps = omit(p, "class", "atomic", "type", "heading", "role", "live", "children");
+    const restProps = omit(
+        p,
+        "class",
+        "atomic",
+        "type",
+        "heading",
+        "headingLevel",
+        "actions",
+        "role",
+        "live",
+        "children",
+    );
     // null keeps the role and leaves aria-live out, so a modal manager can hide the region (tasks.md P85-T5).
     const ariaLive = () =>
         p.live === null ? undefined : (p.live ?? (p.role === "alert" ? "assertive" : "polite"));
@@ -103,14 +118,21 @@ export default function Alert(props: AlertProps) {
             data-type={attr(p.type)}
             {...restProps}
         >
-            {p.heading && (
-                <>
+            {p.heading &&
+                (p.headingLevel ? (
+                    <Dynamic
+                        component={`h${p.headingLevel}`}
+                        class="alert-heading"
+                    >
+                        {p.heading}
+                    </Dynamic>
+                ) : (
                     <p>
                         <strong>{p.heading}</strong>
                     </p>
-                </>
-            )}
+                ))}
             {p.children}
+            {p.actions && <div class="alert-actions">{p.actions}</div>}
         </div>
     );
 }

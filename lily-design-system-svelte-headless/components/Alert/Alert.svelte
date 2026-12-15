@@ -13,7 +13,10 @@
     //   className — string, optional. CSS class name.
     //   type     — "info" | "success" | "warning" | "error", default "info".
     //              Severity type exposed as data-type attribute.
-    //   heading  — string, optional. Heading text rendered as <p><strong>.
+    //   heading  — string, optional. Heading text rendered as <p><strong>, or as a real heading with headingLevel.
+    //   headingLevel — 1 to 6, optional. Renders the heading as <h1>…<h6 class="alert-heading">, for a first-load panel
+    //              that needs a page heading (tasks.md P85-T7).
+    //   actions  — Snippet, optional. Actions after the message, such as a retry button, in <div class="alert-actions">.
     //   role     — "alert" | "status", default "alert". ARIA role:
     //              "alert" for assertive (immediate), "status" for polite.
     //   live     — "assertive" | "polite" | "off", optional. Overrides the
@@ -55,7 +58,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Do not use heading elements (h1-h6); use <p><strong> for the heading
+    //   - <p><strong> for the heading by default; a heading element only when headingLevel asks for one
     //   - The live prop overrides the default; omit it to use role-based defaults
     //   - data-type is for styling hooks, not semantics
     //
@@ -73,6 +76,8 @@
         role = "alert",
         live = undefined,
         atomic = true,
+        headingLevel = undefined,
+        actions = undefined,
         children,
         ...restProps
     }: {
@@ -86,6 +91,10 @@
         live?: "assertive" | "polite" | "off" | null;
         /** aria-atomic: true (default) reads the whole region on a change; false reads only what changed. */
         atomic?: boolean;
+        /** Render the heading as <h1>…<h6 class="alert-heading"> (tasks.md P85-T7); without it, <p><strong>. */
+        headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+        /** Actions after the message, such as a retry button, in <div class="alert-actions"> (tasks.md P85-T7). */
+        actions?: Snippet;
         /** The alert content */
         children: Snippet;
         [key: string]: unknown;
@@ -109,5 +118,12 @@
     data-type={type}
     {...restProps}
 >
-    {#if heading}<p><strong>{heading}</strong></p>{/if}{@render children?.()}
+    {#if heading}{#if headingLevel}<svelte:element
+                this={`h${headingLevel}`}
+                class="alert-heading">{heading}</svelte:element
+            >{:else}<p>
+                <strong>{heading}</strong>
+            </p>{/if}{/if}{@render children?.()}{#if actions}<div class="alert-actions">
+            {@render actions()}
+        </div>{/if}
 </div>

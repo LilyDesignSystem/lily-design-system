@@ -8,7 +8,9 @@
 // Attributes:
 //   type — "info" | "success" | "warning" | "error", default "info".
 //     Exposed as data-type.
-//   heading — optional; rendered in <p><strong>.
+//   heading — optional; rendered in <p><strong>, or in <h1>…<h6 class="alert-heading"> with heading-level.
+//   heading-level — "1" to "6", optional (tasks.md P85-T7). Actions after the message are the consumer's own
+//     <div class="alert-actions">, the class the other catalogs render.
 //   role — "alert" | "status", default "alert".
 //   live — "assertive" | "polite" | "off"; overrides the role-derived
 //     default (assertive for alert, polite for status).
@@ -21,10 +23,10 @@ import { LiveElement, applyLiveRegion } from "../lib/live-element.js";
 
 // A change to type, heading, live or class is shown (tasks.md P50-T28); the content is the consumer's children.
 export class Alert extends LiveElement {
-    #heading: HTMLParagraphElement | null = null;
+    #heading: HTMLElement | null = null;
 
     static get observedAttributes(): string[] {
-        return ["atomic", "type", "heading", "live", "class"];
+        return ["atomic", "type", "heading", "heading-level", "live", "class"];
     }
 
     protected update(): void {
@@ -40,11 +42,16 @@ export class Alert extends LiveElement {
             this.#heading = null;
             return;
         }
-        if (!this.#heading) {
-            this.#heading = document.createElement("p");
-            this.#heading.append(document.createElement("strong"));
-            this.insertBefore(this.#heading, this.firstChild);
+        const level = this.getAttribute("heading-level");
+        const tag = level && /^[1-6]$/.test(level) ? `h${level}` : "p";
+        if (this.#heading?.localName !== tag) {
+            const next = document.createElement(tag);
+            if (tag === "p") next.append(document.createElement("strong"));
+            else next.className = "alert-heading";
+            if (this.#heading) this.#heading.replaceWith(next);
+            else this.insertBefore(next, this.firstChild);
+            this.#heading = next;
         }
-        this.#heading.firstElementChild!.textContent = heading;
+        (tag === "p" ? this.#heading.firstElementChild! : this.#heading).textContent = heading;
     }
 }

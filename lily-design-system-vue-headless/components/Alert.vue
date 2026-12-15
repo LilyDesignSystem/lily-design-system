@@ -55,7 +55,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Do not use heading elements (h1-h6); use <p><strong> for the heading
+//   - <p><strong> for the heading by default; a heading element only when headingLevel asks for one (P85-T7)
 //   - The live prop overrides the default; omit it to use role-based defaults
 //   - data-type is for styling hooks, not semantics
 //
@@ -72,6 +72,8 @@ const props = withDefaults(
         type?: "info" | "success" | "warning" | "error";
         /** Optional heading text for the alert */
         heading?: string;
+        /** Render the heading as <h1>…<h6 class="alert-heading"> (tasks.md P85-T7); without it, <p><strong>. */
+        headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
         /** ARIA role: "alert" for assertive, "status" for polite */
         role?: "alert" | "status";
         /** ARIA live region politeness override */
@@ -83,6 +85,7 @@ const props = withDefaults(
         atomic: true,
         type: "info",
         heading: undefined,
+        headingLevel: undefined,
         role: "alert",
         live: undefined,
     },
@@ -105,9 +108,22 @@ const ariaLive = computed(() =>
         :aria-atomic="atomic ? 'true' : 'false'"
         :data-type="type"
     >
-        <p v-if="heading">
+        <component
+            :is="`h${headingLevel}`"
+            v-if="heading && headingLevel"
+            class="alert-heading"
+            >{{ heading }}</component
+        >
+        <p v-else-if="heading">
             <strong>{{ heading }}</strong>
         </p>
         <slot />
+        <!-- The actions slot (tasks.md P85-T7): a retry button after the message. -->
+        <div
+            v-if="$slots.actions"
+            class="alert-actions"
+        >
+            <slot name="actions" />
+        </div>
     </div>
 </template>

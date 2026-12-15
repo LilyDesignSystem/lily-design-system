@@ -4501,6 +4501,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       mount and counts the input's `labels`, so a `<label for>` is a name. A test in each catalog.
 - [ ] P85-T7 Alert heading level and actions [21]; Collapsible summary snippet [27]; Expander mounted
       `aria-controls` and focus option [9]. All catalogs.
+      Alert done 2026-12-15: `headingLevel` and `actions` (`alert-heading`, `alert-actions`) in the eight catalogs that
+      render it; HTML and Alpine document the classes. Collapsible and Expander remain.
 - [ ] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
 - [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
       fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.

@@ -58,4 +58,35 @@ describe("alert", () => {
         expect(html).not.toContain("<script");
         expect(html).not.toContain("style=");
     });
+
+    // tasks.md P85-T7: a real heading on request, and actions after the message.
+    it("renders headingLevel as a heading with the alert-heading class", () => {
+        const { document } = render("alert", {
+            heading: "Could not load",
+            headingLevel: 2,
+            text: "Try again.",
+        });
+        expect(document.querySelector("h2.alert-heading").textContent).toBe("Could not load");
+        expect(document.querySelector("strong")).toBeNull();
+    });
+
+    it("keeps <p><strong> without a valid headingLevel", () => {
+        const { document } = render("alert", {
+            heading: "Saved",
+            headingLevel: "1><script>",
+            text: "Done.",
+        });
+        expect(document.querySelector("p > strong").textContent).toBe("Saved");
+        expect(document.querySelector("script, h1")).toBeNull();
+    });
+
+    it("renders actionsHtml after the message in alert-actions", () => {
+        const { document } = render("alert", {
+            text: "Refresh.",
+            actionsHtml: '<button type="button">Retry</button>',
+        });
+        const last = document.querySelector(".alert").lastElementChild;
+        expect(last.className).toBe("alert-actions");
+        expect(last.querySelector("button").textContent).toBe("Retry");
+    });
 });

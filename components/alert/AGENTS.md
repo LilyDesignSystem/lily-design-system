@@ -17,7 +17,8 @@
 - Supports `role="status"` with `aria-live="polite"` for less urgent messages
 - `aria-atomic="true"` ensures the entire alert is re-read when content changes
 - `data-type` attribute exposes severity type for CSS styling by consumers
-- Heading rendered as `<p><strong>` for semantic emphasis without assuming heading level
+- Heading rendered as `<p><strong>` for semantic emphasis without assuming heading level, or as `<h1>`…`<h6 class="alert-heading">` when `headingLevel` asks for one (a first-load panel that is the page's heading; tasks.md P85-T7)
+- Actions, such as a retry button, follow the message in `<div class="alert-actions">`; the consumer's CSS wraps them under the message on a small screen
 - The `live` prop can override the default aria-live value derived from the role
 
 ## ARIA
@@ -34,6 +35,8 @@
 
 - `type`: "info" | "success" | "warning" | "error" (default: "info") -- severity type
 - `heading`: string (optional) -- heading text for the alert
+- `headingLevel`: 1 to 6 (optional) -- render the heading as that heading element with class `alert-heading`; without it, `<p><strong>` (`heading-level` in Web Components, `HeadingLevel` in Blazor; in HTML and Alpine write the heading yourself)
+- `actions`: slot (optional) -- actions after the message, in `<div class="alert-actions">` (`Actions` in Blazor, `actionsHtml` in Nunjucks, content marked `actions` with `hasActions` in Angular; in Web Components, HTML and Alpine write the `alert-actions` element yourself)
 - `role`: "alert" | "status" (default: "alert") -- ARIA role
 - `live`: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness. `null` (`"none"` in Web Components, Blazor and Nunjucks; leave `aria-live` out in HTML and Alpine.js) keeps the role and renders no `aria-live`, so a modal manager can hide the region (tasks.md P85-T5). An empty alert has no text at all, not even whitespace, so a note added later is announced.
 - `atomic`: boolean (default: `true`) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed

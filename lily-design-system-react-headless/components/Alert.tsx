@@ -54,7 +54,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Do not use heading elements (h1-h6); use <p><strong> for the heading
+//   - <p><strong> for the heading by default; a heading element only when headingLevel asks for one (P85-T7)
 //   - The live prop overrides the default; omit it to use role-based defaults
 //   - data-type is for styling hooks, not semantics
 //
@@ -71,6 +71,10 @@ export interface AlertProps {
     type?: "info" | "success" | "warning" | "error";
     /** Optional heading text for the alert */
     heading?: string;
+    /** Render the heading as <h1>…<h6 class="alert-heading"> (tasks.md P85-T7); without it, <p><strong>. */
+    headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+    /** Actions after the message, such as a retry button, in <div class="alert-actions"> (tasks.md P85-T7). */
+    actions?: React.ReactNode;
     /** ARIA role: "alert" for assertive, "status" for polite */
     role?: "alert" | "status";
     /** ARIA live region politeness override */
@@ -89,6 +93,8 @@ export default function Alert({
     role = "alert",
     live = undefined,
     atomic = true,
+    headingLevel = undefined,
+    actions = undefined,
     children,
     ...restProps
 }: AlertProps) {
@@ -105,14 +111,16 @@ export default function Alert({
             data-type={type}
             {...restProps}
         >
-            {heading && (
-                <>
+            {heading &&
+                (headingLevel ? (
+                    React.createElement(`h${headingLevel}`, { className: "alert-heading" }, heading)
+                ) : (
                     <p>
                         <strong>{heading}</strong>
                     </p>
-                </>
-            )}
+                ))}
             {children}
+            {actions && <div className="alert-actions">{actions}</div>}
         </div>
     );
 }

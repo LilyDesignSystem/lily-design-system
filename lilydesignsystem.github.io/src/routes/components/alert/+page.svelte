@@ -95,6 +95,8 @@
     <ul>
       <li><code>type</code>: "info" | "success" | "warning" | "error" (default: "info") -- severity type</li>
       <li><code>heading</code>: string (optional) -- heading text for the alert</li>
+      <li><code>headingLevel</code>: 1 to 6 (optional) -- render the heading as that heading element with class <code>alert-heading</code>; without it, <code>&lt;p&gt;&lt;strong&gt;</code> (<code>heading-level</code> in Web Components, <code>HeadingLevel</code> in Blazor; in HTML and Alpine write the heading yourself)</li>
+      <li><code>actions</code>: slot (optional) -- actions after the message, in <code>&lt;div class="alert-actions"&gt;</code> (<code>Actions</code> in Blazor, <code>actionsHtml</code> in Nunjucks, content marked <code>actions</code> with <code>hasActions</code> in Angular; in Web Components, HTML and Alpine write the <code>alert-actions</code> element yourself)</li>
       <li><code>role</code>: "alert" | "status" (default: "alert") -- ARIA role</li>
       <li><code>live</code>: "assertive" | "polite" | "off" (optional) -- override for aria-live politeness. <code>null</code> (<code>"none"</code> in Web Components, Blazor and Nunjucks; leave <code>aria-live</code> out in HTML and Alpine.js) keeps the role and renders no <code>aria-live</code>, so a modal manager can hide the region (tasks.md P85-T5). An empty alert has no text at all, not even whitespace, so a note added later is announced.</li>
       <li><code>atomic</code>: boolean (default: <code>true</code>) -- the live region's <code>aria-atomic</code>: <code>true</code> reads the whole region when it changes, <code>false</code> only the part that changed</li>
