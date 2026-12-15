@@ -584,3 +584,10 @@ recordconfirm
 recordinvalid
 requestclose
 oncommit
+Canslo
+Clinigol
+Golygu
+Gwall
+Gwneud
+Sefydliadau
+Teulu

@@ -12,14 +12,26 @@
     //   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `actions` is given.
     //   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
     //     buttons are aria-disabled, not disabled), and sets aria-busy.
-    //   onconfirm — (result: { kind: "done"; patch; base }) => void. After a valid confirmation. An unchanged edit
-    //     has an empty patch: stage nothing.
-    //   oninvalid — (result: { kind: "invalid"; first; errors }) => void. After an invalid one; focus is already on
-    //     the first invalid control.
+    //   onconfirm — (result: { kind: "done"; patch; base; intent? }) => void. After a valid confirmation. An
+    //     unchanged edit has an empty patch: stage nothing. `intent` is what the actions snippet passed to
+    //     confirm(intent) for a secondary action; Enter and the default button confirm with none.
+    //   oninvalid — (result: { kind: "invalid"; first; errors; intent? }) => void. After an invalid one; focus is
+    //     already on the first invalid control.
     //   oncancel — () => void. After Cancel; the draft is back to its opening values.
-    //   custom — Snippet<[RecordEditorCustomField<K>]>. Renders `custom` and `list` fields (tags, an outline).
-    //   actions — Snippet<[RecordEditorActions]>. Replaces the two default buttons.
-    //   children — Snippet. Content after the fields, before the actions.
+    //   custom — Snippet<[RecordEditorCustomField<K>]>. Renders `custom` and `list` fields (tags, an outline). An
+    //     `ownLabel` field's snippet also draws its label, hint and error, with the ids it is given.
+    //   adjacent — Snippet<[RecordEditorCustomField<K>]>. Drawn after each field's control (a Today button beside a
+    //     date, a swatch beside a choice); return nothing for fields that need none.
+    //   errorPrefix — string. Put before each error in its own span, `record-editor-error-prefix`, which the
+    //     consumer's CSS can hide visually ("Error:", "Gwall:"); the error keeps its link to the control.
+    //   actions — Snippet<[RecordEditorActions]>. Replaces the two default buttons. Pinned outside the fields.
+    //   children — Snippet. Content after the fields, inside `record-editor-fields`.
+    //
+    // The fields (and children) are in `<div class="record-editor-fields">`, the actions after it, so the consumer's
+    // CSS can scroll the fields under a pinned footer inside the form.
+    //
+    // Methods: focusField(key), focusFirst(), reject(errors) (shows a refused write's errors from draft.reject and
+    // focuses the first, in field order).
     //   class, ...restProps — onto the <form>.
     //
     // Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form
@@ -33,11 +45,13 @@
     import {
         itemsOf,
         valueOf,
+        resolveAttributes,
         type RecordDraft,
-        type RecordDraftResult,
         type RecordDraftSnapshot,
         type RecordEditorActions,
         type RecordEditorCustomField,
+        type RecordEditorDone,
+        type RecordEditorInvalid,
         type RecordField,
     } from "./record-draft.js";
 
@@ -51,6 +65,8 @@
         oninvalid = undefined,
         oncancel = undefined,
         custom = undefined,
+        adjacent = undefined,
+        errorPrefix = undefined,
         actions = undefined,
         children = undefined,
         class: className = "",
@@ -61,10 +77,12 @@
         confirmLabel?: string;
         cancelLabel?: string;
         busy?: boolean;
-        onconfirm?: (result: Extract<RecordDraftResult<K>, { kind: "done" }>) => void;
-        oninvalid?: (result: Extract<RecordDraftResult<K>, { kind: "invalid" }>) => void;
+        onconfirm?: (result: RecordEditorDone<K>) => void;
+        oninvalid?: (result: RecordEditorInvalid<K>) => void;
         oncancel?: () => void;
         custom?: Snippet<[RecordEditorCustomField<K>]>;
+        adjacent?: Snippet<[RecordEditorCustomField<K>]>;
+        errorPrefix?: string;
         actions?: Snippet<[RecordEditorActions]>;
         children?: Snippet;
         class?: string;
@@ -111,6 +129,31 @@
             .join(" ") || undefined;
     const listed = (field: RecordField<K>, value: string) =>
         value === "" || (field.options ?? []).some((option) => option.value === value);
+    const customField = (field: RecordField<K>): RecordEditorCustomField<K> => ({
+        field,
+        value: snap.draft[field.key],
+        change: (next: string) => draft.change(field.key, next),
+        id: idOf(field.key),
+        describedBy: describedBy(field),
+        invalid: Boolean(snap.errors[field.key]),
+        error: snap.errors[field.key],
+        label: field.label,
+        hint: field.hint,
+        hintId: `${idOf(field.key)}-hint`,
+        errorId: `${idOf(field.key)}-error`,
+        errorPrefix,
+    });
+
+    // An attribute given as a function is read again when its control takes focus: a date's `max` left open over
+    // midnight becomes the new today before the person picks.
+    function refreshAttributes(element: HTMLElement, field: RecordField<K>) {
+        for (const [name, value] of Object.entries(field.attributes ?? {})) {
+            if (typeof value !== "function") continue;
+            const next = value();
+            if (next === false) element.removeAttribute(name);
+            else element.setAttribute(name, next === true ? "" : String(next));
+        }
+    }
 
     /** Moves focus to a field's control (the first checkbox of a set). */
     export async function focusField(key: K) {
@@ -124,8 +167,17 @@
         if (first) void focusField(first.key);
     }
 
-    function confirm() {
+    /** Shows a refused write's errors (draft.reject) and focuses the first; returns its key. */
+    export function reject(errors: Partial<Record<K, string>>): K | undefined {
+        const first = draft.reject(errors);
+        if (first !== undefined) void focusField(first);
+        return first;
+    }
+
+    function confirm(intent?: string) {
         if (busy) return;
+        // Passed straight to onclick, confirm receives the click event: that is no intent.
+        if (typeof intent !== "string") intent = undefined;
         const badInput: K[] = [];
         for (const field of draft.fields) {
             if (field.kind !== "date") continue;
@@ -135,9 +187,9 @@
         const result = draft.confirm({ badInput });
         if (result.kind === "invalid") {
             void focusField(result.first);
-            oninvalid?.(result);
+            oninvalid?.(intent === undefined ? result : { ...result, intent });
         } else {
-            onconfirm?.(result);
+            onconfirm?.(intent === undefined ? result : { ...result, intent });
         }
     }
 
@@ -147,6 +199,7 @@
         oncancel?.();
     }
 
+    // Enter and the default button are the primary action: no intent. A secondary action calls confirm(intent).
     function onsubmit(event: SubmitEvent) {
         event.preventDefault();
         confirm();
@@ -175,156 +228,167 @@
     {onsubmit}
     {...restProps}
 >
-    {#each draft.fields as field (field.key)}
-        {@const id = idOf(field.key)}
-        {@const value = snap.draft[field.key]}
-        {@const error = snap.errors[field.key]}
-        {#if field.kind === "set"}
-            <fieldset
-                class="record-editor-field"
-                data-key={field.key}
-                data-kind={field.kind}
-                data-invalid={error ? "" : undefined}
-                aria-describedby={describedBy(field)}
-            >
-                <legend class="record-editor-label">{field.label}</legend>
-                {#if field.hint}<p
-                        class="record-editor-hint"
-                        id={`${id}-hint`}
-                    >
-                        {field.hint}
-                    </p>{/if}
-                {#if error}<p
-                        class="record-editor-error"
-                        id={`${id}-error`}
-                    >
-                        {error}
-                    </p>{/if}
-                {#each field.options ?? [] as option, index (option.value)}
-                    <label class="record-editor-option">
-                        <input
-                            type="checkbox"
-                            id={index === 0 ? id : undefined}
-                            value={option.value}
-                            checked={itemsOf(value).includes(option.value)}
-                            disabled={option.disabled}
-                            onchange={(event) =>
-                                toggle(field, option.value, event.currentTarget.checked)}
-                        />
-                        {option.label}
-                    </label>
-                {/each}
-            </fieldset>
-        {:else}
-            <div
-                class="record-editor-field"
-                data-key={field.key}
-                data-kind={field.kind}
-                data-invalid={error ? "" : undefined}
-            >
-                {#if field.kind === "fixed"}
-                    <span
-                        class="record-editor-label"
-                        id={`${id}-label`}>{field.label}</span
-                    >
-                    <span
-                        class="record-editor-fixed"
-                        {id}
-                        aria-labelledby={`${id}-label ${id}`}>{value}</span
-                    >
+    {#snippet errorText(id: string, error: string)}
+        <p
+            class="record-editor-error"
+            id={`${id}-error`}
+        >
+            {#if errorPrefix}<span class="record-editor-error-prefix">{errorPrefix}</span
+                >{" "}{/if}{error}
+        </p>
+    {/snippet}
+    <div class="record-editor-fields">
+        {#each draft.fields as field (field.key)}
+            {@const id = idOf(field.key)}
+            {@const value = snap.draft[field.key]}
+            {@const error = snap.errors[field.key]}
+            {#if field.kind === "set"}
+                <fieldset
+                    class="record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                    data-invalid={error ? "" : undefined}
+                    aria-describedby={describedBy(field)}
+                >
+                    <legend class="record-editor-label">{field.label}</legend>
                     {#if field.hint}<p
                             class="record-editor-hint"
                             id={`${id}-hint`}
                         >
                             {field.hint}
                         </p>{/if}
-                {:else}
-                    <label
-                        class="record-editor-label"
-                        for={id}>{field.label}</label
-                    >
-                    {#if field.hint}<p
-                            class="record-editor-hint"
-                            id={`${id}-hint`}
+                    {#if error}{@render errorText(id, error)}{/if}
+                    {#each field.options ?? [] as option, index (option.value)}
+                        <label
+                            class="record-editor-option"
+                            lang={option.lang}
                         >
-                            {field.hint}
-                        </p>{/if}
-                    {#if error}<p
-                            class="record-editor-error"
-                            id={`${id}-error`}
+                            <input
+                                type="checkbox"
+                                id={index === 0 ? id : undefined}
+                                value={option.value}
+                                checked={itemsOf(value).includes(option.value)}
+                                disabled={option.disabled}
+                                onchange={(event) =>
+                                    toggle(field, option.value, event.currentTarget.checked)}
+                            />
+                            {option.label}
+                        </label>
+                    {/each}
+                    {@render adjacent?.(customField(field))}
+                </fieldset>
+            {:else}
+                <div
+                    class="record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                    data-invalid={error ? "" : undefined}
+                >
+                    {#if field.kind === "fixed"}
+                        <span
+                            class="record-editor-label"
+                            id={`${id}-label`}>{field.label}</span
                         >
-                            {error}
-                        </p>{/if}
-                    {#if field.kind === "text"}
-                        <input
-                            class="record-editor-input"
-                            type="text"
+                        <span
+                            class="record-editor-fixed"
                             {id}
-                            {value}
-                            aria-describedby={describedBy(field)}
-                            aria-invalid={error ? "true" : undefined}
-                            oninput={(event) => draft.change(field.key, event.currentTarget.value)}
-                            {...field.attributes}
-                        />
-                    {:else if field.kind === "paragraph"}
-                        <textarea
-                            class="record-editor-textarea"
-                            {id}
-                            {value}
-                            aria-describedby={describedBy(field)}
-                            aria-invalid={error ? "true" : undefined}
-                            oninput={(event) => draft.change(field.key, event.currentTarget.value)}
-                            {...field.attributes}></textarea>
-                    {:else if field.kind === "date"}
-                        <input
-                            class="record-editor-input"
-                            type="date"
-                            {id}
-                            {value}
-                            aria-describedby={describedBy(field)}
-                            aria-invalid={error ? "true" : undefined}
-                            oninput={(event) => draft.change(field.key, event.currentTarget.value)}
-                            {...field.attributes}
-                        />
-                    {:else if field.kind === "choice"}
-                        <select
-                            class="record-editor-select"
-                            {id}
-                            {value}
-                            aria-describedby={describedBy(field)}
-                            aria-invalid={error ? "true" : undefined}
-                            onchange={(event) => draft.change(field.key, event.currentTarget.value)}
-                            {...field.attributes}
+                            aria-labelledby={`${id}-label ${id}`}>{value}</span
                         >
-                            {#if !listed(field, value)}
-                                <option
-                                    {value}
-                                    data-unlisted="">{field.unlistedLabel?.(value) ?? value}</option
-                                >
-                            {/if}
-                            {#each field.options ?? [] as option (option.value)}
-                                <option
-                                    value={option.value}
-                                    disabled={option.disabled}>{option.label}</option
-                                >
-                            {/each}
-                        </select>
-                    {:else if custom}
-                        {@render custom({
-                            field,
-                            value,
-                            change: (next: string) => draft.change(field.key, next),
-                            id,
-                            describedBy: describedBy(field),
-                            invalid: Boolean(error),
-                            error,
-                        })}
+                        {#if field.hint}<p
+                                class="record-editor-hint"
+                                id={`${id}-hint`}
+                            >
+                                {field.hint}
+                            </p>{/if}
+                    {:else if field.ownLabel && custom}
+                        {@render custom(customField(field))}
+                        {@render adjacent?.(customField(field))}
+                    {:else}
+                        <label
+                            class="record-editor-label"
+                            for={id}>{field.label}</label
+                        >
+                        {#if field.hint}<p
+                                class="record-editor-hint"
+                                id={`${id}-hint`}
+                            >
+                                {field.hint}
+                            </p>{/if}
+                        {#if error}{@render errorText(id, error)}{/if}
+                        {#if field.kind === "text"}
+                            <input
+                                class="record-editor-input"
+                                type="text"
+                                {id}
+                                {value}
+                                aria-describedby={describedBy(field)}
+                                aria-invalid={error ? "true" : undefined}
+                                oninput={(event) =>
+                                    draft.change(field.key, event.currentTarget.value)}
+                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                                {...resolveAttributes(field.attributes)}
+                            />
+                        {:else if field.kind === "paragraph"}
+                            <textarea
+                                class="record-editor-textarea"
+                                {id}
+                                {value}
+                                aria-describedby={describedBy(field)}
+                                aria-invalid={error ? "true" : undefined}
+                                oninput={(event) =>
+                                    draft.change(field.key, event.currentTarget.value)}
+                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                                {...resolveAttributes(field.attributes)}></textarea>
+                        {:else if field.kind === "date"}
+                            <input
+                                class="record-editor-input"
+                                type="date"
+                                {id}
+                                {value}
+                                aria-describedby={describedBy(field)}
+                                aria-invalid={error ? "true" : undefined}
+                                oninput={(event) =>
+                                    draft.change(field.key, event.currentTarget.value)}
+                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                                {...resolveAttributes(field.attributes)}
+                            />
+                        {:else if field.kind === "choice"}
+                            <select
+                                class="record-editor-select"
+                                {id}
+                                {value}
+                                aria-describedby={describedBy(field)}
+                                aria-invalid={error ? "true" : undefined}
+                                onchange={(event) =>
+                                    draft.change(field.key, event.currentTarget.value)}
+                                onfocus={(event) => refreshAttributes(event.currentTarget, field)}
+                                {...resolveAttributes(field.attributes)}
+                            >
+                                {#if !listed(field, value)}
+                                    <option
+                                        {value}
+                                        data-unlisted=""
+                                        >{field.unlistedLabel?.(value) ?? value}</option
+                                    >
+                                {/if}
+                                {#each field.options ?? [] as option (option.value)}
+                                    <option
+                                        value={option.value}
+                                        disabled={option.disabled}
+                                        lang={option.lang}>{option.label}</option
+                                    >
+                                {/each}
+                            </select>
+                        {:else if custom}
+                            {@render custom(customField(field))}
+                        {/if}
+                        {@render adjacent?.(customField(field))}
                     {/if}
-                {/if}
-            </div>
-        {/if}
-    {/each}
-    {@render children?.()}
+                </div>
+            {/if}
+        {/each}
+        {@render children?.()}
+    </div>
     {#if actions}
         {@render actions({ busy, confirm, cancel })}
     {:else}

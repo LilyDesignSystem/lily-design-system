@@ -274,7 +274,7 @@ describe("RecordEditor", () => {
             const mine = document.createElement("button");
             mine.className = "mine";
             mine.type = "button";
-            mine.addEventListener("click", actions.confirm);
+            mine.addEventListener("click", () => actions.confirm());
             return { node: mine, update: (next) => busy.push(next.busy) };
         };
         el.draft = createRecordDraft(fields, values);

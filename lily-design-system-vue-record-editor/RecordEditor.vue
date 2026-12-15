@@ -170,6 +170,11 @@ const customField = (field: RecordField<K>): RecordEditorCustomField<K> => ({
     describedBy: describedBy(field),
     invalid: Boolean(snap.value.errors[field.key]),
     error: snap.value.errors[field.key],
+    label: field.label,
+    hint: field.hint,
+    hintId: `${idOf(field.key)}-hint`,
+    errorId: `${idOf(field.key)}-error`,
+    errorPrefix: undefined,
 });
 
 const valueOfEvent = (event: Event) =>

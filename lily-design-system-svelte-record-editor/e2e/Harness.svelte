@@ -3,7 +3,9 @@
     import RecordEditorDialog from "../RecordEditorDialog.svelte";
     import { createRecordDraft, required, type RecordDraft } from "../record-draft.js";
 
-    type Key = "title" | "status";
+    type Key = "title" | "status" | "when";
+    // Not reactive state: only the editor's re-read on focus can bring a new value to the control.
+    let today = "2026-12-14";
     const fields = [
         {
             key: "title" as const,
@@ -12,6 +14,12 @@
             validate: required<Key>("Enter a title"),
         },
         { key: "status" as const, kind: "text" as const, label: "Status" },
+        {
+            key: "when" as const,
+            kind: "date" as const,
+            label: "When",
+            attributes: { max: () => today },
+        },
     ];
 
     let open = $state(false);
@@ -70,12 +78,22 @@
             confirmLabel="Done"
             cancelLabel="Cancel"
             {busy}
+            errorPrefix="Gwall:"
             onconfirm={(result) => {
                 log = [...log, `done:${JSON.stringify(result.patch)}`];
                 open = false;
             }}
             oncancel={() => requestClose("close")}
         >
+            {#snippet adjacent({ field, change })}
+                {#if field.key === "when"}
+                    <button
+                        id="today"
+                        type="button"
+                        onclick={() => change(today)}>Today</button
+                    >
+                {/if}
+            {/snippet}
             <!-- A nested widget that owns its Escape: it handles it first. -->
             <input
                 id="nested"
@@ -99,6 +117,11 @@
                 type="button"
                 onclick={() => (placement = placement === "side" ? "center" : "side")}
                 >Switch width</button
+            >
+            <button
+                id="midnight"
+                type="button"
+                onclick={() => (today = "2026-12-15")}>Midnight</button
             >
             <button
                 id="drop-opener"

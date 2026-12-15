@@ -3,7 +3,13 @@ import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
 import { flushSync } from "svelte";
 import RecordEditor from "./RecordEditor.svelte";
-import { createRecordDraft, required, type RecordDraft, type RecordField } from "./record-draft.js";
+import {
+    createRecordDraft,
+    required,
+    type RecordDraft,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft.js";
 
 // testing-library's render cannot infer the component's generic K, so the tests hand it a draft over string keys.
 const loose = <K extends string>(draft: RecordDraft<K>) => draft as unknown as RecordDraft<string>;
@@ -200,5 +206,236 @@ describe("RecordEditor", () => {
         const { container } = setup();
         expect(container.querySelector("style, [style]")).toBeNull();
         expect(container.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});
+
+describe("RecordEditor, from the Roadmaps integration (P85-T3)", () => {
+    test("the fields and children are in record-editor-fields; the actions follow it, for a pinned footer", async () => {
+        const { createRawSnippet } = await import("svelte");
+        const children = createRawSnippet(() => ({ render: () => `<p class="note">note</p>` }));
+        const { container } = setup({ children });
+        const fieldsBox = container.querySelector("form > .record-editor-fields")!;
+        expect(fieldsBox.querySelectorAll(".record-editor-field")).toHaveLength(fields.length);
+        expect(fieldsBox.querySelector(".note")).toBeTruthy();
+        expect(fieldsBox.nextElementSibling!.className).toBe("record-editor-actions");
+    });
+
+    test("a secondary action confirms with an intent; Enter and Done confirm with none", async () => {
+        const { createRawSnippet } = await import("svelte");
+        const actions = createRawSnippet((get: () => { confirm: (intent?: string) => void }) => ({
+            render: () =>
+                `<div><button type="submit">Done</button><button type="button" class="another">Add another</button></div>`,
+            setup: (node: Element) => {
+                node.querySelector<HTMLButtonElement>(".another")!.onclick = () =>
+                    get().confirm("another");
+            },
+        }));
+        const user = userEvent.setup();
+        const { container, onconfirm, oninvalid } = setup({ actions });
+        await user.click(container.querySelector<HTMLButtonElement>(".another")!);
+        expect(onconfirm).toHaveBeenLastCalledWith({
+            kind: "done",
+            patch: {},
+            base: {},
+            intent: "another",
+        });
+        await user.type(screen.getByLabelText("Title"), "{Enter}");
+        expect(onconfirm).toHaveBeenLastCalledWith({ kind: "done", patch: {}, base: {} });
+        await user.clear(screen.getByLabelText("Title"));
+        await user.click(container.querySelector<HTMLButtonElement>(".another")!);
+        expect(oninvalid).toHaveBeenLastCalledWith(
+            expect.objectContaining({ first: "title", intent: "another" }),
+        );
+    });
+
+    test("confirm passed straight to a click handler gets the event, which is no intent", async () => {
+        const { createRawSnippet } = await import("svelte");
+        const actions = createRawSnippet((get: () => { confirm: (intent?: string) => void }) => ({
+            render: () => `<button type="button" class="plain">Done</button>`,
+            setup: (node: Element) => {
+                node.addEventListener("click", get().confirm as unknown as EventListener);
+            },
+        }));
+        const user = userEvent.setup();
+        const { container, onconfirm } = setup({ actions });
+        await user.click(container.querySelector<HTMLButtonElement>(".plain")!);
+        expect(onconfirm).toHaveBeenLastCalledWith({ kind: "done", patch: {}, base: {} });
+    });
+
+    for (const [lang, prefix] of [
+        ["English", "Error:"],
+        ["Welsh", "Gwall:"],
+    ]) {
+        test(`an error prefix (${lang}) is its own span inside the linked error`, async () => {
+            const user = userEvent.setup();
+            const { container } = setup({ errorPrefix: prefix });
+            const title = screen.getByLabelText("Title");
+            await user.clear(title);
+            await user.click(screen.getByRole("button", { name: "Done" }));
+            const error = container.querySelector(".record-editor-error")!;
+            expect(error.querySelector(".record-editor-error-prefix")!.textContent).toBe(prefix);
+            expect(error.textContent!.replace(/\s+/g, " ").trim()).toBe(`${prefix} Enter a title`);
+            expect(title.getAttribute("aria-describedby")).toContain(error.id);
+        });
+    }
+
+    test("no prefix span without errorPrefix", async () => {
+        const user = userEvent.setup();
+        const { container } = setup();
+        await user.clear(screen.getByLabelText("Title"));
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        expect(container.querySelector(".record-editor-error-prefix")).toBeNull();
+    });
+
+    test("an option's lang reaches the option and the checkbox label", () => {
+        const langFields: RecordField<"family" | "orgs">[] = [
+            {
+                key: "family",
+                kind: "choice",
+                label: "Teulu",
+                options: [
+                    { value: "a", label: "Clinigol" },
+                    { value: "b", label: "Pathology", lang: "en" },
+                ],
+            },
+            {
+                key: "orgs",
+                kind: "set",
+                label: "Sefydliadau",
+                options: [{ value: "x", label: "Board", lang: "en" }],
+            },
+        ];
+        const { container } = render(RecordEditor, {
+            props: {
+                draft: loose(createRecordDraft(langFields, { family: "a" })),
+                label: "Golygu",
+                confirmLabel: "Gwneud",
+                cancelLabel: "Canslo",
+            },
+        });
+        expect(container.querySelector('option[value="b"]')!.getAttribute("lang")).toBe("en");
+        expect(container.querySelector('option[value="a"]')!.hasAttribute("lang")).toBe(false);
+        expect(container.querySelector(".record-editor-option")!.getAttribute("lang")).toBe("en");
+    });
+
+    test("the adjacent snippet sits after the control and can change the value (a Today button)", async () => {
+        const { createRawSnippet } = await import("svelte");
+        const adjacent = createRawSnippet(
+            (get: () => { field: { key: string }; change: (v: string) => void }) => ({
+                render: () =>
+                    get().field.key === "date"
+                        ? `<button type="button" class="today">Today</button>`
+                        : `<span class="none"></span>`,
+                setup: (node: Element) => {
+                    if (node.matches(".today"))
+                        (node as HTMLButtonElement).onclick = () => get().change("2026-12-15");
+                },
+            }),
+        );
+        const user = userEvent.setup();
+        const { container, draft } = setup({ adjacent });
+        const date = screen.getByLabelText("Last updated") as HTMLInputElement;
+        expect(date.nextElementSibling!.className).toBe("today");
+        await user.click(container.querySelector<HTMLButtonElement>(".today")!);
+        expect(draft.draft.date).toBe("2026-12-15");
+        expect(date.value).toBe("2026-12-15");
+        expect(
+            container.querySelector(".record-editor-fixed")!.parentElement!.querySelector(".none"),
+        ).toBeNull();
+    });
+
+    test("a function attribute is read at render and again on focus (max is today after midnight)", () => {
+        let today = "2026-12-14";
+        const dated: RecordField<"date">[] = [
+            {
+                key: "date",
+                kind: "date",
+                label: "When",
+                attributes: { max: () => today, required: true },
+            },
+        ];
+        render(RecordEditor, {
+            props: {
+                draft: loose(createRecordDraft(dated, {})),
+                label: "Edit",
+                confirmLabel: "Done",
+                cancelLabel: "Cancel",
+            },
+        });
+        const input = screen.getByLabelText("When");
+        expect(input.getAttribute("max")).toBe("2026-12-14");
+        expect(input.hasAttribute("required")).toBe(true);
+        today = "2026-12-15";
+        input.focus();
+        expect(input.getAttribute("max")).toBe("2026-12-15");
+    });
+
+    test("an ownLabel field draws its own label, hint and error; the editor draws none and passes their ids", async () => {
+        const { createRawSnippet } = await import("svelte");
+        const seen: RecordEditorCustomField<string>[] = [];
+        const custom = createRawSnippet((get: () => RecordEditorCustomField<string>) => ({
+            render: () => {
+                const f = get();
+                seen.push(f);
+                return `<details open><summary id="${f.id}-summary">${f.label}</summary><textarea id="${f.id}"></textarea></details>`;
+            },
+        }));
+        const own: RecordField<"outline">[] = [
+            {
+                key: "outline",
+                kind: "custom",
+                label: "Outline",
+                hint: "One per row",
+                ownLabel: true,
+            },
+        ];
+        const { container, component } = render(RecordEditor, {
+            props: {
+                draft: loose(createRecordDraft(own, {})),
+                label: "Edit",
+                confirmLabel: "Done",
+                cancelLabel: "Cancel",
+                errorPrefix: "Error:",
+                custom,
+            },
+        });
+        const wrapper = container.querySelector('[data-key="outline"]')!;
+        expect(wrapper.querySelector(".record-editor-label, .record-editor-hint")).toBeNull();
+        expect(seen[0]).toMatchObject({
+            label: "Outline",
+            hint: "One per row",
+            hintId: `${seen[0].id}-hint`,
+            errorId: `${seen[0].id}-error`,
+            errorPrefix: "Error:",
+        });
+        expect(
+            (component as unknown as { reject: (e: object) => string }).reject({
+                outline: "Too deep",
+            }),
+        ).toBe("outline");
+        flushSync();
+        expect(wrapper.querySelector(".record-editor-error")).toBeNull();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(wrapper.querySelector("textarea")),
+        );
+    });
+
+    test("ownLabel on a kind the editor draws is a defect", () => {
+        expect(() =>
+            createRecordDraft<"t">([{ key: "t", kind: "text", label: "T", ownLabel: true }], {}),
+        ).toThrow(/only custom and list fields/);
+    });
+
+    test("reject shows a refused write's errors in field order and focuses the first", async () => {
+        const { component, container } = setup();
+        const editor = component as unknown as { reject: (e: object) => string | undefined };
+        expect(editor.reject({ vision: "Refused", title: "Taken" })).toBe("title");
+        flushSync();
+        const errors = [...container.querySelectorAll(".record-editor-error")].map((e) =>
+            e.textContent!.trim(),
+        );
+        expect(errors).toEqual(["Taken", "Refused"]);
+        await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText("Title")));
+        expect((screen.getByLabelText("Vision") as HTMLTextAreaElement).value).toBe("Saved");
     });
 });

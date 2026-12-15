@@ -132,6 +132,26 @@ An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus i
   their baseline and opening value become the saved value and their errors clear. What failed stays changed, so a
   retry sends only it. For a set, pass the baseline with the saved items applied.
 
+## Forms in practice
+
+- **Several confirm actions.** In the `actions` snippet, `confirm(intent)` names a secondary action ("Add and start
+  another"); `onconfirm` and `oninvalid` get it back as `result.intent`. Enter and the default button are the
+  primary action and confirm with no intent. An intent that is not a string (a click event, when `confirm` is passed
+  straight to `onclick`) counts as none.
+- **A pinned footer.** The fields and `children` are in `record-editor-fields`; the actions follow it inside the form,
+  so CSS can scroll the fields and keep the actions in view.
+- **An error prefix.** `errorPrefix="Error:"` (or "Gwall:") puts the word before each error in its own span,
+  `record-editor-error-prefix`, with a space after it. Hide it visually in CSS to keep it for screen readers only.
+- **Option languages.** An option with `lang` (an English-only name in a Welsh list) puts `lang` on its
+  `<option>` or checkbox label, so a screen reader reads it in the right voice.
+- **Beside a control.** `adjacent` is drawn after each field's control with the same argument as `custom`; use
+  `change` for a Today button. Return nothing for fields that need nothing.
+- **A field that labels itself.** A `custom` or `list` field with `ownLabel: true` (a disclosure with its own
+  summary) draws its own label, hint and error; the editor draws none and passes `label`, `hint`, `hintId`,
+  `errorId` and `errorPrefix`. Any other kind with `ownLabel` throws.
+- **Attributes read at focus.** An attribute given as a function (`attributes: { max: localToday }`) is read when the
+  control renders and again when it takes focus, so a form left open over midnight offers the new today.
+
 ## Validators
 
 `required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
@@ -153,10 +173,13 @@ validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 | `oninvalid`                   | `(result) => void`                      | no                         | —       | After an invalid one.                                        |
 | `oncancel`                    | `() => void`                            | no                         | —       | After Cancel; the draft is back to its opening values.       |
 | `custom`                      | `Snippet<[RecordEditorCustomField<K>]>` | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
-| `actions`                     | `Snippet<[RecordEditorActions]>`        | no                         | —       | Replaces the buttons (`confirm`, `cancel`, `busy`).          |
+| `adjacent`                    | `Snippet<[RecordEditorCustomField<K>]>` | no                         | —       | After each field's control: a Today button, a swatch.        |
+| `errorPrefix`                 | `string`                                | no                         | —       | Before each error, in `record-editor-error-prefix`.          |
+| `actions`                     | `Snippet<[RecordEditorActions]>`        | no                         | —       | Replaces the buttons (`confirm(intent?)`, `cancel`, `busy`). |
 | `children`, `class`, rest     |                                         | no                         |         | After the fields; onto the `<form>`.                         |
 
-Instance methods: `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this).
+Instance methods: `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this),
+`reject(errors)` (a refused write: `draft.reject`, then focus on the first error).
 
 ### RecordEditorDialog
 

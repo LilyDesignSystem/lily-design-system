@@ -56,7 +56,12 @@ export interface RecordChoice {
     value: string;
     label: string;
     disabled?: boolean;
+    /** The option label's language, when it differs from the page's (an English-only name in a Welsh list). */
+    lang?: string;
 }
+
+/** An attribute value, or a function read when the control renders and again when it takes focus (`max` = today). */
+export type RecordAttributeValue = string | number | boolean;
 
 /** One field of the record. Labels, hints and messages are the consumer's: the package ships no English. */
 export interface RecordField<K extends string> {
@@ -78,8 +83,16 @@ export interface RecordField<K extends string> {
     badInputMessage?: string;
     /** Replaces the kind's equality. */
     equals?: (a: string, b: string) => boolean;
-    /** Passed to the control: `rows` for a paragraph, `autocomplete`, `inputmode` and so on. */
-    attributes?: Record<string, string | number | boolean>;
+    /**
+     * Passed to the control: `rows` for a paragraph, `autocomplete`, `inputmode` and so on. A function is read when
+     * the control renders and again when it takes focus, so a date's `max` can be today after midnight.
+     */
+    attributes?: Record<string, RecordAttributeValue | (() => RecordAttributeValue)>;
+    /**
+     * A `custom` or `list` field that draws its own label, hint and error (a disclosure with its own summary). The
+     * editor draws none of them and passes their ids, text and the error prefix to the drawer. Any other kind throws.
+     */
+    ownLabel?: boolean;
 }
 
 export type RecordValues<K extends string> = Record<K, string>;
@@ -198,6 +211,10 @@ export function createRecordDraft<K extends string>(
 ): RecordDraft<K> {
     const keys = new Set<string>();
     for (const field of fields) {
+        if (field.ownLabel && field.kind !== "custom" && field.kind !== "list")
+            throw new Error(
+                `createRecordDraft: field "${field.key}" is ${field.kind}; only custom and list fields draw their own label`,
+            );
         if (keys.has(field.key))
             throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
         keys.add(field.key);
@@ -369,14 +386,47 @@ export interface RecordEditorCustomField<K extends string> {
     describedBy: string | undefined;
     invalid: boolean;
     error: string | undefined;
+    /** For an `ownLabel` field: the label and hint to draw, and the ids to give them and the error. */
+    label: string;
+    hint: string | undefined;
+    hintId: string;
+    errorId: string;
+    /** The editor's `errorPrefix`, for an `ownLabel` field's error ("Error:", "Gwall:"). */
+    errorPrefix: string | undefined;
 }
 
 export interface RecordEditorActions {
     busy: boolean;
-    /** Validates and, when valid, calls the confirm callback. */
-    confirm: () => void;
+    /**
+     * Validates and, when valid, calls the confirm callback. `intent` names a secondary action ("another" for "Add and
+     * start another") and comes back in the result; Enter always confirms with no intent, the primary action.
+     */
+    confirm: (intent?: string) => void;
     /** Discards the draft and calls the cancel callback. */
     cancel: () => void;
+}
+
+/** What the editor's confirm and invalid callbacks receive: the draft's result and the intent it was confirmed with. */
+export type RecordEditorDone<K extends string> = Extract<RecordDraftResult<K>, { kind: "done" }> & {
+    intent?: string;
+};
+export type RecordEditorInvalid<K extends string> = Extract<
+    RecordDraftResult<K>,
+    { kind: "invalid" }
+> & {
+    intent?: string;
+};
+
+/** A field's attributes with any function read now, for the control. */
+export function resolveAttributes(
+    attributes: RecordField<string>["attributes"],
+): Record<string, RecordAttributeValue> {
+    return Object.fromEntries(
+        Object.entries(attributes ?? {}).map(([name, value]) => [
+            name,
+            typeof value === "function" ? value() : value,
+        ]),
+    );
 }
 
 // Validators. Each takes the consumer's message: the package ships no English.

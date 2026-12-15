@@ -400,6 +400,11 @@ export class RecordEditor<K extends string = string> extends HTMLElement {
             describedBy: this.describedBy(field),
             invalid: Boolean(error),
             error,
+            label: field.label,
+            hint: field.hint,
+            hintId: `${this.idOf(field.key)}-hint`,
+            errorId: `${this.idOf(field.key)}-error`,
+            errorPrefix: undefined,
         };
     }
 

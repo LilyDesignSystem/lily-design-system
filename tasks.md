@@ -4481,10 +4481,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       shows a refused write's errors, keeps the draft and returns the first error in field order, and throws on a key
       that is not a field. Six tests in `shared/record-draft.test.ts`, synced to all six record-editor packages (all pass,
       all type-check); seven bite checks each fail a test. Each package's guide and changelog say how to use them.
-- [ ] P85-T3 Svelte record editor [1, 2, 3, 4, 5, 14, 15]: `record-editor-fields` wrapper; `confirm(intent)` and
-      `intent` in the result, Enter the primary; `errorPrefix`; option `lang`; an `adjacent` slot; `ownLabel` custom
-      fields; attribute values that are functions, read on focus; focus on a rejected field. Verify with Vitest and
-      Playwright, English and Welsh prefixes, Enter while busy.
+- [x] P85-T3 Svelte record editor [1, 2, 3, 4, 5, 14, 15] (2026-12-15): `record-editor-fields` wrapper; `confirm(intent)`
+      and `result.intent`, Enter the primary, a click event no intent; `errorPrefix` in its own span with a space;
+      option `lang`; an `adjacent` snippet; `ownLabel` custom fields (other kinds throw); function attributes read
+      at render and on focus; `reject(errors)` focusing the first. 12 Vitest tests (English and Welsh prefixes) and
+      4 Playwright tests in three engines (Enter while busy, the prefix in the accessible description, midnight, a
+      Today button); seven bite checks each fail a test. The other five editors pass the new custom-field arguments;
+      their features follow in P85-T4.
 - [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
 - [ ] P85-T5 Live regions [11, 16, 20]: `Badge` `live` prop (`role="status"` only when live; the default waits for the
       maintainer); no whitespace in an empty `Alert`, `Notification` or `Toast`; `live={null}` omits `aria-live` and

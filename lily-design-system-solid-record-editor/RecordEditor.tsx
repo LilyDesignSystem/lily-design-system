@@ -327,6 +327,11 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
                         get invalid() {
                             return Boolean(error());
                         },
+                        label: field.label,
+                        hint: field.hint,
+                        hintId: `${id}-hint`,
+                        errorId: `${id}-error`,
+                        errorPrefix: undefined,
                         get error() {
                             return error();
                         },

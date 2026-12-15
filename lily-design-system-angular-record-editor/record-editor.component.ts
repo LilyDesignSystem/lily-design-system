@@ -306,6 +306,11 @@ export class RecordEditor<K extends string = string> implements OnInit {
             describedBy: this.describedBy(field) ?? undefined,
             invalid: Boolean(error),
             error,
+            label: field.label,
+            hint: field.hint,
+            hintId: `${this.idOf(field.key)}-hint`,
+            errorId: `${this.idOf(field.key)}-error`,
+            errorPrefix: undefined,
         };
     }
 

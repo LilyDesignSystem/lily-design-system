@@ -346,6 +346,11 @@ function RecordEditorInner<K extends string>(
                                         describedBy: describedBy(field),
                                         invalid: Boolean(error),
                                         error,
+                                        label: field.label,
+                                        hint: field.hint,
+                                        hintId: `${id}-hint`,
+                                        errorId: `${id}-error`,
+                                        errorPrefix: undefined,
                                     })
                                 )}
                             </>

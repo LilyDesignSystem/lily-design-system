@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## 0.1.0 — Unreleased
 
+- `RecordEditor`: `confirm(intent)` with `result.intent`, `record-editor-fields` around the fields, `errorPrefix`, option `lang`, `adjacent`, `ownLabel` custom fields, function attributes read again on focus, and `reject(errors)` (P85-T3, from the Roadmaps integration).
 - `createRecordDraft(fields, values, { baseline })`, `reset(values, { baseline })`, `context.baseline`, `maxItemCodePoints(…, { parse })` and `draft.reject(errors)`, and `draft.accept(values)` for part of a draft saved (P85-T2, P85-T14, from the Roadmaps integration).
 - First version. Svelte 5 record editor: `createRecordDraft`, a framework-free draft that returns only what changed;
   `RecordEditor`, the form of fields; `RecordEditorDialog`, a modal dialog, centred or as a side panel, that requests
