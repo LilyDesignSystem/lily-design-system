@@ -4460,3 +4460,41 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
 - [x] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with
       no alias (the maintainer dropped it the same day), a redirect from /components/editable-form/, and its
       Escape fixed so a nested widget's Escape does not cancel the whole form.
+
+## Phase 85 — Lessons from the Roadmaps integration (2026-12-15)
+
+Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12-14). Assessment and verdicts:
+[spec/lessons/roadmaps-integration](spec/lessons/roadmaps-integration/index.md). Numbers in brackets are the findings'.
+
+- [ ] P85-T1 Theme selection independent of stylesheet order [13]. Every theme's token block becomes
+      `:where(:root:not([data-theme]), :root[data-theme="<slug>"])` (zero specificity kept). `bin/check-theme` pins it.
+      Verify: a Playwright test loads DHCW Light and Dark in both orders and switches `data-theme` between them and
+      to none, checking `color-scheme` and the page background; the theme-picker's preloading example works as
+      documented.
+- [ ] P85-T2 The shared record draft [6, 7, 14]: `createRecordDraft(fields, values, { baseline })`; `maxItemCodePoints`
+      with `{ parse }`; `draft.reject(errors)` for a refused write, returning the first error in field order. Verify in
+      `shared/record-draft.test.ts`, synced to every port.
+- [ ] P85-T3 Svelte record editor [1, 2, 3, 4, 5, 14, 15]: `record-editor-fields` wrapper; `confirm(intent)` and
+      `intent` in the result, Enter the primary; `errorPrefix`; option `lang`; an `adjacent` slot; `ownLabel` custom
+      fields; attribute values that are functions, read on focus; focus on a rejected field. Verify with Vitest and
+      Playwright, English and Welsh prefixes, Enter while busy.
+- [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
+- [ ] P85-T5 Live regions [11, 16, 20]: `Badge` `live` prop (`role="status"` only when live; the default waits for the
+      maintainer); no whitespace in an empty `Alert`, `Notification` or `Toast`; `live={null}` omits `aria-live` and
+      keeps the role. All catalogs.
+- [ ] P85-T6 Visible names [29, 34]: `label` optional on `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and
+      `Table` when `aria-labelledby`, an associated `<label for>` or a `<caption>` names it. All catalogs.
+- [ ] P85-T7 Alert heading level and actions [21]; Collapsible summary snippet [27]; Expander mounted
+      `aria-controls` and focus option [9]. All catalogs.
+- [ ] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
+- [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
+      fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.
+- [ ] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded.
+- [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
+      documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,
+      tested by computed colours.
+- [ ] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
+      editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
+      tooltips in a scrolling sidebar.
+- [ ] P85-T13 Waiting for the maintainer [8, 11]: publish `svelte-record-editor` through `publish.yml` and add a
+      clean-install check; decide whether `Badge` stops being a live region by default.

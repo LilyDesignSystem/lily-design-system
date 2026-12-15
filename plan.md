@@ -793,6 +793,30 @@ Findings: [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md). Tasks:
 
 Status (2026-12-13): researched; nothing built.
 
+## Phase 85 — Lessons from the Roadmaps integration (2026-12-15)
+
+The Roadmaps staff editor team built on the Svelte components, the record editor and the NHS Wales DHCW themes, and
+reported 37 findings. Each was checked against the code. The work, in order:
+
+- **A theme defect.** Every theme's tokens match plain `:root`, so with two themes loaded the last one wins whatever
+  `data-theme` says, against what the theme-picker documents. Fix all 67 themes and pin it.
+- **The shared record draft:** a validation baseline apart from the defaults, an item parser, server-side errors.
+- **The record editor:** a fields wrapper for a pinned footer, a submit intent, an error prefix, option `lang`, a slot
+  beside each control, custom fields that draw their own label; Svelte first, then the five ports, before the remaining
+  four ports.
+- **Live-region defects:** `Badge` is always a live region; an empty `Alert` is not empty; a role without `aria-live`.
+- **Visible names** for `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and `Table`, then component additions
+  (Collapsible, Menu, DropdownMenu, Splitter, ClipboardCopyButton, TagInputDiv, Expander, Tooltip).
+- **Recipes** for the DHCW themes inside an existing application, and for loading, narrow and responsive layouts.
+
+Declined: an editable outline control (one consumer; the hard parts are the consumer's). Waiting for the maintainer:
+publishing `svelte-record-editor`, and making `Badge`'s live region opt-in by default (breaking in ten catalogs).
+
+Findings: [spec/lessons/roadmaps-integration](spec/lessons/roadmaps-integration/index.md). Tasks:
+[tasks.md](tasks.md#phase-85--lessons-from-the-roadmaps-integration-2026-12-15).
+
+Status (2026-12-15): assessed; in progress.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
