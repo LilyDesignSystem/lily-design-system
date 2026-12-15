@@ -37,7 +37,11 @@ export function modalDialogRef(modal: () => boolean = () => true): (el: unknown)
         if (node === current) return;
         if (current) {
             hideDialog(current);
-            if (opener && opener !== document.body && opener.isConnected) opener.focus();
+            // Only when focus went with this dialog: when another dialog is on top and holds focus, closing the one
+            // beneath must leave focus where it is (tasks.md P85-T20).
+            const active = document.activeElement;
+            const lost = !active || active === document.body || current.contains(active);
+            if (lost && opener && opener !== document.body && opener.isConnected) opener.focus();
             opener = null;
         }
         current = node;

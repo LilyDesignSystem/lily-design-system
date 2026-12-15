@@ -104,7 +104,7 @@ function oncancel(event: Event) {
         :aria-describedby="description ? descriptionId : undefined"
         aria-modal="true"
         @cancel="oncancel"
-        @close="open = false"
+        @close="(event: Event) => (event.currentTarget as Element).isConnected && (open = false)"
     >
         <div>
             <p :id="titleId">

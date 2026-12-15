@@ -93,8 +93,9 @@ function oncancel(event: Event) {
     event.preventDefault();
     open.value = false;
 }
-function onclose() {
-    open.value = false;
+// A dialog already taken out of the page closes late; ignore it (tasks.md P85-T20).
+function onclose(event: Event) {
+    if ((event.currentTarget as Element).isConnected) open.value = false;
 }
 </script>
 

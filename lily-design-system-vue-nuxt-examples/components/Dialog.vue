@@ -12,8 +12,11 @@ import { warnMissingName } from "./dev-warning";
 // Props:
 //   className — string, optional. CSS class name.
 //   open — boolean, default false. Whether the dialog is visible; bindable.
-//   label — string, required. Accessible name for the dialog.
+//   label — string. Accessible name for the dialog. Required unless aria-labelledby names it from a visible
+//     heading inside it; an empty label renders no aria-label.
 //   modal — boolean, default true. Whether the dialog behaves as a modal.
+//   dismissible — boolean, default true. When false, Escape and the native cancel request leave the dialog open,
+//     for a mandatory action; the caller closes it by setting open to false.
 //   default slot. Dialog body content.
 //   ...restProps — additional HTML attributes spread onto the <dialog> element.
 //
@@ -59,13 +62,17 @@ import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
-        /** Accessible name for the dialog. */
-        label: string;
+        /** Accessible name for the dialog. Required unless aria-labelledby names it. */
+        label?: string;
         /** Whether the dialog is modal. */
         modal?: boolean;
+        /** When false, Escape and the native cancel request do not close it. */
+        dismissible?: boolean;
     }>(),
     {
+        label: undefined,
         modal: true,
+        dismissible: true,
     },
 );
 
@@ -77,7 +84,13 @@ const dialogRef = modalDialogRef(() => props.modal);
 
 function oncancel(event: Event) {
     event.preventDefault();
-    open.value = false;
+    if (props.dismissible) open.value = false;
+}
+
+// A dialog already taken out of the page closes late: its close event must not reach the binding, which may by then
+// belong to a dialog opened in its place (tasks.md P85-T20).
+function onclose(event: Event) {
+    if ((event.currentTarget as Element).isConnected) open.value = false;
 }
 
 // An open popover inside the dialog takes the first Escape (tasks.md P76-T4a): the browser closes it, and the dialog stays.
@@ -88,7 +101,7 @@ function onkeydown(event: KeyboardEvent) {
         !popupTakesEscape(event.currentTarget as Element)
     ) {
         event.preventDefault();
-        open.value = false;
+        if (props.dismissible) open.value = false;
     }
 }
 </script>
@@ -100,11 +113,11 @@ function onkeydown(event: KeyboardEvent) {
         :ref="dialogRef"
         class="dialog"
         tabindex="-1"
-        :aria-label="label"
+        :aria-label="label || undefined"
         :aria-modal="modal || undefined"
         @keydown="onkeydown"
         @cancel="oncancel"
-        @close="open = false"
+        @close="onclose"
     >
         <slot />
     </dialog>

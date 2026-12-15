@@ -88,7 +88,7 @@ function onkeydown(event: KeyboardEvent) {
         aria-modal="true"
         @keydown="onkeydown"
         @cancel="oncancel"
-        @close="open = false"
+        @close="(event: Event) => (event.currentTarget as Element).isConnected && (open = false)"
     >
         <slot />
     </dialog>
