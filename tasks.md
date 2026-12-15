@@ -4673,6 +4673,8 @@ Clinical safety (DCB0129, DCB0160):
       DOM, so server HTML, a printed ward summary or a page whose script failed shows both with no conflict. Take an
       `entryCount` (or typed entries) prop so the server renders `conflictLabel` at once; the DOM check stays for children
       the count does not describe.
+      Svelte done 2026-12-15: `entryCount` on both lists; ssr-tests/record-list-conflict.ssr.ts (bite-checked) shows the
+      conflict in server HTML. The other catalogs follow with P86-T3.
 
 ## Phase 87 — Svelte 1.0 (2026-12-15)
 
