@@ -47,7 +47,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [AGENTS/citations.md](AGENTS/citations.md): design systems and headless
   libraries Lily learns from.
 - [AGENTS/lily.md](AGENTS/lily.md): the full subproject list (10
-  headless, 10 identifier add-ons, 9 web + 2 native examples, 200 helper packages), the Generated files table and
+  headless, 10 identifier add-ons, 9 web + 2 native examples, 201 helper packages), the Generated files table and
   the `bin/` tool reference.
 
 ## Specification topics (spec/)

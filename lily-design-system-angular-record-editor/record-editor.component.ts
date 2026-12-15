@@ -1,0 +1,375 @@
+// RecordEditor — the form body of a record editor: the fields of one record, a local draft, and a confirmation
+// that returns only what changed. It never reads or writes a data source.
+//
+// Inputs:
+//   draft — RecordDraft<K>, REQUIRED. From createRecordDraft(fields, values), made by the caller when the editor
+//     opens. Pass a new draft to start again; a refresh of the caller's data must not make a new one.
+//   label — string, REQUIRED. Accessible name of the <form>.
+//   confirmLabel, cancelLabel — string. The two buttons' text; REQUIRED unless `actions` is given.
+//   busy — boolean, default false. While true the form ignores confirm and cancel, keeps focus where it is (the
+//     buttons are aria-disabled, not disabled), and sets aria-busy.
+//   custom — TemplateRef<RecordEditorCustomField<K>>. Draws `custom` and `list` fields; its context's $implicit is
+//     the field's { field, value, change, id, describedBy, invalid, error }.
+//   actions — TemplateRef<RecordEditorActions>. Replaces the two default buttons; $implicit is { busy, confirm, cancel }.
+//   className — string. Added to the <form>'s class.
+//
+// Outputs:
+//   confirmed — { kind: "done"; patch; base }. After a valid confirmation. An unchanged edit has an empty patch:
+//     stage nothing.
+//   invalidated — { kind: "invalid"; first; errors }. After an invalid one; focus is already on the first invalid
+//     control.
+//   cancelled — void. After Cancel; the draft is back to its opening values.
+//
+// Content: projected after the fields, before the actions.
+// Methods: focusField(key), focusFirst().
+//
+// Keyboard: Enter in a text field confirms (native form submission); Tab moves through the fields. The form handles
+// no Escape: a nested widget handles its own first, and the surrounding dialog owns closing.
+//
+// Accessibility: each control has a <label for>, its hint and error linked with aria-describedby, and aria-invalid
+// when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control,
+// which reads its error once.
+
+import {
+    afterNextRender,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    effect,
+    ElementRef,
+    inject,
+    Injector,
+    input,
+    type OnInit,
+    output,
+    signal,
+    TemplateRef,
+    viewChild,
+} from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
+import { FieldAttributesDirective } from "./field-attributes.directive";
+import {
+    itemsOf,
+    valueOf,
+    type RecordDraft,
+    type RecordDraftResult,
+    type RecordDraftSnapshot,
+    type RecordEditorActions,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft";
+
+let counter = 0;
+
+@Component({
+    selector: "lily-record-editor",
+    standalone: true,
+    imports: [NgTemplateOutlet, FieldAttributesDirective],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
+    <form
+      #form
+      class="record-editor {{ className() }}"
+      [attr.aria-label]="label()"
+      [attr.aria-busy]="busy() ? 'true' : null"
+      novalidate
+      (submit)="onSubmit($event)"
+    >
+      @for (field of draft().fields; track field.key) {
+        @if (field.kind === "set") {
+          <fieldset
+            class="record-editor-field"
+            [attr.data-key]="field.key"
+            [attr.data-kind]="field.kind"
+            [attr.data-invalid]="snap().errors[field.key] ? '' : null"
+            [attr.aria-describedby]="describedBy(field)"
+          >
+            <legend class="record-editor-label">{{ field.label }}</legend>
+            @if (field.hint) {
+              <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+            }
+            @if (snap().errors[field.key]; as error) {
+              <p class="record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
+            }
+            @for (option of field.options ?? []; track option.value; let index = $index) {
+              <label class="record-editor-option">
+                <input
+                  type="checkbox"
+                  [attr.id]="index === 0 ? idOf(field.key) : null"
+                  [value]="option.value"
+                  [checked]="isChecked(field, option.value)"
+                  [disabled]="option.disabled ?? false"
+                  (change)="toggle(field, option.value, $any($event.target).checked)"
+                />
+                {{ option.label }}
+              </label>
+            }
+          </fieldset>
+        } @else {
+          <div
+            class="record-editor-field"
+            [attr.data-key]="field.key"
+            [attr.data-kind]="field.kind"
+            [attr.data-invalid]="snap().errors[field.key] ? '' : null"
+          >
+            @if (field.kind === "fixed") {
+              <span class="record-editor-label" [id]="idOf(field.key) + '-label'">{{ field.label }}</span>
+              <span
+                class="record-editor-fixed"
+                [id]="idOf(field.key)"
+                [attr.aria-labelledby]="idOf(field.key) + '-label ' + idOf(field.key)"
+                >{{ snap().draft[field.key] }}</span
+              >
+              @if (field.hint) {
+                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+              }
+            } @else {
+              <label class="record-editor-label" [attr.for]="idOf(field.key)">{{ field.label }}</label>
+              @if (field.hint) {
+                <p class="record-editor-hint" [id]="idOf(field.key) + '-hint'">{{ field.hint }}</p>
+              }
+              @if (snap().errors[field.key]; as error) {
+                <p class="record-editor-error" [id]="idOf(field.key) + '-error'">{{ error }}</p>
+              }
+              @switch (field.kind) {
+                @case ("paragraph") {
+                  <textarea
+                    class="record-editor-textarea"
+                    [id]="idOf(field.key)"
+                    [value]="snap().draft[field.key]"
+                    [attr.aria-describedby]="describedBy(field)"
+                    [attr.aria-invalid]="snap().errors[field.key] ? 'true' : null"
+                    [lilyFieldAttributes]="field.attributes"
+                    (input)="draft().change(field.key, $any($event.target).value)"
+                  ></textarea>
+                }
+                @case ("choice") {
+                  <select
+                    class="record-editor-select"
+                    [id]="idOf(field.key)"
+                    [attr.aria-describedby]="describedBy(field)"
+                    [attr.aria-invalid]="snap().errors[field.key] ? 'true' : null"
+                    [lilyFieldAttributes]="field.attributes"
+                    (change)="draft().change(field.key, $any($event.target).value)"
+                  >
+                    @if (!listed(field, snap().draft[field.key])) {
+                      <option [value]="snap().draft[field.key]" data-unlisted="" selected>{{
+                        field.unlistedLabel ? field.unlistedLabel(snap().draft[field.key]) : snap().draft[field.key]
+                      }}</option>
+                    }
+                    @for (option of field.options ?? []; track option.value) {
+                      <option
+                        [value]="option.value"
+                        [disabled]="option.disabled ?? false"
+                        [selected]="option.value === snap().draft[field.key]"
+                        >{{ option.label }}</option
+                      >
+                    }
+                  </select>
+                }
+                @case ("custom") {
+                  <ng-container
+                    [ngTemplateOutlet]="custom() ?? null"
+                    [ngTemplateOutletContext]="{ $implicit: customField(field) }"
+                  />
+                }
+                @case ("list") {
+                  <ng-container
+                    [ngTemplateOutlet]="custom() ?? null"
+                    [ngTemplateOutletContext]="{ $implicit: customField(field) }"
+                  />
+                }
+                @default {
+                  <input
+                    class="record-editor-input"
+                    [type]="field.kind"
+                    [id]="idOf(field.key)"
+                    [value]="snap().draft[field.key]"
+                    [attr.aria-describedby]="describedBy(field)"
+                    [attr.aria-invalid]="snap().errors[field.key] ? 'true' : null"
+                    [lilyFieldAttributes]="field.attributes"
+                    (input)="draft().change(field.key, $any($event.target).value)"
+                  />
+                }
+              }
+            }
+          </div>
+        }
+      }
+      <ng-content />
+      @if (actions(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: actionContext() }" />
+      } @else {
+        <div class="record-editor-actions">
+          <button class="record-editor-confirm" type="submit" [attr.aria-disabled]="busy() ? 'true' : null">
+            {{ confirmLabel() }}
+          </button>
+          <button
+            class="record-editor-cancel"
+            type="button"
+            [attr.aria-disabled]="busy() ? 'true' : null"
+            (click)="cancel()"
+          >
+            {{ cancelLabel() }}
+          </button>
+        </div>
+      }
+    </form>
+  `,
+})
+export class RecordEditor<K extends string = string> implements OnInit {
+    readonly draft = input.required<RecordDraft<K>>();
+    readonly label = input.required<string>();
+    readonly confirmLabel = input<string | undefined>(undefined);
+    readonly cancelLabel = input<string | undefined>(undefined);
+    readonly busy = input<boolean>(false);
+    readonly custom = input<TemplateRef<{ $implicit: RecordEditorCustomField<K> }> | undefined>(
+        undefined,
+    );
+    readonly actions = input<TemplateRef<{ $implicit: RecordEditorActions }> | undefined>(
+        undefined,
+    );
+    readonly className = input<string>("");
+
+    readonly confirmed = output<Extract<RecordDraftResult<K>, { kind: "done" }>>();
+    readonly invalidated = output<Extract<RecordDraftResult<K>, { kind: "invalid" }>>();
+    readonly cancelled = output<void>();
+
+    private readonly form = viewChild.required<ElementRef<HTMLFormElement>>("form");
+    private readonly injector = inject(Injector);
+    private readonly uid = `record-editor-${++counter}`;
+
+    // The draft is an external store: count its changes, and read its snapshot through that count, so the form
+    // follows draft.change() from anywhere and a new draft starts over.
+    private readonly version = signal(0);
+    protected readonly snap = computed<RecordDraftSnapshot<K>>(() => {
+        this.version();
+        return this.draft().snapshot();
+    });
+
+    constructor() {
+        effect((onCleanup) => {
+            const draft = this.draft();
+            onCleanup(draft.subscribe(() => this.version.update((n) => n + 1)));
+        });
+    }
+
+    // A field drawn by the consumer needs the template that draws it; rendering nothing would hide the field. Checked
+    // on init, so the error reaches whoever renders the editor.
+    ngOnInit(): void {
+        const undrawn = this.draft().fields.find(
+            (field) => (field.kind === "custom" || field.kind === "list") && !this.custom(),
+        );
+        if (undrawn)
+            throw new Error(
+                `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no custom template draws it`,
+            );
+        if (
+            !this.actions() &&
+            (this.confirmLabel() === undefined || this.cancelLabel() === undefined)
+        )
+            throw new Error(
+                "RecordEditor: confirmLabel and cancelLabel are required without an actions template",
+            );
+    }
+
+    protected idOf(key: string): string {
+        return `${this.uid}-${key}`;
+    }
+
+    protected describedBy(field: RecordField<K>): string | null {
+        return (
+            [
+                field.hint ? `${this.idOf(field.key)}-hint` : "",
+                this.snap().errors[field.key] ? `${this.idOf(field.key)}-error` : "",
+            ]
+                .filter(Boolean)
+                .join(" ") || null
+        );
+    }
+
+    protected listed(field: RecordField<K>, value: string): boolean {
+        return value === "" || (field.options ?? []).some((option) => option.value === value);
+    }
+
+    protected isChecked(field: RecordField<K>, item: string): boolean {
+        return itemsOf(this.snap().draft[field.key]).includes(item);
+    }
+
+    protected customField(field: RecordField<K>): RecordEditorCustomField<K> {
+        const error = this.snap().errors[field.key];
+        return {
+            field,
+            value: this.snap().draft[field.key],
+            change: (next: string) => this.draft().change(field.key, next),
+            id: this.idOf(field.key),
+            describedBy: this.describedBy(field) ?? undefined,
+            invalid: Boolean(error),
+            error,
+        };
+    }
+
+    protected actionContext(): RecordEditorActions {
+        return { busy: this.busy(), confirm: () => this.confirm(), cancel: () => this.cancel() };
+    }
+
+    /** Moves focus to a field's control (the first checkbox of a set), after the next render. */
+    focusField(key: K): void {
+        // After the render, so a control's new error is in its description when focus reads it.
+        afterNextRender(
+            () =>
+                this.form()
+                    .nativeElement.querySelector<HTMLElement>(`#${CSS.escape(this.idOf(key))}`)
+                    ?.focus(),
+            { injector: this.injector },
+        );
+    }
+
+    /** Moves focus to the first field that is not fixed, as after "Add and start another". */
+    focusFirst(): void {
+        const first = this.draft().fields.find((field) => field.kind !== "fixed");
+        if (first) this.focusField(first.key);
+    }
+
+    confirm(): void {
+        if (this.busy()) return;
+        const badInput: K[] = [];
+        for (const field of this.draft().fields) {
+            if (field.kind !== "date") continue;
+            const control = this.form().nativeElement.querySelector<HTMLInputElement>(
+                `#${CSS.escape(this.idOf(field.key))}`,
+            );
+            if (control?.validity.badInput) badInput.push(field.key);
+        }
+        const result = this.draft().confirm({ badInput });
+        if (result.kind === "invalid") {
+            this.focusField(result.first);
+            this.invalidated.emit(result);
+        } else {
+            this.confirmed.emit(result);
+        }
+    }
+
+    cancel(): void {
+        if (this.busy()) return;
+        this.draft().cancel();
+        this.cancelled.emit();
+    }
+
+    protected onSubmit(event: Event): void {
+        event.preventDefault();
+        this.confirm();
+    }
+
+    protected toggle(field: RecordField<K>, item: string, checked: boolean): void {
+        const items = new Set(itemsOf(this.snap().draft[field.key]));
+        if (checked) items.add(item);
+        else items.delete(item);
+        // Keep the options' order, so the value is stable whatever order the boxes were ticked in.
+        const order = (field.options ?? []).map((option) => option.value);
+        this.draft().change(
+            field.key,
+            valueOf([...items].sort((a, b) => order.indexOf(a) - order.indexOf(b))),
+        );
+    }
+}

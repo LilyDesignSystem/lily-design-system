@@ -1,0 +1,287 @@
+import { Component, signal, viewChild } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { describe, expect, test } from "vitest";
+import { RecordEditor } from "./record-editor.component";
+import {
+    createRecordDraft,
+    required,
+    type RecordDraft,
+    type RecordDraftResult,
+    type RecordField,
+} from "./record-draft";
+
+type Key = "shortName" | "title" | "vision" | "family" | "organisations" | "date";
+
+const fields: RecordField<Key>[] = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+        key: "title",
+        kind: "text",
+        label: "Title",
+        hint: "As people say it",
+        validate: required("Enter a title"),
+        attributes: { autocomplete: "off" },
+    },
+    { key: "vision", kind: "paragraph", label: "Vision", attributes: { rows: 5 } },
+    {
+        key: "family",
+        kind: "choice",
+        label: "Family",
+        options: [
+            { value: "", label: "None" },
+            { value: "f1", label: "Clinical" },
+        ],
+        unlistedLabel: (value) => `Unlisted: ${value}`,
+    },
+    {
+        key: "organisations",
+        kind: "set",
+        label: "Organisations",
+        options: [
+            { value: "o1", label: "Board one" },
+            { value: "o2", label: "Board two" },
+        ],
+    },
+    { key: "date", kind: "date", label: "Last updated", badInputMessage: "Enter a real date" },
+];
+const values = {
+    shortName: "eprs",
+    title: "Records",
+    vision: "Saved",
+    family: "f9",
+    organisations: "o2",
+    date: "",
+};
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `
+    <lily-record-editor
+      [draft]="draft"
+      label="Edit roadmap"
+      confirmLabel="Done"
+      cancelLabel="Cancel"
+      [busy]="busy()"
+      (confirmed)="events.push(['confirmed', $event])"
+      (invalidated)="events.push(['invalidated', $event])"
+      (cancelled)="events.push(['cancelled'])"
+    />
+  `,
+})
+class Host {
+    draft: RecordDraft<Key> = createRecordDraft(fields, values);
+    busy = signal(false);
+    events: unknown[][] = [];
+    editor = viewChild.required(RecordEditor);
+}
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `
+    <lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" [custom]="tags">
+      <p class="after-fields">after</p>
+    </lily-record-editor>
+    <ng-template #tags let-f>
+      <textarea [id]="f.id" [attr.aria-describedby]="f.describedBy" [value]="f.value" (input)="f.change($any($event.target).value)"></textarea>
+    </ng-template>
+  `,
+})
+class CustomHost {
+    draft = createRecordDraft<"tags">(
+        [{ key: "tags", kind: "list", label: "Tags", hint: "One per line" }],
+        {
+            tags: "a\nb",
+        },
+    );
+}
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `
+    <lily-record-editor [draft]="draft" label="Edit" [actions]="mine" />
+    <ng-template #mine let-a><button class="mine" type="button" (click)="a.confirm()">mine</button></ng-template>
+  `,
+})
+class ActionsHost {
+    draft = createRecordDraft(fields, values);
+}
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `<lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" />`,
+})
+class UndrawnHost {
+    draft = createRecordDraft<"tags">([{ key: "tags", kind: "list", label: "Tags" }], {});
+}
+
+function setup() {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const byLabel = <T extends HTMLElement>(text: string) => {
+        const label = [...root.querySelectorAll("label")].find(
+            (l) => l.textContent!.trim() === text,
+        )!;
+        return root.querySelector<T>(`#${CSS.escape(label.htmlFor)}`)!;
+    };
+    const button = (text: string) =>
+        [...root.querySelectorAll("button")].find((b) => b.textContent!.trim() === text)!;
+    const type = (control: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        control.value = value;
+        control.dispatchEvent(new Event("input"));
+        fixture.detectChanges();
+    };
+    const click = (element: HTMLElement) => {
+        element.click();
+        fixture.detectChanges();
+    };
+    return { fixture, root, host: fixture.componentInstance, byLabel, button, type, click };
+}
+
+describe("RecordEditor", () => {
+    test("a named form with a labelled control per field, the hint linked, the fixed field read-only", () => {
+        const { root, byLabel } = setup();
+        const form = root.querySelector("form")!;
+        expect(form.className).toContain("record-editor");
+        expect(form.getAttribute("aria-label")).toBe("Edit roadmap");
+        const title = byLabel<HTMLInputElement>("Title");
+        expect(title.value).toBe("Records");
+        expect(title.getAttribute("aria-describedby")).toBe(
+            root.querySelector(".record-editor-hint")!.id,
+        );
+        expect(title.getAttribute("autocomplete")).toBe("off");
+        expect(byLabel("Vision").tagName).toBe("TEXTAREA");
+        expect(byLabel("Vision").getAttribute("rows")).toBe("5");
+        expect(root.querySelector(".record-editor-fixed")!.textContent).toBe("eprs");
+        expect(root.querySelector("fieldset legend")!.textContent).toBe("Organisations");
+        const boxes = [...root.querySelectorAll<HTMLInputElement>("fieldset input")];
+        expect(boxes.map((box) => box.checked)).toEqual([false, true]);
+    });
+
+    test("a retired choice stays shown as unlisted, distinct from none", () => {
+        const { byLabel } = setup();
+        const select = byLabel<HTMLSelectElement>("Family");
+        expect(select.value).toBe("f9");
+        expect(select.selectedOptions[0].textContent!.trim()).toBe("Unlisted: f9");
+    });
+
+    test("Done returns only the changed fields", () => {
+        const { root, host, byLabel, button, type, click } = setup();
+        type(byLabel("Vision"), "");
+        click(root.querySelectorAll<HTMLInputElement>("fieldset input")[0]);
+        click(button("Done"));
+        expect(host.events).toEqual([
+            [
+                "confirmed",
+                {
+                    kind: "done",
+                    patch: { vision: "", organisations: "o1\no2" },
+                    base: { vision: "Saved", organisations: "o2" },
+                },
+            ],
+        ]);
+    });
+
+    test("an invalid confirmation links the error and focuses the first invalid field, after it is linked", async () => {
+        const { fixture, root, host, byLabel, button, type, click } = setup();
+        const title = byLabel<HTMLInputElement>("Title");
+        type(title, "");
+        const describedAtFocus: (string | null)[] = [];
+        title.addEventListener("focus", () =>
+            describedAtFocus.push(title.getAttribute("aria-describedby")),
+        );
+        click(button("Done"));
+        await fixture.whenStable();
+        expect(host.events[0][0]).toBe("invalidated");
+        expect((host.events[0][1] as RecordDraftResult<Key>).kind).toBe("invalid");
+        expect(document.activeElement).toBe(title);
+        expect(title.getAttribute("aria-invalid")).toBe("true");
+        const error = root.querySelector(".record-editor-error")!;
+        expect(error.textContent!.trim()).toBe("Enter a title");
+        expect(describedAtFocus[0]).toContain(error.id);
+        // Not a live region: focus reads it, once.
+        expect(error.closest("[aria-live], [role=alert]")).toBeNull();
+    });
+
+    test("Enter in a text field confirms (native submission)", () => {
+        const { fixture, root, host, byLabel, type } = setup();
+        type(byLabel("Title"), "Records!");
+        root.querySelector("form")!.dispatchEvent(new Event("submit", { cancelable: true }));
+        fixture.detectChanges();
+        expect(host.events[0][0]).toBe("confirmed");
+        expect((host.events[0][1] as { patch: object }).patch).toEqual({ title: "Records!" });
+    });
+
+    test("Cancel discards only this draft", () => {
+        const { host, byLabel, button, type, click } = setup();
+        type(byLabel("Title"), "Records more");
+        click(button("Cancel"));
+        expect(host.events).toEqual([["cancelled"]]);
+        expect(host.draft.draft.title).toBe("Records");
+        expect(byLabel<HTMLInputElement>("Title").value).toBe("Records");
+    });
+
+    test("busy ignores confirm and cancel, and keeps the buttons focusable", () => {
+        const { fixture, root, host, button, click } = setup();
+        host.busy.set(true);
+        fixture.detectChanges();
+        const done = button("Done");
+        expect(done.hasAttribute("disabled")).toBe(false);
+        expect(done.getAttribute("aria-disabled")).toBe("true");
+        expect(root.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
+        click(done);
+        click(button("Cancel"));
+        expect(host.events).toEqual([]);
+    });
+
+    test("a change from outside the form (draft.change) shows in the control", () => {
+        const { fixture, host, byLabel } = setup();
+        host.draft.change("title", "From code");
+        fixture.detectChanges();
+        expect(byLabel<HTMLInputElement>("Title").value).toBe("From code");
+    });
+
+    test("focusFirst skips the fixed field", async () => {
+        const { fixture, host, byLabel } = setup();
+        host.editor().focusFirst();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(byLabel("Title"));
+    });
+
+    test("the custom template draws a list field with its id and describedBy, and content follows the fields", () => {
+        const fixture = TestBed.createComponent(CustomHost);
+        fixture.detectChanges();
+        const root: HTMLElement = fixture.nativeElement;
+        const label = root.querySelector("label")!;
+        const tags = root.querySelector<HTMLTextAreaElement>(`#${CSS.escape(label.htmlFor)}`)!;
+        expect(tags.value).toBe("a\nb");
+        expect(tags.getAttribute("aria-describedby")).toBe(
+            root.querySelector(".record-editor-hint")!.id,
+        );
+        expect(root.querySelector(".record-editor .after-fields")).toBeTruthy();
+    });
+
+    test("an actions template replaces the buttons and needs no labels", () => {
+        const fixture = TestBed.createComponent(ActionsHost);
+        fixture.detectChanges();
+        const root: HTMLElement = fixture.nativeElement;
+        expect(root.querySelector(".mine")).toBeTruthy();
+        expect(root.querySelector(".record-editor-actions")).toBeNull();
+    });
+
+    test("a custom field with no template to draw it is a defect", () => {
+        const fixture = TestBed.createComponent(UndrawnHost);
+        expect(() => fixture.detectChanges()).toThrow(/no custom template/);
+    });
+
+    test("ships no style and no English", () => {
+        const { root } = setup();
+        expect(root.querySelector("style, [style]")).toBeNull();
+        expect(root.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});
