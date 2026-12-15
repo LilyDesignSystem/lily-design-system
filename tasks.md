@@ -4452,9 +4452,9 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
       21 in Playwright (Chromium, Firefox, WebKit); five behaviours mutation-checked. Svelte only for now.
 - [ ] P84-T2 Port `record-editor` to React, Vue, Solid, Angular, Web Components, HTML, Nunjucks, Alpine.js and Blazor,
       sharing `record-draft.ts` through `shared/` and `bin/sync-shared-modules` as the editors share their formatters.
-      Progress: `shared/record-draft.ts` done; React, Vue, Solid and Angular done 2026-12-14 (`react-record-editor`,
-      `vue-record-editor`, `solid-record-editor`, `angular-record-editor`; no Playwright suite yet). Next: Web
-      Components, HTML, Nunjucks, Alpine.js, Blazor.
+      Progress: `shared/record-draft.ts` done; React, Vue, Solid, Angular and Web Components done 2026-12-14/15
+      (`react-record-editor`, `vue-record-editor`, `solid-record-editor`, `angular-record-editor`,
+      `web-components-record-editor`; no Playwright suite yet). Next: HTML, Nunjucks, Alpine.js, Blazor.
 - [ ] P84-T3 `bin/sync-special-files` writes "This is the Svelte 5 example application" into every Svelte helper
       package's `INSTALL.md` and `CITATION.cff` (the Org and record editors included): give helper packages their own text.
 - [x] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with

@@ -590,6 +590,7 @@ updates:
       - "/lily-design-system-vue-record-editor"
       - "/lily-design-system-solid-record-editor"
       - "/lily-design-system-angular-record-editor"
+      - "/lily-design-system-web-components-record-editor"
       - "/lily-design-system-svelte-search-picker"
       - "/lily-design-system-svelte-settings-picker"
       - "/lily-design-system-svelte-share-picker"

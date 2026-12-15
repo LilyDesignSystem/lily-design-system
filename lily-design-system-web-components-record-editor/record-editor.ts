@@ -1,0 +1,480 @@
+/**
+ * `<lily-record-editor>` — the form body of a record editor: the fields of one record, a local draft, and a
+ * confirmation that returns only what changed. It never reads or writes a data source.
+ *
+ * This file implements the class but does NOT register it; `index.ts` does.
+ *
+ * Properties:
+ *   draft — RecordDraft<K>, REQUIRED. From createRecordDraft(fields, values), made by the caller when the editor
+ *     opens. Setting a new draft builds the form again; a refresh of the caller's data must not make a new one.
+ *   renderCustom — (field: RecordEditorCustomField<K>) => Node | { node: Node; update(field): void }. Draws
+ *     `custom` and `list` fields; called once per draft. Return `update` to hear later changes (an external
+ *     draft.change(), a new error). REQUIRED when a field is custom or list.
+ *   renderActions — (actions: RecordEditorActions) => Node | { node: Node; update(actions): void }. Replaces the
+ *     two default buttons.
+ *
+ * Attributes: `label` (REQUIRED, the form's accessible name), `confirm-label` and `cancel-label` (REQUIRED without
+ * renderActions), `busy` (boolean: confirm and cancel do nothing, buttons are aria-disabled, aria-busy is set).
+ *
+ * Events (bubbling CustomEvents): `recordconfirm` (detail { kind: "done", patch, base }), `recordinvalid`
+ * (detail { kind: "invalid", first, errors }; focus is already on the first invalid control), `recordcancel`.
+ *
+ * Methods: confirm(), cancel(), focusField(key), focusFirst().
+ *
+ * Children present when the element first connects are kept, after the fields.
+ *
+ * Keyboard: Enter in a text field confirms (native form submission). The form handles no Escape.
+ *
+ * Accessibility: each control has a <label for>, its hint and error linked with aria-describedby, and aria-invalid
+ * when in error. Errors are not live regions: an invalid confirmation moves focus to the first invalid control.
+ *
+ * Unused means free: the element subscribes to its draft only while it is connected.
+ */
+import {
+    itemsOf,
+    valueOf,
+    type RecordDraft,
+    type RecordDraftResult,
+    type RecordEditorActions,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft.js";
+
+type Drawn<T> = Node | { node: Node; update(value: T): void };
+
+interface FieldParts<K extends string> {
+    field: RecordField<K>;
+    wrapper: HTMLElement;
+    /** The element the error goes before. */
+    errorAnchor: Node;
+    /** The element that carries aria-describedby. */
+    described: HTMLElement | null;
+    control: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+    boxes: HTMLInputElement[];
+    fixed: HTMLElement | null;
+    update: ((field: RecordEditorCustomField<K>) => void) | null;
+    error: HTMLElement | null;
+}
+
+let counter = 0;
+
+function drawnNode<T>(drawn: Drawn<T>): { node: Node; update: ((value: T) => void) | null } {
+    return drawn instanceof Node
+        ? { node: drawn, update: null }
+        : { node: drawn.node, update: drawn.update };
+}
+
+/** Custom-element class implementing `<lily-record-editor>`. */
+export class RecordEditor<K extends string = string> extends HTMLElement {
+    static get observedAttributes(): string[] {
+        return ["label", "confirm-label", "cancel-label", "busy"];
+    }
+
+    renderCustom?: (field: RecordEditorCustomField<K>) => Drawn<RecordEditorCustomField<K>>;
+    renderActions?: (actions: RecordEditorActions) => Drawn<RecordEditorActions>;
+
+    private _draft: RecordDraft<K> | undefined;
+    private readonly uid = `record-editor-${++counter}`;
+    private form: HTMLFormElement | null = null;
+    private parts = new Map<string, FieldParts<K>>();
+    private confirmButton: HTMLButtonElement | null = null;
+    private cancelButton: HTMLButtonElement | null = null;
+    private actionsUpdate: ((actions: RecordEditorActions) => void) | null = null;
+    private unsubscribe: (() => void) | null = null;
+    private extra: Node[] | null = null;
+
+    get draft(): RecordDraft<K> | undefined {
+        return this._draft;
+    }
+
+    set draft(next: RecordDraft<K> | undefined) {
+        if (next === this._draft) return;
+        this._draft = next;
+        if (this.isConnected) this.build();
+    }
+
+    get busy(): boolean {
+        return this.hasAttribute("busy");
+    }
+
+    set busy(next: boolean) {
+        this.toggleAttribute("busy", next);
+    }
+
+    connectedCallback(): void {
+        // Children the page put inside the element stay, after the fields.
+        if (this.extra === null) this.extra = [...this.childNodes];
+        this.build();
+    }
+
+    disconnectedCallback(): void {
+        this.unsubscribe?.();
+        this.unsubscribe = null;
+    }
+
+    attributeChangedCallback(name: string): void {
+        if (!this.form) return;
+        if (name === "label") this.setOrRemove(this.form, "aria-label", this.getAttribute("label"));
+        if (name === "confirm-label" && this.confirmButton)
+            this.confirmButton.textContent = this.getAttribute("confirm-label");
+        if (name === "cancel-label" && this.cancelButton)
+            this.cancelButton.textContent = this.getAttribute("cancel-label");
+        if (name === "busy") this.syncBusy();
+    }
+
+    /** Validates; emits recordconfirm or recordinvalid (after moving focus to the first invalid field). */
+    confirm(): void {
+        const draft = this._draft;
+        if (!draft || this.busy) return;
+        const badInput: K[] = [];
+        for (const field of draft.fields) {
+            const control = this.parts.get(field.key)?.control;
+            if (
+                field.kind === "date" &&
+                control instanceof HTMLInputElement &&
+                control.validity.badInput
+            )
+                badInput.push(field.key);
+        }
+        const result = draft.confirm({ badInput });
+        // The draft has already told the form, so the error is linked before focus reads it.
+        if (result.kind === "invalid") {
+            this.focusField(result.first);
+            this.emit("recordinvalid", result);
+        } else {
+            this.emit("recordconfirm", result);
+        }
+    }
+
+    /** Discards the draft and emits recordcancel. */
+    cancel(): void {
+        if (!this._draft || this.busy) return;
+        this._draft.cancel();
+        this.emit("recordcancel", undefined);
+    }
+
+    /** Moves focus to a field's control (the first checkbox of a set). */
+    focusField(key: K): void {
+        this.querySelector<HTMLElement>(`#${CSS.escape(this.idOf(key))}`)?.focus();
+    }
+
+    /** Moves focus to the first field that is not fixed, as after "Add and start another". */
+    focusFirst(): void {
+        const first = this._draft?.fields.find((field) => field.kind !== "fixed");
+        if (first) this.focusField(first.key);
+    }
+
+    private emit(type: string, detail: RecordDraftResult<K> | undefined): void {
+        this.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
+    }
+
+    private idOf(key: string): string {
+        return `${this.uid}-${key}`;
+    }
+
+    private setOrRemove(element: Element, name: string, value: string | null | undefined): void {
+        if (value === null || value === undefined || value === "") element.removeAttribute(name);
+        else element.setAttribute(name, value);
+    }
+
+    private build(): void {
+        this.unsubscribe?.();
+        this.unsubscribe = null;
+        const draft = this._draft;
+        if (!draft) {
+            this.replaceChildren(...(this.extra ?? []));
+            this.form = null;
+            return;
+        }
+        // A field drawn by the consumer needs the function that draws it; rendering nothing would hide the field.
+        const undrawn = draft.fields.find(
+            (field) => (field.kind === "custom" || field.kind === "list") && !this.renderCustom,
+        );
+        if (undrawn)
+            throw new Error(
+                `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no renderCustom draws it`,
+            );
+        if (
+            !this.renderActions &&
+            (!this.hasAttribute("confirm-label") || !this.hasAttribute("cancel-label"))
+        )
+            throw new Error(
+                "RecordEditor: confirm-label and cancel-label are required without renderActions",
+            );
+
+        const form = document.createElement("form");
+        form.className = "record-editor";
+        form.noValidate = true;
+        this.setOrRemove(form, "aria-label", this.getAttribute("label"));
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            this.confirm();
+        });
+        this.parts = new Map();
+        this.form = form;
+        for (const field of draft.fields) form.append(this.buildField(field));
+        form.append(...(this.extra ?? []));
+        form.append(this.buildActions());
+        this.replaceChildren(form);
+        this.sync();
+        this.syncBusy();
+        this.unsubscribe = draft.subscribe(() => this.sync());
+    }
+
+    private hintOf(field: RecordField<K>): HTMLElement | null {
+        if (!field.hint) return null;
+        const hint = document.createElement("p");
+        hint.className = "record-editor-hint";
+        hint.id = `${this.idOf(field.key)}-hint`;
+        hint.textContent = field.hint;
+        return hint;
+    }
+
+    private buildField(field: RecordField<K>): HTMLElement {
+        const id = this.idOf(field.key);
+        const hint = this.hintOf(field);
+        const parts: FieldParts<K> = {
+            field,
+            wrapper: document.createElement(field.kind === "set" ? "fieldset" : "div"),
+            errorAnchor: document.createTextNode(""),
+            described: null,
+            control: null,
+            boxes: [],
+            fixed: null,
+            update: null,
+            error: null,
+        };
+        const wrapper = parts.wrapper;
+        wrapper.className = "record-editor-field";
+        wrapper.dataset.key = field.key;
+        wrapper.dataset.kind = field.kind;
+        this.parts.set(field.key, parts);
+
+        if (field.kind === "set") {
+            const legend = document.createElement("legend");
+            legend.className = "record-editor-label";
+            legend.textContent = field.label;
+            wrapper.append(legend);
+            if (hint) wrapper.append(hint);
+            wrapper.append(parts.errorAnchor);
+            (field.options ?? []).forEach((option, index) => {
+                const label = document.createElement("label");
+                label.className = "record-editor-option";
+                const box = document.createElement("input");
+                box.type = "checkbox";
+                if (index === 0) box.id = id;
+                box.value = option.value;
+                box.disabled = option.disabled ?? false;
+                box.addEventListener("change", () => this.toggle(field, option.value, box.checked));
+                parts.boxes.push(box);
+                label.append(box, " ", option.label);
+                wrapper.append(label);
+            });
+            parts.described = wrapper;
+            return wrapper;
+        }
+
+        if (field.kind === "fixed") {
+            const label = document.createElement("span");
+            label.className = "record-editor-label";
+            label.id = `${id}-label`;
+            label.textContent = field.label;
+            const fixed = document.createElement("span");
+            fixed.className = "record-editor-fixed";
+            fixed.id = id;
+            fixed.setAttribute("aria-labelledby", `${id}-label ${id}`);
+            parts.fixed = fixed;
+            wrapper.append(label, fixed);
+            if (hint) wrapper.append(hint);
+            return wrapper;
+        }
+
+        const label = document.createElement("label");
+        label.className = "record-editor-label";
+        label.htmlFor = id;
+        label.textContent = field.label;
+        wrapper.append(label);
+        if (hint) wrapper.append(hint);
+        wrapper.append(parts.errorAnchor);
+
+        if (field.kind === "custom" || field.kind === "list") {
+            const drawn = drawnNode(this.renderCustom!(this.customField(field)));
+            parts.update = drawn.update;
+            wrapper.append(drawn.node);
+            return wrapper;
+        }
+
+        let control: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+        const value = this._draft!.draft[field.key];
+        if (field.kind === "paragraph") {
+            control = document.createElement("textarea");
+            control.className = "record-editor-textarea";
+            // defaultValue too, so a form reset goes back to the opening value, not to empty.
+            control.defaultValue = value;
+        } else if (field.kind === "choice") {
+            control = document.createElement("select");
+            control.className = "record-editor-select";
+            for (const option of field.options ?? []) {
+                const element = document.createElement("option");
+                element.value = option.value;
+                element.textContent = option.label;
+                element.disabled = option.disabled ?? false;
+                element.defaultSelected = option.value === value;
+                control.append(element);
+            }
+        } else {
+            control = document.createElement("input");
+            control.className = "record-editor-input";
+            control.type = field.kind;
+            control.defaultValue = value;
+        }
+        control.id = id;
+        for (const [name, attribute] of Object.entries(field.attributes ?? {})) {
+            if (attribute === undefined || attribute === null || attribute === false) continue;
+            control.setAttribute(name, attribute === true ? "" : String(attribute));
+        }
+        control.addEventListener(field.kind === "choice" ? "change" : "input", () =>
+            this._draft?.change(field.key, control.value),
+        );
+        parts.control = control;
+        parts.described = control;
+        wrapper.append(control);
+        return wrapper;
+    }
+
+    private actionContext(): RecordEditorActions {
+        return { busy: this.busy, confirm: () => this.confirm(), cancel: () => this.cancel() };
+    }
+
+    private buildActions(): Node {
+        this.confirmButton = null;
+        this.cancelButton = null;
+        this.actionsUpdate = null;
+        if (this.renderActions) {
+            const drawn = drawnNode(this.renderActions(this.actionContext()));
+            this.actionsUpdate = drawn.update;
+            return drawn.node;
+        }
+        const actions = document.createElement("div");
+        actions.className = "record-editor-actions";
+        const confirm = document.createElement("button");
+        confirm.className = "record-editor-confirm";
+        confirm.type = "submit";
+        confirm.textContent = this.getAttribute("confirm-label");
+        const cancel = document.createElement("button");
+        cancel.className = "record-editor-cancel";
+        cancel.type = "button";
+        cancel.textContent = this.getAttribute("cancel-label");
+        cancel.addEventListener("click", () => this.cancel());
+        this.confirmButton = confirm;
+        this.cancelButton = cancel;
+        actions.append(confirm, cancel);
+        return actions;
+    }
+
+    private syncBusy(): void {
+        if (!this.form) return;
+        const busy = this.busy;
+        this.setOrRemove(this.form, "aria-busy", busy ? "true" : null);
+        // aria-disabled, not disabled: focus stays on the button that was pressed.
+        for (const button of [this.confirmButton, this.cancelButton])
+            if (button) this.setOrRemove(button, "aria-disabled", busy ? "true" : null);
+        this.actionsUpdate?.(this.actionContext());
+    }
+
+    private describedBy(field: RecordField<K>): string | undefined {
+        const ids = [
+            field.hint ? `${this.idOf(field.key)}-hint` : "",
+            this._draft?.errors[field.key] ? `${this.idOf(field.key)}-error` : "",
+        ].filter(Boolean);
+        return ids.length ? ids.join(" ") : undefined;
+    }
+
+    private customField(field: RecordField<K>): RecordEditorCustomField<K> {
+        const error = this._draft!.errors[field.key];
+        return {
+            field,
+            value: this._draft!.draft[field.key],
+            change: (next: string) => this._draft?.change(field.key, next),
+            id: this.idOf(field.key),
+            describedBy: this.describedBy(field),
+            invalid: Boolean(error),
+            error,
+        };
+    }
+
+    private listed(field: RecordField<K>, value: string): boolean {
+        return value === "" || (field.options ?? []).some((option) => option.value === value);
+    }
+
+    /** Brings every control in line with the draft: values, errors and their links. */
+    private sync(): void {
+        const draft = this._draft;
+        if (!draft) return;
+        for (const parts of this.parts.values()) {
+            const { field } = parts;
+            const value = draft.draft[field.key];
+            const error = draft.errors[field.key];
+
+            if (parts.fixed) {
+                parts.fixed.textContent = value;
+                continue;
+            }
+            if (parts.control instanceof HTMLSelectElement) {
+                const select = parts.control;
+                let unlisted = select.querySelector<HTMLOptionElement>("option[data-unlisted]");
+                if (!this.listed(field, value)) {
+                    // A retired value stays shown, distinct from none, until the person picks another.
+                    if (!unlisted) {
+                        unlisted = document.createElement("option");
+                        unlisted.dataset.unlisted = "";
+                        select.prepend(unlisted);
+                    }
+                    unlisted.value = value;
+                    unlisted.textContent = field.unlistedLabel ? field.unlistedLabel(value) : value;
+                } else unlisted?.remove();
+                if (select.value !== value) select.value = value;
+            } else if (parts.control && parts.control.value !== value) {
+                parts.control.value = value;
+            }
+            if (parts.boxes.length) {
+                const items = itemsOf(value);
+                for (const box of parts.boxes) box.checked = items.includes(box.value);
+            }
+
+            if (error) {
+                if (!parts.error) {
+                    parts.error = document.createElement("p");
+                    parts.error.className = "record-editor-error";
+                    parts.error.id = `${this.idOf(field.key)}-error`;
+                    parts.errorAnchor.parentNode?.insertBefore(parts.error, parts.errorAnchor);
+                }
+                parts.error.textContent = error;
+                parts.wrapper.setAttribute("data-invalid", "");
+            } else {
+                parts.error?.remove();
+                parts.error = null;
+                parts.wrapper.removeAttribute("data-invalid");
+            }
+            if (parts.described)
+                this.setOrRemove(parts.described, "aria-describedby", this.describedBy(field));
+            if (parts.control)
+                this.setOrRemove(parts.control, "aria-invalid", error ? "true" : null);
+            parts.update?.(this.customField(field));
+        }
+    }
+
+    private toggle(field: RecordField<K>, item: string, checked: boolean): void {
+        const draft = this._draft;
+        if (!draft) return;
+        const items = new Set(itemsOf(draft.draft[field.key]));
+        if (checked) items.add(item);
+        else items.delete(item);
+        // Keep the options' order, so the value is stable whatever order the boxes were ticked in.
+        const order = (field.options ?? []).map((option) => option.value);
+        draft.change(
+            field.key,
+            valueOf([...items].sort((a, b) => order.indexOf(a) - order.indexOf(b))),
+        );
+    }
+}

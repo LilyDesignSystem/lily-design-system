@@ -1,0 +1,260 @@
+# RecordEditor (Web Components helper)
+
+A headless Web Components editor for one record, such as a roadmap or an item: its fields in a form, a **local draft** that
+returns only what the person changed, and a **modal dialog** to open it in, centred or as a side panel. It never
+reads or writes a data source. Done stages a patch; saving it is the caller's separate, confirmed action.
+
+The single source of truth is [spec/index.md](./spec/index.md); this file is the human-readable guide. The
+design comes from the Roadmaps staff editor specification
+(a draft of 2026-12-14),
+which takes its ideas, not its code, from SVAR Editor.
+
+## Install
+
+```sh
+npm install @lilydesignsystem/web-components-record-editor
+```
+
+## Quick start
+
+```html
+<button
+  type="button"
+  id="edit"
+>
+  Edit product details
+</button>
+<lily-record-editor-dialog
+  heading="Product details"
+  close-label="Close"
+  placement="side"
+>
+  <lily-record-editor
+    label="Product details"
+    confirm-label="Done"
+    cancel-label="Cancel"
+  ></lily-record-editor>
+</lily-record-editor-dialog>
+
+<script type="module">
+  import {
+    createRecordDraft,
+    required,
+    maxCodePoints,
+  } from "@lilydesignsystem/web-components-record-editor";
+
+  const fields = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+      key: "title",
+      kind: "text",
+      label: "Product name",
+      validate: [required("Enter a product name"), maxCodePoints(80, "Use 80 characters or fewer")],
+    },
+    { key: "statusLabel", kind: "text", label: "Status" },
+    { key: "vision", kind: "paragraph", label: "Vision", attributes: { rows: 6 } },
+  ];
+  const dialog = document.querySelector("lily-record-editor-dialog");
+  const editor = document.querySelector("lily-record-editor");
+
+  document.querySelector("#edit").addEventListener("click", () => {
+    // A fresh draft on an explicit open only; a refresh of the roadmap never replaces it.
+    editor.draft = createRecordDraft(fields, roadmap);
+    dialog.open = true;
+  });
+  dialog.addEventListener("requestclose", () => (dialog.open = false));
+  editor.addEventListener("recordconfirm", ({ detail: { patch, base } }) => {
+    if (Object.keys(patch).length) stage(patch, base); // no network write here
+    dialog.open = false;
+  });
+  editor.addEventListener("recordcancel", () => (dialog.open = false));
+</script>
+```
+
+## Three pieces
+
+| Export                              | What it does                                                                                                                            |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `createRecordDraft(fields, values)` | The draft controller, with no framework and no DOM: `opened`, `draft`, `change`, `confirm`, `cancel`, `reset`, `subscribe`, `snapshot`. |
+| `RecordEditor`                      | The form body: one labelled control per field, hints and errors linked, focus on the first invalid field, Done and Cancel.              |
+| `RecordEditorDialog`                | The surface: a modal `<dialog>` with a heading and a close button that _requests_ closing with a reason and returns focus.              |
+
+Use the draft alone (in a test, or in another framework), the form alone (inline on a page), or the two together.
+
+## Field kinds
+
+A closed set. A field descriptor cannot name an arbitrary component or write a dotted path into a domain object.
+
+| Kind        | Control                                                                   | Equality                       |
+| ----------- | ------------------------------------------------------------------------- | ------------------------------ |
+| `text`      | `<input type="text">`, trimmed by default                                 | after trimming                 |
+| `paragraph` | `<textarea>`                                                              | exact                          |
+| `date`      | `<input type="date">`; an unreadable date is `badInputMessage`            | exact (`YYYY-MM-DD`)           |
+| `choice`    | `<select>` of `options`; a retired value stays shown with `unlistedLabel` | exact                          |
+| `set`       | a `<fieldset>` of checkboxes over `options` (organisations)               | order ignored                  |
+| `list`      | the `renderCustom` property (tags)                                        | order counts                   |
+| `custom`    | the `renderCustom` property (an outline)                                  | exact, or the field's `equals` |
+| `fixed`     | read-only text; never validated or patched                                | —                              |
+
+`set` and `list` values are one item per line (`itemsOf`, `valueOf`).
+
+## What Done returns
+
+`{ kind: "done", patch, base }`: `patch` has only the fields that changed, `""` for a deliberate clear of a populated
+field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
+An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
+
+## Validators
+
+`required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
+value over its limit does not block an unrelated edit), `maxItemCodePoints(limit, message)` (each new tag),
+`notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A
+validator is `(value, { key, changed, opened, draft }) => message | undefined`.
+
+## Properties, attributes and events
+
+### `<lily-record-editor>`
+
+| Property        | Type                                                                     | Required                   | Purpose                                                                    |
+| --------------- | ------------------------------------------------------------------------ | -------------------------- | -------------------------------------------------------------------------- |
+| `draft`         | `RecordDraft<K>`                                                         | yes                        | From `createRecordDraft`, made when the editor opens. A new one rebuilds.  |
+| `renderCustom`  | `(field: RecordEditorCustomField<K>) => Node \| { node, update(field) }` | for `list`/`custom` fields | Draws a consumer control once per draft; `update` hears later changes.     |
+| `renderActions` | `(actions: RecordEditorActions) => Node \| { node, update(actions) }`    | no                         | Replaces the buttons (`confirm`, `cancel`, `busy`); `update` hears `busy`. |
+
+| Attribute                       | Required              | Purpose                                                      |
+| ------------------------------- | --------------------- | ------------------------------------------------------------ |
+| `label`                         | yes                   | Accessible name of the form.                                 |
+| `confirm-label`, `cancel-label` | without renderActions | The two buttons' text.                                       |
+| `busy` (also a property)        | no                    | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
+
+| Event           | `detail`                        | When                                                   |
+| --------------- | ------------------------------- | ------------------------------------------------------ |
+| `recordconfirm` | `{ kind: "done", patch, base }` | After a valid confirmation.                            |
+| `recordinvalid` | `{ kind: "invalid", first, … }` | After an invalid one; focus is already on `first`.     |
+| `recordcancel`  | —                               | After Cancel; the draft is back to its opening values. |
+
+Methods: `confirm()`, `cancel()`, `focusField(key)`, `focusFirst()` (after "Add and start another":
+`draft.reset(…)`, then `focusFirst()`). Children present when the element first connects stay, after the fields.
+
+### `<lily-record-editor-dialog>`
+
+| Attribute                | Default  | Purpose                                                                     |
+| ------------------------ | -------- | --------------------------------------------------------------------------- |
+| `open` (also a property) | absent   | `showModal()` when set; close and return focus when removed.                |
+| `heading`                | —        | Required. Visible heading and accessible name.                              |
+| `heading-level`          | `2`      | `2` to `6`.                                                                 |
+| `close-label`            | —        | Required. Accessible name of the close button.                              |
+| `placement`              | `center` | `center` or `side`, as `data-placement`; switching keeps the DOM and focus. |
+| `busy` (also a property) | absent   | Escape and Close do nothing while a write is in flight.                     |
+
+| Property      | Type                        | Purpose                                                                  |
+| ------------- | --------------------------- | ------------------------------------------------------------------------ |
+| `opener`      | `HTMLElement \| null`       | Where focus returns. Default: the element focused at opening.            |
+| `returnFocus` | `() => HTMLElement \| null` | Where focus goes when the opener is gone.                                |
+| `closeIcon`   | `Node \| null`              | Replaces the close button's bundled icon.                                |
+| `actions`     | `Node \| null`              | A footer outside the body.                                               |
+| `body`        | `HTMLElement` (read-only)   | Where the editor goes; children present at first connect are moved here. |
+
+Event `requestclose`, `detail: { reason: "escape" | "close" }`. Remove `open` to close.
+
+## Markup
+
+```html
+<dialog
+  class="record-editor-dialog"
+  aria-labelledby
+  aria-modal="true"
+  data-placement="side"
+>
+  <div class="record-editor-dialog-header">
+    <h2 class="record-editor-dialog-heading">…</h2>
+    <button
+      class="record-editor-dialog-close"
+      type="button"
+      aria-label
+    >
+      …
+    </button>
+  </div>
+  <div class="record-editor-dialog-body">
+    <form
+      class="record-editor"
+      aria-label
+      novalidate
+    >
+      <div
+        class="record-editor-field"
+        data-key
+        data-kind
+        data-invalid
+      >
+        <label
+          class="record-editor-label"
+          for
+          >…</label
+        >
+        <p
+          class="record-editor-hint"
+          id
+        >
+          …
+        </p>
+        <p
+          class="record-editor-error"
+          id
+        >
+          …
+        </p>
+        <input
+          class="record-editor-input"
+          aria-describedby
+          aria-invalid
+        />
+      </div>
+      <div class="record-editor-actions">
+        <button
+          class="record-editor-confirm"
+          type="submit"
+        >
+          …
+        </button>
+        <button
+          class="record-editor-cancel"
+          type="button"
+        >
+          …
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+```
+
+## Keyboard
+
+| Where        | Key      | Action                                                                                  |
+| ------------ | -------- | --------------------------------------------------------------------------------------- |
+| A text field | `Enter`  | Done (native form submission).                                                          |
+| The dialog   | `Escape` | Requests closing (`requestclose`, `"escape"`), unless a nested widget handled it first. |
+| The dialog   | `Tab`    | Stays inside: the page behind is inert.                                                 |
+
+## Web Components notes
+
+- Both elements render into light DOM (no shadow root), so the page's CSS reaches every class hook, and form
+  participation is the inner `<form>`'s.
+- The form is built once per draft and then kept in step with it: values, the unlisted option, errors and their
+  links are patched in place, so typing never replaces a control and focus stays. `draft.change()` from anywhere shows
+  in the controls. The element subscribes to its draft only while it is connected.
+- A `renderCustom` that returns a bare node is never told of changes; return `{ node, update }` to follow an external
+  change or an error.
+- Event names are run together (`recordconfirm`), as the other Web Components helpers' are, and avoid the native
+  `cancel` and `invalid` events.
+- A `list` or `custom` field with no `renderCustom`, or default buttons without their labels, throws when the draft
+  is set (or is reported from `connectedCallback`).
+- `createRecordDraft` and the validators are the same module as the other packages' (`shared/record-draft.ts`).
+
+## What it is not
+
+- **A data layer.** No fetching, saving, retries, conflict resolution or permissions: those are the application's.
+- **Autosave.** A field change updates the draft; nothing else.
+- **`inline-edit-form`.** That catalog component is a thin in-place form; this owns a draft, validation and a surface.

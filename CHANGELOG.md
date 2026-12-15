@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- New helper: `@lilydesignsystem/web-components-record-editor` (P84-T2), the Web Components port of `svelte-record-editor`: `<lily-record-editor>` and `<lily-record-editor-dialog>` in light DOM, with `recordconfirm`, `recordinvalid`, `recordcancel` and `requestclose` events and the same `shared/` draft.
 - New helper: `@lilydesignsystem/angular-record-editor` (P84-T2), the Angular port of `svelte-record-editor`: `lily-record-editor` and `lily-record-editor-dialog`, with outputs, templates and the same `shared/` draft.
 - New helper: `@lilydesignsystem/solid-record-editor` (P84-T2), the Solid 2 port of `svelte-record-editor`, with the React port's prop names and the same `shared/` draft.
 - New helper: `@lilydesignsystem/vue-record-editor` (P84-T2), the Vue 3 port of `svelte-record-editor`: events, `v-model:open` and scoped slots, the same `shared/` draft.

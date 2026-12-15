@@ -1,0 +1,337 @@
+import { afterEach, describe, expect, test } from "vitest";
+import "./index.js";
+import type { RecordEditor } from "./record-editor.js";
+import {
+    createRecordDraft,
+    required,
+    type RecordDraft,
+    type RecordEditorCustomField,
+    type RecordField,
+} from "./record-draft.js";
+
+type Key = "shortName" | "title" | "vision" | "family" | "organisations" | "date";
+
+const fields: RecordField<Key>[] = [
+    { key: "shortName", kind: "fixed", label: "Short name" },
+    {
+        key: "title",
+        kind: "text",
+        label: "Title",
+        hint: "As people say it",
+        validate: required("Enter a title"),
+        attributes: { autocomplete: "off" },
+    },
+    { key: "vision", kind: "paragraph", label: "Vision", attributes: { rows: 5 } },
+    {
+        key: "family",
+        kind: "choice",
+        label: "Family",
+        options: [
+            { value: "", label: "None" },
+            { value: "f1", label: "Clinical" },
+        ],
+        unlistedLabel: (value) => `Unlisted: ${value}`,
+    },
+    {
+        key: "organisations",
+        kind: "set",
+        label: "Organisations",
+        options: [
+            { value: "o1", label: "Board one" },
+            { value: "o2", label: "Board two" },
+        ],
+    },
+    { key: "date", kind: "date", label: "Last updated", badInputMessage: "Enter a real date" },
+];
+const values = {
+    shortName: "eprs",
+    title: "Records",
+    vision: "Saved",
+    family: "f9",
+    organisations: "o2",
+    date: "",
+};
+
+afterEach(() => {
+    document.body.innerHTML = "";
+});
+
+function setup(draft: RecordDraft<Key> = createRecordDraft(fields, values)) {
+    const el = document.createElement("lily-record-editor") as RecordEditor<Key>;
+    el.setAttribute("label", "Edit roadmap");
+    el.setAttribute("confirm-label", "Done");
+    el.setAttribute("cancel-label", "Cancel");
+    el.draft = draft;
+    const events: [string, unknown][] = [];
+    for (const type of ["recordconfirm", "recordinvalid", "recordcancel"])
+        el.addEventListener(type, (event) => events.push([type, (event as CustomEvent).detail]));
+    document.body.append(el);
+    const byLabel = <T extends HTMLElement>(text: string) => {
+        const label = [...el.querySelectorAll("label")].find(
+            (l) => l.textContent!.trim() === text,
+        )!;
+        return el.querySelector<T>(`#${CSS.escape(label.htmlFor)}`)!;
+    };
+    const button = (text: string) =>
+        [...el.querySelectorAll("button")].find((b) => b.textContent!.trim() === text)!;
+    const type = (control: HTMLInputElement | HTMLTextAreaElement, value: string) => {
+        control.value = value;
+        control.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    return { el, draft, events, byLabel, button, type };
+}
+
+describe("RecordEditor", () => {
+    test("a named form with a labelled control per field, the hint linked, the fixed field read-only", () => {
+        const { el, byLabel } = setup();
+        const form = el.querySelector("form")!;
+        expect(form.className).toBe("record-editor");
+        expect(form.getAttribute("aria-label")).toBe("Edit roadmap");
+        const title = byLabel<HTMLInputElement>("Title");
+        expect(title.value).toBe("Records");
+        expect(title.getAttribute("aria-describedby")).toBe(
+            el.querySelector(".record-editor-hint")!.id,
+        );
+        expect(title.getAttribute("autocomplete")).toBe("off");
+        expect(byLabel("Vision").tagName).toBe("TEXTAREA");
+        expect(byLabel("Vision").getAttribute("rows")).toBe("5");
+        expect(el.querySelector(".record-editor-fixed")!.textContent).toBe("eprs");
+        expect(el.querySelector("fieldset legend")!.textContent).toBe("Organisations");
+        const boxes = [...el.querySelectorAll<HTMLInputElement>("fieldset input")];
+        expect(boxes.map((box) => box.checked)).toEqual([false, true]);
+    });
+
+    test("a retired choice stays shown as unlisted, distinct from none, and goes once another is picked", () => {
+        const { byLabel } = setup();
+        const select = byLabel<HTMLSelectElement>("Family");
+        expect(select.value).toBe("f9");
+        expect(select.selectedOptions[0].textContent).toBe("Unlisted: f9");
+        select.value = "f1";
+        select.dispatchEvent(new Event("change"));
+        expect(select.querySelector("[data-unlisted]")).toBeNull();
+    });
+
+    test("Done returns only the changed fields", () => {
+        const { el, events, byLabel, button, type } = setup();
+        type(byLabel("Vision"), "");
+        el.querySelectorAll<HTMLInputElement>("fieldset input")[0].click();
+        button("Done").click();
+        expect(events).toEqual([
+            [
+                "recordconfirm",
+                {
+                    kind: "done",
+                    patch: { vision: "", organisations: "o1\no2" },
+                    base: { vision: "Saved", organisations: "o2" },
+                },
+            ],
+        ]);
+    });
+
+    test("an invalid confirmation links the error and focuses the first invalid field, after it is linked", () => {
+        const { el, events, byLabel, button, type } = setup();
+        const title = byLabel<HTMLInputElement>("Title");
+        type(title, "");
+        const describedAtFocus: (string | null)[] = [];
+        title.addEventListener("focus", () =>
+            describedAtFocus.push(title.getAttribute("aria-describedby")),
+        );
+        button("Done").click();
+        expect(events[0][0]).toBe("recordinvalid");
+        expect(document.activeElement).toBe(title);
+        expect(title.getAttribute("aria-invalid")).toBe("true");
+        expect(title.closest(".record-editor-field")!.hasAttribute("data-invalid")).toBe(true);
+        const error = el.querySelector(".record-editor-error")!;
+        expect(error.textContent).toBe("Enter a title");
+        // Between the label (and hint) and the control, so it is read before the value.
+        expect(error.nextElementSibling).toBe(title);
+        expect(describedAtFocus[0]).toContain(error.id);
+        expect(error.closest("[aria-live], [role=alert]")).toBeNull();
+        // Fixed, the error goes and the link with it.
+        type(title, "Back");
+        button("Done").click();
+        expect(el.querySelector(".record-editor-error")).toBeNull();
+        expect(title.hasAttribute("aria-invalid")).toBe(false);
+        expect(title.getAttribute("aria-describedby")).toBe(
+            el.querySelector(".record-editor-hint")!.id,
+        );
+    });
+
+    test("Enter in a text field confirms (native submission)", () => {
+        const { el, events, byLabel, type } = setup();
+        type(byLabel("Title"), "Records!");
+        el.querySelector("form")!.dispatchEvent(new Event("submit", { cancelable: true }));
+        expect(events[0]).toEqual([
+            "recordconfirm",
+            { kind: "done", patch: { title: "Records!" }, base: { title: "Records" } },
+        ]);
+    });
+
+    test("Cancel discards only this draft", () => {
+        const { draft, events, byLabel, button, type } = setup();
+        type(byLabel("Title"), "Records more");
+        button("Cancel").click();
+        expect(events).toEqual([["recordcancel", null]]);
+        expect(draft.draft.title).toBe("Records");
+        expect(byLabel<HTMLInputElement>("Title").value).toBe("Records");
+    });
+
+    test("busy ignores confirm and cancel, and keeps the buttons focusable", () => {
+        const { el, events, button } = setup();
+        el.busy = true;
+        const done = button("Done");
+        expect(done.hasAttribute("disabled")).toBe(false);
+        expect(done.getAttribute("aria-disabled")).toBe("true");
+        expect(el.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
+        done.click();
+        button("Cancel").click();
+        expect(events).toEqual([]);
+        el.busy = false;
+        expect(done.hasAttribute("aria-disabled")).toBe(false);
+    });
+
+    test("a change from outside the form (draft.change) shows in the control, and typing keeps the same control", () => {
+        const { draft, byLabel, type } = setup();
+        const title = byLabel<HTMLInputElement>("Title");
+        type(title, "Typed");
+        expect(byLabel("Title")).toBe(title);
+        draft.change("title", "From code");
+        expect(title.value).toBe("From code");
+        draft.change("organisations", "o1");
+        const boxes = [...document.querySelectorAll<HTMLInputElement>("fieldset input")];
+        expect(boxes.map((box) => box.checked)).toEqual([true, false]);
+    });
+
+    test("a new draft builds the form again", () => {
+        const { el, byLabel } = setup();
+        el.draft = createRecordDraft(fields, { ...values, title: "Other" });
+        expect(byLabel<HTMLInputElement>("Title").value).toBe("Other");
+    });
+
+    test("focusFirst skips the fixed field", () => {
+        const { el, byLabel } = setup();
+        el.focusFirst();
+        expect(document.activeElement).toBe(byLabel("Title"));
+    });
+
+    test("renderCustom draws a list field with its id and describedBy, and hears later changes", () => {
+        const draft = createRecordDraft<"tags">(
+            [
+                {
+                    key: "tags",
+                    kind: "list",
+                    label: "Tags",
+                    hint: "One per line",
+                    validate: required("Add a tag"),
+                },
+            ],
+            { tags: "a\nb" },
+        );
+        const el = document.createElement("lily-record-editor") as RecordEditor<"tags">;
+        el.setAttribute("label", "Edit");
+        el.setAttribute("confirm-label", "Done");
+        el.setAttribute("cancel-label", "Cancel");
+        const after = document.createElement("p");
+        after.className = "after-fields";
+        el.append(after);
+        const seen: RecordEditorCustomField<"tags">[] = [];
+        el.renderCustom = (field) => {
+            const area = document.createElement("textarea");
+            area.id = field.id;
+            area.value = field.value;
+            area.addEventListener("input", () => field.change(area.value));
+            return {
+                node: area,
+                update: (next) => {
+                    seen.push(next);
+                    if (area.value !== next.value) area.value = next.value;
+                    if (next.describedBy) area.setAttribute("aria-describedby", next.describedBy);
+                },
+            };
+        };
+        el.draft = draft;
+        document.body.append(el);
+        const label = el.querySelector("label")!;
+        const tags = el.querySelector<HTMLTextAreaElement>(`#${CSS.escape(label.htmlFor)}`)!;
+        expect(tags.value).toBe("a\nb");
+        expect(seen.at(-1)!.describedBy).toBe(el.querySelector(".record-editor-hint")!.id);
+        draft.change("tags", "c");
+        expect(tags.value).toBe("c");
+        draft.change("tags", "");
+        el.confirm();
+        expect(seen.at(-1)!.invalid).toBe(true);
+        expect(seen.at(-1)!.error).toBe("Add a tag");
+        expect(document.activeElement).toBe(tags);
+        expect(el.querySelector(".record-editor .after-fields")).toBe(after);
+        expect(after.nextElementSibling!.className).toBe("record-editor-actions");
+    });
+
+    test("renderActions replaces the buttons, needs no labels, and hears busy", () => {
+        const el = document.createElement("lily-record-editor") as RecordEditor<Key>;
+        el.setAttribute("label", "Edit");
+        const busy: boolean[] = [];
+        el.renderActions = (actions) => {
+            const mine = document.createElement("button");
+            mine.className = "mine";
+            mine.type = "button";
+            mine.addEventListener("click", actions.confirm);
+            return { node: mine, update: (next) => busy.push(next.busy) };
+        };
+        el.draft = createRecordDraft(fields, values);
+        let confirmed = 0;
+        el.addEventListener("recordconfirm", () => confirmed++);
+        document.body.append(el);
+        expect(el.querySelector(".record-editor-actions")).toBeNull();
+        el.querySelector<HTMLButtonElement>(".mine")!.click();
+        expect(confirmed).toBe(1);
+        el.busy = true;
+        expect(busy.at(-1)).toBe(true);
+    });
+
+    test("a custom field with nothing to draw it, or default buttons without labels, is a defect", () => {
+        const el = document.createElement("lily-record-editor") as RecordEditor<"tags">;
+        el.setAttribute("label", "Edit");
+        el.setAttribute("confirm-label", "Done");
+        el.setAttribute("cancel-label", "Cancel");
+        document.body.append(el);
+        expect(
+            () =>
+                (el.draft = createRecordDraft<"tags">(
+                    [{ key: "tags", kind: "list", label: "Tags" }],
+                    {},
+                )),
+        ).toThrow(/no renderCustom/);
+        const unlabelled = document.createElement("lily-record-editor") as RecordEditor<Key>;
+        document.body.append(unlabelled);
+        expect(() => (unlabelled.draft = createRecordDraft(fields, values))).toThrow(
+            /confirm-label/,
+        );
+    });
+
+    test("a form reset goes back to the opening values", () => {
+        const { el, byLabel, type } = setup();
+        const title = byLabel<HTMLInputElement>("Title");
+        const vision = byLabel<HTMLTextAreaElement>("Vision");
+        type(title, "Typed");
+        type(vision, "Typed too");
+        el.querySelector("form")!.reset();
+        expect(title.value).toBe("Records");
+        expect(vision.value).toBe("Saved");
+    });
+
+    test("subscribes only while connected", () => {
+        const { el, draft, byLabel } = setup();
+        const title = byLabel<HTMLInputElement>("Title");
+        el.remove();
+        draft.change("title", "While away");
+        expect(title.value).toBe("Records");
+        document.body.append(el);
+        expect(byLabel<HTMLInputElement>("Title").value).toBe("While away");
+    });
+
+    test("ships no style and no English", () => {
+        const { el } = setup();
+        expect(el.querySelector("style, [style]")).toBeNull();
+        expect(el.textContent).not.toMatch(/\b(Save|Submit|Required|Error)\b/);
+    });
+});
