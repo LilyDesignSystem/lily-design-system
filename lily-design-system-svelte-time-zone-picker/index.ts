@@ -1,8 +1,4 @@
-export {
-    default,
-    default as TimeZonePicker,
-    DEFAULT_ZONES,
-} from "./TimeZonePicker.svelte";
+export { default, default as TimeZonePicker, DEFAULT_ZONES } from "./TimeZonePicker.svelte";
 export type { Props, ChildArgs, ZoneInfo, ZoneNames } from "./TimeZonePicker.svelte";
 export {
     formatOffset,

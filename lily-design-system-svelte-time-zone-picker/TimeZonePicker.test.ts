@@ -461,8 +461,8 @@ describe("open state, disabled, tooltip", () => {
     });
 
     test("ids are unique per picker", () => {
-        render(TimeZonePicker, { props: { label: "Time zone", zones: ["UTC"] } });
-        render(TimeZonePicker, { props: { label: "Time zone", zones: ["UTC"] } });
+        render(TimeZonePicker, { props: { ...base, zones: ["UTC"] } });
+        render(TimeZonePicker, { props: { ...base, zones: ["UTC"] } });
         const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
         expect(ids.length).toBeGreaterThan(0);
         expect(new Set(ids).size).toBe(ids.length);

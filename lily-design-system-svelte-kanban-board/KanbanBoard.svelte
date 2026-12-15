@@ -1901,7 +1901,7 @@
                                                 <IconButton
                                                     baseClass="kanban-board-move-button"
                                                     label={labels.moveButton(card)}
-                                                    tabindex="-1"
+                                                    tabindex={-1}
                                                     aria-haspopup="listbox"
                                                     aria-expanded={openCardId === card.id}
                                                     aria-controls={openCardId === card.id

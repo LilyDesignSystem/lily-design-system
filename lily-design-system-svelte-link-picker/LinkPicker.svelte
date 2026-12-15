@@ -66,7 +66,6 @@
     export function linkId(link: LinkItem): string {
         return link.id ?? link.href;
     }
-
 </script>
 
 <script lang="ts">

@@ -153,7 +153,6 @@
     export function themeHref(themesUrl: string, slug: string, extension: string): string {
         return normaliseThemesUrl(themesUrl) + slug + extension;
     }
-
 </script>
 
 <script lang="ts">

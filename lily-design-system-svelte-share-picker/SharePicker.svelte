@@ -111,7 +111,6 @@
             typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function"
         );
     }
-
 </script>
 
 <script lang="ts">

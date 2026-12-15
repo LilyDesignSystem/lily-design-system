@@ -61,7 +61,6 @@
         /** Spread props onto the root element. */
         [key: string]: unknown;
     };
-
 </script>
 
 <script lang="ts">

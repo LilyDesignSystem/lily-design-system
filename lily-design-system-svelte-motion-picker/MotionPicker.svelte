@@ -88,7 +88,6 @@
             return false;
         }
     }
-
 </script>
 
 <script lang="ts">

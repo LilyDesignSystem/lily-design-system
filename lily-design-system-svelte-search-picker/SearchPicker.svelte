@@ -73,7 +73,6 @@
     export function searchHref(query: string, action = "/"): string {
         return `${action}?${encodeURIComponent(query.trim())}`;
     }
-
 </script>
 
 <script lang="ts">
