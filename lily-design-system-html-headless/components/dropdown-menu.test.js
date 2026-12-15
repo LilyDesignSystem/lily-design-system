@@ -56,8 +56,10 @@ describe("DropdownMenu keyboard", function () {
             },
         );
     }
+    // Opened from the keyboard, which focuses the first item; a pointer focuses the menu (tasks.md P85-T8).
     async function openMenu() {
-        await (await $(".dropdown-menu button")).click();
+        await browser.execute(() => document.querySelector(".dropdown-menu button").focus());
+        await browser.keys("Enter");
         await expanded("true");
     }
 
@@ -74,6 +76,33 @@ describe("DropdownMenu keyboard", function () {
             ),
         ).toBe(true);
         expect(await active()).toBe("a");
+    });
+    // Opening focus policy (tasks.md P85-T8, findings 26 and 32), after the APG menu button.
+    it("a pointer opening focuses the menu, and ArrowDown then reaches the first item", async function () {
+        await load(ITEMS);
+        await (await $(".dropdown-menu button")).click();
+        await expanded("true");
+        expect(await browser.execute(() => document.activeElement.getAttribute("role"))).toBe(
+            "menu",
+        );
+        await browser.keys("ArrowDown");
+        expect(await active()).toBe("a");
+    });
+    it("ArrowUp on the button opens on the last item", async function () {
+        await load(ITEMS);
+        await browser.execute(() => document.querySelector(".dropdown-menu button").focus());
+        await browser.keys("ArrowUp");
+        await expanded("true");
+        expect(await active()).toBe("c");
+    });
+    it("ArrowDown on the button opens on the checked item", async function () {
+        await load(
+            '<div id="a" role="menuitemradio" aria-checked="false" tabindex="-1">a</div><div id="b" role="menuitemradio" aria-checked="true" tabindex="-1">b</div>',
+        );
+        await browser.execute(() => document.querySelector(".dropdown-menu button").focus());
+        await browser.keys("ArrowDown");
+        await expanded("true");
+        expect(await active()).toBe("b");
     });
     it("arrows wrap, Home and End jump", async function () {
         await load(ITEMS);

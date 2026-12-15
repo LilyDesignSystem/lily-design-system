@@ -11,6 +11,7 @@
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name for the menu button; also displayed as button text.
     //   open — boolean, default false. Whether the menu is visible; bindable.
+    //   trigger — Snippet, optional. The trigger button's content (an icon, an endonym with its own lang); label still names it.
     //   children — Snippet, required. Menu items, each should have role="menuitem" and tabindex="-1".
     //   ...restProps — additional HTML attributes spread onto the outer wrapper <div>.
     //
@@ -33,8 +34,10 @@
     //     <li role="menuitem" tabindex="-1" onclick={() => handleAction('delete')}>Delete</li>
     //   </DropdownMenu>
     //
-    // Keyboard:
-    //   - Enter/Space on button: toggles the menu open/closed
+    // Keyboard (opening focus policy, tasks.md P85-T8, APG menu button):
+    //   - Enter/Space/ArrowDown on button: opens the menu on its checked item, or its first
+    //   - ArrowUp on button: opens the menu on its last item
+    //   - A pointer opening focuses the menu itself, so no item shows a focus ring; the arrow keys then move to an item
     //   - ArrowDown: moves focus to the next menu item (wraps to first)
     //   - ArrowUp: moves focus to the previous menu item (wraps to last)
     //   - Home: moves focus to the first menu item
@@ -53,7 +56,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - Auto-focuses first menuitem on open via $effect
+    //   - Focuses the checked or first item (keyboard), the last (ArrowUp) or the menu (pointer) on open via $effect
     //   - Menu items discovered dynamically via querySelectorAll("[role='menuitem']")
     //   - Arrow navigation wraps around from last to first and vice versa
     //
@@ -71,6 +74,7 @@
         label,
         subjectLabel = undefined,
         open = $bindable(false),
+        trigger = undefined,
         children,
         ...restProps
     }: {
@@ -83,6 +87,11 @@
         subjectLabel?: string;
         /** Whether the menu is open. Bindable. */
         open?: boolean;
+        /**
+         * The trigger button's content: an icon, a visually hidden label, or an endonym with its own `lang`
+         * (tasks.md P85-T8). `label` still names the button.
+         */
+        trigger?: Snippet;
         /** Menu items. */
         children: Snippet;
         [key: string]: unknown;
@@ -102,30 +111,58 @@
     const subjectId = `dropdown-menu-subject-${uid}`;
     let menuRef: HTMLElement | undefined = $state(undefined);
 
-    // Focus the first menuitem when the menu opens.
+    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+    // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+    let openFocus: "first" | "last" | "menu" = "first";
+
     $effect(() => {
         if (open && menuRef) {
-            const first = menuRef.querySelector<HTMLElement>("[role='menuitem']");
-            first?.focus();
+            const items = Array.from(menuRef.querySelectorAll<HTMLElement>(ITEMS));
+            const target =
+                openFocus === "menu"
+                    ? menuRef
+                    : openFocus === "last"
+                      ? items[items.length - 1]
+                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                        items[0]);
+            target?.focus();
+            openFocus = "first";
         }
     });
 
+    function openMenu() {
+        if (menuRef && popoverSupported(menuRef)) menuRef.showPopover();
+        else open = true;
+    }
+
+    function onTriggerKeydown(event: KeyboardEvent) {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") openFocus = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openFocus = event.key === "ArrowDown" ? "first" : "last";
+            if (!open) openMenu();
+        }
+    }
+
     // With the Popover API the trigger's command="toggle-popover" opens and closes the menu and the toggle event
     // writes `open` back; without it, the click toggles `open` and popoverState sets `hidden`.
-    function toggleMenu() {
+    function toggleMenu(event: MouseEvent) {
+        // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+        if (event.detail > 0) openFocus = "menu";
         if (menuRef && !popoverSupported(menuRef)) open = !open;
     }
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onMenuClick(event: MouseEvent) {
-        const item = (event.target as Element).closest("[role='menuitem']");
+        const item = (event.target as Element).closest(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") open = false;
     }
 
     function onMenuKeydown(event: KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = Array.from(menuRef!.querySelectorAll<HTMLElement>("[role='menuitem']"));
+        const items = Array.from(menuRef!.querySelectorAll<HTMLElement>(ITEMS));
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);
 
@@ -178,6 +215,7 @@
 >
     <button
         type="button"
+        class="dropdown-menu-trigger"
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={label}
@@ -186,15 +224,18 @@
         commandfor={menuId}
         popovertarget={menuId}
         onclick={toggleMenu}
+        onkeydown={onTriggerKeydown}
     >
-        {label}
+        {#if trigger}{@render trigger()}{:else}{label}{/if}
     </button>
     <!-- popover="auto": top layer, light dismiss and Escape from the browser; the arrow-key focus movement over the
          menu items has no native equivalent and stays here. -->
-    <!-- svelte-ignore a11y_interactive_supports_focus (the menu container is not a tab stop: items carry tabindex=-1 and onMenuKeydown moves focus to them) -->
+    <!-- tabindex="-1": a pointer opening focuses the menu itself, not a tab stop (tasks.md P85-T8). -->
     <div
         id={menuId}
+        class="dropdown-menu-popup"
         role="menu"
+        tabindex="-1"
         aria-label={subjectLabel ? undefined : label}
         aria-labelledby={subjectLabel ? subjectId : undefined}
         popover="auto"

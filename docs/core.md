@@ -862,13 +862,13 @@ Catalog component; keyboard contract: keys named.
 Catalog component; keyboard contract: keys named.
 
 - (a) met, 8 of 8 libraries:
-  - Svelte: met. [lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts), [lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts)
+  - Svelte: met. [lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts), [lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts), [lily-design-system-svelte-headless/components/DropdownMenu/menu-open-focus.test.ts](../lily-design-system-svelte-headless/components/DropdownMenu/menu-open-focus.test.ts)
   - React: met. [lily-design-system-react-headless/components/DropdownMenu.test.tsx](../lily-design-system-react-headless/components/DropdownMenu.test.tsx)
   - Vue: met. [lily-design-system-vue-headless/components/DropdownMenu.test.ts](../lily-design-system-vue-headless/components/DropdownMenu.test.ts)
   - Angular: met. [lily-design-system-angular-headless/components/DropdownMenu.spec.ts](../lily-design-system-angular-headless/components/DropdownMenu.spec.ts)
   - HTML: met. [lily-design-system-html-headless/components/dropdown-menu.test.js](../lily-design-system-html-headless/components/dropdown-menu.test.js)
   - Web Components: met. [lily-design-system-web-components-headless/components/dropdown-menu.test.ts](../lily-design-system-web-components-headless/components/dropdown-menu.test.ts)
-  - Nunjucks: met. [lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js), [lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js)
+  - Nunjucks: met. [lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js), [lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js), [lily-design-system-nunjucks-headless/components/dropdown-menu/open-focus.test.js](../lily-design-system-nunjucks-headless/components/dropdown-menu/open-focus.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/DropdownMenuTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/DropdownMenuTests.cs)
 - (b) met; browsers: Chromium, Firefox, WebKit; 9 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/dropdown-menu.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/dropdown-menu.spec.ts) (Chromium)

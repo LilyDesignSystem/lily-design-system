@@ -1,0 +1,83 @@
+// DropdownMenu's opening focus policy through Popover.razor.js (tasks.md P85-T8, findings 26 and 32): Enter, Space and
+// ArrowDown on the trigger open on the checked item or the first, ArrowUp on the last, and a pointer opening focuses the
+// menu. Other menus (no openFocus option) still open on the first item.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+
+const { JSDOM } = process.env.JSDOM_PATH
+    ? await import(pathToFileURL(path.join(process.env.JSDOM_PATH, "lib/api.js")).href).then(
+          (m) => m.default ?? m,
+      )
+    : await import("jsdom");
+const dom = new JSDOM("<!doctype html><body></body>", { pretendToBeVisual: true });
+for (const k of ["window", "document", "HTMLElement", "Node", "MouseEvent", "KeyboardEvent"]) {
+    globalThis[k] = k === "window" ? dom.window : (dom.window[k] ?? globalThis[k]);
+}
+const { attach } = await import("../../src/LilyBlazorHeadless/Components/Popover.razor.js");
+
+const dotnet = {
+    calls: [],
+    invokeMethodAsync(name, value) {
+        this.calls.push([name, value]);
+        return Promise.resolve();
+    },
+};
+const radios =
+    '<div role="menuitemradio" aria-checked="false" tabindex="-1">English</div><div role="menuitemradio" aria-checked="true" tabindex="-1">Cymraeg</div><div role="menuitemradio" aria-checked="false" tabindex="-1">Français</div>';
+const plain =
+    '<div role="menuitem" tabindex="-1">Edit</div><div role="menuitem" tabindex="-1">Delete</div>';
+
+// jsdom has no Popover API, so the menu takes the hidden fallback, as in an older browser.
+function setup(items, options = { menu: true, openFocus: true }) {
+    document.body.innerHTML = `<button id="t">Language</button><div id="m" role="menu" tabindex="-1" hidden>${items}</div>`;
+    const trigger = document.getElementById("t");
+    const menu = document.getElementById("m");
+    const handle = attach(menu, dotnet, false, trigger, options);
+    return { trigger, menu, handle };
+}
+const key = (el, k) =>
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+const click = (el, detail) =>
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail }));
+
+test("ArrowDown opens on the checked item", () => {
+    const { trigger, menu, handle } = setup(radios);
+    key(trigger, "ArrowDown");
+    assert.equal(menu.hidden, false);
+    assert.equal(document.activeElement.textContent, "Cymraeg");
+    handle.dispose();
+});
+
+test("ArrowUp opens on the last item", () => {
+    const { trigger, handle } = setup(radios);
+    key(trigger, "ArrowUp");
+    assert.equal(document.activeElement.textContent, "Français");
+    handle.dispose();
+});
+
+test("Enter opens on the first item when none is checked", () => {
+    const { trigger, handle } = setup(plain);
+    key(trigger, "Enter");
+    click(trigger, 0);
+    assert.equal(document.activeElement.textContent, "Edit");
+    handle.dispose();
+});
+
+test("a pointer opening focuses the menu", () => {
+    const { trigger, menu, handle } = setup(plain);
+    click(trigger, 1);
+    assert.equal(document.activeElement, menu);
+    key(menu, "ArrowDown");
+    assert.equal(document.activeElement.textContent, "Edit");
+    handle.dispose();
+});
+
+test("without openFocus a pointer opening still focuses the first item (other menus)", () => {
+    const { trigger, handle } = setup(plain, { menu: true });
+    click(trigger, 1);
+    assert.equal(document.activeElement.textContent, "Edit");
+    key(trigger, "ArrowUp");
+    handle.dispose();
+});

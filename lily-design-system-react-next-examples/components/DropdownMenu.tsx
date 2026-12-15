@@ -10,6 +10,7 @@
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible name for the menu button; also displayed as button text.
 //   open — boolean, default false. Whether the menu is visible; bindable.
+//   trigger — ReactNode, optional. The trigger button's content (an icon, an endonym with its own lang); label still names it.
 //   children — ReactNode, required. Menu items, each should have role="menuitem" and tabindex="-1".
 //   ...restProps — additional HTML attributes spread onto the outer wrapper <div>.
 //
@@ -32,8 +33,10 @@
 //     <li role="menuitem" tabindex="-1" onClick={() => handleAction('delete')}>Delete</li>
 //   </DropdownMenu>
 //
-// Keyboard:
-//   - Enter/Space on button: toggles the menu open/closed
+// Keyboard (opening focus policy, tasks.md P85-T8, APG menu button):
+//   - Enter/Space/ArrowDown on button: opens the menu on its checked item, or its first
+//   - ArrowUp on button: opens the menu on its last item
+//   - A pointer opening focuses the menu itself, so no item shows a focus ring; the arrow keys then move to an item
 //   - ArrowDown: moves focus to the next menu item (wraps to first)
 //   - ArrowUp: moves focus to the previous menu item (wraps to last)
 //   - Home: moves focus to the first menu item
@@ -74,6 +77,11 @@ export interface DropdownMenuProps {
     subjectLabel?: string;
     /** Whether the menu is open. Bindable. */
     open?: boolean;
+    /**
+     * The trigger button's content: an icon, a visually hidden label, or an endonym with its own `lang`
+     * (tasks.md P85-T8). `label` still names the button.
+     */
+    trigger?: React.ReactNode;
     /** Menu items. */
     children: React.ReactNode;
     /** Callback when open changes. */
@@ -87,6 +95,7 @@ export default function DropdownMenu({
     subjectLabel,
     open: openProp = false,
     onChange,
+    trigger,
     children,
     ...restProps
 }: DropdownMenuProps) {
@@ -107,18 +116,51 @@ export default function DropdownMenu({
     // shows or hides the menu.
     usePopoverState(menuRef, open, change);
 
-    // When the menu opens, focus moves to its first menuitem (WAI-ARIA menu pattern), so the arrow keys work at once.
+    const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+    // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+    const openFocus = useRef<"first" | "last" | "menu">("first");
+    function focusOnOpen() {
+        const menu = menuRef.current;
+        if (!menu) return;
+        const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
+        const target =
+            openFocus.current === "menu"
+                ? menu
+                : openFocus.current === "last"
+                  ? items[items.length - 1]
+                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                    items[0]);
+        target?.focus();
+        openFocus.current = "first";
+    }
+
+    // When the menu opens, focus moves into it (WAI-ARIA menu button), so the arrow keys work at once.
     useEffect(() => {
-        if (open) menuRef.current?.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+        if (open) focusOnOpen();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open]);
 
-    function toggleMenu() {
+    function onTriggerKeydown(event: React.KeyboardEvent) {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") openFocus.current = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openFocus.current = event.key === "ArrowDown" ? "first" : "last";
+            if (open) return;
+            if (menuRef.current && popoverSupported(menuRef.current)) menuRef.current.showPopover();
+            else change(true);
+        }
+    }
+
+    function toggleMenu(event: React.MouseEvent) {
+        // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+        if (event.detail > 0) openFocus.current = "menu";
         if (menuRef.current && !popoverSupported(menuRef.current)) change(!open);
     }
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     function onMenuClick(event: React.MouseEvent) {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") change(false);
     }
 
@@ -126,9 +168,7 @@ export default function DropdownMenu({
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (!menuRef.current) return;
-        const items = Array.from(
-            menuRef.current.querySelectorAll<HTMLElement>("[role='menuitem']"),
-        );
+        const items = Array.from(menuRef.current.querySelectorAll<HTMLElement>(ITEMS));
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);
 
@@ -180,6 +220,7 @@ export default function DropdownMenu({
         >
             <button
                 type="button"
+                className="dropdown-menu-trigger"
                 aria-haspopup="true"
                 aria-expanded={open}
                 aria-label={label}
@@ -187,11 +228,13 @@ export default function DropdownMenu({
                 popoverTarget={menuId}
                 {...{ command: "toggle-popover", commandfor: menuId }}
                 onClick={toggleMenu}
+                onKeyDown={onTriggerKeydown}
             >
-                {label}
+                {trigger ?? label}
             </button>
             <div
                 id={menuId}
+                className="dropdown-menu-popup"
                 role="menu"
                 aria-label={subjectLabel ? undefined : label}
                 aria-labelledby={subjectLabel ? subjectId : undefined}

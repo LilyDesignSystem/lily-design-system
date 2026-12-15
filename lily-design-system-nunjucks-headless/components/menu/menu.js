@@ -16,9 +16,7 @@ function closeOnChoose(root) {
     if (!root.hasAttribute("popover")) return () => {};
     const onClick = (event) => {
         if (typeof root.hidePopover !== "function") return;
-        const item = event.target.closest(
-            '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]',
-        );
+        const item = event.target.closest(ITEMS);
         if (
             !item ||
             item.getAttribute("aria-disabled") === "true" ||
@@ -43,13 +41,69 @@ function closeOnChoose(root) {
     return () => root.removeEventListener("click", onClick);
 }
 
+const ITEMS = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
+
+/**
+ * A dropdown-menu's opening focus (tasks.md P85-T8, the APG menu button): Enter, Space and ArrowDown on its trigger open
+ * it on the checked item or the first, ArrowUp on the last, and a pointer opening focuses the menu itself, so no item
+ * shows a focus ring. The trigger is the consumer's button that names the menu with commandfor or popovertarget. Its
+ * listeners are on the trigger and the menu, never the document.
+ */
+function focusOnOpen(root) {
+    if (!root.classList.contains("dropdown-menu") || !root.hasAttribute("popover") || !root.id)
+        return () => {};
+    const trigger = root.ownerDocument.querySelector(
+        `[commandfor="${CSS.escape(root.id)}"], [popovertarget="${CSS.escape(root.id)}"]`,
+    );
+    if (!trigger) return () => {};
+    let where = "first";
+    let open = false;
+    const onToggle = (event) => {
+        open = event.newState === "open";
+        if (!open) return;
+        const items = [...root.querySelectorAll(ITEMS)];
+        const target =
+            where === "menu"
+                ? root
+                : where === "last"
+                  ? items[items.length - 1]
+                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                    items[0]);
+        target?.focus();
+        where = "first";
+    };
+    // A click from a pointer has a detail of 1 or more; Enter and Space give 0. Capture runs before the menu opens.
+    const onClick = (event) => {
+        if (event.detail > 0) where = "menu";
+    };
+    const onKeydown = (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") where = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            where = event.key === "ArrowDown" ? "first" : "last";
+            if (!open && typeof root.showPopover === "function") root.showPopover();
+        }
+    };
+    root.addEventListener("toggle", onToggle);
+    trigger.addEventListener("click", onClick, true);
+    trigger.addEventListener("keydown", onKeydown);
+    return () => {
+        root.removeEventListener("toggle", onToggle);
+        trigger.removeEventListener("click", onClick, true);
+        trigger.removeEventListener("keydown", onKeydown);
+    };
+}
+
 /** Wire one menu. Returns the cleanup. */
 export function initMenu(root) {
     const detachKeys = attachMenu(root, "vertical");
     const detachChoose = closeOnChoose(root);
+    const detachOpen = focusOnOpen(root);
     return () => {
         detachKeys();
         detachChoose();
+        detachOpen();
     };
 }
 

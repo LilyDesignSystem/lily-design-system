@@ -11,7 +11,11 @@
   No script (tasks.md P18-T11): the menu is popover="auto", so the consumer's trigger button opens it with
   command="toggle-popover" commandfor="<id>" (and popovertarget="<id>"), and the browser closes it on Escape and on a
   click outside it. `open: true` renders it shown in place, without the popover attribute (a popover cannot start
-  open without script). The arrow keys over the items come from menu/menu.js (autoInit).
+  open without script). The arrow keys over the items come from menu/menu.js (autoInit),
+  and so does the opening focus (tasks.md P85-T8): Enter, Space and ArrowDown on the trigger open on the checked item
+  or the first, ArrowUp on the last, and a pointer opening focuses the menu itself (tabindex="-1", not a tab stop).
+  The trigger's content is the consumer's: text, an icon, or an endonym with its own lang; class="dropdown-menu-trigger"
+  gives it the other catalogs' hook.
 
   Usage:
     <button type="button" aria-haspopup="true" aria-controls="file-menu"
@@ -23,6 +27,7 @@
 <div
   class="dropdown-menu{% if p.classes %} {{ p.classes }}{% endif %}"
   role="menu"
+  tabindex="-1"
   {%- if p.subjectLabel %} aria-labelledby="{{ p.id | default('dropdown-menu') }}-subject"{% elif p.label %} aria-label="{{ p.label }}"{% endif %}
   id="{{ p.id | default('dropdown-menu') }}"
   {%- if not p.open %} popover="auto"{% endif %}

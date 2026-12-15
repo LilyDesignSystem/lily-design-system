@@ -45,6 +45,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
 <div class="dropdown-menu">
   <button
     type="button"
+    class="dropdown-menu-trigger"
     aria-haspopup="true"
     aria-expanded="false"
     aria-label=""
@@ -53,12 +54,14 @@ The markup to copy, as the package ships it, with the script that adds its behav
     commandfor="dropdown-menu-1"
     popovertarget="dropdown-menu-1"
   >
-    <!-- Consumer provides button content -->
+    <!-- Consumer provides button content: text, an icon, or an endonym with its own lang -->
   </button>
   <div
     id="dropdown-menu-1"
+    class="dropdown-menu-popup"
     role="menu"
     aria-label=""
+    tabindex="-1"
     popover="auto"
   >
     <!-- Consumer provides role="menuitem" items -->
@@ -74,16 +77,50 @@ The markup to copy, as the package ships it, with the script that adds its behav
       var button = root.querySelector("button");
       var menu = root.querySelector('[role="menu"]');
       if (!button || !menu) return;
+      var ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+      // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+      var openFocus = "first";
       function items() {
-        return Array.from(menu.querySelectorAll("[role='menuitem']"));
+        return Array.from(menu.querySelectorAll(ITEMS));
       }
       function opened(open) {
         button.setAttribute("aria-expanded", String(open));
         if (open) {
-          var first = items()[0];
-          if (first) first.focus();
+          var list = items();
+          var target =
+            openFocus === "menu"
+              ? menu
+              : openFocus === "last"
+                ? list[list.length - 1]
+                : list.filter(function (item) {
+                    return item.getAttribute("aria-checked") === "true";
+                  })[0] || list[0];
+          if (target) target.focus();
+          openFocus = "first";
         }
       }
+      // A click from a pointer has a detail of 1 or more; Enter and Space give 0. Capture runs before the menu opens.
+      button.addEventListener(
+        "click",
+        function (e) {
+          if (e.detail > 0) openFocus = "menu";
+        },
+        true,
+      );
+      button.addEventListener("keydown", function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "Enter" || e.key === " ") openFocus = "first";
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          openFocus = e.key === "ArrowDown" ? "first" : "last";
+          if (native) {
+            if (!menu.matches(":popover-open")) menu.showPopover();
+          } else if (menu.hidden) {
+            menu.hidden = false;
+            opened(true);
+          }
+        }
+      });
       if (native) {
         // The browser opens, closes and light-dismisses the menu; follow it.
         menu.addEventListener("toggle", function (e) {
@@ -135,7 +172,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
       // A chosen item closes the menu and focus goes back to the button (tasks.md P75-T2a); WebKit does not hand focus
       // back when script hides a popover.
       menu.addEventListener("click", function (e) {
-        var item = e.target.closest("[role='menuitem']");
+        var item = e.target.closest(ITEMS);
         if (!item || item.getAttribute("aria-disabled") === "true") return;
         if (native) {
           try {

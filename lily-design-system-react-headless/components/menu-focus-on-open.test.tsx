@@ -26,10 +26,11 @@ const items = (
 );
 
 describe("menus focus their first item on open", () => {
-    test("DropdownMenu: opening from the trigger focuses the first item", async () => {
+    test("DropdownMenu: opening from the keyboard focuses the first item (a pointer focuses the menu, tasks.md P85-T8)", async () => {
         const user = userEvent.setup();
         render(<DropdownMenu label="Options">{items}</DropdownMenu>);
-        await user.click(screen.getByRole("button", { name: "Options" }));
+        screen.getByRole("button", { name: "Options" }).focus();
+        await user.keyboard("{Enter}");
         expect(document.activeElement?.textContent?.trim()).toBe("Edit");
     });
 

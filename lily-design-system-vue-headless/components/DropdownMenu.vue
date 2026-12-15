@@ -91,20 +91,50 @@ const menuRef = ref<HTMLElement | undefined>(undefined);
 // from the browser, and @toggle writes `open` back. Without the API the click toggles `open` and `hidden` follows.
 usePopoverState(menuRef, open);
 
-function toggleMenu() {
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+// Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+let openFocus: "first" | "last" | "menu" = "first";
+
+function focusOnOpen(menu: HTMLElement) {
+    const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
+    const target =
+        openFocus === "menu"
+            ? menu
+            : openFocus === "last"
+              ? items[items.length - 1]
+              : (items.find((item) => item.getAttribute("aria-checked") === "true") ?? items[0]);
+    target?.focus();
+    openFocus = "first";
+}
+
+function onTriggerKeydown(event: KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "Enter" || event.key === " ") openFocus = "first";
+    else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openFocus = event.key === "ArrowDown" ? "first" : "last";
+        if (open.value) return;
+        if (menuRef.value && popoverSupported(menuRef.value)) menuRef.value.showPopover();
+        else open.value = true;
+    }
+}
+
+function toggleMenu(event: MouseEvent) {
+    // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+    if (event.detail > 0) openFocus = "menu";
     if (menuRef.value && !popoverSupported(menuRef.value)) open.value = !open.value;
 }
 
 // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
 function onMenuClick(event: MouseEvent) {
-    const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+    const item = (event.target as Element | null)?.closest?.(ITEMS);
     if (item && item.getAttribute("aria-disabled") !== "true") open.value = false;
 }
 function onMenuKeydown(event: KeyboardEvent) {
     // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!menuRef.value) return;
-    const items = Array.from(menuRef.value.querySelectorAll<HTMLElement>("[role='menuitem']"));
+    const items = Array.from(menuRef.value.querySelectorAll<HTMLElement>(ITEMS));
     const current = document.activeElement as HTMLElement;
     const index = items.indexOf(current);
 
@@ -150,10 +180,7 @@ function onMenuKeydown(event: KeyboardEvent) {
 }
 
 watchEffect(() => {
-    if (open.value && menuRef.value) {
-        const first = menuRef.value.querySelector<HTMLElement>("[role='menuitem']");
-        first?.focus();
-    }
+    if (open.value && menuRef.value) focusOnOpen(menuRef.value);
 });
 </script>
 
@@ -162,6 +189,7 @@ watchEffect(() => {
     <div class="dropdown-menu">
         <button
             type="button"
+            class="dropdown-menu-trigger"
             aria-haspopup="true"
             :aria-expanded="open"
             :aria-label="label"
@@ -170,12 +198,16 @@ watchEffect(() => {
             :commandfor="menuId"
             :popovertarget="menuId"
             @click="toggleMenu"
+            @keydown="onTriggerKeydown"
         >
-            {{ label }}
+            <!-- The trigger slot: an icon, a visually hidden label, or an endonym with its own lang (tasks.md P85-T8). -->
+            <slot name="trigger">{{ label }}</slot>
         </button>
         <div
             :id="menuId"
+            class="dropdown-menu-popup"
             role="menu"
+            tabindex="-1"
             :aria-label="subjectLabel ? undefined : label"
             :aria-labelledby="subjectLabel ? subjectId : undefined"
             popover="auto"

@@ -13,6 +13,8 @@
 
     Parameters:
         Label — string, required. The trigger's text and the accessible name of both.
+        Trigger — RenderFragment, optional. The trigger's content in place of Label (an icon, an
+            endonym with its own lang; tasks.md P85-T8); Label still names it.
         Open / OpenChanged — two-way (@bind-Open).
         ChildContent — the menu items. CssClass, AdditionalAttributes (root).
 
@@ -23,7 +25,9 @@
     reference on 2026-10-30; it was a bare <div> stub before.
 
     Blazor deviation: the toggle event, opening from Open, and the APG menu
-    focus code (opening focuses the first role="menuitem"; ArrowDown/ArrowUp
+    focus code (opening policy, tasks.md P85-T8: Enter, Space and ArrowDown on the
+    trigger open on the checked item or the first, ArrowUp on the last, a pointer
+    opening focuses the menu; ArrowDown/ArrowUp
     wrap, Home/End jump) go through Popover.razor.js with { menu: true },
     loaded after first render (skipped during prerender); where the Popover
     API is missing it toggles the hidden attribute on click, and Escape closes.
@@ -31,6 +35,7 @@
 
 <div class="@($"dropdown-menu {CssClass}".Trim())" @attributes="AdditionalAttributes">
     <button type="button"
+            class="dropdown-menu-trigger"
             aria-haspopup="true"
             aria-expanded="@(Open ? "true" : "false")"
             aria-label="@Label"
@@ -38,8 +43,8 @@
             command="toggle-popover"
             commandfor="@_menuId"
             popovertarget="@_menuId"
-            @ref="_trigger">@Label</button>
-    <div id="@_menuId" role="menu" aria-label="@(string.IsNullOrEmpty(SubjectLabel) ? Label : null)" aria-labelledby="@(string.IsNullOrEmpty(SubjectLabel) ? null : $"{_menuId}-subject")" popover="auto" @ref="_menu">@if (!string.IsNullOrEmpty(SubjectLabel)) {<div class="dropdown-menu-subject" id="@($"{_menuId}-subject")" role="none">@SubjectLabel</div>}@ChildContent</div>
+            @ref="_trigger">@if (Trigger is not null) {@Trigger} else {@Label}</button>
+    <div id="@_menuId" class="dropdown-menu-popup" role="menu" tabindex="-1" aria-label="@(string.IsNullOrEmpty(SubjectLabel) ? Label : null)" aria-labelledby="@(string.IsNullOrEmpty(SubjectLabel) ? null : $"{_menuId}-subject")" popover="auto" @ref="_menu">@if (!string.IsNullOrEmpty(SubjectLabel)) {<div class="dropdown-menu-subject" id="@($"{_menuId}-subject")" role="none">@SubjectLabel</div>}@ChildContent</div>
 </div>
 
 @code {
@@ -48,6 +53,9 @@
     [Parameter] public string? SubjectLabel { get; set; }
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    /// <summary>The trigger's content in place of Label: an icon, a visually hidden label, or an endonym with its own
+    /// lang (tasks.md P85-T8). Label still names the button.</summary>
+    [Parameter] public RenderFragment? Trigger { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
@@ -66,7 +74,7 @@
         {
             _self = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", Popover.ModulePath);
-            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, _trigger, new { menu = true });
+            _handle = await _module.InvokeAsync<IJSObjectReference>("attach", _menu, _self, Open, _trigger, new { menu = true, openFocus = true });
             _synced = Open;
         }
         else if (_handle is not null && _synced != Open)

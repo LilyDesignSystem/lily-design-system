@@ -6,7 +6,9 @@
   "category": "navigation",
   "baseClass": ".dropdown-menu",
   "subClasses": [
-    "dropdown-menu-subject"
+    "dropdown-menu-popup",
+    "dropdown-menu-subject",
+    "dropdown-menu-trigger"
   ],
   "interactive": true,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
@@ -18,7 +20,9 @@
     "`role=\"menuitem\"` -- expected on each child item provided by the consumer"
   ],
   "keyboard": [
-    "Enter or Space (on button): toggles the menu open/closed",
+    "Enter or Space (on button): toggles the menu open/closed, opening on the checked item or the first (tasks.md P85-T8)",
+    "ArrowDown (on button): opens the menu on the checked item or the first; ArrowUp (on button): opens it on the last",
+    "A pointer opening focuses the menu itself; ArrowDown then moves to the first item, ArrowUp to the last",
     "ArrowDown: moves focus to the next menu item, wraps from last to first",
     "ArrowUp: moves focus to the previous menu item, wraps from first to last",
     "Home: moves focus to the first menu item",
@@ -31,6 +35,7 @@
     "`label`: string (required) -- accessible name for the menu button, also displayed as button text",
     "`subjectLabel`: string (optional) -- whose record or what the menu acts on, in the consumer's words (\"Ada Lovelace, blood pressure 3 Nov\"). Rendered as a non-interactive first part, `<div class=\"dropdown-menu-subject\" role=\"none\">`, which names the menu through `aria-labelledby` in place of `label` (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)",
     "`open`: boolean (default: false) -- whether the menu is visible; bindable",
+    "`trigger`: snippet (optional) -- the trigger button's content in place of `label`'s text: an icon, a visually hidden label, or an endonym with its own `lang`; `label` still names the button (a node in React and Solid, the `trigger` slot in Vue, an element marked `trigger` in Angular, a child with `slot=\"trigger\"` in Web Components, `Trigger` in Blazor; the button's own content in HTML, Alpine and Nunjucks; tasks.md P85-T8)",
     "`children`: slot (required) -- menu items, each should have `role=\"menuitem\"` and `tabindex=\"-1\"`",
     "Wrapping (fixed): the arrow keys wrap from either end to the other.",
     "Closing (fixed): Escape and a click outside close it (`popover=\"auto\"`)."

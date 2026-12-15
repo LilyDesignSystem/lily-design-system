@@ -16,7 +16,8 @@
 - Renders a wrapper `<div>` containing a `<button>` trigger and an always-rendered menu `<div popover="auto">`; the trigger names it with `command="toggle-popover"` `commandfor` (and `popovertarget`), so the browser opens and closes it, closes it on Escape and on a click outside, and puts it in the top layer; the `toggle` event writes `open` back. Where the Popover API is missing the click toggles `open` and the menu falls back to `hidden` (P18-T11)
 - Supports two-way binding on the `open` prop with the parent
 - Uses reactive state to track the `menuRef` DOM reference for querying menu items
-- Uses `$effect()` to auto-focus the first `[role="menuitem"]` element when the menu opens
+- Opening focus (tasks.md P85-T8, the APG menu button): Enter, Space and ArrowDown on the trigger open the menu on its checked item (`aria-checked="true"`) or else its first; ArrowUp opens it on its last; a pointer opening (a click whose `detail` is 1 or more) focuses the menu itself, which has `tabindex="-1"` and is not a tab stop, so no item shows a focus ring and the arrow keys then move to an item. Items are `menuitem`, `menuitemcheckbox` and `menuitemradio`
+- Positioning hooks: the trigger is `.dropdown-menu-trigger` and the menu `.dropdown-menu-popup` (the names Alpine already used), so consumer CSS can anchor one to the other: `.dropdown-menu { anchor-scope: --menu } .dropdown-menu-trigger { anchor-name: --menu } .dropdown-menu-popup { position-anchor: --menu; position-area: block-end span-inline-end }`. Nunjucks renders the menu only; the consumer's trigger takes the class
 - Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`
 - ArrowDown/ArrowUp navigation wraps around from last to first and first to last
 - Home and End keys jump to first and last menu items respectively
@@ -34,7 +35,9 @@
 
 ## Keyboard
 
-- Enter or Space (on button): toggles the menu open/closed
+- Enter or Space (on button): toggles the menu open/closed, opening on the checked item or the first (tasks.md P85-T8)
+- ArrowDown (on button): opens the menu on the checked item or the first; ArrowUp (on button): opens it on the last
+- A pointer opening focuses the menu itself; ArrowDown then moves to the first item, ArrowUp to the last
 - ArrowDown: moves focus to the next menu item, wraps from last to first
 - ArrowUp: moves focus to the previous menu item, wraps from first to last
 - Home: moves focus to the first menu item
@@ -48,6 +51,7 @@
 - `label`: string (required) -- accessible name for the menu button, also displayed as button text
 - `subjectLabel`: string (optional) -- whose record or what the menu acts on, in the consumer's words ("Ada Lovelace, blood pressure 3 Nov"). Rendered as a non-interactive first part, `<div class="dropdown-menu-subject" role="none">`, which names the menu through `aria-labelledby` in place of `label` (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)
 - `open`: boolean (default: false) -- whether the menu is visible; bindable
+- `trigger`: snippet (optional) -- the trigger button's content in place of `label`'s text: an icon, a visually hidden label, or an endonym with its own `lang`; `label` still names the button (a node in React and Solid, the `trigger` slot in Vue, an element marked `trigger` in Angular, a child with `slot="trigger"` in Web Components, `Trigger` in Blazor; the button's own content in HTML, Alpine and Nunjucks; tasks.md P85-T8)
 - `children`: slot (required) -- menu items, each should have `role="menuitem"` and `tabindex="-1"`
 - Wrapping (fixed): the arrow keys wrap from either end to the other.
 - Closing (fixed): Escape and a click outside close it (`popover="auto"`).

@@ -78,8 +78,10 @@ function sync(node, open) {
     }
 }
 
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+
 function items(node) {
-    return Array.from(node.querySelectorAll("[role='menuitem']"));
+    return Array.from(node.querySelectorAll(ITEMS));
 }
 
 export function attach(node, dotnet, open, trigger, options) {
@@ -88,12 +90,45 @@ export function attach(node, dotnet, open, trigger, options) {
     // tasks.md P75-T1). Watched only while the menu is open.
     const contextMenu = Boolean(options && options.contextMenu);
     let stopReleaseWatch = null;
+    // options.openFocus (DropdownMenu; tasks.md P85-T8, APG menu button): Enter, Space and ArrowDown on the trigger open
+    // on the checked item or the first, ArrowUp on the last, and a pointer opening focuses the menu itself.
+    const policy = Boolean(menu && options.openFocus);
+    let openFocus = "first";
+    const focusOnOpen = () => {
+        const list = items(node);
+        const target = !policy
+            ? list[0]
+            : openFocus === "menu"
+              ? node
+              : openFocus === "last"
+                ? list[list.length - 1]
+                : (list.find((item) => item.getAttribute("aria-checked") === "true") ?? list[0]);
+        target?.focus();
+        openFocus = "first";
+    };
+    const isOpen = () => (supported(node) ? node.matches(":popover-open") : !node.hidden);
+    const onTriggerKeydown = (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") openFocus = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openFocus = event.key === "ArrowDown" ? "first" : "last";
+            if (isOpen()) return;
+            sync(node, true);
+            // With the API the toggle event reports the opening and focuses; the fallback has no toggle event.
+            if (!supported(node)) opened(true);
+        }
+    };
+    // A click from a pointer has a detail of 1 or more; Enter and Space give 0.
+    const onTriggerPointer = (event) => {
+        if (event.detail > 0) openFocus = "menu";
+    };
     const opened = (value) => {
         if (contextMenu) {
             stopReleaseWatch?.();
             stopReleaseWatch = value ? keepOpenThroughOpeningRelease(node) : null;
         }
-        if (value && menu) items(node)[0]?.focus();
+        if (value && menu) focusOnOpen();
         dotnet.invokeMethodAsync("OnPopoverToggle", value);
     };
     const onToggle = (event) => opened(event.newState === "open");
@@ -134,7 +169,7 @@ export function attach(node, dotnet, open, trigger, options) {
     // does not hand focus back when script hides a popover, so it is moved here. With the Popover API the toggle event
     // reports the change; the fallback reports it here.
     const onMenuClick = (event) => {
-        const item = event.target.closest("[role='menuitem']");
+        const item = event.target.closest(ITEMS);
         if (!item || item.getAttribute("aria-disabled") === "true") return;
         const hadFocus = node.contains(document.activeElement);
         sync(node, false);
@@ -144,12 +179,17 @@ export function attach(node, dotnet, open, trigger, options) {
     if (menu) node.addEventListener("keydown", onKeydown);
     if (menu) node.addEventListener("click", onMenuClick);
     if (trigger) trigger.addEventListener("click", onClick);
+    if (policy && trigger) {
+        // Capture, so the pointer is recorded before the click opens the menu.
+        trigger.addEventListener("click", onTriggerPointer, true);
+        trigger.addEventListener("keydown", onTriggerKeydown);
+    }
     sync(node, open);
     return {
         set(value) {
             sync(node, value);
             // With the API the toggle event focuses the first item; the fallback has no toggle event.
-            if (value && menu && !supported(node)) items(node)[0]?.focus();
+            if (value && menu && !supported(node)) focusOnOpen();
         },
         dispose() {
             stopReleaseWatch?.();
@@ -157,6 +197,8 @@ export function attach(node, dotnet, open, trigger, options) {
             node.removeEventListener("keydown", onKeydown);
             node.removeEventListener("click", onMenuClick);
             if (trigger) trigger.removeEventListener("click", onClick);
+            if (trigger) trigger.removeEventListener("click", onTriggerPointer, true);
+            if (trigger) trigger.removeEventListener("keydown", onTriggerKeydown);
         },
     };
 }

@@ -32,7 +32,9 @@ describe("dropdown-menu: choosing an item", function () {
     for (const key of ["Enter", " "]) {
         it(`${key === " " ? "Space" : "Enter"} activates the item, closes the menu and returns focus`, async function () {
             await load("dropdown-menu");
-            await (await $("button[aria-controls]")).click();
+            // From the keyboard, which opens on the first item; a pointer focuses the menu (tasks.md P85-T8).
+            await browser.execute(() => document.querySelector("button[aria-controls]").focus());
+            await browser.keys("Enter");
             await browser.waitUntil(
                 () => browser.execute(() => document.activeElement.textContent === "Print"),
                 { timeout: 2000 },

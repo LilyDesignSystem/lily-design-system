@@ -66,7 +66,9 @@ function boundCount(root, prefix) {
     ).length;
 }
 
-const MENU_ITEMS = '[role="menuitem"]:not([disabled])';
+const MENU_ITEMS = ["menuitem", "menuitemcheckbox", "menuitemradio"]
+    .map((role) => `[role="${role}"]:not([disabled])`)
+    .join(", ");
 
 /**
  * Shared APG tree-view behaviour for lilyTree, lilyTreeSelect and lilyCascader.
@@ -1185,11 +1187,14 @@ export default function lily(Alpine) {
     // equivalent and stays.
     Alpine.data("lilyDropdownMenu", (open = false) => ({
         open,
+        // Where focus goes when the menu opens (tasks.md P85-T8, APG menu button): "first" is the checked item, or
+        // else the first; ArrowUp opens on the last; a pointer opening focuses the menu itself.
+        openFocus: "first",
         init() {
             this.$nextTick(() => this.sync());
             this.$watch("open", (value) => {
                 this.sync();
-                if (value) this.$nextTick(() => this.items()[0]?.focus());
+                if (value) this.$nextTick(() => this.focusOnOpen());
             });
             // Fallback only: with the Popover API the browser light-dismisses.
             this.outside = closeOnOutsideClick(
@@ -1208,6 +1213,18 @@ export default function lily(Alpine) {
         items() {
             return Array.from(this.$refs.menu?.querySelectorAll(MENU_ITEMS) ?? []);
         },
+        focusOnOpen() {
+            const items = this.items();
+            const target =
+                this.openFocus === "menu"
+                    ? this.$refs.menu
+                    : this.openFocus === "last"
+                      ? items[items.length - 1]
+                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                        items[0]);
+            target?.focus();
+            this.openFocus = "first";
+        },
         close(returnFocus = true) {
             this.open = false;
             if (returnFocus) this.$refs.trigger?.focus();
@@ -1225,16 +1242,26 @@ export default function lily(Alpine) {
                 return String(this.open);
             },
             "@click"(event) {
+                // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+                if (event.detail > 0) this.openFocus = "menu";
                 // With the Popover API the browser toggles the popup (command / popovertarget).
                 if (!event.defaultPrevented && !this.native()) this.open = !this.open;
             },
-            "@keydown.arrow-down.prevent"() {
-                this.open = true;
+            "@keydown"(event) {
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.key === "Enter" || event.key === " ") this.openFocus = "first";
+                else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    this.openFocus = event.key === "ArrowDown" ? "first" : "last";
+                    this.open = true;
+                }
             },
         },
         menu: {
             role: "menu",
             "x-ref": "menu",
+            // A pointer opening focuses the menu itself, which is not a tab stop (tasks.md P85-T8).
+            tabindex: "-1",
             ":popover"() {
                 return this.native() ? "auto" : false;
             },

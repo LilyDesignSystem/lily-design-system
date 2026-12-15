@@ -62,6 +62,8 @@ function syncSubject(
 
 import { popoverSupported, syncPopover, toggleOpened } from "./popover.js";
 
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
+
 export class DropdownMenu extends HTMLElement {
     static get observedAttributes(): string[] {
         return ["label", "subject-label", "open"];
@@ -72,6 +74,10 @@ export class DropdownMenu extends HTMLElement {
     #button: HTMLButtonElement | null = null;
     #menu: HTMLDivElement | null = null;
     #menuId = nextId("lily-dropdown-menu");
+    // Content from a child marked slot="trigger": an icon or an endonym with its own lang (tasks.md P85-T8).
+    #customTrigger = false;
+    // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+    #openFocus: "first" | "last" | "menu" = "first";
 
     connectedCallback(): void {
         if (!this.#built) {
@@ -80,6 +86,14 @@ export class DropdownMenu extends HTMLElement {
 
             const button = document.createElement("button");
             button.type = "button";
+            button.className = "dropdown-menu-trigger";
+            const trigger = this.querySelector<HTMLElement>(':scope > [slot="trigger"]');
+            if (trigger) {
+                trigger.removeAttribute("slot");
+                button.appendChild(trigger);
+                this.#customTrigger = true;
+            }
+            button.addEventListener("keydown", this.#onTriggerKeydown);
             // popover="auto" (tasks.md P18-T11): command="toggle-popover" opens and closes the menu, Escape and light
             // dismiss come from the browser, and the toggle event writes `open` back. Without the API the click
             // toggles `open` and syncPopover sets `hidden`.
@@ -91,7 +105,10 @@ export class DropdownMenu extends HTMLElement {
 
             const menu = document.createElement("div");
             menu.id = this.#menuId;
+            menu.className = "dropdown-menu-popup";
             menu.setAttribute("role", "menu");
+            // A pointer opening focuses the menu itself, which is not a tab stop (tasks.md P85-T8).
+            menu.tabIndex = -1;
             menu.setAttribute("popover", "auto");
             menu.addEventListener("keydown", this.#onKeydown);
             menu.addEventListener("click", this.#onMenuClick);
@@ -118,7 +135,7 @@ export class DropdownMenu extends HTMLElement {
         const label = this.getAttribute("label") ?? "";
         button.setAttribute("aria-haspopup", "true");
         button.setAttribute("aria-label", label);
-        button.textContent = label;
+        if (!this.#customTrigger) button.textContent = label;
         menu.setAttribute("aria-label", label);
         // subject-label: whose record or what the menu acts on; a non-interactive first part that names the menu.
         syncSubject(menu, this.getAttribute("subject-label"), `${this.#menuId}-subject`, label);
@@ -128,16 +145,38 @@ export class DropdownMenu extends HTMLElement {
         syncPopover(menu, open);
 
         if (open && !this.#wasOpen) {
-            menu.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+            const items = this.#items();
+            const target =
+                this.#openFocus === "menu"
+                    ? menu
+                    : this.#openFocus === "last"
+                      ? items[items.length - 1]
+                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                        items[0]);
+            target?.focus();
+            this.#openFocus = "first";
         }
         this.#wasOpen = open;
     }
 
     #items(): HTMLElement[] {
-        return Array.from(this.#menu?.querySelectorAll<HTMLElement>("[role='menuitem']") ?? []);
+        return Array.from(this.#menu?.querySelectorAll<HTMLElement>(ITEMS) ?? []);
     }
 
-    #onToggle = (): void => {
+    // Enter, Space and ArrowDown open on the checked or first item, ArrowUp on the last (APG menu button).
+    #onTriggerKeydown = (event: KeyboardEvent): void => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") this.#openFocus = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            this.#openFocus = event.key === "ArrowDown" ? "first" : "last";
+            if (!this.hasAttribute("open")) this.setAttribute("open", "");
+        }
+    };
+
+    #onToggle = (event: MouseEvent): void => {
+        // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+        if (event.detail > 0) this.#openFocus = "menu";
         if (this.#menu && !popoverSupported(this.#menu)) this.toggleAttribute("open");
     };
 
@@ -147,7 +186,7 @@ export class DropdownMenu extends HTMLElement {
 
     // A chosen item closes the menu, by pointer or key, and focus goes back to the button (tasks.md P75-T2a).
     #onMenuClick = (event: MouseEvent): void => {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (!item || item.getAttribute("aria-disabled") === "true") return;
         this.removeAttribute("open");
         this.#button?.focus();

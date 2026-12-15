@@ -91,7 +91,9 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Enter or Space (on button): toggles the menu open/closed</li>
+      <li>Enter or Space (on button): toggles the menu open/closed, opening on the checked item or the first (tasks.md P85-T8)</li>
+      <li>ArrowDown (on button): opens the menu on the checked item or the first; ArrowUp (on button): opens it on the last</li>
+      <li>A pointer opening focuses the menu itself; ArrowDown then moves to the first item, ArrowUp to the last</li>
       <li>ArrowDown: moves focus to the next menu item, wraps from last to first</li>
       <li>ArrowUp: moves focus to the previous menu item, wraps from first to last</li>
       <li>Home: moves focus to the first menu item</li>
@@ -105,6 +107,7 @@
       <li><code>label</code>: string (required) -- accessible name for the menu button, also displayed as button text</li>
       <li><code>subjectLabel</code>: string (optional) -- whose record or what the menu acts on, in the consumer's words ("Ada Lovelace, blood pressure 3 Nov"). Rendered as a non-interactive first part, <code>&lt;div class="dropdown-menu-subject" role="none"&gt;</code>, which names the menu through <code>aria-labelledby</code> in place of <code>label</code> (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)</li>
       <li><code>open</code>: boolean (default: false) -- whether the menu is visible; bindable</li>
+      <li><code>trigger</code>: snippet (optional) -- the trigger button's content in place of <code>label</code>'s text: an icon, a visually hidden label, or an endonym with its own <code>lang</code>; <code>label</code> still names the button (a node in React and Solid, the <code>trigger</code> slot in Vue, an element marked <code>trigger</code> in Angular, a child with <code>slot="trigger"</code> in Web Components, <code>Trigger</code> in Blazor; the button's own content in HTML, Alpine and Nunjucks; tasks.md P85-T8)</li>
       <li><code>children</code>: slot (required) -- menu items, each should have <code>role="menuitem"</code> and <code>tabindex="-1"</code></li>
       <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
       <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>

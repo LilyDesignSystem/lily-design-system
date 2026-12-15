@@ -4505,7 +4505,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       render it; HTML and Alpine document the classes. Collapsible and Expander done 2026-12-15: a markup summary in
       the five typed catalogs and Blazor; Expander's `aria-controls` only while the region is mounted, focus back to the
       button when the region closes around it, and `focusOnOpen` (Blazor through `Expander.razor.js`).
-- [ ] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
+- [x] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
+      Done 2026-12-15 in all ten: Enter, Space and ArrowDown open on the checked item or the first, ArrowUp on the last,
+      a pointer opening focuses the menu (`tabindex="-1"`); a `trigger` snippet, slot or fragment; the
+      `dropdown-menu-trigger` and `dropdown-menu-popup` hooks, Alpine's existing names. Blazor through
+      `Popover.razor.js` (`openFocus`, DropdownMenu only); Nunjucks through `menu/menu.js`, which focused nothing on
+      opening before. HTML tested in Chrome.
 - [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
       fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.
 - [ ] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded.

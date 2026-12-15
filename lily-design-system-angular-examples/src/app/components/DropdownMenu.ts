@@ -17,6 +17,7 @@ import { warnMissingName } from "./dev-warning";
 import { popoverSupported, syncPopover, toggleOpened } from "./Popover";
 
 let nextId = 0;
+const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio']";
 
 /**
  * DropdownMenu — a menu that opens below a trigger button
@@ -31,6 +32,7 @@ let nextId = 0;
     template: `<div class="dropdown-menu {{ className() }}">
     <button
       type="button"
+      class="dropdown-menu-trigger"
       aria-haspopup="true"
       [attr.aria-expanded]="open()"
       [attr.aria-label]="label() || null"
@@ -38,12 +40,15 @@ let nextId = 0;
       command="toggle-popover"
       [attr.commandfor]="menuId"
       [attr.popovertarget]="menuId"
-      (click)="onTriggerClick()"
-    >{{ label() }}</button>
+      (click)="onTriggerClick($event)"
+      (keydown)="onTriggerKeydown($event)"
+    ><ng-content select="[trigger]">{{ label() }}</ng-content></button>
     <div
       #menu
       [id]="menuId"
+      class="dropdown-menu-popup"
       role="menu"
+      tabindex="-1"
       [attr.aria-label]="subjectLabel() ? null : label() || null"
       [attr.aria-labelledby]="subjectLabel() ? subjectId : null"
       popover="auto"
@@ -81,17 +86,49 @@ export class DropdownMenu implements OnInit {
         effect(() => {
             if (this.open()) {
                 afterNextRender(
-                    () =>
-                        this.menu()
-                            ?.nativeElement.querySelector<HTMLElement>("[role='menuitem']")
-                            ?.focus(),
+                    () => {
+                        const menu = this.menu()?.nativeElement;
+                        if (menu) this.focusOnOpen(menu);
+                    },
                     { injector },
                 );
             }
         });
     }
 
-    protected onTriggerClick(): void {
+    // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
+    private openFocus: "first" | "last" | "menu" = "first";
+
+    private focusOnOpen(menu: HTMLElement): void {
+        const items = Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
+        const target =
+            this.openFocus === "menu"
+                ? menu
+                : this.openFocus === "last"
+                  ? items[items.length - 1]
+                  : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                    items[0]);
+        target?.focus();
+        this.openFocus = "first";
+    }
+
+    /** Enter, Space and ArrowDown open on the checked or first item, ArrowUp on the last (APG menu button). */
+    protected onTriggerKeydown(event: KeyboardEvent): void {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "Enter" || event.key === " ") this.openFocus = "first";
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            this.openFocus = event.key === "ArrowDown" ? "first" : "last";
+            if (this.open()) return;
+            const menu = this.menu()?.nativeElement;
+            if (menu && popoverSupported(menu)) menu.showPopover();
+            else this.open.set(true);
+        }
+    }
+
+    protected onTriggerClick(event: MouseEvent): void {
+        // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
+        if (event.detail > 0) this.openFocus = "menu";
         const menu = this.menu()?.nativeElement;
         if (menu && !popoverSupported(menu)) this.open.set(!this.open());
     }
@@ -99,7 +136,7 @@ export class DropdownMenu implements OnInit {
     /** Roving focus over the `role="menuitem"` descendants (WAI-ARIA APG menu pattern). */
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
     protected onMenuClick(event: MouseEvent): void {
-        const item = (event.target as Element | null)?.closest?.("[role='menuitem']");
+        const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (item && item.getAttribute("aria-disabled") !== "true") this.open.set(false);
     }
 
@@ -107,7 +144,7 @@ export class DropdownMenu implements OnInit {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         const root = event.currentTarget as HTMLElement;
-        const items = Array.from(root.querySelectorAll<HTMLElement>("[role='menuitem']"));
+        const items = Array.from(root.querySelectorAll<HTMLElement>(ITEMS));
         const index = items.indexOf(document.activeElement as HTMLElement);
         switch (event.key) {
             case "ArrowDown":

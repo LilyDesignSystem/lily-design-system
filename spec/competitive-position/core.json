@@ -4724,7 +4724,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts",
-              "lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts"
+              "lily-design-system-svelte-headless/components/DropdownMenu/menu-activation.test.ts",
+              "lily-design-system-svelte-headless/components/DropdownMenu/menu-open-focus.test.ts"
             ],
             "keyEvent": "lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts",
             "ariaAssertion": "lily-design-system-svelte-headless/components/DropdownMenu/DropdownMenu.test.ts"
@@ -4779,7 +4780,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js",
-              "lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js"
+              "lily-design-system-nunjucks-headless/components/dropdown-menu/macro.test.js",
+              "lily-design-system-nunjucks-headless/components/dropdown-menu/open-focus.test.js"
             ],
             "keyEvent": "lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js",
             "ariaAssertion": "lily-design-system-nunjucks-headless/components/dropdown-menu/keyboard.test.js"
