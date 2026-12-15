@@ -8,6 +8,7 @@ import { server, userEvent } from "vitest/browser";
 import DialogFixture from "./DialogFixture.svelte";
 import DropdownMenuFixture from "./DropdownMenuFixture.svelte";
 import PopoverFixture from "./PopoverFixture.svelte";
+import RecoveryDialogFixture from "./RecoveryDialogFixture.svelte";
 
 let mounted: Record<string, unknown> | undefined;
 
@@ -153,4 +154,56 @@ test("dropdown-menu: Escape closes it and focus returns to the menu button", asy
     await expect.poll(state).toBe("closed");
     await expect.poll(() => button.getAttribute("aria-expanded")).toBe("false");
     await expect.poll(() => document.activeElement).toBe(button);
+});
+
+// A recovery dialog above a form in a dialog (tasks.md P85-T20, from the Roadmaps integration), in all three engines.
+test("recovery dialog above a form: on top, the form inert; the first Escape closes it alone, the second the form", async () => {
+    show(RecoveryDialogFixture);
+    await pressEnterOn($("#opener"));
+    await expect
+        .poll(() => $("dialog[aria-label='Edit member']").contains(document.activeElement))
+        .toBe(true);
+    await pressEnterOn($("#save"));
+    const recovery = $("dialog[aria-label='Saving failed']");
+    await expect.poll(() => recovery.contains(document.activeElement)).toBe(true);
+    expect(recovery.matches(":modal")).toBe(true);
+    // The form beneath and the page are inert while the recovery dialog is on top: neither script nor Tab reaches them.
+    // WebKit does not make a modal dialog beneath another one inert (its own field takes focus), which is the gap in
+    // tasks.md P85-T22; this records it, so the test fails when WebKit changes. WebKit's Tab also stops only on text
+    // fields by default, and past the last one it leaves focus on the body.
+    const webkit =
+        /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Firefox/.test(navigator.userAgent);
+    $("#name").focus();
+    expect(document.activeElement?.id === "name").toBe(webkit);
+    $("#retry").focus();
+    const form = $("dialog[aria-label='Edit member']");
+    for (let step = 0; step < 4; step++) {
+        await userEvent.tab();
+        if (webkit) break;
+        expect(form.contains(document.activeElement)).toBe(false);
+        expect(["opener", "close-form"]).not.toContain(document.activeElement?.id);
+    }
+    $("#retry").focus();
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(state).toBe("form -");
+    await expect.poll(() => document.activeElement?.id).toBe("save");
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(state).toBe("- -");
+    await expect.poll(() => document.activeElement?.id).toBe("opener");
+});
+
+// The outcome a user sees. The browser alone gives it here, because the opener is on the inert page and cannot take
+// focus; the unit tests (Dialog.test.ts, late-close.test.ts) are what fail without the fix in modal.ts.
+test("recovery dialog above a form: closing the form beneath leaves focus in the recovery dialog", async () => {
+    show(RecoveryDialogFixture);
+    await pressEnterOn($("#opener"));
+    await pressEnterOn($("#save"));
+    const recovery = $("dialog[aria-label='Saving failed']");
+    await expect.poll(() => recovery.contains(document.activeElement)).toBe(true);
+    $("#retry").focus();
+    $("#close-form").click();
+    flushSync();
+    await expect.poll(state).toBe("- recovery");
+    expect(document.activeElement?.id).toBe("retry");
+    expect(recovery.matches(":modal")).toBe(true);
 });

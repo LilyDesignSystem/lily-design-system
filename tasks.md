@@ -4522,7 +4522,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
       in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite
       checks each fail a test. `dismissible` also in Angular and Blazor (bin/check-port-logic), one test each.
-- [ ] P85-T20 Port P85-T19 to the other nine catalogs, and check each for the name-change defect; Playwright in three
+- [x] P85-T20 Port P85-T19 to the other nine catalogs, and check each for the name-change defect; Playwright in three
       engines for a recovery dialog above a form (native `showModal`), and the second-Escape rule. Done 2026-12-15: React
       (focus kept on top, `dismissible`, `label` optional; no name-change defect, and no late-close guard needed since
       React detaches a deleted element's handlers, 7 regression tests keep it so; 10 tests, three bite checks), Vue and
@@ -4535,8 +4535,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       handlers; 3 Node tests, one bite check), HTML and Nunjucks (`data-dismissible="false"`; the native `close()`
       returns focus only from a dialog holding it; 1 WebdriverIO and 2 vitest tests, two bite checks) and Alpine.js
       (`lilyDialog(open, dismissible)`; focus kept on top in `lilyModalSurface`; a late `close` after a quick reopen
-      ignored in both; 5 tests, four bite checks). Still to do: Playwright in three engines for a recovery dialog
-      above a form, and the second-Escape rule.
+      ignored in both; 5 tests, four bite checks). Playwright (Svelte browser tests, Chromium, Firefox and WebKit, 2026-12-15): a recovery dialog above a form in a
+      dialog is modal on top, the first Escape closes it alone and focus goes back to Save, the second closes the form and
+      focus goes back to its opener; closing the form beneath leaves focus in the recovery dialog. WebKit gap: P85-T22.
+- [ ] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
+      browser test): script focus, and Tab past the body, reach the form field in the dialog beneath, where Chromium and
+      Firefox, following the HTML standard, block both. Decide whether the modal helpers in all ten catalogs set `inert`
+      on a lower open modal dialog while another is on top, and restore it after; the WebKit branch of
+      `browser-tests/overlays.browser.ts` records the gap and fails when WebKit changes.
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.
