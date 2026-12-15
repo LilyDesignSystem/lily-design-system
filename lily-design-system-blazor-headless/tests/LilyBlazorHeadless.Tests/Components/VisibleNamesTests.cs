@@ -17,4 +17,11 @@ public class VisibleNamesTests : TestContext
         Assert.False(RenderComponent<Form>().Find("form").HasAttribute("aria-label"));
         Assert.False(RenderComponent<Table>().Find("table").HasAttribute("aria-label"));
     }
+
+    [Fact]
+    public void A_label_still_names_the_table()
+    {
+        var table = RenderComponent<Table>(p => p.Add(x => x.Label, "Clinics")).Find("table");
+        Assert.Equal("Clinics", table.GetAttribute("aria-label"));
+    }
 }
