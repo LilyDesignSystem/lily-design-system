@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `lily-expander` takes `focus-on-open`; closing an `Expander` with focus inside returns focus to its button (tasks.md P85-T7).
 - **Added:** `Alert` takes `headingLevel` (1 to 6), rendering its heading as a real heading with class `alert-heading`, and an `actions` slot after the message in `alert-actions`, for a first-load panel that needs a page heading and a warning with a retry button (tasks.md P85-T7).
 - **Fixed:** `RadioInput`, `CheckboxInput`, `TextInput`, `Form` and `Table` take their name from a visible `<label for>`, a wrapping `<label>`, a heading (`aria-labelledby`) or a `<caption>`: `label` is optional and an empty one renders no `aria-label`, so it never overrides visible text; `CheckboxInput` no longer warns when a `<label for>` names it (tasks.md P85-T6).
 - **Added:** `Alert`, `Notification` and `Toast` take `live="none"`: the role stays and no `aria-live` is rendered, so a modal manager can hide the region (tasks.md P85-T5).

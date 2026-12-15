@@ -1,15 +1,24 @@
 import {
+    afterNextRender,
     ChangeDetectionStrategy,
     Component,
+    effect,
     ElementRef,
     inject,
+    Injector,
     input,
     model,
     OnInit,
+    untracked,
+    viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
 let nextId = 0;
+
+// The controls focusOnOpen looks for, in order (tasks.md P85-T7).
+const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Expander — a control that expands to reveal more content
@@ -24,13 +33,14 @@ let nextId = 0;
         <button
             type="button"
             [attr.aria-expanded]="expanded()"
-            [attr.aria-controls]="contentId"
+            #trigger
+            [attr.aria-controls]="expanded() ? contentId : null"
             (click)="expanded.set(!expanded())"
         >
             {{ label() }}
         </button>
         @if (expanded()) {
-            <div [attr.id]="contentId" role="region" [attr.aria-label]="label() || null">
+            <div #region [attr.id]="contentId" role="region" [attr.aria-label]="label() || null">
                 <ng-content />
             </div>
         }
@@ -42,9 +52,44 @@ export class Expander implements OnInit {
 
     readonly label = input<string>("");
     readonly expanded = model<boolean>(false);
+    /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+    readonly focusOnOpen = input<boolean>(false);
     readonly className = input<string>("");
 
     protected readonly contentId = `expander-${++nextId}`;
+
+    private readonly injector = inject(Injector);
+    private readonly trigger = viewChild<ElementRef<HTMLButtonElement>>("trigger");
+    private readonly region = viewChild<ElementRef<HTMLDivElement>>("region");
+    private wasExpanded: boolean | undefined;
+
+    // Focus (tasks.md P85-T7). This effect runs before the view drops the region, so it can see focus inside it, which
+    // would fall to the body: it returns to the trigger after the render. With focusOnOpen, opening moves focus to the
+    // region's first control. The first run never moves focus.
+    constructor() {
+        effect(() => {
+            const now = this.expanded();
+            const was = this.wasExpanded;
+            this.wasExpanded = now;
+            if (was === undefined || was === now) return;
+            untracked(() => {
+                const region = this.region()?.nativeElement;
+                const returnFocus = !now && !!region?.contains(document.activeElement);
+                const focusFirst = now && this.focusOnOpen();
+                if (!returnFocus && !focusFirst) return;
+                afterNextRender(
+                    () => {
+                        if (returnFocus) this.trigger()?.nativeElement.focus();
+                        else
+                            this.region()
+                                ?.nativeElement.querySelector<HTMLElement>(FOCUSABLE)
+                                ?.focus();
+                    },
+                    { injector: this.injector },
+                );
+            });
+        });
+    }
 
     ngOnInit(): void {
         const host: HTMLElement = this.lilyHost.nativeElement;

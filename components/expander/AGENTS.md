@@ -16,7 +16,8 @@
 - Renders a `<div>` wrapper containing a `<button>` toggle and a conditional content region
 - The button uses `aria-expanded` and `aria-controls` to communicate state to assistive technologies
 - The content region uses `role="region"` with `aria-label` matching the button label
-- A unique `contentId` is generated using `Math.random()` for the `aria-controls`/`id` link
+- A unique `contentId` is generated for the `aria-controls`/`id` link (`$props.id()` in Svelte, `useId` in React and Vue)
+- Focus follows the region (tasks.md P85-T7): closing it with focus inside returns focus to the button, since the region is unmounted (or hidden) and focus would otherwise fall to the page; `focusOnOpen` moves focus to the first control in the region on opening. The first render never moves focus
 - Supports two-way binding on the `expanded` prop
 - Content is conditionally rendered with conditional rendering, removing it from the DOM when collapsed
 - Uses slot for the `children` prop
@@ -24,7 +25,7 @@
 ## ARIA
 
 - `aria-expanded={expanded}` -- on the button, indicates whether the controlled content is currently visible
-- `aria-controls={contentId}` -- on the button, references the id of the expandable content region
+- `aria-controls={contentId}` -- on the button, references the id of the expandable content region, only while it is mounted: where the region is unmounted when collapsed (Svelte, React, Vue, Solid, Angular, Blazor), a collapsed button has no `aria-controls`, which would name nothing (tasks.md P85-T7). Web Components, HTML, Alpine and Nunjucks keep the region in the page with `hidden`, so their reference stays valid
 - `role="region"` -- on the content container, identifies the expandable area as a landmark region
 - `aria-label={label}` -- on the content region, provides an accessible name for the region
 
@@ -38,6 +39,7 @@
 
 - `label`: string (required) -- button text and accessible name for both the button and the content region
 - `expanded`: boolean (default: false) -- bindable boolean controlling whether the content is visible
+- `focusOnOpen`: boolean (default: false) -- on opening, move focus to the first control in the region (`focus-on-open` in Web Components, `FocusOnOpen` in Blazor)
 - `children`: slot (required) -- expandable content rendered when expanded is true
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
 - Closing (fixed): only its button (or the consumer's `expanded`) closes it; Escape and a click outside do not.

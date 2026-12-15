@@ -49,7 +49,11 @@
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import React, { useState, useId } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
+
+// The controls focusOnOpen looks for, in order (tasks.md P85-T7).
+const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 import { warnMissingName } from "./dev-warning";
 
 export interface ExpanderProps {
@@ -58,6 +62,8 @@ export interface ExpanderProps {
     label: string;
     /** Whether the content is expanded. Bindable. */
     expanded?: boolean;
+    /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+    focusOnOpen?: boolean;
     /** Expandable content. */
     children: React.ReactNode;
     /** Callback when expanded changes. */
@@ -69,6 +75,7 @@ export default function Expander({
     className = "",
     label,
     expanded: expandedProp = false,
+    focusOnOpen = false,
     onChange,
     children,
     ...restProps
@@ -76,6 +83,14 @@ export default function Expander({
     warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]);
     const [expanded, setExpanded] = useState(expandedProp);
     const contentId = useId();
+    const region = useRef<HTMLDivElement>(null);
+    const wasExpanded = useRef(expanded);
+    // Opening moves focus into the region with focusOnOpen; the first render never moves focus.
+    useEffect(() => {
+        const opened = expanded && !wasExpanded.current;
+        wasExpanded.current = expanded;
+        if (opened && focusOnOpen) region.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+    }, [expanded, focusOnOpen]);
 
     const handleClick = () => {
         const newExpanded = !expanded;
@@ -91,7 +106,7 @@ export default function Expander({
             <button
                 type="button"
                 aria-expanded={expanded}
-                aria-controls={contentId}
+                aria-controls={expanded ? contentId : undefined}
                 onClick={handleClick}
             >
                 {label}
@@ -99,6 +114,7 @@ export default function Expander({
             {expanded && (
                 <div
                     id={contentId}
+                    ref={region}
                     role="region"
                     aria-label={label}
                 >

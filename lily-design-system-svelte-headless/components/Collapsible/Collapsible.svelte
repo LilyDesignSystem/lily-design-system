@@ -52,8 +52,9 @@
         children,
         ...restProps
     }: {
-        /** The clickable summary text */
-        summary: string;
+        /** The clickable summary: text, or a snippet for a heading, chevron and state badge (tasks.md P85-T7). Put actions
+            beside it outside the <details>, never in the summary, so pressing them never toggles it. */
+        summary: string | Snippet;
         /** Whether the content is expanded */
         open?: boolean;
         /** The collapsible content */
@@ -68,6 +69,8 @@
     bind:open
     {...restProps}
 >
-    <summary>{summary}</summary>
+    <summary
+        >{#if typeof summary === "function"}{@render summary()}{:else}{summary}{/if}</summary
+    >
     {@render children?.()}
 </details>

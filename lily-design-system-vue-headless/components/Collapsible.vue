@@ -44,8 +44,9 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 defineProps<{
-    /** The clickable summary text */
-    summary: string;
+    /** The clickable summary text; or use the summary slot for a heading, chevron and state badge (tasks.md P85-T7).
+        Put actions beside it outside the collapsible, never in the summary, so pressing them never toggles it. */
+    summary?: string;
 }>();
 
 const open = defineModel<boolean>("open", { default: false });
@@ -57,7 +58,9 @@ const open = defineModel<boolean>("open", { default: false });
         class="collapsible"
         :open="open"
     >
-        <summary>{{ summary }}</summary>
+        <summary>
+            <slot name="summary">{{ summary }}</slot>
+        </summary>
         <slot />
     </details>
 </template>

@@ -51,6 +51,10 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+
+// The controls focusOnOpen looks for, in order (tasks.md P85-T7).
+const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -61,6 +65,8 @@ export interface ExpanderProps {
     label: string;
     /** Whether the content is expanded. Bindable. */
     expanded?: boolean;
+    /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+    focusOnOpen?: boolean;
     /** Expandable content. */
     children: JSX.Element;
     /** Callback when expanded changes. */
@@ -70,13 +76,15 @@ export interface ExpanderProps {
 
 export default function Expander(props: ExpanderProps) {
     const p = withDefaults({ class: "" as const, expanded: false }, props);
-    const restProps = omit(p, "class", "label", "expanded", "onChange", "children");
+    const restProps = omit(p, "class", "label", "expanded", "focusOnOpen", "onChange", "children");
     warnMissingName("Expander", p.label, p["aria-label"], p["aria-labelledby"]);
     const [expanded, setExpanded] = createSignal(untrack(() => p.expanded));
     const contentId = createUniqueId();
 
+    let opening = false;
     const handleClick = () => {
         const newExpanded = !expanded();
+        opening = newExpanded;
         setExpanded(newExpanded);
         p.onChange?.(newExpanded);
     };
@@ -89,7 +97,7 @@ export default function Expander(props: ExpanderProps) {
             <button
                 type="button"
                 aria-expanded={attr(expanded())}
-                aria-controls={contentId}
+                aria-controls={expanded() ? contentId : undefined}
                 onClick={handleClick}
             >
                 {p.label}
@@ -97,6 +105,12 @@ export default function Expander(props: ExpanderProps) {
             {expanded() && (
                 <div
                     id={contentId}
+                    ref={(el: HTMLDivElement) => {
+                        // Mounted by a click on the trigger, never by the first render (tasks.md P85-T7).
+                        if (opening && p.focusOnOpen)
+                            queueMicrotask(() => el.querySelector<HTMLElement>(FOCUSABLE)?.focus());
+                        opening = false;
+                    }}
                     role="region"
                     aria-label={p.label}
                 >

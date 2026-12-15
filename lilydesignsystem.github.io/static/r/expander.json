@@ -10,7 +10,7 @@
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`aria-expanded={expanded}` -- on the button, indicates whether the controlled content is currently visible",
-    "`aria-controls={contentId}` -- on the button, references the id of the expandable content region",
+    "`aria-controls={contentId}` -- on the button, references the id of the expandable content region, only while it is mounted: where the region is unmounted when collapsed (Svelte, React, Vue, Solid, Angular, Blazor), a collapsed button has no `aria-controls`, which would name nothing (tasks.md P85-T7). Web Components, HTML, Alpine and Nunjucks keep the region in the page with `hidden`, so their reference stays valid",
     "`role=\"region\"` -- on the content container, identifies the expandable area as a landmark region",
     "`aria-label={label}` -- on the content region, provides an accessible name for the region"
   ],
@@ -22,6 +22,7 @@
   "props": [
     "`label`: string (required) -- button text and accessible name for both the button and the content region",
     "`expanded`: boolean (default: false) -- bindable boolean controlling whether the content is visible",
+    "`focusOnOpen`: boolean (default: false) -- on opening, move focus to the first control in the region (`focus-on-open` in Web Components, `FocusOnOpen` in Blazor)",
     "`children`: slot (required) -- expandable content rendered when expanded is true",
     "`...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper",
     "Closing (fixed): only its button (or the consumer's `expanded`) closes it; Escape and a click outside do not."

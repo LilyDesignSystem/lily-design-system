@@ -38,9 +38,16 @@ describe("Expander", () => {
         expect(screen.getByRole("region").getAttribute("aria-label")).toBe("Details");
     });
 
-    test("button has aria-controls", () => {
+    // aria-controls names the region only while it is mounted (tasks.md P85-T7): collapsed, there is nothing to name.
+    test("button has aria-controls while expanded, naming the region", () => {
+        render(Subject, { props: { label: "More", expanded: true, children: textSnippet("C") } });
+        const id = screen.getByRole("button").getAttribute("aria-controls")!;
+        expect(document.getElementById(id)).not.toBeNull();
+    });
+
+    test("button has no aria-controls while collapsed", () => {
         render(Subject, { props: { label: "More", children: textSnippet("C") } });
-        expect(screen.getByRole("button").getAttribute("aria-controls")).toBeTruthy();
+        expect(screen.getByRole("button").hasAttribute("aria-controls")).toBe(false);
     });
 
     test("clicking again collapses", async () => {

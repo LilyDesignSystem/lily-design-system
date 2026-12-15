@@ -51,12 +51,13 @@
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     let {
         class: className = "",
         label,
         expanded = $bindable(false),
+        focusOnOpen = false,
         children,
         ...restProps
     }: {
@@ -64,6 +65,8 @@
         label: string;
         /** Whether the content is expanded. Bindable. */
         expanded?: boolean;
+        /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+        focusOnOpen?: boolean;
         /** Expandable content. */
         children: Snippet;
         [key: string]: unknown;
@@ -75,6 +78,28 @@
 
     const uid = $props.id();
     const contentId = `expander-${uid}`;
+
+    // Focus (tasks.md P85-T7, finding 9). Closing unmounts the region, so focus inside it would fall to the body: it
+    // returns to the trigger instead. With focusOnOpen, opening moves focus to the region's first control. The first
+    // render never moves focus.
+    const FOCUSABLE =
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let trigger: HTMLButtonElement | undefined = $state();
+    let region: HTMLDivElement | undefined = $state();
+    let returnFocus = false;
+    let wasExpanded = untrack(() => expanded);
+    $effect.pre(() => {
+        if (!expanded && region?.contains(document.activeElement)) returnFocus = true;
+    });
+    $effect(() => {
+        const opened = expanded && !wasExpanded;
+        wasExpanded = expanded;
+        if (opened && focusOnOpen) region?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        if (!expanded && returnFocus) {
+            returnFocus = false;
+            trigger?.focus();
+        }
+    });
 </script>
 
 <div
@@ -84,7 +109,8 @@
     <button
         type="button"
         aria-expanded={expanded}
-        aria-controls={contentId}
+        aria-controls={expanded ? contentId : undefined}
+        bind:this={trigger}
         onclick={() => (expanded = !expanded)}
     >
         {label}
@@ -92,6 +118,7 @@
     {#if expanded}
         <div
             id={contentId}
+            bind:this={region}
             role="region"
             aria-label={label}
         >

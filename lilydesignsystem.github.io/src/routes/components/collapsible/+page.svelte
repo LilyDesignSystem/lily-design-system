@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>summary</code>: string (required) -- the clickable summary text shown as the toggle trigger</li>
+      <li><code>summary</code>: string or markup (required) -- the clickable summary shown as the toggle trigger: text, or markup such as a heading, a chevron and a state badge (a snippet in Svelte, a node in React and Solid, the <code>summary</code> slot in Vue, an element marked <code>summary</code> in Angular, <code>SummaryContent</code> in Blazor; tasks.md P85-T7). Put actions beside it outside the <code>&lt;details&gt;</code>, never inside the <code>&lt;summary&gt;</code>, so pressing them never toggles it; to reveal a row before moving focus inside, set <code>open</code> first</li>
       <li><code>open</code>: boolean (default: false) -- whether the content is expanded; bindable for two-way control</li>
       <li><code>children</code>: slot (required) -- the collapsible content revealed when expanded</li>
       <li>Closing (fixed): only the summary (or the consumer's <code>open</code>) closes it; Escape and a click outside do not.</li>

@@ -24,12 +24,17 @@
 
 import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
 
+// The controls focus-on-open looks for, in order (tasks.md P85-T7).
+const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export class Expander extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "expanded"];
+        return ["label", "expanded", "focus-on-open"];
     }
 
     #built = false;
+    #wasExpanded: boolean | null = null;
     #button: HTMLButtonElement | null = null;
     #region: HTMLDivElement | null = null;
 
@@ -71,7 +76,15 @@ export class Expander extends HTMLElement {
         this.#button!.textContent = label;
         this.#button!.setAttribute("aria-expanded", String(expanded));
         this.#region!.setAttribute("aria-label", label);
+        // Focus (tasks.md P85-T7). Hiding the region would drop focus inside it to the body: it returns to the trigger.
+        // With focus-on-open, opening moves focus to the region's first control. The first sync never moves focus.
+        const returnFocus = !expanded && this.#region!.contains(document.activeElement);
         this.#region!.hidden = !expanded;
+        const opened = expanded && this.#wasExpanded === false;
+        this.#wasExpanded = expanded;
+        if (returnFocus) this.#button!.focus();
+        else if (opened && this.hasAttribute("focus-on-open"))
+            this.#region!.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     }
 
     #onClick = (): void => {

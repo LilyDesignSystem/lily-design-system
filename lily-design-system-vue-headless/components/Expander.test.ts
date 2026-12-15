@@ -32,7 +32,8 @@ describe("Expander", () => {
     });
 
     test("button has aria-controls", () => {
-        render(Subject, { props: { label: "More" }, slots: { default: "C" } });
+        // Only while the region is mounted (tasks.md P85-T7): collapsed, there is nothing to name.
+        render(Subject, { props: { label: "More", expanded: true }, slots: { default: "C" } });
         expect(screen.getByRole("button").getAttribute("aria-controls")).toBeTruthy();
     });
 

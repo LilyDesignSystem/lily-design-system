@@ -13,10 +13,14 @@
         ChildContent, CssClass, AdditionalAttributes (spread onto the details).
 *@
 
-<details class="@($"collapsible {CssClass}".Trim())" open="@Open" @ref="Root" @attributes="AdditionalAttributes"><summary>@Summary</summary>@ChildContent</details>
+<details class="@($"collapsible {CssClass}".Trim())" open="@Open" @ref="Root" @attributes="AdditionalAttributes"><summary>@if (SummaryContent is not null) {@SummaryContent} else {@Summary}</summary>@ChildContent</details>
 
 @code {
-    [Parameter, EditorRequired] public string Summary { get; set; } = "";
+    /// <summary>The summary text; SummaryContent replaces it.</summary>
+    [Parameter] public string Summary { get; set; } = "";
+    /// <summary>Markup for the summary: a heading, chevron and state badge (tasks.md P85-T7). Put actions beside it outside
+    /// the collapsible, never in the summary, so pressing them never toggles it.</summary>
+    [Parameter] public RenderFragment? SummaryContent { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

@@ -50,12 +50,14 @@
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import { useId, useAttrs } from "vue";
+import { nextTick, ref, useId, useAttrs, watch } from "vue";
 import { warnMissingName } from "./dev-warning";
 
 const props = defineProps<{
     /** Button label / accessible name. */
     label: string;
+    /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+    focusOnOpen?: boolean;
 }>();
 
 warnMissingName("Expander", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
@@ -63,6 +65,25 @@ warnMissingName("Expander", props.label, useAttrs()["aria-label"], useAttrs()["a
 const expanded = defineModel<boolean>("expanded", { default: false });
 
 const contentId = `expander-${useId()}`;
+
+// Focus (tasks.md P85-T7). Closing unmounts the region, so focus inside it would fall to the body: it returns to the
+// trigger instead. With focusOnOpen, opening moves focus to the region's first control.
+const FOCUSABLE =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const trigger = ref<HTMLButtonElement>();
+const region = ref<HTMLDivElement>();
+watch(
+    expanded,
+    (now) => {
+        const returnFocus = !now && region.value?.contains(document.activeElement);
+        void nextTick(() => {
+            if (returnFocus) trigger.value?.focus();
+            else if (now && props.focusOnOpen)
+                region.value?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        });
+    },
+    { flush: "pre" },
+);
 </script>
 
 <template>
@@ -70,7 +91,8 @@ const contentId = `expander-${useId()}`;
         <button
             type="button"
             :aria-expanded="expanded"
-            :aria-controls="contentId"
+            ref="trigger"
+            :aria-controls="expanded ? contentId : undefined"
             @click="expanded = !expanded"
         >
             {{ label }}
@@ -78,6 +100,7 @@ const contentId = `expander-${useId()}`;
         <div
             v-if="expanded"
             :id="contentId"
+            ref="region"
             role="region"
             :aria-label="label"
         >

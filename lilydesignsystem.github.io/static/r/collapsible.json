@@ -18,7 +18,7 @@
     "Enter/Space: Toggle the disclosure open/closed (handled natively by `<summary>`)"
   ],
   "props": [
-    "`summary`: string (required) -- the clickable summary text shown as the toggle trigger",
+    "`summary`: string or markup (required) -- the clickable summary shown as the toggle trigger: text, or markup such as a heading, a chevron and a state badge (a snippet in Svelte, a node in React and Solid, the `summary` slot in Vue, an element marked `summary` in Angular, `SummaryContent` in Blazor; tasks.md P85-T7). Put actions beside it outside the `<details>`, never inside the `<summary>`, so pressing them never toggles it; to reveal a row before moving focus inside, set `open` first",
     "`open`: boolean (default: false) -- whether the content is expanded; bindable for two-way control",
     "`children`: slot (required) -- the collapsible content revealed when expanded",
     "Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not."

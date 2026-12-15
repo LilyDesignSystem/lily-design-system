@@ -46,8 +46,9 @@ import React, { useState } from "react";
 
 export interface CollapsibleProps {
     className?: string;
-    /** The clickable summary text */
-    summary: string;
+    /** The clickable summary. Text, or markup for a heading, chevron and state badge (tasks.md P85-T7). Put actions beside it outside the
+    collapsible, never in the summary, so pressing them never toggles it. */
+    summary: React.ReactNode;
     /** Whether the content is expanded */
     open?: boolean;
     /** The collapsible content */

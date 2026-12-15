@@ -14,13 +14,15 @@ import { ChangeDetectionStrategy, Component, input, model } from "@angular/core"
         [open]="open()"
         (toggle)="open.set($any($event.target).open)"
     >
-        <summary>{{ summary() }}</summary>
+        <summary><ng-content select="[summary]">{{ summary() }}</ng-content></summary>
         <ng-content />
     </details>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Collapsible {
-    readonly summary = input.required<string>();
+    /** The summary text; or project an element marked `summary` for a heading, chevron and state badge (tasks.md
+     * P85-T7). Put actions beside it outside the collapsible, never in the summary, so pressing them never toggles it. */
+    readonly summary = input<string>("");
     readonly open = model<boolean>(false);
     readonly className = input<string>("");
 }
