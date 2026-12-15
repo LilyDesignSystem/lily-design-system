@@ -121,7 +121,10 @@ export default function Drawer(props: DrawerProps) {
                     data-side={attr(p.side)}
                     onKeyDown={handleKeyDown}
                     onCancel={handleCancel}
-                    onClose={dismiss}
+                    onClose={(event: Event) => {
+                        // A dialog already taken out of the page closes late; ignore it (tasks.md P85-T20).
+                        if ((event.currentTarget as Element).isConnected) dismiss();
+                    }}
                     {...restProps}
                 >
                     {p.children}

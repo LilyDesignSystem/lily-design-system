@@ -100,7 +100,10 @@ export default function FileDialog(props: FileDialogProps) {
                         aria-modal="true"
                         onKeyDown={handleKeyDown}
                         onCancel={handleCancel}
-                        onClose={() => p.onChange?.(false)}
+                        onClose={(event: Event) => {
+                            // A dialog already taken out of the page closes late; ignore it (tasks.md P85-T20).
+                            if ((event.currentTarget as Element).isConnected) p.onChange?.(false);
+                        }}
                         {...restProps}
                     >
                         {p.children}

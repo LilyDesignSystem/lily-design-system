@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-12-14
 
+- **Fixed:** `Dialog`, `AlertDialog`, `Drawer`, `FileDialog`, `LightboxDialog`, `Sheet` and `SlideOutDrawer` ignore a late `close` event from a dialog already taken out of the page; closing a dialog beneath another one leaves focus in the dialog on top (tasks.md P85-T20).
+- **Added:** `Dialog` takes `dismissible` (default true): when false, Escape and the native cancel request leave it open. `label` is optional when `aria-labelledby` names it; an empty `label` renders no `aria-label`.
 - **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.
 - **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Added:** `live` and `atomic` on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`): `live` sets `aria-live` (`"polite"`, `"assertive"` or `"off"`) and `atomic` sets `aria-atomic`. Defaults are unchanged.

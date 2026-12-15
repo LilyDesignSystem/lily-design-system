@@ -94,7 +94,11 @@ export function useModalDialog(
                     if (typeof node.close === "function") node.close();
                     else node.removeAttribute("open");
                 }
-                if (opener && opener !== document.body && opener.isConnected) opener.focus();
+                if (!opener || opener === document.body || !opener.isConnected) return;
+                // Only when focus went with this dialog: when another dialog is on top and holds focus, closing the one
+                // beneath must leave focus where it is (tasks.md P85-T20).
+                const active = document.activeElement;
+                if (!active || active === document.body || node.contains(active)) opener.focus();
             };
         },
     );
@@ -104,10 +108,12 @@ export interface DialogProps {
     class?: string;
     /** Whether the dialog is visible. Bindable. */
     open?: boolean;
-    /** Accessible name for the dialog. */
-    label: string;
+    /** Accessible name for the dialog. Required unless aria-labelledby names it. */
+    label?: string;
     /** Whether the dialog is modal. */
     modal?: boolean;
+    /** When false, Escape and the native cancel request do not close it. */
+    dismissible?: boolean;
     /** Dialog content. */
     children: JSX.Element;
     /** Callback when open changes. */
@@ -116,8 +122,20 @@ export interface DialogProps {
 }
 
 export default function Dialog(props: DialogProps) {
-    const p = withDefaults({ class: "" as const, open: false, modal: true }, props);
-    const restProps = omit(p, "class", "open", "label", "modal", "onChange", "children");
+    const p = withDefaults(
+        { class: "" as const, open: false, modal: true, dismissible: true },
+        props,
+    );
+    const restProps = omit(
+        p,
+        "class",
+        "open",
+        "label",
+        "modal",
+        "dismissible",
+        "onChange",
+        "children",
+    );
     warnMissingName("Dialog", p.label, p["aria-label"], p["aria-labelledby"]);
     const [open, setOpen] = createSignal(() => p.open);
     const ref: { current: HTMLDialogElement | null } = { current: null };
@@ -136,13 +154,19 @@ export default function Dialog(props: DialogProps) {
             !popupTakesEscape(event.currentTarget as Element)
         ) {
             event.preventDefault();
-            dismiss();
+            if (p.dismissible) dismiss();
         }
     }
 
     function handleCancel(event: Event) {
         event.preventDefault();
-        dismiss();
+        if (p.dismissible) dismiss();
+    }
+
+    // A dialog already taken out of the page closes late: its close event must not reach the caller, who may have
+    // opened another dialog in its place (tasks.md P85-T20).
+    function handleClose(event: Event) {
+        if ((event.currentTarget as Element).isConnected) dismiss();
     }
 
     return (
@@ -152,11 +176,11 @@ export default function Dialog(props: DialogProps) {
                     ref={(el) => (ref.current = el)}
                     class={`dialog ${p.class}`}
                     tabindex={attr(-1)}
-                    aria-label={p.label}
+                    aria-label={p.label || undefined}
                     aria-modal={attr(p.modal || undefined)}
                     onKeyDown={handleKeyDown}
                     onCancel={handleCancel}
-                    onClose={dismiss}
+                    onClose={handleClose}
                     {...restProps}
                 >
                     {p.children}
