@@ -49,7 +49,7 @@ From the article:
 | Listbox, Multiselect Listbox                                                                    | `listbox` (single selection), `multi-select` (a native `<select multiple>`)                              |
 | File Input, File Dropzone, File Button                                                          | `file-input`, `image-file-input`, `file-upload` (a button and a live count), `file-dialog`; no drop zone |
 | Select and Multiselect: combobox mode, selection indicator, empty state, virtualised long lists | `combobox` (no empty state, no count), `multi-select-with-extras`, `tag-input-div`                       |
-| Editable Text, Editable Number (percent, currency)                                              | `editable`, `inline-edit-form`, `currency-input`                                                            |
+| Editable Text, Editable Number (percent, currency)                                              | `editable`, `inline-edit-form`, `currency-input`                                                         |
 | Text Input presets (email, URL); Number Input presets (percent, currency)                       | `email-input`, `url-input`, `currency-input`, `number-input` inside `input-group`                        |
 | Date, Date Time, Date Range: any format parsed, relative dates, a time zone offset              | `date-field`, `date-range`, the `date-time-picker` and `time-zone-picker` helpers                        |
 | Prefix and suffix adornments, tooltips                                                          | `input-group`, `tooltip`                                                                                 |

@@ -6,20 +6,25 @@ import { render } from "../test/render.js";
 
 const cases = [
     ["alert", {}, "assertive", "true"],
-    ["banner", {"label":"Notice"}, "polite", null],
-    ["beach-ball", {"label":"Busy"}, "polite", null],
-    ["loading", {"label":"Busy"}, "polite", null],
-    ["medical-banner", {"label":"Notice"}, "polite", null],
-    ["newsletter-signup", {"label":"Newsletter","emailLabel":"Email","submitLabel":"Subscribe"}, "polite", null],
-    ["notification", {"label":"Notice"}, "polite", null],
-    ["progress-spinner", {"label":"Busy"}, "polite", null],
+    ["banner", { label: "Notice" }, "polite", null],
+    ["beach-ball", { label: "Busy" }, "polite", null],
+    ["loading", { label: "Busy" }, "polite", null],
+    ["medical-banner", { label: "Notice" }, "polite", null],
+    [
+        "newsletter-signup",
+        { label: "Newsletter", emailLabel: "Email", submitLabel: "Subscribe" },
+        "polite",
+        null,
+    ],
+    ["notification", { label: "Notice" }, "polite", null],
+    ["progress-spinner", { label: "Busy" }, "polite", null],
     ["scroller", {}, "polite", null],
-    ["sonner", {"label":"Notices"}, "polite", null],
-    ["streaming-text", {"label":"Answer"}, "polite", "true"],
-    ["super-banner", {"label":"Notice"}, "assertive", null],
-    ["timer-button", {"label":"Auto","duration":5}, "polite", null],
-    ["toast", {"label":"Notice"}, "polite", null],
-    ["validation-list", {"label":"Rules"}, "polite", null],
+    ["sonner", { label: "Notices" }, "polite", null],
+    ["streaming-text", { label: "Answer" }, "polite", "true"],
+    ["super-banner", { label: "Notice" }, "assertive", null],
+    ["timer-button", { label: "Auto", duration: 5 }, "polite", null],
+    ["toast", { label: "Notice" }, "polite", null],
+    ["validation-list", { label: "Rules" }, "polite", null],
 ];
 
 describe("live and atomic", () => {
@@ -31,9 +36,11 @@ describe("live and atomic", () => {
         });
 
         it(`${name} renders live and atomic`, () => {
-            const el = render(name, { ...params, live: "off", atomic: false }, "Hi").document.querySelector(
-                "[aria-live]",
-            );
+            const el = render(
+                name,
+                { ...params, live: "off", atomic: false },
+                "Hi",
+            ).document.querySelector("[aria-live]");
             expect(el.getAttribute("aria-live")).toBe("off");
             expect(el.getAttribute("aria-atomic")).toBe("false");
         });

@@ -40,7 +40,7 @@ The helpers sit on the headless table families (`DataTable`, `CalendarTable`, `K
 | `Tooltip`                               | the tooltip each of the eleven pickers builds itself                                                                                         |
 | `PaginationNav` / `PaginationList`      | the data grid's footer                                                                                                                       |
 | `EmptyState`                            | the data grid's empty row, the kanban empty-column text                                                                                      |
-| `Editable` / `InlineEditForm`             | the cell editors (Escape cancels, Enter commits, IME-safe)                                                                                   |
+| `Editable` / `InlineEditForm`           | the cell editors (Escape cancels, Enter commits, IME-safe)                                                                                   |
 | `DataFilterForm`                        | the wrapper for the new `svelte-filter` builder; and `svelte-filter`'s rules could be offered as headless `FilterRule` / `FilterGroup` parts |
 | `*-view` components (`DateTimeView`, …) | formatting a typed cell: a `DataTableCell` that takes `type`, `value`, `locale`                                                              |
 

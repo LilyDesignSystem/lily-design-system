@@ -10,7 +10,8 @@ async function loadThemes(page: Page, slugs: string[]): Promise<void> {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.evaluate(async (slugs) => {
         document.documentElement.removeAttribute("data-theme");
-        for (const link of document.querySelectorAll('link[rel="stylesheet"], style')) link.remove();
+        for (const link of document.querySelectorAll('link[rel="stylesheet"], style'))
+            link.remove();
         await Promise.all(
             slugs.map(
                 (slug) =>
@@ -33,7 +34,10 @@ async function scheme(page: Page, theme: string | null): Promise<{ scheme: strin
         if (theme === null) root.removeAttribute("data-theme");
         else root.setAttribute("data-theme", theme);
         const style = getComputedStyle(root);
-        return { scheme: style.colorScheme, base: style.getPropertyValue("--color-base-100").trim() };
+        return {
+            scheme: style.colorScheme,
+            base: style.getPropertyValue("--color-base-100").trim(),
+        };
     }, theme);
 }
 

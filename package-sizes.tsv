@@ -24,6 +24,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-motion-picker	16459	65108
 @lilydesignsystem/angular-org-editor	32734	129859
 @lilydesignsystem/angular-picker-bar	16813	89981
+@lilydesignsystem/angular-record-editor	33102	142218
 @lilydesignsystem/angular-search-picker	14321	57441
 @lilydesignsystem/angular-settings-picker	11263	45216
 @lilydesignsystem/angular-share-picker	19167	73865
@@ -96,6 +97,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-motion-picker	8486	25449
 @lilydesignsystem/react-org-editor	15591	54489
 @lilydesignsystem/react-picker-bar	7967	23878
+@lilydesignsystem/react-record-editor	15489	55733
 @lilydesignsystem/react-search-picker	8069	24225
 @lilydesignsystem/react-settings-picker	6964	20501
 @lilydesignsystem/react-share-picker	9861	28849
@@ -119,6 +121,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-motion-picker	19462	81659
 @lilydesignsystem/solid-org-editor	43191	160166
 @lilydesignsystem/solid-picker-bar	13632	54584
+@lilydesignsystem/solid-record-editor	41834	166315
 @lilydesignsystem/solid-search-picker	16612	67538
 @lilydesignsystem/solid-settings-picker	13769	59057
 @lilydesignsystem/solid-share-picker	21613	87106
@@ -142,6 +145,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-motion-picker	10063	31581
 @lilydesignsystem/svelte-org-editor	18932	66705
 @lilydesignsystem/svelte-picker-bar	9214	32940
+@lilydesignsystem/svelte-record-editor	20256	74375
 @lilydesignsystem/svelte-search-picker	8494	26050
 @lilydesignsystem/svelte-settings-picker	7547	22337
 @lilydesignsystem/svelte-share-picker	11502	36393
@@ -166,6 +170,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-motion-picker	8471	22228
 @lilydesignsystem/vue-org-editor	15040	47761
 @lilydesignsystem/vue-picker-bar	9168	27187
+@lilydesignsystem/vue-record-editor	15934	50580
 @lilydesignsystem/vue-search-picker	7871	20640
 @lilydesignsystem/vue-settings-picker	6874	17613
 @lilydesignsystem/vue-share-picker	10076	26322
@@ -189,6 +194,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-motion-picker	11931	38649
 @lilydesignsystem/web-components-org-editor	16724	57381
 @lilydesignsystem/web-components-picker-bar	9921	33474
+@lilydesignsystem/web-components-record-editor	18393	65670
 @lilydesignsystem/web-components-search-picker	10372	33939
 @lilydesignsystem/web-components-settings-picker	7932	24628
 @lilydesignsystem/web-components-share-picker	14651	48137

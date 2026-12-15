@@ -44,7 +44,8 @@ function getTag(name) {
     if (name === "text-area-input") return "text-area-input";
     if (name === "caption") return "caption";
     if (name === "label") return "label";
-    if (name === "form" || name === "inline-edit-form" || name === "data-filter-form") return "form";
+    if (name === "form" || name === "inline-edit-form" || name === "data-filter-form")
+        return "form";
     if (name.endsWith("-picker")) return "div";
     if (name.endsWith("-div")) return "div";
     if (name.endsWith("-link")) return "a";

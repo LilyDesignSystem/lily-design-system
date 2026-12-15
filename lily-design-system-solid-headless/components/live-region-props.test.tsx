@@ -25,21 +25,27 @@ import ValidationList from "./ValidationList";
 type Any = (props: any) => any;
 const cases: [string, Any, Record<string, unknown>, string, string | null][] = [
     ["Alert", Alert, {}, "assertive", "true"],
-    ["Banner", Banner, {"label":"Notice"}, "polite", null],
-    ["BeachBall", BeachBall, {"label":"Busy"}, "polite", null],
-    ["FileUpload", FileUpload, {"label":"Upload"}, "polite", null],
-    ["Loading", Loading, {"label":"Busy"}, "polite", null],
-    ["MedicalBanner", MedicalBanner, {"label":"Notice"}, "polite", null],
-    ["NewsletterSignup", NewsletterSignup, {"label":"Newsletter","emailLabel":"Email","submitLabel":"Subscribe"}, "polite", null],
-    ["Notification", Notification, {"label":"Notice"}, "polite", null],
-    ["ProgressSpinner", ProgressSpinner, {"label":"Busy"}, "polite", null],
+    ["Banner", Banner, { label: "Notice" }, "polite", null],
+    ["BeachBall", BeachBall, { label: "Busy" }, "polite", null],
+    ["FileUpload", FileUpload, { label: "Upload" }, "polite", null],
+    ["Loading", Loading, { label: "Busy" }, "polite", null],
+    ["MedicalBanner", MedicalBanner, { label: "Notice" }, "polite", null],
+    [
+        "NewsletterSignup",
+        NewsletterSignup,
+        { label: "Newsletter", emailLabel: "Email", submitLabel: "Subscribe" },
+        "polite",
+        null,
+    ],
+    ["Notification", Notification, { label: "Notice" }, "polite", null],
+    ["ProgressSpinner", ProgressSpinner, { label: "Busy" }, "polite", null],
     ["Scroller", Scroller, {}, "polite", null],
-    ["Sonner", Sonner, {"label":"Notices"}, "polite", null],
-    ["StreamingText", StreamingText, {"label":"Answer"}, "polite", "true"],
-    ["SuperBanner", SuperBanner, {"label":"Notice"}, "assertive", null],
-    ["TimerButton", TimerButton, {"label":"Auto","duration":5}, "polite", null],
-    ["Toast", Toast, {"label":"Notice"}, "polite", null],
-    ["ValidationList", ValidationList, {"label":"Rules"}, "polite", null],
+    ["Sonner", Sonner, { label: "Notices" }, "polite", null],
+    ["StreamingText", StreamingText, { label: "Answer" }, "polite", "true"],
+    ["SuperBanner", SuperBanner, { label: "Notice" }, "assertive", null],
+    ["TimerButton", TimerButton, { label: "Auto", duration: 5 }, "polite", null],
+    ["Toast", Toast, { label: "Notice" }, "polite", null],
+    ["ValidationList", ValidationList, { label: "Rules" }, "polite", null],
 ];
 
 const extra = (name: string) => (name === "Scroller" ? { background: <div>BG</div> } : {});
@@ -48,7 +54,10 @@ describe("live and atomic", () => {
     for (const [name, Component, props, live, atomic] of cases) {
         test(`${name} keeps its default aria-live and aria-atomic`, () => {
             const { container } = render(() => (
-                <Component {...props} {...extra(name)}>
+                <Component
+                    {...props}
+                    {...extra(name)}
+                >
                     Hi
                 </Component>
             ));
@@ -59,7 +68,12 @@ describe("live and atomic", () => {
 
         test(`${name} renders live and atomic`, () => {
             const { container } = render(() => (
-                <Component {...props} {...extra(name)} live="off" atomic={false}>
+                <Component
+                    {...props}
+                    {...extra(name)}
+                    live="off"
+                    atomic={false}
+                >
                     Hi
                 </Component>
             ));

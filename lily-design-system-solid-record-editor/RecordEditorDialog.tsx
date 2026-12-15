@@ -123,7 +123,7 @@ export function RecordEditorDialog(props: RecordEditorDialogProps) {
 
     return (
         <dialog
-            ref={dialog}
+            ref={(element) => (dialog = element)}
             class={`record-editor-dialog ${props.class ?? ""}`}
             aria-labelledby={`${uid}-heading`}
             aria-modal="true"

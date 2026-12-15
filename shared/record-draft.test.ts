@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 import {
+    resolveAttributes,
     createRecordDraft,
     itemsOf,
     localToday,
@@ -357,5 +358,54 @@ describe("accepting part of a saved draft (P85-T14)", () => {
     test("accept refuses a key that is not a field", () => {
         const draft = createRecordDraft(aFields, {});
         expect(() => draft.accept({ nope: "x" } as never)).toThrow(/not a field/);
+    });
+});
+
+describe("own labels, attributes read at focus and a field's own equality (P85-T3)", () => {
+    test("ownLabel is for custom and list fields; any other kind throws", () => {
+        expect(() =>
+            createRecordDraft<"c" | "l">(
+                [
+                    { key: "c", kind: "custom", label: "C", ownLabel: true },
+                    { key: "l", kind: "list", label: "L", ownLabel: true },
+                ],
+                {},
+            ),
+        ).not.toThrow();
+        expect(() =>
+            createRecordDraft<"d">([{ key: "d", kind: "date", label: "D", ownLabel: true }], {}),
+        ).toThrow(/field "d" is date; only custom and list fields/);
+    });
+
+    test("resolveAttributes reads functions now and passes other values through", () => {
+        let today = "2026-12-14";
+        const attributes = { max: () => today, rows: 3, required: true, autocomplete: "off" };
+        expect(resolveAttributes(attributes)).toEqual({
+            max: "2026-12-14",
+            rows: 3,
+            required: true,
+            autocomplete: "off",
+        });
+        today = "2026-12-15";
+        expect(resolveAttributes(attributes).max).toBe("2026-12-15");
+        expect(resolveAttributes(undefined)).toEqual({});
+    });
+
+    test("a field's own equals decides whether it changed", () => {
+        const draft = createRecordDraft<"outline">(
+            [
+                {
+                    key: "outline",
+                    kind: "custom",
+                    label: "Outline",
+                    equals: (a, b) => a.trim() === b.trim(),
+                },
+            ],
+            { outline: "a" },
+        );
+        draft.change("outline", "a  ");
+        expect(draft.changed).toEqual([]);
+        draft.change("outline", "b");
+        expect(draft.changed).toEqual(["outline"]);
     });
 });

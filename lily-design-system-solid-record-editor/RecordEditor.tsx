@@ -343,7 +343,7 @@ export function RecordEditor<K extends string>(props: RecordEditorProps<K>) {
 
     return (
         <form
-            ref={form}
+            ref={(element) => (form = element)}
             class={`record-editor ${props.class ?? ""}`}
             aria-label={props.label}
             aria-busy={busy() ? "true" : undefined}
