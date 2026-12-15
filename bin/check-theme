@@ -21,7 +21,11 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
   4. The data-theme guard names the file. Each theme applies by default
      (:root) and via `:root[data-theme="{slug}"]` where {slug} is the
      filename — the exact value theme-picker sets. Six NHS themes once
-     carried truncated guards the picker never matched.
+     carried truncated guards the picker never matched. The tokens sit in
+     two cascade layers, lily-theme-default (:root) and lily-theme-selected
+     (the guard), so a theme named by data-theme wins whatever order the
+     stylesheets load in (P85-T1); the old single :where(:root, guard)
+     block let the last theme loaded win.
   5. The shared appended sections (WCAG 2.2 target-size floor, overflow
      guards) are byte-identical across all themes. The main component
      body is deliberately NOT identical (practitioner density, Wales
@@ -828,10 +832,23 @@ def main() -> int:
         if raw.count("Upstream tracked:") != 1:
             errors.append(f"{base}: expected exactly one 'Upstream tracked:' provenance line")
 
-        # 4. data-theme guard names the file
+        # 4. data-theme guard names the file, in the selected layer, after the default layer (P85-T1)
         if f':root[data-theme="{slug}"]' not in css.replace("\n", " ") and \
            f'[data-theme="{slug}"]' not in css:
             errors.append(f"{base}: no :root[data-theme=\"{slug}\"] guard")
+        layered = re.search(
+            r"@layer lily-theme-default, lily-theme-selected;\s*"
+            r"@layer lily-theme-default \{\s*:where\(:root\) \{[^{}]*\}\s*\}\s*"
+            r"@layer lily-theme-selected \{\s*:where\(:root\[data-theme=\"" + re.escape(slug) + r"\"\]\) \{",
+            css,
+        )
+        if not layered:
+            errors.append(
+                f"{base}: the tokens must be in the lily-theme-default and lily-theme-selected layers, "
+                "so data-theme wins whatever order themes load in; run bin/generate-theme-tokens"
+            )
+        if re.search(r":where\(\s*:root\s*,\s*:root\[data-theme=", css):
+            errors.append(f"{base}: a :where(:root, :root[data-theme=…]) block lets the last theme loaded win")
 
         # 7. today's cell is marked, never filled: a solid fill on the current day hides the events inside it
         # Anchored at a brace or the start: an unanchored leading [^{}]* rescans from every position (~0.08 s a theme).

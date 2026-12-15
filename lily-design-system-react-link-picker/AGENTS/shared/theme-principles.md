@@ -51,11 +51,22 @@ Consumer CSS reads `var(--theme-color-primary)`,
 `:root[data-theme="<slug>"]`:
 
 ```css
-/* light.css */
-:where(:root, :root[data-theme="light"]) {
-  --theme-color-primary: #005eb8;
-  --theme-color-background: #ffffff;
-  --theme-color-text: #212529;
+/* light.css: the defaults, and the same tokens when data-theme names it. The layers make the named theme win
+   whatever order the stylesheets load in; unlayered consumer CSS still wins. */
+@layer lily-theme-default, lily-theme-selected;
+@layer lily-theme-default {
+  :where(:root) {
+    --theme-color-primary: #005eb8;
+    --theme-color-background: #ffffff;
+    --theme-color-text: #212529;
+  }
+}
+@layer lily-theme-selected {
+  :where(:root[data-theme="light"]) {
+    --theme-color-primary: #005eb8;
+    --theme-color-background: #ffffff;
+    --theme-color-text: #212529;
+  }
 }
 ```
 

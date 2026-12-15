@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased (2026-11-26)
 
+- Fixed: with several themes loaded, the one `data-theme` names now wins whatever order the stylesheets load in (P85-T1). Each theme's tokens matched plain `:root`, so the last theme loaded won for every `data-theme`, against what the theme-picker documents. The tokens are now in two cascade layers, `lily-theme-default` and `lily-theme-selected`, in all 67 themes; unlayered consumer CSS still wins, and a single-stylesheet switch keeps the old theme until the new one loads. The theme-picker troubleshooting pages, which recommended the old block, are corrected.
 - New helper: `@lilydesignsystem/web-components-record-editor` (P84-T2), the Web Components port of `svelte-record-editor`: `<lily-record-editor>` and `<lily-record-editor-dialog>` in light DOM, with `recordconfirm`, `recordinvalid`, `recordcancel` and `requestclose` events and the same `shared/` draft.
 - New helper: `@lilydesignsystem/angular-record-editor` (P84-T2), the Angular port of `svelte-record-editor`: `lily-record-editor` and `lily-record-editor-dialog`, with outputs, templates and the same `shared/` draft.
 - New helper: `@lilydesignsystem/solid-record-editor` (P84-T2), the Solid 2 port of `svelte-record-editor`, with the React port's prop names and the same `shared/` draft.

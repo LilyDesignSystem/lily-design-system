@@ -4466,11 +4466,15 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
 Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12-14). Assessment and verdicts:
 [spec/lessons/roadmaps-integration](spec/lessons/roadmaps-integration/index.md). Numbers in brackets are the findings'.
 
-- [ ] P85-T1 Theme selection independent of stylesheet order [13]. Every theme's token block becomes
-      `:where(:root:not([data-theme]), :root[data-theme="<slug>"])` (zero specificity kept). `bin/check-theme` pins it.
-      Verify: a Playwright test loads DHCW Light and Dark in both orders and switches `data-theme` between them and
-      to none, checking `color-scheme` and the page background; the theme-picker's preloading example works as
-      documented.
+- [x] P85-T1 Theme selection independent of stylesheet order [13] (2026-12-15). The planned
+      `:where(:root:not([data-theme]), …)` was rejected: the theme-picker sets `data-theme` as it swaps the link, so the
+      old theme would vanish before the new one loaded. Instead each theme's tokens are in two cascade layers,
+      `lily-theme-default` (`:where(:root)`) and `lily-theme-selected` (`:where(:root[data-theme="<slug>"])`), written by
+      `bin/generate-theme-tokens` in all 67 themes (and MAUI's own `light.css`) and pinned by `bin/check-theme` rule 4.
+      `e2e/theme-order.spec.ts` in the HTML examples app: DHCW Light and Dark in both orders, data-theme switched
+      between them and to none, the old theme kept during a single-stylesheet switch, consumer CSS still winning; 12
+      runs in three engines pass, and the old themes fail the two order tests. The theme-picker troubleshooting pages
+      and the helpers' `theme-principles.md`, which showed the old block, are corrected.
 - [ ] P85-T2 The shared record draft [6, 7, 14]: `createRecordDraft(fields, values, { baseline })`; `maxItemCodePoints`
       with `{ parse }`; `draft.reject(errors)` for a refused write, returning the first error in field order. Verify in
       `shared/record-draft.test.ts`, synced to every port.
