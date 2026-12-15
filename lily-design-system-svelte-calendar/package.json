@@ -28,7 +28,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/svelte-date-time-picker": "^0.2.2"
+    "@lilydesignsystem/svelte-date-time-picker": "^0.2.2 || ^0.3.0"
   },
   "peerDependencies": {
     "@lilydesignsystem/svelte-headless": ">=0.4.0 <1.0.0",
