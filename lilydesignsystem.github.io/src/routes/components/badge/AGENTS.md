@@ -13,7 +13,8 @@
 
 ## Key Behaviors
 
-- Renders as `<span role="status">` for screen reader announcements of dynamic content
+- A live region only when asked (tasks.md P85-T5, from the Roadmaps integration; breaking, approved 2026-12-15): `live` renders `<span role="status">`, which announces a change of its content; without it the badge is static, so a list of tags is not one live region per tag
+- A static badge with a `label` is `role="img"`, so the label names it (`aria-label` is not allowed on a plain `<span>`); with neither, a plain `<span>`
 - `data-type` attribute exposes variant for consumer CSS styling
 - `aria-label` provides expanded context when badge text alone is insufficient
 - Five semantic variants: default, info, success, warning, error
@@ -21,8 +22,9 @@
 
 ## ARIA
 
-- `role="status"` -- creates an ARIA live region for dynamic content announcements
-- `aria-label` -- optional expanded context for screen readers beyond the visible text
+- `role="status"` -- with `live` only: a polite live region that announces a change of the content (a count that goes up)
+- `role="img"` -- a static badge with a `label`, which the label names as one element ("3 unread messages", not "3")
+- `aria-label` -- the `label`, rendered only when set; never an empty `aria-label`
 
 ## Keyboard
 
@@ -32,6 +34,7 @@
 
 - `type`: "default" | "info" | "success" | "warning" | "error" (default: "default") -- badge variant for semantic meaning
 - `label`: string (optional) -- accessible label for screen readers
+- `live`: boolean (default: false) -- a polite live region, `role="status"`, for a badge whose content changes (`live="false"` or no attribute in Web Components; `Live` in Blazor; `live: true` in Nunjucks; `role="status"` written by hand in HTML and Alpine.js)
 - `children`: slot (required) -- badge content (text, number, etc.)
 - `...restProps`: Any additional HTML attributes passed to the `<span>` element
 
@@ -45,8 +48,8 @@ Decisions: [mobile/components-mobile.tsv](../../mobile/components-mobile.tsv) (`
 ## Acceptance Criteria
 
 - [ ] Renders <span> element with class="badge"
-- [ ] Has aria-label attribute
-- [ ] Has role="status"
+- [ ] Has aria-label only when `label` is set
+- [ ] Has role="status" only with `live`; role="img" when labelled and not live
 - [ ] Keyboard navigation works correctly
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless

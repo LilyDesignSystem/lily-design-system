@@ -223,7 +223,7 @@
     ]
   },
   "badge": {
-    "role": "status",
+    "role": "img",
     "aria": [
       "aria-label"
     ]

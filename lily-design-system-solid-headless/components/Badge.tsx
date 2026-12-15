@@ -34,7 +34,7 @@
 // Keyboard: None — badges are display-only, not interactive.
 //
 // Accessibility:
-//   - role="status" for live region semantics (screen readers announce changes)
+//   - role="status" only with live (tasks.md P85-T5); role="img" when labelled and not live
 //   - aria-label provides additional context beyond the visible text
 //   - data-type exposes variant for consumer styling (not for assistive tech)
 //
@@ -61,6 +61,8 @@ export interface BadgeProps {
     type?: "default" | "info" | "success" | "warning" | "error";
     /** Accessible label for screen readers */
     label?: string;
+    /** A polite live region (role="status") that announces a change of its content (tasks.md P85-T5). */
+    live?: boolean;
     /** The badge content (text, number, etc.) */
     children: JSX.Element;
     [key: string]: unknown;
@@ -68,12 +70,12 @@ export interface BadgeProps {
 
 export default function Badge(props: BadgeProps) {
     const p = withDefaults({ class: "" as const, type: "default" as const }, props);
-    const restProps = omit(p, "class", "type", "label", "children");
+    const restProps = omit(p, "class", "type", "label", "live", "children");
     return (
         <span
             class={`badge ${p.class}`}
-            role="status"
-            aria-label={p.label}
+            role={p.live ? "status" : p.label ? "img" : undefined}
+            aria-label={p.label || undefined}
             data-type={attr(p.type)}
             {...restProps}
         >

@@ -1,4 +1,6 @@
 {
+  "html badge aria-label": "The template is the plain static badge, with no label (tasks.md P85-T5). Svelte's sweep renders it with a label, as role=\"img\" named by aria-label; HTML adds both by hand only when a label is wanted, never an empty aria-label.",
+  "html badge role": "The template is the plain static badge, with no role (tasks.md P85-T5). Svelte's sweep renders it with a label, which makes it role=\"img\"; HTML adds role=\"img\" with a label, or role=\"status\" for a live badge, by hand.",
   "blazor tag role": "The static read sees the Live branch's role=\"status\" first; the default Blazor render has no role, as Svelte's.",
   "html angle-slider-range-input aria-valuemax": "Native: an <input type=\"range\">, whose values are the browser's; Svelte repeats them as ARIA attributes.",
   "html angle-slider-range-input aria-valuemin": "Native: an <input type=\"range\">, whose values are the browser's; Svelte repeats them as ARIA attributes.",

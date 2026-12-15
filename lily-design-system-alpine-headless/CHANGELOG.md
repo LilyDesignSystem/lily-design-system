@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Breaking:** `Badge` is a live region only when asked (tasks.md P85-T5). With `live` it renders `role="status"`; without it, a static badge has no role, or `role="img"` when a `label` names it (`aria-label` is not allowed on a plain `<span>`). A badge whose content changes, such as an unread count, needs `live` to stay announced; a list of static tags is no longer one live region per tag.
 - **Fixed:** `lilyDialog` and `lilyModalSurface` ignore a late `close` event that arrives after the dialog was opened again; closing a modal surface beneath another dialog leaves focus in the dialog on top (tasks.md P85-T20).
 - **Added:** `lilyDialog(open, dismissible)`: with `dismissible` false, Escape and the native cancel request leave the dialog open.
 - **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.

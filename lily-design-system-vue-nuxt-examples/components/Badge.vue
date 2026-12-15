@@ -35,7 +35,7 @@
 // Keyboard: None — badges are display-only, not interactive.
 //
 // Accessibility:
-//   - role="status" for live region semantics (screen readers announce changes)
+//   - role="status" only with live (tasks.md P85-T5); role="img" when labelled and not live
 //   - aria-label provides additional context beyond the visible text
 //   - data-type exposes variant for consumer styling (not for assistive tech)
 //
@@ -58,10 +58,13 @@ withDefaults(
         type?: "default" | "info" | "success" | "warning" | "error";
         /** Accessible label for screen readers */
         label?: string;
+        /** A polite live region (role="status") that announces a change of its content (tasks.md P85-T5). */
+        live?: boolean;
     }>(),
     {
         type: "default",
         label: undefined,
+        live: false,
     },
 );
 </script>
@@ -70,8 +73,8 @@ withDefaults(
     <!-- Badge.vue -->
     <span
         class="badge"
-        role="status"
-        :aria-label="label"
+        :role="live ? 'status' : label ? 'img' : undefined"
+        :aria-label="label || undefined"
         :data-type="type"
     >
         <slot />

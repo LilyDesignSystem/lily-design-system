@@ -4489,8 +4489,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Today button); seven bite checks each fail a test. The other five editors pass the new custom-field arguments;
       their features follow in P85-T4.
 - [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
-- [ ] P85-T5 Live regions [11, 16, 20]: `Badge` `live` prop (`role="status"` only when live; the default waits for the
-      maintainer); no whitespace in an empty `Alert`, `Notification` or `Toast`; `live={null}` omits `aria-live` and
+- [ ] P85-T5 Live regions [11, 16, 20]: `Badge` `live` prop (`role="status"` only when live; done 2026-12-15 in all ten
+      catalogs, breaking, approved: a static badge has no role, or `role="img"` with a `label`; Apple's and Android's
+      Badge are still always live, a follow-up); no whitespace in an empty `Alert`, `Notification` or `Toast`; `live={null}` omits `aria-live` and
       keeps the role. All catalogs.
 - [ ] P85-T6 Visible names [29, 34]: `label` optional on `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and
       `Table` when `aria-labelledby`, an associated `<label for>` or a `<caption>` names it. All catalogs.

@@ -10,7 +10,10 @@
   Params:
     text        string   Plain text content (escaped).
     html        string   Raw HTML content (rendered via `| safe`).
-    label       string   Accessible name (aria-label).
+    label       string   Accessible name (aria-label); a static badge with a
+                         label is role="img".
+    live        boolean  A polite live region (role="status") announcing a
+                         change of its content (tasks.md P85-T5).
     id          string   Element id.
     classes     string   Consumer-provided extra CSS classes.
     attributes  object   Extra HTML attributes as key/value pairs.
@@ -25,7 +28,7 @@
   class="badge{% if params.classes %} {{ params.classes }}{% endif %}"
   data-type="{{ params.type | default('default') }}"
   {%- if params.id %} id="{{ params.id }}"{% endif %}
-  role="status"
+  {%- if params.live %} role="status"{% elif params.label %} role="img"{% endif %}
   {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

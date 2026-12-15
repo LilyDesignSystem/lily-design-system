@@ -16,12 +16,26 @@ function render(html: string): HTMLElement {
 }
 
 describe("Badge", () => {
-    test("renders a native span with role=status", () => {
+    // A live region only when asked (tasks.md P85-T5).
+    test("renders a native span, not a live region, by default", () => {
         const host = render("<lily-badge>New</lily-badge>");
 
         const span = host.querySelector("span") as HTMLSpanElement;
-        expect(span.getAttribute("role")).toBe("status");
+        expect(span.getAttribute("role")).toBeNull();
         expect(span.textContent).toBe("New");
+    });
+
+    test("a label makes a static badge role=img; live makes it role=status", async () => {
+        const host = render('<lily-badge label="3 unread messages">3</lily-badge>');
+        const span = host.querySelector("span") as HTMLSpanElement;
+        expect(span.getAttribute("role")).toBe("img");
+        expect(span.getAttribute("aria-label")).toBe("3 unread messages");
+        host.setAttribute("live", "");
+        await Promise.resolve();
+        expect(span.getAttribute("role")).toBe("status");
+        host.setAttribute("live", "false");
+        await Promise.resolve();
+        expect(span.getAttribute("role")).toBe("img");
     });
 
     test("defaults data-type to default", () => {

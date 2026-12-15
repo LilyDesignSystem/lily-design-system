@@ -4,11 +4,11 @@ A badge is a small inline component for displaying dynamic status information, c
 
 **Status:** stable — exercised in composed page flows under e2e and axe, beyond the per-component checks.
 
-The component renders as a `<span>` with `role="status"`, creating an ARIA live region that announces content changes to screen readers. The `data-type` attribute exposes the semantic variant for consumer CSS styling, and an optional `aria-label` provides expanded context when the visible badge text alone is insufficient (e.g., "3" displayed visually but "3 unread messages" announced to screen readers).
+The component renders as a `<span>`. With `live` it is `role="status"`, an ARIA live region that announces a change of its content; without it the badge is static, so a list of tags is not one live region per tag (a breaking change, tasks.md P85-T5). A static badge with a `label` is `role="img"`, so the label names it. The `data-type` attribute exposes the semantic variant for consumer CSS styling, and an optional `aria-label` provides expanded context when the visible badge text alone is insufficient (e.g., "3" displayed visually but "3 unread messages" announced to screen readers).
 
 ## Implementation Notes
 
-- Renders as `<span role="status">` for screen reader announcements of dynamic content
+- A live region, `<span role="status">`, only with `live`; a static badge with a `label` is `role="img"`
 - `data-type` attribute exposes variant for consumer CSS styling
 - `aria-label` provides expanded context when badge text alone is insufficient
 - Five semantic variants: default, info, success, warning, error
@@ -54,14 +54,15 @@ Warning status badge:
 
 ## ARIA
 
-- `role="status"` -- creates an ARIA live region for dynamic content announcements
+- `role="status"` -- with `live` only: a polite live region for a badge whose content changes
+- `role="img"` -- a static badge with a `label`, named by it
 - `aria-label` -- optional expanded context for screen readers beyond the visible text
 
 ## When to Use
 
 - Use for small counts, categories, or labels attached to another element, such as unread message counts or notification indicators.
 - Use when the badge value is supplementary and the parent element is understandable without it.
-- Use when dynamic content changes need to be announced to screen readers via the `role="status"` live region.
+- Use `live` when a change of the content needs to be announced (`role="status"`); leave it off for a static badge or tag.
 - Use with the `label` prop to provide expanded context for screen readers when the visible text alone is insufficient.
 - Use the `type` prop to communicate semantic meaning (info, success, warning, error) through `data-type` for consumer styling.
 
@@ -74,7 +75,7 @@ Warning status badge:
 
 ## Headless
 
-This component provides `role="status"` for ARIA live region announcements, a `data-type` attribute for semantic variants, and optional `aria-label` with zero visual styling. The consumer is responsible for all CSS including background color, text color, border radius, font size, padding, and positioning relative to the parent element.
+This component provides `role="status"` (with `live`) or `role="img"` (a labelled static badge), a `data-type` attribute for semantic variants, and optional `aria-label` with zero visual styling. The consumer is responsible for all CSS including background color, text color, border radius, font size, padding, and positioning relative to the parent element.
 
 ## Styles
 
@@ -83,7 +84,7 @@ The consumer provides all CSS styling. The component renders with a `.badge` cla
 ## Testing
 
 - Verify the component renders a `<span>` element with class `badge`
-- Verify role="status"` -- creates an ARIA live region for dynamic content announcements
+- Verify `role="status"` appears only with `live`, and `role="img"` on a labelled static badge
 - Verify aria-label` -- optional expanded context for screen readers beyond the visible text
 - Verify keyboard interactions work correctly
 - Verify pass-through attributes are applied

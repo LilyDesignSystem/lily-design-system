@@ -83,8 +83,9 @@
     </ul>
     <h3>ARIA</h3>
     <ul>
-      <li><code>role="status"</code> -- creates an ARIA live region for dynamic content announcements</li>
-      <li><code>aria-label</code> -- optional expanded context for screen readers beyond the visible text</li>
+      <li><code>role="status"</code> -- with <code>live</code> only: a polite live region that announces a change of the content (a count that goes up)</li>
+      <li><code>role="img"</code> -- a static badge with a <code>label</code>, which the label names as one element ("3 unread messages", not "3")</li>
+      <li><code>aria-label</code> -- the <code>label</code>, rendered only when set; never an empty <code>aria-label</code></li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -94,6 +95,7 @@
     <ul>
       <li><code>type</code>: "default" | "info" | "success" | "warning" | "error" (default: "default") -- badge variant for semantic meaning</li>
       <li><code>label</code>: string (optional) -- accessible label for screen readers</li>
+      <li><code>live</code>: boolean (default: false) -- a polite live region, <code>role="status"</code>, for a badge whose content changes (<code>live="false"</code> or no attribute in Web Components; <code>Live</code> in Blazor; <code>live: true</code> in Nunjucks; <code>role="status"</code> written by hand in HTML and Alpine.js)</li>
       <li><code>children</code>: slot (required) -- badge content (text, number, etc.)</li>
       <li><code>...restProps</code>: Any additional HTML attributes passed to the <code>&lt;span&gt;</code> element</li>
     </ul>

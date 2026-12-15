@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-12-14
 
+- **Breaking:** `Badge` is a live region only when asked (tasks.md P85-T5). With `live` it renders `role="status"`; without it, a static badge has no role, or `role="img"` when a `label` names it (`aria-label` is not allowed on a plain `<span>`). A badge whose content changes, such as an unread count, needs `live` to stay announced; a list of static tags is no longer one live region per tag.
 - **Fixed:** closing a dialog beneath another one leaves focus in the dialog on top (`Dialog`, `AlertDialog`, `Drawer`, `FileDialog`, `LightboxDialog`, `Sheet`, `SlideOutDrawer`, `TimeoutDialog`; tasks.md P85-T20).
 - **Added:** `Dialog` takes `dismissible` (default true): when false, Escape and the native cancel request leave it open. `label` is optional when `aria-labelledby` names it; an empty `label` renders no `aria-label`.
 - **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.

@@ -55,8 +55,13 @@ describe("badge", () => {
         expect(html).not.toContain("style=");
     });
 
-    it("has role=status", () => {
-        const { document } = render("badge", { label: "Story" }, "x");
-        expect(document.querySelector(".badge").getAttribute("role")).toBe("status");
+    // A live region only when asked (tasks.md P85-T5).
+    it("has no role by default, role=img with a label, role=status when live", () => {
+        const role = (params) =>
+            render("badge", params, "x").document.querySelector(".badge").getAttribute("role");
+        expect(role({})).toBeNull();
+        expect(role({ label: "Story" })).toBe("img");
+        expect(role({ live: true })).toBe("status");
+        expect(role({ live: true, label: "Story" })).toBe("status");
     });
 });

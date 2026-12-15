@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-12-14
 
+- **Breaking:** `Badge` is a live region only when asked (tasks.md P85-T5). With `live` it renders `role="status"`; without it, a static badge has no role, or `role="img"` when a `label` names it (`aria-label` is not allowed on a plain `<span>`). A badge whose content changes, such as an unread count, needs `live` to stay announced; a list of static tags is no longer one live region per tag.
 - **Fixed:** `dialog` stays open when its accessible name or any other attribute changes; a modal renders no `open` attribute (tasks.md P85-T19, from the Roadmaps integration).
 - **Fixed:** `dialog`, `alert-dialog`, `drawer`, `file-dialog`, `lightbox-dialog`, `sheet` and `slide-out-drawer` ignore a late `close` event from a dialog already taken out of the page, so it cannot dismiss the dialog opened in its place; closing a dialog beneath another one leaves focus in the dialog on top.
 - **Added:** `dialog` takes `dismissible` (default true): when false, Escape and the native cancel request leave it open for a mandatory action. `label` is optional when `aria-labelledby` names the dialog from a visible heading; an empty `label` renders no `aria-label`.

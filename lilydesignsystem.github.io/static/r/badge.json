@@ -9,8 +9,9 @@
   "interactive": false,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
-    "`role=\"status\"` -- creates an ARIA live region for dynamic content announcements",
-    "`aria-label` -- optional expanded context for screen readers beyond the visible text"
+    "`role=\"status\"` -- with `live` only: a polite live region that announces a change of the content (a count that goes up)",
+    "`role=\"img\"` -- a static badge with a `label`, which the label names as one element (\"3 unread messages\", not \"3\")",
+    "`aria-label` -- the `label`, rendered only when set; never an empty `aria-label`"
   ],
   "keyboard": [
     "None -- badges are informational, not interactive"
@@ -18,6 +19,7 @@
   "props": [
     "`type`: \"default\" | \"info\" | \"success\" | \"warning\" | \"error\" (default: \"default\") -- badge variant for semantic meaning",
     "`label`: string (optional) -- accessible label for screen readers",
+    "`live`: boolean (default: false) -- a polite live region, `role=\"status\"`, for a badge whose content changes (`live=\"false\"` or no attribute in Web Components; `Live` in Blazor; `live: true` in Nunjucks; `role=\"status\"` written by hand in HTML and Alpine.js)",
     "`children`: slot (required) -- badge content (text, number, etc.)",
     "`...restProps`: Any additional HTML attributes passed to the `<span>` element"
   ],

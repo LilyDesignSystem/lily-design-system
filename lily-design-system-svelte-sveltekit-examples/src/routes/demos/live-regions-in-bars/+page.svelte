@@ -34,7 +34,10 @@
         data-testid="in-tool-bar"
     >
         <button type="button">Reply</button>
-        <Badge label="3 new messages">3</Badge>
+        <Badge
+            live
+            label="3 new messages">3</Badge
+        >
         <StatusLight
             variant="positive"
             label="Online"
@@ -53,7 +56,12 @@
         label="Mailboxes"
         data-testid="in-menu-item"
     >
-        <MenuItem>Inbox <Badge label="3 new messages">3</Badge></MenuItem>
+        <MenuItem
+            >Inbox <Badge
+                live
+                label="3 new messages">3</Badge
+            ></MenuItem
+        >
         <MenuItem
             >Team <StatusLight
                 variant="positive"
@@ -72,7 +80,11 @@
     >
         <TabBarButton
             controls="live-regions-panel-1"
-            selected>Inbox <Badge label="3 new messages">3</Badge></TabBarButton
+            selected
+            >Inbox <Badge
+                live
+                label="3 new messages">3</Badge
+            ></TabBarButton
         >
         <TabBarButton controls="live-regions-panel-2"
             >Team <StatusLight

@@ -25,8 +25,6 @@ The markup to copy, as the package ships it.
 <span
   class="badge"
   data-type="default"
-  role="status"
-  aria-label=""
 >
   <!-- Consumer provides text content -->
 </span>

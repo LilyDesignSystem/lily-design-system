@@ -140,7 +140,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Live regions in bars and menus (2026-12-13, tasks.md P75-T5)
 
-Badge, StatusLight, Loading, ProgressSpinner, Timer and TimerButton render their own `role="status"`, `role="timer"` or
+Badge (with `live` only, since tasks.md P85-T5), StatusLight, Loading, ProgressSpinner, Timer and TimerButton render their own `role="status"`, `role="timer"` or
 `aria-live`. Measured with axe 4.14 (`aria-required-children`) on the SvelteKit page `/demos/live-regions-in-bars`:
 
 | Where the status sits                    | Result                                                     |

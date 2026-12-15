@@ -359,7 +359,7 @@
    "story": "lily-design-system-alpine-headless/components/badge.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/badge.html",
    "docPath": "lily-design-system-alpine-headless/components/badge.md",
-   "doc": "# Badge\n\nA small label for counts, statuses, or categories.\n\n- HTML tag: `<span>`\n- CSS class: `badge`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span\n  class=\"badge\"\n  data-type=\"default\"\n  role=\"status\"\n  aria-label=\"\"\n>\n  <!-- Consumer provides text content -->\n</span>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"status\", aria-label for accessible name\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# Badge\n\nA small label for counts, statuses, or categories.\n\n- HTML tag: `<span>`\n- CSS class: `badge`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span\n  class=\"badge\"\n  data-type=\"default\"\n>\n  <!-- Consumer provides text content -->\n</span>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\nrole=\"status\", aria-label for accessible name\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "banner": {
    "name": "Banner",
