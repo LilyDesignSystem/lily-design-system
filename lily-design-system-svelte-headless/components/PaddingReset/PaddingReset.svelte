@@ -32,6 +32,7 @@
     // References:
     //   - Reuters Graphics PaddingReset (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -39,8 +40,7 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- PaddingReset.svelte -->

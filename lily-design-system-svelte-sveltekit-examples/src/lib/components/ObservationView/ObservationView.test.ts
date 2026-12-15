@@ -93,6 +93,7 @@ describe("ObservationView", () => {
     test("warns when an abnormal flag or a status has no words", () => {
         const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
         render(Subject, { props: { value: "5.9", interpretation: "H" } });
+        // @ts-expect-error a status without statusLabel is what this checks: the types reject it, the warning catches it at run time
         render(Subject, { props: { status: "unavailable" } });
         const messages = spy.mock.calls.map((call) => String(call[0]));
         expect(messages.some((m) => m.includes("ObservationView has no flagLabel"))).toBe(true);

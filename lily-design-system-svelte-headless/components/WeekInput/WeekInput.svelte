@@ -42,6 +42,7 @@
     // References:
     //   - MDN input type="week": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/week
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -60,8 +61,7 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 
     $effect(() =>
         warnMissingName("WeekInput", label, restProps["aria-label"], restProps["aria-labelledby"]),

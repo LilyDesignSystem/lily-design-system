@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MedicationView component
     //
     // A headless read-only display of a medicine (spec/healthcare-ui item 3): its name, strength, form, route and frequency,
@@ -46,8 +47,17 @@
         route?: string;
         frequency?: string;
         dosageText?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["span"],
+        | "label"
+        | "name"
+        | "nameSegments"
+        | "strength"
+        | "form"
+        | "route"
+        | "frequency"
+        | "dosageText"
+    > = $props();
 </script>
 
 <!-- MedicationView.svelte -->

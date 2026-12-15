@@ -38,6 +38,7 @@
     //   - label, headerText, expandLabel are REQUIRED
     //   - Stable panel id is generated when not supplied
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     function makePanelId(): string {
@@ -81,8 +82,17 @@
         panelId?: string;
         /** Optional details panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["aside"],
+        | "class"
+        | "label"
+        | "headerText"
+        | "expandLabel"
+        | "expanded"
+        | "ontoggle"
+        | "panelId"
+        | "children"
+    > = $props();
 
     // The banner opens itself, like a native disclosure (tasks.md P54-T1); bind:expanded or ontoggle to follow it.
     function handleToggle() {

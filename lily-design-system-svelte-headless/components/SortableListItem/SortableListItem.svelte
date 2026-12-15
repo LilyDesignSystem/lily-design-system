@@ -4,6 +4,7 @@
     // one item in a sortable list, with move up and move down buttons (and optionally move to the top and the bottom). Each button reports the move; the consumer reorders its list. At an end the button that cannot move
     // is aria-disabled, so it keeps focus, and does nothing. See components/sortable-list-item/AGENTS.md.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -43,8 +44,20 @@
         onMoveLast?: () => void;
         /** The item's content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "moveUpLabel"
+        | "moveDownLabel"
+        | "moveFirstLabel"
+        | "moveLastLabel"
+        | "first"
+        | "last"
+        | "onMoveUp"
+        | "onMoveDown"
+        | "onMoveFirst"
+        | "onMoveLast"
+        | "children"
+    > = $props();
 
     // Keep focus on the pressed button once the consumer's list has re-rendered. A keyed update can move this item's
     // <li>, and Chromium then drops focus to <body>. The microtask runs straight after the framework's own update, so a

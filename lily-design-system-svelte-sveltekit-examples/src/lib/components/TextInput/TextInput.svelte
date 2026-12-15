@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TextInput component
     //
     // A headless single-line text input that wraps the native HTML <input type="text">
@@ -58,8 +59,7 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- TextInput.svelte -->

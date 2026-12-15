@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MeasurementSystemInput component
     //
     // A headless text input for entering a measurement system name, such as
@@ -59,8 +60,7 @@
         required?: boolean;
         /** Whether the input is disabled */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- MeasurementSystemInput.svelte -->

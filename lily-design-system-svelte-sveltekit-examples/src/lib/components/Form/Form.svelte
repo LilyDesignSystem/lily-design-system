@@ -50,6 +50,7 @@
     //   - MDN form element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form
     //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -69,8 +70,7 @@
         onreset?: (event: Event) => void;
         /** Form content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["form"], "label" | "onsubmit" | "onreset" | "children"> = $props();
 
     function handleSubmit(event: SubmitEvent) {
         event.preventDefault();

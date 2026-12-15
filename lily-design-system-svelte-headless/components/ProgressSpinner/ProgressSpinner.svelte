@@ -47,6 +47,7 @@
     //   - WAI-ARIA status role: https://www.w3.org/WAI/ARIA/apd/roles/status/
     //   - MDN aria-live: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,7 @@
         label: string;
         /** Optional content rendered inside. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "children"> = $props();
 </script>
 
 <!-- ProgressSpinner.svelte -->

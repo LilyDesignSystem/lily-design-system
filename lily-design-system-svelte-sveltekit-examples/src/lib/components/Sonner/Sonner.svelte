@@ -52,6 +52,7 @@
     //   - WAI-ARIA Live Regions: https://www.w3.org/TR/wai-aria-1.2/#aria-live
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -67,8 +68,7 @@
         /** aria-atomic: true reads the whole region on a change, false only what changed; unset leaves it out. */
         atomic?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "live" | "atomic" | "children"> = $props();
 </script>
 
 <!-- Sonner.svelte -->

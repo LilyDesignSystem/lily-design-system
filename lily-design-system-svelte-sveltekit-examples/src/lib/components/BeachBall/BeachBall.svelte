@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // BeachBall component
     //
     // A headless loading/waiting indicator inspired by the macOS spinning beach
@@ -60,8 +61,7 @@
         label: string;
         /** Whether the loading indicator is active */
         active?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "live" | "atomic" | "label" | "active"> = $props();
 </script>
 
 <!-- BeachBall.svelte -->

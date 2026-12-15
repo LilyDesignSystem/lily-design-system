@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MeasurementUnitView component
     //
     // A headless display component that shows a measurement unit in a <span>
@@ -51,8 +52,7 @@
         value: string;
         /** Optional accessible name */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "value" | "label"> = $props();
 </script>
 
 <!-- MeasurementUnitView.svelte -->

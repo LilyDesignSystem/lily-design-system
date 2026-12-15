@@ -16,6 +16,7 @@
     // References:
     //   - GOV.UK Design System, "Cookie banner"
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { tick } from "svelte";
     import { warnMissingName } from "../dev-warning";
@@ -56,8 +57,19 @@
         accepted?: Snippet;
         /** Shown, and focused, after rejecting. */
         rejected?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        | "label"
+        | "acceptLabel"
+        | "rejectLabel"
+        | "decision"
+        | "onDecision"
+        | "hideLabel"
+        | "hidden"
+        | "children"
+        | "accepted"
+        | "rejected"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

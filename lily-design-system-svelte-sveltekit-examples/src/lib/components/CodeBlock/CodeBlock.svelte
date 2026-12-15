@@ -34,6 +34,7 @@
     // References:
     //   - MDN <pre>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/pre
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -43,8 +44,7 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["pre"], "label" | "children"> = $props();
 </script>
 
 <!-- CodeBlock.svelte -->

@@ -15,6 +15,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no animation, no hardcoded strings
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -33,8 +34,7 @@
         summary?: Snippet;
         /** Body content. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["details"], "status" | "open" | "summary" | "children"> = $props();
 </script>
 
 <!-- ToolCall.svelte -->

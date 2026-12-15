@@ -10,6 +10,7 @@
     //   - Home / End: first / last tree item
     //
     // No CSS, no default text: the label and the items are the consumer's.
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     let {
@@ -20,8 +21,7 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "label" | "children"> = $props();
 
     let root: HTMLUListElement | undefined = $state();
 

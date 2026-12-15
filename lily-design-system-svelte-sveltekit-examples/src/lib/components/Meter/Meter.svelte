@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Meter component
     //
     // A headless meter that displays a scalar measurement within a known range
@@ -66,8 +67,10 @@
         high?: number;
         optimum?: number;
         label: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["meter"],
+        "value" | "min" | "max" | "low" | "high" | "optimum" | "label"
+    > = $props();
 </script>
 
 <!-- Meter.svelte -->

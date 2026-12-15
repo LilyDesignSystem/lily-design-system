@@ -43,6 +43,7 @@
     //   - WAI-ARIA slider pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - WCAG 2.5.1 Pointer Gestures: https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     let {
@@ -62,8 +63,10 @@
         /** Called when the slider reaches 100%. */
         onconfirm?: () => void;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "label" | "step" | "disabled" | "onconfirm" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

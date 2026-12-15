@@ -33,6 +33,7 @@
     // References:
     //   - MDN <picture>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,8 +43,7 @@
     }: {
         /** The source elements, then one img with its alt, width and height. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["picture"], "children"> = $props();
 </script>
 
 <!-- Picture.svelte -->

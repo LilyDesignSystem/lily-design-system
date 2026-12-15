@@ -33,6 +33,7 @@
     //
     // References:
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     import type { Snippet } from "svelte";
@@ -45,8 +46,7 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(

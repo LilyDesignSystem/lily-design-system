@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // PasswordInput component
     //
     // A headless password field using the native HTML <input type="password">
@@ -67,8 +68,10 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "autocomplete" | "required" | "disabled"
+    > = $props();
 </script>
 
 <!-- PasswordInput.svelte -->

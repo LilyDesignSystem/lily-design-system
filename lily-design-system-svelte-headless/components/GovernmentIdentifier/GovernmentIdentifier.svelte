@@ -29,6 +29,7 @@
     //   - Headless: no styles
     //   - label and agencyName are REQUIRED
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,8 +59,17 @@
         description?: string;
         /** Optional required-links nav content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        | "class"
+        | "label"
+        | "agencyName"
+        | "agencyHref"
+        | "logoUrl"
+        | "logoAlt"
+        | "description"
+        | "children"
+    > = $props();
 </script>
 
 <!-- GovernmentIdentifier.svelte -->

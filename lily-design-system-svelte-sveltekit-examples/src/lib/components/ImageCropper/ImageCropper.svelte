@@ -49,6 +49,7 @@
     //
     // References:
     //   - WAI-ARIA application role: https://www.w3.org/TR/wai-aria-1.2/#application
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
     import { attachCropper, type CropRect } from "../widget-keys";
     let {
@@ -65,8 +66,7 @@
         /** Called with each new rectangle. */
         onCropChange?: (crop: CropRect) => void;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "crop" | "onCropChange" | "children"> = $props();
 
     let rootEl = $state<HTMLElement>();
 

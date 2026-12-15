@@ -41,6 +41,7 @@
     // References:
     //   - MDN checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -56,8 +57,7 @@
         disabled?: boolean;
         /** Item label content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "checked" | "disabled" | "children"> = $props();
 </script>
 
 <!-- CheckListItem.svelte -->

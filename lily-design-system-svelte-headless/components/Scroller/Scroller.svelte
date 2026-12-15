@@ -41,6 +41,7 @@
     // References:
     //   - Reuters Graphics Scroller (the inspiration): https://github.com/reuters-graphics/graphics-components
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import ScrollerBase from "../ScrollerBase/ScrollerBase.svelte";
 
@@ -66,8 +67,17 @@
         onProgressChange?: (progress: number) => void;
         children: Snippet;
         background: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "live"
+        | "atomic"
+        | "label"
+        | "offset"
+        | "onIndexChange"
+        | "onProgressChange"
+        | "children"
+        | "background"
+    > = $props();
 </script>
 
 <!-- Scroller.svelte -->

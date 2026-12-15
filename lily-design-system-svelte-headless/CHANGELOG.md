@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Breaking (types):** every component's props are typed against its element: its own props plus `svelte/elements` attributes (`SvelteHTMLElements["button"]` and so on, without the names it declares itself), in place of `[key: string]: unknown`. A misspelt or wrongly typed attribute is now a type error. It found 13 stories passing a `label` that `Code`, `Mark`, the table parts and the tool-call parts never had (rendered as an invalid `label` attribute), a test passing `tabindex` as a string, and the examples app doing the same (P87-T2).
 - **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
 - **Breaking:** the root's `class` is `{["slug", className]}`, so with no `class` passed it is `"button"`, not `"button "` with a trailing space. A selector or test that matched the trailing space (`[class="button "]`) needs updating; `.button`, `[class$="button"]` and the themes are unaffected (P87-T3).
 

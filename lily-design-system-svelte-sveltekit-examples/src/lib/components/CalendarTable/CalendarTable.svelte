@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { attachGrid } from "../widget-keys";
@@ -60,8 +61,7 @@
         caption?: string;
         /** CalendarTableHead, CalendarTableBody, CalendarTableFoot elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["table"], "label" | "caption" | "children"> = $props();
 
     $effect(() => warnMissingName("CalendarTable", label, restProps["aria-labelledby"]));
 

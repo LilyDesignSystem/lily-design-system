@@ -56,6 +56,7 @@
     //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
     //   - WAI-ARIA aria-current: https://www.w3.org/TR/wai-aria-1.2/#aria-current
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -80,8 +81,10 @@
         stepTemplate?: string;
         /** Step content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        "label" | "current" | "stepNumber" | "totalSteps" | "stepTemplate" | "children"
+    > = $props();
 
     // Build the full accessible label including step progress when available
     let fullLabel = $derived(

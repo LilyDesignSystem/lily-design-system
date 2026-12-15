@@ -27,6 +27,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS; native keyboard only; uses $bindable() on value
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -52,8 +53,10 @@
         disabled?: boolean;
         /** Option elements to render inside. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["select"],
+        "label" | "value" | "size" | "required" | "disabled" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

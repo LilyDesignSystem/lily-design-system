@@ -42,6 +42,7 @@
     // References:
     //   - MDN <article>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -66,8 +67,10 @@
         label?: string;
         /** Additional content (description, actions) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["article"],
+        "name" | "price" | "imageUrl" | "imageAlt" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- ProductCard.svelte -->

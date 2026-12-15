@@ -43,6 +43,7 @@
         return `${prefix}-${Math.random().toString(36).slice(2, 11)}`;
     }
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
 
     let {
@@ -65,8 +66,10 @@
         dismissLabel: string;
         /** Dismiss click handler */
         onDismiss?: () => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "open" | "title" | "description" | "dismissLabel" | "onDismiss"
+    > = $props();
 
     const titleId = makeId("coachmark-title");
     const descId = makeId("coachmark-desc");

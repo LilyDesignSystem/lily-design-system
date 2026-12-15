@@ -33,6 +33,7 @@
     // References:
     //   - HTML download attribute: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,10 @@
         download?: string | boolean;
         /** Custom button content (defaults to label) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["a"],
+        "class" | "href" | "label" | "fileSize" | "fileFormat" | "download" | "children"
+    > = $props();
 </script>
 
 <!-- DownloadButton.svelte -->

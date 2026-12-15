@@ -51,6 +51,7 @@
     //   - WAI-ARIA Region Role: https://www.w3.org/TR/wai-aria-1.2/#region
     //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -66,8 +67,7 @@
         direction?: "both" | "horizontal" | "vertical";
         /** Content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "direction" | "children"> = $props();
 </script>
 
 <!-- Resizable.svelte -->

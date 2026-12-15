@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ButtonInput component
     //
     // A headless component wrapping the native HTML <input type="button"> element.
@@ -66,8 +67,10 @@
         label?: string;
         /** Click event handler */
         onclick?: (event: MouseEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "value" | "disabled" | "name" | "label" | "onclick"
+    > = $props();
 </script>
 
 <!-- ButtonInput.svelte -->

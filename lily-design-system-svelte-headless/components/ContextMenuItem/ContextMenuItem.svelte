@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,8 +54,7 @@
         /** Menu item content (text, icon, shortcut hint, etc.) */
         children: Snippet;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- ContextMenuItem: a menu item for use in a context (right-click) menu -->

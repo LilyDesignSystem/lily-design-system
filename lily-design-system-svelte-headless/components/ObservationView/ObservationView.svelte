@@ -47,6 +47,7 @@
     //
     // References:
     //   - FHIR Observation.interpretation: https://hl7.org/fhir/observation.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { hasWords } from "../clinical-format";
     import { warnMissingProp } from "../dev-warning";
 
@@ -99,7 +100,6 @@
         previousValue?: string;
         previousLabel?: string;
         showWithdrawn?: boolean;
-        [key: string]: unknown;
     } & (
         | { status?: "final"; statusLabel?: string }
         | {
@@ -118,7 +118,29 @@
               /** The consumer's words, required for any status but final: without them no value, flag, range or meter is shown. */
               statusLabel: string;
           }
-    ) = $props();
+    ) &
+        Omit<
+            SvelteHTMLElements["span"],
+            | "label"
+            | "value"
+            | "unit"
+            | "interpretation"
+            | "flagLabel"
+            | "range"
+            | "ranges"
+            | "text"
+            | "meterValue"
+            | "meterMin"
+            | "meterMax"
+            | "meterLow"
+            | "meterHigh"
+            | "meterOptimum"
+            | "previousValue"
+            | "previousLabel"
+            | "showWithdrawn"
+            | "status"
+            | "statusLabel"
+        > = $props();
 
     const withdrawn = $derived(status === "entered-in-error");
     const withheld = $derived(

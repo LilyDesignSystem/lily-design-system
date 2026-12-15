@@ -52,6 +52,7 @@
     //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
     //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -68,8 +69,7 @@
         disabled?: boolean;
         /** Checkbox elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["fieldset"], "label" | "disabled" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(

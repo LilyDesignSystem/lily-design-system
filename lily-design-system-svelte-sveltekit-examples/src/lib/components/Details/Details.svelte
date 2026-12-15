@@ -53,6 +53,7 @@
     //   - MDN summary element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { keepOpenForPrint } from "./print-open";
@@ -73,8 +74,10 @@
         printOpen?: boolean;
         /** Content shown when expanded. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["details"],
+        "summary" | "open" | "printOpen" | "children"
+    > = $props();
 
     let element: HTMLDetailsElement | undefined = $state();
 

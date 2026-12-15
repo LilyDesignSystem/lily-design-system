@@ -47,6 +47,7 @@
     //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radiobutton/
     //   - WAI-ARIA Authoring Practices - Radio Group: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -60,8 +61,7 @@
         label: string;
         /** Radio button elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["fieldset"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("RadioGroup", label, restProps["aria-label"], restProps["aria-labelledby"]),

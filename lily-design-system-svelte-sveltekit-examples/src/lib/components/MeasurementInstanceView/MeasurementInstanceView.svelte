@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MeasurementInstanceView component
     //
     // A headless display component that shows a specific measurement instance
@@ -50,8 +51,7 @@
         value: string;
         /** Optional accessible name */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "value" | "label"> = $props();
 </script>
 
 <!-- MeasurementInstanceView.svelte -->

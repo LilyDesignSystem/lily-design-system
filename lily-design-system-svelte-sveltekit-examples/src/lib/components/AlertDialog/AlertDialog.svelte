@@ -63,6 +63,7 @@
     //   - WAI-ARIA alertdialog role: https://www.w3.org/TR/wai-aria-1.2/#alertdialog
     //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { modalDialog } from "../Dialog/modal.js";
 
@@ -82,8 +83,10 @@
         description?: string;
         /** The dialog action buttons and content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "open" | "title" | "description" | "children"
+    > = $props();
 
     // Generate unique IDs for ARIA references so multiple instances don't collide
     let uid = $props.id();

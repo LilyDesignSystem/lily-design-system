@@ -30,6 +30,7 @@
     //   - Headless: no styles
     //   - heading is REQUIRED — TypeScript reflects this
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,17 @@
         label?: string;
         /** Additional content e.g. CTAs */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["article"],
+        | "class"
+        | "heading"
+        | "imagePosition"
+        | "imageUrl"
+        | "imageAlt"
+        | "description"
+        | "label"
+        | "children"
+    > = $props();
 </script>
 
 <!-- FeatureCard.svelte -->

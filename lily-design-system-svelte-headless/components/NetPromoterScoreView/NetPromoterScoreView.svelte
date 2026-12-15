@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // NetPromoterScoreView component
     //
     // A headless Net Promoter Score (NPS) rating view that displays an NPS score
@@ -53,8 +54,7 @@
         label?: string;
         /** The NPS score value to display */
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value"> = $props();
 </script>
 
 <!-- NetPromoterScoreView: displays an NPS score as text -->

@@ -36,6 +36,7 @@
     //
     // References:
     //   - GOV.UK Design System, add another (MOJ pattern): https://design-patterns.service.justice.gov.uk/components/add-another/
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { tick, type Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
 
@@ -69,8 +70,22 @@
         item: Snippet<[T, number]>;
         onAdd?: (index: number) => void;
         onRemove?: (index: number) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        | "legend"
+        | "items"
+        | "newItem"
+        | "itemLegend"
+        | "addLabel"
+        | "removeLabel"
+        | "min"
+        | "max"
+        | "addedLabel"
+        | "removedLabel"
+        | "item"
+        | "onAdd"
+        | "onRemove"
+    > = $props();
 
     $effect(() => {
         warnMissingProp("RepeatableFieldset", "legend", legend, "the group needs a name.");

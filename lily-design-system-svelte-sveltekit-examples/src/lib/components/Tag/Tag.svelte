@@ -42,6 +42,7 @@
     // References:
     //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import type { HTMLAttributes } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -61,9 +62,7 @@
         live?: boolean;
         /** The tag content (text, icon, etc.) */
         children: Snippet;
-        /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<HTMLAttributes<HTMLSpanElement>, "label" | "live" | "children"> = $props();
 </script>
 
 <!-- Tag.svelte -->

@@ -48,6 +48,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -57,8 +58,7 @@
     }: {
         /** GanttTableTD cells and header cells for this row. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tr"], "children"> = $props();
 </script>
 
 <!-- GanttTableTr.svelte -->

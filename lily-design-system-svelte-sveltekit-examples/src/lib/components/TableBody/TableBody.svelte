@@ -26,6 +26,7 @@
     // References:
     //   - HTML tbody element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tbody
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -35,8 +36,7 @@
     }: {
         /** TableRow elements with data cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tbody"], "children"> = $props();
 </script>
 
 <!-- TableBody.svelte -->

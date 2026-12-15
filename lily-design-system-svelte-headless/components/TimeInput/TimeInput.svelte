@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // TimeInput component
     //
     // A headless time input using the native HTML <input type="time"> element.
@@ -56,8 +57,7 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- TimeInput.svelte -->

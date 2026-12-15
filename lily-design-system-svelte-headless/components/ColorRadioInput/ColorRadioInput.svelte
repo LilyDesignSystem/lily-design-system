@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ColorRadioInput component
     //
     // A headless bare <input type="radio"> element for one choice of a color swatch, carrying data-color and the --color-radio-input-color custom property for consumer CSS, without a wrapping label, designed
@@ -73,8 +74,10 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "color" | "label" | "name" | "value" | "checked" | "disabled"
+    > = $props();
 </script>
 
 <!-- ColorRadioInput.svelte -->

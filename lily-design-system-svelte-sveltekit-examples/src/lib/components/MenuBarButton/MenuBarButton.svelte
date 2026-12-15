@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA Menu Bar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,8 +54,7 @@
     }: {
         /** Content of the menu bar item. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["button"], "children"> = $props();
 </script>
 
 <!-- MenuBarButton.svelte -->

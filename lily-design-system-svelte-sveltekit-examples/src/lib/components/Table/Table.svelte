@@ -46,6 +46,7 @@
     //   - WAI-ARIA Table Role: https://www.w3.org/WAI/ARIA/apg/patterns/table/
     //   - HTML Table Element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,7 @@
         /** Table content (thead, tbody, tfoot, caption, colgroup, etc.) */
         children: Snippet;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["table"], "label" | "children"> = $props();
 </script>
 
 <!-- Table: a semantic table element with accessible labeling -->

@@ -32,6 +32,7 @@
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -57,8 +58,10 @@
         onclose?: () => void;
         closeLabel?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "live" | "atomic" | "label" | "type" | "dismissible" | "onclose" | "closeLabel" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

@@ -32,6 +32,7 @@
     // References:
     //   - NHS UK design system: https://service-manual.nhs.uk/design-system
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,8 +43,7 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <!-- PhaseBanner.svelte -->

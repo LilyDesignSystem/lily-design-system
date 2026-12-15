@@ -52,6 +52,7 @@
     // References:
     //   - WAI-ARIA Menu Button: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
@@ -84,8 +85,17 @@
         onmenutoggle?: (event: MouseEvent) => void;
         /** The menu content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "primaryLabel"
+        | "menuLabel"
+        | "menuOpen"
+        | "disabled"
+        | "onprimaryclick"
+        | "onmenutoggle"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

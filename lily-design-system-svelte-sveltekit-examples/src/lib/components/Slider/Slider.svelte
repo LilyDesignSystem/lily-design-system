@@ -50,6 +50,7 @@
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - MDN input type="range": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -74,8 +75,10 @@
         step?: number;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "min" | "max" | "step" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Slider", label, restProps["aria-label"], restProps["aria-labelledby"]),

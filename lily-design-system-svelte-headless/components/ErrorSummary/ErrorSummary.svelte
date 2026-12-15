@@ -57,6 +57,7 @@
     //   - GOV.UK Error Summary: https://design-system.service.gov.uk/components/error-summary/
     //   - WAI-ARIA Alert Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -69,8 +70,7 @@
         title: string;
         /** Error list content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "title" | "children"> = $props();
 
     const uid = $props.id();
     const titleId = `error-summary-${uid}`;

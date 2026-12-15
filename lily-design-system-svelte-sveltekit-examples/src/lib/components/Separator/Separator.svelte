@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Separator component
     //
     // A headless visual and semantic divider that renders an <hr> element with
@@ -47,8 +48,7 @@
     }: {
         /** Optional accessible label. */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["hr"], "label"> = $props();
 </script>
 
 <!-- Separator.svelte -->

@@ -22,6 +22,7 @@
     // Accessibility:
     //   - Native checkboxes in a fieldset named by its legend, each named by the region's words. The drawing is
     //     aria-hidden, since its shapes are not focusable; the list is the equivalent.
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -39,8 +40,10 @@
         selected?: string[];
         name?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        "label" | "regions" | "selected" | "name" | "children"
+    > = $props();
 
     $effect(() => warnMissingName("BodyMap", label, restProps["aria-labelledby"]));
 

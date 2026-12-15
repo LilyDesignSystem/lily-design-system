@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Input component
     //
     // A foundational form input component for text entry with accessible labeling and
@@ -62,8 +63,10 @@
         type?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "type" | "required" | "disabled"
+    > = $props();
 </script>
 
 <!-- Input.svelte -->

@@ -65,6 +65,7 @@
     //   - WAI-ARIA menu role: https://www.w3.org/TR/wai-aria-1.2/#menu
     //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
@@ -94,8 +95,10 @@
         trigger?: Snippet;
         /** Menu items. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "subjectLabel" | "open" | "trigger" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

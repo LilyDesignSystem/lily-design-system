@@ -39,6 +39,7 @@
     //   - Ant Design Transfer: https://ant.design/components/transfer
     //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,10 @@
         target: Snippet;
         /** Action buttons between the two lists */
         actions?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "sourceLabel" | "targetLabel" | "source" | "target" | "actions"
+    > = $props();
 
     // Focus after a move (tasks.md P75-T6). A consumer's move button marked data-transfer-to="target" or "source" keeps focus
     // while it still has work. When the move leaves it disabled, aria-disabled or gone, focus would fall to the page, so it

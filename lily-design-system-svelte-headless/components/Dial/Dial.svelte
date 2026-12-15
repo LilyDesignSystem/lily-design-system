@@ -53,6 +53,7 @@
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
     //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -77,8 +78,10 @@
         label: string;
         /** Whether the dial is disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "value" | "min" | "max" | "step" | "label" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Dial", label, restProps["aria-label"], restProps["aria-labelledby"]),

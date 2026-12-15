@@ -48,6 +48,7 @@
     // References:
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -66,8 +67,10 @@
         wholeCardLink?: boolean;
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "heading" | "headingLevel" | "href" | "wholeCardLink" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- Card.svelte -->

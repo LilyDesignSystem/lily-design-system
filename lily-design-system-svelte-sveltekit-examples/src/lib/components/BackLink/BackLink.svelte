@@ -50,6 +50,7 @@
     // References:
     //   - GOV.UK back link pattern: https://design-system.service.gov.uk/components/back-link/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,7 @@
         label?: string;
         /** The link content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "href" | "label" | "children"> = $props();
 </script>
 
 <!-- BackLink.svelte -->

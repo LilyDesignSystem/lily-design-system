@@ -30,6 +30,7 @@
     // References:
     //   - HTML tfoot element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tfoot
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -39,8 +40,7 @@
     }: {
         /** CalendarTableRow elements with footer cells. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["tfoot"], "children"> = $props();
 </script>
 
 <!-- CalendarTableFoot.svelte -->

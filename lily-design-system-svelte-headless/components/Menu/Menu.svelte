@@ -59,6 +59,7 @@
     // References:
     //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { attachMenu } from "./menu-keys";
@@ -73,8 +74,7 @@
         label: string;
         /** Menu item elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("Menu", label, restProps["aria-label"], restProps["aria-labelledby"]),

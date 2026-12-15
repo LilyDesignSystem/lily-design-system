@@ -46,6 +46,7 @@
     //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
     //   - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
     import { popoverState } from "../Popover/popover.js";
     import { tooltipTrigger } from "../tooltip-trigger.js";
@@ -66,8 +67,7 @@
         id?: string;
         /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, and Escape dismisses it. */
         triggerId?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "visible" | "id" | "triggerId"> = $props();
 
     $effect(() =>
         warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]),

@@ -40,6 +40,7 @@
     // References:
     //   - MDN <figure>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -60,8 +61,10 @@
         height?: number;
         caption?: Snippet;
         credit?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["figure"],
+        "src" | "alt" | "loading" | "width" | "height" | "caption" | "credit"
+    > = $props();
 </script>
 
 <!-- FeaturePhoto.svelte -->

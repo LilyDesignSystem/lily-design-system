@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // NewsletterSignup component
     //
     // An email subscription form composition with idle, submitting, success,
@@ -86,8 +87,22 @@
         errorMessage?: string;
         /** Submit handler */
         onsubmit?: (event: SubmitEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["form"],
+        | "live"
+        | "atomic"
+        | "class"
+        | "label"
+        | "heading"
+        | "description"
+        | "emailLabel"
+        | "emailPlaceholder"
+        | "submitLabel"
+        | "state"
+        | "successMessage"
+        | "errorMessage"
+        | "onsubmit"
+    > = $props();
 
     let isSubmitting = $derived(state === "submitting");
     let isSuccess = $derived(state === "success");

@@ -50,6 +50,7 @@
     // References:
     //   - HTML Specification fieldset: https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -65,8 +66,7 @@
         disabled?: boolean;
         /** Grouped form controls. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["fieldset"], "legend" | "disabled" | "children"> = $props();
 </script>
 
 <fieldset

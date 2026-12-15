@@ -57,6 +57,7 @@
     //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
     //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -81,8 +82,10 @@
         inputId?: string;
         /** Form control. */
         children: Snippet<[{ id: string; describedBy: string | undefined; invalid: boolean }]>;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "description" | "error" | "required" | "inputId" | "children"
+    > = $props();
 
     const uid = $props.id();
     const generatedId = `field-${uid}`;

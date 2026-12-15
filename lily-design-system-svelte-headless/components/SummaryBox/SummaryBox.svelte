@@ -28,6 +28,7 @@
     //   - Headless: no styles
     //   - heading is REQUIRED
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -45,8 +46,7 @@
         label?: string;
         /** Optional body content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["aside"], "class" | "heading" | "label" | "children"> = $props();
 </script>
 
 <!-- SummaryBox.svelte -->

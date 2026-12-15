@@ -47,6 +47,7 @@
     // References:
     //   - WAI-ARIA textbox role: https://www.w3.org/TR/wai-aria-1.2/#textbox
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -78,8 +79,10 @@
         required?: boolean;
         /** The tags so far. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "onadd" | "disabled" | "placeholder" | "name" | "required" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

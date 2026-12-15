@@ -31,6 +31,7 @@
     // References:
     //   - MDN <dl>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -41,8 +42,7 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dl"], "label" | "children"> = $props();
 </script>
 
 <!-- DescriptionList.svelte -->

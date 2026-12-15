@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,7 @@
         open?: boolean;
         /** The collapsible content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["details"], "summary" | "open" | "children"> = $props();
 </script>
 
 <!-- Collapsible.svelte -->

@@ -36,6 +36,7 @@
     //   - heading is REQUIRED
     //   - href makes the heading a link
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -71,8 +72,19 @@
         label?: string;
         /** Optional additional body content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["li"],
+        | "class"
+        | "heading"
+        | "meta"
+        | "description"
+        | "imageUrl"
+        | "imageAlt"
+        | "href"
+        | "wholeItemLink"
+        | "label"
+        | "children"
+    > = $props();
 </script>
 
 <!-- CollectionListItem.svelte -->

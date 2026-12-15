@@ -31,6 +31,7 @@
     //
     // References:
     //   - MDN <nav>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     import type { Snippet } from "svelte";
@@ -42,8 +43,7 @@
     }: {
         label: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("ChatNav", label, restProps["aria-label"], restProps["aria-labelledby"]),

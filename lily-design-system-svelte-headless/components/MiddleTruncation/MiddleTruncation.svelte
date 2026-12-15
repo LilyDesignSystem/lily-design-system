@@ -33,6 +33,7 @@
     //   - Headless: no CSS, no inline styles.
     //   - No hardcoded user-facing strings: the ellipsis is a required prop.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { onMount } from "svelte";
     import { truncateMiddle, type TruncationStrategy } from "./middle-truncation";
 
@@ -52,8 +53,7 @@
         strategy?: TruncationStrategy;
         /** Characters kept at the end for "fixed-end" and "min-end". */
         end?: number;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "text" | "ellipsis" | "strategy" | "end"> = $props();
 
     let root: HTMLSpanElement | undefined = $state();
     let shown: string | null = $state(null);

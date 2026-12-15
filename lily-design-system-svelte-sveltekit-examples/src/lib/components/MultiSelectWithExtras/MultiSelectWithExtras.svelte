@@ -22,6 +22,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS; uses $bindable() on value
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -53,8 +54,10 @@
         before?: Snippet;
         /** Content after the select. */
         after?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "size" | "required" | "disabled" | "children" | "before" | "after"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

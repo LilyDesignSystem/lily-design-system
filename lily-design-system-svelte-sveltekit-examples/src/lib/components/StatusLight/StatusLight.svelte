@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // StatusLight component
     //
     // A small colored dot status indicator paired with a status label. Renders
@@ -37,8 +38,7 @@
         variant?: Variant;
         /** Status text (REQUIRED) */
         label: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "class" | "variant" | "label"> = $props();
 </script>
 
 <!-- StatusLight.svelte -->

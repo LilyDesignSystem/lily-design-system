@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // FileInput component
     //
     // A file input wrapping a native <input type="file"> with accessible labeling.
@@ -63,8 +64,10 @@
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "accept" | "multiple" | "required" | "disabled"
+    > = $props();
 </script>
 
 <!-- FileInput.svelte -->

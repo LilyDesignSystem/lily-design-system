@@ -47,6 +47,7 @@
     // References:
     //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
     let {
@@ -69,8 +70,10 @@
         /** Why there is no line, in the consumer's words ("Not enough readings for a trend"); required with minimumPoints. */
         insufficientLabel?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["span"],
+        "label" | "pointCount" | "minimumPoints" | "insufficientLabel" | "children"
+    > = $props();
 
     const insufficient = $derived(
         pointCount !== undefined && minimumPoints !== undefined && pointCount < minimumPoints,

@@ -50,6 +50,7 @@
     // References:
     //   - NHS England Care Cards: https://service-manual.nhs.uk/design-system/components/care-cards
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -64,8 +65,7 @@
         heading: string;
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "type" | "heading" | "label" | "children"> = $props();
 </script>
 
 <!-- CareCard.svelte -->

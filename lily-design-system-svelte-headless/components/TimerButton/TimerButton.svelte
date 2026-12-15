@@ -42,6 +42,7 @@
     //   - WCAG 2.2.1 Timing Adjustable: https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html
     //   - MDN <button>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { onMount, type Snippet } from "svelte";
     let {
@@ -67,8 +68,10 @@
         /** Called once, when the countdown ends or the button is pressed. */
         onclick?: () => void;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "live" | "atomic" | "label" | "duration" | "disabled" | "onclick" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

@@ -40,6 +40,7 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachToolbar } from "../widget-keys";
 
@@ -66,8 +67,16 @@
         onClearSelection?: () => void;
         /** Action button children */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "selectedCount"
+        | "selectedCountLabel"
+        | "clearSelectionLabel"
+        | "onClearSelection"
+        | "children"
+    > = $props();
 
     const showClear = $derived(
         Boolean(clearSelectionLabel) && typeof onClearSelection === "function",

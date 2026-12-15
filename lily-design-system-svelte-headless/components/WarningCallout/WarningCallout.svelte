@@ -47,6 +47,7 @@
     //   - WAI-ARIA Alert Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alert/
     //   - WAI-ARIA alert role: https://www.w3.org/TR/wai-aria-1.2/#alert
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,7 @@
         label?: string;
         /** Warning content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["aside"], "label" | "children"> = $props();
 </script>
 
 <!-- WarningCallout.svelte -->

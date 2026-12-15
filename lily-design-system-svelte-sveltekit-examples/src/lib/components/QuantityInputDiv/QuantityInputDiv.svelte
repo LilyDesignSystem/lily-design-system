@@ -31,6 +31,7 @@
     // References:
     //   - openEHR DV_QUANTITY: https://specifications.openehr.org/releases/RM/latest/data_types.html
     //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { onMount } from "svelte";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
 
@@ -68,8 +69,19 @@
         disabled?: boolean;
         /** Base id; auto-generated if omitted. */
         id?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "magnitudeLabel"
+        | "unitLabel"
+        | "units"
+        | "magnitude"
+        | "unit"
+        | "name"
+        | "required"
+        | "disabled"
+        | "id"
+    > = $props();
 
     $effect(() => {
         warnMissingName(

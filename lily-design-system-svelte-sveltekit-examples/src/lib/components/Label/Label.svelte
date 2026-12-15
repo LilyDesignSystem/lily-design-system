@@ -49,6 +49,7 @@
     //   - WAI Forms Tutorial - Labels: https://www.w3.org/WAI/tutorials/forms/labels/
     //   - HTML label element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -59,8 +60,7 @@
     }: {
         for?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["label"], "for" | "children"> = $props();
 </script>
 
 <!-- Label.svelte -->

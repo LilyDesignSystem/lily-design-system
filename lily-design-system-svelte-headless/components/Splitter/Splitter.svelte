@@ -51,6 +51,7 @@
     //   - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
     //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { attachSplitter } from "../widget-keys";
 
@@ -82,8 +83,10 @@
         onChange?: (value: number) => void;
         /** Called with the settled position: once per moving key press, once at the end of a drag. */
         onCommit?: (value: number) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "orientation" | "value" | "min" | "max" | "step" | "onChange" | "onCommit"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Splitter", label, restProps["aria-label"], restProps["aria-labelledby"]),

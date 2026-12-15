@@ -28,6 +28,7 @@
     // References:
     //   - USWDS Icon list: https://designsystem.digital.gov/components/icon-list/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -42,8 +43,7 @@
         label?: string;
         /** Icon list item children */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "class" | "label" | "children"> = $props();
 </script>
 
 <!-- IconList.svelte -->

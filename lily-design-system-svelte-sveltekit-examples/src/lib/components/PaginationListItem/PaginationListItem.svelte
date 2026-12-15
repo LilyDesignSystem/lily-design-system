@@ -40,6 +40,7 @@
     // References:
     //   - HTML li element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,7 @@
     }: {
         /** Item content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "children"> = $props();
 </script>
 
 <!-- PaginationListItem.svelte -->

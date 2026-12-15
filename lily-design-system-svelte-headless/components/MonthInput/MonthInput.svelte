@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // MonthInput component
     //
     // A headless month input that wraps a native <input type="month"> element with
@@ -55,8 +56,7 @@
         value?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 </script>
 
 <!-- MonthInput.svelte -->

@@ -41,6 +41,7 @@
     //   - WAI-ARIA alertdialog pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
     //   - MDN <dialog>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -55,8 +56,7 @@
         open?: boolean;
         onclose?: (event: Event) => void;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "onclose" | "children"> = $props();
 
     // Always rendered, shown while `open`: as a real modal where the browser has one (see Dialog/modal.ts).
     let el: HTMLDialogElement | undefined = $state(undefined);

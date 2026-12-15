@@ -16,6 +16,7 @@
     //
     // References:
     //   - IPS Composition section: https://hl7.org/fhir/uv/ips/StructureDefinition-Composition-uv-ips.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
     import { recordListState, watchEntries } from "../record-list-state";
@@ -39,8 +40,10 @@
         /** What this list is a view of, in the consumer's words: its window and order, what it leaves out and why, and which sources did not answer. Rendered first, as an item of its own (spec/lessons/zoblocks). */
         coverageLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["ul"],
+        "status" | "statusLabel" | "label" | "conflictLabel" | "coverageLabel" | "children"
+    > = $props();
 
     // "None known" beside an entry is never said (HC-C17): the entries are read from the page, and watched.
     let list: HTMLUListElement;

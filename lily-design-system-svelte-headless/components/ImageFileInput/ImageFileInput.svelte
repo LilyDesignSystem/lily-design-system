@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ImageFileInput component
     //
     // An image file input that provides a file upload control pre-configured to accept
@@ -54,8 +55,7 @@
         accept?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["input"], "label" | "accept" | "required" | "disabled"> = $props();
 </script>
 
 <!-- ImageFileInput.svelte -->

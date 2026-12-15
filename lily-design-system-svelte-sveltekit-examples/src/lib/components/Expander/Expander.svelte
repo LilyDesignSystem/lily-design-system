@@ -50,6 +50,7 @@
     // References:
     //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack, type Snippet } from "svelte";
 
@@ -69,8 +70,10 @@
         focusOnOpen?: boolean;
         /** Expandable content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "expanded" | "focusOnOpen" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Expander", label, restProps["aria-label"], restProps["aria-labelledby"]),

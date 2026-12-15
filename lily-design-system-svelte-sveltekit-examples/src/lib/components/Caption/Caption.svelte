@@ -41,6 +41,7 @@
     // References:
     //   - MDN figcaption: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figcaption
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,7 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["figcaption"], "children"> = $props();
 </script>
 
 <!-- Caption.svelte -->

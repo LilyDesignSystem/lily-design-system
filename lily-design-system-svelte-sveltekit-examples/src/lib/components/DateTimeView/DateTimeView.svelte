@@ -37,6 +37,7 @@
     // References:
     //   - MDN <time>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -55,8 +56,7 @@
         label?: string;
         /** Custom display content (overrides format) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["time"], "value" | "format" | "label" | "children"> = $props();
 </script>
 
 <!-- DateTimeView.svelte -->

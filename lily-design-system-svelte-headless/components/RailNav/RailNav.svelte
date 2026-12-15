@@ -12,6 +12,7 @@
     //   - Headless: no styles
     //   - Routing, breakpoints and remembering the state are the consumer's
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { warnMissingName, warnMissingProp } from "../dev-warning";
@@ -42,8 +43,10 @@
         icon?: Snippet;
         /** The list of rail links. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["nav"],
+        "label" | "expanded" | "collapsible" | "expandLabel" | "collapseLabel" | "icon" | "children"
+    > = $props();
 
     $effect(() => warnMissingName("RailNav", label, restProps["aria-labelledby"]));
     $effect(() => {

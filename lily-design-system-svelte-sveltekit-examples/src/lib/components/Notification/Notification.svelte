@@ -52,6 +52,7 @@
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
     //   - WAI-ARIA Live Regions: https://www.w3.org/WAI/ARIA/apd/practices/live-regions/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -70,8 +71,10 @@
         label?: string;
         urgent?: boolean;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "live" | "atomic" | "label" | "urgent" | "children"
+    > = $props();
 </script>
 
 <!-- Notification.svelte -->

@@ -14,6 +14,7 @@
     //   - Headless: no styles
     //   - Routing and which link is current are the consumer's
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { warnMissingName } from "../dev-warning";
@@ -38,8 +39,10 @@
         current?: boolean;
         /** Icon. Decorative. */
         icon?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["a"],
+        "href" | "label" | "initials" | "current" | "icon"
+    > = $props();
 
     $effect(() => warnMissingName("RailLink", label));
 

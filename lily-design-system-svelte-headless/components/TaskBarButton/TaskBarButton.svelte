@@ -41,6 +41,7 @@
     // References:
     //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -53,8 +54,7 @@
         disabled?: boolean;
         /** Button content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["button"], "disabled" | "children"> = $props();
 </script>
 
 <!-- TaskBarButton.svelte -->

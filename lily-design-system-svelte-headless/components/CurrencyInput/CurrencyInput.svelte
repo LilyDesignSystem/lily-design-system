@@ -29,6 +29,7 @@
     //   - Headless: no CSS, no styles; no locale formatting baked in
     //   - Never default currencyCode (AGENTS/internationalization.md)
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { formatAmountText, readCurrencyText, watchAmountRange } from "../amount-text";
 
@@ -57,8 +58,20 @@
         maxError?: string;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        | "class"
+        | "label"
+        | "value"
+        | "currencyCode"
+        | "locale"
+        | "min"
+        | "max"
+        | "minError"
+        | "maxError"
+        | "required"
+        | "disabled"
+    > = $props();
 
     let invalid: "not-a-number" | "decimals" | undefined = $state(undefined);
     // The text on screen is what the person typed, kept even when it cannot be read; it is replaced only when `value` is

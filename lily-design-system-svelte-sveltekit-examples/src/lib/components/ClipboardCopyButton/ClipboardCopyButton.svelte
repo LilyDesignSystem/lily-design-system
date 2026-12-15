@@ -46,6 +46,7 @@
     // References:
     //   - Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -68,8 +69,10 @@
         onerror?: (error: unknown) => void;
         /** Optional button content (defaults to empty) */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "text" | "label" | "onsuccess" | "onerror" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

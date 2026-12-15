@@ -43,6 +43,7 @@
     // References:
     //   - WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -58,8 +59,7 @@
         label?: string;
         /** Cell content such as task cards or text. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["td"], "active" | "label" | "children"> = $props();
 </script>
 
 <!-- KanbanTableTD.svelte -->

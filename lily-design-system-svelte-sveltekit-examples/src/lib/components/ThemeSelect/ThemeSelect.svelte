@@ -48,6 +48,7 @@
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
     //   - WCAG 1.4.12 Text Spacing: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -63,8 +64,7 @@
         value?: string;
         /** ThemeSelectOption elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["select"], "label" | "value" | "children"> = $props();
 </script>
 
 <!-- ThemeSelect.svelte -->

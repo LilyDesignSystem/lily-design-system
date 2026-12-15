@@ -51,6 +51,7 @@
     //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
     //   - GOV.UK character count: https://design-system.service.gov.uk/components/character-count/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
 
     let {
@@ -69,8 +70,7 @@
         label?: string;
         /** Milliseconds of quiet before the status takes the new count */
         announceDelay?: number;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "count" | "max" | "label" | "announceDelay"> = $props();
 
     let remaining = $derived(max != null ? max - count : undefined);
     let overLimit = $derived(max != null && count > max);

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // RadioInput component
     //
     // A headless bare <input type="radio"> element without a wrapping label, designed
@@ -69,8 +70,10 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "name" | "value" | "checked" | "disabled"
+    > = $props();
 </script>
 
 <!-- RadioInput.svelte -->

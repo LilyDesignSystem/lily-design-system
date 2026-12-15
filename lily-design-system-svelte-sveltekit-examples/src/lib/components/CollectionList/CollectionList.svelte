@@ -34,6 +34,7 @@
     // References:
     //   - USWDS Collection: https://designsystem.digital.gov/components/collection/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -48,8 +49,7 @@
         label?: string;
         /** Collection list item children */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "class" | "label" | "children"> = $props();
 </script>
 
 <!-- CollectionList.svelte -->

@@ -44,6 +44,7 @@
     //   - Ant Design Popconfirm: https://ant.design/components/popconfirm
     //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
 
     let {
@@ -73,8 +74,17 @@
         onconfirm?: (event: MouseEvent) => void;
         /** Cancel handler */
         oncancel?: (event: MouseEvent) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "open"
+        | "title"
+        | "description"
+        | "confirmLabel"
+        | "cancelLabel"
+        | "onconfirm"
+        | "oncancel"
+    > = $props();
 
     // Generate stable ids for aria-labelledby and aria-describedby. Using
     // crypto.randomUUID once at component initialization keeps the ids stable

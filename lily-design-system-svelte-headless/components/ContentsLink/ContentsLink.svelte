@@ -18,6 +18,7 @@
     // Accessibility:
     //   - The count is text inside the link, never colour alone (WCAG 1.4.1).
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -34,8 +35,10 @@
         count?: number;
         countLabel?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["a"],
+        "label" | "href" | "count" | "countLabel" | "children"
+    > = $props();
 </script>
 
 <!-- ContentsLink.svelte -->

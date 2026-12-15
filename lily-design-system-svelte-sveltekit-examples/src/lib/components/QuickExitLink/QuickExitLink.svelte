@@ -19,6 +19,7 @@
     //   - GOV.UK Design System, "Exit this page"
     //   - shared/quick-exit.ts
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     import { quickExit, watchShiftShortcut } from "../quick-exit";
@@ -42,8 +43,10 @@
         onExit?: () => void;
         /** The visible text. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["a"],
+        "href" | "label" | "shortcut" | "onExit" | "children"
+    > = $props();
 
     function leave(): void {
         quickExit(href, onExit);

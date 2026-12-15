@@ -3,6 +3,7 @@
     //
     // One level of a NestNav. NestNav hides the levels that are not open.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -15,8 +16,7 @@
         /** Accessible name of this level. */
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "class" | "label" | "children"> = $props();
 </script>
 
 <!-- NestList.svelte -->

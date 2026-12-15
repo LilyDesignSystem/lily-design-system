@@ -49,6 +49,7 @@
     //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
     //   - WAI-ARIA Live Regions: https://www.w3.org/TR/wai-aria-1.2/#aria-live
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -70,8 +71,10 @@
         urgent?: boolean;
         /** Toast content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "live" | "atomic" | "label" | "urgent" | "children"
+    > = $props();
 </script>
 
 <!-- Toast.svelte -->

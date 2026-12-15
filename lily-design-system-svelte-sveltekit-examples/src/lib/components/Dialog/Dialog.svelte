@@ -57,6 +57,7 @@
     //   - MDN dialog element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
     //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { modalDialog, popupTakesEscape } from "./modal.js";
@@ -80,8 +81,10 @@
         dismissible?: boolean;
         /** Dialog content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "open" | "label" | "modal" | "dismissible" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Dialog", label, restProps["aria-label"], restProps["aria-labelledby"]),

@@ -62,6 +62,7 @@
     //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
     //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
@@ -79,8 +80,7 @@
         open?: boolean;
         /** The drawer content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(

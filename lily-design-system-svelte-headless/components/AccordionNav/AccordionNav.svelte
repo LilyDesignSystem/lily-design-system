@@ -48,6 +48,7 @@
     //   - WAI-ARIA Accordion Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/
     //   - HTML nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -60,8 +61,7 @@
         label: string;
         /** AccordionList element. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "label" | "children"> = $props();
 </script>
 
 <!-- AccordionNav.svelte -->

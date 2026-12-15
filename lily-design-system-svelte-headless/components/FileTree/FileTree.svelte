@@ -28,6 +28,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS; state is aria-expanded only; no events beyond native click
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -41,8 +42,7 @@
         label: string;
         /** Tree item elements. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ul"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("FileTree", label, restProps["aria-label"], restProps["aria-labelledby"]),

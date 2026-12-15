@@ -52,6 +52,7 @@
     // References:
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { attachTabs } from "../widget-keys";
     import type { Snippet } from "svelte";
@@ -66,8 +67,7 @@
         label: string;
         /** TabBarButton elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName("TabBar", label, restProps["aria-label"], restProps["aria-labelledby"]),

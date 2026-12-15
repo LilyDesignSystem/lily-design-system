@@ -31,6 +31,7 @@
     // References:
     //   - HTML <blockquote>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/blockquote
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -51,8 +52,10 @@
         label?: string;
         /** Quote content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["blockquote"],
+        "class" | "cite" | "citationText" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- Blockquote.svelte -->

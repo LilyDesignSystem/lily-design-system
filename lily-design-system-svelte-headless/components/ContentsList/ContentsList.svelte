@@ -41,13 +41,14 @@
     // References:
     //   - MDN ol element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
         class: className = "",
         children,
         ...restProps
-    }: { children: Snippet; [key: string]: unknown } = $props();
+    }: { children: Snippet } & Omit<SvelteHTMLElements["ol"], "children"> = $props();
 </script>
 
 <!-- ContentsList.svelte -->

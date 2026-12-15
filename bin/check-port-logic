@@ -171,7 +171,7 @@ const unread = new Set();
 const svelteProps = (source, slug) => {
   const code = source.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
   // The type may be an intersection (`{ ... } & ({ ... } | { ... })`, as observation-view's): its first object is the one read.
-  const match = code.match(/let\s*\{([\s\S]*?)\}\s*:\s*(?:\{([\s\S]*?)\}|\w+)(?:\s*&\s*\([\s\S]*?\))?\s*=\s*\$props\(\)/);
+  const match = code.match(/let\s*\{([\s\S]*?)\}\s*:\s*(?:\{([\s\S]*?)\}|\w+)(?:\s*&\s*(?:\([\s\S]*?\)|Omit<[\s\S]*?>))*\s*=\s*\$props\(\)/);
   if (!match) {
     // A pattern this cannot read would drop the component from the comparison and still pass.
     if (/=\s*\$props\(\)/.test(code)) unread.add(slug);

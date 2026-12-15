@@ -62,6 +62,7 @@
     // References:
     //   - WAI-ARIA scrollbar role: https://www.w3.org/TR/wai-aria-1.2/#scrollbar
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -96,8 +97,18 @@
         label: string;
         /** ScrollBar content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "orientation"
+        | "value"
+        | "min"
+        | "max"
+        | "step"
+        | "pageStep"
+        | "controls"
+        | "label"
+        | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("ScrollBar", label, restProps["aria-label"], restProps["aria-labelledby"]),

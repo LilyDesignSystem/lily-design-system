@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // EmojiCharacterRadioInput component
     //
     // A headless bare <input type="radio"> element for one choice of an emoji character, carrying data-value for consumer CSS, without a wrapping label, designed
@@ -69,8 +70,10 @@
         checked?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "name" | "value" | "checked" | "disabled"
+    > = $props();
 </script>
 
 <!-- EmojiCharacterRadioInput.svelte -->

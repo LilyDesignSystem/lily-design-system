@@ -37,6 +37,7 @@
     //   - When no label is provided, the flair is treated as decorative via aria-hidden
     //   - When label is provided, aria-hidden is removed and the flair becomes meaningful
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,7 @@
         label?: string;
         /** Flair content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "children"> = $props();
 </script>
 
 <!-- Flair.svelte -->

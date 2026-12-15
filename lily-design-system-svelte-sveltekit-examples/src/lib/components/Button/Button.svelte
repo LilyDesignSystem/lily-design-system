@@ -52,6 +52,7 @@
     // References:
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -76,8 +77,10 @@
         onclick?: (event: MouseEvent) => void;
         /** The button content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["button"],
+        "type" | "disabled" | "pressed" | "label" | "onclick" | "children"
+    > = $props();
 </script>
 
 <!-- Button.svelte -->

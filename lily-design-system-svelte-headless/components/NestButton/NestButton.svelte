@@ -3,6 +3,7 @@
     //
     // Opens the NestList in its row. NestNav sets aria-expanded and aria-controls.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -12,8 +13,7 @@
     }: {
         class?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["button"], "class" | "children"> = $props();
 </script>
 
 <!-- NestButton.svelte -->

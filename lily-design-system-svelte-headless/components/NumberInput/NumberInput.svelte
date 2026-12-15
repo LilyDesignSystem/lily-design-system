@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // NumberInput component
     //
     // A headless numeric input that wraps a native <input type="number"> element
@@ -67,8 +68,10 @@
         step?: number;
         required?: boolean;
         disabled?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "label" | "value" | "min" | "max" | "step" | "required" | "disabled"
+    > = $props();
 </script>
 
 <!-- NumberInput.svelte -->

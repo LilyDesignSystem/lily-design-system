@@ -34,6 +34,7 @@
     //   - Ant Design TreeSelect: https://ant.design/components/tree-select
     //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { attachTreePopup, type TreeSelection } from "../widget-keys";
 
@@ -72,8 +73,19 @@
         onclick?: (event: MouseEvent) => void;
         /** Tree content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "class"
+        | "label"
+        | "expanded"
+        | "onSelect"
+        | "disabled"
+        | "multiple"
+        | "placeholder"
+        | "value"
+        | "onclick"
+        | "children"
+    > = $props();
 
     let rootEl = $state<HTMLElement>();
 

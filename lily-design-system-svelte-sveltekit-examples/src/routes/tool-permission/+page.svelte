@@ -101,7 +101,7 @@
                     <ButtonGroup
                         label={QUESTION}
                         aria-labelledby="permission-question"
-                        tabindex="-1"
+                        tabindex={-1}
                     >
                         <Button
                             type="button"

@@ -10,6 +10,7 @@
     //   - Headless: no CSS, no styles — consumer provides all styling
     //   - Use rel="author" on author links
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -22,8 +23,7 @@
         published?: Snippet;
         updated?: Snippet;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "published" | "updated" | "children"> = $props();
 </script>
 
 <!-- Byline.svelte -->

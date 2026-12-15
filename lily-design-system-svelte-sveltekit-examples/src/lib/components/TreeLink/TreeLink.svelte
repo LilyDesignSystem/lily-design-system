@@ -35,6 +35,7 @@
     // References:
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -49,8 +50,7 @@
         label?: string;
         /** The link content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "href" | "label" | "children"> = $props();
 </script>
 
 <!-- TreeLink.svelte -->

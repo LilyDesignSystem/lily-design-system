@@ -4,6 +4,7 @@
     // an ordered list the person can reorder with move up and move down buttons, without dragging. An <ol> named by label, holding SortableListItem children; the consumer owns the order and moves an
     // item when its onMoveUp or onMoveDown is called. See components/sortable-list/AGENTS.md.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -17,8 +18,7 @@
         label: string;
         /** The SortableListItem children, in order. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 
     $effect(() =>
         warnMissingName(

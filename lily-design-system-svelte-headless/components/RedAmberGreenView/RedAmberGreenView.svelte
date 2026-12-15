@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // RedAmberGreenView component
     //
     // A headless RAG (Red/Amber/Green) status view that displays a traffic-light
@@ -53,8 +54,7 @@
         label?: string;
         /** The RAG status value to display (e.g. "red", "amber", "green") */
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value"> = $props();
 </script>
 
 <!-- RedAmberGreenView.svelte -->

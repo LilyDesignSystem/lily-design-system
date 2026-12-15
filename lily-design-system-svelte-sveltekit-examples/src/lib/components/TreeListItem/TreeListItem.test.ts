@@ -24,7 +24,7 @@ describe("TreeListItem", () => {
 
     test("a consumer tabindex overrides the default (roving tabindex: the active item is 0)", () => {
         const { container } = render(TreeListItem, {
-            props: { label: "Test", tabindex: "0", children: (() => {}) as any },
+            props: { label: "Test", tabindex: 0, children: (() => {}) as any },
         });
         expect(container.querySelector(".tree-list-item")?.getAttribute("tabindex")).toBe("0");
     });

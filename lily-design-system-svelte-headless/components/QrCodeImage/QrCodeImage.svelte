@@ -49,13 +49,17 @@
     // References:
     //   - WAI-ARIA img Role: https://www.w3.org/TR/wai-aria-1.2/#img
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
         label,
         children,
         ...restProps
-    }: { label: string; children: Snippet; [key: string]: unknown } = $props();
+    }: { label: string; children: Snippet } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "children"
+    > = $props();
 </script>
 
 <!-- QrCodeImage.svelte -->

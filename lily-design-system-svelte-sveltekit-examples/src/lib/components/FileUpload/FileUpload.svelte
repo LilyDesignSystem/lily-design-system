@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // FileUpload component
     //
     // A button-triggered file picker for uploading files. Combines a hidden
@@ -83,8 +84,18 @@
          * over it. Dragging is never the only way: the button still chooses files, and the drop zone adds no tab stop.
          */
         dropZone?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "live"
+        | "atomic"
+        | "label"
+        | "accept"
+        | "multiple"
+        | "disabled"
+        | "onchange"
+        | "selectedLabel"
+        | "dropZone"
+    > = $props();
 
     let inputRef: HTMLInputElement | undefined = $state(undefined);
     let fileCount = $state(0);

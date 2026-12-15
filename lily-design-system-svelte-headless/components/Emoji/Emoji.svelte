@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // Emoji component
     //
     // Wraps an emoji character with proper accessibility semantics so that screen
@@ -50,8 +51,7 @@
         emoji: string;
         /** Accessible name for the emoji. */
         label: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "emoji" | "label"> = $props();
 </script>
 
 <!-- Emoji.svelte -->

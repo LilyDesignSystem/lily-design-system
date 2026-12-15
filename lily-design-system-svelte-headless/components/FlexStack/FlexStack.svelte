@@ -39,6 +39,7 @@
     // References:
     //   - MDN flexbox: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -60,8 +61,10 @@
         justify?: string;
         /** Children content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "direction" | "gap" | "align" | "justify" | "children"
+    > = $props();
 
     const styleString = $derived(
         [

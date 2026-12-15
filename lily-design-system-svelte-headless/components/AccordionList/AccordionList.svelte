@@ -44,6 +44,7 @@
     // References:
     //   - HTML ol element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -56,8 +57,7 @@
         label?: string;
         /** AccordionListItem elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 </script>
 
 <!-- AccordionList.svelte -->

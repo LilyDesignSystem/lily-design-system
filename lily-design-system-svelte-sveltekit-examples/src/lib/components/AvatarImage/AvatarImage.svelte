@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // AvatarImage component
     //
     // The image element within an Avatar. Renders a native <img> element
@@ -48,8 +49,7 @@
         src: string;
         /** Accessible description for the image. */
         alt: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["img"], "src" | "alt"> = $props();
 </script>
 
 <!-- AvatarImage.svelte -->

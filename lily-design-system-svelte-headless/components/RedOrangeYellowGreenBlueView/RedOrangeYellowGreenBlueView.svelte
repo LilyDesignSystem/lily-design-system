@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // RedOrangeYellowGreenBlueView component
     //
     // A headless ROYGB (Red/Orange/Yellow/Green/Blue) status view that displays
@@ -53,8 +54,7 @@
         label?: string;
         /** The ROYGB status value to display */
         value?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "label" | "value"> = $props();
 </script>
 
 <!-- RedOrangeYellowGreenBlueView: displays a ROYGB status value as text -->

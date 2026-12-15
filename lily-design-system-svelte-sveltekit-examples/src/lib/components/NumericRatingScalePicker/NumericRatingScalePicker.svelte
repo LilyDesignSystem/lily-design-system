@@ -24,6 +24,7 @@
     // Accessibility:
     //   - Native radios in a fieldset named by its legend; each radio is named by its number, and the end radios are
     //     described by the anchor words.
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { warnMissingName } from "../dev-warning";
 
@@ -47,8 +48,10 @@
         value?: string;
         name?: string;
         required?: boolean;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["fieldset"],
+        "label" | "min" | "max" | "minLabel" | "maxLabel" | "value" | "name" | "required"
+    > = $props();
 
     $effect(() => warnMissingName("NumericRatingScalePicker", label, restProps["aria-labelledby"]));
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack } from "svelte";
     // PinInputDiv component
@@ -81,8 +82,10 @@
         /** Whether all inputs are disabled */
         disabled?: boolean;
         /** Additional HTML attributes */
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "length" | "digitLabel" | "value" | "disabled"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

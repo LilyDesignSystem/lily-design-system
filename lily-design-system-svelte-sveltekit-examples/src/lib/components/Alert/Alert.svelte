@@ -67,6 +67,7 @@
     //   - WAI-ARIA alert role: https://www.w3.org/TR/wai-aria-1.2/#alert
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -97,8 +98,10 @@
         actions?: Snippet;
         /** The alert content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "type" | "heading" | "role" | "live" | "atomic" | "headingLevel" | "actions" | "children"
+    > = $props();
 
     // Default aria-live based on role if not explicitly set
     // The markup has no whitespace between the heading and the children: an empty alert stays empty, so a note added

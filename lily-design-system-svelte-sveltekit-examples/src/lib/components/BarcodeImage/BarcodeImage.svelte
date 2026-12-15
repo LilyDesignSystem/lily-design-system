@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // BarcodeImage component
     //
     // An image of a barcode (a patient wristband or a label, say). Renders an <img> with the `barcode-
@@ -43,8 +44,7 @@
         src: string;
         alt: string;
         loading?: "lazy" | "eager";
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["img"], "src" | "alt" | "loading"> = $props();
 </script>
 
 <!-- BarcodeImage.svelte -->

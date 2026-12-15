@@ -64,6 +64,7 @@
     // References:
     //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -97,8 +98,10 @@
         id?: string;
         /** Suffix for the value text (default: "°") */
         valueTextSuffix?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "value" | "min" | "max" | "step" | "label" | "disabled" | "name" | "id" | "valueTextSuffix"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

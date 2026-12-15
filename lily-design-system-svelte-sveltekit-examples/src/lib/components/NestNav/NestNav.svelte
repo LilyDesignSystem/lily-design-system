@@ -15,6 +15,7 @@
     //
     // Keyboard: Tab / Shift+Tab through the level shown; Enter / Space on the buttons (native).
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { nestController, type NestController } from "../nest-nav";
@@ -33,8 +34,7 @@
         path?: string[];
         /** The top-level NestList. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["nav"], "class" | "label" | "path" | "children"> = $props();
 
     let nav: HTMLElement;
     let controller: NestController;

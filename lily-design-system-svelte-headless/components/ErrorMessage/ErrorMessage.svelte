@@ -40,6 +40,7 @@
     // References:
     //   - WAI-ARIA Alert Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -49,8 +50,7 @@
     }: {
         /** Error message content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["p"], "children"> = $props();
 </script>
 
 <!-- ErrorMessage.svelte -->

@@ -58,6 +58,7 @@
     // References:
     //   - MDN select element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -80,8 +81,10 @@
         disabled?: boolean;
         /** Option elements to render inside. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["select"],
+        "label" | "value" | "required" | "disabled" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Select", label, restProps["aria-label"], restProps["aria-labelledby"]),

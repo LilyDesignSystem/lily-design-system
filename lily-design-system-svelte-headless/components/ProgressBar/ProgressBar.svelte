@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ProgressBar component
     //
     // A horizontal progress indicator. Renders an empty <div role="progressbar"> with the `progress-bar`
@@ -48,8 +49,7 @@
         value: number;
         min?: number;
         max?: number;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "label" | "value" | "min" | "max"> = $props();
 </script>
 
 <!-- ProgressBar.svelte -->

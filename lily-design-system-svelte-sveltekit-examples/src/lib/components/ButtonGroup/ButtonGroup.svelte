@@ -37,6 +37,7 @@
     //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
     //   - USWDS Button group: https://designsystem.digital.gov/components/button-group/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -51,8 +52,7 @@
         label: string;
         /** Grouped button content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "class" | "label" | "children"> = $props();
 </script>
 
 <!-- ButtonGroup.svelte -->

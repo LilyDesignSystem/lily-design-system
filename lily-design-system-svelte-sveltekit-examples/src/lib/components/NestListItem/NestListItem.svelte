@@ -3,6 +3,7 @@
     //
     // One row of a NestList: a link, a NestBackButton, or a NestButton followed by the NestList it opens.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -15,8 +16,7 @@
         /** The row's name in NestNav's path; a name is generated without one. */
         value?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["li"], "class" | "value" | "children"> = $props();
 </script>
 
 <!-- NestListItem.svelte -->

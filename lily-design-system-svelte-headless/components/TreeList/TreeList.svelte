@@ -47,6 +47,7 @@
     //   - WAI-ARIA Tree View Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/TreeList/
     //   - WAI-ARIA tree role: https://www.w3.org/TR/wai-aria-1.2/#tree
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { treeItemKey } from "../Menu/menu-keys";
 
@@ -60,8 +61,7 @@
         label: string;
         /** Tree item elements. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["ol"], "label" | "children"> = $props();
 
     let treeRef: HTMLElement | undefined = $state(undefined);
 

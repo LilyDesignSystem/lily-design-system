@@ -44,6 +44,7 @@
     // References:
     //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import { untrack } from "svelte";
 
@@ -76,8 +77,10 @@
         placeholder?: string;
         /** Form field name. */
         name?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "value" | "suggestions" | "onInput" | "onSelect" | "placeholder" | "name"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

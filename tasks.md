@@ -4664,8 +4664,9 @@ Breaking work, before 1.0:
 
 - [ ] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
       validators, `fieldId` and an error summary. Its 1.0 API is whatever ships here.
-- [ ] P87-T2 Typed rest props: `svelte/elements` attribute types (`HTMLButtonAttributes` and the like) instead of
+- [x] P87-T2 Typed rest props: `svelte/elements` attribute types (`HTMLButtonAttributes` and the like) instead of
       `[key: string]: unknown` on every svelte-headless component (P86-T7).
+      Done 2026-12-15: 487 components; `Omit<SvelteHTMLElements["tag"], own names>` on the element that receives the rest props (`HTMLAttributes<HTMLElement>` for Listbox's `as`, anchor and button attributes for CallToAction). svelte-check: 0 errors in svelte-headless and the examples app, after fixing what it found (13 stories, two `tabindex="-1"`). `bin/new-component` writes the same shape.
 - [x] P87-T3 Class output: `class={["button", className]}`, no trailing space when no class is passed (P86-T7). The
       themes' `[class*="x "]` pairs (P85-T23) still match; check the class-list tests.
       Done 2026-12-15: all 486 roots use `class={["slug", className]}` (IconButton and Listbox `[baseClass, className]`); two tests that asserted the trailing space now assert none. The themes pair `[class$="-x"]` with `[class*="-x "]`, so they match either way.

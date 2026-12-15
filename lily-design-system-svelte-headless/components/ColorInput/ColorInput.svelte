@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // ColorInput component
     //
     // A headless color input wrapping the native HTML <input type="color"> element.
@@ -52,8 +53,10 @@
         disabled?: boolean;
         name?: string;
         id?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["input"],
+        "value" | "label" | "disabled" | "name" | "id"
+    > = $props();
 </script>
 
 <input

@@ -33,6 +33,7 @@
     // References:
     //   - MDN <span>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/span
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -40,8 +41,7 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "children"> = $props();
 </script>
 
 <!-- ScreenReaderSpan.svelte -->

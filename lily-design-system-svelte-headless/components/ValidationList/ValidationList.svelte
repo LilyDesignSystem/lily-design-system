@@ -28,6 +28,7 @@
     //   - label is REQUIRED
     //   - aria-live={live} is the headless contract
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -48,8 +49,10 @@
         label: string;
         /** Validation list item children */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["ul"],
+        "live" | "atomic" | "class" | "label" | "children"
+    > = $props();
 </script>
 
 <!-- ValidationList.svelte -->

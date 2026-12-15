@@ -55,6 +55,7 @@
     // References:
     //   - WAI-ARIA status role: https://www.w3.org/TR/wai-aria-1.2/#status
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -73,8 +74,7 @@
         live?: boolean;
         /** The badge content (text, number, etc.) */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "type" | "label" | "live" | "children"> = $props();
 </script>
 
 <!-- Badge.svelte -->

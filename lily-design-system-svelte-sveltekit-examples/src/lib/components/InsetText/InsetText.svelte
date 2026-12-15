@@ -44,6 +44,7 @@
     //   - GOV.UK Inset Text: https://design-system.service.gov.uk/components/inset-text/
     //   - NHS England Inset Text: https://service-manual.nhs.uk/design-system/components/inset-text
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -52,8 +53,7 @@
         ...restProps
     }: {
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "children"> = $props();
 </script>
 
 <!-- InsetText.svelte -->

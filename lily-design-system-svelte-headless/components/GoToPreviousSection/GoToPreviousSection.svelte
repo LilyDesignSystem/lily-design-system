@@ -34,6 +34,7 @@
     // References:
     //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -44,8 +45,7 @@
     }: {
         label: string;
         href: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "label" | "href"> = $props();
 
     $effect(() =>
         warnMissingName(

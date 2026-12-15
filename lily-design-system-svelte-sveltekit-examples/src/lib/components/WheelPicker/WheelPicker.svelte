@@ -41,6 +41,7 @@
     //   - Headless: no CSS, no inline styles; no animation (the selected option is centred instantly).
     //   - No hardcoded user-facing strings.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import {
@@ -90,8 +91,19 @@
         form?: string;
         /** Called once when the selection changes. */
         onChange?: (value: string) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "label"
+        | "options"
+        | "value"
+        | "loop"
+        | "pageSize"
+        | "disabled"
+        | "orientation"
+        | "name"
+        | "form"
+        | "onChange"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

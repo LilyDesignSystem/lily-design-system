@@ -49,6 +49,7 @@
     //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
     //   - WAI-ARIA Link Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/link/
 
+    import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -70,8 +71,10 @@
         onclick?: (event: MouseEvent) => void;
         /** The CTA content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        HTMLAnchorAttributes & HTMLButtonAttributes,
+        "href" | "label" | "disabled" | "onclick" | "children"
+    > = $props();
 </script>
 
 <!-- CallToAction.svelte -->

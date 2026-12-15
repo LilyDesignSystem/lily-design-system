@@ -29,6 +29,7 @@
     //
     // References:
     //   - IPS Composition sections: https://hl7.org/fhir/uv/ips/Structure-of-the-International-Patient-Summary.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
     import { watchConflict } from "../record-list-state";
@@ -82,8 +83,26 @@
         narrativeLabel?: string;
         narrativeOpen?: boolean;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        | "section"
+        | "heading"
+        | "headingLevel"
+        | "status"
+        | "statusLabel"
+        | "statusPlacement"
+        | "code"
+        | "required"
+        | "level"
+        | "meta"
+        | "warning"
+        | "id"
+        | "idPrefix"
+        | "narrative"
+        | "narrativeLabel"
+        | "narrativeOpen"
+        | "children"
+    > = $props();
 
     const sectionId = $derived(ipsSectionId(section, id, idPrefix));
     const headingId = $derived(`${sectionId}-heading`);

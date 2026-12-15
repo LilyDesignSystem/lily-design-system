@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // EmailLink component
     //
     // Displays an email address as a clickable mailto link. When clicked, it opens
@@ -48,8 +49,7 @@
         email: string;
         /** Optional accessible label override. */
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["a"], "email" | "label"> = $props();
 </script>
 
 <!-- EmailLink.svelte -->

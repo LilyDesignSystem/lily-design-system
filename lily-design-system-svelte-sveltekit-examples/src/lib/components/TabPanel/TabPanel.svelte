@@ -31,6 +31,7 @@
     // References:
     //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -50,8 +51,10 @@
         selected?: boolean;
         /** Panel content */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "class" | "label" | "labelledBy" | "selected" | "children"
+    > = $props();
 </script>
 
 <!-- TabPanel.svelte -->

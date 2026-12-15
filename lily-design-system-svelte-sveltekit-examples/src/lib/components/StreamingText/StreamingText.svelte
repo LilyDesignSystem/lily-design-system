@@ -14,6 +14,7 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no animation, no timing, no hardcoded strings
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -35,8 +36,10 @@
         streaming?: boolean;
         /** The text so far. */
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "live" | "atomic" | "label" | "streaming" | "children"
+    > = $props();
 </script>
 
 <!-- StreamingText.svelte -->

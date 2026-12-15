@@ -96,6 +96,7 @@
     //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
     //   - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -118,8 +119,10 @@
         current?: string;
         active?: string;
         onActiveChange?: (id: string) => void;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["nav"],
+        "label" | "children" | "spy" | "offset" | "root" | "current" | "active" | "onActiveChange"
+    > = $props();
 
     let navEl: HTMLElement | undefined = $state();
 

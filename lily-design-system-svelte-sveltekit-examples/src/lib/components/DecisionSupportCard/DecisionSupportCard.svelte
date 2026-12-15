@@ -40,6 +40,7 @@
     // References:
     //   - CDS Hooks 2.0, Card: https://cds-hooks.hl7.org/2.0/
     //   - AHRQ PSNet primer, alert fatigue: https://psnet.ahrq.gov/primer/alert-fatigue
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
     let {
@@ -79,8 +80,25 @@
         overrideReasonPlaceholder?: string;
         onDismiss?: (reason?: string) => void;
         label?: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        | "cardId"
+        | "summary"
+        | "indicator"
+        | "indicatorLabel"
+        | "sourceLabel"
+        | "sourceHref"
+        | "children"
+        | "suggestions"
+        | "onSuggestion"
+        | "links"
+        | "dismissLabel"
+        | "overrideReasons"
+        | "overrideReasonLabel"
+        | "overrideReasonPlaceholder"
+        | "onDismiss"
+        | "label"
+    > = $props();
 
     let reason = $state("");
     let invalid = $state(false);

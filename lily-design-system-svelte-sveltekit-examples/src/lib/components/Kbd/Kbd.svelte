@@ -30,6 +30,7 @@
     // References:
     //   - MDN <kbd>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/kbd
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     let {
         class: className = "",
@@ -39,8 +40,7 @@
     }: {
         label?: string;
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["kbd"], "label" | "children"> = $props();
 </script>
 
 <!-- Kbd.svelte -->

@@ -16,6 +16,7 @@
     //
     // References:
     //   - FHIR Immunization: https://hl7.org/fhir/R4/immunization.html
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingProp } from "../dev-warning";
     import { recordListState, watchEntries } from "../record-list-state";
@@ -36,8 +37,10 @@
         /** Your words for a list that says none are known and holds an entry, shown instead of `statusLabel`; it never says both. */
         conflictLabel?: string;
         children?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["ul"],
+        "status" | "statusLabel" | "label" | "conflictLabel" | "children"
+    > = $props();
 
     // "None known" beside an entry is never said (HC-C17): the entries are read from the page, and watched.
     let list: HTMLUListElement;

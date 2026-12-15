@@ -61,6 +61,7 @@
     // References:
     //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -91,8 +92,10 @@
         closeLabel?: string;
         /** The banner content */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "live" | "atomic" | "type" | "dismissible" | "onclose" | "closeLabel" | "children"
+    > = $props();
 
     let visible = $state(true);
 

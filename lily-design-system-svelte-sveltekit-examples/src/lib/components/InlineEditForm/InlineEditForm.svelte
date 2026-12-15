@@ -56,6 +56,7 @@
     // References:
     //   - WAI-ARIA Form Role: https://www.w3.org/WAI/ARIA/apd/roles/form/
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
 
@@ -78,8 +79,10 @@
         oncancel?: () => void;
         /** Form content. */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["form"],
+        "label" | "editing" | "onsubmit" | "oncancel" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName(

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import type { SvelteHTMLElements } from "svelte/elements";
     // FiveStarRatingView component
     //
     // A read-only five-star rating display that renders filled and empty star characters
@@ -53,8 +54,7 @@
         value: number;
         /** Accessible description. */
         label: string;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["span"], "value" | "label"> = $props();
 </script>
 
 <!-- FiveStarRatingView.svelte -->

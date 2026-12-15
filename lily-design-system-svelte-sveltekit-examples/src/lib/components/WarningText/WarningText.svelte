@@ -18,6 +18,7 @@
     //       <span class="screen-reader-span">Warning</span>
     //       You can be fined if you do not register.
     //   </WarningText>
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
     let {
@@ -32,8 +33,7 @@
         icon?: Snippet;
         /** The visually hidden prefix, then the warning text */
         children: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<SvelteHTMLElements["div"], "class" | "icon" | "children"> = $props();
 </script>
 
 <!-- WarningText.svelte -->

@@ -4,6 +4,7 @@
     // a short question asking whether the page was useful, with yes and no buttons, then a thank-you or a follow-up. Answering sets answer, calls onAnswer, hides the question and shows and focuses the matching response.
     // It sends nothing. See components/page-feedback/AGENTS.md.
 
+    import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { tick } from "svelte";
     import { warnMissingName } from "../dev-warning";
@@ -38,8 +39,17 @@
         yesResponse?: Snippet;
         /** Shown, and focused, after "no". */
         noResponse?: Snippet;
-        [key: string]: unknown;
-    } = $props();
+    } & Omit<
+        SvelteHTMLElements["section"],
+        | "label"
+        | "yesLabel"
+        | "noLabel"
+        | "answer"
+        | "onAnswer"
+        | "children"
+        | "yesResponse"
+        | "noResponse"
+    > = $props();
 
     $effect(() =>
         warnMissingName(
