@@ -10,6 +10,7 @@ import {
     valueOf,
     type RecordField,
 } from "./record-draft.js";
+import type { RecordDraft } from "./record-draft.js";
 
 type Key =
     | "title"
@@ -131,14 +132,26 @@ describe("createRecordDraft", () => {
 
     test("code points, not UTF-16 units: an emoji is one", () => {
         const check = maxCodePoints<"t">(2, "Too long");
-        const context = { key: "t" as const, changed: true, opened: "", draft: { t: "" } };
+        const context = {
+            key: "t" as const,
+            changed: true,
+            opened: "",
+            baseline: "",
+            draft: { t: "" },
+        };
         expect(check("🌷🌷", context)).toBeUndefined();
         expect(check("🌷🌷🌷", context)).toBe("Too long");
     });
 
     test("each new item has a limit; an old long item is allowed", () => {
         const check = maxItemCodePoints<"t">(3, "Tag too long");
-        const context = { key: "t" as const, changed: true, opened: "legacy", draft: { t: "" } };
+        const context = {
+            key: "t" as const,
+            changed: true,
+            opened: "legacy",
+            baseline: "legacy",
+            draft: { t: "" },
+        };
         expect(check("legacy\nabc", context)).toBeUndefined();
         expect(check("legacy\nabcd", context)).toBe("Tag too long");
     });
@@ -220,5 +233,91 @@ describe("createRecordDraft", () => {
         expect(itemsOf(" a \n\n b")).toEqual(["a", "b"]);
         expect(valueOf(["a", "b"])).toBe("a\nb");
         expect(localToday(new Date(2026, 0, 5))).toBe("2026-01-05");
+    });
+});
+
+describe("baseline, item parsing and refused writes (P85-T2)", () => {
+    type New = "title" | "tags";
+    const newFields: RecordField<New>[] = [
+        { key: "title", kind: "text", label: "Title", validate: maxCodePoints(5, "Too long") },
+        { key: "tags", kind: "list", label: "Tags" },
+    ];
+
+    test("a new record's prefilled default is validated and sent; Cancel returns to the default", () => {
+        const draft = createRecordDraft(newFields, { title: "Untitled" }, { baseline: {} });
+        expect(draft.baseline).toEqual({ title: "", tags: "" });
+        expect(draft.changed).toEqual(["title"]);
+        expect(draft.confirm()).toEqual({
+            kind: "invalid",
+            first: "title",
+            errors: { title: "Too long" },
+        });
+        draft.change("title", "New");
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { title: "New" },
+            base: { title: "" },
+        });
+        draft.change("title", "Other");
+        draft.cancel();
+        expect(draft.draft.title).toBe("Untitled");
+    });
+
+    test("an existing record keeps its legacy exemption: the baseline defaults to the opening values", () => {
+        const draft = createRecordDraft(newFields, { title: "Far too long" });
+        expect(draft.baseline).toEqual(draft.opened);
+        draft.change("tags", "a");
+        expect(draft.confirm()).toEqual({ kind: "done", patch: { tags: "a" }, base: { tags: "" } });
+    });
+
+    test("reset takes a baseline too, as Add and start another needs", () => {
+        const draft = createRecordDraft(newFields, { title: "Untitled" }, { baseline: {} });
+        draft.reset({ title: "Untitled" }, { baseline: {} });
+        expect(draft.changed).toEqual(["title"]);
+        draft.reset({ title: "Saved" });
+        expect(draft.changed).toEqual([]);
+    });
+
+    test("maxItemCodePoints parses items with the caller's parser, and exempts only items in the baseline", () => {
+        const commas = (value: string) =>
+            value
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean);
+        const validate = maxItemCodePoints<"tags">(4, "Too long", { parse: commas });
+        const context = (baseline: string) => ({
+            key: "tags" as const,
+            changed: true,
+            opened: baseline,
+            baseline,
+            draft: { tags: "" },
+        });
+        expect(validate("abc, defgh", context(""))).toBe("Too long");
+        expect(validate("abc, defgh", context("defgh"))).toBeUndefined();
+        // With the default line parser, "abc, defgh" is one long item.
+        expect(maxItemCodePoints<"tags">(4, "Too long")("abc, defgh", context("defgh"))).toBe(
+            "Too long",
+        );
+    });
+
+    test("reject shows a refused write's errors in field order and keeps the draft for a retry", () => {
+        const draft: RecordDraft<Key> = createRecordDraft(fields, opening);
+        draft.change("title", "Mine");
+        draft.change("vision", "Typed");
+        const heard = vi.fn();
+        draft.subscribe(heard);
+        expect(draft.reject({ vision: "Refused", title: "Taken" })).toBe("title");
+        expect(heard).toHaveBeenCalled();
+        expect(draft.errors).toEqual({ title: "Taken", vision: "Refused" });
+        expect(Object.keys(draft.errors)).toEqual(["title", "vision"]);
+        expect(draft.draft.title).toBe("Mine");
+        expect(draft.draft.vision).toBe("Typed");
+        expect(draft.reject({})).toBeUndefined();
+        expect(draft.errors).toEqual({});
+    });
+
+    test("reject refuses a key that is not a field", () => {
+        const draft = createRecordDraft(fields, opening);
+        expect(() => draft.reject({ nope: "x" } as never)).toThrow(/not a field/);
     });
 });

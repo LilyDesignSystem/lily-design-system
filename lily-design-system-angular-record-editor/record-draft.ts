@@ -12,6 +12,9 @@
 // - Equality is per field kind: text is compared after trimming (when the field trims), a set ignores order.
 // - Validators see whether the value changed, so a limit can apply to new or changed values only and an untouched
 //   legacy value over its limit does not block an unrelated edit.
+// - "Changed" is measured from a baseline: the opening values, or `options.baseline` for a new record, whose defaults
+//   are not saved values and so are validated and sent (P85-T2).
+// - reject() shows a refused write's field errors without touching the draft, so a retry sends the current values.
 
 /** The closed set of field kinds. A field descriptor cannot name an arbitrary component. */
 export type RecordFieldKind =
@@ -36,6 +39,9 @@ export interface ValidationContext<K extends string> {
     changed: boolean;
     /** The value when the editor opened. */
     opened: string;
+    /** The value a change is measured from: the opening value, unless the draft was given a separate `baseline`
+     * (a new record's defaults are not its baseline). Item limits exempt only items already in it. */
+    baseline: string;
     /** The whole draft, after trimming, for rules that span fields. */
     draft: Readonly<Record<K, string>>;
 }
@@ -78,6 +84,15 @@ export interface RecordField<K extends string> {
 
 export type RecordValues<K extends string> = Record<K, string>;
 
+export interface RecordDraftOptions<K extends string> {
+    /**
+     * The values a change is measured from, when they are not the opening values. A new record opens with defaults
+     * (a prefilled title) but has no saved values: pass `baseline: {}`, and the defaults are validated as changes
+     * and returned in the patch. Default: the opening values. Cancel still returns to the opening values.
+     */
+    baseline?: Partial<RecordValues<K>>;
+}
+
 export type RecordDraftResult<K extends string> =
     | { kind: "invalid"; first: K; errors: Partial<Record<K, string>> }
     | {
@@ -103,6 +118,8 @@ export interface ConfirmOptions<K extends string> {
 export interface RecordDraft<K extends string> {
     readonly fields: readonly RecordField<K>[];
     readonly opened: Readonly<RecordValues<K>>;
+    /** What changes are measured from: `options.baseline`, or the opening values. */
+    readonly baseline: Readonly<RecordValues<K>>;
     readonly draft: Readonly<RecordValues<K>>;
     readonly errors: Readonly<Partial<Record<K, string>>>;
     readonly changed: readonly K[];
@@ -112,8 +129,17 @@ export interface RecordDraft<K extends string> {
     confirm(options?: ConfirmOptions<K>): RecordDraftResult<K>;
     /** Discards this draft (only this one). */
     cancel(): { kind: "cancel" };
-    /** Starts again from new opening values, as "Add and start another" does; clears the errors. */
-    reset(values: Partial<RecordValues<K>>): void;
+    /**
+     * Starts again from new opening values, as "Add and start another" does; clears the errors. The baseline is
+     * `options.baseline` or the new values, as for createRecordDraft.
+     */
+    reset(values: Partial<RecordValues<K>>, options?: RecordDraftOptions<K>): void;
+    /**
+     * Shows errors the caller got back from a refused write (a server's field errors), keeping the draft as it is so
+     * a retry sends the current values. Returns the first field in field order, for focus, or undefined for none.
+     * Throws on a key that is not a field: an error the person cannot see or fix is a defect.
+     */
+    reject(errors: Partial<Record<K, string>>): K | undefined;
     /** The current state, a new object after every change, for useSyncExternalStore-style bindings. */
     snapshot(): RecordDraftSnapshot<K>;
     /** Called after every change; returns the function that unsubscribes. */
@@ -162,6 +188,7 @@ function validatorsOf<K extends string>(field: RecordField<K>): readonly Validat
 export function createRecordDraft<K extends string>(
     fields: readonly RecordField<K>[],
     values: Partial<RecordValues<K>>,
+    options: RecordDraftOptions<K> = {},
 ): RecordDraft<K> {
     const keys = new Set<string>();
     for (const field of fields) {
@@ -176,6 +203,7 @@ export function createRecordDraft<K extends string>(
         ) as RecordValues<K>;
 
     let opened = Object.freeze(capture(values));
+    let baseline = Object.freeze(capture(options.baseline ?? values));
     let draft = capture(values);
     let errors: Partial<Record<K, string>> = {};
     const listeners = new Set<() => void>();
@@ -183,7 +211,7 @@ export function createRecordDraft<K extends string>(
     const normalised = (field: RecordField<K>, value: string) =>
         trims(field) ? value.trim() : value;
     const isChanged = (field: RecordField<K>, value: string) =>
-        !equalsFor(field)(normalised(field, value), normalised(field, opened[field.key]));
+        !equalsFor(field)(normalised(field, value), normalised(field, baseline[field.key]));
     const changedKeys = () =>
         fields.filter((field) => isChanged(field, draft[field.key])).map((field) => field.key);
 
@@ -206,6 +234,9 @@ export function createRecordDraft<K extends string>(
         fields,
         get opened() {
             return opened;
+        },
+        get baseline() {
+            return baseline;
         },
         get draft() {
             return current.draft;
@@ -244,6 +275,7 @@ export function createRecordDraft<K extends string>(
                         key: field.key,
                         changed: isChanged(field, value),
                         opened: opened[field.key],
+                        baseline: baseline[field.key],
                         draft: trimmed,
                     };
                     for (const validator of validatorsOf(field)) {
@@ -264,7 +296,7 @@ export function createRecordDraft<K extends string>(
             for (const field of fields) {
                 if (!isChanged(field, trimmed[field.key])) continue;
                 patch[field.key] = trimmed[field.key];
-                base[field.key] = opened[field.key];
+                base[field.key] = baseline[field.key];
             }
             return { kind: "done", patch, base };
         },
@@ -274,11 +306,26 @@ export function createRecordDraft<K extends string>(
             publish();
             return { kind: "cancel" };
         },
-        reset(values) {
+        reset(values, resetOptions = {}) {
             opened = Object.freeze(capture(values));
+            baseline = Object.freeze(capture(resetOptions.baseline ?? values));
             draft = capture(values);
             errors = {};
             publish();
+        },
+        reject(refused) {
+            for (const key of Object.keys(refused))
+                if (!byKey.has(key as K))
+                    throw new Error(
+                        `createRecordDraft: reject names "${key}", which is not a field`,
+                    );
+            errors = Object.fromEntries(
+                fields
+                    .filter((field) => refused[field.key] !== undefined)
+                    .map((field) => [field.key, refused[field.key]]),
+            ) as Partial<Record<K, string>>;
+            publish();
+            return fields.find((field) => errors[field.key] !== undefined)?.key;
         },
         snapshot() {
             return current;
@@ -324,11 +371,20 @@ export function maxCodePoints<K extends string>(limit: number, message: string):
     return (value, { changed }) => (changed && [...value].length > limit ? message : undefined);
 }
 
-/** Each item of a `set` or `list` that is new since opening has at most `limit` code points. */
-export function maxItemCodePoints<K extends string>(limit: number, message: string): Validator<K> {
-    return (value, { opened }) => {
-        const before = new Set(itemsOf(opened));
-        return itemsOf(value).some((item) => !before.has(item) && [...item].length > limit)
+/**
+ * Each item of a `set` or `list` that is new since the baseline has at most `limit` code points. `parse` splits a
+ * value into items (default `itemsOf`, one per line), for items kept another way, such as comma-separated; the same
+ * parser finds the items the baseline already had, which are exempt.
+ */
+export function maxItemCodePoints<K extends string>(
+    limit: number,
+    message: string,
+    options: { parse?: (value: string) => readonly string[] } = {},
+): Validator<K> {
+    const parse = options.parse ?? itemsOf;
+    return (value, { baseline }) => {
+        const before = new Set(parse(baseline));
+        return parse(value).some((item) => !before.has(item) && [...item].length > limit)
             ? message
             : undefined;
     };

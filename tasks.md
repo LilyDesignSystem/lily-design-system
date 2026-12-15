@@ -4475,9 +4475,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       between them and to none, the old theme kept during a single-stylesheet switch, consumer CSS still winning; 12
       runs in three engines pass, and the old themes fail the two order tests. The theme-picker troubleshooting pages
       and the helpers' `theme-principles.md`, which showed the old block, are corrected.
-- [ ] P85-T2 The shared record draft [6, 7, 14]: `createRecordDraft(fields, values, { baseline })`; `maxItemCodePoints`
-      with `{ parse }`; `draft.reject(errors)` for a refused write, returning the first error in field order. Verify in
-      `shared/record-draft.test.ts`, synced to every port.
+- [x] P85-T2 The shared record draft [6, 7, 14] (2026-12-15): `createRecordDraft(fields, values, { baseline })` and
+      `reset(values, { baseline })` measure changes, the patch and its `base` from the baseline (Cancel still returns to
+      `values`), and validators see `context.baseline`; `maxItemCodePoints(limit, message, { parse })`; `draft.reject(errors)`
+      shows a refused write's errors, keeps the draft and returns the first error in field order, and throws on a key
+      that is not a field. Six tests in `shared/record-draft.test.ts`, synced to all six record-editor packages (all pass,
+      all type-check); seven bite checks each fail a test. Each package's guide and changelog say how to use them.
 - [ ] P85-T3 Svelte record editor [1, 2, 3, 4, 5, 14, 15]: `record-editor-fields` wrapper; `confirm(intent)` and
       `intent` in the result, Enter the primary; `errorPrefix`; option `lang`; an `adjacent` slot; `ownLabel` custom
       fields; attribute values that are functions, read on focus; focus on a rejected field. Verify with Vitest and
@@ -4500,5 +4503,6 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
       editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
       tooltips in a scrolling sidebar.
-- [ ] P85-T13 Waiting for the maintainer [8, 11]: publish `svelte-record-editor` through `publish.yml` and add a
-      clean-install check; decide whether `Badge` stops being a live region by default.
+- [ ] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
+      and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
+      catalogs.

@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## 0.1.0 — Unreleased
 
+- `createRecordDraft(fields, values, { baseline })`, `reset(values, { baseline })`, `context.baseline`, `maxItemCodePoints(…, { parse })` and `draft.reject(errors)` (P85-T2, from the Roadmaps integration).
 - First version, a React port of `@lilydesignsystem/svelte-record-editor` (tasks.md P84-T2): `createRecordDraft`,
   the same framework-free draft (from `shared/`); `RecordEditor`, the form of fields; `RecordEditorDialog`, a modal
   dialog, centred or as a side panel, that requests closing with a reason and returns focus. No data source access.

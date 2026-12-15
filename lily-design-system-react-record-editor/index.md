@@ -121,6 +121,19 @@ A closed set. A field descriptor cannot name an arbitrary component or write a d
 field; `base` has their opening values, for conflict review. An unchanged edit has an empty patch: stage nothing.
 An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus is already on `first`.
 
+## New records, item parsing and refused writes
+
+- **A new record's defaults are not its baseline.** `createRecordDraft(fields, defaults, { baseline: {} })`
+  measures changes from `{}`, so a prefilled title is validated and returned in the patch; Cancel still returns to
+  the defaults. An existing record leaves `baseline` out: changes are measured from its opening values, and an
+  untouched legacy value over a limit still allows unrelated edits. `reset(values, { baseline })` does the same for
+  "Add and start another". Validators see `context.baseline`.
+- **Items kept another way.** `maxItemCodePoints(limit, message, { parse })` splits values with your parser (for
+  comma-separated tags); items already in the baseline stay exempt.
+- **A refused write.** `draft.reject(errors)` shows the field errors a server sent back, keeps every typed value so a
+  retry sends the current values, and returns the first field in field order to focus. A key that is not a field
+  throws.
+
 ## Validators
 
 `required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
