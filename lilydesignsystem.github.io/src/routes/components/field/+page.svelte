@@ -86,7 +86,7 @@
       <li><code>&lt;label for=&#123;fieldId&#125;&gt;</code> -- links the visible label to the input element</li>
       <li><code>aria-describedby</code> on the control -- the description and the error shown, passed to the control by the component (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>)</li>
       <li><code>aria-hidden="true"</code> -- on the required asterisk, prevents screen readers from reading the decorative indicator</li>
-      <li><code>data-required</code> -- data attribute on the wrapper for consumer CSS styling</li>
+      <li><code>data-required</code>, <code>data-invalid</code> -- data attributes on the wrapper for consumer CSS styling</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -96,7 +96,10 @@
     <ul>
       <li><code>label</code>: string (required) -- visible label text</li>
       <li><code>description</code>: string (default: undefined) -- helper text displayed below the label</li>
-      <li><code>error</code>: string (default: undefined) -- error message displayed below the input</li>
+      <li><code>error</code>: string (default: undefined) -- error message, after the control unless <code>errorPosition</code> is "before"</li>
+      <li><code>errorPrefix</code>: string (default: undefined) -- words read before the error, in the consumer's language</li>
+      <li><code>errorPosition</code>: "before" | "after" (default: "after") -- where the error sits</li>
+      <li><code>describedBy</code>: string (default: undefined) -- more ids that describe the control, read after the description and the error</li>
       <li><code>required</code>: boolean (default: false) -- whether the field is required, adds a visual asterisk</li>
       <li><code>inputId</code>: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted</li>
       <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it <code>&#123; id, describedBy, invalid &#125;</code> to spread onto the control</li>

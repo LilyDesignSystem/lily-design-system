@@ -31,5 +31,13 @@
   "nunjucks:combobox:data-results": "A state the static markup does not show: the result count exists only once the consumer's script has filtered the options, and that script sets data-results on the combobox-status region",
   "nunjucks:currency-input:data-amount-invalid": "The markup-only ports render the input and do not read the typed text; the consumer's script reads it (readAmount in shared/amount-text.ts) and sets the attribute (tasks.md P54-T2).",
   "nunjucks:file-upload:data-drag-over": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
-  "nunjucks:file-upload:data-drop-zone": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute"
+  "nunjucks:file-upload:data-drop-zone": "A state the static markup does not show: a drop zone needs the consumer's script to read the dropped files, and that script sets the attribute",
+  "html:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "react:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "solid:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "vue:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "web-components:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "alpine:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "angular:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "blazor:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3"
 }

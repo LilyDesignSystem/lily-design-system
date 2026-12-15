@@ -12,7 +12,7 @@
     "`<label for={fieldId}>` -- links the visible label to the input element",
     "`aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)",
     "`aria-hidden=\"true\"` -- on the required asterisk, prevents screen readers from reading the decorative indicator",
-    "`data-required` -- data attribute on the wrapper for consumer CSS styling"
+    "`data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling"
   ],
   "keyboard": [
     "No keyboard interactions — this is a passive element"
@@ -20,7 +20,10 @@
   "props": [
     "`label`: string (required) -- visible label text",
     "`description`: string (default: undefined) -- helper text displayed below the label",
-    "`error`: string (default: undefined) -- error message displayed below the input",
+    "`error`: string (default: undefined) -- error message, after the control unless `errorPosition` is \"before\"",
+    "`errorPrefix`: string (default: undefined) -- words read before the error, in the consumer's language",
+    "`errorPosition`: \"before\" | \"after\" (default: \"after\") -- where the error sits",
+    "`describedBy`: string (default: undefined) -- more ids that describe the control, read after the description and the error",
     "`required`: boolean (default: false) -- whether the field is required, adds a visual asterisk",
     "`inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted",
     "`children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control"

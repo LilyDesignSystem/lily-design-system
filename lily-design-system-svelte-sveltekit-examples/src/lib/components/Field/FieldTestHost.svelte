@@ -1,14 +1,30 @@
 <script lang="ts">
-    // Test host: a control that takes the ids Field passes to its children (P86-T3).
+    // Test host: a control that takes the ids Field passes to its children (P86-T3, P86-T10).
     import Field from "./Field.svelte";
-    let { description = undefined, error = undefined }: { description?: string; error?: string } =
-        $props();
+    let {
+        label,
+        description = undefined,
+        error = undefined,
+        errorPrefix = undefined,
+        errorPosition = undefined,
+        describedBy = undefined,
+    }: {
+        label: string;
+        description?: string;
+        error?: string;
+        errorPrefix?: string;
+        errorPosition?: "before" | "after";
+        describedBy?: string;
+    } = $props();
 </script>
 
 <Field
-    label="Email"
+    {label}
     {description}
     {error}
+    {errorPrefix}
+    {errorPosition}
+    {describedBy}
 >
     {#snippet children(f)}
         <input

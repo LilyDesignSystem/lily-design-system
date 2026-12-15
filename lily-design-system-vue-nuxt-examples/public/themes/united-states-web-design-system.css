@@ -3382,7 +3382,7 @@
     }
     /* Screen-reader-only — visually hidden but available to AT. The
        classic clip-rect pattern (works in every screen reader). */
-    :where(.screen-reader-span, .middle-truncation-full) {
+    :where(.screen-reader-span, .middle-truncation-full, .field-error-prefix) {
         position: absolute;
         width: 1px;
         height: 1px;

@@ -5,6 +5,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 anything that can change how an existing page lays out. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
+## Unreleased
+
+- **Added:** every theme hides `.field-error-prefix` visually, as it does `.screen-reader-span`: `Field`'s error prefix is read, not shown (P86-T10).
+
 ## 0.13.0 — 2026-12-14
 
 - **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system.css`, "NHS Wales DHCW Light": the DHCW Design System (dhcw-design-system 1.8.0) token for token, with warning #FFEB3B on #FFF9C4, focus text #212B32, info #004281, primary hover #32598A, and Roboto. DHCW's placeholder dark palette is not adopted.

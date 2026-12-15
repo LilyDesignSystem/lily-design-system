@@ -4646,6 +4646,26 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       test. Pickers' tooltips in the normal flow moved the button from under the pointer: every Svelte picker's styling
       docs say to position the root and take the tooltip and the popup out of the flow (the themes already do).
 
+- [ ] P86-T10 Field for bilingual forms (Roadmaps review, 2026-12-15): `errorPrefix` in a visually hidden
+      `field-error-prefix` span; `errorPosition` before or after the control; `field-label`, `field-description`,
+      `field-error` hooks and `data-invalid`; `describedBy` for ids from outside the field (a character counter). Svelte
+      done 2026-12-15 with tests for the review's checks: label, hint and error read together; a language switch keeps
+      the ids; a corrected error leaves no reference; several invalid fields make no live region; repeated fields get
+      unique ids. All 67 themes hide the prefix. Focus to the first invalid control stays the `error-summary`'s job;
+      the DHCW visual hierarchy is a theme check in the app. Other catalogs follow, with P86-T3. The review's fifth
+      request, one accessible-field implementation shared by Field and RecordEditor, is part of P87-T1.
+
+- [ ] P86-T11 Localisation contract (Roadmaps review, 2026-12-15), keeping Lily free of any translation engine: (A) an
+      optional `LocaleProvider` that gives components the consumer's `locale` and messages through context, with a
+      prop on the component always winning; (B) one shared vocabulary of recurring component messages (Field error,
+      required, optional; CharacterCounter remaining and over the limit; Dialog close; Pagination; DatePicker; DataGrid;
+      RecordEditor; TimeoutDialog; FileUpload); (C) language packs per locale; (D) worked examples with Paraglide JS,
+      Sveltia I18n, i18next and a plain TypeScript dictionary. Much of (B) and (C) exists: `shared/label-packs/` (64
+      locales, `cy` included; 63 unreviewed drafts) and the `*-locale-translations` packages already feed the grids
+      and the pickers (`pickerBarLabels(pack)`). Start by extending those packs to the components in (B), rather than
+      a new `svelte-locales` package. Decide (A) against AGENTS/internationalization.md: a provider stays the
+      consumer's choice, so components still ship no default text. Before 1.0 if it changes a prop name (P87-T5).
+
 Clinical safety (DCB0129, DCB0160):
 
 - [ ] P86-T8 Pre-hydration conflict (HC-C17, spec/healthcare-ui/requirements.md): AllergyRecordList and
@@ -4664,6 +4684,8 @@ Breaking work, before 1.0:
 
 - [ ] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
       validators, `fieldId` and an error summary. Its 1.0 API is whatever ships here.
+      Also (P86-T10): RecordEditor's fields and Field share one implementation of the label, hint, error prefix,
+      error position and ids, so the two never drift.
 - [x] P87-T2 Typed rest props: `svelte/elements` attribute types (`HTMLButtonAttributes` and the like) instead of
       `[key: string]: unknown` on every svelte-headless component (P86-T7).
       Done 2026-12-15: 487 components; `Omit<SvelteHTMLElements["tag"], own names>` on the element that receives the rest props (`HTMLAttributes<HTMLElement>` for Listbox's `as`, anchor and button attributes for CallToAction). svelte-check: 0 errors in svelte-headless and the examples app, after fixing what it found (13 stories, two `tabindex="-1"`). `bin/new-component` writes the same shape.

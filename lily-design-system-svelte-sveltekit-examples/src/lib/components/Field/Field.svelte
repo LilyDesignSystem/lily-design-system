@@ -65,6 +65,9 @@
         label,
         description = undefined,
         error = undefined,
+        errorPrefix = undefined,
+        errorPosition = "after",
+        describedBy: extraDescribedBy = undefined,
         required = false,
         inputId = undefined,
         children,
@@ -76,6 +79,12 @@
         description?: string;
         /** Error message. */
         error?: string;
+        /** Words read before the error, such as "Error:" or "Gwall:", in their own span (`field-error-prefix`) for the consumer's CSS to hide visually. */
+        errorPrefix?: string;
+        /** Where the error sits: after the control (default) or before it, between the description and the control. */
+        errorPosition?: "before" | "after";
+        /** More ids that describe the control, such as a character counter's or a hint outside the field; read after the description and the error. */
+        describedBy?: string;
         /** Whether the field is required. */
         required?: boolean;
         /** ID of the input to link the label to. */
@@ -84,7 +93,15 @@
         children: Snippet<[{ id: string; describedBy: string | undefined; invalid: boolean }]>;
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "description" | "error" | "required" | "inputId" | "children"
+        | "label"
+        | "description"
+        | "error"
+        | "errorPrefix"
+        | "errorPosition"
+        | "describedBy"
+        | "required"
+        | "inputId"
+        | "children"
     > = $props();
 
     const uid = $props.id();
@@ -93,26 +110,45 @@
     let descId = $derived(`${fieldId}-desc`);
     let errorId = $derived(`${fieldId}-error`);
     let describedBy = $derived(
-        [description ? descId : undefined, error ? errorId : undefined].filter(Boolean).join(" ") ||
-            undefined,
+        [description ? descId : undefined, error ? errorId : undefined, extraDescribedBy]
+            .filter(Boolean)
+            .join(" ") || undefined,
     );
 </script>
+
+{#snippet errorText()}
+    <p
+        class="field-error"
+        id={errorId}
+    >
+        {#if errorPrefix}<span class="field-error-prefix">{errorPrefix}</span>{" "}{/if}{error}
+    </p>
+{/snippet}
 
 <div
     class={["field", className]}
     data-required={required || undefined}
+    data-invalid={error ? "" : undefined}
     {...restProps}
 >
-    <label for={fieldId}
+    <label
+        class="field-label"
+        for={fieldId}
         >{label}{#if required}<span aria-hidden="true"> *</span>{/if}</label
     >
     {#if description}
-        <p id={descId}>{description}</p>
+        <p
+            class="field-description"
+            id={descId}
+        >
+            {description}
+        </p>
+    {/if}
+    {#if error && errorPosition === "before"}
+        {@render errorText()}
     {/if}
     {@render children?.({ id: fieldId, describedBy, invalid: Boolean(error) })}
-    {#if error}
-        <p id={errorId}>
-            {error}
-        </p>
+    {#if error && errorPosition !== "before"}
+        {@render errorText()}
     {/if}
 </div>
