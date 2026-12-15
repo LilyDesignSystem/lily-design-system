@@ -69,5 +69,13 @@ describe("live and atomic", () => {
             expect(el.getAttribute("aria-live")).toBe("off");
             expect(el.getAttribute("aria-atomic")).toBe("false");
         });
+
+        test(`${name} renders atomic true`, () => {
+            const { container } = render(Component as never, {
+                props: { ...props, ...content, atomic: true },
+            });
+            const el = container.querySelector("[aria-live]")!;
+            expect(el.getAttribute("aria-atomic")).toBe("true");
+        });
     }
 });

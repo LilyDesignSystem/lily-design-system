@@ -25,6 +25,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Alert>(ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Alert>(ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -36,6 +38,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Banner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Banner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -47,6 +51,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<BeachBall>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<BeachBall>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -58,6 +64,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<FileUpload>(ComponentParameter.CreateParameter("Label", "Upload"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<FileUpload>(ComponentParameter.CreateParameter("Label", "Upload"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -69,6 +77,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Loading>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Loading>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -80,6 +90,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<MedicalBanner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<MedicalBanner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -91,6 +103,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<NewsletterSignup>(ComponentParameter.CreateParameter("Label", "Newsletter"), ComponentParameter.CreateParameter("EmailLabel", "Email"), ComponentParameter.CreateParameter("SubmitLabel", "Subscribe"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<NewsletterSignup>(ComponentParameter.CreateParameter("Label", "Newsletter"), ComponentParameter.CreateParameter("EmailLabel", "Email"), ComponentParameter.CreateParameter("SubmitLabel", "Subscribe"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -102,6 +116,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Notification>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Notification>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -113,6 +129,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<ProgressSpinner>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<ProgressSpinner>(ComponentParameter.CreateParameter("Label", "Busy"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -124,6 +142,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Scroller>(ComponentParameter.CreateParameter("Label", "Story"), ComponentParameter.CreateParameter("Background", (RenderFragment)(b => b.AddContent(0, "BG"))), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Scroller>(ComponentParameter.CreateParameter("Label", "Story"), ComponentParameter.CreateParameter("Background", (RenderFragment)(b => b.AddContent(0, "BG"))), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -135,6 +155,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Sonner>(ComponentParameter.CreateParameter("Label", "Notices"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Sonner>(ComponentParameter.CreateParameter("Label", "Notices"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -146,6 +168,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<StreamingText>(ComponentParameter.CreateParameter("Label", "Answer"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<StreamingText>(ComponentParameter.CreateParameter("Label", "Answer"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -157,6 +181,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<SuperBanner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<SuperBanner>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -168,6 +194,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<TimerButton>(ComponentParameter.CreateParameter("Label", "Auto"), ComponentParameter.CreateParameter("Duration", 5), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<TimerButton>(ComponentParameter.CreateParameter("Label", "Auto"), ComponentParameter.CreateParameter("Duration", 5), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -179,6 +207,8 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<Toast>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<Toast>(ComponentParameter.CreateParameter("Label", "Notice"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 
     [Fact]
@@ -190,5 +220,7 @@ public class LiveRegionPropsTests : TestContext
         var set = Render<ValidationList>(ComponentParameter.CreateParameter("Label", "Rules"), ComponentParameter.CreateParameter("Live", "off"), ComponentParameter.CreateParameter("Atomic", false));
         Assert.Equal("off", set.GetAttribute("aria-live"));
         Assert.Equal("false", set.GetAttribute("aria-atomic"));
+        var whole = Render<ValidationList>(ComponentParameter.CreateParameter("Label", "Rules"), ComponentParameter.CreateParameter("Atomic", true));
+        Assert.Equal("true", whole.GetAttribute("aria-atomic"));
     }
 }
