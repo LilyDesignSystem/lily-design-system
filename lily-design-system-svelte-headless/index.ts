@@ -154,7 +154,6 @@ export { default as DropdownMenu } from "./components/DropdownMenu/DropdownMenu.
 export { default as DurationView } from "./components/DurationView/DurationView.svelte";
 export { default as EarlyWarningScoreView } from "./components/EarlyWarningScoreView/EarlyWarningScoreView.svelte";
 export { default as Editable } from "./components/Editable/Editable.svelte";
-export { default as InlineEditForm } from "./components/InlineEditForm/InlineEditForm.svelte";
 export { default as EmailInput } from "./components/EmailInput/EmailInput.svelte";
 export { default as EmailLink } from "./components/EmailLink/EmailLink.svelte";
 export { default as Emoji } from "./components/Emoji/Emoji.svelte";
@@ -237,6 +236,7 @@ export { default as ImmunizationRecordList } from "./components/ImmunizationReco
 export { default as ImmunizationRecordListItem } from "./components/ImmunizationRecordListItem/ImmunizationRecordListItem.svelte";
 export { default as InfoState } from "./components/InfoState/InfoState.svelte";
 export { default as InformationCallout } from "./components/InformationCallout/InformationCallout.svelte";
+export { default as InlineEditForm } from "./components/InlineEditForm/InlineEditForm.svelte";
 export { default as Input } from "./components/Input/Input.svelte";
 export { default as InputGroup } from "./components/InputGroup/InputGroup.svelte";
 export { default as InputWithMask } from "./components/InputWithMask/InputWithMask.svelte";
