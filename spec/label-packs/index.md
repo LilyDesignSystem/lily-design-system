@@ -191,3 +191,25 @@ experiences a product through its writing. See [lessons/smashing-magazine-design
 [`shared/label-pack.ts`](../../shared/label-pack.ts) · [`shared/label-pack-nunjucks.ts`](../../shared/label-pack-nunjucks.ts) ·
 [`shared/label-packs/`](../../shared/label-packs/index.md) · [`bin/check-label-packs`](../../bin/check-label-packs) ·
 [`LabelPacks.cs`](../../lily-design-system-blazor-data-grid/LabelPacks.cs)
+
+## Plurals (added 2026-12-15, tasks.md P87-T13)
+
+A message that takes a count may hold CLDR plural forms in place of one string:
+
+```json
+"cardCount": { "one": "{count} card", "other": "{count} cards" }
+```
+
+`labelsFor` chooses the form with `Intl.PluralRules` for the pack's `locale`: an exact `=0`, `=1`, … first, then the
+language's category (`zero`, `one`, `two`, `few`, `many`, `other`), then `other`. The `count` argument chooses, or the
+message's only numeric argument; with neither, `other` is used. The helper receives finished text and holds no plural logic,
+as [AGENTS/internationalization.md](../../AGENTS/internationalization.md) requires. A message with a `@` select (such as
+`sortAnnouncement`) is not a plural, and a plain string such as `"Cards: {count}"` stays valid.
+
+`bin/check-label-packs` reads a plural value as one message: `other` is required, every category the pack's language uses
+must have its form (Welsh needs all six), and the placeholders of all the forms together must match English. A form may
+leave `{count}` out ("One card").
+
+Status: the loader in `shared/label-pack.ts` (Svelte, React, Vue, Angular, HTML, Web Components) reads plural forms. The
+Blazor `LabelPack` (.NET has no CLDR plural rules) and the Nunjucks macros do not yet, so the shared packs hold none, and
+`bin/check-label-packs` fails a pack that does. An app may still pass plural forms in a pack of its own to `labelsFor`.

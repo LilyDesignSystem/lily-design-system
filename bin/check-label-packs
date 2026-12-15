@@ -18,17 +18,27 @@ const path = require("path");
 const dir = path.join(__dirname, "..", "shared", "label-packs");
 const SECTIONS = ["common", "data-grid", "kanban-board", "calendar", "gantt-chart", "filter", "text-size", "date-time-now-input", "pickers"];
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+// Plural forms (tasks.md P87-T13): an object whose keys are all CLDR categories or exact =N, with `other`, is one message.
+const PLURAL = new Set(["zero", "one", "two", "few", "many", "other"]);
+const isPlural = (v) =>
+  v && typeof v === "object" && !Array.isArray(v) && "other" in v && Object.keys(v).every((k) => PLURAL.has(k) || /^=\d+$/.test(k));
 const leaves = (pack) => {
   const out = new Map();
   for (const s of SECTIONS) {
     for (const [k, v] of Object.entries(pack[s] ?? {})) {
       if (typeof v === "string") out.set(`${s}.${k}`, v);
+      else if (isPlural(v)) out.set(`${s}.${k}`, v);
       else for (const [sub, t] of Object.entries(v)) out.set(`${s}.${k}.${sub}`, t);
     }
   }
   return out;
 };
-const names = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
+// The placeholders of a message: of a string, or of all its plural forms together (a form may leave {count} out: "One card").
+const names = (s) =>
+  [...new Set((typeof s === "string" ? [s] : Object.values(s)).flatMap((t) => [...String(t).matchAll(/\{(\w+)\}/g)].map((m) => m[1])))]
+    .sort()
+    .join(",");
+const isEmpty = (t) => (typeof t === "string" ? t.trim() === "" : Object.values(t).some((f) => typeof f !== "string" || f.trim() === ""));
 
 const errors = [];
 const packs = {};
@@ -57,7 +67,15 @@ else {
     for (const k of base.keys()) if (!mine.has(k)) errors.push(`${locale}: missing ${k}`);
     for (const [k, t] of mine) {
       if (!base.has(k)) errors.push(`${locale}: unknown key ${k}`);
-      else if (t.trim() === "") errors.push(`${locale}: empty ${k}`);
+      else if (isEmpty(t)) errors.push(`${locale}: empty ${k}`);
+      else if (typeof t !== "string") {
+        // The Blazor loader and the Nunjucks macros cannot choose a plural form yet, so the shared packs hold none (P87-T13).
+        errors.push(`${locale}: ${k} has plural forms, which the Blazor and Nunjucks loaders cannot read yet (tasks.md P87-T13)`);
+        // Every plural category the language uses must have its form, or a count would fall back to `other` and read wrongly.
+        const needed = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+        for (const c of needed) if (!(c in t)) errors.push(`${locale}: ${k} has plural forms but none for "${c}"`);
+        if (names(t) !== names(base.get(k))) errors.push(`${locale}: ${k} has placeholders {${names(t)}}, English has {${names(base.get(k))}}`);
+      }
       else if (names(t) !== names(base.get(k))) errors.push(`${locale}: ${k} has placeholders {${names(t)}}, English has {${names(base.get(k))}}`);
     }
   }

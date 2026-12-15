@@ -11,6 +11,11 @@
  *   "@direction"      selects among the pack value's keys by the argument: the value is an object
  *                     (`{"ascending": "...", "descending": "..."}`) instead of a string
  *   "format"          is shown upper-cased (`xlsx` -> `XLSX`)
+ * Plurals (tasks.md P87-T13): on a message with no "@" select, the pack value may be an object of CLDR plural forms
+ * (`{"one": "{count} card", "other": "{count} cards"}`, any of zero, one, two, few, many, other, and exact `=0`, `=1`, …).
+ * The `count` argument (or the message's only numeric argument) chooses the form with `Intl.PluralRules` for the pack's
+ * locale, so the helper still receives finished text and holds no plural logic. `other` is required; a plain string
+ * (the plural-neutral "Cards: {count}") stays valid.
  * A string label is just a string. Labels that depend on how the locale writes dates (weekday names, period titles,
  * day names, column labels, the date-time-picker labels) are not in a pack: build them with `Intl` and pass them yourself.
  *
@@ -232,8 +237,51 @@ export function fillTemplate(template: string, values: Record<string, string>): 
     );
 }
 
-function build(template: LabelTemplate, params: string[]): (...args: unknown[]) => string {
+/** The CLDR plural categories a plural form may be keyed by, besides an exact `=N`. */
+export const PLURAL_CATEGORIES = ["zero", "one", "two", "few", "many", "other"] as const;
+
+/** Is this pack value an object of plural forms (every key a CLDR category or `=N`, with `other`)? */
+export function isPluralForms(value: unknown): value is Record<string, string> {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const keys = Object.keys(value);
+    return (
+        keys.includes("other") &&
+        keys.every((k) => (PLURAL_CATEGORIES as readonly string[]).includes(k) || /^=\d+$/.test(k))
+    );
+}
+
+/** Choose a plural form: an exact `=N` first, then the locale's CLDR category, then `other`. */
+export function choosePlural(
+    forms: Record<string, string>,
+    count: number,
+    rules: Intl.PluralRules,
+): string {
+    return forms[`=${count}`] ?? forms[rules.select(count)] ?? forms.other;
+}
+
+function build(
+    template: LabelTemplate,
+    params: string[],
+    locale?: string,
+): (...args: unknown[]) => string {
+    // A plural message (no "@" select, an object of CLDR forms) is chosen by its `count` argument, or its only numeric one.
+    const plural =
+        !params.some((p) => p.split("|").some((q) => q.startsWith("@"))) && isPluralForms(template);
+    const rules = plural ? new Intl.PluralRules(locale) : undefined;
     return (...args: unknown[]) => {
+        if (plural && rules) {
+            const at = params.indexOf("count");
+            const numeric = args.filter((a) => typeof a === "number");
+            const n =
+                at >= 0 && typeof args[at] === "number"
+                    ? (args[at] as number)
+                    : numeric.length === 1
+                      ? (numeric[0] as number)
+                      : NaN;
+            const forms = template as Record<string, string>;
+            const chosenForm = Number.isFinite(n) ? choosePlural(forms, n, rules) : forms.other;
+            return build(chosenForm, params)(...args);
+        }
         const values: Record<string, string> = {};
         let chosen: string | undefined = typeof template === "string" ? template : undefined;
         params.forEach((spec, i) => {
@@ -278,7 +326,7 @@ export function labelsFor(helper: LabelHelper, pack: LabelPack): Record<string, 
             const names = value as Record<string, string>;
             out.operatorName = (operator: string) => names[operator] ?? "";
         } else if (OBJECT_LABELS.has(key)) out[key] = value;
-        else if (key in spec) out[key] = build(value as LabelTemplate, spec[key]);
+        else if (key in spec) out[key] = build(value as LabelTemplate, spec[key], pack.locale);
         else if (typeof value === "string") out[key] = value;
     }
     return out;
