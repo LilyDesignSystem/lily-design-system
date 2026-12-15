@@ -444,6 +444,11 @@ def parse_color(value: str, tokens: dict, depth: int = 0):
     m = re.fullmatch(r"var\(\s*(--[a-z0-9-]+)\s*\)", v)
     if m:
         return parse_color(tokens.get(m.group(1), ""), tokens, depth + 1)
+    # var(--name, fallback): the token when the theme sets it, else the fallback (tasks.md P85-T23).
+    m = re.fullmatch(r"var\(\s*(--[a-z0-9-]+)\s*,\s*(.+)\)", v, re.S)
+    if m:
+        own = tokens.get(m.group(1))
+        return parse_color(own if own else m.group(2), tokens, depth + 1)
     m = re.fullmatch(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", v)
     if m:
         h = m.group(1)
@@ -980,6 +985,15 @@ def main() -> int:
         # 25. no pseudo-element inside :where(): the item never matches
         for m in re.finditer(r":where\(([^()]*::[^()]*)\)", css):
             errors.append(f"{base}: `{' '.join(m.group(0).split())[:80]}` puts a pseudo-element inside :where(), which never matches; write :where(.x)::pseudo")
+
+        # 26. a class suffix matches a class token, not the end of the attribute (tasks.md P85-T23): [class$="-input"] misses
+        # class="search-input layout" and a component's class="search-input " (an empty class prop), so pair it with
+        # [class*="-input "] in :is()
+        for m in re.finditer(r'\[class\$="([^"]+)"\]', css):
+            pair = f'[class*="{m.group(1)} "]'
+            if not css[m.end():m.end() + len(pair) + 4].lstrip(", ").startswith(pair):
+                errors.append(f'{base}: [class$="{m.group(1)}"] misses a class list; write :is([class$="{m.group(1)}"], {pair})')
+                break
 
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:

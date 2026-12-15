@@ -284,12 +284,12 @@
        restyle every focus state at once by overriding `--lily-focus-ring`
        (or this rule) rather than chasing 100+ component selectors. */
     :where(
-        [class$="-input"],
-        [class$="-button"],
-        [class$="-link"],
-        [class$="-list-item"],
-        [class$="-option"],
-        [class$="-picker-button"],
+        :is([class$="-input"], [class*="-input "]),
+        :is([class$="-button"], [class*="-button "]),
+        :is([class$="-link"], [class*="-link "]),
+        :is([class$="-list-item"], [class*="-list-item "]),
+        :is([class$="-option"], [class*="-option "]),
+        :is([class$="-picker-button"], [class*="-picker-button "]),
         .button,
         .input,
         .select,
@@ -313,11 +313,11 @@
      * --------------------------------------------------------------------------
      * Every Lily class ending in `-input` (textual, date, picker, range, file,
      * national-identifier, etc.) shares the same baseline styling. The
-     * `[class$="-input"]` attribute selector catches single-class usage
+     * `:is([class$="-input"], [class*="-input "])` attribute selector catches single-class usage
      * (`class="email-input"`); consumers needing multi-class composition can
      * override with higher-specificity rules in their own stylesheet.
      *
-     * The `:not([class$="-with-mask-input"])` exclusion exists because the
+     * The `:not(:is([class$="-with-mask-input"], [class*="-with-mask-input "]))` exclusion exists because the
      * masked-input variant carries its own typography (monospaced + letter
      * spacing) and we don't want the generic baseline overriding it.
      * Hidden inputs (`type="hidden"`) are also excluded — they must not be
@@ -326,7 +326,7 @@
 
     /* Baseline visual treatment for every textual input. */
     :where(
-        [class$="-input"]:not([class$="-with-mask-input"]):not([type="hidden"]),
+        :is([class$="-input"], [class*="-input "]):not(:is([class$="-with-mask-input"], [class*="-with-mask-input "])):not([type="hidden"]),
         .input
     ) {
         appearance: none; /* drop UA native chrome (Safari especially) */
@@ -353,15 +353,15 @@
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
     @media (hover: hover) {
-        :where([class$="-input"], .input):hover:not(:disabled) {
+        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled) {
             border-color: var(--color-primary);
         }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
        the control reads as inactive without losing its layout footprint. */
-    :where([class$="-input"], .input):disabled,
-    :where([class$="-input"], .input)[aria-disabled="true"] {
+    :where(:is([class$="-input"], [class*="-input "]), .input):disabled,
+    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-disabled="true"] {
         color: var(--lily-text-muted);
         background-color: var(--lily-surface-alt);
         cursor: not-allowed;
@@ -372,15 +372,15 @@
        state that matches only after the user has interacted, so a required
        field is not styled invalid on load. Pairing a colour change with the
        ARIA state keeps WCAG 1.4.1 (no colour-only meaning) honest. */
-    :where([class$="-input"], .input)[aria-invalid="true"],
-    :where([class$="-input"], .input):user-invalid {
+    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-invalid="true"],
+    :where(:is([class$="-input"], [class*="-input "]), .input):user-invalid {
         border-color: var(--color-error);
     }
 
     /* Placeholder — match the muted text token. `opacity: 1` overrides Firefox's
        legacy default placeholder opacity, which would otherwise compound on
        our already-muted colour. */
-    :where([class$="-input"], .input)::placeholder {
+    :where(:is([class$="-input"], [class*="-input "]), .input)::placeholder {
         color: var(--lily-text-muted);
         opacity: 1;
     }
@@ -575,7 +575,7 @@
      * ====================================================================== */
 
     :where(
-        [class$="-view"]:not(.theme-view):not(
+        :is([class$="-view"], [class*="-view "]):not(.theme-view):not(
                 .split-view
             )
     ) {
@@ -620,7 +620,7 @@
         --lily-button-border-radius: var(--lily-radius-md);
     }
 
-    :where(.button, [class$="-button"]:not(.hamburger-menu-button)) {
+    :where(.button, :is([class$="-button"], [class*="-button "]):not(.hamburger-menu-button)) {
         appearance: none;
         display: inline-flex;
         align-items: center;
@@ -647,7 +647,7 @@
 
     /* Hover — shift to the secondary token for a subtle change of state. */
     @media (hover: hover) {
-        :where(.button, [class$="-button"]):hover:not(:disabled):not(
+        :where(.button, :is([class$="-button"], [class*="-button "])):hover:not(:disabled):not(
                 [aria-disabled="true"]
             ) {
             background-color: var(--color-secondary);
@@ -656,14 +656,14 @@
     }
 
     /* Disabled — half opacity, not-allowed cursor. */
-    :where(.button, [class$="-button"]):disabled,
-    :where(.button, [class$="-button"])[aria-disabled="true"] {
+    :where(.button, :is([class$="-button"], [class*="-button "])):disabled,
+    :where(.button, :is([class$="-button"], [class*="-button "]))[aria-disabled="true"] {
         opacity: 0.5;
         cursor: not-allowed;
     }
 
     /* Pressed (toggle/switch active state) — re-use the secondary colour. */
-    :where(.button, [class$="-button"])[aria-pressed="true"] {
+    :where(.button, :is([class$="-button"], [class*="-button "]))[aria-pressed="true"] {
         background-color: var(--color-secondary);
         color: var(--color-secondary-content);
     }
@@ -839,19 +839,19 @@
      * exclusions (`skip-link`, `back-link`) are styled as buttons above.
      * ====================================================================== */
 
-    :where([class$="-link"]:not(.skip-link):not(.back-link)) {
+    :where(:is([class$="-link"], [class*="-link "]):not(.skip-link):not(.back-link)) {
         color: color-mix(in oklab, var(--color-primary) 55%, var(--color-base-content));
         text-decoration: underline;
         text-underline-offset: 0.15em;
     }
     /* Hover — thicker underline for a subtle affordance cue. */
     @media (hover: hover) {
-        :where([class$="-link"]):hover {
+        :where(:is([class$="-link"], [class*="-link "])):hover {
             text-decoration-thickness: 2px;
         }
     }
     /* Visited — secondary token. */
-    :where([class$="-link"]):visited {
+    :where(:is([class$="-link"], [class*="-link "])):visited {
         color: var(--color-secondary);
     }
 
@@ -3044,7 +3044,7 @@
      * control, so it is the only one with a text field beside its trigger
      * and a dialog rather than a listbox. The field itself needs no rules
      * here: `.date-time-picker-input` already matches the generic
-     * [class$="-input"] baseline further up.
+     * :is([class$="-input"], [class*="-input "]) baseline further up.
      * -------------------------------------------------------------------- */
 
     :where(.date-time-picker-field) {
@@ -4126,10 +4126,12 @@
  * (a { color: var(--lily-link) }): the primary mixed toward the body text colour until it reads on the page and on the card
  * surface. bin/check-theme --contrast reports it against both surfaces, and gates it for the light and dark themes. At 20 percent
  * every theme reaches 4.5:1 on both; the colour is then close to the text colour, so a link keeps its underline (WCAG 1.4.1).
+ * A theme with a link colour of its own (the two NHS Wales DHCW themes) sets --lily-theme-link in its token layers; this rule
+ * is unlayered, so it would otherwise replace that colour on every page (tasks.md P85-T23).
  * ========================================================================== */
 
 :where(:root) {
-    --lily-link: color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content));
+    --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
 }
 
 /* ============================================================================
@@ -4936,7 +4938,7 @@
    proportions, so a 300px canvas inside a padded card does not scroll a 320px page sideways (tasks.md P49-T21). */
 :where(.signature-pad-canvas, .video-player-element),
 :where(.picture) > :where(img),
-:where([class$="-chart-graphic"], .heatmap-chart-with-year-of-days-graphic) > :where(svg) {
+:where(:is([class$="-chart-graphic"], [class*="-chart-graphic "]), .heatmap-chart-with-year-of-days-graphic) > :where(svg) {
     max-inline-size: 100%;
     block-size: auto;
 }
@@ -5303,10 +5305,10 @@
  * ========================================================================= */
 
 @media (forced-colors: active) {
-    :where(button, input, select, textarea, summary, [role="button"], [role="option"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], [class$="-button"]) {
+    :where(button, input, select, textarea, summary, [role="button"], [role="option"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], :is([class$="-button"], [class*="-button "])) {
         border: 1px solid ButtonBorder;
     }
-    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], [class$="-button"]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], :is([class$="-button"], [class*="-button "])):focus-visible {
         outline: 3px solid Highlight;
         outline-offset: 2px;
     }
@@ -5326,12 +5328,12 @@
 }
 
 @media (prefers-contrast: more) {
-    :where(button, input, select, textarea, [role="button"], [class$="-button"]) {
+    :where(button, input, select, textarea, [role="button"], :is([class$="-button"], [class*="-button "])) {
         border-width: 2px;
         border-style: solid;
         border-color: currentColor;
     }
-    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], [class$="-button"]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], :is([class$="-button"], [class*="-button "])):focus-visible {
         outline-width: 3px;
         outline-offset: 2px;
     }

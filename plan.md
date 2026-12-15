@@ -814,6 +814,9 @@ reported 37 findings. Each was checked against the code. The work, in order:
 - **A third report (15 December), on Dialog:** a name change closing it, a late close event from a removed dialog,
   focus stolen from a dialog on top (all three defects), a mandatory action that Escape cannot dismiss, a visible
   heading as the name, and staying modal through an exit animation.
+- **A fourth report (15 December), the team's analysis:** two theme defects (suffix selectors that miss a class list,
+  in every theme; the shared link colour replacing DHCW's), the practitioner theme's minimum, visible names for the
+  remaining 35 inputs, button size variables, AlertDialog class hooks, and recipes for Tailwind.
 
 Declined: an editable outline control (one consumer; the hard parts are the consumer's). Waiting for the maintainer:
 publishing `svelte-record-editor`, and making `Badge`'s live region opt-in by default (breaking in ten catalogs).

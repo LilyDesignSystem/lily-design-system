@@ -40,7 +40,7 @@ with or endorsed by them._
 | `nhsw-button-group`                                                                       | [`button-group`](../../../../components/button-group/) |                                                                                                                 |
 | `nhsw-action-link`, `__icon`, `__text`                                                    | [`action-link`](../../../../components/action-link/)   | The arrow icon is your SVG child; `--reverse` becomes `data-tone="on-dark"`. `--navy` and `--red` are your CSS. |
 | `nhsw-back-link`, `--reverse`, `--button`                                                 | [`back-link`](../../../../components/back-link/)       |                                                                                                                 |
-| `nhsw-link`, `__icon`                                                                     | a plain `<a>`                                          | The theme styles every link; there is no link component.                                                        |
+| `nhsw-link`, `__icon`                                                                     | a plain `<a>`                                          | No link component. The theme colours `-link` classes, not a bare `<a>`: add `a { color: var(--lily-link) }`.    |
 
 ## Forms
 

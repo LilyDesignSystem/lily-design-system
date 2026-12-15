@@ -33,8 +33,8 @@
  *     target ~44px (WCAG 2.5.5 target-size guidance) because they are
  *     touched on phones by members of the public, often one-handed.
  *     Practitioner workstations are predominantly mouse + keyboard +
- *     barcode/RFID, so this variant shrinks min-heights to ~28px
- *     (1.75rem) on inputs and buttons. Touch-first practitioner devices
+ *     barcode/RFID, so this variant shrinks min-heights to 28px
+ *     (2rem on its 14px root; 1.75rem was 24.5px, tasks.md P85-T23) on inputs and buttons. Touch-first practitioner devices
  *     (ward iPads, COWs) should stay on the patient-facing Wales theme
  *     or override these tokens.
  *
@@ -719,12 +719,12 @@
        restyle every focus state at once by overriding `--lily-focus-ring`
        (or this rule) rather than chasing 100+ component selectors. */
     :where(
-        [class$="-input"],
-        [class$="-button"],
-        [class$="-link"],
-        [class$="-list-item"],
-        [class$="-option"],
-        [class$="-picker-button"],
+        :is([class$="-input"], [class*="-input "]),
+        :is([class$="-button"], [class*="-button "]),
+        :is([class$="-link"], [class*="-link "]),
+        :is([class$="-list-item"], [class*="-list-item "]),
+        :is([class$="-option"], [class*="-option "]),
+        :is([class$="-picker-button"], [class*="-picker-button "]),
         .button,
         .input,
         .select,
@@ -758,7 +758,7 @@
        Scoped to :not(:active) so the button does not flash yellow during
        the press — DHCW does the same, and it matters because a pointer user
        who click-and-holds should see the pressed state, not the focus one. */
-    :where(.button, [class$="-button"]:not(.hamburger-menu-button)):focus-visible:not(
+    :where(.button, :is([class$="-button"], [class*="-button "]):not(.hamburger-menu-button)):focus-visible:not(
             :active
         ) {
         background-color: var(--lily-focus-ring);
@@ -772,7 +772,7 @@
        was. The bar is drawn with box-shadow rather than a border so it
        does not shift the line box and reflow the paragraph — which on a
        dense grid would mean the whole table jumping a pixel per Tab press. */
-    :where(a, [class$="-link"]):focus-visible {
+    :where(a, :is([class$="-link"], [class*="-link "])):focus-visible {
         outline: none;
         background-color: var(--lily-focus-ring);
         color: var(--lily-focus-text);
@@ -792,9 +792,9 @@
     @media (forced-colors: active) {
         :where(
             .button,
-            [class$="-button"],
+            :is([class$="-button"], [class*="-button "]),
             a,
-            [class$="-link"]
+            :is([class$="-link"], [class*="-link "])
         ):focus-visible {
             outline: 3px solid Highlight;
             outline-offset: 0;
@@ -807,11 +807,11 @@
      * --------------------------------------------------------------------------
      * Every Lily class ending in `-input` (textual, date, picker, range, file,
      * national-identifier, etc.) shares the same baseline styling. The
-     * `[class$="-input"]` attribute selector catches single-class usage
+     * `:is([class$="-input"], [class*="-input "])` attribute selector catches single-class usage
      * (`class="email-input"`); consumers needing multi-class composition can
      * override with higher-specificity rules in their own stylesheet.
      *
-     * The `:not([class$="-with-mask-input"])` exclusion exists because the
+     * The `:not(:is([class$="-with-mask-input"], [class*="-with-mask-input "]))` exclusion exists because the
      * masked-input variant carries its own typography (monospaced + letter
      * spacing) and we don't want the generic baseline overriding it.
      * Hidden inputs (`type="hidden"`) are also excluded — they must not be
@@ -820,19 +820,19 @@
 
     /* Baseline visual treatment for every textual input. Practitioner density:
        min-height drops from the patients theme's 2.5rem (~44px, WCAG 2.5.5
-       target-size guidance for touch) to 1.75rem (~28px), in line with
+       target-size guidance for touch) to 2rem (28px on the 14px root), in line with
        mouse + keyboard workstation conventions. Padding shrinks to ~4px
        vertical / 6px horizontal so multiple inputs fit comfortably on
        one observation chart row. */
     :where(
-        [class$="-input"]:not([class$="-with-mask-input"]):not([type="hidden"]),
+        :is([class$="-input"], [class*="-input "]):not(:is([class$="-with-mask-input"], [class*="-with-mask-input "])):not([type="hidden"]),
         .input
     ) {
         appearance: none; /* drop UA native chrome (Safari especially) */
         display: inline-block;
         width: 100%; /* fill parent by default; consumer caps via container */
         max-width: 100%;
-        min-height: 1.75rem; /* practitioner: mouse + keyboard, not touch */
+        min-height: 2rem; /* practitioner: mouse + keyboard, not touch */
         padding: 0.25rem 0.375rem;
         font: inherit;
         font-family: var(--lily-font-body);
@@ -852,15 +852,15 @@
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
     @media (hover: hover) {
-        :where([class$="-input"], .input):hover:not(:disabled) {
+        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled) {
             border-color: var(--color-primary);
         }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
        the control reads as inactive without losing its layout footprint. */
-    :where([class$="-input"], .input):disabled,
-    :where([class$="-input"], .input)[aria-disabled="true"] {
+    :where(:is([class$="-input"], [class*="-input "]), .input):disabled,
+    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-disabled="true"] {
         color: var(--lily-text-muted);
         background-color: var(--lily-surface-alt);
         cursor: not-allowed;
@@ -871,15 +871,15 @@
        state that matches only after the user has interacted, so a required
        field is not styled invalid on load. Pairing a colour change with the
        ARIA state keeps WCAG 1.4.1 (no colour-only meaning) honest. */
-    :where([class$="-input"], .input)[aria-invalid="true"],
-    :where([class$="-input"], .input):user-invalid {
+    :where(:is([class$="-input"], [class*="-input "]), .input)[aria-invalid="true"],
+    :where(:is([class$="-input"], [class*="-input "]), .input):user-invalid {
         border-color: var(--color-error);
     }
 
     /* Placeholder — match the muted text token. `opacity: 1` overrides Firefox's
        legacy default placeholder opacity, which would otherwise compound on
        our already-muted colour. */
-    :where([class$="-input"], .input)::placeholder {
+    :where(:is([class$="-input"], [class*="-input "]), .input)::placeholder {
         color: var(--lily-text-muted);
         opacity: 1;
     }
@@ -894,7 +894,7 @@
     /* Submit / reset / image / generic button inputs render as buttons. */
     :where(.button-input, .submit-input, .reset-input, .image-input) {
         width: auto;
-        min-width: 1.75rem;
+        min-width: 2rem;
         background-color: var(--color-primary);
         color: var(--color-primary-content);
         border-color: transparent;
@@ -913,7 +913,7 @@
     /* Color input — narrow swatch with internal padding so the colour chip
        reads cleanly inside the input frame. */
     :where(.color-input) {
-        min-height: 1.75rem;
+        min-height: 2rem;
         padding: 0.125rem;
         width: 2rem;
         cursor: pointer;
@@ -1008,7 +1008,7 @@
     }
     :where(.password-input-or-text-input-div > input) {
         flex: 1;
-        min-height: 1.75rem;
+        min-height: 2rem;
         padding: 0.25rem 0.375rem;
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -1077,7 +1077,7 @@
      * ====================================================================== */
 
     :where(
-        [class$="-view"]:not(.theme-view):not(
+        :is([class$="-view"], [class*="-view "]):not(.theme-view):not(
                 .split-view
             )
     ) {
@@ -1114,7 +1114,7 @@
      * ====================================================================== */
 
     /* Baseline button — primary-coloured rectangle. Variants override colour
-       or shape below. Practitioner density: 28px (1.75rem) min-height vs. the
+       or shape below. Practitioner density: 28px (2rem) min-height vs. the
        patients theme's 44px, because practitioners use mouse + keyboard at
        workstations rather than touch screens. */
     /* Public component-scoped variables; set them on one .button to restyle it. */
@@ -1124,13 +1124,13 @@
         --lily-button-border-radius: var(--lily-radius-md);
     }
 
-    :where(.button, [class$="-button"]:not(.hamburger-menu-button)) {
+    :where(.button, :is([class$="-button"], [class*="-button "]):not(.hamburger-menu-button)) {
         appearance: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 0.25rem; /* leave room for an icon + label */
-        min-height: 1.75rem;
+        min-height: 2rem;
         padding: 0.25rem 0.5rem;
         font: inherit;
         font-family: var(--lily-font-body);
@@ -1165,7 +1165,7 @@
        DHCW's own hover is #1B2A49 against a #1B365D rest state, i.e. a
        darkening, and that is what this mix reproduces. */
     @media (hover: hover) {
-        :where(.button, [class$="-button"]):hover:not(:disabled):not(
+        :where(.button, :is([class$="-button"], [class*="-button "])):hover:not(:disabled):not(
                 [aria-disabled="true"]
             ) {
             background-color: color-mix(
@@ -1180,7 +1180,7 @@
     /* Press — sink into the ledge. The 1px shadow means the transform is
        the whole ledge here, so the control flattens completely on press.
        That is the intended read at this size. */
-    :where(.button, [class$="-button"]):active:not(:disabled):not(
+    :where(.button, :is([class$="-button"], [class*="-button "])):active:not(:disabled):not(
             [aria-disabled="true"]
         ) {
         transform: translateY(1px);
@@ -1191,23 +1191,23 @@
        and the colour transitions. The state changes remain; only the
        movement between them goes. */
     @media (prefers-reduced-motion: reduce) {
-        :where(.button, [class$="-button"]) {
+        :where(.button, :is([class$="-button"], [class*="-button "])) {
             transition: none;
         }
-        :where(.button, [class$="-button"]):active {
+        :where(.button, :is([class$="-button"], [class*="-button "])):active {
             transform: none;
         }
     }
 
     /* Disabled — half opacity, not-allowed cursor. */
-    :where(.button, [class$="-button"]):disabled,
-    :where(.button, [class$="-button"])[aria-disabled="true"] {
+    :where(.button, :is([class$="-button"], [class*="-button "])):disabled,
+    :where(.button, :is([class$="-button"], [class*="-button "]))[aria-disabled="true"] {
         opacity: 0.5;
         cursor: not-allowed;
     }
 
     /* Pressed (toggle/switch active state) — re-use the secondary colour. */
-    :where(.button, [class$="-button"])[aria-pressed="true"] {
+    :where(.button, :is([class$="-button"], [class*="-button "]))[aria-pressed="true"] {
         background-color: var(--color-secondary);
         color: var(--color-secondary-content);
     }
@@ -1229,14 +1229,14 @@
        outline button rather than a grey fill, which keeps two buttons side
        by side clearly ranked without a size difference — worth more on a
        toolbar of eight controls than on a page with two. */
-    :where([class$="-button"], .button)[data-variant="secondary"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"] {
         background-color: var(--lily-surface);
         color: var(--lily-text);
         border-color: var(--color-neutral);
         box-shadow: 0 1px 0 var(--color-neutral);
     }
     @media (hover: hover) {
-        :where([class$="-button"], .button)[data-variant="secondary"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"]:hover:not(
                 :disabled
             ) {
             background-color: var(--lily-surface-alt);
@@ -1256,14 +1256,14 @@
     /* DHCW's delete red #D5281B is 5.06:1 under a white label: AA, not the
        AAA this system targets. The fill is mixed 20% towards black (8.2:1)
        so the label meets 7:1; the hue is unchanged. */
-    :where([class$="-button"], .button)[data-variant="warning"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"] {
         background-color: color-mix(in oklch, var(--color-error) 80%, black);
         color: var(--color-error-content);
         border-color: color-mix(in oklch, var(--color-error) 80%, black);
         box-shadow: 0 1px 0 color-mix(in oklch, var(--color-error) 50%, black);
     }
     @media (hover: hover) {
-        :where([class$="-button"], .button)[data-variant="warning"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"]:hover:not(
                 :disabled
             ) {
             background-color: color-mix(in oklch, var(--color-error) 75%, black);
@@ -1276,14 +1276,14 @@
        still be found": escalate, override, request a second opinion. Dark
        text on #F5BB66 is 8.4:1, so unlike the bright gold rail this one can
        safely carry a label. */
-    :where([class$="-button"], .button)[data-variant="exceptional"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"] {
         background-color: var(--lily-accent-soft);
         color: var(--color-base-content);
         border-color: var(--lily-accent-soft);
         box-shadow: 0 1px 0 var(--lily-accent-deep);
     }
     @media (hover: hover) {
-        :where([class$="-button"], .button)[data-variant="exceptional"]:hover:not(
+        :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"]:hover:not(
                 :disabled
             ) {
             background-color: color-mix(
@@ -1300,7 +1300,7 @@
        because a practitioner form is a two-column layout on a 1080p
        workstation and a stretched submit button there is wasted space. Set
        it explicitly where you want it. */
-    :where([class$="-button"], .button)[data-variant="full"] {
+    :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="full"] {
         width: 100%;
     }
 
@@ -1310,7 +1310,7 @@
        icon font changes size. */
     :where(.icon-button) {
         padding: 0.25rem;
-        min-width: 1.75rem;
+        min-width: 2rem;
         aspect-ratio: 1;
     }
 
@@ -1481,7 +1481,7 @@
        header band — not the navy primary. Keeping links blue and
        buttons navy is what lets a reader tell "this navigates" from "this
        acts" without reading either one. */
-    :where([class$="-link"]:not(.skip-link):not(.back-link)) {
+    :where(:is([class$="-link"], [class*="-link "]):not(.skip-link):not(.back-link)) {
         color: var(--lily-link);
         text-decoration: underline;
         text-underline-offset: 0.12em;
@@ -1489,7 +1489,7 @@
     /* Hover — DHCW moves to #7C2855 and thickens the rule.
        Both, not either: colour alone is not a state change (WCAG 1.4.1). */
     @media (hover: hover) {
-        :where([class$="-link"]):hover {
+        :where(:is([class$="-link"], [class*="-link "])):hover {
             color: var(--lily-link-hover);
             text-decoration-thickness: max(3px, 0.1875rem);
         }
@@ -1499,11 +1499,11 @@
        marks which patient records this user happened to open, which is
        both clinically meaningless and a small privacy leak to anyone
        shoulder-surfing a shared workstation. Rows stay link-coloured. */
-    :where([class$="-link"]):visited {
+    :where(:is([class$="-link"], [class*="-link "])):visited {
         color: var(--lily-link-visited);
     }
     /* Active — #002F5C while the link is pressed. */
-    :where([class$="-link"]):active {
+    :where(:is([class$="-link"], [class*="-link "])):active {
         color: var(--lily-link-active);
     }
     :where(
@@ -1511,7 +1511,7 @@
         .table,
         .kanban-table,
         .gantt-table
-    ) :where([class$="-link"]):visited {
+    ) :where(:is([class$="-link"], [class*="-link "])):visited {
         color: var(--color-secondary);
     }
 
@@ -1691,7 +1691,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 1.75rem;
+        min-width: 2rem;
         padding: 0.25rem 0.375rem;
         border-radius: var(--lily-radius-md);
         text-decoration: none;
@@ -3279,7 +3279,7 @@
        match the input baseline. */
     :where(select.theme-select, .select, .select-with-extras, .tree-select) {
         width: 100%;
-        min-height: 1.75rem;
+        min-height: 2rem;
         padding: 0.25rem 1.5rem 0.25rem 0.375rem; /* extra right padding for caret */
         font: inherit;
         background-color: var(--lily-surface);
@@ -4044,7 +4044,7 @@
      * control, so it is the only one with a text field beside its trigger
      * and a dialog rather than a listbox. The field itself needs no rules
      * here: `.date-time-picker-input` already matches the generic
-     * [class$="-input"] baseline further up.
+     * :is([class$="-input"], [class*="-input "]) baseline further up.
      * -------------------------------------------------------------------- */
 
     :where(.date-time-picker-field) {
@@ -5163,12 +5163,12 @@
             .section-list-item,
             .contents-list-item,
             .button,
-            [class$="-button"],
+            :is([class$="-button"], [class*="-button "]),
             .tag,
             .status-tag,
             .badge,
-            [class$="-table-th"],
-            [class$="-table-td"]
+            :is([class$="-table-th"], [class*="-table-th "]),
+            :is([class$="-table-td"], [class*="-table-td "])
         ),
     :where(
             .tab-bar-button,
@@ -5178,12 +5178,12 @@
             .section-list-item,
             .contents-list-item,
             .button,
-            [class$="-button"],
+            :is([class$="-button"], [class*="-button "]),
             .tag,
             .status-tag,
             .badge,
-            [class$="-table-th"],
-            [class$="-table-td"]
+            :is([class$="-table-th"], [class*="-table-th "]),
+            :is([class$="-table-td"], [class*="-table-td "])
         ):lang(cy) {
         white-space: normal;
         overflow: visible;
@@ -5384,10 +5384,12 @@
  * (a { color: var(--lily-link) }): the primary mixed toward the body text colour until it reads on the page and on the card
  * surface. bin/check-theme --contrast reports it against both surfaces, and gates it for the light and dark themes. At 20 percent
  * every theme reaches 4.5:1 on both; the colour is then close to the text colour, so a link keeps its underline (WCAG 1.4.1).
+ * A theme with a link colour of its own (the two NHS Wales DHCW themes) sets --lily-theme-link in its token layers; this rule
+ * is unlayered, so it would otherwise replace that colour on every page (tasks.md P85-T23).
  * ========================================================================== */
 
 :where(:root) {
-    --lily-link: color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content));
+    --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
 }
 
 /* ============================================================================
@@ -6194,7 +6196,7 @@
    proportions, so a 300px canvas inside a padded card does not scroll a 320px page sideways (tasks.md P49-T21). */
 :where(.signature-pad-canvas, .video-player-element),
 :where(.picture) > :where(img),
-:where([class$="-chart-graphic"], .heatmap-chart-with-year-of-days-graphic) > :where(svg) {
+:where(:is([class$="-chart-graphic"], [class*="-chart-graphic "]), .heatmap-chart-with-year-of-days-graphic) > :where(svg) {
     max-inline-size: 100%;
     block-size: auto;
 }
@@ -6561,10 +6563,10 @@
  * ========================================================================= */
 
 @media (forced-colors: active) {
-    :where(button, input, select, textarea, summary, [role="button"], [role="option"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], [class$="-button"]) {
+    :where(button, input, select, textarea, summary, [role="button"], [role="option"], [role="tab"], [role="menuitem"], [role="switch"], [role="checkbox"], [role="radio"], :is([class$="-button"], [class*="-button "])) {
         border: 1px solid ButtonBorder;
     }
-    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], [class$="-button"]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], :is([class$="-button"], [class*="-button "])):focus-visible {
         outline: 3px solid Highlight;
         outline-offset: 2px;
     }
@@ -6584,12 +6586,12 @@
 }
 
 @media (prefers-contrast: more) {
-    :where(button, input, select, textarea, [role="button"], [class$="-button"]) {
+    :where(button, input, select, textarea, [role="button"], :is([class$="-button"], [class*="-button "])) {
         border-width: 2px;
         border-style: solid;
         border-color: currentColor;
     }
-    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], [class$="-button"]):focus-visible {
+    :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="option"], [role="tab"], :is([class$="-button"], [class*="-button "])):focus-visible {
         outline-width: 3px;
         outline-offset: 2px;
     }

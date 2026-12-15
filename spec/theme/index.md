@@ -482,6 +482,20 @@ are checked by `bin/check-theme --contrast`, which reports none of their pairs b
 `tests/high-contrast-themes.spec.ts` measures the page text and a link at 7:1 through the real picker. They share every
 component rule with the other themes: only the token block differs. The picker names come from `DEFAULT_THEME_LABELS`.
 
+## Class lists and a theme's own link colour (2026-12-15, tasks.md P85-T23)
+
+A theme matches a family of hooks by suffix, such as every class ending in `-input`. `[class$="-input"]` matches the end of
+the whole `class` attribute, so it misses `class="search-input layout"`, and the `class="search-input "` a Svelte or React
+component renders when no class is passed. Every suffix selector is written
+`:is([class$="-input"], [class*="-input "])`, which matches a class token ending in the suffix wherever it sits;
+`bin/check-theme` rule 26 fails a bare one.
+
+The shared "Link colour" rule is unlayered, so it beats anything in the token layers. A theme with a link colour of its own
+(the two NHS Wales DHCW themes) sets `--lily-theme-link` there, and the shared rule uses it before the mixed fallback.
+`bin/check-theme --contrast` resolves `var(--name, fallback)` the same way.
+
+Found by the Roadmaps team ([spec/lessons/roadmaps-integration](../lessons/roadmaps-integration/index.md), findings 53, 54).
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

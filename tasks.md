@@ -4543,6 +4543,15 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       ignored in both; 5 tests, four bite checks). Playwright (Svelte browser tests, Chromium, Firefox and WebKit, 2026-12-15): a recovery dialog above a form in a
       dialog is modal on top, the first Escape closes it alone and focus goes back to Save, the second closes the form and
       focus goes back to its opener; closing the form beneath leaves focus in the recovery dialog. WebKit gap: P85-T22.
+- [x] P85-T23 Theme defects from the Roadmaps analysis [53, 54, 59]: suffix selectors that miss a class list (all 67
+      themes, `bin/check-theme` rule 26), the shared link rule replacing the DHCW link colour (`--lily-theme-link`), and
+      the practitioner theme's 24.5px minimum. Migration guide corrected.
+- [ ] P85-T24 Visible names for every input [61]: the 35 Svelte inputs that still require `label` (`SearchInput`,
+      `EmailInput`, `DateInput` and the rest) get P85-T6's treatment, in all catalogs.
+- [ ] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
+      block size and padding variables; a recipe for an inverse header and a neutral phase banner.
+- [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
+      without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
 - [ ] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
       browser test): script focus, and Tab past the body, reach the form field in the dialog beneath, where Chromium and
       Firefox, following the HTML standard, block both. Decide whether the modal helpers in all ten catalogs set `inert`

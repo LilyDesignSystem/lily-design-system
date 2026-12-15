@@ -30,7 +30,7 @@
         "--lily-accent-soft",
         "--lily-warning-surface",
         "--lily-action-green",
-        "--lily-link",
+        "--lily-theme-link",
         "--lily-link-active",
         "--lily-link-visited",
         "--lily-link-hover",
@@ -69,7 +69,7 @@
         "components": [
           0.256,
           0.052,
-          259.0
+          259
         ]
       },
       "$description": "#13233C — cards and menus, a step above the page: the roadmaps app's `--app-dark-surface`."
@@ -115,9 +115,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — DHCW `nhswales-exceptional-text-colour`."
@@ -139,9 +139,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — white on NHS Blue."
@@ -187,9 +187,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — white on slate."
@@ -201,7 +201,7 @@
         "components": [
           0.382,
           0.121,
-          254.0
+          254
         ]
       },
       "$description": "#004281 — DHCW notification blue, a fill with white (10.0:1), as the roadmaps app's dark info tag."
@@ -211,9 +211,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — white on notification blue."
@@ -235,9 +235,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — white on success green."
@@ -283,9 +283,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          1.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0
         ]
       },
       "$description": "#FFFFFF — white on delete red."
@@ -335,7 +335,7 @@
         "components": [
           0.459,
           0.092,
-          255.0
+          255
         ]
       },
       "$description": "#32598A — DHCW `nhsw-colour-button-primary-hover`. On navy a hovered button darkens, as in the roadmaps app, where the light theme lightens. White 7.2:1."
@@ -376,7 +376,7 @@
       },
       "$description": "#007F3B — DHCW action-link green, kept: 3.4:1 on the page, enough for the chevron (WCAG 1.4.11)."
     },
-    "link": {
+    "theme-link": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
@@ -439,7 +439,7 @@
     "page-width": {
       "$type": "dimension",
       "$value": {
-        "value": 60.0,
+        "value": 60,
         "unit": "rem"
       },
       "$description": "960px — `$nhsw-page-width`. The DHCW measure. Narrower than the 1200px this theme's chart-escape width assumes, because DHCW targets a single reading column rather than a dashboard."
@@ -489,7 +489,7 @@
     "border": {
       "$type": "dimension",
       "$value": {
-        "value": 1.0,
+        "value": 1,
         "unit": "px"
       }
     }
@@ -497,20 +497,20 @@
   "depth": {
     "depth": {
       "$type": "number",
-      "$value": 0.0
+      "$value": 0
     }
   },
   "noise": {
     "noise": {
       "$type": "number",
-      "$value": 0.0
+      "$value": 0
     }
   },
   "space": {
     "fluid-gutter": {
       "$type": "dimension",
       "$value": {
-        "value": 1.0,
+        "value": 1,
         "unit": "rem"
       },
       "$description": "Fluid inline gutter for page containers and the main region: grows with the viewport from a 1rem floor to a 2rem ceiling. Spacing only, never text.",
@@ -518,7 +518,7 @@
         "com.lilydesignsystem": {
           "fluid": {
             "floor": {
-              "value": 1.0,
+              "value": 1,
               "unit": "rem"
             },
             "base": {
@@ -526,11 +526,11 @@
               "unit": "rem"
             },
             "grow": {
-              "value": 2.0,
+              "value": 2,
               "unit": "vw"
             },
             "ceiling": {
-              "value": 2.0,
+              "value": 2,
               "unit": "rem"
             }
           }
@@ -540,7 +540,7 @@
     "fluid-section": {
       "$type": "dimension",
       "$value": {
-        "value": 1.0,
+        "value": 1,
         "unit": "rem"
       },
       "$description": "Fluid gap between sections (stacks and grids): grows with the viewport from a 1rem floor to a 2rem ceiling. Spacing only, never text.",
@@ -548,7 +548,7 @@
         "com.lilydesignsystem": {
           "fluid": {
             "floor": {
-              "value": 1.0,
+              "value": 1,
               "unit": "rem"
             },
             "base": {
@@ -556,11 +556,11 @@
               "unit": "rem"
             },
             "grow": {
-              "value": 1.0,
+              "value": 1,
               "unit": "vw"
             },
             "ceiling": {
-              "value": 2.0,
+              "value": 2,
               "unit": "rem"
             }
           }
