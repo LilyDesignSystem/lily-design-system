@@ -4707,7 +4707,10 @@ Breaking work, before 1.0:
       every loader reads them. Started 2026-12-15: `shared/label-pack.ts` chooses plural forms (`isPluralForms`,
       `choosePlural`, tests in `shared/label-pack-plurals.test.ts`) and `bin/check-label-packs` validates them, but fails any
       shared pack holding one until Blazor and Nunjucks read them; then convert English and Welsh first.
-- [ ] P87-T6 Subpath exports (`./Button`, …) beside "." (P86-T7). Additive, but the export map is contract from 1.0.
+- [x] P87-T6 Subpath exports (`./Button`, …) beside "." (P86-T7). Additive, but the export map is contract from 1.0.
+      Done 2026-12-15: build.mjs writes one explicit entry per component (types, svelte, default) plus `./clinical-format`,
+      `./ips-sections` and `./package.json`; package-exports.test.ts holds the map to the components; a scratch consumer
+      resolved `/Button` to its types under TypeScript's bundler resolution and was refused an internal path.
 
 Quality, before the release candidate:
 

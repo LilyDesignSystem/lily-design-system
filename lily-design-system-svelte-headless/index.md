@@ -2,6 +2,23 @@
 
 A headless Svelte 5 component library with 608 components. All components are headless (no built-in styles), fully accessible (WCAG 2.2 AAA), and use Svelte 5 runes.
 
+## Import
+
+Import from the package, or one component by its own path:
+
+```svelte
+<script lang="ts">
+  import { Button, Field } from "@lilydesignsystem/svelte-headless";
+  import Dialog from "@lilydesignsystem/svelte-headless/Dialog";
+</script>
+```
+
+Every component has a subpath named as it is exported (`/Button`, `/DataTable`, `/TimeoutDialog`), with its types; so do the
+two pure modules, `/clinical-format` and `/ips-sections`. The package is `sideEffects: false`, so a bundler drops what the
+barrel import does not use either way; a subpath loads one file without parsing the barrel, which helps a dev server and
+a test runner. Only these paths are public: `build.mjs` writes them into `package.json`, and an internal file is not
+importable (tasks.md P87-T6).
+
 ## Components
 
 - **accordion**:

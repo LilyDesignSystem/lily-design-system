@@ -4,6 +4,7 @@
 //   1. Generate `index.ts` — the public barrel re-exporting every
 //      `components/<Name>/<Name>.svelte`. Generated, not hand-maintained:
 //      the catalog is ~491 components and grows.
+//      It also writes package.json's "exports": "." plus one subpath per component (P87-T6).
 //   2. Stage the runtime sources into a throwaway directory and run
 //      svelte-package over it, emitting `dist/`.
 //
@@ -64,6 +65,40 @@ const barrel =
 
 fs.writeFileSync(path.join(root, "index.ts"), barrel);
 console.log(`generated index.ts (${names.length} components)`);
+
+// Subpath exports (tasks.md P87-T6): `import Button from "@lilydesignsystem/svelte-headless/Button"` loads one component,
+// beside the "." barrel. Explicit, one entry per component and per public module, so an internal file (Popover/popover.js,
+// dev-warning.js) is never an import path a consumer can come to rely on: from 1.0 the export map is contract.
+const exportsMap = {
+    ".": { types: "./dist/index.d.ts", svelte: "./dist/index.js", default: "./dist/index.js" },
+    ...Object.fromEntries(
+        names.map((name) => [
+            `./${name}`,
+            {
+                types: `./dist/components/${name}/${name}.svelte.d.ts`,
+                svelte: `./dist/components/${name}/${name}.svelte`,
+                default: `./dist/components/${name}/${name}.svelte`,
+            },
+        ]),
+    ),
+    ...Object.fromEntries(
+        ["clinical-format", "ips-sections"].map((module) => [
+            `./${module}`,
+            {
+                types: `./dist/components/${module}.d.ts`,
+                default: `./dist/components/${module}.js`,
+            },
+        ]),
+    ),
+    "./package.json": "./package.json",
+};
+const packageJsonPath = path.join(root, "package.json");
+const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
+if (JSON.stringify(packageJson.exports) !== JSON.stringify(exportsMap)) {
+    packageJson.exports = exportsMap;
+    fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n");
+    console.log(`generated package.json exports (${names.length} components)`);
+}
 // --barrel: write index.ts only, as bin/new-component does (tasks.md P67-T6).
 if (process.argv.includes("--barrel")) process.exit(0);
 
