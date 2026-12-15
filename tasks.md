@@ -4503,6 +4503,18 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T12 Recipes [22, 23, 24, 35, 36, 37]: joined buttons in a narrow container, card-list loading, the record
       editor with a consumer-owned dialog, responsive directory rows, dismissible feedback with a pauseable timer, rail
       tooltips in a scrolling sidebar.
+- [x] P85-T14 Accept part of a saved draft [39] (2026-12-15): `draft.accept(values)` moves the baseline and opening value
+      of the given fields and clears their errors; a retry after one addition saved and one removal failed sends only
+      the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.
+- [ ] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
+      description; click, Enter, Space and implicit form submission do nothing.
+- [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
+      Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
+- [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
+      hook, focus when every item is unavailable.
+- [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
+      with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
+      confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
 - [ ] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
       and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
       catalogs.

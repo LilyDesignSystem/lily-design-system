@@ -136,6 +136,9 @@ An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus i
 - **A refused write.** `draft.reject(errors)` shows the field errors a server sent back, keeps every typed value so a
   retry sends the current values, and returns the first field in field order to focus. A key that is not a field
   throws.
+- **Part of a draft saved.** When entries save one by one, `draft.accept(values)` records the ones that saved:
+  their baseline and opening value become the saved value and their errors clear. What failed stays changed, so a
+  retry sends only it. For a set, pass the baseline with the saved items applied.
 
 ## Validators
 

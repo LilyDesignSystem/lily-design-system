@@ -321,3 +321,41 @@ describe("baseline, item parsing and refused writes (P85-T2)", () => {
         expect(() => draft.reject({ nope: "x" } as never)).toThrow(/not a field/);
     });
 });
+
+describe("accepting part of a saved draft (P85-T14)", () => {
+    type A = "name" | "assignments";
+    const aFields: RecordField<A>[] = [
+        { key: "name", kind: "text", label: "Name" },
+        { key: "assignments", kind: "set", label: "Assignments" },
+    ];
+
+    test("a retry after one addition saved and one removal failed sends only the removal", () => {
+        const draft = createRecordDraft(aFields, { name: "Team", assignments: "a\nb" });
+        draft.change("assignments", "b\nc"); // add c, remove a
+        // The caller saved each entry: adding c succeeded, removing a failed.
+        draft.accept({ assignments: "a\nb\nc" });
+        expect(draft.changed).toEqual(["assignments"]);
+        expect(draft.confirm()).toEqual({
+            kind: "done",
+            patch: { assignments: "b\nc" },
+            base: { assignments: "a\nb\nc" },
+        });
+    });
+
+    test("an accepted field is no longer changed, Cancel keeps what was saved, and its error goes", () => {
+        const draft = createRecordDraft(aFields, { name: "Team", assignments: "a" });
+        draft.change("name", "Renamed");
+        draft.change("assignments", "a\nb");
+        draft.reject({ name: "Refused", assignments: "Refused too" });
+        draft.accept({ name: "Renamed" });
+        expect(draft.errors).toEqual({ assignments: "Refused too" });
+        expect(draft.changed).toEqual(["assignments"]);
+        draft.cancel();
+        expect(draft.draft).toEqual({ name: "Renamed", assignments: "a" });
+    });
+
+    test("accept refuses a key that is not a field", () => {
+        const draft = createRecordDraft(aFields, {});
+        expect(() => draft.accept({ nope: "x" } as never)).toThrow(/not a field/);
+    });
+});

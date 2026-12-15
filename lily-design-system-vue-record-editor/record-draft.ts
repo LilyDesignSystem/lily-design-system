@@ -140,6 +140,12 @@ export interface RecordDraft<K extends string> {
      * Throws on a key that is not a field: an error the person cannot see or fix is a defect.
      */
     reject(errors: Partial<Record<K, string>>): K | undefined;
+    /**
+     * Records that part of the draft was saved: each given field's baseline and opening value become the saved value,
+     * and its error is cleared. What did not save stays changed, so a retry sends only it. For a `set` saved item by
+     * item, pass the baseline with the saved items applied. Throws on a key that is not a field.
+     */
+    accept(values: Partial<RecordValues<K>>): void;
     /** The current state, a new object after every change, for useSyncExternalStore-style bindings. */
     snapshot(): RecordDraftSnapshot<K>;
     /** Called after every change; returns the function that unsubscribes. */
@@ -326,6 +332,20 @@ export function createRecordDraft<K extends string>(
             ) as Partial<Record<K, string>>;
             publish();
             return fields.find((field) => errors[field.key] !== undefined)?.key;
+        },
+        accept(saved) {
+            for (const key of Object.keys(saved))
+                if (!byKey.has(key as K))
+                    throw new Error(
+                        `createRecordDraft: accept names "${key}", which is not a field`,
+                    );
+            const keys = Object.keys(saved) as K[];
+            opened = Object.freeze({ ...opened, ...saved });
+            baseline = Object.freeze({ ...baseline, ...saved });
+            errors = Object.fromEntries(
+                Object.entries(errors).filter(([key]) => !keys.includes(key as K)),
+            ) as Partial<Record<K, string>>;
+            publish();
         },
         snapshot() {
             return current;

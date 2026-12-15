@@ -808,6 +808,9 @@ reported 37 findings. Each was checked against the code. The work, in order:
 - **Visible names** for `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and `Table`, then component additions
   (Collapsible, Menu, DropdownMenu, Splitter, ClipboardCopyButton, TagInputDiv, Expander, Tooltip).
 - **Recipes** for the DHCW themes inside an existing application, and for loading, narrow and responsive layouts.
+- **A second report (15 December):** accepting part of a saved draft, a focusable disabled button, dialog focus targets
+  and an AlertDialog heading level, a backdrop-click option for drawers, Menu positioning near an edge, and recipes for
+  conflict resolution, nested confirmations, modals under a hidden root and a palette export.
 
 Declined: an editable outline control (one consumer; the hard parts are the consumer's). Waiting for the maintainer:
 publishing `svelte-record-editor`, and making `Badge`'s live region opt-in by default (breaking in ten catalogs).

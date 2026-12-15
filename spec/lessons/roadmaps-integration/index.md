@@ -86,6 +86,23 @@ Decline: not now, with the reason.
 | 35  | Responsive directory rows            | A table that becomes a labelled list on phones, one set of row actions, an expanded row kept open. |
 | 37  | Rail tooltips in a scrolling sidebar | Content with its own `lang`, kept open across the gap, Escape, placement on scroll.                |
 
+## Second report (15 December 2026)
+
+The team added a verified theme workaround and nine findings on record editing, action menus, dialogs and navigation.
+Assessed 2026-12-15:
+
+| #   | Finding                                                                         | Verdict             | What                                                                                                                                                                                                                                       |
+| --- | ------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 38  | A supported palette export (from the verified workaround)                       | Recipe              | `themes/tokens/{slug}.json` (DTCG) is the export; document it, and a recipe that maps base, primary, link and focus tokens to a host's own variables under its light and dark classes.                                                     |
+| 39  | Accept part of a saved draft                                                    | Adopt               | `draft.accept(values)` moves the baseline of the given fields only; what did not save stays changed, so a retry sends only it. For a set, the caller passes the baseline with the saved items applied.                                     |
+| 40  | A focusable disabled Button                                                     | Adopt               | `Button` `disabledFocusable`: `aria-disabled="true"`, keeps `aria-describedby` and the tab stop, swallows click, Enter and Space, and never submits its form. All catalogs.                                                                |
+| 41  | An anchored Menu near a viewport edge                                           | Adapt               | With P85-T8: `data-*` hooks for CSS anchor positioning with `position-try` fallbacks above or below; a class hook on `MenuGroup` headings; focus on the menu when every item is unavailable.                                               |
+| 42  | Keep focus while resolving conflicts                                            | Recipe              | A scrollable dialog where each decision removes a row: focus to the next decision, the previous one at the end, then the final confirmation; long Welsh labels, both DHCW themes, 320 px.                                                  |
+| 43  | Initial and return focus targets on Dialog                                      | Adopt               | `initialFocus` and `returnFocus` (a function, for an opener that unmounted or a navigation), as `RecordEditorDialog` has. All catalogs.                                                                                                    |
+| 44  | Drawer dismissal, scroll lock and exit animation                                | Adapt               | An opt-in `closeOnBackdrop` that tells a backdrop click from a click in the panel. Scroll lock and the exit animation are CSS recipes (`:has(dialog[open])`, `@starting-style`, reduced motion).                                           |
+| 45  | Semantic headings in AlertDialog                                                | Adopt               | `headingLevel` (default unchanged), keeping the accessible description. All catalogs.                                                                                                                                                      |
+| 46  | A scrollable form dialog with a nested confirmation; modal inside a hidden root | Recipe and research | The recipe keeps the header and actions visible and returns focus after a cancelled confirmation. A native modal inside a subtree a modal manager hid inherits `aria-hidden`: document it, and decide whether Lily offers a portal target. |
+
 ## Order
 
 1. The theme defect (13), since it contradicts the documentation and affects every theme.
