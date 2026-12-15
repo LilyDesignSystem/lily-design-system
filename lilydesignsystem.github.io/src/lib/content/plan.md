@@ -811,6 +811,9 @@ reported 37 findings. Each was checked against the code. The work, in order:
 - **A second report (15 December):** accepting part of a saved draft, a focusable disabled button, dialog focus targets
   and an AlertDialog heading level, a backdrop-click option for drawers, Menu positioning near an edge, and recipes for
   conflict resolution, nested confirmations, modals under a hidden root and a palette export.
+- **A third report (15 December), on Dialog:** a name change closing it, a late close event from a removed dialog,
+  focus stolen from a dialog on top (all three defects), a mandatory action that Escape cannot dismiss, a visible
+  heading as the name, and staying modal through an exit animation.
 
 Declined: an editable outline control (one consumer; the hard parts are the consumer's). Waiting for the maintainer:
 publishing `svelte-record-editor`, and making `Badge`'s live region opt-in by default (breaking in ten catalogs).

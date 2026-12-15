@@ -4518,6 +4518,15 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
+- [x] P85-T19 Svelte Dialog [47-51] (2026-12-15): a name change keeps it open (no `open` attribute on a modal); a late
+      `close` from a removed dialog is ignored (Dialog and the six other modal overlays); focus returns only when it was
+      in the dialog that closed; `dismissible={false}`; `label` optional with `aria-labelledby`. 11 tests; five bite
+      checks each fail a test. `dismissible` also in Angular and Blazor (bin/check-port-logic), one test each.
+- [ ] P85-T20 Port P85-T19 to the other nine catalogs, and check each for the name-change defect; Playwright in three
+      engines for a recovery dialog above a form (native `showModal`), and the second-Escape rule.
+- [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
+      the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
+      action, and a second click above an underlying action.
 - [ ] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
       and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
       catalogs.

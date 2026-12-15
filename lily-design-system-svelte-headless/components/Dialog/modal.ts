@@ -50,7 +50,11 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
         },
         destroy() {
             hide();
-            if (opener && opener !== document.body && opener.isConnected) opener.focus();
+            if (!opener || opener === document.body || !opener.isConnected) return;
+            // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
+            // above a form), closing the one beneath must leave focus where it is.
+            const active = document.activeElement;
+            if (!active || active === document.body || node.contains(active)) opener.focus();
         },
     };
 }

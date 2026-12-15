@@ -103,7 +103,18 @@ Assessed 2026-12-15:
 | 45  | Semantic headings in AlertDialog                                                | Adopt               | `headingLevel` (default unchanged), keeping the accessible description. All catalogs.                                                                                                                                                      |
 | 46  | A scrollable form dialog with a nested confirmation; modal inside a hidden root | Recipe and research | The recipe keeps the header and actions visible and returns focus after a cancelled confirmation. A native modal inside a subtree a modal manager hid inherits `aria-hidden`: document it, and decide whether Lily offers a portal target. |
 
-## Order
+## Third report (15 December 2026): Dialog
+
+Six findings on `Dialog` from svelte-headless 0.15.0, assessed 2026-12-15:
+
+| #   | Finding                                                        | Verdict             | What                                                                                                                                                                                                                                      |
+| --- | -------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 47  | A name change clears `open`                                    | Defect, fixed       | With the rest props spread, Svelte re-applied `open={undefined}` on any update and removed the attribute the browser set. A modal now renders no `open` attribute at all.                                                                 |
+| 48  | A mandatory recovery action                                    | Adopt, Svelte       | `dismissible={false}`: Escape and `cancel` leave it open. A browser may still close a modal on a second Escape with no user activation between; `close` keeps the binding in step. No backdrop dismissal exists to turn off.              |
+| 49  | A visible heading names it                                     | Adopt, Svelte       | `label` is optional when `aria-labelledby` is given; an empty label renders no `aria-label`. The dev warning still fires when neither names it.                                                                                           |
+| 50  | Closing a lower dialog stole focus from the top one            | Defect, fixed       | Focus returns to the opener only when it was inside the dialog that closed (or was lost to the body). Shared by the seven modal overlays through `modalDialog`.                                                                           |
+| 51  | A late `close` from a destroyed dialog dismissed its successor | Defect, fixed       | The `close` handler ignores an element no longer in the page, in Dialog and the six other modal overlays.                                                                                                                                 |
+| 52  | Keep a dialog modal until its exit animation ends              | Adapt, with P85-T16 | Joins the exit-animation work: a way for the caller to finish an exit transition before the modal is released, and focus resolved against the updated DOM. Until then, an outro on the content keeps the native modal, as the team found. |
 
 1. The theme defect (13), since it contradicts the documentation and affects every theme.
 2. The shared draft (6, 7, 14), which every record-editor port gets at once.

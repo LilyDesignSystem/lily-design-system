@@ -86,7 +86,10 @@
             event.preventDefault();
             open = false;
         }}
-        onclose={() => (open = false)}
+        onclose={(event) => {
+            // A dialog already taken out of the page closes late; ignore it (P85-T19).
+            if (event.currentTarget.isConnected) open = false;
+        }}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"

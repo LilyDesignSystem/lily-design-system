@@ -106,3 +106,108 @@ describe("modalDialog action", () => {
         }
     });
 });
+
+describe("Dialog, from the Roadmaps integration (P85-T19)", () => {
+    test("changing the accessible name keeps the dialog open", async () => {
+        const { rerender, container } = render(Subject, {
+            props: { label: "Edit member", open: true, children: textSnippet("Content") },
+        });
+        const dialog = container.querySelector("dialog")!;
+        expect(dialog.open).toBe(true);
+        await rerender({ label: "Golygu aelod" });
+        expect(container.querySelector("dialog")).toBe(dialog);
+        expect(dialog.open).toBe(true);
+        expect(dialog.getAttribute("aria-label")).toBe("Golygu aelod");
+    });
+
+    test("dismissible false: Escape and the native cancel request leave it open; the caller closes it", async () => {
+        const user = userEvent.setup();
+        const { container, rerender } = render(Subject, {
+            props: {
+                label: "Session expired",
+                open: true,
+                dismissible: false,
+                children: textSnippet("Sign in"),
+            },
+        });
+        const dialog = container.querySelector("dialog")!;
+        dialog.focus();
+        await user.keyboard("{Escape}");
+        expect(container.querySelector("dialog")).toBe(dialog);
+        const cancel = new Event("cancel", { cancelable: true });
+        dialog.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(true);
+        expect(container.querySelector("dialog")).toBe(dialog);
+        await rerender({ open: false });
+        expect(container.querySelector("dialog")).toBeNull();
+    });
+
+    test("a visible heading names it through aria-labelledby, with no label and no empty aria-label", () => {
+        const heading = ($anchor: Comment) => {
+            const h = document.createElement("h2");
+            h.id = "member-heading";
+            h.textContent = "Ychwanegu aelod";
+            $anchor.before(h);
+        };
+        const { container } = render(Subject, {
+            props: { open: true, "aria-labelledby": "member-heading", children: heading as never },
+        });
+        expect(container.querySelector("dialog")!.hasAttribute("aria-label")).toBe(false);
+        expect(screen.getByRole("dialog", { name: "Ychwanegu aelod" })).toBeTruthy();
+        const empty = render(Subject, {
+            props: {
+                label: "",
+                open: true,
+                "aria-labelledby": "member-heading",
+                children: textSnippet("x"),
+            },
+        });
+        expect(empty.container.querySelector("dialog")!.hasAttribute("aria-label")).toBe(false);
+    });
+
+    test("closing a dialog beneath leaves focus in the dialog on top", async () => {
+        const opener = document.createElement("button");
+        document.body.append(opener);
+        opener.focus();
+        const lower = render(Subject, {
+            props: { label: "Form", open: true, children: textSnippet("Form") },
+        });
+        const top = render(Subject, {
+            props: { label: "Recovery", open: true, children: textSnippet("Retry") },
+        });
+        const retry = document.createElement("button");
+        top.container.querySelector("dialog")!.append(retry);
+        retry.focus();
+        await lower.rerender({ open: false });
+        expect(document.activeElement).toBe(retry);
+        await top.rerender({ open: false });
+        opener.remove();
+    });
+
+    test("the dialog that closes with focus inside still returns it to the opener", async () => {
+        const opener = document.createElement("button");
+        document.body.append(opener);
+        opener.focus();
+        const { container, rerender } = render(Subject, {
+            props: { label: "Form", open: true, children: textSnippet("Form") },
+        });
+        container.querySelector("dialog")!.focus();
+        await rerender({ open: false });
+        expect(document.activeElement).toBe(opener);
+        opener.remove();
+    });
+
+    test("a late close event from a dialog already taken out of the page is ignored", async () => {
+        const { container, rerender } = render(Subject, {
+            props: { label: "Member", open: true, children: textSnippet("Member") },
+        });
+        const old = container.querySelector("dialog")!;
+        await rerender({ open: false });
+        await rerender({ open: true, label: "Confirm" });
+        const confirm = container.querySelector("dialog")!;
+        expect(confirm).not.toBe(old);
+        old.dispatchEvent(new Event("close"));
+        await Promise.resolve();
+        expect(container.querySelector("dialog")).toBe(confirm);
+    });
+});

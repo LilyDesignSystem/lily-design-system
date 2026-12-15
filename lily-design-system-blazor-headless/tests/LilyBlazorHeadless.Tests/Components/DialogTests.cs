@@ -69,6 +69,27 @@ public class DialogTests : TestContext
     }
 
     [Fact]
+    public void Dismissible_false_keeps_it_open_on_Escape_and_cancel()
+    {
+        bool? changed = null;
+        var cut = Render(p => p.Add(x => x.Dismissible, false).Add(x => x.OpenChanged, (bool v) => changed = v));
+        cut.Find("dialog").KeyDown("Escape");
+        cut.Find("dialog").TriggerEvent("oncancel", new EventArgs());
+        Assert.Null(changed);
+        Assert.Single(cut.FindAll("dialog"));
+    }
+
+    [Fact]
+    public void Another_key_leaves_it_open()
+    {
+        bool? changed = null;
+        var cut = Render(p => p.Add(x => x.OpenChanged, (bool v) => changed = v));
+        cut.Find("dialog").KeyDown("Enter");
+        Assert.Null(changed);
+        Assert.Single(cut.FindAll("dialog"));
+    }
+
+    [Fact]
     public void Escape_closes_it()
     {
         bool? changed = null;

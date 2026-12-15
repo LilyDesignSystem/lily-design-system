@@ -107,7 +107,9 @@
         event.preventDefault();
         open = false;
     }
-    function onclose() {
+    // A dialog already taken out of the page closes late: its close event must not reach the binding (P85-T19).
+    function onclose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
     // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the

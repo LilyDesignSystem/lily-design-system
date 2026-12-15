@@ -9,8 +9,12 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   open — boolean, default false. Whether the dialog is visible; bindable.
-    //   label — string, required. Accessible name for the dialog.
+    //   label — string. Accessible name for the dialog. Required unless aria-labelledby names it from a visible
+    //     heading inside it; an empty label renders no aria-label.
     //   modal — boolean, default true. Whether the dialog behaves as a modal.
+    //   dismissible — boolean, default true. When false, Escape and the native cancel request leave the dialog open,
+    //     for a mandatory action such as a refresh or sign-in; the caller closes it by setting open to false. (A browser
+    //     may still close a modal on a second Escape with no user activation between; onclose keeps open in step.)
     //   children — Snippet, required. Dialog body content.
     //   ...restProps — additional HTML attributes spread onto the <dialog> element.
     //
@@ -31,7 +35,7 @@
     //   </Dialog>
     //
     // Keyboard:
-    //   - Escape: closes the dialog by setting open to false
+    //   - Escape: closes the dialog by setting open to false, unless dismissible is false
     //
     // Accessibility:
     //   - role="dialog" provided natively by the <dialog> element
@@ -62,15 +66,18 @@
         open = $bindable(false),
         label,
         modal = true,
+        dismissible = true,
         children,
         ...restProps
     }: {
         /** Whether the dialog is visible. Bindable. */
         open?: boolean;
-        /** Accessible name for the dialog. */
-        label: string;
+        /** Accessible name for the dialog. Required unless aria-labelledby names it. */
+        label?: string;
         /** Whether the dialog is modal. */
         modal?: boolean;
+        /** When false, Escape and the native cancel request do not close it. */
+        dismissible?: boolean;
         /** Dialog content. */
         children: Snippet;
         [key: string]: unknown;
@@ -87,14 +94,17 @@
             !popupTakesEscape(event.currentTarget as Element)
         ) {
             event.preventDefault();
-            open = false;
+            if (dismissible) open = false;
         }
     }
     function oncancel(event: Event) {
         event.preventDefault();
-        open = false;
+        if (dismissible) open = false;
     }
-    function onclose() {
+    // A dialog taken out of the page (replaced by another, or its {#if} ended) closes asynchronously: its late close
+    // event must not reach the binding, which by then may belong to a dialog the caller has just opened.
+    function onclose(event: Event) {
+        if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
 </script>
@@ -102,12 +112,13 @@
 <!-- Dialog.svelte -->
 {#if open}
     <!-- A modal dialog is opened by `showModal()` (see modal.ts), so the `open` attribute is only rendered for a
-         non-modal one; the keydown and cancel handlers keep `open` in step with a native Escape or `<form method="dialog">`. -->
+         non-modal one, and never as open={undefined}: with the rest props spread, Svelte re-applies every attribute on an
+         update, and an undefined one would remove the open attribute the browser set, closing the dialog; the keydown and cancel handlers keep `open` in step with a native Escape or `<form method="dialog">`. -->
     <dialog
         class={`dialog ${className}`}
-        open={modal ? undefined : true}
+        {...modal ? {} : { open: true }}
         tabindex="-1"
-        aria-label={label}
+        aria-label={label || undefined}
         aria-modal={modal || undefined}
         use:modalDialog={modal}
         {onkeydown}

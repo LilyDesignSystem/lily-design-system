@@ -591,3 +591,5 @@ Gwall
 Gwneud
 Sefydliadau
 Teulu
+aelod
+Ychwanegu

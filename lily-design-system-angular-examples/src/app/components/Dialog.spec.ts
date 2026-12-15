@@ -56,6 +56,23 @@ describe("Dialog — keyboard and ARIA contract", () => {
         expect(event.defaultPrevented).toBe(true);
     });
 
+    test("dismissible false: Escape and the native cancel request leave it open (P85-T19)", () => {
+        const { fixture, el } = create({ open: true, dismissible: false });
+        const escape = new KeyboardEvent("keydown", {
+            key: "Escape",
+            bubbles: true,
+            cancelable: true,
+        });
+        el.dispatchEvent(escape);
+        const cancel = new Event("cancel", { cancelable: true });
+        el.dispatchEvent(cancel);
+        fixture.detectChanges();
+        expect(escape.defaultPrevented).toBe(true);
+        expect(cancel.defaultPrevented).toBe(true);
+        expect(fixture.componentInstance.open()).toBe(true);
+        expect(el.open).toBe(true);
+    });
+
     test("other keys leave the dialog open", () => {
         const { fixture, el } = create({ open: true });
         el.dispatchEvent(

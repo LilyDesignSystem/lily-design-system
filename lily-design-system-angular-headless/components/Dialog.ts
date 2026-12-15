@@ -100,11 +100,16 @@ export class Dialog implements OnInit {
     readonly open = model<boolean>(false);
     /** Whether the dialog is modal (`aria-modal`). */
     readonly modal = input<boolean>(true);
+    /**
+     * When false, Escape and the native cancel request leave the dialog open, for a mandatory action such as a refresh
+     * or sign-in; the caller closes it by setting `open` to false (tasks.md P85-T19).
+     */
+    readonly dismissible = input<boolean>(true);
     readonly className = input<string>("");
 
     protected onCancel(event: Event): void {
         event.preventDefault();
-        this.open.set(false);
+        if (this.dismissible()) this.open.set(false);
     }
 
     protected onKeydown(event: KeyboardEvent): void {
@@ -114,7 +119,7 @@ export class Dialog implements OnInit {
             !popupTakesEscape(event.currentTarget as Element)
         ) {
             event.preventDefault();
-            this.open.set(false);
+            if (this.dismissible()) this.open.set(false);
         }
     }
 
