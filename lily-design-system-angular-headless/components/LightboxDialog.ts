@@ -30,7 +30,7 @@ import { warnMissingName } from "./dev-warning";
       [attr.aria-label]="label() || null"
       (keydown)="onKeydown($event)"
       (cancel)="onCancel($event)"
-      (close)="open.set(false)"
+      (close)="$any($event.currentTarget).open || open.set(false)"
     >
       <button type="button" class="lightbox-dialog-close" (click)="open.set(false)">{{ closeLabel() }}</button>
       <figure class="lightbox-dialog-figure">

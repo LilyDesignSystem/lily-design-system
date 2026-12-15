@@ -30,7 +30,7 @@ import { ModalDialog } from "./Dialog";
     [lilyModalDialog]="open()"
     (keydown)="onKeydown($event)"
     (cancel)="onCancel($event)"
-    (close)="open.set(false)"
+    (close)="$any($event.currentTarget).open || open.set(false)"
   ><ng-content /></dialog>`,
     imports: [ModalDialog],
     changeDetection: ChangeDetectionStrategy.OnPush,

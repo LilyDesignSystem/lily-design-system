@@ -44,11 +44,16 @@ export function open(dialog, modal = true) {
     return {
         close() {
             dialog.removeEventListener("keydown", guardEscape);
+            // Only when focus is with this dialog (or lost to the page, as when Blazor has already removed it): when
+            // another dialog is on top and holds focus, closing the one beneath must leave focus there (P85-T20).
+            const active = document.activeElement;
+            const hadFocus = !active || active === document.body || dialog.contains(active);
             if (dialog.open) {
                 if (typeof dialog.close === "function") dialog.close();
                 else dialog.removeAttribute("open");
             }
-            if (opener && opener !== document.body && opener.isConnected) opener.focus();
+            if (hadFocus && opener && opener !== document.body && opener.isConnected)
+                opener.focus();
         },
     };
 }

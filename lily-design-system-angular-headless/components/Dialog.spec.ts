@@ -82,3 +82,45 @@ describe("Dialog — keyboard and ARIA contract", () => {
         expect(fixture.componentInstance.open()).toBe(true);
     });
 });
+
+describe("Dialog — from the Roadmaps integration (P85-T20)", () => {
+    function create(inputs: Record<string, unknown> = {}) {
+        const fixture = TestBed.createComponent(Dialog);
+        for (const [key, value] of Object.entries(inputs))
+            fixture.componentRef.setInput(key, value);
+        fixture.detectChanges();
+        return { fixture, el: fixture.nativeElement.querySelector("dialog") as HTMLDialogElement };
+    }
+
+    test("a late close event, arriving after the dialog was opened again, leaves it open", () => {
+        const { fixture, el } = create({ label: "Member", open: true });
+        el.dispatchEvent(new Event("close"));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.open()).toBe(true);
+        el.removeAttribute("open");
+        el.dispatchEvent(new Event("close"));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.open()).toBe(false);
+    });
+
+    test("closing a dialog beneath leaves focus in the dialog on top; alone, it returns focus to the opener", () => {
+        const opener = document.createElement("button");
+        document.body.append(opener);
+        opener.focus();
+        const lower = create({ label: "Form", open: true });
+        const top = create({ label: "Recovery", open: true });
+        const retry = document.createElement("button");
+        top.el.append(retry);
+        retry.focus();
+        lower.fixture.componentRef.setInput("open", false);
+        lower.fixture.detectChanges();
+        expect(document.activeElement).toBe(retry);
+        opener.focus();
+        const again = create({ label: "Again", open: true });
+        again.el.focus();
+        again.fixture.componentRef.setInput("open", false);
+        again.fixture.detectChanges();
+        expect(document.activeElement).toBe(opener);
+        opener.remove();
+    });
+});

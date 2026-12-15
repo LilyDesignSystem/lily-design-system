@@ -33,7 +33,7 @@ import { warnMissingName } from "./dev-warning";
       [attr.aria-label]="label() || null"
       (keydown)="onKeydown($event)"
       (cancel)="onCancel($event)"
-      (close)="open.set(false)"
+      (close)="$any($event.currentTarget).open || open.set(false)"
     ><ng-content /></dialog>
   }`,
     imports: [ModalDialog],

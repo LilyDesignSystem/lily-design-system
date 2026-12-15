@@ -47,11 +47,13 @@ export class ModalDialog implements OnDestroy {
                     (node.querySelector<HTMLElement>(FOCUSABLE) ?? node).focus();
                 }
             } else if (node.open) {
+                const hadFocus = this.hasFocus(node);
                 if (typeof node.close === "function") node.close();
                 else node.removeAttribute("open");
                 const opener = this.opener;
                 this.opener = null;
-                if (opener && opener !== document.body && opener.isConnected) opener.focus();
+                if (hadFocus && opener && opener !== document.body && opener.isConnected)
+                    opener.focus();
             }
         });
     }
@@ -59,11 +61,19 @@ export class ModalDialog implements OnDestroy {
     ngOnDestroy(): void {
         const node = this.host.nativeElement;
         if (!this.browser || !node.open) return;
+        const hadFocus = this.hasFocus(node);
         if (typeof node.close === "function") node.close();
         else node.removeAttribute("open");
         const opener = this.opener;
         this.opener = null;
-        if (opener && opener !== document.body && opener.isConnected) opener.focus();
+        if (hadFocus && opener && opener !== document.body && opener.isConnected) opener.focus();
+    }
+
+    // Whether focus is with this dialog (or lost to the page): when another dialog is on top and holds focus, closing
+    // the one beneath must leave focus where it is (tasks.md P85-T20).
+    private hasFocus(node: HTMLDialogElement): boolean {
+        const active = document.activeElement;
+        return !active || active === document.body || node.contains(active);
     }
 }
 
@@ -87,7 +97,7 @@ export class ModalDialog implements OnDestroy {
     [modal]="modal()"
     (keydown)="onKeydown($event)"
     (cancel)="onCancel($event)"
-    (close)="open.set(false)"
+    (close)="onClose($event)"
   ><ng-content /></dialog>`,
     imports: [ModalDialog],
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -110,6 +120,12 @@ export class Dialog implements OnInit {
     protected onCancel(event: Event): void {
         event.preventDefault();
         if (this.dismissible()) this.open.set(false);
+    }
+
+    // The dialog stays mounted, and close() queues its close event: reopened before that event arrives, the dialog is
+    // open again and the late event must not shut it (tasks.md P85-T20).
+    protected onClose(event: Event): void {
+        if (!(event.currentTarget as HTMLDialogElement).open) this.open.set(false);
     }
 
     protected onKeydown(event: KeyboardEvent): void {

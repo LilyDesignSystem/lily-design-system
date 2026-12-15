@@ -24,7 +24,7 @@ let nextId = 0;
     [attr.aria-describedby]="description() ? descriptionId : null"
     [lilyModalDialog]="open()"
     (cancel)="onCancel($event)"
-    (close)="open.set(false)"
+    (close)="$any($event.currentTarget).open || open.set(false)"
   >
     <div>
       <p [id]="titleId"><strong>{{ title() }}</strong></p>
