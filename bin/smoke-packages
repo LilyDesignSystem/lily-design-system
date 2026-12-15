@@ -492,7 +492,7 @@ cat > src/App.svelte <<'EOF'
 <MenuPicker label="Menu" />
 <SettingsPicker label="Settings" />
 <SharePicker label="Share" />
-<DateTimePicker label="Date" labels={dtLabels} />
+<DateTimePicker label="Date" messages={dtLabels} />
 EOF
 cat > src/entry.js <<'EOF'
 import { render } from "svelte/server";

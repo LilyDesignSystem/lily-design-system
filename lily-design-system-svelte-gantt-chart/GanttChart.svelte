@@ -13,8 +13,7 @@
         SearchInput,
     } from "@lilydesignsystem/svelte-headless";
     import DateTimePicker from "@lilydesignsystem/svelte-date-time-picker";
-    // The published date-time-picker (0.2.x) still names its type and prop `labels`; switch with its messages release (P87-T5).
-    import type { DateTimePickerLabels } from "@lilydesignsystem/svelte-date-time-picker";
+    import type { DateTimePickerMessages } from "@lilydesignsystem/svelte-date-time-picker";
     import {
         copyToClipboard,
         downloadBlob,
@@ -174,7 +173,7 @@
          * Reused for both composed DateTimePicker instances. Editing is gated on
          * this, together with `startLabel`, `endLabel`, `saveLabel` and `cancelLabel`.
          */
-        dateTimePickerMessages?: DateTimePickerLabels;
+        dateTimePickerMessages?: DateTimePickerMessages;
         saveLabel?: string;
         cancelLabel?: string;
         /** Visible text on a task with `critical: true` (e.g. "Critical path"), beside its label: the state is never colour-only, and the task label itself (also used in "depends on" text) stays unchanged. */
@@ -1461,13 +1460,13 @@
                                 >
                                     <DateTimePicker
                                         label={labels.startLabel ?? ""}
-                                        labels={labels.dateTimePickerMessages}
+                                        messages={labels.dateTimePickerMessages}
                                         mode="date"
                                         bind:value={editStart}
                                     />
                                     <DateTimePicker
                                         label={labels.endLabel ?? ""}
-                                        labels={labels.dateTimePickerMessages}
+                                        messages={labels.dateTimePickerMessages}
                                         mode="date"
                                         bind:value={editEnd}
                                     />

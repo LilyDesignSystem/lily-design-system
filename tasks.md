@@ -4700,6 +4700,8 @@ Breaking work, before 1.0:
       `*Messages` in the ten Svelte packages that had it (data-grid, calendar, gantt-chart, kanban-board, filter,
       picker-bar, date-time-picker, color-picker, markdown-editor, org-editor), with no deprecated alias. The other nine
       catalogs, the example app and the site (which install the published packages) follow; `labelsFor()` keeps its name.
+      Release order: date-time-picker first (0.3.0, breaking), then gantt-chart with its dependency raised to `^0.3.0`,
+      since GanttChart now passes `messages` to it (CI builds against the local package, so CI cannot catch a stale range).
 - [ ] P87-T13 Plurals in the label packs (maintainer, 2026-12-15): a message whose argument is a count may hold CLDR plural
       forms (`{"one": …, "other": …}`), chosen with `Intl.PluralRules` for the pack's locale by `labelsFor`, so the
       component still gets a finished string and holds no plural logic. A plain string stays valid. Blazor needs CLDR
