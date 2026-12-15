@@ -28,11 +28,16 @@ export class ModalDialogState {
                 (dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog).focus();
             }
         } else if (!open && dialog.open) {
+            // Only when focus is with this dialog: when another dialog is on top and holds focus, closing the one
+            // beneath must leave focus where it is (tasks.md P85-T20).
+            const active = document.activeElement;
+            const hadFocus = !active || active === document.body || dialog.contains(active);
             if (typeof dialog.close === "function") dialog.close();
             else dialog.removeAttribute("open");
             const opener = this.#opener;
             this.#opener = null;
-            if (opener && opener !== document.body && opener.isConnected) opener.focus();
+            if (hadFocus && opener && opener !== document.body && opener.isConnected)
+                opener.focus();
         }
     }
 }

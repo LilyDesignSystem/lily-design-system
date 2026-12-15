@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Fixed:** closing a dialog beneath another one leaves focus in the dialog on top (every overlay on `ModalDialogState`; tasks.md P85-T20).
+- **Added:** `lily-dialog` takes `dismissible="false"`: Escape and the native cancel request leave it open. An empty `label` renders no `aria-label`, so `aria-labelledby` can name it from a visible heading.
 - **Breaking (renamed):** `editable-form` is now `inline-edit-form` (`EditableForm` → `InlineEditForm`, class `inline-edit-form`), tasks.md P84-T4. There is no alias: rename the old name in your code.
 - **Fixed:** `inline-edit-form` no longer cancels on an Escape that a widget inside it has already handled (`event.defaultPrevented`), such as a combobox closing its list.
 - **Added:** `live` and `atomic` attributes on every component with a live region (`alert`, `banner`, `beach-ball`, `file-upload`, `loading`, `medical-banner`, `newsletter-signup`, `notification`, `progress-spinner`, `scroller`, `sonner`, `streaming-text`, `super-banner`, `timer-button`, `toast` and `validation-list`), applied when the region is built and again when either changes. A `live` value other than `polite`, `assertive` or `off` keeps the default. Defaults are unchanged.

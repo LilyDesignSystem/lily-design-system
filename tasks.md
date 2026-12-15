@@ -4527,8 +4527,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (focus kept on top, `dismissible`, `label` optional; no name-change defect, and no late-close guard needed since
       React detaches a deleted element's handlers, 7 regression tests keep it so; 10 tests, three bite checks), Vue and
       Solid (the same, plus the late-close guard in all seven overlays, as both keep a removed element's listeners; 10
-      tests each, five bite checks each). To do: Web Components, HTML, Nunjucks, Alpine.js, and the Angular and Blazor
-      focus and late-close checks.
+      tests each, five bite checks each), Web Components (focus kept on top, `dismissible="false"`, no empty `aria-label`;
+      no name-change or late-close defect, as the element keeps its dialog and listens for no close; 4 tests, three bite
+      checks). To do: HTML, Nunjucks, Alpine.js, and the Angular and Blazor focus and late-close checks.
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.

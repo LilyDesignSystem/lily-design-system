@@ -10,10 +10,13 @@
 //   open — presence-based boolean; bindable (`el.toggleAttribute("open")`
 //     works both ways: setting/removing it shows/hides the dialog, and
 //     the component's own close paths (Escape) remove it in turn).
-//   label — REQUIRED. Accessible name, via aria-label.
+//   label — accessible name, via aria-label. Required unless aria-labelledby names the dialog from a visible
+//     heading inside it; an empty label renders no aria-label.
 //   modal — "true" | "false", default true (absent = true). Controls
 //     whether aria-modal is rendered at all; when false, aria-modal is
 //     omitted entirely rather than set to "false".
+//   dismissible — "true" | "false", default true. "false" leaves the dialog open on Escape and the native cancel
+//     request, for a mandatory action; the caller closes it by removing `open` (tasks.md P85-T20).
 //
 // Keyboard: Escape closes (removes the `open` attribute) and fires a
 // bubbling, composed "lily-close" CustomEvent.
@@ -24,11 +27,11 @@
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 
-const HANDLED = new Set(["open", "label", "modal"]);
+const HANDLED = new Set(["open", "label", "modal", "dismissible"]);
 
 export class Dialog extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["open", "label", "modal"];
+        return ["open", "label", "modal", "dismissible"];
     }
 
     #dialog: HTMLDialogElement | null = null;
@@ -59,7 +62,8 @@ export class Dialog extends HTMLElement {
         const dialog = this.#dialog;
         if (!dialog) return;
         const label = this.getAttribute("label");
-        if (label !== null) dialog.setAttribute("aria-label", label);
+        if (label) dialog.setAttribute("aria-label", label);
+        else dialog.removeAttribute("aria-label");
         const modal = this.getAttribute("modal") !== "false";
         if (modal) dialog.setAttribute("aria-modal", "true");
         else dialog.removeAttribute("aria-modal");
@@ -73,7 +77,7 @@ export class Dialog extends HTMLElement {
     };
 
     #close(): void {
-        if (!this.hasAttribute("open")) return;
+        if (!this.hasAttribute("open") || this.getAttribute("dismissible") === "false") return;
         this.removeAttribute("open");
         this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
     }
