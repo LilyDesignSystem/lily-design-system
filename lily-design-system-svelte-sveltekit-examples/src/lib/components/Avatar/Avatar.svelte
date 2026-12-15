@@ -69,7 +69,7 @@
 
 <!-- Avatar.svelte -->
 <span
-    class={`avatar ${className}`}
+    class={["avatar", className]}
     role="img"
     aria-label={alt}
     {...restProps}

@@ -82,7 +82,7 @@
 
 <!-- FloatButton.svelte -->
 <button
-    class={`float-button ${className}`}
+    class={["float-button", className]}
     {type}
     {disabled}
     aria-label={label}

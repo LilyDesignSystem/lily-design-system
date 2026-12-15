@@ -46,7 +46,7 @@
 
 <!-- CalendarTableBody.svelte -->
 <tbody
-    class={`calendar-table-body ${className}`}
+    class={["calendar-table-body", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -65,7 +65,7 @@
 <!-- CalendarWeekTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-week-table ${className}`}
+    class={["calendar-week-table", className]}
     role="grid"
     aria-label={label}
     data-view="week"

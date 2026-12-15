@@ -57,7 +57,7 @@
 
 <!-- GoToTop.svelte -->
 <a
-    class={`go-to-top ${className}`}
+    class={["go-to-top", className]}
     {href}
     aria-label={label}
     {...restProps}

@@ -46,7 +46,7 @@
 
 <!-- DataTableBody.svelte -->
 <tbody
-    class={`data-table-body ${className}`}
+    class={["data-table-body", className]}
     {...restProps}
 >
     {@render children?.()}

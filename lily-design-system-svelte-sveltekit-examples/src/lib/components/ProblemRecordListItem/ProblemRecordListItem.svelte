@@ -84,7 +84,7 @@
 
 <!-- ProblemRecordListItem.svelte -->
 <li
-    class={`problem-record-list-item ${className}`}
+    class={["problem-record-list-item", className]}
     data-clinical-status={clinicalStatus}
     data-verification-status={verificationStatus}
     {...restProps}

@@ -57,7 +57,7 @@
 
 <!-- Blockquote.svelte -->
 <blockquote
-    class={`blockquote ${className}`}
+    class={["blockquote", className]}
     {cite}
     aria-label={label}
     {...restProps}

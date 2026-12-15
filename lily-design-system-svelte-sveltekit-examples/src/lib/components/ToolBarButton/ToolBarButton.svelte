@@ -63,7 +63,7 @@
 
 <!-- ToolBarButton.svelte -->
 <button
-    class={`tool-bar-button ${className}`}
+    class={["tool-bar-button", className]}
     type="button"
     {disabled}
     {...restProps}

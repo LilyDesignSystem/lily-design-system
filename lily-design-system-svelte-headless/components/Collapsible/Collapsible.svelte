@@ -65,7 +65,7 @@
 
 <!-- Collapsible.svelte -->
 <details
-    class={`collapsible ${className}`}
+    class={["collapsible", className]}
     bind:open
     {...restProps}
 >

@@ -33,7 +33,7 @@
 
 <!-- GrailLayoutBottomFooter.svelte -->
 <footer
-    class={`grail-layout-bottom-footer ${className}`}
+    class={["grail-layout-bottom-footer", className]}
     {...restProps}
 >
     {@render children?.()}

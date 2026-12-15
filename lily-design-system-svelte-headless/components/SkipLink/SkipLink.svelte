@@ -64,7 +64,7 @@
 
 <!-- SkipLink.svelte -->
 <a
-    class={`skip-link ${className}`}
+    class={["skip-link", className]}
     {href}
     {...restProps}>{label}</a
 >

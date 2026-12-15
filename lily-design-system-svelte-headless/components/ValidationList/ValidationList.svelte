@@ -54,7 +54,7 @@
 
 <!-- ValidationList.svelte -->
 <ul
-    class={`validation-list ${className}`}
+    class={["validation-list", className]}
     aria-label={label}
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

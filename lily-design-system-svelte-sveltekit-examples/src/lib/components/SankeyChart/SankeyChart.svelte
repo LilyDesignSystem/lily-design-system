@@ -49,7 +49,7 @@
 
 <!-- SankeyChart.svelte -->
 <figure
-    class={`sankey-chart ${className}`}
+    class={["sankey-chart", className]}
     {...restProps}
 >
     <div

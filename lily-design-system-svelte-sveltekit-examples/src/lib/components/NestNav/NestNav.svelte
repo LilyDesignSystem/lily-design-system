@@ -53,7 +53,7 @@
 <!-- NestNav.svelte -->
 <nav
     bind:this={nav}
-    class={`nest-nav ${className}`}
+    class={["nest-nav", className]}
     aria-label={label}
     {...restProps}
 >

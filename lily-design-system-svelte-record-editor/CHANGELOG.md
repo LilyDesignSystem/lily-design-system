@@ -3,6 +3,10 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
+## Unreleased
+
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
+
 ## 0.1.0 — Unreleased
 
 - `RecordEditor`: `confirm(intent)` with `result.intent`, `record-editor-fields` around the fields, `errorPrefix`, option `lang`, `adjacent`, `ownLabel` custom fields, function attributes read again on focus, and `reject(errors)` (P85-T3, from the Roadmaps integration).

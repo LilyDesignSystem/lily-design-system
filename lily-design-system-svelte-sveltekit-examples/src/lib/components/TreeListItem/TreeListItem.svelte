@@ -93,7 +93,7 @@
 
 <!-- TreeListItem.svelte -->
 <li
-    class={`tree-list-item ${className}`}
+    class={["tree-list-item", className]}
     role="treeitem"
     tabindex="-1"
     aria-label={label}

@@ -65,7 +65,7 @@
 
 <!-- RailNav.svelte -->
 <nav
-    class={`rail-nav ${className}`}
+    class={["rail-nav", className]}
     aria-label={label}
     data-state={expanded ? "expanded" : "compact"}
     {...restProps}

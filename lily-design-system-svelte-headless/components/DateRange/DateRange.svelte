@@ -80,7 +80,7 @@
 
 <!-- DateRange.svelte -->
 <fieldset
-    class={`date-range ${className}`}
+    class={["date-range", className]}
     aria-label={label}
     {...restProps}
 >

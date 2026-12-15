@@ -89,7 +89,7 @@
 
 <!-- IconButton.svelte -->
 <button
-    class={`${baseClass} ${className}`}
+    class={[baseClass, className]}
     {type}
     {disabled}
     aria-label={label}

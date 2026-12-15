@@ -127,7 +127,7 @@ function baseClassRoot(body, slug) {
     );
     if (!declared.test(body)) return null;
     const use =
-        /(?:\bclass|className|:class)\s*=\s*[{"'`]*\s*(?:\$\{\s*|\{\{\s*|@)?(?:p\.)?(?:baseClass|RootClass)\b/g;
+        /(?:\bclass|className|:class)\s*=\s*[{"'`[]*\s*(?:\$\{\s*|\{\{\s*|@)?(?:p\.)?(?:baseClass|RootClass)\b/g;
     const m = use.exec(body);
     if (!m) return null;
     const open = body.lastIndexOf("<", m.index);

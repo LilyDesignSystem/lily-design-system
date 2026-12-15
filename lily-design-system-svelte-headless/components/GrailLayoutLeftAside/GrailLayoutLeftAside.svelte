@@ -32,7 +32,7 @@
 
 <!-- GrailLayoutLeftAside.svelte -->
 <aside
-    class={`grail-layout-left-aside ${className}`}
+    class={["grail-layout-left-aside", className]}
     {...restProps}
 >
     {@render children?.()}

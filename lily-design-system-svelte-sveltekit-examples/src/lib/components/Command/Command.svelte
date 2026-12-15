@@ -85,7 +85,7 @@
 
 <!-- Command.svelte -->
 <div
-    class={`command ${className}`}
+    class={["command", className]}
     role="search"
     aria-label={label}
     {...restProps}

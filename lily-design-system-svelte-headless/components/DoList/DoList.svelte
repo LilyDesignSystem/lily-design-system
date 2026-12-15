@@ -65,7 +65,7 @@
 
 <!-- DoList.svelte -->
 <ul
-    class={`do-list ${className}`}
+    class={["do-list", className]}
     role="list"
     aria-label={label}
     {...restProps}

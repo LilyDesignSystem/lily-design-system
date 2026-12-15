@@ -65,7 +65,7 @@
 
 <!-- FeatureCard.svelte -->
 <article
-    class={`feature-card ${className}`}
+    class={["feature-card", className]}
     data-image-position={imagePosition}
     aria-label={label || heading}
     {...restProps}

@@ -45,7 +45,7 @@
 
 <!-- CalendarTableFoot.svelte -->
 <tfoot
-    class={`calendar-table-foot ${className}`}
+    class={["calendar-table-foot", className]}
     {...restProps}
 >
     {@render children?.()}

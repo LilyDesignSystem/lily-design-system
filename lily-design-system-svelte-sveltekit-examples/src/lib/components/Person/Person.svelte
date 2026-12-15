@@ -48,7 +48,7 @@
 
 <!-- Person.svelte -->
 <article
-    class={`person ${className}`}
+    class={["person", className]}
     aria-label={label}
     {...restProps}
 >

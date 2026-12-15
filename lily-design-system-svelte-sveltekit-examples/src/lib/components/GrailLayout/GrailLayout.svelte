@@ -54,7 +54,7 @@
 
 <!-- GrailLayout.svelte -->
 <div
-    class={`grail-layout ${className}`}
+    class={["grail-layout", className]}
     {...restProps}
 >
     {@render children?.()}

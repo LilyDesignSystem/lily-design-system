@@ -197,7 +197,7 @@
 <!-- Listbox.svelte -->
 <svelte:element
     this={as}
-    class={`${baseClass} ${className}`}
+    class={[baseClass, className]}
     role="listbox"
     aria-label={label}
     tabindex={navigation === "active-descendant" ? -1 : undefined}

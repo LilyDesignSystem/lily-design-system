@@ -76,7 +76,7 @@
 
 <!-- Notification.svelte -->
 <div
-    class={`notification ${className}`}
+    class={["notification", className]}
     role={urgent ? "alert" : "status"}
     aria-label={label}
     aria-live={live === null ? undefined : (live ?? (urgent ? "assertive" : "polite"))}

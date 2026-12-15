@@ -25,7 +25,7 @@ Submitting navigates to `${action}?${encodeURIComponent(query.trim())}`
 ## Public surface
 
 Default export `SearchPicker`; named `SearchPicker`, `RETURN_SYMBOL`
-(the bare `⏎`), `searchHref`, `nextSearchPickerId`; types `Props`,
+(the bare `⏎`), `searchHref`; types `Props`,
 `ChildArgs`.
 
 Required props: `label`, `inputLabel`, `submitLabel`.

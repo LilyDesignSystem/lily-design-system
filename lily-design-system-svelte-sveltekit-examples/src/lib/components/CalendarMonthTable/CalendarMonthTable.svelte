@@ -65,7 +65,7 @@
 <!-- CalendarMonthTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-month-table ${className}`}
+    class={["calendar-month-table", className]}
     role="grid"
     aria-label={label}
     data-view="month"

@@ -103,7 +103,7 @@
 </script>
 
 <div
-    class={`expander ${className}`}
+    class={["expander", className]}
     {...restProps}
 >
     <button

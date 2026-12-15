@@ -77,9 +77,8 @@ If the consumer passes `value="light"`, the corresponding option gets
 `aria-selected="true"` and the hidden input gets `value="light"`
 server-side.
 
-Option ids come from the module-level `nextThemePickerId()` counter, so
-server and client generate identical ids in the same mount order and
-hydration matches. Do not swap it for `Math.random()` / `Date.now()`.
+Option ids come from `$props.id()`, so server and client generate
+identical ids and hydration matches (P86-T1). Do not swap it for `Math.random()` / `Date.now()`.
 
 The managed `<link>` is **not** created on the server. `data-theme`
 is **not** written to `<html>` on the server. Those happen on

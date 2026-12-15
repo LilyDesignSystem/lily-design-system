@@ -81,7 +81,7 @@
 
 <!-- CookieBanner.svelte -->
 <section
-    class={`cookie-banner ${className}`}
+    class={["cookie-banner", className]}
     aria-label={label}
     data-decision={decision}
     {hidden}

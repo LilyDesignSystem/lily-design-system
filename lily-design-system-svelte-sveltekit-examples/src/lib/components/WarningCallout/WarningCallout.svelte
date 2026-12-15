@@ -65,7 +65,7 @@
 
 <!-- WarningCallout.svelte -->
 <aside
-    class={`warning-callout ${className}`}
+    class={["warning-callout", className]}
     role="alert"
     aria-label={label}
     {...restProps}

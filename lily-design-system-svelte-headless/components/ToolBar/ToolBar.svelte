@@ -78,7 +78,7 @@
 
 <!-- ToolBar.svelte -->
 <div
-    class={`tool-bar ${className}`}
+    class={["tool-bar", className]}
     role="toolbar"
     aria-label={label}
     bind:this={toolbarRef}

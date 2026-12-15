@@ -55,6 +55,6 @@
 
 <!-- PostalCodeView.svelte -->
 <span
-    class={`postal-code-view ${className}`}
+    class={["postal-code-view", className]}
     {...restProps}>{text}</span
 >

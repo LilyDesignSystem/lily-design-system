@@ -27,7 +27,6 @@ export {
     parseTimeInput,
     normalizeDigits,
     gregorian,
-    nextDateTimePickerId,
     CALENDAR,
 } from "./DateTimePicker.svelte";
 export type {

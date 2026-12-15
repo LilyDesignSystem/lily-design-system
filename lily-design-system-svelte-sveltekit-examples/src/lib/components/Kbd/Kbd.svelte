@@ -45,7 +45,7 @@
 
 <!-- Kbd.svelte -->
 <kbd
-    class={`kbd ${className}`}
+    class={["kbd", className]}
     {...restProps}
 >
     {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}<span

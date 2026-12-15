@@ -45,7 +45,7 @@
 
 <!-- PaddingReset.svelte -->
 <div
-    class={`padding-reset ${className}`}
+    class={["padding-reset", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -39,7 +39,7 @@
 
 <!-- TableTD.svelte -->
 <td
-    class={`table-td ${className}`}
+    class={["table-td", className]}
     colspan={colSpan || undefined}
     rowspan={rowSpan || undefined}
     {...restProps}

@@ -45,7 +45,7 @@
 
 <!-- EndNotes.svelte -->
 <section
-    class={`end-notes ${className}`}
+    class={["end-notes", className]}
     aria-label={label}
     {...restProps}
 >

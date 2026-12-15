@@ -52,7 +52,7 @@
 
 <!-- ContentsList.svelte -->
 <ol
-    class={`contents-list ${className}`}
+    class={["contents-list", className]}
     {...restProps}
 >
     {@render children?.()}

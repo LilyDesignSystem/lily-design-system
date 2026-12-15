@@ -128,7 +128,7 @@
 
 <!-- SplitButton.svelte -->
 <div
-    class={`split-button ${className}`}
+    class={["split-button", className]}
     role="group"
     aria-label={label}
     {...restProps}

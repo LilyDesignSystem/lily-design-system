@@ -57,7 +57,7 @@
 
 <!-- MeasurementUnitView.svelte -->
 <span
-    class={`measurement-unit-view ${className}`}
+    class={["measurement-unit-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

@@ -59,7 +59,7 @@
 
 <!-- Figure.svelte -->
 <figure
-    class={`figure ${className}`}
+    class={["figure", className]}
     role="img"
     aria-label={label}
     {...restProps}

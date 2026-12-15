@@ -71,7 +71,7 @@
 
 <!-- MenuItem: a menu item for use in a menu or dropdown -->
 <div
-    class={`menu-item ${className}`}
+    class={["menu-item", className]}
     role="menuitem"
     tabindex="-1"
     {...restProps}

@@ -73,7 +73,7 @@
 
 <!-- TabBarButton.svelte -->
 <button
-    class={`tab-bar-button ${className}`}
+    class={["tab-bar-button", className]}
     role="tab"
     aria-selected={selected}
     aria-controls={controls}

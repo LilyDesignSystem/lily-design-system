@@ -77,7 +77,7 @@
 </script>
 
 <div
-    class={`error-summary ${className}`}
+    class={["error-summary", className]}
     role="alert"
     aria-labelledby={titleId}
     tabindex="-1"

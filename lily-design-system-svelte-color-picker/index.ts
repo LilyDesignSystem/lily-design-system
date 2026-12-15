@@ -1,4 +1,4 @@
-export { default, default as ColorPicker, nextColorPickerId } from "./ColorPicker.svelte";
+export { default, default as ColorPicker } from "./ColorPicker.svelte";
 export type { Props, Labels } from "./ColorPicker.svelte";
 export {
     CSS_NAMED_COLORS,

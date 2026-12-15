@@ -65,7 +65,7 @@
 <!-- CalendarYearTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-year-table ${className}`}
+    class={["calendar-year-table", className]}
     role="grid"
     aria-label={label}
     data-view="year"

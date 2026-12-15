@@ -75,7 +75,7 @@
 
 <!-- ActionLink.svelte -->
 <a
-    class={`action-link ${className}`}
+    class={["action-link", className]}
     {href}
     aria-label={label}
     {...restProps}

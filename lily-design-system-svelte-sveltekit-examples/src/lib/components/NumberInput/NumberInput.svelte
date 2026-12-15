@@ -73,7 +73,7 @@
 
 <!-- NumberInput.svelte -->
 <input
-    class={`number-input ${className}`}
+    class={["number-input", className]}
     type="number"
     aria-label={label}
     bind:value

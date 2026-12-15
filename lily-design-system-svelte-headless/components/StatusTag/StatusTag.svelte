@@ -51,7 +51,7 @@
 
 <!-- StatusTag.svelte -->
 <span
-    class={`status-tag ${className}`}
+    class={["status-tag", className]}
     data-type={type}
     {...restProps}
 >

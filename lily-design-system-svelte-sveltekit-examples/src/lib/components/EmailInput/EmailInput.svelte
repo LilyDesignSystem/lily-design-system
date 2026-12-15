@@ -61,7 +61,7 @@
 </script>
 
 <input
-    class={`email-input ${className}`}
+    class={["email-input", className]}
     type="email"
     aria-label={label}
     bind:value

@@ -53,7 +53,7 @@
 
 <!-- HeroHeadline.svelte -->
 <div
-    class={`hero-headline ${className}`}
+    class={["hero-headline", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

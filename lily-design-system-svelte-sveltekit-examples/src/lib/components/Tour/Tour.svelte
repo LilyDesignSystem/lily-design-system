@@ -92,7 +92,7 @@
 <!-- Tour.svelte -->
 {#if active}
     <div
-        class={`tour ${className}`}
+        class={["tour", className]}
         role="dialog"
         aria-label={label}
         tabindex="-1"

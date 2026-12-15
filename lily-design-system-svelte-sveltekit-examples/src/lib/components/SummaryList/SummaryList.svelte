@@ -63,7 +63,7 @@
 
 <!-- SummaryList: a description list for key-value pair presentation -->
 <dl
-    class={`summary-list ${className}`}
+    class={["summary-list", className]}
     aria-label={label}
     {...restProps}
 >

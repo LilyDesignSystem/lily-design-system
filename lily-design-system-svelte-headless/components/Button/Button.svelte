@@ -82,7 +82,7 @@
 
 <!-- Button.svelte -->
 <button
-    class={`button ${className}`}
+    class={["button", className]}
     {type}
     {disabled}
     aria-pressed={pressed}

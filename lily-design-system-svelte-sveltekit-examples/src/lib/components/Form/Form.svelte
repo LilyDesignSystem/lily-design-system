@@ -80,7 +80,7 @@
 
 <!-- Form.svelte -->
 <form
-    class={`form ${className}`}
+    class={["form", className]}
     aria-label={label || undefined}
     onsubmit={handleSubmit}
     {onreset}

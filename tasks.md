@@ -4653,3 +4653,41 @@ Clinical safety (DCB0129, DCB0160):
       DOM, so server HTML, a printed ward summary or a page whose script failed shows both with no conflict. Take an
       `entryCount` (or typed entries) prop so the server renders `conflictLabel` at once; the DOM check stays for children
       the count does not describe.
+
+## Phase 87 — Svelte 1.0 (2026-12-15)
+
+The maintainer asked what Svelte needs for 1.0.0 and approved the plan: freeze the contract written in
+[docs/releasing.md § Stability from 1.0](docs/releasing.md#stability-from-10-decided-2026-12-15-tasksmd-phase-87), make the
+breaking changes still wanted first, close the quality gaps, then a release candidate. Order matters: breaking work first.
+
+Breaking work, before 1.0:
+
+- [ ] P87-T1 Record editor API (with P86-T5 and T6): one spec, typed values, sections, visibleWhen, readOnly, record
+      validators, `fieldId` and an error summary. Its 1.0 API is whatever ships here.
+- [ ] P87-T2 Typed rest props: `svelte/elements` attribute types (`HTMLButtonAttributes` and the like) instead of
+      `[key: string]: unknown` on every svelte-headless component (P86-T7).
+- [x] P87-T3 Class output: `class={["button", className]}`, no trailing space when no class is passed (P86-T7). The
+      themes' `[class*="x "]` pairs (P85-T23) still match; check the class-list tests.
+      Done 2026-12-15: all 486 roots use `class={["slug", className]}` (IconButton and Listbox `[baseClass, className]`); two tests that asserted the trailing space now assert none. The themes pair `[class$="-x"]` with `[class*="-x "]`, so they match either way.
+- [x] P87-T4 Remove what is deprecated: the helpers' `next…Id()` exports (P86-T1) and any other `@deprecated` export.
+      Done 2026-12-15: the 14 deprecated `next…Id()` exports removed, and the same counter found and replaced with `$props.id()` in color-picker, markdown-editor and org-editor, which P86-T1 had missed. The counter-equality tests became two-instance tests (no id rendered twice; bites with a fixed id). The theme-picker and locale-picker docs that called the counter "SSR-safe" are corrected.
+- [ ] P87-T5 Naming pass over the 486 components and the helpers' props: renames still wanted, and the shared prop names
+      in AGENTS/internationalization.md (`label`, `description`, `dismissLabel`, …) used consistently.
+- [ ] P87-T6 Subpath exports (`./Button`, …) beside "." (P86-T7). Additive, but the export map is contract from 1.0.
+
+Quality, before the release candidate:
+
+- [ ] P87-T7 Clinical safety: P86-T8 (conflict rendered before hydration) and every open hazard in
+      docs/assurance/hazard-log-example.md closed or accepted with a reason.
+- [ ] P87-T8 Server rendering: an SSR test over every svelte-headless component (renders without a DOM; ids the same
+      across requests), as the helpers now have.
+- [ ] P87-T9 Screen-reader record: VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome over the composed example
+      pages, per AGENTS/accessibility.md, with what was found.
+- [ ] P87-T10 The other P86 items Svelte owns: P86-T3 is Svelte-complete; P85-T15, T16, T24, T26 in Svelte.
+
+Release:
+
+- [ ] P87-T11 Peers: every Svelte helper's `svelte-headless` peer range becomes `^1.0.0` in the same release.
+      Started 2026-12-15: every Svelte package's `svelte` peer is `^5.29.0` (`$props.id()` needs 5.20, `TransferList`'s `{@attach}` 5.29). The helpers' `svelte-headless` range moves to `^1.0.0` at the RC.
+- [ ] P87-T12 `1.0.0-rc.1` of every Svelte package under `next`; at least one application on it for four weeks with no
+      breaking change; then 1.0.0 to `latest`, with a migration guide from 0.18.

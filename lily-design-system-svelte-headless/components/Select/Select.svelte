@@ -90,7 +90,7 @@
 
 <!-- Select.svelte -->
 <select
-    class={`select ${className}`}
+    class={["select", className]}
     aria-label={label}
     bind:value
     {required}

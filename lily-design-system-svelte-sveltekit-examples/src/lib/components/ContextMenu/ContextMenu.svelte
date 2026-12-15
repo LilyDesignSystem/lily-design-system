@@ -167,7 +167,7 @@
      with showPopover() when `open` turns true, in the top layer; light dismiss and Escape come from the browser and the
      toggle event writes `open` back. Positioning at the pointer stays the consumer's CSS. -->
 <div
-    class={`context-menu ${className}`}
+    class={["context-menu", className]}
     role="menu"
     aria-label={subjectLabel ? undefined : label}
     aria-labelledby={subjectLabel ? subjectId : undefined}

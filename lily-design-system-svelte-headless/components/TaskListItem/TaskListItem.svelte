@@ -72,7 +72,7 @@
 
 <!-- TaskListItem.svelte -->
 <li
-    class={`task-list-item ${className}`}
+    class={["task-list-item", className]}
     data-checked={checked}
     data-disabled={disabled || undefined}
     {...restProps}

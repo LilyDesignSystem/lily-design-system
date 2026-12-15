@@ -28,7 +28,7 @@
 
 <!-- Byline.svelte -->
 <div
-    class={`byline ${className}`}
+    class={["byline", className]}
     {...restProps}
 >
     <span class="byline-authors">{@render children?.()}</span>

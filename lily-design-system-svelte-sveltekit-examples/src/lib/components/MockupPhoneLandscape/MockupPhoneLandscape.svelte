@@ -48,7 +48,7 @@
 
 <!-- MockupPhoneLandscape.svelte -->
 <div
-    class={`mockup-phone-landscape ${className}`}
+    class={["mockup-phone-landscape", className]}
     role="img"
     aria-label={label}
     {...restProps}

@@ -49,7 +49,7 @@
 
 <!-- RingChart.svelte -->
 <figure
-    class={`ring-chart ${className}`}
+    class={["ring-chart", className]}
     {...restProps}
 >
     <div

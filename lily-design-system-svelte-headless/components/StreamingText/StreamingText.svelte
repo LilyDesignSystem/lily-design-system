@@ -41,7 +41,7 @@
 
 <!-- StreamingText.svelte -->
 <div
-    class={`streaming-text ${className}`}
+    class={["streaming-text", className]}
     role="status"
     aria-live={live}
     aria-atomic={atomic ? "true" : "false"}

@@ -69,7 +69,7 @@
 
 <!-- FileInput.svelte -->
 <input
-    class={`file-input ${className}`}
+    class={["file-input", className]}
     type="file"
     aria-label={label}
     {accept}

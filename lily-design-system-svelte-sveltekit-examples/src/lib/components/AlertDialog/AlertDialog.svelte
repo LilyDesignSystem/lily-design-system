@@ -94,7 +94,7 @@
 <!-- AlertDialog.svelte -->
 {#if open}
     <dialog
-        class={`alert-dialog ${className}`}
+        class={["alert-dialog", className]}
         use:modalDialog={true}
         oncancel={(event) => {
             event.preventDefault();

@@ -147,7 +147,7 @@
 
 <!-- Combobox.svelte -->
 <div
-    class={`combobox ${className}`}
+    class={["combobox", className]}
     {...restProps}
 >
     <input

@@ -72,7 +72,7 @@
 
 <!-- ButtonInput.svelte -->
 <input
-    class={`button-input ${className}`}
+    class={["button-input", className]}
     type="button"
     {value}
     {disabled}

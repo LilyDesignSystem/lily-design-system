@@ -48,7 +48,7 @@
 
 <!-- SectionNav.svelte -->
 <nav
-    class={`section-nav ${className}`}
+    class={["section-nav", className]}
     aria-label={label}
     {...restProps}
 >

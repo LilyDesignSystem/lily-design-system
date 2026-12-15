@@ -62,7 +62,7 @@
 
 <!-- TimeInput.svelte -->
 <input
-    class={`time-input ${className}`}
+    class={["time-input", className]}
     type="time"
     aria-label={label}
     bind:value

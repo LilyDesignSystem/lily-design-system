@@ -63,7 +63,7 @@
 
 <!-- GanttTableTD.svelte -->
 <td
-    class={`gantt-table-td ${className}`}
+    class={["gantt-table-td", className]}
     role="gridcell"
     tabindex={active ? 0 : -1}
     {...restProps}

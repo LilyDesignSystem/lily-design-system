@@ -106,7 +106,7 @@
 
 <!-- VideoPlayer.svelte -->
 <figure
-    class={`video-player ${className}`}
+    class={["video-player", className]}
     aria-label={label}
     {...restProps}
 >

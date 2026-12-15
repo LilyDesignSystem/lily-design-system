@@ -147,7 +147,7 @@
 
 <!-- RangeFieldset.svelte -->
 <fieldset
-    class={`range-fieldset ${className}`}
+    class={["range-fieldset", className]}
     {disabled}
     {...restProps}
 >

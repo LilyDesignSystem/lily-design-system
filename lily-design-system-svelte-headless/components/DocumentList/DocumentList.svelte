@@ -46,7 +46,7 @@
 
 <!-- DocumentList.svelte -->
 <ul
-    class={`document-list ${className}`}
+    class={["document-list", className]}
     aria-label={label}
     {...restProps}
 >

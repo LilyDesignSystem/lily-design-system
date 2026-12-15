@@ -5,6 +5,9 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+- **Breaking:** `nextLinkPickerId()` is removed (deprecated in the previous release). Ids come from `$props.id()`; pass `id` where a fixed one is needed (P87-T4).
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
+
 ## 0.2.3 — 2026-12-15
 
 - **Docs:** styling says to position `.link-picker` and take `.link-picker-tooltip` and `.link-picker-list` out of the layout; left in the flow, showing the tooltip widened the picker in a flex bar and moved the button from under the pointer before the click (reported 2026-12-15).

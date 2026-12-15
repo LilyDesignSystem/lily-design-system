@@ -106,7 +106,7 @@
 
 <!-- DateTimeNowInput.svelte -->
 <div
-    class={`date-time-now-input ${className}`}
+    class={["date-time-now-input", className]}
     role="group"
     aria-label={label}
     {...restProps}

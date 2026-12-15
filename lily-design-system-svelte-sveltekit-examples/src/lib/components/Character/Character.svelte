@@ -62,7 +62,7 @@
 
 <!-- Character.svelte -->
 <span
-    class={`character ${className}`}
+    class={["character", className]}
     role={decorative ? "presentation" : "img"}
     aria-label={decorative ? undefined : label}
     aria-hidden={decorative ? "true" : undefined}

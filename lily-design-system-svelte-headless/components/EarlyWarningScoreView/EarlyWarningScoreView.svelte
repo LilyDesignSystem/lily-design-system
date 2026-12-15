@@ -51,7 +51,7 @@
 
 <!-- EarlyWarningScoreView.svelte -->
 <span
-    class={`early-warning-score-view ${className}`}
+    class={["early-warning-score-view", className]}
     data-band={band}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#if system}<span

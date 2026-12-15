@@ -82,7 +82,7 @@
 <!-- ActionGroup.svelte -->
 <div
     bind:this={rootEl}
-    class={`action-group ${className}`}
+    class={["action-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

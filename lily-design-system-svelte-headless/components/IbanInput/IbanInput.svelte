@@ -50,7 +50,7 @@
 
 <!-- IbanInput.svelte -->
 <input
-    class={`iban-input ${className}`}
+    class={["iban-input", className]}
     type="text"
     aria-label={label}
     autocomplete="off"

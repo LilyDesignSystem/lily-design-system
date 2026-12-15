@@ -115,7 +115,7 @@
 
 <!-- AngleSliderRangeInput.svelte -->
 <input
-    class={`angle-slider-range-input ${className}`}
+    class={["angle-slider-range-input", className]}
     type="range"
     bind:value
     {min}

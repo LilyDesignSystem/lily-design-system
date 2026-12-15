@@ -81,7 +81,7 @@
 <!-- ImageCropper.svelte -->
 <div
     bind:this={rootEl}
-    class={`image-cropper ${className}`}
+    class={["image-cropper", className]}
     role="application"
     aria-label={label}
     {...restProps}

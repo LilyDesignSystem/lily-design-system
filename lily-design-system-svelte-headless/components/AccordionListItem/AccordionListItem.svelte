@@ -71,7 +71,7 @@
 
 <!-- AccordionListItem.svelte -->
 <li
-    class={`accordion-list-item ${className}`}
+    class={["accordion-list-item", className]}
     {...restProps}
 >
     <details bind:open>

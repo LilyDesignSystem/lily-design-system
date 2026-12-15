@@ -47,7 +47,7 @@
 
 <!-- ToolCallError.svelte -->
 <div
-    class={`tool-call-error ${className}`}
+    class={["tool-call-error", className]}
     role="alert"
     {...restProps}
 >

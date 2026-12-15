@@ -46,7 +46,7 @@
 
 <!-- ToolCallName.svelte -->
 <span
-    class={`tool-call-name ${className}`}
+    class={["tool-call-name", className]}
     {...restProps}
 >
     {@render children?.()}

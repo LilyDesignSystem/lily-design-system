@@ -56,7 +56,7 @@
 
 <!-- TabPanel.svelte -->
 <div
-    class={`tab-panel ${className}`}
+    class={["tab-panel", className]}
     role="tabpanel"
     aria-label={labelledBy ? undefined : label}
     aria-labelledby={labelledBy}

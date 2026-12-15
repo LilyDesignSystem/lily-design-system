@@ -115,7 +115,7 @@
 {#if open}
     <!-- Drawer.svelte -->
     <dialog
-        class={`drawer ${className}`}
+        class={["drawer", className]}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"

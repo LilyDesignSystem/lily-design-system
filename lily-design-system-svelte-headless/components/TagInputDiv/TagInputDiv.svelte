@@ -101,7 +101,7 @@
 
 <!-- TagInputDiv.svelte -->
 <div
-    class={`tag-input-div ${className}`}
+    class={["tag-input-div", className]}
     role="group"
     aria-label={label}
     {...restProps}

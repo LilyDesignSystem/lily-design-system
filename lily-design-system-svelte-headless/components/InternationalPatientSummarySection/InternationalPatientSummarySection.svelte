@@ -130,7 +130,7 @@
 <!-- InternationalPatientSummarySection.svelte -->
 <section
     bind:this={root}
-    class={`international-patient-summary-section ${className}`}
+    class={["international-patient-summary-section", className]}
     id={sectionId}
     aria-labelledby={headingId}
     data-section={section}

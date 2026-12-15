@@ -5,6 +5,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 change what a page shows. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
+## Unreleased
+
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
+
 ## 0.12.0 — 2026-12-14
 
 - **Added:** the default `themes` list has 67 entries: it gains "NHS Wales DHCW Light" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, and "NHS Wales DHCW Dark" (`united-kingdom-national-health-service-wales-dhcw-design-system-dark`), its dark companion from the dark theme of DHCW's roadmaps app, sorted with the rest by the name shown. Their stylesheets are in `@lilydesignsystem/themes` 0.13.0. Pickers: `theme-picker`.

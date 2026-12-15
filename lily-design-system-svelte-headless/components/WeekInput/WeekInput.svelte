@@ -70,7 +70,7 @@
 
 <!-- WeekInput.svelte -->
 <input
-    class={`week-input ${className}`}
+    class={["week-input", className]}
     type="week"
     aria-label={label}
     bind:value

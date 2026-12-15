@@ -36,8 +36,7 @@ rich-text effects, whose value stays plain Markdown text.
 
 ## 4. Public API
 
-See [index.md § Props](../index.md#props). Exports: `MarkdownEditor` (default),
-`nextMarkdownEditorId`, `applyTool`, `toggleWrap`, `toggleLines`, `insertLink`,
+See [index.md § Props](../index.md#props). Exports: `MarkdownEditor` (default), `applyTool`, `toggleWrap`, `toggleLines`, `insertLink`,
 `TOOL_IDS`, `WRAP_MARKERS`, and the types `Props`, `Labels`, `ToolId`,
 `WrapTool`, `LineTool`, `Edit`.
 

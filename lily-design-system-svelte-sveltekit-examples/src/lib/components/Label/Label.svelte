@@ -65,7 +65,7 @@
 
 <!-- Label.svelte -->
 <label
-    class={`label ${className}`}
+    class={["label", className]}
     for={forProp}
     {...restProps}
 >

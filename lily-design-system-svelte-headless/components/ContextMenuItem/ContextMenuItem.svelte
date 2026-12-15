@@ -59,7 +59,7 @@
 
 <!-- ContextMenuItem: a menu item for use in a context (right-click) menu -->
 <div
-    class={`context-menu-item ${className}`}
+    class={["context-menu-item", className]}
     role="menuitem"
     tabindex="-1"
     {...restProps}

@@ -68,7 +68,7 @@
 
 <!-- RecordListItem.svelte -->
 <li
-    class={`record-list-item ${className}`}
+    class={["record-list-item", className]}
     data-status={status}
     data-entry-state={entryState}
     {...restProps}

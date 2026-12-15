@@ -44,7 +44,7 @@
 
 <!-- Container.svelte -->
 <div
-    class={`container ${className}`}
+    class={["container", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -68,7 +68,7 @@
 
 <!-- MultiSelectWithExtras.svelte -->
 <div
-    class={`multi-select-with-extras ${className}`}
+    class={["multi-select-with-extras", className]}
     {...restProps}
 >
     {#if before}

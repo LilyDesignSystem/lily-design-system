@@ -79,7 +79,7 @@
 
 <!-- Badge.svelte -->
 <span
-    class={`badge ${className}`}
+    class={["badge", className]}
     role={live ? "status" : label ? "img" : undefined}
     aria-label={label || undefined}
     data-type={type}

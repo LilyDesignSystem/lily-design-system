@@ -58,7 +58,7 @@
 
 <!-- QuickExitLink.svelte -->
 <a
-    class={`quick-exit-link ${className}`}
+    class={["quick-exit-link", className]}
     {href}
     rel="nofollow noreferrer"
     aria-label={label}

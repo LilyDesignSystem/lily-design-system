@@ -79,7 +79,7 @@
 
 <!-- ColorRadioInput.svelte -->
 <input
-    class={`color-radio-input ${className}`}
+    class={["color-radio-input", className]}
     type="radio"
     aria-label={label}
     {name}

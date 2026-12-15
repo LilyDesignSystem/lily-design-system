@@ -21,7 +21,7 @@
 
 <!-- NestListItem.svelte -->
 <li
-    class={`nest-list-item ${className}`}
+    class={["nest-list-item", className]}
     data-value={value}
     {...restProps}
 >

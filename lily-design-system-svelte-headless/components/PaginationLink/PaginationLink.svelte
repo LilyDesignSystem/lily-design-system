@@ -54,7 +54,7 @@
 
 <!-- PaginationLink.svelte -->
 <a
-    class={`pagination-link ${className}`}
+    class={["pagination-link", className]}
     {href}
     aria-label={label}
     {...restProps}

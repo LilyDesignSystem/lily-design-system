@@ -136,8 +136,8 @@ evidence:
   to announce "Theme changed to Dark", they write the live region
   themselves — see the status-region section in
   [`../docs/accessibility.md`](../docs/accessibility.md).
-- Option ids come from the module-level `nextThemePickerId()` counter,
-  which is SSR-safe. Never swap it for `Math.random()` / `Date.now()`.
+- Option ids come from `$props.id()`, the same on the server and in the
+  browser (P86-T1). Never swap it for `Math.random()` / `Date.now()`.
 
 ## Testing for a11y
 

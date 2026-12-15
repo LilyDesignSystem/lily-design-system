@@ -58,7 +58,7 @@
 
 <!-- HeatmapChartWithYearOfDays.svelte -->
 <figure
-    class={`heatmap-chart-with-year-of-days ${className}`}
+    class={["heatmap-chart-with-year-of-days", className]}
     data-year={year}
     data-week-start={weekStart}
     {...restProps}

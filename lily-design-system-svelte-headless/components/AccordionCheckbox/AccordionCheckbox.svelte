@@ -96,7 +96,7 @@
 
 <!-- AccordionCheckbox.svelte -->
 <div
-    class={`accordion-checkbox ${className}`}
+    class={["accordion-checkbox", className]}
     {...restProps}
 >
     <input

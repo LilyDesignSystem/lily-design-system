@@ -61,7 +61,7 @@
 
 <!-- Watermark.svelte -->
 <div
-    class={`watermark ${className}`}
+    class={["watermark", className]}
     data-rotate={rotate}
     data-gap={gap}
     {...restProps}

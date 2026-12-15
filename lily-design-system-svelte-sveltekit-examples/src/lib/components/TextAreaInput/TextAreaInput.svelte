@@ -82,7 +82,7 @@
 
 <!-- TextAreaInput.svelte -->
 <textarea
-    class={`text-area-input ${className}`}
+    class={["text-area-input", className]}
     aria-label={label}
     bind:value
     {rows}

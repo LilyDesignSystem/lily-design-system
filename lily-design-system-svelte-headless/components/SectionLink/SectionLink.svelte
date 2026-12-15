@@ -52,7 +52,7 @@
 
 <!-- SectionLink.svelte -->
 <a
-    class={`section-link ${className}`}
+    class={["section-link", className]}
     {href}
     {...restProps}
 >

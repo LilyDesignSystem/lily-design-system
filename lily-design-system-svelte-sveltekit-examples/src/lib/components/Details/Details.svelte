@@ -88,7 +88,7 @@
 
 <!-- Details.svelte -->
 <details
-    class={`details ${className}`}
+    class={["details", className]}
     bind:this={element}
     bind:open
     {...restProps}

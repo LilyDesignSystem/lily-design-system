@@ -92,7 +92,7 @@
 
 <!-- PopconfirmDialog.svelte -->
 <div
-    class={`popconfirm-dialog ${className}`}
+    class={["popconfirm-dialog", className]}
     role="alertdialog"
     aria-modal="false"
     aria-labelledby={titleId}

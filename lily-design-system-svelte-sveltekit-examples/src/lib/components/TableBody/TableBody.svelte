@@ -41,7 +41,7 @@
 
 <!-- TableBody.svelte -->
 <tbody
-    class={`table-body ${className}`}
+    class={["table-body", className]}
     {...restProps}
 >
     {@render children?.()}

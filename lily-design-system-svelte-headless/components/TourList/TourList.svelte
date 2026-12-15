@@ -80,7 +80,7 @@
 <!-- TourList.svelte -->
 {#if active}
     <ol
-        class={`tour-list ${className}`}
+        class={["tour-list", className]}
         aria-label={label}
         tabindex="-1"
         {onkeydown}

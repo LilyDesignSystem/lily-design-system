@@ -105,7 +105,7 @@
 <!-- Banner.svelte -->
 {#if visible}
     <div
-        class={`banner ${className}`}
+        class={["banner", className]}
         role="region"
         aria-live={live}
         aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

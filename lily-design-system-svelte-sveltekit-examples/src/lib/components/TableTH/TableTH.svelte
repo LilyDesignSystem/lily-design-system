@@ -48,7 +48,7 @@
 
 <!-- TableTH.svelte -->
 <th
-    class={`table-th ${className}`}
+    class={["table-th", className]}
     {scope}
     colspan={colSpan || undefined}
     rowspan={rowSpan || undefined}

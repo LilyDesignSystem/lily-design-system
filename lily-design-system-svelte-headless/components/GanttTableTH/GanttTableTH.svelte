@@ -59,7 +59,7 @@
 
 <!-- GanttTableTH.svelte -->
 <th
-    class={`gantt-table-th ${className}`}
+    class={["gantt-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

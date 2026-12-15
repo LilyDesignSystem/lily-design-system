@@ -65,7 +65,7 @@
 
 <!-- Table: a semantic table element with accessible labeling -->
 <table
-    class={`table ${className}`}
+    class={["table", className]}
     aria-label={label || undefined}
     {...restProps}
 >

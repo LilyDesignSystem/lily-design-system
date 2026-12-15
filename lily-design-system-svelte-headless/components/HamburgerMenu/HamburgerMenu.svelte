@@ -85,7 +85,7 @@
 
 <!-- HamburgerMenu.svelte -->
 <div
-    class={`hamburger-menu ${className}`}
+    class={["hamburger-menu", className]}
     {...restProps}
 >
     <button

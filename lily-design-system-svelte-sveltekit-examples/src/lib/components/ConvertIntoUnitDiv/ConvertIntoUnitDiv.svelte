@@ -46,7 +46,7 @@
 
 <!-- ConvertIntoUnitDiv.svelte -->
 <div
-    class={`convert-into-unit-div ${className}`}
+    class={["convert-into-unit-div", className]}
     {...restProps}
 >
     {@render children?.()}

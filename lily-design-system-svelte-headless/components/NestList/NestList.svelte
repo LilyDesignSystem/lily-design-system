@@ -21,7 +21,7 @@
 
 <!-- NestList.svelte -->
 <ol
-    class={`nest-list ${className}`}
+    class={["nest-list", className]}
     aria-label={label}
     {...restProps}
 >

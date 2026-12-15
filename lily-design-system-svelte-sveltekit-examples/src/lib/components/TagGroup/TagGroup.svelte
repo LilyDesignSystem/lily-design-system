@@ -59,7 +59,7 @@
 
 <!-- TagGroup.svelte -->
 <div
-    class={`tag-group ${className}`}
+    class={["tag-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

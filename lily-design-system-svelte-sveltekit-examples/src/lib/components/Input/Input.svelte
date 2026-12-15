@@ -68,7 +68,7 @@
 
 <!-- Input.svelte -->
 <input
-    class={`input ${className}`}
+    class={["input", className]}
     {type}
     aria-label={label}
     bind:value

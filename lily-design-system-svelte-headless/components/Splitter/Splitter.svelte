@@ -107,7 +107,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a focusable separator is the WAI-ARIA window splitter pattern) -->
 <div
     bind:this={separator}
-    class={`splitter ${className}`}
+    class={["splitter", className]}
     role="separator"
     aria-label={label}
     aria-orientation={orientation}

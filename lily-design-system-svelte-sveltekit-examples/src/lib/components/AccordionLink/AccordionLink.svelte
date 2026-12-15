@@ -55,7 +55,7 @@
 
 <!-- AccordionLink.svelte -->
 <a
-    class={`accordion-link ${className}`}
+    class={["accordion-link", className]}
     {href}
     aria-label={label}
     {...restProps}

@@ -59,7 +59,7 @@
 
 <!-- DurationView.svelte -->
 <time
-    class={`duration-view ${className}`}
+    class={["duration-view", className]}
     datetime={parsed?.datetime}
     data-negative={parsed?.negative ? "" : undefined}
     {...restProps}

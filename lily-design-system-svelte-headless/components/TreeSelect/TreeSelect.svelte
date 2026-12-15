@@ -88,7 +88,7 @@
 <!-- TreeSelect.svelte -->
 <div
     bind:this={rootEl}
-    class={`tree-select ${className}`}
+    class={["tree-select", className]}
     data-multiple={multiple || undefined}
     {...restProps}
 >

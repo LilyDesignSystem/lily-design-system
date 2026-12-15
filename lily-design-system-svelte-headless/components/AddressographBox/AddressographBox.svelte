@@ -49,7 +49,7 @@
 
 <!-- AddressographBox.svelte -->
 <div
-    class={`addressograph-box ${className}`}
+    class={["addressograph-box", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

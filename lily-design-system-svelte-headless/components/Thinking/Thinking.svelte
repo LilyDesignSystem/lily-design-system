@@ -50,7 +50,7 @@
 
 <!-- Thinking.svelte -->
 <details
-    class={`thinking ${className}`}
+    class={["thinking", className]}
     bind:open
     data-streaming={streaming ? "true" : undefined}
     aria-busy={streaming ? "true" : undefined}

@@ -59,7 +59,7 @@
 
 <!-- ResetInput.svelte -->
 <input
-    class={`reset-input ${className}`}
+    class={["reset-input", className]}
     type="reset"
     {value}
     {disabled}

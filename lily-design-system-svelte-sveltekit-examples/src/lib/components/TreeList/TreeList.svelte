@@ -104,7 +104,7 @@
 
 <!-- TreeList.svelte -->
 <ol
-    class={`tree-list ${className}`}
+    class={["tree-list", className]}
     role="tree"
     aria-label={label}
     bind:this={treeRef}

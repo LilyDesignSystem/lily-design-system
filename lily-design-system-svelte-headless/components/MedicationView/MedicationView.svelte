@@ -52,7 +52,7 @@
 
 <!-- MedicationView.svelte -->
 <span
-    class={`medication-view ${className}`}
+    class={["medication-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}<span
         class="medication-view-name"

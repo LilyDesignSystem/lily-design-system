@@ -44,7 +44,7 @@
 
 <!-- DocumentListItem.svelte -->
 <li
-    class={`document-list-item ${className}`}
+    class={["document-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

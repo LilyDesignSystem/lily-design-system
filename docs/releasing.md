@@ -64,6 +64,39 @@ Metadata-only corrections are patch releases with a changelog entry that
 says so — 0.3.1 (license expression, repository URLs, description
 wording) is the worked example.
 
+## Stability from 1.0 (decided 2026-12-15, tasks.md Phase 87)
+
+A package reaches 1.0.0 only when it can keep this promise; until then it stays 0.x. Svelte goes first: `svelte-headless`,
+`svelte-headless-identifiers`, `svelte-record-editor` and the Svelte helpers. Each keeps its own version line.
+
+**The public contract.** From 1.0, a change to any of these needs a major version:
+
+1. The kebab-case class hooks and inner sub-classes (`breadcrumb-list-item`), and the `data-*` attributes a component
+   documents.
+2. Each component's keyboard and ARIA contract in `components/{slug}/AGENTS.md`: roles, states, names and keys.
+3. Props: names, types, defaults and whether one is required. Making a required prop optional, or accepting more types,
+   is not breaking; the reverse is.
+4. Snippets and slots: names and parameters (`Field`'s `children({ id, describedBy, invalid })`).
+5. Events and callbacks: names, arguments and when they fire (`onCommit` once per drag).
+6. The package's export paths and exported names, including types.
+7. Supported versions: a peer such as Svelte, and the browsers the spec names. Dropping one is breaking.
+
+**Not the contract.** The rendered markup beyond the above (an extra wrapper, attribute order, whitespace outside `<pre>`),
+internal modules not exported, test helpers, the docs, and the reference themes, which version on their own line.
+
+**A fix that breaks.** Where the contract is itself an accessibility or clinical-safety defect (a wrong role, an
+announcement storm, a conflict hidden before hydration), the fix ships in a minor release, named under **Breaking (safety
+fix)** in the changelog, rather than waiting for a major. Every other break waits.
+
+**Deprecation.** Deprecate in a minor release: the old name keeps working, is marked `@deprecated` with its replacement,
+and warns once in development. Remove it only in the next major. A deprecated name lives at least 90 days.
+
+**Peers.** A helper's `peerDependencies` range on its headless package names the majors it is tested with
+(`^1.0.0`), never an open-ended range: `>=0.4.0 <1.0.0` would refuse 1.0.0.
+
+**Release candidates.** A 1.0.0 is preceded by `1.0.0-rc.N` under `next`, used by at least one real application for
+four weeks with no breaking change, before it moves to `latest`.
+
 ## Changelogs
 
 - The root [CHANGELOG.md](../CHANGELOG.md) is the canonical record for

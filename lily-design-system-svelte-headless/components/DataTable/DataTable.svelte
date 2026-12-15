@@ -79,7 +79,7 @@
 <!-- DataTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`data-table ${className}`}
+    class={["data-table", className]}
     role="grid"
     aria-label={label}
     {...restProps}

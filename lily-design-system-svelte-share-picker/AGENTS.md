@@ -26,7 +26,7 @@ the default button icon (reversed 2026-09-16 from a Unicode glyph).
 ## Public surface
 
 Default export `SharePicker`; named `SharePicker`, `canShareNatively`,
-`canCopy`, `nextSharePickerId`; types `Props`, `ChildArgs`,
+`canCopy`; types `Props`, `ChildArgs`,
 `ShareTarget`, `ShareStrategy`. No glyph constant — the default icon
 is a bundled SVG, not a Unicode character.
 

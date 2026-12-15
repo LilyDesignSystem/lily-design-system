@@ -46,7 +46,7 @@
 
 <!-- IconListItem.svelte -->
 <li
-    class={`icon-list-item ${className}`}
+    class={["icon-list-item", className]}
     {...restProps}
 >
     {#if icon}

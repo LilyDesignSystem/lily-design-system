@@ -95,7 +95,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be keyboard-focusable (axe scrollable-region-focusable)) -->
 <div
     bind:this={scrollerEl}
-    class={`horizontal-scroller ${className}`}
+    class={["horizontal-scroller", className]}
     role="region"
     aria-label={label}
     tabindex="0"

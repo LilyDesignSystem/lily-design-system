@@ -22,7 +22,7 @@ default button icon.
 
 ## Public surface
 
-Default export `SettingsPicker`; named `SettingsPicker`, `nextSettingsPickerId`, `FOCUSABLE`; types `Props`, `ChildArgs`.
+Default export `SettingsPicker`; named `SettingsPicker`, `FOCUSABLE`; types `Props`, `ChildArgs`.
 Required prop: `label`.
 
 ## Behaviour contract (one paragraph)

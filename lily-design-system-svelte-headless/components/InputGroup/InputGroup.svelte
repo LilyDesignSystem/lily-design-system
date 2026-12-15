@@ -68,7 +68,7 @@
 
 <!-- InputGroup.svelte -->
 <div
-    class={`input-group ${className}`}
+    class={["input-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

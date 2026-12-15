@@ -59,7 +59,7 @@
 
 <!-- MenuBarButton.svelte -->
 <button
-    class={`menu-bar-button ${className}`}
+    class={["menu-bar-button", className]}
     type="button"
     role="menuitem"
     tabindex="-1"

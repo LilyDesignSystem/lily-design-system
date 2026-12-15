@@ -70,7 +70,7 @@
 
 <!-- CareCard.svelte -->
 <div
-    class={`care-card ${className}`}
+    class={["care-card", className]}
     role="group"
     aria-label={label ?? heading}
     data-type={type}

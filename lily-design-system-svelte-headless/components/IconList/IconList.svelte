@@ -48,7 +48,7 @@
 
 <!-- IconList.svelte -->
 <ul
-    class={`icon-list ${className}`}
+    class={["icon-list", className]}
     aria-label={label}
     {...restProps}
 >

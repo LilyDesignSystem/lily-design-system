@@ -49,7 +49,7 @@
 
 <!-- CandlestickChart.svelte -->
 <figure
-    class={`candlestick-chart ${className}`}
+    class={["candlestick-chart", className]}
     {...restProps}
 >
     <div

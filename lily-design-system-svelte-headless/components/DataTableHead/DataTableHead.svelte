@@ -43,7 +43,7 @@
 
 <!-- DataTableHead.svelte -->
 <thead
-    class={`data-table-head ${className}`}
+    class={["data-table-head", className]}
     {...restProps}
 >
     {@render children?.()}

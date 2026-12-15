@@ -66,7 +66,7 @@
 
 <!-- BeachBall.svelte -->
 <div
-    class={`beach-ball ${className}`}
+    class={["beach-ball", className]}
     role="status"
     aria-label={label}
     aria-busy={active}

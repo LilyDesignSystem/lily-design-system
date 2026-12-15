@@ -64,7 +64,7 @@
 
 <!-- TextInput.svelte -->
 <input
-    class={`text-input ${className}`}
+    class={["text-input", className]}
     type="text"
     aria-label={label || undefined}
     bind:value

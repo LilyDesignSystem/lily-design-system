@@ -122,7 +122,7 @@
 <button
     type="button"
     role="slider"
-    class={`slider-button ${className}`}
+    class={["slider-button", className]}
     aria-label={label}
     aria-valuenow={position}
     aria-valuemin={0}

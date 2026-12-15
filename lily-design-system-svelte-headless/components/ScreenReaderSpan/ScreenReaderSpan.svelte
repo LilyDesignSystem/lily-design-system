@@ -46,7 +46,7 @@
 
 <!-- ScreenReaderSpan.svelte -->
 <span
-    class={`screen-reader-span ${className}`}
+    class={["screen-reader-span", className]}
     {...restProps}
 >
     {@render children?.()}

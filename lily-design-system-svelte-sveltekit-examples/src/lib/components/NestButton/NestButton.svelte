@@ -19,7 +19,7 @@
 <!-- NestButton.svelte -->
 <button
     type="button"
-    class={`nest-button ${className}`}
+    class={["nest-button", className]}
     {...restProps}
 >
     {@render children?.()}

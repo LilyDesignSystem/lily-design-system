@@ -58,7 +58,7 @@
 
 <!-- Hint.svelte -->
 <p
-    class={`hint ${className}`}
+    class={["hint", className]}
     {id}
     {...restProps}
 >

@@ -70,7 +70,7 @@
 
 <!-- TaskList: an ordered list of task list items -->
 <ol
-    class={`task-list ${className}`}
+    class={["task-list", className]}
     role="list"
     aria-label={label}
     {...restProps}

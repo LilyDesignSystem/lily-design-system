@@ -105,7 +105,7 @@
 <!-- ScrollerBase.svelte -->
 <div
     bind:this={scrollerEl}
-    class={`scroller-base ${className}`}
+    class={["scroller-base", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

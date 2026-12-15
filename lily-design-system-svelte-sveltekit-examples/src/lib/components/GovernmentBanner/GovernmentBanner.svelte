@@ -93,7 +93,7 @@
 
 <!-- GovernmentBanner.svelte -->
 <aside
-    class={`government-banner ${className}`}
+    class={["government-banner", className]}
     aria-label={label}
     {...restProps}
 >

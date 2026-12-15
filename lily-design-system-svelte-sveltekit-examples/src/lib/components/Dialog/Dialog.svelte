@@ -115,7 +115,7 @@
          non-modal one, and never as open={undefined}: with the rest props spread, Svelte re-applies every attribute on an
          update, and an undefined one would remove the open attribute the browser set, closing the dialog; the keydown and cancel handlers keep `open` in step with a native Escape or `<form method="dialog">`. -->
     <dialog
-        class={`dialog ${className}`}
+        class={["dialog", className]}
         {...modal ? {} : { open: true }}
         tabindex="-1"
         aria-label={label || undefined}

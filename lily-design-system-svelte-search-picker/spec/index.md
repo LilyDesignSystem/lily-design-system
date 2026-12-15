@@ -183,7 +183,7 @@ the name twice). Position and appearance are consumer/theme CSS, via the
 ### 4.3 Re-exports
 
 `index.ts` exports `default`, `SearchPicker`, `RETURN_SYMBOL` (the bare
-`⏎` character), `searchHref`, `nextSearchPickerId`, and the types `Props`
+`⏎` character), `searchHref`, and the types `Props`
 and `ChildArgs`.
 
 ## 5. Behaviour

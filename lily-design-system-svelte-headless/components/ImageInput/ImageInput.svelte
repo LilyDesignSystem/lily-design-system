@@ -71,7 +71,7 @@
 
 <!-- ImageInput.svelte -->
 <input
-    class={`image-input ${className}`}
+    class={["image-input", className]}
     type="image"
     {src}
     {alt}

@@ -52,7 +52,7 @@
 
 <!-- ContainerWithFluidWidth.svelte -->
 <div
-    class={`container-with-fluid-width ${className}`}
+    class={["container-with-fluid-width", className]}
     data-padding-inline={paddingInline}
     style={`width: 100%; padding-inline: ${paddingInline};`}
     {...restProps}

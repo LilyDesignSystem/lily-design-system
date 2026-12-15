@@ -61,7 +61,7 @@
 
 <!-- DateTimeView.svelte -->
 <time
-    class={`date-time-view ${className}`}
+    class={["date-time-view", className]}
     datetime={value}
     aria-label={label}
     {...restProps}

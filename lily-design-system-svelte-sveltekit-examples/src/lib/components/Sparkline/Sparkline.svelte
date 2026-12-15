@@ -89,7 +89,7 @@
 
 <!-- Sparkline.svelte: below minimumPoints the root is plain text (no role="img", which would hide it behind the label). -->
 <span
-    class={`sparkline ${className}`}
+    class={["sparkline", className]}
     role={insufficient ? undefined : "img"}
     aria-label={insufficient ? undefined : label}
     data-insufficient={insufficient ? "" : undefined}

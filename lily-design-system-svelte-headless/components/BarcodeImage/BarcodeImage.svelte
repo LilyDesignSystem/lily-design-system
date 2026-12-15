@@ -49,7 +49,7 @@
 
 <!-- BarcodeImage.svelte -->
 <img
-    class={`barcode-image ${className}`}
+    class={["barcode-image", className]}
     {src}
     {alt}
     {loading}

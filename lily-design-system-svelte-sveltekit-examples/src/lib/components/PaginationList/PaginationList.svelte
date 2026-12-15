@@ -78,7 +78,7 @@
 
 <!-- PaginationList.svelte -->
 <ol
-    class={`pagination-list ${className}`}
+    class={["pagination-list", className]}
     aria-label={label}
     {...restProps}
 >

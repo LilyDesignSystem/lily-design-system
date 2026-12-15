@@ -58,7 +58,7 @@
 
 <!-- SubmitInput.svelte -->
 <input
-    class={`submit-input ${className}`}
+    class={["submit-input", className]}
     type="submit"
     {value}
     {disabled}

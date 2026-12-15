@@ -49,7 +49,7 @@
 
 <!-- ComposedChart.svelte -->
 <figure
-    class={`composed-chart ${className}`}
+    class={["composed-chart", className]}
     {...restProps}
 >
     <div

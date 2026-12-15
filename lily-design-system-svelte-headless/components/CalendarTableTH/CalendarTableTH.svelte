@@ -59,7 +59,7 @@
 
 <!-- CalendarTableTD.svelte -->
 <th
-    class={`calendar-table-th ${className}`}
+    class={["calendar-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

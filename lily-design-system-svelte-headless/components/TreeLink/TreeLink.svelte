@@ -55,7 +55,7 @@
 
 <!-- TreeLink.svelte -->
 <a
-    class={`tree-link ${className}`}
+    class={["tree-link", className]}
     {href}
     aria-label={label}
     {...restProps}

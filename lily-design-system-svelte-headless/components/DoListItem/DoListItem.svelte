@@ -70,7 +70,7 @@
 
 <!-- DoListItem.svelte -->
 <li
-    class={`do-list-item ${className}`}
+    class={["do-list-item", className]}
     data-recommendation="do"
     {...restProps}
 >

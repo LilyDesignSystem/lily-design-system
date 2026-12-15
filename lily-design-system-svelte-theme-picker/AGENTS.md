@@ -27,7 +27,7 @@ listbox's positioning CSS).
 
 - Default export: `ThemePicker` component.
 - Module-script exports: `normaliseThemesUrl`, `themeHref`,
-  `themeName`, `matchSystemTheme`, `nextThemePickerId`. No glyph
+  `themeName`, `matchSystemTheme`. No glyph
   constant — the default icon is a bundled SVG, not a Unicode
   character (reversed 2026-09-16).
 - Barrel (`index.ts`) currently re-exports only `default`,

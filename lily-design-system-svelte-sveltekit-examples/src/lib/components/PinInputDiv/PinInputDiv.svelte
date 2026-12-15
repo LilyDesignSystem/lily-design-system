@@ -195,7 +195,7 @@
 <!-- PinInputDiv.svelte -->
 <div
     bind:this={root}
-    class={`pin-input-div ${className}`}
+    class={["pin-input-div", className]}
     role="group"
     aria-label={label}
     {...restProps}

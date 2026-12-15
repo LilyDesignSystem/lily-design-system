@@ -89,7 +89,7 @@
 
 <!-- TextInputWithSearch.svelte -->
 <div
-    class={`text-input-with-search ${className}`}
+    class={["text-input-with-search", className]}
     role="search"
     aria-label={label}
     {...restProps}

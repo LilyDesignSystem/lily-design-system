@@ -87,7 +87,7 @@
 
 <!-- ContextualHelp.svelte -->
 <div
-    class={`contextual-help ${className}`}
+    class={["contextual-help", className]}
     {...restProps}
 >
     <button

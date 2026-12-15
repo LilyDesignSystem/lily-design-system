@@ -59,7 +59,7 @@
 <!-- TreeMenu.svelte -->
 <ul
     bind:this={root}
-    class={`tree-menu ${className}`}
+    class={["tree-menu", className]}
     role="tree"
     aria-label={label}
     tabindex="-1"

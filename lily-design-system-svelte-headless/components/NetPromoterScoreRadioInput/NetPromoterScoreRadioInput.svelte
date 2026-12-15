@@ -75,7 +75,7 @@
 
 <!-- NetPromoterScoreRadioInput.svelte -->
 <input
-    class={`net-promoter-score-radio-input ${className}`}
+    class={["net-promoter-score-radio-input", className]}
     type="radio"
     aria-label={label}
     {name}

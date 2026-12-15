@@ -119,7 +119,7 @@
 <!-- TileMap.svelte -->
 <div
     bind:this={tileMapEl}
-    class={`tile-map ${className}`}
+    class={["tile-map", className]}
     role="group"
     aria-label={label}
     aria-roledescription="tile map"

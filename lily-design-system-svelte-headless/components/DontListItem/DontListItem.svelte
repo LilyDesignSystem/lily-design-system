@@ -70,7 +70,7 @@
 
 <!-- DontListItem.svelte -->
 <li
-    class={`dont-list-item ${className}`}
+    class={["dont-list-item", className]}
     data-recommendation="dont"
     {...restProps}
 >

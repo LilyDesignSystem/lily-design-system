@@ -96,7 +96,7 @@
 
 <!-- NewsletterSignup.svelte -->
 <form
-    class={`newsletter-signup ${className}`}
+    class={["newsletter-signup", className]}
     aria-label={label}
     data-state={state}
     {onsubmit}

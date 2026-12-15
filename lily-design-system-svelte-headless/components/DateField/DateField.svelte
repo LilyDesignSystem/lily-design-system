@@ -169,7 +169,7 @@
 
 <!-- DateField.svelte -->
 <fieldset
-    class={`date-field ${className}`}
+    class={["date-field", className]}
     data-precision={precision === "day" ? undefined : precision}
     aria-describedby={describedBy}
     {disabled}

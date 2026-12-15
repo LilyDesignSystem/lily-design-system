@@ -55,7 +55,7 @@
 <!-- RailLink.svelte -->
 <a
     bind:this={link}
-    class={`rail-link ${className}`}
+    class={["rail-link", className]}
     {href}
     aria-current={current ? "page" : undefined}
     {...restProps}

@@ -72,7 +72,7 @@
 
 <!-- Card.svelte -->
 <div
-    class={`card ${className}`}
+    class={["card", className]}
     role={label ? "group" : undefined}
     aria-label={label || undefined}
     {...restProps}

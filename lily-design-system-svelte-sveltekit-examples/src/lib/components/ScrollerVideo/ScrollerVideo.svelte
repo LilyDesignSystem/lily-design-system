@@ -93,7 +93,7 @@
 
 <!-- ScrollerVideo.svelte -->
 <div
-    class={`scroller-video ${className}`}
+    class={["scroller-video", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

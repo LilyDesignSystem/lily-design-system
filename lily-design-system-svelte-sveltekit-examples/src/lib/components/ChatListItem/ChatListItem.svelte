@@ -51,7 +51,7 @@
 
 <!-- ChatListItem.svelte -->
 <li
-    class={`chat-list-item ${className}`}
+    class={["chat-list-item", className]}
     aria-label={label}
     aria-current={current ? "true" : undefined}
     {...restProps}

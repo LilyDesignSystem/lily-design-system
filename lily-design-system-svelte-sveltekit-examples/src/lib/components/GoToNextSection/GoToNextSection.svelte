@@ -59,7 +59,7 @@
 
 <!-- GoToNextSection.svelte -->
 <a
-    class={`go-to-next-section ${className}`}
+    class={["go-to-next-section", className]}
     {href}
     aria-label={label}
     {...restProps}>{label}</a

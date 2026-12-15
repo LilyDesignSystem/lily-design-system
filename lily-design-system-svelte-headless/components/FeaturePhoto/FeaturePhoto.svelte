@@ -66,7 +66,7 @@
 
 <!-- FeaturePhoto.svelte -->
 <figure
-    class={`feature-photo ${className}`}
+    class={["feature-photo", className]}
     {...restProps}
 >
     <img

@@ -152,21 +152,19 @@ export function matchNavigatorLanguage(
   navLangs: readonly string[],
   locales: readonly string[],
 ): string | "";
-export function nextLocalePickerId(): string;
 // + the constants:
 export const defaultLocaleLabels: Record<string, string>;
 export const RTL_LANGUAGE_TAGS: ReadonlySet<string>;
 export const RTL_SCRIPT_SUBTAGS: ReadonlySet<string>;
 ```
 
-`nextLocalePickerId` is **not** in the `index.ts` barrel; import it
-from `../LocalePicker.svelte` directly. No glyph constant — the
+No glyph constant — the
 default icon is a bundled SVG, not a Unicode character (reversed
 2026-09-16).
 
-`nextLocalePickerId()` increments a module counter to produce stable,
-unique, SSR-safe id prefixes. Never replace it with `Math.random()` or
-`Date.now()`.
+Id prefixes come from `$props.id()`, unique per instance and the same on the
+server and in the browser (P86-T1). Never replace it with `Math.random()`,
+`Date.now()` or a module counter.
 
 | Helper                   | Purpose                                                              |
 | ------------------------ | -------------------------------------------------------------------- |

@@ -7,7 +7,7 @@ This file documents the Svelte 5-flavoured shape of the contract.
 
 `ThemePicker.svelte`'s module script exports the component plus the
 pure helpers `normaliseThemesUrl`, `themeHref`, `themeName`,
-`matchSystemTheme`, `nextThemePickerId`. No glyph constant — the
+`matchSystemTheme`. No glyph constant — the
 default icon is a bundled SVG, not a Unicode character (reversed
 2026-09-16).
 
@@ -139,7 +139,6 @@ export function normaliseThemesUrl(themesUrl: string): string;
 export function themeHref(themesUrl: string, slug: string, extension: string): string;
 export function themeName(theme: string): string;
 export function matchSystemTheme(themes: readonly string[]): string;
-export function nextThemePickerId(): string;
 ```
 
 - `normaliseThemesUrl(s)` ensures `s` ends with exactly one `/`.
@@ -154,12 +153,9 @@ export function nextThemePickerId(): string;
   `"light"`, and returns `""` when that slug is absent from `themes`
   **or** when `matchMedia` is unavailable (SSR, jsdom). Mirrors
   `matchNavigatorLanguage` in `locale-picker`.
-- `nextThemePickerId()` increments a module counter to produce stable,
-  unique, SSR-safe id prefixes. Never replace with `Math.random()` or
-  `Date.now()`.
 
-All except `nextThemePickerId` (which mutates the counter) are pure
-and side-effect-free; consumers can call them from tests, server code
+All are pure and side-effect-free (id prefixes come from `$props.id()`
+inside the component, P86-T1); consumers can call them from tests, server code
 (`hooks.server.ts`), or other components without instantiating the
 select.
 

@@ -29,7 +29,7 @@
     "test:e2e": "playwright test"
   },
   "peerDependencies": {
-    "svelte": "^5.0.0"
+    "svelte": "^5.29.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

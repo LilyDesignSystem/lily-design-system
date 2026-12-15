@@ -75,7 +75,7 @@
 
 <!-- FiveStarRatingRadioInput.svelte -->
 <input
-    class={`five-star-rating-radio-input ${className}`}
+    class={["five-star-rating-radio-input", className]}
     type="radio"
     aria-label={label}
     {name}

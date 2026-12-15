@@ -77,7 +77,7 @@
 
 <!-- CollectionListItem.svelte -->
 <li
-    class={`collection-list-item ${className}`}
+    class={["collection-list-item", className]}
     aria-label={label}
     {...restProps}
 >

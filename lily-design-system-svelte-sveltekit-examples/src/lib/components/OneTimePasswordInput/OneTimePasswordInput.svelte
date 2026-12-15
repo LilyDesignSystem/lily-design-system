@@ -78,7 +78,7 @@
 
 <!-- OneTimePasswordInput.svelte -->
 <input
-    class={`one-time-password-input ${className}`}
+    class={["one-time-password-input", className]}
     type="text"
     inputmode={inputMode as any}
     autocomplete="one-time-code"

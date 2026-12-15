@@ -104,7 +104,7 @@
 
 <!-- AllergyRecordListItem.svelte -->
 <li
-    class={`allergy-record-list-item ${className}`}
+    class={["allergy-record-list-item", className]}
     data-severity={severity}
     data-criticality={criticality}
     data-clinical-status={clinicalStatus}

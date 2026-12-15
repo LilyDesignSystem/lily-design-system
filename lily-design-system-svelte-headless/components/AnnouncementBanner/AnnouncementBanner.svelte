@@ -48,7 +48,7 @@
 
 <!-- AnnouncementBanner.svelte -->
 <div
-    class={`announcement-banner ${className}`}
+    class={["announcement-banner", className]}
     role="region"
     aria-label={label}
     {...restProps}

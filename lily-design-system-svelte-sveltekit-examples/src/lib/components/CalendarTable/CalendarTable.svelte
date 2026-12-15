@@ -72,7 +72,7 @@
 <!-- CalendarTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-table ${className}`}
+    class={["calendar-table", className]}
     role="grid"
     aria-label={label}
     {...restProps}

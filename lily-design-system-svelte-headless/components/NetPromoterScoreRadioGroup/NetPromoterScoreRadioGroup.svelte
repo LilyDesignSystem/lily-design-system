@@ -75,7 +75,7 @@
 
 <!-- NetPromoterScoreRadioGroup.svelte -->
 <fieldset
-    class={`net-promoter-score-radio-group ${className}`}
+    class={["net-promoter-score-radio-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

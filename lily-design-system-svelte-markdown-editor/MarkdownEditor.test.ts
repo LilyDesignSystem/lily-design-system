@@ -1,7 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, test } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import MarkdownEditor, { nextMarkdownEditorId } from "./MarkdownEditor.svelte";
+import MarkdownEditor from "./MarkdownEditor.svelte";
 
 const labels = {
     heading: "Heading",
@@ -100,10 +100,6 @@ describe("structure", () => {
         const { container } = setup({ labels: {} });
         expect(container.querySelectorAll("button").length).toBe(0);
         expect(container.querySelector("textarea")!.getAttribute("placeholder")).toBeNull();
-    });
-
-    it("ids are unique per editor", () => {
-        expect(nextMarkdownEditorId()).not.toBe(nextMarkdownEditorId());
     });
 });
 
@@ -254,4 +250,17 @@ describe("icon snippet", () => {
         const { container } = setup();
         expect(container.querySelectorAll("svg path").length).toBe(9);
     });
+});
+
+// Two instances never share an id (with $props.id(), P86-T1).
+test("two instances on one page get distinct ids", () => {
+    render(MarkdownEditor, {
+        props: { label: "Message", toolbarLabel: "Formatting", labels, value: "hello world" },
+    });
+    render(MarkdownEditor, {
+        props: { label: "Message", toolbarLabel: "Formatting", labels, value: "hello world" },
+    });
+    const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
 });

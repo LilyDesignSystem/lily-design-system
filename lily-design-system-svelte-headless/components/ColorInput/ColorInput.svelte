@@ -57,7 +57,7 @@
 </script>
 
 <input
-    class={`color-input ${className}`}
+    class={["color-input", className]}
     type="color"
     bind:value
     aria-label={label}

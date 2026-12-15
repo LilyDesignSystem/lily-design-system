@@ -48,7 +48,7 @@
 
 <!-- Place.svelte -->
 <article
-    class={`place ${className}`}
+    class={["place", className]}
     aria-label={label}
     {...restProps}
 >

@@ -65,7 +65,7 @@
 <!-- CalendarDayTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`calendar-day-table ${className}`}
+    class={["calendar-day-table", className]}
     role="grid"
     aria-label={label}
     data-view="day"

@@ -87,7 +87,7 @@
 
 <!-- ChatComposer.svelte -->
 <form
-    class={`chat-composer ${className}`}
+    class={["chat-composer", className]}
     onsubmit={onSubmit}
     {...restProps}
 >

@@ -80,7 +80,7 @@
 <!-- MedicalBanner.svelte -->
 {#if visible}
     <div
-        class={`medical-banner ${className}`}
+        class={["medical-banner", className]}
         role="region"
         aria-live={live}
         aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

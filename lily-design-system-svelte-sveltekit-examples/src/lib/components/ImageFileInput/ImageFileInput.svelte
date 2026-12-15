@@ -60,7 +60,7 @@
 
 <!-- ImageFileInput.svelte -->
 <input
-    class={`image-file-input ${className}`}
+    class={["image-file-input", className]}
     type="file"
     aria-label={label}
     {accept}

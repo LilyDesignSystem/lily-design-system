@@ -69,7 +69,7 @@
 
 <!-- Option.svelte -->
 <option
-    class={`option ${className}`}
+    class={["option", className]}
     {value}
     {selected}
     {disabled}

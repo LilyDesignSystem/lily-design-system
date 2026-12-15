@@ -60,7 +60,7 @@
 
 <!-- QrCodeImage.svelte -->
 <div
-    class={`qr-code-image ${className}`}
+    class={["qr-code-image", className]}
     role="img"
     aria-label={label}
     {...restProps}

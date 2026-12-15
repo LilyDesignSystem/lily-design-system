@@ -48,7 +48,7 @@
 
 <!-- PhotoPack.svelte -->
 <div
-    class={`photo-pack ${className}`}
+    class={["photo-pack", className]}
     role="group"
     aria-label={label}
     {...restProps}

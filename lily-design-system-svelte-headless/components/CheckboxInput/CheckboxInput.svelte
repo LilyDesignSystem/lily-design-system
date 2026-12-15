@@ -88,7 +88,7 @@
 
 <!-- CheckboxInput.svelte -->
 <input
-    class={`checkbox-input ${className}`}
+    class={["checkbox-input", className]}
     type="checkbox"
     bind:this={input}
     bind:checked

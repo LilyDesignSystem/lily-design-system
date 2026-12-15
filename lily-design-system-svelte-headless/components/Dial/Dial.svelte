@@ -125,7 +125,7 @@
 
 <!-- Dial.svelte -->
 <div
-    class={`dial ${className}`}
+    class={["dial", className]}
     role="slider"
     tabindex={disabled ? -1 : 0}
     aria-label={label}

@@ -49,7 +49,7 @@
 
 <!-- BarChart.svelte -->
 <figure
-    class={`bar-chart ${className}`}
+    class={["bar-chart", className]}
     {...restProps}
 >
     <div

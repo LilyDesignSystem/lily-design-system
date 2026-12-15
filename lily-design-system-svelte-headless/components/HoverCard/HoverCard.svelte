@@ -69,7 +69,7 @@
 
 <!-- HoverCard.svelte -->
 <div
-    class={`hover-card ${className}`}
+    class={["hover-card", className]}
     role="tooltip"
     popover="manual"
     use:popoverState={open}

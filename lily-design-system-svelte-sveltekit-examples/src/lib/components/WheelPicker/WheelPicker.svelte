@@ -202,7 +202,7 @@
 
 <!-- WheelPicker.svelte -->
 <div
-    class={`wheel-picker ${className}`}
+    class={["wheel-picker", className]}
     {...restProps}
 >
     <div

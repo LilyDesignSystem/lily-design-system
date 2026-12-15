@@ -22,7 +22,7 @@ the one bundled asset is the default button icon.
 
 ## Public surface
 
-Default export `LinkPicker`; named `LinkPicker`, `linkId`, `nextLinkPickerId`; types `Props`, `ChildArgs`, `LinkItem`.
+Default export `LinkPicker`; named `LinkPicker`, `linkId`; types `Props`, `ChildArgs`, `LinkItem`.
 Required props: `label`, `links`.
 
 ## Behaviour contract (one paragraph)

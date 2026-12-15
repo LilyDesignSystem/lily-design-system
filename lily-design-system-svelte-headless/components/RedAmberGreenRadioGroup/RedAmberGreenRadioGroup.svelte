@@ -75,7 +75,7 @@
 
 <!-- RedAmberGreenRadioGroup.svelte -->
 <fieldset
-    class={`red-amber-green-radio-group ${className}`}
+    class={["red-amber-green-radio-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

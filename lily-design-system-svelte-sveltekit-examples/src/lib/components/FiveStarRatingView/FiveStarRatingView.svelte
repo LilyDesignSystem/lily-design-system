@@ -59,7 +59,7 @@
 
 <!-- FiveStarRatingView.svelte -->
 <span
-    class={`five-star-rating-view ${className}`}
+    class={["five-star-rating-view", className]}
     role="img"
     aria-label={label}
     data-value={value}

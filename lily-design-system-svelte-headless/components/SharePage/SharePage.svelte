@@ -53,7 +53,7 @@
 
 <!-- SharePage.svelte -->
 <div
-    class={`share-page ${className}`}
+    class={["share-page", className]}
     role="group"
     aria-label={label}
     {...restProps}

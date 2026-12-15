@@ -54,7 +54,7 @@
 
 <!-- BreadcrumbLink.svelte -->
 <a
-    class={`breadcrumb-link ${className}`}
+    class={["breadcrumb-link", className]}
     {href}
     aria-label={label}
     {...restProps}

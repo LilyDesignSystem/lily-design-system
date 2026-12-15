@@ -63,7 +63,7 @@
 
 <!-- TelInput.svelte -->
 <input
-    class={`tel-input ${className}`}
+    class={["tel-input", className]}
     type="tel"
     aria-label={label}
     bind:value

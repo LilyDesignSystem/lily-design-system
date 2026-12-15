@@ -71,7 +71,7 @@
 
 <!-- ProgressSpinner.svelte -->
 <div
-    class={`progress-spinner ${className}`}
+    class={["progress-spinner", className]}
     role="status"
     aria-label={label}
     aria-live={live}

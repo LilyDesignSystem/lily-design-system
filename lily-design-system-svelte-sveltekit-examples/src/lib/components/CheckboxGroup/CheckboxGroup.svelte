@@ -84,7 +84,7 @@
 <!-- CheckboxGroup.svelte -->
 <!-- svelte-ignore a11y_no_redundant_roles (explicit role=group is part of the documented contract) -->
 <fieldset
-    class={`checkbox-group ${className}`}
+    class={["checkbox-group", className]}
     role="group"
     aria-label={label}
     {disabled}

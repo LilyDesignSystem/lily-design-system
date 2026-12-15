@@ -52,7 +52,7 @@
 
 <!-- SectionHeading.svelte -->
 <header
-    class={`section-heading ${className}`}
+    class={["section-heading", className]}
     {...restProps}
 >
     {#if eyebrow}

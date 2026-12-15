@@ -47,7 +47,7 @@
 
 <!-- MockupLaptop.svelte -->
 <div
-    class={`mockup-laptop ${className}`}
+    class={["mockup-laptop", className]}
     role="img"
     aria-label={label}
     {...restProps}

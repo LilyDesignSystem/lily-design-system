@@ -86,7 +86,7 @@ keyboard, tooltip. It owns no content and no words: the panel's content and ever
 
 ### 4.3 Re-exports
 
-`default` / `MenuPicker`, `nextMenuPickerId`, `FOCUSABLE`, types `Props`, `ChildArgs`.
+`default` / `MenuPicker`, `FOCUSABLE`, types `Props`, `ChildArgs`.
 
 ## 5. Behaviour
 

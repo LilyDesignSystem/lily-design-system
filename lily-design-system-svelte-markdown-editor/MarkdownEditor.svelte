@@ -39,11 +39,6 @@
         [key: string]: unknown;
     };
 
-    let counter = 0;
-    export function nextMarkdownEditorId(): string {
-        counter += 1;
-        return `markdown-editor-${counter}`;
-    }
 
     /** Stroke icons on a shared 16x16 grid, drawn in `currentColor`. */
     const ICONS: Record<ToolId, string> = {
@@ -70,6 +65,8 @@
     import { untrack } from "svelte";
     import { applyTool, type ToolId as Tool } from "./markdown-format.js";
 
+    // $props.id() is the same on the server and in the browser, so the default id hydrates (P86-T1).
+    const instanceId = $props.id();
     let {
         value = $bindable(""),
         label,
@@ -78,7 +75,7 @@
         tools = [...TOOL_IDS],
         headingLevel = 2,
         name,
-        id = nextMarkdownEditorId(),
+        id = `markdown-editor-${instanceId}`,
         rows,
         placeholder,
         disabled = false,

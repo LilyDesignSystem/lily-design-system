@@ -85,7 +85,7 @@
 
 <!-- RecordProvenanceView.svelte -->
 <span
-    class={`record-provenance-view ${className}`}
+    class={["record-provenance-view", className]}
     data-attestation={attestation}
     data-sync={sync}
     data-source={source}

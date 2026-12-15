@@ -93,7 +93,7 @@
 <!-- CurrencyInput.svelte -->
 <input
     bind:this={field}
-    class={`currency-input ${className}`}
+    class={["currency-input", className]}
     type="text"
     inputmode="decimal"
     aria-label={label}

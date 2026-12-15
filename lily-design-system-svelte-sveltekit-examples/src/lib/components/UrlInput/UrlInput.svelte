@@ -62,7 +62,7 @@
 
 <!-- UrlInput.svelte -->
 <input
-    class={`url-input ${className}`}
+    class={["url-input", className]}
     type="url"
     aria-label={label}
     bind:value

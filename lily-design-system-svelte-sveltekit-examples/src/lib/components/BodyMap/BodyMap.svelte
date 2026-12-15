@@ -70,7 +70,7 @@
 
 <!-- BodyMap.svelte -->
 <fieldset
-    class={`body-map ${className}`}
+    class={["body-map", className]}
     {...restProps}
 >
     <legend class="body-map-legend">{label}</legend>

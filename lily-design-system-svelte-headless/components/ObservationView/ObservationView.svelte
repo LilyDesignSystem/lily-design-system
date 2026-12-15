@@ -159,7 +159,7 @@
 
 <!-- ObservationView.svelte -->
 <span
-    class={`observation-view ${className}`}
+    class={["observation-view", className]}
     data-interpretation={withheld || withdrawn ? undefined : interpretation || undefined}
     data-status={status}
     {...restProps}

@@ -59,7 +59,7 @@
 
 <!-- ContentsListItem.svelte -->
 <li
-    class={`contents-list-item ${className}`}
+    class={["contents-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

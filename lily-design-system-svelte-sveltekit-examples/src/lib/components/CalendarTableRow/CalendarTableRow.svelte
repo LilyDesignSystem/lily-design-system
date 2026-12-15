@@ -48,7 +48,7 @@
 
 <!-- CalendarTableRow.svelte -->
 <tr
-    class={`calendar-table-row ${className}`}
+    class={["calendar-table-row", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -51,7 +51,7 @@
 
 <!-- SummaryBox.svelte -->
 <aside
-    class={`summary-box ${className}`}
+    class={["summary-box", className]}
     aria-label={label ?? heading}
     {...restProps}
 >

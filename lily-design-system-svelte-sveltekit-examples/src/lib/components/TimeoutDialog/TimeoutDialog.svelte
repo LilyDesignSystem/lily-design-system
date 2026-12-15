@@ -82,7 +82,7 @@
 
 <!-- TimeoutDialog.svelte -->
 <dialog
-    class={`timeout-dialog ${className}`}
+    class={["timeout-dialog", className]}
     role="alertdialog"
     aria-modal="true"
     aria-label={label}

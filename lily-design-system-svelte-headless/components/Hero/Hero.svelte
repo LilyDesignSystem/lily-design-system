@@ -47,7 +47,7 @@
 
 <!-- Hero.svelte -->
 <section
-    class={`hero ${className}`}
+    class={["hero", className]}
     aria-label={label}
     {...restProps}
 >

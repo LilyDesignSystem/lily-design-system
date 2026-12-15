@@ -24,7 +24,7 @@ with a popup: put it in a `popover` or `dialog` if you want one.
 
 ## Public surface
 
-Default export `ColorPicker`; named `ColorPicker`, `nextColorPickerId` and the colour functions in `colors.ts`; types `Props`,
+Default export `ColorPicker`; named `ColorPicker` and the colour functions in `colors.ts`; types `Props`,
 `Labels`, `Rgb`, `Hsl`, `Hsb`, `Cmyk`. Required prop: `labels`.
 
 ## Rules worth knowing

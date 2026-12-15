@@ -51,7 +51,7 @@
 
 <!-- Draft.svelte -->
 <div
-    class={`draft ${className}`}
+    class={["draft", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     data-status={status}

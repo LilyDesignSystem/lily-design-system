@@ -455,7 +455,7 @@ the name twice). Position and appearance are consumer/theme CSS, via the
 `fromEpochDay`, `weekdayOf`, `isoWeek`, `daysInMonth`, `parseIsoTime`,
 `formatIsoTime`, `splitValue`, `joinValue`, `withinRange`, `monthMatrix`,
 `firstDayOfWeekFor`, `monthNames`, `numericFieldOrder`, `parseDateInput`,
-`parseTimeInput`, `nextDateTimePickerId`), the `CALENDAR` constant, and
+`parseTimeInput`), the `CALENDAR` constant, and
 every public type.
 
 The arithmetic is exported deliberately: a consumer wiring `min`, `max`,

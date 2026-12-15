@@ -61,7 +61,7 @@
 
 <!-- MonthInput.svelte -->
 <input
-    class={`month-input ${className}`}
+    class={["month-input", className]}
     type="month"
     aria-label={label}
     bind:value

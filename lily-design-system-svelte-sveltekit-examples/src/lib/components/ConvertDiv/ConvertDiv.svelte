@@ -54,7 +54,7 @@
 
 <!-- ConvertDiv.svelte -->
 <div
-    class={`convert-div ${className}`}
+    class={["convert-div", className]}
     role="group"
     aria-label={label}
     {...restProps}

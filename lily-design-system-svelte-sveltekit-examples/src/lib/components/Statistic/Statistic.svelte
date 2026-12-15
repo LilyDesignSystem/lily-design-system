@@ -86,7 +86,7 @@
 
 <!-- Statistic.svelte -->
 <div
-    class={`statistic ${className}`}
+    class={["statistic", className]}
     role="group"
     aria-label={ariaLabel}
     {...restProps}

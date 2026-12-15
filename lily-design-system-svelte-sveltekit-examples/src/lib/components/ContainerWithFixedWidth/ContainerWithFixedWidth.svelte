@@ -52,7 +52,7 @@
 
 <!-- ContainerWithFixedWidth.svelte -->
 <div
-    class={`container-with-fixed-width ${className}`}
+    class={["container-with-fixed-width", className]}
     data-max-width={maxWidth}
     style={`max-width: ${maxWidth}; margin-inline: auto;`}
     {...restProps}

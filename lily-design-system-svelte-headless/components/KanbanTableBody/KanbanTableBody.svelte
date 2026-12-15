@@ -46,7 +46,7 @@
 
 <!-- KanbanTableBody.svelte -->
 <tbody
-    class={`kanban-table-body ${className}`}
+    class={["kanban-table-body", className]}
     {...restProps}
 >
     {@render children?.()}

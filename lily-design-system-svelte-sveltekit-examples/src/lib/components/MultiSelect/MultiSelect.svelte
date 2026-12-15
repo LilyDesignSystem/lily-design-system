@@ -67,7 +67,7 @@
 
 <!-- MultiSelect.svelte -->
 <select
-    class={`multi-select ${className}`}
+    class={["multi-select", className]}
     multiple
     aria-label={label}
     {size}

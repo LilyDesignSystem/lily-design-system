@@ -52,7 +52,7 @@
 
 <!-- ChatNav.svelte -->
 <nav
-    class={`chat-nav ${className}`}
+    class={["chat-nav", className]}
     aria-label={label}
     {...restProps}
 >

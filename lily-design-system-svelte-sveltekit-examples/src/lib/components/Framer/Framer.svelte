@@ -47,7 +47,7 @@
 
 <!-- Framer.svelte -->
 <div
-    class={`framer ${className}`}
+    class={["framer", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

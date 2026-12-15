@@ -62,7 +62,7 @@
 
 <!-- ToggleGroup.svelte -->
 <div
-    class={`toggle-group ${className}`}
+    class={["toggle-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

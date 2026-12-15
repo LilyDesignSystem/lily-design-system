@@ -68,7 +68,7 @@
 
 <!-- FloatingPanel.svelte -->
 <div
-    class={`floating-panel ${className}`}
+    class={["floating-panel", className]}
     role="region"
     popover="manual"
     use:popoverState={open}

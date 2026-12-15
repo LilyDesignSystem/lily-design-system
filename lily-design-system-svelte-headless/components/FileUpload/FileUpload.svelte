@@ -129,7 +129,7 @@
 
 <!-- FileUpload.svelte -->
 <div
-    class={`file-upload ${className}`}
+    class={["file-upload", className]}
     data-drop-zone={dropZone ? "" : undefined}
     data-drag-over={dragOver ? "" : undefined}
     ondragover={handleDragOver}

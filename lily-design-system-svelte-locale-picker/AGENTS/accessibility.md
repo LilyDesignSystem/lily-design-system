@@ -168,8 +168,8 @@ the correct edge once this control flips the page to RTL. See
   consumer passes `target={cardEl}`, only that card switches; the
   surrounding page keeps its document language. Do not let that be used
   to skip setting the document language — WCAG 3.1.1 still applies.
-- Option ids come from the module-level `nextLocalePickerId()` counter,
-  which is SSR-safe. Never swap it for `Math.random()` / `Date.now()`.
+- Option ids come from `$props.id()`, the same on the server and in the
+  browser (P86-T1). Never swap it for `Math.random()` / `Date.now()`.
 
 ## References
 

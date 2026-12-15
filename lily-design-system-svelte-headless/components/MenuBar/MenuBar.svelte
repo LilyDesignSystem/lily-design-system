@@ -79,7 +79,7 @@
 
 <!-- MenuBar.svelte -->
 <div
-    class={`menu-bar ${className}`}
+    class={["menu-bar", className]}
     role="menubar"
     aria-label={label}
     bind:this={barRef}

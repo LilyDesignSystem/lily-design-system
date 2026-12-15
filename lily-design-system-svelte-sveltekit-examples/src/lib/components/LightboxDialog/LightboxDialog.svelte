@@ -108,7 +108,7 @@
 <!-- LightboxDialog.svelte -->
 {#if open}
     <dialog
-        class={`lightbox-dialog ${className}`}
+        class={["lightbox-dialog", className]}
         aria-label={label}
         aria-modal="true"
         tabindex="-1"

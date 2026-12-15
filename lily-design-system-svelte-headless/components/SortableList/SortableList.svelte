@@ -32,7 +32,7 @@
 
 <!-- SortableList.svelte -->
 <ol
-    class={`sortable-list ${className}`}
+    class={["sortable-list", className]}
     aria-label={label}
     {...restProps}
 >

@@ -59,7 +59,7 @@
 
 <!-- DataTableTD.svelte -->
 <th
-    class={`data-table-th ${className}`}
+    class={["data-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

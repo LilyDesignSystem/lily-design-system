@@ -65,7 +65,7 @@
 
 <!-- DontList.svelte -->
 <ul
-    class={`dont-list ${className}`}
+    class={["dont-list", className]}
     role="list"
     aria-label={label}
     {...restProps}

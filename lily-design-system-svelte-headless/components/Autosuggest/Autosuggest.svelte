@@ -178,7 +178,7 @@
 
 <!-- Autosuggest.svelte -->
 <div
-    class={`autosuggest ${className}`}
+    class={["autosuggest", className]}
     {...restProps}
 >
     <input

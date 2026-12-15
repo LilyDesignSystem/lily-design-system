@@ -99,7 +99,7 @@
 <!-- MentionsInput.svelte -->
 <div
     bind:this={rootEl}
-    class={`mentions-input ${className}`}
+    class={["mentions-input", className]}
     data-trigger-char={triggerChar}
     {...restProps}
 >

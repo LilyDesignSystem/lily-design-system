@@ -59,7 +59,7 @@
 
 <!-- GoToPreviousSection.svelte -->
 <a
-    class={`go-to-previous-section ${className}`}
+    class={["go-to-previous-section", className]}
     {href}
     aria-label={label}
     {...restProps}>{label}</a

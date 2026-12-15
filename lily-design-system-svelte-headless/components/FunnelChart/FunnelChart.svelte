@@ -49,7 +49,7 @@
 
 <!-- FunnelChart.svelte -->
 <figure
-    class={`funnel-chart ${className}`}
+    class={["funnel-chart", className]}
     {...restProps}
 >
     <div

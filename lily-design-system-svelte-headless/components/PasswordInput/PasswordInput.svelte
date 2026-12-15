@@ -73,7 +73,7 @@
 
 <!-- PasswordInput.svelte -->
 <input
-    class={`password-input ${className}`}
+    class={["password-input", className]}
     type="password"
     aria-label={label}
     bind:value

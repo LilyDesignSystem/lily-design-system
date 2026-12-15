@@ -99,7 +99,7 @@
 
 <!-- TimelineListItem.svelte -->
 <li
-    class={`timeline-list-item ${className}`}
+    class={["timeline-list-item", className]}
     data-entry-state={entryState}
     {...restProps}
 >

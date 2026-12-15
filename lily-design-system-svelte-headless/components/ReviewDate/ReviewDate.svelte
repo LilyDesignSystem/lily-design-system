@@ -67,7 +67,7 @@
 
 <!-- ReviewDate.svelte -->
 <time
-    class={`review-date ${className}`}
+    class={["review-date", className]}
     {datetime}
     {...restProps}
 >

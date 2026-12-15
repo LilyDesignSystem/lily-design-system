@@ -112,7 +112,7 @@
 <!-- RepeatableFieldset.svelte -->
 <fieldset
     bind:this={root}
-    class={`repeatable-fieldset ${className}`}
+    class={["repeatable-fieldset", className]}
     data-count={items.length}
     {...restProps}
 >

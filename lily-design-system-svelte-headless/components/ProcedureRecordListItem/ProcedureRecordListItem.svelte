@@ -63,7 +63,7 @@
 
 <!-- ProcedureRecordListItem.svelte -->
 <li
-    class={`procedure-record-list-item ${className}`}
+    class={["procedure-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

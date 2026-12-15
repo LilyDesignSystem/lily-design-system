@@ -49,7 +49,7 @@
 
 <!-- ChoroplethChart.svelte -->
 <figure
-    class={`choropleth-chart ${className}`}
+    class={["choropleth-chart", className]}
     {...restProps}
 >
     <div

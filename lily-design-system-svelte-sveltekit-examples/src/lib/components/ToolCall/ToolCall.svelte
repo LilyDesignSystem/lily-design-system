@@ -39,7 +39,7 @@
 
 <!-- ToolCall.svelte -->
 <details
-    class={`tool-call ${className}`}
+    class={["tool-call", className]}
     bind:open
     data-status={status}
     aria-busy={status === "running" ? "true" : undefined}

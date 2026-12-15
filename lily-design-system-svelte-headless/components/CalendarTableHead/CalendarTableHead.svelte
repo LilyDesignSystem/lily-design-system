@@ -43,7 +43,7 @@
 
 <!-- CalendarTableHead.svelte -->
 <thead
-    class={`calendar-table-head ${className}`}
+    class={["calendar-table-head", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -76,7 +76,7 @@
 
 <!-- InfoState.svelte -->
 <section
-    class={`info-state ${className}`}
+    class={["info-state", className]}
     role="status"
     data-level={level}
     aria-label={label || title}

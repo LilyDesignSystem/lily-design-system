@@ -78,7 +78,7 @@
 
 <!-- PaginationNav.svelte -->
 <nav
-    class={`pagination-nav ${className}`}
+    class={["pagination-nav", className]}
     aria-label={label}
     {...restProps}
 >

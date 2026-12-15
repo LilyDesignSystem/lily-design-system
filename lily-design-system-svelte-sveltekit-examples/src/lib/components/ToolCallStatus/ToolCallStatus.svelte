@@ -53,7 +53,7 @@
 
 <!-- ToolCallStatus.svelte -->
 <span
-    class={`tool-call-status ${className}`}
+    class={["tool-call-status", className]}
     data-status={status}
     {...restProps}
 >

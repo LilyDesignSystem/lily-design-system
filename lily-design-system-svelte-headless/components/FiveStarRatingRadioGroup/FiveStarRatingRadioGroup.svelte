@@ -75,7 +75,7 @@
 
 <!-- FiveStarRatingRadioGroup.svelte -->
 <fieldset
-    class={`five-star-rating-radio-group ${className}`}
+    class={["five-star-rating-radio-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

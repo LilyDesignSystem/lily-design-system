@@ -56,7 +56,7 @@
 
 <!-- Emoji.svelte -->
 <span
-    class={`emoji ${className}`}
+    class={["emoji", className]}
     role="img"
     aria-label={label}
     {...restProps}>{emoji}</span

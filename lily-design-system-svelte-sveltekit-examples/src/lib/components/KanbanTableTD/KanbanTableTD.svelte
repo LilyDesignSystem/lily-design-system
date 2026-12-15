@@ -64,7 +64,7 @@
 
 <!-- KanbanTableTD.svelte -->
 <td
-    class={`kanban-table-td ${className}`}
+    class={["kanban-table-td", className]}
     role="gridcell"
     tabindex={active ? 0 : -1}
     aria-label={label}

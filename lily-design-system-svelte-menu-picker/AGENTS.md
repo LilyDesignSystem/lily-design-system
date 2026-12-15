@@ -22,7 +22,7 @@ default button icon.
 
 ## Public surface
 
-Default export `MenuPicker`; named `MenuPicker`, `nextMenuPickerId`, `FOCUSABLE`; types `Props`, `ChildArgs`.
+Default export `MenuPicker`; named `MenuPicker`, `FOCUSABLE`; types `Props`, `ChildArgs`.
 Required prop: `label`.
 
 ## Behaviour contract (one paragraph)

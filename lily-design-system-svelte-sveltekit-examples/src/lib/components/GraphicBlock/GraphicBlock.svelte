@@ -64,7 +64,7 @@
 
 <!-- GraphicBlock.svelte -->
 <figure
-    class={`graphic-block ${className}`}
+    class={["graphic-block", className]}
     role="img"
     aria-label={label}
     {...restProps}

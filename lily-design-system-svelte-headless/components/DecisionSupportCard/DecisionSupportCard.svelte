@@ -114,7 +114,7 @@
 
 <!-- DecisionSupportCard.svelte -->
 <div
-    class={`decision-support-card ${className}`}
+    class={["decision-support-card", className]}
     role="group"
     aria-label={label ?? summary}
     data-indicator={indicator}

@@ -69,7 +69,7 @@
 <!-- Tag.svelte -->
 {#if live}
     <span
-        class={`tag ${className}`}
+        class={["tag", className]}
         role="status"
         aria-label={label}
         {...restProps}
@@ -82,7 +82,7 @@
          .screen-reader-span). The content stays exposed: it may hold a focusable
          control, such as a remove button. -->
     <span
-        class={`tag ${className}`}
+        class={["tag", className]}
         {...restProps}
     >
         {@render children?.()}{#if label}<span class="screen-reader-span">{label}</span>{/if}

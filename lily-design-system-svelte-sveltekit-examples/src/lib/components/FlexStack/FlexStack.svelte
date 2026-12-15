@@ -78,7 +78,7 @@
 
 <!-- FlexStack.svelte -->
 <div
-    class={`flex-stack ${className}`}
+    class={["flex-stack", className]}
     data-direction={direction}
     style={styleString}
     {...restProps}

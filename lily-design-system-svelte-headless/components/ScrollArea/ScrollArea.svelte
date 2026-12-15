@@ -76,7 +76,7 @@
 <!-- ScrollArea.svelte -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be keyboard-focusable (axe scrollable-region-focusable)) -->
 <div
-    class={`scroll-area ${className}`}
+    class={["scroll-area", className]}
     role="region"
     aria-label={label}
     tabindex="0"

@@ -48,7 +48,7 @@
 
 <!-- Organization.svelte -->
 <article
-    class={`organization ${className}`}
+    class={["organization", className]}
     aria-label={label}
     {...restProps}
 >

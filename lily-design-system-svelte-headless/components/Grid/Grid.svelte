@@ -72,7 +72,7 @@
 
 <!-- Grid.svelte -->
 <div
-    class={`grid ${className}`}
+    class={["grid", className]}
     data-columns={String(columns)}
     data-min-column-width={minColumnWidth || undefined}
     style={`display: grid; grid-template-columns: ${templateColumns}; gap: ${gap};`}

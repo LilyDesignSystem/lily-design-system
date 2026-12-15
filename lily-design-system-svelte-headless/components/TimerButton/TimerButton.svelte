@@ -110,7 +110,7 @@
 <!-- TimerButton.svelte -->
 <button
     type="button"
-    class={`timer-button ${className}`}
+    class={["timer-button", className]}
     aria-label={label}
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

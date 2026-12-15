@@ -45,7 +45,7 @@
 
 <!-- GanttTableTfoot.svelte -->
 <tfoot
-    class={`gantt-table-tfoot ${className}`}
+    class={["gantt-table-tfoot", className]}
     {...restProps}
 >
     {@render children?.()}

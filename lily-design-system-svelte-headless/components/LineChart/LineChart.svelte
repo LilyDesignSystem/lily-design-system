@@ -49,7 +49,7 @@
 
 <!-- LineChart.svelte -->
 <figure
-    class={`line-chart ${className}`}
+    class={["line-chart", className]}
     {...restProps}
 >
     <div

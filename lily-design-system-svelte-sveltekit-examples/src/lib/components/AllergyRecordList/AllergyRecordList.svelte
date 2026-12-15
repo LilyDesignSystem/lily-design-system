@@ -79,7 +79,7 @@
 <!-- AllergyRecordList.svelte -->
 <ul
     bind:this={list}
-    class={`allergy-record-list ${className}`}
+    class={["allergy-record-list", className]}
     data-status={shown.status}
     aria-label={shown.name}
     {...restProps}

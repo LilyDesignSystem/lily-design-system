@@ -66,7 +66,7 @@
 
 <!-- AccordionNav.svelte -->
 <nav
-    class={`accordion-nav ${className}`}
+    class={["accordion-nav", className]}
     aria-label={label}
     {...restProps}
 >

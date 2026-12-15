@@ -116,7 +116,7 @@
 <!-- Sheet.svelte -->
 {#if open}
     <dialog
-        class={`sheet ${className}`}
+        class={["sheet", className]}
         aria-label={label}
         aria-modal="true"
         tabindex="-1"

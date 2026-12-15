@@ -65,7 +65,7 @@
 
 <!-- Affix.svelte -->
 <div
-    class={`affix ${className}`}
+    class={["affix", className]}
     style={stickyStyle}
     data-offset-top={offsetTop}
     data-offset-bottom={offsetBottom}

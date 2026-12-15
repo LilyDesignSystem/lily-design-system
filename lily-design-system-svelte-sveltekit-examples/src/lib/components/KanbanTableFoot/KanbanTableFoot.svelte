@@ -46,7 +46,7 @@
 
 <!-- KanbanTableFoot.svelte -->
 <tfoot
-    class={`kanban-table-foot ${className}`}
+    class={["kanban-table-foot", className]}
     {...restProps}
 >
     {@render children?.()}

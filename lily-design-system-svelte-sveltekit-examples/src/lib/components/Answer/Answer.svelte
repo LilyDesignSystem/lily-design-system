@@ -49,7 +49,7 @@
 
 <!-- Answer.svelte -->
 <div
-    class={`answer ${className}`}
+    class={["answer", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

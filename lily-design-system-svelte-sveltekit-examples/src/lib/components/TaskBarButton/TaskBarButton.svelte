@@ -59,7 +59,7 @@
 
 <!-- TaskBarButton.svelte -->
 <button
-    class={`task-bar-button ${className}`}
+    class={["task-bar-button", className]}
     type="button"
     {disabled}
     {...restProps}

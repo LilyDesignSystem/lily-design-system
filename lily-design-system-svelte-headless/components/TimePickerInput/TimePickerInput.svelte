@@ -70,7 +70,7 @@
 
 <!-- TimePickerInput.svelte -->
 <input
-    class={`time-picker-input ${className}`}
+    class={["time-picker-input", className]}
     type="time"
     aria-label={label}
     bind:value

@@ -76,7 +76,7 @@
 
 <!-- Toast.svelte -->
 <div
-    class={`toast ${className}`}
+    class={["toast", className]}
     role={urgent ? "alert" : "status"}
     aria-label={label}
     aria-live={live === null ? undefined : (live ?? (urgent ? "assertive" : "polite"))}

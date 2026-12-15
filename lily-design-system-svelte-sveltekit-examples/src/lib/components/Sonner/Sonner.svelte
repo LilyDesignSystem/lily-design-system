@@ -73,7 +73,7 @@
 
 <!-- Sonner.svelte -->
 <div
-    class={`sonner ${className}`}
+    class={["sonner", className]}
     role="region"
     aria-label={label}
     aria-live={live}

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import SettingsPicker, { nextSettingsPickerId } from "./SettingsPicker.svelte";
+import SettingsPicker from "./SettingsPicker.svelte";
 
 afterEach(() => cleanup());
 
@@ -210,10 +210,6 @@ describe("SettingsPicker", () => {
         expect(root.getAttribute("data-x")).toBe("1");
     });
 
-    test("7.20 two instances get distinct ids", () => {
-        expect(nextSettingsPickerId()).not.toBe(nextSettingsPickerId());
-    });
-
     test("7.21 the source ships no stylesheet, inline style or English default", () => {
         const src = readFileSync(resolve(__dirname, "SettingsPicker.svelte"), "utf8")
             .replace(/<!--[\s\S]*?-->/g, "")
@@ -222,4 +218,23 @@ describe("SettingsPicker", () => {
         expect(src).not.toMatch(/<style|style=/);
         expect(src).not.toMatch(/(label|href):\s*["'`]/);
     });
+});
+
+// Two instances never share an id (with $props.id(), P86-T1).
+test("two instances on one page get distinct ids", () => {
+    render(SettingsPicker, {
+        props: {
+            label: "Settings",
+            children: createRawSnippet(() => ({ render: () => "<p>x</p>" })),
+        },
+    });
+    render(SettingsPicker, {
+        props: {
+            label: "Settings",
+            children: createRawSnippet(() => ({ render: () => "<p>x</p>" })),
+        },
+    });
+    const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
 });

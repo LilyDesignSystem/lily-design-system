@@ -57,7 +57,7 @@
 
 <!-- Image.svelte -->
 <img
-    class={`image ${className}`}
+    class={["image", className]}
     {src}
     {alt}
     {loading}

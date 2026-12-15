@@ -45,7 +45,7 @@
 
 <!-- DataTableRow.svelte -->
 <tr
-    class={`data-table-row ${className}`}
+    class={["data-table-row", className]}
     {...restProps}
 >
     {@render children?.()}

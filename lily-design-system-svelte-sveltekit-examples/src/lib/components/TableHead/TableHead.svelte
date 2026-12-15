@@ -41,7 +41,7 @@
 
 <!-- TableHead.svelte -->
 <thead
-    class={`table-head ${className}`}
+    class={["table-head", className]}
     {...restProps}
 >
     {@render children?.()}

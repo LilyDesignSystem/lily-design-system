@@ -80,7 +80,7 @@
 
 <!-- SwitchButton.svelte -->
 <button
-    class={`switch-button ${className}`}
+    class={["switch-button", className]}
     type="button"
     role="switch"
     aria-checked={checked}

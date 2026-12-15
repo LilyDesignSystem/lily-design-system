@@ -47,7 +47,7 @@
 
 <!-- ContentBlock.svelte -->
 <div
-    class={`content-block ${className}`}
+    class={["content-block", className]}
     data-width={width}
     {...restProps}
 >

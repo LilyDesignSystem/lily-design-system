@@ -54,7 +54,7 @@
 
 <!-- EmailLink.svelte -->
 <a
-    class={`email-link ${className}`}
+    class={["email-link", className]}
     href="mailto:{email}"
     aria-label={label}
     {...restProps}

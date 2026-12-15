@@ -44,7 +44,7 @@
 
 <!-- MedicalBannerBoxForDanger.svelte -->
 <div
-    class={`medical-banner-box-for-danger ${className}`}
+    class={["medical-banner-box-for-danger", className]}
     role="region"
     aria-label={label}
     data-type="danger"

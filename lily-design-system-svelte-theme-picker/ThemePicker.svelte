@@ -154,13 +154,6 @@
         return normaliseThemesUrl(themesUrl) + slug + extension;
     }
 
-    let uid = 0;
-    /** @deprecated Not SSR-safe: the counter runs on across server requests while the browser starts again, so ids from it do
-     *  not hydrate. The component no longer uses it (P86-T1, `$props.id()`); kept so existing imports still work. */
-    export function nextThemePickerId(): string {
-        uid += 1;
-        return `theme-picker-${uid}`;
-    }
 </script>
 
 <script lang="ts">

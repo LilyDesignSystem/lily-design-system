@@ -38,7 +38,7 @@
 
 <!-- EmptyState.svelte -->
 <div
-    class={`empty-state ${className}`}
+    class={["empty-state", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

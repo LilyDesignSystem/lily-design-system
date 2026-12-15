@@ -71,7 +71,7 @@
 
 <!-- BackLink.svelte -->
 <a
-    class={`back-link ${className}`}
+    class={["back-link", className]}
     {href}
     aria-label={label}
     {...restProps}

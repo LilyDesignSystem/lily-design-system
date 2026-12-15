@@ -49,7 +49,7 @@
 
 <!-- RadarChart.svelte -->
 <figure
-    class={`radar-chart ${className}`}
+    class={["radar-chart", className]}
     {...restProps}
 >
     <div

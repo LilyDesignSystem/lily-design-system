@@ -41,7 +41,7 @@
 
 <!-- TableRow.svelte -->
 <tr
-    class={`table-row ${className}`}
+    class={["table-row", className]}
     {...restProps}
 >
     {@render children?.()}

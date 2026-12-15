@@ -71,7 +71,7 @@
 
 <!-- ThemeSelectOption.svelte -->
 <option
-    class={`theme-select-option ${className}`}
+    class={["theme-select-option", className]}
     {value}
     {selected}
     {disabled}

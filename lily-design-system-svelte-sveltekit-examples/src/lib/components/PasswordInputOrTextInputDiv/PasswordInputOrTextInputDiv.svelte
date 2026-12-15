@@ -87,7 +87,7 @@
 
 <!-- PasswordInputOrTextInputDiv.svelte -->
 <div
-    class={`password-input-or-text-input-div ${className}`}
+    class={["password-input-or-text-input-div", className]}
     {...restProps}
 >
     <input

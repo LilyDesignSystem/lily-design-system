@@ -74,7 +74,7 @@
 
 <!-- Coachmark.svelte -->
 <div
-    class={`coachmark ${className}`}
+    class={["coachmark", className]}
     role="dialog"
     aria-modal="false"
     aria-labelledby={titleId}

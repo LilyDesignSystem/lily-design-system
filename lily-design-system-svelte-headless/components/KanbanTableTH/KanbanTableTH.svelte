@@ -60,7 +60,7 @@
 
 <!-- KanbanTableTD.svelte -->
 <th
-    class={`kanban-table-th ${className}`}
+    class={["kanban-table-th", className]}
     {scope}
     colspan={colspan || undefined}
     rowspan={rowspan || undefined}

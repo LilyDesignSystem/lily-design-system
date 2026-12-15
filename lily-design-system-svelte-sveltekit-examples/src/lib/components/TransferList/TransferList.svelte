@@ -100,7 +100,7 @@
 <!-- TransferList.svelte -->
 <div
     {@attach followMoves}
-    class={`transfer-list ${className}`}
+    class={["transfer-list", className]}
     role="group"
     aria-label={label}
     {...restProps}

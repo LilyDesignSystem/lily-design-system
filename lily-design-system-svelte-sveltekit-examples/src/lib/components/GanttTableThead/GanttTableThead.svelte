@@ -44,7 +44,7 @@
 
 <!-- GanttTableThead.svelte -->
 <thead
-    class={`gantt-table-thead ${className}`}
+    class={["gantt-table-thead", className]}
     {...restProps}
 >
     {@render children?.()}

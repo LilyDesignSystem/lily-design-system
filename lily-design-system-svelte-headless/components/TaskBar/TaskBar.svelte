@@ -77,7 +77,7 @@
 
 <!-- TaskBar.svelte -->
 <div
-    class={`task-bar ${className}`}
+    class={["task-bar", className]}
     role="toolbar"
     aria-label={label}
     bind:this={barRef}

@@ -22,7 +22,7 @@
 <!-- NestBackButton.svelte -->
 <button
     type="button"
-    class={`nest-back-button ${className}`}
+    class={["nest-back-button", className]}
     aria-label={label}
     {...restProps}
 >

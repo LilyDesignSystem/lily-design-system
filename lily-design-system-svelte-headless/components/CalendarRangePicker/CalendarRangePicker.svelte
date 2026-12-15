@@ -62,7 +62,7 @@
 
 <!-- CalendarRangePicker.svelte -->
 <div
-    class={`calendar-range-picker ${className}`}
+    class={["calendar-range-picker", className]}
     role="group"
     aria-label={label}
     {...restProps}

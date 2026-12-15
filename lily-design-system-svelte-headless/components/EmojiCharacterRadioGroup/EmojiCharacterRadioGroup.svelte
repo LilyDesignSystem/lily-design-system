@@ -75,7 +75,7 @@
 
 <!-- EmojiCharacterRadioGroup.svelte -->
 <fieldset
-    class={`emoji-character-radio-group ${className}`}
+    class={["emoji-character-radio-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

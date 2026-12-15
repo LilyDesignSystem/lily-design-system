@@ -53,7 +53,7 @@
 
 <!-- HiddenInput.svelte -->
 <input
-    class={`hidden-input ${className}`}
+    class={["hidden-input", className]}
     type="hidden"
     {name}
     {value}

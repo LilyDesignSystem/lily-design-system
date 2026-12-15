@@ -49,7 +49,7 @@
 
 <!-- SuccessPanel.svelte -->
 <div
-    class={`success-panel ${className}`}
+    class={["success-panel", className]}
     role="status"
     aria-label={label}
     {...restProps}

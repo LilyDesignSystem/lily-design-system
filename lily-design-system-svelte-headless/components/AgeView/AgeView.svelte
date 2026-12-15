@@ -30,7 +30,7 @@
 
 <!-- AgeView.svelte -->
 <span
-    class={`age-view ${className}`}
+    class={["age-view", className]}
     data-duration={duration}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span

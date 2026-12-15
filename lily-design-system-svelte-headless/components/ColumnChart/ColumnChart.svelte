@@ -49,7 +49,7 @@
 
 <!-- ColumnChart.svelte -->
 <figure
-    class={`column-chart ${className}`}
+    class={["column-chart", className]}
     {...restProps}
 >
     <div

@@ -60,7 +60,7 @@
 
 <!-- MedicationRecordListItem.svelte -->
 <li
-    class={`medication-record-list-item ${className}`}
+    class={["medication-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

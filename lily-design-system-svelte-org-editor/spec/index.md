@@ -37,7 +37,7 @@ effects, tasks, priorities, planning, properties, drawers and contacts, whose va
 
 ## 4. Public API
 
-See [index.md § Props](../index.md#props). Exports: `OrgEditor` (default), `nextOrgEditorId`, the
+See [index.md § Props](../index.md#props). Exports: `OrgEditor` (default), the
 transforms (`applyTool`, `toggleWrap`, `toggleHeading`, `shiftHeadings`, `toggleList`, `cycleCheckbox`,
 `toggleBlock`, `cycleTodo`, `cyclePriority`, `togglePlanning`, `addProperty`, `insertContact`, `insertLink`,
 `insertTimestamp`, `dayStamp`, `localToday`), `TOOL_IDS`, `TOOL_GROUPS`, `WRAP_MARKERS`, and the types.

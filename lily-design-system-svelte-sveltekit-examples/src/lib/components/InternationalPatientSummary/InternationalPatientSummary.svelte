@@ -88,7 +88,7 @@
 
 <!-- InternationalPatientSummary.svelte -->
 <article
-    class={`international-patient-summary ${className}`}
+    class={["international-patient-summary", className]}
     aria-label={label}
     {...restProps}
 >

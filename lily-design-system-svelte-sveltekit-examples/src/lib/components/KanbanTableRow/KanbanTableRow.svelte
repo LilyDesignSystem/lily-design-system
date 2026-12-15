@@ -52,7 +52,7 @@
 
 <!-- KanbanTableRow.svelte -->
 <tr
-    class={`kanban-table-row ${className}`}
+    class={["kanban-table-row", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -48,7 +48,7 @@
 
 <!-- DataTableTD.svelte -->
 <td
-    class={`data-table-td ${className}`}
+    class={["data-table-td", className]}
     role="gridcell"
     tabindex={active ? 0 : -1}
     {...restProps}

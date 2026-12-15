@@ -38,7 +38,7 @@
 
 <!-- WarningText.svelte -->
 <div
-    class={`warning-text ${className}`}
+    class={["warning-text", className]}
     {...restProps}
 >
     {#if icon}

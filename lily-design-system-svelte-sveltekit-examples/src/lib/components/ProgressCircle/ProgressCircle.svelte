@@ -78,7 +78,7 @@
 
 <!-- ProgressCircle.svelte -->
 <div
-    class={`progress-circle ${className}`}
+    class={["progress-circle", className]}
     role="progressbar"
     aria-label={label}
     aria-valuenow={value}

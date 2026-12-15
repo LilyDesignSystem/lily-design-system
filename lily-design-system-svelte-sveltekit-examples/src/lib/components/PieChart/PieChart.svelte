@@ -49,7 +49,7 @@
 
 <!-- PieChart.svelte -->
 <figure
-    class={`pie-chart ${className}`}
+    class={["pie-chart", className]}
     {...restProps}
 >
     <div

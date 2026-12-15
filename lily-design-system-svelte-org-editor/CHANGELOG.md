@@ -3,6 +3,11 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
+## Unreleased
+
+- **Fixed, breaking:** ids come from `$props.id()`, so a server-rendered editor hydrates with the same ids (a module counter gave the server and the browser different ones, P86-T1). `nextOrgEditorId()` is removed (P87-T4).
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
+
 ## 0.1.0 — 2026-10-24
 
 - First release. Svelte 5 Org editor: a textarea with a toolbar of buttons for Emacs Org mode text effects, tasks, priorities, planning, properties, drawers and contacts. Headless, SSR-safe, no CSS.

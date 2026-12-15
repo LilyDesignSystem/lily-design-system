@@ -64,7 +64,7 @@
 
 <!-- SummaryListItem: a term-description pair within a description list -->
 <div
-    class={`summary-list-item ${className}`}
+    class={["summary-list-item", className]}
     {...restProps}
 >
     <dt>{term}</dt>

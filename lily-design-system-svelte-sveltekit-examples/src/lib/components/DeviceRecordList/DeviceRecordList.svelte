@@ -79,7 +79,7 @@
 <!-- DeviceRecordList.svelte -->
 <ul
     bind:this={list}
-    class={`device-record-list ${className}`}
+    class={["device-record-list", className]}
     data-status={shown.status}
     aria-label={shown.name}
     {...restProps}

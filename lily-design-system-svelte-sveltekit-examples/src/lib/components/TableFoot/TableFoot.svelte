@@ -41,7 +41,7 @@
 
 <!-- TableFoot.svelte -->
 <tfoot
-    class={`table-foot ${className}`}
+    class={["table-foot", className]}
     {...restProps}
 >
     {@render children?.()}

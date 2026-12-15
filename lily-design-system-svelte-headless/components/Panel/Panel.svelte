@@ -65,7 +65,7 @@
 
 <!-- Panel.svelte -->
 <div
-    class={`panel ${className}`}
+    class={["panel", className]}
     role="group"
     aria-label={label}
     {...restProps}

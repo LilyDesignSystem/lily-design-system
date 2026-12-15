@@ -75,7 +75,7 @@
 
 <!-- RedAmberGreenRadioInput.svelte -->
 <input
-    class={`red-amber-green-radio-input ${className}`}
+    class={["red-amber-green-radio-input", className]}
     type="radio"
     aria-label={label}
     {name}

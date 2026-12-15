@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import LinkPicker, { linkId, nextLinkPickerId, type LinkItem } from "./LinkPicker.svelte";
+import LinkPicker, { linkId, type LinkItem } from "./LinkPicker.svelte";
 
 const LINKS: LinkItem[] = [
     { label: "Home", href: "/" },
@@ -240,10 +240,6 @@ describe("LinkPicker", () => {
         expect(root.getAttribute("data-x")).toBe("1");
     });
 
-    test("7.23 two instances get distinct ids", () => {
-        expect(nextLinkPickerId()).not.toBe(nextLinkPickerId());
-    });
-
     test("7.24 the source ships no stylesheet, inline style, English default or route", () => {
         const src = readFileSync(resolve(__dirname, "LinkPicker.svelte"), "utf8")
             .replace(/<!--[\s\S]*?-->/g, "")
@@ -303,4 +299,13 @@ describe("LinkPicker — open state and disabled (§open)", () => {
             "false",
         );
     });
+});
+
+// Two instances never share an id (with $props.id(), P86-T1).
+test("two instances on one page get distinct ids", () => {
+    render(LinkPicker, { props: { label: "Pages", links: [{ href: "/a", label: "A" }] } });
+    render(LinkPicker, { props: { label: "Pages", links: [{ href: "/a", label: "A" }] } });
+    const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
 });

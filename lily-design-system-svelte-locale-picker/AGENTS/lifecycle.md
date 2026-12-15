@@ -171,9 +171,8 @@ whatever `value` was passed — which decides `aria-selected` and the
 hidden input — while the `lang` and `dir` attributes are not written
 to `<html>` (no DOM).
 
-Option ids come from the module-level `nextLocalePickerId()` counter,
-so server and client generate identical ids in the same mount order
-and hydration matches.
+Option ids come from `$props.id()`, so server and client generate
+identical ids and hydration matches (P86-T1).
 
 That's the recipe for flicker-free SSR: pre-resolve the locale on
 the server, write `lang="…"` and `dir="…"` on `<html>` via

@@ -82,7 +82,7 @@
 
 <!-- TabBar.svelte -->
 <div
-    class={`tab-bar ${className}`}
+    class={["tab-bar", className]}
     role="tablist"
     aria-label={label}
     bind:this={barRef}

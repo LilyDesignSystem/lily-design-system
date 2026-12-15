@@ -82,7 +82,7 @@
 <!-- KanbanTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`kanban-table ${className}`}
+    class={["kanban-table", className]}
     role="grid"
     aria-label={label}
     {...restProps}

@@ -75,7 +75,7 @@
 
 <!-- EmojiCharacterRadioInput.svelte -->
 <input
-    class={`emoji-character-radio-input ${className}`}
+    class={["emoji-character-radio-input", className]}
     type="radio"
     aria-label={label}
     {name}

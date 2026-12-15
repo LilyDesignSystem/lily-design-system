@@ -41,7 +41,7 @@
 
 <!-- Code.svelte -->
 <code
-    class={`code ${className}`}
+    class={["code", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -72,7 +72,7 @@
 
 <!-- ProductCard.svelte -->
 <article
-    class={`product-card ${className}`}
+    class={["product-card", className]}
     aria-label={label || name}
     {...restProps}
 >

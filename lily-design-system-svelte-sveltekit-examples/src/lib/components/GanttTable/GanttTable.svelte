@@ -79,7 +79,7 @@
 <!-- GanttTable.svelte -->
 <table
     bind:this={rootEl}
-    class={`gantt-table ${className}`}
+    class={["gantt-table", className]}
     role="grid"
     aria-label={label}
     {...restProps}

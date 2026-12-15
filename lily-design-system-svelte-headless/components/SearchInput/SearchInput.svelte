@@ -78,7 +78,7 @@
 
 <!-- SearchInput.svelte -->
 <input
-    class={`search-input ${className}`}
+    class={["search-input", className]}
     type="search"
     aria-label={label}
     bind:value

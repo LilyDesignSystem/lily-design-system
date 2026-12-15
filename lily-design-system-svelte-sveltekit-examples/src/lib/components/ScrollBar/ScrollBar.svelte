@@ -148,7 +148,7 @@
 
 <!-- ScrollBar.svelte -->
 <div
-    class={`scroll-bar ${className}`}
+    class={["scroll-bar", className]}
     role="scrollbar"
     aria-label={label}
     aria-orientation={orientation}

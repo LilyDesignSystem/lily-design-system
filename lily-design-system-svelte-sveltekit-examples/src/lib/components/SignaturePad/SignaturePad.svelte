@@ -73,7 +73,7 @@
 
 <!-- SignaturePad.svelte -->
 <div
-    class={`signature-pad ${className}`}
+    class={["signature-pad", className]}
     role="group"
     aria-label={label}
     aria-describedby={attestation ? attestationId : undefined}

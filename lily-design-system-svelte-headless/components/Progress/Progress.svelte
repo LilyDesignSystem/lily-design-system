@@ -68,7 +68,7 @@
 
 <!-- Progress.svelte -->
 <progress
-    class={`progress ${className}`}
+    class={["progress", className]}
     aria-label={label}
     {value}
     {max}

@@ -47,7 +47,7 @@
 
 <!-- MenuGroup.svelte -->
 <div
-    class={`menu-group ${className}`}
+    class={["menu-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

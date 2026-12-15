@@ -75,7 +75,7 @@
 
 <!-- ThemeProvider.svelte -->
 <div
-    class={`theme-provider ${className}`}
+    class={["theme-provider", className]}
     data-theme={base}
     style={styleString}
     {...restProps}

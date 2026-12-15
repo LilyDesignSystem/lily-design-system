@@ -67,7 +67,7 @@
 
 <!-- Carousel.svelte -->
 <div
-    class={`carousel ${className}`}
+    class={["carousel", className]}
     role="region"
     aria-label={label}
     aria-roledescription="carousel"

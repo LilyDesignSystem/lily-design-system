@@ -65,7 +65,7 @@
 
 <!-- DownloadButton.svelte -->
 <a
-    class={`download-button ${className}`}
+    class={["download-button", className]}
     {href}
     aria-label={label}
     data-file-size={fileSize}

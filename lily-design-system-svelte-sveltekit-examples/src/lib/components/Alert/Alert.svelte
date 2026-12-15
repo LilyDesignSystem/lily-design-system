@@ -111,7 +111,7 @@
 
 <!-- Alert.svelte -->
 <div
-    class={`alert ${className}`}
+    class={["alert", className]}
     {role}
     aria-live={ariaLive}
     aria-atomic={atomic ? "true" : "false"}

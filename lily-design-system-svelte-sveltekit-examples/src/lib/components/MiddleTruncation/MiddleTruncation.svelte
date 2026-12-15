@@ -107,7 +107,7 @@
 <!-- MiddleTruncation.svelte -->
 <span
     bind:this={root}
-    class={`middle-truncation ${className}`}
+    class={["middle-truncation", className]}
     data-strategy={strategy}
     data-truncated={shown === null ? undefined : ""}
     {...restProps}

@@ -101,7 +101,7 @@
 
 <!-- TextAreaInputWithCharacterCounter.svelte -->
 <div
-    class={`text-area-input-with-character-counter ${className}`}
+    class={["text-area-input-with-character-counter", className]}
     {...restProps}
 >
     <textarea

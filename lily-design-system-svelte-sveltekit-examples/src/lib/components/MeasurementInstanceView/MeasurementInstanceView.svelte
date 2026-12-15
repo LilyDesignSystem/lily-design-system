@@ -56,7 +56,7 @@
 
 <!-- MeasurementInstanceView.svelte -->
 <span
-    class={`measurement-instance-view ${className}`}
+    class={["measurement-instance-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

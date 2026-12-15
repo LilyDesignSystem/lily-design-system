@@ -72,7 +72,7 @@
 
 <!-- Scroller.svelte -->
 <div
-    class={`scroller ${className}`}
+    class={["scroller", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

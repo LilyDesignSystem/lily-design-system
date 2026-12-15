@@ -46,7 +46,7 @@
 
 <!-- ChatList.svelte -->
 <ol
-    class={`chat-list ${className}`}
+    class={["chat-list", className]}
     aria-label={label}
     {...restProps}
 >

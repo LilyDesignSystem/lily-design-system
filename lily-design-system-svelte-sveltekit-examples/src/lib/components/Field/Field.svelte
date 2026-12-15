@@ -96,7 +96,7 @@
 </script>
 
 <div
-    class={`field ${className}`}
+    class={["field", className]}
     data-required={required || undefined}
     {...restProps}
 >

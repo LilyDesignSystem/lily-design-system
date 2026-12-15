@@ -64,7 +64,7 @@
 
 <!-- GovernmentIdentifier.svelte -->
 <section
-    class={`government-identifier ${className}`}
+    class={["government-identifier", className]}
     aria-label={label}
     {...restProps}
 >

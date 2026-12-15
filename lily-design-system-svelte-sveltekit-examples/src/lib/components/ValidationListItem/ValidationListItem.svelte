@@ -51,7 +51,7 @@
 
 <!-- ValidationListItem.svelte -->
 <li
-    class={`validation-list-item ${className}`}
+    class={["validation-list-item", className]}
     data-status={status}
     aria-label={label}
     {...restProps}

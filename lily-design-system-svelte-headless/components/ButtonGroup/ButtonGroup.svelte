@@ -57,7 +57,7 @@
 
 <!-- ButtonGroup.svelte -->
 <div
-    class={`button-group ${className}`}
+    class={["button-group", className]}
     role="group"
     aria-label={label}
     {...restProps}

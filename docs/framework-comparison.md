@@ -9,7 +9,7 @@ framework's own idiom (props and events, slots, bindings) and how much of the ca
 
 | Framework      | Headless package                                   | Supports                       | Core components | National identifiers | Unit tested | Storybook stories | Helper packages | Example app | Skill | Tutorial |
 | -------------- | -------------------------------------------------- | ------------------------------ | --------------- | -------------------- | ----------- | ----------------- | --------------- | ----------- | ----- | -------- |
-| Svelte         | `@lilydesignsystem/svelte-headless` 0.18.0         | svelte ^5.0.0                  | 486 of 486      | 188 of 188           | 674 of 674  | 674 of 674        | 22              | yes         | yes   | yes      |
+| Svelte         | `@lilydesignsystem/svelte-headless` 0.18.0         | svelte ^5.29.0                 | 486 of 486      | 188 of 188           | 674 of 674  | 674 of 674        | 22              | yes         | yes   | yes      |
 | React          | `@lilydesignsystem/react-headless` 0.16.0          | react ^18.0.0 \|\| ^19.0.0     | 486 of 486      | 188 of 188           | 674 of 674  | 674 of 674        | 22              | yes         | yes   | yes      |
 | Solid          | `@lilydesignsystem/solid-headless` 0.7.1           | solid-js ^2.0.0                | 486 of 486      | 188 of 188           | 674 of 674  | none              | 22              | yes         | yes   | no       |
 | Vue            | `@lilydesignsystem/vue-headless` 0.16.0            | vue ^3.4.0                     | 486 of 486      | 188 of 188           | 674 of 674  | 674 of 674        | 22              | yes         | yes   | yes      |

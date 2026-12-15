@@ -116,7 +116,7 @@
 <!-- QuantityInputDiv.svelte -->
 <div
     bind:this={root}
-    class={`quantity-input-div ${className}`}
+    class={["quantity-input-div", className]}
     role="group"
     aria-label={label}
     {...restProps}

@@ -54,7 +54,7 @@
 
 <!-- AvatarImage.svelte -->
 <img
-    class={`avatar-image ${className}`}
+    class={["avatar-image", className]}
     {src}
     {alt}
     aria-hidden="true"

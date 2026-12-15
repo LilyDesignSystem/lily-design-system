@@ -47,7 +47,7 @@
 
 <!-- ChatMessage.svelte -->
 <article
-    class={`chat-message ${className}`}
+    class={["chat-message", className]}
     aria-label={label}
     {...restProps}
 >

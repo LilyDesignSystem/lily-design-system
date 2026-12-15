@@ -75,7 +75,7 @@
 
 <!-- BreadcrumbNav.svelte -->
 <nav
-    class={`breadcrumb-nav ${className}`}
+    class={["breadcrumb-nav", className]}
     aria-label={label}
     {...restProps}
 >

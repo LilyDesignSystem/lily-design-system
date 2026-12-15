@@ -55,7 +55,7 @@
 
 <!-- PaginationListItem.svelte -->
 <li
-    class={`pagination-list-item ${className}`}
+    class={["pagination-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

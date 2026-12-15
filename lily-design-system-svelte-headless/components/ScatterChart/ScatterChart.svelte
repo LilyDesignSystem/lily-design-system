@@ -49,7 +49,7 @@
 
 <!-- ScatterChart.svelte -->
 <figure
-    class={`scatter-chart ${className}`}
+    class={["scatter-chart", className]}
     {...restProps}
 >
     <div

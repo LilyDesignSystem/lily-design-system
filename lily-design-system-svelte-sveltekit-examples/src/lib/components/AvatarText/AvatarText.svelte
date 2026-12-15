@@ -58,7 +58,7 @@
 
 <!-- AvatarText.svelte -->
 <span
-    class={`avatar-text ${className}`}
+    class={["avatar-text", className]}
     aria-hidden="true"
     {...restProps}
 >

@@ -59,7 +59,7 @@
 
 <!-- ClampText.svelte -->
 <div
-    class={`clamp-text ${className}`}
+    class={["clamp-text", className]}
     data-lines={lines}
     style={`--clamp-text-lines: ${lines};`}
     role={label ? "group" : undefined}

@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import TimeZonePicker, { DEFAULT_ZONES, nextTimeZonePickerId } from "./TimeZonePicker.svelte";
+import TimeZonePicker, { DEFAULT_ZONES } from "./TimeZonePicker.svelte";
 
 // A fixed date, so offsets and names do not depend on the day the tests run: January, standard time in the north.
 const WINTER = new Date(Date.UTC(2026, 0, 15, 12, 0, 0));
@@ -461,6 +461,10 @@ describe("open state, disabled, tooltip", () => {
     });
 
     test("ids are unique per picker", () => {
-        expect(nextTimeZonePickerId()).not.toBe(nextTimeZonePickerId());
+        render(TimeZonePicker, { props: { label: "Time zone", zones: ["UTC"] } });
+        render(TimeZonePicker, { props: { label: "Time zone", zones: ["UTC"] } });
+        const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+        expect(ids.length).toBeGreaterThan(0);
+        expect(new Set(ids).size).toBe(ids.length);
     });
 });

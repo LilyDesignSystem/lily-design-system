@@ -53,7 +53,7 @@
 
 <!-- SuperBanner.svelte -->
 <div
-    class={`super-banner ${className}`}
+    class={["super-banner", className]}
     role="alert"
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

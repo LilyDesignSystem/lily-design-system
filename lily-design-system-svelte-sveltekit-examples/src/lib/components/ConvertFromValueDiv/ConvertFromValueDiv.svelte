@@ -46,7 +46,7 @@
 
 <!-- ConvertFromValueDiv.svelte -->
 <div
-    class={`convert-from-value-div ${className}`}
+    class={["convert-from-value-div", className]}
     {...restProps}
 >
     {@render children?.()}

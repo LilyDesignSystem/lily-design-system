@@ -54,7 +54,7 @@
 
 <!-- ProgressBar.svelte -->
 <div
-    class={`progress-bar ${className}`}
+    class={["progress-bar", className]}
     role="progressbar"
     aria-valuenow={value}
     aria-valuemin={min}

@@ -58,7 +58,7 @@
 
 <!-- InsetText.svelte -->
 <div
-    class={`inset-text ${className}`}
+    class={["inset-text", className]}
     role="note"
     {...restProps}
 >

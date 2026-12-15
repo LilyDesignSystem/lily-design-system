@@ -49,7 +49,7 @@
 
 <!-- ShowMore.svelte -->
 <div
-    class={`show-more ${className}`}
+    class={["show-more", className]}
     {...restProps}
 >
     <div

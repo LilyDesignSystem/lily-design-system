@@ -70,10 +70,9 @@ The rendered HTML looks like:
 No option is `aria-selected` and the hidden input is empty unless the
 consumer supplied a non-empty `value`.
 
-Option ids come from an incrementing module counter
-(`nextThemePickerId`), not from `Math.random()` or `Date.now()`, so the
-server and the client generate the same ids in the same mount order and
-hydration matches.
+Option ids come from `$props.id()`, not from `Math.random()`,
+`Date.now()` or a module counter, so the server and the client generate
+the same ids and hydration matches (P86-T1).
 
 ## What happens on hydration
 

@@ -69,7 +69,7 @@
 
 <!-- ThemeSelect.svelte -->
 <select
-    class={`theme-select ${className}`}
+    class={["theme-select", className]}
     aria-label={label}
     bind:value
     {...restProps}

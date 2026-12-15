@@ -66,7 +66,7 @@
 
 <!-- Timer.svelte -->
 <time
-    class={`timer ${className}`}
+    class={["timer", className]}
     role="timer"
     aria-label={label}
     {...restProps}

@@ -99,7 +99,7 @@
 <!-- NavigationMenu.svelte -->
 <nav
     bind:this={root}
-    class={`navigation-menu ${className}`}
+    class={["navigation-menu", className]}
     aria-label={label}
     data-overflow={overflow ? "true" : undefined}
     {...restProps}

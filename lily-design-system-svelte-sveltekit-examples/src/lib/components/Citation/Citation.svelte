@@ -45,7 +45,7 @@
 
 <!-- Citation.svelte -->
 <cite
-    class={`citation ${className}`}
+    class={["citation", className]}
     {...restProps}
 >
     {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{@render children?.()}

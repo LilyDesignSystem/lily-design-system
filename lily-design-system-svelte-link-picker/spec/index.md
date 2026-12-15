@@ -89,7 +89,7 @@ The current page's link carries `aria-current="page"`. `newTab` links carry `tar
 
 ### 4.3 Re-exports
 
-`default` / `LinkPicker`, `linkId`, `nextLinkPickerId`, types `Props`, `ChildArgs`, `LinkItem`.
+`default` / `LinkPicker`, `linkId`, types `Props`, `ChildArgs`, `LinkItem`.
 
 ## 5. Behaviour
 

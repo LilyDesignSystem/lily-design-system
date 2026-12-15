@@ -58,7 +58,7 @@
 
 <!-- StepListItem.svelte -->
 <li
-    class={`step-list-item ${className}`}
+    class={["step-list-item", className]}
     data-status={status}
     data-current={current ? "" : undefined}
     aria-label={label}

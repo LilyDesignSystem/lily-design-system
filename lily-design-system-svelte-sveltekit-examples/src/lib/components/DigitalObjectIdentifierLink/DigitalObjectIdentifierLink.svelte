@@ -54,7 +54,7 @@
 
 <!-- DigitalObjectIdentifierLink.svelte -->
 <a
-    class={`digital-object-identifier-link ${className}`}
+    class={["digital-object-identifier-link", className]}
     href={`https://doi.org/${doi}`}
     rel="noopener noreferrer"
     {...restProps}

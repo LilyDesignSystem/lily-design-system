@@ -40,7 +40,7 @@
 
 <!-- ContentsLink.svelte -->
 <a
-    class={`contents-link ${className}`}
+    class={["contents-link", className]}
     {href}
     aria-label={label}
     data-count={count}

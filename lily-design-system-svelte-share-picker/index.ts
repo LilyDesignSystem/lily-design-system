@@ -3,6 +3,5 @@ export {
     default as SharePicker,
     canShareNatively,
     canCopy,
-    nextSharePickerId,
 } from "./SharePicker.svelte";
 export type { Props, ChildArgs, ShareTarget, ShareStrategy } from "./SharePicker.svelte";

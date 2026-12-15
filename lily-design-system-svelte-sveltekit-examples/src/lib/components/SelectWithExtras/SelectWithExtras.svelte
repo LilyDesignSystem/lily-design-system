@@ -105,7 +105,7 @@
 
 <!-- SelectWithExtras.svelte -->
 <div
-    class={`select-with-extras ${className}`}
+    class={["select-with-extras", className]}
     {...restProps}
 >
     {#if before}

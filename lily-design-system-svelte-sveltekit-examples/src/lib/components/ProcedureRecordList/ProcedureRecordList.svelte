@@ -79,7 +79,7 @@
 <!-- ProcedureRecordList.svelte -->
 <ul
     bind:this={list}
-    class={`procedure-record-list ${className}`}
+    class={["procedure-record-list", className]}
     data-status={shown.status}
     aria-label={shown.name}
     {...restProps}

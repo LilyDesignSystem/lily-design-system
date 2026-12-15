@@ -56,7 +56,7 @@
 
 <!-- FileManager.svelte -->
 <div
-    class={`file-manager ${className}`}
+    class={["file-manager", className]}
     role="region"
     aria-label={label}
     {...restProps}

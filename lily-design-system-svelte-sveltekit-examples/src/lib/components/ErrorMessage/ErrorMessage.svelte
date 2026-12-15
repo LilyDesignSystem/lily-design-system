@@ -55,7 +55,7 @@
 
 <!-- ErrorMessage.svelte -->
 <p
-    class={`error-message ${className}`}
+    class={["error-message", className]}
     role="alert"
     {...restProps}
 >

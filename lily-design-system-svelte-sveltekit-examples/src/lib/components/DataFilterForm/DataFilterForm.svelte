@@ -76,7 +76,7 @@
 
 <!-- DataFilterForm.svelte -->
 <form
-    class={`data-filter-form ${className}`}
+    class={["data-filter-form", className]}
     role="search"
     aria-label={label}
     onsubmit={handleSubmit}

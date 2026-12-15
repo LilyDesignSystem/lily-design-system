@@ -89,7 +89,7 @@
 <!-- Cascader.svelte -->
 <div
     bind:this={rootEl}
-    class={`cascader ${className}`}
+    class={["cascader", className]}
     {...restProps}
 >
     <!-- svelte-ignore a11y_role_has_required_aria_props (attachTreePopup sets aria-controls on mount: it gives the panel its id) -->

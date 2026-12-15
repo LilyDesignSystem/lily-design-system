@@ -70,7 +70,7 @@
 
 <!-- RadioGroup.svelte -->
 <fieldset
-    class={`radio-group ${className}`}
+    class={["radio-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

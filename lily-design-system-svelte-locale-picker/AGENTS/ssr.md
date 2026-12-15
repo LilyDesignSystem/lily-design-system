@@ -61,9 +61,9 @@ If the consumer passes `value="ar"`, the corresponding option gets
 `aria-selected="true"` and the hidden input gets `value="ar"`
 server-side.
 
-Option ids come from the module-level `nextLocalePickerId()` counter,
-not from `Math.random()` / `Date.now()`, so server and client agree and
-hydration matches.
+Option ids come from `$props.id()`, not from `Math.random()`,
+`Date.now()` or a module counter, so server and client agree and
+hydration matches (P86-T1).
 
 The `lang` and `dir` attributes on the document root are **not**
 written on the server. Those happen on hydration unless the consumer

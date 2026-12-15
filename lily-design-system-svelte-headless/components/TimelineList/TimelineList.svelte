@@ -72,7 +72,7 @@
 
 <!-- TimelineList.svelte -->
 <ol
-    class={`timeline-list ${className}`}
+    class={["timeline-list", className]}
     aria-label={label}
     {...restProps}
 >

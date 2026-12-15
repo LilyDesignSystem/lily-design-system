@@ -72,7 +72,7 @@
 
 <!-- Meter.svelte -->
 <meter
-    class={`meter ${className}`}
+    class={["meter", className]}
     {value}
     {min}
     {max}

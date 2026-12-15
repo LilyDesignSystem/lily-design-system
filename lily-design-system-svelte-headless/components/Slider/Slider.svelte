@@ -84,7 +84,7 @@
 
 <!-- Slider.svelte -->
 <input
-    class={`slider ${className}`}
+    class={["slider", className]}
     type="range"
     aria-label={label}
     bind:value

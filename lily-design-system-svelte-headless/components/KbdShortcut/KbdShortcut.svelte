@@ -43,7 +43,7 @@
 
 <!-- KbdShortcut.svelte -->
 <kbd
-    class={`kbd-shortcut ${className}`}
+    class={["kbd-shortcut", className]}
     {...restProps}
 >
     {#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{#each keys as key, i (i)}

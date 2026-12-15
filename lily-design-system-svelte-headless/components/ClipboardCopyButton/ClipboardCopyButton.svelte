@@ -99,7 +99,7 @@
 
 <!-- ClipboardCopyButton.svelte -->
 <button
-    class={`clipboard-copy-button ${className}`}
+    class={["clipboard-copy-button", className]}
     type="button"
     aria-label={label}
     data-copied={copied}

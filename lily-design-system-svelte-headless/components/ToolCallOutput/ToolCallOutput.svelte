@@ -51,7 +51,7 @@
 
 <!-- ToolCallOutput.svelte -->
 <div
-    class={`tool-call-output ${className}`}
+    class={["tool-call-output", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

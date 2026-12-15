@@ -66,7 +66,7 @@
 
 <!-- Footer.svelte -->
 <footer
-    class={`footer ${className}`}
+    class={["footer", className]}
     aria-label={label}
     {...restProps}
 >

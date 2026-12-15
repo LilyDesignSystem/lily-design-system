@@ -48,7 +48,7 @@
 
 <!-- Picture.svelte -->
 <picture
-    class={`picture ${className}`}
+    class={["picture", className]}
     {...restProps}
 >
     {@render children?.()}

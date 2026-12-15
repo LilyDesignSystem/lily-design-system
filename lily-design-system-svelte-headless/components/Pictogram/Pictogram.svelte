@@ -67,7 +67,7 @@
 
 <!-- Pictogram.svelte -->
 <figure
-    class={`pictogram ${className}`}
+    class={["pictogram", className]}
     data-layout={layout}
     aria-label={label}
     {...restProps}

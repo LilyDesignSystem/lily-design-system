@@ -63,7 +63,7 @@
 
 <!-- Footnote.svelte -->
 <span
-    class={`footnote ${className}`}
+    class={["footnote", className]}
     {id}
     role="note"
     {...restProps}

@@ -70,7 +70,7 @@
 </script>
 
 <fieldset
-    class={`fieldset ${className}`}
+    class={["fieldset", className]}
     {disabled}
     {...restProps}
 >

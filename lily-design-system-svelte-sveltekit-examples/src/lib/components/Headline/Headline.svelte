@@ -28,7 +28,7 @@
 
 <!-- Headline.svelte -->
 <div
-    class={`headline ${className}`}
+    class={["headline", className]}
     {...restProps}
 >
     {#if level === 1}

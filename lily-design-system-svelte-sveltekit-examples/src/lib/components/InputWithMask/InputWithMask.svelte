@@ -61,7 +61,7 @@
 
 <!-- InputWithMask.svelte -->
 <div
-    class={`input-with-mask ${className}`}
+    class={["input-with-mask", className]}
     data-mask={mask}
     {...restProps}
 >

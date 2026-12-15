@@ -64,7 +64,7 @@
 
 <!-- FiveFaceRatingView.svelte -->
 <span
-    class={`five-face-rating-view ${className}`}
+    class={["five-face-rating-view", className]}
     role="img"
     aria-label={label}
     data-value={value}

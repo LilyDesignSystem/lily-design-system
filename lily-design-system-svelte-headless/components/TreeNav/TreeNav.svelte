@@ -70,7 +70,7 @@
 
 <!-- TreeNav.svelte -->
 <nav
-    class={`tree-nav ${className}`}
+    class={["tree-nav", className]}
     aria-label={label}
     {...restProps}
 >

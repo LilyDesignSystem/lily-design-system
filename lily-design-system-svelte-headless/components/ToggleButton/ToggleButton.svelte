@@ -86,7 +86,7 @@
 
 <!-- ToggleButton.svelte -->
 <button
-    class={`toggle-button ${className}`}
+    class={["toggle-button", className]}
     type="button"
     aria-pressed={pressed}
     aria-label={label}

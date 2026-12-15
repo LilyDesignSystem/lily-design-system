@@ -46,7 +46,7 @@
 
 <!-- Mark.svelte -->
 <mark
-    class={`mark ${className}`}
+    class={["mark", className]}
     {...restProps}
 >
     {@render children?.()}

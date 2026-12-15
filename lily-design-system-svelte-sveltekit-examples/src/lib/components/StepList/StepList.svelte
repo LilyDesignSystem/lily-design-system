@@ -55,7 +55,7 @@
 
 <!-- StepList.svelte -->
 <ol
-    class={`step-list ${className}`}
+    class={["step-list", className]}
     aria-label={label}
     data-current={current}
     {...restProps}

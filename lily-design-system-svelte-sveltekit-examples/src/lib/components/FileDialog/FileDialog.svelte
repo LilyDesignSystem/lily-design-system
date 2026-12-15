@@ -80,7 +80,7 @@
 <!-- FileDialog.svelte -->
 {#if open}
     <dialog
-        class={`file-dialog ${className}`}
+        class={["file-dialog", className]}
         use:modalDialog={true}
         oncancel={(event) => {
             event.preventDefault();

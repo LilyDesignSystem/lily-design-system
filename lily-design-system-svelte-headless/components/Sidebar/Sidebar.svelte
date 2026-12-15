@@ -69,7 +69,7 @@
 
 <!-- Sidebar.svelte -->
 <aside
-    class={`sidebar ${className}`}
+    class={["sidebar", className]}
     aria-label={label}
     {...restProps}
 >

@@ -57,7 +57,7 @@
 
 <!-- BreadcrumbListItem.svelte -->
 <li
-    class={`breadcrumb-list-item ${className}`}
+    class={["breadcrumb-list-item", className]}
     data-current={current ? "" : undefined}
     {...restProps}
 >

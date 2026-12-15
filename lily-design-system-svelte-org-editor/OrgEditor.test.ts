@@ -1,7 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, test } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import OrgEditor, { nextOrgEditorId } from "./OrgEditor.svelte";
+import OrgEditor from "./OrgEditor.svelte";
 import { TOOL_IDS, TOOL_GROUPS } from "./org-format.js";
 
 const labels = {
@@ -131,10 +131,6 @@ describe("structure", () => {
         const { container } = setup({ labels: {} });
         expect(container.querySelectorAll("button").length).toBe(0);
         expect(container.querySelector("textarea")!.getAttribute("placeholder")).toBeNull();
-    });
-
-    it("ids are unique per editor", () => {
-        expect(nextOrgEditorId()).not.toBe(nextOrgEditorId());
     });
 });
 
@@ -409,4 +405,29 @@ describe("disabled and readonly", () => {
         await click("Bold");
         expect(textarea.value).toBe("hello world");
     });
+});
+
+// Two instances never share an id (with $props.id(), P86-T1).
+test("two instances on one page get distinct ids", () => {
+    render(OrgEditor, {
+        props: {
+            label: "Notes",
+            toolbarLabel: "Formatting",
+            labels,
+            value: "hello world",
+            today: "2026-10-24",
+        },
+    });
+    render(OrgEditor, {
+        props: {
+            label: "Notes",
+            toolbarLabel: "Formatting",
+            labels,
+            value: "hello world",
+            today: "2026-10-24",
+        },
+    });
+    const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
 });

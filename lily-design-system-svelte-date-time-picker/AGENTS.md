@@ -29,7 +29,7 @@ twelve defects along the way; parity table in spec §8, departures in §9.
 ## Public surface
 
 Default export `DateTimePicker`; named `DateTimePicker`, the `CALENDAR`
-glyph constant, `nextDateTimePickerId`, and the civil-date arithmetic
+glyph constant, and the civil-date arithmetic
 (`addDays`, `addMonths`, `parseIsoDate`, `formatIsoDate`, `toEpochDay`,
 `fromEpochDay`, `weekdayOf`, `isoWeek`, `daysInMonth`, `parseIsoTime`,
 `formatIsoTime`, `splitValue`, `joinValue`, `withinRange`, `monthMatrix`,

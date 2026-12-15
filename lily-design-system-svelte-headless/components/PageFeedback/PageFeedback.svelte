@@ -63,7 +63,7 @@
 
 <!-- PageFeedback.svelte -->
 <section
-    class={`page-feedback ${className}`}
+    class={["page-feedback", className]}
     aria-label={label}
     data-answer={answer}
     {...restProps}

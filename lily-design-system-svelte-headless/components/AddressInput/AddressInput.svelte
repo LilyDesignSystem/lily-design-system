@@ -60,7 +60,7 @@
 
 <!-- AddressInput.svelte -->
 <div
-    class={`address-input ${className}`}
+    class={["address-input", className]}
     role="group"
     aria-label={label}
     {...restProps}

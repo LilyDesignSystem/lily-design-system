@@ -69,7 +69,7 @@
 
 <!-- AspectRatioContainer.svelte -->
 <div
-    class={`aspect-ratio-container ${className}`}
+    class={["aspect-ratio-container", className]}
     style:aspect-ratio={ratio}
     data-aspect-ratio-container={ratio}
     {...restProps}

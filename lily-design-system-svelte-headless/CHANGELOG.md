@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Breaking:** the `svelte` peer is `^5.29.0` (was `^5.0.0`). The packages use `$props.id()` (5.20) and `{@attach}` (5.29), so an older Svelte 5 never worked; the range now says so (P87-T11).
+- **Breaking:** the root's `class` is `{["slug", className]}`, so with no `class` passed it is `"button"`, not `"button "` with a trailing space. A selector or test that matched the trailing space (`[class="button "]`) needs updating; `.button`, `[class$="button"]` and the themes are unaffected (P87-T3).
+
 ## 0.18.0 — 2026-12-15
 
 - **Fixed:** `CodeBlock` puts nothing of its own between `<pre>` and its children. A `<pre>` keeps whitespace, so the template's newline and indent showed as a 4-space indent and a trailing blank line in every code block (reported 2026-12-15 against 0.13.1).

@@ -43,7 +43,7 @@
 
 <!-- StatusLight.svelte -->
 <span
-    class={`status-light ${className}`}
+    class={["status-light", className]}
     data-variant={variant}
     role="status"
     {...restProps}

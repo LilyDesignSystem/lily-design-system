@@ -6,7 +6,7 @@
  "identifiersPackage": "@lilydesignsystem/svelte-headless-identifiers",
  "version": "0.18.0",
  "identifiersVersion": "0.3.0",
- "supports": "svelte ^5.0.0",
+ "supports": "svelte ^5.29.0",
  "registry": "npm",
  "components": {
   "accordion-checkbox": {

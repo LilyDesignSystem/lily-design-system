@@ -49,7 +49,7 @@
 
 <!-- ArticleLayout.svelte -->
 <article
-    class={`article-layout ${className}`}
+    class={["article-layout", className]}
     aria-label={label}
     {...restProps}
 >

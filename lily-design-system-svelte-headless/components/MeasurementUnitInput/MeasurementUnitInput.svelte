@@ -65,7 +65,7 @@
 
 <!-- MeasurementUnitInput.svelte -->
 <input
-    class={`measurement-unit-input ${className}`}
+    class={["measurement-unit-input", className]}
     type="text"
     aria-label={label}
     bind:value

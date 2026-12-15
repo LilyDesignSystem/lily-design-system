@@ -57,7 +57,7 @@
 
 <!-- ActionBarButton.svelte -->
 <button
-    class={`action-bar-button ${className}`}
+    class={["action-bar-button", className]}
     {type}
     {disabled}
     aria-label={label}

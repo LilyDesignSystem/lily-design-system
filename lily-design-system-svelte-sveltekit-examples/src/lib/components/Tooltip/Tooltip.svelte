@@ -96,7 +96,7 @@
 <!-- Tooltip.svelte -->
 <div
     bind:this={node}
-    class={`tooltip ${className}`}
+    class={["tooltip", className]}
     role="tooltip"
     popover="manual"
     use:popoverState={visible}

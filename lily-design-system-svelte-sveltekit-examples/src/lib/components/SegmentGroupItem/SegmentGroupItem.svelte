@@ -70,7 +70,7 @@
 
 <!-- SegmentGroupItem.svelte -->
 <button
-    class={`segment-group-item ${className}`}
+    class={["segment-group-item", className]}
     role="radio"
     aria-checked={checked}
     data-value={value}

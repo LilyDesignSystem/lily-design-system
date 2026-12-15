@@ -32,8 +32,7 @@ positioning CSS).
 - Named exports: `LocalePicker`, `bcp47LocaleTag`, `isRtlLocale`,
   `localeName`, `matchNavigatorLanguage`, `defaultLocaleLabels`,
   `RTL_LANGUAGE_TAGS`, `RTL_SCRIPT_SUBTAGS`.
-- Also on the module script (not in the barrel): `nextLocalePickerId`.
-  No glyph constant — the default icon is a bundled SVG, not a
+- No glyph constant — the default icon is a bundled SVG, not a
   Unicode character (reversed 2026-09-16).
 - Type exports: `Props`, `ChildArgs`.
 

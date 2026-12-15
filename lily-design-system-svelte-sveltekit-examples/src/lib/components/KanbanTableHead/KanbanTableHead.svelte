@@ -43,7 +43,7 @@
 
 <!-- KanbanTableHead.svelte -->
 <thead
-    class={`kanban-table-head ${className}`}
+    class={["kanban-table-head", className]}
     {...restProps}
 >
     {@render children?.()}

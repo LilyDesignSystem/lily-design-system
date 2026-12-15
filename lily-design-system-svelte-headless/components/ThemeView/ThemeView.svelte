@@ -54,7 +54,7 @@
 
 <!-- ThemeView.svelte -->
 <span
-    class={`theme-view ${className}`}
+    class={["theme-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

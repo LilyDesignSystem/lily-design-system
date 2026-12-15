@@ -63,7 +63,7 @@
 
 <!-- GanttTableTr.svelte -->
 <tr
-    class={`gantt-table-tr ${className}`}
+    class={["gantt-table-tr", className]}
     {...restProps}
 >
     {@render children?.()}

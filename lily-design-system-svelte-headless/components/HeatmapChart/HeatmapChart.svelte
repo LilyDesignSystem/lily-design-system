@@ -49,7 +49,7 @@
 
 <!-- HeatmapChart.svelte -->
 <figure
-    class={`heatmap-chart ${className}`}
+    class={["heatmap-chart", className]}
     {...restProps}
 >
     <div

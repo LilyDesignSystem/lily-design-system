@@ -67,7 +67,7 @@
 
 <!-- Header.svelte -->
 <header
-    class={`header ${className}`}
+    class={["header", className]}
     aria-label={label}
     {...restProps}
 >

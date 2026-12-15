@@ -115,7 +115,7 @@
 
 <!-- Editable.svelte -->
 <div
-    class={`editable ${className}`}
+    class={["editable", className]}
     {...restProps}
 >
     {#if editing}

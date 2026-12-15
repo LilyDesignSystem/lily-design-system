@@ -232,7 +232,7 @@
 
 <!-- FileTree.svelte -->
 <ul
-    class={`file-tree ${className}`}
+    class={["file-tree", className]}
     role="tree"
     aria-label={label}
     bind:this={treeRef}

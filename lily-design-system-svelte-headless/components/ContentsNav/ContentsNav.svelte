@@ -271,7 +271,7 @@
 <!-- ContentsNav.svelte -->
 <nav
     bind:this={navEl}
-    class={`contents-nav ${className}`}
+    class={["contents-nav", className]}
     aria-label={label}
     {...restProps}
 >

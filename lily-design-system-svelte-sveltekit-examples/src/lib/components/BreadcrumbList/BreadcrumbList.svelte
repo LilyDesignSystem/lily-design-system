@@ -60,7 +60,7 @@
 
 <!-- BreadcrumbList.svelte -->
 <ol
-    class={`breadcrumb-list ${className}`}
+    class={["breadcrumb-list", className]}
     {...restProps}
 >
     {@render children?.()}

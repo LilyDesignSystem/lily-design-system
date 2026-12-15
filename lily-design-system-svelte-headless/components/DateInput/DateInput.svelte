@@ -79,7 +79,7 @@
 
 <!-- DateInput.svelte -->
 <input
-    class={`date-input ${className}`}
+    class={["date-input", className]}
     type="date"
     aria-label={label}
     bind:value

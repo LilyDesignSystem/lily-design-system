@@ -45,7 +45,7 @@
 
 <!-- BodyText.svelte -->
 <div
-    class={`body-text ${className}`}
+    class={["body-text", className]}
     {...restProps}
 >
     {@render children?.()}

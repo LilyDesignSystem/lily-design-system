@@ -96,7 +96,7 @@
 
 <!-- TourListItem.svelte -->
 <li
-    class={`tour-list-item ${className}`}
+    class={["tour-list-item", className]}
     aria-label={fullLabel}
     data-current={current ? "" : undefined}
     aria-hidden={!current ? "true" : undefined}

@@ -88,7 +88,7 @@
      `open` (or sets `hidden` where the Popover API is missing), and the toggle event writes the browser's changes
      back to `open`. -->
 <div
-    class={`popup ${className}`}
+    class={["popup", className]}
     role="dialog"
     aria-label={label}
     popover="auto"

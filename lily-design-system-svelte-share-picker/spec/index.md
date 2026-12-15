@@ -177,7 +177,7 @@ The trigger's class is `share-picker-button`, matching the
 ### 4.3 Re-exports
 
 `index.ts` exports `default`, `SharePicker`, `canShareNatively`,
-`canCopy`, `nextSharePickerId`, and the types `Props`, `ChildArgs`,
+`canCopy`, and the types `Props`, `ChildArgs`,
 `ShareTarget`, `ShareStrategy`. No glyph constant — the default icon
 is inline SVG markup in the component, not a separately-exported
 swappable character value (reversed 2026-09-16).

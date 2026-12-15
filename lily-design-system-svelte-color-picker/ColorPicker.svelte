@@ -2,14 +2,6 @@
     module
     lang="ts"
 >
-    let counter = 0;
-
-    /** A unique id prefix for one ColorPicker's radio names, datalist and fields. */
-    export function nextColorPickerId(): string {
-        counter += 1;
-        return `color-picker-${counter}`;
-    }
-
     export interface Labels {
         /** The whole control's accessible name. */
         picker: string;
@@ -119,7 +111,9 @@
         ...restProps
     }: Props = $props();
 
-    const id = nextColorPickerId();
+    // $props.id() is the same on the server and in the browser, so the ids hydrate (P86-T1).
+    const instanceId = $props.id();
+    const id = `color-picker-${instanceId}`;
     const names = Object.keys(CSS_NAMED_COLORS);
 
     const labelOf = (color: string): string => {

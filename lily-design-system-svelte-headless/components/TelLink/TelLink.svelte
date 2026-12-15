@@ -54,7 +54,7 @@
 
 <!-- TelLink.svelte -->
 <a
-    class={`tel-link ${className}`}
+    class={["tel-link", className]}
     href="tel:{phone}"
     aria-label={label}
     {...restProps}>{phone}</a

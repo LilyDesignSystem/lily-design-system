@@ -49,7 +49,7 @@
 
 <!-- GaugeChart.svelte -->
 <figure
-    class={`gauge-chart ${className}`}
+    class={["gauge-chart", className]}
     {...restProps}
 >
     <div

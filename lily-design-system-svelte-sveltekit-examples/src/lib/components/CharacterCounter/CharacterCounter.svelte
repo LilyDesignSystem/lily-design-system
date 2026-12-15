@@ -89,7 +89,7 @@
 
 <!-- CharacterCounter.svelte -->
 <span
-    class={`character-counter ${className}`}
+    class={["character-counter", className]}
     data-count={count}
     data-max={max}
     data-remaining={remaining}

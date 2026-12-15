@@ -49,7 +49,7 @@
 
 <!-- CodeBlock.svelte -->
 <pre
-    class={`code-block ${className}`}
+    class={["code-block", className]}
     role={label ? "region" : undefined}
     aria-label={label}
     {...restProps}>{@render children?.()}</pre>

@@ -81,7 +81,7 @@
 <!-- SegmentGroup.svelte -->
 <div
     bind:this={rootEl}
-    class={`segment-group ${className}`}
+    class={["segment-group", className]}
     role="radiogroup"
     aria-label={label}
     {...restProps}

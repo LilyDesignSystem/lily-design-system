@@ -48,7 +48,7 @@
 
 <!-- Event.svelte -->
 <article
-    class={`event ${className}`}
+    class={["event", className]}
     aria-label={label}
     {...restProps}
 >

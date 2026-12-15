@@ -108,7 +108,7 @@
 <!-- InlineEditForm.svelte -->
 {#if editing}
     <form
-        class={`inline-edit-form ${className}`}
+        class={["inline-edit-form", className]}
         aria-label={label}
         tabindex="-1"
         onsubmit={handleSubmit}

@@ -66,7 +66,7 @@
 
 <!-- SortableListItem.svelte -->
 <li
-    class={`sortable-list-item ${className}`}
+    class={["sortable-list-item", className]}
     {...restProps}
 >
     {@render children?.()}

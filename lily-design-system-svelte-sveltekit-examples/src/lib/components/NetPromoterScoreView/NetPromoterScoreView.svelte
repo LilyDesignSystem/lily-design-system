@@ -59,7 +59,7 @@
 
 <!-- NetPromoterScoreView: displays an NPS score as text -->
 <span
-    class={`net-promoter-score-view ${className}`}
+    class={["net-promoter-score-view", className]}
     {...restProps}
     >{#if label}<span class="screen-reader-span">{`${label} `}</span>{/if}{value}</span
 >

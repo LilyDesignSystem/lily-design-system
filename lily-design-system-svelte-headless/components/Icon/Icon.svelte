@@ -65,7 +65,7 @@
 
 <!-- Icon.svelte -->
 <span
-    class={`icon ${className}`}
+    class={["icon", className]}
     role={decorative ? undefined : "img"}
     aria-label={label}
     aria-hidden={decorative || undefined}

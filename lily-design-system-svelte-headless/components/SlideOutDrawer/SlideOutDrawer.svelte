@@ -124,7 +124,7 @@
 <!-- SlideOutDrawer: a modal <dialog>, conditionally rendered and opened with showModal() -->
 {#if open}
     <dialog
-        class={`slide-out-drawer ${className}`}
+        class={["slide-out-drawer", className]}
         aria-label={label}
         aria-modal="true"
         tabindex="-1"

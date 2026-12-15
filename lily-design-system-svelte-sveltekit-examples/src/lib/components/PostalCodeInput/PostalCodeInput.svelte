@@ -73,7 +73,7 @@
 
 <!-- PostalCodeInput.svelte -->
 <input
-    class={`postal-code-input ${className}`}
+    class={["postal-code-input", className]}
     type="text"
     aria-label={label}
     autocomplete="postal-code"

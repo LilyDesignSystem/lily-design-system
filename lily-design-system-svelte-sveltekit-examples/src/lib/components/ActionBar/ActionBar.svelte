@@ -81,7 +81,7 @@
 <!-- ActionBar.svelte -->
 <div
     bind:this={rootEl}
-    class={`action-bar ${className}`}
+    class={["action-bar", className]}
     role="toolbar"
     aria-label={label}
     data-selected-count={selectedCount}

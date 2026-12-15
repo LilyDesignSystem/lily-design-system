@@ -64,7 +64,7 @@
 
 <!-- OverlayContainer.svelte -->
 <div
-    class={`overlay-container ${className}`}
+    class={["overlay-container", className]}
     role="presentation"
     data-open={open}
     aria-hidden={!open}

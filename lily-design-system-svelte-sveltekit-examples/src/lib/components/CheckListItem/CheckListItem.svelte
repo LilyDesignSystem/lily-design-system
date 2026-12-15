@@ -62,7 +62,7 @@
 
 <!-- CheckListItem.svelte -->
 <li
-    class={`check-list-item ${className}`}
+    class={["check-list-item", className]}
     {...restProps}
 >
     <label>

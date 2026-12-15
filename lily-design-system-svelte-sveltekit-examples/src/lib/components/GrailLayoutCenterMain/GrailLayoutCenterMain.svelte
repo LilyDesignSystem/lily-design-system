@@ -32,7 +32,7 @@
 
 <!-- GrailLayoutCenterMain.svelte -->
 <main
-    class={`grail-layout-center-main ${className}`}
+    class={["grail-layout-center-main", className]}
     {...restProps}
 >
     {@render children?.()}

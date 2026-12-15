@@ -61,7 +61,7 @@
 
 <!-- ImmunizationRecordListItem.svelte -->
 <li
-    class={`immunization-record-list-item ${className}`}
+    class={["immunization-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

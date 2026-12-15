@@ -80,7 +80,7 @@
 <!-- NumericRatingScalePicker.svelte -->
 <fieldset
     bind:this={root}
-    class={`numeric-rating-scale-picker ${className}`}
+    class={["numeric-rating-scale-picker", className]}
     {...restProps}
 >
     <legend class="numeric-rating-scale-picker-legend">{label}</legend>

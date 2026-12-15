@@ -51,11 +51,6 @@
         [key: string]: unknown;
     };
 
-    let counter = 0;
-    export function nextOrgEditorId(): string {
-        counter += 1;
-        return `org-editor-${counter}`;
-    }
 
     /** Stroke icons on a shared 16x16 grid, drawn in `currentColor`. */
     const ICONS: Record<ToolId, string> = {
@@ -97,6 +92,8 @@
     import { untrack } from "svelte";
     import { applyTool, TOOL_GROUPS, type ToolId as Tool } from "./org-format.js";
 
+    // $props.id() is the same on the server and in the browser, so the default id hydrates (P86-T1).
+    const instanceId = $props.id();
     let {
         value = $bindable(""),
         label,
@@ -111,7 +108,7 @@
         drawerName,
         contactProperties,
         name,
-        id = nextOrgEditorId(),
+        id = `org-editor-${instanceId}`,
         rows,
         placeholder,
         disabled = false,

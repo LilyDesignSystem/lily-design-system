@@ -53,7 +53,7 @@
 
 <!-- Loading.svelte -->
 <div
-    class={`loading ${className}`}
+    class={["loading", className]}
     role="status"
     aria-live={live}
     aria-atomic={atomic === undefined ? undefined : atomic ? "true" : "false"}

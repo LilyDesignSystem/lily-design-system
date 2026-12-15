@@ -210,7 +210,7 @@
 
 <!-- DropdownMenu.svelte -->
 <div
-    class={`dropdown-menu ${className}`}
+    class={["dropdown-menu", className]}
     {...restProps}
 >
     <button

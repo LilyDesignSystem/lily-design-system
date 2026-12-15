@@ -64,7 +64,7 @@
 
 <!-- CalendarTableTD.svelte -->
 <td
-    class={`calendar-table-td ${className}`}
+    class={["calendar-table-td", className]}
     role="gridcell"
     aria-selected={selected || undefined}
     aria-current={today ? "date" : undefined}

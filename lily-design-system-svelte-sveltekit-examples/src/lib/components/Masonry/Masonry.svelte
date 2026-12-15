@@ -60,7 +60,7 @@
 
 <!-- Masonry.svelte -->
 <div
-    class={`masonry ${className}`}
+    class={["masonry", className]}
     data-columns={columns}
     style={`column-count: ${columns}; column-gap: ${gap};`}
     {...restProps}

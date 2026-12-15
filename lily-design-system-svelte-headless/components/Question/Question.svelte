@@ -46,7 +46,7 @@
 
 <!-- Question.svelte -->
 <div
-    class={`question ${className}`}
+    class={["question", className]}
     role={label ? "group" : undefined}
     aria-label={label}
     {...restProps}

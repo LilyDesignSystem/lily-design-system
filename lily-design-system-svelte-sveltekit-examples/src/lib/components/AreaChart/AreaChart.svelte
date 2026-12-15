@@ -49,7 +49,7 @@
 
 <!-- AreaChart.svelte -->
 <figure
-    class={`area-chart ${className}`}
+    class={["area-chart", className]}
     {...restProps}
 >
     <div

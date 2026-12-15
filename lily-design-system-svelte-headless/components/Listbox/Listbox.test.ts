@@ -244,7 +244,7 @@ describe("Listbox — active-descendant mode (opt-in, additive)", () => {
         });
         const listbox = screen.getByRole("listbox");
         expect(listbox.tagName).toBe("UL");
-        expect(listbox.className).toBe("motion-picker-list ");
+        expect(listbox.className).toBe("motion-picker-list");
     });
 
     test("bind:ref exposes the rendered root", () => {

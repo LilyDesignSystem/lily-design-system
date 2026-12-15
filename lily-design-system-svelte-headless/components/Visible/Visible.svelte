@@ -83,7 +83,7 @@
 <!-- Visible.svelte -->
 <div
     bind:this={visibleEl}
-    class={`visible ${className}`}
+    class={["visible", className]}
     data-visible={visible}
     {...restProps}
 >

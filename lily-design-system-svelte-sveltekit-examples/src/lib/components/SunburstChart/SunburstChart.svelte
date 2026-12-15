@@ -49,7 +49,7 @@
 
 <!-- SunburstChart.svelte -->
 <figure
-    class={`sunburst-chart ${className}`}
+    class={["sunburst-chart", className]}
     {...restProps}
 >
     <div

@@ -63,7 +63,7 @@
 
 <!-- InformationCallout.svelte -->
 <aside
-    class={`information-callout ${className}`}
+    class={["information-callout", className]}
     role="note"
     aria-label={label}
     {...restProps}

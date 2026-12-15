@@ -46,7 +46,7 @@
 
 <!-- GanttTableTbody.svelte -->
 <tbody
-    class={`gantt-table-tbody ${className}`}
+    class={["gantt-table-tbody", className]}
     {...restProps}
 >
     {@render children?.()}

@@ -86,7 +86,7 @@
 
 <!-- RangeInput.svelte -->
 <input
-    class={`range-input ${className}`}
+    class={["range-input", className]}
     type="range"
     aria-label={label}
     bind:value

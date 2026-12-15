@@ -82,7 +82,7 @@
 <!-- RecordList.svelte -->
 <ul
     bind:this={list}
-    class={`record-list ${className}`}
+    class={["record-list", className]}
     data-status={shown.status}
     aria-label={shown.name}
     {...restProps}

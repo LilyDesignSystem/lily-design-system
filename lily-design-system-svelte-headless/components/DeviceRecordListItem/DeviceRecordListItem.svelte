@@ -55,7 +55,7 @@
 
 <!-- DeviceRecordListItem.svelte -->
 <li
-    class={`device-record-list-item ${className}`}
+    class={["device-record-list-item", className]}
     data-status={status}
     {...restProps}
 >

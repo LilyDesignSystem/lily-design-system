@@ -44,7 +44,7 @@
 
 <!-- DescriptionListItem.svelte -->
 <div
-    class={`description-list-item ${className}`}
+    class={["description-list-item", className]}
     {...restProps}
 >
     {@render children?.()}
