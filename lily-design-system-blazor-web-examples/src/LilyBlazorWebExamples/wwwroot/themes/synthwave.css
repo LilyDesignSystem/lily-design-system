@@ -320,10 +320,10 @@
      * ====================================================================== */
 
     /* Baseline visual treatment for every textual input. */
-    :where(
+    :where(:is(
         :is([class$="-input"], [class*="-input "]):not(:is([class$="-with-mask-input"], [class*="-with-mask-input "])):not([type="hidden"]),
         .input
-    ) {
+    ):not([hidden])) {
         appearance: none; /* drop UA native chrome (Safari especially) */
         display: inline-block;
         width: 100%; /* fill parent by default; consumer caps via container */
@@ -569,11 +569,11 @@
      * styled separately further down.
      * ====================================================================== */
 
-    :where(
+    :where(:is(
         :is([class$="-view"], [class*="-view "]):not(.theme-view):not(
                 .split-view
             )
-    ) {
+    ):not([hidden])) {
         display: inline-block;
         padding: 0.125rem 0.5rem;
         font-family: var(--lily-font-mono); /* fixed-width for alignment */
@@ -615,7 +615,7 @@
         --lily-button-border-radius: var(--lily-radius-md);
     }
 
-    :where(.button, :is([class$="-button"], [class*="-button "]):not(.hamburger-menu-button)) {
+    :where(:is(.button, :is([class$="-button"], [class*="-button "]):not(.hamburger-menu-button)):not([hidden])) {
         appearance: none;
         display: inline-flex;
         align-items: center;
