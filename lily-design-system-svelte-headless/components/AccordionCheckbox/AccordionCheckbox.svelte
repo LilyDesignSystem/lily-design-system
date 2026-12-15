@@ -88,7 +88,8 @@
         ),
     );
 
-    const generatedId = `accordion-checkbox-${Math.random().toString(36).slice(2, 9)}`;
+    const uid = $props.id();
+    const generatedId = `accordion-checkbox-${uid}`;
     const baseId = $derived(id ?? generatedId);
     const checkboxId = $derived(`${baseId}-checkbox`);
     const panelId = $derived(`${baseId}-panel`);

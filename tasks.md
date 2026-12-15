@@ -4713,8 +4713,10 @@ Quality, before the release candidate:
 
 - [ ] P87-T7 Clinical safety: P86-T8 (conflict rendered before hydration) and every open hazard in
       docs/assurance/hazard-log-example.md closed or accepted with a reason.
-- [ ] P87-T8 Server rendering: an SSR test over every svelte-headless component (renders without a DOM; ids the same
-      across requests), as the helpers now have.
+- [x] P87-T8 Server rendering: an SSR test over every svelte-headless component (renders without a DOM; ids the same
+      across requests), as the helpers now have. Done 2026-12-15: ssr-tests/render.ssr.ts already rendered all 487 in plain
+      Node (P75-T3); a "server ids" block now renders each twice and requires equal, unique ids. It found four components
+      with random ids (AccordionCheckbox, Coachmark, GovernmentBanner, PopconfirmDialog), now on `$props.id()`.
 - [ ] P87-T9 Screen-reader record: VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome over the composed example
       pages, per AGENTS/accessibility.md, with what was found.
 - [ ] P87-T10 The other P86 items Svelte owns: P86-T3 is Svelte-complete; P85-T15, T16, T24, T26 in Svelte.

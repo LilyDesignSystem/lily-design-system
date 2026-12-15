@@ -39,6 +39,24 @@ describe("server render", () => {
     }
 });
 
+// Ids across requests (tasks.md P87-T8): a server renders many requests, and the browser hydrates each one from a fresh
+// start, so an id that depends on how many requests came before (a module counter) breaks id, aria-controls and
+// aria-labelledby on hydration. Every component renders twice here and must give the same ids, each one once.
+describe("server ids", () => {
+    const ids = (body: string) => [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    for (const [path, load] of Object.entries(modules)) {
+        const name = nameOf(path);
+        test(name, async () => {
+            const { default: component } = await load();
+            const props = REQUIRED[name] ?? {};
+            const first = ids(render(component, { props }).body);
+            const second = ids(render(component, { props }).body);
+            expect(second).toEqual(first);
+            expect(new Set(first).size).toBe(first.length);
+        });
+    }
+});
+
 afterAll(() => {
     const out = new URL("./.out/", import.meta.url);
     mkdirSync(fileURLToPath(out), { recursive: true });

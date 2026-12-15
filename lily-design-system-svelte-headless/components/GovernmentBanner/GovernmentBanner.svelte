@@ -14,7 +14,7 @@
     //   expandLabel — string, REQUIRED. Toggle button text.
     //   expanded — boolean, default false. Whether the panel is open.
     //   ontoggle — (next: boolean) => void, optional. Toggle handler.
-    //   panelId — string, optional. Stable id for the panel; auto-generated otherwise.
+    //   panelId — string, optional. Stable id for the panel; from `$props.id()` otherwise, so the server and the browser agree.
     //   children — Snippet, optional. Details panel content.
     //   ...restProps — additional HTML attributes spread onto the <aside>.
     //
@@ -41,20 +41,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
 
-    function makePanelId(): string {
-        try {
-            // Prefer crypto.randomUUID when available
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            const cryptoLocal = (globalThis as any).crypto;
-            if (cryptoLocal?.randomUUID) {
-                return `government-banner-panel-${cryptoLocal.randomUUID()}`;
-            }
-        } catch {
-            // ignore and fall through
-        }
-        return `government-banner-panel-${Math.random().toString(36).slice(2, 10)}`;
-    }
-
+    const uid = $props.id();
     let {
         class: className = "",
         label,
@@ -62,7 +49,7 @@
         expandLabel,
         expanded = $bindable(false),
         ontoggle = undefined,
-        panelId = makePanelId(),
+        panelId = `government-banner-panel-${uid}`,
         children = undefined,
         ...restProps
     }: {

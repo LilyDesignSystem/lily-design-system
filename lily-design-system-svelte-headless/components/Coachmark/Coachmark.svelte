@@ -36,13 +36,6 @@
     //   - Adobe Spectrum Coachmark: https://spectrum.adobe.com/page/coach-mark/
     //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
-    function makeId(prefix: string): string {
-        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-            return `${prefix}-${crypto.randomUUID()}`;
-        }
-        return `${prefix}-${Math.random().toString(36).slice(2, 11)}`;
-    }
-
     import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
 
@@ -71,8 +64,9 @@
         "class" | "open" | "title" | "description" | "dismissLabel" | "onDismiss"
     > = $props();
 
-    const titleId = makeId("coachmark-title");
-    const descId = makeId("coachmark-desc");
+    const uid = $props.id();
+    const titleId = `coachmark-title-${uid}`;
+    const descId = `coachmark-desc-${uid}`;
 </script>
 
 <!-- Coachmark.svelte -->
