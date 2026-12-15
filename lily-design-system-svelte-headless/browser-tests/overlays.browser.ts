@@ -70,6 +70,8 @@ test("dialog: Escape closes it, tells the consumer, and focus returns to the ope
 test("dialog: a button inside closes it and focus returns to the opener", async () => {
     show(DialogFixture);
     await pressEnterOn($("#opener"));
+    // The dialog renders after the key press; on a slow engine the click can come first.
+    await expect.poll(() => document.querySelector("#close")).not.toBeNull();
     await userEvent.click($("#close"));
     await expect.poll(state).toBe("closed");
     await expect.poll(() => document.activeElement).toBe($("#opener"));
