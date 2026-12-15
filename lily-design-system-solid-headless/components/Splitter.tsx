@@ -79,10 +79,28 @@ export interface SplitterProps {
 
 export default function Splitter(props: SplitterProps) {
     const p = withDefaults(
-        { class: "" as const, orientation: "vertical" as const, value: 50, min: 0, max: 100, step: 1 },
+        {
+            class: "" as const,
+            orientation: "vertical" as const,
+            value: 50,
+            min: 0,
+            max: 100,
+            step: 1,
+        },
         props,
     );
-    const restProps = omit(p, "class", "label", "orientation", "value", "min", "max", "step", "onChange", "onCommit");
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "orientation",
+        "value",
+        "min",
+        "max",
+        "step",
+        "onChange",
+        "onCommit",
+    );
     warnMissingName("Splitter", p.label, p["aria-label"], p["aria-labelledby"]);
     const separator: { current: HTMLDivElement | null } = { current: null };
     // The latest props, read live: a Solid component body runs once.
