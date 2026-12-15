@@ -123,10 +123,11 @@ test.skipIf(server.browser === "webkit")(
     },
 );
 
+// From the keyboard, which opens on the first item; a pointer focuses the menu itself (tasks.md P85-T8).
 test("dropdown-menu: opens in the top layer with focus on the first item", async () => {
     show(DropdownMenuFixture);
     const button = $(".dropdown-menu > button");
-    await userEvent.click(button);
+    await pressEnterOn(button);
     expect($("[role='menu']").matches(":popover-open")).toBe(true);
     await expect.poll(() => button.getAttribute("aria-expanded")).toBe("true");
     await expect.poll(() => document.activeElement?.textContent).toBe("Edit");
@@ -134,12 +135,20 @@ test("dropdown-menu: opens in the top layer with focus on the first item", async
 
 test("dropdown-menu: the arrow keys move between items and wrap", async () => {
     show(DropdownMenuFixture);
-    await userEvent.click($(".dropdown-menu > button"));
+    await pressEnterOn($(".dropdown-menu > button"));
     await expect.poll(() => document.activeElement?.textContent).toBe("Edit");
     await userEvent.keyboard("{ArrowDown}");
     expect(document.activeElement?.textContent).toBe("Copy");
     await userEvent.keyboard("{End}");
     expect(document.activeElement?.textContent).toBe("Delete");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement?.textContent).toBe("Edit");
+});
+
+test("dropdown-menu: a pointer opening focuses the menu, and ArrowDown reaches the first item (P85-T8)", async () => {
+    show(DropdownMenuFixture);
+    await userEvent.click($(".dropdown-menu > button"));
+    await expect.poll(() => document.activeElement?.getAttribute("role")).toBe("menu");
     await userEvent.keyboard("{ArrowDown}");
     expect(document.activeElement?.textContent).toBe("Edit");
 });
