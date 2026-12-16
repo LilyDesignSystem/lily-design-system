@@ -81,6 +81,10 @@
       "types": "./dist/components/ips-sections.d.ts",
       "default": "./dist/components/ips-sections.js"
     },
+    "./text-length": {
+      "types": "./dist/components/text-length.d.ts",
+      "default": "./dist/components/text-length.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [

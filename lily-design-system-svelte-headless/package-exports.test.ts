@@ -1,4 +1,4 @@
-// Subpath exports (tasks.md P87-T6): package.json's "exports" has ".", one "./*" pattern for the components and the two
+// Subpath exports (tasks.md P87-T6): package.json's "exports" has ".", one "./*" pattern for the components and the three
 // public modules, written by build.mjs. From 1.0 the map is contract: every component is reachable at once through the
 // pattern, and nothing internal is, because the pattern only reaches components/X/X.svelte.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -27,13 +27,14 @@ const target = (subpath: string, condition: string): string | undefined => {
 };
 
 describe("package exports", () => {
-    test("the map is the barrel, one component pattern, the two public modules and package.json", () => {
+    test("the map is the barrel, one component pattern, the three public modules and package.json", () => {
         expect(Object.keys(exportsMap).sort()).toEqual([
             ".",
             "./*",
             "./clinical-format",
             "./ips-sections",
             "./package.json",
+            "./text-length",
         ]);
     });
 

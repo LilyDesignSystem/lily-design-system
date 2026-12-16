@@ -4584,6 +4584,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
       Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts); the Tailwind recipe, InsetText and the other
       catalogs remain.
+- [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
+      `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
+      `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with
+      emoji, a flag, a combining mark and trailing spaces), exported from the barrel and
+      `@lilydesignsystem/svelte-headless/text-length`. The other catalogs follow.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.

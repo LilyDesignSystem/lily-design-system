@@ -14,7 +14,8 @@ Import from the package, or one component by its own path:
 ```
 
 Every component has a subpath named as it is exported (`/Button`, `/DataTable`, `/TimeoutDialog`), with its types; so do the
-two pure modules, `/clinical-format` and `/ips-sections`. The package is `sideEffects: false`, so a bundler drops what the
+three pure modules, `/clinical-format`, `/ips-sections` and `/text-length` (`measureText`, one count for a field's
+validator and its `CharacterCounter`). The package is `sideEffects: false`, so a bundler drops what the
 barrel import does not use either way; a subpath loads one file without parsing the barrel, which helps a dev server and
 a test runner. Only these paths are public: `build.mjs` writes them into `package.json`, and an internal file is not
 importable (tasks.md P87-T6).

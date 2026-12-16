@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `measureText` and `textLength` (also `@lilydesignsystem/svelte-headless/text-length`): one count, with its limit, remaining and over, for a field's validator and its `CharacterCounter`; grapheme clusters by default, optional trimming, `codepoint` or `utf16` units; a bad limit throws (tasks.md P85-T31).
 - **Added:** `Expander` `trigger` (the button's content in place of `label`) and `actions` (controls beside the button in `.expander-actions`, never inside it), for a disclosure whose summary is more than a label (tasks.md P85-T7).
 - **Added:** `DropdownMenu` `initialFocus` (`"checked"` or `"first"`), `triggerAttributes` and `popupAttributes`. **Fixed:** an ArrowDown opening now passes the trigger as `showPopover({ source })`, so CSS anchor positioning puts the popup under the button, as a click does, not at the top left (tasks.md P85-T8).
 - **Changed:** the per-component subpath exports are one `"./*"` pattern instead of an entry per component: the same imports (`@lilydesignsystem/svelte-headless/Button`), with package.json 2 kB instead of 123 kB. Internal modules still resolve to no file (tasks.md P87-T6).

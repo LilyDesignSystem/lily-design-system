@@ -95,6 +95,9 @@
     <h3>Props</h3>
     <ul>
       <li><code>count</code>: number (default: 0) -- current character count</li>
+    </ul>
+    <p>  - To count the way the field's validator does, take both from <code>measureText(value, max, &#123; trim, unit &#125;)</code> (Svelte: <code>@lilydesignsystem/svelte-headless/text-length</code>): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; <code>unit: "utf16"</code> matches a native <code>maxlength</code> (tasks.md P85-T31).</p>
+    <ul>
       <li><code>max</code>: number (optional) -- maximum allowed characters; when provided, enables remaining/over-limit tracking</li>
       <li><code>label</code>: string (optional) -- names the status, via <code>aria-label</code></li>
       <li><code>announceDelay</code>: number (default: 1000) -- milliseconds of quiet before the status takes the new count</li>
