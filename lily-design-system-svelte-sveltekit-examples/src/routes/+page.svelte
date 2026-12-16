@@ -275,6 +275,12 @@
                 "A popover, two menus and a dialog, and where focus goes on each way they close",
         },
         {
+            href: "/search-clear",
+            title: "A Search Field's Clear Button",
+            description:
+                "A clear button in the page's language, focus back in the field, ticks kept while filtering",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",

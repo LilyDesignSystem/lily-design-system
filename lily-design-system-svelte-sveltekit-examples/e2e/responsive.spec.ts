@@ -34,6 +34,7 @@ const routes = [
     "/rtl-demo",
     "/motion-recipes",
     "/time-wheels",
+    "/search-clear",
     "/sortable-priorities",
     "/appointment-questions",
     "/chart-points",
