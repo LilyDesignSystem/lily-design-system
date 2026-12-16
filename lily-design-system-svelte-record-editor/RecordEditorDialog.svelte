@@ -78,6 +78,19 @@
     let dialog: HTMLDialogElement | undefined = $state();
     let previous: HTMLElement | null = null;
 
+    // The modals open now, oldest first, shared with the headless package's dialogs (its Dialog/modal.ts) through one
+    // global: a session warning opened above this editor is on top, and the editor's late first focus leaves it there.
+    const openModals = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals")] ??=
+        []) as HTMLDialogElement[];
+    function forget(node: HTMLDialogElement) {
+        const at = openModals.indexOf(node);
+        if (at >= 0) openModals.splice(at, 1);
+    }
+    function onTop(node: HTMLDialogElement | undefined): boolean {
+        const open = openModals.filter((one) => one.isConnected);
+        return !!node && (open.length === 0 || open[open.length - 1] === node);
+    }
+
     // Rendered only while open (the Roadmaps audit, 2026-12-16): a closed editor keeps no dialog, body or fields in
     // the page. Opening shows it as a modal; closing, or the component going away, closes it and returns focus.
     function modal(node: HTMLDialogElement) {
@@ -87,9 +100,12 @@
         previous =
             opener ?? (active instanceof HTMLElement && active !== document.body ? active : null);
         node.showModal();
+        forget(node);
+        openModals.push(node);
         void focusInitial();
         return {
             destroy() {
+                forget(node);
                 if (node.open) node.close();
                 restoreFocus();
             },
@@ -100,6 +116,8 @@
     // autofocus wins, as it does natively.
     async function focusInitial() {
         await tick();
+        // Another modal opened above it in the meantime (a session warning): focus stays there (tasks.md P87-T14).
+        if (!onTop(dialog)) return;
         const target =
             dialog?.querySelector<HTMLElement>("[autofocus]") ??
             dialog?.querySelector<HTMLElement>(

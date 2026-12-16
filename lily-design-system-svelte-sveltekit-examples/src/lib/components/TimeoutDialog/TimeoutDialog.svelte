@@ -44,7 +44,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
-    import { popupTakesEscape } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
@@ -84,17 +84,21 @@
             event.preventDefault();
     }
 
-    // Always rendered, shown while `open`: as a real modal where the browser has one (see Dialog/modal.ts).
+    // Always rendered, shown while `open` through the shared modal engine (Dialog/modal.ts; tasks.md P87-T14): a real
+    // modal where the browser has showModal, focus moved in by script where it does not, focus back to what was focused
+    // when it opened, and counted by isTopModal, so a form loading beneath the warning leaves focus in it.
     let el: HTMLDialogElement | undefined = $state(undefined);
+    let shown: ReturnType<typeof modalDialog> | undefined;
     $effect(() => {
-        const dialog = el!;
-        if (open && !dialog.open) {
-            if (typeof dialog.showModal === "function") dialog.showModal();
-            else dialog.setAttribute("open", "");
-        } else if (!open && dialog.open) {
-            if (typeof dialog.close === "function") dialog.close();
-            else dialog.removeAttribute("open");
+        if (open && !shown) shown = modalDialog(el!, true);
+        else if (!open && shown) {
+            shown.destroy();
+            shown = undefined;
         }
+    });
+    $effect(() => () => {
+        shown?.destroy();
+        shown = undefined;
     });
 
     // Before, Escape closed the native dialog and left `open` true, so a later warning, which sets it true again, never

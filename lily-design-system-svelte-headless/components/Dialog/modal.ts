@@ -58,8 +58,10 @@ function rendered(el: HTMLElement): boolean {
     return true;
 }
 
-// The modal dialogs open now, oldest first: the last is the one on top.
-const openModals: HTMLDialogElement[] = [];
+// The modal dialogs open now, oldest first: the last is the one on top. Kept on a global, so two copies of this module
+// (two bundles, or the record editor's dialog, which has no dependency on this package) share one stack.
+const openModals = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals")] ??=
+    []) as HTMLDialogElement[];
 
 /**
  * Whether this dialog is the modal on top, or no modal is open (tasks.md P87-T14). Content that arrives late, such as a

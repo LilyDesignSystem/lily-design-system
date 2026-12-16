@@ -3,6 +3,7 @@ import { render } from "@testing-library/svelte";
 import { createRawSnippet, tick } from "svelte";
 import TimeoutDialog from "./TimeoutDialog.svelte";
 import TimeoutDialogTestHost from "./TimeoutDialogTestHost.svelte";
+import { isTopModal } from "../Dialog/modal";
 
 function textSnippet(text: string) {
     return createRawSnippet(() => ({
@@ -124,5 +125,31 @@ describe("TimeoutDialog name and Escape (the Roadmaps audit, 2026-12-16)", () =>
         const cancel = new Event("cancel", { cancelable: true });
         container.querySelector(".timeout-dialog")!.dispatchEvent(cancel);
         expect(cancel.defaultPrevented).toBe(false);
+    });
+});
+
+// tasks.md P87-T14: TimeoutDialog opens through the shared modal engine.
+describe("TimeoutDialog on the shared modal engine", () => {
+    it("moves focus in, is the top modal while open, and hands focus back when it closes", async () => {
+        const before = document.createElement("button");
+        before.textContent = "Working here";
+        document.body.append(before);
+        before.focus();
+        const { container, rerender } = render(TimeoutDialog, {
+            props: {
+                label: "Session about to expire",
+                open: false,
+                children: createRawSnippet(() => ({
+                    render: () => "<div><button>Stay signed in</button></div>",
+                })),
+            },
+        });
+        const dialog = container.querySelector("dialog") as HTMLDialogElement;
+        await rerender({ open: true });
+        expect(document.activeElement?.textContent).toBe("Stay signed in");
+        expect(isTopModal(dialog)).toBe(true);
+        await rerender({ open: false });
+        expect(document.activeElement).toBe(before);
+        before.remove();
     });
 });

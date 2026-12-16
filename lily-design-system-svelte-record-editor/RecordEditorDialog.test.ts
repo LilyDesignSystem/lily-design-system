@@ -104,3 +104,35 @@ describe("RecordEditorDialog", () => {
         expect(showModal).not.toHaveBeenCalled();
     });
 });
+
+// tasks.md P87-T14: one stack of open modals with the headless package's dialogs, through a global.
+describe("RecordEditorDialog and the shared modal stack", () => {
+    const stack = () =>
+        ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals")] ??=
+            []) as HTMLDialogElement[];
+
+    test("is on the stack while open and off it once closed", async () => {
+        const { container, rerender } = setup({ open: true });
+        const dialog = container.querySelector("dialog")!;
+        expect(stack().at(-1)).toBe(dialog);
+        await rerender({ open: false });
+        expect(stack()).not.toContain(dialog);
+    });
+
+    test("a modal opened above it before its first focus keeps focus (a session warning)", async () => {
+        const warning = document.createElement("dialog");
+        warning.innerHTML = "<button>Stay signed in</button>";
+        warning.setAttribute("open", "");
+        document.body.append(warning);
+        const { container } = setup({ open: true });
+        // The warning opens in the same turn, before the editor's late first focus runs.
+        stack().push(warning);
+        const stay = warning.querySelector("button")!;
+        stay.focus();
+        await new Promise((done) => setTimeout(done, 20));
+        expect(document.activeElement).toBe(stay);
+        expect(document.activeElement).not.toBe(container.querySelector("#t"));
+        stack().splice(stack().indexOf(warning), 1);
+        warning.remove();
+    });
+});
