@@ -27,6 +27,15 @@ import {
 } from "@lilydesignsystem/svelte-headless";
 ```
 
+Each component also has its own subpath, so a bundler or a server loads only what a page uses:
+
+```ts
+import Button from "@lilydesignsystem/svelte-headless/Button";
+import { measureText } from "@lilydesignsystem/svelte-headless/text-length";
+```
+
+The package declares `"sideEffects": false` and needs Svelte `^5.29.0` as a peer.
+
 This library does **not** depend on SvelteKit — it works in any Svelte 5
 host (SvelteKit, plain Vite + Svelte, Astro, Storybook).
 
@@ -36,13 +45,16 @@ Every component follows the same runes-based shape:
 
 - **The `class` prop.** Every component accepts a `class` prop (not
   `className`) — Svelte 5's own naming for the HTML `class` attribute.
-  Internally the component destructures it to a local `className`
-  variable and appends it to its own kebab-case base class:
-  `class={`{kebab-case-base} ${className}`}`. The component's own class
+  It takes anything Svelte's `class` attribute takes (a string, an array,
+  an object of booleans), so `class={["wide", { active }]}` works.
+  Internally the component destructures it to `className` and renders
+  `class={["{kebab-case-base}", className]}`. The component's own class
   is always first, so a single selector (`.breadcrumb-nav`) is a stable
   styling contract regardless of what the consumer passes.
 - **`$props()` with a rest-props spread.** Component props are typed and
-  destructured via the `$props()` rune; anything not named explicitly
+  destructured via the `$props()` rune, typed against the root element
+  (`& Omit<SvelteHTMLElements["div"], ...own prop names>`), so an attribute
+  the element does not take is a type error; anything not named explicitly
   lands in `...restProps` and is spread onto the root element, so a
   consumer can pass `id`, `data-*`, event handlers, or ARIA overrides
   without the component blocking them.
@@ -61,6 +73,7 @@ Every component follows the same runes-based shape:
 ```svelte
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import type { SvelteHTMLElements } from "svelte/elements";
 
   let {
     class: className = "",
@@ -70,12 +83,11 @@ Every component follows the same runes-based shape:
   }: {
     label?: string;
     children?: Snippet;
-    [key: string]: unknown;
-  } = $props();
+  } & Omit<SvelteHTMLElements["div"], "label" | "children"> = $props();
 </script>
 
 <div
-  class={`example-component ${className}`}
+  class={["example-component", className]}
   aria-label={label}
   {...restProps}
 >
@@ -89,7 +101,7 @@ Theming works exactly the same way as every other Lily catalog: the
 headless component bakes in no colour, spacing, typography, or breakpoint
 literals — it only sets the kebab-case base class, ARIA, and `data-*`
 attributes. Visual decisions live entirely in consumer CSS or in one of
-the 63 ready-to-use reference stylesheets under the root `themes/`
+the 67 ready-to-use reference stylesheets under the root `themes/`
 directory, applied at runtime by the `theme-picker` helper (see
 `lily-design-system-svelte-helpers-skill`).
 

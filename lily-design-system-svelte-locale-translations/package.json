@@ -6,6 +6,7 @@
   },
   "description": "Lily Design System - Svelte: per-locale label packs and CLDR time zone names (64 locales) and the loader for the data grid, kanban board, calendar, Gantt chart and filter helpers",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
