@@ -4794,7 +4794,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       is the menu box, the wrapper draws none, and it opens under its button by anchor positioning, flipping at the
       viewport edge; browser test over every theme in every engine (it opened mid-viewport in all 268 before). A focused busy
       button (`aria-disabled`, with `disabledFocusable`) is drawn at full opacity in all 67, so its ring is not faded;
-      browser test over every theme. Still open: record-editor rules, the header state contrast, the collapsible shift
+      browser test over every theme. The record editor
+      in all 67: stacked fields, an error rail on `data-invalid`, fields that shrink, wrapping actions, the dialog centred or
+      docked by `data-placement="side"`, a scrolling body and a 24px close; browser test over every theme at 320px and
+      docked. Still open: the header state contrast, the collapsible shift
       (a consumer inline-flex summary; the themes' summary is block), forced-colours pressed.
 - [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
       button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);

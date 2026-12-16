@@ -3155,6 +3155,122 @@
         opacity: 1;
     }
 
+    /* Record editor (tasks.md P87-T15; the Roadmaps DHCW tracker, "Record Editor fields"). The form is a stack of fields;
+       an invalid field (data-invalid) gets an error rail beside its words, so the error text carries the meaning and the
+       rail only points to it. Every field shrinks to the page, and the actions wrap. The dialog is centred like .dialog,
+       or docked to the inline end with data-placement="side" like the drawers; its body scrolls and its header and
+       actions stay put. */
+    :where(.record-editor) {
+        display: block;
+        margin: 0;
+    }
+    :where(.record-editor-fields) {
+        display: grid;
+        gap: var(--lily-space-md);
+        min-inline-size: 0;
+    }
+    :where(.record-editor-field) {
+        display: grid;
+        gap: var(--lily-space-xs);
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    :where(.record-editor-field[data-invalid]) {
+        border-inline-start: 0.25rem solid var(--color-error);
+        padding-inline-start: var(--lily-space-sm);
+    }
+    :where(.record-editor-input, .record-editor-textarea, .record-editor-select) {
+        box-sizing: border-box;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        min-inline-size: 0;
+    }
+    :where(.record-editor-option) {
+        display: flex;
+        align-items: center;
+        gap: var(--lily-space-sm);
+    }
+    :where(.record-editor-fixed) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-actions, .record-editor-dialog-actions) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lily-space-sm);
+    }
+    :where(.record-editor-actions) {
+        margin-block-start: var(--lily-space-md);
+    }
+    :where(.record-editor-dialog) {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        inline-size: min(40rem, calc(100% - 2 * var(--lily-space-md)));
+        max-block-size: calc(100% - 2 * var(--lily-space-md));
+        padding: 0;
+        background-color: var(--lily-surface);
+        color: var(--lily-text);
+        border: var(--border) solid var(--lily-border);
+        border-radius: var(--lily-radius-lg);
+        box-shadow: var(--lily-shadow-lg);
+    }
+    :where(.record-editor-dialog:not([open])) {
+        display: none;
+    }
+    :where(.record-editor-dialog[data-placement="side"]) {
+        margin: 0;
+        margin-inline-start: auto;
+        inline-size: min(32rem, 100%);
+        block-size: 100%;
+        max-block-size: 100%;
+        border-block: 0;
+        border-inline-end: 0;
+        border-radius: 0;
+    }
+    :where(.record-editor-dialog)::backdrop {
+        background-color: color-mix(in oklch, black 50%, transparent);
+    }
+    :where(.record-editor-dialog-header) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--lily-space-sm);
+        padding: var(--lily-space-md);
+        border-block-end: var(--border) solid var(--lily-border);
+    }
+    :where(.record-editor-dialog-heading) {
+        margin: 0;
+        min-inline-size: 0;
+        overflow-wrap: break-word;
+    }
+    :where(.record-editor-dialog-close) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        /* At least 24 by 24 CSS pixels (WCAG 2.5.8), even where the theme's root font is small. */
+        min-inline-size: max(1.5rem, 24px);
+        min-block-size: max(1.5rem, 24px);
+        padding: var(--lily-space-xs);
+        background-color: transparent;
+        color: inherit;
+        border: var(--border) solid transparent;
+        border-radius: var(--lily-radius-md);
+        cursor: pointer;
+    }
+    :where(.record-editor-dialog-body) {
+        flex: 1 1 auto;
+        min-block-size: 0;
+        overflow: auto;
+        padding: var(--lily-space-md);
+    }
+    :where(.record-editor-dialog-actions) {
+        padding: var(--lily-space-md);
+        border-block-start: var(--border) solid var(--lily-border);
+    }
+
     /* Anchored popups (P16-T4). These nine render `popover="manual"`, which puts them in the top layer; the
        browser's own popover style would centre them in the viewport. Closed, they are display: none (or `hidden`
        where the Popover API is missing). Where anchor positioning exists, the four that live inside a component
