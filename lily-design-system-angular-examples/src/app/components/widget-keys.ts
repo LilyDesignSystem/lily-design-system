@@ -17,7 +17,8 @@
 // attachSplitter: the APG window splitter, on a focusable role="separator" whose aria-valuenow, aria-valuemin and
 // aria-valuemax it reads and writes. A vertical separator moves on ArrowLeft and ArrowRight, swapped in right-to-left,
 // and a horizontal one on ArrowUp and ArrowDown. Shift moves ten steps, Home and End jump to the bounds, and Enter
-// collapses to the minimum and restores. Each change sets --splitter-position, reports to onChange, and dispatches a
+// collapses to the minimum and restores. A drag follows the pointer across the parent as a percentage, or, with
+// unitSize, moves relative to where it was pressed in units of that many pixels. Each change sets --splitter-position, reports to onChange, and dispatches a
 // bubbling "splitter-change" with detail.value. attachSplitView finds the separator and keeps data-split-percent.
 //
 // attachTreePopup: a trigger button opening a role="tree" the consumer supplies (cascader, tree-select). ArrowDown or a
@@ -207,6 +208,13 @@ export interface SplitterOptions {
     onCommit?: (value: number) => void;
     /** Steps per key press. Default 1. */
     step?: number;
+    /**
+     * Pixels per unit, for a drag measured in pixels rather than as a percentage of the parent (tasks.md P85-T9, the
+     * Roadmaps navigation edge): with it, a drag is relative, the value it started from plus the pointer's movement,
+     * so pressing anywhere in the hit area does not jump. With 1, one unit is one CSS pixel (a 208 to 400 px width).
+     * Without it, the value is the pointer's place across the parent, as a percentage.
+     */
+    unitSize?: number;
 }
 
 export function attachSplitter(separator: HTMLElement, options: SplitterOptions = {}): () => void {
@@ -244,8 +252,16 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
     // Dragging (tasks.md P85-T9): the position is the pointer's place across the separator's parent, as a percentage,
     // from the inline start (right in right-to-left) for a vertical separator and from the top for a horizontal one.
     // The move, up, cancel and lost-capture listeners exist only while a drag is under way (unused means free).
-    let dragging: { id: number; moved: boolean } | null = null;
+    let dragging: { id: number; moved: boolean; value: number; x: number; y: number } | null = null;
     function position(event: PointerEvent): number | null {
+        const unit = options.unitSize;
+        if (unit && unit > 0 && dragging) {
+            const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
+            const moved = vertical
+                ? (event.clientX - dragging.x) * (isRtl(separator) ? -1 : 1)
+                : event.clientY - dragging.y;
+            return dragging.value + Math.round(moved / unit);
+        }
         const box = separator.parentElement?.getBoundingClientRect();
         if (!box) return null;
         const vertical = separator.getAttribute("aria-orientation") !== "horizontal";
@@ -279,7 +295,13 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         if (dragging || event.button !== 0) return;
         event.preventDefault();
         separator.focus();
-        dragging = { id: event.pointerId, moved: false };
+        dragging = {
+            id: event.pointerId,
+            moved: false,
+            value: number("aria-valuenow", 50),
+            x: event.clientX,
+            y: event.clientY,
+        };
         separator.setPointerCapture?.(event.pointerId);
         separator.addEventListener("pointermove", onPointermove);
         separator.addEventListener("pointerup", endDrag);

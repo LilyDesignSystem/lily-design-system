@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `Splitter` `unitSize`: pixels per unit, for a drag relative to where it was pressed (no jump inside the hit area); with 1 the value is in CSS pixels, as a sidebar width needs. Without it, dragging is unchanged (tasks.md P85-T9).
 - **Added:** `Button` `disabledFocusable`: disabled but still focusable, with `aria-disabled="true"` instead of the native `disabled`; a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).
 - **Added:** `AlertDialog` sub-classes `alert-dialog-content`, `alert-dialog-title` and `alert-dialog-description`, so consumer CSS need not select its bare `div`, `p` and `strong` (tasks.md P85-T26).
 - **Changed:** `label` is optional on the 37 inputs and selects that still required it (`SearchInput`, `Select`, `EmailInput`, `DateInput`, `TextAreaInput` and the rest), as P85-T6 did for `TextInput`: a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names the field, an empty `label` renders no `aria-label` that would override the visible text, and the missing-name warning counts the element's `labels` (tasks.md P85-T24).

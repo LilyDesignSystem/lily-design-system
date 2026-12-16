@@ -4517,6 +4517,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (capture; pointerup, pointercancel and lost capture end it; listeners only while dragging), `step` on every
       component, and `onCommit` once per moving key press and once per drag. Alpine's own drag brought in line.
       ClipboardCopyButton and TagInputDiv remain.
+      Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
+      Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
+      scenario with one commit on lost capture; the other catalogs' props follow.
 - [ ] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded.
 - [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,

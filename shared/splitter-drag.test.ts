@@ -2,7 +2,7 @@
 // Splitter dragging and the settled value (tasks.md P85-T9, finding 33 of the Roadmaps integration): a drag moves the
 // separator to the pointer's place across its parent, onCommit fires once when it ends (pointerup, pointercancel or lost
 // capture), a key press that moves it commits at once, and the drag listeners exist only while a drag is under way.
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { attachSplitter } from "./widget-keys";
 
@@ -166,4 +166,54 @@ test("without callbacks a drag still moves the separator", () => {
     pointer(separator, "pointermove", { pointerId: 1, clientX: 40 });
     pointer(separator, "pointerup", { pointerId: 1 });
     expect(separator.getAttribute("aria-valuenow")).toBe("40");
+});
+
+describe("unitSize: a relative drag in pixels (tasks.md P85-T9, the Roadmaps navigation edge)", () => {
+    function edge(attrs = "", parentAttrs = "") {
+        document.body.innerHTML = `<div ${parentAttrs}><div role="separator" tabindex="0" aria-valuenow="256" aria-valuemin="208" aria-valuemax="400" ${attrs}></div></div>`;
+        const separator = document.querySelector<HTMLElement>("[role=separator]")!;
+        const onCommit = vi.fn();
+        const onChange = vi.fn();
+        attachSplitter(separator, { unitSize: 1, onChange, onCommit });
+        return { separator, onChange, onCommit };
+    }
+
+    test("pressed 4px inside the hit area at 256 and dragged 24px, it reaches 280 and commits once", () => {
+        const { separator, onCommit } = edge();
+        pointer(separator, "pointerdown", { pointerId: 1, clientX: 260 }); // 4px past the edge: no jump
+        pointer(separator, "pointermove", { pointerId: 1, clientX: 260 });
+        expect(separator.getAttribute("aria-valuenow")).toBe("256");
+        pointer(separator, "pointermove", { pointerId: 1, clientX: 272 });
+        pointer(separator, "pointermove", { pointerId: 1, clientX: 284 });
+        expect(separator.getAttribute("aria-valuenow")).toBe("280");
+        pointer(separator, "lostpointercapture", { pointerId: 1 });
+        pointer(separator, "pointerup", { pointerId: 1 });
+        expect(onCommit.mock.calls).toEqual([[280]]);
+    });
+
+    test("it stays inside the bounds, reverses in right-to-left, and runs down a horizontal separator", () => {
+        const ltr = edge();
+        pointer(ltr.separator, "pointerdown", { pointerId: 1, clientX: 0 });
+        pointer(ltr.separator, "pointermove", { pointerId: 1, clientX: -500 });
+        expect(ltr.separator.getAttribute("aria-valuenow")).toBe("208");
+
+        const rtl = edge("", 'dir="rtl"');
+        pointer(rtl.separator, "pointerdown", { pointerId: 1, clientX: 500 });
+        pointer(rtl.separator, "pointermove", { pointerId: 1, clientX: 490 }); // leftward is wider in right-to-left
+        expect(rtl.onChange).toHaveBeenLastCalledWith(266);
+
+        const down = edge('aria-orientation="horizontal"');
+        pointer(down.separator, "pointerdown", { pointerId: 1, clientY: 100 });
+        pointer(down.separator, "pointermove", { pointerId: 1, clientY: 130 });
+        expect(down.onChange).toHaveBeenLastCalledWith(286);
+    });
+
+    test("a unit of 2px moves one unit per 2px", () => {
+        document.body.innerHTML = '<div><div role="separator" aria-valuenow="50"></div></div>';
+        const separator = document.querySelector<HTMLElement>("[role=separator]")!;
+        attachSplitter(separator, { unitSize: 2 });
+        pointer(separator, "pointerdown", { pointerId: 1, clientX: 10 });
+        pointer(separator, "pointermove", { pointerId: 1, clientX: 30 });
+        expect(separator.getAttribute("aria-valuenow")).toBe("60");
+    });
 });

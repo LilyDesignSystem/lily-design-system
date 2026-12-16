@@ -65,6 +65,7 @@
         step = 1,
         onChange = undefined,
         onCommit = undefined,
+        unitSize = undefined,
         ...restProps
     }: {
         /** Accessible label. */
@@ -83,9 +84,23 @@
         onChange?: (value: number) => void;
         /** Called with the settled position: once per moving key press, once at the end of a drag. */
         onCommit?: (value: number) => void;
+        /**
+         * Pixels per unit: with it a drag is relative to where it was pressed, so a press inside the hit area does not
+         * jump, and with 1 the value is in CSS pixels (a 208 to 400 px sidebar). Without it the value is the pointer's
+         * place across the parent, as a percentage (tasks.md P85-T9).
+         */
+        unitSize?: number;
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "orientation" | "value" | "min" | "max" | "step" | "onChange" | "onCommit"
+        | "label"
+        | "orientation"
+        | "value"
+        | "min"
+        | "max"
+        | "step"
+        | "onChange"
+        | "onCommit"
+        | "unitSize"
     > = $props();
 
     $effect(() =>
@@ -97,6 +112,7 @@
     $effect(() =>
         attachSplitter(separator!, {
             step,
+            unitSize,
             onChange(next) {
                 value = next;
                 onChange?.(next);
