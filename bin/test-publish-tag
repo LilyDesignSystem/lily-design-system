@@ -71,6 +71,19 @@ for script in publish-helpers publish-headless; do
     "$(printf '%s\n' "$out" | grep -c 'FAKE-NPM publish') $(printf '%s\n' "$out" | grep -c 'already published -- skipped') $(printf '%s\n' "$out" | tail -1)"
 done
 
+# A package npm refuses to this workflow (ENEEDAUTH) is skipped and listed, and the run fails at the end (run
+# 49747234549, 2026-12-16: one such package stopped the whole helpers release).
+mkdir -p "$FAKE/refused"
+printf '#!/bin/sh\nif [ "$1" = view ]; then exit 1; fi\necho "npm error code ENEEDAUTH"\nexit 1\n' > "$FAKE/refused/npm"
+chmod +x "$FAKE/refused/npm"
+for script in publish-helpers publish-headless; do
+  package=lily-design-system-svelte-theme-picker
+  [ "$script" = publish-headless ] && package=lily-design-system-html-headless
+  out="$(PATH="$FAKE/refused:$PATH" timeout 300 sh "$ROOT/bin/$script" --dry-run --only "$package" 2>&1 </dev/null; echo "exit=$?")"
+  check "$script skips and lists a package npm refuses, then fails" "1 1 0 exit=1" \
+    "$(printf '%s\n' "$out" | grep -c 'npm refused this workflow -- skipped') $(printf '%s\n' "$out" | grep -c 'needs a first publish and a trusted publisher') $(printf '%s\n' "$out" | grep -c 'publish FAILED') $(printf '%s\n' "$out" | tail -1)"
+done
+
 # Real publishes outside GitHub Actions must be refused before npm/NuGet is touched (P1-1).
 for script in publish-helpers publish-headless; do
   rc="$(env -u GITHUB_ACTIONS PATH="$FAKE:$PATH" timeout 30 sh "$ROOT/bin/$script" --only lily-design-system-svelte-headless >/dev/null 2>&1 </dev/null; echo $?)"

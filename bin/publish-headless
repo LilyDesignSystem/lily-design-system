@@ -136,6 +136,23 @@ ensure_installed() {
 # run go green while publishing nothing). "Cannot publish over" is
 # tolerated in both modes as an idempotent release, exactly as NuGet's
 # --skip-duplicate below; every other failure aborts.
+# A package npm refuses to this workflow (ENEEDAUTH, or E404 for a package that does not exist yet) needs a one-time
+# setup by the maintainer on npmjs.com: a first publish by hand, then a trusted publisher for publish.yml. It is skipped
+# and listed so the others still publish, and the run still fails, naming it (run 49747234549, 2026-12-16: the first
+# helper, svelte-color-picker, had no trusted publisher and the whole helpers release stopped there).
+NEEDS_SETUP=""
+report_needs_setup() {
+  rc=$?
+  if [ -n "$NEEDS_SETUP" ]; then
+    echo "" >&2
+    echo "npm refused these packages to this workflow; each needs a first publish and a trusted publisher on npmjs.com:" >&2
+    for p in $NEEDS_SETUP; do echo "  $p" >&2; done
+    [ "$rc" -eq 0 ] && rc=1
+  fi
+  exit "$rc"
+}
+trap report_needs_setup EXIT
+
 publish_npm_package_inner() {
   dir="$1"
   # Ask the registry first: a version already there is skipped before `npm publish` runs (2026-12-08, run 48032758415).
@@ -156,6 +173,11 @@ publish_npm_package_inner() {
     printf '%s\n' "$output"
     if printf '%s' "$output" | grep -q "You cannot publish over the previously published versions"; then
       echo "    (already published at this version -- skipped, same as NuGet --skip-duplicate)"
+      return 0
+    fi
+    if printf '%s' "$output" | grep -qE "ENEEDAUTH|E404"; then
+      echo "    ($name@$version: npm refused this workflow -- skipped; it needs trusted publishing set up, listed at the end)"
+      NEEDS_SETUP="$NEEDS_SETUP $name@$version"
       return 0
     fi
     echo "    publish FAILED (exit $inner_status) -- aborting; this is not the already-published case" >&2
