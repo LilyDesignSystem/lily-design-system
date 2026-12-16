@@ -85,6 +85,14 @@
     function forget(node: HTMLDialogElement) {
         const at = openModals.indexOf(node);
         if (at >= 0) openModals.splice(at, 1);
+        sync();
+    }
+    // The headless package's dialogs, where loaded, make every modal below the top one inert (WebKit lets Shift+Tab
+    // reach a lower modal; tasks.md P87-T14). Without them there is nothing below this editor to guard.
+    function sync() {
+        (globalThis as Record<symbol, (() => void) | undefined>)[
+            Symbol.for("lily.openModals.sync")
+        ]?.();
     }
     function onTop(node: HTMLDialogElement | undefined): boolean {
         const open = openModals.filter((one) => one.isConnected);
@@ -102,6 +110,7 @@
         node.showModal();
         forget(node);
         openModals.push(node);
+        sync();
         void focusInitial();
         return {
             destroy() {

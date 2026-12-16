@@ -161,3 +161,52 @@ describe("isTopModal (P87-T14)", () => {
         a.destroy();
     });
 });
+
+describe("modals beneath the top one are inert (P85-T22)", () => {
+    test("the lower modal is inert while another is on top, and gets its own value back", () => {
+        const lower = dialog("<button>Lower</button>");
+        const upper = dialog("<button>Upper</button>");
+        const a = modalDialog(lower, true);
+        expect(lower.hasAttribute("inert")).toBe(false);
+        const b = modalDialog(upper, true);
+        expect(lower.hasAttribute("inert")).toBe(true);
+        expect(upper.hasAttribute("inert")).toBe(false);
+        b.destroy();
+        expect(lower.hasAttribute("inert")).toBe(false);
+        a.destroy();
+    });
+
+    test("a lower modal that was inert already stays inert, and out-of-order closing restores each", () => {
+        const first = dialog("<button>First</button>");
+        const second = dialog("<button>Second</button>");
+        const third = dialog("<button>Third</button>");
+        second.setAttribute("inert", "");
+        const a = modalDialog(first, true);
+        const b = modalDialog(second, true);
+        const c = modalDialog(third, true);
+        expect([first, second, third].map((node) => node.hasAttribute("inert"))).toEqual([
+            true,
+            true,
+            false,
+        ]);
+        a.destroy();
+        expect(first.hasAttribute("inert")).toBe(false);
+        c.destroy();
+        expect(second.hasAttribute("inert")).toBe(true);
+        b.destroy();
+        expect(second.hasAttribute("inert")).toBe(true);
+    });
+
+    test("a lower modal that holds the top one is left alone", () => {
+        const outer = dialog("<button>Outer</button>");
+        const inner = document.createElement("dialog");
+        inner.innerHTML = "<button>Inner</button>";
+        Object.defineProperty(inner, "showModal", { value: undefined });
+        outer.append(inner);
+        const a = modalDialog(outer, true);
+        const b = modalDialog(inner, true);
+        expect(outer.hasAttribute("inert")).toBe(false);
+        b.destroy();
+        a.destroy();
+    });
+});

@@ -72,9 +72,41 @@ export function isTopModal(dialog: HTMLDialogElement): boolean {
     return open.length === 0 || open[open.length - 1] === dialog;
 }
 
+// Each lower modal's own inert value, from before this module set it.
+const ownInert = new WeakMap<HTMLDialogElement, boolean>();
+
+/**
+ * Every open modal below the top one is inert; the top one, and a modal that leaves the stack, gets its own value back
+ * (tasks.md P85-T22, P87-T14). Native modality should do this already, but WebKit lets Shift+Tab from a modal reach the
+ * modal opened before it (the Roadmaps tracker, 2026-12-16). A lower modal that holds the top one in the DOM (an alert
+ * nested in a dialog) is left alone: making it inert would make the top one inert too.
+ */
+function syncInert(): void {
+    const open = openModals.filter((node) => node.isConnected);
+    const top = open[open.length - 1];
+    for (const node of open) {
+        const below = node !== top && !(top && node.contains(top));
+        if (below && !ownInert.has(node)) {
+            ownInert.set(node, node.hasAttribute("inert"));
+            node.setAttribute("inert", "");
+        } else if (!below) restoreInert(node);
+    }
+}
+
+function restoreInert(node: HTMLDialogElement): void {
+    if (!ownInert.has(node)) return;
+    node.toggleAttribute("inert", ownInert.get(node)!);
+    ownInert.delete(node);
+}
+
+// The record editor's dialog, which keeps the same stack without this module, calls it after it changes the stack.
+(globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals.sync")] = syncInert;
+
 function forget(node: HTMLDialogElement): void {
     const at = openModals.indexOf(node);
     if (at >= 0) openModals.splice(at, 1);
+    restoreInert(node);
+    syncInert();
 }
 
 /** The element marked autofocus, else the first that can take focus. */
@@ -105,6 +137,7 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
         if (modal) {
             forget(node);
             openModals.push(node);
+            syncInert();
         }
         const chosen = resolve(options.initialFocus);
         if (chosen && node.contains?.(chosen)) {

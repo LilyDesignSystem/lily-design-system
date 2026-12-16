@@ -177,18 +177,15 @@ test("recovery dialog above a form: on top, the form inert; the first Escape clo
     await expect.poll(() => recovery.contains(document.activeElement)).toBe(true);
     expect(recovery.matches(":modal")).toBe(true);
     // The form beneath and the page are inert while the recovery dialog is on top: neither script nor Tab reaches them.
-    // WebKit does not make a modal dialog beneath another one inert (its own field takes focus), which is the gap in
-    // tasks.md P85-T22; this records it, so the test fails when WebKit changes. WebKit's Tab also stops only on text
-    // fields by default, and past the last one it leaves focus on the body.
-    const webkit =
-        /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Firefox/.test(navigator.userAgent);
+    // WebKit does not make a modal dialog beneath another one inert by itself; modalDialog marks it inert (tasks.md
+    // P85-T22, P87-T14), so this holds in every engine. WebKit's Tab stops only on text fields by default, and past the
+    // last one it leaves focus on the body, which is not in the form either.
     $("#name").focus();
-    expect(document.activeElement?.id === "name").toBe(webkit);
+    expect(document.activeElement?.id).not.toBe("name");
     $("#retry").focus();
     const form = $("dialog[aria-label='Edit member']");
     for (let step = 0; step < 4; step++) {
         await userEvent.tab();
-        if (webkit) break;
         expect(form.contains(document.activeElement)).toBe(false);
         expect(["opener", "close-form"]).not.toContain(document.activeElement?.id);
     }

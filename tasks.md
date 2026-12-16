@@ -4779,7 +4779,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       `## Native platform`. Browser tests in three engines for each part.
       Progress (2026-12-16): `canFocus` checks CSS visibility (`checkVisibility`, a computed-style fallback); `isTopModal`
       exported, kept by every modal `modalDialog` opens. TimeoutDialog on `modalDialog`, and RecordEditorDialog on the stack through a
-      global (it has no headless dependency) (2026-12-16). Still open: the opener after a Safari click (a document listener would break "unused means free"; find another way), the stack's
+      global (it has no headless dependency) (2026-12-16). Every modal below the top one is `inert`
+      (each one's own value restored), as WebKit leaves the lower modal reachable by Shift+Tab; a lower modal that holds the
+      top one is left alone; the record editor's dialog joins through a global sync (2026-12-16, top-modal-tab.browser.ts,
+      failed in WebKit before). Still open: the opener after a Safari click (a document listener would break "unused means free"; find another way), the stack's
       `inert` (P85-T22).
 - [ ] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
       `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
