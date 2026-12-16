@@ -8,7 +8,8 @@
 // - no `export let`;
 // - props come from one `let { … } = $props()`;
 // - every prop in the component's own type is destructured there (its default, if any, beside it);
-// - every destructured name is in that type.
+// - every destructured name is in that type, except `class`, `children` and an element event handler (`onkeydown`)
+//   taken out of the attributes to be wrapped.
 //
 // The component's own type is the type literal (or the named interface or alias) in the annotation, beside any
 // `Omit<SvelteHTMLElements[…], …>` of the element's attributes.
@@ -117,7 +118,11 @@ describe("every svelte-headless component declares its props in $props()", () =>
             if (!props?.typed) return;
             const notDestructured = [...props.typed].filter((name) => !props.names.has(name));
             const notTyped = [...props.names].filter(
-                (name) => !props.typed!.has(name) && name !== "class" && name !== "children",
+                (name) =>
+                    !props.typed!.has(name) &&
+                    name !== "class" &&
+                    name !== "children" &&
+                    !/^on[a-z]+$/.test(name),
             );
             expect(
                 notDestructured,

@@ -25,7 +25,9 @@
     //   <SearchInput label="Search articles" bind:value placeholder="Type to search..." name="q" />
     //
     // Keyboard:
-    //   - Escape: clears the search field (browser-native behavior for search inputs)
+    //   - Escape: clears text that is there, in every browser (Firefox does not natively), firing `input`, and stops there so a
+    //     parent dialog or popup stays open; Escape on an empty field passes through, so a second Escape closes the dialog
+    //     (the Roadmaps tracker, 2026-12-16). Not when disabled or read-only, or when the consumer's onkeydown prevented it.
     //   - Enter: submits the containing form (standard input behavior)
     //
     // Accessibility:
@@ -54,6 +56,7 @@
         value = $bindable(""),
         required = false,
         disabled = false,
+        onkeydown,
         ...restProps
     }: {
         /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
@@ -65,6 +68,19 @@
         /** Whether disabled. */
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
+
+    function handleKeydown(
+        event: KeyboardEvent & { currentTarget: EventTarget & HTMLInputElement },
+    ) {
+        onkeydown?.(event);
+        const input = event.currentTarget;
+        if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+        if (input.value === "" || input.disabled || input.readOnly) return;
+        event.preventDefault();
+        event.stopPropagation();
+        input.value = "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
 
     // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
     let element: HTMLInputElement | undefined = $state();
@@ -89,5 +105,6 @@
     bind:value
     {required}
     {disabled}
+    onkeydown={handleKeydown}
     {...restProps}
 />

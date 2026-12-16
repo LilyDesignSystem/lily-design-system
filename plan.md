@@ -889,6 +889,37 @@ Findings: [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-202
 
 Status (2026-12-16): assessed; nothing built.
 
+## Phase 92 — Lessons from Google Material 3 Expressive (2026-12-16)
+
+Material 3 Expressive is Google's 2025 update to Material Design: spring-based motion, a shape library with morphing,
+and new button groups, split buttons, toolbars and a loading indicator. Most of it is visual and belongs to a theme. The
+work: a spring motion recipe in CSS `linear()`, with Material's split of spatial springs (may overshoot) and effects springs
+(colour and opacity, never overshoot); a button group that overflows into a "More" menu instead of clipping; a rule for
+loading indicators; a rule that a toolbar hidden on scroll never hides while it holds focus (Material keeps its floating
+toolbar expanded under TalkBack); and a theme note on shape changes with state. Google's own research supports Lily's text
+labels: removing them from email actions lowered usability, and expressive design is "not suitable for something like a
+banking interface". Declined: an M3E theme, shape assets, scroll choreography.
+
+Findings: [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-expressive/index.md). Tasks:
+[tasks.md](tasks.md#phase-92--lessons-from-google-material-3-expressive-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
+
+An advisory blueprint for Lily and the Roadmaps apps, by another AI agent, read and checked against the code. Most of its
+Lily track is already planned (P87-T14 to T16, P88-T2, P90-T1, P90-T3) or landed today (focused links on hover, SearchInput's
+Escape, the form words). It brings two maintainer decisions: the themes package exports three tiers (tokens, controls, full)
+for every theme, the smaller two generated from the full one; and RecordEditor's fields carry Field's class hooks beside
+their own. New small work: `timeoutDialogMessages`, a number formatter for `labelsFor`, the space before a
+`ScreenReaderSpan`, and recipes for a search field's clear button in a dialog, a bilingual preview and a skip link without
+script. Declined: a script Tab wrap in dialogs (decided against on 2026-12-16).
+
+Findings: [spec/roadmaps-adoption](spec/roadmaps-adoption/index.md). Tasks:
+[tasks.md](tasks.md#phase-93--the-roadmaps-adoption-blueprint-assessed-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
