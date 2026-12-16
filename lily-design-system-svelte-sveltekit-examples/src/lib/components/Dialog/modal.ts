@@ -51,7 +51,6 @@ function rendered(el: HTMLElement): boolean {
             visibilityProperty: true,
             checkVisibilityCSS: true,
         } as CheckVisibilityOptions);
-    if (typeof getComputedStyle !== "function") return true;
     if (getComputedStyle(el).visibility === "hidden") return false;
     for (let node: Element | null = el; node; node = node.parentElement)
         if (getComputedStyle(node).display === "none") return false;

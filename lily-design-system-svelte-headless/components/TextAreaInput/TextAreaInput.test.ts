@@ -80,4 +80,51 @@ describe("TextAreaInput", () => {
             vi.unstubAllGlobals();
         }
     });
+
+    test("autoResize without field-sizing refits when the width changes, not when only the height does", () => {
+        const height = vi
+            .spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get")
+            .mockReturnValue(40);
+        let width = 200;
+        const clientWidth = vi
+            .spyOn(HTMLTextAreaElement.prototype, "clientWidth", "get")
+            .mockImplementation(() => width);
+        let notify: () => void = () => {};
+        const disconnect = vi.fn();
+        vi.stubGlobal("CSS", { supports: () => false });
+        vi.stubGlobal(
+            "ResizeObserver",
+            class {
+                constructor(callback: () => void) {
+                    notify = callback;
+                }
+                observe() {}
+                disconnect = disconnect;
+            },
+        );
+        try {
+            const { unmount } = render(Subject, {
+                props: {
+                    label: "C",
+                    value: "one",
+                    autoResize: true,
+                    style: "box-sizing: border-box; border: 3px solid",
+                },
+            });
+            const field = screen.getByRole("textbox") as HTMLTextAreaElement;
+            expect(field.style.height).toBe("46px");
+            height.mockReturnValue(80);
+            notify();
+            expect(field.style.height).toBe("46px");
+            width = 120;
+            notify();
+            expect(field.style.height).toBe("86px");
+            unmount();
+            expect(disconnect).toHaveBeenCalled();
+        } finally {
+            height.mockRestore();
+            clientWidth.mockRestore();
+            vi.unstubAllGlobals();
+        }
+    });
 });

@@ -95,8 +95,8 @@
         const style = getComputedStyle(node);
         const borders =
             style.boxSizing === "border-box"
-                ? (parseFloat(style.borderTopWidth) || 0) +
-                  (parseFloat(style.borderBottomWidth) || 0)
+                ? // A computed border width is always a length, "0px" with no border.
+                  parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
                 : 0;
         node.style.height = `${node.scrollHeight + borders}px`;
     }

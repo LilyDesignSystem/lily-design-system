@@ -1,7 +1,7 @@
 import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./DropdownMenu.svelte";
 
@@ -212,5 +212,32 @@ describe("DropdownMenu and modifier keys", () => {
         expect(document.activeElement).toBe(button);
         await Promise.resolve();
         expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
+});
+
+describe("DropdownMenu Tab where the browser has the Popover API", () => {
+    test("Tab hides the popover and hands focus to the trigger", async () => {
+        const proto = HTMLElement.prototype as unknown as Record<string, unknown>;
+        const hide = vi.fn();
+        Object.assign(proto, { showPopover: vi.fn(), hidePopover: hide, togglePopover: vi.fn() });
+        try {
+            const user = userEvent.setup();
+            render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+            const button = screen.getByRole("button", { name: "Options" });
+            button.focus();
+            await user.keyboard("{ArrowDown}");
+            const item = document.querySelector<HTMLElement>('[role="menuitem"]')!;
+            item.focus();
+            hide.mockClear();
+            item.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }),
+            );
+            expect(hide).toHaveBeenCalledTimes(1);
+            expect(document.activeElement).toBe(button);
+        } finally {
+            delete proto.showPopover;
+            delete proto.hidePopover;
+            delete proto.togglePopover;
+        }
     });
 });

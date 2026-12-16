@@ -1,6 +1,6 @@
 // modalDialog's focus contract (the Roadmaps audit, 2026-12-16): initial focus skips what cannot take it, moves in even
 // where showModal is missing, can be chosen, and returns to a chosen element or to an opener found again by its id.
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { firstFocusable, isTopModal, modalDialog } from "./modal";
 
 afterEach(() => {
@@ -106,6 +106,26 @@ describe("firstFocusable and CSS (P87-T14)", () => {
             <button style="visibility: hidden">Invisible</button>
             <button>Shown</button>`);
         expect(firstFocusable(node)?.textContent).toBe("Shown");
+    });
+
+    test("uses checkVisibility where the browser has it", () => {
+        const check = vi.fn(function (this: HTMLElement) {
+            return this.textContent !== "Hidden by CSS";
+        });
+        Object.defineProperty(HTMLElement.prototype, "checkVisibility", {
+            value: check,
+            configurable: true,
+        });
+        try {
+            const node = openDialog("<button>Hidden by CSS</button><button>Shown</button>");
+            expect(firstFocusable(node)?.textContent).toBe("Shown");
+            expect(check).toHaveBeenCalledWith({
+                visibilityProperty: true,
+                checkVisibilityCSS: true,
+            });
+        } finally {
+            delete (HTMLElement.prototype as { checkVisibility?: unknown }).checkVisibility;
+        }
     });
 
     test("nothing in a closed dialog can take focus", () => {
