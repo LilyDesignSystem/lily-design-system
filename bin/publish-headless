@@ -263,7 +263,12 @@ for proj in "$ROOT/lily-design-system-maui/src/LilyDesignSystem.Maui.Core/LilyDe
   echo "--> pack $(basename "$proj")"
   dotnet pack "$proj" -c Release -o "$NUPKG_OUT"
 done
-if [ -z "$DRY" ]; then
+# Not yet on nuget.org: trusted publishing cannot create a new package id, so the first push is the maintainer's, with their
+# own key. While bin/check-package-metadata.changelog-allow.json holds the MAUI directory, a real run packs and skips the push
+# rather than failing the whole release with a 403 (run 49738538689, 2026-12-16).
+if [ -z "$DRY" ] && grep -q '"lily-design-system-maui"' "$ROOT/bin/check-package-metadata.changelog-allow.json"; then
+  echo "(MAUI is not yet on nuget.org: its first push needs the maintainer's key; packs built, push skipped)"
+elif [ -z "$DRY" ]; then
   : "${NUGET_API_KEY:?set NUGET_API_KEY to push to nuget.org}"
   for pkg in "$NUPKG_OUT"/LilyDesignSystem.Maui.Core.*.nupkg "$NUPKG_OUT"/LilyDesignSystem.Maui.[0-9]*.nupkg; do
     echo "--> push $(basename "$pkg")"
