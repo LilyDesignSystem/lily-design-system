@@ -82,4 +82,11 @@ describe("modalDialog focus", () => {
         action.destroy();
         expect(document.activeElement).toBe(again);
     });
+
+    test("update with options and no modal keeps it modal", () => {
+        const node = dialog("<button>OK</button>");
+        const action = modalDialog(node, { modal: true });
+        action.update({});
+        expect(node.open).toBe(true);
+    });
 });

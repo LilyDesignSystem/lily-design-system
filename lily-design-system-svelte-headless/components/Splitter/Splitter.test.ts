@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/svelte";
+import { render, screen, fireEvent } from "@testing-library/svelte";
 import { describe, expect, test, vi } from "vitest";
 
 import { tick } from "svelte";
@@ -110,6 +110,9 @@ describe("Splitter", () => {
         render(ValueHost);
         const separator = screen.getByRole("separator");
         expect(separator.style.getPropertyValue("--splitter-position")).toBe("256px");
+        separator.focus();
+        await fireEvent.keyDown(separator, { key: "End" });
+        expect(separator.getAttribute("aria-valuenow")).toBe("400");
         screen.getByRole("button", { name: "Restore" }).click();
         await tick();
         expect(separator.getAttribute("aria-valuenow")).toBe("300");

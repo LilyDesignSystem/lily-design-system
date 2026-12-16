@@ -100,6 +100,14 @@ test("with the Popover API an arrow on the trigger calls showPopover", async () 
     expect(showPopover).toHaveBeenCalledWith({ source: button });
 });
 
+test("with the Popover API a click leaves opening to the browser's command (toggle writes open back)", async () => {
+    proto.showPopover = vi.fn() as unknown as () => void;
+    proto.hidePopover = vi.fn() as unknown as () => void;
+    const button = setup(plain);
+    await fireEvent.click(button, { detail: 1 });
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+});
+
 test('initialFocus "first" opens on the first action though a later radio is checked (Roadmaps "more" menu)', async () => {
     const mixed = createRawSnippet(() => ({
         render: () =>
@@ -207,6 +215,18 @@ describe("unavailable items and type-ahead (the Roadmaps audit, 2026-12-16)", ()
         expect(document.activeElement?.textContent).toBe("Share");
         await fireEvent.keyDown(document.activeElement!, { key: "S" });
         expect(document.activeElement?.textContent).toBe("Save");
+    });
+
+    test("a character no item starts with leaves focus where it is", async () => {
+        const { button } = open(
+            '<div role="menuitem" tabindex="-1">Edit</div><div role="menuitem" tabindex="-1">Share</div>',
+        );
+        await fireEvent.keyDown(button, { key: "ArrowDown" });
+        await tick();
+        const event = new KeyboardEvent("keydown", { key: "z", bubbles: true, cancelable: true });
+        document.activeElement!.dispatchEvent(event);
+        expect(document.activeElement?.textContent).toBe("Edit");
+        expect(event.defaultPrevented).toBe(false);
     });
 
     test("with every item disabled, opening focuses the menu and Escape still closes it", async () => {

@@ -148,7 +148,7 @@
 
     // The usable items: the menu's own, not a nested submenu's, and not disabled, hidden or inert (the Roadmaps audit,
     // 2026-12-16). With none, focus stays on the menu itself, and Escape still closes it.
-    const usableItems = (): HTMLElement[] => (menuRef ? ownItems(menuRef) : []);
+    const usableItems = (): HTMLElement[] => ownItems(menuRef!);
 
     $effect(() => {
         if (open && menuRef) {
@@ -193,7 +193,7 @@
     function toggleMenu(event: MouseEvent) {
         // A click from a pointer has a detail of 1 or more; Enter and Space give 0 (tasks.md P85-T8).
         if (event.detail > 0) openFocus = "menu";
-        if (menuRef && !popoverSupported(menuRef)) open = !open;
+        if (!popoverSupported(menuRef!)) open = !open;
     }
 
     // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.

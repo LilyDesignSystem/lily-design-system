@@ -106,13 +106,9 @@
         if (!(event.currentTarget as Element).isConnected) return;
         open = false;
     }
-    // Open as a real modal, then make sure focus is inside: showModal() already moves it in a browser, the
-    // open-attribute fallback does not.
+    // Open as a real modal; modalDialog moves focus in, by script where showModal is missing.
     function modal(node: HTMLDialogElement) {
-        const action = modalDialog(node, true);
-        if (!node.contains(document.activeElement))
-            node.querySelector<HTMLElement>("button")?.focus();
-        return action;
+        return modalDialog(node, true);
     }
 </script>
 

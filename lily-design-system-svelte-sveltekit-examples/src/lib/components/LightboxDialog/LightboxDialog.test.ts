@@ -153,4 +153,16 @@ describe("LightboxDialog", () => {
         expect(onPrevious).not.toHaveBeenCalled();
         expect(container.querySelector("dialog")).not.toBeNull();
     });
+
+    test("a late close event from a dialog already taken out of the page is ignored (P85-T19)", async () => {
+        const { container, rerender } = render(LightboxDialog, { props: base });
+        const old = container.querySelector("dialog")!;
+        await rerender({ ...base, open: false });
+        await rerender({ ...base, open: true, label: "Harbour, photo 3 of 3" });
+        const current = container.querySelector("dialog")!;
+        expect(current).not.toBe(old);
+        old.dispatchEvent(new Event("close"));
+        await Promise.resolve();
+        expect(container.querySelector("dialog")).toBe(current);
+    });
 });
