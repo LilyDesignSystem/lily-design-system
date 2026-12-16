@@ -4606,11 +4606,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       eslint, prettier (339s) and dotnet format, with `--cache` kept by `actions/cache`. Target: a full run in 10-12 minutes.
 - [ ] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
       and .NET packages are cached.
-- [ ] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
+- [x] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
       browser test): script focus, and Tab past the body, reach the form field in the dialog beneath, where Chromium and
       Firefox, following the HTML standard, block both. Decide whether the modal helpers in all ten catalogs set `inert`
       on a lower open modal dialog while another is on top, and restore it after; the WebKit branch of
       `browser-tests/overlays.browser.ts` records the gap and fails when WebKit changes.
+      Done 2026-12-16 (4302af1fed): every modal below the top one is `inert`, its own value restored when the top closes;
+      top-modal-tab.browser.ts and the overlays test pass in WebKit.
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.
@@ -4765,7 +4767,7 @@ Quality, before the release candidate:
 
 Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; assessed against the code that day):
 
-- [ ] P87-T14 (A1, P0) One modal engine in `Dialog/modal.ts` for every Svelte modal. Checked in the code:
+- [x] P87-T14 (A1, P0) One modal engine in `Dialog/modal.ts` for every Svelte modal. Checked in the code:
       `TimeoutDialog` stays mounted and calls `showModal()` from an `$effect`, so it has no `initialFocus`,
       `returnFocus`, opener-by-id recovery or fallback focus; `RecordEditorDialog` has its own `showModal()` path;
       `canFocus` misses `display: none` and `visibility: hidden` (add `checkVisibility`, with a fallback for jsdom);
@@ -4782,8 +4784,9 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       global (it has no headless dependency) (2026-12-16). Every modal below the top one is `inert`
       (each one's own value restored), as WebKit leaves the lower modal reachable by Shift+Tab; a lower modal that holds the
       top one is left alone; the record editor's dialog joins through a global sync (2026-12-16, top-modal-tab.browser.ts,
-      failed in WebKit before). Still open: the opener after a Safari click (a document listener would break "unused means free"; find another way), the stack's
-      `inert` (P85-T22).
+      failed in WebKit before). The opener after a Safari click, with no listener: Svelte opens the dialog in a microtask while the click is
+      still dispatched, so `window.event`'s target's nearest focusable ancestor is the opener when the active element
+      is the body (dialog-click-opener.browser.ts, failed in all four engine runs before). Done 2026-12-16.
 - [x] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
       `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
       the `position-area` block, so an anchored menu can open in the middle of the viewport); `record-editor` has rules

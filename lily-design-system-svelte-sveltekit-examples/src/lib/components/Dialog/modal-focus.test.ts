@@ -210,3 +210,44 @@ describe("modals beneath the top one are inert (P85-T22)", () => {
         a.destroy();
     });
 });
+
+describe("the opener after a click that did not focus it (Safari)", () => {
+    // Open the dialog from inside a click listener, as Svelte does, with focus left on the body.
+    function openFrom(target: Element, node: HTMLDialogElement) {
+        (document.activeElement as HTMLElement | null)?.blur?.();
+        let action: ReturnType<typeof modalDialog> | undefined;
+        target.addEventListener("click", () => (action = modalDialog(node, true)), { once: true });
+        target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        return action!;
+    }
+
+    test("focus returns to the button the click was on, from an element inside it", () => {
+        const button = document.createElement("button");
+        button.innerHTML = "<span>Open</span>";
+        document.body.append(button);
+        const node = dialog("<button>Inside</button>");
+        const action = openFrom(button.querySelector("span")!, node);
+        expect(document.activeElement).not.toBe(button);
+        action.destroy();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click on nothing that takes focus leaves focus where it was", () => {
+        const text = document.createElement("p");
+        document.body.append(text);
+        const node = dialog("<button>Inside</button>");
+        const action = openFrom(text, node);
+        const inside = document.activeElement;
+        action.destroy();
+        // No opener to go back to, so focus is not moved.
+        expect(document.activeElement).toBe(inside);
+    });
+
+    test("opened outside any event, the body stays the opener", () => {
+        const node = dialog("<button>Inside</button>");
+        const action = modalDialog(node, true);
+        const inside = document.activeElement;
+        action.destroy();
+        expect(document.activeElement).toBe(inside);
+    });
+});

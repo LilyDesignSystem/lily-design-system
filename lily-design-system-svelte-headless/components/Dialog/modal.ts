@@ -116,6 +116,21 @@ export function firstFocusable(node: Element): HTMLElement | undefined {
     return [...(node.querySelectorAll?.<HTMLElement>(FOCUSABLE) ?? [])].find(canFocus);
 }
 
+// The element that opened the dialog. Safari does not focus a button on click, so there the active element is the body
+// when the dialog opens. Svelte opens it in a microtask that runs while the click is still being dispatched, so the
+// event is still `window.event`: its target's nearest focusable ancestor is the opener. No listener is kept for this
+// (tasks.md P87-T14).
+function openerOf(active: Element | null): HTMLElement | null {
+    if (active && active !== document.body && active !== document.documentElement)
+        return active as HTMLElement;
+    const current = (globalThis as { event?: Event }).event;
+    const from = current?.target;
+    return (
+        (from instanceof Element && (from.closest(FOCUSABLE) as HTMLElement | null)) ||
+        (active as HTMLElement | null)
+    );
+}
+
 const optionsOf = (value: boolean | ModalOptions): ModalOptions =>
     typeof value === "boolean" ? { modal: value } : value;
 
@@ -124,8 +139,7 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     let modal = options.modal ?? true;
     // Where focus was when the dialog opened. A native close() would hand focus back there, but Svelte takes the element
     // out of the page before this action's cleanup runs, so by then the browser can no longer do it: we do.
-    const opener =
-        typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
+    const opener = typeof document === "undefined" ? null : openerOf(document.activeElement);
     const openerId = opener?.id;
 
     function show(): void {
