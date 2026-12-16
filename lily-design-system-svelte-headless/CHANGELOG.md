@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed (the Roadmaps audit, 2026-12-16):** `Field` adds no `" *"` to a required label; pass `requiredText` ("(required)") or `optionalText` ("(optional)"), your own words read with the label, in `field-required` and `field-optional` spans. `data-required` is still set.
+- **Added:** `Field` `as="fieldset"`: a `<fieldset>` with a `<legend>` for a group of controls, described as a whole.
+- **Fixed (themes):** the themes style `.field-label`, `.field-description` and `.field-error` (and the record editor's label, hint and error) as they style `.label`, `.hint` and `.error-message`.
 - **Added (the Roadmaps audit, 2026-12-16):** `AlertDialog` `headingLevel`, `dismissible`, `initialFocus` and `returnFocus`, and an open popup inside takes its first Escape; `Dialog` `initialFocus` and `returnFocus`; `TimeoutDialog` `dismissible`.
 - **Fixed:** modal dialogs move focus in where `showModal` is missing, skip hidden, inert and closed-details content when choosing it, and return focus to an opener re-rendered while open by finding it again by id.
 - **Fixed:** `TimeoutDialog` renders no empty `aria-label`, warns when it has no name, and spreads rest props last.

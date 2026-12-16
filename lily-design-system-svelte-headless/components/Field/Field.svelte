@@ -69,6 +69,9 @@
         errorPosition = "after",
         describedBy: extraDescribedBy = undefined,
         required = false,
+        requiredText = undefined,
+        optionalText = undefined,
+        as = "div",
         inputId = undefined,
         children,
         ...restProps
@@ -87,6 +90,20 @@
         describedBy?: string;
         /** Whether the field is required. */
         required?: boolean;
+        /**
+         * Your words after the label of a required field, such as "(required)" or "(gofynnol)", in a
+         * `field-required` span; read with the label. Nothing by default: the component adds no asterisk (the
+         * Roadmaps audit, 2026-12-16).
+         */
+        requiredText?: string;
+        /** Your words after the label of a field that is not required, such as "(optional)", in a `field-optional` span. */
+        optionalText?: string;
+        /**
+         * `"fieldset"` for a group of controls (radios, checkboxes, a date in three inputs): the root is a
+         * `<fieldset>`, the label its `<legend>`, and the description and error describe the fieldset, so each control
+         * does not repeat them. Default `"div"`.
+         */
+        as?: "div" | "fieldset";
         /** ID of the input to link the label to. */
         inputId?: string;
         /** Form control. */
@@ -100,6 +117,9 @@
         | "errorPosition"
         | "describedBy"
         | "required"
+        | "requiredText"
+        | "optionalText"
+        | "as"
         | "inputId"
         | "children"
     > = $props();
@@ -125,17 +145,27 @@
     </p>
 {/snippet}
 
-<div
+{#snippet labelText()}{label}{#if required && requiredText}{" "}<span class="field-required"
+            >{requiredText}</span
+        >{:else if !required && optionalText}{" "}<span class="field-optional">{optionalText}</span
+        >{/if}{/snippet}
+
+<svelte:element
+    this={as}
     class={["field", className]}
     data-required={required || undefined}
     data-invalid={error ? "" : undefined}
+    aria-describedby={as === "fieldset" ? describedBy : undefined}
     {...restProps}
 >
-    <label
-        class="field-label"
-        for={fieldId}
-        >{label}{#if required}<span aria-hidden="true"> *</span>{/if}</label
-    >
+    {#if as === "fieldset"}
+        <legend class="field-label">{@render labelText()}</legend>
+    {:else}
+        <label
+            class="field-label"
+            for={fieldId}>{@render labelText()}</label
+        >
+    {/if}
     {#if description}
         <p
             class="field-description"
@@ -147,8 +177,12 @@
     {#if error && errorPosition === "before"}
         {@render errorText()}
     {/if}
-    {@render children?.({ id: fieldId, describedBy, invalid: Boolean(error) })}
+    {@render children?.({
+        id: fieldId,
+        describedBy: as === "fieldset" ? undefined : describedBy,
+        invalid: Boolean(error),
+    })}
     {#if error && errorPosition !== "before"}
         {@render errorText()}
     {/if}
-</div>
+</svelte:element>

@@ -8,6 +8,7 @@
         errorPrefix = undefined,
         errorPosition = undefined,
         describedBy = undefined,
+        as = undefined,
     }: {
         label: string;
         description?: string;
@@ -15,6 +16,7 @@
         errorPrefix?: string;
         errorPosition?: "before" | "after";
         describedBy?: string;
+        as?: "div" | "fieldset";
     } = $props();
 </script>
 
@@ -25,6 +27,7 @@
     {errorPrefix}
     {errorPosition}
     {describedBy}
+    {as}
 >
     {#snippet children(f)}
         <input

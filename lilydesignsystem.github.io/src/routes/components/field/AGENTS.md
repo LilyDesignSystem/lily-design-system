@@ -17,7 +17,7 @@
 - Auto-generates a unique ID using derived value if `inputId` is not provided
 - Derives `descId` and `errorId` from the field ID for ARIA linking
 - The `<label>` uses `for={fieldId}` to link to the consumer's input element
-- Required indicator asterisk uses `aria-hidden="true"` to avoid screen reader noise
+- Required marker: Svelte renders none of its own; the consumer's `requiredText` (or `optionalText` on a field that is not required) follows the label and is read with it (the Roadmaps audit, 2026-12-16). The other catalogs still render an `aria-hidden` asterisk until they follow
 - The error paragraph is static text named by the control's `aria-describedby`, not `role="alert"`: several fields failing at once would each interrupt a screen reader; on submit the `error-summary` takes focus and is read (P86-T3; Svelte done 2026-12-15, the other catalogs follow)
 - Sets `data-required` attribute on the wrapper div when `required` is true, and `data-invalid` while an error is shown
 - `errorPrefix` ("Error:", "Gwall:") is read before the error, in its own `field-error-prefix` span that the reference themes hide visually; it is part of the error's text, so a screen reader hears it through `aria-describedby` (P86-T10; Svelte done 2026-12-15, the other catalogs follow)
@@ -28,7 +28,7 @@
 
 - `<label for={fieldId}>` -- links the visible label to the input element
 - `aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)
-- `aria-hidden="true"` -- on the required asterisk, prevents screen readers from reading the decorative indicator
+- `aria-hidden="true"` -- on the required asterisk in the catalogs that still render one (not Svelte)
 - `data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling
 
 ## Sub-classes
@@ -50,7 +50,10 @@
 - `errorPrefix`: string (default: undefined) -- words read before the error, in the consumer's language
 - `errorPosition`: "before" | "after" (default: "after") -- where the error sits
 - `describedBy`: string (default: undefined) -- more ids that describe the control, read after the description and the error
-- `required`: boolean (default: false) -- whether the field is required, adds a visual asterisk
+- `required`: boolean (default: false) -- whether the field is required; sets `data-required` (Svelte adds no asterisk; the other catalogs still do)
+- `requiredText`: string (optional) -- your words after the label of a required field, such as "(required)", in a `field-required` span, read with the label (Svelte first)
+- `optionalText`: string (optional) -- your words after the label of a field that is not required, such as "(optional)", in a `field-optional` span (Svelte first)
+- `as`: "div" | "fieldset" (default: "div") -- `"fieldset"` for a group of controls: the root is a `<fieldset>`, the label its `<legend>`, and the description and error describe the fieldset instead of each control (Svelte first)
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
 - `children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control
 

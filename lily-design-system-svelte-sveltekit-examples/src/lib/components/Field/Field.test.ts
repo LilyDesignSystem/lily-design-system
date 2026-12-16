@@ -33,18 +33,39 @@ describe("Field", () => {
         expect(container.querySelector("p[id$='-error']")?.textContent?.trim()).toBe("Required");
     });
 
-    test("shows required indicator", () => {
-        render(Subject, {
+    test("required adds no asterisk of its own (the Roadmaps audit, 2026-12-16)", () => {
+        const { container } = render(Subject, {
             props: { label: "Name", required: true, children: textSnippet("input") },
         });
-        expect(screen.getByText("*")).toBeTruthy();
+        expect(container.querySelector(".field-label")!.textContent).toBe("Name");
+        expect(container.querySelector(".field")!.hasAttribute("data-required")).toBe(true);
     });
 
-    test("required indicator is aria-hidden", () => {
-        render(Subject, {
-            props: { label: "Name", required: true, children: textSnippet("input") },
+    test("requiredText and optionalText are the consumer's words, read with the label", () => {
+        const { container, unmount } = render(Subject, {
+            props: {
+                label: "Name",
+                required: true,
+                requiredText: "(required)",
+                optionalText: "(optional)",
+                children: textSnippet("input"),
+            },
         });
-        expect(screen.getByText("*").closest("[aria-hidden]")).toBeTruthy();
+        expect(container.querySelector(".field-label")!.textContent).toBe("Name (required)");
+        expect(container.querySelector(".field-required")!.hasAttribute("aria-hidden")).toBe(false);
+        expect(container.querySelector(".field-optional")).toBeNull();
+        unmount();
+        const other = render(Subject, {
+            props: {
+                label: "Nickname",
+                requiredText: "(required)",
+                optionalText: "(optional)",
+                children: textSnippet("input"),
+            },
+        });
+        expect(other.container.querySelector(".field-label")!.textContent).toBe(
+            "Nickname (optional)",
+        );
     });
 
     test("passes through attributes", () => {
@@ -193,5 +214,37 @@ describe("Field in a bilingual form", () => {
     test("the label has its own hook", () => {
         const { container } = render(FieldTestHost, { props: { label: "Email" } });
         expect(container.querySelector("label.field-label")?.textContent).toBe("Email");
+    });
+
+    test('as="fieldset": a fieldset named by its legend, described as a whole, not per control', () => {
+        const { container } = render(FieldTestHost, {
+            props: {
+                label: "Date of birth",
+                description: "For example, 27 3 2007",
+                error: "Enter a date",
+                as: "fieldset",
+            },
+        });
+        const group = screen.getByRole("group", { name: "Date of birth" });
+        expect(group.localName).toBe("fieldset");
+        expect(group.classList.contains("field")).toBe(true);
+        expect(container.querySelector("legend.field-label")).not.toBeNull();
+        expect(container.querySelector("label")).toBeNull();
+        const ids = group.getAttribute("aria-describedby")!.split(" ");
+        expect(ids.map((id) => document.getElementById(id)?.className)).toEqual([
+            "field-description",
+            "field-error",
+        ]);
+        expect(container.querySelector("input")!.hasAttribute("aria-describedby")).toBe(false);
+    });
+
+    test("the default root is a div with a label for the control, and no aria-describedby of its own", () => {
+        const { container } = render(FieldTestHost, {
+            props: { label: "Name", description: "Full name" },
+        });
+        const root = container.querySelector(".field")!;
+        expect(root.localName).toBe("div");
+        expect(root.hasAttribute("aria-describedby")).toBe(false);
+        expect(screen.getByLabelText("Name").getAttribute("aria-describedby")).toBeTruthy();
     });
 });

@@ -1581,7 +1581,7 @@
     }
 
     /* Error message — inline form-validation message. */
-    :where(.error-message) {
+    :where(.error-message, .field-error, .record-editor-error) {
         color: var(--lily-error-text);
         font-weight: 600;
     }
@@ -1630,12 +1630,12 @@
         font-weight: 600;
     }
     /* Label — bold and dark; consumers can override per-form. */
-    :where(.label) {
+    :where(.label, .field-label, .record-editor-label) {
         font-weight: 600;
         color: var(--lily-text);
     }
     /* Hint — small muted helptext under the input. */
-    :where(.hint) {
+    :where(.hint, .field-description, .record-editor-hint) {
         color: var(--lily-text-muted);
         font-size: 0.875rem;
     }
@@ -3389,7 +3389,7 @@
     }
     /* Screen-reader-only — visually hidden but available to AT. The
        classic clip-rect pattern (works in every screen reader). */
-    :where(.screen-reader-span, .middle-truncation-full, .field-error-prefix) {
+    :where(.screen-reader-span, .middle-truncation-full, .field-error-prefix, .record-editor-error-prefix) {
         position: absolute;
         width: 1px;
         height: 1px;

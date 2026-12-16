@@ -75,5 +75,11 @@
   "angular prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
   "blazor prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
   "angular prop timeout-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
-  "blazor prop timeout-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow."
+  "blazor prop timeout-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop field.requiredText": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop field.requiredText": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop field.optionalText": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop field.optionalText": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop field.as": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop field.as": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow."
 }

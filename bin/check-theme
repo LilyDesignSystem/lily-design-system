@@ -156,7 +156,7 @@ HELPER_PREFIXES = (
     "share-picker", "date-time-picker", "search-picker", "link-picker", "menu-picker", "settings-picker",
     # Helper packages that own class hooks of their own (their class names start with the package name).
     "data-grid", "calendar-view", "kanban-board", "gantt-chart", "filter",
-    "color-picker", "markdown-editor", "org-editor",
+    "color-picker", "markdown-editor", "org-editor", "record-editor",
 )
 
 # The token names every theme must declare. Pinned (not recomputed) so a
