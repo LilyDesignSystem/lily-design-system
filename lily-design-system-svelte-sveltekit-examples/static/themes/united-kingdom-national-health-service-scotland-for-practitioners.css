@@ -848,9 +848,10 @@
         align-items: center;
         justify-content: center;
         gap: 0.25rem; /* icon + short label */
-        min-height: 1.75rem; /* WCAG 2.5.8 (24px) cleared by 4px */
-        padding: 0.125rem 0.5rem;
+        min-height: var(--lily-button-min-height, 1.75rem); /* WCAG 2.5.8 (24px) cleared by 4px */
+        padding: var(--lily-button-padding-block, 0.125rem) var(--lily-button-padding-inline, 0.5rem);
         font: inherit;
+        font-size: var(--lily-button-font-size, 1em);
         font-family: var(--lily-font-body);
         font-weight: 600;
         line-height: 1.2;

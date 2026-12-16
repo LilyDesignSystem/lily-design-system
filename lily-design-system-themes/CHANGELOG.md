@@ -7,6 +7,10 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added (the Roadmaps audit, 2026-12-16):** button density variables, `--lily-button-min-height`, `--lily-button-padding-block`, `--lily-button-padding-inline` and `--lily-button-font-size`, read by the shared button rule with each theme's own value as the fallback (`bin/check-theme` rule 27).
+- **Fixed:** `MenuGroup`'s heading showed twice: the themes style `.menu-group-heading` and draw `::before` only for a group without it.
+- **Fixed:** a hover that skips `:disabled` skips `[aria-disabled="true"]` too, so a focusable disabled button keeps its colour (rule 26).
+- **Added:** `.field-label`, `.field-description`, `.field-error` and the record editor's label, hint, error and error prefix are styled with `.label`, `.hint` and `.error-message`.
 - **Added:** every theme hides `.field-error-prefix` visually, as it does `.screen-reader-span`: `Field`'s error prefix is read, not shown (P86-T10).
 
 ## 0.13.0 — 2026-12-14

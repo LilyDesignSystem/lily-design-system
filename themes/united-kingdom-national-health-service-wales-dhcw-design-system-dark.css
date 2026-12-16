@@ -784,9 +784,10 @@
            700 weight. The 44px is WCAG 2.5.5 AAA target size, and on a
            patient-facing surface it is the binding constraint — this is a
            control someone taps one-handed on a phone at a bus stop. */
-        min-height: 2.75rem;
-        padding: 0.75rem 1rem;
+        min-height: var(--lily-button-min-height, 2.75rem);
+        padding: var(--lily-button-padding-block, 0.75rem) var(--lily-button-padding-inline, 1rem);
         font: inherit;
+        font-size: var(--lily-button-font-size, 1em);
         font-family: var(--lily-font-body);
         font-weight: 700;
         line-height: 1.25;

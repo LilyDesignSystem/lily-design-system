@@ -124,6 +124,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      the menu-group rule and the progress and meter colours this way,
      and the browser painted its own defaults.
 
+ 27. Button density variables (the Roadmaps audit, 2026-12-16). The shared
+     button rule reads --lily-button-min-height, --lily-button-padding-block,
+     --lily-button-padding-inline and --lily-button-font-size, each with the
+     theme's own value as the fallback, so a page or a scope sets a denser or
+     roomier button without forking the theme.
+
  26. A hover that skips :disabled skips [aria-disabled="true"] too (the
      Roadmaps audit, 2026-12-16). A focusable disabled button (Button
      disabledFocusable) is not :disabled, so a hover rule guarded only by
@@ -972,6 +978,12 @@ def main() -> int:
         # 21. hover only where a pointer can hover (tasks.md P76-T3)
         for sel in bare_hover_rules(css):
             errors.append(f"{base}: `{sel}` styles :hover outside @media (hover: hover), so it sticks after a tap")
+
+        # 27. button density variables, consumed with the theme's value as the fallback
+        for variable in ("--lily-button-min-height", "--lily-button-padding-block",
+                         "--lily-button-padding-inline", "--lily-button-font-size"):
+            if not re.search(rf"var\(\s*{re.escape(variable)}\s*,", css):
+                errors.append(f"{base}: the button rule does not read {variable} with a fallback (rule 27)")
 
         # 26. a hover that skips :disabled skips [aria-disabled="true"] too
         for m in re.finditer(r"([^{};]*)\{", css):

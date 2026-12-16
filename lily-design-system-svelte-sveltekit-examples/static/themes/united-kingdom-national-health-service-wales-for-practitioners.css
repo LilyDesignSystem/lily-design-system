@@ -1130,9 +1130,10 @@
         align-items: center;
         justify-content: center;
         gap: 0.25rem; /* leave room for an icon + label */
-        min-height: 2rem;
-        padding: 0.25rem 0.5rem;
+        min-height: var(--lily-button-min-height, 2rem);
+        padding: var(--lily-button-padding-block, 0.25rem) var(--lily-button-padding-inline, 0.5rem);
         font: inherit;
+        font-size: var(--lily-button-font-size, 1em);
         font-family: var(--lily-font-body);
         /* DHCW `nhsw-button-base` sets 700. The weight is adopted; the
            44px min-height and 12px/16px padding around it are NOT, because

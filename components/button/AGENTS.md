@@ -56,6 +56,18 @@ variables; set one on a button or a containing scope without replacing the compo
 | `--lily-button-color`         | `var(--lily-on-brand)`  |
 | `--lily-button-border-radius` | `var(--lily-radius-md)` |
 
+Density (the Roadmaps audit, 2026-12-16): the shared button rule also reads these, unset by default, with each theme's own
+value as the fallback (2.5rem and 0.5rem 1rem in most themes), so a page, a form or a toolbar can set denser or roomier
+buttons; `bin/check-theme` rule 27 keeps them. Keep `--lily-button-min-height` at 2.75rem or more under a coarse pointer
+(WCAG 2.5.5).
+
+| Variable                       | Fallback               |
+| ------------------------------ | ---------------------- |
+| `--lily-button-min-height`     | the theme's min-height |
+| `--lily-button-padding-block`  | the theme's padding    |
+| `--lily-button-padding-inline` | the theme's padding    |
+| `--lily-button-font-size`      | `1em`                  |
+
 ## Acceptance Criteria
 
 - [ ] Renders <button> element with class="button"
