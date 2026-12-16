@@ -2,6 +2,12 @@
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/); the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.3.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-html-link-picker/` since 0.2.0; see the monorepo history for this directory.
+
 ## 0.2.0 — 2026-10-16
 
 - Added `open` (property and attribute), `disabled` (property and attribute), an `openchange` event and an `onOpenChange` property, ported from the Svelte package's `open`, `onOpenChange` and `disabled` (spec "Open state and disabled"). `openchange` (detail: the new state) fires once for each change, from the user or from `open`, and not for an initial `open` attribute; opening from outside does not move focus; `disabled` disables the button and closes an open popup.

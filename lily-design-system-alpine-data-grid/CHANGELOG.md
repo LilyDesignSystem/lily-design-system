@@ -15,4 +15,6 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.1.0 — 2026-12-16
+
 - Fixed: a quotation mark in a sheet name made the `.xlsx` workbook malformed (P65-T17).

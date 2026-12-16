@@ -4,6 +4,12 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.2.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-nunjucks-listbox-behavior/` since 0.1.0; see the monorepo history for this directory.
+
 ## 0.1.0 — 2026-09-21
 
 Initial release. `@lilydesignsystem/nunjucks-listbox-behavior` ships

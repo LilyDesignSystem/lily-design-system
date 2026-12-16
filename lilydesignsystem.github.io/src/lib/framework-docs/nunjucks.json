@@ -4,8 +4,8 @@
  "language": "njk",
  "package": "@lilydesignsystem/nunjucks-headless",
  "identifiersPackage": "@lilydesignsystem/nunjucks-headless-identifiers",
- "version": "0.14.0",
- "identifiersVersion": "0.3.0",
+ "version": "0.15.0",
+ "identifiersVersion": "0.4.0",
  "supports": "nunjucks >=3.0.0",
  "registry": "npm",
  "components": {

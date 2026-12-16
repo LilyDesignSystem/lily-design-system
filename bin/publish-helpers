@@ -73,7 +73,7 @@ only_matches() { [ -z "$ONLY" ] || [ "$(basename "$1")" = "$ONLY" ]; }
 # bin/list-helper-packages but are not yet published, so they are refused too.
 if [ "$prev" = "--only" ]; then echo "--only needs a helper package directory" >&2; exit 2; fi
 if [ -n "$ONLY" ]; then
-  known="$(for fw in svelte react solid vue html web-components nunjucks angular blazor; do "$ROOT/bin/list-helper-packages" "$fw"; done
+  known="$(for fw in svelte react solid vue html web-components nunjucks alpine angular blazor; do "$ROOT/bin/list-helper-packages" "$fw"; done
     printf '%s\n' lily-design-system-pattern-testers lily-design-system-locale-translations)"
   if ! printf '%s\n' "$known" | grep -qx -- "$ONLY"; then
     echo "--only $ONLY names no package bin/publish-helpers publishes (bin/list-helper-packages <framework> lists them)" >&2
@@ -176,7 +176,7 @@ if [ -z "$NUGET_ONLY" ]; then
   # install and publish it in place (its `prepublishOnly` runs its own
   # build). --only names the package directory itself.
   # lily-design-system-locale-translations belongs to no framework (the label packs, one npm package for every catalog).
-  for d in $(for fw in svelte react solid vue html web-components nunjucks; do "$ROOT/bin/list-helper-packages" "$fw"; done) lily-design-system-pattern-testers lily-design-system-locale-translations lily-design-system-angular-locale-translations; do
+  for d in $(for fw in svelte react solid vue html web-components nunjucks alpine; do "$ROOT/bin/list-helper-packages" "$fw"; done) lily-design-system-pattern-testers lily-design-system-locale-translations lily-design-system-angular-locale-translations; do
     d="$ROOT/$d"
     [ -f "$d/package.json" ] || continue
     only_matches "$d" || continue

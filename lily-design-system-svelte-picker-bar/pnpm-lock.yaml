@@ -9,25 +9,25 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/svelte-link-picker':
-        specifier: ^0.2.2
+        specifier: '^0.2.2 || ^0.3.0'
         version: 0.2.2(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-locale-picker':
-        specifier: ^0.3.3 || ^0.4.0
+        specifier: '^0.3.3 || ^0.4.0 || ^0.5.0'
         version: 0.3.3(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-search-picker':
-        specifier: ^0.2.2
+        specifier: '^0.2.2 || ^0.3.0'
         version: 0.2.2(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-share-picker':
-        specifier: ^0.3.2
+        specifier: '^0.3.2 || ^0.4.0'
         version: 0.3.2(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-text-size-picker':
-        specifier: ^0.3.2 || ^0.4.0
+        specifier: '^0.3.2 || ^0.4.0 || ^0.5.0'
         version: 0.3.2(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-theme-picker':
-        specifier: ^0.6.0
+        specifier: '^0.6.0 || ^0.7.0'
         version: 0.6.0(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
       '@lilydesignsystem/svelte-time-zone-picker':
-        specifier: ^0.2.2 || ^0.3.0
+        specifier: '^0.2.2 || ^0.3.0 || ^0.4.0'
         version: 0.2.2(@lilydesignsystem/svelte-headless@0.15.0(svelte@5.60.2))(svelte@5.60.2)
     devDependencies:
       '@lilydesignsystem/svelte-headless':

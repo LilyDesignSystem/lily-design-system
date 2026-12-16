@@ -3,6 +3,12 @@
 All notable changes to this helper are documented in this file. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.2.0 — 2026-12-16
+
+- Released to NuGet with the changes made in `lily-design-system-blazor-settings-picker/` since 0.1.1; see the monorepo history for this directory.
+
 ## 0.1.1 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.

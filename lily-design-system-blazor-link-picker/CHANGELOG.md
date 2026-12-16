@@ -2,6 +2,12 @@
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/); the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.3.0 — 2026-12-16
+
+- Released to NuGet with the changes made in `lily-design-system-blazor-link-picker/` since 0.2.1; see the monorepo history for this directory.
+
 ## 0.2.1 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.

@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-16
+
 - **Added (the Roadmaps audit, 2026-12-16):** `CharacterCounter` `threshold` (silent below it, `data-below-threshold`) and `format` (your words, given the `measureText` shape); an unchanged count starts no timer.
 - **Changed (the Roadmaps audit, 2026-12-16):** `Field` adds no `" *"` to a required label; pass `requiredText` ("(required)") or `optionalText` ("(optional)"), your own words read with the label, in `field-required` and `field-optional` spans. `data-required` is still set.
 - **Added:** `Field` `as="fieldset"`: a `<fieldset>` with a `<legend>` for a group of controls, described as a whole.

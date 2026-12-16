@@ -78,7 +78,7 @@ pnpm add @lilydesignsystem/svelte-theme-picker
 </script>
 ```
 
-Every package's `peerDependencies` requires `svelte` `^5.29.0.0`; most also
+Every package's `peerDependencies` requires `svelte` `^5.29.0`; most also
 list `@lilydesignsystem/svelte-headless` (`>=0.4.0 <1.0.0`) as a peer dependency, so install it
 once. `picker-bar`, `gantt-chart` and `calendar` also depend on sibling helper packages.
 

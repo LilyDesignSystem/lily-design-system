@@ -4,6 +4,12 @@ All notable changes to `@lilydesignsystem/web-components-share-picker` are
 documented here. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and this package uses [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.4.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-web-components-share-picker/` since 0.3.3; see the monorepo history for this directory.
+
 ## 0.3.3 — 2026-11-06
 
 - Depends on `web-components-headless` ^0.9.0.

@@ -4,8 +4,8 @@
  "language": "ts",
  "package": "@lilydesignsystem/web-components-headless",
  "identifiersPackage": "@lilydesignsystem/web-components-headless-identifiers",
- "version": "0.18.0",
- "identifiersVersion": "0.6.0",
+ "version": "0.19.0",
+ "identifiersVersion": "0.7.0",
  "supports": "",
  "registry": "npm",
  "components": {

@@ -4,8 +4,8 @@
  "language": "razor",
  "package": "LilyDesignSystem.Blazor.Headless",
  "identifiersPackage": "LilyDesignSystem.Blazor.Headless.Identifiers",
- "version": "0.14.0",
- "identifiersVersion": "0.2.1",
+ "version": "0.15.0",
+ "identifiersVersion": "0.3.0",
  "supports": ".NET 11.0",
  "registry": "nuget",
  "components": {

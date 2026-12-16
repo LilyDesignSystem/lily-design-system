@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+## 0.13.0 — 2026-12-16
+
 - **Added (the Roadmaps audit, 2026-12-16):** an inverse header through `--lily-header-background`, `--lily-header-color` and `--lily-header-link-color` (a new shared "Header colours" section).
 - **Changed:** the phase banner is neutral, no longer drawn as a warning.
 - **Added (the Roadmaps audit, 2026-12-16):** button density variables, `--lily-button-min-height`, `--lily-button-padding-block`, `--lily-button-padding-inline` and `--lily-button-font-size`, read by the shared button rule with each theme's own value as the fallback (`bin/check-theme` rule 27).
@@ -14,8 +16,6 @@ anything that can change how an existing page lays out. The monorepo's root
 - **Fixed:** a hover that skips `:disabled` skips `[aria-disabled="true"]` too, so a focusable disabled button keeps its colour (rule 26).
 - **Added:** `.field-label`, `.field-description`, `.field-error` and the record editor's label, hint, error and error prefix are styled with `.label`, `.hint` and `.error-message`.
 - **Added:** every theme hides `.field-error-prefix` visually, as it does `.screen-reader-span`: `Field`'s error prefix is read, not shown (P86-T10).
-
-## 0.13.0 — 2026-12-14
 
 - **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system.css`, "NHS Wales DHCW Light": the DHCW Design System (dhcw-design-system 1.8.0) token for token, with warning #FFEB3B on #FFF9C4, focus text #212B32, info #004281, primary hover #32598A, and Roboto. DHCW's placeholder dark palette is not adopted.
 - **Added:** `united-kingdom-national-health-service-wales-dhcw-design-system-dark.css`, "NHS Wales DHCW Dark": the dark theme of DHCW's roadmaps app (commit 2ced396), which DHCW built from its own colours because the design system has none. Page #0E1B2F, cards #13233C, text #F0F4F5, links #8AB8E6, the tag palette inverted, the same yellow focus. The primary is #4970A3, DHCW's #32598A lightened so a filled control is 3:1 on the page. 67 themes.

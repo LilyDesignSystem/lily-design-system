@@ -64,12 +64,12 @@ const headless = new Set(
     `svelte-headless svelte-headless-identifiers react-headless react-headless-identifiers vue-headless vue-headless-identifiers
     html-headless html-headless-identifiers nunjucks-headless nunjucks-headless-identifiers web-components-headless
     web-components-headless-identifiers alpine-headless alpine-headless-identifiers solid-headless solid-headless-identifiers
-    angular-headless angular-headless-identifiers`
+    angular-headless angular-headless-identifiers themes`
         .split(/\s+/)
         .map((s) => `lily-design-system-${s}`),
 );
 const helpers = new Set(
-    ["svelte", "react", "solid", "vue", "angular", "html", "web-components", "nunjucks"]
+    ["svelte", "react", "solid", "vue", "angular", "html", "web-components", "nunjucks", "alpine"]
         .flatMap((fw) => sh(path.join(top, "bin/list-helper-packages"), [fw]).split(/\s+/))
         .filter(Boolean)
         .concat(["lily-design-system-pattern-testers", "lily-design-system-locale-translations"]),
@@ -104,7 +104,11 @@ const onNpm = (p) => {
 // and no publish script covers it yet; the record gives no other reason. It is listed with that record and left out, so it
 // does not stop every other release, until its first release removes the record.
 const notYet = JSON.parse(
-    fs.readFileSync(path.join(top, "bin/check-package-metadata.changelog-allow.json"), "utf8"),
+    fs.readFileSync(
+        process.env.LILY_CHANGELOG_ALLOW ??
+            path.join(top, "bin/check-package-metadata.changelog-allow.json"),
+        "utf8",
+    ),
 );
 const held = chosen.filter((p) => notYet[p.dir]);
 const candidates = chosen.filter((p) => !notYet[p.dir]);

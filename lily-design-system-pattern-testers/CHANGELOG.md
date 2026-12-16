@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+## 0.2.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-pattern-testers/` since 0.1.0; see the monorepo history for this directory.
+
 ## 0.1.0 — unreleased
 
 - `splitter`, `tree-popup`, `mentions` and `cropper`.

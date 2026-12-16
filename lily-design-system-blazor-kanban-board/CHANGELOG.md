@@ -4,6 +4,12 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.9.0 — 2026-12-16
+
+- Released to NuGet with the changes made in `lily-design-system-blazor-kanban-board/` since 0.8.2; see the monorepo history for this directory.
+
 ## 0.8.2 — 2026-11-24
 
 - Targets .NET 11 (`net11.0`); the previous release targeted .NET 10.

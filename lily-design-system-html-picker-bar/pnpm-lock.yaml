@@ -12,22 +12,22 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/html-link-picker':
-        specifier: ^0.2.0
+        specifier: '^0.2.0 || ^0.3.0'
         version: 0.2.0
       '@lilydesignsystem/html-locale-picker':
         specifier: ^0.3.3 || ^0.4.0
         version: 0.3.3
       '@lilydesignsystem/html-search-picker':
-        specifier: ^0.2.0
+        specifier: '^0.2.0 || ^0.3.0'
         version: 0.2.0
       '@lilydesignsystem/html-share-picker':
-        specifier: ^0.3.0
+        specifier: '^0.3.0 || ^0.4.0'
         version: 0.3.0
       '@lilydesignsystem/html-text-size-picker':
         specifier: ^0.3.2 || ^0.4.0
         version: 0.3.2
       '@lilydesignsystem/html-theme-picker':
-        specifier: ^0.6.0
+        specifier: '^0.6.0 || ^0.7.0'
         version: 0.6.0
       '@lilydesignsystem/html-time-zone-picker':
         specifier: ^0.1.2 || ^0.2.0

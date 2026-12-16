@@ -80,7 +80,7 @@ TAG_ARGS=""
 NPM_DIRS="svelte-headless svelte-headless-identifiers react-headless react-headless-identifiers vue-headless
   vue-headless-identifiers html-headless html-headless-identifiers nunjucks-headless nunjucks-headless-identifiers
   web-components-headless web-components-headless-identifiers alpine-headless alpine-headless-identifiers solid-headless
-  solid-headless-identifiers"
+  solid-headless-identifiers themes"
 ANGULAR_DIRS="angular-headless angular-headless-identifiers"
 NUGET_DIRS="blazor-headless blazor-headless-identifiers maui"
 if [ "$prev" = "--only" ]; then echo "--only needs a package directory" >&2; exit 2; fi
@@ -120,6 +120,8 @@ fi
 # fix as bin/publish-helpers).
 ensure_installed() {
   pkg="$1"
+  # The themes package (added to this script 2026-12-16) has no dependencies and no lockfile: its build only copies files.
+  [ -f "$pkg/pnpm-lock.yaml" ] || return 0
   if [ ! -d "$pkg/node_modules" ]; then
     echo "--> installing $(basename "$pkg") devDependencies (frozen lockfile)"
     ( cd "$pkg" && pnpm install --frozen-lockfile )

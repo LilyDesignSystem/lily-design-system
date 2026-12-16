@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.9.0 — 2026-12-16
+
 - **Fixed (the Roadmaps audit, 2026-12-16):** a plural message with several numbers ("{matches} of {total}") is chosen by the argument its spec marks with `#` (`searchAnnouncement`, `filterAnnouncement`, `pageStatus`, `pageAnnouncement`, `overLimit`), not always `other`; counts, pages and totals are written with `Intl.NumberFormat` for the pack's locale; `unknownPlaceholders` checks each plural branch.
 
 ## 0.8.0 — 2026-12-10

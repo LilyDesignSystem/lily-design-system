@@ -28,12 +28,12 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/web-components-link-picker": "^0.2.3",
+    "@lilydesignsystem/web-components-link-picker": "^0.2.3 || ^0.3.0",
     "@lilydesignsystem/web-components-locale-picker": "^0.3.4 || ^0.4.0",
-    "@lilydesignsystem/web-components-search-picker": "^0.2.3",
-    "@lilydesignsystem/web-components-share-picker": "^0.3.3",
+    "@lilydesignsystem/web-components-search-picker": "^0.2.3 || ^0.3.0",
+    "@lilydesignsystem/web-components-share-picker": "^0.3.3 || ^0.4.0",
     "@lilydesignsystem/web-components-text-size-picker": "^0.3.3 || ^0.4.0",
-    "@lilydesignsystem/web-components-theme-picker": "^0.6.0",
+    "@lilydesignsystem/web-components-theme-picker": "^0.6.0 || ^0.7.0",
     "@lilydesignsystem/web-components-time-zone-picker": "^0.1.3 || ^0.2.0"
   },
   "devDependencies": {

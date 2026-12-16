@@ -12,3 +12,9 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Unreleased
+
+## 0.1.0 — 2026-12-16
+
+- First release on npm.

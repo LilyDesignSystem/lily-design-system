@@ -3,6 +3,12 @@
 All notable changes to this helper are documented in this file. The format is loosely based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.2.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-angular-settings-picker/` since 0.1.3; see the monorepo history for this directory.
+
 ## 0.1.3 — 2026-11-06
 
 - Depends on `angular-headless` ^0.9.0.

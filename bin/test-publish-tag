@@ -42,11 +42,11 @@ only_exit() { # script, arguments...
   echo "$?"
 }
 for script in publish-helpers publish-headless; do
-  check "$script refuses --only naming no package" "2" "$(only_exit "$script" --only lily-design-system-themes)"
+  check "$script refuses --only naming no package" "2" "$(only_exit "$script" --only lily-design-system-nope)"
   check "$script refuses --only with no value" "2" "$(only_exit "$script" --only)"
 done
-check "publish-helpers refuses an Alpine helper, which it does not publish" "2" \
-  "$(only_exit publish-helpers --only lily-design-system-alpine-data-grid)"
+check "publish-helpers refuses the themes, which publish-headless publishes" "2" \
+  "$(only_exit publish-helpers --only lily-design-system-themes)"
 check "publish-headless refuses an npm --only with --nuget-only" "2" \
   "$(only_exit publish-headless --nuget-only --only lily-design-system-svelte-headless)"
 check "publish-headless refuses a NuGet --only with --npm-only" "2" \

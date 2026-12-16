@@ -3,6 +3,12 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.4.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-alpine-headless-identifiers/` since 0.3.0; see the monorepo history for this directory.
+
 ## 0.3.0 — 2026-11-23
 
 - **Added:** `validateNationalIdentifier` and the per-identifier check-digit validators (documented algorithms only), returning `{ valid }` or `{ valid: false, reason }`; a non-string is a `TypeError`. Pickers: none.

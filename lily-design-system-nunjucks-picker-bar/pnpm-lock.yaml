@@ -12,22 +12,22 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/nunjucks-link-picker':
-        specifier: ^0.2.0
+        specifier: '^0.2.0 || ^0.3.0'
         version: 0.2.0
       '@lilydesignsystem/nunjucks-locale-picker':
         specifier: ^0.3.1 || ^0.4.0
         version: 0.3.1
       '@lilydesignsystem/nunjucks-search-picker':
-        specifier: ^0.2.0
+        specifier: '^0.2.0 || ^0.3.0'
         version: 0.2.0
       '@lilydesignsystem/nunjucks-share-picker':
-        specifier: ^0.3.0
+        specifier: '^0.3.0 || ^0.4.0'
         version: 0.3.0
       '@lilydesignsystem/nunjucks-text-size-picker':
         specifier: ^0.3.0 || ^0.4.0
         version: 0.3.0
       '@lilydesignsystem/nunjucks-theme-picker':
-        specifier: ^0.6.0
+        specifier: '^0.6.0 || ^0.7.0'
         version: 0.6.0
       '@lilydesignsystem/nunjucks-time-zone-picker':
         specifier: ^0.1.0 || ^0.2.0

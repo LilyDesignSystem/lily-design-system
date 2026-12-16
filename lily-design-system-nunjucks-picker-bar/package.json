@@ -29,12 +29,12 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/nunjucks-link-picker": "^0.2.0",
+    "@lilydesignsystem/nunjucks-link-picker": "^0.2.0 || ^0.3.0",
     "@lilydesignsystem/nunjucks-locale-picker": "^0.3.1 || ^0.4.0",
-    "@lilydesignsystem/nunjucks-search-picker": "^0.2.0",
-    "@lilydesignsystem/nunjucks-share-picker": "^0.3.0",
+    "@lilydesignsystem/nunjucks-search-picker": "^0.2.0 || ^0.3.0",
+    "@lilydesignsystem/nunjucks-share-picker": "^0.3.0 || ^0.4.0",
     "@lilydesignsystem/nunjucks-text-size-picker": "^0.3.0 || ^0.4.0",
-    "@lilydesignsystem/nunjucks-theme-picker": "^0.6.0",
+    "@lilydesignsystem/nunjucks-theme-picker": "^0.6.0 || ^0.7.0",
     "@lilydesignsystem/nunjucks-time-zone-picker": "^0.1.0 || ^0.2.0"
   },
   "devDependencies": {

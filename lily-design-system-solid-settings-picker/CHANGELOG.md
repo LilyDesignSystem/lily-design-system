@@ -3,6 +3,12 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.2.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-solid-settings-picker/` since 0.1.0; see the monorepo history for this directory.
+
 ## 0.1.0 — unreleased
 
 - First release, for Solid 2.0 (`solid-js` and `@solidjs/web` ^2.0.0 as peers): settings picker: an icon button (a cog icon) opening a dropdown of whatever the app provides. Headless, SSR-safe, no CSS.

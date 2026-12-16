@@ -15,8 +15,16 @@ check "each package names the script that publishes it" "publish-headless publis
   "$("$ROOT/bin/release" --plan --assume-new \
     --only lily-design-system-svelte-picker-bar,lily-design-system-svelte-theme-picker,lily-design-system-svelte-headless 2>&1 |
     sed -n 's/.*(\(publish-[a-z]*\)).*/\1/p' | tr '\n' ' ')"
+# No npm package is held since 2026-12-16, so the test holds one through a temporary allow list.
+held_allow="$(mktemp)"
+printf '{"lily-design-system-alpine-calendar": "held for this test"}\n' > "$held_allow"
 check "a package recorded as not yet published is held, not released" "1" \
-  "$("$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | grep -c '^  held: @lilydesignsystem/alpine-calendar')"
+  "$(LILY_CHANGELOG_ALLOW="$held_allow" "$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | grep -c '^  held: @lilydesignsystem/alpine-calendar')"
+rm -f "$held_allow"
+check "an Alpine helper is released by publish-helpers" "publish-helpers" \
+  "$("$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | sed -n 's/.*(\(publish-[a-z]*\)).*/\1/p')"
+check "the themes are released by publish-headless" "publish-headless" \
+  "$("$ROOT/bin/release" --plan --assume-new --only lily-design-system-themes 2>&1 | sed -n 's/.*(\(publish-[a-z]*\)).*/\1/p')"
 check "--only naming no package is refused" "2" "$(code --plan --only lily-design-system-nope)"
 check "an unknown option is refused" "2" "$(code --plan --bogus)"
 check "--assume-new never publishes" "2" "$(code --publish --assume-new)"

@@ -2,6 +2,12 @@
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/); the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+## 0.3.0 — 2026-12-16
+
+- Released to npm `latest` with the changes made in `lily-design-system-vue-link-picker/` since 0.2.2; see the monorepo history for this directory.
+
 ## 0.2.2 — 2026-11-06
 
 - Depends on `vue-headless` ^0.8.0.
