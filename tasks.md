@@ -4800,8 +4800,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       browser test over every theme. The record editor
       in all 67: stacked fields, an error rail on `data-invalid`, fields that shrink, wrapping actions, the dialog centred or
       docked by `data-placement="side"`, a scrolling body and a 24px close; browser test over every theme at 320px and
-      docked. Still open: the header state contrast, the collapsible shift
-      (a consumer inline-flex summary; the themes' summary is block), forced-colours pressed.
+      docked. Forced colours checked
+      in all 67 (Chromium emulation): a pressed option is filled with SelectedItem, a focused one ringed and unfilled;
+      forced-colors-pressed.browser.ts, which fails when the pressed rule goes. Still open: the header state contrast,
+      the collapsible shift (a consumer inline-flex summary; the themes' summary is block).
 - [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
       button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);
       `Tooltip` takes only `triggerId` (an element or `{@attach}` trigger is P85-T10); `TextAreaInput` has no
