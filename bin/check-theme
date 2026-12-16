@@ -386,6 +386,17 @@ CONTRAST_PAIRS = [
     # The link colour, on the page and on the card surface (P42-T4).
     ("--lily-link", "--color-base-100"),
     ("--lily-link", "--color-base-200"),
+    # The link's other states, which a theme can colour apart from the rest state (the Roadmaps DHCW tracker,
+    # tasks.md P87-T15): hover, pressed and visited, on the page.
+    ("--lily-link-hover", "--color-base-100"),
+    ("--lily-link-active", "--color-base-100"),
+    ("--lily-link-visited", "--color-base-100"),
+]
+# Pairs a theme has only when it defines the first token, judged as text like the pairs above: a focused link drawn as
+# text on a filled block (NHS Wales and DHCW: --lily-focus-text on the --lily-focus-ring fill). The focus rule wins over
+# hover, pressed and visited, so this pair is every focused state's (the Roadmaps DHCW tracker, tasks.md P87-T15).
+OPTIONAL_PAIRS = [
+    ("--lily-focus-text", "--lily-focus-ring"),
 ]
 AAA, AA = 7.0, 4.5
 
@@ -598,6 +609,23 @@ def contrast_report() -> int:
                 name, best = max(options, key=lambda o: o[1])
                 suggestion = f"; {fg} {name} would give {best:.2f}:1" if best >= AA else "; neither black nor white reaches 4.5:1"
             lines.append(f"  {mark} {ratio:5.2f}:1  {fg} on {bg}{note}{suggestion}")
+        for fg, bg in OPTIONAL_PAIRS:
+            if fg not in tokens:
+                continue
+            c_fg, c_bg = parse_color(tokens.get(fg, ""), tokens), parse_color(tokens.get(bg, ""), tokens)
+            if c_fg is None or c_bg is None:
+                unparsed += 1
+                lines.append(f"  ?      {fg} on {bg}: colour not parsed")
+                continue
+            (l1, k1), (l2, k2) = luminance(c_fg), luminance(c_bg)
+            ratio = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+            if ratio >= AAA:
+                continue
+            below_aaa += 1
+            if ratio < AA:
+                below_aa += 1
+            note = " (outside sRGB, clipped: approximate)" if k1 or k2 else ""
+            lines.append(f"  {'AA  ' if ratio >= AA else 'FAIL'} {ratio:5.2f}:1  {fg} on {bg}{note}")
         for fg, bg in FOCUS_PAIRS:
             c_fg, c_bg = parse_color(tokens.get(fg, ""), tokens), parse_color(tokens.get(bg, ""), tokens)
             if c_fg is None or c_bg is None:

@@ -61,7 +61,9 @@ fails when a pair in the `light` or `dark` theme, muted text (`--lily-text-muted
 4.5:1 (WCAG 1.4.3), its focus ring, field border
 (`--lily-border-strong`) or value-bearing fill (`--color-primary` on a base surface) is below 3:1 (WCAG 1.4.11), or a colour
 cannot be parsed. Draw a control's boundary with `--lily-border-strong`, never `--lily-border`, which is for dividers. Light and dark must pass; every other theme is the user's choice, so its failures are reported, never gated.
-`--suggest` prints the black or white text that would fix a pair. AAA (7:1) is reported, not gated.
+`--suggest` prints the black or white text that would fix a pair. AAA (7:1) is reported, not gated. The link pairs cover
+every state a theme can colour (rest, hover, pressed, visited) and, where a theme draws a focused link as text on a fill
+(`--lily-focus-text` on `--lily-focus-ring`), that pair too, since the focus rule wins over the others.
 
 ### Invalid state
 

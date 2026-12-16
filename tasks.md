@@ -4784,7 +4784,7 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       top one is left alone; the record editor's dialog joins through a global sync (2026-12-16, top-modal-tab.browser.ts,
       failed in WebKit before). Still open: the opener after a Safari click (a document listener would break "unused means free"; find another way), the stack's
       `inert` (P85-T22).
-- [ ] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
+- [x] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
       `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
       the `position-area` block, so an anchored menu can open in the middle of the viewport); `record-editor` has rules
       for only its label, hint, error and error prefix, none for the form, fields, actions or `record-editor-dialog` (centre
@@ -4802,8 +4802,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       docked by `data-placement="side"`, a scrolling body and a 24px close; browser test over every theme at 320px and
       docked. Forced colours checked
       in all 67 (Chromium emulation): a pressed option is filled with SelectedItem, a focused one ringed and unfilled;
-      forced-colors-pressed.browser.ts, which fails when the pressed rule goes. Still open: the header state contrast,
-      the collapsible shift (a consumer inline-flex summary; the themes' summary is block).
+      forced-colors-pressed.browser.ts, which fails when the pressed rule goes. `--contrast` checks the link's hover,
+      pressed and visited colours and a focused link's text on its focus fill (all pass; a 1:1 fill fails). Done
+      2026-12-16. The collapsible shift was the consumer's inline-flex summary, not a theme rule: the themes' summary is
+      block.
 - [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
       button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);
       `Tooltip` takes only `triggerId` (an element or `{@attach}` trigger is P85-T10); `TextAreaInput` has no
