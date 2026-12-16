@@ -826,6 +826,28 @@ Findings: [spec/lessons/roadmaps-integration](spec/lessons/roadmaps-integration/
 
 Status (2026-12-15): assessed; in progress.
 
+## Phase 88 — Lessons from TanStack Table (2026-12-16)
+
+TanStack Table v9 is a headless table state engine with ten framework adapters: it hands over state and row models and no
+markup, so every ARIA attribute is the consumer's. Lily's `data-grid` hands over the markup, keyboard and announcements,
+and already has most of TanStack's state (bindable sort, filter, order and page, each with a change callback). The work,
+in order:
+
+- **A server-side mode** for `data-grid`, Svelte first: a flag that stops the grid processing rows itself, and a
+  `totalRows`; the consumer fetches. Takes server-side sort, filter and pagination off the non-goals.
+- **Skills inside each package**, versioned with it and tested against the catalog.
+- **A recipe** for TanStack Table state rendered with Lily's `DataTable` parts.
+- **Facets** in the shared pipeline, and a client or server guide.
+- **Resizing measured** before any change.
+
+Kept a non-goal: grouping, aggregation and expanding (the treegrid pattern; requirements recorded). Declined: cell
+spanning, cell range selection, the worker row model, fuzzy ranking, a feature registry and devtools.
+
+Findings: [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md). Tasks:
+[tasks.md](tasks.md#phase-88--lessons-from-tanstack-table-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

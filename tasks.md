@@ -4797,3 +4797,36 @@ Release:
       Started 2026-12-15: every Svelte package's `svelte` peer is `^5.29.0` (`$props.id()` needs 5.20, `TransferList`'s `{@attach}` 5.29). The helpers' `svelte-headless` range moves to `^1.0.0` at the RC.
 - [ ] P87-T12 `1.0.0-rc.1` of every Svelte package under `next`; at least one application on it for four weeks with no
       breaking change; then 1.0.0 to `latest`, with a migration guide from 0.18.
+
+## Phase 88 — Lessons from TanStack Table (2026-12-16)
+
+From [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md), in priority order. Nothing built yet. Svelte
+first, then the other nine data-grid catalogs.
+
+- [ ] **P88-T1 Server-side mode for `data-grid`.** A prop (name to settle with the P87-T5 naming pass, such as
+      `processing="server"`) that makes the grid stop filtering, sorting and paging `rows` itself while still emitting
+      `onSortChange`, `onThenByChange`, `onFilterChange` and the page change; `rows` is then the current page as
+      the server returned it, and `totalRows` sets `aria-rowcount` and the pager. `aria-busy` while the consumer says it is
+      loading. The pipeline skips its stages, so `data-grid-pipeline.ts` gains a test per stage. Verify: a test where a
+      sort click emits the change and leaves the row order alone; `aria-rowcount` equals `totalRows`; the pager reaches the
+      last page. Then remove server-side processing from the non-goals in the spec and `index.md`.
+- [ ] **P88-T2 Skills inside the packages.** Each Svelte package ships its `SKILL.md` in its npm `files`, versioned with
+      it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
+      package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists
+      the skill; the test fails on a wrong count.
+- [ ] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
+      for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
+      TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort.
+- [ ] **P88-T4 Facets.** A pure `columnFacets(rows, column, locale)` in the shared pipeline: unique values with counts,
+      sorted with `Intl.Collator`, and the minimum and maximum of number and date columns; the `filter` helper can build
+      its menus from it. Verify: tests with Welsh and Swedish collation and with empty values.
+- [ ] **P88-T5 Client or server guide.** In the data-grid docs: when to use client processing, virtualization, or
+      the server mode, with Lily's own render and scroll benchmark numbers.
+- [ ] **P88-T6 Measure column resizing** at 50 columns by 1,000 rows (every row drawn, and virtualized). Only if a drag
+      costs more than a frame, move widths to CSS variables on the root, as TanStack's performant example does.
+- [ ] **P88-T7 Grouping stays a non-goal; record why.** In the data-grid spec: a grouped or expandable grid is the APG
+      treegrid pattern (`aria-level`, `aria-expanded`, `aria-setsize`, `aria-posinset`, its own keyboard model), to
+      ship only with screen-reader sessions and an adopter asking.
+
+Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
+model, fuzzy ranking, a feature registry with gated types, devtools.
