@@ -76,7 +76,8 @@ if [ -d "$ROOT/lily-design-system-angular-headless-identifiers/dist" ]; then
 else
   echo "angular-identifiers: dist/ missing — run ng-packagr first" >&2; exit 1
 fi
-for p in theme-picker locale-picker text-size-picker motion-picker link-picker menu-picker settings-picker share-picker date-time-picker; do
+# record-editor and color-picker too: a clean install of each, as P85-T13 asked after svelte-record-editor first shipped.
+for p in theme-picker locale-picker text-size-picker motion-picker link-picker menu-picker settings-picker share-picker date-time-picker record-editor color-picker; do
   d="$ROOT/lily-design-system-svelte-$p"
   if [ -d "$d/dist" ]; then
     ( cd "$d" && npm pack --pack-destination "$S" ) > /dev/null
@@ -474,6 +475,10 @@ cat > src/App.svelte <<'EOF'
   import SettingsPicker from "@lilydesignsystem/svelte-settings-picker";
   import SharePicker from "@lilydesignsystem/svelte-share-picker";
   import DateTimePicker from "@lilydesignsystem/svelte-date-time-picker";
+  import { RecordEditor, createRecordDraft } from "@lilydesignsystem/svelte-record-editor";
+  import { ColorPicker } from "@lilydesignsystem/svelte-color-picker";
+  const draft = createRecordDraft([{ key: "title", kind: "text", label: "Title" }], { title: "Roadmap" });
+  const colourMessages = { picker: "Text colour", recent: "Recent colours", palette: "Colours", transparent: "Transparent", custom: "Custom colour", hex: "Hex", name: "Colour name", hue: "Hue", saturation: "Saturation", lightness: "Lightness", brightness: "Brightness", hsl: "HSL", hsb: "HSB", rgb: "RGB", cmyk: "CMYK", red: "Red", green: "Green", blue: "Blue", cyan: "Cyan", magenta: "Magenta", yellow: "Yellow", key: "Black", invalid: "Not a colour" };
   const dtLabels = {
     previousYear: "Previous year", previousMonth: "Previous month",
     previousWeek: "Previous week", previousDay: "Previous day",
@@ -493,6 +498,8 @@ cat > src/App.svelte <<'EOF'
 <SettingsPicker label="Settings" />
 <SharePicker label="Share" />
 <DateTimePicker label="Date" messages={dtLabels} />
+<RecordEditor {draft} label="Details" confirmLabel="Done" cancelLabel="Cancel" />
+<ColorPicker messages={colourMessages} value="#005eb8" />
 EOF
 cat > src/entry.js <<'EOF'
 import { render } from "svelte/server";
@@ -509,6 +516,8 @@ if (!body.includes('class="menu-picker')) throw new Error("svelte menu-picker re
 if (!body.includes('class="settings-picker')) throw new Error("svelte settings-picker render: " + body);
 if (!body.includes('class="share-picker')) throw new Error("svelte share-picker render: " + body);
 if (!body.includes('class="date-time-picker')) throw new Error("svelte date-time-picker render: " + body);
+if (!body.includes('class="record-editor') || !body.includes('value="Roadmap"')) throw new Error("svelte record-editor render: " + body);
+if (!body.includes('class="color-picker')) throw new Error("svelte color-picker render: " + body);
 console.log("svelte OK");
 EOF
 npx vite build > /dev/null 2>&1

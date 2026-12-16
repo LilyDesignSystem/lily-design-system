@@ -4616,9 +4616,13 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T21 Stay modal through an exit animation [52], with P85-T16: the caller finishes its exit transition before
       the modal is released; focus resolves against the updated DOM; reduced motion, an opener removed during the
       action, and a second click above an underlying action.
-- [ ] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
+- [x] P85-T13 The maintainer approved both on 2026-12-15 [8, 11]: publish `svelte-record-editor` through `publish.yml`
       and add a clean-install check; make `Badge` a live region only when asked (`live`), a breaking change in all ten
       catalogs.
+      Done 2026-12-16: `svelte-record-editor` 0.2.0 published through `publish.yml` (its trusted publisher needed
+      "npm publish", not only "stage publish"), and `svelte-color-picker` 0.2.0 too. `bin/smoke-packages` packs both and
+      server-renders a `RecordEditor` with a draft and a `ColorPicker` in the Svelte consumer build (fails when the draft's
+      value is not rendered). `Badge` `live` shipped as P85-T5; its stale "role=status" comments are corrected.
 
 ## Phase 86 — Svelte review (2026-12-15)
 

@@ -1,6 +1,6 @@
 // Badge component
 //
-// A <span role="status"> for a small piece of status/count/label content.
+// A <span> (a live region only with live) for a small piece of status/count/label content.
 //
 // Attributes:
 //   type — "default" | "info" | "success" | "warning" | "error", default

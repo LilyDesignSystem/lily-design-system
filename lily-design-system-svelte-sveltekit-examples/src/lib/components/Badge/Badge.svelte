@@ -2,7 +2,7 @@
     // Badge component
     //
     // A headless inline badge for displaying status indicators, counts, or
-    // short labels. Renders as a <span role="status"> with aria-label and
+    // short labels. Renders as a <span>, a live region only with live, and
     // data-type for consumer styling. Commonly used for notification counts,
     // "New" labels, status pills, and category tags.
     //

@@ -1,7 +1,7 @@
 // Badge component
 //
 // A headless inline badge for displaying status indicators, counts, or
-// short labels. Renders as a <span role="status"> with aria-label and
+// short labels. Renders as a <span>, a live region only with live, and
 // data-type for consumer styling. Commonly used for notification counts,
 // "New" labels, status pills, and category tags.
 //
@@ -44,7 +44,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
-//   - Use role="status" for dynamic badges; consumer can override role if static
+//   - Pass live for a badge whose changes must be announced; a static badge is no live region
 //   - data-type is for styling hooks, not semantics
 //   - Do not add icons or colors; consumer provides visual treatment
 //
