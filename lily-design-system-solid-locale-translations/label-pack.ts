@@ -301,19 +301,36 @@ export function choosePlural(
     return forms[`=${count}`] ?? forms[rules.select(count)] ?? forms.other;
 }
 
+// One NumberFormat and one PluralRules per locale, shared by every label built from any pack: a search announcement runs on
+// every keystroke, and building a formatter per call allocated one each time (the Roadmaps tracker, 2026-12-16).
+const numberFormats = new Map<string, Intl.NumberFormat>();
+const pluralRules = new Map<string, Intl.PluralRules>();
+function numberFormat(locale: string): Intl.NumberFormat {
+    let format = numberFormats.get(locale);
+    if (!format) numberFormats.set(locale, (format = new Intl.NumberFormat(locale)));
+    return format;
+}
+function pluralRulesFor(locale: string): Intl.PluralRules {
+    let rules = pluralRules.get(locale);
+    if (!rules) pluralRules.set(locale, (rules = new Intl.PluralRules(locale)));
+    return rules;
+}
+
 function build(
     template: LabelTemplate,
     params: string[],
-    locale?: string,
+    locale: string,
 ): (...args: unknown[]) => string {
     // A plural message (no "@" select, an object of CLDR forms) is chosen by the argument its spec marks with "#"
     // ("#matches"), else its `count` argument, else its only numeric one. Marking it matters where a message has several
     // numbers ("{matches} of {total}"): with no mark the form fell back to `other` (the Roadmaps audit, 2026-12-16).
     const plural =
         !params.some((p) => p.split("|").some((q) => q.startsWith("@"))) && isPluralForms(template);
-    const rules = plural ? new Intl.PluralRules(locale) : undefined;
+    const rules = plural ? pluralRulesFor(locale) : undefined;
     // Every pack names its locale, so the numbers are written in it.
-    const numbers = new Intl.NumberFormat(locale);
+    const numbers = numberFormat(locale);
+    // Each plural form is compiled once, the first time it is chosen.
+    const compiled = new Map<string, (...args: unknown[]) => string>();
     const marked = params.findIndex((p) => p.startsWith("#"));
     return (...args: unknown[]) => {
         if (plural && rules) {
@@ -327,7 +344,9 @@ function build(
                       : NaN;
             const forms = template as Record<string, string>;
             const chosenForm = Number.isFinite(n) ? choosePlural(forms, n, rules) : forms.other;
-            return build(chosenForm, params, locale)(...args);
+            let form = compiled.get(chosenForm);
+            if (!form) compiled.set(chosenForm, (form = build(chosenForm, params, locale)));
+            return form(...args);
         }
         const values: Record<string, string> = {};
         let chosen: string | undefined = typeof template === "string" ? template : undefined;

@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Changed:** a label built from a pack shares one `Intl.NumberFormat` and one `Intl.PluralRules` per locale, and compiles each plural form once, instead of making a formatter on every call (the Roadmaps tracker, 2026-12-16).
+
 ## 0.9.0 — 2026-12-16
 
 - **Fixed (the Roadmaps audit, 2026-12-16):** a plural message with several numbers ("{matches} of {total}") is chosen by the argument its spec marks with `#` (`searchAnnouncement`, `filterAnnouncement`, `pageStatus`, `pageAnnouncement`, `overLimit`), not always `other`; counts, pages and totals are written with `Intl.NumberFormat` for the pack's locale; `unknownPlaceholders` checks each plural branch.

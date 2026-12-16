@@ -185,6 +185,54 @@ describe("labelsFor with plural forms", () => {
     });
 });
 
+describe("label-pack formatters are shared (the Roadmaps tracker, 2026-12-16)", () => {
+    it("repeated plural calls construct no new NumberFormat, in Welsh's six forms and after a change of locale", () => {
+        const Real = Intl.NumberFormat;
+        let made = 0;
+        const counting = function (
+            this: unknown,
+            ...args: ConstructorParameters<typeof Intl.NumberFormat>
+        ) {
+            made++;
+            return new Real(...args);
+        } as unknown as typeof Intl.NumberFormat;
+        Intl.NumberFormat = counting;
+        try {
+            const forms = {
+                "=0": "Dim canlyniadau o {total}",
+                zero: "zero {matches} o {total}",
+                one: "one {matches} o {total}",
+                two: "two {matches} o {total}",
+                few: "few {matches} o {total}",
+                many: "many {matches} o {total}",
+                other: "other {matches} o {total}",
+            };
+            const search = labelsFor("kanban-board", pack("cy-001", { searchAnnouncement: forms }))
+                .searchAnnouncement as (m: number, t: number) => string;
+            search(1, 1200);
+            made = 0;
+            const said = [0, 1, 2, 3, 6, 7, 1, 2, 3, 6, 7].map((n) => search(n, 1200));
+            expect(said.slice(0, 6)).toEqual([
+                "Dim canlyniadau o 1,200",
+                "one 1 o 1,200",
+                "two 2 o 1,200",
+                "few 3 o 1,200",
+                "many 6 o 1,200",
+                "other 7 o 1,200",
+            ]);
+            expect(made).toBe(0);
+            // Another locale gets its own formatter once, then shares it too.
+            const english = labelsFor("kanban-board", pack("en-001", { searchAnnouncement: forms }))
+                .searchAnnouncement as (m: number, t: number) => string;
+            english(7, 1200);
+            english(1, 1200);
+            expect(made).toBeLessThanOrEqual(1);
+        } finally {
+            Intl.NumberFormat = Real;
+        }
+    });
+});
+
 describe("unknownPlaceholders", () => {
     it("checks every branch against the message's parameters", () => {
         expect(
