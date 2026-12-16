@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) — accessible label via aria-label</li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) — accessible label via aria-label</li>
       <li><code>value</code>: string (default: "") — bindable input value</li>
       <li><code>required</code>: boolean (default: false) — form validation</li>
       <li><code>disabled</code>: boolean (default: false) — disabled state</li>

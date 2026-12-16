@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the input via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name for the input via <code>aria-label</code></li>
       <li><code>value</code>: number | undefined (default: <code>undefined</code>) -- current numeric value; bindable with two-way <code>value</code> binding</li>
       <li><code>min</code>: number (optional) -- minimum allowed value</li>
       <li><code>max</code>: number (optional) -- maximum allowed value</li>

@@ -35,7 +35,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name applied via `aria-label`
 - `value`: string (default: "") -- bindable string representing the currently selected value
 - `required`: boolean (default: false) -- whether the select is required for form submission
 - `disabled`: boolean (default: false) -- whether the select is disabled

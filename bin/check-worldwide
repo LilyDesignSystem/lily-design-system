@@ -36,7 +36,7 @@ QUIET = "--quiet" in sys.argv
 EXT = (".ts", ".tsx", ".js", ".mjs", ".svelte", ".vue", ".njk", ".razor", ".cs", ".html")
 SKIP_DIRS = {"node_modules", "dist", "bin", "obj", "e2e", "test-results", "AGENTS", "docs", "examples", ".svelte-kit",
              "storybook-static", "build", "test", "tests", "spec"}
-SKIP_FILE = re.compile(r"\.(test|spec|stories|fixture)\.|Tests\.cs$|\.d\.ts$|vitest|playwright|wdio|\.config\.")
+SKIP_FILE = re.compile(r"\.(test|spec|stories|fixture|browser)\.|Tests\.cs$|\.d\.ts$|vitest|playwright|wdio|\.config\.")
 COMMENT = re.compile(r"/\*[\s\S]*?\*/|<!--[\s\S]*?-->|@\*[\s\S]*?\*@|\{#[\s\S]*?#\}")
 CODES = r"USD|GBP|EUR|JPY|CNY|INR"
 WORDS = r"[Ll]abel|[Tt]ext|[Tt]itle|[Hh]eading|[Pp]laceholder|[Mm]essage"

@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the input via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name for the input via <code>aria-label</code></li>
       <li><code>value</code>: string (default: <code>""</code>) -- current month value in <code>YYYY-MM</code> format; bindable with two-way <code>value</code> binding</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the input is required</li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the input is disabled</li>

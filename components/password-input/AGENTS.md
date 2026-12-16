@@ -30,7 +30,7 @@ Standard text input keyboard interactions provided natively by `<input type="pas
 
 ## Props
 
-- `label`: string (required) -- accessible name for the input via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name for the input via `aria-label`
 - `value`: string (default: `""`) -- current password value; bindable with two-way binding
 - `autocomplete`: string (default: `"current-password"`) -- autocomplete hint for password managers
 - `required`: boolean (default: `false`) -- whether the input is required

@@ -98,7 +98,7 @@
     <p>The <code>&lt;input type="range"&gt;</code> supplies all of these natively, with the implicit <code>slider</code> role and the <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code> values; the component adds no key handling. A rubber-band or spring effect on the thumb is consumer CSS and must stop under <code>prefers-reduced-motion</code> (see <code>motion-picker</code>'s <code>data-motion</code>).</p>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: number (default: 50) -- current slider value; bindable</li>
       <li><code>min</code>: number (default: 0) -- minimum allowed value</li>
       <li><code>max</code>: number (default: 100) -- maximum allowed value</li>

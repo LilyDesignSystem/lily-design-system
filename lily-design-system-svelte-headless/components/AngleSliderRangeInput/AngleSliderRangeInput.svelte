@@ -88,8 +88,8 @@
         max?: number;
         /** Step increment */
         step?: number;
-        /** Accessible label for the slider */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Whether the slider is disabled */
         disabled?: boolean;
         /** Form field name */
@@ -103,12 +103,16 @@
         "value" | "min" | "max" | "step" | "label" | "disabled" | "name" | "id" | "valueTextSuffix"
     > = $props();
 
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
+
     $effect(() =>
         warnMissingName(
             "AngleSliderRangeInput",
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 
@@ -119,6 +123,7 @@
 <!-- AngleSliderRangeInput.svelte -->
 <input
     class={["angle-slider-range-input", className]}
+    bind:this={element}
     type="range"
     bind:value
     {min}
@@ -127,7 +132,7 @@
     {disabled}
     {name}
     {id}
-    aria-label={label}
+    aria-label={label || undefined}
     aria-valuemin={min}
     aria-valuemax={max}
     aria-valuenow={value}

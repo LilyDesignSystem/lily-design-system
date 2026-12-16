@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: string (default: "") -- bindable text content of the text-area-input</li>
       <li><code>rows</code>: number (default: undefined) -- number of visible text rows (browser default if unset)</li>
       <li><code>required</code>: boolean (default: false) -- whether the text-area-input is required for form submission</li>

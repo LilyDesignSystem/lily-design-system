@@ -19,7 +19,7 @@
   ],
   "props": [
     "`color`: string (required) -- the CSS colour this option stands for, exposed as `data-color` and the `--color-radio-input-color` custom property",
-    "`label`: string (required) -- accessible name via `aria-label`, the colour's name in words",
+    "`label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name via `aria-label`, the colour's name in words",
     "`name`: string (default: `undefined`) -- radio group name",
     "`value`: string (default: the colour) -- the submitted value",
     "`checked`: boolean (default: `false`) -- whether this radio starts checked",

@@ -48,7 +48,8 @@
         ...restProps
     }: {
         class?: string;
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         value?: number | undefined;
         currencyCode: string;
         locale?: string;
@@ -109,7 +110,7 @@
     class={["currency-input", className]}
     type="text"
     inputmode="decimal"
-    aria-label={label}
+    aria-label={label || undefined}
     data-currency-code={currencyCode}
     data-amount-invalid={invalid}
     value={text}

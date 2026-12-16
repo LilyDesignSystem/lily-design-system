@@ -30,7 +30,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the input via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name for the input via `aria-label`
 - `value`: string (default: `""`) -- current month value in `YYYY-MM` format; bindable with two-way `value` binding
 - `required`: boolean (default: `false`) -- whether the input is required
 - `disabled`: boolean (default: `false`) -- whether the input is disabled

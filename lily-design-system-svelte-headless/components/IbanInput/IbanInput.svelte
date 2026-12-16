@@ -6,7 +6,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible label for screen readers via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible label for screen readers via aria-label.
     //   value — string, default "". Bindable input value; supports bind:value.
     //   required — boolean, default false. Whether the input is required for form submission.
     //   disabled — boolean, default false. Whether the input is disabled.
@@ -37,22 +37,33 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         value?: string;
         required?: boolean;
         disabled?: boolean;
     } & Omit<SvelteHTMLElements["input"], "label" | "value" | "required" | "disabled"> = $props();
 
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+    let element: HTMLInputElement | undefined = $state();
+
     $effect(() =>
-        warnMissingName("IbanInput", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "IbanInput",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+            element?.labels?.length,
+        ),
     );
 </script>
 
 <!-- IbanInput.svelte -->
 <input
     class={["iban-input", className]}
+    bind:this={element}
     type="text"
-    aria-label={label}
+    aria-label={label || undefined}
     autocomplete="off"
     bind:value
     {required}

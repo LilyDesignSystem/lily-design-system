@@ -38,7 +38,7 @@
 ## Props
 
 - `value`: string (required) -- the status or rating this radio stands for (`0` to `10`), also exposed as `data-value`
-- `label`: string (required) -- accessible name via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name via `aria-label`
 - `name`: string (default: `undefined`) -- radio group name
 - `checked`: boolean (default: `false`) -- whether this radio starts checked
 - `disabled`: boolean (default: `false`) -- whether this radio is disabled

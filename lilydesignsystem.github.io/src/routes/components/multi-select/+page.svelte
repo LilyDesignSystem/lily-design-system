@@ -95,7 +95,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>className</code>: string (default: <code>""</code>) -- CSS class name appended to the base class</li>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code></li>
       <li><code>value</code>: string[] (default: <code>[]</code>) -- bindable selected values</li>
       <li><code>size</code>: number (optional) -- visible rows</li>
       <li><code>required</code>: boolean (default: <code>false</code>)</li>

@@ -97,7 +97,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: string (default: "") -- bindable string representing the currently selected value</li>
       <li><code>required</code>: boolean (default: false) -- whether the select is required for form submission</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the select is disabled</li>

@@ -30,7 +30,7 @@
 
 ## Props
 
-- `label`: string (required) — accessible label via aria-label
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) — accessible label via aria-label
 - `value`: string (default: "") — bindable input value
 - `required`: boolean (default: false) — form validation
 - `disabled`: boolean (default: false) — disabled state

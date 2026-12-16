@@ -96,7 +96,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>color</code>: string (required) -- the CSS colour this option stands for, exposed as <code>data-color</code> and the <code>--color-radio-input-color</code> custom property</li>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code>, the colour's name in words</li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code>, the colour's name in words</li>
       <li><code>name</code>: string (default: <code>undefined</code>) -- radio group name</li>
       <li><code>value</code>: string (default: the colour) -- the submitted value</li>
       <li><code>checked</code>: boolean (default: <code>false</code>) -- whether this radio starts checked</li>

@@ -96,7 +96,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>value</code>: string (required) -- the status or rating this radio stands for (any emoji character), also exposed as <code>data-value</code></li>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code></li>
       <li><code>name</code>: string (default: <code>undefined</code>) -- radio group name</li>
       <li><code>checked</code>: boolean (default: <code>false</code>) -- whether this radio starts checked</li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether this radio is disabled</li>

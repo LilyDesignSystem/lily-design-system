@@ -34,7 +34,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name via `aria-label`
 - `value`: string (default: "", bindable) -- bindable measurement system name
 - `required`: boolean (default: false) -- whether the field is required
 - `disabled`: boolean (default: false) -- whether the field is disabled

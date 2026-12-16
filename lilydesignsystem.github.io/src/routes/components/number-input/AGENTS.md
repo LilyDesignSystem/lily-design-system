@@ -31,7 +31,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the input via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name for the input via `aria-label`
 - `value`: number | undefined (default: `undefined`) -- current numeric value; bindable with two-way `value` binding
 - `min`: number (optional) -- minimum allowed value
 - `max`: number (optional) -- maximum allowed value

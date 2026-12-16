@@ -169,7 +169,8 @@ const topLevel = (body) => {
 
 const unread = new Set();
 const svelteProps = (source, slug) => {
-  const code = source.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+  // A `/*` straight after a word is inside a string (`accept = "image/*"`), not a comment.
+  const code = source.replace(/^\s*\/\/.*$/gm, "").replace(/(?<![\w"'])\/\*[\s\S]*?\*\//g, "");
   // The type may be an intersection (`{ ... } & ({ ... } | { ... })`, as observation-view's): its first object is the one read.
   const match = code.match(/let\s*\{([\s\S]*?)\}\s*:\s*(?:\{([\s\S]*?)\}|\w+)(?:\s*&\s*(?:\([\s\S]*?\)|Omit<[\s\S]*?>))*\s*=\s*\$props\(\)/);
   if (!match) {

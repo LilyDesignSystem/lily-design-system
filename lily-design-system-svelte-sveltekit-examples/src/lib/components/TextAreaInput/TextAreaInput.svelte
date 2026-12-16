@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   value — string, default "". Bindable text content; supports bind:value.
     //   rows — number, default undefined. Number of visible text rows.
     //   required — boolean, default false. Whether the text-area-input is required.
@@ -58,8 +58,8 @@
         disabled = false,
         ...restProps
     }: {
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Current value. Bindable. */
         value?: string;
         /** Number of visible rows. */
@@ -73,12 +73,17 @@
         "label" | "value" | "rows" | "required" | "disabled"
     > = $props();
 
+    // A <label for> or a wrapping <label> names it too: element.labels finds both (tasks.md P85-T24).
+
+    let element: HTMLTextAreaElement | undefined = $state();
+
     $effect(() =>
         warnMissingName(
             "TextAreaInput",
             label,
             restProps["aria-label"],
             restProps["aria-labelledby"],
+            element?.labels?.length,
         ),
     );
 </script>
@@ -86,7 +91,8 @@
 <!-- TextAreaInput.svelte -->
 <textarea
     class={["text-area-input", className]}
-    aria-label={label}
+    bind:this={element}
+    aria-label={label || undefined}
     bind:value
     {rows}
     {required}

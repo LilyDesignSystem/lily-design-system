@@ -30,7 +30,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name via `aria-label`
 - `accept`: string (default: `undefined`) -- comma-separated list of accepted file types (MIME types or extensions)
 - `multiple`: boolean (default: `false`) -- whether multiple files can be selected
 - `required`: boolean (default: `false`) -- whether a file selection is required

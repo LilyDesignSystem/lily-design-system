@@ -16,7 +16,7 @@
   ],
   "props": [
     "`value`: string (default: `\"#000000\"`) -- current hex color string, two-way bindable via `value`",
-    "`label`: string (required) -- accessible name via `aria-label`",
+    "`label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name via `aria-label`",
     "`disabled`: boolean (default: `false`) -- whether the input is disabled",
     "`name`: string (default: `undefined`) -- form field name",
     "`id`: string (default: `undefined`) -- element ID",

@@ -89,7 +89,7 @@
     <p>Standard text input keyboard interactions provided natively by <code>&lt;input type="password"&gt;</code>.</p>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the input via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name for the input via <code>aria-label</code></li>
       <li><code>value</code>: string (default: <code>""</code>) -- current password value; bindable with two-way binding</li>
       <li><code>autocomplete</code>: string (default: <code>"current-password"</code>) -- autocomplete hint for password managers</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the input is required</li>

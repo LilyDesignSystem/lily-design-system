@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code>.</li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code>.</li>
       <li><code>value</code>: string (default: <code>""</code>) -- bindable current input value.</li>
       <li><code>type</code>: string (default: <code>"text"</code>) -- HTML input type attribute (e.g., <code>"text"</code>, <code>"email"</code>, <code>"password"</code>, <code>"number"</code>).</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the input is required for form submission.</li>

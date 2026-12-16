@@ -36,7 +36,7 @@ The `<input type="range">` supplies all of these natively, with the implicit `sl
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name applied via `aria-label`
 - `value`: number (default: 50) -- current slider value; bindable
 - `min`: number (default: 0) -- minimum allowed value
 - `max`: number (default: 100) -- maximum allowed value

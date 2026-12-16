@@ -31,7 +31,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name applied via `aria-label`
 - `value`: string (default: "") -- bindable date string in YYYY-MM-DD format
 - `min`: string (default: undefined) -- minimum allowed date in YYYY-MM-DD format
 - `max`: string (default: undefined) -- maximum allowed date in YYYY-MM-DD format

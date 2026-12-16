@@ -102,7 +102,7 @@
       <li><code>min</code>: number (default: 0) -- minimum angle</li>
       <li><code>max</code>: number (default: 360) -- maximum angle</li>
       <li><code>step</code>: number (default: 1) -- step increment</li>
-      <li><code>label</code>: string (required) -- accessible label</li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible label</li>
       <li><code>disabled</code>: boolean (default: false)</li>
       <li><code>name</code>: string (optional) -- form field name</li>
       <li><code>id</code>: string (optional) -- element ID</li>

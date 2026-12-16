@@ -31,7 +31,7 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label`
+- `label`: string (optional when a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names it; tasks.md P85-T24) -- accessible name applied via `aria-label`
 - `value`: string (default: "") -- bindable text content of the text-area-input
 - `rows`: number (default: undefined) -- number of visible text rows (browser default if unset)
 - `required`: boolean (default: false) -- whether the text-area-input is required for form submission

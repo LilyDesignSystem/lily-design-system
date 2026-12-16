@@ -94,7 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>className</code>: string (default: <code>""</code>) -- CSS class name appended to the base class</li>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code></li>
       <li><code>length</code>: number (required) -- number of characters in the code; sets <code>maxlength</code> and <code>data-length</code></li>
       <li><code>value</code>: string (default: <code>""</code>) -- bindable value</li>
       <li><code>inputMode</code>: string (default: <code>"numeric"</code>) -- virtual keyboard hint; use <code>"text"</code> for alphanumeric codes</li>

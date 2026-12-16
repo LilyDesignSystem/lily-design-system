@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible name applied via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name applied via aria-label.
     //   value — string, default "". Bindable current input value via bind:value.
     //   type — string, default "text". HTML input type attribute (e.g., "text", "email", "password", "number").
     //   required — boolean, default false. Whether the input is required for form submission.
@@ -58,7 +58,8 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         value?: string;
         type?: string;
         required?: boolean;
@@ -73,7 +74,7 @@
 <input
     class={["input", className]}
     {type}
-    aria-label={label}
+    aria-label={label || undefined}
     bind:value
     {required}
     {disabled}

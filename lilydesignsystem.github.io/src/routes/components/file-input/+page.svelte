@@ -91,7 +91,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code></li>
       <li><code>accept</code>: string (default: <code>undefined</code>) -- comma-separated list of accepted file types (MIME types or extensions)</li>
       <li><code>multiple</code>: boolean (default: <code>false</code>) -- whether multiple files can be selected</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether a file selection is required</li>

@@ -4561,6 +4561,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       the practitioner theme's 24.5px minimum. Migration guide corrected.
 - [ ] P85-T24 Visible names for every input [61]: the 35 Svelte inputs that still require `label` (`SearchInput`,
       `EmailInput`, `DateInput` and the rest) get P85-T6's treatment, in all catalogs.
+      Svelte done 2026-12-16: 37 components whose root is the input, select or textarea; components/visible-names-inputs.test.ts
+      (a `<label for>` names each with no aria-label and no warning; an empty label renders none; bite-checked). The
+      composite inputs (groups, pickers) and the other catalogs follow.
 - [ ] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
 - [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
@@ -4665,6 +4668,10 @@ Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
       and the pickers (`pickerBarLabels(pack)`). Start by extending those packs to the components in (B), rather than
       a new `svelte-locales` package. Decide (A) against AGENTS/internationalization.md: a provider stays the
       consumer's choice, so components still ship no default text. Before 1.0 if it changes a prop name (P87-T5).
+      Tests 2026-12-16 (maintainer's request): browser-tests/translated-dialogs.browser.ts switches nine Svelte dialogs from
+      English to Welsh and back while open, in Chromium, Firefox and WebKit: the same element stays open and modal, the
+      focused control keeps focus under its new name, `lang` and the dialog's name follow, typed text and the caret
+      survive, and nothing closes. Bite-checked with a `{#key}` remount.
 
 Clinical safety (DCB0129, DCB0160):
 

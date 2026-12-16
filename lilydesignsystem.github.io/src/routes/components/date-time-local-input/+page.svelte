@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: string (default: "") -- bindable datetime string (format: YYYY-MM-DDThh:mm)</li>
       <li><code>min</code>: string (default: undefined) -- minimum allowed datetime</li>
       <li><code>max</code>: string (default: undefined) -- maximum allowed datetime</li>

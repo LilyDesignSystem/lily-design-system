@@ -92,7 +92,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>value</code>: string (default: <code>"#000000"</code>) -- current hex color string, two-way bindable via <code>value</code></li>
-      <li><code>label</code>: string (required) -- accessible name via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name via <code>aria-label</code></li>
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the input is disabled</li>
       <li><code>name</code>: string (default: <code>undefined</code>) -- form field name</li>
       <li><code>id</code>: string (default: <code>undefined</code>) -- element ID</li>

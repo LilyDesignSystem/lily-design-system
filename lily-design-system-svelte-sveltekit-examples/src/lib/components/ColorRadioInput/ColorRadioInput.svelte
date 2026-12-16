@@ -11,7 +11,7 @@
     // Props:
     //   className — string, optional. CSS class name.
     //   color — string, required. The CSS colour: data-color and --color-radio-input-color; also the default value.
-    //   label — string, required. Accessible name via aria-label.
+    //   label — string, optional when a visible <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). Accessible name via aria-label.
     //   name — string, optional. Radio group name for mutual exclusion.
     //   value — string, optional. The value representing this radio option.
     //   checked — boolean, default false. Whether this radio button is selected.
@@ -64,8 +64,8 @@
     }: {
         /** The CSS colour this option stands for: data-color and the --color-radio-input-color custom property. */
         color: string;
-        /** Accessible label. */
-        label: string;
+        /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
+        label?: string;
         /** Radio group name. */
         name?: string;
         /** Value for this option; defaults to the colour. */
@@ -84,7 +84,7 @@
 <input
     class={["color-radio-input", className]}
     type="radio"
-    aria-label={label}
+    aria-label={label || undefined}
     {name}
     value={value ?? color}
     data-color={color}
