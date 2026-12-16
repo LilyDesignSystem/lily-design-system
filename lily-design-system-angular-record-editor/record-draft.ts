@@ -16,6 +16,8 @@
 //   are not saved values and so are validated and sent (P85-T2).
 // - reject() shows a refused write's field errors without touching the draft, so a retry sends the current values.
 
+import { measureText, textLength, type TextLengthOptions } from "./text-length.js";
+
 /** The closed set of field kinds. A field descriptor cannot name an arbitrary component. */
 export type RecordFieldKind =
     "text" | "paragraph" | "date" | "choice" | "set" | "list" | "custom" | "fixed";
@@ -438,7 +440,23 @@ export function required<K extends string>(message: string): Validator<K> {
 
 /** At most `limit` code points (not UTF-16 units), checked only when the value changed. */
 export function maxCodePoints<K extends string>(limit: number, message: string): Validator<K> {
-    return (value, { changed }) => (changed && [...value].length > limit ? message : undefined);
+    return (value, { changed }) =>
+        changed && textLength(value, { unit: "codepoint" }) > limit ? message : undefined;
+}
+
+/**
+ * At most `limit`, counted as `measureText` counts (grapheme clusters by default, so "👍🏽" and "é" are one each), and
+ * checked only when the value changed. The same count a `CharacterCounter` fed by `measureText` shows, so the
+ * counter and the error never disagree (the Roadmaps audit, 2026-12-16).
+ */
+export function maxLength<K extends string>(
+    limit: number,
+    message: string,
+    options: TextLengthOptions = {},
+): Validator<K> {
+    measureText("", limit); // A bad limit throws now, not at the first confirmation.
+    return (value, { changed }) =>
+        changed && measureText(value, limit, options).over ? message : undefined;
 }
 
 /**

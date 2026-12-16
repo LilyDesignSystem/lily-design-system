@@ -28,6 +28,7 @@
     // dialog from seeing it.
 
     import { tick, type Snippet } from "svelte";
+    import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
 
     let {
         open = $bindable(false),
@@ -57,30 +58,43 @@
         closeIcon?: Snippet;
         children: Snippet;
         actions?: Snippet;
-        class?: string;
-        [key: string]: unknown;
-    } = $props();
+        class?: ClassValue;
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        | "open"
+        | "heading"
+        | "headingLevel"
+        | "closeLabel"
+        | "placement"
+        | "busy"
+        | "onrequestclose"
+        | "opener"
+        | "returnFocus"
+        | "children"
+        | "class"
+    > = $props();
 
     const uid = $props.id();
     let dialog: HTMLDialogElement | undefined = $state();
     let previous: HTMLElement | null = null;
 
-    $effect(() => {
-        if (!dialog) return;
-        if (open && !dialog.open) {
-            // In Safari a clicked button does not take focus, so the active element can be <body>: no real opener,
-            // and the returnFocus fallback is used instead.
-            const active = document.activeElement;
-            previous =
-                opener ??
-                (active instanceof HTMLElement && active !== document.body ? active : null);
-            dialog.showModal();
-            void focusInitial();
-        } else if (!open && dialog.open) {
-            dialog.close();
-            restoreFocus();
-        }
-    });
+    // Rendered only while open (the Roadmaps audit, 2026-12-16): a closed editor keeps no dialog, body or fields in
+    // the page. Opening shows it as a modal; closing, or the component going away, closes it and returns focus.
+    function modal(node: HTMLDialogElement) {
+        // In Safari a clicked button does not take focus, so the active element can be <body>: no real opener, and
+        // the returnFocus fallback is used instead.
+        const active = document.activeElement;
+        previous =
+            opener ?? (active instanceof HTMLElement && active !== document.body ? active : null);
+        node.showModal();
+        void focusInitial();
+        return {
+            destroy() {
+                if (node.open) node.close();
+                restoreFocus();
+            },
+        };
+    }
 
     // The first field of the body, not the close button: the person opened the editor to type. An element with
     // autofocus wins, as it does natively.
@@ -114,61 +128,67 @@
 
     // Some engines close a modal dialog on a second Escape even after cancel was prevented. Keep the bound state
     // the source of truth: reopen until the caller says otherwise.
-    function onclose() {
-        if (open && dialog && !dialog.open) dialog.showModal();
+    // A dialog already taken out of the page closes late; that close is not this editor's.
+    function onclose(event: Event) {
+        const node = event.currentTarget as HTMLDialogElement;
+        if (!node.isConnected) return;
+        if (open && !node.open) node.showModal();
     }
 </script>
 
 <!-- RecordEditorDialog.svelte -->
-<dialog
-    bind:this={dialog}
-    class={`record-editor-dialog ${className}`}
-    aria-labelledby={`${uid}-heading`}
-    aria-modal="true"
-    aria-busy={busy ? "true" : undefined}
-    data-placement={placement}
-    {oncancel}
-    {onclose}
-    {...restProps}
->
-    <div class="record-editor-dialog-header">
-        <svelte:element
-            this={`h${headingLevel}`}
-            class="record-editor-dialog-heading"
-            id={`${uid}-heading`}>{heading}</svelte:element
-        >
-        <button
-            class="record-editor-dialog-close"
-            type="button"
-            aria-label={closeLabel}
-            aria-disabled={busy ? "true" : undefined}
-            onclick={() => request("close")}
-        >
-            {#if closeIcon}
-                {@render closeIcon()}
-            {:else}
-                <svg
-                    class="record-editor-dialog-close-icon"
-                    viewBox="0 0 16 16"
-                    width="1.05rem"
-                    height="1.05rem"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg
-                >
-            {/if}
-        </button>
-    </div>
-    <div class="record-editor-dialog-body">
-        {@render children()}
-    </div>
-    {#if actions}
-        <div class="record-editor-dialog-actions">
-            {@render actions()}
+{#if open}
+    <dialog
+        bind:this={dialog}
+        use:modal
+        class={["record-editor-dialog", className]}
+        aria-labelledby={`${uid}-heading`}
+        aria-modal="true"
+        aria-busy={busy ? "true" : undefined}
+        data-placement={placement}
+        {oncancel}
+        {onclose}
+        {...restProps}
+    >
+        <div class="record-editor-dialog-header">
+            <svelte:element
+                this={`h${headingLevel}`}
+                class="record-editor-dialog-heading"
+                id={`${uid}-heading`}>{heading}</svelte:element
+            >
+            <button
+                class="record-editor-dialog-close"
+                type="button"
+                aria-label={closeLabel}
+                aria-disabled={busy ? "true" : undefined}
+                onclick={() => request("close")}
+            >
+                {#if closeIcon}
+                    {@render closeIcon()}
+                {:else}
+                    <svg
+                        class="record-editor-dialog-close-icon"
+                        viewBox="0 0 16 16"
+                        width="1.05rem"
+                        height="1.05rem"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"><path d="M4 4l8 8M12 4l-8 8" /></svg
+                    >
+                {/if}
+            </button>
         </div>
-    {/if}
-</dialog>
+        <div class="record-editor-dialog-body">
+            {@render children()}
+        </div>
+        {#if actions}
+            <div class="record-editor-dialog-actions">
+                {@render actions()}
+            </div>
+        {/if}
+    </dialog>
+{/if}

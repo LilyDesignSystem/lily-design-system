@@ -5,6 +5,7 @@ import {
     itemsOf,
     localToday,
     maxCodePoints,
+    maxLength,
     maxItemCodePoints,
     notAfterToday,
     required,
@@ -407,5 +408,23 @@ describe("own labels, attributes read at focus and a field's own equality (P85-T
         expect(draft.changed).toEqual([]);
         draft.change("outline", "b");
         expect(draft.changed).toEqual(["outline"]);
+    });
+});
+
+describe("maxLength (the Roadmaps audit, 2026-12-16)", () => {
+    const ctx = (changed: boolean) => ({ changed }) as never;
+    test("counts grapheme clusters, as measureText and a CharacterCounter do", () => {
+        const check = maxLength<"t">(2, "Too long");
+        const thumbs = String.fromCodePoint(0x1f44d, 0x1f3fd);
+        expect(check(thumbs + thumbs, ctx(true))).toBeUndefined();
+        expect(check(thumbs + thumbs + "a", ctx(true))).toBe("Too long");
+        expect(maxCodePoints<"t">(2, "Too long")(thumbs + thumbs, ctx(true))).toBe("Too long");
+    });
+    test("an unchanged value is not checked, and options pass through", () => {
+        expect(maxLength<"t">(1, "Too long")("abc", ctx(false))).toBeUndefined();
+        expect(maxLength<"t">(3, "Too long", { trim: true })("  abc  ", ctx(true))).toBeUndefined();
+    });
+    test("a bad limit throws at once", () => {
+        expect(() => maxLength<"t">(-1, "Too long")).toThrow(RangeError);
     });
 });

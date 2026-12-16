@@ -154,6 +154,8 @@ An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus i
 
 ## Validators
 
+`maxLength(limit, message, options)` counts as `measureText` does (grapheme clusters by default; `unit` and `trim` as in `textLength`), the same count a `CharacterCounter` fed by `measureText` shows, so the counter and the error agree. `RecordEditorDialog` renders only while `open`.
+
 `required(message)`, `maxCodePoints(limit, message)` (checked only when the value changed, so an untouched legacy
 value over its limit does not block an unrelated edit), `maxItemCodePoints(limit, message)` (each new tag),
 `notAfterToday(today, message)` (asks for today at each confirmation, so midnight counts) and `localToday()`. A

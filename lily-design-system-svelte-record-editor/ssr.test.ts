@@ -21,8 +21,17 @@ describe("server rendering", () => {
         });
         expect(form.body).toContain('class="record-editor');
         expect(form.body).toContain('value="A"');
-        const dialog = renderOnServer(RecordEditorDialog, {
+        const closed = renderOnServer(RecordEditorDialog, {
             props: { heading: "Edit", closeLabel: "Close", children: (() => {}) as never },
+        });
+        expect(closed.body).not.toContain("<dialog");
+        const dialog = renderOnServer(RecordEditorDialog, {
+            props: {
+                heading: "Edit",
+                closeLabel: "Close",
+                open: true,
+                children: (() => {}) as never,
+            },
         });
         expect(dialog.body).toContain("<dialog");
     });

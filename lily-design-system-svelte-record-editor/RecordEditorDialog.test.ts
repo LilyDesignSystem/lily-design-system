@@ -23,11 +23,17 @@ function setup(props: Record<string, unknown> = {}) {
 }
 
 describe("RecordEditorDialog", () => {
-    test("a dialog named by its heading, with data-placement, closed until open", () => {
+    test("renders nothing while closed (the Roadmaps audit, 2026-12-16)", () => {
         const { container } = setup({ placement: "side" });
+        expect(container.querySelector("dialog")).toBeNull();
+        expect(container.querySelector("input")).toBeNull();
+    });
+
+    test("open: a modal dialog named by its heading, with data-placement", () => {
+        const { container } = setup({ placement: "side", open: true });
         const dialog = container.querySelector("dialog")!;
         expect(dialog.className).toContain("record-editor-dialog");
-        expect(dialog.open).toBe(false);
+        expect(dialog.open).toBe(true);
         expect(dialog.getAttribute("data-placement")).toBe("side");
         expect(dialog.getAttribute("aria-modal")).toBe("true");
         const heading = container.querySelector("h2")!;
@@ -81,8 +87,20 @@ describe("RecordEditorDialog", () => {
     });
 
     test("headingLevel picks the heading element", () => {
-        const { container } = setup({ headingLevel: 3 });
+        const { container } = setup({ headingLevel: 3, open: true });
         expect(container.querySelector("h3")!.textContent).toBe("Edit roadmap");
         flushSync();
+    });
+
+    test("a late close event from a dialog already taken out of the page does not reopen anything", async () => {
+        const { container, rerender } = setup({ open: true });
+        const old = container.querySelector("dialog")!;
+        await rerender({ open: false });
+        expect(container.querySelector("dialog")).toBeNull();
+        await rerender({ open: true });
+        expect(container.querySelector("dialog")).not.toBe(old);
+        const showModal = vi.spyOn(old, "showModal");
+        old.dispatchEvent(new Event("close"));
+        expect(showModal).not.toHaveBeenCalled();
     });
 });

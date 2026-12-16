@@ -4,6 +4,7 @@ export {
     createRecordDraft,
     required,
     maxCodePoints,
+    maxLength,
     maxItemCodePoints,
     notAfterToday,
     localToday,
@@ -11,6 +12,8 @@ export {
     valueOf,
     RECORD_FIELD_KINDS,
 } from "./record-draft.js";
+export { measureText, textLength } from "./text-length.js";
+export type { TextLength, TextLengthOptions, TextLengthUnit } from "./text-length.js";
 export type {
     RecordDraft,
     RecordDraftResult,

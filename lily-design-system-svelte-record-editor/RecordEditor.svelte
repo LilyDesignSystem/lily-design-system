@@ -42,6 +42,7 @@
     // invalid control, which reads its error once.
 
     import { tick, type Snippet } from "svelte";
+    import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
     import {
         itemsOf,
         valueOf,
@@ -85,9 +86,24 @@
         errorPrefix?: string;
         actions?: Snippet<[RecordEditorActions]>;
         children?: Snippet;
-        class?: string;
-        [key: string]: unknown;
-    } = $props();
+        class?: ClassValue;
+    } & Omit<
+        SvelteHTMLElements["form"],
+        | "draft"
+        | "label"
+        | "confirmLabel"
+        | "cancelLabel"
+        | "busy"
+        | "onconfirm"
+        | "oninvalid"
+        | "oncancel"
+        | "custom"
+        | "adjacent"
+        | "errorPrefix"
+        | "actions"
+        | "children"
+        | "class"
+    > = $props();
 
     const uid = $props.id();
 
@@ -221,7 +237,7 @@
 <!-- RecordEditor.svelte -->
 <form
     bind:this={form}
-    class={`record-editor ${className}`}
+    class={["record-editor", className]}
     aria-label={label}
     aria-busy={busy ? "true" : undefined}
     novalidate

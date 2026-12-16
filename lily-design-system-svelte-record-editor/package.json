@@ -6,6 +6,7 @@
   },
   "description": "Lily Design System Svelte 5 record editor: the fields of one record in a form, a local draft that returns only what changed, and a modal or side-panel dialog. No data source access. Headless, SSR-safe, no CSS.",
   "type": "module",
+  "sideEffects": false,
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
