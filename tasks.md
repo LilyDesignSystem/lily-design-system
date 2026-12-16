@@ -4575,14 +4575,18 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Svelte done 2026-12-16: 37 components whose root is the input, select or textarea; components/visible-names-inputs.test.ts
       (a `<label for>` names each with no aria-label and no warning; an empty label renders none; bite-checked). The
       composite inputs (groups, pickers) and the other catalogs follow.
-- [ ] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
+- [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are
       their source hex; `bin/check-dtcg-tokens` rule 14 fails a documented colour that paints anything else (zero
-      tolerance, bite-checked); the migration guide says so. Button variables and the header recipe remain.
+      tolerance, bite-checked); the migration guide says so. Done 2026-12-16: button density variables (942e3f4fe2,
+      `bin/check-theme` rule 27); an inverse header through three `--lily-header-*` variables and a neutral phase banner
+      (72f847aaf1), with every link state in the header (f003117565); browser tests for each. Published in themes 0.13.0.
 - [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
-      Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts); the Tailwind recipe, InsetText and the other
+      Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts). Tailwind recipe done 2026-12-16:
+      docs/patterns/tailwind, checked with Tailwind v4.3.5 in three browsers (without `layer(lily)` the theme beat
+      `rounded-none`). InsetText done in Svelte 2026-12-16: `role={undefined}` removes the note role, tested. The other
       catalogs remain.
 - [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or

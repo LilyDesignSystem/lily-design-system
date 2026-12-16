@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Docs:** `InsetText` says, and a test checks, that `role={undefined}` removes its note role (tasks.md P85-T26).
 - **Docs:** `Field`'s examples connect each label to its control: the comment and `index.md` gave controls literal ids, so the label named nothing and a click focused nothing (the Roadmaps tracker). The control now takes `id`, `aria-describedby` and `aria-invalid` from the `children` snippet; the props table lists `requiredText`, `optionalText`, `errorPrefix`, `errorPosition`, `describedBy` and `as`, and no longer promises an asterisk or `role="alert"`. `browser-tests/field-examples.browser.ts` renders the comment's examples and checks them.
 
 ## 0.19.0 — 2026-12-16

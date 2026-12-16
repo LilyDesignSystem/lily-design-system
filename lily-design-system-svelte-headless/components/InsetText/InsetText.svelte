@@ -30,6 +30,8 @@
     // Accessibility:
     //   - role="note" identifies the content as supplementary information
     //   - Screen readers announce it with appropriate context as a note
+    //   - role={undefined} removes the role: a note is announced as one, which is noise for a static aside some screen
+    //     readers already read as plain text (tasks.md P85-T26, the Roadmaps integration item 62)
     //
     // Internationalization:
     //   - All content comes through the children snippet; no hardcoded user-facing strings

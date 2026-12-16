@@ -9,7 +9,8 @@ naming and structure map, not a compatibility layer. See [COMPARE.md](../../COMP
   into your app, with Headless UI (React or Vue) for the interactive parts. A Lily component renders its markup, ARIA and
   keyboard behaviour, and updates when Lily does.
 - **Keep Tailwind if you like.** Lily has no CSS framework dependency, but its base classes (`button`, `card`,
-  `dialog`) take Tailwind classes or `@apply` rules like any other markup. Or use a reference theme from
+  `dialog`) take Tailwind classes like any other markup; load a Lily theme beside Tailwind as
+  [Lily beside Tailwind CSS v4](../patterns/tailwind/index.md) shows. Or use a reference theme from
   [themes/](../../themes/).
 - **Blocks become compositions.** Tailwind UI's sections (application shells, stacked lists, form layouts) are not single
   Lily components: each row below names the parts to compose.
