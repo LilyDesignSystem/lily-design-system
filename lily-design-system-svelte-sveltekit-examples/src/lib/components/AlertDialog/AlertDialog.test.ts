@@ -168,4 +168,24 @@ describe("AlertDialog", () => {
         await fireEvent(dialog, new Event("close"));
         expect(screen.queryByRole("alertdialog")).toBeNull();
     });
+
+    test("names its parts with stable classes (tasks.md P85-T26)", () => {
+        const { container } = render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                description: "This cannot be undone.",
+                children: textSnippet("Actions"),
+            },
+        });
+        const dialog = container.querySelector(".alert-dialog")!;
+        const content = dialog.querySelector(":scope > .alert-dialog-content")!;
+        expect(content).not.toBeNull();
+        const title = content.querySelector(".alert-dialog-title")!;
+        const description = content.querySelector(".alert-dialog-description")!;
+        expect(title.textContent?.trim()).toBe("Delete record?");
+        expect(description.textContent?.trim()).toBe("This cannot be undone.");
+        expect(dialog.getAttribute("aria-labelledby")).toBe(title.id);
+        expect(dialog.getAttribute("aria-describedby")).toBe(description.id);
+    });
 });

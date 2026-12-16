@@ -10,6 +10,8 @@
     //   className — string, optional. CSS class name.
     //   type — "button" | "submit" | "reset", default "button". HTML button type.
     //   disabled — boolean, default false. Whether the button is disabled.
+    //   disabledFocusable — boolean, default false. Disabled but still focusable: aria-disabled="true", no native
+    //     disabled, and a click (pointer, Enter, Space or a form's implicit submission) does nothing. Wins over disabled.
     //   pressed — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
     //   label — string, optional. Accessible label override via aria-label.
     //   onclick — (event: MouseEvent) => void, optional. Click event handler.
@@ -59,6 +61,7 @@
         class: className = "",
         type = "button",
         disabled = false,
+        disabledFocusable = false,
         pressed = undefined,
         label = undefined,
         onclick = undefined,
@@ -69,6 +72,12 @@
         type?: "button" | "submit" | "reset";
         /** Whether the button is disabled */
         disabled?: boolean;
+        /**
+         * Disabled but still focusable, so a keyboard user can reach it and hear its name and description (a busy
+         * action, say): renders aria-disabled="true" instead of the native disabled attribute, and a click, Enter,
+         * Space or a form's implicit submission does nothing. Wins over disabled (tasks.md P85-T15).
+         */
+        disabledFocusable?: boolean;
         /** Toggle button pressed state (undefined = not a toggle button) */
         pressed?: boolean;
         /** Accessible label override */
@@ -79,18 +88,30 @@
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["button"],
-        "type" | "disabled" | "pressed" | "label" | "onclick" | "children"
+        "type" | "disabled" | "disabledFocusable" | "pressed" | "label" | "onclick" | "children"
     > = $props();
+
+    // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
+    // default button when Enter is pressed in one of its fields.
+    function click(event: MouseEvent) {
+        if (disabledFocusable) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        onclick?.(event);
+    }
 </script>
 
 <!-- Button.svelte -->
 <button
     class={["button", className]}
     {type}
-    {disabled}
+    disabled={disabled && !disabledFocusable}
+    aria-disabled={disabledFocusable ? "true" : undefined}
     aria-pressed={pressed}
     aria-label={label}
-    {onclick}
+    onclick={click}
     {...restProps}
 >
     {@render children?.()}

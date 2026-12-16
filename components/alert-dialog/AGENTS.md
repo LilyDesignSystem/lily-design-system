@@ -21,6 +21,7 @@
 - `aria-modal="true"` signals modal behavior to assistive technologies
 - Title rendered in a `<p><strong>` element, referenced by `aria-labelledby`
 - Description rendered in a `<p>` element, referenced by `aria-describedby` when present
+- Sub-classes (stable hooks, tasks.md P85-T26): `alert-dialog-content` on the wrapping `<div>`, `alert-dialog-title` on the title `<p>`, `alert-dialog-description` on the description `<p>`. Style these, never the bare `strong`, `p` or `div`.
 - Consumers are responsible for focus trapping and Escape key handling
 
 ## ARIA

@@ -113,10 +113,20 @@
         aria-modal="true"
         {...restProps}
     >
-        <div>
-            <p id={titleId}><strong>{title}</strong></p>
+        <div class="alert-dialog-content">
+            <p
+                class="alert-dialog-title"
+                id={titleId}
+            >
+                <strong>{title}</strong>
+            </p>
             {#if description}
-                <p id={descriptionId}>{description}</p>
+                <p
+                    class="alert-dialog-description"
+                    id={descriptionId}
+                >
+                    {description}
+                </p>
             {/if}
             {@render children?.()}
         </div>

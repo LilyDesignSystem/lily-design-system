@@ -41,5 +41,11 @@
   "angular prop field.errorPosition": "Not yet ported: tasks.md P86-T10 adds Field's errorPosition to the other catalogs with P86-T3.",
   "blazor prop field.errorPosition": "Not yet ported: tasks.md P86-T10 adds Field's errorPosition to the other catalogs with P86-T3.",
   "angular prop field.describedBy": "Not yet ported: tasks.md P86-T10 adds Field's describedBy to the other catalogs with P86-T3.",
-  "blazor prop field.describedBy": "Not yet ported: tasks.md P86-T10 adds Field's describedBy to the other catalogs with P86-T3."
+  "blazor prop field.describedBy": "Not yet ported: tasks.md P86-T10 adds Field's describedBy to the other catalogs with P86-T3.",
+  "angular button": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
+  "angular prop button.disabledFocusable": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
+  "blazor button": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
+  "blazor prop button.disabled": "Blazor's Button takes disabled through AdditionalAttributes, as a native attribute; Svelte now computes it (disabled && !disabledFocusable), so the check reads it as a prop (tasks.md P85-T15).",
+  "blazor prop button.disabledFocusable": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
+  "vue button": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first."
 }

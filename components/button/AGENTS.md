@@ -38,6 +38,7 @@
 
 - `type`: "button" | "submit" | "reset" (default: "button")
 - `disabled`: boolean (default: false)
+- `disabledFocusable`: boolean (default: false) -- disabled but still focusable (tasks.md P85-T15): renders `aria-disabled="true"` instead of the native `disabled`, so a keyboard user reaches it and hears its name and description (a busy action, say); a click, Enter, Space or a form's implicit submission does nothing. Wins over `disabled`. Svelte first; the other catalogs follow.
 - `pressed`: boolean | undefined (default: undefined) -- toggle button state
 - `label`: string (optional) -- accessible label override
 - `onclick`: callback (optional) -- click handler

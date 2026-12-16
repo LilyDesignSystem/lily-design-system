@@ -99,6 +99,7 @@
     <ul>
       <li><code>type</code>: "button" | "submit" | "reset" (default: "button")</li>
       <li><code>disabled</code>: boolean (default: false)</li>
+      <li><code>disabledFocusable</code>: boolean (default: false) -- disabled but still focusable (tasks.md P85-T15): renders <code>aria-disabled="true"</code> instead of the native <code>disabled</code>, so a keyboard user reaches it and hears its name and description (a busy action, say); a click, Enter, Space or a form's implicit submission does nothing. Wins over <code>disabled</code>. Svelte first; the other catalogs follow.</li>
       <li><code>pressed</code>: boolean | undefined (default: undefined) -- toggle button state</li>
       <li><code>label</code>: string (optional) -- accessible label override</li>
       <li><code>onclick</code>: callback (optional) -- click handler</li>

@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `Button` `disabledFocusable`: disabled but still focusable, with `aria-disabled="true"` instead of the native `disabled`; a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).
+- **Added:** `AlertDialog` sub-classes `alert-dialog-content`, `alert-dialog-title` and `alert-dialog-description`, so consumer CSS need not select its bare `div`, `p` and `strong` (tasks.md P85-T26).
 - **Changed:** `label` is optional on the 37 inputs and selects that still required it (`SearchInput`, `Select`, `EmailInput`, `DateInput`, `TextAreaInput` and the rest), as P85-T6 did for `TextInput`: a visible `<label for>`, a wrapping `<label>` or `aria-labelledby` names the field, an empty `label` renders no `aria-label` that would override the visible text, and the missing-name warning counts the element's `labels` (tasks.md P85-T24).
 - **Added (clinical safety):** `entryCount` on `AllergyRecordList` and `MedicationRecordList`. A list that said none were known beside an entry showed the conflict only after hydration, so server HTML, a printed ward summary or a page whose script failed said "none known" above an allergy. Given the count, the server render shows `conflictLabel` and `data-status="conflict"` at once; the page check stays for entries the count leaves out (HC-C17, tasks.md P86-T8).
 - **Added:** a subpath export per component, `import Dialog from "@lilydesignsystem/svelte-headless/Dialog"`, with its types, plus `/clinical-format` and `/ips-sections`. `build.mjs` writes the map, one explicit entry each, so no internal file is an import path; from 1.0 it is contract (tasks.md P87-T6).

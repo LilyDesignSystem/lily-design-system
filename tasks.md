@@ -4529,6 +4529,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.
 - [ ] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
       description; click, Enter, Space and implicit form submission do nothing.
+      Svelte done 2026-12-16: `aria-disabled="true"`, no native `disabled`, the click cancelled (so a submit or reset
+      never runs); Button.test.ts and browser-tests/button-disabled-focusable.browser.ts (implicit submission in four
+      browser projects), both bite-checked. The other catalogs follow.
 - [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
@@ -4568,6 +4571,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
 - [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
+      Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts); the Tailwind recipe, InsetText and the other
+      catalogs remain.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
