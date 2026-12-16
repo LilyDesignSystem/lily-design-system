@@ -105,7 +105,52 @@ of OpenEMR, and none of it is a user-interface contract.
 - [accessibility](../../accessibility/index.md) — WCAG 1.4.1, 2.2.2 and 2.3.1.
 - [helpers](../../helpers/index.md) — the `calendar` helper.
 
+## Second review (2026-12-16)
+
+A second look, at the [repository](https://github.com/openemr/openemr) rather than the wiki: OpenEMR 8.6.0 (released
+2026-12-09), PHP 8.4 with Twig and Smarty templates, a Bootstrap 4.6, jQuery 3.7 and AngularJS 1.8 front end, about
+5,700 stars and 1,410 open issues. Every Phase 30 task is done. Read through the GitHub API: `AGENTS.md`, the themes in
+`interface/themes/`, the commits since 2026-11-16, and the pull requests and issues named below. Nothing installed or run.
+
+### What changed that matters to Lily
+
+1. **"Could not be checked" is not "none found"** ([#15827](https://github.com/openemr/openemr/pull/15827), 2026-12-04).
+   When the drug-interaction service failed or answered in the wrong shape, OpenEMR said "No interactions found". It now
+   says "Drug interactions could not be checked. Please verify these medications using another source." A failed check
+   shown as an empty result is a clinical-safety hazard. Lily's `allergy-record-list` already never shows a blank status,
+   but `data-grid` has only an `empty` snippet: a grid whose rows failed to load can show the same words as a grid with
+   no rows. **Adopt (P91-T1).**
+2. **Patient flags** ([#15913](https://github.com/openemr/openemr/pull/15913)): a question the practice asks of every
+   patient ("Interpreter needed?", "Controlled substance agreement?") with fixed answers; an answer can show a badge in
+   the patient bar and carry an instruction for staff, can require a reason, and can expire; every change is kept. The
+   badge has a colour style. **Adopt as a composition (P91-T2)**: flags in the patient banner as text, never colour alone,
+   with the instruction readable and an expired flag marked expired in words.
+3. **A clinical task list** on FHIR `Task` ([#16205](https://github.com/openemr/openemr/pull/16205),
+   [#16206](https://github.com/openemr/openemr/pull/16206)): queues, repeating tasks, escalation when overdue, snooze,
+   return to sender, read and unread, bulk changes, out-of-office cover. One rule is worth keeping as written: a monthly
+   task due on the 31st falls on the last day of a shorter month, and one due on a month's last day stays on the last
+   day, so the series never drifts. **Adopt as an example and a date rule (P91-T3).**
+4. **Accessibility is an open epic** ([#10609](https://github.com/openemr/openemr/issues/10609)): labels, landmarks, skip
+   links, keyboard, focus and error announcements, to WCAG 2.1 AA, citing two AMIA papers on open-source EHRs and
+   visually impaired users. Fixes land one at a time, such as login dropdowns that had no accessible name
+   ([#16286](https://github.com/openemr/openemr/pull/16286)). These are what Lily's components carry by contract; the
+   gap is getting them into a server-rendered PHP application. **Adopt as a recipe (P91-T4).**
+5. **Right-to-left by separate stylesheets** (`rtl.scss`, `oemr-rtl.scss`, `rtl_style_pdf.css`). Lily's themes use
+   logical properties and need none. Nothing to do.
+6. **AI-assisted commits name the model** ([#16383](https://github.com/openemr/openemr/pull/16383)): a tool name alone
+   records almost nothing. Lily's commits already carry `Co-Authored-By: Claude Opus 5.5`. Nothing to do.
+7. **Static analysis ratcheted a level at a time** (Rector dead-code level 5 to 8 in three pull requests, PHPStan level
+   10, forbidden functions as custom rules). The same habit as Lily's `bin/check-*` gates; nothing new.
+
+### Declined
+
+- Billing, claims (X12 837P, ERA), Stripe, lab interfaces, OAuth and OIDC changes: application and integration logic.
+- Task escalation, queues and out-of-office cover as components: application logic; the example shows the screen only.
+- Flag storage, history and access control: the consumer's data model.
+
 ## Sources
+
+- Second review: https://github.com/openemr/openemr (2026-12-16), pull requests #15827, #15913, #16205, #16206, #16286 and #16383, issue #10609
 
 - [OpenEMR](https://www.open-emr.org/)
 - [OpenEMR features](https://open-emr.org/wiki/index.php/OpenEMR_Features)

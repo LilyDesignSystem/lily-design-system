@@ -875,6 +875,20 @@ Findings: [spec/lessons/mui](spec/lessons/mui/index.md). Tasks:
 
 Status (2026-12-16): assessed; nothing built.
 
+## Phase 91 — OpenEMR, second review (2026-12-16)
+
+A second look at OpenEMR, at its repository (8.6.0). Phase 30 is done. The work: a data-grid state for data that failed
+to load, never shown as "no rows" (OpenEMR's drug-interaction check said "No interactions found" when the check had
+failed); patient flags in the patient banner as text with their instruction; a clinical task inbox example with a
+monthly-recurrence rule that never drifts; a recipe for adding Lily's markup and a theme to a server-rendered PHP and
+Twig application, aimed at the accessibility gaps OpenEMR lists in its open epic. Declined: billing, integrations, task
+logic, flag storage.
+
+Findings: [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-16). Tasks:
+[tasks.md](tasks.md#phase-91--openemr-second-review-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

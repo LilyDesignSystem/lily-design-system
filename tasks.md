@@ -4877,3 +4877,28 @@ From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing b
       screen-reader results from the matrix, and says plainly which combinations have none.
 
 Declined, with the reason in the lessons page: a Material Design theme, per-component density props.
+
+## Phase 91 — OpenEMR, second review (2026-12-16)
+
+From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-16), in priority order. Nothing built yet.
+
+- [ ] **P91-T1 Failed is not empty.** `data-grid` gets a state for rows that could not be loaded (a `failed` snippet,
+      or `error` text, named in the P87-T5 pass): it replaces the rows and the `empty` snippet, carries `role="alert"`
+      once, and keeps the toolbar so a retry control can sit there; the grid never shows `empty` while it is set. The
+      healthcare guide gets the rule for any check or list: a check that failed says it failed and what to do instead,
+      never "none found". Svelte first, then the nine ports. Verify: a test that `failed` and `empty` never render
+      together; the guide rule with OpenEMR #15827 as its source.
+- [ ] **P91-T2 Patient flags in the banner.** In the `/patient-banner` example and the patient banner pattern: flags as
+      text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
+      expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag
+      text is in the banner's accessible text.
+- [ ] **P91-T3 A clinical task inbox.** A SvelteKit example `/task-inbox`: tasks by queue with counts, status and due
+      date as text, overdue in words, snooze and done as buttons with names, read and unread conveyed beyond bold. With it,
+      the monthly-recurrence rule in the date patterns docs (the 31st becomes a shorter month's last day; a last day stays
+      a last day) and, if any Lily helper repeats events, a test that holds it.
+- [ ] **P91-T4 Lily in a server-rendered application.** A recipe for a PHP and Twig application (OpenEMR's shape):
+      Lily's HTML markup (`html-headless`) and a theme stylesheet beside Bootstrap 4, scoped so neither breaks the other,
+      covering the items in OpenEMR's accessibility epic (labels, landmarks, skip link, focus, error summary). Verify in a
+      scratch page with axe and a keyboard pass. Contacting OpenEMR about it is the maintainer's decision.
+
+Declined, with the reason in the lessons page: billing and integrations, task logic as components, flag storage.
