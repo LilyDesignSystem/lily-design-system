@@ -848,6 +848,33 @@ Findings: [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md). T
 
 Status (2026-12-16): assessed; nothing built.
 
+## Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
+
+The MUI X Data Grid ships markup, styling and ARIA, like Lily's `data-grid`, and Lily already has most of what it
+documents (row headers, keyboard column moves, multi-sort, undo). The work: a save that can fail (`onCellEdit` may
+return a promise; a rejection keeps the draft and shows the error), server mode per state slice (with P88-T1), the
+column-move keys described on each header with the reason announced at an end, and research into a list layout for
+narrow screens. Later, if asked: keyboard row moves, pasting a range. Declined: a fetching data source, Tab between
+cells, header filters, pivoting, formulas, the AI assistant, overlay variants.
+
+Findings: [spec/lessons/mui/react-data-grid](spec/lessons/mui/react-data-grid/index.md). Tasks:
+[tasks.md](tasks.md#phase-89--lessons-from-the-mui-x-data-grid-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 90 — Lessons from MUI (2026-12-16)
+
+Material UI, Base UI, MUI X, Pigment CSS (on hold) and Toolpad (archived). Base UI is the nearest to Lily, headless and
+React only. The work: every theme rule in `@layer lily` in all 67 themes (141 rules in `light.css` are outside any
+layer today); popups animated open and closed with `@starting-style` and `allow-discrete`, a recipe that answers
+P85-T21 without script; a rule for where the focus ring goes inside a control; the screen-reader record linked per
+component after P87-T9. Declined: a Material Design theme, per-component density props.
+
+Findings: [spec/lessons/mui](spec/lessons/mui/index.md). Tasks:
+[tasks.md](tasks.md#phase-90--lessons-from-mui-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

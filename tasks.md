@@ -4804,7 +4804,7 @@ From [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md), in pri
 first, then the other nine data-grid catalogs.
 
 - [ ] **P88-T1 Server-side mode for `data-grid`.** A prop (name to settle with the P87-T5 naming pass, such as
-      `processing="server"`) that makes the grid stop filtering, sorting and paging `rows` itself while still emitting
+      `processing="server"`, or one per slice as MUI does, P89) that makes the grid stop filtering, sorting and paging `rows` itself while still emitting
       `onSortChange`, `onThenByChange`, `onFilterChange` and the page change; `rows` is then the current page as
       the server returned it, and `totalRows` sets `aria-rowcount` and the pager. `aria-busy` while the consumer says it is
       loading. The pipeline skips its stages, so `data-grid-pipeline.ts` gains a test per stage. Verify: a test where a
@@ -4830,3 +4830,50 @@ first, then the other nine data-grid catalogs.
 
 Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
 model, fuzzy ranking, a feature registry with gated types, devtools.
+
+## Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
+
+From [spec/lessons/mui/react-data-grid](spec/lessons/mui/react-data-grid/index.md), in priority order. Nothing built
+yet. Svelte first, then the other nine data-grid catalogs.
+
+- [ ] **P89-T1 A save that can fail.** `onCellEdit` may return a promise. Until it settles the cell is `aria-busy` and
+      the editor stays open; a rejection keeps the draft, sets `aria-invalid`, shows the consumer's error text (from the
+      rejection, or `messages.saveFailed`) and announces it; a resolution commits and closes. Undo records only saves that
+      succeeded. Verify: a test where a rejected save leaves the old value in `rows` and the draft in the editor, and one
+      where a slow save cannot be committed twice.
+- [ ] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
+      example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
+      announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is
+      on the header; the blocked move is announced once.
+- [ ] **P89-T3 A list layout for narrow screens.** Research and decide: a rendering of the same grid state as a list
+      (each row an item, each value labelled by its column), chosen by the consumer, beside today's
+      `horizontal-scroller` answer. Record the decision, the screen-reader behaviour of each, and a 320px test.
+- Server mode per state slice is folded into P88-T1.
+- Later, only if an adopter asks: keyboard row moves (Alt+Arrow Up and Down, announced), replacing the drag-to-reorder
+  non-goal; pasting a copied range into editable cells as one undo step.
+
+Declined, with the reason in the lessons page: a fetching data source, Tab between cells, header filters, pivoting,
+formulas, charts integration, the AI assistant, loading-overlay variants.
+
+## Phase 90 — Lessons from MUI (2026-12-16)
+
+From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing built yet.
+
+- [ ] **P90-T1 Every theme rule in a layer.** Move the top-level rules outside any layer (141 in `light.css`) into
+      `@layer lily` in all 67 themes, through the shared sections and the generator; `bin/check-theme` fails an unlayered
+      rule. Then the Tailwind recipe needs no `layer(lily)` import and a theme loaded by the theme-picker's `<link>`
+      loses to utilities. Verify: a browser test where an unlayered consumer rule of lower specificity beats a theme
+      rule; the Tailwind check from docs/patterns/tailwind passes with a plain `<link>`. A minor release with a
+      changelog note: an adopter's own layered CSS may now lose to nothing it lost to before, or win where it did not.
+- [ ] **P90-T2 Open and close animated with CSS alone.** A recipe in docs/patterns/motion for `<dialog>` and
+      `[popover]`: `@starting-style`, `transition-behavior: allow-discrete` on `display` and `overlay`, the backdrop,
+      and `prefers-reduced-motion`. Check it in three engines, including that focus returns and the page stays inert until
+      the close finishes; close P85-T21 with it if it holds.
+- [ ] **P90-T3 Where the focus ring goes inside.** Decide which controls draw the ring inside (`outline-offset` below 0):
+      tabs, segment groups, data-grid cells, joined buttons, anything in an `overflow`-clipped container. A shared theme
+      section, a `bin/check-theme` rule and a browser test that the ring is fully visible. With P87-T15's joined-button
+      case.
+- [ ] **P90-T4 Say what is tested where.** After P87-T9, the accessibility statement links each component's
+      screen-reader results from the matrix, and says plainly which combinations have none.
+
+Declined, with the reason in the lessons page: a Material Design theme, per-component density props.
