@@ -12,7 +12,10 @@
     //   label — string, required. Visible label text.
     //   description — string, default undefined. Helper text displayed below the label.
     //   error — string, default undefined. Error message displayed below the input.
-    //   required — boolean, default false. Adds a visual asterisk (hidden from screen readers).
+    //   required — boolean, default false. Sets data-required; put native required on the control yourself.
+    //   requiredText / optionalText — string, optional. Your words after the label ("(required)", "(optional)").
+    //   errorPrefix — string, optional. Words read before the error ("Error:"), in field-error-prefix for CSS to hide.
+    //   as — "div" | "fieldset", default "div". "fieldset" renders the label as a <legend> for a group of controls.
     //   inputId — string, default undefined. ID of the input to link the label to; auto-generated if omitted.
     //   children — Snippet<[{ id, describedBy, invalid }]>, required. Form control (input, select, text-area-input, etc.).
     //     It receives the id the label points at, the ids of the description and the error shown (describedBy, or
@@ -23,15 +26,25 @@
     // Syntax:
     //   <Field label="Name">{#snippet children(f)}<input id={f.id} aria-describedby={f.describedBy} />{/snippet}</Field>
     //
-    // Examples:
+    // Examples (each one is rendered and checked by browser-tests/field-examples.browser.ts, from FieldExamplesFixture.svelte):
     //   <!-- Field with description -->
-    //   <Field label="Name" description="Enter full name">
-    //     <input id="name-input" />
+    //   <Field label="Name" description="Enter your full name">
+    //     {#snippet children(f)}
+    //       <input id={f.id} name="name" autocomplete="name" aria-describedby={f.describedBy} />
+    //     {/snippet}
     //   </Field>
     //
     //   <!-- Required field with error -->
-    //   <Field label="Email" required error="Email is required">
-    //     <input id="email-input" type="email" />
+    //   <Field label="Email" required requiredText="(required)" errorPrefix="Error:" error="Enter an email address">
+    //     {#snippet children(f)}
+    //       <input id={f.id} type="email" name="email" required aria-describedby={f.describedBy} aria-invalid={f.invalid || undefined} />
+    //     {/snippet}
+    //   </Field>
+    //
+    //   <!-- A group of radios: the label is the legend, and the fieldset carries the description -->
+    //   <Field as="fieldset" label="Contact by" description="Choose one">
+    //     <label><input type="radio" name="contact" value="email" /> Email</label>
+    //     <label><input type="radio" name="contact" value="phone" /> Phone</label>
     //   </Field>
     //
     // Keyboard:
@@ -42,7 +55,7 @@
     //   - The error paragraph is static text, not role="alert": several fields failing at once would each interrupt the
     //     screen reader. The control names it through aria-describedby, and on submit the error-summary takes focus and is
     //     read (P86-T3)
-    //   - aria-hidden="true" on the required asterisk prevents screen reader noise
+    //   - No asterisk: requiredText is read with the label, so "required" is never colour or a symbol alone
     //   - data-required attribute on wrapper for consumer CSS styling
     //
     // Internationalization:

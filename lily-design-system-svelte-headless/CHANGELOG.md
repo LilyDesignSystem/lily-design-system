@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Docs:** `Field`'s examples connect each label to its control: the comment and `index.md` gave controls literal ids, so the label named nothing and a click focused nothing (the Roadmaps tracker). The control now takes `id`, `aria-describedby` and `aria-invalid` from the `children` snippet; the props table lists `requiredText`, `optionalText`, `errorPrefix`, `errorPosition`, `describedBy` and `as`, and no longer promises an asterisk or `role="alert"`. `browser-tests/field-examples.browser.ts` renders the comment's examples and checks them.
+
 ## 0.19.0 — 2026-12-16
 
 - **Added (the Roadmaps audit, 2026-12-16):** `CharacterCounter` `threshold` (silent below it, `data-below-threshold`) and `format` (your words, given the `measureText` shape); an unchanged count starts no timer.
