@@ -1,7 +1,7 @@
 // modalDialog's focus contract (the Roadmaps audit, 2026-12-16): initial focus skips what cannot take it, moves in even
 // where showModal is missing, can be chosen, and returns to a chosen element or to an opener found again by its id.
 import { afterEach, describe, expect, test } from "vitest";
-import { firstFocusable, modalDialog } from "./modal";
+import { firstFocusable, isTopModal, modalDialog } from "./modal";
 
 afterEach(() => {
     document.body.innerHTML = "";
@@ -23,9 +23,16 @@ function opener(id = "open"): HTMLButtonElement {
     return button;
 }
 
+// firstFocusable runs once a dialog is open; a closed <dialog> is display: none, so nothing in it can take focus.
+function openDialog(html: string): HTMLDialogElement {
+    const node = dialog(html);
+    node.setAttribute("open", "");
+    return node;
+}
+
 describe("firstFocusable", () => {
     test("skips disabled, hidden, inert and closed-details content, but not a closed details' summary", () => {
-        const node = dialog(`
+        const node = openDialog(`
             <button disabled>Disabled</button>
             <div hidden><button>Hidden</button></div>
             <div inert><button>Inert</button></div>
@@ -37,7 +44,7 @@ describe("firstFocusable", () => {
     });
 
     test("an autofocus element wins, unless it cannot take focus", () => {
-        const node = dialog(
+        const node = openDialog(
             '<button>First</button><div hidden><input autofocus aria-label="x"></div>',
         );
         expect(firstFocusable(node)?.textContent).toBe("First");
@@ -88,5 +95,49 @@ describe("modalDialog focus", () => {
         const action = modalDialog(node, { modal: true });
         action.update({});
         expect(node.open).toBe(true);
+    });
+});
+
+describe("firstFocusable and CSS (P87-T14)", () => {
+    test("skips what CSS hides: display none on the control or an ancestor, and visibility hidden", () => {
+        const node = openDialog(`
+            <button style="display: none">Gone</button>
+            <div style="display: none"><button>Under gone</button></div>
+            <button style="visibility: hidden">Invisible</button>
+            <button>Shown</button>`);
+        expect(firstFocusable(node)?.textContent).toBe("Shown");
+    });
+
+    test("nothing in a closed dialog can take focus", () => {
+        expect(firstFocusable(dialog("<button>Inside</button>"))).toBeUndefined();
+    });
+});
+
+describe("isTopModal (P87-T14)", () => {
+    test("the last modal opened is on top until it closes, in any order; a plain open dialog does not count", () => {
+        const lower = dialog("<button>Lower</button>");
+        const upper = dialog("<button>Upper</button>");
+        const plain = dialog("<button>Plain</button>");
+        expect(isTopModal(lower)).toBe(true);
+        const a = modalDialog(lower, true);
+        const b = modalDialog(upper, true);
+        const c = modalDialog(plain, false);
+        expect(isTopModal(upper)).toBe(true);
+        expect(isTopModal(lower)).toBe(false);
+        a.destroy();
+        expect(isTopModal(upper)).toBe(true);
+        b.destroy();
+        expect(isTopModal(lower)).toBe(true);
+        c.destroy();
+    });
+
+    test("a modal taken out of the page without closing does not stay on top", () => {
+        const lower = dialog("<button>Lower</button>");
+        const upper = dialog("<button>Upper</button>");
+        const a = modalDialog(lower, true);
+        modalDialog(upper, true);
+        upper.remove();
+        expect(isTopModal(lower)).toBe(true);
+        a.destroy();
     });
 });

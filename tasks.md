@@ -4777,6 +4777,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       Tab trap: decided 2026-12-16 by the maintainer, keep the browser's behaviour (Tab at either end goes to the
       browser's toolbar, never the page behind); no script wrap, recorded in components/dialog/AGENTS.md
       `## Native platform`. Browser tests in three engines for each part.
+      Progress (2026-12-16): `canFocus` checks CSS visibility (`checkVisibility`, a computed-style fallback); `isTopModal`
+      exported, kept by every modal `modalDialog` opens. Still open: TimeoutDialog and RecordEditorDialog on `modalDialog`, the
+      opener after a Safari click (a document listener would break "unused means free"; find another way), the stack's
+      `inert` (P85-T22).
 - [ ] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
       `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
       the `position-area` block, so an anchored menu can open in the middle of the viewport); `record-editor` has rules

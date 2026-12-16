@@ -37,7 +37,43 @@ const resolve = (target: FocusTarget): HTMLElement | null | undefined =>
 function canFocus(el: HTMLElement): boolean {
     if ((el as HTMLButtonElement).disabled || el.closest("[hidden],[inert]")) return false;
     const closed = el.closest("details:not([open])");
-    return !closed || el.closest("summary")?.parentElement === closed;
+    if (closed && el.closest("summary")?.parentElement !== closed) return false;
+    return rendered(el);
+}
+
+/**
+ * Whether CSS shows it: not under `display: none`, not `visibility: hidden` (tasks.md P87-T14). `checkVisibility` where the
+ * browser has it (Baseline 2024); otherwise its own and its ancestors' computed styles, as in jsdom.
+ */
+function rendered(el: HTMLElement): boolean {
+    if (typeof el.checkVisibility === "function")
+        return el.checkVisibility({
+            visibilityProperty: true,
+            checkVisibilityCSS: true,
+        } as CheckVisibilityOptions);
+    if (typeof getComputedStyle !== "function") return true;
+    if (getComputedStyle(el).visibility === "hidden") return false;
+    for (let node: Element | null = el; node; node = node.parentElement)
+        if (getComputedStyle(node).display === "none") return false;
+    return true;
+}
+
+// The modal dialogs open now, oldest first: the last is the one on top.
+const openModals: HTMLDialogElement[] = [];
+
+/**
+ * Whether this dialog is the modal on top, or no modal is open (tasks.md P87-T14). Content that arrives late, such as a
+ * form loaded after its dialog opened, checks it before taking focus, so focus stays in a modal opened above it in the
+ * meantime (a session warning).
+ */
+export function isTopModal(dialog: HTMLDialogElement): boolean {
+    const open = openModals.filter((node) => node.isConnected);
+    return open.length === 0 || open[open.length - 1] === dialog;
+}
+
+function forget(node: HTMLDialogElement): void {
+    const at = openModals.indexOf(node);
+    if (at >= 0) openModals.splice(at, 1);
 }
 
 /** The element marked autofocus, else the first that can take focus. */
@@ -65,6 +101,10 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
             if (native) node.showModal();
             else node.setAttribute("open", "");
         }
+        if (modal) {
+            forget(node);
+            openModals.push(node);
+        }
         const chosen = resolve(options.initialFocus);
         if (chosen && node.contains?.(chosen)) {
             chosen.focus?.();
@@ -80,6 +120,7 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
     }
 
     function hide(): void {
+        forget(node);
         if (!node.open) return;
         if (typeof node.close === "function") node.close();
         else node.removeAttribute("open");
