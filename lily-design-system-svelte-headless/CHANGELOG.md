@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `TextAreaInput` `autoResize`: the field grows and shrinks with its text, through CSS `field-sizing: content` where the browser has it and a fitted height otherwise (refitted on each change and when the width changes; `rows` is the floor). `data-auto-resize` is set for CSS. Browser tests in every engine cover pasting lines, deleting back to one row and a narrower field, on both paths (the Roadmaps tracker; tasks.md P87-T16).
 - **Changed:** `SearchInput`: Escape clears text that is there in every browser, fires `input`, and stops there so a parent `<dialog>` stays open; a second Escape on the empty field closes it. Natively, Firefox did not clear, and a modal dialog could close on the first Escape with the text still in it (the Roadmaps tracker, 2026-12-16; a browser test in all engines).
 - **Docs:** `InsetText` says, and a test checks, that `role={undefined}` removes its note role (tasks.md P85-T26).
 - **Docs:** `Field`'s examples connect each label to its control: the comment and `index.md` gave controls literal ids, so the label named nothing and a click focused nothing (the Roadmaps tracker). The control now takes `id`, `aria-describedby` and `aria-invalid` from the `children` snippet; the props table lists `requiredText`, `optionalText`, `errorPrefix`, `errorPosition`, `describedBy` and `as`, and no longer promises an asterisk or `role="alert"`. `browser-tests/field-examples.browser.ts` renders the comment's examples and checks them.

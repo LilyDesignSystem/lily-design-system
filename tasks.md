@@ -4790,6 +4790,8 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       `autoResize` (`field-sizing: content` where supported, else a ResizeObserver while mounted). A script positioning
       fallback (`shared/floating-position.ts`) only if docs/supported-browsers.md lists a browser without CSS anchor
       positioning; the themes require it today (with P85-T17).
+      Progress (2026-12-16): `TextAreaInput` `autoResize` done in Svelte, both paths browser-tested; SearchInput's Escape
+      done. Still open: DropdownMenu `menuLabel` and Tab, Tooltip element trigger, the other catalogs.
 
 Release:
 
