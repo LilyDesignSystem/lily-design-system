@@ -65,7 +65,7 @@
     //   - WAI-ARIA menu role: https://www.w3.org/TR/wai-aria-1.2/#menu
     //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
-    import type { SvelteHTMLElements } from "svelte/elements";
+    import type { HTMLAttributes, HTMLButtonAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
@@ -76,6 +76,9 @@
         subjectLabel = undefined,
         open = $bindable(false),
         trigger = undefined,
+        initialFocus = "checked",
+        triggerAttributes = undefined,
+        popupAttributes = undefined,
         children,
         ...restProps
     }: {
@@ -93,11 +96,35 @@
          * (tasks.md P85-T8). `label` still names the button.
          */
         trigger?: Snippet;
+        /**
+         * Where focus goes when Enter, Space or ArrowDown opens the menu: "checked", the checked radio or checkbox item, or
+         * else the first; "first", always the first item, for a menu of actions followed by a group of choices (tasks.md
+         * P85-T8, the Roadmaps "more" menu).
+         */
+        initialFocus?: "checked" | "first";
+        /**
+         * More attributes for the trigger button (.dropdown-menu-trigger): `disabled`, `data-*`, a class, or a style
+         * that sets `anchor-name` for CSS anchor positioning. Its class joins the hook; `onclick` and `onkeydown` run
+         * after the component's; the ARIA and popover attributes stay the component's (tasks.md P85-T8).
+         */
+        triggerAttributes?: HTMLButtonAttributes;
+        /**
+         * More attributes for the popup (.dropdown-menu-popup), such as a style with `position-anchor`. Its class joins
+         * the hook; the role, ARIA and popover attributes stay the component's (tasks.md P85-T8).
+         */
+        popupAttributes?: HTMLAttributes<HTMLDivElement>;
         /** Menu items. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "subjectLabel" | "open" | "trigger" | "children"
+        | "label"
+        | "subjectLabel"
+        | "open"
+        | "trigger"
+        | "initialFocus"
+        | "triggerAttributes"
+        | "popupAttributes"
+        | "children"
     > = $props();
 
     $effect(() =>
@@ -126,15 +153,23 @@
                     ? menuRef
                     : openFocus === "last"
                       ? items[items.length - 1]
-                      : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
-                        items[0]);
+                      : initialFocus === "first"
+                        ? items[0]
+                        : (items.find((item) => item.getAttribute("aria-checked") === "true") ??
+                          items[0]);
             target?.focus();
             openFocus = "first";
         }
     });
 
+    let triggerRef: HTMLButtonElement | undefined = $state(undefined);
+
+    // `source` makes the trigger the popup's implicit anchor, as a click through commandfor or popovertarget does, so CSS
+    // anchor positioning puts an ArrowDown opening under the button too, not at the top left (tasks.md P85-T8, the
+    // Roadmaps language menu). A browser without the option ignores it.
     function openMenu() {
-        if (menuRef && popoverSupported(menuRef)) menuRef.showPopover();
+        if (menuRef && popoverSupported(menuRef))
+            menuRef.showPopover({ source: triggerRef } as ShowPopoverOptions);
         else open = true;
     }
 
@@ -217,8 +252,10 @@
     {...restProps}
 >
     <button
+        {...triggerAttributes}
+        bind:this={triggerRef}
         type="button"
-        class="dropdown-menu-trigger"
+        class={["dropdown-menu-trigger", triggerAttributes?.class]}
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={label}
@@ -226,8 +263,14 @@
         command="toggle-popover"
         commandfor={menuId}
         popovertarget={menuId}
-        onclick={toggleMenu}
-        onkeydown={onTriggerKeydown}
+        onclick={(event) => {
+            toggleMenu(event);
+            triggerAttributes?.onclick?.(event as never);
+        }}
+        onkeydown={(event) => {
+            onTriggerKeydown(event);
+            triggerAttributes?.onkeydown?.(event as never);
+        }}
     >
         {#if trigger}{@render trigger()}{:else}{label}{/if}
     </button>
@@ -235,8 +278,9 @@
          menu items has no native equivalent and stays here. -->
     <!-- tabindex="-1": a pointer opening focuses the menu itself, not a tab stop (tasks.md P85-T8). -->
     <div
+        {...popupAttributes}
         id={menuId}
-        class="dropdown-menu-popup"
+        class={["dropdown-menu-popup", popupAttributes?.class]}
         role="menu"
         tabindex="-1"
         aria-label={subjectLabel ? undefined : label}

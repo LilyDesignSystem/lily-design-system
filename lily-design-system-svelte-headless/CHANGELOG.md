@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `DropdownMenu` `initialFocus` (`"checked"` or `"first"`), `triggerAttributes` and `popupAttributes`. **Fixed:** an ArrowDown opening now passes the trigger as `showPopover({ source })`, so CSS anchor positioning puts the popup under the button, as a click does, not at the top left (tasks.md P85-T8).
 - **Changed:** the per-component subpath exports are one `"./*"` pattern instead of an entry per component: the same imports (`@lilydesignsystem/svelte-headless/Button`), with package.json 2 kB instead of 123 kB. Internal modules still resolve to no file (tasks.md P87-T6).
 - **Added:** `Splitter` `unitSize`: pixels per unit, for a drag relative to where it was pressed (no jump inside the hit area); with 1 the value is in CSS pixels, as a sidebar width needs. Without it, dragging is unchanged (tasks.md P85-T9).
 - **Added:** `Button` `disabledFocusable`: disabled but still focusable, with `aria-disabled="true"` instead of the native `disabled`; a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).

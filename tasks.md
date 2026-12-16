@@ -4511,6 +4511,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `dropdown-menu-trigger` and `dropdown-menu-popup` hooks, Alpine's existing names. Blazor through
       `Popover.razor.js` (`openFocus`, DropdownMenu only); Nunjucks through `menu/menu.js`, which focused nothing on
       opening before. HTML tested in Chrome.
+      Roadmaps follow-up 2026-12-16 (Svelte): `initialFocus: "first"` for actions before a checked radio;
+      `triggerAttributes` and `popupAttributes`; an ArrowDown opening passes the trigger as `showPopover({ source })`,
+      so it is anchored under the button as a click is (browser-tests/dropdown-menu-anchor, bite-checked in Chromium).
 - [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
       fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.
       Splitter done 2026-12-15: Home, End and Enter were already in `shared/widget-keys.ts`; added a pointer drag

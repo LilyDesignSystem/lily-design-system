@@ -96,4 +96,59 @@ test("with the Popover API an arrow on the trigger calls showPopover", async () 
     const button = setup(plain);
     await fireEvent.keyDown(button, { key: "ArrowDown" });
     expect(showPopover).toHaveBeenCalledTimes(1);
+    // The trigger is the popup's implicit anchor, as for a click (tasks.md P85-T8).
+    expect(showPopover).toHaveBeenCalledWith({ source: button });
+});
+
+test('initialFocus "first" opens on the first action though a later radio is checked (Roadmaps "more" menu)', async () => {
+    const mixed = createRawSnippet(() => ({
+        render: () =>
+            `<div><div role="menuitem" tabindex="-1">Rename</div><div role="menuitemradio" aria-checked="true" tabindex="-1">Public</div></div>`,
+    }));
+    render(DropdownMenu, { props: { label: "More", initialFocus: "first", children: mixed } });
+    const button = screen.getByRole("button", { name: "More" });
+    await fireEvent.keyDown(button, { key: "ArrowDown" });
+    await tick();
+    expect(document.activeElement?.textContent).toBe("Rename");
+});
+
+test("triggerAttributes and popupAttributes reach their elements; the component keeps its own ARIA", async () => {
+    const onclick = vi.fn();
+    render(DropdownMenu, {
+        props: {
+            label: "Language",
+            children: plain,
+            triggerAttributes: {
+                class: "compact",
+                style: "anchor-name: --language",
+                "data-size": "small",
+                "aria-expanded": true,
+                onclick,
+            },
+            popupAttributes: { class: "below", style: "position-anchor: --language", role: "list" },
+        },
+    });
+    const button = screen.getByRole("button", { name: "Language" });
+    expect(button.className).toBe("dropdown-menu-trigger compact");
+    expect(button.getAttribute("style")).toContain("anchor-name: --language");
+    expect(button.dataset.size).toBe("small");
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    const menu = screen.getByRole("menu", { hidden: true });
+    expect(menu.className).toBe("dropdown-menu-popup below");
+    expect(menu.getAttribute("style")).toContain("position-anchor: --language");
+    await fireEvent.click(button, { detail: 1 });
+    expect(onclick).toHaveBeenCalledTimes(1);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+});
+
+test("a disabled trigger does not open the menu", async () => {
+    render(DropdownMenu, {
+        props: { label: "Language", children: plain, triggerAttributes: { disabled: true } },
+    });
+    const button = screen.getByRole("button", { name: "Language" }) as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    // click(), as a browser does, sends nothing from a disabled button; fireEvent would dispatch anyway.
+    button.click();
+    await tick();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
 });

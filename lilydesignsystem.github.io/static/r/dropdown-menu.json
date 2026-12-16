@@ -36,6 +36,10 @@
     "`subjectLabel`: string (optional) -- whose record or what the menu acts on, in the consumer's words (\"Ada Lovelace, blood pressure 3 Nov\"). Rendered as a non-interactive first part, `<div class=\"dropdown-menu-subject\" role=\"none\">`, which names the menu through `aria-labelledby` in place of `label` (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)",
     "`open`: boolean (default: false) -- whether the menu is visible; bindable",
     "`trigger`: snippet (optional) -- the trigger button's content in place of `label`'s text: an icon, a visually hidden label, or an endonym with its own `lang`; `label` still names the button (a node in React and Solid, the `trigger` slot in Vue, an element marked `trigger` in Angular, a child with `slot=\"trigger\"` in Web Components, `Trigger` in Blazor; the button's own content in HTML, Alpine and Nunjucks; tasks.md P85-T8)",
+    "`initialFocus`: \"checked\" | \"first\" (default \"checked\") -- where Enter, Space or ArrowDown opens the menu: the checked item or else the first, or always the first, for actions followed by a group of choices (tasks.md P85-T8)",
+    "`triggerAttributes`: object (optional) -- more attributes for `.dropdown-menu-trigger` (`disabled`, `data-*`, a class, a style with `anchor-name`); its class joins the hook, its `onclick` and `onkeydown` run after the component's, and the ARIA and popover attributes stay the component's",
+    "`popupAttributes`: object (optional) -- more attributes for `.dropdown-menu-popup` (a style with `position-anchor`); its class joins the hook",
+    "Anchoring: a keyboard opening passes the trigger to `showPopover({ source })`, so the trigger is the popup's implicit anchor however it opens, and `position-area` places it under the button",
     "`children`: slot (required) -- menu items, each should have `role=\"menuitem\"` and `tabindex=\"-1\"`",
     "Wrapping (fixed): the arrow keys wrap from either end to the other.",
     "Closing (fixed): Escape and a click outside close it (`popover=\"auto\"`)."

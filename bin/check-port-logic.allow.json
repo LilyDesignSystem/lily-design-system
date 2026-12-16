@@ -49,5 +49,11 @@
   "blazor prop button.disabledFocusable": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
   "vue button": "Not yet ported: tasks.md P85-T15 adds disabledFocusable (a click that does nothing) to the other catalogs; Svelte first.",
   "angular prop splitter.unitSize": "Not yet ported: tasks.md P85-T9 adds unitSize (a relative drag in pixels) to the other catalogs; the shared attachSplitter already takes it.",
-  "blazor prop splitter.unitSize": "Not yet ported: tasks.md P85-T9 adds unitSize (a relative drag in pixels) to the other catalogs; the shared attachSplitter already takes it."
+  "blazor prop splitter.unitSize": "Not yet ported: tasks.md P85-T9 adds unitSize (a relative drag in pixels) to the other catalogs; the shared attachSplitter already takes it.",
+  "angular prop dropdown-menu.initialFocus": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first.",
+  "angular prop dropdown-menu.triggerAttributes": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first.",
+  "angular prop dropdown-menu.popupAttributes": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first.",
+  "blazor prop dropdown-menu.initialFocus": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first.",
+  "blazor prop dropdown-menu.triggerAttributes": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first.",
+  "blazor prop dropdown-menu.popupAttributes": "Not yet ported: tasks.md P85-T8 adds initialFocus, triggerAttributes and popupAttributes to the other catalogs; Svelte first."
 }
