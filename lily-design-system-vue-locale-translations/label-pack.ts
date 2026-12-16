@@ -221,6 +221,8 @@ const OBJECT_LABELS = new Set(["exportHeaders"]);
  * (`Intl.NumberFormat`: "1,234", "1 234", Arabic-Indic digits). Any other number, such as a cell's value or a year,
  * is written as it is (the Roadmaps audit, 2026-12-16).
  */
+// Not `n` and `depth`: the filter builder's "Condition 1" and "Group, level 2" are names the Nunjucks macro renders on the
+// server with the digits as written, and the client's names must match them.
 const COUNT_PARAMS = new Set([
     "page",
     "pageCount",
@@ -230,8 +232,6 @@ const COUNT_PARAMS = new Set([
     "count",
     "position",
     "limit",
-    "n",
-    "depth",
 ]);
 
 /** A parameter spec's placeholder name: "#count" -> "count", "card=card.title" -> "card". */
