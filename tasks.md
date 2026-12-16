@@ -4791,7 +4791,8 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       fallback (`shared/floating-position.ts`) only if docs/supported-browsers.md lists a browser without CSS anchor
       positioning; the themes require it today (with P85-T17).
       Progress (2026-12-16): `TextAreaInput` `autoResize` done in Svelte, both paths browser-tested; SearchInput's Escape
-      done. Still open: DropdownMenu `menuLabel` and Tab, Tooltip element trigger, the other catalogs.
+      done. DropdownMenu `menuLabel` and Tab done.
+      Still open: Tooltip element trigger (P85-T10), the other catalogs.
 
 Release:
 

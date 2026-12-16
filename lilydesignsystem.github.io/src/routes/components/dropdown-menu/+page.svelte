@@ -99,6 +99,7 @@
       <li>Home: moves focus to the first menu item</li>
       <li>End: moves focus to the last menu item</li>
       <li>Escape: closes the menu</li>
+      <li>Tab and Shift+Tab: close the menu, and focus goes on from the button, to the control after it or before it (APG menu button; tasks.md P87-T16)</li>
       <li>A printable character: moves to the next item whose name starts with it, cycling (APG type-ahead)</li>
       <li>The arrows, Home, End, type-ahead and opening skip an item that is <code>aria-disabled="true"</code>, disabled, hidden or inert, or in a nested submenu; Enter and Space never click a disabled item. With every item unavailable, opening focuses the menu itself and Escape still closes it (the Roadmaps audit, 2026-12-16; tasks.md P85-T17)</li>
       <li>Enter or Space on an item: activates it and closes the menu, and a click on an item closes it too; focus returns to what opened it (APG menu button; tasks.md P75-T2a; every catalog)</li>

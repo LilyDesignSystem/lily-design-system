@@ -177,4 +177,40 @@ describe("DropdownMenu and modifier keys", () => {
             expect(press("ArrowDown", { [modifier]: true })).toBe(false);
         expect(press("ArrowDown")).toBe(true);
     });
+
+    test("menuLabel names the menu apart from the button; subjectLabel still wins", () => {
+        render(Subject, {
+            props: {
+                label: "Language: English",
+                menuLabel: "Language",
+                children: menuItemsSnippet(),
+            },
+        });
+        expect(screen.getByRole("button", { name: "Language: English" })).toBeTruthy();
+        const menu = document.querySelector(".dropdown-menu-popup")!;
+        expect(menu.getAttribute("aria-label")).toBe("Language");
+    });
+
+    test("without menuLabel the menu takes the button's label", () => {
+        render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+        expect(document.querySelector(".dropdown-menu-popup")!.getAttribute("aria-label")).toBe(
+            "Options",
+        );
+    });
+
+    test("Tab on an item closes the menu, hands focus to the trigger and is not prevented", async () => {
+        const user = userEvent.setup();
+        render(Subject, { props: { label: "Options", children: menuItemsSnippet() } });
+        const button = screen.getByRole("button", { name: "Options" });
+        button.focus();
+        await user.keyboard("{ArrowDown}");
+        const item = document.querySelector<HTMLElement>('[role="menuitem"]')!;
+        expect(document.activeElement).toBe(item);
+        const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+        item.dispatchEvent(tab);
+        expect(tab.defaultPrevented).toBe(false);
+        expect(document.activeElement).toBe(button);
+        await Promise.resolve();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
 });

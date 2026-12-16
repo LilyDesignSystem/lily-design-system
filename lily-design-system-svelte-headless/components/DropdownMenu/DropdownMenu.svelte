@@ -43,6 +43,7 @@
     //   - Home: moves focus to the first menu item
     //   - End: moves focus to the last menu item
     //   - Escape: closes the menu
+    //   - Tab / Shift+Tab: closes the menu; focus goes on from the button, after it or before it (APG menu button)
     //
     // Accessibility:
     //   - aria-haspopup="true" on the trigger button indicates it opens a menu
@@ -75,6 +76,7 @@
         class: className = "",
         label,
         subjectLabel = undefined,
+        menuLabel = undefined,
         open = $bindable(false),
         trigger = undefined,
         initialFocus = "checked",
@@ -90,6 +92,12 @@
          * non-interactive first part, .dropdown-menu-subject, that names the menu through aria-labelledby (spec/lessons/zoblocks).
          */
         subjectLabel?: string;
+        /**
+         * The menu's own name, when it differs from the button's: a trigger that shows the current value ("English")
+         * keeps that text in its `label` ("Language: English", WCAG 2.5.3) while the menu is named "Language". Defaults
+         * to `label`; `subjectLabel` wins over both (the Roadmaps tracker, tasks.md P87-T16).
+         */
+        menuLabel?: string;
         /** Whether the menu is open. Bindable. */
         open?: boolean;
         /**
@@ -120,6 +128,7 @@
         SvelteHTMLElements["div"],
         | "label"
         | "subjectLabel"
+        | "menuLabel"
         | "open"
         | "trigger"
         | "initialFocus"
@@ -210,6 +219,15 @@
         const index = items.indexOf(current);
 
         switch (event.key) {
+            case "Tab": {
+                // APG menu button: Tab closes the menu and goes on from the button. Focus returns to the trigger first,
+                // then the browser's own Tab moves it, so it lands after the button (or before it, with Shift) and never
+                // on the page's first control (the Roadmaps tracker, tasks.md P87-T16).
+                triggerRef?.focus();
+                if (menuRef && popoverSupported(menuRef)) menuRef.hidePopover();
+                else open = false;
+                break;
+            }
             case "ArrowDown": {
                 event.preventDefault();
                 items[index < items.length - 1 ? index + 1 : 0]?.focus();
@@ -295,7 +313,7 @@
         class={["dropdown-menu-popup", popupAttributes?.class]}
         role="menu"
         tabindex="-1"
-        aria-label={subjectLabel ? undefined : label}
+        aria-label={subjectLabel ? undefined : (menuLabel ?? label)}
         aria-labelledby={subjectLabel ? subjectId : undefined}
         popover="auto"
         bind:this={menuRef}
