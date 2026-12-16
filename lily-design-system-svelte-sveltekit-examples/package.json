@@ -41,11 +41,12 @@
     "url": "https://github.com/LilyDesignSystem/lily-design-system/issues"
   },
   "dependencies": {
-    "@lilydesignsystem/svelte-kanban-board": "0.8.3",
-    "@lilydesignsystem/svelte-locale-picker": "0.3.3",
-    "@lilydesignsystem/svelte-locale-translations": "0.7.0",
-    "@lilydesignsystem/svelte-text-size-picker": "0.3.2",
-    "@lilydesignsystem/svelte-theme-picker": "0.6.0"
+    "@lilydesignsystem/svelte-headless": "0.19.0",
+    "@lilydesignsystem/svelte-kanban-board": "0.8.5",
+    "@lilydesignsystem/svelte-locale-picker": "0.4.1",
+    "@lilydesignsystem/svelte-locale-translations": "0.8.0",
+    "@lilydesignsystem/svelte-text-size-picker": "0.4.1",
+    "@lilydesignsystem/svelte-theme-picker": "0.6.1"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
