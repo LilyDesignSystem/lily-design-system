@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a `failed` snippet, the consumer's words when the rows could not be loaded. It replaces every row and the `empty` row, in one `role="alert"`, and the table carries `data-failed`, so a load that failed is never read as "no rows" (spec §8.156, §8.157; tasks.md P91-T1, from OpenEMR #15827).
+
 ## 0.12.0 — 2026-12-16
 
 - **Breaking:** the `labels` prop is renamed `messages`, and its type `DataGridLabels` → `DataGridMessages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`.

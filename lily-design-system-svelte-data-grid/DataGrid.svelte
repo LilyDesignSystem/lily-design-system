@@ -188,6 +188,7 @@
         rowAttrs,
         onRowActivate,
         empty,
+        failed,
         footer,
         busy = false,
         scroll = true,
@@ -334,13 +335,15 @@
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
     const rowCount = $derived(
-        rowCountUnknown
-            ? -1
-            : pageSize
-              ? sortedEntries.length + 1
-              : virtualize
-                ? pageEntries.length + 1
-                : undefined,
+        failed && (rowCountUnknown || pageSize || virtualize)
+            ? 1
+            : rowCountUnknown
+              ? -1
+              : pageSize
+                ? sortedEntries.length + 1
+                : virtualize
+                  ? pageEntries.length + 1
+                  : undefined,
     );
     const indexed = $derived(!!pageSize || !!virtualize);
 
@@ -1527,6 +1530,7 @@
             aria-describedby={coverageLabel ? `${gridId}-coverage` : undefined}
             aria-rowcount={isGrid ? rowCount : undefined}
             aria-busy={busy ? "true" : undefined}
+            data-failed={failed ? "" : undefined}
             onkeydown={isGrid ? onGridKeydown : undefined}
             onfocusin={isGrid ? onGridFocusin : undefined}
             onfocusout={isGrid ? onGridFocusout : undefined}
@@ -1648,152 +1652,175 @@
                 </DataTableRow>
             </DataTableHead>
             <DataTableBody>
-                {#each renderItems as item (item.kind === "row" ? pageEntries[item.index].id : item.key)}
-                    {#if item.kind === "spacer"}
-                        <tr
-                            class="data-grid-spacer"
-                            aria-hidden="true"
-                            style={`height:${item.rows * (virtualize?.rowHeight ?? 0)}px`}
-                        >
-                            <td colspan={lastCol + 1}></td>
-                        </tr>
-                    {:else}
-                        {@const rowIndex = item.index}
-                        {@const entry = pageEntries[rowIndex]}
-                        {@const row = entry.row}
-                        {@const id = entry.id}
-                        <DataTableRow
-                            class={rowClass?.(row)}
-                            aria-selected={hasSelection ? isSelected(id) : undefined}
-                            aria-rowindex={indexed ? pageStart + rowIndex + 2 : undefined}
-                            {...rowAttrs?.(row) ?? {}}
-                        >
-                            {#if hasSelection}
-                                <DataTableTD
-                                    data-row={rowIndex}
-                                    data-col={0}
-                                    role={isGrid ? "gridcell" : "cell"}
-                                    {...isGrid
-                                        ? { active: activeRow === rowIndex && activeCol === 0 }
-                                        : { tabindex: undefined }}
-                                    aria-selected={undefined}
-                                >
-                                    <input
-                                        type={selectionMode === "single" ? "radio" : "checkbox"}
-                                        data-grid-own
-                                        tabindex={isGrid ? -1 : undefined}
-                                        aria-label={labels.selectRow?.(
-                                            visibleColumns[0]
-                                                ? formatCell(visibleColumns[0], row)
-                                                : String(rowIndex + 1),
-                                        )}
-                                        checked={isSelected(id)}
-                                        onclick={(e: MouseEvent) =>
-                                            toggleRow(pageStart + rowIndex, e)}
-                                    />
-                                </DataTableTD>
-                            {/if}
-                            {#each visibleColumns as column, colIndex (column.id)}
-                                {@const ctx = {
-                                    value: defaultAccessor(column, row),
-                                    formatted: formatCell(column, row),
-                                    row,
-                                    column,
-                                }}
-                                {@const extra = column.cellAttrs?.(ctx) ?? {}}
-                                {@const extraClass =
-                                    typeof column.cellClass === "function"
-                                        ? column.cellClass(ctx)
-                                        : column.cellClass}
-                                {#if column.rowHeader}
-                                    <DataTableTH
-                                        scope="row"
-                                        role="rowheader"
-                                        class={extraClass}
-                                        data-row={rowIndex}
-                                        data-col={colOffset + colIndex}
-                                        data-align={column.align}
-                                        data-cell-type={column.type}
-                                        data-pinned={column.pinned}
-                                        data-error={column.errorOf?.(row) !== undefined
-                                            ? ""
-                                            : undefined}
-                                        data-empty={isMissing(ctx.value) ? "" : undefined}
-                                        tabindex={isGrid
-                                            ? activeRow === rowIndex &&
-                                              activeCol === colOffset + colIndex
-                                                ? 0
-                                                : -1
-                                            : undefined}
-                                        style={cellStyle(column)}
-                                        {...extra}
-                                    >
-                                        {@render cellBody(entry, column, ctx)}
-                                    </DataTableTH>
-                                {:else}
-                                    <DataTableTD
-                                        class={extraClass}
-                                        data-row={rowIndex}
-                                        data-col={colOffset + colIndex}
-                                        data-align={column.align}
-                                        data-cell-type={column.type}
-                                        data-pinned={column.pinned}
-                                        data-editable={isEditableColumn(column) ? "" : undefined}
-                                        data-readonly={column.type === "rollup" ? "" : undefined}
-                                        ondragover={column.type === "file" && column.editable
-                                            ? (e: DragEvent) => {
-                                                  if (
-                                                      Array.from(
-                                                          e.dataTransfer?.types ?? [],
-                                                      ).includes("Files")
-                                                  )
-                                                      e.preventDefault();
-                                              }
-                                            : undefined}
-                                        ondrop={column.type === "file" && column.editable
-                                            ? (e: DragEvent) => onFileDrop(entry, column, e)
-                                            : undefined}
-                                        aria-readonly={column.type === "rollup"
-                                            ? "true"
-                                            : undefined}
-                                        data-error={column.errorOf?.(row) !== undefined
-                                            ? ""
-                                            : undefined}
-                                        data-empty={isMissing(ctx.value) ? "" : undefined}
-                                        data-editing={editing?.rowId === id &&
-                                        editing.columnId === column.id
-                                            ? ""
-                                            : undefined}
-                                        role={isGrid ? "gridcell" : "cell"}
-                                        {...isGrid
-                                            ? {
-                                                  active:
-                                                      activeRow === rowIndex &&
-                                                      activeCol === colOffset + colIndex,
-                                              }
-                                            : { tabindex: undefined }}
-                                        aria-selected={undefined}
-                                        style={cellStyle(column)}
-                                        {...extra}
-                                    >
-                                        {@render cellBody(entry, column, ctx)}
-                                    </DataTableTD>
-                                {/if}
-                            {/each}
-                        </DataTableRow>
-                    {/if}
-                {/each}
-                {#if pageEntries.length === 0 && empty}
-                    <DataTableRow class="data-grid-empty-row">
+                {#if failed}
+                    <!-- Rows that could not be loaded: never shown as "no rows", and no stale rows beside the words (§8.156). -->
+                    <DataTableRow class="data-grid-failed-row">
                         <DataTableTD
-                            class="data-grid-empty"
+                            class="data-grid-failed"
                             colspan={lastCol + 1}
                             role={isGrid ? "gridcell" : "cell"}
                             tabindex={undefined}
                         >
-                            {@render empty()}
+                            <div
+                                class="data-grid-failed-message"
+                                role="alert"
+                            >
+                                {@render failed()}
+                            </div>
                         </DataTableTD>
                     </DataTableRow>
+                {:else}
+                    {#each renderItems as item (item.kind === "row" ? pageEntries[item.index].id : item.key)}
+                        {#if item.kind === "spacer"}
+                            <tr
+                                class="data-grid-spacer"
+                                aria-hidden="true"
+                                style={`height:${item.rows * (virtualize?.rowHeight ?? 0)}px`}
+                            >
+                                <td colspan={lastCol + 1}></td>
+                            </tr>
+                        {:else}
+                            {@const rowIndex = item.index}
+                            {@const entry = pageEntries[rowIndex]}
+                            {@const row = entry.row}
+                            {@const id = entry.id}
+                            <DataTableRow
+                                class={rowClass?.(row)}
+                                aria-selected={hasSelection ? isSelected(id) : undefined}
+                                aria-rowindex={indexed ? pageStart + rowIndex + 2 : undefined}
+                                {...rowAttrs?.(row) ?? {}}
+                            >
+                                {#if hasSelection}
+                                    <DataTableTD
+                                        data-row={rowIndex}
+                                        data-col={0}
+                                        role={isGrid ? "gridcell" : "cell"}
+                                        {...isGrid
+                                            ? { active: activeRow === rowIndex && activeCol === 0 }
+                                            : { tabindex: undefined }}
+                                        aria-selected={undefined}
+                                    >
+                                        <input
+                                            type={selectionMode === "single" ? "radio" : "checkbox"}
+                                            data-grid-own
+                                            tabindex={isGrid ? -1 : undefined}
+                                            aria-label={labels.selectRow?.(
+                                                visibleColumns[0]
+                                                    ? formatCell(visibleColumns[0], row)
+                                                    : String(rowIndex + 1),
+                                            )}
+                                            checked={isSelected(id)}
+                                            onclick={(e: MouseEvent) =>
+                                                toggleRow(pageStart + rowIndex, e)}
+                                        />
+                                    </DataTableTD>
+                                {/if}
+                                {#each visibleColumns as column, colIndex (column.id)}
+                                    {@const ctx = {
+                                        value: defaultAccessor(column, row),
+                                        formatted: formatCell(column, row),
+                                        row,
+                                        column,
+                                    }}
+                                    {@const extra = column.cellAttrs?.(ctx) ?? {}}
+                                    {@const extraClass =
+                                        typeof column.cellClass === "function"
+                                            ? column.cellClass(ctx)
+                                            : column.cellClass}
+                                    {#if column.rowHeader}
+                                        <DataTableTH
+                                            scope="row"
+                                            role="rowheader"
+                                            class={extraClass}
+                                            data-row={rowIndex}
+                                            data-col={colOffset + colIndex}
+                                            data-align={column.align}
+                                            data-cell-type={column.type}
+                                            data-pinned={column.pinned}
+                                            data-error={column.errorOf?.(row) !== undefined
+                                                ? ""
+                                                : undefined}
+                                            data-empty={isMissing(ctx.value) ? "" : undefined}
+                                            tabindex={isGrid
+                                                ? activeRow === rowIndex &&
+                                                  activeCol === colOffset + colIndex
+                                                    ? 0
+                                                    : -1
+                                                : undefined}
+                                            style={cellStyle(column)}
+                                            {...extra}
+                                        >
+                                            {@render cellBody(entry, column, ctx)}
+                                        </DataTableTH>
+                                    {:else}
+                                        <DataTableTD
+                                            class={extraClass}
+                                            data-row={rowIndex}
+                                            data-col={colOffset + colIndex}
+                                            data-align={column.align}
+                                            data-cell-type={column.type}
+                                            data-pinned={column.pinned}
+                                            data-editable={isEditableColumn(column)
+                                                ? ""
+                                                : undefined}
+                                            data-readonly={column.type === "rollup"
+                                                ? ""
+                                                : undefined}
+                                            ondragover={column.type === "file" && column.editable
+                                                ? (e: DragEvent) => {
+                                                      if (
+                                                          Array.from(
+                                                              e.dataTransfer?.types ?? [],
+                                                          ).includes("Files")
+                                                      )
+                                                          e.preventDefault();
+                                                  }
+                                                : undefined}
+                                            ondrop={column.type === "file" && column.editable
+                                                ? (e: DragEvent) => onFileDrop(entry, column, e)
+                                                : undefined}
+                                            aria-readonly={column.type === "rollup"
+                                                ? "true"
+                                                : undefined}
+                                            data-error={column.errorOf?.(row) !== undefined
+                                                ? ""
+                                                : undefined}
+                                            data-empty={isMissing(ctx.value) ? "" : undefined}
+                                            data-editing={editing?.rowId === id &&
+                                            editing.columnId === column.id
+                                                ? ""
+                                                : undefined}
+                                            role={isGrid ? "gridcell" : "cell"}
+                                            {...isGrid
+                                                ? {
+                                                      active:
+                                                          activeRow === rowIndex &&
+                                                          activeCol === colOffset + colIndex,
+                                                  }
+                                                : { tabindex: undefined }}
+                                            aria-selected={undefined}
+                                            style={cellStyle(column)}
+                                            {...extra}
+                                        >
+                                            {@render cellBody(entry, column, ctx)}
+                                        </DataTableTD>
+                                    {/if}
+                                {/each}
+                            </DataTableRow>
+                        {/if}
+                    {/each}
+                    {#if pageEntries.length === 0 && empty}
+                        <DataTableRow class="data-grid-empty-row">
+                            <DataTableTD
+                                class="data-grid-empty"
+                                colspan={lastCol + 1}
+                                role={isGrid ? "gridcell" : "cell"}
+                                tabindex={undefined}
+                            >
+                                {@render empty()}
+                            </DataTableTD>
+                        </DataTableRow>
+                    {/if}
                 {/if}
             </DataTableBody>
             {#if footer}

@@ -438,6 +438,13 @@ role="rowheader">`.
   spanning every visible column; without the snippet, no extra row.
 - §8.32 A `footer` snippet renders inside a `<tfoot>`; `busy` sets
   `aria-busy`.
+- §8.156 A `failed` snippet (the consumer's words when the rows could not be
+  loaded) replaces every row and the `empty` row, in one cell spanning every
+  visible column, inside one `role="alert"`; the table carries `data-failed`.
+  A load that failed is never shown as "no rows" (OpenEMR #15827; tasks.md
+  P91-T1).
+- §8.157 `failed` and `empty` never render together; with `failed`, a paged,
+  virtual or unknown-count grid's `aria-rowcount` is 1, the header row.
 - §8.33 The table sits in a `data-grid-scroll` region named by `label`
   unless `scroll` is `false`; the region is a tab stop only in table mode.
 - §8.34 `Enter` on a body cell without a widget, and a click outside any

@@ -107,6 +107,10 @@ locale, undefined, { precision: 2 })`, because "4.5" claims less precision than 
   state your rounding. Enter a quantity with `quantity-input-div`, whose number takes each unit's limits.
 - A growth chart is a `line-chart` with your centile lines as series, the child's points and its data table of age and value; Lily
   computes no centile and ships no growth reference.
+- A check or list that could not be loaded says so, and what to do instead ("Drug interactions could not be checked.
+  Check these medicines another way."), never "none found" or an empty table. OpenEMR showed "No interactions found" when
+  its interaction check had failed ([openemr#15827](https://github.com/openemr/openemr/pull/15827)). In `data-grid`, pass
+  your words as `failed`: they replace every row and the `empty` row, in one alert.
 
 ## Medicines
 

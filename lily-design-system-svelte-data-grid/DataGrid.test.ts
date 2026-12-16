@@ -820,6 +820,53 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         expect(bodyRows()).toHaveLength(0);
     });
 
+    const failed = createRawSnippet(() => ({
+        render: () => `<span class="x-text">The list could not be loaded. Try again.</span>`,
+    }));
+
+    test("§8.156 a `failed` snippet replaces every row and `empty`, in one alert", () => {
+        render(DataGrid, {
+            props: { label: "Users", columns: COLUMNS, rows: ROWS, empty, failed },
+        });
+        const rows = bodyRows();
+        expect(rows).toHaveLength(1);
+        expect(rows[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        const alert = cell.querySelector('[role="alert"]')!;
+        expect(alert.querySelector(".x-text")?.textContent).toContain("could not be loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, with no rows or with rows", () => {
+        for (const rows of [[], ROWS]) {
+            const { unmount } = render(DataGrid, {
+                props: { label: "Users", columns: COLUMNS, rows, empty, failed },
+            });
+            expect(document.querySelector(".data-grid-empty")).toBeNull();
+            expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+            unmount();
+        }
+        render(DataGrid, { props: { label: "Users", columns: COLUMNS, rows: [], empty } });
+        expect(document.querySelector(".data-grid-failed")).toBeNull();
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
+    });
+
+    test("§8.157 a paged grid that failed counts only its header row", () => {
+        render(DataGrid, {
+            props: {
+                label: "Users",
+                columns: COLUMNS,
+                rows: ROWS,
+                failed,
+                pageSize: 1,
+                messages: LABELS,
+            },
+        });
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
     test("§8.32 a footer snippet renders in a tfoot, and busy sets aria-busy", () => {
         render(DataGrid, {
             props: { label: "Users", columns: COLUMNS, rows: ROWS, footer, busy: true },

@@ -345,6 +345,11 @@ export type Props = {
     onRowActivate?: (row: DataGridRow, id: string) => void;
     /** Shown in one row spanning every column when no row is to be shown. */
     empty?: Snippet;
+    /**
+     * The consumer's words when the rows could not be loaded (§8.156). It replaces every row and `empty`, so a load
+     * that failed is never read as "no rows", and is announced once (`role="alert"`). The table gets `data-failed`.
+     */
+    failed?: Snippet;
     /** Rendered inside a `<tfoot>`. */
     footer?: Snippet<
         [

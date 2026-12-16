@@ -109,7 +109,7 @@ row, column }`; `format` still drives the filter.
   not navigated. Sort, filter, selection and paging work the same.
 - **Column options**: `headerCell` (header content), `rowHeader`
   (`<th scope="row">`), `align`, `cellClass`, `cellAttrs`; grid props
-  `rowClass`, `rowAttrs`, `empty`, `footer` (inside a `<tfoot>`), `busy`
+  `rowClass`, `rowAttrs`, `empty`, `failed` (your words when the rows could not be loaded; replaces every row and `empty`, in one alert, never read as "no rows"), `footer` (inside a `<tfoot>`), `busy`
   (`aria-busy`), and `scroll` (the named `data-grid-scroll` region, on by
   default).
 - **Sort order**: pass a column `compare`, e.g.

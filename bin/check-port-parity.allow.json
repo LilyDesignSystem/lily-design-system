@@ -135,5 +135,8 @@
   "alpine/gantt-chart class:gantt-chart-unavailable-label": "Alpine helpers are a subset of the Svelte reference; not yet ported",
   "alpine/gantt-chart class:gantt-chart-zoom": "Alpine helpers are a subset of the Svelte reference; not yet ported",
   "alpine/gantt-chart class:gantt-chart-zoom-in-button": "Alpine helpers are a subset of the Svelte reference; not yet ported",
-  "alpine/gantt-chart class:gantt-chart-zoom-out-button": "Alpine helpers are a subset of the Svelte reference; not yet ported"
+  "alpine/gantt-chart class:gantt-chart-zoom-out-button": "Alpine helpers are a subset of the Svelte reference; not yet ported",
+  "alpine/data-grid class:data-grid-failed": "The failed state (P91-T1) is Svelte first; the Alpine port is pending under P91-T1",
+  "alpine/data-grid class:data-grid-failed-message": "The failed state (P91-T1) is Svelte first; the Alpine port is pending under P91-T1",
+  "alpine/data-grid class:data-grid-failed-row": "The failed state (P91-T1) is Svelte first; the Alpine port is pending under P91-T1"
 }

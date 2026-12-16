@@ -4888,6 +4888,8 @@ From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-
       healthcare guide gets the rule for any check or list: a check that failed says it failed and what to do instead,
       never "none found". Svelte first, then the nine ports. Verify: a test that `failed` and `empty` never render
       together; the guide rule with OpenEMR #15827 as its source.
+      Progress (2026-12-16): Svelte done (`failed` snippet, spec §8.156–§8.157, three tests, the healthcare guide rule); the nine
+      ports remain.
 - [ ] **P91-T2 Patient flags in the banner.** In the `/patient-banner` example and the patient banner pattern: flags as
       text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
       expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag
