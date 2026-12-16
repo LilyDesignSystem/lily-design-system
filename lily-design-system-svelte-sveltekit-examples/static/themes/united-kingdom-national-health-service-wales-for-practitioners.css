@@ -4007,6 +4007,14 @@
         }
     }
 
+    /* A busy or focusable-disabled action that keeps focus (Button's disabledFocusable: aria-disabled="true", often with
+       aria-busy while a request runs) is drawn at full opacity while it has keyboard focus. The disabled rules above fade
+       it, and opacity fades the focus ring with it, below the 3:1 a focus indicator needs (WCAG 1.4.11, 2.4.13; the
+       Roadmaps DHCW tracker, tasks.md P87-T15). Unfocused it still looks disabled. */
+    :is(.button, [class$="-button"], [class*="-button "])[aria-disabled="true"]:focus-visible {
+        opacity: 1;
+    }
+
     /* Anchored popups (P16-T4). These nine render `popover="manual"`, which puts them in the top layer; the
        browser's own popover style would centre them in the viewport. Closed, they are display: none (or `hidden`
        where the Popover API is missing). Where anchor positioning exists, the four that live inside a component
