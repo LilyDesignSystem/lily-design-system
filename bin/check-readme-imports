@@ -90,7 +90,8 @@ function resolvePackage(spec) {
                 if (key.startsWith(before) && key.endsWith(after)) {
                     const star = key.slice(before.length, key.length - after.length);
                     const t = pickTarget(value);
-                    if (t) target = t.replace("*", star);
+                    // Node replaces every `*` in the target, as svelte-headless's "./*" -> ./dist/components/*/*.svelte needs.
+                    if (t) target = t.replaceAll("*", star);
                     break;
                 }
             }
