@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.20.0 — 2026-12-16
+
+- **Fixed:** closing a modal returns focus to the button that opened it even when the click did not focus the button, as in Safari, where the active element is the page body when the dialog opens. The opener is found from the click still being dispatched (`window.event`), with no listener kept. A browser test with a button that refuses focus on mousedown failed in every engine before (tasks.md P87-T14).
 - **Fixed:** with one modal above another (a session warning above a form), every modal below the top one is now `inert`, and gets its own value back when it is on top again or closes. WebKit does not do this itself: Shift+Tab from the warning reached the form beneath (the Roadmaps tracker). A lower modal that holds the top one in the DOM is left alone. Browser test in every engine (tasks.md P85-T22, P87-T14).
 - **Changed:** `TimeoutDialog` opens through the shared modal engine (`Dialog/modal.ts`), as the other modals do: focus moves in by script where `showModal` is missing, goes back to what was focused when the warning opened, and the warning counts for `isTopModal`. The open-modal stack is kept on a global (`Symbol.for("lily.openModals")`), so two bundled copies and the record editor's dialog share it. Tests in jsdom and in every browser engine (tasks.md P87-T14).
 - **Fixed:** a dialog's first focus (`Dialog/modal.ts`, where the component moves it: a non-modal dialog, or no `showModal`) skips a control CSS hides, under `display: none` or with `visibility: hidden`, as well as disabled, `hidden`, `inert` and closed-`details` content. **Added:** `isTopModal(dialog)` from `components/Dialog/modal`, so content that arrives late, such as a form loaded after its dialog opened, can leave focus in a modal opened above it (a session warning). Tests in jsdom and in every browser engine (tasks.md P87-T14, the Roadmaps tracker).

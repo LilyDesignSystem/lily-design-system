@@ -7,6 +7,15 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+## 0.14.0 — 2026-12-16
+
+- **Fixed:** the skip link is placed at the inline start, the right in right-to-left; it used a physical `left` (P93-T7). Can move the focused skip link in a right-to-left page.
+- **Added:** a search input marked `data-lily-own-clear` hides the browser's own clear icon (`::-webkit-search-cancel-button`), for a consumer's own clear button (P93-T6).
+- **Fixed (the Roadmaps tracker):** `.dropdown-menu-popup` (and `.dropdown-menu[role="menu"]`) opens under its button through CSS anchor positioning, flipping when there is no room, at least the button's width and never wider than the viewport; a `.dropdown-menu` wrapper is `inline-block` (P87-T15). Changes where an open dropdown menu is drawn.
+- **Fixed (the Roadmaps tracker):** a focused busy or `aria-disabled` button is drawn at full opacity while it has keyboard focus, so its focus ring keeps 3:1 (P87-T15).
+- **Added (the Roadmaps tracker):** the record editor and its dialog are styled: `.record-editor-fields`, `.record-editor-field` (with `[data-invalid]`), `.record-editor-option`, `.record-editor-fixed`, `.record-editor-actions`, `.record-editor-dialog` (centred, or docked with `data-placement="side"`), its header, close button, body and actions (P87-T15).
+- **Fixed (the Roadmaps tracker):** a focused link keeps its focus colours while hovered.
+
 ## 0.13.0 — 2026-12-16
 
 - **Fixed (the Roadmaps tracker, 2026-12-16):** in an inverse header, a link kept the page's hover, pressed and visited colours (1.32:1 and 1.11:1 on the DHCW Light navy band); `--lily-header-link-color` now colours all four states. The NHS Wales themes' link-state tokens are `--lily-theme-link-hover`, `-active` and `-visited`; `--lily-link-hover`, `-active` and `-visited` are derived from them in every theme, falling back to `--lily-link`.

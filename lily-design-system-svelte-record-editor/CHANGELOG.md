@@ -5,10 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Changed:** `RecordEditorDialog` joins the open-modal stack it shares with the headless package's dialogs (`isTopModal`, through the global `Symbol.for("lily.openModals")`, so it needs no dependency). A modal opened above it before its first field is focused, such as a session warning, keeps focus (tasks.md P87-T14).
-
 ## 0.2.0 — 2026-12-16
 
+- **Changed:** `RecordEditorDialog` joins the open-modal stack it shares with the headless package's dialogs (`isTopModal`, through the global `Symbol.for("lily.openModals")`, so it needs no dependency). A modal opened above it before its first field is focused, such as a session warning, keeps focus (tasks.md P87-T14).
 - **Changed (the Roadmaps audit, 2026-12-16):** `RecordEditorDialog` renders only while `open`: a closed editor keeps no dialog, body or fields in the page. It still opens with `showModal()` and returns focus on closing, and a late `close` from a dialog already taken out of the page is ignored.
 - **Added:** `maxLength(limit, message, options)`, counted as `measureText` counts (grapheme clusters by default), so a `CharacterCounter` and the error agree; `measureText` and `textLength` are exported. `maxCodePoints` counts through the same module.
 - **Changed:** the props are typed against the element (`<form>`, `<dialog>`) instead of `[key: string]: unknown`, and `class` takes an array or object; the package declares `"sideEffects": false`.
