@@ -69,6 +69,7 @@
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
+    import { ownItems, typeaheadTarget } from "../Menu/menu-keys";
 
     let {
         class: className = "",
@@ -145,11 +146,15 @@
     // Where focus goes when the menu opens (tasks.md P85-T8): "first" is the checked item, or else the first.
     let openFocus: "first" | "last" | "menu" = "first";
 
+    // The usable items: the menu's own, not a nested submenu's, and not disabled, hidden or inert (the Roadmaps audit,
+    // 2026-12-16). With none, focus stays on the menu itself, and Escape still closes it.
+    const usableItems = (): HTMLElement[] => (menuRef ? ownItems(menuRef) : []);
+
     $effect(() => {
         if (open && menuRef) {
-            const items = Array.from(menuRef.querySelectorAll<HTMLElement>(ITEMS));
+            const items = usableItems();
             const target =
-                openFocus === "menu"
+                openFocus === "menu" || items.length === 0
                     ? menuRef
                     : openFocus === "last"
                       ? items[items.length - 1]
@@ -200,21 +205,19 @@
     function onMenuKeydown(event: KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (event.altKey || event.ctrlKey || event.metaKey) return;
-        const items = Array.from(menuRef!.querySelectorAll<HTMLElement>(ITEMS));
+        const items = usableItems();
         const current = document.activeElement as HTMLElement;
         const index = items.indexOf(current);
 
         switch (event.key) {
             case "ArrowDown": {
                 event.preventDefault();
-                const next = index < items.length - 1 ? index + 1 : 0;
-                items[next]?.focus();
+                items[index < items.length - 1 ? index + 1 : 0]?.focus();
                 break;
             }
             case "ArrowUp": {
                 event.preventDefault();
-                const prev = index > 0 ? index - 1 : items.length - 1;
-                items[prev]?.focus();
+                items[index > 0 ? index - 1 : items.length - 1]?.focus();
                 break;
             }
             case "Home": {
@@ -231,9 +234,10 @@
             case " ": {
                 // APG menu button: Enter (and Space) activate the focused item and close the menu, and focus goes back to
                 // what opened it (tasks.md P75-T2a). The items are role="menuitem" elements, not buttons, so the key does
-                // nothing by itself.
+                // nothing by itself. A disabled item is never clicked: it has no native disabled to stop its onclick.
+                if (current.matches(ITEMS) && current.closest('[role="menu"]') === menuRef)
+                    event.preventDefault();
                 if (index === -1) break;
-                event.preventDefault();
                 current.click();
                 break;
             }
@@ -241,6 +245,14 @@
                 event.preventDefault();
                 open = false;
                 break;
+            }
+            default: {
+                // APG type-ahead: a printable character moves to the next item whose name starts with it.
+                const match = typeaheadTarget(items, current, event);
+                if (match) {
+                    event.preventDefault();
+                    match.focus();
+                }
             }
         }
     }

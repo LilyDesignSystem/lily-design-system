@@ -53,7 +53,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import { attachSplitter } from "../widget-keys";
+    import { attachSplitter, splitterPosition } from "../widget-keys";
 
     let {
         class: className = "",
@@ -108,6 +108,11 @@
     );
 
     let separator = $state<HTMLElement>();
+
+    // A value set from outside (bind:value, a saved width) moves the separator too (the Roadmaps audit, 2026-12-16).
+    $effect(() => {
+        separator?.style.setProperty("--splitter-position", splitterPosition(value, unitSize));
+    });
 
     $effect(() =>
         attachSplitter(separator!, {

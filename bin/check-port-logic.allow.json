@@ -59,5 +59,7 @@
   "angular prop expander.trigger": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
   "angular prop expander.actions": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
   "blazor prop expander.trigger": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
-  "blazor prop expander.actions": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first."
+  "blazor prop expander.actions": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
+  "angular prop expander.region": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop expander.region": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow."
 }

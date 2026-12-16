@@ -43,6 +43,8 @@
 - Home: moves focus to the first menu item
 - End: moves focus to the last menu item
 - Escape: closes the menu
+- A printable character: moves to the next item whose name starts with it, cycling (APG type-ahead)
+- The arrows, Home, End, type-ahead and opening skip an item that is `aria-disabled="true"`, disabled, hidden or inert, or in a nested submenu; Enter and Space never click a disabled item. With every item unavailable, opening focuses the menu itself and Escape still closes it (the Roadmaps audit, 2026-12-16; tasks.md P85-T17)
 - Enter or Space on an item: activates it and closes the menu, and a click on an item closes it too; focus returns to what opened it (APG menu button; tasks.md P75-T2a; every catalog)
 - Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press elsewhere leaves it where the person pressed (on `<body>` after plain text, and in WebKit after a control). The table is in `components/popover/spec/index.md`.
 

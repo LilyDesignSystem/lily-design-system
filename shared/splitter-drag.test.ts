@@ -4,7 +4,7 @@
 // capture), a key press that moves it commits at once, and the drag listeners exist only while a drag is under way.
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { attachSplitter } from "./widget-keys";
+import { attachSplitter, splitterPosition } from "./widget-keys";
 
 afterEach(() => {
     document.body.innerHTML = "";
@@ -215,5 +215,28 @@ describe("unitSize: a relative drag in pixels (tasks.md P85-T9, the Roadmaps nav
         pointer(separator, "pointerdown", { pointerId: 1, clientX: 10 });
         pointer(separator, "pointermove", { pointerId: 1, clientX: 30 });
         expect(separator.getAttribute("aria-valuenow")).toBe("60");
+    });
+});
+
+describe("--splitter-position (the Roadmaps audit, 2026-12-16)", () => {
+    test("is pixels with unitSize and a percentage without, from the moment it attaches", () => {
+        document.body.innerHTML =
+            '<div><div role="separator" aria-valuenow="256" aria-valuemin="208" aria-valuemax="400"></div></div>';
+        const separator = document.querySelector<HTMLElement>("[role=separator]")!;
+        attachSplitter(separator, { unitSize: 1 });
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("256px");
+        separator.dispatchEvent(new KeyboardEvent("keydown", { key: "End", cancelable: true }));
+        expect(separator.style.getPropertyValue("--splitter-position")).toBe("400px");
+
+        document.body.innerHTML = '<div><div role="separator" aria-valuenow="30"></div></div>';
+        const percent = document.querySelector<HTMLElement>("[role=separator]")!;
+        attachSplitter(percent);
+        expect(percent.style.getPropertyValue("--splitter-position")).toBe("30%");
+    });
+
+    test("splitterPosition multiplies by the unit", () => {
+        expect(splitterPosition(40, 2)).toBe("80px");
+        expect(splitterPosition(40, 0)).toBe("40%");
+        expect(splitterPosition(40)).toBe("40%");
     });
 });

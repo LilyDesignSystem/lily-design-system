@@ -28,7 +28,7 @@
     "`label`: string (required) -- accessible label for the splitter, applied via `aria-label`",
     "`orientation`: `\"horizontal\" | \"vertical\"` (default: `\"vertical\"`) -- the orientation of the split direction",
     "`step`: number (default: 1) -- how far one arrow press moves it; read when the keys attach (`step` attribute in Web Components, `data-step` in HTML and Nunjucks, `Step` in Blazor). A step that is not a positive number is an error",
-    "`unitSize`: number (optional) -- pixels per unit. With it a drag is relative to where it was pressed (no jump when pressed inside the hit area), and with 1 the value is in CSS pixels; without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9). Svelte first; the other catalogs take it from the shared `attachSplitter` option.",
+    "`unitSize`: number (optional) -- pixels per unit. With it a drag is relative to where it was pressed (no jump when pressed inside the hit area), and with 1 the value is in CSS pixels; without it the value is the pointer's place across the parent, as a percentage (tasks.md P85-T9). Svelte first; the other catalogs take it from the shared `attachSplitter` option. `--splitter-position` is `value * unitSize` px with it and `value`% without, set through the CSSOM when the splitter attaches and whenever the value changes from outside, so a strict `style-src` policy allows it (the Roadmaps audit, 2026-12-16).",
     "`onCommit`: (value) => void (optional) -- the settled value, after a moving key press or at the end of a drag (tasks.md P85-T9)",
     "`...restProps`: unknown -- additional attributes spread onto the `<div>` element"
   ],

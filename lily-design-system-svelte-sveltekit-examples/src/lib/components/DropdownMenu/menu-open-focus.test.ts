@@ -4,7 +4,7 @@
 import { createRawSnippet } from "svelte";
 import { fireEvent, render, screen } from "@testing-library/svelte";
 import { tick } from "svelte";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import DropdownMenu from "./DropdownMenu.svelte";
 
 const items = createRawSnippet(() => ({
@@ -151,4 +151,75 @@ test("a disabled trigger does not open the menu", async () => {
     button.click();
     await tick();
     expect(button.getAttribute("aria-expanded")).toBe("false");
+});
+
+describe("unavailable items and type-ahead (the Roadmaps audit, 2026-12-16)", () => {
+    function open(html: string, onclick = vi.fn()) {
+        const children = createRawSnippet(() => ({ render: () => `<div>${html}</div>` }));
+        const { container } = render(DropdownMenu, { props: { label: "More", children } });
+        container
+            .querySelectorAll<HTMLElement>("[data-act]")
+            .forEach((el) => el.addEventListener("click", () => onclick(el.dataset.act)));
+        return {
+            button: screen.getByRole("button", { name: "More" }),
+            menu: container.querySelector<HTMLElement>(".dropdown-menu-popup")!,
+            onclick,
+        };
+    }
+
+    test("Enter and Space on an aria-disabled item never run its action", async () => {
+        const { button, menu, onclick } = open(
+            '<div role="menuitem" tabindex="-1" data-act="edit">Edit</div><div role="menuitem" tabindex="-1" aria-disabled="true" data-act="delete">Delete</div>',
+        );
+        await fireEvent.keyDown(button, { key: "ArrowDown" });
+        await tick();
+        const del = menu.querySelector<HTMLElement>('[data-act="delete"]')!;
+        del.focus();
+        await fireEvent.keyDown(del, { key: "Enter" });
+        await fireEvent.keyDown(del, { key: " " });
+        expect(onclick).not.toHaveBeenCalled();
+    });
+
+    test("arrows skip disabled, hidden and nested-submenu items", async () => {
+        const { button } = open(
+            '<div role="menuitem" tabindex="-1">Edit</div>' +
+                '<div role="menuitem" tabindex="-1" aria-disabled="true">Delete</div>' +
+                '<div hidden><div role="menuitem" tabindex="-1">Hidden</div></div>' +
+                '<div role="menu"><div role="menuitem" tabindex="-1">Nested</div></div>' +
+                '<div role="menuitem" tabindex="-1">Share</div>',
+        );
+        await fireEvent.keyDown(button, { key: "ArrowDown" });
+        await tick();
+        expect(document.activeElement?.textContent).toBe("Edit");
+        await fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
+        expect(document.activeElement?.textContent).toBe("Share");
+        await fireEvent.keyDown(document.activeElement!, { key: "ArrowDown" });
+        expect(document.activeElement?.textContent).toBe("Edit");
+    });
+
+    test("a printable character moves to the next item that starts with it", async () => {
+        const { button } = open(
+            '<div role="menuitem" tabindex="-1">Edit</div><div role="menuitem" tabindex="-1">Share</div><div role="menuitem" tabindex="-1">Save</div>',
+        );
+        await fireEvent.keyDown(button, { key: "ArrowDown" });
+        await tick();
+        await fireEvent.keyDown(document.activeElement!, { key: "s" });
+        expect(document.activeElement?.textContent).toBe("Share");
+        await fireEvent.keyDown(document.activeElement!, { key: "S" });
+        expect(document.activeElement?.textContent).toBe("Save");
+    });
+
+    test("with every item disabled, opening focuses the menu and Escape still closes it", async () => {
+        const { button, menu } = open(
+            '<div role="menuitem" tabindex="-1" aria-disabled="true">Delete</div>',
+        );
+        await fireEvent.keyDown(button, { key: "ArrowDown" });
+        await tick();
+        expect(document.activeElement).toBe(menu);
+        await fireEvent.keyDown(menu, { key: "ArrowDown" });
+        expect(document.activeElement).toBe(menu);
+        await fireEvent.keyDown(menu, { key: "Escape" });
+        await tick();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
 });

@@ -104,4 +104,33 @@ describe("Expander", () => {
             expect(container.querySelector(".expander-actions")).toBeNull();
         });
     });
+
+    test("names its parts: .expander-trigger and .expander-content (the Roadmaps audit, 2026-12-16)", async () => {
+        const user = userEvent.setup();
+        const { container } = render(Subject, {
+            props: { label: "More", children: textSnippet("x") },
+        });
+        const button = container.querySelector(".expander-trigger")!;
+        expect(button.localName).toBe("button");
+        await user.click(button);
+        expect(container.querySelector(".expander-content")?.getAttribute("role")).toBe("region");
+    });
+
+    test("region false: content that names itself is not a second labelled region", async () => {
+        const user = userEvent.setup();
+        const fieldset = createRawSnippet(() => ({
+            render: () =>
+                '<fieldset><legend>Opening date</legend><input aria-label="Day" /></fieldset>',
+        }));
+        const { container } = render(Subject, {
+            props: { label: "Opening date", region: false, children: fieldset },
+        });
+        await user.click(screen.getByRole("button", { name: "Opening date" }));
+        const content = container.querySelector(".expander-content")!;
+        expect(content.hasAttribute("role")).toBe(false);
+        expect(content.hasAttribute("aria-label")).toBe(false);
+        expect(screen.queryByRole("region")).toBeNull();
+        expect(screen.getByRole("group", { name: "Opening date" })).toBeTruthy();
+        expect(screen.getByRole("button").getAttribute("aria-controls")).toBe(content.id);
+    });
 });

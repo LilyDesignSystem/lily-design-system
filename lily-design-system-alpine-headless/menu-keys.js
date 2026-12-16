@@ -18,10 +18,14 @@
 const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
 const MENU = '[role="menu"],[role="menubar"]';
 
+// A hidden or inert item cannot take focus, so an arrow that went to it would stall (the Roadmaps audit, 2026-12-16).
 const usable = (el             )          =>
-    !(el                     ).disabled && el.getAttribute("aria-disabled") !== "true";
+    !(el                     ).disabled &&
+    el.getAttribute("aria-disabled") !== "true" &&
+    !el.closest("[hidden],[inert]");
 
-const ownItems = (container         )                =>
+/** A menu's own usable items: not a nested submenu's, not disabled, hidden or inert. */
+export const ownItems = (container         )                =>
     [...container.querySelectorAll             (ITEM)].filter(
         (el) => el.closest(MENU) === container && usable(el),
     );

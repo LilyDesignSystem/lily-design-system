@@ -94,6 +94,7 @@
       <li>Home: Moves focus to the first menu item.</li>
       <li>End: Moves focus to the last menu item.</li>
       <li>A typed letter: moves to the next item whose name starts with it; repeating it cycles</li>
+      <li>An item that is hidden or inert is skipped like a disabled one (the Roadmaps audit, 2026-12-16)</li>
       <li>Enter, Space: activate the item, by clicking one that is not natively a button or link</li>
       <li>On an item with a submenu: Enter, Space or ArrowRight opens it on its first item</li>
       <li>In a submenu: ArrowLeft or Escape closes it and returns to its parent item</li>

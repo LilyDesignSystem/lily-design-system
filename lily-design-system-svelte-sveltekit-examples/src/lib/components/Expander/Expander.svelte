@@ -61,6 +61,7 @@
         focusOnOpen = false,
         trigger = undefined,
         actions = undefined,
+        region = true,
         children,
         ...restProps
     }: {
@@ -80,11 +81,16 @@
          * button and before the region (tasks.md P85-T7).
          */
         actions?: Snippet;
+        /**
+         * Whether the content is a labelled role="region" (default). Set false when the content names itself, such as a
+         * fieldset with a legend, so the same name is not announced twice (the Roadmaps audit, 2026-12-16).
+         */
+        region?: boolean;
         /** Expandable content. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "expanded" | "focusOnOpen" | "trigger" | "actions" | "children"
+        "label" | "expanded" | "focusOnOpen" | "trigger" | "actions" | "region" | "children"
     > = $props();
 
     $effect(() =>
@@ -100,16 +106,16 @@
     const FOCUSABLE =
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     let triggerButton: HTMLButtonElement | undefined = $state();
-    let region: HTMLDivElement | undefined = $state();
+    let regionElement: HTMLDivElement | undefined = $state();
     let returnFocus = false;
     let wasExpanded = untrack(() => expanded);
     $effect.pre(() => {
-        if (!expanded && region?.contains(document.activeElement)) returnFocus = true;
+        if (!expanded && regionElement?.contains(document.activeElement)) returnFocus = true;
     });
     $effect(() => {
         const opened = expanded && !wasExpanded;
         wasExpanded = expanded;
-        if (opened && focusOnOpen) region?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        if (opened && focusOnOpen) regionElement?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
         if (!expanded && returnFocus) {
             returnFocus = false;
             triggerButton?.focus();
@@ -123,6 +129,7 @@
 >
     <button
         type="button"
+        class="expander-trigger"
         aria-expanded={expanded}
         aria-controls={expanded ? contentId : undefined}
         bind:this={triggerButton}
@@ -136,9 +143,10 @@
     {#if expanded}
         <div
             id={contentId}
-            bind:this={region}
-            role="region"
-            aria-label={label}
+            class="expander-content"
+            bind:this={regionElement}
+            role={region ? "region" : undefined}
+            aria-label={region ? label : undefined}
         >
             {@render children?.()}
         </div>

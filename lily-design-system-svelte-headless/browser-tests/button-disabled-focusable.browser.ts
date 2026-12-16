@@ -27,7 +27,7 @@ function setUp(disabledFocusable: boolean) {
     });
     mounted = mount(Button, {
         target: form,
-        props: { type: "submit", disabledFocusable, children: label },
+        props: { type: "submit", disabled: disabledFocusable, disabledFocusable, children: label },
     });
     flushSync();
     return { submitted: () => submits };

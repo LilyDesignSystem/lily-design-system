@@ -852,7 +852,7 @@
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
     @media (hover: hover) {
-        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled) {
+        :where(:is([class$="-input"], [class*="-input "]), .input):hover:not(:disabled):not([aria-disabled="true"]) {
             border-color: var(--color-primary);
         }
     }
@@ -1238,7 +1238,7 @@
     @media (hover: hover) {
         :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="secondary"]:hover:not(
                 :disabled
-            ) {
+            ):not([aria-disabled="true"]) {
             background-color: var(--lily-surface-alt);
             color: var(--lily-text);
         }
@@ -1265,7 +1265,7 @@
     @media (hover: hover) {
         :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="warning"]:hover:not(
                 :disabled
-            ) {
+            ):not([aria-disabled="true"]) {
             background-color: color-mix(in oklch, var(--color-error) 75%, black);
             color: var(--color-error-content);
         }
@@ -1285,7 +1285,7 @@
     @media (hover: hover) {
         :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"]:hover:not(
                 :disabled
-            ) {
+            ):not([aria-disabled="true"]) {
             background-color: color-mix(
                 in oklch,
                 var(--lily-accent-soft) 88%,
@@ -2820,8 +2820,18 @@
     :where(.menu-group) {
         padding: 0.125rem 0;
     }
-    :where(.menu-group)::before {
+    /* A group's visible heading is .menu-group-heading where the component renders one; ::before draws it from
+       aria-label for a port that does not yet (one heading on screen either way). */
+    :where(.menu-group:not(:has(> .menu-group-heading)))::before {
         content: attr(aria-label);
+        display: block;
+        padding: 0.125rem 0.375rem;
+        color: var(--lily-text-muted);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    :where(.menu-group-heading) {
         display: block;
         padding: 0.125rem 0.375rem;
         color: var(--lily-text-muted);

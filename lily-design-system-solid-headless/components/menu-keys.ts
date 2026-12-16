@@ -19,10 +19,14 @@ export type MenuOrientation = "vertical" | "horizontal";
 const ITEM = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';
 const MENU = '[role="menu"],[role="menubar"]';
 
+// A hidden or inert item cannot take focus, so an arrow that went to it would stall (the Roadmaps audit, 2026-12-16).
 const usable = (el: HTMLElement): boolean =>
-    !(el as HTMLButtonElement).disabled && el.getAttribute("aria-disabled") !== "true";
+    !(el as HTMLButtonElement).disabled &&
+    el.getAttribute("aria-disabled") !== "true" &&
+    !el.closest("[hidden],[inert]");
 
-const ownItems = (container: Element): HTMLElement[] =>
+/** A menu's own usable items: not a nested submenu's, not disabled, hidden or inert. */
+export const ownItems = (container: Element): HTMLElement[] =>
     [...container.querySelectorAll<HTMLElement>(ITEM)].filter(
         (el) => el.closest(MENU) === container && usable(el),
     );

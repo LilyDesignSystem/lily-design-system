@@ -230,7 +230,12 @@ describe("Button", () => {
             const user = userEvent.setup();
             const onclick = vi.fn();
             render(Subject, {
-                props: { disabledFocusable: true, onclick, children: textSnippet("Publish") },
+                props: {
+                    disabled: true,
+                    disabledFocusable: true,
+                    onclick,
+                    children: textSnippet("Publish"),
+                },
             });
             const button = screen.getByRole("button");
             await user.click(button);
@@ -249,11 +254,40 @@ describe("Button", () => {
             document.body.append(form);
             render(Subject, {
                 target: form,
-                props: { type: "submit", disabledFocusable: true, children: textSnippet("Send") },
+                props: {
+                    type: "submit",
+                    disabled: true,
+                    disabledFocusable: true,
+                    children: textSnippet("Send"),
+                },
             });
             await user.click(screen.getByRole("button"));
             expect(submit).not.toHaveBeenCalled();
             form.remove();
+        });
+
+        test("it only modifies disabled: without disabled the button is ordinary, and it follows disabled back", async () => {
+            const user = userEvent.setup();
+            const onclick = vi.fn();
+            const { rerender } = render(Subject, {
+                props: {
+                    disabled: true,
+                    disabledFocusable: true,
+                    onclick,
+                    children: textSnippet("Publish"),
+                },
+            });
+            const button = screen.getByRole("button");
+            expect(button.getAttribute("aria-disabled")).toBe("true");
+            await rerender({
+                disabled: false,
+                disabledFocusable: true,
+                onclick,
+                children: textSnippet("Publish"),
+            });
+            expect(button.hasAttribute("aria-disabled")).toBe(false);
+            await user.click(button);
+            expect(onclick).toHaveBeenCalledOnce();
         });
 
         test("without it the button acts as before", async () => {

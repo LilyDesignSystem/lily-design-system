@@ -101,6 +101,8 @@
       <li><code>focusOnOpen</code>: boolean (default: false) -- on opening, move focus to the first control in the region (<code>focus-on-open</code> in Web Components, <code>FocusOnOpen</code> in Blazor)</li>
       <li><code>trigger</code>: snippet (optional) -- the button's content in place of <code>label</code> (a translated summary, a count, a decorative chevron); phrasing content only, and its text names the button (tasks.md P85-T7)</li>
       <li><code>actions</code>: snippet (optional) -- controls beside the button, never inside it, in <code>.expander-actions</code> (stable sub-class) between the button and the region</li>
+      <li><code>region</code>: boolean (default: true) -- whether the content is a labelled <code>role="region"</code>; set false when the content names itself (a fieldset with a legend), so the name is not announced twice. The content keeps its id for <code>aria-controls</code> either way</li>
+      <li>Sub-classes (stable): <code>.expander-trigger</code> on the button and <code>.expander-content</code> on the content, besides <code>.expander-actions</code></li>
       <li><code>children</code>: slot (required) -- expandable content rendered when expanded is true</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the outer <code>&lt;div&gt;</code> wrapper</li>
       <li>Closing (fixed): only its button (or the consumer's <code>expanded</code>) closes it; Escape and a click outside do not.</li>

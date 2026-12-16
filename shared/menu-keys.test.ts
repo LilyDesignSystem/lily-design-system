@@ -7,6 +7,7 @@ import {
     attach,
     attachMenu,
     menuKeydown,
+    ownItems,
     treeItemKey,
     typeaheadTarget,
 } from "./menu-keys";
@@ -411,4 +412,19 @@ test("with Alt, Ctrl or Meta held the arrows are the browser's, not the menubar'
         }
     }
     detach();
+});
+
+test("a hidden or inert item is not a menu's own item, so an arrow never stalls on it (the Roadmaps audit, 2026-12-16)", () => {
+    document.body.innerHTML = `<div role="menu" id="m">
+        <div role="menuitem" tabindex="-1">Edit</div>
+        <div hidden><div role="menuitem" tabindex="-1">Hidden</div></div>
+        <div inert><div role="menuitem" tabindex="-1">Inert</div></div>
+        <div role="menuitem" tabindex="-1">Share</div>
+    </div>`;
+    const menu = document.getElementById("m")!;
+    expect(ownItems(menu).map((el) => el.textContent)).toEqual(["Edit", "Share"]);
+    attachMenu(menu, "vertical");
+    (menu.firstElementChild as HTMLElement).focus();
+    press(focused(), "ArrowDown");
+    expect(focused().textContent).toBe("Share");
 });

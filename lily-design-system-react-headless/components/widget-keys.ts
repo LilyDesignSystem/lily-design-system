@@ -217,6 +217,14 @@ export interface SplitterOptions {
     unitSize?: number;
 }
 
+/**
+ * The --splitter-position a value stands for: a percentage of the parent, or with unitSize that many pixels a unit (the
+ * Roadmaps audit, 2026-12-16: 280 units of 1px was written as 280%).
+ */
+export function splitterPosition(value: number, unitSize?: number): string {
+    return unitSize && unitSize > 0 ? `${value * unitSize}px` : `${value}%`;
+}
+
 export function attachSplitter(separator: HTMLElement, options: SplitterOptions = {}): () => void {
     const number = (name: string, fallback: number): number => {
         const read = Number(separator.getAttribute(name));
@@ -233,7 +241,10 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         );
         if (next === number("aria-valuenow", 50)) return false;
         separator.setAttribute("aria-valuenow", String(next));
-        separator.style.setProperty("--splitter-position", `${next}%`);
+        separator.style.setProperty(
+            "--splitter-position",
+            splitterPosition(next, options.unitSize),
+        );
         options.onChange?.(next);
         separator.dispatchEvent(
             new CustomEvent("splitter-change", { bubbles: true, detail: { value: next } }),
@@ -333,6 +344,11 @@ export function attachSplitter(separator: HTMLElement, options: SplitterOptions 
         if (moved) commit();
     }
 
+    // Through the CSSOM, never a style attribute, so a strict style-src policy allows it; set at once, not on the first move.
+    separator.style.setProperty(
+        "--splitter-position",
+        splitterPosition(number("aria-valuenow", 50), options.unitSize),
+    );
     separator.addEventListener("keydown", onKeydown);
     separator.addEventListener("pointerdown", onPointerdown);
     return () => {

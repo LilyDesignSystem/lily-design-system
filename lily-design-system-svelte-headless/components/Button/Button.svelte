@@ -10,8 +10,8 @@
     //   className — string, optional. CSS class name.
     //   type — "button" | "submit" | "reset", default "button". HTML button type.
     //   disabled — boolean, default false. Whether the button is disabled.
-    //   disabledFocusable — boolean, default false. Disabled but still focusable: aria-disabled="true", no native
-    //     disabled, and a click (pointer, Enter, Space or a form's implicit submission) does nothing. Wins over disabled.
+    //   disabledFocusable — boolean, default false. With disabled, keep the button focusable: aria-disabled="true"
+    //     instead of the native disabled, and a click (pointer, Enter, Space, implicit submission) does nothing.
     //   pressed — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
     //   label — string, optional. Accessible label override via aria-label.
     //   onclick — (event: MouseEvent) => void, optional. Click event handler.
@@ -73,9 +73,10 @@
         /** Whether the button is disabled */
         disabled?: boolean;
         /**
-         * Disabled but still focusable, so a keyboard user can reach it and hear its name and description (a busy
-         * action, say): renders aria-disabled="true" instead of the native disabled attribute, and a click, Enter,
-         * Space or a form's implicit submission does nothing. Wins over disabled (tasks.md P85-T15).
+         * How `disabled` disables: with this, the button stays focusable, so a keyboard user can reach it and hear its
+         * name and description (a busy action, say): aria-disabled="true" instead of the native disabled attribute, and
+         * a click, Enter, Space or a form's implicit submission does nothing. Without `disabled` it changes nothing, so
+         * `<Button disabled={busy} disabledFocusable>` is an ordinary button again when busy ends (tasks.md P85-T15).
          */
         disabledFocusable?: boolean;
         /** Toggle button pressed state (undefined = not a toggle button) */
@@ -94,7 +95,7 @@
     // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
     // default button when Enter is pressed in one of its fields.
     function click(event: MouseEvent) {
-        if (disabledFocusable) {
+        if (disabled && disabledFocusable) {
             event.preventDefault();
             event.stopPropagation();
             return;
@@ -108,7 +109,7 @@
     class={["button", className]}
     {type}
     disabled={disabled && !disabledFocusable}
-    aria-disabled={disabledFocusable ? "true" : undefined}
+    aria-disabled={disabled && disabledFocusable ? "true" : undefined}
     aria-pressed={pressed}
     aria-label={label}
     onclick={click}

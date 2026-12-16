@@ -22,6 +22,7 @@
 - `role="group"` on the container
 - `aria-label` is the accessible name (required)
 - Visible heading uses `aria-hidden="true"` to prevent double-announcement
+- Themes style `.menu-group-heading`; their `::before` draws the label only for a group without that element, so the heading shows once (the Roadmaps audit, 2026-12-16)
 
 ## Keyboard
 

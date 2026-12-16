@@ -124,6 +124,11 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      the menu-group rule and the progress and meter colours this way,
      and the browser painted its own defaults.
 
+ 26. A hover that skips :disabled skips [aria-disabled="true"] too (the
+     Roadmaps audit, 2026-12-16). A focusable disabled button (Button
+     disabledFocusable) is not :disabled, so a hover rule guarded only by
+     :not(:disabled) still changed its colour.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -967,6 +972,15 @@ def main() -> int:
         # 21. hover only where a pointer can hover (tasks.md P76-T3)
         for sel in bare_hover_rules(css):
             errors.append(f"{base}: `{sel}` styles :hover outside @media (hover: hover), so it sticks after a tap")
+
+        # 26. a hover that skips :disabled skips [aria-disabled="true"] too
+        for m in re.finditer(r"([^{};]*)\{", css):
+            for sel in m.group(1).split(","):
+                flat = " ".join(sel.split())
+                if ":hover" in flat and re.search(r":not\(\s*:disabled\s*\)", flat) and not re.search(
+                    r':not\(\s*\[aria-disabled="true"\]\s*\)', flat
+                ):
+                    errors.append(f"{base}: `{flat[:80]}` skips :disabled on hover but not [aria-disabled=\"true\"] (rule 26)")
 
         # 23. a field's boundary is the strong border (WCAG 1.4.11, tasks.md P76-T1)
         for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):

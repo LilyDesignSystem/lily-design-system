@@ -86,6 +86,7 @@
       <li><code>role="group"</code> on the container</li>
       <li><code>aria-label</code> is the accessible name (required)</li>
       <li>Visible heading uses <code>aria-hidden="true"</code> to prevent double-announcement</li>
+      <li>Themes style <code>.menu-group-heading</code>; their <code>::before</code> draws the label only for a group without that element, so the heading shows once (the Roadmaps audit, 2026-12-16)</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
