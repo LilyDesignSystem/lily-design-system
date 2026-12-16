@@ -311,5 +311,16 @@
     "linkCopied": "Esteka kopiatu da",
     "copyFailed": "Ezin izan da esteka kopiatu",
     "followDevice": "Jarraitu gailua"
+  },
+  "forms": {
+    "requiredText": "(derrigorrezkoa)",
+    "optionalText": "(aukerakoa)",
+    "errorPrefix": "Errorea:",
+    "save": "Gorde",
+    "cancel": "Utzi",
+    "close": "Itxi",
+    "charactersLeft": "Geratzen diren karaktereak: {count}",
+    "charactersOver": "Mugatik gorako karaktereak: {count}",
+    "charactersUsed": "Karaktereak: {count}"
   }
 }

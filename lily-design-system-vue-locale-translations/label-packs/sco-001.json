@@ -267,5 +267,16 @@
     "linkCopied": "Link copied",
     "copyFailed": "Couldnae copy the link",
     "followDevice": "Follae the device"
+  },
+  "forms": {
+    "requiredText": "(needit)",
+    "optionalText": "(optional)",
+    "errorPrefix": "Error:",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Steek",
+    "charactersLeft": "Characters left: {count}",
+    "charactersOver": "Characters ower the limit: {count}",
+    "charactersUsed": "Characters: {count}"
   }
 }

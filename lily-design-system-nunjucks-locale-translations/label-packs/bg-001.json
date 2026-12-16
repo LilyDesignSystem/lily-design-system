@@ -311,5 +311,16 @@
     "linkCopied": "Връзката е копирана",
     "copyFailed": "Връзката не можа да се копира",
     "followDevice": "Следване на устройството"
+  },
+  "forms": {
+    "requiredText": "(задължително)",
+    "optionalText": "(по избор)",
+    "errorPrefix": "Грешка:",
+    "save": "Запазване",
+    "cancel": "Отказ",
+    "close": "Затваряне",
+    "charactersLeft": "Оставащи знаци: {count}",
+    "charactersOver": "Знаци над ограничението: {count}",
+    "charactersUsed": "Знаци: {count}"
   }
 }

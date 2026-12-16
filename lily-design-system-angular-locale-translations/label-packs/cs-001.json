@@ -311,5 +311,16 @@
     "linkCopied": "Odkaz zkopírován",
     "copyFailed": "Odkaz se nepodařilo zkopírovat",
     "followDevice": "Podle zařízení"
+  },
+  "forms": {
+    "requiredText": "(povinné)",
+    "optionalText": "(nepovinné)",
+    "errorPrefix": "Chyba:",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "close": "Zavřít",
+    "charactersLeft": "Zbývající znaky: {count}",
+    "charactersOver": "Znaky nad limit: {count}",
+    "charactersUsed": "Znaky: {count}"
   }
 }

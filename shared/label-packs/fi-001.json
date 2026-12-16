@@ -311,5 +311,16 @@
     "linkCopied": "Linkki kopioitu",
     "copyFailed": "Linkin kopiointi epäonnistui",
     "followDevice": "Seuraa laitetta"
+  },
+  "forms": {
+    "requiredText": "(pakollinen)",
+    "optionalText": "(valinnainen)",
+    "errorPrefix": "Virhe:",
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "charactersLeft": "Merkkejä jäljellä: {count}",
+    "charactersOver": "Merkkejä yli rajan: {count}",
+    "charactersUsed": "Merkkejä: {count}"
   }
 }

@@ -311,5 +311,16 @@
     "linkCopied": "Odkaz skopírovaný",
     "copyFailed": "Odkaz sa nepodarilo skopírovať",
     "followDevice": "Podľa zariadenia"
+  },
+  "forms": {
+    "requiredText": "(povinné)",
+    "optionalText": "(nepovinné)",
+    "errorPrefix": "Chyba:",
+    "save": "Uložiť",
+    "cancel": "Zrušiť",
+    "close": "Zavrieť",
+    "charactersLeft": "Zostávajúce znaky: {count}",
+    "charactersOver": "Znaky nad limit: {count}",
+    "charactersUsed": "Znaky: {count}"
   }
 }

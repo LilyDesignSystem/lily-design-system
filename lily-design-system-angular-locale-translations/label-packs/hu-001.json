@@ -311,5 +311,16 @@
     "linkCopied": "Hivatkozás másolva",
     "copyFailed": "A hivatkozást nem sikerült másolni",
     "followDevice": "Eszköz követése"
+  },
+  "forms": {
+    "requiredText": "(kötelező)",
+    "optionalText": "(nem kötelező)",
+    "errorPrefix": "Hiba:",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "charactersLeft": "Hátralévő karakterek: {count}",
+    "charactersOver": "Korláton felüli karakterek: {count}",
+    "charactersUsed": "Karakterek: {count}"
   }
 }

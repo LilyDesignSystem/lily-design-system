@@ -311,5 +311,16 @@
     "linkCopied": "இணைப்பு நகலெடுக்கப்பட்டது",
     "copyFailed": "இணைப்பை நகலெடுக்க முடியவில்லை",
     "followDevice": "சாதனத்தைப் பின்பற்று"
+  },
+  "forms": {
+    "requiredText": "(தேவை)",
+    "optionalText": "(விருப்பத்தேர்வு)",
+    "errorPrefix": "பிழை:",
+    "save": "சேமி",
+    "cancel": "ரத்துசெய்",
+    "close": "மூடு",
+    "charactersLeft": "மீதமுள்ள எழுத்துகள்: {count}",
+    "charactersOver": "வரம்பை மீறிய எழுத்துகள்: {count}",
+    "charactersUsed": "எழுத்துகள்: {count}"
   }
 }

@@ -267,5 +267,16 @@
     "linkCopied": "הקישור הועתק",
     "copyFailed": "לא ניתן היה להעתיק את הקישור",
     "followDevice": "התאמה להתקן"
+  },
+  "forms": {
+    "requiredText": "(חובה)",
+    "optionalText": "(רשות)",
+    "errorPrefix": "שגיאה:",
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "close": "סגירה",
+    "charactersLeft": "תווים שנותרו: {count}",
+    "charactersOver": "תווים מעבר למגבלה: {count}",
+    "charactersUsed": "תווים: {count}"
   }
 }

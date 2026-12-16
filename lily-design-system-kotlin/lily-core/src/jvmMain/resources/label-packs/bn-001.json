@@ -311,5 +311,16 @@
     "linkCopied": "লিংক কপি হয়েছে",
     "copyFailed": "লিংক কপি করা যায়নি",
     "followDevice": "ডিভাইস অনুসরণ করুন"
+  },
+  "forms": {
+    "requiredText": "(আবশ্যক)",
+    "optionalText": "(ঐচ্ছিক)",
+    "errorPrefix": "ত্রুটি:",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল করুন",
+    "close": "বন্ধ করুন",
+    "charactersLeft": "বাকি অক্ষর: {count}",
+    "charactersOver": "সীমার বেশি অক্ষর: {count}",
+    "charactersUsed": "অক্ষর: {count}"
   }
 }

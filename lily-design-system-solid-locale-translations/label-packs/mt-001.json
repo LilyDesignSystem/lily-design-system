@@ -311,5 +311,16 @@
     "linkCopied": "Il-link ikkopjat",
     "copyFailed": "Ma setax jiġi kkopjat il-link",
     "followDevice": "Segwi l-apparat"
+  },
+  "forms": {
+    "requiredText": "(meħtieġ)",
+    "optionalText": "(mhux obbligatorju)",
+    "errorPrefix": "Żball:",
+    "save": "Issejvja",
+    "cancel": "Ikkanċella",
+    "close": "Agħlaq",
+    "charactersLeft": "Karattri li fadal: {count}",
+    "charactersOver": "Karattri ’l fuq mil-limitu: {count}",
+    "charactersUsed": "Karattri: {count}"
   }
 }

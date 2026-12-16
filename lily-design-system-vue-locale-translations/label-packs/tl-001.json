@@ -267,5 +267,16 @@
     "linkCopied": "Nakopya ang link",
     "copyFailed": "Hindi makopya ang link",
     "followDevice": "Sundan ang device"
+  },
+  "forms": {
+    "requiredText": "(kailangan)",
+    "optionalText": "(opsyonal)",
+    "errorPrefix": "Error:",
+    "save": "I-save",
+    "cancel": "Kanselahin",
+    "close": "Isara",
+    "charactersLeft": "Natitirang character: {count}",
+    "charactersOver": "Mga character na lampas sa limitasyon: {count}",
+    "charactersUsed": "Mga character: {count}"
   }
 }

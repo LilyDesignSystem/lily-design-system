@@ -311,5 +311,16 @@
     "linkCopied": "Bağlantı kopyalandı",
     "copyFailed": "Bağlantı kopyalanamadı",
     "followDevice": "Cihazı izle"
+  },
+  "forms": {
+    "requiredText": "(zorunlu)",
+    "optionalText": "(isteğe bağlı)",
+    "errorPrefix": "Hata:",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "charactersLeft": "Kalan karakter: {count}",
+    "charactersOver": "Sınırı aşan karakter: {count}",
+    "charactersUsed": "Karakter: {count}"
   }
 }

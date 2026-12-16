@@ -311,5 +311,16 @@
     "linkCopied": "Link gekopieerd",
     "copyFailed": "Link kopiëren mislukt",
     "followDevice": "Apparaat volgen"
+  },
+  "forms": {
+    "requiredText": "(verplicht)",
+    "optionalText": "(optioneel)",
+    "errorPrefix": "Fout:",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "charactersLeft": "Resterende tekens: {count}",
+    "charactersOver": "Tekens boven de limiet: {count}",
+    "charactersUsed": "Tekens: {count}"
   }
 }

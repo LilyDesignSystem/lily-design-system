@@ -311,5 +311,16 @@
     "linkCopied": "Saite nokopēta",
     "copyFailed": "Saiti nevarēja nokopēt",
     "followDevice": "Sekot ierīcei"
+  },
+  "forms": {
+    "requiredText": "(obligāts)",
+    "optionalText": "(neobligāts)",
+    "errorPrefix": "Kļūda:",
+    "save": "Saglabāt",
+    "cancel": "Atcelt",
+    "close": "Aizvērt",
+    "charactersLeft": "Atlikušās rakstzīmes: {count}",
+    "charactersOver": "Rakstzīmes virs ierobežojuma: {count}",
+    "charactersUsed": "Rakstzīmes: {count}"
   }
 }

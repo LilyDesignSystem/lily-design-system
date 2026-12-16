@@ -267,5 +267,16 @@
     "linkCopied": "បានចម្លងតំណ",
     "copyFailed": "មិនអាចចម្លងតំណបានទេ",
     "followDevice": "តាមឧបករណ៍"
+  },
+  "forms": {
+    "requiredText": "(ចាំបាច់)",
+    "optionalText": "(ស្រេចចិត្ត)",
+    "errorPrefix": "កំហុស៖",
+    "save": "រក្សាទុក",
+    "cancel": "បោះបង់",
+    "close": "បិទ",
+    "charactersLeft": "តួអក្សរនៅសល់៖ {count}",
+    "charactersOver": "តួអក្សរលើសកំណត់៖ {count}",
+    "charactersUsed": "តួអក្សរ៖ {count}"
   }
 }

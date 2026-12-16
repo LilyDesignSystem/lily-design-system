@@ -311,5 +311,16 @@
     "linkCopied": "پیوند کپی شد",
     "copyFailed": "کپی پیوند ممکن نشد",
     "followDevice": "پیروی از دستگاه"
+  },
+  "forms": {
+    "requiredText": "(الزامی)",
+    "optionalText": "(اختیاری)",
+    "errorPrefix": "خطا:",
+    "save": "ذخیره",
+    "cancel": "لغو",
+    "close": "بستن",
+    "charactersLeft": "نویسه‌های باقی‌مانده: {count}",
+    "charactersOver": "نویسه‌های بیش از حد: {count}",
+    "charactersUsed": "نویسه‌ها: {count}"
   }
 }

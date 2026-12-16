@@ -311,5 +311,16 @@
     "linkCopied": "Pranala dipunsalin",
     "copyFailed": "Pranala mboten saged dipunsalin",
     "followDevice": "Tumut piranti"
+  },
+  "forms": {
+    "requiredText": "(wajib)",
+    "optionalText": "(pilihan)",
+    "errorPrefix": "Kaluputan:",
+    "save": "Simpen",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "charactersLeft": "Karakter sing isih ana: {count}",
+    "charactersOver": "Karakter ngluwihi wates: {count}",
+    "charactersUsed": "Karakter: {count}"
   }
 }

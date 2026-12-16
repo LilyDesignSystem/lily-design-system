@@ -267,5 +267,16 @@
     "linkCopied": "Lenke kopiert",
     "copyFailed": "Kunne ikke kopiere lenken",
     "followDevice": "Følg enheten"
+  },
+  "forms": {
+    "requiredText": "(påkrevd)",
+    "optionalText": "(valgfritt)",
+    "errorPrefix": "Feil:",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "charactersLeft": "Tegn igjen: {count}",
+    "charactersOver": "Tegn over grensen: {count}",
+    "charactersUsed": "Tegn: {count}"
   }
 }

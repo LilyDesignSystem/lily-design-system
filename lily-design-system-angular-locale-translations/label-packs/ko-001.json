@@ -311,5 +311,16 @@
     "linkCopied": "링크가 복사됨",
     "copyFailed": "링크를 복사할 수 없음",
     "followDevice": "기기 설정 따르기"
+  },
+  "forms": {
+    "requiredText": "(필수)",
+    "optionalText": "(선택)",
+    "errorPrefix": "오류:",
+    "save": "저장",
+    "cancel": "취소",
+    "close": "닫기",
+    "charactersLeft": "남은 글자 수: {count}",
+    "charactersOver": "제한을 초과한 글자 수: {count}",
+    "charactersUsed": "글자 수: {count}"
   }
 }

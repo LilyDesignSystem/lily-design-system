@@ -312,5 +312,16 @@
     "linkCopied": "लिंक कॉपी हो गइल",
     "copyFailed": "लिंक कॉपी ना हो सकल",
     "followDevice": "डिवाइस के हिसाब से"
+  },
+  "forms": {
+    "requiredText": "(जरूरी)",
+    "optionalText": "(वैकल्पिक)",
+    "errorPrefix": "गलती:",
+    "save": "सहेजीं",
+    "cancel": "रद्द करीं",
+    "close": "बंद करीं",
+    "charactersLeft": "बाकी अक्षर: {count}",
+    "charactersOver": "सीमा से अधिक अक्षर: {count}",
+    "charactersUsed": "अक्षर: {count}"
   }
 }

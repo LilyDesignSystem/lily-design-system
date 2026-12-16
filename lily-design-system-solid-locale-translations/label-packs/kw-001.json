@@ -267,5 +267,16 @@
     "linkCopied": "Kevren kopiys",
     "copyFailed": "Ny yllir kopiya an kevren",
     "followDevice": "Holya an dyvnas"
+  },
+  "forms": {
+    "requiredText": "(res)",
+    "optionalText": "(dewisel)",
+    "errorPrefix": "Kammwrians:",
+    "save": "Gwitha",
+    "cancel": "Hedhi",
+    "close": "Degea",
+    "charactersLeft": "Arwodhow gesys: {count}",
+    "charactersOver": "Arwodhow dres an finweth: {count}",
+    "charactersUsed": "Arwodhow: {count}"
   }
 }

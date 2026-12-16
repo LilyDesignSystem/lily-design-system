@@ -311,5 +311,16 @@
     "linkCopied": "Link copiat",
     "copyFailed": "Linkul nu a putut fi copiat",
     "followDevice": "Urmează dispozitivul"
+  },
+  "forms": {
+    "requiredText": "(obligatoriu)",
+    "optionalText": "(opțional)",
+    "errorPrefix": "Eroare:",
+    "save": "Salvează",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "charactersLeft": "Caractere rămase: {count}",
+    "charactersOver": "Caractere peste limită: {count}",
+    "charactersUsed": "Caractere: {count}"
   }
 }

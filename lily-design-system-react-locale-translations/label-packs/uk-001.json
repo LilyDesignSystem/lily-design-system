@@ -267,5 +267,16 @@
     "linkCopied": "Посилання скопійовано",
     "copyFailed": "Не вдалося скопіювати посилання",
     "followDevice": "Як на пристрої"
+  },
+  "forms": {
+    "requiredText": "(обов’язково)",
+    "optionalText": "(необов’язково)",
+    "errorPrefix": "Помилка:",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "charactersLeft": "Залишилося символів: {count}",
+    "charactersOver": "Символів понад ліміт: {count}",
+    "charactersUsed": "Символів: {count}"
   }
 }

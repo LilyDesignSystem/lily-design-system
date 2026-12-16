@@ -110,6 +110,45 @@ button's name, the pack uses what a native UI would. The words are unreviewed ma
 excepted), and Cornish, Scots, Bhojpuri and Nigerian Pidgin are lowest confidence. An app can still pass its own `labels`; they win
 over a pack.
 
+## Form words (added 2026-12-16)
+
+A `forms` section in all 64 packs holds nine plain strings for the form components: `requiredText` ("(required)"),
+`optionalText` ("(optional)"), `errorPrefix` ("Error:"), `save`, `cancel`, `close`, and the character counter's
+`charactersLeft` ("Characters left: {count}"), `charactersOver` and `charactersUsed`. The counter's number follows a
+colon, so no language needs plural forms. English is reviewed; the other 63 are unreviewed machine drafts: have a native
+speaker check them, the screen-reader wording above all (the Roadmaps tracker asks the same of Welsh).
+
+The components still ship no default. An app opts in by spreading a helper:
+
+```svelte
+<Field
+  label="Email"
+  required
+  {...fieldMessages(pack)}>…</Field
+>
+<CharacterCounter
+  count={n}
+  max={280}
+  {...characterCounterMessages(pack)}
+/>
+<RecordEditorDialog
+  heading="Edit"
+  {...recordEditorDialogMessages(pack)}
+>
+  <RecordEditor
+    {draft}
+    label="Edit"
+    {...recordEditorMessages(pack)}
+  />
+</RecordEditorDialog>
+```
+
+`fieldMessages` gives `requiredText`, `optionalText` and `errorPrefix`; `recordEditorMessages` gives `confirmLabel` (Save),
+`cancelLabel` and `errorPrefix`; `recordEditorDialogMessages` gives `closeLabel`; `characterCounterMessages` gives
+`format`, writing the number in the pack's locale. A key the pack lacks is left out, never filled from another language, so a
+prop set after the spread wins and a missing word falls back to the app's own. `TimeoutDialog` has no helper: its only text
+prop is `label`, and its countdown is the app's.
+
 ## Locales
 
 `ar bg bh bn cs cy da de el en es et eu fa fi fr ga gu ha hi hr hu id it ja jv ko lt lv mr mt nl pa pl pt ro ru sk sl sv ta te tr ur vi zh`,

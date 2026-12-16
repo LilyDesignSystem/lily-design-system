@@ -311,5 +311,16 @@
     "linkCopied": "Link kopeeritud",
     "copyFailed": "Linki ei saanud kopeerida",
     "followDevice": "Järgi seadet"
+  },
+  "forms": {
+    "requiredText": "(kohustuslik)",
+    "optionalText": "(valikuline)",
+    "errorPrefix": "Viga:",
+    "save": "Salvesta",
+    "cancel": "Tühista",
+    "close": "Sulge",
+    "charactersLeft": "Märke jäänud: {count}",
+    "charactersOver": "Märke üle piiri: {count}",
+    "charactersUsed": "Märke: {count}"
   }
 }

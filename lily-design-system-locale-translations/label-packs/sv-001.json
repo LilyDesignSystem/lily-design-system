@@ -311,5 +311,16 @@
     "linkCopied": "Länk kopierad",
     "copyFailed": "Det gick inte att kopiera länken",
     "followDevice": "Följ enheten"
+  },
+  "forms": {
+    "requiredText": "(obligatoriskt)",
+    "optionalText": "(valfritt)",
+    "errorPrefix": "Fel:",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "charactersLeft": "Tecken kvar: {count}",
+    "charactersOver": "Tecken över gränsen: {count}",
+    "charactersUsed": "Tecken: {count}"
   }
 }

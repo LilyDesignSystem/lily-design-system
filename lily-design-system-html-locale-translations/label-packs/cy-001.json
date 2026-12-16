@@ -311,5 +311,16 @@
     "linkCopied": "Copïwyd y ddolen",
     "copyFailed": "Methu copïo’r ddolen",
     "followDevice": "Dilyn y ddyfais"
+  },
+  "forms": {
+    "requiredText": "(gofynnol)",
+    "optionalText": "(dewisol)",
+    "errorPrefix": "Gwall:",
+    "save": "Cadw",
+    "cancel": "Canslo",
+    "close": "Cau",
+    "charactersLeft": "Nodau ar ôl: {count}",
+    "charactersOver": "Nodau dros y terfyn: {count}",
+    "charactersUsed": "Nodau: {count}"
   }
 }

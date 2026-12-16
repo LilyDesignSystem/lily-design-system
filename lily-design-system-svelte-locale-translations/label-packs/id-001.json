@@ -311,5 +311,16 @@
     "linkCopied": "Tautan disalin",
     "copyFailed": "Tautan tidak dapat disalin",
     "followDevice": "Ikuti perangkat"
+  },
+  "forms": {
+    "requiredText": "(wajib)",
+    "optionalText": "(opsional)",
+    "errorPrefix": "Kesalahan:",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "charactersLeft": "Sisa karakter: {count}",
+    "charactersOver": "Karakter melebihi batas: {count}",
+    "charactersUsed": "Karakter: {count}"
   }
 }

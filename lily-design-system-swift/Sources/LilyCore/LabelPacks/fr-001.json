@@ -311,5 +311,16 @@
     "linkCopied": "Lien copié",
     "copyFailed": "Impossible de copier le lien",
     "followDevice": "Suivre l’appareil"
+  },
+  "forms": {
+    "requiredText": "(obligatoire)",
+    "optionalText": "(facultatif)",
+    "errorPrefix": "Erreur :",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "charactersLeft": "Caractères restants : {count}",
+    "charactersOver": "Caractères au-delà de la limite : {count}",
+    "charactersUsed": "Caractères : {count}"
   }
 }

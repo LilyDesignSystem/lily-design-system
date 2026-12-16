@@ -267,5 +267,16 @@
     "linkCopied": "Di link don copy",
     "copyFailed": "We no fit copy di link",
     "followDevice": "Follow di device"
+  },
+  "forms": {
+    "requiredText": "(e must dey)",
+    "optionalText": "(e no must)",
+    "errorPrefix": "Mistake:",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "charactersLeft": "Letters wey remain: {count}",
+    "charactersOver": "Letters wey pass limit: {count}",
+    "charactersUsed": "Letters: {count}"
   }
 }

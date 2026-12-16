@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** a `forms` section in all 64 packs (required and optional markers, the error prefix, Save, Cancel, Close and the character counter's words; unreviewed drafts except English) and the helpers `fieldMessages`, `recordEditorMessages`, `recordEditorDialogMessages` and `characterCounterMessages` (the Roadmaps tracker, 2026-12-16).
 - **Changed:** a label built from a pack shares one `Intl.NumberFormat` and one `Intl.PluralRules` per locale, and compiles each plural form once, instead of making a formatter on every call (the Roadmaps tracker, 2026-12-16).
 
 ## 0.9.0 — 2026-12-16

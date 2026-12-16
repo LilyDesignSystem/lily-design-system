@@ -267,5 +267,16 @@
     "linkCopied": "คัดลอกลิงก์แล้ว",
     "copyFailed": "คัดลอกลิงก์ไม่ได้",
     "followDevice": "ตามอุปกรณ์"
+  },
+  "forms": {
+    "requiredText": "(จำเป็น)",
+    "optionalText": "(ไม่บังคับ)",
+    "errorPrefix": "ข้อผิดพลาด:",
+    "save": "บันทึก",
+    "cancel": "ยกเลิก",
+    "close": "ปิด",
+    "charactersLeft": "อักขระที่เหลือ: {count}",
+    "charactersOver": "อักขระที่เกินขีดจำกัด: {count}",
+    "charactersUsed": "อักขระ: {count}"
   }
 }

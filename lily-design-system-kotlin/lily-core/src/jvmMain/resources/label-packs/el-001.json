@@ -311,5 +311,16 @@
     "linkCopied": "Ο σύνδεσμος αντιγράφηκε",
     "copyFailed": "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου",
     "followDevice": "Ακολούθηση συσκευής"
+  },
+  "forms": {
+    "requiredText": "(υποχρεωτικό)",
+    "optionalText": "(προαιρετικό)",
+    "errorPrefix": "Σφάλμα:",
+    "save": "Αποθήκευση",
+    "cancel": "Ακύρωση",
+    "close": "Κλείσιμο",
+    "charactersLeft": "Χαρακτήρες που απομένουν: {count}",
+    "charactersOver": "Χαρακτήρες πάνω από το όριο: {count}",
+    "charactersUsed": "Χαρακτήρες: {count}"
   }
 }

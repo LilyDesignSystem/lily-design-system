@@ -267,5 +267,16 @@
     "linkCopied": "Kiungo kimenakiliwa",
     "copyFailed": "Imeshindwa kunakili kiungo",
     "followDevice": "Fuata kifaa"
+  },
+  "forms": {
+    "requiredText": "(inahitajika)",
+    "optionalText": "(si lazima)",
+    "errorPrefix": "Hitilafu:",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "close": "Funga",
+    "charactersLeft": "Herufi zilizobaki: {count}",
+    "charactersOver": "Herufi zilizozidi kikomo: {count}",
+    "charactersUsed": "Herufi: {count}"
   }
 }

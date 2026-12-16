@@ -267,5 +267,16 @@
     "linkCopied": "Chaidh lethbhreac a dhèanamh den cheangal",
     "copyFailed": "Cha deach leis lethbhreac a dhèanamh den cheangal",
     "followDevice": "Lean an uidheam"
+  },
+  "forms": {
+    "requiredText": "(riatanach)",
+    "optionalText": "(roghainneil)",
+    "errorPrefix": "Mearachd:",
+    "save": "Sàbhail",
+    "cancel": "Sguir dheth",
+    "close": "Dùin",
+    "charactersLeft": "Caractaran air fhàgail: {count}",
+    "charactersOver": "Caractaran thar a’ chrìoch: {count}",
+    "charactersUsed": "Caractaran: {count}"
   }
 }

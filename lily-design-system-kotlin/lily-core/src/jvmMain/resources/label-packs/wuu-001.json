@@ -267,5 +267,16 @@
     "linkCopied": "链接复制好了",
     "copyFailed": "链接复制失败",
     "followDevice": "跟牢设备"
+  },
+  "forms": {
+    "requiredText": "（必填）",
+    "optionalText": "（选填）",
+    "errorPrefix": "错误：",
+    "save": "保存",
+    "cancel": "取消",
+    "close": "关脱",
+    "charactersLeft": "剩落个字数：{count}",
+    "charactersOver": "超出上限个字数：{count}",
+    "charactersUsed": "字数：{count}"
   }
 }

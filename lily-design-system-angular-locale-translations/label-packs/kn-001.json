@@ -267,5 +267,16 @@
     "linkCopied": "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ",
     "copyFailed": "ಲಿಂಕ್ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "followDevice": "ಸಾಧನವನ್ನು ಅನುಸರಿಸಿ"
+  },
+  "forms": {
+    "requiredText": "(ಅಗತ್ಯ)",
+    "optionalText": "(ಐಚ್ಛಿಕ)",
+    "errorPrefix": "ದೋಷ:",
+    "save": "ಉಳಿಸಿ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "charactersLeft": "ಉಳಿದ ಅಕ್ಷರಗಳು: {count}",
+    "charactersOver": "ಮಿತಿಗಿಂತ ಹೆಚ್ಚಿನ ಅಕ್ಷರಗಳು: {count}",
+    "charactersUsed": "ಅಕ್ಷರಗಳು: {count}"
   }
 }

@@ -49,6 +49,8 @@ export type LabelPack = {
     "date-time-now-input"?: Record<string, string>;
     /** The page-header pickers' names and messages (`theme`, `locale`, `share`, `copyLink`, …), plain strings. */
     pickers?: Record<string, string>;
+    /** The form components' words (`requiredText`, `errorPrefix`, `save`, `charactersLeft`, …), plain strings (2026-12-16). */
+    forms?: Record<string, string>;
 };
 
 /** Per helper: function label -> the names of its arguments (see the header comment). A key not listed here is a plain string. */
@@ -530,4 +532,73 @@ export function shareLabels(pack: LabelPack): ShareLabels {
     if (all.linkCopied) out.copiedLabel = all.linkCopied;
     if (all.copyFailed) out.copyFailedLabel = all.copyFailed;
     return out;
+}
+
+/** A pack's `forms` section, its non-empty strings only: a key the pack lacks is left out, never filled from another language. */
+function formWords(pack: LabelPack): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const [key, value] of Object.entries(pack.forms ?? {}))
+        if (typeof value === "string" && value !== "") out[key] = value;
+    return out;
+}
+
+/** `Field`'s words from a pack: `requiredText` ("(required)"), `optionalText` and `errorPrefix` ("Error:"). Spread them: `<Field {...fieldMessages(pack)}>`. */
+export function fieldMessages(pack: LabelPack): {
+    requiredText?: string;
+    optionalText?: string;
+    errorPrefix?: string;
+} {
+    const words = formWords(pack);
+    const out: { requiredText?: string; optionalText?: string; errorPrefix?: string } = {};
+    if (words.requiredText) out.requiredText = words.requiredText;
+    if (words.optionalText) out.optionalText = words.optionalText;
+    if (words.errorPrefix) out.errorPrefix = words.errorPrefix;
+    return out;
+}
+
+/** `RecordEditor`'s words from a pack: `confirmLabel` (Save), `cancelLabel` and `errorPrefix`. */
+export function recordEditorMessages(pack: LabelPack): {
+    confirmLabel?: string;
+    cancelLabel?: string;
+    errorPrefix?: string;
+} {
+    const words = formWords(pack);
+    const out: { confirmLabel?: string; cancelLabel?: string; errorPrefix?: string } = {};
+    if (words.save) out.confirmLabel = words.save;
+    if (words.cancel) out.cancelLabel = words.cancel;
+    if (words.errorPrefix) out.errorPrefix = words.errorPrefix;
+    return out;
+}
+
+/** `RecordEditorDialog`'s close button name from a pack (Close). */
+export function recordEditorDialogMessages(pack: LabelPack): { closeLabel?: string } {
+    const words = formWords(pack);
+    return words.close ? { closeLabel: words.close } : {};
+}
+
+/**
+ * `CharacterCounter`'s `format` from a pack: "Characters left: 12", "Characters over the limit: 3" or, with no limit,
+ * "Characters: 40", the number written in the pack's locale. The number follows a colon, so no language needs plural
+ * forms. Empty when the pack lacks any of the three.
+ */
+export function characterCounterMessages(pack: LabelPack): {
+    format?: (measure: {
+        count: number;
+        max?: number;
+        remaining?: number;
+        over: boolean;
+    }) => string;
+} {
+    const words = formWords(pack);
+    const { charactersLeft, charactersOver, charactersUsed } = words;
+    if (!charactersLeft || !charactersOver || !charactersUsed) return {};
+    const numbers = numberFormat(pack.locale);
+    return {
+        format: ({ count, max, remaining, over }) =>
+            max === undefined || remaining === undefined
+                ? fillTemplate(charactersUsed, { count: numbers.format(count) })
+                : over
+                  ? fillTemplate(charactersOver, { count: numbers.format(count - max) })
+                  : fillTemplate(charactersLeft, { count: numbers.format(remaining) }),
+    };
 }

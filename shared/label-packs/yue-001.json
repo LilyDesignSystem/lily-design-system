@@ -267,5 +267,16 @@
     "linkCopied": "已複製連結",
     "copyFailed": "複製唔到連結",
     "followDevice": "跟隨裝置"
+  },
+  "forms": {
+    "requiredText": "（必填）",
+    "optionalText": "（選填）",
+    "errorPrefix": "錯誤：",
+    "save": "儲存",
+    "cancel": "取消",
+    "close": "關閉",
+    "charactersLeft": "剩餘字數：{count}",
+    "charactersOver": "超出上限嘅字數：{count}",
+    "charactersUsed": "字數：{count}"
   }
 }

@@ -311,5 +311,16 @@
     "linkCopied": "Link kopieret",
     "copyFailed": "Linket kunne ikke kopieres",
     "followDevice": "Følg enheden"
+  },
+  "forms": {
+    "requiredText": "(påkrævet)",
+    "optionalText": "(valgfrit)",
+    "errorPrefix": "Fejl:",
+    "save": "Gem",
+    "cancel": "Annuller",
+    "close": "Luk",
+    "charactersLeft": "Tegn tilbage: {count}",
+    "charactersOver": "Tegn over grænsen: {count}",
+    "charactersUsed": "Tegn: {count}"
   }
 }

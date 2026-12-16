@@ -267,5 +267,16 @@
     "linkCopied": "ສຳເນົາລິ້ງແລ້ວ",
     "copyFailed": "ບໍ່ສາມາດສຳເນົາລິ້ງໄດ້",
     "followDevice": "ຕາມອຸປະກອນ"
+  },
+  "forms": {
+    "requiredText": "(ຈຳເປັນ)",
+    "optionalText": "(ທາງເລືອກ)",
+    "errorPrefix": "ຂໍ້ຜິດພາດ:",
+    "save": "ບັນທຶກ",
+    "cancel": "ຍົກເລີກ",
+    "close": "ປິດ",
+    "charactersLeft": "ຕົວອັກສອນທີ່ເຫຼືອ: {count}",
+    "charactersOver": "ຕົວອັກສອນເກີນຂີດຈຳກັດ: {count}",
+    "charactersUsed": "ຕົວອັກສອນ: {count}"
   }
 }

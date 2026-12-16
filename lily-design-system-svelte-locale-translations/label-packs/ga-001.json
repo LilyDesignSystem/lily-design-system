@@ -311,5 +311,16 @@
     "linkCopied": "Cóipeáladh an nasc",
     "copyFailed": "Níorbh fhéidir an nasc a chóipeáil",
     "followDevice": "Lean an gléas"
+  },
+  "forms": {
+    "requiredText": "(riachtanach)",
+    "optionalText": "(roghnach)",
+    "errorPrefix": "Earráid:",
+    "save": "Sábháil",
+    "cancel": "Cealaigh",
+    "close": "Dún",
+    "charactersLeft": "Carachtair fágtha: {count}",
+    "charactersOver": "Carachtair thar an teorainn: {count}",
+    "charactersUsed": "Carachtair: {count}"
   }
 }

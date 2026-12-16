@@ -267,5 +267,16 @@
     "linkCopied": "Tengill afritaður",
     "copyFailed": "Ekki tókst að afrita tengilinn",
     "followDevice": "Fylgja tæki"
+  },
+  "forms": {
+    "requiredText": "(nauðsynlegt)",
+    "optionalText": "(valfrjálst)",
+    "errorPrefix": "Villa:",
+    "save": "Vista",
+    "cancel": "Hætta við",
+    "close": "Loka",
+    "charactersLeft": "Stafir eftir: {count}",
+    "charactersOver": "Stafir umfram hámark: {count}",
+    "charactersUsed": "Stafir: {count}"
   }
 }

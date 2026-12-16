@@ -38,6 +38,7 @@ const SECTIONS = [
     "filter",
     "text-size",
     "pickers",
+    "forms",
 ] as const;
 const HELPERS: LabelHelper[] = ["data-grid", "kanban-board", "calendar", "gantt-chart", "filter"];
 

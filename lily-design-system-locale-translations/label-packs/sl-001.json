@@ -311,5 +311,16 @@
     "linkCopied": "Povezava kopirana",
     "copyFailed": "Povezave ni bilo mogoče kopirati",
     "followDevice": "Sledi napravi"
+  },
+  "forms": {
+    "requiredText": "(obvezno)",
+    "optionalText": "(neobvezno)",
+    "errorPrefix": "Napaka:",
+    "save": "Shrani",
+    "cancel": "Prekliči",
+    "close": "Zapri",
+    "charactersLeft": "Preostali znaki: {count}",
+    "charactersOver": "Znaki čez omejitev: {count}",
+    "charactersUsed": "Znaki: {count}"
   }
 }

@@ -311,5 +311,16 @@
     "linkCopied": "Poveznica kopirana",
     "copyFailed": "Poveznicu nije moguće kopirati",
     "followDevice": "Prati uređaj"
+  },
+  "forms": {
+    "requiredText": "(obavezno)",
+    "optionalText": "(neobavezno)",
+    "errorPrefix": "Pogreška:",
+    "save": "Spremi",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "charactersLeft": "Preostali znakovi: {count}",
+    "charactersOver": "Znakovi preko ograničenja: {count}",
+    "charactersUsed": "Znakovi: {count}"
   }
 }

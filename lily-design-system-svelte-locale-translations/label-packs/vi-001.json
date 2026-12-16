@@ -311,5 +311,16 @@
     "linkCopied": "Đã sao chép liên kết",
     "copyFailed": "Không thể sao chép liên kết",
     "followDevice": "Theo thiết bị"
+  },
+  "forms": {
+    "requiredText": "(bắt buộc)",
+    "optionalText": "(không bắt buộc)",
+    "errorPrefix": "Lỗi:",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "charactersLeft": "Số ký tự còn lại: {count}",
+    "charactersOver": "Số ký tự vượt giới hạn: {count}",
+    "charactersUsed": "Số ký tự: {count}"
   }
 }

@@ -311,5 +311,16 @@
     "linkCopied": "Ссылка скопирована",
     "copyFailed": "Не удалось скопировать ссылку",
     "followDevice": "Как на устройстве"
+  },
+  "forms": {
+    "requiredText": "(обязательно)",
+    "optionalText": "(необязательно)",
+    "errorPrefix": "Ошибка:",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "charactersLeft": "Осталось символов: {count}",
+    "charactersOver": "Символов сверх лимита: {count}",
+    "charactersUsed": "Символов: {count}"
   }
 }

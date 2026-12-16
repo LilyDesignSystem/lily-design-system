@@ -311,5 +311,16 @@
     "linkCopied": "لنک کاپی ہو گیا",
     "copyFailed": "لنک کاپی نہیں ہو سکا",
     "followDevice": "آلے کی پیروی کریں"
+  },
+  "forms": {
+    "requiredText": "(لازمی)",
+    "optionalText": "(اختیاری)",
+    "errorPrefix": "خرابی:",
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ کریں",
+    "close": "بند کریں",
+    "charactersLeft": "باقی حروف: {count}",
+    "charactersOver": "حد سے زائد حروف: {count}",
+    "charactersUsed": "حروف: {count}"
   }
 }

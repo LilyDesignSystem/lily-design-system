@@ -267,5 +267,16 @@
     "linkCopied": "Pautan disalin",
     "copyFailed": "Pautan tidak dapat disalin",
     "followDevice": "Ikut peranti"
+  },
+  "forms": {
+    "requiredText": "(wajib)",
+    "optionalText": "(pilihan)",
+    "errorPrefix": "Ralat:",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "charactersLeft": "Aksara yang tinggal: {count}",
+    "charactersOver": "Aksara melebihi had: {count}",
+    "charactersUsed": "Aksara: {count}"
   }
 }

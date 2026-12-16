@@ -311,5 +311,16 @@
     "linkCopied": "An kwafi mahaɗin",
     "copyFailed": "Ba a iya kwafar mahaɗin ba",
     "followDevice": "Bi na’ura"
+  },
+  "forms": {
+    "requiredText": "(dole)",
+    "optionalText": "(na zaɓi)",
+    "errorPrefix": "Kuskure:",
+    "save": "Ajiye",
+    "cancel": "Soke",
+    "close": "Rufe",
+    "charactersLeft": "Haruffan da suka rage: {count}",
+    "charactersOver": "Haruffan da suka wuce iyaka: {count}",
+    "charactersUsed": "Haruffa: {count}"
   }
 }

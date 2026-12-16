@@ -311,5 +311,16 @@
     "linkCopied": "链接已复制",
     "copyFailed": "无法复制链接",
     "followDevice": "跟随设备"
+  },
+  "forms": {
+    "requiredText": "（必填）",
+    "optionalText": "（选填）",
+    "errorPrefix": "错误：",
+    "save": "保存",
+    "cancel": "取消",
+    "close": "关闭",
+    "charactersLeft": "剩余字数：{count}",
+    "charactersOver": "超出上限的字数：{count}",
+    "charactersUsed": "字数：{count}"
   }
 }

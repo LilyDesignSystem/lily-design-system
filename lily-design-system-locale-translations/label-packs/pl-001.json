@@ -311,5 +311,16 @@
     "linkCopied": "Link skopiowany",
     "copyFailed": "Nie udało się skopiować linku",
     "followDevice": "Zgodnie z urządzeniem"
+  },
+  "forms": {
+    "requiredText": "(wymagane)",
+    "optionalText": "(opcjonalne)",
+    "errorPrefix": "Błąd:",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "charactersLeft": "Pozostałe znaki: {count}",
+    "charactersOver": "Znaki ponad limit: {count}",
+    "charactersUsed": "Znaki: {count}"
   }
 }

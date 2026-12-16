@@ -311,5 +311,16 @@
     "linkCopied": "Nuoroda nukopijuota",
     "copyFailed": "Nepavyko nukopijuoti nuorodos",
     "followDevice": "Sekti įrenginį"
+  },
+  "forms": {
+    "requiredText": "(privaloma)",
+    "optionalText": "(neprivaloma)",
+    "errorPrefix": "Klaida:",
+    "save": "Išsaugoti",
+    "cancel": "Atšaukti",
+    "close": "Uždaryti",
+    "charactersLeft": "Liko simbolių: {count}",
+    "charactersOver": "Simbolių virš ribos: {count}",
+    "charactersUsed": "Simbolių: {count}"
   }
 }
