@@ -51,3 +51,7 @@ None known.
 - Documentation: index.md
 - CSS class: `.phase-banner` in css-style-sheet-template.css
 - [GOV.UK Phase banners pattern](https://design-system.service.gov.uk/components/phase-banner/)
+
+## Styles
+
+- The themes draw a phase banner neutral (the Roadmaps audit, 2026-12-16): no warning rail or tint, a rule beneath; the phase tag inside carries the meaning.

@@ -194,6 +194,7 @@ SHARED_SECTIONS = (
     "Coarse pointer targets",
     "Brand colour",
     "Link colour",
+    "Header colours",
     "Hero content",
     "Whole-card link",
     "Whole-item link",

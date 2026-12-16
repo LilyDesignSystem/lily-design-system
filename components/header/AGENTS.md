@@ -52,3 +52,7 @@ None known.
 - HTML headless: lily-design-system-html-headless/components/header.html
 - MDN header element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header
 - WAI-ARIA Banner Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
+
+## Styles
+
+- Inverse header (the Roadmaps audit, 2026-12-16): with a Lily theme, `--lily-header-background`, `--lily-header-color` and `--lily-header-link-color` on `.header` draw a band in the brand colour; set `--lily-focus-ring` there too when the page's ring is below 3:1 on the band. Unset, the header is as before.

@@ -2011,13 +2011,23 @@
             var(--lily-surface)
         );
     }
-    :where(.alert[data-type="warning"], .phase-banner) {
+    :where(.alert[data-type="warning"]) {
         border-inline-start-color: var(--color-warning);
         background-color: color-mix(
             in oklch,
             var(--color-warning) 12%,
             var(--lily-surface)
         );
+    }
+    /* Phase banner — neutral (the Roadmaps audit, 2026-12-16): a phase is not a warning. The phase tag inside carries the
+       meaning, as GOV.UK and the NHS draw it: no rail and no tint, a rule under it. */
+    :where(.phase-banner) {
+        align-items: center;
+        background-color: transparent;
+        border: 0;
+        border-block-end: var(--border) solid var(--lily-border);
+        border-radius: 0;
+        padding-inline: 0;
     }
 
     /* ----------------------------------------------------------------------
@@ -2408,7 +2418,8 @@
     :where(.header) {
         display: block;
         padding: 1rem;
-        background-color: var(--lily-surface);
+        background-color: var(--lily-header-background, var(--lily-surface));
+        color: var(--lily-header-color, inherit);
         border-bottom: var(--border) solid var(--lily-border);
     }
     :where(.footer) {
@@ -5084,6 +5095,22 @@
 
 :where(:root) {
     --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
+}
+
+/* ============================================================================
+ * Header colours — shared verbatim by all themes (the Roadmaps audit, 2026-12-16).
+ *
+ * An inverse header, a band in the brand colour as NHS England and NHS Wales draw it, is a few variables on .header, not a
+ * variant: --lily-header-background and --lily-header-color colour the band, and --lily-header-link-color is the link colour
+ * inside it (the page's link colour by default, which is often the band's own fill). Set --lily-focus-ring on the header too
+ * when the page's ring is below 3:1 against the band (WCAG 1.4.11), and keep the text pair at 4.5:1 (1.4.3):
+ *
+ *   .header { --lily-header-background: var(--lily-brand); --lily-header-color: var(--lily-on-brand);
+ *             --lily-header-link-color: var(--lily-on-brand); --lily-focus-ring: var(--lily-on-brand); }
+ * ========================================================================== */
+
+:where(.header) {
+    --lily-link: var(--lily-header-link-color, var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content))));
 }
 
 /* ============================================================================
