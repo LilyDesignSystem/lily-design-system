@@ -4,6 +4,9 @@
   import HomeTiles from '#lib/components/HomeTiles.svelte';
   import { locales } from '#lib/locales.js';
   import { firstVisitThisSession, pickLocaleRoute } from '#lib/locale-redirect.js';
+  import { jsonLdScript, projectData } from '#lib/structured-data.js';
+
+  const structuredData = jsonLdScript(projectData(LILY_COMPONENTS.length));
 
   let query = $state('');
 
@@ -35,6 +38,7 @@
 
 <svelte:head>
   {@html `<script>${redirectScript}</script>`}
+  {@html structuredData}
   <title>Lily Design System&trade;</title>
   <meta
     name="description"

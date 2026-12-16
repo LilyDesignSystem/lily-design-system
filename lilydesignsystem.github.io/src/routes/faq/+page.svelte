@@ -40,6 +40,7 @@
 
 <svelte:head>
     <title>FAQ — Lily Design System</title>
+    {@html data.structuredData}
     <meta
         name="description"
         content="Answers for people new to Lily: what it is, how to try and install it, how to style and translate it, whether it makes a service accessible, and where to get help."
