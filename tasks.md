@@ -4988,3 +4988,7 @@ P88-T2, P90-T1 and P90-T3.
       focus back on the field after clearing, checked items kept while filtering; English and Welsh; a disabled field.
 - [ ] **P93-T7 Two recipes.** A bilingual preview inside a one-language page (two message functions bound explicitly, a
       cold cache each way), and a skip link that works without script and shows in forced colours.
+      Skip link done 2026-12-16: `recipes/skip-link/to-main-content.html`; skip-link-themed.browser.ts in all 67 themes
+      (off screen at rest, on screen focused, Enter moves focus to `<main>`, outlined under forced colours) found the
+      themes placing it with `left`, on the wrong side in right-to-left; now `inset-inline-start`. Still open: the bilingual
+      preview.

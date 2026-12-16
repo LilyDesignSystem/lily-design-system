@@ -58,6 +58,7 @@ tags: [form, required]
 | [card/whole-card-link](card/whole-card-link.html)                                 | The whole card as one link, with a button that keeps its own target                        |
 | [collection-list/whole-item-link](collection-list/whole-item-link.html)           | Each list item as one link, with other links in it that keep their own targets             |
 | [chat-composer/scheduled-message](chat-composer/scheduled-message.html)           | Send a message later: the time zone is a choice, never assumed                             |
+| [skip-link/to-main-content](skip-link/to-main-content.html)                       | A skip link that works with no script, at the inline start, ringed in forced colours       |
 | [command/scoped-search](command/scoped-search.html)                               | A prefix chooses what is searched: the listbox relabelled, the scope said once             |
 | [document-list/changed-files](document-list/changed-files.html)                   | The files an agent reply changed: counts as text, colour as decoration, one undo           |
 | [form/complete-form](form/complete-form.html)                                     | An error summary linking to the field in error, and a submit button                        |

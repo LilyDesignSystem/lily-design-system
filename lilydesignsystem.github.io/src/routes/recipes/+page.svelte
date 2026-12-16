@@ -1156,6 +1156,33 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="skip-link-to-main-content">
+        <h2 id="skip-link-to-main-content">Skip link: to the main content</h2>
+        <p>Uses <a href="/components/skip-link/">skip-link</a>. Tags: navigation, keyboard, bypass-blocks. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Skip link: to the main content markup"><code>&lt;!-- The first thing in &lt;body&gt;, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region&#x27;s id: it works
+     with no script, before any script has loaded, and in a page whose script failed. &lt;main&gt; has tabindex=&quot;-1&quot; so the
+     browser moves focus there, not just the scroll position, and the next Tab continues from the main content. The
+     themes keep the link off screen until it is focused, then show it at the inline start (the right in right-to-left),
+     with the usual focus ring, which forced colours draw in the system&#x27;s Highlight colour. The link&#x27;s text is visible
+     text in the page&#x27;s language, not an aria-label. --&gt;
+&lt;a
+  class=&quot;skip-link&quot;
+  href=&quot;#main-content&quot;
+  &gt;Skip to main content&lt;/a
+&gt;
+&lt;header&gt;
+  &lt;a href=&quot;/&quot;&gt;Example Organisation&lt;/a&gt;
+&lt;/header&gt;
+&lt;main
+  id=&quot;main-content&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;h1&gt;Page title&lt;/h1&gt;
+&lt;/main&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="sortable-list-drag">
         <h2 id="sortable-list-drag">Sortable list: drag as well as the buttons</h2>
         <p>Uses <a href="/components/sortable-list/">sortable-list</a>, <a href="/components/sortable-list-item/">sortable-list-item</a>. Tags: sortable, drag, pointer, keyboard. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Source</a>.</p>

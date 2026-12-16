@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/skip-link/",
   "markdown": "https://lilydesignsystem.com/components/skip-link.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/skip-link/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/skip-link/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Skip link: to the main content",
+      "path": "recipes/skip-link/to-main-content.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html"
+    }
+  ]
 }

@@ -903,7 +903,8 @@
     :where(.skip-link) {
         position: absolute;
         top: -3rem;
-        left: 0.5rem;
+        /* The inline start: the left, or the right in right-to-left (tasks.md P93-T7). */
+        inset-inline-start: 0.5rem;
         padding: 0.5rem 1rem;
         background-color: var(--color-primary);
         color: var(--color-primary-content);

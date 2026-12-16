@@ -1140,6 +1140,33 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
 </fieldset>
 ```
 
+## Skip link: to the main content
+
+Uses [skip-link](https://lilydesignsystem.com/components/skip-link/). Tags: navigation, keyboard, bypass-blocks. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html).
+
+```html
+<!-- The first thing in <body>, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region's id: it works
+     with no script, before any script has loaded, and in a page whose script failed. <main> has tabindex="-1" so the
+     browser moves focus there, not just the scroll position, and the next Tab continues from the main content. The
+     themes keep the link off screen until it is focused, then show it at the inline start (the right in right-to-left),
+     with the usual focus ring, which forced colours draw in the system's Highlight colour. The link's text is visible
+     text in the page's language, not an aria-label. -->
+<a
+  class="skip-link"
+  href="#main-content"
+  >Skip to main content</a
+>
+<header>
+  <a href="/">Example Organisation</a>
+</header>
+<main
+  id="main-content"
+  tabindex="-1"
+>
+  <h1>Page title</h1>
+</main>
+```
+
 ## Sortable list: drag as well as the buttons
 
 Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [sortable-list-item](https://lilydesignsystem.com/components/sortable-list-item/). Tags: sortable, drag, pointer, keyboard. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html).
