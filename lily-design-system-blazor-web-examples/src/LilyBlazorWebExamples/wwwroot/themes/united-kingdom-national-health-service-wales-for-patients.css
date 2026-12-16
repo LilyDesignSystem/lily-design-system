@@ -1418,6 +1418,21 @@
         color: var(--lily-link-active);
     }
 
+    /* A focused link keeps its focus colours while it is also hovered, pressed or visited. The state rules above come later
+       with the same weight, so without this a hovered focused link in an inverse header turned its text to the header's link
+       colour on the yellow fill (1:1 in the Roadmaps tracker, 2026-12-16). The extra pseudo-class outweighs every state rule,
+       wherever it sits. */
+    :where(a, :is([class$="-link"], [class*="-link "])):focus-visible:is(:active, :visited) {
+        background-color: var(--lily-focus-ring);
+        color: var(--lily-focus-text);
+    }
+    @media (hover: hover) {
+        :where(a, :is([class$="-link"], [class*="-link "])):focus-visible:hover {
+            background-color: var(--lily-focus-ring);
+            color: var(--lily-focus-text);
+        }
+    }
+
     /* ----------------------------------------------------------------------
      * Action link — DHCW's green-chevron call to action
      *
