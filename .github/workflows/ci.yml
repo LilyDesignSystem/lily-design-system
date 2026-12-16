@@ -13,12 +13,14 @@ on:
   pull_request:
     branches: [main]
 
-# A newer push to a pull request cancels the run it supersedes (tasks.md P24-T4). A push to main never does (P48-T8): each
-# main commit runs in its own group and finishes, so every commit there has its evidence. A newer push need not repeat
-# the older one's jobs (a Markdown-only push skips the matrices), and on 2026-11-29 a push every half hour cancelled each
-# run before it finished, leaving hours of commits with no completed run.
+# A newer push to a pull request cancels the run it supersedes (tasks.md P24-T4). On main a run that has started is never
+# cancelled (P48-T8: on 2026-11-29 a push every half hour cancelled each run before it finished, leaving hours of commits
+# with no completed run). Main has one group with cancel-in-progress false, so the run in progress finishes and only a
+# newer push's run waits; a run still waiting is replaced by the next push's (2026-12-16, the maintainer: about 100 runs a
+# day, 44 of them Dependabot's, left main pushes queued for four hours). The replacing run tests the skipped commits too:
+# its diff is from its own base, and a Markdown-only push runs everything when CI has not passed on its base (P48-T4).
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'latest' }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
