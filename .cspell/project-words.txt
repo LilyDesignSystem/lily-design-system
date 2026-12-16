@@ -83,6 +83,8 @@ choropleth
 chromedriver
 chromedriver's
 cislo
+nvaccess
+Toolpad
 číslo
 ciudadania
 Civi
