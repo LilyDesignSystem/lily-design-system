@@ -257,6 +257,24 @@ describe("ContentsNav — scrollspy", () => {
         expect(activeLink()!.textContent).toBe("api");
     });
 
+    test("a malformed escape in the hash or a link does not stop it (the Roadmaps audit, 2026-12-16)", async () => {
+        const ids = ["intro", "100%"];
+        const tops = sections(ids);
+        tops.intro = 0;
+        tops["100%"] = 600;
+        window.location.hash = "#100%";
+        expect(() =>
+            render(Subject, {
+                props: { label: "Contents", spy: true, children: linksSnippet(ids) },
+            }),
+        ).not.toThrow();
+        await settle();
+        expect(activeLink()!.textContent).toBe("100%");
+        window.dispatchEvent(new Event("hashchange"));
+        await settle();
+        expect(activeLink()!.textContent).toBe("100%");
+    });
+
     test("the URL hash keeps winning when the page is resized before anyone scrolls", async () => {
         const tops = sections(IDS);
         tops.intro = 0;

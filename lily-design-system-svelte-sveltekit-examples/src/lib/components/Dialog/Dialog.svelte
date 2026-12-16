@@ -60,7 +60,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog, popupTakesEscape } from "./modal.js";
+    import { modalDialog, popupTakesEscape, type FocusTarget } from "./modal.js";
 
     let {
         class: className = "",
@@ -68,6 +68,8 @@
         label,
         modal = true,
         dismissible = true,
+        initialFocus = undefined,
+        returnFocus = undefined,
         children,
         ...restProps
     }: {
@@ -79,11 +81,15 @@
         modal?: boolean;
         /** When false, Escape and the native cancel request do not close it. */
         dismissible?: boolean;
+        /** Where focus goes on opening, instead of the first focusable element (the Roadmaps audit, 2026-12-16). */
+        initialFocus?: FocusTarget;
+        /** Where focus goes on closing, instead of the element that opened it. */
+        returnFocus?: FocusTarget;
         /** Dialog content. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["dialog"],
-        "open" | "label" | "modal" | "dismissible" | "children"
+        "open" | "label" | "modal" | "dismissible" | "initialFocus" | "returnFocus" | "children"
     > = $props();
 
     $effect(() =>
@@ -123,7 +129,7 @@
         tabindex="-1"
         aria-label={label || undefined}
         aria-modal={modal || undefined}
-        use:modalDialog={modal}
+        use:modalDialog={{ modal, initialFocus, returnFocus }}
         {onkeydown}
         {oncancel}
         {onclose}

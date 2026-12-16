@@ -89,3 +89,26 @@ describe("CurrencyInput limits", () => {
         expect(el.validationMessage).toBe("");
     });
 });
+
+describe("CurrencyInput locale changes (the Roadmaps audit, 2026-12-16)", () => {
+    test("a new locale rewrites a readable amount in its separators, so the text reads back as the value", async () => {
+        const { rerender } = render(CurrencyInput, {
+            props: { label: "Amount", currencyCode: "EUR", locale: "en-GB", value: 1234.5 },
+        });
+        const input = screen.getByRole("textbox") as HTMLInputElement;
+        const before = input.value;
+        await rerender({ label: "Amount", currencyCode: "EUR", locale: "fr-FR", value: 1234.5 });
+        expect(input.value).not.toBe(before);
+        expect(input.value).toContain(",5");
+    });
+
+    test("text that could not be read stays as typed when the locale changes", async () => {
+        const { rerender } = render(CurrencyInput, {
+            props: { label: "Amount", currencyCode: "EUR", locale: "en-GB" },
+        });
+        const input = screen.getByRole("textbox") as HTMLInputElement;
+        await fireEvent.input(input, { target: { value: "12abc" } });
+        await rerender({ label: "Amount", currencyCode: "EUR", locale: "fr-FR" });
+        expect(input.value).toBe("12abc");
+    });
+});

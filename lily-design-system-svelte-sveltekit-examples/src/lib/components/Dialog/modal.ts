@@ -6,30 +6,76 @@
 // that only sets `open` and says `aria-modal="true"` claims a modality it does not have.
 //
 // Where `showModal` is missing (jsdom, very old browsers) the dialog falls back to the `open` attribute, which
-// keeps it visible and testable. Used as `use:modalDialog={modal}`.
+// keeps it visible and testable, and focus is moved in by script. Used as `use:modalDialog={modal}` or
+// `use:modalDialog={{ modal, initialFocus, returnFocus }}`.
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+    'button, [href], input, select, textarea, summary, [contenteditable], [tabindex]:not([tabindex="-1"])';
 
-export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
-    let modal = enabled;
+/** An element to focus, or a function that finds one when it is needed. */
+export type FocusTarget = HTMLElement | null | undefined | (() => HTMLElement | null | undefined);
+
+export interface ModalOptions {
+    /** Open as a modal (showModal) or as a plain open dialog. Default true. */
+    modal?: boolean;
+    /**
+     * Where focus goes when the dialog opens, instead of the browser's choice (the first focusable element). For an
+     * alert dialog, the least destructive action (WAI-ARIA APG).
+     */
+    initialFocus?: FocusTarget;
+    /** Where focus goes when the dialog closes, instead of the element that opened it. */
+    returnFocus?: FocusTarget;
+}
+
+const resolve = (target: FocusTarget): HTMLElement | null | undefined =>
+    typeof target === "function" ? target() : target;
+
+/**
+ * Whether an element inside the dialog can take focus: not disabled, and not in a hidden or inert part, nor in a
+ * closed <details> other than as its summary (the Roadmaps audit, 2026-12-16).
+ */
+function canFocus(el: HTMLElement): boolean {
+    if ((el as HTMLButtonElement).disabled || el.closest("[hidden],[inert]")) return false;
+    const closed = el.closest("details:not([open])");
+    return !closed || el.closest("summary")?.parentElement === closed;
+}
+
+/** The element marked autofocus, else the first that can take focus. */
+export function firstFocusable(node: Element): HTMLElement | undefined {
+    const auto = node.querySelector?.<HTMLElement>("[autofocus]");
+    if (auto && canFocus(auto)) return auto;
+    return [...(node.querySelectorAll?.<HTMLElement>(FOCUSABLE) ?? [])].find(canFocus);
+}
+
+const optionsOf = (value: boolean | ModalOptions): ModalOptions =>
+    typeof value === "boolean" ? { modal: value } : value;
+
+export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOptions) {
+    let options = optionsOf(enabled);
+    let modal = options.modal ?? true;
     // Where focus was when the dialog opened. A native close() would hand focus back there, but Svelte takes the element
     // out of the page before this action's cleanup runs, so by then the browser can no longer do it: we do.
     const opener =
         typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null);
+    const openerId = opener?.id;
 
     function show(): void {
+        const native = modal && typeof node.showModal === "function";
         if (!node.open) {
-            if (modal && typeof node.showModal === "function") node.showModal();
+            if (native) node.showModal();
             else node.setAttribute("open", "");
         }
-        // A non-modal dialog gets no focus from the browser (Dialog renders it already `open`). Move it in, as React, Vue,
-        // Angular, Solid, Web Components and Blazor do, so Escape and Tab work from the first key press (tasks.md
-        // P50-T30): the element marked autofocus, else the first focusable one, else the dialog itself.
-        if (!modal && !node.contains?.(document.activeElement)) {
-            const first =
-                node.querySelector?.<HTMLElement>("[autofocus]") ??
-                node.querySelector?.<HTMLElement>(FOCUSABLE);
-            (first ?? node).focus?.();
+        const chosen = resolve(options.initialFocus);
+        if (chosen && node.contains?.(chosen)) {
+            chosen.focus?.();
+            return;
+        }
+        // Without showModal the browser moves no focus: a non-modal dialog (Dialog renders it already `open`), or a
+        // modal one where showModal is missing. Move it in, as React, Vue, Angular, Solid, Web Components and Blazor do,
+        // so Escape and Tab work from the first key press (tasks.md P50-T30; the Roadmaps audit, 2026-12-16): the
+        // element marked autofocus, else the first that can take focus, else the dialog itself.
+        if (!native && !node.contains?.(document.activeElement)) {
+            (firstFocusable(node) ?? node).focus?.();
         }
     }
 
@@ -41,20 +87,27 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean) {
 
     show();
     return {
-        update(next: boolean) {
-            if (next === modal) return;
+        update(next: boolean | ModalOptions) {
+            options = optionsOf(next);
+            const nextModal = options.modal ?? true;
+            if (nextModal === modal) return;
             // Modal and non-modal are different openings: close the old one and open the new one.
             hide();
-            modal = next;
+            modal = nextModal;
             show();
         },
         destroy() {
             hide();
-            if (!opener || opener === document.body || !opener.isConnected) return;
+            // The returnFocus target, else the opener; an opener re-rendered while the dialog was open (a list row
+            // replaced) is found again by its id (the Roadmaps audit, 2026-12-16).
+            let target = resolve(options.returnFocus) ?? opener;
+            if (target && !target.isConnected && target === opener && openerId)
+                target = document.getElementById(openerId);
+            if (!target || target === document.body || !target.isConnected) return;
             // Only when focus went with this dialog: when another dialog is on top and holds focus (a recovery dialog
             // above a form), closing the one beneath must leave focus where it is.
             const active = document.activeElement;
-            if (!active || active === document.body || node.contains(active)) opener.focus();
+            if (!active || active === document.body || node.contains(active)) target.focus();
         },
     };
 }

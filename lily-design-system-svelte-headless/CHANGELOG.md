@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added (the Roadmaps audit, 2026-12-16):** `AlertDialog` `headingLevel`, `dismissible`, `initialFocus` and `returnFocus`, and an open popup inside takes its first Escape; `Dialog` `initialFocus` and `returnFocus`; `TimeoutDialog` `dismissible`.
+- **Fixed:** modal dialogs move focus in where `showModal` is missing, skip hidden, inert and closed-details content when choosing it, and return focus to an opener re-rendered while open by finding it again by id.
+- **Fixed:** `TimeoutDialog` renders no empty `aria-label`, warns when it has no name, and spreads rest props last.
+- **Fixed:** `ContentsNav` no longer throws on a fragment with a malformed escape (`#100%`); `CurrencyInput` rewrites a readable amount when `locale` changes.
 - **Fixed (the Roadmaps audit, 2026-12-16):** `MenuGroup`'s heading showed twice under every theme: the themes now style `.menu-group-heading` and draw `::before` only for a group without it.
 - **Fixed:** `Splitter` with `unitSize` wrote `--splitter-position` as a percentage (`280%` for 280 px); it is now `value * unitSize` px, set on attach and whenever the value changes from outside.
 - **Fixed:** `DropdownMenu` no longer clicks an `aria-disabled` item on Enter or Space, skips disabled, hidden, inert and nested-submenu items, handles a menu whose items are all unavailable, and gains APG type-ahead. `Menu` skips hidden and inert items too.

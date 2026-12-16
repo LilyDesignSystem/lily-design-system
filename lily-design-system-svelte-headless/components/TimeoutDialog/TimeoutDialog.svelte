@@ -43,20 +43,46 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { warnMissingName } from "../dev-warning";
+    import { popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
         label = undefined,
         open = $bindable(false),
         onclose = undefined,
+        dismissible = true,
         children,
         ...restProps
     }: {
         label?: string;
         open?: boolean;
         onclose?: (event: Event) => void;
+        /**
+         * When false, Escape does not close it: the person answers with one of its buttons, so the session is extended
+         * or ended on purpose (the Roadmaps audit, 2026-12-16). Default true.
+         */
+        dismissible?: boolean;
         children: Snippet;
-    } & Omit<SvelteHTMLElements["dialog"], "label" | "open" | "onclose" | "children"> = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "label" | "open" | "onclose" | "dismissible" | "children"
+    > = $props();
+
+    $effect(() =>
+        warnMissingName(
+            "TimeoutDialog",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+        ),
+    );
+
+    // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.
+    function handleCancel(event: Event) {
+        if (!dismissible || popupTakesEscape(event.currentTarget as Element))
+            event.preventDefault();
+    }
 
     // Always rendered, shown while `open`: as a real modal where the browser has one (see Dialog/modal.ts).
     let el: HTMLDialogElement | undefined = $state(undefined);
@@ -85,10 +111,11 @@
     class={["timeout-dialog", className]}
     role="alertdialog"
     aria-modal="true"
-    aria-label={label}
+    aria-label={label || undefined}
     bind:this={el}
-    {...restProps}
     onclose={handleClose}
+    oncancel={handleCancel}
+    {...restProps}
 >
     {@render children?.()}
 </dialog>

@@ -98,6 +98,10 @@
       <li><code>open</code>: boolean (default: false, bindable) -- whether the dialog is visible</li>
       <li><code>title</code>: string (required) -- dialog heading, referenced by aria-labelledby</li>
       <li><code>description</code>: string (optional) -- dialog message, referenced by aria-describedby</li>
+      <li><code>headingLevel</code>: 1 to 6 (optional) -- render the title as that heading (<code>&lt;h2&gt;</code> for 2) instead of a <code>&lt;p&gt;</code>, keeping its class and id (the Roadmaps audit, 2026-12-16)</li>
+      <li><code>dismissible</code>: boolean (default: true) -- when false, Escape and the native <code>cancel</code> request leave it open, so the decision is made with one of its buttons; an open popup inside always takes the first Escape</li>
+      <li><code>initialFocus</code>: element or function returning one (optional) -- where focus goes on opening; for a destructive action, the least destructive button (WAI-ARIA APG)</li>
+      <li><code>returnFocus</code>: element or function returning one (optional) -- where focus goes on closing, instead of the opener; an opener re-rendered while open is found again by its id</li>
       <li><code>children</code>: slot -- action buttons and additional content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
       <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not.</li>

@@ -38,6 +38,8 @@
 
 - `label`: string (optional) (default: —) — Accessible name, rendered as `aria-label`; or pass `aria-labelledby`
 - `open`: boolean (default: false) — Shows the modal while true. Whenever the dialog closes itself (Escape, a `<form method="dialog">`, `close()`), `open` goes back to false (Svelte: bindable, then `onclose`), so the next warning opens it again (P86-T3, 2026-12-15; Angular already reports it through `openChange`; the other catalogs follow)
+- `dismissible`: boolean (default: true) -- when false, Escape does not close it, so the session is extended or ended with one of its buttons; an open popup inside always takes the first Escape (the Roadmaps audit, 2026-12-16)
+- An empty `label` renders no `aria-label`; a dialog with neither `label` nor `aria-labelledby` warns in development. Rest props are spread last, so they override the component's attributes
 - `children`: slot (required) (default: —) — The heading, warning, countdown and buttons
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<dialog>`
 - Closing (fixed): Escape closes the element and sets `open` back to false; nothing closes it on a timer. Before P86-T3, Svelte left `open` true, so on a shared workstation the next session warning never opened.

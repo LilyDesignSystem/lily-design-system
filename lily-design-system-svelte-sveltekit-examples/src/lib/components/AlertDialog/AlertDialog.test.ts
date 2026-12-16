@@ -189,3 +189,49 @@ describe("AlertDialog", () => {
         expect(dialog.getAttribute("aria-describedby")).toBe(description.id);
     });
 });
+
+describe("AlertDialog options (the Roadmaps audit, 2026-12-16)", () => {
+    test("headingLevel renders the title as that heading, with the same class and id", () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                headingLevel: 2,
+                children: textSnippet("x"),
+            },
+        });
+        const heading = screen.getByRole("heading", { level: 2, name: "Delete record?" });
+        expect(heading.classList.contains("alert-dialog-title")).toBe(true);
+        expect(screen.getByRole("alertdialog").getAttribute("aria-labelledby")).toBe(heading.id);
+    });
+
+    test("without headingLevel the title is a paragraph, as before", () => {
+        render(Subject, {
+            props: { open: true, title: "Delete record?", children: textSnippet("x") },
+        });
+        expect(screen.queryByRole("heading")).toBeNull();
+    });
+
+    test("dismissible false: Escape and cancel leave it open", async () => {
+        render(Subject, {
+            props: {
+                open: true,
+                title: "Delete record?",
+                dismissible: false,
+                children: textSnippet("x"),
+            },
+        });
+        const dialog = screen.getByRole("alertdialog");
+        await fireEvent.keyDown(dialog, { key: "Escape" });
+        await fireEvent(dialog, new Event("cancel", { cancelable: true }));
+        expect(screen.queryByRole("alertdialog")).not.toBeNull();
+    });
+
+    test("Escape closes it by default", async () => {
+        render(Subject, {
+            props: { open: true, title: "Delete record?", children: textSnippet("x") },
+        });
+        await fireEvent.keyDown(screen.getByRole("alertdialog"), { key: "Escape" });
+        expect(screen.queryByRole("alertdialog")).toBeNull();
+    });
+});

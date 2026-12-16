@@ -80,12 +80,19 @@
     // The first text only; later changes of `value` are followed below.
     let text = $state(untrack(() => formatAmountText(value, locale)));
     let lastRead: number | undefined = value;
+    let lastLocale = untrack(() => locale);
     $effect.pre(() => {
         if (value !== lastRead) {
             lastRead = value;
             text = formatAmountText(value, locale);
             invalid = undefined;
+        } else if (locale !== lastLocale && invalid === undefined && value !== undefined) {
+            // A new locale writes the same amount with its own separators ("12.5" becomes "12,5" in fr-FR), so the
+            // text reads back as the value it shows. Text that could not be read stays as typed (the Roadmaps audit,
+            // 2026-12-16).
+            text = formatAmountText(value, locale);
         }
+        lastLocale = locale;
     });
 
     let field: HTMLInputElement;

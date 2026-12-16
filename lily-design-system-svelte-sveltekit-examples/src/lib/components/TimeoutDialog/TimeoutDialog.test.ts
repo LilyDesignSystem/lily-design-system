@@ -85,3 +85,44 @@ it("a bound parent's open becomes false when the dialog closes itself, and its n
     expect(getByTestId("parent-open").textContent).toBe("true");
     expect(dialog.open).toBe(true);
 });
+
+describe("TimeoutDialog name and Escape (the Roadmaps audit, 2026-12-16)", () => {
+    it("renders no empty aria-label, so aria-labelledby names it", () => {
+        const { container } = render(TimeoutDialog, {
+            props: { label: "", "aria-labelledby": "t", children: textSnippet("content") },
+        });
+        const el = container.querySelector(".timeout-dialog")!;
+        expect(el.hasAttribute("aria-label")).toBe(false);
+        expect(el.getAttribute("aria-labelledby")).toBe("t");
+    });
+
+    it("rest props come last, so the consumer can override an attribute", () => {
+        const { container } = render(TimeoutDialog, {
+            props: { label: "Session", role: "dialog", children: textSnippet("content") },
+        });
+        expect(container.querySelector(".timeout-dialog")!.getAttribute("role")).toBe("dialog");
+    });
+
+    it("dismissible false: the cancel request (Escape) is refused", () => {
+        const { container } = render(TimeoutDialog, {
+            props: {
+                label: "Session",
+                open: true,
+                dismissible: false,
+                children: textSnippet("content"),
+            },
+        });
+        const cancel = new Event("cancel", { cancelable: true });
+        container.querySelector(".timeout-dialog")!.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(true);
+    });
+
+    it("by default the cancel request is allowed", () => {
+        const { container } = render(TimeoutDialog, {
+            props: { label: "Session", open: true, children: textSnippet("content") },
+        });
+        const cancel = new Event("cancel", { cancelable: true });
+        container.querySelector(".timeout-dialog")!.dispatchEvent(cancel);
+        expect(cancel.defaultPrevented).toBe(false);
+    });
+});

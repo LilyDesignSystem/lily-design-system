@@ -22,6 +22,10 @@
     "`open`: boolean (default: false, bindable) -- whether the dialog is visible",
     "`title`: string (required) -- dialog heading, referenced by aria-labelledby",
     "`description`: string (optional) -- dialog message, referenced by aria-describedby",
+    "`headingLevel`: 1 to 6 (optional) -- render the title as that heading (`<h2>` for 2) instead of a `<p>`, keeping its class and id (the Roadmaps audit, 2026-12-16)",
+    "`dismissible`: boolean (default: true) -- when false, Escape and the native `cancel` request leave it open, so the decision is made with one of its buttons; an open popup inside always takes the first Escape",
+    "`initialFocus`: element or function returning one (optional) -- where focus goes on opening; for a destructive action, the least destructive button (WAI-ARIA APG)",
+    "`returnFocus`: element or function returning one (optional) -- where focus goes on closing, instead of the opener; an opener re-rendered while open is found again by its id",
     "`children`: slot -- action buttons and additional content",
     "`...restProps`: Any additional HTML attributes",
     "Closing (fixed): Escape closes it and sets `open` to false; a click outside does not."

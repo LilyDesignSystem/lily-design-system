@@ -44,6 +44,7 @@
 - `value`: number | undefined (default: `undefined`) -- current numeric value; bindable with two-way binding
 - `currencyCode`: string (required, no default) -- ISO 4217 currency code for formatting; the component never assumes a currency, so a missing code is a defect in the caller
 - `locale`: string (optional) -- a BCP 47 locale (a culture name in Blazor) whose separators the typed text is read with; without it the text is read as a plain number
+- A change of `locale` rewrites a readable amount with the new separators, so the text reads back as the value; text that could not be read stays as typed (the Roadmaps audit, 2026-12-16)
 - `min`: number (optional) -- the smallest amount allowed
 - `max`: number (optional) -- the largest amount allowed
 - `minError`: string (optional) -- your words for an amount below `min`; not in Blazor

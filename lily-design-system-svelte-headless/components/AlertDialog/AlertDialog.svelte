@@ -65,13 +65,17 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
-    import { modalDialog } from "../Dialog/modal.js";
+    import { modalDialog, popupTakesEscape, type FocusTarget } from "../Dialog/modal.js";
 
     let {
         class: className = "",
         open = $bindable(false),
         title,
         description = undefined,
+        headingLevel = undefined,
+        dismissible = true,
+        initialFocus = undefined,
+        returnFocus = undefined,
         children,
         ...restProps
     }: {
@@ -81,11 +85,32 @@
         title: string;
         /** The dialog description/message for aria-describedby */
         description?: string;
+        /**
+         * Render the title as a heading of this level (`<h2>` for 2) instead of a paragraph, where the page's outline
+         * should include it (the Roadmaps audit, 2026-12-16). The class and id are the same either way.
+         */
+        headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+        /**
+         * When false, Escape and the native cancel request do not close it: for a decision that must be answered with
+         * one of its buttons. Default true.
+         */
+        dismissible?: boolean;
+        /** Where focus goes on opening; for a destructive action, the least destructive button (WAI-ARIA APG). */
+        initialFocus?: FocusTarget;
+        /** Where focus goes on closing, instead of the element that opened it. */
+        returnFocus?: FocusTarget;
         /** The dialog action buttons and content */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["dialog"],
-        "open" | "title" | "description" | "children"
+        | "open"
+        | "title"
+        | "description"
+        | "headingLevel"
+        | "dismissible"
+        | "initialFocus"
+        | "returnFocus"
+        | "children"
     > = $props();
 
     // Generate unique IDs for ARIA references so multiple instances don't collide
@@ -98,10 +123,21 @@
 {#if open}
     <dialog
         class={["alert-dialog", className]}
-        use:modalDialog={true}
+        use:modalDialog={{ modal: true, initialFocus, returnFocus }}
+        onkeydown={(event) => {
+            // An open popup inside takes the first Escape (tasks.md P76-T4).
+            if (
+                event.key === "Escape" &&
+                !event.defaultPrevented &&
+                !popupTakesEscape(event.currentTarget)
+            ) {
+                event.preventDefault();
+                if (dismissible) open = false;
+            }
+        }}
         oncancel={(event) => {
             event.preventDefault();
-            open = false;
+            if (dismissible) open = false;
         }}
         onclose={(event) => {
             // A dialog already taken out of the page closes late; ignore it (P85-T19).
@@ -114,12 +150,20 @@
         {...restProps}
     >
         <div class="alert-dialog-content">
-            <p
-                class="alert-dialog-title"
-                id={titleId}
-            >
-                <strong>{title}</strong>
-            </p>
+            {#if headingLevel}
+                <svelte:element
+                    this={`h${headingLevel}`}
+                    class="alert-dialog-title"
+                    id={titleId}>{title}</svelte:element
+                >
+            {:else}
+                <p
+                    class="alert-dialog-title"
+                    id={titleId}
+                >
+                    <strong>{title}</strong>
+                </p>
+            {/if}
             {#if description}
                 <p
                     class="alert-dialog-description"

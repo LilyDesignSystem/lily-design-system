@@ -42,6 +42,9 @@
 - `label`: string -- accessible name for the dialog; required unless `aria-labelledby` names it from a visible heading inside it (an empty `label` renders no `aria-label`; Svelte, P85-T19; other catalogs P85-T20)
 - `modal`: boolean (default: true) -- whether the dialog behaves as a modal
 - `dismissible`: boolean (default: true) -- when false, Escape and the native `cancel` request leave the dialog open, for a mandatory action such as a refresh or sign-in; the caller closes it by setting `open` to false. A browser may still close a modal on a second Escape with no user activation between, and `close` then sets `open` to false (all ten catalogs, P85-T19 and P85-T20: `dismissible={false}` in the component catalogs, `data-dismissible="false"` in HTML and Nunjucks, `lilyDialog(open, false)` in Alpine.js)
+- `initialFocus`: element or function returning one (optional) -- where focus goes on opening, instead of the first element that can take focus (the Roadmaps audit, 2026-12-16)
+- `returnFocus`: element or function returning one (optional) -- where focus goes on closing, instead of the opener; an opener re-rendered while open is found again by its id
+- Initial focus skips disabled elements and anything hidden, inert or in a closed `<details>` (its summary excepted), and is moved in by script wherever `showModal` is missing
 - `children`: slot (required) -- dialog body content
 - Closing (fixed): Escape closes it and sets `open` to false, unless something inside already handled the key.
 

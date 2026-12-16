@@ -61,5 +61,19 @@
   "blazor prop expander.trigger": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
   "blazor prop expander.actions": "Not yet ported: tasks.md P85-T7 adds Expander trigger and actions to the other catalogs; Svelte first.",
   "angular prop expander.region": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
-  "blazor prop expander.region": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow."
+  "blazor prop expander.region": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop alert-dialog.headingLevel": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop alert-dialog.headingLevel": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop alert-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop alert-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop alert-dialog.initialFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop alert-dialog.initialFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop alert-dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop alert-dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop dialog.initialFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop dialog.initialFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop dialog.returnFocus": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "angular prop timeout-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow.",
+  "blazor prop timeout-dialog.dismissible": "Svelte first (the Roadmaps audit, 2026-12-16); the other catalogs follow."
 }

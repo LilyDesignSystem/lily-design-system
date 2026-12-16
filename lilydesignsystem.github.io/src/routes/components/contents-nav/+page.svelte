@@ -93,6 +93,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")</li>
+      <li>A link or URL fragment with a malformed escape (<code>#100%</code>) is used as written instead of throwing (the Roadmaps audit, 2026-12-16)</li>
       <li><code>children</code>: slot (required) -- list items, typically ContentsListItem components or <code>&lt;li&gt;</code> elements with links</li>
       <li><code>spy</code>: boolean, default false -- turn scrollspy on</li>
       <li><code>offset</code>: number (px), default 0 -- the activation line below the top of <code>root</code>; set it to a fixed header's height, matching the targets' <code>scroll-margin-top</code></li>

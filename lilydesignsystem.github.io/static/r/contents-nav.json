@@ -17,6 +17,7 @@
   ],
   "props": [
     "`label`: string (required) -- accessible name for the navigation landmark (e.g., \"Contents\", \"On this page\")",
+    "A link or URL fragment with a malformed escape (`#100%`) is used as written instead of throwing (the Roadmaps audit, 2026-12-16)",
     "`children`: slot (required) -- list items, typically ContentsListItem components or `<li>` elements with links",
     "`spy`: boolean, default false -- turn scrollspy on",
     "`offset`: number (px), default 0 -- the activation line below the top of `root`; set it to a fixed header's height, matching the targets' `scroll-margin-top`",
