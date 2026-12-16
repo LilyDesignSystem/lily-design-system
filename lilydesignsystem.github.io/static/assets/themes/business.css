@@ -1932,7 +1932,7 @@
      * ====================================================================== */
 
     /* Menu containers — surface-coloured popover with thin border + sm shadow. */
-    :where(.menu, .context-menu, .dropdown-menu, .tree-menu, .command) {
+    :where(.menu, .context-menu, .dropdown-menu-popup, .dropdown-menu[role="menu"], .tree-menu, .command) {
         display: block;
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -2964,6 +2964,29 @@
        menu rule above would otherwise leave every closed dropdown-menu and context-menu on the page. */
     :where([popover]:not(:popover-open)) {
         display: none;
+    }
+
+    /* Dropdown menu (tasks.md P87-T15). The wrapper only holds the button and the popup; the popup is the menu box.
+       It opens under its button, which the component makes the popup's implicit anchor (popovertarget, commandfor
+       and showPopover({ source })), and flips when it would run off the viewport, as the header pickers do. The
+       Nunjucks macro renders the menu alone, as .dropdown-menu with role="menu", so that is a menu box too. */
+    :where(.dropdown-menu:not([role="menu"])) {
+        display: inline-block;
+    }
+    @supports (position-area: block-end) {
+        :where(.dropdown-menu-popup, .dropdown-menu[role="menu"])[popover] {
+            position: fixed;
+            inset: auto;
+            margin: 0;
+            position-area: block-end span-inline-end;
+            position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+            position-try-order: most-block-size;
+            box-sizing: border-box;
+            max-height: min(60vh, calc(100% - 2 * var(--lily-space-xs)));
+            width: max-content;
+            min-inline-size: anchor-size(inline);
+            max-width: calc(100vw - 1rem);
+        }
     }
 
     /* Anchored popups (P16-T4). These nine render `popover="manual"`, which puts them in the top layer; the

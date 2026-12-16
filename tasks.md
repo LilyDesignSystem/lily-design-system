@@ -4790,6 +4790,10 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       `:focus-visible` rules come before the hover and visited rules at equal specificity; the collapsible summary's 5px
       first-paint shift; a pressed state under `forced-colors` that differs from a focus ring. Extend
       `--contrast` to the header link states (rest and visited, by default, hover, active, focus, focus with hover).
+      Progress (2026-12-16): the dropdown menu in all 67 themes. The popup (and the Nunjucks macro's `.dropdown-menu[role="menu"]`)
+      is the menu box, the wrapper draws none, and it opens under its button by anchor positioning, flipping at the
+      viewport edge; browser test over every theme in every engine (it opened mid-viewport in all 268 before). Still open:
+      record-editor rules, the header state contrast, the collapsible shift, forced-colours pressed.
 - [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
       button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);
       `Tooltip` takes only `triggerId` (an element or `{@attach}` trigger is P85-T10); `TextAreaInput` has no
