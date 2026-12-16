@@ -169,7 +169,7 @@
     // Roadmaps language menu). A browser without the option ignores it.
     function openMenu() {
         if (menuRef && popoverSupported(menuRef))
-            menuRef.showPopover({ source: triggerRef } as ShowPopoverOptions);
+            menuRef.showPopover({ source: triggerRef } as never);
         else open = true;
     }
 
