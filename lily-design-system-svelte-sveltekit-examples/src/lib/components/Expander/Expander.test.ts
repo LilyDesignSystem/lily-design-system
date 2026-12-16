@@ -1,3 +1,4 @@
+import { createRawSnippet } from "svelte";
 import { render, screen } from "@testing-library/svelte";
 import { userEvent, type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test } from "vitest";
@@ -62,5 +63,45 @@ describe("Expander", () => {
             props: { label: "M", "data-testid": "exp", children: textSnippet("C") },
         });
         expect(screen.getByTestId("exp")).toBeTruthy();
+    });
+
+    describe("trigger and actions (tasks.md P85-T7, the Roadmaps editing field)", () => {
+        const trigger = createRawSnippet(() => ({
+            render: () =>
+                '<span><span lang="cy">Agor</span> <span aria-hidden="true">▾</span></span>',
+        }));
+        const actions = createRawSnippet(() => ({
+            render: () => '<span><button type="button">Clirio</button></span>',
+        }));
+        const fieldset = createRawSnippet(() => ({
+            render: () =>
+                '<fieldset><legend>Dyddiad agor</legend><input aria-label="Diwrnod" /></fieldset>',
+        }));
+
+        test("the trigger snippet is the button's content and name; actions sit beside it, not inside", async () => {
+            const user = userEvent.setup();
+            const { container } = render(Subject, {
+                props: { label: "Opening date", trigger, actions, children: fieldset },
+            });
+            const button = screen.getByRole("button", { name: "Agor" });
+            expect(button.querySelector('[lang="cy"]')).not.toBeNull();
+            const clear = screen.getByRole("button", { name: "Clirio" });
+            expect(button.contains(clear)).toBe(false);
+            expect(clear.closest(".expander-actions")?.parentElement).toBe(
+                container.querySelector(".expander"),
+            );
+            await user.click(button);
+            expect(button.getAttribute("aria-expanded")).toBe("true");
+            const region = screen.getByRole("region", { name: "Opening date" });
+            expect(region.querySelector("fieldset legend")?.textContent).toBe("Dyddiad agor");
+        });
+
+        test("without them the button shows the label and there is no actions wrapper", () => {
+            const { container } = render(Subject, {
+                props: { label: "More", children: textSnippet("x") },
+            });
+            expect(screen.getByRole("button", { name: "More" })).toBeTruthy();
+            expect(container.querySelector(".expander-actions")).toBeNull();
+        });
     });
 });

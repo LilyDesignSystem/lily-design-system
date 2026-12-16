@@ -59,6 +59,8 @@
         label,
         expanded = $bindable(false),
         focusOnOpen = false,
+        trigger = undefined,
+        actions = undefined,
         children,
         ...restProps
     }: {
@@ -68,11 +70,21 @@
         expanded?: boolean;
         /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
         focusOnOpen?: boolean;
+        /**
+         * The button's content in place of `label`: a translated summary, a count, a decorative chevron. Phrasing
+         * content only, no controls; its text is the button's name (tasks.md P85-T7, the Roadmaps editing field).
+         */
+        trigger?: Snippet;
+        /**
+         * Controls beside the button, never inside it (a button cannot hold a control): `.expander-actions`, after the
+         * button and before the region (tasks.md P85-T7).
+         */
+        actions?: Snippet;
         /** Expandable content. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "expanded" | "focusOnOpen" | "children"
+        "label" | "expanded" | "focusOnOpen" | "trigger" | "actions" | "children"
     > = $props();
 
     $effect(() =>
@@ -87,7 +99,7 @@
     // render never moves focus.
     const FOCUSABLE =
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    let trigger: HTMLButtonElement | undefined = $state();
+    let triggerButton: HTMLButtonElement | undefined = $state();
     let region: HTMLDivElement | undefined = $state();
     let returnFocus = false;
     let wasExpanded = untrack(() => expanded);
@@ -100,7 +112,7 @@
         if (opened && focusOnOpen) region?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
         if (!expanded && returnFocus) {
             returnFocus = false;
-            trigger?.focus();
+            triggerButton?.focus();
         }
     });
 </script>
@@ -113,11 +125,14 @@
         type="button"
         aria-expanded={expanded}
         aria-controls={expanded ? contentId : undefined}
-        bind:this={trigger}
+        bind:this={triggerButton}
         onclick={() => (expanded = !expanded)}
     >
-        {label}
+        {#if trigger}{@render trigger()}{:else}{label}{/if}
     </button>
+    {#if actions}
+        <div class="expander-actions">{@render actions()}</div>
+    {/if}
     {#if expanded}
         <div
             id={contentId}
