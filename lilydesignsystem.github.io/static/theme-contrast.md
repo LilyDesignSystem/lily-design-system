@@ -1126,7 +1126,7 @@ contrast of non-text parts (1.4.11), are checked by the axe sweeps.
 | `--color-secondary-content` | `--color-secondary` | 6.38:1 | yes | no |
 | `--color-accent-content` | `--color-accent` | 4.78:1 | yes | no |
 | `--color-neutral-content` | `--color-neutral` | 6.37:1 | yes | no |
-| `--color-info-content` | `--color-info` | 10.01:1 | yes | yes |
+| `--color-info-content` | `--color-info` | 10.02:1 | yes | yes |
 | `--color-success-content` | `--color-success` | 6.21:1 | yes | no |
 | `--color-warning-content` | `--color-warning` | 11.81:1 | yes | yes |
 | `--color-error-content` | `--color-error` | 5.06:1 | yes | no |
@@ -1138,20 +1138,20 @@ contrast of non-text parts (1.4.11), are checked by the axe sweeps.
 
 | Text | On | Ratio | AA | AAA |
 | --- | --- | --- | --- | --- |
-| `--color-base-content` | `--color-base-100` | 14.61:1 | yes | yes |
-| `--color-base-content` | `--color-base-200` | 12.99:1 | yes | yes |
-| `--color-base-content` | `--color-base-300` | 10.55:1 | yes | yes |
-| `--color-primary-content` | `--color-primary` | 12.30:1 | yes | yes |
-| `--color-secondary-content` | `--color-secondary` | 6.37:1 | yes | no |
-| `--color-accent-content` | `--color-accent` | 4.99:1 | yes | no |
-| `--color-neutral-content` | `--color-neutral` | 6.47:1 | yes | no |
-| `--color-info-content` | `--color-info` | 10.01:1 | yes | yes |
-| `--color-success-content` | `--color-success` | 6.13:1 | yes | no |
-| `--color-warning-content` | `--color-warning` | 11.97:1 | yes | yes |
-| `--color-error-content` | `--color-error` | 5.17:1 | yes | no |
-| `--lily-error-text` | `--color-base-100` | 11.80:1 | yes | yes |
+| `--color-base-content` | `--color-base-100` | 14.42:1 | yes | yes |
+| `--color-base-content` | `--color-base-200` | 13.02:1 | yes | yes |
+| `--color-base-content` | `--color-base-300` | 10.53:1 | yes | yes |
+| `--color-primary-content` | `--color-primary` | 12.12:1 | yes | yes |
+| `--color-secondary-content` | `--color-secondary` | 6.38:1 | yes | no |
+| `--color-accent-content` | `--color-accent` | 4.97:1 | yes | no |
+| `--color-neutral-content` | `--color-neutral` | 6.37:1 | yes | no |
+| `--color-info-content` | `--color-info` | 10.02:1 | yes | yes |
+| `--color-success-content` | `--color-success` | 6.21:1 | yes | no |
+| `--color-warning-content` | `--color-warning` | 11.81:1 | yes | yes |
+| `--color-error-content` | `--color-error` | 5.06:1 | yes | no |
+| `--lily-error-text` | `--color-base-100` | 11.62:1 | yes | yes |
 | `--lily-link` | `--color-base-100` | 6.94:1 | yes | no |
-| `--lily-link` | `--color-base-200` | 6.16:1 | yes | no |
+| `--lily-link` | `--color-base-200` | 6.26:1 | yes | no |
 
 ## united-kingdom-national-health-service-wales-for-patients
 

@@ -197,12 +197,13 @@
     "info": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.382,
-          0.121,
-          254
-        ]
+          0,
+          0.2588,
+          0.5059
+        ],
+        "hex": "#004281"
       },
       "$description": "#004281 — DHCW notification blue, a fill with white (10.0:1), as the roadmaps app's dark info tag."
     },
@@ -355,12 +356,13 @@
     "warning-surface": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.393,
-          0.071,
-          102.8
-        ]
+          0.302,
+          0.2784,
+          0.0706
+        ],
+        "hex": "#4d4712"
       },
       "$description": "#4D4712 — the warning panel: DHCW yellow tag ink, the roadmaps app's dark warning background. Body text 8.5:1 on it."
     },
@@ -427,12 +429,13 @@
     "support-aqua": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.647,
-          0.113,
-          186.4
-        ]
+          0,
+          0.6431,
+          0.6
+        ],
+        "hex": "#00a499"
       },
       "$description": "#00A499 — NHS Aqua Green, decorative fills and chart series only."
     },

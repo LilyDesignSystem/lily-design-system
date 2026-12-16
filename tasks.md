@@ -4569,6 +4569,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       composite inputs (groups, pickers) and the other catalogs follow.
 - [ ] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
+      Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are
+      their source hex; `bin/check-dtcg-tokens` rule 14 fails a documented colour that paints anything else (zero
+      tolerance, bite-checked); the migration guide says so. Button variables and the header recipe remain.
 - [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
       Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts); the Tailwind recipe, InsetText and the other

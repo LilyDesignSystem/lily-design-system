@@ -841,27 +841,27 @@
       <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>6.38:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>4.78:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--color-neutral-content</code></td><td><code>--color-neutral</code></td><td>6.37:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>10.01:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>10.02:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-success-content</code></td><td><code>--color-success</code></td><td>6.21:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--color-warning-content</code></td><td><code>--color-warning</code></td><td>11.81:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-error-content</code></td><td><code>--color-error</code></td><td>5.06:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--lily-error-text</code></td><td><code>--color-base-100</code></td><td>11.93:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link</code></td><td><code>--color-base-100</code></td><td>8.29:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link</code></td><td><code>--color-base-200</code></td><td>7.56:1</td><td>yes</td><td>yes</td></tr>
-      <tr><th scope="rowgroup" rowspan="14">united-kingdom-national-health-service-wales-dhcw-design-system</th><td><code>--color-base-content</code></td><td><code>--color-base-100</code></td><td>14.61:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-base-content</code></td><td><code>--color-base-200</code></td><td>12.99:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>10.55:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-primary-content</code></td><td><code>--color-primary</code></td><td>12.30:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>6.37:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>4.99:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-neutral-content</code></td><td><code>--color-neutral</code></td><td>6.47:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>10.01:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-success-content</code></td><td><code>--color-success</code></td><td>6.13:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-warning-content</code></td><td><code>--color-warning</code></td><td>11.97:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-error-content</code></td><td><code>--color-error</code></td><td>5.17:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--lily-error-text</code></td><td><code>--color-base-100</code></td><td>11.80:1</td><td>yes</td><td>yes</td></tr>
+      <tr><th scope="rowgroup" rowspan="14">united-kingdom-national-health-service-wales-dhcw-design-system</th><td><code>--color-base-content</code></td><td><code>--color-base-100</code></td><td>14.42:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-base-content</code></td><td><code>--color-base-200</code></td><td>13.02:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>10.53:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-primary-content</code></td><td><code>--color-primary</code></td><td>12.12:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>6.38:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>4.97:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--color-neutral-content</code></td><td><code>--color-neutral</code></td><td>6.37:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>10.02:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-success-content</code></td><td><code>--color-success</code></td><td>6.21:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--color-warning-content</code></td><td><code>--color-warning</code></td><td>11.81:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-error-content</code></td><td><code>--color-error</code></td><td>5.06:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--lily-error-text</code></td><td><code>--color-base-100</code></td><td>11.62:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link</code></td><td><code>--color-base-100</code></td><td>6.94:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--lily-link</code></td><td><code>--color-base-200</code></td><td>6.16:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--lily-link</code></td><td><code>--color-base-200</code></td><td>6.26:1</td><td>yes</td><td>no</td></tr>
       <tr><th scope="rowgroup" rowspan="14">united-kingdom-national-health-service-wales-for-patients</th><td><code>--color-base-content</code></td><td><code>--color-base-100</code></td><td>14.61:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-base-content</code></td><td><code>--color-base-200</code></td><td>12.99:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>10.55:1</td><td>yes</td><td>yes</td></tr>

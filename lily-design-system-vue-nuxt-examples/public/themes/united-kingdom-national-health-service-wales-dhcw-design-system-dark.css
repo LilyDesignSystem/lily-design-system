@@ -107,7 +107,7 @@
         --color-neutral-content: oklch(100% 0 0);
         /* #004281 — DHCW notification blue, a fill with white
            (10.0:1), as the roadmaps app's dark info tag. */
-        --color-info: oklch(38.2% 0.121 254);
+        --color-info: #004281;
         /* #FFFFFF — white on notification blue. */
         --color-info-content: oklch(100% 0 0);
         /* #00703C — DHCW notification success, a fill with white
@@ -146,7 +146,7 @@
         /* #4D4712 — the warning panel: DHCW yellow tag ink, the
            roadmaps app's dark warning background. Body text 8.5:1 on
            it. */
-        --lily-warning-surface: oklch(39.3% 0.071 102.8);
+        --lily-warning-surface: #4d4712;
         /* #007F3B — DHCW action-link green, kept: 3.4:1 on the page,
            enough for the chevron (WCAG 1.4.11). */
         --lily-action-green: oklch(52.2% 0.141 150.8);
@@ -163,7 +163,7 @@
         --lily-link-hover: oklch(89.5% 0.037 342.5);
         /* #00A499 — NHS Aqua Green, decorative fills and chart series
            only. */
-        --lily-support-aqua: oklch(64.7% 0.113 186.4);
+        --lily-support-aqua: #00a499;
         /* 960px — `$nhsw-page-width`. The DHCW measure. Narrower than
            the 1200px this theme's chart-escape width assumes, because
            DHCW targets a single reading column rather than a
@@ -214,7 +214,7 @@
         --color-accent-content: oklch(24.4% 0.006 0.6);
         --color-neutral: oklch(48.4% 0.037 240.1);
         --color-neutral-content: oklch(100% 0 0);
-        --color-info: oklch(38.2% 0.121 254);
+        --color-info: #004281;
         --color-info-content: oklch(100% 0 0);
         --color-success: oklch(47.8% 0.121 154.1);
         --color-success-content: oklch(100% 0 0);
@@ -227,13 +227,13 @@
         --lily-accent-deep: oklch(39.3% 0.064 86.1);
         --lily-primary-hover: oklch(45.9% 0.092 255);
         --lily-accent-soft: oklch(82.8% 0.122 75.2);
-        --lily-warning-surface: oklch(39.3% 0.071 102.8);
+        --lily-warning-surface: #4d4712;
         --lily-action-green: oklch(52.2% 0.141 150.8);
         --lily-theme-link: oklch(76.7% 0.083 248.9);
         --lily-link-active: oklch(89.5% 0.032 246.7);
         --lily-link-visited: oklch(86% 0.033 305.3);
         --lily-link-hover: oklch(89.5% 0.037 342.5);
-        --lily-support-aqua: oklch(64.7% 0.113 186.4);
+        --lily-support-aqua: #00a499;
         --lily-page-width: 60rem;
         --radius-selector: 0.25rem;
         --radius-field: 0.25rem;
