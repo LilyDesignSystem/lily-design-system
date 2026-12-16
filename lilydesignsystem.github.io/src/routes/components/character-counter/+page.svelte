@@ -101,6 +101,9 @@
       <li><code>max</code>: number (optional) -- maximum allowed characters; when provided, enables remaining/over-limit tracking</li>
       <li><code>label</code>: string (optional) -- names the status, via <code>aria-label</code></li>
       <li><code>announceDelay</code>: number (default: 1000) -- milliseconds of quiet before the status takes the new count</li>
+      <li><code>threshold</code>: number (optional) -- the count from which the counter speaks: below it the status is empty and <code>data-below-threshold</code> is set (the Roadmaps audit, 2026-12-16; Svelte first)</li>
+      <li><code>format</code>: function (optional) -- your words for the count, given <code>&#123; count, max, remaining, over &#125;</code> (the shape <code>measureText</code> returns), for the visible text and the status; default "count / max", numbers only (Svelte first)</li>
+      <li>A count that has not changed starts no timer</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

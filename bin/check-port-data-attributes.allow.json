@@ -39,5 +39,14 @@
   "web-components:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
   "alpine:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
   "angular:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
-  "blazor:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3"
+  "blazor:field:data-invalid": "Not yet ported: tasks.md P86-T10 adds Field's data-invalid, error prefix and error position to the other catalogs with P86-T3",
+  "alpine:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "angular:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "blazor:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "html:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "nunjucks:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "react:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "solid:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "vue:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet.",
+  "web-components:character-counter:data-below-threshold": "Svelte first (the Roadmaps audit, 2026-12-16): the threshold prop that sets it is not ported yet."
 }

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { choosePlural, isPluralForms, labelsFor, type LabelPack } from "./label-pack.js";
+import {
+    choosePlural,
+    isPluralForms,
+    labelsFor,
+    unknownPlaceholders,
+    type LabelPack,
+} from "./label-pack.js";
 
 // Plural forms in a pack (tasks.md P87-T13): the loader chooses the form, so the helper still gets finished text.
 
@@ -114,12 +120,50 @@ describe("labelsFor with plural forms", () => {
         expect(search("x", 1)).toBe("x of 1: one");
     });
 
+    it('the "#" argument chooses where a message has several numbers (the Roadmaps audit, 2026-12-16)', () => {
+        const search = labelsFor(
+            "kanban-board",
+            pack("en-001", {
+                searchAnnouncement: {
+                    "=0": "No matches",
+                    one: "{matches} match of {total}",
+                    other: "{matches} matches of {total}",
+                },
+            }),
+        ).searchAnnouncement as (m: number, t: number) => string;
+        expect(search(1, 2)).toBe("1 match of 2");
+        expect(search(2, 1)).toBe("2 matches of 1");
+        expect(search(0, 5)).toBe("No matches");
+    });
+
     it("falls back to other when no argument can choose", () => {
         const search = labelsFor(
             "kanban-board",
             pack("en-001", { searchAnnouncement: { one: "one", other: "{matches} of {total}" } }),
-        ).searchAnnouncement as (m: number, t: number) => string;
-        expect(search(1, 2)).toBe("1 of 2");
+        ).searchAnnouncement as (m: unknown, t: number) => string;
+        expect(search("x", 2)).toBe("x of 2");
+    });
+
+    it("with no number to choose by, the form is other", () => {
+        const g = labelsFor(
+            "data-grid",
+            pack(
+                "en-001",
+                {},
+                { pageStatus: { one: "one", other: "{page}/{pageCount}/{rowCount}" } },
+            ),
+        );
+        expect((g.pageStatus as (...a: unknown[]) => string)("a", "b", "c")).toBe("a/b/c");
+    });
+
+    it("counts are written in the pack's locale; other numbers as they are", () => {
+        const g = labelsFor(
+            "data-grid",
+            pack("de-DE", {}, { pageStatus: "Seite {page} von {pageCount}, {rowCount} Zeilen" }),
+        );
+        expect((g.pageStatus as (p: number, c: number, r: number) => string)(1, 2, 12345)).toBe(
+            "Seite 1 von 2, 12.345 Zeilen",
+        );
     });
 
     it('leaves a select message ("@") to its select keys, and a plain string as it was', () => {
@@ -138,5 +182,19 @@ describe("labelsFor with plural forms", () => {
             "Name up",
         );
         expect((g.selectionAnnouncement as (n: number) => string)(1)).toBe("Selected: 1");
+    });
+});
+
+describe("unknownPlaceholders", () => {
+    it("checks every branch against the message's parameters", () => {
+        expect(
+            unknownPlaceholders(["#matches", "total"], {
+                one: "{matches} of {total}",
+                few: "{count} of {total}",
+                other: "{matches}",
+            }),
+        ).toEqual(["count"]);
+        expect(unknownPlaceholders(["card=card.title", "@direction"], "{card} moved")).toEqual([]);
+        expect(unknownPlaceholders(["count"], "{count} {direction}")).toEqual(["direction"]);
     });
 });

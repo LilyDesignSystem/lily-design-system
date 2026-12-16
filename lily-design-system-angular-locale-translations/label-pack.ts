@@ -57,10 +57,10 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         columnVisibilityOption: ["header"],
         resizeHandle: ["header"],
         selectRow: ["rowLabel"],
-        pageStatus: ["page", "pageCount", "rowCount"],
-        pageAnnouncement: ["page", "pageCount"],
+        pageStatus: ["page", "pageCount", "#rowCount"],
+        pageAnnouncement: ["page", "#pageCount"],
         sortAnnouncement: ["header", "@direction"],
-        filterAnnouncement: ["matches", "total"],
+        filterAnnouncement: ["#matches", "total"],
         selectionAnnouncement: ["count"],
         columnMoveAnnouncement: ["header", "position", "count"],
         editCell: ["header", "rowLabel"],
@@ -85,7 +85,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
     },
     "kanban-board": {
         cardCount: ["count"],
-        overLimit: ["count", "limit"],
+        overLimit: ["#count", "limit"],
         titleEditor: ["title"],
         titleEditAnnouncement: ["previous", "title"],
         moveButton: ["card=card.title"],
@@ -97,7 +97,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         emptyColumn: ["column=column.title"],
         movePending: ["card", "column"],
         moveFailed: ["card", "column", "error"],
-        searchAnnouncement: ["matches", "total"],
+        searchAnnouncement: ["#matches", "total"],
         collapseLane: ["lane=lane.title", "@collapsed"],
         laneCount: ["lane=lane.title", "count"],
         moveManyAnnouncement: ["count", "column"],
@@ -125,7 +125,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         editRefused: ["event", "field", "message"],
         undoAnnouncement: ["event", "field", "text"],
         redoAnnouncement: ["event", "field", "text"],
-        searchAnnouncement: ["matches", "total"],
+        searchAnnouncement: ["#matches", "total"],
     },
     "gantt-chart": {
         editButton: ["task=task.label"],
@@ -146,7 +146,7 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         editRefused: ["task", "field", "message"],
         undoAnnouncement: ["task", "field", "text"],
         redoAnnouncement: ["task", "field", "text"],
-        searchAnnouncement: ["matches", "total"],
+        searchAnnouncement: ["#matches", "total"],
     },
     filter: {
         rule: ["n"],
@@ -216,6 +216,48 @@ const COMMON_FOR: Record<LabelHelper, string[]> = {
 /** The pack keys that are objects of plain strings handed over as they are (export headers). */
 const OBJECT_LABELS = new Set(["exportHeaders"]);
 
+/**
+ * The parameters that are counts, positions or totals: a number given for one is written in the pack's locale
+ * (`Intl.NumberFormat`: "1,234", "1 234", Arabic-Indic digits). Any other number, such as a cell's value or a year,
+ * is written as it is (the Roadmaps audit, 2026-12-16).
+ */
+const COUNT_PARAMS = new Set([
+    "page",
+    "pageCount",
+    "rowCount",
+    "matches",
+    "total",
+    "count",
+    "position",
+    "limit",
+    "n",
+    "depth",
+]);
+
+/** A parameter spec's placeholder name: "#count" -> "count", "card=card.title" -> "card". */
+const paramName = (param: string): string => param.replace(/^#/, "").split("=")[0];
+
+/**
+ * The placeholders a message's template (each plural or select branch, or the string) uses that its parameters do not
+ * supply. An empty list means every one will be filled; checked per branch, so a translator's "few" form cannot name a
+ * placeholder the English lacks (the Roadmaps audit, 2026-12-16).
+ */
+export function unknownPlaceholders(params: string[], template: LabelTemplate): string[] {
+    const known = new Set(
+        params
+            .flatMap((spec) => spec.split("|"))
+            .filter((p) => !p.startsWith("@"))
+            .map(paramName),
+    );
+    const branches = typeof template === "string" ? [template] : Object.values(template);
+    const unknown = branches.flatMap((branch) =>
+        [...String(branch).matchAll(/\{(\w+)\}/g)]
+            .map((m) => m[1])
+            .filter((name) => !known.has(name)),
+    );
+    return [...new Set(unknown)];
+}
+
 // Every placeholder value goes through here, so whatever the app passes (an `Error`, a list, a number, nothing) becomes safe text.
 function text(value: unknown): string {
     if (value instanceof Error) return value.message;
@@ -264,13 +306,18 @@ function build(
     params: string[],
     locale?: string,
 ): (...args: unknown[]) => string {
-    // A plural message (no "@" select, an object of CLDR forms) is chosen by its `count` argument, or its only numeric one.
+    // A plural message (no "@" select, an object of CLDR forms) is chosen by the argument its spec marks with "#"
+    // ("#matches"), else its `count` argument, else its only numeric one. Marking it matters where a message has several
+    // numbers ("{matches} of {total}"): with no mark the form fell back to `other` (the Roadmaps audit, 2026-12-16).
     const plural =
         !params.some((p) => p.split("|").some((q) => q.startsWith("@"))) && isPluralForms(template);
     const rules = plural ? new Intl.PluralRules(locale) : undefined;
+    // Every pack names its locale, so the numbers are written in it.
+    const numbers = new Intl.NumberFormat(locale);
+    const marked = params.findIndex((p) => p.startsWith("#"));
     return (...args: unknown[]) => {
         if (plural && rules) {
-            const at = params.indexOf("count");
+            const at = marked >= 0 ? marked : params.indexOf("count");
             const numeric = args.filter((a) => typeof a === "number");
             const n =
                 at >= 0 && typeof args[at] === "number"
@@ -280,7 +327,7 @@ function build(
                       : NaN;
             const forms = template as Record<string, string>;
             const chosenForm = Number.isFinite(n) ? choosePlural(forms, n, rules) : forms.other;
-            return build(chosenForm, params)(...args);
+            return build(chosenForm, params, locale)(...args);
         }
         const values: Record<string, string> = {};
         let chosen: string | undefined = typeof template === "string" ? template : undefined;
@@ -294,14 +341,21 @@ function build(
                     if (typeof template !== "string") chosen = template[key] ?? template.other;
                     continue;
                 }
-                const [name, path] = param.includes("=") ? param.split("=") : [param, param];
+                const [name, path] = param.includes("=")
+                    ? param.replace(/^#/, "").split("=")
+                    : [paramName(param), paramName(param)];
                 // `card=card.title` reads `.title` of the argument; the first path segment is the parameter's own name.
                 let value = param.includes("=") ? read(arg, path.split(".").slice(1)) : arg;
                 // An object without the named property (a calendar event with no `title`) is shown by its id, as the helpers do.
                 if (param.includes("=") && (value === undefined || value === null || value === ""))
                     value = read(arg, ["id"]);
                 // The export format is shown upper-cased (`xlsx` -> `XLSX`); every other value as it is.
-                values[name] = name === "format" ? text(value).toUpperCase() : text(value);
+                values[name] =
+                    name === "format"
+                        ? text(value).toUpperCase()
+                        : typeof value === "number" && COUNT_PARAMS.has(name)
+                          ? numbers.format(value)
+                          : text(value);
             }
         });
         // A select with no matching key and no `other` yields an empty string rather than a half-filled template.
