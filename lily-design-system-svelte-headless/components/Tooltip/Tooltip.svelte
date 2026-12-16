@@ -57,6 +57,7 @@
         visible = $bindable(false),
         id = undefined,
         triggerId = undefined,
+        trigger = undefined,
         ...restProps
     }: {
         /** Tooltip text content. */
@@ -67,7 +68,15 @@
         id?: string;
         /** Id of the trigger. When set, the tooltip shows on its hover and keyboard focus, and Escape dismisses it. */
         triggerId?: string;
-    } & Omit<SvelteHTMLElements["div"], "label" | "visible" | "id" | "triggerId"> = $props();
+        /**
+         * The trigger element itself, instead of its id: for a trigger with no id, in a portal or a shadow root, or bound
+         * with `bind:this`. It wins over `triggerId`; the tooltip wires to it once it is set (tasks.md P85-T10).
+         */
+        trigger?: HTMLElement;
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "label" | "visible" | "id" | "triggerId" | "trigger"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Tooltip", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -75,9 +84,9 @@
 
     let node: HTMLDivElement;
     $effect(() => {
-        if (!triggerId) return;
-        const trigger = document.getElementById(triggerId);
-        if (!trigger) {
+        if (!trigger && !triggerId) return;
+        const target = trigger ?? document.getElementById(triggerId!);
+        if (!target) {
             warnMissingProp(
                 "Tooltip",
                 "trigger element",
@@ -86,7 +95,7 @@
             );
             return;
         }
-        const controller = tooltipTrigger(trigger, node, {
+        const controller = tooltipTrigger(target, node, {
             onChange: (next) => (visible = next),
         });
         return () => controller.destroy();

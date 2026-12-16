@@ -4525,7 +4525,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.
-- [ ] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded.
+- [x] P85-T10 Tooltip trigger attachment [17], after the tooltip's native-platform decision is recorded. Done in Svelte
+      (2026-12-16): `trigger`, the element itself (with `bind:this`), wins over `triggerId`; two tests. The decision is in
+      components/tooltip/AGENTS.md `## Native platform`. Other catalogs keep `triggerId`.
 - [ ] P85-T11 DHCW themes in an existing application [19, 25, 30, 31]: measure which rules size bare elements; a
       documented `@layer` order; generated tokens-only files; compact form examples; a page that switches palettes,
       tested by computed colours.
@@ -4792,7 +4794,7 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       positioning; the themes require it today (with P85-T17).
       Progress (2026-12-16): `TextAreaInput` `autoResize` done in Svelte, both paths browser-tested; SearchInput's Escape
       done. DropdownMenu `menuLabel` and Tab done.
-      Still open: Tooltip element trigger (P85-T10), the other catalogs.
+      Tooltip `trigger` done (P85-T10). Still open: the other catalogs.
 
 Release:
 

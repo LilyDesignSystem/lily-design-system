@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import Subject from "./Tooltip.svelte";
 import TriggerHost from "./TooltipTriggerTestHost.svelte";
+import ElementTriggerHost from "./TooltipElementTriggerTestHost.svelte";
 
 describe("Tooltip", () => {
     test("hidden when not visible", () => {
@@ -60,5 +61,27 @@ describe("Tooltip with triggerId", () => {
         render(TriggerHost, { props: { triggerId: "missing" } });
         await user.tab();
         expect(screen.queryByRole("tooltip")).toBeNull();
+    });
+});
+
+describe("Tooltip with a trigger element (P85-T10)", () => {
+    test("a trigger with no id, bound with bind:this, shows it on keyboard focus and hover; Escape hides it", async () => {
+        const user = userEvent.setup();
+        render(ElementTriggerHost);
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        expect(screen.getByRole("tooltip").textContent).toBe("Publish to the public site");
+        await user.keyboard("{Escape}");
+        expect(screen.queryByRole("tooltip")).toBeNull();
+        await user.tab();
+        await user.hover(screen.getByRole("button", { name: "Publish" }));
+        expect(screen.getByRole("tooltip")).toBeTruthy();
+    });
+
+    test("the element wins over a triggerId that names nothing", async () => {
+        const user = userEvent.setup();
+        render(ElementTriggerHost, { props: { triggerId: "nothing-has-this-id" } });
+        await user.tab();
+        expect(screen.getByRole("tooltip")).toBeTruthy();
     });
 });

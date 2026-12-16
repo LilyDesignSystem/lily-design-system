@@ -89,5 +89,7 @@
   "angular prop text-area-input.autoResize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "blazor prop text-area-input.autoResize": "autoResize is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
   "angular prop dropdown-menu.menuLabel": "menuLabel is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
-  "blazor prop dropdown-menu.menuLabel": "menuLabel is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16"
+  "blazor prop dropdown-menu.menuLabel": "menuLabel is Svelte first (tasks.md P87-T16, 2026-12-16); the other catalogs are pending under P87-T16",
+  "angular prop tooltip.trigger": "An element trigger is Svelte first (tasks.md P85-T10, 2026-12-16); Angular keeps triggerId",
+  "blazor prop tooltip.trigger": "An element trigger is Svelte first (tasks.md P85-T10, 2026-12-16); Blazor keeps triggerId, an ElementReference port can follow"
 }

@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"tooltip\" role=\"tooltip\">Helpful tip text</div>";
   const svelteSource: string = "// In your Svelte component:\nimport Tooltip from \"lily-design-system-svelte-headless/components/Tooltip/Tooltip.svelte\";\n\n<Tooltip>\n  <!-- content -->\n</Tooltip>\n";
-  const usageCode: string = "<script lang=\"ts\">\n  import Tooltip from \"./Tooltip.svelte\";\n\n  let show = $state(false);\n<\/script>\n\n<button\n  type=\"button\"\n  aria-describedby=\"tip\"\n  onmouseenter={() => (show = true)}\n  onmouseleave={() => (show = false)}\n  onfocus={() => (show = true)}\n  onblur={() => (show = false)}\n>\n  Save\n</button>\n<Tooltip\n  id=\"tip\"\n  label=\"Save your changes\"\n  bind:visible={show}\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import Tooltip from \"./Tooltip.svelte\";\n\n  let button: HTMLButtonElement | undefined = $state();\n<\/script>\n\n<button\n  type=\"button\"\n  bind:this={button}\n  aria-describedby=\"publish-tip\">Publish</button\n>\n<Tooltip\n  id=\"publish-tip\"\n  label=\"Publish to the public site\"\n  trigger={button}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -96,6 +96,7 @@
     <ul>
       <li><code>label</code>: string (required) -- the tooltip text content</li>
       <li><code>visible</code>: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown; with <code>triggerId</code> the component sets it, and in React and Solid, and in Angular, Web Components and Blazor, it is not read</li>
+      <li><code>trigger</code>: HTMLElement (default: undefined) -- the trigger element itself, for one with no id, in a portal or a shadow root, or bound with <code>bind:this</code>; it wins over <code>triggerId</code> and behaves the same (tasks.md P85-T10). Svelte first; the other catalogs keep <code>triggerId</code></li>
       <li><code>triggerId</code>: string (default: undefined) -- id of the trigger element, which must be in the document when the tooltip is. Web Components: <code>trigger-id</code>. Nunjucks: the <code>trigger</code> param, wired by <code>autoInit()</code> from <code>components/tooltip/tooltip.js</code>. HTML: <code>data-lily-tooltip-trigger</code> on the tooltip. Alpine: <code>x-data="lilyTooltip()"</code> does it</li>
       <li>Delay: with <code>triggerId</code> it shows at once and hides 100 ms after the pointer leaves, time to cross to the tooltip; both are fixed</li>
       <li><code>id</code>: string (default: undefined) -- optional id for linking to a trigger element via <code>aria-describedby</code></li>
