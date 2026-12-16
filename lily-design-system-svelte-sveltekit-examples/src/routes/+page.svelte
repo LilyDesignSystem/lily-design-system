@@ -275,6 +275,12 @@
                 "A popover, two menus and a dialog, and where focus goes on each way they close",
         },
         {
+            href: "/multilingual-preview",
+            title: "A Multilingual Preview",
+            description:
+                "A Welsh page previewing an English message, or both, each language loaded on demand",
+        },
+        {
             href: "/search-clear",
             title: "A Search Field's Clear Button",
             description:
