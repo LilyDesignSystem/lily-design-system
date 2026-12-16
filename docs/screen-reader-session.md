@@ -1,6 +1,7 @@
 # Screen-reader session script — Lily Design System™
 
-A script for filling the [screen-reader matrix](screen-reader-matrix.md) (P16-T9). The expected column says what each component's contract
+A script for filling the [screen-reader matrix](screen-reader-matrix.md) (P16-T9). To go page by page through the Svelte
+example app instead, for the 1.0.0 record, use the [checklist](screen-reader-checklist.md). The expected column says what each component's contract
 intends. **It is not a result.** Nobody has observed these announcements, and a cell is filled only by what a person hears.
 
 Allow about ten minutes a row. Two combinations are enough to finish the task: VoiceOver with Safari on macOS, then VoiceOver on iOS.

@@ -4757,8 +4757,40 @@ Quality, before the release candidate:
       Node (P75-T3); a "server ids" block now renders each twice and requires equal, unique ids. It found four components
       with random ids (AccordionCheckbox, Coachmark, GovernmentBanner, PopconfirmDialog), now on `$props.id()`.
 - [ ] P87-T9 Screen-reader record: VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome over the composed example
-      pages, per AGENTS/accessibility.md, with what was found.
+      pages, per AGENTS/accessibility.md, with what was found. Checklist written 2026-12-16:
+      docs/screen-reader-checklist.md (15 pages, keys, a record table); the sessions themselves need a person.
 - [ ] P87-T10 The other P86 items Svelte owns: P86-T3 is Svelte-complete; P85-T15, T16, T24, T26 in Svelte.
+
+Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; assessed against the code that day):
+
+- [ ] P87-T14 (A1, P0) One modal engine in `Dialog/modal.ts` for every Svelte modal. Checked in the code:
+      `TimeoutDialog` stays mounted and calls `showModal()` from an `$effect`, so it has no `initialFocus`,
+      `returnFocus`, opener-by-id recovery or fallback focus; `RecordEditorDialog` has its own `showModal()` path;
+      `canFocus` misses `display: none` and `visibility: hidden` (add `checkVisibility`, with a fallback for jsdom);
+      the opener is `document.activeElement`, which is `body` after a click in Safari (record the last activator on a
+      capture-phase `pointerdown`). Then an ordered stack: a lower open modal is `inert` while one is above it, restored
+      when the top closes, in any order (this is P85-T22, the WebKit gap); `isTopModal(dialog)` so a late async body
+      does not take focus from a modal opened above it. Not as stated: modal.ts has no fallback that sets `inert` or
+      `aria-hidden` on the page, so there is no out-of-order teardown to fix there; ref-count only if one is added.
+      Decision needed before a Tab trap: with `showModal()` the browser lets Tab and Shift+Tab leave the dialog for its
+      own toolbar, never the page behind (the HTML standard; AGENTS/headless.md "native platform before hand-rolled
+      script"). Wrapping in script contradicts that rule; record the choice in `components/dialog/AGENTS.md`
+      `## Native platform` first. Browser tests in three engines for each part.
+- [ ] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
+      `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
+      the `position-area` block, so an anchored menu can open in the middle of the viewport); `record-editor` has rules
+      for only its label, hint, error and error prefix, none for the form, fields, actions or `record-editor-dialog` (centre
+      and `data-placement="side"`). To measure in a browser before fixing: a focused link or button that is also hovered,
+      visited or active in an inverse header (the tracker reports 1.00:1, white on the white focus block), because the
+      `:focus-visible` rules come before the hover and visited rules at equal specificity; the collapsible summary's 5px
+      first-paint shift; a pressed state under `forced-colors` that differs from a focus ring. Extend
+      `--contrast` to the header link states (rest and visited, by default, hover, active, focus, focus with hover).
+- [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
+      button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);
+      `Tooltip` takes only `triggerId` (an element or `{@attach}` trigger is P85-T10); `TextAreaInput` has no
+      `autoResize` (`field-sizing: content` where supported, else a ResizeObserver while mounted). A script positioning
+      fallback (`shared/floating-position.ts`) only if docs/supported-browsers.md lists a browser without CSS anchor
+      positioning; the themes require it today (with P85-T17).
 
 Release:
 
