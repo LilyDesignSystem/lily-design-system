@@ -55,4 +55,5 @@ None known.
 
 ## Styles
 
+- Inverse header: `--lily-header-link-color` colours the header's links at rest, on hover, pressed and visited; the themes colour links that carry a `*-link` class, so a bare `<a>` keeps the adopter's colours.
 - Inverse header (the Roadmaps audit, 2026-12-16): with a Lily theme, `--lily-header-background`, `--lily-header-color` and `--lily-header-link-color` on `.header` draw a band in the brand colour; set `--lily-focus-ring` there too when the page's ring is below 3:1 on the band. Unset, the header is as before.

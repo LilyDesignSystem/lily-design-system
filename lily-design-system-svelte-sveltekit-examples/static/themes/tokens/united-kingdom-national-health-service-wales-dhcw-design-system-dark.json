@@ -31,9 +31,9 @@
         "--lily-warning-surface",
         "--lily-action-green",
         "--lily-theme-link",
-        "--lily-link-active",
-        "--lily-link-visited",
-        "--lily-link-hover",
+        "--lily-theme-link-active",
+        "--lily-theme-link-visited",
+        "--lily-theme-link-hover",
         "--lily-support-aqua",
         "--lily-page-width",
         "--radius-selector",
@@ -390,7 +390,7 @@
       },
       "$description": "#8AB8E6 — DHCW link blue lightened to read on navy: the roadmaps app's `--app-dark-link`. 8.3:1 on the page."
     },
-    "link-active": {
+    "theme-link-active": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
@@ -402,7 +402,7 @@
       },
       "$description": "#CCDFF1 — DHCW blue tag tint, for a pressed link."
     },
-    "link-visited": {
+    "theme-link-visited": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
@@ -414,7 +414,7 @@
       },
       "$description": "#D6CCE3 — DHCW purple tag tint, the light counterpart of visited #330072."
     },
-    "link-hover": {
+    "theme-link-hover": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",

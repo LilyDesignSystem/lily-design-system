@@ -9,6 +9,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## 0.13.0 — 2026-12-16
 
+- **Fixed (the Roadmaps tracker, 2026-12-16):** in an inverse header, a link kept the page's hover, pressed and visited colours (1.32:1 and 1.11:1 on the DHCW Light navy band); `--lily-header-link-color` now colours all four states. The NHS Wales themes' link-state tokens are `--lily-theme-link-hover`, `-active` and `-visited`; `--lily-link-hover`, `-active` and `-visited` are derived from them in every theme, falling back to `--lily-link`.
 - **Added (the Roadmaps audit, 2026-12-16):** an inverse header through `--lily-header-background`, `--lily-header-color` and `--lily-header-link-color` (a new shared "Header colours" section).
 - **Changed:** the phase banner is neutral, no longer drawn as a warning.
 - **Added (the Roadmaps audit, 2026-12-16):** button density variables, `--lily-button-min-height`, `--lily-button-padding-block`, `--lily-button-padding-inline` and `--lily-button-font-size`, read by the shared button rule with each theme's own value as the fallback (`bin/check-theme` rule 27).

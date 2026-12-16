@@ -154,13 +154,13 @@
            roadmaps app's `--app-dark-link`. 8.3:1 on the page. */
         --lily-theme-link: oklch(76.7% 0.083 248.9);
         /* #CCDFF1 — DHCW blue tag tint, for a pressed link. */
-        --lily-link-active: oklch(89.5% 0.032 246.7);
+        --lily-theme-link-active: oklch(89.5% 0.032 246.7);
         /* #D6CCE3 — DHCW purple tag tint, the light counterpart of
            visited #330072. */
-        --lily-link-visited: oklch(86% 0.033 305.3);
+        --lily-theme-link-visited: oklch(86% 0.033 305.3);
         /* #EFD3E3 — DHCW pink tag tint, the roadmaps app's dark
            `--link-hover`, the light counterpart of hover #7C2855. */
-        --lily-link-hover: oklch(89.5% 0.037 342.5);
+        --lily-theme-link-hover: oklch(89.5% 0.037 342.5);
         /* #00A499 — NHS Aqua Green, decorative fills and chart series
            only. */
         --lily-support-aqua: #00a499;
@@ -230,9 +230,9 @@
         --lily-warning-surface: #4d4712;
         --lily-action-green: oklch(52.2% 0.141 150.8);
         --lily-theme-link: oklch(76.7% 0.083 248.9);
-        --lily-link-active: oklch(89.5% 0.032 246.7);
-        --lily-link-visited: oklch(86% 0.033 305.3);
-        --lily-link-hover: oklch(89.5% 0.037 342.5);
+        --lily-theme-link-active: oklch(89.5% 0.032 246.7);
+        --lily-theme-link-visited: oklch(86% 0.033 305.3);
+        --lily-theme-link-hover: oklch(89.5% 0.037 342.5);
         --lily-support-aqua: #00a499;
         --lily-page-width: 60rem;
         --radius-selector: 0.25rem;
@@ -4973,6 +4973,9 @@
 
 :where(:root) {
     --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
+    --lily-link-hover: var(--lily-theme-link-hover, var(--lily-link));
+    --lily-link-active: var(--lily-theme-link-active, var(--lily-link));
+    --lily-link-visited: var(--lily-theme-link-visited, var(--lily-link));
 }
 
 /* ============================================================================
@@ -4980,7 +4983,8 @@
  *
  * An inverse header, a band in the brand colour as NHS England and NHS Wales draw it, is a few variables on .header, not a
  * variant: --lily-header-background and --lily-header-color colour the band, and --lily-header-link-color is the link colour
- * inside it (the page's link colour by default, which is often the band's own fill). Set --lily-focus-ring on the header too
+ * inside it, at rest, on hover, pressed and visited (the page's link colours by default, which are often the band's own fill).
+ * The themes colour links that carry a *-link class (.language-link, .action-link); a bare <a> keeps the adopter's colours. Set --lily-focus-ring on the header too
  * when the page's ring is below 3:1 against the band (WCAG 1.4.11), and keep the text pair at 4.5:1 (1.4.3):
  *
  *   .header { --lily-header-background: var(--lily-brand); --lily-header-color: var(--lily-on-brand);
@@ -4989,6 +4993,9 @@
 
 :where(.header) {
     --lily-link: var(--lily-header-link-color, var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content))));
+    --lily-link-hover: var(--lily-header-link-color, var(--lily-theme-link-hover, var(--lily-link)));
+    --lily-link-active: var(--lily-header-link-color, var(--lily-theme-link-active, var(--lily-link)));
+    --lily-link-visited: var(--lily-header-link-color, var(--lily-theme-link-visited, var(--lily-link)));
 }
 
 /* ============================================================================

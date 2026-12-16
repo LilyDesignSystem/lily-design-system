@@ -30,9 +30,9 @@
         "--lily-warning-surface",
         "--lily-action-green",
         "--lily-theme-link",
-        "--lily-link-active",
-        "--lily-link-visited",
-        "--lily-link-hover",
+        "--lily-theme-link-active",
+        "--lily-theme-link-visited",
+        "--lily-theme-link-hover",
         "--lily-support-aqua",
         "--lily-page-width",
         "--radius-selector",
@@ -367,7 +367,7 @@
       },
       "$description": "#005AA8 — `$nhswales-link-colour`, DHCW Design System (private beta, 2026-10-23). 6.94:1 on white, 6.26:1 on #F0F4F5: AA, just short of AAA. NHS Blue #005EB8 stays on --color-secondary for the header band and brand chrome."
     },
-    "link-active": {
+    "theme-link-active": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
@@ -379,7 +379,7 @@
       },
       "$description": "#002F5C — `$nhswales-link-active-colour`. 13.45:1 on white."
     },
-    "link-visited": {
+    "theme-link-visited": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",
@@ -391,7 +391,7 @@
       },
       "$description": "#330072 — `$nhswales-link-visited-colour`. 15.18:1 on white. (Until 2026-10-28 this was #7C2855, which the DHCW Design System uses for hover.)"
     },
-    "link-hover": {
+    "theme-link-hover": {
       "$type": "color",
       "$value": {
         "colorSpace": "oklch",

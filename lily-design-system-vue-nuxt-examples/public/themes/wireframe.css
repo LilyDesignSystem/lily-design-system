@@ -4152,6 +4152,9 @@
 
 :where(:root) {
     --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
+    --lily-link-hover: var(--lily-theme-link-hover, var(--lily-link));
+    --lily-link-active: var(--lily-theme-link-active, var(--lily-link));
+    --lily-link-visited: var(--lily-theme-link-visited, var(--lily-link));
 }
 
 /* ============================================================================
@@ -4159,7 +4162,8 @@
  *
  * An inverse header, a band in the brand colour as NHS England and NHS Wales draw it, is a few variables on .header, not a
  * variant: --lily-header-background and --lily-header-color colour the band, and --lily-header-link-color is the link colour
- * inside it (the page's link colour by default, which is often the band's own fill). Set --lily-focus-ring on the header too
+ * inside it, at rest, on hover, pressed and visited (the page's link colours by default, which are often the band's own fill).
+ * The themes colour links that carry a *-link class (.language-link, .action-link); a bare <a> keeps the adopter's colours. Set --lily-focus-ring on the header too
  * when the page's ring is below 3:1 against the band (WCAG 1.4.11), and keep the text pair at 4.5:1 (1.4.3):
  *
  *   .header { --lily-header-background: var(--lily-brand); --lily-header-color: var(--lily-on-brand);
@@ -4168,6 +4172,9 @@
 
 :where(.header) {
     --lily-link: var(--lily-header-link-color, var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content))));
+    --lily-link-hover: var(--lily-header-link-color, var(--lily-theme-link-hover, var(--lily-link)));
+    --lily-link-active: var(--lily-header-link-color, var(--lily-theme-link-active, var(--lily-link)));
+    --lily-link-visited: var(--lily-header-link-color, var(--lily-theme-link-visited, var(--lily-link)));
 }
 
 /* ============================================================================

@@ -410,14 +410,14 @@
            --color-secondary for the header band and brand chrome. */
         --lily-theme-link: oklch(46.8% 0.145 253.1);
         /* #002F5C — `$nhswales-link-active-colour`. 13.45:1 on white. */
-        --lily-link-active: oklch(30.5% 0.093 252.7);
+        --lily-theme-link-active: oklch(30.5% 0.093 252.7);
         /* #330072 — `$nhswales-link-visited-colour`. 15.18:1 on
            white. (Until 2026-10-28 this was #7C2855, which the DHCW
            Design System uses for hover.) */
-        --lily-link-visited: oklch(29% 0.162 292.2);
+        --lily-theme-link-visited: oklch(29% 0.162 292.2);
         /* #7C2855 — `$nhswales-link-hover-colour`. 9.16:1 on white.
            (Until 2026-10-28 this was NHS Dark Blue #003087.) */
-        --lily-link-hover: oklch(41.8% 0.126 350.8);
+        --lily-theme-link-hover: oklch(41.8% 0.126 350.8);
         /* #00A499 — NHS Aqua Green / Pantone 3272. Demoted from the
            accent slot but retained: DHCW ships an `aqua-green` tag
            tone, and Public Health Wales and the Welsh Ambulance
@@ -489,9 +489,9 @@
         --lily-warning-surface: oklch(97% 0.069 103);
         --lily-action-green: oklch(52% 0.141 151);
         --lily-theme-link: oklch(46.8% 0.145 253.1);
-        --lily-link-active: oklch(30.5% 0.093 252.7);
-        --lily-link-visited: oklch(29% 0.162 292.2);
-        --lily-link-hover: oklch(41.8% 0.126 350.8);
+        --lily-theme-link-active: oklch(30.5% 0.093 252.7);
+        --lily-theme-link-visited: oklch(29% 0.162 292.2);
+        --lily-theme-link-hover: oklch(41.8% 0.126 350.8);
         --lily-support-aqua: oklch(65% 0.113 186);
         --lily-page-width: 60rem;
         --radius-selector: 0.25rem;
@@ -5236,6 +5236,9 @@
 
 :where(:root) {
     --lily-link: var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content)));
+    --lily-link-hover: var(--lily-theme-link-hover, var(--lily-link));
+    --lily-link-active: var(--lily-theme-link-active, var(--lily-link));
+    --lily-link-visited: var(--lily-theme-link-visited, var(--lily-link));
 }
 
 /* ============================================================================
@@ -5243,7 +5246,8 @@
  *
  * An inverse header, a band in the brand colour as NHS England and NHS Wales draw it, is a few variables on .header, not a
  * variant: --lily-header-background and --lily-header-color colour the band, and --lily-header-link-color is the link colour
- * inside it (the page's link colour by default, which is often the band's own fill). Set --lily-focus-ring on the header too
+ * inside it, at rest, on hover, pressed and visited (the page's link colours by default, which are often the band's own fill).
+ * The themes colour links that carry a *-link class (.language-link, .action-link); a bare <a> keeps the adopter's colours. Set --lily-focus-ring on the header too
  * when the page's ring is below 3:1 against the band (WCAG 1.4.11), and keep the text pair at 4.5:1 (1.4.3):
  *
  *   .header { --lily-header-background: var(--lily-brand); --lily-header-color: var(--lily-on-brand);
@@ -5252,6 +5256,9 @@
 
 :where(.header) {
     --lily-link: var(--lily-header-link-color, var(--lily-theme-link, color-mix(in oklch, var(--color-primary) 20%, var(--color-base-content))));
+    --lily-link-hover: var(--lily-header-link-color, var(--lily-theme-link-hover, var(--lily-link)));
+    --lily-link-active: var(--lily-header-link-color, var(--lily-theme-link-active, var(--lily-link)));
+    --lily-link-visited: var(--lily-header-link-color, var(--lily-theme-link-visited, var(--lily-link)));
 }
 
 /* ============================================================================
