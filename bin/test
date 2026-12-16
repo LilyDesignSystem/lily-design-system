@@ -460,6 +460,8 @@ implemented_everywhere_or_err
     || check_err "a package's copy of a shared module differs from shared/; run bin/sync-shared-modules"
 "$top/bin/check-helper-docs" >"$CHECKLOG" 2>&1 \
     || check_err "a Svelte helper's docs are out of step with its props or non-goals; run bin/check-helper-docs"
+"$top/bin/check-issue-forms" >"$CHECKLOG" 2>&1 \
+    || check_err "an issue form breaks GitHub's limits, so it opens as a blank issue; run bin/check-issue-forms"
 "$top/bin/check-label-packs" >"$CHECKLOG" 2>&1 \
     || check_err "a label pack in shared/label-packs differs from the English pack (keys or placeholders); run bin/check-label-packs"
 "$top/bin/generate-zone-names" --check >"$CHECKLOG" 2>&1 \

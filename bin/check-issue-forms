@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+// check-issue-forms: GitHub's top-level limits on the issue forms in .github/ISSUE_TEMPLATE. A form GitHub rejects
+// opens as a blank issue with no warning: the screen-reader report did, its description 210 characters (found
+// 2026-12-16). GitHub needs a name, and a description of 3 to 200 characters. Reads the top-level keys only (a plain
+// or quoted scalar, or a folded block, `>` or `>-`), so it needs no YAML package.
+// Usage: bin/check-issue-forms
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const dir = join(dirname(fileURLToPath(import.meta.url)), "..", ".github", "ISSUE_TEMPLATE");
+
+/** A top-level key's text: an inline value, quotes removed, or a folded block's lines joined by spaces. */
+function topLevel(lines, key) {
+    const at = lines.findIndex((line) => line.startsWith(`${key}:`));
+    if (at < 0) return undefined;
+    const inline = lines[at].slice(key.length + 1).trim();
+    if (!/^[>|][-+]?$/.test(inline)) return inline.replace(/^(["'])(.*)\1$/, "$2");
+    const block = [];
+    for (const line of lines.slice(at + 1)) {
+        if (line.trim() !== "" && !/^\s/.test(line)) break;
+        block.push(line.trim());
+    }
+    return block.join(inline.startsWith("|") ? "\n" : " ").trim();
+}
+
+const errors = [];
+const files = readdirSync(dir).filter((f) => /\.ya?ml$/.test(f) && f !== "config.yml");
+for (const name of files) {
+    const lines = readFileSync(join(dir, name), "utf8").split("\n");
+    if (!topLevel(lines, "name")) errors.push(`${name}: no name`);
+    const description = topLevel(lines, "description") ?? "";
+    if (description.length < 3 || description.length > 200)
+        errors.push(`${name}: description is ${description.length} characters; GitHub needs 3 to 200`);
+    if (!lines.some((line) => line.startsWith("body:"))) errors.push(`${name}: no body`);
+}
+if (errors.length) {
+    console.error(errors.join("\n"));
+    process.exit(1);
+}
+console.log(`check-issue-forms: OK (${files.length} forms)`);

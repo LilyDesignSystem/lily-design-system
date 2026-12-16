@@ -1,8 +1,7 @@
 name: Screen-reader report
 description: >-
-  Report what a screen reader actually announced for a Lily component —
-  pass, awkward, or wrong. This is the contribution the project wants
-  most; one component with one screen reader is a complete report.
+  What a screen reader announced for a Lily component: pass, awkward or
+  wrong. One component with one screen reader is a complete report.
 title: "[a11y/SR] <component>: <one-line observation>"
 labels: ["accessibility", "screen-reader"]
 body:
