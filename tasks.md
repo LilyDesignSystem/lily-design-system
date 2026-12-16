@@ -4772,10 +4772,9 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       when the top closes, in any order (this is P85-T22, the WebKit gap); `isTopModal(dialog)` so a late async body
       does not take focus from a modal opened above it. Not as stated: modal.ts has no fallback that sets `inert` or
       `aria-hidden` on the page, so there is no out-of-order teardown to fix there; ref-count only if one is added.
-      Decision needed before a Tab trap: with `showModal()` the browser lets Tab and Shift+Tab leave the dialog for its
-      own toolbar, never the page behind (the HTML standard; AGENTS/headless.md "native platform before hand-rolled
-      script"). Wrapping in script contradicts that rule; record the choice in `components/dialog/AGENTS.md`
-      `## Native platform` first. Browser tests in three engines for each part.
+      Tab trap: decided 2026-12-16 by the maintainer, keep the browser's behaviour (Tab at either end goes to the
+      browser's toolbar, never the page behind); no script wrap, recorded in components/dialog/AGENTS.md
+      `## Native platform`. Browser tests in three engines for each part.
 - [ ] P87-T15 (A2, P0) Theme defects, all 67 themes and `bin/check-theme`. Checked: no theme styles
       `.dropdown-menu-popup` (the menu box is drawn on the outer `.dropdown-menu` wrapper, and the popup is missing from
       the `position-area` block, so an anchored menu can open in the middle of the viewport); `record-editor` has rules
