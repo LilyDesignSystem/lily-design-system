@@ -298,6 +298,15 @@ Instance methods: `fieldId(key)` (the id of a field's control, for a link `href=
 </dialog>
 ```
 
+## Dialog parts
+
+`RecordEditorDialog`'s five hooks are the surface (`record-editor-dialog`), the heading (`record-editor-dialog-heading`),
+the dismiss button (`record-editor-dialog-close`), the scrolling body (`record-editor-dialog-body`) and the footer outside the
+body (`record-editor-dialog-actions`). In a dialog you own, such as the headless `Dialog`, the form is the same and the
+heading, dismiss button and closing are yours. The table of parts shared with the confirmation and timeout dialogs is in
+[spec/record-editor](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/record-editor/index.md#dialog-parts-p96-t21);
+the [examples](./examples/README.md) show both surfaces.
+
 ## Keyboard
 
 | Where        | Key      | Action                                                                                            |

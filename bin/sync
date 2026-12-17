@@ -186,9 +186,10 @@ cp "$top/locales/en-gb/migrating/dhcw-design-system/index.md" "$top/lilydesignsy
 cp "$top/LICENSE.md" "$top/lilydesignsystem.github.io/src/lib/content/LICENSE.md"
 rm -rf "$top/lilydesignsystem.github.io/src/lib/content/licenses"
 mkdir -p "$top/lilydesignsystem.github.io/src/lib/content/licenses"
-for dir in "$top"/LICENSES/*/; do
-    id="$(basename "$dir")"
-    cp "$dir/index.md" "$top/lilydesignsystem.github.io/src/lib/content/licenses/$id.md"
+# find, not a glob: bin/sync may run with globbing off.
+find "$top/LICENSES" -mindepth 2 -maxdepth 2 -name index.md | while read -r file; do
+    id="$(basename "$(dirname "$file")")"
+    cp "$file" "$top/lilydesignsystem.github.io/src/lib/content/licenses/$id.md"
 done
 
 # Preserve the docs site's standalone component documentation without allowing

@@ -117,6 +117,29 @@ record-editor-error-prefix`, a `<fieldset>` with a `<legend>` for a set, so ever
 21. **Unused means free.** No timers or document listeners; the dialog's own events, and one `ResizeObserver` on the
     body, which exists only while the dialog is open, since nothing renders while it is closed.
 
+#### Dialog parts (P96-T21)
+
+The Roadmaps tracker asks for one set of dialog parts. The record editor's surface has five hooks. Lily's other modals
+have only the surface hook, because their content is the caller's. A theme styles the surfaces together
+(`--lily-dialog-*` on `dialog`, `alert-dialog`, `timeout-dialog`) and `record-editor-dialog` on its own. Focus,
+inertness and scroll come from `showModal()` and the shared modal stack, never from a theme: the browser tests run the same
+journeys with every reference theme loaded.
+
+| Part           | `RecordEditorDialog`                                                                 | Caller-owned `Dialog`                                  | `AlertDialog`                   | `TimeoutDialog`                        |
+| -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------- | -------------------------------------- |
+| Surface        | `record-editor-dialog`, `data-placement`                                             | `dialog`                                               | `alert-dialog`                  | `timeout-dialog`, `role="alertdialog"` |
+| Heading (name) | `record-editor-dialog-heading`, by `aria-labelledby`                                 | the caller's heading, by `aria-labelledby`, or `label` | `alert-dialog-title`            | `label`, or the caller's heading       |
+| Scrolling body | `record-editor-dialog-body`, a named region with `data-scrollable` when it overflows | the `<dialog>` itself                                  | `alert-dialog-content`          | the `<dialog>` itself                  |
+| Dismiss        | `record-editor-dialog-close`, a request through `onrequestclose`                     | the caller's button, and Escape                        | the caller's button, and Escape | the caller's button, and Escape        |
+| Footer         | `record-editor-dialog-actions`, outside the body                                     | the form's `record-editor-actions`                     | the caller's buttons            | the caller's buttons                   |
+
+The form's own Done and Cancel are always in `record-editor-actions`, whatever surface holds the form. Examples:
+`examples/caller-owned-dialog.svelte` and `examples/centred-dialog.svelte` in the Svelte package. The headless package's
+`browser-tests/dialog-parts.browser.ts` runs RecordEditor's markup in a caller-owned `Dialog` under all 74 themes at
+320px. It also covers a `TimeoutDialog` stacked over an invalid, scrolled form: the form keeps its value and its scroll,
+and Escape returns focus to the invalid field. A dialog whose content loads after it opens is the recipe
+`recipes/dialog/deferred-content.html`.
+
 ### 2.7 Tests
 
 - `record-draft.test.ts`: the worked example (a clear plus a concurrent refresh gives `{ statusLabel: "" }`), minimal

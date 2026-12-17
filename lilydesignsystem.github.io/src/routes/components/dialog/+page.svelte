@@ -106,5 +106,9 @@
       <li><code>children</code>: slot (required) -- dialog body content</li>
       <li>Closing (fixed): Escape closes it and sets <code>open</code> to false, unless something inside already handled the key; a backdrop click closes it only with <code>closeOnBackdrop</code>.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Dialog: content that loads after it opens</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

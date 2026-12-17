@@ -69,6 +69,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
     },
     {
+      "title": "Dialog: content that loads after it opens",
+      "path": "recipes/dialog/deferred-content.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html"
+    },
+    {
       "title": "Document list: the files an agent reply changed",
       "path": "recipes/document-list/changed-files.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html"

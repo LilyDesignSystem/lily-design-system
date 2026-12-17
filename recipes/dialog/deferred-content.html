@@ -1,0 +1,80 @@
+---
+title: "Dialog: content that loads after it opens"
+components: [dialog, loading, alert, button, timeout-dialog]
+tags: [dialog, loading, error, focus, modal]
+---
+
+<!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, "Modal keyboard behaviour"). Open the shell at
+     once, as a real modal, with its heading and Close, so Escape and Close work while the content loads; the opener is
+     the place focus returns to. While loading, the body holds one polite status and the dialog is aria-busy. If the load
+     fails, replace the status with an alert that keeps Retry and Close: Retry loads again into the same shell, and Close
+     (or Escape) gives focus back to the opener. A load that ends after the person closed the dialog is dropped by the app.
+     When the content arrives, focus its first field only if this dialog is still the top modal: in Svelte,
+     isTopModal(dialog) from the headless package's Dialog/modal. A session warning (a TimeoutDialog) opened above it in
+     the meantime keeps focus, and closing the warning returns focus to where it was in this dialog. The strings are the
+     consumer's. Lily wraps no Tab in script: the modal keeps the browser's own Tab order (decided 2026-12-16). -->
+<dialog
+  class="dialog"
+  aria-labelledby="deferred-content-heading"
+  aria-modal="true"
+  aria-busy="true"
+>
+  <h2 id="deferred-content-heading">Edit product details</h2>
+  <button
+    class="button"
+    type="button"
+  >
+    Close
+  </button>
+  <div
+    class="loading"
+    role="status"
+    aria-live="polite"
+  >
+    Loading the form
+  </div>
+  <!-- After a failure: aria-busy comes off, the status is removed and this alert is shown. -->
+  <div
+    class="alert"
+    data-type="error"
+    role="alert"
+    hidden
+  >
+    <p>The form could not be loaded. Check your connection and try again.</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Retry
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Close
+    </button>
+  </div>
+</dialog>
+
+<!-- A session warning opened above the loading dialog. It is the top modal, so the form that arrives late beneath it does
+     not take focus from Stay signed in. -->
+<dialog
+  class="timeout-dialog"
+  role="alertdialog"
+  aria-modal="true"
+  aria-label="Your session is about to end"
+>
+  <p>You will be signed out in 2 minutes.</p>
+  <button
+    class="button"
+    type="button"
+  >
+    Stay signed in
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Sign out
+  </button>
+</dialog>

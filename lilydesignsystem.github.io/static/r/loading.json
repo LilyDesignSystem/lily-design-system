@@ -42,5 +42,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/loading/",
   "markdown": "https://lilydesignsystem.com/components/loading.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/loading/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/loading/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Dialog: content that loads after it opens",
+      "path": "recipes/dialog/deferred-content.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html"
+    }
+  ]
 }

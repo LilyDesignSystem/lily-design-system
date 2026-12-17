@@ -67,6 +67,7 @@ tags: [form, required]
 | [tool-call/permission-request](tool-call/permission-request.html)                 | An agent asks before acting: the action and target named, Allow and Deny, a timeout denies  |
 | [grid/without-style-attribute](grid/without-style-attribute.html)                 | A card grid and a semantic list laid out from `data-*`, under a strict style policy         |
 | [check-list/searchable-checklist](check-list/searchable-checklist.html)           | A long checklist with a search: hidden ticks kept, empty apart from no matches, your counts |
+| [dialog/deferred-content](dialog/deferred-content.html)                           | A dialog that opens at once and loads its content: Escape while loading, Retry and Close    |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes
