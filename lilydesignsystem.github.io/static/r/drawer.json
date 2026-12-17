@@ -50,5 +50,12 @@
     "decision": "native",
     "uses": "<dialog> showModal() via Dialog/modal.ts (open-attribute fallback where showModal is missing)",
     "could_use": "::backdrop; command=\"show-modal\"/\"close\" on consumer buttons"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
+      "path": "recipes/sidebar/app-shell.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"
+    }
+  ]
 }

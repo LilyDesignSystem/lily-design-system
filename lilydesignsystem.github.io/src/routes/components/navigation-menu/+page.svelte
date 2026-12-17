@@ -100,5 +100,9 @@
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;nav&gt;</code> element.</li>
       <li>Closing (fixed): in overflow mode (<code>overflow</code>), Escape and a click outside close the More list.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Sidebar: an app shell with navigation, a drawer and complementary content</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

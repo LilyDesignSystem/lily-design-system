@@ -1,0 +1,53 @@
+---
+title: "Footer: a sticky footer with notices and a form's actions"
+components: [footer, button]
+tags: [layout, form, actions, sticky, focus-not-obscured, administration]
+---
+
+<!-- A footer pinned to the bottom of the viewport with a form's actions and notices about the form (tasks.md P96-T13,
+     from the Roadmaps tracker's "Layouts for administration screens"). Inside the form, so it is not the contentinfo
+     landmark.
+     - The app pins it (data-pinned) only on a screen tall enough, about 31.25rem; on a short screen, or one zoomed
+       until it is short, it stays in the page flow, where a fixed bar would cover most of the page.
+     - The app measures it and sets --lily-fixed-bar-block-end on the root to its height (0 when it is in the flow or
+       empty), so the themes' scroll-padding keeps the last focused field clear of it (WCAG 2.2 SC 2.4.11); the page's
+       end gets the same padding, so the last field can scroll above it.
+     - Pinned, it is capped at half the viewport and the notices scroll; once they do, the notices become a labelled
+       region with tabindex="0" so a keyboard can scroll them. The actions stay in view.
+     - With no notices and no actions it is not drawn at all (display: none), and measures 0.
+     Svelte: the StickyFooter composition, /page-header-and-sticky-footer and /app-shell. -->
+<form>
+  <label for="roadmap-notes">Notes for the team</label>
+  <textarea
+    id="roadmap-notes"
+    rows="4"
+  ></textarea>
+  <footer
+    class="footer sticky-footer"
+    data-pinned="true"
+  >
+    <div
+      class="footer-notices"
+      role="region"
+      aria-label="Notices"
+      tabindex="0"
+    >
+      <p>This roadmap is not published. People outside your team cannot see it.</p>
+      <p>Two items on this roadmap have no owner yet.</p>
+    </div>
+    <div class="footer-actions">
+      <button
+        class="button"
+        type="submit"
+      >
+        Save changes
+      </button>
+      <button
+        class="button"
+        type="reset"
+      >
+        Cancel
+      </button>
+    </div>
+  </footer>
+</form>

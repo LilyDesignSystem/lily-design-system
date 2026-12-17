@@ -42,6 +42,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/skip-link/AGENTS.md",
   "recipes": [
     {
+      "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
+      "path": "recipes/sidebar/app-shell.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"
+    },
+    {
       "title": "Skip link: to the main content",
       "path": "recipes/skip-link/to-main-content.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html"

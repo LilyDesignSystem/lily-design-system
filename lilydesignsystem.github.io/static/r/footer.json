@@ -36,5 +36,17 @@
   },
   "docs": "https://lilydesignsystem.com/components/footer/",
   "markdown": "https://lilydesignsystem.com/components/footer.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/footer/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/footer/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Footer: a sticky footer with notices and a form's actions",
+      "path": "recipes/footer/sticky-footer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html"
+    },
+    {
+      "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
+      "path": "recipes/sidebar/app-shell.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"
+    }
+  ]
 }

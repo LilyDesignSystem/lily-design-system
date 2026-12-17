@@ -1,0 +1,188 @@
+/* Administration-screen layouts for the SvelteKit examples (tasks.md P96-T13 and P96-T14, from the Roadmaps
+ * tracker's "Layouts for administration screens"): PageHeader, StickyFooter and AppShell, compositions of Header,
+ * Footer, Sidebar, NavigationMenu, Drawer and SkipLink. Example-layer CSS: the themes style the components
+ * (.header, .footer, .sidebar, .drawer); this file only arranges them. Logical properties throughout, rem
+ * breakpoints, a container query for the header's parts.
+ *
+ * The sizes come from the app, never from here: the app measures its bars and saves the navigation width, and
+ * AppShell writes them as custom properties (--app-shell-header-block-size, --app-shell-navigation-inline-size). The
+ * app also writes --lily-fixed-bar-block-start / -end on the root, which the themes' shared "Focus not obscured"
+ * section turns into scroll-padding (WCAG 2.2 SC 2.4.11). */
+
+/* --- PageHeader --------------------------------------------------------------------------------------------------
+ * One heading, a summary, a primary action, secondary actions and notices, in that source order at every width.
+ * Narrow: everything stacks and the actions stretch. Wider: the actions sit beside the heading and wrap. Nothing is
+ * duplicated or moved in the DOM, so there is one heading and one tab stop per action at every width. */
+.page-header {
+  container: page-header / inline-size;
+}
+
+.page-header .header-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.page-header .header-text {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}
+
+.page-header .header-text > :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0;
+}
+
+.page-header .header-actions,
+.page-header .header-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-header .header-notices {
+  flex-basis: 100%;
+}
+
+@container page-header (inline-size < 30rem) {
+  .page-header .header-actions,
+  .page-header .header-secondary {
+    flex-direction: column;
+    align-items: stretch;
+    inline-size: 100%;
+  }
+}
+
+/* --- StickyFooter ------------------------------------------------------------------------------------------------
+ * In the page flow unless the app says it is pinned (data-pinned): the app pins it only on screens tall enough, so
+ * a short screen (or a page zoomed until it is short) gets the footer back in the flow. Pinned, it is capped at half
+ * the viewport and its notices scroll while the actions stay put. Empty, it collapses to nothing. */
+.sticky-footer .footer-notices,
+.sticky-footer .footer-actions {
+  min-block-size: 0;
+}
+
+.sticky-footer .footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sticky-footer[data-pinned] {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: var(--app-shell-navigation-inline-size, 0px) 0;
+  z-index: 40;
+  box-sizing: border-box;
+  max-block-size: 50dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sticky-footer[data-pinned] .footer-notices {
+  flex: 0 1 auto;
+  overflow-y: auto;
+}
+
+/* Empty: nothing at all, pinned or not (after the pinned rule, which sets display too). */
+.sticky-footer .footer-notices:not(:has(> *)),
+.sticky-footer .footer-actions:not(:has(> *)),
+.sticky-footer:not(:has(.footer-notices > *, .footer-actions > *)) {
+  display: none;
+}
+
+/* The page can still scroll its last content clear of a pinned footer. */
+html:has(.sticky-footer[data-pinned]) body {
+  padding-block-end: var(--lily-fixed-bar-block-end, 0px);
+}
+
+/* --- AppShell ----------------------------------------------------------------------------------------------------
+ * One column on a narrow screen (navigation in a drawer); from the app's desktop width (data-navigation, set from the
+ * app's own media query) a navigation column of the app's saved width, folded to its button when the person folds it.
+ * The header sticks to the top only on a tall screen (data-pinned), like the footer. */
+.app-shell {
+  display: grid;
+  min-block-size: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+}
+
+.app-shell[data-navigation] {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "navigation header"
+    "navigation main"
+    "navigation aside"
+    "navigation footer";
+}
+
+.app-shell-header {
+  grid-area: header;
+}
+
+.app-shell[data-pinned] .app-shell-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+}
+
+.app-shell-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.app-shell-navigation {
+  grid-area: navigation;
+  box-sizing: border-box;
+  inline-size: var(--app-shell-navigation-inline-size, auto);
+  padding: 0.5rem;
+  border-inline-end: var(--border, 1px) solid var(--lily-border, currentColor);
+}
+
+.app-shell[data-pinned] .app-shell-navigation {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+}
+
+.app-shell-navigation .navigation-menu ul,
+.app-shell-drawer .navigation-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-shell-navigation .navigation-menu a,
+.app-shell-drawer .navigation-menu a {
+  display: block;
+  padding-block: 0.5rem;
+  min-block-size: 24px;
+}
+
+.app-shell-main {
+  grid-area: main;
+  min-inline-size: 0;
+  padding: 1rem;
+}
+
+.app-shell > .sidebar {
+  grid-area: aside;
+  margin: 0 1rem 1rem;
+}
+
+.app-shell-footer {
+  grid-area: footer;
+}

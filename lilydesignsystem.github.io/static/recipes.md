@@ -868,6 +868,60 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 </div>
 ```
 
+## Footer: a sticky footer with notices and a form's actions
+
+Uses [footer](https://lilydesignsystem.com/components/footer/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, form, actions, sticky, focus-not-obscured, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html).
+
+```html
+<!-- A footer pinned to the bottom of the viewport with a form's actions and notices about the form (tasks.md P96-T13,
+     from the Roadmaps tracker's "Layouts for administration screens"). Inside the form, so it is not the contentinfo
+     landmark.
+     - The app pins it (data-pinned) only on a screen tall enough, about 31.25rem; on a short screen, or one zoomed
+       until it is short, it stays in the page flow, where a fixed bar would cover most of the page.
+     - The app measures it and sets --lily-fixed-bar-block-end on the root to its height (0 when it is in the flow or
+       empty), so the themes' scroll-padding keeps the last focused field clear of it (WCAG 2.2 SC 2.4.11); the page's
+       end gets the same padding, so the last field can scroll above it.
+     - Pinned, it is capped at half the viewport and the notices scroll; once they do, the notices become a labelled
+       region with tabindex="0" so a keyboard can scroll them. The actions stay in view.
+     - With no notices and no actions it is not drawn at all (display: none), and measures 0.
+     Svelte: the StickyFooter composition, /page-header-and-sticky-footer and /app-shell. -->
+<form>
+  <label for="roadmap-notes">Notes for the team</label>
+  <textarea
+    id="roadmap-notes"
+    rows="4"
+  ></textarea>
+  <footer
+    class="footer sticky-footer"
+    data-pinned="true"
+  >
+    <div
+      class="footer-notices"
+      role="region"
+      aria-label="Notices"
+      tabindex="0"
+    >
+      <p>This roadmap is not published. People outside your team cannot see it.</p>
+      <p>Two items on this roadmap have no owner yet.</p>
+    </div>
+    <div class="footer-actions">
+      <button
+        class="button"
+        type="submit"
+      >
+        Save changes
+      </button>
+      <button
+        class="button"
+        type="reset"
+      >
+        Cancel
+      </button>
+    </div>
+  </footer>
+</form>
+```
+
 ## Form: a complete form
 
 Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](https://lilydesignsystem.com/components/error-summary/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [error-message](https://lilydesignsystem.com/components/error-message/), [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [button](https://lilydesignsystem.com/components/button/). Tags: form, validation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html).
@@ -1011,6 +1065,57 @@ Uses [grid](https://lilydesignsystem.com/components/grid/), [flex-stack](https:/
     <p>Later: results shown with what they mean and what happens next.</p>
   </li>
 </ul>
+```
+
+## Header: a page header with actions and a notice
+
+Uses [header](https://lilydesignsystem.com/components/header/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, heading, actions, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html).
+
+```html
+<!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker's "Layouts for
+     administration screens"): a native heading, a summary, one primary action, the secondary actions and a notice, in
+     that source order. The heading is yours: an h1 for the page, or section-heading (levels 2 to 6) for a part of it.
+     The consumer's CSS arranges the parts with a container query on the header: narrow, they stack and the actions
+     stretch; wider, the actions sit beside the heading and wrap. Never render an action twice (once for narrow, once
+     for wide) or move it with script: each action is one tab stop, and the page has one heading, at every width.
+     Inside main, a header is not the banner landmark. Svelte: the PageHeader composition, /page-header-and-sticky-footer. -->
+<header class="header page-header">
+  <div class="header-layout">
+    <div class="header-text">
+      <h1>Edit the cardiac care roadmap</h1>
+      <p class="header-summary">
+        Owned by the cardiac network team. Last changed on 14 December 2026.
+      </p>
+    </div>
+    <div class="header-actions">
+      <div class="header-primary">
+        <button
+          class="button"
+          type="button"
+        >
+          Publish
+        </button>
+      </div>
+      <div class="header-secondary">
+        <button
+          class="button"
+          type="button"
+        >
+          Preview
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Share
+        </button>
+      </div>
+    </div>
+    <div class="header-notices">
+      <p>Draft: changes are seen only by your team until you publish.</p>
+    </div>
+  </div>
+</header>
 ```
 
 ## Line chart: step through the points on the table
@@ -1275,6 +1380,95 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
     >By video</label
   >
 </fieldset>
+```
+
+## Sidebar: an app shell with navigation, a drawer and complementary content
+
+Uses [sidebar](https://lilydesignsystem.com/components/sidebar/), [skip-link](https://lilydesignsystem.com/components/skip-link/), [header](https://lilydesignsystem.com/components/header/), [navigation-menu](https://lilydesignsystem.com/components/navigation-menu/), [drawer](https://lilydesignsystem.com/components/drawer/), [footer](https://lilydesignsystem.com/components/footer/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, navigation, drawer, landmarks, administration. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html).
+
+```html
+<!-- An application shell (tasks.md P96-T14, from the Roadmaps tracker's "Layouts for administration screens"), shown
+     on a wide screen. The skip link is the first Tab stop and moves focus to main. The navigation is a labelled
+     navigation landmark (navigation-menu), in a column the person can fold and resize; the sidebar holds only
+     complementary content. On a narrow screen the column is not rendered: the header's Menu button opens the same
+     navigation in a drawer (a modal dialog), and the shell keeps focus across the change: a focused link in the
+     column hands focus to the Menu button, and a focused link in the drawer to the same link in the column.
+     The app supplies the sizes, never the shell: the saved navigation width (here 256px, from the person's last
+     visit), and the measured header and pinned-footer heights, which it sets as --lily-fixed-bar-block-start and
+     --lily-fixed-bar-block-end on the root for the themes' scroll-padding (WCAG 2.2 SC 2.4.11). Where to keep the width
+     and which links and actions each person sees are the app's decisions. Svelte: the AppShell composition, /app-shell. -->
+<a
+  class="skip-link"
+  href="#main-content"
+  >Skip to main content</a
+>
+<div
+  data-navigation="open"
+  style="--app-shell-navigation-inline-size: 256px"
+>
+  <header
+    class="header"
+    aria-label="Roadmaps service"
+  >
+    <a href="/">Roadmaps</a>
+    <span>Signed in as Alex Rivera</span>
+  </header>
+  <div>
+    <button
+      class="button"
+      type="button"
+      aria-expanded="true"
+      aria-controls="app-navigation"
+    >
+      Navigation panel
+    </button>
+    <nav
+      class="navigation-menu"
+      id="app-navigation"
+      aria-label="Roadmaps"
+    >
+      <ul>
+        <li><a href="#roadmap-details">Roadmap details</a></li>
+        <li><a href="#roadmap-people">People</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main
+    id="main-content"
+    tabindex="-1"
+  >
+    <h1>Edit the cardiac care roadmap</h1>
+    <h2 id="roadmap-details">Roadmap details</h2>
+    <h2 id="roadmap-people">People</h2>
+  </main>
+  <aside
+    class="sidebar"
+    aria-label="Layout preferences"
+  >
+    <h2>Layout preferences</h2>
+    <p>The width and the fold are kept on this device.</p>
+  </aside>
+  <footer class="footer">
+    <p>Roadmaps is an example service.</p>
+  </footer>
+</div>
+<!-- On a narrow screen, instead of the column: a Menu button in the header (aria-haspopup="dialog",
+     aria-expanded) opens this drawer with showModal(); Escape closes it and focus returns to the button. -->
+<dialog
+  class="drawer"
+  aria-label="Roadmaps"
+  data-side="left"
+>
+  <nav
+    class="navigation-menu"
+    aria-label="Roadmaps"
+  >
+    <ul>
+      <li><a href="#roadmap-details">Roadmap details</a></li>
+      <li><a href="#roadmap-people">People</a></li>
+    </ul>
+  </nav>
+</dialog>
 ```
 
 ## Skip link: to the main content

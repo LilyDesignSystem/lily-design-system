@@ -116,6 +116,8 @@ const composedPages = [
     "/search-clear",
     "/searchable-checklist",
     "/people-picker",
+    "/page-header-and-sticky-footer",
+    "/app-shell",
     "/multilingual-preview",
     "/sortable-priorities",
     "/appointment-questions",
