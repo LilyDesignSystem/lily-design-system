@@ -6,6 +6,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="%sveltekit.assets%/assets/style.css" />
     %sveltekit.head%
+    <!--
+      The theme stylesheet is in the head, so the first paint already has it (tasks.md P95-T18). Before, the ThemePicker
+      added it after hydration, and the header's picker buttons painted at the browser's default size, then resized. The
+      ThemePicker finds this link by data-lily-theme-picker and swaps its href as before. The light theme is what a page
+      without JavaScript gets; the script below, which blocks the parser for a moment, picks the theme the picker will
+      pick (the lily-theme cookie, then localStorage lily-site-theme, then the device's colour scheme) before the first
+      paint. blocking="render" keeps a changed href render-blocking (Chromium); elsewhere the light theme paints first,
+      which sizes the buttons as every theme does, then the colours follow. lily.themes is filled from
+      src/lib/themes.ts by src/hooks.server.ts, so a stored name outside the list never reaches the URL. The script sets
+      no data-theme: one loaded theme applies without it, and the picker sets it when it mounts, which the tests read
+      as the sign that the page has hydrated.
+    -->
+    <link rel="stylesheet" href="/assets/themes/light.css" data-lily-theme-picker="theme" />
+    <script>
+      (function () {
+        var themes = %lily.themes%;
+        var link = document.querySelector('link[data-lily-theme-picker="theme"]');
+        var ok = function (slug) { return themes.indexOf(slug) >= 0; };
+        var choice = "";
+        try {
+          var match = /(?:^|;\s*)lily-theme=([^;]*)/.exec(document.cookie);
+          if (match) choice = decodeURIComponent(match[1]);
+        } catch (e) {}
+        if (!ok(choice)) {
+          try { choice = localStorage.getItem("lily-site-theme") || ""; } catch (e) { choice = ""; }
+        }
+        if (!ok(choice)) choice = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (!ok(choice) || choice === "light") return;
+        link.setAttribute("blocking", "render");
+        link.setAttribute("href", "/assets/themes/" + choice + ".css");
+      })();
+    </script>
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>

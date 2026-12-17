@@ -175,7 +175,7 @@ test('code samples stay byte-identical and focusable', async ({ page }) => {
 
 test('the header link picker on a translated page lists translated page links', async ({ page }) => {
   await page.goto('/pt-001/about/');
-  await page.waitForSelector('link[data-lily-theme-picker]', { state: 'attached' });
+  await page.waitForSelector('html[data-theme]', { state: 'attached' });
   await page.locator('.link-picker-button').click();
   const hrefs = await page.locator('.link-picker-link').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   expect(hrefs).toEqual(['/pt-001/', '/pt-001/about/', '/pt-001/help/', '/pt-001/why/']);
