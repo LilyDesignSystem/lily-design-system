@@ -99,6 +99,17 @@ describe("CheckListItem", () => {
         expect(new FormData(form).getAll("roadmap")).toEqual(["rm-107"]);
     });
 
+    it("follows the caller's value, and a cleared value leaves no stale value on the checkbox", async () => {
+        const { rerender } = renderInList({ children: textSnippet("Eye care"), value: "rm-107" });
+        const checkbox = screen.getByRole("checkbox") as HTMLInputElement;
+        expect(checkbox.value).toBe("rm-107");
+        await rerender({ children: textSnippet("Eye care"), value: "rm-108" });
+        expect(checkbox.value).toBe("rm-108");
+        await rerender({ children: textSnippet("Eye care"), value: undefined });
+        expect(checkbox.value).not.toBe("rm-108");
+        expect(checkbox.getAttribute("value") ?? "").toBe("");
+    });
+
     it("links a description outside the label to the checkbox", () => {
         renderInList({
             children: textSnippet("Eye care"),

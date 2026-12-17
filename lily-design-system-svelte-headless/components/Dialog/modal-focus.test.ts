@@ -349,6 +349,24 @@ describe("the page behind a fallback modal (P96-T22)", () => {
         expect([at("header"), at("p")]).toEqual([null, null]);
     });
 
+    test("a modal outside <body>, a child of <html>, hides the whole body", () => {
+        const els = page();
+        const node = dialog("<button>OK</button>");
+        document.documentElement.append(node);
+        const action = modalDialog(node, true);
+        try {
+            expect(document.body.hasAttribute("inert")).toBe(true);
+            expect(document.body.getAttribute("aria-hidden")).toBe("true");
+            expect(node.hasAttribute("inert")).toBe(false);
+            action.destroy();
+            expect(document.body.hasAttribute("inert")).toBe(false);
+            expect(document.body.hasAttribute("aria-hidden")).toBe(false);
+            expect(state(els)).toEqual(own);
+        } finally {
+            node.remove();
+        }
+    });
+
     test("a native modal leaves the page to the browser", () => {
         const els = page();
         const node = dialog("<button>OK</button>", true);

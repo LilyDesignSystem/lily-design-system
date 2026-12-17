@@ -266,7 +266,25 @@ const add = async (text) => { field().value = text; await press(field(), "Enter"
     expect(tags()).toEqual(["red", "green"]);
     el().querySelectorAll(".tag-input-div-list-item-remove")[0].click(); await tick();
     expect(tags()).toEqual(["green"]);
-  });`,
+  });
+
+    // P96-T16: a tag input whose draft survives a rejection.
+    it("an onadd option that returns false rejects the tag and keeps the text", async () => {
+        const html = snippet("tag-input-div").replace(
+            'x-data="lilyTagInputDiv()"',
+            'x-data="lilyTagInputDiv([], { onadd: (tag) => tag.length <= 3 })"',
+        );
+        await mount("tag-input-div", html);
+        const added = vi.fn();
+        el().addEventListener("lily:add", added);
+        await add("too long");
+        expect(tags()).toEqual([]);
+        expect(added).not.toHaveBeenCalled();
+        expect(field().value).toBe("too long");
+        await add("red");
+        expect(tags()).toEqual(["red"]);
+        expect(field().value).toBe("");
+    });`,
     },
 
     "currency-input": {
@@ -528,7 +546,27 @@ const named = (args) => snippet("editable").replace("lilyEditable('', false, '')
     await press(el().querySelector("input"), "Escape");
     expect(el().hidden).toBe(true);
     expect(cancelled).toHaveBeenCalled();
-  });`,
+  });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    it("closeOnSubmit false keeps the form open after a submit", async () => {
+        const html = snippet("inline-edit-form").replace(
+            'x-data="lilyInlineEditForm()"',
+            'x-data="lilyInlineEditForm(false, { closeOnSubmit: false })"',
+        );
+        await mount("inline-edit-form", html);
+        const seen = vi.fn();
+        document.body.addEventListener("lily:submit", seen);
+        edit().click();
+        await tick();
+        const event = new Event("submit", { bubbles: true, cancelable: true });
+        el().dispatchEvent(event);
+        await tick();
+        expect(event.defaultPrevented).toBe(true);
+        expect(seen).toHaveBeenCalledOnce();
+        expect(el().hidden).toBe(false);
+    });`,
     },
 
     "data-filter-form": {

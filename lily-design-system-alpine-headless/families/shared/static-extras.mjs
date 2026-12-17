@@ -14,6 +14,16 @@ const convertPart = (slug) => ({
   });`,
 });
 
+// Header lines for a layout written without a style attribute (tasks.md P96-T28): the example markup, then the
+// stylesheet lines that follow it.
+const withoutStyleAttribute = (example, ...rest) => [
+    "Without a style attribute (tasks.md P96-T28): under a Content Security Policy whose style-src has no",
+    "  'unsafe-inline', a style attribute is dropped. Leave it out and write the layout as data-* for your own",
+    '  stylesheet instead (the inline-style="false" of the other catalogs):',
+    `    ${example}`,
+    ...rest.map((line) => `  ${line}`),
+];
+
 export default {
     // The HTML catalog's markup; x-model on the native checkbox is the binding (tasks.md P96-T43, the Svelte
     // bind:checked of P96-T30).
@@ -88,6 +98,11 @@ export default {
             "Fluid mode: for as many columns as fit, each at least W wide, use",
             "  grid-template-columns: repeat(auto-fit, minmax(min(W, 100%), 1fr));",
             '  with data-min-column-width="W" (e.g. 12rem). It replaces the column count.',
+            ...withoutStyleAttribute(
+                '<div class="grid" data-columns="cards" data-gap="md">',
+                'with rules such as .grid[data-columns="cards"] { display: grid; grid-template-columns: minmax(0, 1fr); } and',
+                '.grid[data-gap="md"] { gap: var(--theme-space-md); }. Recipe: recipes/grid/without-style-attribute.html.',
+            ),
         ],
         test: `
   it("documents the fluid minColumnWidth template", async () => {
@@ -95,7 +110,37 @@ export default {
     const text = readFileSync("components/grid.html", "utf8");
     expect(text).toContain("repeat(auto-fit, minmax(min(W, 100%), 1fr))");
     expect(text).toContain("data-min-column-width");
-  });`,
+  });
+    it("documents the layout without a style attribute (P96-T28)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/grid.html", "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-columns="cards" data-gap="md"');
+    });`,
+    },
+
+    "flex-stack": {
+        notes: withoutStyleAttribute(
+            '<div class="flex-stack" data-direction="row" data-gap="md" data-align="center" data-justify="space-between">',
+            'with rules such as .flex-stack { display: flex; } and .flex-stack[data-gap="md"] { gap: var(--theme-space-md); }.',
+            "Recipe: recipes/grid/without-style-attribute.html.",
+        ),
+        test: `
+    it("documents the layout without a style attribute (P96-T28)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/flex-stack.html", "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-gap="md"');
+    });
+
+    it("a stack written without a style attribute keeps none once Alpine starts", async () => {
+        await mount(
+            "flex-stack",
+            '<div class="flex-stack" data-direction="row" data-gap="md"><span>A</span></div>',
+        );
+        expect(el().hasAttribute("style")).toBe(false);
+        expect(el().getAttribute("data-gap")).toBe("md");
+    });`,
     },
 
     "warning-text": {

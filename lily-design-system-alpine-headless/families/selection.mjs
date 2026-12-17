@@ -233,6 +233,11 @@ ${press}`,
         keyboard:
             "type to filter; ArrowDown/ArrowUp open and move (wrapping); Enter chooses; Escape closes",
         aria: 'role="combobox" on the input with aria-expanded, aria-controls, aria-autocomplete="list" and aria-activedescendant; the popup is role="listbox"',
+        notes: [
+            "Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,",
+            '  and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:',
+            '    <input ... aria-describedby="person-hint person-error" aria-invalid="true" />',
+        ],
         markup: `<div class="combobox" x-data="lilyCombobox()" x-bind="root">
   <input class="combobox-input" type="text" aria-label="" aria-controls="combobox-listbox-1" x-bind="input">
   <div class="combobox-listbox" id="combobox-listbox-1" aria-label="" x-bind="listbox">
@@ -290,7 +295,23 @@ ${press}`,
     await press(input(), "ArrowDown");
     document.body.click(); await tick();
     expect(listbox().hidden).toBe(true);
-  });`,
+  });
+    it("documents describedby and invalid on the input (P96-T17)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/combobox.html", "utf8");
+        expect(text).toContain('aria-describedby="person-hint person-error" aria-invalid="true"');
+    });
+
+    it("keeps the consumer's aria-describedby and aria-invalid on the input (P96-T17)", async () => {
+        const html = snippet("combobox").replace(
+            'class="combobox-input"',
+            'class="combobox-input" aria-describedby="person-hint person-error" aria-invalid="true"',
+        );
+        await mount("combobox", html);
+        expect(input().getAttribute("aria-describedby")).toBe("person-hint person-error");
+        expect(input().getAttribute("aria-invalid")).toBe("true");
+        expect(el().hasAttribute("aria-describedby")).toBe(false);
+    });`,
     },
 
     command: {

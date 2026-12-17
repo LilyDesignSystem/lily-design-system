@@ -126,6 +126,27 @@ public class ButtonTests : TestContext
         Assert.Equal(1, clicks);
     }
 
+    // A disabled attribute that says "not disabled" (null, false, or the string "false" in any case) is not refused;
+    // any other value is, as the browser treats any present disabled attribute (tasks.md P96-T35).
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData(false, false)]
+    [InlineData("false", false)]
+    [InlineData("FALSE", false)]
+    [InlineData(true, true)]
+    [InlineData("disabled", true)]
+    [InlineData("", true)]
+    public void DisabledFocusable_refuses_only_a_disabled_value_that_disables(object? disabled, bool refused)
+    {
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Publish")
+            .Add(x => x.DisabledFocusable, true)
+            .AddUnmatched("disabled", disabled!));
+        var button = cut.Find("button");
+        Assert.Equal(refused ? "true" : null, button.GetAttribute("aria-disabled"));
+        Assert.Equal(refused, button.HasAttribute("blazor:onclick:preventdefault"));
+    }
+
     [Fact]
     public void Without_DisabledFocusable_a_disabled_button_is_natively_disabled()
     {

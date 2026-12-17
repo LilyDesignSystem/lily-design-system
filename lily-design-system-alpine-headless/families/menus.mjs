@@ -142,6 +142,38 @@ export default {
                 ".dropdown-menu-popup",
                 ".dropdown-menu-item",
             ) + popoverTests("dropdown-menu", ".dropdown-menu-trigger", ".dropdown-menu-popup"),
+        // A describe of its own, after the component's (tasks.md P96-T35).
+        after: `describe("DropdownMenu focus return (tasks.md P96-T35)", () => {
+    const trigger = () => document.querySelector(".dropdown-menu-trigger");
+    const items = () => [...document.querySelectorAll(".dropdown-menu-item")];
+    async function opened() {
+        await mount("dropdown-menu");
+        trigger().focus();
+        trigger().click();
+        await tick();
+        await tick();
+    }
+
+    it("a chosen item returns focus to the trigger", async () => {
+        await opened();
+        items()[1].focus();
+        items()[1].click();
+        await tick();
+        expect(document.activeElement).toBe(trigger());
+    });
+
+    it("focus an item's action moved elsewhere stays there", async () => {
+        await opened();
+        const elsewhere = document.body.appendChild(document.createElement("button"));
+        // The action runs before the component's own click handler, as an @click on the item would.
+        items()[0].addEventListener("click", () => elsewhere.focus(), { capture: true });
+        items()[0].focus();
+        items()[0].click();
+        await tick();
+        expect(document.querySelector(".dropdown-menu-popup").hidden).toBe(true);
+        expect(document.activeElement).toBe(elsewhere);
+    });
+});`,
     },
     "split-button": {
         tag: "div",
