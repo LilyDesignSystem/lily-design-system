@@ -15,8 +15,8 @@ for (const viewport of [
     for (const picker of pickers) {
       test(`${picker} opens without scrolling or overflowing the page`, async ({ page }) => {
         await page.goto('/');
-        // The theme stylesheet is loaded at runtime by the theme picker; wait for it.
-        await page.waitForSelector('link[data-lily-theme-picker]', { state: 'attached' });
+        // The theme picker sets data-theme when it mounts, so this waits for hydration before any click.
+        await page.waitForSelector('html[data-theme]', { state: 'attached' });
         await page.locator(`.${picker}-button`).first().click();
         const popup = page.locator(`.${picker}-list, .${picker}-panel`).first();
         await expect(popup).toBeVisible();

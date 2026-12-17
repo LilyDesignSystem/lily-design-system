@@ -1,5 +1,6 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { LOCALE_LABELS, bcp47Tag, isRtl } from '#lib/locales.js';
+import { THEMES } from '#lib/themes.js';
 
 // Sets <html lang dir> per route at prerender time (adapter-static still
 // runs this hook once per discovered page during the build), so a direct
@@ -9,14 +10,19 @@ import { LOCALE_LABELS, bcp47Tag, isRtl } from '#lib/locales.js';
 // up. Non-locale routes keep the app.html default (lang="en").
 const LOCALE_PATH = /^\/([a-z0-9-]+)\//;
 
+// The theme slugs app.html's head script accepts from the cookie or localStorage (tasks.md P95-T18).
+const THEMES_JSON = JSON.stringify(THEMES);
+
 export const handle: Handle = async ({ event, resolve }) => {
   const match = LOCALE_PATH.exec(event.url.pathname);
   const code = match && match[1] in LOCALE_LABELS ? match[1] : null;
-  if (!code) return resolve(event);
+  const lang = code ? bcp47Tag(code) : '';
+  const dir = code && isRtl(code) ? 'rtl' : 'ltr';
 
-  const lang = bcp47Tag(code);
-  const dir = isRtl(code) ? 'rtl' : 'ltr';
   return resolve(event, {
-    transformPageChunk: ({ html }) => html.replace('<html lang="en">', `<html lang="${lang}" dir="${dir}">`)
+    transformPageChunk: ({ html }) => {
+      html = html.replace('%lily.themes%', THEMES_JSON);
+      return code ? html.replace('<html lang="en">', `<html lang="${lang}" dir="${dir}">`) : html;
+    }
   });
 };
