@@ -902,7 +902,7 @@ export function sentAnswers(): Answers | undefined {
 {#each sections as section (section.step)}
   <h2>{section.name}</h2>
   {#if onChange}
-    <Button onclick={() => onChange(section.step)}>{words.change}<span class="screen-reader-span"> {section.name}</span></Button>
+    <Button onclick={() => onChange(section.step)}>{words.change}<span class="screen-reader-span">{"\u00a0"}{section.name}</span></Button>
   {/if}
   <SummaryList label={section.name}>
     {#each section.rows as [term, value], i (i)}

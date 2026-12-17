@@ -62,7 +62,7 @@
                     class="change-summary-action"
                     href={change.action.href}
                     >{change.action.label}<ScreenReaderSpan
-                        >{" "}<span lang={change.lang}>{change.name}</span></ScreenReaderSpan
+                        >{"\u00a0"}<span lang={change.lang}>{change.name}</span></ScreenReaderSpan
                     ></a
                 >
             {/if}

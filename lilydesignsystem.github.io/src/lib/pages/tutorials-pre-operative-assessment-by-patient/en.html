@@ -898,7 +898,7 @@ export function sentAnswers(): Answers | undefined {
 {#each sections as section (section.step)}
   &lt;h2&gt;{section.name}&lt;/h2&gt;
   {#if onChange}
-    &lt;Button onclick={() =&gt; onChange(section.step)}&gt;{words.change}&lt;span class="screen-reader-span"&gt; {section.name}&lt;/span&gt;&lt;/Button&gt;
+    &lt;Button onclick={() =&gt; onChange(section.step)}&gt;{words.change}&lt;span class="screen-reader-span"&gt;{" "}{section.name}&lt;/span&gt;&lt;/Button&gt;
   {/if}
   &lt;SummaryList label={section.name}&gt;
     {#each section.rows as [term, value], i (i)}

@@ -120,7 +120,7 @@
                 <Button
                     type="button"
                     onclick={() => revoke(device.name)}
-                    >Revoke{" "}<ScreenReaderSpan>{device.name}</ScreenReaderSpan></Button
+                    >Revoke<ScreenReaderSpan>{"\u00a0"}{device.name}</ScreenReaderSpan></Button
                 >
             </CollectionListItem>
         {/each}

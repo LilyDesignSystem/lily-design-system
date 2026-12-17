@@ -53,8 +53,7 @@ Adding context to a "Read more" link:
   <h3>Understanding ARIA landmarks</h3>
   <p>ARIA landmarks help assistive technology users navigate...</p>
   <a href="/articles/aria-landmarks">
-    Read more{" "}
-    <ScreenReaderSpan>about understanding ARIA landmarks</ScreenReaderSpan>
+    Read more<ScreenReaderSpan>{"\u00a0"}about understanding ARIA landmarks</ScreenReaderSpan>
   </a>
 </article>
 ```
@@ -96,11 +95,12 @@ The consumer provides the visually-hidden CSS. The component renders with a `.sc
 - Verify child text content is rendered
 - Verify the element is in the accessibility tree
 - Verify pass-through attributes are applied
+- In Chromium, join the exposed text runs (`Accessibility.queryAXTree`, role `StaticText`) of a control that ends in hidden text and expect the space, as `e2e/speech-separators.spec.ts` does
 
 ## Advice
 
 - **Designers**: Identify icon-only controls that need supplementary text for screen readers. Document the intended screen reader text alongside visual designs.
-- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers. Keep the space between visible and hidden text outside the span (`Read more{" "}<ScreenReaderSpan>about…</ScreenReaderSpan>`): a space inside it is dropped by some screen readers, and Orca joined the two words (tasks.md P93-T5).
+- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers. Separate visible and hidden text with a no-break space first inside the span (`Read more<ScreenReaderSpan>{"\u00a0"}about…</ScreenReaderSpan>`; `&nbsp;` in HTML and Razor). A plain space, before the span or inside it, is lost from the text Chromium exposes to Orca, which read the two words as one; the accessible name keeps it, so a test of the name alone misses it (tasks.md P96-T37, correcting P93-T5). See [speech separators](../../docs/patterns/speech-separators/index.md).
 
 ## Related components
 

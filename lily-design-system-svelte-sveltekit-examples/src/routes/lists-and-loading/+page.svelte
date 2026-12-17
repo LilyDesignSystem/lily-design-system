@@ -170,12 +170,12 @@
             <Button
                 class="item-action"
                 onclick={() => (acted = "edit rm-104")}
-                >Edit<ScreenReaderSpan>{" "}Dental services</ScreenReaderSpan></Button
+                >Edit<ScreenReaderSpan>{"\u00a0"}Dental services</ScreenReaderSpan></Button
             >
             <Button
                 class="item-action"
                 onclick={() => (acted = "move rm-104")}
-                >Move<ScreenReaderSpan>{" "}Dental services</ScreenReaderSpan></Button
+                >Move<ScreenReaderSpan>{"\u00a0"}Dental services</ScreenReaderSpan></Button
             >
         </CollectionListItem>
     </CollectionList>

@@ -30,8 +30,10 @@ roadmap`, and `:&nbsp;` exposed `…Diagnostics: Product B roadmap`. The accessi
 compute were spaced in every case, because the name computation adds a space around a separate box; so a test of the name
 alone does not catch this. The no-break space is the one separator layout cannot collapse.
 
-This refines the advice for `screen-reader-span` (tasks.md P93-T5), which puts a plain space before the hidden span:
-that space is kept in the accessible name, and lost from the exposed text when the hidden span ends the link.
+This corrected the advice for `screen-reader-span` (tasks.md P93-T5), which put a plain space before the hidden span:
+that space is kept in the accessible name, and lost from the exposed text when the hidden span ends the link. The
+component's docs, the summary card pattern, the recipes and the example pages now put a no-break space first inside the
+hidden span, and `e2e/screen-reader-span-separators.spec.ts` checks their exposed text (tasks.md P96-T37).
 
 ## The pattern
 
