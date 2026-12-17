@@ -5046,7 +5046,7 @@ only when two applications write the same code.
       Roadmaps project among them, P96-T59), so a workaround in an example becomes a workaround in every app; each fix is
       now in the library, tested in Chromium, Firefox and WebKit (`browser-tests/react-gaps.browser.tsx`). The other
       catalogs' ports are P96-T60.
-- [ ] P96-T62 Follow-ups to P96-T3: the DHCW "Colour scheme roles" rule is not scoped to `data-theme`, so with both DHCW
+- [ ] P96-T62 (scheme scoping done 2026-12-17: the "Colour scheme roles" rule also matches `:root[data-theme="{slug}"]`, `bin/check-theme` rule 31 requires it, `browser-tests/dhcw-both-schemes.browser.ts` checks 25 roles in both import orders and a rendered tag across a switch in four engines; left: the tarball size and an entries test in the HTML or React examples) Follow-ups to P96-T3: the DHCW "Colour scheme roles" rule is not scoped to `data-theme`, so with both DHCW
       token entries (or both full sheets) loaded the second one's tag, statistic and details colours apply under either
       scheme; the themes tarball grows from 2.6 MB to 5.4 MB with the entries (consider shipping only the entries, or
       dropping duplicated header comments); an entries browser test in the HTML or React examples; and, for the Roadmaps

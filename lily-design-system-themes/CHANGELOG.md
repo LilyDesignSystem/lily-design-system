@@ -5,6 +5,13 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/) a
 anything that can change how an existing page lays out. The monorepo's root
 [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) has the reasoning behind each change.
 
+## Unreleased
+
+- **Fixed (DHCW, the Roadmaps tracker):** with both DHCW stylesheets, or both DHCW `tokens` entries, loaded, the tag
+  colours, success text, statistic and details summary colours followed the last one imported, whichever scheme
+  `data-theme` selected (23 of 25 roles wrong). The "Colour scheme roles" now also match `:root[data-theme="{slug}"]`, so
+  the selected scheme wins in either import order; a theme loaded alone is unchanged (P96-T62).
+
 ## 0.15.0 — 2026-12-17
 
 - **Added:** seven themes, 74 in all: government design systems from more countries and the UNDP Design System (United Nations) (P95).

@@ -1262,6 +1262,12 @@ def main() -> int:
                 errors.append(f"{base}: no colour scheme roles block ending {marker!r} (rule 31)")
             else:
                 dhcw_structure[slug] = strip_comments(raw[raw.find(marker):])
+                # the roles also apply when data-theme names this scheme, at a higher specificity, so with both
+                # schemes loaded the selected one wins whatever the import order (tasks.md P96-T62)
+                roles = raw[raw.find("Colour scheme roles"):raw.find(marker)]
+                if f':root[data-theme="{slug}"]' not in roles.replace(":where(:root[", ":root["):
+                    errors.append(f"{base}: its colour scheme roles do not also match :root[data-theme=\"{slug}\"], so with "
+                                  "both DHCW schemes loaded the last one imported wins (rule 31, P96-T62)")
 
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:

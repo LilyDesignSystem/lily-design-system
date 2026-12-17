@@ -270,8 +270,14 @@
      * its token layers plus these roles, which switch a foreground with its
      * fill, border, shadow and focus together. Change a colour here or in the
      * token layers, never in a component rule below.
+     *
+     * The roles apply to :root by default and, at a higher specificity, when
+     * data-theme names this scheme, so with both DHCW stylesheets (or both
+     * token entries) loaded the selected scheme's roles win whatever the
+     * import order (tasks.md P96-T62), as its token layers do.
      * ====================================================================== */
-    :where(:root) {
+    :where(:root),
+    :root[data-theme="united-kingdom-national-health-service-wales-dhcw-design-system-dark"] {
         /* Success as text and as a tick: the success green mixed into the body
            text, as error text is, so it reads on the navy page. */
         --lily-success-text: color-mix(in oklch, var(--color-success) 25%, var(--color-base-content));
