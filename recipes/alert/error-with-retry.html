@@ -1,0 +1,60 @@
+---
+title: "Alert: a page error with a heading, Retry and a dismiss button"
+components: [alert, button]
+tags: [error, status, layout]
+---
+
+<!-- The themes' shared "Alert layout" section lays out each optional part by its class, never by its element type: the
+     icon (.alert-icon, decorative, so aria-hidden), the heading (.alert-heading), the message (every other child), the
+     actions (.alert-actions) and the dismiss button (.alert-dismiss). The actions sit beside the message, and under it
+     when the alert is narrower than 30rem; leave out any part and it takes no room. Who announces it is the caller's
+     choice: role="alert" for a failure the person must hear now. Dismissing and retrying are the app's own code. -->
+<div
+  class="alert"
+  data-type="error"
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+>
+  <svg
+    class="alert-icon"
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 16 16"
+  >
+    <circle
+      cx="8"
+      cy="8"
+      r="7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+    />
+    <path
+      d="M8 4.5v4M8 11v.5"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </svg>
+  <h2 class="alert-heading">The roadmap could not be saved</h2>
+  <p>
+    The service is not available at the moment. Try again in a few minutes; your changes are kept on
+    this page.
+  </p>
+  <div class="alert-actions">
+    <button
+      class="button"
+      type="button"
+    >
+      Try again
+    </button>
+  </div>
+  <button
+    class="alert-dismiss"
+    type="button"
+    aria-label="Dismiss this message"
+  >
+    ×
+  </button>
+</div>

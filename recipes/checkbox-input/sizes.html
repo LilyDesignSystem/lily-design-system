@@ -1,0 +1,86 @@
+---
+title: "Checkbox input: standard, compact and comfortable sizes"
+components: [checkbox-input, label, table]
+tags: [form, choice, density]
+---
+
+<!-- The themes draw the browser's own checkbox, so its tick shows when checked, when disabled and checked, and under
+     forced colours. Its size follows the nearest data-density: none for the theme's own box (1.125rem in most themes),
+     where the label is part of the target; "compact" for a 24px box in a dense row whose box is the whole target;
+     "comfortable" for a 40px form choice. Under a coarse pointer every box is at least 44px. -->
+<input
+  class="checkbox-input"
+  type="checkbox"
+  id="reminders"
+  name="reminders"
+  value="yes"
+/>
+<label
+  class="label"
+  for="reminders"
+  >Send me reminders</label
+>
+
+<table
+  class="table"
+  data-density="compact"
+>
+  <caption>
+    Team members
+  </caption>
+  <tr>
+    <th scope="col">Member</th>
+    <th scope="col">Editor</th>
+  </tr>
+  <tr>
+    <td id="member-rhian">Rhian Evans</td>
+    <td>
+      <input
+        class="checkbox-input"
+        type="checkbox"
+        aria-labelledby="member-rhian"
+        checked
+      />
+    </td>
+  </tr>
+  <tr>
+    <td id="member-owain">Owain Price (the owner, who stays an editor)</td>
+    <td>
+      <input
+        class="checkbox-input"
+        type="checkbox"
+        aria-labelledby="member-owain"
+        checked
+        disabled
+      />
+    </td>
+  </tr>
+</table>
+
+<fieldset data-density="comfortable">
+  <legend>Which teams does this roadmap belong to?</legend>
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="team-digital"
+    name="teams"
+    value="digital"
+  />
+  <label
+    class="label"
+    for="team-digital"
+    >Digital services</label
+  >
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="team-data"
+    name="teams"
+    value="data"
+  />
+  <label
+    class="label"
+    for="team-data"
+    >Data and analytics</label
+  >
+</fieldset>

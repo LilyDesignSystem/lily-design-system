@@ -19,6 +19,86 @@
     class="section prose"
     style="margin: 0 auto; max-width: 64rem;"
 >
+    <article class="recipe" aria-labelledby="alert-error-with-retry">
+        <h2 id="alert-error-with-retry">Alert: a page error with a heading, Retry and a dismiss button</h2>
+        <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: error, status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Alert: a page error with a heading, Retry and a dismiss button markup"><code>&lt;!-- The themes&#x27; shared &quot;Alert layout&quot; section lays out each optional part by its class, never by its element type: the
+     icon (.alert-icon, decorative, so aria-hidden), the heading (.alert-heading), the message (every other child), the
+     actions (.alert-actions) and the dismiss button (.alert-dismiss). The actions sit beside the message, and under it
+     when the alert is narrower than 30rem; leave out any part and it takes no room. Who announces it is the caller&#x27;s
+     choice: role=&quot;alert&quot; for a failure the person must hear now. Dismissing and retrying are the app&#x27;s own code. --&gt;
+&lt;div
+  class=&quot;alert&quot;
+  data-type=&quot;error&quot;
+  role=&quot;alert&quot;
+  aria-live=&quot;assertive&quot;
+  aria-atomic=&quot;true&quot;
+&gt;
+  &lt;svg
+    class=&quot;alert-icon&quot;
+    aria-hidden=&quot;true&quot;
+    focusable=&quot;false&quot;
+    viewBox=&quot;0 0 16 16&quot;
+  &gt;
+    &lt;circle
+      cx=&quot;8&quot;
+      cy=&quot;8&quot;
+      r=&quot;7&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;1.6&quot;
+    /&gt;
+    &lt;path
+      d=&quot;M8 4.5v4M8 11v.5&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;1.6&quot;
+      stroke-linecap=&quot;round&quot;
+    /&gt;
+  &lt;/svg&gt;
+  &lt;h2 class=&quot;alert-heading&quot;&gt;The roadmap could not be saved&lt;/h2&gt;
+  &lt;p&gt;
+    The service is not available at the moment. Try again in a few minutes; your changes are kept on
+    this page.
+  &lt;/p&gt;
+  &lt;div class=&quot;alert-actions&quot;&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Try again
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;alert-dismiss&quot;
+    type=&quot;button&quot;
+    aria-label=&quot;Dismiss this message&quot;
+  &gt;
+    ×
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="alert-inline-message">
+        <h2 id="alert-inline-message">Alert: a short inline message</h2>
+        <p>Uses <a href="/components/alert/">alert</a>. Tags: status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/inline-message.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Alert: a short inline message markup"><code>&lt;!-- A short message beside the thing it is about, such as &quot;Saved&quot; under a form. No heading, actions or dismiss button,
+     so the themes&#x27; &quot;Alert layout&quot; section gives the message the whole width: an omitted part leaves no gap. A polite
+     status, because nothing is wrong and the person need not stop. --&gt;
+&lt;div
+  class=&quot;alert&quot;
+  data-type=&quot;success&quot;
+  role=&quot;status&quot;
+  aria-live=&quot;polite&quot;
+  aria-atomic=&quot;true&quot;
+&gt;
+  &lt;p&gt;Your changes were saved.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="alert-restored-draft">
         <h2 id="alert-restored-draft">Alert: a draft restored from an earlier visit</h2>
         <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: form, draft, status. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html">Source</a>.</p>
@@ -180,6 +260,93 @@ Happy birthday!&lt;/textarea&gt;
     class=&quot;label&quot;
     for=&quot;allergy-latex&quot;
     &gt;Latex&lt;/label
+  &gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="checkbox-input-sizes">
+        <h2 id="checkbox-input-sizes">Checkbox input: standard, compact and comfortable sizes</h2>
+        <p>Uses <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/table/">table</a>. Tags: form, choice, density. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Checkbox input: standard, compact and comfortable sizes markup"><code>&lt;!-- The themes draw the browser&#x27;s own checkbox, so its tick shows when checked, when disabled and checked, and under
+     forced colours. Its size follows the nearest data-density: none for the theme&#x27;s own box (1.125rem in most themes),
+     where the label is part of the target; &quot;compact&quot; for a 24px box in a dense row whose box is the whole target;
+     &quot;comfortable&quot; for a 40px form choice. Under a coarse pointer every box is at least 44px. --&gt;
+&lt;input
+  class=&quot;checkbox-input&quot;
+  type=&quot;checkbox&quot;
+  id=&quot;reminders&quot;
+  name=&quot;reminders&quot;
+  value=&quot;yes&quot;
+/&gt;
+&lt;label
+  class=&quot;label&quot;
+  for=&quot;reminders&quot;
+  &gt;Send me reminders&lt;/label
+&gt;
+
+&lt;table
+  class=&quot;table&quot;
+  data-density=&quot;compact&quot;
+&gt;
+  &lt;caption&gt;
+    Team members
+  &lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope=&quot;col&quot;&gt;Member&lt;/th&gt;
+    &lt;th scope=&quot;col&quot;&gt;Editor&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td id=&quot;member-rhian&quot;&gt;Rhian Evans&lt;/td&gt;
+    &lt;td&gt;
+      &lt;input
+        class=&quot;checkbox-input&quot;
+        type=&quot;checkbox&quot;
+        aria-labelledby=&quot;member-rhian&quot;
+        checked
+      /&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td id=&quot;member-owain&quot;&gt;Owain Price (the owner, who stays an editor)&lt;/td&gt;
+    &lt;td&gt;
+      &lt;input
+        class=&quot;checkbox-input&quot;
+        type=&quot;checkbox&quot;
+        aria-labelledby=&quot;member-owain&quot;
+        checked
+        disabled
+      /&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;fieldset data-density=&quot;comfortable&quot;&gt;
+  &lt;legend&gt;Which teams does this roadmap belong to?&lt;/legend&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;team-digital&quot;
+    name=&quot;teams&quot;
+    value=&quot;digital&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;team-digital&quot;
+    &gt;Digital services&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;team-data&quot;
+    name=&quot;teams&quot;
+    value=&quot;data&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;team-data&quot;
+    &gt;Data and analytics&lt;/label
   &gt;
 &lt;/fieldset&gt;
 </code></pre>

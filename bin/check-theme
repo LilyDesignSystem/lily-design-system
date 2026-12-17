@@ -218,6 +218,8 @@ SHARED_SECTIONS = (
     "Filter builder",
     "Clinical summaries, record lists, decision support and structured forms",
     "Color picker, Markdown editor and Org editor helpers",
+    "Alert layout",
+    "Checkbox sizes",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
