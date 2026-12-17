@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// The five policy and navigation pages linked from every page's footer.
+// The five policy and navigation pages linked from every page's footer (the sixth link, Licenses, is tested in licenses.spec.ts).
 const PAGES = [
     { slug: "accessibility-statement", h1: "Accessibility statement" },
     { slug: "cookie-policy", h1: "Cookie policy" },
@@ -19,7 +19,7 @@ for (const { slug, h1 } of PAGES) {
             await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
             await expect(page.getByRole("main")).toBeVisible();
             const footer = page.getByRole("navigation", { name: "Policies" });
-            await expect(footer.getByRole("link")).toHaveCount(5);
+            await expect(footer.getByRole("link")).toHaveCount(6);
         });
 
         test("has no horizontal scroll at 320px", async ({ page }) => {
@@ -41,7 +41,7 @@ test("the footer policy links appear on an ordinary page and are marked as Engli
         "href",
         "/en-001/privacy-policy/",
     );
-    await expect(footer.locator('a[lang="en"]')).toHaveCount(5);
+    await expect(footer.locator('a[lang="en"]')).toHaveCount(6);
 });
 
 // The policies say the site sets no cookie until a theme is chosen, and then exactly one, `lily-theme`. These tests keep that true:
