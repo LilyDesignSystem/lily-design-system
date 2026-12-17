@@ -4972,7 +4972,7 @@ only when two applications write the same code.
 - [ ] P96-T46 (Svelte and React done 2026-12-17 with `shared/field-control.ts`, set in the browser; left: the other catalogs through `bin/sync-shared-modules`, React Field `describedBy` and `errorPrefix`) Field does not set `aria-describedby` on its input, so examples wire it by hand (user report 2026-12-17).
       Field links its description and error to the control it wraps (and `aria-invalid` with an error), keeping any
       ids the consumer already set; Svelte first, then every catalog; remove the hand wiring from the examples.
-- [ ] P96-T47 An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
+- [x] P96-T47 (done 2026-12-17: `LilyFormControl` for 54 Angular controls, `/angular-forms` example; left: CheckboxGroup, ChatComposer, Dial, Editable, DateRange, QuantityInputDiv, RangeFieldset, the identifier inputs) An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
       `formControlName` and `ngModel` (user report 2026-12-17).
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
       other examples apps, and `e2e/density.spec.ts` in Firefox and WebKit; whether `bin/generate-mobile-tokens` and the
@@ -5022,3 +5022,7 @@ only when two applications write the same code.
       composition from `step-list` and forms.
 - [ ] P96-T57 Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
       index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
+- [ ] P96-T58 Framework form contracts beyond Angular (from P96-T47): check Vue's `v-model` on every value-holding
+      component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
+      `formDisabledCallback`, `formResetCallback`); Blazor `EditForm` with `@bind-Value` and `ValueExpression`
+      (`InputBase<T>`); the Angular controls P96-T47 left out.
