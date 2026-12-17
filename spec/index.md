@@ -58,6 +58,7 @@ coding agents.
 - [label-packs](label-packs/index.md): The 64 per-locale label packs for the data grid, kanban, calendar, Gantt and filter, their loaders (TypeScript, Nunjucks, Blazor) and the checks.
 - [zone-names](zone-names/index.md): The Unicode CLDR time zone names, one pack per label-pack locale (64), their loaders in every catalog, and how the pickers use them.
 - [national-identifiers](national-identifiers/index.md): The 188 national personal identifier components, normalization, validation algorithms.
+- [national-identifiers-research-2026-12](national-identifiers-research-2026-12/index.md): Research of 2026-12-17 into national identifiers not yet covered, especially in Asia and Africa: coverage by region, candidates with sources, a priority order.
 - [headless-identifiers](headless-identifiers/index.md): The 188 national identifier components in their own `-headless-identifiers` package per catalog (2026-11-17): the decisions, the order of work, acceptance criteria.
 - [trusted-publishing](trusted-publishing/index.md): OIDC publishing to npm/NuGet: the adoption position, readiness table, checklist.
 - [free-open-source-funding](free-open-source-funding/index.md): Funding channels (GitHub Sponsors live, Open Collective planned), terms, and the files that must agree.
