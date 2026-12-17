@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="viet-nam-can-cuoc-cong-dan-view"
-  ><span class="screen-reader-span">Citizen Identification Number (CCCD) </span></span
+  ><span class="screen-reader-span">Citizen Identification Number (CCCD)&nbsp;</span></span
 >
 ```
 

@@ -25,7 +25,9 @@ describe("MisrAlRaqmAlQawmiView", () => {
         render(Subject, { props: { label: "National Number" } });
 
         const el = document.querySelector(".misr-al-raqm-al-qawmi-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"National Number"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"National Number"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

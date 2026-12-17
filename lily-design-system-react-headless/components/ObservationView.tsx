@@ -121,7 +121,7 @@ export default function ObservationView({
             data-status={status}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {withheld ? (
                 <span className="observation-view-status">{statusLabel}</span>
             ) : withdrawn ? (

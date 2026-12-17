@@ -36,7 +36,7 @@ describe("QazaqstanZhekeSaikestendiruNomiriView", () => {
             ".qazaqstan-zheke-saikestendiru-nomiri-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Individual Identification Number (IIN)"} `,
+            `${"Individual Identification Number (IIN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

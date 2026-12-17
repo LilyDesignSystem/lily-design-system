@@ -90,7 +90,7 @@ export class ObservationView extends LiveElement {
         if (attr("label")) {
             const hidden = document.createElement("span");
             hidden.className = "screen-reader-span";
-            hidden.textContent = `${attr("label")} `;
+            hidden.textContent = `${attr("label")}\u00a0`;
             span.append(hidden);
         }
         if (withheld) {

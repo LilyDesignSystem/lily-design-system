@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="mauritius-national-identity-card-number-view"
-  ><span class="screen-reader-span">National Identity Card number </span></span
+  ><span class="screen-reader-span">National Identity Card number&nbsp;</span></span
 >
 ```
 

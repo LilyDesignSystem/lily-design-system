@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="eire-individual-health-identifier-view"\n  ><span class="screen-reader-span">IHI </span></span\n>';
+    '<span class="eire-individual-health-identifier-view"\n  ><span class="screen-reader-span">IHI&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Eire Individual Health Identifier View",

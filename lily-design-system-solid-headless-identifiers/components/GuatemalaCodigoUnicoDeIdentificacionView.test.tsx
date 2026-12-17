@@ -42,7 +42,7 @@ describe("GuatemalaCodigoUnicoDeIdentificacionView", () => {
             ".guatemala-codigo-unico-de-identificacion-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Código Único de Identificación (CUI)"} `,
+            `${"Código Único de Identificación (CUI)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

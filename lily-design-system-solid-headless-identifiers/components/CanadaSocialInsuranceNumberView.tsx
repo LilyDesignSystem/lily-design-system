@@ -40,7 +40,7 @@ export default function CanadaSocialInsuranceNumberView(
             class={`canada-social-insurance-number-view ${p.class}`}
             {...restProps}
         >
-            {p.label ? <span class="screen-reader-span">{`${p.label} `}</span> : null}
+            {p.label ? <span class="screen-reader-span">{`${p.label}\u00a0`}</span> : null}
             {p.value}
         </span>
     );

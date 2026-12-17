@@ -1509,9 +1509,9 @@
                     {href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    >{link.label ?? link.href}{#if link.external && labels.opensInNewTab}{" "}<span
+                    >{link.label ?? link.href}{#if link.external && labels.opensInNewTab}<span
                             class="data-grid-visually-hidden"
-                            >{labels.opensInNewTab(link.label ?? link.href)}</span
+                            >&nbsp;{labels.opensInNewTab(link.label ?? link.href)}</span
                         >{/if}</a
                 >
             {:else}

@@ -25,7 +25,7 @@ withDefaults(
         ><span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><span class="medication-view-name"
             ><template v-if="nameSegments?.length"
                 ><template

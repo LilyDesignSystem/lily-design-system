@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="belgique-numero-de-registre-national-view"
-  ><span class="screen-reader-span">National Register Number </span></span
+  ><span class="screen-reader-span">National Register Number&nbsp;</span></span
 >
 ```
 

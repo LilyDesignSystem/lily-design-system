@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-hanguk-jumin-deungnok-beonho-view",
     standalone: true,
-    template: `<span class="hanguk-jumin-deungnok-beonho-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}{{ value() }}</span>`,
+    template: `<span class="hanguk-jumin-deungnok-beonho-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}{{ value() }}</span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HangukJuminDeungnokBeonhoView {

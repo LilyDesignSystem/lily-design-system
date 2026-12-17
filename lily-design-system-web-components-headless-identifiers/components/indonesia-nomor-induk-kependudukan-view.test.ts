@@ -43,7 +43,7 @@ describe("IndonesiaNomorIndukKependudukanView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Nomor Induk Kependudukan (NIK)"} `);
+        ).toBe(`${"Nomor Induk Kependudukan (NIK)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

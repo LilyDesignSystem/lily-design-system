@@ -36,7 +36,7 @@ describe("duration-view", () => {
             label: "Length of stay",
         });
         expect(document.querySelector("time.duration-view").textContent).toBe(
-            "Length of stay 4 days",
+            "Length of stay\u00a04 days",
         );
     });
 });

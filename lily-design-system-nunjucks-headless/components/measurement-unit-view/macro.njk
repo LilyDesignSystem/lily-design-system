@@ -23,5 +23,5 @@
   class="measurement-unit-view{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
->{% if p.label %}<span class="screen-reader-span">{{ p.label }} </span>{% endif %}{% if p.unitLabel %}<abbr title="{{ p.unitLabel }}">{{ p.unit }}</abbr>{% else %}{{ p.unit }}{% endif %}</span>
+>{% if p.label %}<span class="screen-reader-span">{{ p.label }}&nbsp;</span>{% endif %}{% if p.unitLabel %}<abbr title="{{ p.unitLabel }}">{{ p.unit }}</abbr>{% else %}{{ p.unit }}{% endif %}</span>
 {%- endmacro -%}

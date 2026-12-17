@@ -39,7 +39,7 @@ describe("ThemeView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Current theme"} `);
+        ).toBe(`${"Current theme"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 
@@ -85,6 +85,6 @@ describe("ThemeView", () => {
         el.setAttribute("label", "Theme");
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("span.theme-view")).toBe(span);
-        expect(span.textContent).toBe("Theme Dark");
+        expect(span.textContent).toBe("Theme\u00a0Dark");
     });
 });

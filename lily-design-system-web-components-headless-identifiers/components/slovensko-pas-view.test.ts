@@ -36,7 +36,7 @@ describe("SlovenskoPasView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Pas"} `);
+        ).toBe(`${"Pas"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

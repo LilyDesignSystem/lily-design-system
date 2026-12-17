@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="taiwan-guomin-shenfenzheng-tongyi-bianhao-view"
-  ><span class="screen-reader-span">National Identification Card Number </span></span
+  ><span class="screen-reader-span">National Identification Card Number&nbsp;</span></span
 >
 ```
 

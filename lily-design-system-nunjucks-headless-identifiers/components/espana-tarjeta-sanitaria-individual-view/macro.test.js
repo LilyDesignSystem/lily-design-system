@@ -29,7 +29,7 @@ describe("espana-tarjeta-sanitaria-individual-view", () => {
             label: "Tarjeta Sanitaria Individual",
         });
         expect(document.querySelector(".screen-reader-span").textContent).toBe(
-            `${"Tarjeta Sanitaria Individual"} `,
+            `${"Tarjeta Sanitaria Individual"}\u00a0`,
         );
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });

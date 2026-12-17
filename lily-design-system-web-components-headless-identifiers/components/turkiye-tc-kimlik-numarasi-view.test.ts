@@ -40,7 +40,7 @@ describe("TurkiyeTcKimlikNumarasiView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"T.C. Kimlik Numarası"} `);
+        ).toBe(`${"T.C. Kimlik Numarası"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

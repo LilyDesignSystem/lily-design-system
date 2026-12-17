@@ -40,7 +40,7 @@ export default function CymruRhifYGwasanaethIechydGwladolView({
             className={`cymru-rhif-y-gwasanaeth-iechyd-gwladol-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

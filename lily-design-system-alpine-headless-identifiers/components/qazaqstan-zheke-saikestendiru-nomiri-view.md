@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="qazaqstan-zheke-saikestendiru-nomiri-view"
-  ><span class="screen-reader-span">Individual Identification Number (IIN) </span></span
+  ><span class="screen-reader-span">Individual Identification Number (IIN)&nbsp;</span></span
 >
 ```
 

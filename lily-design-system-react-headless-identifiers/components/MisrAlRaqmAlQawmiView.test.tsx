@@ -36,7 +36,7 @@ describe("MisrAlRaqmAlQawmiView", () => {
 
         const el = document.querySelector(".misr-al-raqm-al-qawmi-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Number (الرقم القومي)"} `,
+            `${"National Number (الرقم القومي)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

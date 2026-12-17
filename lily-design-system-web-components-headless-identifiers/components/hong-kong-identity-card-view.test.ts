@@ -40,7 +40,7 @@ describe("HongKongIdentityCardView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Hong Kong Identity Card Number"} `);
+        ).toBe(`${"Hong Kong Identity Card Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

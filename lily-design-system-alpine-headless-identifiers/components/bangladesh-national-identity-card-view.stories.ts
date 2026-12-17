@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="bangladesh-national-identity-card-view"\n  ><span class="screen-reader-span">National ID (NID) number </span></span\n>';
+    '<span class="bangladesh-national-identity-card-view"\n  ><span class="screen-reader-span">National ID (NID) number&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Bangladesh National Identity Card View",

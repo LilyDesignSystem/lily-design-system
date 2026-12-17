@@ -47,7 +47,7 @@ describe("Citation", () => {
         const el = document.querySelector("lily-citation")!;
         el.setAttribute("label", "Cited from");
         const cite = el.querySelector("cite")!;
-        expect(cite.textContent).toBe("Cited from Smith 2020");
+        expect(cite.textContent).toBe("Cited from\u00a0Smith 2020");
         expect(cite.querySelectorAll(".screen-reader-span").length).toBe(1);
         el.removeAttribute("label");
         expect(cite.textContent).toBe("Smith 2020");

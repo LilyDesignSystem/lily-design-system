@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="slovensko-rodne-cislo-view"
-  ><span class="screen-reader-span">Slovak Personal Number </span></span
+  ><span class="screen-reader-span">Slovak Personal Number&nbsp;</span></span
 >
 ```
 

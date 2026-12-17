@@ -40,7 +40,7 @@ describe("RomaniaCodNumericPersonalView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cod Numeric Personal (CNP)"} `);
+        ).toBe(`${"Cod Numeric Personal (CNP)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

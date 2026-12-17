@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="pilipinas-philhealth-identification-number-view"
-  ><span class="screen-reader-span">PhilHealth Identification Number (PIN) </span></span
+  ><span class="screen-reader-span">PhilHealth Identification Number (PIN)&nbsp;</span></span
 >
 ```
 

@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="misr-al-raqm-al-qawmi-view"
-  ><span class="screen-reader-span">الرقم القومي (Al-Raqm Al-Qawmi) </span></span
+  ><span class="screen-reader-span">الرقم القومي (Al-Raqm Al-Qawmi)&nbsp;</span></span
 >
 ```
 

@@ -10,7 +10,9 @@ A read-only display of Lithuania's Pasas.
 The markup to copy, as the package ships it.
 
 ```html
-<span class="lietuva-pasas-view"><span class="screen-reader-span">Lithuanian Passport </span></span>
+<span class="lietuva-pasas-view"
+  ><span class="screen-reader-span">Lithuanian Passport&nbsp;</span></span
+>
 ```
 
 ## Keyboard

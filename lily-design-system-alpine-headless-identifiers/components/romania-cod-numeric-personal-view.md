@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="romania-cod-numeric-personal-view"
-  ><span class="screen-reader-span">Personal Numerical Code </span></span
+  ><span class="screen-reader-span">Personal Numerical Code&nbsp;</span></span
 >
 ```
 

@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="deutschland-krankenversichertennummer-view"
-  ><span class="screen-reader-span">Health Insurance Number </span></span
+  ><span class="screen-reader-span">Health Insurance Number&nbsp;</span></span
 >
 ```
 

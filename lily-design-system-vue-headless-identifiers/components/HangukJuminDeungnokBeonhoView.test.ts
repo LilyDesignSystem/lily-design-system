@@ -26,7 +26,7 @@ describe("HangukJuminDeungnokBeonhoView", () => {
 
         const el = document.querySelector(".hanguk-jumin-deungnok-beonho-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Hanguk Jumin Deungnok Beonho"} `,
+            `${"Hanguk Jumin Deungnok Beonho"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

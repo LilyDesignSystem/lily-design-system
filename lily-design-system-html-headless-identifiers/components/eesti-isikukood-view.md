@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="eesti-isikukood-view"
-  ><span class="screen-reader-span">Personal Identification Code </span></span
+  ><span class="screen-reader-span">Personal Identification Code&nbsp;</span></span
 >
 ```
 

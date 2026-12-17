@@ -48,7 +48,7 @@ describe("SingaporeNationalRegistrationIdentityCardView", () => {
             ".singapore-national-registration-identity-card-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"} `,
+            `${"National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

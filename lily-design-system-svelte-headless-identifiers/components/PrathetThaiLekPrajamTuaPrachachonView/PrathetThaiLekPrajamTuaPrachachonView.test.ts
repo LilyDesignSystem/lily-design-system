@@ -36,7 +36,7 @@ describe("PrathetThaiLekPrajamTuaPrachachonView", () => {
             ".prathet-thai-lek-prajam-tua-prachachon-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)"} `,
+            `${"เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

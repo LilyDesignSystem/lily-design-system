@@ -31,6 +31,6 @@
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
   <span class="red-amber-green-view-indicator" aria-hidden="true"></span>
-  {%- if params.text %}<span class="red-amber-green-view-text">{% if params.label %}<span class="screen-reader-span">{{ params.label }} </span>{% endif %}{{ params.text }}</span>{% endif %}
+  {%- if params.text %}<span class="red-amber-green-view-text">{% if params.label %}<span class="screen-reader-span">{{ params.label }}&nbsp;</span>{% endif %}{{ params.text }}</span>{% endif %}
 </span>
 {%- endmacro -%}

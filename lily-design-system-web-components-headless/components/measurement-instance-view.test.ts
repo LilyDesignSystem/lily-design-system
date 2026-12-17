@@ -56,7 +56,7 @@ describe("MeasurementInstanceView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Patient weight"} `);
+        ).toBe(`${"Patient weight"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 
@@ -105,6 +105,6 @@ describe("MeasurementInstanceView", () => {
         el.setAttribute("label", "Weight");
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("span.measurement-instance-view")).toBe(span);
-        expect(span.textContent).toBe("Weight 6 kg");
+        expect(span.textContent).toBe("Weight\u00a06 kg");
     });
 });

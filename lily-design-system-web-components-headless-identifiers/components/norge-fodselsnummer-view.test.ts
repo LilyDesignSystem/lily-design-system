@@ -40,7 +40,7 @@ describe("NorgeFodselsnummerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Fødselsnummer"} `);
+        ).toBe(`${"Fødselsnummer"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="nederland-identiteitskaart-nummer-view"
-  ><span class="screen-reader-span">Dutch National Identity Card Number </span></span
+  ><span class="screen-reader-span">Dutch National Identity Card Number&nbsp;</span></span
 >
 ```
 

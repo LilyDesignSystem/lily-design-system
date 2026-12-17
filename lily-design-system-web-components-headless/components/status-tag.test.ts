@@ -57,7 +57,7 @@ describe("StatusTag", () => {
         const root = host.querySelector("span")!;
         expect(root.hasAttribute("aria-label")).toBe(false);
         expect(root.querySelector(".screen-reader-span")!.textContent).toBe(
-            "Task status: completed ",
+            "Task status: completed\u00a0",
         );
     });
 
@@ -82,6 +82,6 @@ describe("StatusTag", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("span.status-tag")).toBe(span);
         expect(span.getAttribute("data-type")).toBe("success");
-        expect(span.textContent).toBe("Now Pending");
+        expect(span.textContent).toBe("Now\u00a0Pending");
     });
 });

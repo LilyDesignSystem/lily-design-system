@@ -36,7 +36,7 @@ describe("ItyopyaFaydaIdentificationNumberView", () => {
             ".ityopya-fayda-identification-number-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Fayda Identification Number (FIN)"} `,
+            `${"Fayda Identification Number (FIN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

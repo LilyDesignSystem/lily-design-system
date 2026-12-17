@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="osterreich-sozialversicherungsnummer-view"\n  ><span class="screen-reader-span">Sozialversicherungsnummer (SVNR) </span></span\n>';
+    '<span class="osterreich-sozialversicherungsnummer-view"\n  ><span class="screen-reader-span">Sozialversicherungsnummer (SVNR)&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Osterreich Sozialversicherungsnummer View",

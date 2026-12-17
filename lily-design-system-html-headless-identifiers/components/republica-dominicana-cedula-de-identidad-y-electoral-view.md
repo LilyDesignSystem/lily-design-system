@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="republica-dominicana-cedula-de-identidad-y-electoral-view"
-  ><span class="screen-reader-span">Cédula de Identidad y Electoral </span></span
+  ><span class="screen-reader-span">Cédula de Identidad y Electoral&nbsp;</span></span
 >
 ```
 

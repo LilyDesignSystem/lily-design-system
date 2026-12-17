@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="alba-community-health-index-view"
-  ><span class="screen-reader-span">Community Health Index </span></span
+  ><span class="screen-reader-span">Community Health Index&nbsp;</span></span
 >
 ```
 

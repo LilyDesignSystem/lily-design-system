@@ -40,7 +40,7 @@ describe("LietuvaAsmensKodasView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Asmens kodas"} `);
+        ).toBe(`${"Asmens kodas"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

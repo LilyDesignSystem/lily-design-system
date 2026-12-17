@@ -10,7 +10,9 @@ A read-only display of Czech Republic's Cestovní pas.
 The markup to copy, as the package ships it.
 
 ```html
-<span class="cesko-cestovni-pas-view"><span class="screen-reader-span">Czech Passport </span></span>
+<span class="cesko-cestovni-pas-view"
+  ><span class="screen-reader-span">Czech Passport&nbsp;</span></span
+>
 ```
 
 ## Keyboard

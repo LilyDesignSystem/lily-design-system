@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="tuaisceart-eireann-health-and-care-number-view"
-  ><span class="screen-reader-span">H&amp;C Number </span></span
+  ><span class="screen-reader-span">H&amp;C Number&nbsp;</span></span
 >
 ```
 

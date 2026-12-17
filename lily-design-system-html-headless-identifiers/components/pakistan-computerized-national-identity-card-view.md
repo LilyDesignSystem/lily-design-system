@@ -17,7 +17,9 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="pakistan-computerized-national-identity-card-view"
-  ><span class="screen-reader-span">Computerized National Identity Card Number (CNIC) </span></span
+  ><span class="screen-reader-span"
+    >Computerized National Identity Card Number (CNIC)&nbsp;</span
+  ></span
 >
 ```
 

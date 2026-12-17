@@ -26,7 +26,7 @@ describe("MalaysiaKadPengenalanView", () => {
 
         const el = document.querySelector(".malaysia-kad-pengenalan-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"MyKad Number (NRIC)"} `,
+            `${"MyKad Number (NRIC)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

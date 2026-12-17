@@ -52,7 +52,7 @@ describe("MeasurementUnitView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Pounds"} `);
+        ).toBe(`${"Pounds"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

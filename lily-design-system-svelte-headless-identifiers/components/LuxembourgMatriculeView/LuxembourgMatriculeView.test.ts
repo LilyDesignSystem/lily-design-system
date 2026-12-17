@@ -30,7 +30,7 @@ describe("LuxembourgMatriculeView", () => {
 
         const el = document.querySelector(".luxembourg-matricule-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Numéro d'Identification Nationale (Matricule)"} `,
+            `${"Numéro d'Identification Nationale (Matricule)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

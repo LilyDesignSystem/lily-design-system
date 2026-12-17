@@ -40,7 +40,7 @@ describe("BharatAadhaarView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Aadhaar (आधार)"} `);
+        ).toBe(`${"Aadhaar (आधार)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

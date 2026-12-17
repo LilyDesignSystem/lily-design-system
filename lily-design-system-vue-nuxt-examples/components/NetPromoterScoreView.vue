@@ -62,7 +62,7 @@ withDefaults(
         ><span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         >{{ value }}</span
     >
 </template>

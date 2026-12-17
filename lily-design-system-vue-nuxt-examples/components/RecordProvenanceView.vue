@@ -58,7 +58,7 @@ if (props.sync)
         ><span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><template v-if="attestationLabel"
             ><span class="record-provenance-view-attestation">{{ attestationLabel }}</span
             >{{ " " }}</template

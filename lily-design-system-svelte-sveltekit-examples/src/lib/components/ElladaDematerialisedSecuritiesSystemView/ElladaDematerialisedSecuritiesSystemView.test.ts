@@ -36,7 +36,7 @@ describe("ElladaDematerialisedSecuritiesSystemView", () => {
             ".ellada-dematerialised-securities-system-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Dematerialised Securities System"} `,
+            `${"Dematerialised Securities System"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

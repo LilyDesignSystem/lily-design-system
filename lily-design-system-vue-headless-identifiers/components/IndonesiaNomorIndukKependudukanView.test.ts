@@ -36,7 +36,7 @@ describe("IndonesiaNomorIndukKependudukanView", () => {
             ".indonesia-nomor-induk-kependudukan-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Population Identification Number"} `,
+            `${"Population Identification Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

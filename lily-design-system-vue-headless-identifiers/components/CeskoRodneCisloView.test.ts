@@ -26,7 +26,7 @@ describe("CeskoRodneCisloView", () => {
 
         const el = document.querySelector(".cesko-rodne-cislo-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Czech Personal Number"} `,
+            `${"Czech Personal Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

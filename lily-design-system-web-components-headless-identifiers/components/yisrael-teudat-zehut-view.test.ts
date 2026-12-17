@@ -40,7 +40,7 @@ describe("YisraelTeudatZehutView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Teudat Zehut (תעודת זהות)"} `);
+        ).toBe(`${"Teudat Zehut (תעודת זהות)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

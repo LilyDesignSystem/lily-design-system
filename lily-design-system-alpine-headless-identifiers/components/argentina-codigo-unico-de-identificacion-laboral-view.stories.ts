@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="argentina-codigo-unico-de-identificacion-laboral-view"\n  ><span class="screen-reader-span">Código Único de Identificación Laboral (CUIL) </span></span\n>';
+    '<span class="argentina-codigo-unico-de-identificacion-laboral-view"\n  ><span class="screen-reader-span">Código Único de Identificación Laboral (CUIL)&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Argentina Codigo Unico De Identificacion Laboral View",

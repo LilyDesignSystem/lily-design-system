@@ -29,6 +29,6 @@ describe("StatusTag", () => {
         expect(el.hasAttribute("role")).toBe(false);
         expect(el.hasAttribute("aria-label")).toBe(false);
         expect(el.getAttribute("data-type")).toBe("error");
-        expect(el.querySelector(".screen-reader-span").textContent).toBe("Status: ");
+        expect(el.querySelector(".screen-reader-span").textContent).toBe("Status:\u00a0");
     });
 });

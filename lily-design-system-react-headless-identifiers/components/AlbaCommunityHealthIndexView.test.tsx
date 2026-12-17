@@ -36,7 +36,7 @@ describe("AlbaCommunityHealthIndexView", () => {
 
         const el = document.querySelector(".alba-community-health-index-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Community Health Index"} `,
+            `${"Community Health Index"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

@@ -43,7 +43,7 @@ describe("NigeriaNationalIdentificationNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National Identification Number (NIN)"} `);
+        ).toBe(`${"National Identification Number (NIN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

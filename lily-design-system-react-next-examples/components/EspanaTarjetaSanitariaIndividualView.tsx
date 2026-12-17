@@ -26,7 +26,7 @@ export default function EspanaTarjetaSanitariaIndividualView({
             className={`espana-tarjeta-sanitaria-individual-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

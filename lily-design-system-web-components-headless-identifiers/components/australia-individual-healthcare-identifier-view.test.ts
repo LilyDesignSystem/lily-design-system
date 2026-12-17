@@ -43,7 +43,7 @@ describe("AustraliaIndividualHealthcareIdentifierView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Individual Healthcare Identifier"} `);
+        ).toBe(`${"Individual Healthcare Identifier"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -43,7 +43,7 @@ describe("ArgentinaCodigoUnicoDeIdentificacionLaboralView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Código Único de Identificación Laboral (CUIL)"} `);
+        ).toBe(`${"Código Único de Identificación Laboral (CUIL)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

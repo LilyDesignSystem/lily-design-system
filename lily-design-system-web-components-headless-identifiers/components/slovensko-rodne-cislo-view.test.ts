@@ -40,7 +40,7 @@ describe("SlovenskoRodneCisloView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Rodné číslo (RČ)"} `);
+        ).toBe(`${"Rodné číslo (RČ)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -44,7 +44,7 @@ describe("united-states-social-security-number-view", () => {
             value: "123456789",
             label: "SSN",
         });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"SSN"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"SSN"}\u00a0`);
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

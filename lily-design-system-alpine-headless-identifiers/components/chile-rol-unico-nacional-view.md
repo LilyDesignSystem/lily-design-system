@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="chile-rol-unico-nacional-view"
-  ><span class="screen-reader-span">Rol Único Nacional (RUN) </span></span
+  ><span class="screen-reader-span">Rol Único Nacional (RUN)&nbsp;</span></span
 >
 ```
 

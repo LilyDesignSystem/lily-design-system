@@ -42,7 +42,7 @@ describe("IndonesiaNomorIndukKependudukanView", () => {
             ".indonesia-nomor-induk-kependudukan-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Nomor Induk Kependudukan (NIK)"} `,
+            `${"Nomor Induk Kependudukan (NIK)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

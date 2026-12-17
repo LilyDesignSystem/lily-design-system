@@ -43,7 +43,9 @@ describe("GhanaCardPersonalIdentificationNumberView", () => {
         const el = document.querySelector(
             ".ghana-card-personal-identification-number-view",
         ) as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Ghana Card PIN"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"Ghana Card PIN"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

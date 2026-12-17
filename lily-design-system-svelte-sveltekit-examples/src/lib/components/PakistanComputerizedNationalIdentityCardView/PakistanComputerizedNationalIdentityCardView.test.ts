@@ -44,7 +44,7 @@ describe("PakistanComputerizedNationalIdentityCardView", () => {
             ".pakistan-computerized-national-identity-card-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Computerized National Identity Card Number (CNIC)"} `,
+            `${"Computerized National Identity Card Number (CNIC)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

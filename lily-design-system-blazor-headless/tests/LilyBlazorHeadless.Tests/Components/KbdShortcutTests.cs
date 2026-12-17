@@ -62,7 +62,7 @@ public class KbdShortcutTests : TestContext
     {
         var labelled = Render(new[] { "Ctrl", "K" }, p => p.Add(x => x.Label, "Control K"));
         Assert.Null(labelled.Find(".kbd-shortcut").GetAttribute("aria-label"));
-        Assert.Equal("Control K ", labelled.Find(".screen-reader-span").TextContent);
+        Assert.Equal("Control K\u00a0", labelled.Find(".screen-reader-span").TextContent);
         Assert.Equal("true", labelled.Find(".kbd-shortcut-key").GetAttribute("aria-hidden"));
         var plain = Render(new[] { "Ctrl", "K" });
         Assert.Empty(plain.FindAll(".screen-reader-span"));

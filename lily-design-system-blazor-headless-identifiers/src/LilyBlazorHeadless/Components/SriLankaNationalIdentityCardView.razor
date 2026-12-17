@@ -5,7 +5,7 @@
     a read-only display of Sri Lanka's National Identity Card (NIC) number
 *@
 
-<span class="@($"sri-lanka-national-identity-card-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"sri-lanka-national-identity-card-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@ChildContent</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

@@ -25,7 +25,9 @@ describe("SlovenskoPasView", () => {
         render(Subject, { props: { label: "Slovak Passport" } });
 
         const el = document.querySelector(".slovensko-pas-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Slovak Passport"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"Slovak Passport"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

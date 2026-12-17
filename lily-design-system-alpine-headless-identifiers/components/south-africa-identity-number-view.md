@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="south-africa-identity-number-view"
-  ><span class="screen-reader-span">South African Identity Number </span></span
+  ><span class="screen-reader-span">South African Identity Number&nbsp;</span></span
 >
 ```
 

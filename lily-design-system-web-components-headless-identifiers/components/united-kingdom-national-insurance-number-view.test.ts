@@ -43,7 +43,7 @@ describe("UnitedKingdomNationalInsuranceNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National Insurance number"} `);
+        ).toBe(`${"National Insurance number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

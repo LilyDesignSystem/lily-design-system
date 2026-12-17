@@ -40,7 +40,7 @@ describe("AlImaratRaqmAlHuwiyahView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Emirates ID number"} `);
+        ).toBe(`${"Emirates ID number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

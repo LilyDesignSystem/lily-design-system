@@ -12,8 +12,8 @@ The markup to copy, as the package ships it.
 ```html
 <span class="ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view"
   ><span class="screen-reader-span"
-    >Реєстраційний номер облікової картки платника податків (РНОКПП)
-  </span></span
+    >Реєстраційний номер облікової картки платника податків (РНОКПП)&nbsp;</span
+  ></span
 >
 ```
 

@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="hong-kong-identity-card-view"
-  ><span class="screen-reader-span">Hong Kong Identity Card Number </span></span
+  ><span class="screen-reader-span">Hong Kong Identity Card Number&nbsp;</span></span
 >
 ```
 

@@ -26,7 +26,7 @@ describe("RomaniaCodNumericPersonalView", () => {
 
         const el = document.querySelector(".romania-cod-numeric-personal-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Personal Numerical Code"} `,
+            `${"Personal Numerical Code"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

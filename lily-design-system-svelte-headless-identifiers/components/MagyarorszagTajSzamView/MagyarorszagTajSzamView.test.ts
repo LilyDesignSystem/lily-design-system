@@ -30,7 +30,7 @@ describe("MagyarorszagTajSzamView", () => {
 
         const el = document.querySelector(".magyarorszag-taj-szam-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Társadalombiztosítási Azonosító Jel (TAJ)"} `,
+            `${"Társadalombiztosítási Azonosító Jel (TAJ)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

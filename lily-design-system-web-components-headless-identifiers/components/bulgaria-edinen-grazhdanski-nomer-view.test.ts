@@ -43,7 +43,7 @@ describe("BulgariaEdinenGrazhdanskiNomerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Edinen Grazhdanski Nomer"} `);
+        ).toBe(`${"Edinen Grazhdanski Nomer"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -43,7 +43,7 @@ describe("CanadaSocialInsuranceNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Social Insurance Number (SIN)"} `);
+        ).toBe(`${"Social Insurance Number (SIN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

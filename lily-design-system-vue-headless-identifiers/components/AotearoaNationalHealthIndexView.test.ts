@@ -30,7 +30,7 @@ describe("AotearoaNationalHealthIndexView", () => {
 
         const el = document.querySelector(".aotearoa-national-health-index-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Aotearoa National Health Index"} `,
+            `${"Aotearoa National Health Index"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

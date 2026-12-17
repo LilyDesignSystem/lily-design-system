@@ -5,7 +5,7 @@
     a read-only display of Scotland's Community Health Index (CHI)
 *@
 
-<span class="@($"alba-community-health-index-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"alba-community-health-index-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@ChildContent</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

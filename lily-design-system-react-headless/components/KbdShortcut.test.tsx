@@ -59,7 +59,7 @@ describe("KbdShortcut", () => {
         );
         const labelled = root(a.container);
         expect(labelled.getAttribute("aria-label")).toBeNull();
-        expect(labelled.querySelector(".screen-reader-span")?.textContent).toBe("Control K ");
+        expect(labelled.querySelector(".screen-reader-span")?.textContent).toBe("Control K\u00a0");
         for (const key of labelled.querySelectorAll(".kbd-shortcut-key")) {
             expect(key.getAttribute("aria-hidden")).toBe("true");
         }

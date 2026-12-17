@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="ghana-card-personal-identification-number-view"
-  ><span class="screen-reader-span">Ghana Card PIN </span></span
+  ><span class="screen-reader-span">Ghana Card PIN&nbsp;</span></span
 >
 ```
 

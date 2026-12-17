@@ -22,7 +22,7 @@
   class="medication-view{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
->{% if p.label %}<span class="screen-reader-span">{{ p.label }} </span>{% endif %}<span class="medication-view-name">
+>{% if p.label %}<span class="screen-reader-span">{{ p.label }}&nbsp;</span>{% endif %}<span class="medication-view-name">
 {%- if p.nameSegments and p.nameSegments.length -%}
 {%- for segment in p.nameSegments -%}
 {%- if segment.tallMan %}<span class="medication-view-tall-man">{{ segment.text }}</span>{% else %}{{ segment.text }}{% endif -%}

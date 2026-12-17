@@ -36,7 +36,7 @@ describe("DanmarkPersonnummerView", () => {
 
         const el = document.querySelector(".danmark-personnummer-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Personal Identity Code"} `,
+            `${"Personal Identity Code"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

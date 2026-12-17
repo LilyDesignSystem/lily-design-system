@@ -40,7 +40,7 @@ describe("VietNamCanCuocCongDanView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Citizen Identification Number (CCCD)"} `);
+        ).toBe(`${"Citizen Identification Number (CCCD)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

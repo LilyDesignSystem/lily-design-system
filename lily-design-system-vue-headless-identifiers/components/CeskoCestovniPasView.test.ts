@@ -25,7 +25,9 @@ describe("CeskoCestovniPasView", () => {
         render(Subject, { props: { label: "Czech Passport" } });
 
         const el = document.querySelector(".cesko-cestovni-pas-view") as HTMLElement;
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Czech Passport"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
+            `${"Czech Passport"}\u00a0`,
+        );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 });

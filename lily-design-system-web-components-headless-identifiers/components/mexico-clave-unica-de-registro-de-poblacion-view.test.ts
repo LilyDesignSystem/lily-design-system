@@ -43,7 +43,7 @@ describe("MexicoClaveUnicaDeRegistroDePoblacionView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Clave Única de Registro de Población (CURP)"} `);
+        ).toBe(`${"Clave Única de Registro de Población (CURP)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

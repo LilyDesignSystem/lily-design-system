@@ -5,7 +5,7 @@
     a read-only display of Liechtenstein's Liechtenstein Passport Number
 *@
 
-<span class="@($"liechtenstein-passport-number-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label} ")</span>}@ChildContent</span>
+<span class="@($"liechtenstein-passport-number-view {CssClass}".Trim())" @attributes="AdditionalAttributes">@if (!string.IsNullOrEmpty(Label)) {<span class="screen-reader-span">@($"{Label}\u00a0")</span>}@ChildContent</span>
 
 @code {
     [Parameter] public string? Label { get; set; }

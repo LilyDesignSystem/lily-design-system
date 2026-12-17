@@ -53,7 +53,7 @@ export default function MedicationView(props: MedicationViewProps) {
             class={`medication-view ${p.class}`}
             {...restProps}
         >
-            {p.label ? <span class="screen-reader-span">{`${p.label} `}</span> : null}
+            {p.label ? <span class="screen-reader-span">{`${p.label}\u00a0`}</span> : null}
             <span class="medication-view-name">
                 {p.nameSegments?.length
                     ? p.nameSegments.map((segment, i) =>

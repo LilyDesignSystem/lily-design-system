@@ -41,7 +41,7 @@ public class DurationViewTests : TestContext
 
     [Fact]
     public void Names_the_value_with_hidden_text_when_a_label_is_given() =>
-        Assert.Equal("Length of stay 4 days", Make("4 days", "P4D", "Length of stay").Find("time.duration-view").TextContent);
+        Assert.Equal("Length of stay\u00a04 days", Make("4 days", "P4D", "Length of stay").Find("time.duration-view").TextContent);
 
     [Fact]
     public void CssClass_and_attributes_pass_through()

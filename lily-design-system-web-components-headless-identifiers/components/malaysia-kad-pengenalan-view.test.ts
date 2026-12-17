@@ -40,7 +40,7 @@ describe("MalaysiaKadPengenalanView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"MyKad Number (NRIC)"} `);
+        ).toBe(`${"MyKad Number (NRIC)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

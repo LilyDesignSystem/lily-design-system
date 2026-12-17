@@ -25,7 +25,7 @@ describe("SouthAfricaIdentityNumberView", () => {
         fixture.componentRef.setInput("label", "Hello");
         fixture.detectChanges();
         const el = fixture.nativeElement.querySelector("span.south-africa-identity-number-view");
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Hello"} `);
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe(`${"Hello"}\u00a0`);
         expect(el.hasAttribute("aria-label")).toBe(false);
     });
 

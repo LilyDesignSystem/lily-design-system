@@ -40,7 +40,7 @@ describe("MagyarorszagTajSzamView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Társadalombiztosítási Azonosító Jel (TAJ)"} `);
+        ).toBe(`${"Társadalombiztosítási Azonosító Jel (TAJ)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

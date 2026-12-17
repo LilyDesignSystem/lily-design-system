@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="malta-national-identification-number-view"
-  ><span class="screen-reader-span">Malta National Identification Number </span></span
+  ><span class="screen-reader-span">Malta National Identification Number&nbsp;</span></span
 >
 ```
 

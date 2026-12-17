@@ -40,7 +40,7 @@ describe("MisrAlRaqmAlQawmiView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"الرقم القومي (National Number)"} `);
+        ).toBe(`${"الرقم القومي (National Number)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

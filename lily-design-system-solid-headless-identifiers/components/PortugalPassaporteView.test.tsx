@@ -36,7 +36,7 @@ describe("PortugalPassaporteView", () => {
 
         const el = document.querySelector(".portugal-passaporte-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Portuguese Passport"} `,
+            `${"Portuguese Passport"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

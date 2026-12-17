@@ -13,7 +13,7 @@ The markup to copy, as the package ships it.
 <span
   class="age-view"
   data-duration="P23D"
-  ><span class="screen-reader-span">Age </span>3 weeks 2 days</span
+  ><span class="screen-reader-span">Age&nbsp;</span>3 weeks 2 days</span
 >
 ```
 

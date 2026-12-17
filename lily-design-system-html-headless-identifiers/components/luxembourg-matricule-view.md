@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="luxembourg-matricule-view"
-  ><span class="screen-reader-span">Numéro d'Identification Nationale (Matricule) </span></span
+  ><span class="screen-reader-span">Numéro d'Identification Nationale (Matricule)&nbsp;</span></span
 >
 ```
 

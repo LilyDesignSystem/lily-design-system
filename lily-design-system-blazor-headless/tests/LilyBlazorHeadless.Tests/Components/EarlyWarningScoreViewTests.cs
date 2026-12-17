@@ -34,7 +34,7 @@ public class EarlyWarningScoreViewTests : TestContext
     public void A_label_is_read_before_the_score_but_not_shown()
     {
         var cut = RenderComponent<EarlyWarningScoreView>(p => p.Add(x => x.Score, "3").Add(x => x.Label, "Early warning score"));
-        Assert.Equal("Early warning score ", cut.Find(".screen-reader-span").TextContent);
-        Assert.Equal("Early warning score 3", cut.Find(".early-warning-score-view").TextContent);
+        Assert.Equal("Early warning score\u00a0", cut.Find(".screen-reader-span").TextContent);
+        Assert.Equal("Early warning score\u00a03", cut.Find(".early-warning-score-view").TextContent);
     }
 }

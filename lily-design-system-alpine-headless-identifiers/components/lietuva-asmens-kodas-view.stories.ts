@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="lietuva-asmens-kodas-view"\n  ><span class="screen-reader-span">Personal Code </span></span\n>';
+    '<span class="lietuva-asmens-kodas-view"\n  ><span class="screen-reader-span">Personal Code&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Lietuva Asmens Kodas View",

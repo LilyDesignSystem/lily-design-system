@@ -40,7 +40,7 @@ describe("IranKodEMelliView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National Code (Kod-e Melli)"} `);
+        ).toBe(`${"National Code (Kod-e Melli)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

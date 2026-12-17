@@ -40,7 +40,7 @@ export default function RepublicaDominicanaCedulaDeIdentidadYElectoralView({
             className={`republica-dominicana-cedula-de-identidad-y-electoral-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

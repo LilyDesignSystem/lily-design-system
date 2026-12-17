@@ -43,7 +43,7 @@ describe("MaltaNationalIdentificationNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National Identification Number"} `);
+        ).toBe(`${"National Identification Number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="nihon-kojin-bango-view"
-  ><span class="screen-reader-span">Individual Number / My Number (マイナンバー) </span></span
+  ><span class="screen-reader-span">Individual Number / My Number (マイナンバー)&nbsp;</span></span
 >
 ```
 

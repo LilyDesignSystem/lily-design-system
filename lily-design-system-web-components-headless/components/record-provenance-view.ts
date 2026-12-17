@@ -36,7 +36,7 @@ export class RecordProvenanceView extends LiveElement {
         for (const name of ["attestation", "sync", "source"])
             setOrRemove(span, `data-${name}`, attr(name));
         span.replaceChildren();
-        if (attr("label")) span.append(part("screen-reader-span", `${attr("label")} `));
+        if (attr("label")) span.append(part("screen-reader-span", `${attr("label")}\u00a0`));
         const add = (tag: "span" | "time", name: string, text: string, datetime = "") => {
             if (!text) return;
             const el = document.createElement(tag);

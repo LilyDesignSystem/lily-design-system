@@ -53,7 +53,7 @@ export default function StatusTag({
             data-type={type}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {children}
         </span>
     );

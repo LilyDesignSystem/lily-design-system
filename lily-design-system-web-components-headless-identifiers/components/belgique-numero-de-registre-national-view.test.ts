@@ -43,7 +43,7 @@ describe("BelgiqueNumeroDeRegistreNationalView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Numéro de Registre National"} `);
+        ).toBe(`${"Numéro de Registre National"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

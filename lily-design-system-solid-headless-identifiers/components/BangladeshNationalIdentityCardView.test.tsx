@@ -36,7 +36,7 @@ describe("BangladeshNationalIdentityCardView", () => {
 
         const el = document.querySelector(".bangladesh-national-identity-card-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"National ID (NID) number"} `,
+            `${"National ID (NID) number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

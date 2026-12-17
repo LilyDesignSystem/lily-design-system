@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="slovenija-emso-view"
-  ><span class="screen-reader-span">Unique Master Citizen Number </span></span
+  ><span class="screen-reader-span">Unique Master Citizen Number&nbsp;</span></span
 >
 ```
 

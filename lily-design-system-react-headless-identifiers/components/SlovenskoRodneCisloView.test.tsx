@@ -36,7 +36,7 @@ describe("SlovenskoRodneCisloView", () => {
 
         const el = document.querySelector(".slovensko-rodne-cislo-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Slovak Personal Number"} `,
+            `${"Slovak Personal Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

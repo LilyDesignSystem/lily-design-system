@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="peru-documento-nacional-de-identidad-view"
-  ><span class="screen-reader-span">Documento Nacional de Identidad (DNI) </span></span
+  ><span class="screen-reader-span">Documento Nacional de Identidad (DNI)&nbsp;</span></span
 >
 ```
 

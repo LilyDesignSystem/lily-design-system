@@ -43,7 +43,7 @@ describe("PortugalNumeroDeIdentificacaoFiscalView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Número de Identificação Fiscal (NIF)"} `);
+        ).toBe(`${"Número de Identificação Fiscal (NIF)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -43,7 +43,7 @@ describe("BangladeshNationalIdentityCardView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"National ID (NID) number"} `);
+        ).toBe(`${"National ID (NID) number"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

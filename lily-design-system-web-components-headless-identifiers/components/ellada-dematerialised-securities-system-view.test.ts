@@ -43,7 +43,7 @@ describe("ElladaDematerialisedSecuritiesSystemView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Dematerialised Securities System"} `);
+        ).toBe(`${"Dematerialised Securities System"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

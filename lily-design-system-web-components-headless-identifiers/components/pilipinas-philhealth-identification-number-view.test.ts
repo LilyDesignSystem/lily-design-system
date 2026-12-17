@@ -43,7 +43,7 @@ describe("PilipinasPhilhealthIdentificationNumberView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"PhilHealth Identification Number (PIN)"} `);
+        ).toBe(`${"PhilHealth Identification Number (PIN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

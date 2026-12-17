@@ -73,7 +73,7 @@ export default function RecordProvenanceView({
             data-source={source}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {attestationLabel ? (
                 <>
                     <span className="record-provenance-view-attestation">

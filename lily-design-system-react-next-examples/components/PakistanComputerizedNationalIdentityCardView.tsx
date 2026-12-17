@@ -40,7 +40,7 @@ export default function PakistanComputerizedNationalIdentityCardView({
             className={`pakistan-computerized-national-identity-card-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

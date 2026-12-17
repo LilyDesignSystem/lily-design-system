@@ -40,7 +40,7 @@ describe("NetPromoterScoreView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"NPS Score"} `);
+        ).toBe(`${"NPS Score"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 
@@ -113,6 +113,6 @@ describe("NetPromoterScoreView", () => {
         el.setAttribute("label", "Score");
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(el.querySelector("span.net-promoter-score-view")).toBe(span);
-        expect(span.textContent).toBe("Score 9");
+        expect(span.textContent).toBe("Score\u00a09");
     });
 });

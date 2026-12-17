@@ -43,7 +43,7 @@ describe("QazaqstanZhekeSaikestendiruNomiriView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Individual Identification Number (IIN)"} `);
+        ).toBe(`${"Individual Identification Number (IIN)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -383,7 +383,7 @@
                                             var text = link.Label ?? link.Href;
                                             @if (href is not null)
                                             {
-                                                <a class="data-grid-link" href="@href" target="@(link.External ? "_blank" : null)" rel="@(link.External ? "noopener noreferrer" : null)">@text@if (link.External && Labels.OpensInNewTab is not null){@(" ")<span class="data-grid-visually-hidden">@Labels.OpensInNewTab(text)</span>}</a>
+                                                <a class="data-grid-link" href="@href" target="@(link.External ? "_blank" : null)" rel="@(link.External ? "noopener noreferrer" : null)">@text@if (link.External && Labels.OpensInNewTab is not null){<span class="data-grid-visually-hidden">@("\u00a0")@Labels.OpensInNewTab(text)</span>}</a>
                                             }
                                             else
                                             {

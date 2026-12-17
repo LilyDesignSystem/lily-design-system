@@ -31,6 +31,6 @@ describe("ReviewDate", () => {
         const el = fixture.nativeElement.querySelector("time");
         expect(el.getAttribute("datetime")).toBe("2026-10-06");
         expect(el.hasAttribute("aria-label")).toBe(false);
-        expect(el.querySelector(".screen-reader-span")?.textContent).toBe("Last reviewed ");
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe("Last reviewed\u00a0");
     });
 });

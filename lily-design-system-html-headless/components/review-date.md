@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 <time
   class="review-date"
   datetime="2026-10-06"
-  ><span class="screen-reader-span">Last reviewed </span>6 October 2026</time
+  ><span class="screen-reader-span">Last reviewed&nbsp;</span>6 October 2026</time
 >
 ```
 

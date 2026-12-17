@@ -30,7 +30,7 @@ describe("ZhongguoJuminShenfenzhengHaomaView", () => {
 
         const el = document.querySelector(".zhongguo-jumin-shenfenzheng-haoma-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)"} `,
+            `${"居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

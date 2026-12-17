@@ -40,7 +40,7 @@ describe("SuomiHenkilotunnusView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Henkilötunnus (HETU)"} `);
+        ).toBe(`${"Henkilötunnus (HETU)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

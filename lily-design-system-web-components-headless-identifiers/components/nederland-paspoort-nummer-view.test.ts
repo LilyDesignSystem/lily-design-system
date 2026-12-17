@@ -40,7 +40,7 @@ describe("NederlandPaspoortNummerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Paspoort Nummer"} `);
+        ).toBe(`${"Paspoort Nummer"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

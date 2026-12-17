@@ -36,7 +36,7 @@ describe("PolskaPeselView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"PESEL"} `);
+        ).toBe(`${"PESEL"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

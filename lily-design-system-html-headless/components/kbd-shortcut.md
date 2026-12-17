@@ -9,7 +9,7 @@ A keyboard shortcut made of several keys, such as Ctrl + K.
 
 ```html
 <kbd class="kbd-shortcut"
-  ><span class="screen-reader-span">Control K </span
+  ><span class="screen-reader-span">Control K&nbsp;</span
   ><kbd
     class="kbd-shortcut-key"
     aria-hidden="true"
@@ -34,7 +34,7 @@ element: its keys or its `label` would read as one long chord. Each alternative 
 
 ```html
 <kbd class="kbd-shortcut"
-  ><span class="screen-reader-span">Control Y </span
+  ><span class="screen-reader-span">Control Y&nbsp;</span
   ><kbd
     class="kbd-shortcut-key"
     aria-hidden="true"
@@ -51,7 +51,7 @@ element: its keys or its `label` would read as one long chord. Each alternative 
 >
 or
 <kbd class="kbd-shortcut"
-  ><span class="screen-reader-span">Control Shift Z </span
+  ><span class="screen-reader-span">Control Shift Z&nbsp;</span
   ><kbd
     class="kbd-shortcut-key"
     aria-hidden="true"
@@ -82,7 +82,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <kbd class="kbd-shortcut"
-  ><span class="screen-reader-span">Control K </span
+  ><span class="screen-reader-span">Control K&nbsp;</span
   ><kbd
     class="kbd-shortcut-key"
     aria-hidden="true"

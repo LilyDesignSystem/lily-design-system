@@ -43,7 +43,7 @@ describe("BrasilCartaoNacionalDeSaudeView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Cartão Nacional de Saúde (CNS)"} `);
+        ).toBe(`${"Cartão Nacional de Saúde (CNS)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

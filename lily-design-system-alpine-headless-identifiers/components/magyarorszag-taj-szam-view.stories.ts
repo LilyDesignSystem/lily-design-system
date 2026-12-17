@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="magyarorszag-taj-szam-view"\n  ><span class="screen-reader-span">Társadalombiztosítási Azonosító Jel (TAJ) </span></span\n>';
+    '<span class="magyarorszag-taj-szam-view"\n  ><span class="screen-reader-span">Társadalombiztosítási Azonosító Jel (TAJ)&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Magyarorszag Taj Szam View",

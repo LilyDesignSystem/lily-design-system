@@ -36,7 +36,7 @@ describe("CostaRicaCedulaDeIdentidadView", () => {
 
         const el = document.querySelector(".costa-rica-cedula-de-identidad-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Cédula de Identidad"} `,
+            `${"Cédula de Identidad"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

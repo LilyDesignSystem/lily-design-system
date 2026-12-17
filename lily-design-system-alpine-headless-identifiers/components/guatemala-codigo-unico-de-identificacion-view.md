@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="guatemala-codigo-unico-de-identificacion-view"
-  ><span class="screen-reader-span">Código Único de Identificación (CUI) </span></span
+  ><span class="screen-reader-span">Código Único de Identificación (CUI)&nbsp;</span></span
 >
 ```
 

@@ -45,7 +45,7 @@ describe("OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Personal identification number (JShShIR / PINFL)"} `);
+        ).toBe(`${"Personal identification number (JShShIR / PINFL)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

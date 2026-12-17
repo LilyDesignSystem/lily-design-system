@@ -8,7 +8,7 @@ import { warnMissingProp } from "./dev-warning";
 @Component({
     selector: "lily-early-warning-score-view",
     standalone: true,
-    template: `<span class="early-warning-score-view {{ className() }}" [attr.data-band]="band() || null">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}@if (system()) {<span class="early-warning-score-view-system">{{ system() }}</span>{{ " " }}}<span class="early-warning-score-view-score">{{ score() }}</span>@if (bandLabel()) {{{ " " }}<span class="early-warning-score-view-band">{{ bandLabel() }}</span>}@if (escalation()) {{{ " " }}<span class="early-warning-score-view-escalation">{{ escalation() }}</span>}</span>`,
+    template: `<span class="early-warning-score-view {{ className() }}" [attr.data-band]="band() || null">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}@if (system()) {<span class="early-warning-score-view-system">{{ system() }}</span>{{ " " }}}<span class="early-warning-score-view-score">{{ score() }}</span>@if (bandLabel()) {{{ " " }}<span class="early-warning-score-view-band">{{ bandLabel() }}</span>}@if (escalation()) {{{ " " }}<span class="early-warning-score-view-escalation">{{ escalation() }}</span>}</span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EarlyWarningScoreView implements OnInit {

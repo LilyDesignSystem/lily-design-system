@@ -38,7 +38,7 @@ describe("AustraliaIndividualHealthcareIdentifierView", () => {
             ".australia-individual-healthcare-identifier-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Individual Healthcare Identifier"} `,
+            `${"Individual Healthcare Identifier"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

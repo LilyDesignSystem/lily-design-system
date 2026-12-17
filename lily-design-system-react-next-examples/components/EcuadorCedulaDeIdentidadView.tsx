@@ -40,7 +40,7 @@ export default function EcuadorCedulaDeIdentidadView({
             className={`ecuador-cedula-de-identidad-view ${className}`}
             {...restProps}
         >
-            {label ? <span className="screen-reader-span">{`${label} `}</span> : null}
+            {label ? <span className="screen-reader-span">{`${label}\u00a0`}</span> : null}
             {value}
         </span>
     );

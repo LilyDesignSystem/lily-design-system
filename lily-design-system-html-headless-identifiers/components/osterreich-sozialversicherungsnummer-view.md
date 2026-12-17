@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="osterreich-sozialversicherungsnummer-view"
-  ><span class="screen-reader-span">Sozialversicherungsnummer (SVNR) </span></span
+  ><span class="screen-reader-span">Sozialversicherungsnummer (SVNR)&nbsp;</span></span
 >
 ```
 

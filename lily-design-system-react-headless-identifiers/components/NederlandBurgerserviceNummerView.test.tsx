@@ -36,7 +36,7 @@ describe("NederlandBurgerserviceNummerView", () => {
 
         const el = document.querySelector(".nederland-burgerservice-nummer-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Citizen Service Number"} `,
+            `${"Citizen Service Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

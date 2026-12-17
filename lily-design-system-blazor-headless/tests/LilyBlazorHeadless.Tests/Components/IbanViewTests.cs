@@ -39,7 +39,7 @@ public class IbanViewTests : TestContext
     public void Value_is_the_text_and_children_win()
     {
         var cut = RenderComponent<IbanView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
-        Assert.Equal("Score 42", cut.Find(".iban-view").TextContent);
+        Assert.Equal("Score\u00a042", cut.Find(".iban-view").TextContent);
         Assert.Equal("Mine", RenderComponent<IbanView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".iban-view").TextContent);
     }
 }

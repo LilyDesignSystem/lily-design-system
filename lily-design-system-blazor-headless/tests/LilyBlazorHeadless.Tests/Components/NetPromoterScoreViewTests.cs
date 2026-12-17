@@ -40,7 +40,7 @@ public class NetPromoterScoreViewTests : TestContext
     public void Value_is_the_text_and_children_win()
     {
         var cut = RenderComponent<NetPromoterScoreView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
-        Assert.Equal("Score 42", cut.Find(".net-promoter-score-view").TextContent);
+        Assert.Equal("Score\u00a042", cut.Find(".net-promoter-score-view").TextContent);
         Assert.Equal("Mine", RenderComponent<NetPromoterScoreView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".net-promoter-score-view").TextContent);
     }
 }

@@ -32,7 +32,7 @@ describe("PolskaNumerIdentyfikacjiPodatkowejView", () => {
             ".polska-numer-identyfikacji-podatkowej-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Tax Identification Number"} `,
+            `${"Tax Identification Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

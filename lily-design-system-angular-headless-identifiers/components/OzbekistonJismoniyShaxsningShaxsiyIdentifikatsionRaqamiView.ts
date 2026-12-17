@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view",
     standalone: true,
-    template: `<span class="ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + " " }}</span>}{{ value() }}</span>`,
+    template: `<span class="ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view {{ className() }}">@if (label()) {<span class="screen-reader-span">{{ label() + "\u00a0" }}</span>}{{ value() }}</span>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiView {

@@ -40,7 +40,7 @@ describe("HangukJuminDeungnokBeonhoView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Resident Registration Number (주민등록번호)"} `);
+        ).toBe(`${"Resident Registration Number (주민등록번호)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

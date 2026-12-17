@@ -43,7 +43,7 @@ describe("CymruRhifYGwasanaethIechydGwladolView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Rhif y Gwasanaeth Iechyd Gwladol"} `);
+        ).toBe(`${"Rhif y Gwasanaeth Iechyd Gwladol"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

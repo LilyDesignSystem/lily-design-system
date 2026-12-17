@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="bulgaria-edinen-grazhdanski-nomer-view"
-  ><span class="screen-reader-span">Uniform Civil Number </span></span
+  ><span class="screen-reader-span">Uniform Civil Number&nbsp;</span></span
 >
 ```
 

@@ -16,7 +16,7 @@ describe("sverige-personnummer-view", () => {
 
     it("sets aria-label from the label param", () => {
         const { document } = render("sverige-personnummer-view", { value: "v", label: "lbl" });
-        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"lbl"} `);
+        expect(document.querySelector(".screen-reader-span").textContent).toBe(`${"lbl"}\u00a0`);
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });
 

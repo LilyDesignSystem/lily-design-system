@@ -36,7 +36,7 @@ describe("MaltaPassportNumberView", () => {
 
         const el = document.querySelector(".malta-passport-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Malta Passport Number"} `,
+            `${"Malta Passport Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

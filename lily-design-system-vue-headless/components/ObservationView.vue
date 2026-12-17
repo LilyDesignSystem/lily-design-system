@@ -107,7 +107,7 @@ const withheld = computed(
         ><span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><span
             v-if="withheld"
             class="observation-view-status"

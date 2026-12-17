@@ -45,7 +45,7 @@ export default function EarlyWarningScoreView(props: EarlyWarningScoreViewProps)
             data-band={attr(p.band)}
             {...restProps}
         >
-            {p.label ? <span class="screen-reader-span">{`${p.label} `}</span> : null}
+            {p.label ? <span class="screen-reader-span">{`${p.label}\u00a0`}</span> : null}
             {p.system ? (
                 <>
                     <span class="early-warning-score-view-system">{p.system}</span>{" "}

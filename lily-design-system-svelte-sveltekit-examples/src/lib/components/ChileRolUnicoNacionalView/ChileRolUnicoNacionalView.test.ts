@@ -26,7 +26,7 @@ describe("ChileRolUnicoNacionalView", () => {
 
         const el = document.querySelector(".chile-rol-unico-nacional-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Rol Único Nacional (RUN)"} `,
+            `${"Rol Único Nacional (RUN)"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

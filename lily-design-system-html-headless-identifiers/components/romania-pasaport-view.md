@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="romania-pasaport-view"
-  ><span class="screen-reader-span">Romanian Passport </span></span
+  ><span class="screen-reader-span">Romanian Passport&nbsp;</span></span
 >
 ```
 

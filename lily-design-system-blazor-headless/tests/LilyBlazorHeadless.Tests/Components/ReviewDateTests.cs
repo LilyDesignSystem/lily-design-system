@@ -45,8 +45,8 @@ public class ReviewDateTests : TestContext
         var root = cut.Find("time.review-date");
         Assert.Equal("2026-10-06", root.GetAttribute("datetime"));
         Assert.Null(root.GetAttribute("aria-label"));
-        Assert.Equal("Last reviewed ", root.QuerySelector(".screen-reader-span")!.TextContent);
-        Assert.Equal("Last reviewed 6 October 2026", root.TextContent);
+        Assert.Equal("Last reviewed\u00a0", root.QuerySelector(".screen-reader-span")!.TextContent);
+        Assert.Equal("Last reviewed\u00a06 October 2026", root.TextContent);
     }
 
     [Fact]

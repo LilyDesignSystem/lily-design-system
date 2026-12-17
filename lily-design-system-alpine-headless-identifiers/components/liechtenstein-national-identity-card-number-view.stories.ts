@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="liechtenstein-national-identity-card-number-view"\n  ><span class="screen-reader-span">Liechtenstein National Identity Card Number </span></span\n>';
+    '<span class="liechtenstein-national-identity-card-number-view"\n  ><span class="screen-reader-span">Liechtenstein National Identity Card Number&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Liechtenstein National Identity Card Number View",

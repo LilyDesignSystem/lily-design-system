@@ -40,7 +40,7 @@ describe("RedAmberGreenView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Project status"} `);
+        ).toBe(`${"Project status"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 
 const html =
-    '<span class="italia-codice-fiscale-view"\n  ><span class="screen-reader-span">Italian Fiscal Code </span></span\n>';
+    '<span class="italia-codice-fiscale-view"\n  ><span class="screen-reader-span">Italian Fiscal Code&nbsp;</span></span\n>';
 
 const meta = {
     title: "Headless/Italia Codice Fiscale View",

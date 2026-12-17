@@ -43,7 +43,7 @@ describe("GuatemalaCodigoUnicoDeIdentificacionView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Código Único de Identificación (CUI)"} `);
+        ).toBe(`${"Código Único de Identificación (CUI)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -32,7 +32,7 @@ withDefaults(
         <span
             v-if="label"
             class="screen-reader-span"
-            >{{ `${label} ` }}</span
+            >{{ `${label}\u00a0` }}</span
         ><template
             v-for="(key, i) in keys"
             :key="i"

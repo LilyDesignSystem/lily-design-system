@@ -46,7 +46,7 @@ describe("france-numero-d-identification-au-repertoire-view", () => {
             label: "Numéro INSEE",
         });
         expect(document.querySelector(".screen-reader-span").textContent).toBe(
-            `${"Numéro INSEE"} `,
+            `${"Numéro INSEE"}\u00a0`,
         );
         expect(document.querySelector("span").hasAttribute("aria-label")).toBe(false);
     });

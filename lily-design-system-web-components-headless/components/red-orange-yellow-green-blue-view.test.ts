@@ -40,7 +40,7 @@ describe("RedOrangeYellowGreenBlueView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Risk level"} `);
+        ).toBe(`${"Risk level"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

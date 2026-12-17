@@ -19,7 +19,7 @@ public class MauritiusNationalIdentityCardNumberViewTests : TestContext
     {
         var cut = RenderComponent<MauritiusNationalIdentityCardNumberView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".mauritius-national-identity-card-number-view");
-        Assert.Equal("Label" + " ", root.QuerySelector(".screen-reader-span")!.TextContent);
+        Assert.Equal("Label" + "\u00a0", root.QuerySelector(".screen-reader-span")!.TextContent);
         Assert.False(root.HasAttribute("aria-label"));
     }
 
@@ -30,7 +30,7 @@ public class MauritiusNationalIdentityCardNumberViewTests : TestContext
             .Add(x => x.Label, "Label")
             .AddChildContent("123456789"));
         var root = cut.Find(".mauritius-national-identity-card-number-view");
-        Assert.Equal("Label" + " " + "123456789", root.TextContent);
+        Assert.Equal("Label" + "\u00a0" + "123456789", root.TextContent);
     }
 
     [Fact]

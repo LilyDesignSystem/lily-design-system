@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="turkiye-tc-kimlik-numarasi-view"
-  ><span class="screen-reader-span">T.C. Kimlik Numarası </span></span
+  ><span class="screen-reader-span">T.C. Kimlik Numarası&nbsp;</span></span
 >
 ```
 

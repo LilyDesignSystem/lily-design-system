@@ -26,7 +26,7 @@ describe("IdentifierView", () => {
         const host = document.querySelector("lily-sample-identifier-view") as SampleView;
         const span = host.querySelector(":scope > span") as HTMLSpanElement;
         expect(span.className).toBe("sample-identifier-view wide");
-        expect(span.querySelector(".screen-reader-span")?.textContent).toBe("Number ");
+        expect(span.querySelector(".screen-reader-span")?.textContent).toBe("Number\u00a0");
         expect(shown(host)).toBe("123 456");
         expect(span.getAttribute("data-x")).toBe("1");
         expect(span.hasAttribute("value")).toBe(false);

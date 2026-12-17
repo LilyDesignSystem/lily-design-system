@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="italia-codice-fiscale-view"
-  ><span class="screen-reader-span">Italian Fiscal Code </span></span
+  ><span class="screen-reader-span">Italian Fiscal Code&nbsp;</span></span
 >
 ```
 

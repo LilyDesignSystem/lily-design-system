@@ -871,7 +871,7 @@ export class DataGridAttrs {
           @let link = linkIn(ctx.value);
           @if (link) {
             @if (hrefOf(link.href); as href) {
-              <a class="data-grid-link" [href]="href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label ?? link.href }}@if (link.external && labels().opensInNewTab; as newTab) {{{ ' ' }}<span class="data-grid-visually-hidden">{{ newTab(link.label ?? link.href) }}</span>}</a>
+              <a class="data-grid-link" [href]="href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label ?? link.href }}@if (link.external && labels().opensInNewTab; as newTab) {<span class="data-grid-visually-hidden">&nbsp;{{ newTab(link.label ?? link.href) }}</span>}</a>
             } @else {
               <!-- An address with an unsafe scheme is shown as text, never as a link. -->
               <span class="data-grid-link data-grid-link-unsafe">{{ link.label ?? link.href }}</span>

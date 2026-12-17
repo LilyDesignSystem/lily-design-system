@@ -13,7 +13,7 @@ The markup to copy, as the package ships it.
 <time
   class="duration-view"
   datetime="P3DT4H"
-  ><span class="screen-reader-span">Length of stay </span>3 days 4 hours</time
+  ><span class="screen-reader-span">Length of stay&nbsp;</span>3 days 4 hours</time
 >
 ```
 

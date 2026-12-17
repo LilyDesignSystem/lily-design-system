@@ -43,7 +43,7 @@ describe("PeruDocumentoNacionalDeIdentidadView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Documento Nacional de Identidad (DNI)"} `);
+        ).toBe(`${"Documento Nacional de Identidad (DNI)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

@@ -26,7 +26,7 @@ describe("SouthAfricaIdentityNumberView", () => {
 
         const el = document.querySelector(".south-africa-identity-number-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"South Africa Identity Number"} `,
+            `${"South Africa Identity Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

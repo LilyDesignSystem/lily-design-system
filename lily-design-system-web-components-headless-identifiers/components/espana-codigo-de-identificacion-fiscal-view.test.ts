@@ -43,7 +43,7 @@ describe("EspanaCodigoDeIdentificacionFiscalView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Código de Identificación Fiscal"} `);
+        ).toBe(`${"Código de Identificación Fiscal"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

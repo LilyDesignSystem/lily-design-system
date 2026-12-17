@@ -26,7 +26,7 @@ describe("LietuvaPasasView", () => {
 
         const el = document.querySelector(".lietuva-pasas-view") as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Lithuanian Passport"} `,
+            `${"Lithuanian Passport"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

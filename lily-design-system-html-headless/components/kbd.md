@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <kbd class="kbd">
-  <span class="screen-reader-span">Example </span
+  <span class="screen-reader-span">Example&nbsp;</span
   ><span
     class="kbd-text"
     aria-hidden="true"

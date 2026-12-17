@@ -30,7 +30,8 @@ export class AgeView extends LiveElement {
         span.className = rootClassName(this, "age-view");
         setOrRemove(span, "data-duration", this.#duration);
         span.replaceChildren();
-        if (this.text("label")) span.append(part("screen-reader-span", `${this.text("label")} `));
+        if (this.text("label"))
+            span.append(part("screen-reader-span", `${this.text("label")}\u00a0`));
         span.append(this.#value ?? "");
         if (existing) return;
         passThroughAttributes(this, span, HANDLED);

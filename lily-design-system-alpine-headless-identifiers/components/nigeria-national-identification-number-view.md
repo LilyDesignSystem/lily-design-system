@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="nigeria-national-identification-number-view"
-  ><span class="screen-reader-span">National Identification Number (NIN) </span></span
+  ><span class="screen-reader-span">National Identification Number (NIN)&nbsp;</span></span
 >
 ```
 

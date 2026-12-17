@@ -32,7 +32,7 @@ describe("EspanaCodigoDeIdentificacionFiscalView", () => {
             ".espana-codigo-de-identificacion-fiscal-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Tax Identification Code"} `,
+            `${"Tax Identification Code"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

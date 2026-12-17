@@ -40,7 +40,7 @@ describe("SlovenijaEmsoView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Enotna Matična Številka Občana (EMŠO)"} `);
+        ).toBe(`${"Enotna Matična Številka Občana (EMŠO)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

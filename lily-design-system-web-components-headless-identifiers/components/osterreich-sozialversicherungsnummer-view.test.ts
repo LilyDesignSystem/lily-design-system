@@ -43,7 +43,7 @@ describe("OsterreichSozialversicherungsnummerView", () => {
                         ?.querySelector(".screen-reader-span")?.textContent ?? "",
                     "",
                 ),
-        ).toBe(`${"Sozialversicherungsnummer (SVNR)"} `);
+        ).toBe(`${"Sozialversicherungsnummer (SVNR)"}\u00a0`);
         expect(host.querySelector("span")!.hasAttribute("aria-label")).toBe(false);
     });
 

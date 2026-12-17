@@ -36,7 +36,7 @@ describe("HrvatskaOsobniIdentifikacijskiBrojView", () => {
             ".hrvatska-osobni-identifikacijski-broj-view",
         ) as HTMLElement;
         expect(el.querySelector(".screen-reader-span")?.textContent).toBe(
-            `${"Personal Identification Number"} `,
+            `${"Personal Identification Number"}\u00a0`,
         );
         expect(el.hasAttribute("aria-label")).toBe(false);
     });

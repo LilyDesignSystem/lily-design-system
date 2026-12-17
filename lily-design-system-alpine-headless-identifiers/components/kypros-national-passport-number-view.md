@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="kypros-national-passport-number-view"
-  ><span class="screen-reader-span">National Passport Number </span></span
+  ><span class="screen-reader-span">National Passport Number&nbsp;</span></span
 >
 ```
 

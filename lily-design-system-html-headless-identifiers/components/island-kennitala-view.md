@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="island-kennitala-view"
-  ><span class="screen-reader-span">Personal Identity Code </span></span
+  ><span class="screen-reader-span">Personal Identity Code&nbsp;</span></span
 >
 ```
 

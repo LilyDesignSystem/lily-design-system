@@ -11,7 +11,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="iran-kod-e-melli-view"
-  ><span class="screen-reader-span">National Code (Kod-e Melli) </span></span
+  ><span class="screen-reader-span">National Code (Kod-e Melli)&nbsp;</span></span
 >
 ```
 

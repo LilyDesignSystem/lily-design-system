@@ -45,7 +45,8 @@ export class StatusTag extends LiveElement {
             moveChildrenInto(this, span);
         }
         span.querySelector(":scope > .screen-reader-span")?.remove();
-        if (this.text("label")) span.prepend(part("screen-reader-span", `${this.text("label")} `));
+        if (this.text("label"))
+            span.prepend(part("screen-reader-span", `${this.text("label")}\u00a0`));
         if (!existing) this.appendChild(span);
     }
 }
