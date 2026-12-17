@@ -23,10 +23,11 @@ const RUNNERS = [
     ["React", "lily-design-system-react-headless", "components/clinical-transitions.test.tsx", "rerender with new props"],
     ["Vue", "lily-design-system-vue-headless", "components/clinical-transitions.test.ts", "reactive props and slot"],
     ["Solid", "lily-design-system-solid-headless", "components/clinical-transitions.test.tsx", "a signal holding the props"],
+    ["Angular", "lily-design-system-angular-headless", "components/clinical-transitions.spec.ts", "setInput, or a host's signal"],
     ["Web Components", "lily-design-system-web-components-headless", "clinical-transitions.test.ts", "attributes set and removed"],
 ];
 // Runtimes with these components whose runner is still to come.
-const NOT_YET = "Angular, Blazor, Alpine.js, the Nunjucks client script, Swift and Kotlin";
+const NOT_YET = "Blazor, Alpine.js, the Nunjucks client script, Swift and Kotlin";
 
 const words = (value) => {
     if (typeof value !== "string") return JSON.stringify(value);

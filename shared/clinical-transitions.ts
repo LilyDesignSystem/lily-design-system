@@ -314,7 +314,7 @@ export function act(root: Element, step: Step): void {
         select.dispatchEvent(new Event("input", { bubbles: true }));
         select.dispatchEvent(new Event("change", { bubbles: true }));
     } else {
-        const label = String(step.props.dismissLabel ?? "");
+        const label = String(step.props["dismissLabel"] ?? "");
         const button = [...root.querySelectorAll("button")].find(
             (b) => (b.textContent ?? "").trim() === label,
         );
