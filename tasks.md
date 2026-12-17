@@ -4920,6 +4920,5 @@ only when two applications write the same code.
       AGENTS/components.md for the PageHeader, StickyFooter and AppShell compositions; the same pages and tests in the other
       examples apps (React, Swift and Kotlin first).
 - [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17): `data-target-size="minimum"` (24px, WCAG 2.5.8) and
-      `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`; `data-density` becomes `normal`, `more-dense` and
-      `less-dense` (after CSS `prefers-contrast: more | less`); `touch` and `compact` stay as deprecated aliases until 1.0,
+      `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`; `data-density` takes five values, densest to roomiest, `most`, `more`, `normal`, `less` and `least` (after CSS `prefers-contrast: more | less`); `touch` and `compact` stay as deprecated aliases until 1.0,
       and the unreleased `comfortable` is renamed with no alias. Supersedes the naming question in P96-T32.
