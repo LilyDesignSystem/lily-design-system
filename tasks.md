@@ -4966,3 +4966,11 @@ only when two applications write the same code.
       never-the-default rule in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor; drafts of the three step
       names in the 63 other label packs (then remove them from `AWAITING_DRAFTS`); reconcile staff density's 0.875rem
       `small` text (P96-T6), set by the author, with the rule that the author never sets text below 1rem.
+- [ ] P96-T45 SwitchButton and Combobox send no form value, so examples add a hidden input (user report 2026-12-17). Give
+      each a `name` (and `value` where it applies) so the chosen value is submitted with the form and reset by a form
+      reset, Svelte first, then every catalog; remove the hidden-input workarounds from the examples.
+- [ ] P96-T46 Field does not set `aria-describedby` on its input, so examples wire it by hand (user report 2026-12-17).
+      Field links its description and error to the control it wraps (and `aria-invalid` with an error), keeping any
+      ids the consumer already set; Svelte first, then every catalog; remove the hand wiring from the examples.
+- [ ] P96-T47 An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
+      `formControlName` and `ngModel` (user report 2026-12-17).
