@@ -454,6 +454,18 @@ element travels. All three durations are `0s` under `prefers-reduced-motion: red
 that reads them is instant for those users. DTCG `duration` is not in Lily's strict 2025.10 subset, so the tokens live in the
 theme CSS until it is. See [lessons/smashing-magazine-design-systems](../lessons/smashing-magazine-design-systems/index.md).
 
+### Component motion (2026-12-17, tasks.md P96-T7)
+
+A shared "Component motion" section builds one duration per kind of component transition on the scale:
+`--lily-duration-disclosure` and `--lily-duration-dialog` (the base step) and `--lily-duration-loading` (0.8s, one spinner
+turn; a skeleton's shimmer is 1.75 turns). An opened `<dialog>` and a `<details>` panel (`::details-content`) fade in, opacity
+only; closing is immediate. Under `prefers-reduced-motion: reduce` and `data-motion="reduce"` all three are `0s`, and a fade
+already running is cancelled with `transition-property: none`, because a running transition keeps the duration it started
+with: the element lands on its final state at once, never an invisible dialog, a half-shown panel or a travelling spinner.
+`bin/check-theme` rule 29 keeps both halves; `lily-design-system-svelte-headless/browser-tests/staff-density-motion-themed.browser.ts`
+tests every theme in Chromium, Firefox and WebKit, including a preference changed mid-fade. The Roadmaps editor's own
+section-to-section move keeps its own geometry and timing; that is the app's.
+
 ## Acceptance criteria
 
 - [x] No headless component contains a hardcoded hex / named colour / RGB / HSL literal.

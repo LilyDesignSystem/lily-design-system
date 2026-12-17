@@ -61,6 +61,11 @@ value as the fallback (2.5rem and 0.5rem 1rem in most themes), so a page, a form
 buttons; `bin/check-theme` rule 27 keeps them. Keep `--lily-button-min-height` at 2.75rem or more under a coarse pointer
 (WCAG 2.5.5).
 
+Staff density (tasks.md P96-T6): inside `data-density="compact"` the themes' shared "Staff density" section sets these
+variables to a 2.5rem (40px) standard button, and a button that itself carries `data-density="compact"` is a 2rem (32px)
+compact action, so the two sit side by side in a header or a bar of pending changes. Only the variables are set, so the
+44px floor still applies under a coarse pointer. Recipe: `recipes/button/staff-density.html`.
+
 | Variable                       | Fallback               |
 | ------------------------------ | ---------------------- |
 | `--lily-button-min-height`     | the theme's min-height |

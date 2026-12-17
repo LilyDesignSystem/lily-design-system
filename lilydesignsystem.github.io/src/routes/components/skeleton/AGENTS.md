@@ -32,6 +32,13 @@
 - `children`: slot (default: `undefined`) -- optional placeholder content (e.g., skeleton line shapes)
 - `...restProps`: unknown -- additional attributes spread onto the `<div>`
 
+## Styles
+
+The headless component ships no CSS. Motion (tasks.md P96-T7): the themes' shimmer takes 1.75 times
+`--lily-duration-loading` (1.4s), the duration shared with `loading` and `progress-spinner`; it is 0s under
+`prefers-reduced-motion: reduce` and `data-motion="reduce"`, so the placeholder stays still. Remove the skeleton when
+the content arrives; the theme leaves nothing behind.
+
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="skeleton"

@@ -7239,3 +7239,170 @@
         block-size: 2.5rem;
     }
 }
+
+/* ============================================================================
+ * Staff density — shared verbatim by all themes (tasks.md P96-T6).
+ *
+ * Staff applications edit several fields on one page, so they opt into a denser
+ * type scale and smaller actions: data-density="compact" on <html>, on an editor
+ * or on any region. Public pages carry no data-density and keep every size the
+ * theme gives them. The scale is DHCW's mobile scale at every width (the Roadmaps
+ * ADR-010), as relative sizes with paired, unitless line heights, so it follows
+ * the viewer's text size (rem) and a Welsh line that wraps keeps its leading:
+ *
+ *   body             1rem on 1.5       (16 on 24)
+ *   largest heading  2rem on 1.1875    (32 on 38), given to h1
+ *   small            0.875rem on 20/14 (14 on 20), given to small
+ *
+ * Heading level is independent of visual size: h1 takes the largest size by
+ * default, and any element (an h2 that is the largest on its page, a dialog
+ * title) can take a role with
+ * font-size: var(--lily-staff-font-size-heading) and
+ * line-height: var(--lily-staff-line-height-heading).
+ *
+ * Actions: a standard button in the scope is 2.5rem (40px); a button that itself
+ * carries data-density="compact" is a compact action, 2rem (32px), so the two
+ * can sit side by side in a header or a bar of pending changes. Only the
+ * button's own variables (--lily-button-*, rule 27) are set, never its size, so
+ * under a coarse pointer, or inside data-density="touch", the 44px floor of the
+ * "Coarse pointer targets" section still applies. A data-density of any other
+ * value inside the scope ends it there, as for the other densities; text it
+ * inherits stays the scope's size.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-staff-font-size-body: 1rem;
+    --lily-staff-line-height-body: 1.5;
+    --lily-staff-font-size-heading: 2rem;
+    --lily-staff-line-height-heading: 1.1875;
+    --lily-staff-font-size-small: 0.875rem;
+    --lily-staff-line-height-small: calc(20 / 14);
+    --lily-staff-action-block-size: 2.5rem;
+    --lily-staff-compact-action-block-size: 2rem;
+}
+
+@scope ([data-density="compact"]) to ([data-density]:not([data-density="compact"])) {
+    :where(:scope:not(button, .button)) {
+        --lily-button-min-height: var(--lily-staff-action-block-size);
+        --lily-button-padding-block: 0.375rem;
+        --lily-button-font-size: var(--lily-staff-font-size-body);
+        font-size: var(--lily-staff-font-size-body);
+        line-height: var(--lily-staff-line-height-body);
+    }
+
+    :where(p, li, dt, dd, th, td, caption, figcaption, label, legend, blockquote) {
+        font-size: var(--lily-staff-font-size-body);
+        line-height: var(--lily-staff-line-height-body);
+    }
+
+    :where(h1) {
+        font-size: var(--lily-staff-font-size-heading);
+        line-height: var(--lily-staff-line-height-heading);
+    }
+
+    :where(small) {
+        font-size: var(--lily-staff-font-size-small);
+        line-height: var(--lily-staff-line-height-small);
+    }
+
+    :where([data-density="compact"]:is(button, .button)) {
+        --lily-button-min-height: var(--lily-staff-compact-action-block-size);
+        --lily-button-padding-block: 0.125rem;
+        --lily-button-padding-inline: 0.75rem;
+        line-height: 1.5;
+    }
+}
+
+/* ============================================================================
+ * Component motion — shared verbatim by all themes (tasks.md P96-T7).
+ *
+ * One duration for each kind of component transition, built on the "Timing
+ * scale" above, so a disclosure, a dialog and a loading indicator move at the
+ * same pace in every theme and a consumer retimes them in one place:
+ *
+ *   --lily-duration-disclosure  a details panel fading in as it opens
+ *   --lily-duration-dialog      a dialog fading in as it opens
+ *   --lily-duration-loading     one turn of a spinner; a skeleton's shimmer
+ *                               takes 1.75 turns
+ *
+ * Opening fades in; closing is immediate, so a closed dialog never lingers over
+ * the page and a closed panel never takes clicks. The fade changes opacity
+ * only, never size or position, so nothing moves under the pointer or the
+ * reading point.
+ *
+ * Reduced motion (prefers-reduced-motion: reduce, or data-motion="reduce" from
+ * the motion-picker): every duration is 0s, so a spinner shows no travelling
+ * arc and a skeleton no moving shimmer, and a dialog or a panel is fully shown
+ * the moment it opens, never left invisible. When the preference changes during
+ * a fade, the fade is cancelled (transition-property: none) and the element
+ * lands on its final state at once: a running transition would otherwise keep
+ * its old duration. A spinner or skeleton keeps no stale frame either: its
+ * duration is 0s, so its animation has already ended. role="status" text and
+ * aria-busy, which say that something is loading, are untouched.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-duration-disclosure: var(--lily-duration-base);
+    --lily-duration-dialog: var(--lily-duration-base);
+    --lily-duration-loading: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(:root) {
+        --lily-duration-disclosure: 0s;
+        --lily-duration-dialog: 0s;
+        --lily-duration-loading: 0s;
+    }
+}
+
+:where(html[data-motion="reduce"]) {
+    --lily-duration-disclosure: 0s;
+    --lily-duration-dialog: 0s;
+    --lily-duration-loading: 0s;
+}
+
+:where(.progress-spinner, .loading) {
+    animation-duration: var(--lily-duration-loading);
+}
+
+:where(.skeleton) {
+    animation-duration: calc(var(--lily-duration-loading) * 1.75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :where(dialog[open]) {
+        transition: opacity var(--lily-duration-dialog) var(--lily-ease-state);
+    }
+
+    @starting-style {
+        :where(dialog[open]) {
+            opacity: 0;
+        }
+    }
+
+    :where(details)::details-content {
+        transition: opacity var(--lily-duration-disclosure) var(--lily-ease-state);
+    }
+
+    :where(details:not([open]))::details-content {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(dialog) {
+        transition-property: none;
+    }
+
+    :where(details)::details-content {
+        transition-property: none;
+    }
+}
+
+:where(html[data-motion="reduce"] dialog) {
+    transition-property: none;
+}
+
+:where(html[data-motion="reduce"] details)::details-content {
+    transition-property: none;
+}

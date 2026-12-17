@@ -130,6 +130,19 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      theme's own value as the fallback, so a page or a scope sets a denser or
      roomier button without forking the theme.
 
+ 28. Staff density never shrinks a target (tasks.md P96-T6). The shared
+     "Staff density" section sizes actions only through the button's own
+     --lily-button-* variables, never with a size property, so the 44px floor
+     of "Coarse pointer targets" (a real property) still wins under a coarse
+     pointer and inside data-density="touch".
+
+ 29. Component motion ends at once under reduced motion (tasks.md P96-T7).
+     The shared "Component motion" section sets --lily-duration-disclosure,
+     -dialog and -loading to 0s under prefers-reduced-motion and
+     data-motion="reduce", and cancels a running dialog or disclosure fade
+     (transition-property: none) in both, since a running transition keeps
+     its old duration.
+
  26. A hover that skips :disabled skips [aria-disabled="true"] too (the
      Roadmaps audit, 2026-12-16). A focusable disabled button (Button
      disabledFocusable) is not :disabled, so a hover rule guarded only by
@@ -220,6 +233,8 @@ SHARED_SECTIONS = (
     "Color picker, Markdown editor and Org editor helpers",
     "Alert layout",
     "Checkbox sizes",
+    "Staff density",
+    "Component motion",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
@@ -1015,6 +1030,22 @@ def main() -> int:
                          "--lily-button-padding-inline", "--lily-button-font-size"):
             if not re.search(rf"var\(\s*{re.escape(variable)}\s*,", css):
                 errors.append(f"{base}: the button rule does not read {variable} with a fallback (rule 27)")
+
+        # 28. staff density never shrinks a target; 29. component motion ends at once when reduced
+        staff = raw[raw.find("Staff density"):]
+        staff = strip_comments(staff[:staff.find("/* ====")] if "/* ====" in staff else staff)
+        for prop in re.findall(r"(?<![\w-])((?:min-|max-)?(?:height|block-size|width|inline-size))\s*:", staff):
+            errors.append(f"{base}: the Staff density section sets {prop}; set the --lily-button-* variables instead (rule 28)")
+        motion = raw[raw.find("Component motion"):]
+        motion = strip_comments(motion[:motion.find("/* ====")] if "/* ====" in motion else motion)
+        reduce_blocks = [m.group(0) for m in re.finditer(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", motion)]
+        reduce_blocks.append(" ".join(re.findall(r':where\(html\[data-motion="reduce"\][^{]*\{[^}]*\}', motion)))
+        for label, block in zip(("prefers-reduced-motion", "data-motion=reduce"), (" ".join(reduce_blocks[:-1]), reduce_blocks[-1])):
+            for token in ("--lily-duration-disclosure", "--lily-duration-dialog", "--lily-duration-loading"):
+                if not re.search(re.escape(token) + r"\s*:\s*0s\s*;", block):
+                    errors.append(f"{base}: {token} is not 0s under {label} (rule 29)")
+            if len(re.findall(r"transition-property\s*:\s*none", block)) < 2:
+                errors.append(f"{base}: a running dialog or disclosure fade is not cancelled under {label} (rule 29)")
 
         # 26. a hover that skips :disabled skips [aria-disabled="true"] too
         for m in re.finditer(r"([^{};]*)\{", css):

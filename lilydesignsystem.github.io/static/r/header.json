@@ -41,6 +41,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/header/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: staff density, a 32px compact action beside a 40px standard one",
+      "path": "recipes/button/staff-density.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html"
+    },
+    {
       "title": "Header: a page header with actions and a notice",
       "path": "recipes/header/page-header.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html"

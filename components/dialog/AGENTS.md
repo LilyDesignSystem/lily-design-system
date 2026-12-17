@@ -61,6 +61,10 @@ dialog variants retain their own frame rules.
 | `--lily-dialog-border-color`  | `var(--lily-border)`    |
 | `--lily-dialog-border-radius` | `var(--lily-radius-lg)` |
 
+Motion (tasks.md P96-T7): the themes' shared "Component motion" section fades an opened `<dialog>` in over
+`--lily-duration-dialog` (the base step, 200ms) and closes it at once. Under `prefers-reduced-motion: reduce` or
+`data-motion="reduce"` the duration is 0s and a fade already running is cancelled, so the dialog is never left invisible.
+
 ## Native platform
 
 - Decision: native

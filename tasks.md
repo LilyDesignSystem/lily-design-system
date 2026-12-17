@@ -4846,10 +4846,10 @@ only when two applications write the same code.
 - [ ] P96-T5 Shared structure across Light and Dark: a button's spacing, icon positions and geometry declared once and
       the foreground, fill, border, shadow and focus roles switched together; each pair tested on its real surface
       (disabled controls, cards in dialogs, dark status tags).
-- [ ] P96-T6 An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
+- [x] P96-T6 (done 2026-12-17: a shared "Staff density" section, ADR-010 type, 40px buttons and 32px compact actions, `bin/check-theme` rule 28; renamed to `data-density="more"` by P96-T34) An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
       relative sizes with paired line heights; a 32px compact action beside a 40px standard one; public controls keep
       full size outside the scope; never below 44 under a coarse pointer.
-- [ ] P96-T7 Component motion tokens: shared durations for disclosure, loading and dialog transitions; with reduced
+- [x] P96-T7 (done 2026-12-17: a shared "Component motion" section, `--lily-duration-disclosure`, `-dialog` and `-loading`, zero under reduced motion, rule 29) Component motion tokens: shared durations for disclosure, loading and dialog transitions; with reduced
       motion an animation ends with no travelling icon, invisible dialog or stale placeholder.
 - [x] P96-T8 (done 2026-12-17: a shared "Alert layout" section in all 74 themes, container query at 30rem, `.alert-icon`/`.alert-heading`/`.alert-actions`/`.alert-dismiss`, two recipes) Alert layout: one example per DHCW theme for an optional icon, heading, message, dismiss and wrapping
       actions through the existing `data-type`, `.alert-heading` and `.alert-actions` hooks; actions under the message
