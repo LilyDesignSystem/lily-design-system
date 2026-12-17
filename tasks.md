@@ -4958,7 +4958,7 @@ only when two applications write the same code.
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
-- [ ] P96-T43 Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
+- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: Web Components CheckListItem, the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
       React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
       Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
       `slide-out-drawer` fallbacks.
