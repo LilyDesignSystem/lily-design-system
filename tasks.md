@@ -4954,7 +4954,7 @@ only when two applications write the same code.
       before the visible value (`${label} `, read as "Age3 weeks"): Svelte and Solid core (AgeView, StatusTag, Kbd and
       others), Angular `KbdShortcut`, the Solid identifier views, and `france-numero-...-view` in the HTML and Alpine
       identifier packages. Use a no-break space; test the exposed text in a browser; every catalog.
-- [ ] P96-T42 Port today's SvelteKit compositions to the React examples app (catalog priority), each with its route, axe and
+- [x] P96-T42 (done 2026-12-17: all thirteen, with specs in Chromium and the nine cross-engine ones in Firefox and WebKit) Port today's SvelteKit compositions to the React examples app (catalog priority), each with its route, axe and
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
@@ -5000,3 +5000,9 @@ only when two applications write the same code.
 - [ ] P96-T52 Identifier digits beyond ASCII (fold into P43-T4): decide whether identifier inputs accept Eastern Arabic,
       Persian and Devanagari digits and store them as ASCII (a mapping, not a correction); it affects the existing Arabic
       script and Indian identifiers too. Consider an Aadhaar Virtual ID option (16 digits, Verhoeff) on `bharat-aadhaar`.
+- [ ] P96-T53 React headless gaps found porting the compositions (P96-T42): Combobox loses the first keystroke (the
+      open-on-input render resets the controlled value); SearchInput does not clear on Escape; Field has no render-prop ids
+      or `errorPrefix`; Expander has no trigger, actions or region props and does not return focus on close; Dialog's
+      `open` takes effect one render late (an Escape straight after opening reaches the element behind) and has no
+      `returnFocus`; TagInputDiv has no `inputAttributes`; TextAreaInput has no `autoResize`. Also
+      `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
