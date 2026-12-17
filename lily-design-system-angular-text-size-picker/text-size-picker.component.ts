@@ -11,6 +11,7 @@ import {
     inject,
     input,
     model,
+    type OnInit,
     output,
     signal,
     TemplateRef,
@@ -38,6 +39,48 @@ export type ChildArgs = {
     /** Resolve a slug to its display label. */
     labelFor: (size: string) => string;
 };
+
+/**
+ * The reference themes' text-size scale, largest first (tasks.md P96-T40). `normal` is the browser's own size (100%);
+ * the three steps after `smallest` (75%, 62.5% and 50%) are for people who want extreme density, and the themes map
+ * each slug to a percentage of the browser's size, so browser zoom keeps working.
+ */
+export const TEXT_SIZE_STEPS: readonly string[] = [
+    "largest",
+    "larger",
+    "large",
+    "normal",
+    "small",
+    "smaller",
+    "smallest",
+    "tiny",
+    "tinier",
+    "tiniest",
+];
+
+/**
+ * Steps a person may choose for themselves but an author may never make the default (tasks.md P96-T40): text below
+ * 1rem is the reader's choice, never the page's. A `defaultValue` among them throws a RangeError, and the fallback
+ * when nothing is chosen skips them. A stored or bound choice of one of them is kept like any other.
+ */
+export const USER_CHOSEN_SIZES: readonly string[] = ["tiny", "tinier", "tiniest"];
+
+/**
+ * The size used when the person has chosen none: `defaultValue`, else "medium", else "normal", else the first size
+ * that is not one of {@link USER_CHOSEN_SIZES}, else none (no `data-text-size`, the browser's own size).
+ */
+export function initialSize(sizes: readonly string[], defaultValue?: string): string {
+    if (defaultValue) {
+        if (USER_CHOSEN_SIZES.includes(defaultValue))
+            throw new RangeError(
+                `TextSizePicker: defaultValue "${defaultValue}" is a user-chosen size; an author never sets text below 1rem`,
+            );
+        return defaultValue;
+    }
+    if (sizes.includes("medium")) return "medium";
+    if (sizes.includes("normal")) return "normal";
+    return sizes.find((size) => !USER_CHOSEN_SIZES.includes(size)) ?? "";
+}
 
 /**
  * Resolve a size slug to its display label: each hyphen-separated word
@@ -191,7 +234,7 @@ export class TextSizePickerIcon {
     </div>
   `,
 })
-export class TextSizePicker {
+export class TextSizePicker implements OnInit {
     readonly label = input.required<string>();
     readonly sizes = input.required<string[]>();
     readonly value = model<string>("");
@@ -325,11 +368,7 @@ export class TextSizePicker {
                     }
                 }
 
-                if (!initial) {
-                    const sizes = this.sizes();
-                    const dv = this.defaultValue();
-                    initial = dv || (sizes.includes("medium") ? "medium" : sizes[0]) || "";
-                }
+                if (!initial) initial = initialSize(this.sizes(), this.defaultValue() || undefined);
 
                 this.keptValue = initial;
 
@@ -341,6 +380,12 @@ export class TextSizePicker {
 
             if (current) this.applySize(current);
         });
+    }
+
+    ngOnInit(): void {
+        // An author's default below 1rem is refused when the picker is built, on the server as in the browser.
+        const dv = this.defaultValue();
+        if (dv) initialSize(this.sizes(), dv);
     }
 
     protected optionId(index: number): string {

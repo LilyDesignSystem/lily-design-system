@@ -8,9 +8,23 @@
  * `customElements.define(...)` themselves.
  */
 
-import { TextSizePicker, sizeName, nextTextSizePickerId } from "./text-size-picker.js";
+import {
+    TextSizePicker,
+    sizeName,
+    nextTextSizePickerId,
+    initialSize,
+    TEXT_SIZE_STEPS,
+    USER_CHOSEN_SIZES,
+} from "./text-size-picker.js";
 
-export { TextSizePicker, sizeName, nextTextSizePickerId };
+export {
+    TextSizePicker,
+    sizeName,
+    nextTextSizePickerId,
+    initialSize,
+    TEXT_SIZE_STEPS,
+    USER_CHOSEN_SIZES,
+};
 export type { TextSizePickerProps, TextSizePickerChangeDetail } from "./text-size-picker.js";
 
 if (typeof customElements !== "undefined" && !customElements.get("lily-text-size-picker")) {

@@ -60,20 +60,20 @@ read, so first-visit resolution falls straight through to
 
 ### 4.1 Props
 
-| Prop           | Type                               | Required | Default                                           | Purpose                                                                                             |
-| -------------- | ---------------------------------- | -------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `label`        | `string`                           | yes      | —                                                 | Accessible name for the button and the listbox.                                                     |
-| `sizes`        | `string[]`                         | yes      | —                                                 | Available size slugs (e.g. `["small","medium","large","x-large"]`).                                 |
-| `value`        | `string`                           | no       | `undefined` (uncontrolled)                        | Currently selected size slug. When supplied, the component is controlled.                           |
-| `defaultValue` | `string`                           | no       | `"medium"` if present in `sizes`, else first item | Initial size when nothing else is supplied.                                                         |
-| `storageKey`   | `string`                           | no       | `undefined`                                       | If set, persist the selection to `localStorage` under this key.                                     |
-| `name`         | `string`                           | no       | `"text-size"`                                     | `name` of the hidden input that carries the value in a form.                                        |
-| `target`       | `HTMLElement \| null`              | no       | `document.documentElement`                        | Element that receives `data-text-size`.                                                             |
-| `sizeLabels`   | `Record<string, string>`           | no       | `{}`                                              | Optional pretty labels per slug.                                                                    |
-| `children`     | `(args: ChildArgs) => JSX.Element` | no       | the default "A" icon                              | Replaces the icon **inside the button**. It does not render the options — the component owns those. |
-| `onChange`     | `(size: string) => void`           | no       | `undefined`                                       | Fires after the control applies a new size.                                                         |
-| `class`        | `string`                           | no       | `""`                                              | Extra CSS class on the root `<div>`.                                                                |
-| `...restProps` | any HTML `<div>` attributes        | no       | —                                                 | Spread onto the root `<div>`.                                                                       |
+| Prop           | Type                               | Required | Default                                                      | Purpose                                                                                             |
+| -------------- | ---------------------------------- | -------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `label`        | `string`                           | yes      | —                                                            | Accessible name for the button and the listbox.                                                     |
+| `sizes`        | `string[]`                         | yes      | —                                                            | Available size slugs (e.g. `["small","medium","large","x-large"]`).                                 |
+| `value`        | `string`                           | no       | `undefined` (uncontrolled)                                   | Currently selected size slug. When supplied, the component is controlled.                           |
+| `defaultValue` | `string`                           | no       | `"medium"`, else `"normal"`, else first non-user-chosen item | Initial size when nothing else is supplied.                                                         |
+| `storageKey`   | `string`                           | no       | `undefined`                                                  | If set, persist the selection to `localStorage` under this key.                                     |
+| `name`         | `string`                           | no       | `"text-size"`                                                | `name` of the hidden input that carries the value in a form.                                        |
+| `target`       | `HTMLElement \| null`              | no       | `document.documentElement`                                   | Element that receives `data-text-size`.                                                             |
+| `sizeLabels`   | `Record<string, string>`           | no       | `{}`                                                         | Optional pretty labels per slug.                                                                    |
+| `children`     | `(args: ChildArgs) => JSX.Element` | no       | the default "A" icon                                         | Replaces the icon **inside the button**. It does not render the options — the component owns those. |
+| `onChange`     | `(size: string) => void`           | no       | `undefined`                                                  | Fires after the control applies a new size.                                                         |
+| `class`        | `string`                           | no       | `""`                                                         | Extra CSS class on the root `<div>`.                                                                |
+| `...restProps` | any HTML `<div>` attributes        | no       | —                                                            | Spread onto the root `<div>`.                                                                       |
 
 ### 4.2 ChildArgs
 
@@ -205,8 +205,13 @@ non-empty value of:
    the read does not throw)
 3. `defaultValue`
 4. `"medium"` (if `"medium"` is in `sizes`)
-5. `sizes[0]`
-6. `""` (no apply happens — the control waits for user interaction)
+5. `"normal"` (if `"normal"` is in `sizes`)
+6. the first size not in `USER_CHOSEN_SIZES`
+7. `""` (no apply happens — the browser's own size stays)
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `defaultValue` among them throws a `RangeError` when the picker is built, which reaches the consumer's `Errored` boundary. `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)` are exported.
 
 No system-preference step exists; see §2.
 
@@ -340,7 +345,9 @@ aria-hidden="true">` "A" icon.
    `"x-large"` → `"X Large"`). The word `"default"` never appears.
 6. After mount with no consumer-supplied value/storage, the resolved
    initial value is `"medium"` when present in `sizes`, otherwise
-   `sizes[0]`; `defaultValue` wins over that fallback.
+   `"normal"`, otherwise the first size that is not user-chosen;
+   `defaultValue` wins over that fallback, and a user-chosen
+   `defaultValue` throws (P96-T40).
 7. The resolved size is written as `data-text-size` on
    `document.documentElement`, or on `target` when supplied — in which
    case the document root is left untouched.

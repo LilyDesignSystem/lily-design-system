@@ -230,7 +230,12 @@ non-empty value of:
 2. `localStorage.getItem(storageKey)` (when set and readable).
 3. `data-lily-text-size-picker-default-value` (i.e. `opts.defaultValue`).
 4. `"medium"` if present among the option values.
-5. The first option value, or `""` if none.
+5. `"normal"` if present.
+6. The first option value that is not user-chosen, or `""` if none.
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `defaultValue` among them fails the macro render (Nunjucks has no `throw`, so the macro calls a name that is never defined, `textSizePickerRangeError_defaultValueIsUserChosen_anAuthorNeverSetsTextBelow1rem`), and `initTextSizePicker` throws a `RangeError` for hand-written markup carrying one. The client exports `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)`; they are exported.
 
 ## Macro parameters
 

@@ -36,6 +36,53 @@
 import { createListboxKeyboard } from "@lilydesignsystem/nunjucks-listbox-behavior";
 
 /**
+ * The reference themes' text-size scale, largest first (tasks.md P96-T40). `normal` is the browser's own size (100%);
+ * the three steps after `smallest` (75%, 62.5% and 50%) are for people who want extreme density, and the themes map
+ * each slug to a percentage of the browser's size, so browser zoom keeps working.
+ */
+export const TEXT_SIZE_STEPS = Object.freeze([
+    "largest",
+    "larger",
+    "large",
+    "normal",
+    "small",
+    "smaller",
+    "smallest",
+    "tiny",
+    "tinier",
+    "tiniest",
+]);
+
+/**
+ * Steps a person may choose for themselves but an author may never make the default (tasks.md P96-T40): text below
+ * 1rem is the reader's choice, never the page's. A `defaultValue` among them throws a RangeError, and the fallback
+ * when nothing is chosen skips them. A stored or bound choice of one of them is kept like any other.
+ */
+export const USER_CHOSEN_SIZES = Object.freeze(["tiny", "tinier", "tiniest"]);
+
+/**
+ * The size used when the person has chosen none: `defaultValue`, else "medium", else "normal", else the first size
+ * that is not one of {@link USER_CHOSEN_SIZES}, else none (no `data-text-size`, the browser's own size). The macro
+ * applies the same rule in template syntax for the server-rendered selection.
+ *
+ * @param {readonly string[]} sizes
+ * @param {string=} defaultValue
+ * @returns {string}
+ */
+export function initialSize(sizes, defaultValue) {
+    if (defaultValue) {
+        if (USER_CHOSEN_SIZES.includes(defaultValue))
+            throw new RangeError(
+                `TextSizePicker: defaultValue "${defaultValue}" is a user-chosen size; an author never sets text below 1rem`,
+            );
+        return defaultValue;
+    }
+    if (sizes.includes("medium")) return "medium";
+    if (sizes.includes("normal")) return "normal";
+    return sizes.find((size) => !USER_CHOSEN_SIZES.includes(size)) ?? "";
+}
+
+/**
  * Resolve a size slug to its display label: each hyphen-separated word
  * title-cased, so "x-large" renders as "X Large".
  *
@@ -225,6 +272,8 @@ export function initTextSizePicker(root, opts = {}) {
 
     const storageKey = root.getAttribute("data-lily-text-size-picker-storage-key") || "";
     const defaultValue = root.getAttribute("data-lily-text-size-picker-default-value") || "";
+    // An author's default below 1rem is refused before anything is wired (tasks.md P96-T40).
+    if (defaultValue) initialSize(values, defaultValue);
     // The consumer's `value` prop. The macro emits it as a data
     // attribute rather than baking it into a control the browser would
     // paint before hydration.
@@ -404,7 +453,8 @@ export function initTextSizePicker(root, opts = {}) {
 
     // -----------------------------------------------------------------
     // §5.1 initial value resolution
-    // value attribute > storage > default > "medium" > first
+    // value attribute > storage > default > "medium" > "normal" > first
+    // that is not user-chosen (tasks.md P96-T40)
     //
     // Unchanged by the icon-button release: `value` already beat
     // storage here, so unlike theme-picker there is no precedence
@@ -422,14 +472,9 @@ export function initTextSizePicker(root, opts = {}) {
         if (values.includes(stored)) initial = stored;
     }
 
-    // 3. default-value
-    if (!initial && defaultValue) initial = defaultValue;
-
-    // 4. "medium" if present
-    if (!initial && values.includes("medium")) initial = "medium";
-
-    // 5. first option
-    if (!initial && values.length > 0) initial = values[0];
+    // 3–6. default-value, else "medium", else "normal", else the first
+    // option that is not user-chosen, else none.
+    if (!initial) initial = initialSize(values, defaultValue);
 
     kept = initial;
 

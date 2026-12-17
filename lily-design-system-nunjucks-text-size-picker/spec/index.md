@@ -223,7 +223,9 @@ render options.
   title-cased per hyphen-word (`x-large` → `X Large`).
 - Server markup marks exactly ONE option `aria-selected="true"`,
   resolved as `value or defaultValue or ("medium" if present else
-sizes[0])`, and pre-fills the hidden input with it.
+"normal" if present else the first size that is not user-chosen)`,
+  and pre-fills the hidden input with it (none is selected when every
+  size is user-chosen).
 - The listbox renders `hidden`, with no `aria-activedescendant` and no
   `data-active` — those are client-owned open-state concerns.
 - `data-lily-text-size-picker-value` is emitted only when `opts.value`
@@ -257,7 +259,13 @@ The initial slug is the first non-empty value of:
    and the read does not throw).
 3. `data-lily-text-size-picker-default-value`.
 4. `"medium"` if present among the rendered option values.
-5. The first option value, or `""` if none.
+5. `"normal"` if present.
+6. The first option value not in `USER_CHOSEN_SIZES`, or `""` if none
+   (the browser's own size stays).
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `defaultValue` among them fails the macro render (Nunjucks has no `throw`, so the macro calls a name that is never defined, `textSizePickerRangeError_defaultValueIsUserChosen_anAuthorNeverSetsTextBelow1rem`), and `initTextSizePicker` throws a `RangeError` for hand-written markup carrying one. The client exports `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)`; they are exported.
 
 Unchanged by the icon-button release: `value` already beat storage
 here, so unlike theme-picker there is no precedence reversal and no
@@ -394,7 +402,8 @@ parallel with `theme-picker`'s spec so the two read side by side.
 15. **§7.15** Exactly one option is `aria-selected="true"` in the
     server markup, and every other option is explicitly `"false"`. It
     is `opts.value` when supplied, else `defaultValue`, else
-    `"medium"` if present, else the first size.
+    `"medium"` if present, else `"normal"`, else the first size that is
+    not user-chosen.
 16. **§7.16** The hidden input is pre-filled server-side so a no-JS
     form submit still carries a size.
 
@@ -436,11 +445,12 @@ parallel with `theme-picker`'s spec so the two read side by side.
 ### 7.7 Initial-value resolution
 
 26. **§7.26** The initial size defaults to `"medium"` when present,
-    else `sizes[0]`.
+    else `"normal"`, else the first size that is not user-chosen
+    (P96-T40).
 27. **§7.27** When `storageKey` is set, the active slug is written to
     `localStorage` and read back on a fresh init.
 28. **§7.28** The full order is
-    `value > storage > defaultValue > "medium" > sizes[0]`; `value`
+    `value > storage > defaultValue > "medium" > "normal" > first not user-chosen`; `value`
     beats a conflicting storage entry, and storage still applies when
     `value` is absent.
 

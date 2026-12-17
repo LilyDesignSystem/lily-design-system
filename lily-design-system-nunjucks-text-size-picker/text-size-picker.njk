@@ -20,7 +20,9 @@
     value         — string. Initial slug, emitted as
                     data-lily-text-size-picker-value for the client to
                     read.
-    defaultValue  — string. Initial slug when nothing else is supplied.
+    defaultValue  — string. Initial slug when nothing else is supplied. A
+                    user-chosen step (tiny, tinier, tiniest: below 1rem)
+                    is refused: the render fails (tasks.md P96-T40).
     storageKey    — string. If non-empty, client.js persists to localStorage.
     name          — string. Hidden-input `name` (default "text-size").
     sizeLabels    — object<string,string>. Pretty label per slug.
@@ -76,7 +78,16 @@
     there is no storage at render time — so the client may correct this
     after hydration; the point is that the server markup always marks
     exactly one option aria-selected. -#}
-{%- set fallback = "medium" if "medium" in opts.sizes else opts.sizes[0] -%}
+{#- User-chosen steps (tasks.md P96-T40): text below 1rem is the reader's
+    choice, never the author's. The fallback skips them, as the client's
+    initialSize() does, and a defaultValue among them fails the render:
+    Nunjucks has no throw, so the macro calls a name that is never defined. -#}
+{%- set userChosen = ["tiny", "tinier", "tiniest"] -%}
+{%- if defaultValue and (defaultValue in userChosen) -%}
+{{ textSizePickerRangeError_defaultValueIsUserChosen_anAuthorNeverSetsTextBelow1rem() }}
+{%- endif -%}
+{%- set others -%}{% for slug in opts.sizes %}{% if not (slug in userChosen) %}{{ slug }},{% endif %}{% endfor %}{%- endset -%}
+{%- set fallback = "medium" if "medium" in opts.sizes else ("normal" if "normal" in opts.sizes else (others | replace(r/,[\s\S]*$/, ""))) -%}
 {%- set selected = value or defaultValue or fallback -%}
 <div
   class="text-size-picker{% if opts.classes %} {{ opts.classes }}{% endif %}"

@@ -201,8 +201,13 @@ non-empty value of:
 2. `localStorage.getItem(storageKey)` (only if `storageKey` is set
    and the read does not throw).
 3. `defaultValue`.
-4. `"medium"` if present in `sizes`, else `sizes[0]`.
-5. `""` (no apply happens).
+4. `"medium"` if present in `sizes`, else `"normal"` if present, else
+   the first size not in `USER_CHOSEN_SIZES`.
+5. `""` (no apply happens — the browser's own size stays).
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `defaultValue` among them throws a `RangeError` in `ngOnInit`. `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)` are exported.
 
 ### 5.2 Default labels
 
@@ -321,7 +326,8 @@ below. Tests run under vitest + jsdom + `@angular/core/testing`
 ### 7.2 Initial value (mirrors §5.1)
 
 6. The initial value defaults to `"medium"` when present, else
-   `sizes[0]`.
+   `"normal"`, else the first size that is not user-chosen; a
+   user-chosen `defaultValue` throws (P96-T40).
 7. After mount, `data-text-size` is set on
    `document.documentElement`.
 
