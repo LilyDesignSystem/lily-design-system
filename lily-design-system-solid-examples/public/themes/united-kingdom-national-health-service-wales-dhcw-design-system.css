@@ -3,7 +3,7 @@
  * Brand: NHS Wales DHCW Light / GIG Cymru — the DHCW Design System
  * Format: Lily standalone theme
  *
- * Upstream tracked: DHCW Design System dhcw-design-system@1.8.0 (commit 3f71fd1, 2026-12-11; read 2026-12-14).
+ * Upstream tracked: DHCW Design System dhcw-design-system@1.9.0 (npm; read 2026-12-17).
  * Independent implementation against Lily class hooks; not affiliated with
  * or endorsed by NHS Wales, GIG Cymru or Digital Health and Care Wales (DHCW).
  * --------------------------------------------------------------------------
@@ -1291,6 +1291,25 @@
             background-color: var(--lily-focus-ring);
             color: var(--lily-focus-text);
         }
+    }
+
+    /* Header navigation (dhcw-design-system 1.9.0, `nhsw-site-header__nav-link`): in a page header the navigation menu's
+       links carry no underline; hover turns them to the link hover colour, and the current page has a 4px bar in the link
+       colour under it, in the body text colour. The bar and aria-current carry "current", never colour alone (WCAG 1.4.1).
+       Focus is the yellow block above. */
+    :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a) {
+        padding-block: var(--lily-space-sm, 0.5rem);
+        text-decoration: none;
+    }
+    @media (hover: hover) {
+        :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a):hover {
+            color: var(--lily-link-hover);
+            text-decoration: none;
+        }
+    }
+    :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a[aria-current="page"]) {
+        color: var(--lily-text);
+        box-shadow: inset 0 -4px 0 0 var(--lily-link);
     }
 
     /* ----------------------------------------------------------------------
@@ -3787,6 +3806,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

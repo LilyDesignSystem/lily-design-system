@@ -170,7 +170,7 @@
  * look, declare a higher-specificity rule (or a later @layer) in your own
  * stylesheet.
  *
- * Upstream tracked: USWDS 3.x design tokens (2026). Independent
+ * Upstream tracked: USWDS 3.14.0 design tokens (@uswds/uswds; checked 2026-12-17). Independent
  * implementation against Lily class hooks; not affiliated with USWDS/GSA.
  * -------------------------------------------------------------------------- */
 
@@ -3055,6 +3055,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

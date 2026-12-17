@@ -7,7 +7,7 @@
  *
  * Credit for the theme source: Agriculture Design System (Department of Agriculture, Australia) (https://design-system.agriculture.gov.au/)
  *
- * Upstream tracked: Agriculture Design System, @ag.ds-next/react 1.36.0 (MIT). Independent
+ * Upstream tracked: Agriculture Design System, @ag.ds-next/react 1.36.1 (MIT). Independent
  * implementation against Lily class hooks; values from the published tokens, no logos, crests or restricted typefaces;
  * not affiliated with Department of Agriculture, Fisheries and Forestry, Australia.
  * ========================================================================= */
@@ -3051,6 +3051,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

@@ -7,7 +7,7 @@
  *
  * Credit for the theme source: Singapore Government Design System (SGDS) (https://designsystem.tech.gov.sg/)
  *
- * Upstream tracked: Singapore Government Design System, @govtechsg/sgds-web-component 3.31.0 (MIT). Independent
+ * Upstream tracked: Singapore Government Design System, @govtechsg/sgds-web-component 3.34.0 (MIT). Independent
  * implementation against Lily class hooks; values from the published tokens, no logos, crests or restricted typefaces;
  * not affiliated with GovTech Singapore.
  * ========================================================================= */
@@ -3051,6 +3051,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

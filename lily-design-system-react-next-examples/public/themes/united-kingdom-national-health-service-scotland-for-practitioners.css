@@ -56,7 +56,7 @@
  *      more clinical reading of the same palette with magenta/violet
  *      callouts reserved for safety messaging.
  *
- * Upstream tracked: nhsuk-frontend 10.7.1 (npm, published 2026-10-29;
+ * Upstream tracked: nhsuk-frontend 10.7.2 (npm; checked 2026-12-17, no token change from 10.7.1, published 2026-10-29;
  * re-baselined from 9.x on 2026-10-29 against the package's Sass
  * settings and CHANGELOG; v10 has been stable since 10.0.0 on
  * 2025-08-26). Independent
@@ -3294,6 +3294,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

@@ -1182,10 +1182,10 @@ contrast of non-text parts (1.4.11), are checked by the axe sweeps.
 | Text | On | Ratio | AA | AAA |
 | --- | --- | --- | --- | --- |
 | `--color-base-content` | `--color-base-100` | 19.59:1 | yes | yes |
-| `--color-base-content` | `--color-base-200` | 17.52:1 | yes | yes |
-| `--color-base-content` | `--color-base-300` | 14.80:1 | yes | yes |
+| `--color-base-content` | `--color-base-200` | 17.65:1 | yes | yes |
+| `--color-base-content` | `--color-base-300` | 12.45:1 | yes | yes |
 | `--color-primary-content` | `--color-primary` | 5.17:1 | yes | no |
-| `--color-secondary-content` | `--color-secondary` | 12.40:1 | yes | yes |
+| `--color-secondary-content` | `--color-secondary` | 12.07:1 | yes | yes |
 | `--color-accent-content` | `--color-accent` | 14.55:1 | yes | yes |
 | `--color-neutral-content` | `--color-neutral` | 19.59:1 | yes | yes |
 | `--color-info-content` | `--color-info` | 5.17:1 | yes | no |
@@ -1194,7 +1194,7 @@ contrast of non-text parts (1.4.11), are checked by the axe sweeps.
 | `--color-error-content` | `--color-error` | 5.16:1 | yes | no |
 | `--lily-error-text` | `--color-base-100` | 16.10:1 | yes | yes |
 | `--lily-link` | `--color-base-100` | 16.72:1 | yes | yes |
-| `--lily-link` | `--color-base-200` | 14.95:1 | yes | yes |
+| `--lily-link` | `--color-base-200` | 15.07:1 | yes | yes |
 | `--lily-link-hover` | `--color-base-100` | 16.72:1 | yes | yes |
 | `--lily-link-active` | `--color-base-100` | 16.72:1 | yes | yes |
 | `--lily-link-visited` | `--color-base-100` | 16.72:1 | yes | yes |

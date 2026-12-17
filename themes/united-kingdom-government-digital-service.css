@@ -7,7 +7,7 @@
  *
  * Credit for the theme source: GOV.UK Design System / Government Digital Service (https://design-system.service.gov.uk/)
  *
- * Upstream tracked: GOV.UK Frontend v6.x (web palette v1.0, 2026).
+ * Upstream tracked: GOV.UK Frontend 6.6.0 (web palette v1.0; re-baselined 2026-12-17).
  * Refreshed 2026-08-26 for the v6.0.0 palette changes that touch tokens
  * used here: green #00703c -> #0f7a52 (success), red #d4351c -> #ca3535
  * (error). Blue #1d70b8, black #0b0c0c, and focus yellow #ffdd00 are
@@ -30,10 +30,10 @@
         /* Secondary surface — section panels, card backgrounds,
            sidebars, table-header fills. One step away from the page
            surface. */
-        --color-base-200: #f3f2f1;
+        --color-base-200: #f3f3f3;
         /* Tertiary surface — dividers, sunken wells, hover-row
            backgrounds. The most muted of the three base shades. */
-        --color-base-300: #dee0e2;
+        --color-base-300: #cecece;
         /* Primary text colour. High-contrast against base-100 to meet
            WCAG contrast ratios for body copy. */
         --color-base-content: #0b0c0c;
@@ -47,7 +47,7 @@
         /* Secondary brand colour. Pressed/hover state for primary
            buttons and visited links; also drives the secondary chrome
            family. */
-        --color-secondary: #003078;
+        --color-secondary: #0f385c;
         /* Foreground colour used over `--color-secondary` fills. */
         --color-secondary-content: #ffffff;
         /* Accent colour — used sparingly for emphasis, the AI label,
@@ -131,12 +131,12 @@
     :where(:root[data-theme="united-kingdom-government-digital-service"]) {
         color-scheme: light;
         --color-base-100: #ffffff;
-        --color-base-200: #f3f2f1;
-        --color-base-300: #dee0e2;
+        --color-base-200: #f3f3f3;
+        --color-base-300: #cecece;
         --color-base-content: #0b0c0c;
         --color-primary: #1d70b8;
         --color-primary-content: #ffffff;
-        --color-secondary: #003078;
+        --color-secondary: #0f385c;
         --color-secondary-content: #ffffff;
         --color-accent: #ffdd00;
         --color-accent-content: #0b0c0c;
@@ -3055,6 +3055,18 @@
         flex: 1 1 12rem;
         inline-size: auto;
         min-inline-size: 0;
+    }
+    /* A read-only record editor's values (readOnly): a paragraph keeps its line breaks, a long value wraps, and a set's
+       chosen options are a plain list. */
+    :where(.record-editor-value) {
+        overflow-wrap: anywhere;
+    }
+    :where(.record-editor-field[data-kind="paragraph"] .record-editor-value) {
+        white-space: pre-line;
+    }
+    :where(ul.record-editor-value) {
+        margin: 0;
+        padding-inline-start: 1.25rem;
     }
     :where(.record-editor-option) {
         display: flex;

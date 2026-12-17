@@ -924,10 +924,10 @@
       <tr><td><code>--lily-link-active</code></td><td><code>--color-base-100</code></td><td>≈9.16:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link-visited</code></td><td><code>--color-base-100</code></td><td>≈9.16:1</td><td>yes</td><td>yes</td></tr>
       <tr><th scope="rowgroup" rowspan="17">united-kingdom-government-digital-service</th><td><code>--color-base-content</code></td><td><code>--color-base-100</code></td><td>19.59:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-base-content</code></td><td><code>--color-base-200</code></td><td>17.52:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>14.80:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-base-content</code></td><td><code>--color-base-200</code></td><td>17.65:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>12.45:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-primary-content</code></td><td><code>--color-primary</code></td><td>5.17:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>12.40:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>12.07:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>14.55:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-neutral-content</code></td><td><code>--color-neutral</code></td><td>19.59:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>5.17:1</td><td>yes</td><td>no</td></tr>
@@ -936,7 +936,7 @@
       <tr><td><code>--color-error-content</code></td><td><code>--color-error</code></td><td>5.16:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--lily-error-text</code></td><td><code>--color-base-100</code></td><td>16.10:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link</code></td><td><code>--color-base-100</code></td><td>16.72:1</td><td>yes</td><td>yes</td></tr>
-      <tr><td><code>--lily-link</code></td><td><code>--color-base-200</code></td><td>14.95:1</td><td>yes</td><td>yes</td></tr>
+      <tr><td><code>--lily-link</code></td><td><code>--color-base-200</code></td><td>15.07:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link-hover</code></td><td><code>--color-base-100</code></td><td>16.72:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link-active</code></td><td><code>--color-base-100</code></td><td>16.72:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--lily-link-visited</code></td><td><code>--color-base-100</code></td><td>16.72:1</td><td>yes</td><td>yes</td></tr>
