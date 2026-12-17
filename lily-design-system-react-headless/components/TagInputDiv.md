@@ -17,7 +17,7 @@ This component is commonly used alongside TagGroup to build tag management inter
 
 - `label`: string (required) -- accessible name for the input via `aria-label`
 - `value`: string (default: `""`) -- current input text; controlled with `value + onChange`
-- `onAdd`: `(value: string) => void` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value
+- `onAdd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value. Return `false` to reject the tag: `onChange("")` is not called, so the field keeps the text (tasks.md P96-T16)
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
 - `...restProps`: unknown -- additional attributes spread onto the `<input>` element
 

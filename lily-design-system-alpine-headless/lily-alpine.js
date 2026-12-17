@@ -2152,7 +2152,9 @@ export default function lily(Alpine) {
 
     // TagInputDiv: Enter adds the trimmed text as a tag (duplicates ignored) and
     // clears the field; Backspace on an empty field removes the last tag.
-    Alpine.data("lilyTagInputDiv", (tags = []) => ({
+    // options.onadd(tag) is asked first; false rejects the tag and the field keeps
+    // the text, so the person can correct it (tasks.md P96-T16).
+    Alpine.data("lilyTagInputDiv", (tags = [], options = {}) => ({
         tags: [...tags],
         add(text) {
             const tag = text.trim();
@@ -2170,7 +2172,9 @@ export default function lily(Alpine) {
             "@keydown"(event) {
                 if (event.key === "Enter" && this.$el.value.trim()) {
                     event.preventDefault();
-                    this.add(this.$el.value);
+                    const tag = this.$el.value.trim();
+                    if (!this.tags.includes(tag) && options.onadd?.(tag) === false) return;
+                    this.add(tag);
                     this.$el.value = "";
                 } else if (event.key === "Backspace" && !this.$el.value && this.tags.length) {
                     this.remove(this.tags[this.tags.length - 1]);
@@ -2408,8 +2412,11 @@ export default function lily(Alpine) {
 
     // InlineEditForm: a form shown only while editing. Submit saves (the consumer
     // handles `lily:submit`) and closes; Escape cancels and closes. The form is
-    // tabindex -1 and takes focus when it opens.
-    const lilyInlineEditForm = (editing = false) => ({
+    // tabindex -1 and takes focus when it opens. options.closeOnSubmit false keeps
+    // it open after a submit, so `editing` is the caller's to change: inline creation
+    // starts a fresh draft in the same field, and a rejected value stays as typed
+    // (tasks.md P96-T16).
+    const lilyInlineEditForm = (editing = false, options = {}) => ({
         editing,
         edit() {
             this.editing = true;
@@ -2435,7 +2442,7 @@ export default function lily(Alpine) {
                 return !this.editing;
             },
             "@submit.prevent"() {
-                this.editing = false;
+                if (options.closeOnSubmit !== false) this.editing = false;
                 this.$dispatch("lily:submit", {
                     values: Object.fromEntries(new FormData(this.$el)),
                 });

@@ -144,4 +144,12 @@ describe("Button", () => {
         expect(document.activeElement).toBe(button);
         expect(start).toHaveBeenCalledOnce();
     });
+
+    // P96-T38: a theme's staff density (P96-T6) reads data-density on the <button> itself.
+    test("passes data-density through to the button", () => {
+        render(Subject, { attrs: { "data-density": "more" }, slots: { default: "Save" } });
+        expect(screen.getByRole("button", { name: "Save" }).getAttribute("data-density")).toBe(
+            "more",
+        );
+    });
 });

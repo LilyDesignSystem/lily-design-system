@@ -101,4 +101,21 @@ describe("InlineEditForm keyboard", function () {
         expect(await attr(".inline-edit-form", "data-editing")).toBe("false");
         expect(await browser.getUrl()).toContain("inline-edit-form.html");
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    it('data-close-on-submit="false" keeps the form open after a submit', async function () {
+        await load('<input id="f" type="text"><button type="submit" id="s">ok</button>');
+        await browser.execute(() => {
+            const form = document.querySelector(".inline-edit-form");
+            form.setAttribute("data-close-on-submit", "false");
+            form.setAttribute("data-editing", "true");
+        });
+        await browser.waitUntil(async () => !(await isHidden()));
+        await focus("f");
+        await browser.keys("Enter");
+        expect(await attr(".inline-edit-form", "data-editing")).toBe("true");
+        expect(await isHidden()).toBe(false);
+        expect(await browser.getUrl()).toContain("inline-edit-form.html");
+    });
 });

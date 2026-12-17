@@ -1,7 +1,7 @@
 // tag-input-div.test.js
 // TagInputDiv component test (vitest + jsdom + Alpine)
 import { describe, it, expect, vi } from "vitest";
-import { mount, tick } from "../test/mount.js";
+import { mount, snippet, tick } from "../test/mount.js";
 
 const el = () => document.querySelector("div.tag-input-div");
 const press = async (target, key, init = {}) => {
@@ -71,5 +71,23 @@ describe("TagInputDiv", () => {
         el().querySelectorAll(".tag-input-div-list-item-remove")[0].click();
         await tick();
         expect(tags()).toEqual(["green"]);
+    });
+
+    // P96-T16: a tag input whose draft survives a rejection.
+    it("an onadd option that returns false rejects the tag and keeps the text", async () => {
+        const html = snippet("tag-input-div").replace(
+            'x-data="lilyTagInputDiv()"',
+            'x-data="lilyTagInputDiv([], { onadd: (tag) => tag.length <= 3 })"',
+        );
+        await mount("tag-input-div", html);
+        const added = vi.fn();
+        el().addEventListener("lily:add", added);
+        await add("too long");
+        expect(tags()).toEqual([]);
+        expect(added).not.toHaveBeenCalled();
+        expect(field().value).toBe("too long");
+        await add("red");
+        expect(tags()).toEqual(["red"]);
+        expect(field().value).toBe("");
     });
 });

@@ -53,10 +53,15 @@ The markup to copy, as the package ships it, with the script that adds its behav
         var text = field.value.trim();
         if (!text) return;
         event.preventDefault();
-        field.value = "";
-        root.dispatchEvent(
-          new CustomEvent("tag-input-div-add", { bubbles: true, detail: { value: text } }),
+        // Cancelable: a listener that calls preventDefault() rejects the tag and the field keeps the text (tasks.md P96-T16).
+        var accepted = root.dispatchEvent(
+          new CustomEvent("tag-input-div-add", {
+            bubbles: true,
+            cancelable: true,
+            detail: { value: text },
+          }),
         );
+        if (accepted) field.value = "";
       });
     });
   })();
@@ -65,7 +70,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
 
 ## Keyboard
 
-Enter with text adds it and clears the field; with no text it stays a normal Enter
+Enter with text adds it and clears the field (unless the add event is cancelled); with no text it stays a normal Enter
 
 ## Accessibility
 
@@ -73,4 +78,4 @@ role="group" and aria-label name the tags and the field together; the field has 
 
 ## Events
 
-tag-input-div-add, bubbling, with detail.value the trimmed text
+tag-input-div-add, bubbling and cancelable, with detail.value the trimmed text; preventDefault() rejects the tag and the field keeps the text (tasks.md P96-T16)

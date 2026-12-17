@@ -3,7 +3,8 @@
 // A group holding the consumer's tags and a text field that adds to them.
 // Pressing Enter with a non-empty trimmed value fires a bubbling, composed
 // "lily-add" CustomEvent<{ value: string }> and clears the field, matching the
-// framework ports' `onadd` callback. The tags are the consumer's: it keeps the
+// framework ports' `onadd` callback. The event is cancelable: preventDefault()
+// rejects the tag and the field keeps the text (onadd returning false, P96-T16). The tags are the consumer's: it keeps the
 // collection and renders it as children, with its own remove buttons.
 //
 // Attributes:
@@ -13,7 +14,8 @@
 //   placeholder, name — on the field.
 //
 // Keyboard:
-//   Enter — when non-empty (trimmed), fires "lily-add" and clears the field. With
+//   Enter — when non-empty (trimmed), fires "lily-add" and clears the field
+//   (unless a listener called preventDefault() on it). With
 //   no text it stays a normal Enter, which submits a surrounding form. During an
 //   IME composition it confirms the composition, so it adds nothing.
 //
@@ -94,13 +96,16 @@ export class TagInputDiv extends HTMLElement {
         const trimmed = input.value.trim();
         if (!trimmed) return;
         event.preventDefault();
-        input.value = "";
-        this.dispatchEvent(
+        // Cancelable: a listener that calls preventDefault() rejects the tag, and the field keeps the text (tasks.md
+        // P96-T16), so the person can correct it.
+        const accepted = this.dispatchEvent(
             new CustomEvent("lily-add", {
                 detail: { value: trimmed },
                 bubbles: true,
+                cancelable: true,
                 composed: true,
             }),
         );
+        if (accepted) input.value = "";
     };
 }

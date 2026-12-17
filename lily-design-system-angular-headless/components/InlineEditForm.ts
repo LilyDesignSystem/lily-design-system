@@ -38,6 +38,12 @@ export class InlineEditForm implements OnInit {
     /** Whether the form is showing. Two-way bindable; submit and Escape set it to false. */
     readonly editing = model<boolean>(false);
     readonly className = input<string>("");
+    /**
+     * Whether a submit leaves edit mode (default). With false the form stays open and `editing` is the caller's to
+     * change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed
+     * (tasks.md P96-T16).
+     */
+    readonly closeOnSubmit = input<boolean>(true);
     /** Emitted after the form is submitted (the native submit is prevented). */
     readonly submitted = output<SubmitEvent>();
     /** Emitted when Escape cancels editing. */
@@ -45,7 +51,7 @@ export class InlineEditForm implements OnInit {
 
     protected onSubmit(event: Event): void {
         event.preventDefault();
-        this.editing.set(false);
+        if (this.closeOnSubmit()) this.editing.set(false);
         this.submitted.emit(event as SubmitEvent);
     }
 

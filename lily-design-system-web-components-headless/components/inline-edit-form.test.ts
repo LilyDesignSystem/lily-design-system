@@ -102,4 +102,20 @@ describe("InlineEditForm", () => {
         expect(cancelled).toBe(false);
         expect(form.hidden).toBe(false);
     });
+
+    // P96-T16: inline creation keeps the form open after a submit, so the caller can start a fresh draft in the same
+    // field, or keep a rejected value as typed.
+    test('close-on-submit="false" keeps the form open after a submit', () => {
+        const host = render(
+            '<lily-inline-edit-form label="Add" editing close-on-submit="false"></lily-inline-edit-form>',
+        );
+        const form = host.querySelector("form") as HTMLFormElement;
+        const event = new Event("submit", { bubbles: true, cancelable: true });
+        form.dispatchEvent(event);
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(host.hasAttribute("editing")).toBe(true);
+        expect(form.hidden).toBe(false);
+        expect(form.hasAttribute("close-on-submit")).toBe(false);
+    });
 });

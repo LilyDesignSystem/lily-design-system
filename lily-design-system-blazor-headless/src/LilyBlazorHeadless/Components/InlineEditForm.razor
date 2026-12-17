@@ -6,7 +6,9 @@
 
     Rendered while Editing is true (two-way: @bind-Editing). Submitting it (Enter in a field, or a submit button) leaves
     edit mode and raises OnSubmit; Escape inside it leaves edit mode and raises OnCancel. tabindex="-1" lets the form
-    take focus. Blazor's @onsubmit already stops the browser's own submission.
+    take focus. Blazor's @onsubmit already stops the browser's own submission. CloseOnSubmit (default true) set to false
+    keeps the form open after a submit, so Editing is the caller's to change: inline creation starts a fresh draft in the
+    same field, and a value the caller rejects stays as typed (tasks.md P96-T16).
     Unmatched attributes spread onto the <form>.
 *@
 
@@ -24,6 +26,8 @@
     [Parameter] public EventCallback OnSubmit { get; set; }
     /// <summary>Raised when editing is cancelled with Escape.</summary>
     [Parameter] public EventCallback OnCancel { get; set; }
+    /// <summary>Whether a submit leaves edit mode (default true).</summary>
+    [Parameter] public bool CloseOnSubmit { get; set; } = true;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
@@ -36,7 +40,7 @@
 
     private async Task HandleSubmit()
     {
-        await Leave();
+        if (CloseOnSubmit) await Leave();
         await OnSubmit.InvokeAsync();
     }
 

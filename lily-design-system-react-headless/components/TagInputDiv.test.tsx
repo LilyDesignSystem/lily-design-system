@@ -103,4 +103,23 @@ describe("TagInputDiv", () => {
         fireEvent.keyDown(field("T"), { key: "Enter", isComposing: true });
         expect(onAdd).not.toHaveBeenCalled();
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    test("an onAdd that returns false rejects the tag and keeps the text", () => {
+        const onAdd = vi.fn(() => false);
+        const onChange = vi.fn();
+        render(
+            <Subject
+                label="T"
+                value="too long"
+                onAdd={onAdd}
+                onChange={onChange}
+            />,
+        );
+        const notPrevented = fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onAdd).toHaveBeenCalledWith("too long");
+        expect(onChange).not.toHaveBeenCalled();
+        // Still the tag field's Enter, never a form submit.
+        expect(notPrevented).toBe(false);
+    });
 });

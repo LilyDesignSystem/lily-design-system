@@ -50,6 +50,11 @@ Enter adds the trimmed text as a tag; Backspace on an empty field removes the la
 
 role="group" with aria-label; the text field has its own aria-label; each remove button needs an aria-label
 
+## Options
+
+`lilyTagInputDiv(tags, { onadd })`: `onadd(tag)` is asked before a new tag is added; `false` rejects it, no `lily:add`
+fires, and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16).
+
 ## Requires
 
 Alpine.js with the Lily plugin (lily-alpine.js)

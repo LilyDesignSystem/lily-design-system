@@ -124,4 +124,11 @@ describe("Button", () => {
 
         expect(host.querySelectorAll("button.button").length).toBe(1);
     });
+
+    // P96-T38: a theme's staff density (P96-T6) reads data-density on the <button> itself.
+    test("passes data-density through to the inner button", () => {
+        const host = render('<lily-button data-density="more">Save</lily-button>');
+
+        expect(host.querySelector("button")!.getAttribute("data-density")).toBe("more");
+    });
 });

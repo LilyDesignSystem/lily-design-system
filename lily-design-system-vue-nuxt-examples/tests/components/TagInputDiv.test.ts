@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { describe, expect, test, vi } from "vitest";
+import { nextTick } from "vue";
 
 import Subject from "../../components/TagInputDiv.vue";
 
@@ -79,5 +80,35 @@ describe("TagInputDiv add event", () => {
         });
         await fireEvent.keyDown(field("Add tag"), { key: "Enter" });
         expect(emitted().add).toBeUndefined();
+    });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    test("an onadd that returns false rejects the tag and keeps the text", async () => {
+        const onadd = vi.fn(() => false);
+        const { emitted } = render(Subject, {
+            props: { label: "Add tag", modelValue: "too long", onadd },
+        });
+        const enter = new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+        });
+        field("Add tag").dispatchEvent(enter);
+        await nextTick();
+        expect(onadd).toHaveBeenCalledWith("too long");
+        expect(emitted().add).toEqual([["too long"]]);
+        expect(emitted()["update:modelValue"]).toBeUndefined();
+        expect(field("Add tag").value).toBe("too long");
+        // Still the tag field's Enter, never a form submit.
+        expect(enter.defaultPrevented).toBe(true);
+    });
+
+    test("an onadd that accepts still clears the field", async () => {
+        const onadd = vi.fn(() => true);
+        const { emitted } = render(Subject, {
+            props: { label: "Add tag", modelValue: "ok", onadd },
+        });
+        await fireEvent.keyDown(field("Add tag"), { key: "Enter" });
+        expect(emitted()["update:modelValue"]).toEqual([[""]]);
     });
 });

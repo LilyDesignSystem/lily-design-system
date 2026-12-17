@@ -9,8 +9,11 @@ export function attach(field, dotnet) {
         const value = field.value.trim();
         if (!value) return;
         event.preventDefault();
-        field.value = "";
-        dotnet.invokeMethodAsync("OnTagAdd", value);
+        // .NET answers whether the tag was accepted: CanAdd returning false rejects it, and the field keeps the text
+        // (tasks.md P96-T16). The field clears only if it still holds the text that was added.
+        Promise.resolve(dotnet.invokeMethodAsync("OnTagAdd", value)).then((accepted) => {
+            if (accepted !== false && field.value.trim() === value) field.value = "";
+        });
     };
     field.addEventListener("keydown", onKeydown);
     return {

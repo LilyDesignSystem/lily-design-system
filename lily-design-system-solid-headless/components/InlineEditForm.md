@@ -9,6 +9,7 @@ An inline edit form that wraps inline editing functionality in a `<form>` elemen
 - `editing` — boolean, default false. Whether the form is in edit mode; bindable.
 - `onSubmit` — (event: Event) => void, default undefined. Callback when the form is submitted.
 - `onCancel` — () => void, default undefined. Callback when editing is cancelled.
+- `closeOnSubmit` — boolean, default true. With false, a submit does not call `onChange(false)`: the form stays open for a fresh draft, or keeps a value the caller rejected (tasks.md P96-T16).
 - `children` — JSX.Element, required. Form content (inputs, buttons, etc.).
 - `...restProps` — additional HTML attributes spread onto the `<form>` element.
 

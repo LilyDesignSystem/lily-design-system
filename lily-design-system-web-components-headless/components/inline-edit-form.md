@@ -23,6 +23,7 @@ From the Storybook story, `components/inline-edit-form.stories.ts`.
 
 - `label` — REQUIRED. Accessible name, via aria-label.
 - `editing` — presence-based boolean; bindable. Controls visibility.
+- `close-on-submit` — `"false"` keeps the form open after a submit, so `editing` is the caller's to remove: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16). Absent, or any other value, closes it (the default).
 - `...rest` — spread onto the `<form>`.
 
 The native `<form>` "submit" default is prevented so the consumer can implement save logic without a page navigation, and `editing` reverts; the still-dispatched, bubbling "submit" event is the onSubmit callback's equivalent. Escape cancels: it reverts `editing` and fires a bubbling, composed "lily-cancel" CustomEvent (the onCancel callback's equivalent, since a plain DOM event has no return value to carry a callback-style API).

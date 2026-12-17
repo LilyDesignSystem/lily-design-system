@@ -8,7 +8,7 @@
     TagInputDiv component
     an input for adding and removing tags
 
-    Enter with text calls OnAdd with the trimmed text and clears the field. Enter with no text stays a normal Enter,
+    Enter with text calls OnAdd with the trimmed text and clears the field (unless CanAdd rejects it). Enter with no text stays a normal Enter,
     which submits a surrounding form; that choice is per key, so it needs TagInputDiv.razor.js. The tags themselves are the
     consumer's: ChildContent renders before the field. The root is the contract's <div>.
 
@@ -16,6 +16,9 @@
         Label — string, required. aria-label of the group and of the field.
         Value / ValueChanged — the field's text, two-way (@bind-Value).
         OnAdd — EventCallback<string>. The trimmed text.
+        CanAdd — Func<string, bool>, optional. Asked with the trimmed text first; false rejects the tag: OnAdd is not raised
+            and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16; Svelte's onadd returning
+            false). An EventCallback cannot answer back, so a rejection needs this parameter.
         Disabled — bool. Native disabled on the field.
         Placeholder, Name, Required — set on the field.
         ChildContent — the tags so far.
@@ -30,6 +33,8 @@
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public EventCallback<string> OnAdd { get; set; }
+    /// <summary>Asked before a tag is added; false rejects it and the field keeps the text (tasks.md P96-T16).</summary>
+    [Parameter] public Func<string, bool>? CanAdd { get; set; }
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? Name { get; set; }
@@ -54,11 +59,13 @@
 
     /// <summary>Called from JS: Enter with this trimmed text.</summary>
     [JSInvokable]
-    public async Task OnTagAdd(string value)
+    public async Task<bool> OnTagAdd(string value)
     {
+        if (CanAdd?.Invoke(value) == false) return false;
         await SetValueAsync("");
         await OnAdd.InvokeAsync(value);
         StateHasChanged();
+        return true;
     }
 
     public async ValueTask DisposeAsync()

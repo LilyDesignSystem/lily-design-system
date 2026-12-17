@@ -40,6 +40,11 @@ Enter submits and leaves edit mode; Escape cancels and leaves edit mode
 
 aria-label names the form; the form is tabindex -1 and takes focus when it opens
 
+## Options
+
+`lilyInlineEditForm(editing, { closeOnSubmit: false })` keeps the form open after a submit, so `editing` is the caller's to
+change: inline creation starts a fresh draft in the same field, and a rejected value stays as typed (tasks.md P96-T16).
+
 ## Requires
 
 Alpine.js with the Lily plugin (lily-alpine.js)

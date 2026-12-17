@@ -11,6 +11,8 @@
 //   editing — boolean, default false. Whether the form is in edit mode; bindable.
 //   onSubmit — (event: Event) => void, default undefined. Callback when the form is submitted.
 //   onCancel — () => void, default undefined. Callback when editing is cancelled.
+//   closeOnSubmit — boolean, default true. With false, a submit does not call onChange(false): the form stays open
+//     for a fresh draft, or keeps a value the caller rejected (tasks.md P96-T16).
 //   children — JSX.Element, required. Form content (inputs, buttons, etc.).
 //   ...restProps — additional HTML attributes spread onto the <form> element.
 //
@@ -70,6 +72,12 @@ export interface InlineEditFormProps {
     onSubmit?: (event: Event) => void;
     /** Called when editing is cancelled. */
     onCancel?: () => void;
+    /**
+     * Whether a submit leaves edit mode (default). With false the form stays open and `editing` is the caller's to
+     * change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed
+     * (tasks.md P96-T16).
+     */
+    closeOnSubmit?: boolean;
     /** Form content. */
     children?: JSX.Element;
     /** Callback when editing changes. */
@@ -78,7 +86,7 @@ export interface InlineEditFormProps {
 }
 
 export default function InlineEditForm(props: InlineEditFormProps) {
-    const p = withDefaults({ class: "" as const, editing: false }, props);
+    const p = withDefaults({ class: "" as const, editing: false, closeOnSubmit: true }, props);
     const restProps = omit(
         p,
         "class",
@@ -86,13 +94,14 @@ export default function InlineEditForm(props: InlineEditFormProps) {
         "editing",
         "onSubmit",
         "onCancel",
+        "closeOnSubmit",
         "onChange",
         "children",
     );
     warnMissingName("InlineEditForm", p.label, p["aria-label"], p["aria-labelledby"]);
     function handleSubmit(event: Event) {
         event.preventDefault();
-        p.onChange?.(false);
+        if (p.closeOnSubmit) p.onChange?.(false);
         p.onSubmit?.(event);
     }
 

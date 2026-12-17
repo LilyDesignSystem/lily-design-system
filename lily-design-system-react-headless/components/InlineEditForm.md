@@ -19,6 +19,7 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 - `editing`: boolean (default: false) -- whether the form is in edit mode; controlled
 - `onSubmit`: (event: SubmitEvent) => void (default: undefined) -- callback when the form is submitted
 - `onCancel`: () => void (default: undefined) -- callback when editing is cancelled
+- `closeOnSubmit`: boolean (default: `true`) -- whether a submit calls `onChange(false)`. With `false` the form stays open: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16)
 - `children`: ReactNode (required) -- form content (inputs, buttons, etc.)
 
 ## Usage
