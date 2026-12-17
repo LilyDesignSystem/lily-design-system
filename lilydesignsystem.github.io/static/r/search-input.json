@@ -40,5 +40,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/search-input/",
   "markdown": "https://lilydesignsystem.com/components/search-input.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/search-input/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/search-input/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Check list: searchable, with ticks a search cannot lose",
+      "path": "recipes/check-list/searchable-checklist.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
+    }
+  ]
 }

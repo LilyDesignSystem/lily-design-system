@@ -114,6 +114,8 @@ const composedPages = [
     "/motion-recipes",
     "/time-wheels",
     "/search-clear",
+    "/searchable-checklist",
+    "/people-picker",
     "/multilingual-preview",
     "/sortable-priorities",
     "/appointment-questions",

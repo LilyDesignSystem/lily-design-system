@@ -12,6 +12,9 @@
     //   label — string, required. Accessible name via aria-label on both input and listbox.
     //   inputId — string, optional. Put on the inner control, so a <label for> (Field's inputId) names it; label is then
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
+    //   describedBy — string, optional. Ids put in aria-describedby on the inner control, such as Field's description and
+    //     error (its describedBy), which restProps cannot reach because they go to the wrapper (tasks.md P96-T17).
+    //   invalid — boolean, default false. Sets aria-invalid="true" on the inner control while an error is shown.
     //   value — string, default "". Bindable current text input value.
     //   open — boolean, default false. Bindable dropdown visibility state.
     //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
@@ -72,6 +75,8 @@
         class: className = "",
         label = undefined,
         inputId = undefined,
+        describedBy = undefined,
+        invalid = false,
         value = $bindable(""),
         open = $bindable(false),
         onSelect = undefined,
@@ -86,6 +91,10 @@
         label?: string;
         /** The id of the inner control, for a <label for> such as Field's (its inputId); a visible label then names it, and label is optional (tasks.md P85-T24). */
         inputId?: string;
+        /** Ids for aria-describedby on the inner control, such as Field's describedBy (tasks.md P96-T17). */
+        describedBy?: string;
+        /** aria-invalid="true" on the inner control while an error is shown, such as Field's invalid. */
+        invalid?: boolean;
         /** Current input value. Bindable. */
         value?: string;
         /** Whether dropdown is open. Bindable. */
@@ -105,6 +114,8 @@
     } & Omit<
         SvelteHTMLElements["div"],
         | "label"
+        | "describedBy"
+        | "invalid"
         | "value"
         | "open"
         | "onSelect"
@@ -177,6 +188,8 @@
         role="combobox"
         id={inputId}
         aria-label={label || undefined}
+        aria-describedby={describedBy || undefined}
+        aria-invalid={invalid || undefined}
         aria-expanded={open}
         aria-controls={listboxId}
         aria-autocomplete="list"

@@ -113,6 +113,89 @@ Happy birthday!</textarea>
 </form>
 ```
 
+## Check list: searchable, with ticks a search cannot lose
+
+Uses [check-list](https://lilydesignsystem.com/components/check-list/), [fieldset](https://lilydesignsystem.com/components/fieldset/), [search-input](https://lilydesignsystem.com/components/search-input/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [button](https://lilydesignsystem.com/components/button/). Tags: search, filter, checklist, assign, counts. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html).
+
+```html
+<!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker's "Finding and assigning records").
+     Keep the ticked ids apart from the visible results: a choice the search hides stays ticked, and with a form it is
+     still sent, here as a hidden input. An empty collection has its own words ("There are no roadmaps yet."), never
+     "No roadmaps match your search.", which is only for a search that hides every item. The status line's words and
+     plural forms are yours, built from four counts: total, matches, selected and selected-but-hidden. The clear button
+     shows while the field has text and puts focus back in the field (Escape in the field does the same). A short list,
+     about seven items or fewer, needs no search: leave the field out. Svelte: the /searchable-checklist example. -->
+<fieldset class="fieldset">
+  <legend>Assigned roadmaps</legend>
+  <div>
+    <label for="roadmap-search">Search roadmaps</label>
+    <input
+      class="search-input"
+      type="search"
+      id="roadmap-search"
+      aria-controls="roadmap-list"
+      autocomplete="off"
+      value="care"
+    />
+    <button
+      class="button"
+      type="button"
+    >
+      Clear search
+    </button>
+  </div>
+  <ol
+    class="check-list"
+    role="list"
+    id="roadmap-list"
+  >
+    <li class="check-list-item">
+      <label for="roadmap-rm-102"
+        ><input
+          class="checkbox-input"
+          type="checkbox"
+          id="roadmap-rm-102"
+          name="roadmap"
+          value="rm-102"
+        />
+        Cardiac care</label
+      >
+    </li>
+    <li class="check-list-item">
+      <label for="roadmap-rm-105"
+        ><input
+          class="checkbox-input"
+          type="checkbox"
+          id="roadmap-rm-105"
+          name="roadmap"
+          value="rm-105"
+        />
+        Diabetes care</label
+      >
+    </li>
+    <li class="check-list-item">
+      <label for="roadmap-rm-107"
+        ><input
+          class="checkbox-input"
+          type="checkbox"
+          id="roadmap-rm-107"
+          name="roadmap"
+          value="rm-107"
+          checked
+        />
+        Eye care</label
+      >
+    </li>
+  </ol>
+  <input
+    type="hidden"
+    name="roadmap"
+    value="rm-108"
+  />
+  <p role="status">3 of 12 roadmaps shown. 2 selected, 1 hidden by the search.</p>
+</fieldset>
+```
+
 ## Checkbox group: select all that apply
 
 Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html).
