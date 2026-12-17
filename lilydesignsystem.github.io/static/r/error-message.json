@@ -38,6 +38,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/error-message/AGENTS.md",
   "recipes": [
     {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
+    },
+    {
       "title": "Field: with an error",
       "path": "recipes/field/with-error.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-error.html"

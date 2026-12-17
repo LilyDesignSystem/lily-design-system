@@ -94,8 +94,10 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>checked</code>: boolean (default: false) -- whether the item is checked</li>
+      <li><code>checked</code>: boolean (default: false) -- whether the item is checked; bindable in Svelte (<code>bind:checked</code>, tasks.md P96-T30; the other catalogs to follow)</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the checkbox is disabled</li>
+      <li><code>name</code>, <code>value</code>: string (optional, Svelte since 2026-12-17) -- the checkbox's form name and value</li>
+      <li><code>description</code>: slot (optional, Svelte since 2026-12-17) -- text after the label, outside it, in <code>.check-list-item-description</code>, linked to the checkbox with <code>aria-describedby</code></li>
       <li><code>label</code>: string (optional) -- accessible label override</li>
       <li><code>onchange</code>: callback (rest prop) -- the checkbox's <code>change</code> event bubbles to the <code>&lt;li&gt;</code>, so an <code>onchange</code> passed through reaches it</li>
       <li><code>children</code>: slot -- item content</li>

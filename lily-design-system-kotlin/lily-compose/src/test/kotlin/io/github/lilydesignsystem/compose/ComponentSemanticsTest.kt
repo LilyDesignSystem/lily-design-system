@@ -6,6 +6,9 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -107,6 +110,29 @@ class ComponentSemanticsTest {
     @Test fun fieldSaysRequiredOnlyWithTheAppsWord() {
         rule.setContent { Field(label = "Name", required = true) { BasicTextField("", {}, modifier = it) } }
         rule.onNode(hasContentDescription("Name")).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+    }
+
+    // Combobox's describedBy and invalid (tasks.md P96-T39): on Android a combobox is the platform control
+    // (mobile/components-mobile.tsv), placed in Field. Field's description is the describedBy and its error the invalid
+    // state, added to the control's own semantics, so the control keeps its dropdown role; the error goes when it is cleared.
+    @Test fun aComboboxInAFieldKeepsItsRoleAndGetsTheDescriptionAndError() {
+        var error by mutableStateOf<String?>("Could not assign Sam Jones, Swansea")
+        rule.setContent {
+            Field(label = "Clinical lead", description = "Type part of a name", error = error) {
+                BasicTextField(
+                    value = "Sam Jones, Swansea",
+                    onValueChange = {},
+                    modifier = it.semantics { role = Role.DropdownList },
+                )
+            }
+        }
+        val combobox = rule.onNode(hasContentDescription("Clinical lead\nType part of a name"))
+        combobox.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList))
+            .assert(hasError("Could not assign Sam Jones, Swansea"))
+        error = null
+        rule.waitForIdle()
+        combobox.assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Error))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.DropdownList))
     }
 
     @Test fun summaryListIsALabelledGroupOfMergedItems() {

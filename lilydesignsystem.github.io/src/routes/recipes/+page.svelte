@@ -1438,6 +1438,134 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="field-people-picker">
+        <h2 id="field-people-picker">Field: a people picker, a select for a few people and a combobox for many</h2>
+        <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>, <a href="/components/select/">select</a>, <a href="/components/combobox/">combobox</a>. Tags: form, select, combobox, people, assign, search. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Select</code>, <code>Combobox</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Native &lt;select&gt; styling</code>, <code>Combobox / listbox / autosuggest</code>, <code>Error message</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a busy state on the form&#x27;s submit button while the assignment is saved</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Field: a people picker, a select for a few people and a combobox for many markup"><code>&lt;!-- A people picker (tasks.md P96-T30, from the Roadmaps tracker&#x27;s &quot;Finding and assigning records&quot;). A short list is a
+     native select; a long one, about twelve people or more, is a combobox to type in. Either way the value is the
+     person&#x27;s opaque id, never the name, so two people with one name are two values, and each choice carries the text
+     that tells them apart (&quot;Sam Jones, Cardiff&quot; and &quot;Sam Jones, Swansea&quot;), in your words and punctuation. A failed
+     assignment keeps the value as it was and shows your message: the error is linked from aria-describedby only while
+     it is shown, and aria-invalid goes on the control itself, never on the wrapper. The combobox writes the chosen
+     option&#x27;s data-value (the id) into a hidden input for the form, and shows the person&#x27;s words in the field; filtering
+     the options as the person types is yours. Who may be chosen, asking for confirmation, permissions and what happens
+     when people remove themselves stay with your app. Svelte: the PeoplePicker composition and the /people-picker
+     example. --&gt;
+&lt;div
+  class=&quot;field&quot;
+  data-invalid=&quot;true&quot;
+&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;lead-short&quot;
+    &gt;Roadmap lead&lt;/label
+  &gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;lead-short-hint&quot;
+  &gt;
+    The lead approves changes before they are published.
+  &lt;/p&gt;
+  &lt;p
+    class=&quot;error-message&quot;
+    id=&quot;lead-short-error&quot;
+  &gt;
+    Error: Could not assign Sam Jones, Swansea. Try again.
+  &lt;/p&gt;
+  &lt;select
+    class=&quot;select&quot;
+    id=&quot;lead-short&quot;
+    name=&quot;lead&quot;
+    aria-describedby=&quot;lead-short-hint lead-short-error&quot;
+    aria-invalid=&quot;true&quot;
+  &gt;
+    &lt;option value=&quot;&quot;&gt;Choose a person&lt;/option&gt;
+    &lt;option
+      value=&quot;person-17&quot;
+      selected
+    &gt;
+      Sam Jones, Cardiff
+    &lt;/option&gt;
+    &lt;option value=&quot;person-42&quot;&gt;Sam Jones, Swansea&lt;/option&gt;
+    &lt;option value=&quot;person-58&quot;&gt;Rhian Evans, Bangor&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;lead-long&quot;
+    id=&quot;lead-long-label&quot;
+    &gt;Clinical lead&lt;/label
+  &gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;lead-long-hint&quot;
+  &gt;
+    Type part of a name, then choose from the list.
+  &lt;/p&gt;
+  &lt;div class=&quot;combobox&quot;&gt;
+    &lt;input
+      type=&quot;text&quot;
+      role=&quot;combobox&quot;
+      id=&quot;lead-long&quot;
+      aria-expanded=&quot;false&quot;
+      aria-controls=&quot;lead-long-list&quot;
+      aria-autocomplete=&quot;list&quot;
+      aria-describedby=&quot;lead-long-hint&quot;
+      autocomplete=&quot;off&quot;
+      value=&quot;Sam Jones, Swansea&quot;
+    /&gt;
+    &lt;div
+      role=&quot;listbox&quot;
+      id=&quot;lead-long-list&quot;
+      aria-labelledby=&quot;lead-long-label&quot;
+      popover=&quot;manual&quot;
+    &gt;
+      &lt;div
+        role=&quot;option&quot;
+        data-value=&quot;person-17&quot;
+        aria-selected=&quot;false&quot;
+      &gt;
+        Sam Jones, Cardiff
+      &lt;/div&gt;
+      &lt;div
+        role=&quot;option&quot;
+        data-value=&quot;person-42&quot;
+        aria-selected=&quot;true&quot;
+      &gt;
+        Sam Jones, Swansea
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p
+      class=&quot;combobox-status&quot;
+      role=&quot;status&quot;
+    &gt;
+      2 people match.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;input
+    type=&quot;hidden&quot;
+    name=&quot;clinical-lead&quot;
+    value=&quot;person-42&quot;
+  /&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="field-required">
         <h2 id="field-required">Field: required</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>. Tags: form, required. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html">Source</a>.</p>

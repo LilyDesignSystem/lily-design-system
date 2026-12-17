@@ -81,6 +81,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html"
     },
     {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
+    },
+    {
       "title": "Field: required",
       "path": "recipes/field/required.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html"

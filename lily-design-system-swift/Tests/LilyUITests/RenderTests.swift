@@ -86,6 +86,16 @@ private struct CustomItemStyle: SummaryListItemStyle {
                   requiredLabel: "required") { TextField("", text: .constant("")) }))
     #expect(render(Field(label: "Name", required: true) { Toggle(isOn: .constant(true)) { EmptyView() } }.fieldStyle(CustomFieldStyle())))
     #expect(render(Field(label: "Name") { TextField("", text: .constant("")) }.fieldStyle(.plain)))
+    // A combobox is the platform's Picker (mobile/components-mobile.tsv); Field gives it the description and error.
+    #expect(
+        render(
+            Field(label: "Clinical lead", description: "Type part of a name", error: "Could not assign Sam Jones, Swansea") {
+                Picker(selection: .constant("person-42")) {
+                    Text(verbatim: "Sam Jones, Cardiff").tag("person-17")
+                    Text(verbatim: "Sam Jones, Swansea").tag("person-42")
+                } label: { EmptyView() }
+                .pickerStyle(.menu)
+            }))
 }
 
 @MainActor @Test func summaryListRendersItemsInBothStyles() {

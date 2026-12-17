@@ -19,7 +19,7 @@
 
 <script lang="ts">
     // SearchableChecklist: a composition, not a catalog component (tasks.md P96-T17, from the Roadmaps tracker's
-    // "Finding and assigning records"). Fieldset + SearchInput + CheckList + CheckboxInput.
+    // "Finding and assigning records"). Fieldset + SearchInput + CheckList + CheckListItem (bind:checked, P96-T30).
     //
     // - The ticked ids (selected) are stored apart from the visible results, so a choice the search hides survives
     //   a change to the visible ones and a cleared search.
@@ -31,7 +31,7 @@
     import Fieldset from "#lib/components/Fieldset/Fieldset.svelte";
     import SearchInput from "#lib/components/SearchInput/SearchInput.svelte";
     import CheckList from "#lib/components/CheckList/CheckList.svelte";
-    import CheckboxInput from "#lib/components/CheckboxInput/CheckboxInput.svelte";
+    import CheckListItem from "#lib/components/CheckListItem/CheckListItem.svelte";
     import Button from "#lib/components/Button/Button.svelte";
 
     let {
@@ -139,20 +139,15 @@
     {:else}
         <CheckList id={listId}>
             {#each shown as item (item.id)}
-                <li class="check-list-item">
-                    <label>
-                        <CheckboxInput
-                            {name}
-                            value={item.id}
-                            checked={selected.includes(item.id)}
-                            onchange={(event) => toggle(item.id, event.currentTarget.checked)}
-                        />
-                        {item.label}
-                    </label>
-                    {#if item.description}
-                        <span class="check-list-item-description">{item.description}</span>
-                    {/if}
-                </li>
+                {#snippet itemDescription()}{item.description}{/snippet}
+                <CheckListItem
+                    {name}
+                    value={item.id}
+                    bind:checked={() => selected.includes(item.id), (on) => toggle(item.id, on)}
+                    description={item.description ? itemDescription : undefined}
+                >
+                    {item.label}
+                </CheckListItem>
             {/each}
         </CheckList>
         {#if shown.length === 0}

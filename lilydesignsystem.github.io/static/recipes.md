@@ -1314,6 +1314,128 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 </div>
 ```
 
+## Field: a people picker, a select for a few people and a combobox for many
+
+Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/), [error-message](https://lilydesignsystem.com/components/error-message/), [select](https://lilydesignsystem.com/components/select/), [combobox](https://lilydesignsystem.com/components/combobox/). Tags: form, select, combobox, people, assign, search. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html).
+
+- Built against: `@lilydesignsystem/html-headless@0.18.0`, `@lilydesignsystem/svelte-headless@0.21.0`, `@lilydesignsystem/themes@0.14.0`
+- Public imports: `Field`, `Select`, `Combobox`
+- Minimum theme groups: `Field`, `Native <select> styling`, `Combobox / listbox / autosuggest`, `Error message`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts)
+- Suggested extensions (not released props): a busy state on the form's submit button while the assignment is saved
+
+```html
+<!-- A people picker (tasks.md P96-T30, from the Roadmaps tracker's "Finding and assigning records"). A short list is a
+     native select; a long one, about twelve people or more, is a combobox to type in. Either way the value is the
+     person's opaque id, never the name, so two people with one name are two values, and each choice carries the text
+     that tells them apart ("Sam Jones, Cardiff" and "Sam Jones, Swansea"), in your words and punctuation. A failed
+     assignment keeps the value as it was and shows your message: the error is linked from aria-describedby only while
+     it is shown, and aria-invalid goes on the control itself, never on the wrapper. The combobox writes the chosen
+     option's data-value (the id) into a hidden input for the form, and shows the person's words in the field; filtering
+     the options as the person types is yours. Who may be chosen, asking for confirmation, permissions and what happens
+     when people remove themselves stay with your app. Svelte: the PeoplePicker composition and the /people-picker
+     example. -->
+<div
+  class="field"
+  data-invalid="true"
+>
+  <label
+    class="label"
+    for="lead-short"
+    >Roadmap lead</label
+  >
+  <p
+    class="hint"
+    id="lead-short-hint"
+  >
+    The lead approves changes before they are published.
+  </p>
+  <p
+    class="error-message"
+    id="lead-short-error"
+  >
+    Error: Could not assign Sam Jones, Swansea. Try again.
+  </p>
+  <select
+    class="select"
+    id="lead-short"
+    name="lead"
+    aria-describedby="lead-short-hint lead-short-error"
+    aria-invalid="true"
+  >
+    <option value="">Choose a person</option>
+    <option
+      value="person-17"
+      selected
+    >
+      Sam Jones, Cardiff
+    </option>
+    <option value="person-42">Sam Jones, Swansea</option>
+    <option value="person-58">Rhian Evans, Bangor</option>
+  </select>
+</div>
+
+<div class="field">
+  <label
+    class="label"
+    for="lead-long"
+    id="lead-long-label"
+    >Clinical lead</label
+  >
+  <p
+    class="hint"
+    id="lead-long-hint"
+  >
+    Type part of a name, then choose from the list.
+  </p>
+  <div class="combobox">
+    <input
+      type="text"
+      role="combobox"
+      id="lead-long"
+      aria-expanded="false"
+      aria-controls="lead-long-list"
+      aria-autocomplete="list"
+      aria-describedby="lead-long-hint"
+      autocomplete="off"
+      value="Sam Jones, Swansea"
+    />
+    <div
+      role="listbox"
+      id="lead-long-list"
+      aria-labelledby="lead-long-label"
+      popover="manual"
+    >
+      <div
+        role="option"
+        data-value="person-17"
+        aria-selected="false"
+      >
+        Sam Jones, Cardiff
+      </div>
+      <div
+        role="option"
+        data-value="person-42"
+        aria-selected="true"
+      >
+        Sam Jones, Swansea
+      </div>
+    </div>
+    <p
+      class="combobox-status"
+      role="status"
+    >
+      2 people match.
+    </p>
+  </div>
+  <input
+    type="hidden"
+    name="clinical-lead"
+    value="person-42"
+  />
+</div>
+```
+
 ## Field: required
 
 Uses [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, required. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html).

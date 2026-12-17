@@ -76,3 +76,16 @@ test("a short list is shown whole, with no search", async ({ page }) => {
     await expect(regions.getByRole("searchbox")).toHaveCount(0);
     await expect(regions.getByRole("checkbox")).toHaveCount(3);
 });
+
+test("each item is a CheckListItem: its description is read after the name, not as part of it", async ({
+    page,
+}) => {
+    await open(page);
+    const regions = page.getByRole("group", { name: "Regions" });
+    const north = regions.getByRole("checkbox", { name: "North", exact: true });
+    await expect(north).toHaveAccessibleDescription("Four clinics, two hospitals");
+    // bind:checked on CheckListItem (P96-T30) carries the tick back to the composition's selected ids.
+    await north.check();
+    await expect(north).toBeChecked();
+    await expect(regions.locator(".check-list-item")).toHaveCount(3);
+});
