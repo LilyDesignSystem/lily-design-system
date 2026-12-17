@@ -938,6 +938,18 @@ Tasks: [tasks.md](tasks.md#phase-95--international-united-nations-and-popular-th
 
 Status (2026-12-17): seven themes and the home page row built; the rest planned.
 
+## Phase 96 — Staff styling, smaller theme imports and administration patterns (2026-12-17)
+
+The Roadmaps trackers of 2026-12-17 ask Lily to own most of the DHCW staff editor's CSS (46% of 5,371 lines reviewed,
+with an 80 to 85% ambition measured by local rules retired). The work: split theme imports with published sizes, a
+versioned DHCW-to-role mapping, shared structure across Light and Dark, an opt-in staff density, and recipes and
+compositions for administration screens and editing (layouts, inline creation, tags, outlines, checklists, comparison).
+Two fixes started the same day: checked segments in every theme, and FlexStack and Grid without inline styles.
+
+Tasks: [tasks.md](tasks.md#phase-96--roadmaps-trackers-of-2026-12-17-staff-styling-smaller-imports-and-administration-patterns).
+
+Status (2026-12-17): two fixes in progress; the rest planned.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

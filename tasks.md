@@ -4820,3 +4820,67 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       arriving after first paint, the picker CSS loaded by script, or hydration), give the buttons their final size in the
       first paint's CSS, and add a Playwright check that their boxes do not change between first paint and hydration (no
       layout shift, CLS 0 for the header).
+
+## Phase 96 — Roadmaps trackers of 2026-12-17: staff styling, smaller imports and administration patterns
+
+Source: the Roadmaps repository's `docs/analysis/lily-nhs-wales-dhcw.md` and `docs/analysis/lily-design-system.md`, as
+updated on 2026-12-17 (read, not edited). The editor reviewed 2,484 of its 5,371 CSS lines (46%) for transfer to Lily,
+and the remaining 2,887; its stated ambition is an 80 to 85% transfer, measured by local rules a released Lily group
+retires, never by moved or compressed lines. The catalog stays at 674 (P94): compositions and recipes first, a component
+only when two applications write the same code.
+
+- [ ] P96-T1 Selected segments: `.segment-group-item[aria-checked="true"]` in every theme's selected-state rule
+      (SegmentGroupItem is a radio), with a themed browser test. In progress 2026-12-17.
+- [ ] P96-T2 FlexStack and Grid without a `style` attribute: a mode that emits only the class hook and `data-*` layout
+      attributes, for apps whose CSP forbids inline styles; the same recipe on a semantic list. Svelte first, then
+      parity in the other catalogs. In progress 2026-12-17.
+- [ ] P96-T3 Split theme imports (extends P93-T1): per-theme `tokens`, `foundations`, `typography`, `layout`,
+      `controls`, `forms`, `navigation` and `record-editor` entries, each with its dependencies documented and its
+      compressed size alone and beside its prerequisites published; a search field never pulls in an outline editor or a
+      data grid; one documented cascade order (reset, defaults, selected scheme, components, app overrides, keyboard
+      emphasis) with no duplicated base rules.
+- [ ] P96-T4 A versioned DHCW-to-role mapping: for every semantic role (surfaces, text, links, control borders, focus,
+      status, header, sidebar), its DHCW source key, alias chain and fallback; Lily extensions labelled separately; the
+      five values DHCW publishes only in component Sass (dashboard active colour and divider, popup shadow, timeout
+      backdrop, button radius) included with provenance; the drift check flags a role change even when values match.
+- [ ] P96-T5 Shared structure across Light and Dark: a button's spacing, icon positions and geometry declared once and
+      the foreground, fill, border, shadow and focus roles switched together; each pair tested on its real surface
+      (disabled controls, cards in dialogs, dark status tags).
+- [ ] P96-T6 An opt-in staff density (`data-density="compact"` scope): body 16/24, largest heading 32/38, small 14/20,
+      relative sizes with paired line heights; a 32px compact action beside a 40px standard one; public controls keep
+      full size outside the scope; never below 44 under a coarse pointer.
+- [ ] P96-T7 Component motion tokens: shared durations for disclosure, loading and dialog transitions; with reduced
+      motion an animation ends with no travelling icon, invisible dialog or stale placeholder.
+- [ ] P96-T8 Alert layout: one example per DHCW theme for an optional icon, heading, message, dismiss and wrapping
+      actions through the existing `data-type`, `.alert-heading` and `.alert-actions` hooks; actions under the message
+      at narrow widths; no gap when omitted; a long Welsh error with Retry at 320px.
+- [ ] P96-T9 Compact and standard checkbox examples (1.125rem default, a 24px member checkbox, a 40px form choice) with a
+      visible tick and focus ring under forced colours, disabled and checked together.
+- [ ] P96-T10 A Record Editor stylesheet with its token dependencies; secondary actions that opt out of full-width
+      buttons; `.record-editor-control-row` wrapping (a date with Today, a choice with a swatch and chevron) at 320px and
+      200% zoom with Welsh labels; a scrolling body with visible actions at 40rem by 500px.
+- [ ] P96-T11 Stack, Cluster and Inset recipes on FlexStack and Container: named spacing choices from the theme, actions
+      that wrap in source order, no empty spacer for one button, plain HTML with the same classes in a list or form.
+- [ ] P96-T12 Grid, Container and Split recipes: one to three columns by container width (sidebar drag), optional
+      equal rows, a maximum column count, a long Welsh heading at the narrowest width.
+- [ ] P96-T13 PageHeader and StickyFooter compositions on Header and Footer: heading, summary, primary and secondary
+      actions and notices; an empty footer collapses; notices that grow scroll; short screens return to normal flow; the
+      last focusable field stays visible (WCAG 2.4.11).
+- [ ] P96-T14 An AppShell example: skip link, Header, navigation landmark, main, collapsible Sidebar, drawer and footer;
+      the app supplies the saved width and measured header and footer heights; focus kept across the desktop-to-drawer
+      change.
+- [ ] P96-T15 Expandable rows and long text: a native list with a disclosure button per row and independent row actions;
+      expansion offered only when text is clipped, re-measured after a language change, font load or resize.
+- [ ] P96-T16 Editing compositions: InlineEditForm as inline creation (title and focus return to the input after the full
+      editor is cancelled), a controlled tag input whose draft survives a rejection, and an outline editor trial (rows
+      with stable IDs, depth, allowed actions and refusal reasons; the caller accepts each request).
+- [ ] P96-T17 SearchableChecklist (SearchInput, CheckList, CheckboxInput: hidden choices survive a search, empty versus
+      no-matches, counts for caller plurals) and a PeoplePicker example (Select for short lists, Combobox for long ones,
+      two people with the same name).
+- [ ] P96-T18 Review compositions: RecordComparison on Diff (two labelled values per field and a choice, stacked at narrow
+      widths), an unsaved-changes footer region (test whether ActionBar's toolbar semantics fit before adding anything),
+      and SummaryList with a change summary.
+- [ ] P96-T19 Publish each example with the package versions it was built against, its public imports, its minimum theme
+      groups, the expected HTML and its keyboard tests, with suggested extensions labelled apart from released props.
+- [ ] P96-T20 DHCW colour parity: compare each documented hex with its rendered OKLCH (the primary had been `#1a355c` for
+      `#1b365d`); use the source values where parity is promised, or publish a tolerance with a conversion test.
