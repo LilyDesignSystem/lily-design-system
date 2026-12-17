@@ -50,6 +50,19 @@ The markup to copy, as the package ships it.
 </div>
 ```
 
+## Field wiring
+
+A field's description and error ids go in `aria-describedby` on the `<input>`, and `aria-invalid="true"` goes on the
+`<input>` while an error is shown, never on the wrapper `<div>` (tasks.md P96-T17):
+
+```html
+<input
+  …
+  aria-describedby="person-hint person-error"
+  aria-invalid="true"
+/>
+```
+
 ## Keyboard
 
 type to filter; ArrowDown/ArrowUp open and move (wrapping); Enter chooses; Escape closes

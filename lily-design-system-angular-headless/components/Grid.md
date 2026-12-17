@@ -16,6 +16,7 @@ in the canonical repo root for the cross-framework documentation.
 - `columns`: number | string (default `12`) -- equal columns, or a `grid-template-columns` string
 - `minColumnWidth`: string (optional CSS length) -- fluid mode: `repeat(auto-fit, minmax(min(W, 100%), 1fr))`; wins over `columns`
 - `gap`: string (default `"1rem"`)
+- `inlineStyle`: boolean (default `true`) -- `false` writes no `style` attribute; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28)
 
 ```html
 <lily-grid minColumnWidth="12rem"></lily-grid>

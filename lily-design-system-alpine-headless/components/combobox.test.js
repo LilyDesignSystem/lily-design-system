@@ -1,7 +1,7 @@
 // combobox.test.js
 // Combobox component test (vitest + jsdom + Alpine)
 import { describe, it, expect, vi } from "vitest";
-import { mount, tick } from "../test/mount.js";
+import { mount, snippet, tick } from "../test/mount.js";
 
 const el = () => document.querySelector("div.combobox");
 const input = () => document.querySelector(".combobox-input");
@@ -78,5 +78,21 @@ describe("Combobox", () => {
         document.body.click();
         await tick();
         expect(listbox().hidden).toBe(true);
+    });
+    it("documents describedby and invalid on the input (P96-T17)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/combobox.html", "utf8");
+        expect(text).toContain('aria-describedby="person-hint person-error" aria-invalid="true"');
+    });
+
+    it("keeps the consumer's aria-describedby and aria-invalid on the input (P96-T17)", async () => {
+        const html = snippet("combobox").replace(
+            'class="combobox-input"',
+            'class="combobox-input" aria-describedby="person-hint person-error" aria-invalid="true"',
+        );
+        await mount("combobox", html);
+        expect(input().getAttribute("aria-describedby")).toBe("person-hint person-error");
+        expect(input().getAttribute("aria-invalid")).toBe("true");
+        expect(el().hasAttribute("aria-describedby")).toBe(false);
     });
 });

@@ -6,6 +6,8 @@ A headless combobox combining a text input with a dropdown listbox of suggestion
 
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible name via aria-label on both input and listbox.
+- `describedBy` — string, optional. ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17).
+- `invalid` — boolean, default false. `aria-invalid="true"` on the inner `<input>` while an error is shown.
 - `value` — string, default "". Bindable current text input value.
 - `open` — boolean, default false. Bindable dropdown visibility state: pass onOpenChange too, the keys ask through it.
 - `onSelect` — function, optional. Called with the chosen option's data-value, else its text.

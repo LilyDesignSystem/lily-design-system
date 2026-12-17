@@ -22,4 +22,10 @@ describe("Grid", () => {
         expect(text).toContain("repeat(auto-fit, minmax(min(W, 100%), 1fr))");
         expect(text).toContain("data-min-column-width");
     });
+    it("documents the layout without a style attribute (P96-T28)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/grid.html", "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-columns="cards" data-gap="md"');
+    });
 });

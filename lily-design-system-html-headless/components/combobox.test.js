@@ -30,6 +30,11 @@ describe("Combobox", function () {
         expect(await $("div.combobox > input").getAttribute("aria-label")).not.toBeNull();
         expect(await $('div.combobox [role="listbox"]').getAttribute("aria-label")).not.toBeNull();
     });
+
+    it("should document aria-describedby and aria-invalid on the input (P96-T17)", async function () {
+        const text = require("fs").readFileSync(path.resolve(__dirname, "combobox.html"), "utf8");
+        expect(text).toContain('aria-describedby="person-hint person-error" aria-invalid="true"');
+    });
 });
 
 // Keyboard behaviour (P12-T5a): real key presses in a real browser.

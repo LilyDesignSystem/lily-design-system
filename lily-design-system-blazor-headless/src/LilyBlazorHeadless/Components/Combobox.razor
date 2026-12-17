@@ -15,6 +15,9 @@
     Parameters:
         Label — string, required. Accessible name via aria-label on both
                 the input and the listbox.
+        DescribedBy — string, optional. Ids for aria-describedby on the inner
+                input, such as a field's description and error (P96-T17).
+        Invalid — bool, default false. aria-invalid="true" on the inner input.
         Value — string, default "". Bindable current text input value via
                 @bind-Value.
         Open — bool, default false. Bindable dropdown visibility state via
@@ -53,6 +56,8 @@
         type="text"
         role="combobox"
         aria-label="@Label"
+        aria-describedby="@(string.IsNullOrEmpty(DescribedBy) ? null : DescribedBy)"
+        aria-invalid="@(Invalid ? "true" : null)"
         aria-expanded="@_expanded.ToString().ToLowerInvariant()"
         aria-controls="@ListboxId"
         aria-autocomplete="list"
@@ -71,6 +76,13 @@
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>
+    /// Ids for aria-describedby on the inner input, such as a field's description and error; AdditionalAttributes go
+    /// to the wrapper and cannot reach the input (tasks.md P96-T17).
+    /// </summary>
+    [Parameter] public string? DescribedBy { get; set; }
+    /// <summary>aria-invalid="true" on the inner input while an error is shown.</summary>
+    [Parameter] public bool Invalid { get; set; }
     [Parameter] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
     [Parameter] public bool Open { get; set; }

@@ -50,6 +50,32 @@ describe("Combobox", () => {
         expect(screen.getByRole("combobox").getAttribute("aria-expanded")).toBe("true");
     });
 
+    test("describedBy and invalid reach the input, not the wrapper (P96-T17)", () => {
+        render(
+            <Subject
+                label="Person"
+                describedBy="person-desc person-error"
+                invalid
+                data-testid="cb"
+            >
+                Content
+            </Subject>,
+        );
+        const input = screen.getByRole("combobox");
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        const wrapper = screen.getByTestId("cb");
+        expect(wrapper.hasAttribute("aria-describedby")).toBe(false);
+        expect(wrapper.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("no describedBy or invalid renders neither attribute", () => {
+        render(<Subject label="Fruit">Content</Subject>);
+        const input = screen.getByRole("combobox");
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
+
     test("passes through attributes", () => {
         render(
             <Subject

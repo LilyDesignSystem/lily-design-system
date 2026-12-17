@@ -23,7 +23,7 @@ These ten are sized by a prop: `affix`, `clamp-text`, `container-with-fixed-widt
 | ---------------------- | -------------------------------------------------------------------------------- | --------------------------------- |
 | Svelte, React, Vue     | Write a `style` attribute                                                        | Blocked when rendered on a server |
 | HTML, Nunjucks, Alpine | Write a `style` attribute in markup (Alpine has no `sticky-promo-banner` one)    | Blocked                           |
-| Angular, Blazor        | Write `data-*` for your CSS, on purpose, except `grid`                           | Passes, except `grid`             |
+| Angular, Blazor        | Write `data-*` for your CSS, on purpose, except `flex-stack` and `grid`          | Passes, except those two          |
 | Web Components         | Set styles through the CSSOM, or write `data-*`; `float-button` has an attribute | Passes, except `float-button`     |
 
 When the attribute is blocked the browser drops it silently: the component renders, but without its size. The console reports a
@@ -36,11 +36,14 @@ This is deliberate: moving to the CSSOM would lose the layout until a script run
   attributes.
 - **Size them from your stylesheet.** Leave the prop unset and set the value on your own class. `clamp-text` reads
   `--clamp-text-lines`, so a rule on your class is enough.
-- **Turn the style attribute off.** In Svelte, `flex-stack` and `grid` take `inlineStyle={false}`: they write no `style`
-  attribute, and expose the layout as `data-*` (`data-direction`, `data-gap`, `data-columns`, ...) for your stylesheet,
-  which can then say what the props cannot, such as a column limit and container-query breakpoints. Tested under
-  `style-src 'self'` at first render and on resize (`browser-tests/layout-without-style.browser.ts`); recipe
-  `recipes/grid/without-style-attribute.html`. The other catalogs are to follow.
+- **Turn the style attribute off.** `flex-stack` and `grid` take `inlineStyle={false}` in Svelte, React, Vue, Solid and
+  Angular, `InlineStyle="false"` in Blazor, `inlineStyle: false` in Nunjucks and `inline-style="false"` in Web Components
+  (whose `flex-stack` never writes one). They write no `style` attribute, and expose the layout as `data-*`
+  (`data-direction`, `data-gap`, `data-columns`, ...) for your stylesheet, which can then say what the props cannot, such as
+  a column limit and container-query breakpoints. In HTML and Alpine, write the element with those `data-*` and no `style`.
+  Svelte is tested under `style-src 'self'` at first render and on resize
+  (`browser-tests/layout-without-style.browser.ts`); the other catalogs are unit-tested for no `style` attribute (tasks.md
+  P96-T28). Recipe `recipes/grid/without-style-attribute.html`.
 
 ## The no-flash theme snippet
 

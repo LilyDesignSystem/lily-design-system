@@ -12,6 +12,9 @@
 //   minColumnWidth — string, optional CSS length. When set, the template is
 //             repeat(auto-fit, minmax(min(<W>, 100%), 1fr)) and wins over `columns`.
 //   gap     — string, default "1rem".
+//   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+//             data-columns, data-min-column-width and data-gap for the consumer's own stylesheet, so the
+//             component renders under a Content Security Policy without 'unsafe-inline' styles.
 //   default slot. Grid items.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
@@ -43,6 +46,7 @@
 //
 // Claude rules:
 //   - Headless: inline grid styles implement the documented behavior
+//   - inlineStyle false: no style attribute at all; the same values go to data-* attributes instead
 //
 // References:
 //   - MDN CSS Grid: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
@@ -57,10 +61,13 @@ const props = withDefaults(
         minColumnWidth?: string;
         /** Gap CSS value. */
         gap?: string;
+        /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP). */
+        inlineStyle?: boolean;
     }>(),
     {
         columns: 12,
         gap: "1rem",
+        inlineStyle: true,
     },
 );
 
@@ -81,11 +88,16 @@ const gridTemplateColumns = computed(() => {
         class="grid"
         :data-columns="columns"
         :data-min-column-width="minColumnWidth || undefined"
-        :style="{
-            display: 'grid',
-            gridTemplateColumns: gridTemplateColumns,
-            gap: gap,
-        }"
+        :data-gap="inlineStyle ? undefined : gap"
+        :style="
+            inlineStyle
+                ? {
+                      display: 'grid',
+                      gridTemplateColumns: gridTemplateColumns,
+                      gap: gap,
+                  }
+                : undefined
+        "
     >
         <slot />
     </div>

@@ -24,6 +24,11 @@ autoInit();
 The keys, typing, blur and pointer are then the same as every other catalog. Choosing writes the value into the input and
 dispatches a bubbling `combobox-select` event with `detail.value`; closing dispatches `combobox-close`. Filtering is yours.
 
+## Field wiring
+
+- `describedBy` — string. Ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; `attributes` go to the wrapper and cannot reach the input (tasks.md P96-T17).
+- `invalid` — boolean. `aria-invalid="true"` on the inner `<input>` while an error is shown.
+
 ## Files
 
 - `macro.njk` — Nunjucks macro implementation

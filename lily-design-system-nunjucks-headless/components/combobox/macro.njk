@@ -8,7 +8,9 @@
   CSS class: combobox
 
   Params: id, name, value, label, listboxId, expanded, required, disabled,
-    placeholder, classes, attributes. Caller provides the options.
+    placeholder, describedBy, invalid, classes, attributes. Caller provides the options.
+    describedBy: ids for aria-describedby on the input, such as a field's description and error; attributes go to the
+      wrapper and cannot reach the input (tasks.md P96-T17). invalid: aria-invalid="true" on the input.
 
   The macro is markup only. The keys, typing, blur and pointer are combobox.js:
     import { autoInit } from "@lilydesignsystem/nunjucks-headless/components/combobox/combobox.js";
@@ -39,6 +41,8 @@
     aria-controls="{{ listboxId }}"
     aria-autocomplete="list"
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}
+    {%- if p.describedBy %} aria-describedby="{{ p.describedBy }}"{% endif %}
+    {%- if p.invalid %} aria-invalid="true"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}

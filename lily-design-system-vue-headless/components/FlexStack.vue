@@ -11,6 +11,9 @@
 //   gap       — string, default "1rem".
 //   align     — string, optional. align-items value.
 //   justify   — string, optional. justify-content value.
+//   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+//             data-direction, data-gap, data-align and data-justify for the consumer's own stylesheet, so the
+//             component renders under a Content Security Policy without 'unsafe-inline' styles.
 //   default slot. Children to stack.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
@@ -41,6 +44,7 @@
 //
 // Claude rules:
 //   - Headless: inline display: flex implements the documented behavior
+//   - inlineStyle false: no style attribute at all; the same values go to data-* attributes instead
 //
 // References:
 //   - MDN flexbox guide: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
@@ -55,12 +59,15 @@ withDefaults(
         align?: string;
         /** justify-content value. */
         justify?: string;
+        /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP). */
+        inlineStyle?: boolean;
     }>(),
     {
         direction: "column",
         gap: "1rem",
         align: undefined,
         justify: undefined,
+        inlineStyle: true,
     },
 );
 </script>
@@ -70,13 +77,20 @@ withDefaults(
     <div
         class="flex-stack"
         :data-direction="direction"
-        :style="{
-            display: 'flex',
-            flexDirection: direction,
-            gap: gap,
-            alignItems: align,
-            justifyContent: justify,
-        }"
+        :data-gap="inlineStyle ? undefined : gap"
+        :data-align="inlineStyle ? undefined : align || undefined"
+        :data-justify="inlineStyle ? undefined : justify || undefined"
+        :style="
+            inlineStyle
+                ? {
+                      display: 'flex',
+                      flexDirection: direction,
+                      gap: gap,
+                      alignItems: align,
+                      justifyContent: justify,
+                  }
+                : undefined
+        "
     >
         <slot />
     </div>

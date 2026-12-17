@@ -15,6 +15,7 @@ A CSS Grid layout container with configurable columns and gap. Renders a `<div c
 - `columns`: number | string (default `12`)
 - `minColumnWidth`: string (optional) -- fluid mode: as many columns as fit, each at least this wide
 - `gap`: string (default `"1rem"`)
+- `inlineStyle`: boolean (default `true`) — `false` writes no `style` attribute; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28)
 - default slot — grid items
 - `...$attrs` — additional HTML attributes
 

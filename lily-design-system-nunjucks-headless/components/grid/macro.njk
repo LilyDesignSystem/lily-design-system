@@ -17,6 +17,12 @@
                                 repeat(auto-fit, minmax(min(W, 100%), 1fr))
                                 and wins over columns.
     gap          string         Gap CSS value. Default "1rem".
+    inlineStyle  boolean        Default true. false writes no style
+                                attribute: the layout is data-columns,
+                                data-min-column-width and data-gap for the
+                                consumer's stylesheet, for a Content Security
+                                Policy without 'unsafe-inline' styles
+                                (tasks.md P96-T28).
     id           string
     classes      string
     attributes   object
@@ -31,6 +37,7 @@
 {%- set columns = params.columns | default(12) -%}
 {%- set gap = params.gap | default("1rem") -%}
 {%- set minColumnWidth = params.minColumnWidth -%}
+{%- set inlineStyle = params.inlineStyle !== false -%}
 {%- if minColumnWidth -%}
   {%- set template = "repeat(auto-fit, minmax(min(" + minColumnWidth + ", 100%), 1fr))" -%}
 {%- elif columns is number -%}
@@ -42,7 +49,10 @@
   class="grid{% if params.classes %} {{ params.classes }}{% endif %}"
   data-columns="{{ columns }}"
   {%- if minColumnWidth %} data-min-column-width="{{ minColumnWidth }}"{% endif %}
+  {%- if inlineStyle %}
   style="display: grid; grid-template-columns: {{ template }}; gap: {{ gap }};"
+  {%- else %} data-gap="{{ gap }}"
+  {%- endif %}
   {%- if params.id %} id="{{ params.id }}"{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

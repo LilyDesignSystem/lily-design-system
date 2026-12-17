@@ -13,6 +13,9 @@ import { usePopoverState } from "./popover";
 // Props:
 //   className — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label on both input and listbox.
+//   describedBy — string, optional. Ids put in aria-describedby on the inner input, such as Field's description and
+//     error (its describedBy), which fallthrough attributes cannot reach because they go to the wrapper (P96-T17).
+//   invalid — boolean, default false. Sets aria-invalid="true" on the inner input while an error is shown.
 //   value — string, default "". Bindable current text input value.
 //   open — boolean, default false. Bindable dropdown visibility state.
 //   select event. The chosen option's data-value, else its text.
@@ -65,6 +68,10 @@ const props = withDefaults(
     defineProps<{
         /** Accessible label. */
         label: string;
+        /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
+        describedBy?: string;
+        /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
+        invalid?: boolean;
         /** How many options match the text, as the consumer counts them. */
         resultCount?: number;
         /** The count in the consumer's words, announced politely when typing pauses. */
@@ -75,6 +82,8 @@ const props = withDefaults(
         statusDelay?: number;
     }>(),
     {
+        describedBy: undefined,
+        invalid: false,
         resultCount: undefined,
         resultsLabel: undefined,
         noResultsLabel: undefined,
@@ -151,6 +160,8 @@ watch(open, (isOpen) => {
             type="text"
             role="combobox"
             :aria-label="label"
+            :aria-describedby="describedBy || undefined"
+            :aria-invalid="invalid || undefined"
             :aria-expanded="open"
             :aria-controls="listboxId"
             aria-autocomplete="list"

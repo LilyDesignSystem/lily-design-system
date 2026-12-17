@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-flex-stack",
     standalone: true,
-    template: `<div class="flex-stack {{ className() }}" [attr.data-direction]="direction()" [style.display]="'flex'" [style.flex-direction]="direction()" [style.gap]="gap()" [style.align-items]="align() ?? null" [style.justify-content]="justify() ?? null"><ng-content /></div>`,
+    template: `<div class="flex-stack {{ className() }}" [attr.data-direction]="direction()" [attr.data-gap]="inlineStyle() ? null : gap()" [attr.data-align]="inlineStyle() ? null : align() || null" [attr.data-justify]="inlineStyle() ? null : justify() || null" [style.display]="inlineStyle() ? 'flex' : null" [style.flex-direction]="inlineStyle() ? direction() : null" [style.gap]="inlineStyle() ? gap() : null" [style.align-items]="inlineStyle() ? (align() ?? null) : null" [style.justify-content]="inlineStyle() ? (justify() ?? null) : null"><ng-content /></div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FlexStack {
@@ -23,4 +23,10 @@ export class FlexStack {
     readonly align = input<string | undefined>(undefined);
     /** justify-content value. */
     readonly justify = input<string | undefined>(undefined);
+    /**
+     * false: write no style attribute; expose the layout as data-direction, data-gap, data-align and data-justify for
+     * the consumer's stylesheet, so the component renders under a Content Security Policy without 'unsafe-inline'
+     * styles (tasks.md P96-T28).
+     */
+    readonly inlineStyle = input<boolean>(true);
 }

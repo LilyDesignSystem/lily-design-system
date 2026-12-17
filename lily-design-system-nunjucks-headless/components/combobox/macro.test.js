@@ -23,4 +23,26 @@ describe("combobox", () => {
         expect(html).not.toContain("<style");
         expect(html).not.toContain("<script");
     });
+
+    it("describedBy and invalid reach the input, not the wrapper (P96-T17)", () => {
+        const { document } = render("combobox", {
+            id: "person",
+            label: "Person",
+            describedBy: "person-desc person-error",
+            invalid: true,
+        });
+        const input = document.querySelector("input[role=combobox]");
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        const wrap = document.querySelector("div.combobox");
+        expect(wrap.hasAttribute("aria-describedby")).toBe(false);
+        expect(wrap.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    it("no describedBy or invalid renders neither attribute", () => {
+        const { document } = render("combobox", { id: "fruit", label: "Fruit" });
+        const input = document.querySelector("input[role=combobox]");
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
 });

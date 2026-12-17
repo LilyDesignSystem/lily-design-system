@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from "@angular/co
 @Component({
     selector: "lily-grid",
     standalone: true,
-    template: `<div class="grid {{ className() }}" [attr.data-columns]="columns()" [attr.data-min-column-width]="minColumnWidth() || null" [style.display]="'grid'" [style.grid-template-columns]="gridTemplateColumns()" [style.gap]="gap()"><ng-content /></div>`,
+    template: `<div class="grid {{ className() }}" [attr.data-columns]="columns()" [attr.data-min-column-width]="minColumnWidth() || null" [attr.data-gap]="inlineStyle() ? null : gap()" [style.display]="inlineStyle() ? 'grid' : null" [style.grid-template-columns]="inlineStyle() ? gridTemplateColumns() : null" [style.gap]="inlineStyle() ? gap() : null"><ng-content /></div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Grid {
@@ -21,6 +21,12 @@ export class Grid {
     readonly minColumnWidth = input<string>("");
     /** Gap CSS value. */
     readonly gap = input<string>("1rem");
+    /**
+     * false: write no style attribute; expose the layout as data-columns, data-min-column-width and data-gap for the
+     * consumer's stylesheet, so the component renders under a Content Security Policy without 'unsafe-inline' styles
+     * (tasks.md P96-T28).
+     */
+    readonly inlineStyle = input<boolean>(true);
     readonly gridTemplateColumns = computed(() => {
         const min = this.minColumnWidth();
         if (min) return `repeat(auto-fit, minmax(min(${min}, 100%), 1fr))`;

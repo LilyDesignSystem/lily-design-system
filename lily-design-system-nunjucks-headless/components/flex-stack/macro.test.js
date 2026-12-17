@@ -67,4 +67,41 @@ describe("flex-stack", () => {
         const { document } = render("flex-stack", { label: "Ignored" }, "x");
         expect(document.querySelector(".flex-stack").hasAttribute("aria-label")).toBe(false);
     });
+    // Without a style attribute (Roadmaps' tracker, 2026-12-17; tasks.md P96-T28): under a Content Security Policy
+    // without 'unsafe-inline' styles a style attribute is dropped, so inlineStyle false writes none and exposes the
+    // layout as data-* for the consumer's own stylesheet.
+    it("inlineStyle false writes no style attribute", () => {
+        const { document } = render("flex-stack", {
+            inlineStyle: false,
+            direction: "row",
+            gap: "md",
+            align: "center",
+            justify: "space-between",
+        });
+        const el = document.querySelector("div.flex-stack");
+        expect(el.hasAttribute("style")).toBe(false);
+        expect(el.getAttribute("data-direction")).toBe("row");
+        expect(el.getAttribute("data-gap")).toBe("md");
+        expect(el.getAttribute("data-align")).toBe("center");
+        expect(el.getAttribute("data-justify")).toBe("space-between");
+    });
+
+    it("inlineStyle false leaves out data-align and data-justify when unset", () => {
+        const { document } = render("flex-stack", { inlineStyle: false });
+        const el = document.querySelector("div.flex-stack");
+        expect(el.hasAttribute("style")).toBe(false);
+        expect(el.getAttribute("data-direction")).toBe("column");
+        expect(el.getAttribute("data-gap")).toBe("1rem");
+        expect(el.hasAttribute("data-align")).toBe(false);
+        expect(el.hasAttribute("data-justify")).toBe(false);
+    });
+
+    it("by default writes the inline style and no layout data-* beyond data-direction", () => {
+        const { document } = render("flex-stack", { align: "center", justify: "end" });
+        const el = document.querySelector("div.flex-stack");
+        expect(el.getAttribute("style")).toContain("display: flex");
+        expect(el.hasAttribute("data-gap")).toBe(false);
+        expect(el.hasAttribute("data-align")).toBe(false);
+        expect(el.hasAttribute("data-justify")).toBe(false);
+    });
 });

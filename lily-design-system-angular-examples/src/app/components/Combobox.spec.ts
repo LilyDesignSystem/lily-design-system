@@ -16,6 +16,27 @@ describe("Combobox", () => {
         expect(el).toBeTruthy();
     });
 
+    test("describedBy and invalid reach the input, not the wrapper (P96-T17)", () => {
+        const root = mount({
+            label: "Person",
+            describedBy: "person-desc person-error",
+            invalid: true,
+        }).nativeElement as HTMLElement;
+        const input = root.querySelector('input[role="combobox"]')!;
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        const wrapper = root.querySelector(".combobox")!;
+        expect(wrapper.hasAttribute("aria-describedby")).toBe(false);
+        expect(wrapper.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("no describedBy or invalid renders neither attribute", () => {
+        const root = mount({ label: "Fruit" }).nativeElement as HTMLElement;
+        const input = root.querySelector('input[role="combobox"]')!;
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
+
     test("appends the className input to the root class list", () => {
         const el = mount({ className: "extra" }).nativeElement.querySelector("div.combobox");
         expect(el.classList.contains("extra")).toBe(true);

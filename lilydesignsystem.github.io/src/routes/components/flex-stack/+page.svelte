@@ -97,7 +97,8 @@
       <li><code>justify</code>: string (optional) -- justify-content value</li>
       <li><code>inlineStyle</code>: boolean (default: true) -- false writes no <code>style</code> attribute and exposes the layout as <code>data-*</code></li>
     </ul>
-    <p>  (<code>inline-style</code> in Web Components and HTML-attribute catalogs, <code>InlineStyle</code> in Blazor)</p>
+    <p>  (<code>inline-style</code> in Web Components, <code>InlineStyle</code> in Blazor, the <code>inlineStyle</code> param in Nunjucks; in HTML and Alpine,</p>
+    <p>  write the element without <code>style</code>)</p>
     <ul>
       <li><code>children</code>: slot -- laid-out content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>

@@ -15,6 +15,11 @@
     gap          string   Gap CSS value. Default "1rem".
     align        string   Optional align-items value.
     justify      string   Optional justify-content value.
+    inlineStyle  boolean  Default true. false writes no style attribute: the
+                          layout is data-direction, data-gap, data-align and
+                          data-justify for the consumer's stylesheet, for a
+                          Content Security Policy without 'unsafe-inline'
+                          styles (tasks.md P96-T28).
     id           string
     classes      string
     attributes   object
@@ -28,10 +33,14 @@
 {%- macro flexStack(params) -%}
 {%- set direction = params.direction | default("column") -%}
 {%- set gap = params.gap | default("1rem") -%}
+{%- set inlineStyle = params.inlineStyle !== false -%}
 <div
   class="flex-stack{% if params.classes %} {{ params.classes }}{% endif %}"
   data-direction="{{ direction }}"
+  {%- if inlineStyle %}
   style="display: flex; flex-direction: {{ direction }}; gap: {{ gap }};{% if params.align %} align-items: {{ params.align }};{% endif %}{% if params.justify %} justify-content: {{ params.justify }};{% endif %}"
+  {%- else %} data-gap="{{ gap }}"{% if params.align %} data-align="{{ params.align }}"{% endif %}{% if params.justify %} data-justify="{{ params.justify }}"{% endif %}
+  {%- endif %}
   {%- if params.id %} id="{{ params.id }}"{% endif %}
   {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

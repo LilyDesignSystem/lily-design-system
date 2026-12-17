@@ -23,6 +23,8 @@ From the Storybook story, `components/combobox.stories.ts`.
 ## Attributes
 
 - `label` — REQUIRED. Accessible name, via aria-label on both the input and the listbox.
+- `described-by` — optional. Ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; an `aria-describedby` on the host would describe the wrapper (tasks.md P96-T17).
+- `invalid` — presence-based boolean (`invalid="false"` counts as absent). `aria-invalid="true"` on the inner `<input>` while an error is shown.
 - `value` — bindable current input text; also a live `value` property.
 - `open` — presence-based boolean; bindable dropdown visibility. Also a live `open` property.
 - `...rest` — spread onto the outer wrapper (the host itself).

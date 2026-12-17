@@ -6,6 +6,12 @@
   CSS class: flex-stack
   Keyboard: None (passive element)
   Accessibility: None — purely structural layout container
+  Without a style attribute (tasks.md P96-T28): under a Content Security Policy whose style-src has no
+    'unsafe-inline', a style attribute is dropped. Leave it out and write the layout as data-* for your own
+    stylesheet instead (the inline-style="false" of the other catalogs):
+      <div class="flex-stack" data-direction="row" data-gap="md" data-align="center" data-justify="space-between">
+    with rules such as .flex-stack { display: flex; } and .flex-stack[data-gap="md"] { gap: var(--theme-space-md); }.
+    Recipe: recipes/grid/without-style-attribute.html.
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

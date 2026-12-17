@@ -17,6 +17,8 @@ The component manages the input value and dropdown open state as bindable props,
 ## Props
 
 - `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
+- `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; fallthrough attributes go to the wrapper, so they cannot carry it (tasks.md P96-T17).
+- `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown.
 - `value`: string (default: `""`) -- bindable current text input value.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
 - default slot (required) -- option elements rendered inside the listbox dropdown.

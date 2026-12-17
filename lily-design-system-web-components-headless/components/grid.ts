@@ -25,6 +25,10 @@
 //     data-min-column-width mirrors <W>. Consumer CSS applies it with
 //     `grid-template-columns: var(--grid-template-columns)`. Wins over columns.
 //   gap — default "1rem". Exposed via data-gap.
+//   inline-style — default true. inline-style="false" writes no style attribute at all, not even the
+//     --grid-template-columns custom property: the layout is data-columns, data-min-column-width and data-gap only,
+//     for the consumer's stylesheet, so a server-rendered element passes a Content Security Policy without
+//     'unsafe-inline' styles (tasks.md P96-T28).
 //
 // References:
 //   - components/grid/index.md (canonical contract)
@@ -37,7 +41,7 @@ export class Grid extends HTMLElement {
 
     // A change to columns, min-column-width, gap or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["columns", "min-column-width", "gap", "class"];
+        return ["columns", "min-column-width", "gap", "inline-style", "class"];
     }
 
     attributeChangedCallback(): void {
@@ -54,14 +58,15 @@ export class Grid extends HTMLElement {
         if (!this.classList.contains("grid")) applySelfClassName(this, "grid");
         this.setAttribute("data-columns", this.getAttribute("columns") ?? "12");
         const min = this.getAttribute("min-column-width");
-        if (min) {
-            this.setAttribute("data-min-column-width", min);
+        const inlineStyle = this.getAttribute("inline-style") !== "false";
+        if (min) this.setAttribute("data-min-column-width", min);
+        else this.removeAttribute("data-min-column-width");
+        if (min && inlineStyle) {
             this.style.setProperty(
                 "--grid-template-columns",
                 `repeat(auto-fit, minmax(min(${min}, 100%), 1fr))`,
             );
         } else {
-            this.removeAttribute("data-min-column-width");
             this.style.removeProperty("--grid-template-columns");
             if (!this.style.length) this.removeAttribute("style");
         }

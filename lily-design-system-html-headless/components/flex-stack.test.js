@@ -28,4 +28,9 @@ describe("FlexStack", function () {
         expect(style).toContain("flex-direction");
         expect(style).toContain("gap");
     });
+    it("should document the layout without a style attribute (P96-T28)", async function () {
+        const text = require("fs").readFileSync(path.resolve(__dirname, "flex-stack.html"), "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-gap="md"');
+    });
 });
