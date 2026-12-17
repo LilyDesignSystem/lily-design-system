@@ -4839,7 +4839,7 @@ only when two applications write the same code.
       compressed size alone and beside its prerequisites published; a search field never pulls in an outline editor or a
       data grid; one documented cascade order (reset, defaults, selected scheme, components, app overrides, keyboard
       emphasis) with no duplicated base rules.
-- [ ] P96-T4 A versioned DHCW-to-role mapping: for every semantic role (surfaces, text, links, control borders, focus,
+- [x] P96-T4 A versioned DHCW-to-role mapping (done 2026-12-17: `themes/dhcw-role-mapping.tsv`, 84 rows, checked by `bin/check-dhcw-role-mapping` in `bin/test`, with `--upstream` and `--roadmaps` drift modes): for every semantic role (surfaces, text, links, control borders, focus,
       status, header, sidebar), its DHCW source key, alias chain and fallback; Lily extensions labelled separately; the
       five values DHCW publishes only in component Sass (dashboard active colour and divider, popup shadow, timeout
       backdrop, button radius) included with provenance; the drift check flags a role change even when values match.
@@ -4882,7 +4882,7 @@ only when two applications write the same code.
       and SummaryList with a change summary.
 - [ ] P96-T19 Publish each example with the package versions it was built against, its public imports, its minimum theme
       groups, the expected HTML and its keyboard tests, with suggested extensions labelled apart from released props.
-- [ ] P96-T20 DHCW colour parity: compare each documented hex with its rendered OKLCH (the primary had been `#1a355c` for
+- [x] P96-T20 DHCW colour parity (done 2026-12-17: sourced colours stored as their source hex; the exceptional button `#f5bb6b` and the gold accent text `#231f20` corrected; the check fails on any 8-bit difference): compare each documented hex with its rendered OKLCH (the primary had been `#1a355c` for
       `#1b365d`); use the source values where parity is promised, or publish a tolerance with a conversion test.
 - [ ] P96-T21 Dialog parts: one themed example with RecordEditor inside a caller-owned dialog and one with
       RecordEditorDialog; the surface, heading, scrolling body, dismiss and footer hooks shared with confirmation and
