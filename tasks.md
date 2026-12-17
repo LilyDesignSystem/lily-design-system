@@ -4869,9 +4869,9 @@ only when two applications write the same code.
 - [x] P96-T14 (done 2026-12-17: `/app-shell`, `recipes/sidebar/app-shell.html`) An AppShell example: skip link, Header, navigation landmark, main, collapsible Sidebar, drawer and footer;
       the app supplies the saved width and measured header and footer heights; focus kept across the desktop-to-drawer
       change.
-- [ ] P96-T15 Expandable rows and long text: a native list with a disclosure button per row and independent row actions;
+- [x] P96-T15 (done 2026-12-17: `/expandable-rows` with ExpandableList and ClippedText, two recipes) Expandable rows and long text: a native list with a disclosure button per row and independent row actions;
       expansion offered only when text is clipped, re-measured after a language change, font load or resize.
-- [ ] P96-T16 Editing compositions: InlineEditForm as inline creation (title and focus return to the input after the full
+- [x] P96-T16 (done 2026-12-17: `/inline-create`, `/tag-editor` and `/outline-editor`; Svelte InlineEditForm `closeOnSubmit` and TagInputDiv `onadd` returning false) Editing compositions: InlineEditForm as inline creation (title and focus return to the input after the full
       editor is cancelled), a controlled tag input whose draft survives a rejection, and an outline editor trial (rows
       with stable IDs, depth, allowed actions and refusal reasons; the caller accepts each request).
 - [x] P96-T17 (done 2026-12-17: `/searchable-checklist` and `/people-picker` in the SvelteKit examples, recipe `recipes/check-list/searchable-checklist.html`, Playwright specs; Svelte Combobox gained `describedBy` and `invalid`) SearchableChecklist (SearchInput, CheckList, CheckboxInput: hidden choices survive a search, empty versus
@@ -4932,3 +4932,6 @@ only when two applications write the same code.
       components/screen-reader-span/AGENTS.md, the summary-card pattern in AGENTS/components.md and the pages P93-T5
       touched, in every catalog, with a test of the exposed text, not only the accessible name; the separator example in
       the other examples apps.
+- [ ] P96-T38 Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
+      staff-density themed browser test (P96-T6) for React, Swift and Kotlin first, and confirm each catalog's Button passes
+      `data-density` through to the `<button>`.

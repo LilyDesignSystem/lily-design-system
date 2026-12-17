@@ -86,9 +86,19 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
     },
     {
+      "title": "Inline edit form: add in place, with a full editor beside it",
+      "path": "recipes/inline-edit-form/inline-create.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html"
+    },
+    {
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"
+    },
+    {
+      "title": "Tag input: controlled, with rename, removal and tags in use",
+      "path": "recipes/tag-input-div/controlled-tags.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"
     }
   ]
 }

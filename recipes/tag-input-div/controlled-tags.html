@@ -1,0 +1,94 @@
+---
+title: "Tag input: controlled, with rename, removal and tags in use"
+components: [tag-input-div, tag-group, tag, inline-edit-form, text-input, button]
+tags: [tags, draft, rename, rejection, focus]
+---
+
+<!-- A controlled tag input (tasks.md P96-T16, from the Roadmaps tracker's "Tag input"). The committed tags (a tag-group)
+     are kept apart from the draft (the tag-input-div's field). Each change is a request your code accepts or refuses:
+     you decide the separators, duplicates, lengths and translations. A refused tag stays in the field as typed (in
+     Svelte, onadd returns false), with your error linked. Rename opens an inline-edit-form on the tag: a refused name
+     stays with its error and focus in the field; Cancel or Escape puts the old name back and focus on that tag's Rename
+     button. Removing a tag moves focus to the next tag's Remove button, else the previous one, else the field. Tags
+     already in use are buttons under the field; a long one wraps inside its button. Svelte: the /tag-editor example. -->
+<div
+  class="tag-group"
+  role="group"
+  aria-label="Current tags"
+>
+  <ul>
+    <li>
+      <span class="tag">Cardiology</span>
+      <button
+        class="button"
+        type="button"
+      >
+        Rename Cardiology
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Remove Cardiology
+      </button>
+    </li>
+    <li>
+      <form
+        class="inline-edit-form"
+        aria-label="New name for Pharmacy"
+        tabindex="-1"
+      >
+        <label for="rename-pharmacy">New name for Pharmacy</label>
+        <p id="rename-pharmacy-error">Maternity is already a tag</p>
+        <input
+          class="text-input"
+          type="text"
+          id="rename-pharmacy"
+          value="Maternity"
+          aria-invalid="true"
+          aria-describedby="rename-pharmacy-error"
+        />
+        <button
+          class="button"
+          type="submit"
+        >
+          Save
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Cancel
+        </button>
+      </form>
+    </li>
+  </ul>
+</div>
+<label
+  id="add-tag-label"
+  for="add-tag"
+  >Add a tag</label
+>
+<div
+  class="tag-input-div"
+  role="group"
+  aria-labelledby="add-tag-label"
+>
+  <input
+    class="tag-input-div-field"
+    type="text"
+    id="add-tag"
+    autocomplete="off"
+  />
+</div>
+<ul aria-label="Tags in use">
+  <li>
+    <button
+      class="button"
+      type="button"
+    >
+      Add Digital front door
+    </button>
+  </li>
+</ul>
+<p role="status">Removed Cardiology.</p>

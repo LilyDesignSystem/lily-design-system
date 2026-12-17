@@ -68,4 +68,24 @@ describe("TagInputDiv", () => {
         expect(onadd).not.toHaveBeenCalled();
         expect(field("T").value).toBe("one");
     });
+
+    // P96-T16: a controlled tag input whose draft survives a rejection.
+    test("an onadd that returns false rejects the tag and keeps the text", async () => {
+        const onadd = vi.fn(() => false);
+        render(Subject, { props: { label: "T", value: "too long", onadd } });
+        const notPrevented = await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd).toHaveBeenCalledWith("too long");
+        expect(field("T").value).toBe("too long");
+        // Still the tag field's Enter, never a form submit.
+        expect(notPrevented).toBe(false);
+    });
+
+    test("with parse, the field clears only when every tag was accepted", async () => {
+        const onadd = vi.fn((tag: string) => tag !== "b");
+        const parse = (text: string) => text.split(",");
+        render(Subject, { props: { label: "T", value: "a,b", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd).toHaveBeenCalledTimes(2);
+        expect(field("T").value).toBe("a,b");
+    });
 });

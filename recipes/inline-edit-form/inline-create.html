@@ -1,0 +1,83 @@
+---
+title: "Inline edit form: add in place, with a full editor beside it"
+components: [inline-edit-form, text-input, button, dialog]
+tags: [create, quick add, draft, focus return, dialog]
+---
+
+<!-- Inline creation (tasks.md P96-T16, from the Roadmaps tracker's "InlineCreateForm"). An "Add an item" button opens an
+     inline-edit-form whose submit does not close it (closeOnSubmit false in Svelte): your code validates the title,
+     shows its error (linked with aria-describedby only while shown), and clears the draft when the addition succeeds,
+     so a fresh draft starts in the same field with focus kept there. A refused title stays as typed. "Add more details"
+     opens your full editor in a modal dialog with the title so far; cancelling it returns focus to the inline field
+     with the title as it was (the dialog's return focus is the field, not the button that opened it), and an addition
+     from it clears the draft and returns focus to the field. Escape or Cancel closes the inline form and returns focus to
+     "Add an item". The same flow adds an entry to a directory. Svelte: the /inline-create example. -->
+<form
+  class="inline-edit-form"
+  aria-label="Add an item"
+  tabindex="-1"
+>
+  <label for="new-item-title">Item title</label>
+  <p id="new-item-title-error">The title must be 80 characters or fewer</p>
+  <input
+    class="text-input"
+    type="text"
+    id="new-item-title"
+    autocomplete="off"
+    aria-invalid="true"
+    aria-describedby="new-item-title-error"
+  />
+  <button
+    class="button"
+    type="submit"
+  >
+    Add
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Add more details
+  </button>
+  <button
+    class="button"
+    type="button"
+  >
+    Cancel
+  </button>
+</form>
+<dialog
+  class="dialog"
+  aria-label="New roadmap item"
+  aria-modal="true"
+>
+  <h2>New roadmap item</h2>
+  <form>
+    <label for="new-item-editor-title">Title</label>
+    <input
+      class="text-input"
+      type="text"
+      id="new-item-editor-title"
+      name="title"
+    />
+    <label for="new-item-editor-details">Details</label>
+    <input
+      class="text-input"
+      type="text"
+      id="new-item-editor-details"
+      name="details"
+    />
+    <button
+      class="button"
+      type="submit"
+    >
+      Add item
+    </button>
+    <button
+      class="button"
+      type="button"
+    >
+      Cancel
+    </button>
+  </form>
+</dialog>

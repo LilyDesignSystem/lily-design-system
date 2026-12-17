@@ -38,7 +38,7 @@ A Svelte 5 headless component that renders `<div class="tag-input-div ..." role=
 - `class` (string, optional, default `""`) - merged with the base `tag-input-div` class.
 - `label` (string, required) - accessible name via `aria-label`.
 - `value` (string, optional, default `""`, bindable).
-- `onadd` (`(value: string) => void`, optional) - called on Enter when the trimmed value is non-empty.
+- `onadd` (`(value: string) => void | boolean`, optional) - called on Enter when the trimmed value is non-empty. Return `false` to reject the tag: the field keeps the text (P96-T16).
 - `disabled` (boolean, optional, default `false`).
 - `...restProps` - spread onto the `<input>`.
 

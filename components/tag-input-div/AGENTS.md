@@ -34,7 +34,7 @@
 
 - `label`: string (required) -- accessible name for the group and the field via `aria-label`
 - `value`: string (default: `""`) -- current field text; bindable with two-way `value` binding
-- `onadd`: `(value: string) => void` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value (Vue: the `add` event; Angular: the `added` output; Web Components: `lily-add`; HTML and Nunjucks: `tag-input-div-add`)
+- `onadd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value (Vue: the `add` event; Angular: the `added` output; Web Components: `lily-add`; HTML and Nunjucks: `tag-input-div-add`). Return `false` to reject the tag: the field keeps the text instead of clearing, so the draft survives the rejection; with `parse`, the field clears only when every tag was accepted (tasks.md P96-T16; Svelte so far, the other catalogs to follow).
 - `disabled`: boolean (default: `false`) -- whether the field is disabled
 - `placeholder`: string (optional) -- the field's placeholder
 - `name`: string (optional) -- the field's name

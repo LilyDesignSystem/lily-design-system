@@ -131,6 +131,39 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="button-show-more-when-clipped">
+        <h2 id="button-show-more-when-clipped">Button: Show more, only when the text is clipped</h2>
+        <p>Uses <a href="/components/button/">button</a>. Tags: long text, clamp, truncation, disclosure, measure. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: Show more, only when the text is clipped markup"><code>&lt;!-- Long text clamped to a few lines, with &quot;Show more&quot; only when the clamp cuts something off (tasks.md P96-T15, from
+     the Roadmaps tracker&#x27;s &quot;Reading and editing records&quot;). The line limit is your CSS: clamp the text while it has
+     data-clamped (display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden). Your script measures
+     it (scrollHeight greater than clientHeight) and draws the button only when it is clipped. Measure again when the box
+     is resized (a ResizeObserver), when the text changes, as a language change does (a MutationObserver), and when a font
+     finishes loading (document.fonts &quot;loadingdone&quot;: a clamped box keeps its height, so a resize is not seen). While the
+     text is open, keep &quot;Show less&quot;, even if it would now fit; after it is pressed, keep the button while it has focus,
+     and remove it only once focus moves on. Stop every observer while the text is open. Name the button for its text
+     (&quot;Show more of the summary&quot;). Svelte: the ClippedText composition in the /expandable-rows example. --&gt;
+&lt;div&gt;
+  &lt;div
+    id=&quot;summary-text&quot;
+    data-clamped
+  &gt;
+    Pharmacies receive prescriptions from GP practices electronically, without paper. A person can choose a pharmacy near
+    home or work, and change it at any time.
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-expanded=&quot;false&quot;
+    aria-controls=&quot;summary-text&quot;
+  &gt;
+    Show more of the summary
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="button-staff-density">
         <h2 id="button-staff-density">Button: staff density, a 32px compact action beside a 40px standard one</h2>
         <p>Uses <a href="/components/button/">button</a>, <a href="/components/header/">header</a>. Tags: density, staff, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Source</a>.</p>
@@ -939,6 +972,83 @@ Happy birthday!&lt;/textarea&gt;
   Undo the changes from this reply
 &lt;/button&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="expander-expandable-rows">
+        <h2 id="expander-expandable-rows">Expander: rows that open, with their own actions</h2>
+        <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/expander/">expander</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: list, disclosure, rows, actions, roadmap. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Expander: rows that open, with their own actions markup"><code>&lt;!-- A native list whose rows open one at a time (tasks.md P96-T15, from the Roadmaps tracker&#x27;s &quot;Reading and editing
+     records&quot;). Each row&#x27;s disclosure is one button holding its summary, with aria-expanded and, while open,
+     aria-controls; a pointer press anywhere on the summary and Enter or Space both open it. The row&#x27;s own actions sit
+     beside the button in .expander-actions, never inside it: each keeps its own target and tab stop, and pressing one
+     never opens or closes the row. Name each action for its row (&quot;Move up Shared care record&quot;), with screen-reader
+     text if the visible word is short. Keep the open rows by id, so a moved or filtered row stays open. An open row&#x27;s
+     details are part of the list, not a landmark of their own (no role=&quot;region&quot;). Your CSS may stretch the button across
+     the summary line, with the actions above it. Svelte: the /expandable-rows example. --&gt;
+&lt;ul
+  class=&quot;collection-list&quot;
+  aria-label=&quot;Roadmap items&quot;
+&gt;
+  &lt;li&gt;
+    &lt;div class=&quot;expander&quot;&gt;
+      &lt;button
+        class=&quot;expander-trigger&quot;
+        type=&quot;button&quot;
+        aria-expanded=&quot;false&quot;
+      &gt;
+        Electronic prescriptions in community pharmacies
+      &lt;/button&gt;
+      &lt;div class=&quot;expander-actions&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move down &lt;span class=&quot;screen-reader-span&quot;&gt;Electronic prescriptions in community pharmacies&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Edit &lt;span class=&quot;screen-reader-span&quot;&gt;Electronic prescriptions in community pharmacies&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;div class=&quot;expander&quot;&gt;
+      &lt;button
+        class=&quot;expander-trigger&quot;
+        type=&quot;button&quot;
+        aria-expanded=&quot;true&quot;
+        aria-controls=&quot;row-urgent-care&quot;
+      &gt;
+        Shared care record for urgent care
+      &lt;/button&gt;
+      &lt;div class=&quot;expander-actions&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move up &lt;span class=&quot;screen-reader-span&quot;&gt;Shared care record for urgent care&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Edit &lt;span class=&quot;screen-reader-span&quot;&gt;Shared care record for urgent care&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div
+        class=&quot;expander-content&quot;
+        id=&quot;row-urgent-care&quot;
+      &gt;
+        &lt;p&gt;Clinicians in urgent care see the medicines and allergies a GP practice has recorded.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="field-autocomplete">
@@ -1882,6 +1992,90 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/header&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="inline-edit-form-inline-create">
+        <h2 id="inline-edit-form-inline-create">Inline edit form: add in place, with a full editor beside it</h2>
+        <p>Uses <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>, <a href="/components/dialog/">dialog</a>. Tags: create, quick add, draft, focus return, dialog. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Inline edit form: add in place, with a full editor beside it markup"><code>&lt;!-- Inline creation (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;InlineCreateForm&quot;). An &quot;Add an item&quot; button opens an
+     inline-edit-form whose submit does not close it (closeOnSubmit false in Svelte): your code validates the title,
+     shows its error (linked with aria-describedby only while shown), and clears the draft when the addition succeeds,
+     so a fresh draft starts in the same field with focus kept there. A refused title stays as typed. &quot;Add more details&quot;
+     opens your full editor in a modal dialog with the title so far; cancelling it returns focus to the inline field
+     with the title as it was (the dialog&#x27;s return focus is the field, not the button that opened it), and an addition
+     from it clears the draft and returns focus to the field. Escape or Cancel closes the inline form and returns focus to
+     &quot;Add an item&quot;. The same flow adds an entry to a directory. Svelte: the /inline-create example. --&gt;
+&lt;form
+  class=&quot;inline-edit-form&quot;
+  aria-label=&quot;Add an item&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;label for=&quot;new-item-title&quot;&gt;Item title&lt;/label&gt;
+  &lt;p id=&quot;new-item-title-error&quot;&gt;The title must be 80 characters or fewer&lt;/p&gt;
+  &lt;input
+    class=&quot;text-input&quot;
+    type=&quot;text&quot;
+    id=&quot;new-item-title&quot;
+    autocomplete=&quot;off&quot;
+    aria-invalid=&quot;true&quot;
+    aria-describedby=&quot;new-item-title-error&quot;
+  /&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Add
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Add more details
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Cancel
+  &lt;/button&gt;
+&lt;/form&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-label=&quot;New roadmap item&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;h2&gt;New roadmap item&lt;/h2&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;new-item-editor-title&quot;&gt;Title&lt;/label&gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      type=&quot;text&quot;
+      id=&quot;new-item-editor-title&quot;
+      name=&quot;title&quot;
+    /&gt;
+    &lt;label for=&quot;new-item-editor-details&quot;&gt;Details&lt;/label&gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      type=&quot;text&quot;
+      id=&quot;new-item-editor-details&quot;
+      name=&quot;details&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;submit&quot;
+    &gt;
+      Add item
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Cancel
+    &lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
         <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
         <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>
@@ -2731,6 +2925,190 @@ Happy birthday!&lt;/textarea&gt;
       &lt;/dl&gt;
     &lt;/li&gt;
   &lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="tag-input-div-controlled-tags">
+        <h2 id="tag-input-div-controlled-tags">Tag input: controlled, with rename, removal and tags in use</h2>
+        <p>Uses <a href="/components/tag-input-div/">tag-input-div</a>, <a href="/components/tag-group/">tag-group</a>, <a href="/components/tag/">tag</a>, <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: tags, draft, rename, rejection, focus. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Tag input: controlled, with rename, removal and tags in use markup"><code>&lt;!-- A controlled tag input (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;Tag input&quot;). The committed tags (a tag-group)
+     are kept apart from the draft (the tag-input-div&#x27;s field). Each change is a request your code accepts or refuses:
+     you decide the separators, duplicates, lengths and translations. A refused tag stays in the field as typed (in
+     Svelte, onadd returns false), with your error linked. Rename opens an inline-edit-form on the tag: a refused name
+     stays with its error and focus in the field; Cancel or Escape puts the old name back and focus on that tag&#x27;s Rename
+     button. Removing a tag moves focus to the next tag&#x27;s Remove button, else the previous one, else the field. Tags
+     already in use are buttons under the field; a long one wraps inside its button. Svelte: the /tag-editor example. --&gt;
+&lt;div
+  class=&quot;tag-group&quot;
+  role=&quot;group&quot;
+  aria-label=&quot;Current tags&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;span class=&quot;tag&quot;&gt;Cardiology&lt;/span&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Rename Cardiology
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Remove Cardiology
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;form
+        class=&quot;inline-edit-form&quot;
+        aria-label=&quot;New name for Pharmacy&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;label for=&quot;rename-pharmacy&quot;&gt;New name for Pharmacy&lt;/label&gt;
+        &lt;p id=&quot;rename-pharmacy-error&quot;&gt;Maternity is already a tag&lt;/p&gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;rename-pharmacy&quot;
+          value=&quot;Maternity&quot;
+          aria-invalid=&quot;true&quot;
+          aria-describedby=&quot;rename-pharmacy-error&quot;
+        /&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;submit&quot;
+        &gt;
+          Save
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Cancel
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;label
+  id=&quot;add-tag-label&quot;
+  for=&quot;add-tag&quot;
+  &gt;Add a tag&lt;/label
+&gt;
+&lt;div
+  class=&quot;tag-input-div&quot;
+  role=&quot;group&quot;
+  aria-labelledby=&quot;add-tag-label&quot;
+&gt;
+  &lt;input
+    class=&quot;tag-input-div-field&quot;
+    type=&quot;text&quot;
+    id=&quot;add-tag&quot;
+    autocomplete=&quot;off&quot;
+  /&gt;
+&lt;/div&gt;
+&lt;ul aria-label=&quot;Tags in use&quot;&gt;
+  &lt;li&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Add Digital front door
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p role=&quot;status&quot;&gt;Removed Cardiology.&lt;/p&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="text-area-input-outline-editor">
+        <h2 id="text-area-input-outline-editor">Text area: an outline editor whose caller decides</h2>
+        <p>Uses <a href="/components/text-area-input/">text-area-input</a>, <a href="/components/button/">button</a>. Tags: outline, hierarchy, indent, move, undo, trial. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Text area: an outline editor whose caller decides markup"><code>&lt;!-- An outline editor trial (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;OutlineEditor&quot;). Rows are yours: a stable
+     id, a depth and text; render them as nested native lists so the hierarchy is heard. Every press and keystroke is a
+     request your code accepts (by changing the rows) or refuses with a reason: no line above to indent under, a depth
+     limit, already at the top or the end, the only line. A refused button stays focusable with aria-disabled=&quot;true&quot;;
+     pressing it says the reason in the status line, and focus stays. Move a line with the lines under it. After an
+     accepted move, follow the row by its id: put focus on the same button of the same row, wherever it now is. After a
+     removal, focus the line now in its place and offer Undo, which puts the branch back and focuses it. Keep each
+     line&#x27;s field while it stays at its level, so typing never moves the caret; let it grow with its text
+     (field-sizing: content). Your application owns the depth limit, the valid relationships and how the outline is
+     saved. Svelte: the /outline-editor example, in English and Welsh. --&gt;
+&lt;div
+  role=&quot;group&quot;
+  aria-label=&quot;Details&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li data-row-id=&quot;d1&quot;&gt;
+      &lt;label for=&quot;detail-d1&quot;&gt;Detail 1, level 1&lt;/label&gt;
+      &lt;textarea
+        class=&quot;text-area-input&quot;
+        id=&quot;detail-d1&quot;
+        rows=&quot;1&quot;
+      &gt;
+Pharmacies receive prescriptions electronically&lt;/textarea
+      &gt;
+      &lt;div&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+          aria-disabled=&quot;true&quot;
+        &gt;
+          Indent detail 1
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+          aria-disabled=&quot;true&quot;
+        &gt;
+          Outdent detail 1
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move detail 1 down
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Remove detail 1
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;
+        &lt;li data-row-id=&quot;d2&quot;&gt;
+          &lt;label for=&quot;detail-d2&quot;&gt;Detail 2, level 2&lt;/label&gt;
+          &lt;textarea
+            class=&quot;text-area-input&quot;
+            id=&quot;detail-d2&quot;
+            rows=&quot;1&quot;
+          &gt;
+From GP practices&lt;/textarea
+          &gt;
+          &lt;div&gt;
+            &lt;button
+              class=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              Outdent detail 2
+            &lt;/button&gt;
+            &lt;button
+              class=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              Remove detail 2
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p role=&quot;status&quot;&gt;This detail cannot be indented: there is no detail above it at its level to go under.&lt;/p&gt;
 &lt;/div&gt;
 </code></pre>
     </article>

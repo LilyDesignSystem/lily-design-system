@@ -43,6 +43,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html"
     },
     {
+      "title": "Expander: rows that open, with their own actions",
+      "path": "recipes/expander/expandable-rows.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html"
+    },
+    {
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"

@@ -86,6 +86,11 @@ tags: [form, required]
 | [collection-list/independent-actions](collection-list/independent-actions.html)   | A single-link card beside an item whose actions keep their own targets                                 |
 | [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html) | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space          |
 | [button/staff-density](button/staff-density.html)                                 | Staff density: a 32px compact action beside a 40px standard one, and the staff type scale              |
+| [expander/expandable-rows](expander/expandable-rows.html)                         | Rows that open by their summary, with Move and Edit beside the button, never inside it                 |
+| [button/show-more-when-clipped](button/show-more-when-clipped.html)               | Show more only when the clamp clips the text, measured again on resize, language and font load         |
+| [inline-edit-form/inline-create](inline-edit-form/inline-create.html)             | Add in place: a fresh draft after success; cancel the full editor and the title and focus come back    |
+| [tag-input-div/controlled-tags](tag-input-div/controlled-tags.html)               | Tags apart from the draft: a refused tag stays typed, rename with Cancel, focus kept after removal     |
+| [text-area-input/outline-editor](text-area-input/outline-editor.html)             | An outline trial: ids and depth, refused actions say why, the row followed after a move, Undo          |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

@@ -17,7 +17,7 @@
 - Conditionally renders a `<form>` only when `editing` is true
 - Supports two-way binding on the `editing` prop for two-way state binding
 - Calls `event.preventDefault()` on submit to allow consumer-controlled save logic
-- Sets `editing` to `false` on both submit and Escape key press
+- Sets `editing` to `false` on both submit and Escape key press (on submit only while `closeOnSubmit` is true)
 - Sets `tabindex="-1"` on the form to allow programmatic focus management
 - Escape key handler calls the `oncancel` callback
 
@@ -36,6 +36,7 @@
 - `editing`: boolean (default: false) -- whether the form is in edit mode, two-way bindable via `editing`
 - `onsubmit`: (event: SubmitEvent) => void (default: undefined) -- callback when the form is submitted
 - `oncancel`: () => void (default: undefined) -- callback when editing is cancelled
+- `closeOnSubmit`: boolean (default: `true`) -- whether a submit leaves edit mode. With `false` the form stays open and `editing` is the caller's to change: inline creation starts a fresh draft in the same field, and a value the caller rejects stays as typed (tasks.md P96-T16; Svelte so far, the other catalogs to follow).
 - `children`: slot (required) -- form content (inputs, buttons, etc.)
 
 ## Acceptance Criteria

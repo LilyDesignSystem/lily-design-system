@@ -46,6 +46,11 @@
       "title": "Collection list: each item as one link",
       "path": "recipes/collection-list/whole-item-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html"
+    },
+    {
+      "title": "Tag input: controlled, with rename, removal and tags in use",
+      "path": "recipes/tag-input-div/controlled-tags.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"
     }
   ]
 }

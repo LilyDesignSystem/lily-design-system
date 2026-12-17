@@ -37,5 +37,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/tag-group/",
   "markdown": "https://lilydesignsystem.com/components/tag-group.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tag-group/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/tag-group/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Tag input: controlled, with rename, removal and tags in use",
+      "path": "recipes/tag-input-div/controlled-tags.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"
+    }
+  ]
 }

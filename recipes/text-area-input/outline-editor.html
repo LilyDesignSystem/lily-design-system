@@ -1,0 +1,88 @@
+---
+title: "Text area: an outline editor whose caller decides"
+components: [text-area-input, button]
+tags: [outline, hierarchy, indent, move, undo, trial]
+---
+
+<!-- An outline editor trial (tasks.md P96-T16, from the Roadmaps tracker's "OutlineEditor"). Rows are yours: a stable
+     id, a depth and text; render them as nested native lists so the hierarchy is heard. Every press and keystroke is a
+     request your code accepts (by changing the rows) or refuses with a reason: no line above to indent under, a depth
+     limit, already at the top or the end, the only line. A refused button stays focusable with aria-disabled="true";
+     pressing it says the reason in the status line, and focus stays. Move a line with the lines under it. After an
+     accepted move, follow the row by its id: put focus on the same button of the same row, wherever it now is. After a
+     removal, focus the line now in its place and offer Undo, which puts the branch back and focuses it. Keep each
+     line's field while it stays at its level, so typing never moves the caret; let it grow with its text
+     (field-sizing: content). Your application owns the depth limit, the valid relationships and how the outline is
+     saved. Svelte: the /outline-editor example, in English and Welsh. -->
+<div
+  role="group"
+  aria-label="Details"
+>
+  <ul>
+    <li data-row-id="d1">
+      <label for="detail-d1">Detail 1, level 1</label>
+      <textarea
+        class="text-area-input"
+        id="detail-d1"
+        rows="1"
+      >
+Pharmacies receive prescriptions electronically</textarea
+      >
+      <div>
+        <button
+          class="button"
+          type="button"
+          aria-disabled="true"
+        >
+          Indent detail 1
+        </button>
+        <button
+          class="button"
+          type="button"
+          aria-disabled="true"
+        >
+          Outdent detail 1
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Move detail 1 down
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Remove detail 1
+        </button>
+      </div>
+      <ul>
+        <li data-row-id="d2">
+          <label for="detail-d2">Detail 2, level 2</label>
+          <textarea
+            class="text-area-input"
+            id="detail-d2"
+            rows="1"
+          >
+From GP practices</textarea
+          >
+          <div>
+            <button
+              class="button"
+              type="button"
+            >
+              Outdent detail 2
+            </button>
+            <button
+              class="button"
+              type="button"
+            >
+              Remove detail 2
+            </button>
+          </div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+  <p role="status">This detail cannot be indented: there is no detail above it at its level to go under.</p>
+</div>

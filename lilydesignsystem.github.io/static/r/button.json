@@ -64,6 +64,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html"
     },
     {
+      "title": "Button: Show more, only when the text is clipped",
+      "path": "recipes/button/show-more-when-clipped.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html"
+    },
+    {
       "title": "Button: staff density, a 32px compact action beside a 40px standard one",
       "path": "recipes/button/staff-density.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html"
@@ -99,6 +104,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html"
     },
     {
+      "title": "Expander: rows that open, with their own actions",
+      "path": "recipes/expander/expandable-rows.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html"
+    },
+    {
       "title": "Flex stack: on a list or a form",
       "path": "recipes/flex-stack/on-a-list-or-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html"
@@ -124,6 +134,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html"
     },
     {
+      "title": "Inline edit form: add in place, with a full editor beside it",
+      "path": "recipes/inline-edit-form/inline-create.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html"
+    },
+    {
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"
@@ -137,6 +152,16 @@
       "title": "Skeleton: a loading list with one status message, then cards or an empty state",
       "path": "recipes/skeleton/loading-list.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html"
+    },
+    {
+      "title": "Tag input: controlled, with rename, removal and tags in use",
+      "path": "recipes/tag-input-div/controlled-tags.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html"
+    },
+    {
+      "title": "Text area: an outline editor whose caller decides",
+      "path": "recipes/text-area-input/outline-editor.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html"
     },
     {
       "title": "Tool call: ask before acting",

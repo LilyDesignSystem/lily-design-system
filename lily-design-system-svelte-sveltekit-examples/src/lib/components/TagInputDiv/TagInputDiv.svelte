@@ -11,7 +11,8 @@
     //   className — string, optional. CSS class name.
     //   label — string, required. Accessible name for the group and the field, via aria-label.
     //   value — string, default "". Current input text; bindable with bind:value.
-    //   onadd — (value: string) => void, optional. Callback fired when Enter is pressed with non-empty trimmed value.
+    //   onadd — (value: string) => void | boolean, optional. Callback fired when Enter is pressed with non-empty trimmed value.
+    //     Return false to reject it: the field keeps the text, so the person can correct it.
     //   disabled — boolean, default false. Whether the field is disabled.
     //   placeholder, name, required — set on the field.
     //   inputAttributes — HTMLInputAttributes, optional. More attributes for the field; keydown and paste stay ours.
@@ -29,7 +30,7 @@
     //   <TagInputDiv label="Add skill" bind:value onadd={(skill) => skills = [...skills, skill]} />
     //
     // Keyboard:
-    //   - Enter: when the field has a non-empty trimmed value, calls onadd and clears the field.
+    //   - Enter: when the field has a non-empty trimmed value, calls onadd and clears the field (unless onadd returns false).
     //     With no text it stays a normal Enter, which submits a surrounding form. Enter during
     //     an IME composition confirms the composition, so it adds nothing.
     //
@@ -72,8 +73,12 @@
         label?: string;
         /** Current input value. Bindable. */
         value?: string;
-        /** Callback when a tag is submitted. */
-        onadd?: (value: string) => void;
+        /**
+         * Callback when a tag is submitted. Return `false` to reject it (a duplicate, too long, not allowed): the field then
+         * keeps the text instead of clearing, so the draft survives the rejection (the Roadmaps tracker, tasks.md P96-T16).
+         * With `parse`, the field clears only when every tag was accepted.
+         */
+        onadd?: (value: string) => void | boolean;
         /** Whether disabled. */
         disabled?: boolean;
         /** The field's placeholder. */
@@ -127,8 +132,9 @@
         const tags = tagsIn(value);
         if (tags.length === 0) return;
         event.preventDefault();
-        for (const tag of tags) onadd?.(tag);
-        value = "";
+        let rejected = false;
+        for (const tag of tags) if (onadd?.(tag) === false) rejected = true;
+        if (!rejected) value = "";
     }
 
     function onpaste(event: ClipboardEvent) {
