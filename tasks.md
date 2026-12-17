@@ -3235,6 +3235,9 @@ need a changelog entry; publishing waits for the maintainer.
       Blazor or Nunjucks). Recommended: remove the ones in no catalog where the headless rules already put the content in
       the consumer's hands (charts, avatar, headings, code lines), and correct `task-list-item`. Verify: the allow list
       empties.
+      2026-12-17 (P94-T2): the five charts done, by the recommendation: their AGENTS.md and index.md now document
+      `children` (the consumer's `<svg>`) and the `dataTable` snippet, with no `description`, `series` or `categories`,
+      and a usage example that renders; 29 gaps left.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

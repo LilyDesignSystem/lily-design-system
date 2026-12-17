@@ -6,7 +6,7 @@ A two-variable visualization where each observation is plotted as a single dot a
 
 Unlike a line or area chart, the x-axis isn't ordered as a sequence and points aren't connected; each dot stands on its own. Multiple series can be plotted as distinct sets of dots so groups can be compared visually.
 
-The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="scatter-chart-graphic" role="img" aria-label>` containing the dots, names the figure via `aria-label` (from `label`), and references an extended `description` and an optional `dataTable` slot via `aria-describedby`. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
+The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="scatter-chart-graphic" role="img" aria-label>` containing the dots, names the graphic with `aria-label` (from `label`), and renders an optional `dataTable` beside the graphic. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
 
 For ordered continuous data use `LineChart` or `AreaChart`. For categorical comparison use `BarChart` or `ColumnChart`.
 
@@ -19,22 +19,22 @@ For ordered continuous data use `LineChart` or `AreaChart`. For categorical comp
 
 ## Props
 
-| Prop           | Type              | Default | Description                                                           |
-| -------------- | ----------------- | ------- | --------------------------------------------------------------------- |
-| `label`        | string (required) | —       | Accessible name                                                       |
-| `description`  | string            | —       | Extended description                                                  |
-| `series`       | array of series   | []      | Each series is `{ name: string; points: { x: number; y: number }[] }` |
-| `dataTable`    | slot              | —       | Optional fallback `<table>`                                           |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                       |
+| Prop           | Type              | Default | Description                                                                      |
+| -------------- | ----------------- | ------- | -------------------------------------------------------------------------------- |
+| `label`        | string (required) | —       | Accessible name                                                                  |
+| `children`     | slot (required)   | —       | The consumer-drawn inline `<svg>`; the component draws nothing and takes no data |
+| `dataTable`    | slot              | —       | Optional fallback `<table>`                                                      |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                                  |
 
 ## Usage
 
-```html
-<ScatterChart
-  label="Height vs weight by age"
-  series="{healthSeries}"
-  description="Height vs weight for participants, grouped by age cohort"
-/>
+```svelte
+<ScatterChart label="Height against weight by age">
+  <svg viewBox="0 0 300 100">…</svg>
+  {#snippet dataTable()}
+    <table>…</table>
+  {/snippet}
+</ScatterChart>
 ```
 
 ## Keyboard Interactions

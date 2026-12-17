@@ -14,7 +14,7 @@
 ## Key Behaviors
 
 - Renders a `<figure>` holding a `<div class="line-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of one or more line series
-- Data is supplied as `series` (each a sequence of `{ x, y }` points)
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - Lines are interpolated between points; markers are optional
 - An optional accessible data table is rendered via the `dataTable` slot
 - Spreads `restProps` onto the root `<figure>`
@@ -32,8 +32,7 @@
 ## Props
 
 - `label`: string (required) (default: —) — Accessible name
-- `description`: string (default: —) — Extended description
-- `series`: array of series (default: []) — Each series is `{ name: string; points: { x: number; y: number }[] }`
+- `children`: slot (required) (default: —) — The consumer-drawn inline `<svg>`; the component draws nothing and takes no data
 - `dataTable`: slot (default: —) — Optional fallback `<table>`
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<figure>`
 

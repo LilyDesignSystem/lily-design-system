@@ -4,36 +4,36 @@ A continuous-data visualization where the area below a line is filled, emphasisi
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="area-chart-graphic" role="img" aria-label>` with the chart inside, names the figure via `aria-label` (from `label`), and references an extended `description` and an optional `dataTable` slot via `aria-describedby`. The data table is the canonical accessible alternative — screen readers, users on text-only browsers, and exports all benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
+The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="area-chart-graphic" role="img" aria-label>` with the chart inside, names the graphic with `aria-label` (from `label`), and renders an optional `dataTable` beside the graphic. The data table is the canonical accessible alternative — screen readers, users on text-only browsers, and exports all benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
 
 For trends without magnitude emphasis use `LineChart`; for categorical comparisons use `BarChart` or `ColumnChart`; for tiny inline trend marks use `Sparkline`.
 
 ## Implementation Notes
 
-- Renders a `<figure>` holding a `<div class="area-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of the area chart
-- The figure has an accessible name from the `label` prop and an extended description from the `description` prop
-- Data is supplied as `series` (one or more series of `{ x, y }` points)
+- Renders a `<figure>` holding a `<div class="area-chart-graphic" role="img" aria-label>` around the consumer's inline `<svg>` of the area chart
+- The graphic has an accessible name from the `label` prop; a longer description is the consumer's own text, referenced with `aria-describedby`
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - A textual data table can be rendered inside the same figure via the `dataTable` slot for screen readers and as a fallback when SVG is not available
 - Spreads `restProps` onto the root `<figure>`
 
 ## Props
 
-| Prop           | Type              | Default | Description                                                                              |
-| -------------- | ----------------- | ------- | ---------------------------------------------------------------------------------------- |
-| `label`        | string (required) | —       | Accessible name for the chart                                                            |
-| `description`  | string            | —       | Extended description (becomes a `<figcaption>` and is referenced via `aria-describedby`) |
-| `series`       | array of series   | []      | Each series is `{ name: string; points: { x: number; y: number }[] }`                    |
-| `dataTable`    | slot              | —       | Optional fallback `<table>` summarising the data                                         |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                                          |
+| Prop           | Type              | Default | Description                                                                      |
+| -------------- | ----------------- | ------- | -------------------------------------------------------------------------------- |
+| `label`        | string (required) | —       | Accessible name for the chart                                                    |
+| `children`     | slot (required)   | —       | The consumer-drawn inline `<svg>`; the component draws nothing and takes no data |
+| `dataTable`    | slot              | —       | Optional fallback `<table>` summarising the data                                 |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                                  |
 
 ## Usage
 
-```html
-<AreaChart
-  label="Daily visits, last 30 days"
-  series="{visitSeries}"
-  description="Daily visit count for the past 30 days"
-/>
+```svelte
+<AreaChart label="Daily visits, last 30 days">
+  <svg viewBox="0 0 300 100">…</svg>
+  {#snippet dataTable()}
+    <table>…</table>
+  {/snippet}
+</AreaChart>
 ```
 
 ## Keyboard Interactions

@@ -14,8 +14,8 @@
 ## Key Behaviors
 
 - Renders a `<figure>` holding a `<div class="area-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of the area chart
-- The figure has an accessible name from the `label` prop and an extended description from the `description` prop
-- Data is supplied as `series` (one or more series of `{ x, y }` points)
+- The graphic has an accessible name from the `label` prop; a longer description is the consumer's own text, referenced with `aria-describedby`
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - A textual data table can be rendered inside the same figure via the `dataTable` slot for screen readers and as a fallback when SVG is not available
 - Spreads `restProps` onto the root `<figure>`
 
@@ -33,8 +33,7 @@
 ## Props
 
 - `label`: string (required) (default: —) — Accessible name for the chart
-- `description`: string (default: —) — Extended description (becomes a `<figcaption>` and is referenced via `aria-describedby`)
-- `series`: array of series (default: []) — Each series is `{ name: string; points: { x: number; y: number }[] }`
+- `children`: slot (required) (default: —) — The consumer-drawn inline `<svg>`; the component draws nothing and takes no data
 - `dataTable`: slot (default: —) — Optional fallback `<table>` summarising the data
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<figure>`
 

@@ -21,8 +21,7 @@
   ],
   "props": [
     "`label`: string (required) (default: —) — Accessible name",
-    "`description`: string (default: —) — Extended description",
-    "`categories`: array of `{ label: string; value: number }` (default: []) — Categories to plot",
+    "`children`: slot (required) (default: —) — The consumer-drawn inline `<svg>`; the component draws nothing and takes no data",
     "`dataTable`: slot (default: —) — Optional fallback `<table>`",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<figure>`"
   ],

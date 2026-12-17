@@ -31,8 +31,7 @@
 ## Props
 
 - `label`: string (required) (default: —) — Accessible name
-- `description`: string (default: —) — Extended description
-- `series`: array of series (default: []) — Each series is `{ name: string; points: { x: number; y: number }[] }`
+- `children`: slot (required) (default: —) — The consumer-drawn inline `<svg>`; the component draws nothing and takes no data
 - `dataTable`: slot (default: —) — Optional fallback `<table>`
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<figure>`
 

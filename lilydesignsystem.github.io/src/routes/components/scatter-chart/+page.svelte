@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"scatter-chart\" aria-label=\"a scatter chart visualization using dots to display data\">ScatterChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport ScatterChart from \"lily-design-system-svelte-headless/components/ScatterChart/ScatterChart.svelte\";\n\n<ScatterChart>\n  <!-- content -->\n</ScatterChart>\n";
-  const usageCode: string = "<ScatterChart\n  label=\"Height vs weight by age\"\n  series=\"{healthSeries}\"\n  description=\"Height vs weight for participants, grouped by age cohort\"\n/>\n";
+  const usageCode: string = "<ScatterChart label=\"Height against weight by age\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</ScatterChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -94,8 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible name</li>
-      <li><code>description</code>: string (default: —) — Extended description</li>
-      <li><code>series</code>: array of series (default: []) — Each series is <code>&#123; name: string; points: &#123; x: number; y: number &#125;[] &#125;</code></li>
+      <li><code>children</code>: slot (required) (default: —) — The consumer-drawn inline <code>&lt;svg&gt;</code>; the component draws nothing and takes no data</li>
       <li><code>dataTable</code>: slot (default: —) — Optional fallback <code>&lt;table&gt;</code></li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;figure&gt;</code></li>
     </ul>

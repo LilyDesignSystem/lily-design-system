@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"bar-chart\" aria-label=\"a horizontal bar chart visualization for displaying data\">BarChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport BarChart from \"lily-design-system-svelte-headless/components/BarChart/BarChart.svelte\";\n\n<BarChart>\n  <!-- content -->\n</BarChart>\n";
-  const usageCode: string = "<BarChart\n  label=\"Top services by usage\"\n  categories=\"{topServices}\"\n  description=\"Usage counts for the top 10 services\"\n/>\n";
+  const usageCode: string = "<BarChart label=\"Top services by usage\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</BarChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -94,8 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible name</li>
-      <li><code>description</code>: string (default: —) — Extended description</li>
-      <li><code>categories</code>: array of <code>&#123; label: string; value: number &#125;</code> (default: []) — Categories to plot</li>
+      <li><code>children</code>: slot (required) (default: —) — The consumer-drawn inline <code>&lt;svg&gt;</code>; the component draws nothing and takes no data</li>
       <li><code>dataTable</code>: slot (default: —) — Optional fallback <code>&lt;table&gt;</code></li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;figure&gt;</code></li>
     </ul>

@@ -14,7 +14,7 @@
 ## Key Behaviors
 
 - Renders a `<figure>` holding a `<div class="bar-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of horizontal bars
-- Data is supplied as `categories` (each with a label and value)
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - Bars run horizontally; values are read along the x-axis
 - An optional accessible data table is rendered via the `dataTable` slot
 - Spreads `restProps` onto the root `<figure>`
@@ -32,8 +32,7 @@
 ## Props
 
 - `label`: string (required) (default: —) — Accessible name
-- `description`: string (default: —) — Extended description
-- `categories`: array of `{ label: string; value: number }` (default: []) — Categories to plot
+- `children`: slot (required) (default: —) — The consumer-drawn inline `<svg>`; the component draws nothing and takes no data
 - `dataTable`: slot (default: —) — Optional fallback `<table>`
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<figure>`
 

@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"line-chart\" aria-label=\"a line chart visualization connecting data points to display data\">LineChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport LineChart from \"lily-design-system-svelte-headless/components/LineChart/LineChart.svelte\";\n\n<LineChart>\n  <!-- content -->\n</LineChart>\n";
-  const usageCode: string = "<LineChart\n  label=\"CPU usage over time\"\n  series=\"{cpuSeries}\"\n  description=\"CPU% over the last hour\"\n/>\n";
+  const usageCode: string = "<LineChart label=\"CPU usage over time\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</LineChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -94,8 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible name</li>
-      <li><code>description</code>: string (default: —) — Extended description</li>
-      <li><code>series</code>: array of series (default: []) — Each series is <code>&#123; name: string; points: &#123; x: number; y: number &#125;[] &#125;</code></li>
+      <li><code>children</code>: slot (required) (default: —) — The consumer-drawn inline <code>&lt;svg&gt;</code>; the component draws nothing and takes no data</li>
       <li><code>dataTable</code>: slot (default: —) — Optional fallback <code>&lt;table&gt;</code></li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;figure&gt;</code></li>
     </ul>

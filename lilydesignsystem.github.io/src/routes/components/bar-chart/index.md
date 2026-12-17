@@ -4,36 +4,36 @@ A categorical visualization with bars running horizontally, used to compare a me
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="bar-chart-graphic" role="img" aria-label>` containing the bars, names the figure via `aria-label` (from `label`), and references an extended `description` and an optional `dataTable` slot via `aria-describedby`. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
+The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="bar-chart-graphic" role="img" aria-label>` containing the bars, names the graphic with `aria-label` (from `label`), and renders an optional `dataTable` beside the graphic. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
 
 For the same comparison with vertical bars (better for short labels and time-ordered categories) use `ColumnChart`. For trends over continuous data use `LineChart` or `AreaChart`. For tiny inline summaries use `Sparkline`.
 
 ## Implementation Notes
 
 - Renders a `<figure>` holding a `<div class="bar-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of horizontal bars
-- Data is supplied as `categories` (each with a label and value)
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - Bars run horizontally; values are read along the x-axis
 - An optional accessible data table is rendered via the `dataTable` slot
 - Spreads `restProps` onto the root `<figure>`
 
 ## Props
 
-| Prop           | Type                                        | Default | Description                     |
-| -------------- | ------------------------------------------- | ------- | ------------------------------- |
-| `label`        | string (required)                           | —       | Accessible name                 |
-| `description`  | string                                      | —       | Extended description            |
-| `categories`   | array of `{ label: string; value: number }` | []      | Categories to plot              |
-| `dataTable`    | slot                                        | —       | Optional fallback `<table>`     |
-| `...restProps` | HTML attributes                             | —       | Spread onto the root `<figure>` |
+| Prop           | Type              | Default | Description                                                                      |
+| -------------- | ----------------- | ------- | -------------------------------------------------------------------------------- |
+| `label`        | string (required) | —       | Accessible name                                                                  |
+| `children`     | slot (required)   | —       | The consumer-drawn inline `<svg>`; the component draws nothing and takes no data |
+| `dataTable`    | slot              | —       | Optional fallback `<table>`                                                      |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                                  |
 
 ## Usage
 
-```html
-<BarChart
-  label="Top services by usage"
-  categories="{topServices}"
-  description="Usage counts for the top 10 services"
-/>
+```svelte
+<BarChart label="Top services by usage">
+  <svg viewBox="0 0 300 100">…</svg>
+  {#snippet dataTable()}
+    <table>…</table>
+  {/snippet}
+</BarChart>
 ```
 
 ## Keyboard Interactions

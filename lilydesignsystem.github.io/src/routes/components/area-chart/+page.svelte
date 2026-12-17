@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"area-chart\" aria-label=\"an area chart visualization showing sized components in continuous data\">AreaChart</div>";
   const svelteSource: string = "// In your Svelte component:\nimport AreaChart from \"lily-design-system-svelte-headless/components/AreaChart/AreaChart.svelte\";\n\n<AreaChart>\n  <!-- content -->\n</AreaChart>\n";
-  const usageCode: string = "<AreaChart\n  label=\"Daily visits, last 30 days\"\n  series=\"{visitSeries}\"\n  description=\"Daily visit count for the past 30 days\"\n/>\n";
+  const usageCode: string = "<AreaChart label=\"Daily visits, last 30 days\">\n  <svg viewBox=\"0 0 300 100\">…</svg>\n  {#snippet dataTable()}\n    <table>…</table>\n  {/snippet}\n</AreaChart>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -95,8 +95,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible name for the chart</li>
-      <li><code>description</code>: string (default: —) — Extended description (becomes a <code>&lt;figcaption&gt;</code> and is referenced via <code>aria-describedby</code>)</li>
-      <li><code>series</code>: array of series (default: []) — Each series is <code>&#123; name: string; points: &#123; x: number; y: number &#125;[] &#125;</code></li>
+      <li><code>children</code>: slot (required) (default: —) — The consumer-drawn inline <code>&lt;svg&gt;</code>; the component draws nothing and takes no data</li>
       <li><code>dataTable</code>: slot (default: —) — Optional fallback <code>&lt;table&gt;</code> summarising the data</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;figure&gt;</code></li>
     </ul>

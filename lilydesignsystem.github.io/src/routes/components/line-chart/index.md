@@ -4,36 +4,36 @@ A continuous-data visualization that connects ordered points with line segments,
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="line-chart-graphic" role="img" aria-label>` containing the chart, names the figure via `aria-label` (from `label`), and references an extended `description` and an optional `dataTable` slot via `aria-describedby`. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
+The component is a headless wrapper around an inline `<svg>`: it renders a `<figure>` holding a `<div class="line-chart-graphic" role="img" aria-label>` containing the chart, names the graphic with `aria-label` (from `label`), and renders an optional `dataTable` beside the graphic. The data table is the canonical accessible alternative — screen readers and exports both benefit from a real `<table>` rendering of the same numbers, and Lily™ encourages always providing it.
 
 When the cumulative magnitude beneath the line matters more than the shape, use `AreaChart`. For categorical comparison use `BarChart` or `ColumnChart`. For tiny inline trends use `Sparkline`.
 
 ## Implementation Notes
 
 - Renders a `<figure>` holding a `<div class="line-chart-graphic" role="img" aria-label>` containing an inline `<svg>` rendering of one or more line series
-- Data is supplied as `series` (each a sequence of `{ x, y }` points)
+- The consumer draws the chart as an inline `<svg>` passed as children; the component handles no data, scales or colours
 - Lines are interpolated between points; markers are optional
 - An optional accessible data table is rendered via the `dataTable` slot
 - Spreads `restProps` onto the root `<figure>`
 
 ## Props
 
-| Prop           | Type              | Default | Description                                                           |
-| -------------- | ----------------- | ------- | --------------------------------------------------------------------- |
-| `label`        | string (required) | —       | Accessible name                                                       |
-| `description`  | string            | —       | Extended description                                                  |
-| `series`       | array of series   | []      | Each series is `{ name: string; points: { x: number; y: number }[] }` |
-| `dataTable`    | slot              | —       | Optional fallback `<table>`                                           |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                       |
+| Prop           | Type              | Default | Description                                                                      |
+| -------------- | ----------------- | ------- | -------------------------------------------------------------------------------- |
+| `label`        | string (required) | —       | Accessible name                                                                  |
+| `children`     | slot (required)   | —       | The consumer-drawn inline `<svg>`; the component draws nothing and takes no data |
+| `dataTable`    | slot              | —       | Optional fallback `<table>`                                                      |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<figure>`                                                  |
 
 ## Usage
 
-```html
-<LineChart
-  label="CPU usage over time"
-  series="{cpuSeries}"
-  description="CPU% over the last hour"
-/>
+```svelte
+<LineChart label="CPU usage over time">
+  <svg viewBox="0 0 300 100">…</svg>
+  {#snippet dataTable()}
+    <table>…</table>
+  {/snippet}
+</LineChart>
 ```
 
 ## Keyboard Interactions
