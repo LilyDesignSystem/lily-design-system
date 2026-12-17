@@ -18,6 +18,7 @@
     "`columns`: number | string (default: 12) -- column count or grid-template-columns value",
     "`minColumnWidth`: string (optional CSS length) -- fluid mode; replaces `columns` when set",
     "`gap`: string (default: \"1rem\") -- gap CSS value",
+    "`inlineStyle`: boolean (default: true) -- false writes no `style` attribute and exposes the layout as `data-*`",
     "`children`: slot -- laid-out content",
     "`...restProps`: any additional HTML attributes"
   ],
@@ -39,5 +40,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/grid/",
   "markdown": "https://lilydesignsystem.com/components/grid.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/grid/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/grid/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Grid: without a style attribute",
+      "path": "recipes/grid/without-style-attribute.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html"
+    }
+  ]
 }

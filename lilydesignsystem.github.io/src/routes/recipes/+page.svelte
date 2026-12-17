@@ -892,6 +892,60 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="grid-without-style-attribute">
+        <h2 id="grid-without-style-attribute">Grid: without a style attribute</h2>
+        <p>Uses <a href="/components/grid/">grid</a>, <a href="/components/flex-stack/">flex-stack</a>. Tags: layout, list, content-security-policy. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Grid: without a style attribute markup"><code>&lt;!-- Grid and FlexStack with inlineStyle=&#123;false&#125; write no style attribute, so the page runs under a Content Security
+     Policy whose style-src has no &#x27;unsafe-inline&#x27;. They write the class hook and the chosen layout as data-*, and the
+     consumer&#x27;s own stylesheet, served from &#x27;self&#x27;, lays them out. &quot;cards&quot; is the consumer&#x27;s name for a layout that
+     minColumnWidth alone cannot say: one column, two from 40rem of container width, never more than three. No
+     !important: nothing inline is left to override. The same rules style the component&#x27;s &lt;div&gt; and this semantic
+     &lt;ul&gt;, which a screen reader announces with its item count; role=&quot;list&quot; keeps WebKit doing so after list-style: none.
+
+     :has(&gt; .grid[data-columns=&quot;cards&quot;]) &#123; container-type: inline-size; &#125;
+     .grid[data-columns=&quot;cards&quot;] &#123; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; &#125;
+     @container (min-width: 40rem) &#123; .grid[data-columns=&quot;cards&quot;] &#123; grid-template-columns: repeat(2, minmax(0, 1fr)); &#125; &#125;
+     @container (min-width: 64rem) &#123; .grid[data-columns=&quot;cards&quot;] &#123; grid-template-columns: repeat(3, minmax(0, 1fr)); &#125; &#125;
+     .grid[data-gap=&quot;md&quot;] &#123; gap: var(--theme-space-md); &#125;
+     .flex-stack &#123; display: flex; flex-direction: column; &#125;
+     .flex-stack[data-gap=&quot;sm&quot;] &#123; gap: var(--theme-space-sm); &#125;
+
+     In Svelte: &lt;Grid inlineStyle=&#123;false&#125; columns=&quot;cards&quot; gap=&quot;md&quot;&gt; renders the same attributes on a &lt;div&gt;. --&gt;
+&lt;ul
+  class=&quot;grid&quot;
+  data-columns=&quot;cards&quot;
+  data-gap=&quot;md&quot;
+  role=&quot;list&quot;
+&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Online booking&lt;/h3&gt;
+    &lt;p&gt;Now: patients book and change appointments online.&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Repeat prescriptions&lt;/h3&gt;
+    &lt;p&gt;Next: requests go straight to the practice pharmacist.&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Test results&lt;/h3&gt;
+    &lt;p&gt;Later: results shown with what they mean and what happens next.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
         <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
         <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>

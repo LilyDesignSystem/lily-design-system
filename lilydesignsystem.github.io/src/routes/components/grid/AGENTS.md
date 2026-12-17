@@ -19,6 +19,8 @@
 - `minColumnWidth` (CSS length), when set, becomes `repeat(auto-fit, minmax(min({W}, 100%), 1fr))` and wins over `columns` (`columns` defaults to 12, so unset cannot be detected); `data-min-column-width` mirrors it
 - `data-columns` attribute mirrors the prop for consumer CSS hooks
 - No padding, item placement, or visual treatment is applied
+- With `inlineStyle` false, no `style` attribute at all: the layout is exposed as `data-columns`, `data-gap` and
+  `data-min-column-width` (when set), and the consumer's stylesheet lays it out (see "Without a style attribute")
 
 ## ARIA
 
@@ -33,6 +35,8 @@
 - `columns`: number | string (default: 12) -- column count or grid-template-columns value
 - `minColumnWidth`: string (optional CSS length) -- fluid mode; replaces `columns` when set
 - `gap`: string (default: "1rem") -- gap CSS value
+- `inlineStyle`: boolean (default: true) -- false writes no `style` attribute and exposes the layout as `data-*`
+  (`inline-style` in Web Components and HTML-attribute catalogs, `InlineStyle` in Blazor)
 - `children`: slot -- laid-out content
 - `...restProps`: any additional HTML attributes
 
@@ -45,8 +49,51 @@
 - [ ] String columns is used verbatim for grid-template-columns
 - [ ] minColumnWidth produces repeat(auto-fit, minmax(min(W, 100%), 1fr)) and wins over columns
 - [ ] data-columns attribute matches columns prop
+- [ ] With inlineStyle false: no style attribute on the server-rendered or client-rendered root, or after a prop change
+- [ ] With inlineStyle false: data-columns, data-gap and data-min-column-width (when set) mirror their props
+- [ ] By default (inlineStyle true) the output is unchanged: the inline style, and no data-gap
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
+
+## Without a style attribute
+
+A server-rendered `style` attribute is dropped by a Content Security Policy whose `style-src` has no
+`'unsafe-inline'` (see `docs/content-security-policy.md`). Pass `inlineStyle={false}` and the component writes the
+class hook and the chosen layout as `data-*` attributes, never a `style` attribute, on the first render and after any
+prop change. The values are then names for the consumer's stylesheet, not CSS: `columns="cards"` becomes
+`data-columns="cards"`, a layout the stylesheet defines with whatever `minColumnWidth` alone cannot say, such as a
+column limit and container-query breakpoints:
+
+```css
+:has(> .grid[data-columns="cards"]) {
+  container-type: inline-size;
+}
+.grid[data-columns="cards"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 40rem) {
+  .grid[data-columns="cards"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 64rem) {
+  .grid[data-columns="cards"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.grid[data-gap="md"] {
+  gap: var(--theme-space-md);
+}
+```
+
+In this mode the component sets no `display`; the stylesheet does. No `!important` is needed: a class and attribute
+selector meets no inline style to override. The same rules style a semantic list that carries the hook,
+`<ul class="grid" data-columns="cards" role="list">` (the `role` keeps WebKit announcing it as a list after
+`list-style: none`). Recipe: `recipes/grid/without-style-attribute.html`.
+
+Status: Svelte (2026-12-17, tested under `style-src 'self'` in Chromium, Firefox and WebKit, at first render and on
+resize). Other catalogs to follow.
 
 ## Known limitations
 
