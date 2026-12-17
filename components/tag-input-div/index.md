@@ -18,7 +18,7 @@ This component is commonly used alongside TagGroup to build tag management inter
 
 ## Props
 
-- `label`: string (required) -- accessible name for the group and the field via `aria-label`
+- `label`: string -- accessible name for the group and the field via `aria-label`. Optional when `aria-labelledby` names the group and `inputAttributes` (an `id` for a `<label for>`, or `aria-labelledby`) names the text field; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `value`: string (default: `""`) -- current field text; bindable with two-way `value` binding
 - `onadd`: `(value: string) => void` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value (Vue: the `add` event; Angular: the `added` output; Web Components: `lily-add`; HTML and Nunjucks: `tag-input-div-add`)
 - `disabled`: boolean (default: `false`) -- whether the field is disabled

@@ -18,7 +18,7 @@ This component is useful for event logging, timestamping, incident reporting, an
 
 ## Props
 
-- `label`: string (required) -- accessible name for the wrapper group via `aria-label`
+- `label`: string -- accessible name for the wrapper group via `aria-label`. Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `dateLabel`: string (required, no default) -- accessible name for the date input via `aria-label`
 - `timeLabel`: string (required, no default) -- accessible name for the time input via `aria-label`
 - `nowLabel`: string (required, no default) -- accessible label and text for the "Now" button

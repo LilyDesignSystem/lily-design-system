@@ -18,7 +18,7 @@ This component is useful for search bars, filter inputs, lookup fields, and any 
 
 ## Props
 
-- `label`: string (required) -- accessible name for the search region via `aria-label`
+- `label`: string -- accessible name for the search region via `aria-label`. Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `inputLabel`: string (required) -- accessible name for the text input via `aria-label`
 - `searchLabel`: string (required) -- accessible label and text for the search button
 - `value`: string (default: "") -- bindable text input value

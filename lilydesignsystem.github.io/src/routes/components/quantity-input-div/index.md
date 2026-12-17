@@ -14,7 +14,7 @@ QuantityInputDiv is a headless input for a quantity: a number and its unit, such
 
 ## Props
 
-- `label`: string (required) — the group's name ("Weight")
+- `label`: string — the group's name ("Weight"). Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `magnitudeLabel`: string (required) — the number input's label ("Amount")
 - `unitLabel`: string (required when there is more than one unit) — the unit select's label ("Unit")
 - `units`: { value, label, min?, max?, step? }[] (required) — the units offered, in the consumer's words; the first is the default

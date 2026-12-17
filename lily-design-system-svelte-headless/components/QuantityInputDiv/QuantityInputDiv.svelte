@@ -39,7 +39,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         magnitudeLabel,
         unitLabel,
         units = [],
@@ -52,7 +52,8 @@
         ...restProps
     }: {
         /** The group's name. */
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** The number input's label. */
         magnitudeLabel: string;
         /** The unit select's label; required when there is more than one unit. */
@@ -130,7 +131,7 @@
     bind:this={root}
     class={["quantity-input-div", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <label for={`${baseId}-magnitude`}>{magnitudeLabel}</label>

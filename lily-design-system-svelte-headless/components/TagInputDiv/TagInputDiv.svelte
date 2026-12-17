@@ -55,7 +55,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         value = $bindable(""),
         onadd,
         disabled = false,
@@ -68,7 +68,8 @@
         ...restProps
     }: {
         /** Accessible label. */
-        label: string;
+        /** Names the group and its text field; optional when aria-labelledby names the group and inputAttributes (an id for a <label for>, or aria-labelledby) names the field. An empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Current input value. Bindable. */
         value?: string;
         /** Callback when a tag is submitted. */
@@ -143,14 +144,14 @@
 <div
     class={["tag-input-div", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {@render children?.()}
     <input
         class="tag-input-div-field"
         type="text"
-        aria-label={label}
+        aria-label={label || undefined}
         bind:value
         {disabled}
         {placeholder}

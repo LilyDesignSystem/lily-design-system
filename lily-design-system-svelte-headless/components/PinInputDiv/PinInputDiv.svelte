@@ -61,7 +61,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         length = 4,
         digitLabel,
         value = $bindable(""),
@@ -69,7 +69,8 @@
         ...restProps
     }: {
         /** Accessible label for the group of inputs */
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Number of digit inputs to render */
         length?: number;
         /**
@@ -200,7 +201,7 @@
     bind:this={root}
     class={["pin-input-div", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {#each Array.from({ length }, (_, i) => i) as index}

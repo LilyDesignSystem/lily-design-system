@@ -23,11 +23,11 @@ several values, and one `<input>` cannot hold a structured address.
 
 ## Props
 
-| Prop           | Type              | Default | Description                                  |
-| -------------- | ----------------- | ------- | -------------------------------------------- |
-| `label`        | string (required) | —       | The group's accessible name, on `aria-label` |
-| `children`     | slot (required)   | —       | The labelled address fields                  |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<div>`                 |
+| Prop           | Type            | Default | Description                                                                                                                                               |
+| -------------- | --------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`        | string          | —       | The group's accessible name, on `aria-label`. Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24). |
+| `children`     | slot (required) | —       | The labelled address fields                                                                                                                               |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<div>`                                                                                                                              |
 
 ## Usage
 

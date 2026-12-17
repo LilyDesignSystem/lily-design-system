@@ -54,7 +54,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         startLabel,
         endLabel,
         start = $bindable(""),
@@ -62,7 +62,8 @@
         ...restProps
     }: {
         /** Accessible group label. */
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Start date label. */
         startLabel: string;
         /** End date label. */
@@ -84,7 +85,7 @@
 <!-- DateRange.svelte -->
 <fieldset
     class={["date-range", className]}
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <input

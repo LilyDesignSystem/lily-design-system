@@ -46,7 +46,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         inputLabel,
         searchLabel,
         value = $bindable(""),
@@ -56,7 +56,8 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         inputLabel: string;
         searchLabel: string;
         value?: string;
@@ -101,7 +102,7 @@
 <div
     class={["text-input-with-search", className]}
     role="search"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <input

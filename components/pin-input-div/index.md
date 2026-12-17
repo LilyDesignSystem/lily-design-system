@@ -29,7 +29,7 @@ position (e.g., "Digit 1 of 4", supplied through `digitLabel` in the page's lang
 
 ## Props
 
-- `label`: string (required) -- accessible label for the group via aria-label
+- `label`: string -- accessible label for the group via aria-label. Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `length`: number (default: 4) -- number of digit inputs
 - `digitLabel`: (position: number, length: number) => string (optional) -- each input's accessible name; defaults to `label`
 - `value`: string (default: "") -- bindable combined string of all digits

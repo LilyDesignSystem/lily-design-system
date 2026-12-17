@@ -16,7 +16,7 @@ This headless component renders a `<fieldset>` containing two native `<input typ
 
 ## Props
 
-- `label`: string (required) -- accessible group label applied to the fieldset via `aria-label`
+- `label`: string -- accessible group label applied to the fieldset via `aria-label`. Optional when `aria-labelledby` names the group; an empty label renders no `aria-label` (tasks.md P85-T24).
 - `startLabel`: string (required) -- accessible label for the start date input
 - `endLabel`: string (required) -- accessible label for the end date input
 - `start`: string (default: "") -- start date value in YYYY-MM-DD format; bindable

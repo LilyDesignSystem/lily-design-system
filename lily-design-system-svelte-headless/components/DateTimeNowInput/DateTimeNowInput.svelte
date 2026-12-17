@@ -63,7 +63,7 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
         dateLabel,
         timeLabel,
         nowLabel,
@@ -73,7 +73,8 @@
         disabled = false,
         ...restProps
     }: {
-        label: string;
+        /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         dateLabel: string;
         timeLabel: string;
         nowLabel: string;
@@ -118,7 +119,7 @@
 <div
     class={["date-time-now-input", className]}
     role="group"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     <input
