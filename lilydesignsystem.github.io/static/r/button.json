@@ -69,6 +69,16 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html"
     },
     {
+      "title": "Flex stack: on a list or a form",
+      "path": "recipes/flex-stack/on-a-list-or-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html"
+    },
+    {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"

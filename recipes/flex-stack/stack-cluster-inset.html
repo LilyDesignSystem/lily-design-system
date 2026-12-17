@@ -1,0 +1,104 @@
+---
+title: "Flex stack: stack, cluster and inset"
+components: [flex-stack, container, label, hint, text-input, button]
+tags: [layout, spacing, actions]
+---
+
+<!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with
+     inlineStyle={false}, Container with a data-inset of the consumer's choosing):
+
+     - a stack: a label, its hint and its control, kept close (data-gap="xs");
+     - a cluster: a row of actions that wraps onto the next line in source order, read and tabbed in the order written;
+     - an inset: a panel with the same space on every side (data-inset="md").
+
+     The spacing names map to the theme's tokens (--lily-space-xs to --lily-space-lg), so a theme changes them all at
+     once; the fallbacks apply where no theme is loaded. Each name is opt-in: nothing adds space to every child, which
+     would push an error message away from its field or a compact toolbar onto a second line. Use these in place of a
+     family of one-purpose classes that differ only in their gap (a .stack, .stack-medium and .stack-tight). A gap the
+     theme has no step for, such as 0.75rem, is the app's own name in its own stylesheet.
+
+     When an action is not offered, leave it out of the markup. Never hide it with visibility, nor keep an empty element
+     or a spacer to hold its place: with one action left no gap is drawn and it sits at the inline end, and with none the
+     row is not drawn (a stack with no element left in it has display: none). No flex-direction: row-reverse and no order, so what is seen, read and tabbed agree
+     (WCAG 1.3.2, 2.4.3). The cluster wraps rather than overflowing, so it reflows at 320px (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .flex-stack { display: flex; flex-direction: column; margin: 0; padding: 0; }
+     .flex-stack > * { margin-block: 0; }
+     .flex-stack:is(ul, ol) { list-style: none; }
+     .flex-stack[data-direction="row"] { flex-direction: row; flex-wrap: wrap; align-items: center; }
+     .flex-stack[data-justify="end"] { justify-content: flex-end; }
+     .flex-stack:not(:has(> *)) { display: none; }
+     .flex-stack[data-gap="2xs"] { gap: calc(var(--lily-space-xs, 0.25rem) / 2); }
+     .flex-stack[data-gap="xs"] { gap: var(--lily-space-xs, 0.25rem); }
+     .flex-stack[data-gap="sm"] { gap: var(--lily-space-sm, 0.5rem); }
+     .flex-stack[data-gap="md"] { gap: var(--lily-space-md, 1rem); }
+     .flex-stack[data-gap="lg"] { gap: var(--lily-space-lg, 1.5rem); }
+     .container[data-inset="sm"] { padding: var(--lily-space-sm, 0.5rem); }
+     .container[data-inset="md"] { padding: var(--lily-space-md, 1rem); }
+     .container[data-inset="lg"] { padding: var(--lily-space-lg, 1.5rem); }
+     /* End of stylesheet */
+
+     In Svelte: <Container data-inset="md">, <FlexStack inlineStyle={false} gap="xs"> and
+     <FlexStack inlineStyle={false} direction="row" gap="sm" justify="end"> render the same attributes on a <div>. -->
+<div
+  class="container"
+  data-inset="md"
+>
+  <div
+    class="flex-stack"
+    data-direction="column"
+    data-gap="md"
+  >
+    <div
+      class="flex-stack"
+      data-direction="column"
+      data-gap="xs"
+    >
+      <label
+        class="label"
+        for="invite-email"
+        >Email address</label
+      >
+      <p
+        class="hint"
+        id="invite-email-hint"
+      >
+        We send the invitation to this address.
+      </p>
+      <input
+        class="text-input"
+        type="email"
+        id="invite-email"
+        name="email"
+        autocomplete="email"
+        aria-describedby="invite-email-hint"
+      />
+    </div>
+    <div
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+      data-justify="end"
+    >
+      <button
+        class="button"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Save as draft
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Send invitation
+      </button>
+    </div>
+  </div>
+</div>

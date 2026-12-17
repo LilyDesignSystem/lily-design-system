@@ -785,6 +785,202 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
 </div>
 ```
 
+## Flex stack: on a list or a form
+
+Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, spacing, list, form. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html).
+
+```html
+<!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a <form> is the stack of
+     its fields, and a <ul> is the stack of its rows, so the list keeps its items as direct children and a screen reader
+     still announces how many there are (role="list" keeps WebKit doing so after list-style: none). Each row is a cluster
+     whose action wraps under the name at a narrow width.
+
+     It uses the stylesheet of recipes/flex-stack/stack-cluster-inset.html, unchanged: .flex-stack:is(ul, ol) removes
+     the list's bullets and indent, and .flex-stack > * the margins of its children. -->
+<form
+  class="flex-stack"
+  data-direction="column"
+  data-gap="md"
+  action="/members"
+  method="post"
+>
+  <ul
+    class="flex-stack"
+    data-direction="column"
+    data-gap="sm"
+    role="list"
+  >
+    <li
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+    >
+      <span>Siân Hughes, editor</span>
+      <button
+        class="button"
+        type="submit"
+        name="remove"
+        value="sian-hughes"
+      >
+        Remove Siân Hughes
+      </button>
+    </li>
+    <li
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+    >
+      <span>Rhys Morgan, viewer</span>
+      <button
+        class="button"
+        type="submit"
+        name="remove"
+        value="rhys-morgan"
+      >
+        Remove Rhys Morgan
+      </button>
+    </li>
+  </ul>
+  <div
+    class="flex-stack"
+    data-direction="column"
+    data-gap="xs"
+  >
+    <label
+      class="label"
+      for="member-email"
+      >Add a member by email address</label
+    >
+    <input
+      class="text-input"
+      type="email"
+      id="member-email"
+      name="email"
+      autocomplete="email"
+    />
+  </div>
+  <div
+    class="flex-stack"
+    data-direction="row"
+    data-gap="sm"
+    data-justify="end"
+  >
+    <button
+      class="button"
+      type="submit"
+      name="add"
+    >
+      Add member
+    </button>
+  </div>
+</form>
+```
+
+## Flex stack: stack, cluster and inset
+
+Uses [flex-stack](https://lilydesignsystem.com/components/flex-stack/), [container](https://lilydesignsystem.com/components/container/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: layout, spacing, actions. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html).
+
+```html
+<!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with
+     inlineStyle={false}, Container with a data-inset of the consumer's choosing):
+
+     - a stack: a label, its hint and its control, kept close (data-gap="xs");
+     - a cluster: a row of actions that wraps onto the next line in source order, read and tabbed in the order written;
+     - an inset: a panel with the same space on every side (data-inset="md").
+
+     The spacing names map to the theme's tokens (--lily-space-xs to --lily-space-lg), so a theme changes them all at
+     once; the fallbacks apply where no theme is loaded. Each name is opt-in: nothing adds space to every child, which
+     would push an error message away from its field or a compact toolbar onto a second line. Use these in place of a
+     family of one-purpose classes that differ only in their gap (a .stack, .stack-medium and .stack-tight). A gap the
+     theme has no step for, such as 0.75rem, is the app's own name in its own stylesheet.
+
+     When an action is not offered, leave it out of the markup. Never hide it with visibility, nor keep an empty element
+     or a spacer to hold its place: with one action left no gap is drawn and it sits at the inline end, and with none the
+     row is not drawn (a stack with no element left in it has display: none). No flex-direction: row-reverse and no order, so what is seen, read and tabbed agree
+     (WCAG 1.3.2, 2.4.3). The cluster wraps rather than overflowing, so it reflows at 320px (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .flex-stack { display: flex; flex-direction: column; margin: 0; padding: 0; }
+     .flex-stack > * { margin-block: 0; }
+     .flex-stack:is(ul, ol) { list-style: none; }
+     .flex-stack[data-direction="row"] { flex-direction: row; flex-wrap: wrap; align-items: center; }
+     .flex-stack[data-justify="end"] { justify-content: flex-end; }
+     .flex-stack:not(:has(> *)) { display: none; }
+     .flex-stack[data-gap="2xs"] { gap: calc(var(--lily-space-xs, 0.25rem) / 2); }
+     .flex-stack[data-gap="xs"] { gap: var(--lily-space-xs, 0.25rem); }
+     .flex-stack[data-gap="sm"] { gap: var(--lily-space-sm, 0.5rem); }
+     .flex-stack[data-gap="md"] { gap: var(--lily-space-md, 1rem); }
+     .flex-stack[data-gap="lg"] { gap: var(--lily-space-lg, 1.5rem); }
+     .container[data-inset="sm"] { padding: var(--lily-space-sm, 0.5rem); }
+     .container[data-inset="md"] { padding: var(--lily-space-md, 1rem); }
+     .container[data-inset="lg"] { padding: var(--lily-space-lg, 1.5rem); }
+     /* End of stylesheet */
+
+     In Svelte: <Container data-inset="md">, <FlexStack inlineStyle={false} gap="xs"> and
+     <FlexStack inlineStyle={false} direction="row" gap="sm" justify="end"> render the same attributes on a <div>. -->
+<div
+  class="container"
+  data-inset="md"
+>
+  <div
+    class="flex-stack"
+    data-direction="column"
+    data-gap="md"
+  >
+    <div
+      class="flex-stack"
+      data-direction="column"
+      data-gap="xs"
+    >
+      <label
+        class="label"
+        for="invite-email"
+        >Email address</label
+      >
+      <p
+        class="hint"
+        id="invite-email-hint"
+      >
+        We send the invitation to this address.
+      </p>
+      <input
+        class="text-input"
+        type="email"
+        id="invite-email"
+        name="email"
+        autocomplete="email"
+        aria-describedby="invite-email-hint"
+      />
+    </div>
+    <div
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+      data-justify="end"
+    >
+      <button
+        class="button"
+        type="button"
+      >
+        Cancel
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Save as draft
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Send invitation
+      </button>
+    </div>
+  </div>
+</div>
+```
+
 ## Form: a complete form
 
 Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](https://lilydesignsystem.com/components/error-summary/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [text-input](https://lilydesignsystem.com/components/text-input/), [error-message](https://lilydesignsystem.com/components/error-message/), [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [button](https://lilydesignsystem.com/components/button/). Tags: form, validation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html).
@@ -874,6 +1070,68 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
     Book appointment
   </button>
 </form>
+```
+
+## Grid: columns by container width
+
+Uses [grid](https://lilydesignsystem.com/components/grid/), [container](https://lilydesignsystem.com/components/container/), [card](https://lilydesignsystem.com/components/card/). Tags: layout, responsive, container-query. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html).
+
+```html
+<!-- One column, two from 36rem of the space the grid is given, three from 64rem: a container query, not a viewport
+     one, so a sidebar dragged wider makes the grid narrower and it drops a column while the window stays the same size.
+     The grid's parent is the query container, whatever it is: a Container, a fixed- or fluid-width container, a <main>
+     or a split's pane (recipes/splitter/static-and-resizable-split.html).
+
+     - data-max-columns="2" (or "1") is the column limit: a grid of wide panels never goes to three.
+     - data-equal-rows makes every row as tall as the tallest, once there are two columns; in one column each item keeps
+       its own height.
+     - Every track is minmax(0, 1fr) and long words break (overflow-wrap: break-word), so a long Welsh heading wraps in
+       its card at 320px instead of widening the page (WCAG 1.4.10). lang="cy" names its language, for the screen
+       reader's voice and the theme's writing-system fonts.
+
+     The same rules style the component's <div> and this semantic <ul>, which a screen reader announces with its item
+     count; role="list" keeps WebKit doing so after list-style: none.
+
+     /* Stylesheet */
+     :has(> .grid[data-columns="by-width"]) { container-type: inline-size; }
+     .grid[data-columns="by-width"] { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+     .grid[data-columns="by-width"] > * { min-inline-size: 0; overflow-wrap: break-word; }
+     .grid[data-gap="sm"] { gap: var(--lily-space-sm, 0.5rem); }
+     .grid[data-gap="md"] { gap: var(--lily-space-md, 1rem); }
+     .grid[data-gap="lg"] { gap: var(--lily-space-lg, 1.5rem); }
+     @container (width >= 36rem) {
+       .grid[data-columns="by-width"]:not([data-max-columns="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+       .grid[data-columns="by-width"][data-equal-rows] { grid-auto-rows: 1fr; }
+     }
+     @container (width >= 64rem) {
+       .grid[data-columns="by-width"]:not([data-max-columns="1"], [data-max-columns="2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+     }
+     /* End of stylesheet */
+
+     In Svelte: <Grid inlineStyle={false} columns="by-width" gap="md" data-max-columns="2" data-equal-rows> renders the
+     same attributes on a <div>. -->
+<div class="container">
+  <ul
+    class="grid"
+    data-columns="by-width"
+    data-gap="md"
+    data-equal-rows
+    role="list"
+  >
+    <li class="card">
+      <h3>Online booking</h3>
+      <p>Now: patients book and change appointments online.</p>
+    </li>
+    <li class="card">
+      <h3 lang="cy">Clinig brechu Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</h3>
+      <p lang="cy">Nesaf: apwyntiadau brechu yn y clinig newydd, ar agor bob dydd Iau.</p>
+    </li>
+    <li class="card">
+      <h3>Test results</h3>
+      <p>Later: results shown with what they mean and what happens next.</p>
+    </li>
+  </ul>
+</div>
 ```
 
 ## Grid: without a style attribute
@@ -1326,6 +1584,106 @@ Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [s
   role="status"
   aria-live="polite"
 ></p>
+```
+
+## Splitter: a static split and a resizable one
+
+Uses [splitter](https://lilydesignsystem.com/components/splitter/), [grid](https://lilydesignsystem.com/components/grid/), [container](https://lilydesignsystem.com/components/container/). Tags: layout, responsive, container-query, resize. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html).
+
+```html
+<!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.
+
+     - A static split (data-columns="split"): one third and two thirds, nothing to drag. Reach for this first.
+     - A resizable split (data-columns="resizable-split"): a Splitter between the panes, which a person drags or moves
+       with the arrow keys, Home and End (the WAI-ARIA window splitter). The app copies its value to --split-start on
+       the layout through the CSSOM, which a strict style-src policy allows, and saves it where it likes:
+
+         layout.addEventListener("splitter-change", (event) =>
+           layout.style.setProperty("--split-start", event.detail.value + "px"));
+
+       In Svelte: <Splitter unitSize={1} min={208} max={480} bind:value={width} />, and an $effect that sets the same
+       property. The pane never takes more than half the layout, whatever the value. Below 40rem the panes stack and the
+       splitter is not shown, so it leaves the tab order too.
+
+     The content pane is itself a query container, so the card grid inside it (recipes/grid/columns-by-container-width.html,
+     whose stylesheet it also uses) drops from three columns to two, then one, as the pane is dragged wider. Its long
+     Welsh heading wraps inside the narrowest card.
+
+     /* Stylesheet */
+     :has(> .grid[data-columns="split"]), :has(> .grid[data-columns="resizable-split"]) { container-type: inline-size; }
+     .grid:is([data-columns="split"], [data-columns="resizable-split"]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lily-space-md, 1rem); }
+     .grid[data-columns="resizable-split"] > .splitter { display: none; }
+     @container (width >= 40rem) {
+       .grid[data-columns="split"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+       .grid[data-columns="resizable-split"] { grid-template-columns: min(var(--split-start, 16rem), 50%) auto minmax(0, 1fr); gap: 0; }
+       .grid[data-columns="resizable-split"] > .splitter { display: block; inline-size: var(--lily-space-sm, 0.5rem); cursor: col-resize; touch-action: none; }
+     }
+     /* End of stylesheet */ -->
+<div class="container">
+  <div
+    class="grid"
+    data-columns="split"
+    data-gap="md"
+  >
+    <nav aria-label="Roadmap sections">
+      <ul>
+        <li><a href="/roadmaps/now">Now</a></li>
+        <li><a href="/roadmaps/next">Next</a></li>
+        <li><a href="/roadmaps/later">Later</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="static-split-heading">
+      <h2 id="static-split-heading">Now</h2>
+      <p>Work under way this quarter.</p>
+    </section>
+  </div>
+</div>
+<div class="container">
+  <div
+    class="grid"
+    data-columns="resizable-split"
+  >
+    <nav
+      id="resizable-split-nav"
+      aria-label="Roadmap sections, resizable"
+    >
+      <ul>
+        <li><a href="/roadmaps/now">Now</a></li>
+        <li><a href="/roadmaps/next">Next</a></li>
+        <li><a href="/roadmaps/later">Later</a></li>
+      </ul>
+    </nav>
+    <div
+      class="splitter"
+      role="separator"
+      aria-label="Resize the roadmap sections"
+      aria-orientation="vertical"
+      aria-controls="resizable-split-nav"
+      aria-valuenow="256"
+      aria-valuemin="208"
+      aria-valuemax="480"
+      tabindex="0"
+    ></div>
+    <section aria-labelledby="resizable-split-heading">
+      <h2
+        id="resizable-split-heading"
+        lang="cy"
+      >
+        Nawr: gwaith ar y gweill y chwarter hwn
+      </h2>
+      <ul
+        class="grid"
+        data-columns="by-width"
+        data-gap="md"
+        role="list"
+      >
+        <li>Online booking</li>
+        <li>Repeat prescriptions</li>
+        <li>Test results</li>
+      </ul>
+    </section>
+  </div>
+</div>
 ```
 
 ## Tool call: ask before acting

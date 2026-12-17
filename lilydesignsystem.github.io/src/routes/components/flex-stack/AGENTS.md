@@ -66,6 +66,11 @@ sets no `display`, so the stylesheet says `.flex-stack { display: flex; }`. No `
 attribute selector meets no inline style to override. The same rules style any element that carries the hook, such as a
 `<ul class="flex-stack">`. Recipe: `recipes/grid/without-style-attribute.html`.
 
+Stack, cluster and inset (tasks.md P96-T11): `recipes/flex-stack/stack-cluster-inset.html` maps named gaps
+(`2xs`, `xs`, `sm`, `md`, `lg`) to the theme's `--lily-space-*` tokens, wraps a row of actions in source order with no
+spacer (a row with no element left is not drawn), and insets a Container; `recipes/flex-stack/on-a-list-or-form.html`
+puts the same classes on a `<form>` and a `<ul>` with no wrapper. Tested in `browser-tests/layout-recipes.browser.ts`.
+
 Status: Svelte (2026-12-17, tested under `style-src 'self'` in Chromium, Firefox and WebKit). Other catalogs to follow.
 
 ## Known limitations

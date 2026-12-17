@@ -49,5 +49,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/splitter/",
   "markdown": "https://lilydesignsystem.com/components/splitter.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/splitter/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/splitter/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Splitter: a static split and a resizable one",
+      "path": "recipes/splitter/static-and-resizable-split.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html"
+    }
+  ]
 }

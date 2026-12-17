@@ -50,6 +50,11 @@
       "title": "Card: the whole card as one link",
       "path": "recipes/card/whole-card-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"
+    },
+    {
+      "title": "Grid: columns by container width",
+      "path": "recipes/grid/columns-by-container-width.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html"
     }
   ]
 }

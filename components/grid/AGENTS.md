@@ -92,6 +92,11 @@ selector meets no inline style to override. The same rules style a semantic list
 `<ul class="grid" data-columns="cards" role="list">` (the `role` keeps WebKit announcing it as a list after
 `list-style: none`). Recipe: `recipes/grid/without-style-attribute.html`.
 
+Columns by container width (tasks.md P96-T12): `recipes/grid/columns-by-container-width.html` goes from one column to
+two at 36rem and three at 64rem of the space the grid is given, with a column limit (`data-max-columns`), equal rows
+(`data-equal-rows`) and a long Welsh heading that wraps at 320px; tested at those container widths, and beside a
+dragged Splitter, in `browser-tests/layout-recipes.browser.ts`.
+
 Status: Svelte (2026-12-17, tested under `style-src 'self'` in Chromium, Firefox and WebKit, at first render and on
 resize). Other catalogs to follow.
 

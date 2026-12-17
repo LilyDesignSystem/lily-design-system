@@ -43,9 +43,19 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/grid/AGENTS.md",
   "recipes": [
     {
+      "title": "Grid: columns by container width",
+      "path": "recipes/grid/columns-by-container-width.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html"
+    },
+    {
       "title": "Grid: without a style attribute",
       "path": "recipes/grid/without-style-attribute.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html"
+    },
+    {
+      "title": "Splitter: a static split and a resizable one",
+      "path": "recipes/splitter/static-and-resizable-split.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html"
     }
   ]
 }

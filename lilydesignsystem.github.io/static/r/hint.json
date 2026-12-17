@@ -94,6 +94,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html"
     },
     {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"

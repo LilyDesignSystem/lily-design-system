@@ -31,6 +31,8 @@ function pinned(
 
 export default defineConfig({
     plugins: [svelte()],
+    // The recipes are read as text by browser-tests/layout-recipes.browser.ts, so their own CSS and markup are tested.
+    server: { fs: { allow: [".", "../recipes"] } },
     test: {
         include: ["browser-tests/**/*.browser.ts"],
         browser: {
