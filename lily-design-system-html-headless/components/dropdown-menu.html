@@ -131,6 +131,23 @@
           }
         });
       }
+      // Escape closes the menu and focus goes back to the button, with the Popover API too: the browser's own close
+      // hands focus to whatever had it before the menu opened, and in WebKit, which never focuses a clicked button, that
+      // is nothing, so focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Prevented, the Escape leaves a dialog
+      // around the menu open.
+      if (native) {
+        menu.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape" || e.defaultPrevented || !menu.matches(":popover-open")) return;
+          e.preventDefault();
+          var hadFocus = menu.contains(document.activeElement);
+          try {
+            menu.hidePopover();
+          } catch (error) {
+            // Already closed.
+          }
+          if (hadFocus) button.focus();
+        });
+      }
       menu.addEventListener("keydown", function (e) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
         if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -156,10 +173,11 @@
         }
       });
       // A chosen item closes the menu and focus goes back to the button (tasks.md P75-T2a); WebKit does not hand focus
-      // back when script hides a popover.
+      // back when script hides a popover. Focus an item's action moved elsewhere stays there (tasks.md P96-T35).
       menu.addEventListener("click", function (e) {
         var item = e.target.closest(ITEMS);
         if (!item || item.getAttribute("aria-disabled") === "true") return;
+        var hadFocus = menu.contains(document.activeElement);
         if (native) {
           try {
             menu.hidePopover();
@@ -170,7 +188,7 @@
           menu.hidden = true;
           opened(false);
         }
-        button.focus();
+        if (hadFocus) button.focus();
       });
     });
   })();

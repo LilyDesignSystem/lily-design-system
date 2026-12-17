@@ -210,3 +210,67 @@ describe("DropdownMenu without the Popover API", function () {
         expect(await state()).toEqual([true, false, "false"]);
     });
 });
+
+// Escape and a chosen item put focus back on the button only while it is in the menu (tasks.md P96-T35). WebKit's
+// lost focus cannot be shown in this Chrome, so the script's own handling is: a synthetic Escape, which the browser does
+// not act on, closes the menu and is marked handled; and an item's action that moves focus keeps it.
+describe("DropdownMenu focus return (P96-T35)", function () {
+    async function setup() {
+        await browser.url("file://" + path.resolve(__dirname, "dropdown-menu.html"));
+        await browser.execute(() => {
+            document
+                .querySelector(".dropdown-menu [role=menu]")
+                .insertAdjacentHTML(
+                    "beforeend",
+                    '<div id="a" role="menuitem" tabindex="-1">a</div><div id="b" role="menuitem" tabindex="-1">b</div>',
+                );
+            const elsewhere = document.body.appendChild(document.createElement("button"));
+            elsewhere.id = "elsewhere";
+            document
+                .getElementById("b")
+                .addEventListener("click", () => elsewhere.focus(), { capture: true });
+        });
+        await (await $(".dropdown-menu button")).click();
+        await browser.waitUntil(() =>
+            browser.execute(() =>
+                document.querySelector(".dropdown-menu [role=menu]").matches(":popover-open"),
+            ),
+        );
+    }
+
+    it("Escape in the menu closes it, is handled, and focuses the button", async function () {
+        await setup();
+        const result = await browser.execute(() => {
+            const item = document.getElementById("a");
+            item.focus();
+            const event = new KeyboardEvent("keydown", {
+                key: "Escape",
+                bubbles: true,
+                cancelable: true,
+            });
+            item.dispatchEvent(event);
+            const menu = document.querySelector(".dropdown-menu [role=menu]");
+            return [
+                event.defaultPrevented,
+                menu.matches(":popover-open"),
+                document.activeElement.tagName,
+                document.activeElement.id,
+            ];
+        });
+        expect(result).toEqual([true, false, "BUTTON", ""]);
+    });
+
+    it("an item's action that moves focus elsewhere keeps it there", async function () {
+        await setup();
+        const result = await browser.execute(() => {
+            const item = document.getElementById("b");
+            item.focus();
+            item.click();
+            return [
+                document.querySelector(".dropdown-menu [role=menu]").matches(":popover-open"),
+                document.activeElement.id,
+            ];
+        });
+        expect(result).toEqual([false, "elsewhere"]);
+    });
+});
