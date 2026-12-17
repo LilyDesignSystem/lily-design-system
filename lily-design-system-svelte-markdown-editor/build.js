@@ -32,6 +32,8 @@ function isRuntimeSource(name) {
     if (name.endsWith(".config.ts")) return false;
     if (name.endsWith(".bench.ts") || name === "e2e-port.ts") return false;
     if (name.endsWith("TestHost.svelte")) return false;
+    // A test harness component (Name.test.svelte) is a test too.
+    if (name.endsWith(".test.svelte")) return false;
     return name.endsWith(".ts") || name.endsWith(".svelte");
 }
 

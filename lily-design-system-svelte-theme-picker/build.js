@@ -31,6 +31,8 @@ function isRuntimeSource(name) {
     if (name.includes(".stories.")) return false;
     if (name.endsWith(".config.ts")) return false;
     if (name.endsWith("TestHost.svelte")) return false;
+    // A test harness component (Name.test.svelte) is a test too.
+    if (name.endsWith(".test.svelte")) return false;
     return name.endsWith(".ts") || name.endsWith(".svelte");
 }
 
