@@ -288,7 +288,10 @@
     "normal": "normal",
     "small": "small",
     "smaller": "smaller",
-    "smallest": "smallest"
+    "smallest": "smallest",
+    "tiny": "tiny",
+    "tinier": "tinier",
+    "tiniest": "tiniest"
   },
   "date-time-now-input": {
     "date": "Date",

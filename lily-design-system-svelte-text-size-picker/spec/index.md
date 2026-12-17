@@ -73,7 +73,10 @@ reactive state would otherwise re-enter it until Svelte abandons
 updating the component (`effect_update_depth_exceeded`), freezing the
 listbox mid-open with a stale `aria-expanded`. Initial value resolves
 `value` > storage > `defaultValue` > `"medium"` (if present) >
-`sizes[0]`. SSR-safe (DOM writes guarded / inside effects).
+`"normal"` (if present) > the first size not in `USER_CHOSEN_SIZES` >
+none (tasks.md P96-T40). A `defaultValue` in `USER_CHOSEN_SIZES`
+(`tiny`, `tinier`, `tiniest`: below `1rem`, the reader's choice only)
+throws a `RangeError`; a stored or bound choice of one is kept. SSR-safe (DOM writes guarded / inside effects).
 
 `labelFor(slug)` returns `sizeLabels[slug]` if present, else the slug
 title-cased per hyphen-word (`x-large` → `X Large`). The word
@@ -105,7 +108,11 @@ Tab proceeds from the picker's position instead of restarting from
 - §7.4 The selected option is `aria-selected`; the cursor is
   `aria-activedescendant`, mirrored to `data-active`.
 - §7.5 Default labels title-case the slug; `sizeLabels` overrides.
-- §7.6 Initial value defaults to `"medium"` if present, else `sizes[0]`.
+- §7.6 Initial value defaults to `"medium"` if present, else `"normal"`,
+  else the first size that is not user-chosen (P96-T40).
+- P96-T40 `TEXT_SIZE_STEPS` is the ten-step scale, `largest` to `tiniest`;
+  `USER_CHOSEN_SIZES` (`tiny`, `tinier`, `tiniest`) are kept per person and
+  never the default: a `defaultValue` among them throws a `RangeError`.
 - §7.7 Applies `data-text-size` to `document.documentElement`.
 - §7.8 Selecting an option with the pointer updates `data-text-size`,
   fires `onChange`, and closes the listbox (`aria-expanded="false"`,

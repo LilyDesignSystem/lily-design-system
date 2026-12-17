@@ -130,6 +130,48 @@ function usePickerTooltip(buttonRef: React.RefObject<HTMLButtonElement | null>, 
     };
 }
 
+/**
+ * The reference themes' text-size scale, largest first (tasks.md P96-T40). `normal` is the browser's own size (100%);
+ * the three steps after `smallest` (75%, 62.5% and 50%) are for people who want extreme density, and the themes map
+ * each slug to a percentage of the browser's size, so browser zoom keeps working.
+ */
+export const TEXT_SIZE_STEPS: readonly string[] = [
+    "largest",
+    "larger",
+    "large",
+    "normal",
+    "small",
+    "smaller",
+    "smallest",
+    "tiny",
+    "tinier",
+    "tiniest",
+];
+
+/**
+ * Steps a person may choose for themselves but an author may never make the default (tasks.md P96-T40): text below
+ * 1rem is the reader's choice, never the page's. A `defaultValue` among them throws a RangeError, and the fallback
+ * when nothing is chosen skips them. A stored or controlled choice of one of them is kept like any other.
+ */
+export const USER_CHOSEN_SIZES: readonly string[] = ["tiny", "tinier", "tiniest"];
+
+/**
+ * The size used when the person has chosen none: `defaultValue`, else "medium", else "normal", else the first size
+ * that is not one of {@link USER_CHOSEN_SIZES}, else none (no `data-text-size`, the browser's own size).
+ */
+export function initialSize(sizes: string[], defaultValue?: string): string {
+    if (defaultValue) {
+        if (USER_CHOSEN_SIZES.includes(defaultValue))
+            throw new RangeError(
+                `TextSizePicker: defaultValue "${defaultValue}" is a user-chosen size; an author never sets text below 1rem`,
+            );
+        return defaultValue;
+    }
+    if (sizes.includes("medium")) return "medium";
+    if (sizes.includes("normal")) return "normal";
+    return sizes.find((size) => !USER_CHOSEN_SIZES.includes(size)) ?? "";
+}
+
 export function sizeName(size: string): string {
     return size
         .split("-")
@@ -152,9 +194,7 @@ function resolveInitialSize(
             // ignore privacy errors
         }
     }
-    if (defaultValue) return defaultValue;
-    if (sizes.includes("medium")) return "medium";
-    return sizes[0] ?? "";
+    return initialSize(sizes, defaultValue);
 }
 
 export function TextSizePicker({
@@ -176,6 +216,8 @@ export function TextSizePicker({
     ...restProps
 }: Props): React.ReactElement {
     const isControlled = value !== undefined;
+    // An author's default below 1rem is refused at render, on the server as in the browser.
+    if (defaultValue) initialSize(sizes, defaultValue);
 
     // Internal state for uncontrolled mode. Starts empty; resolved
     // in the first effect after mount (SSR-safe).

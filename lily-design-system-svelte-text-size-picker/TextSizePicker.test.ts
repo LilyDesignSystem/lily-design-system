@@ -1,7 +1,12 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import TextSizePicker, { sizeName } from "./TextSizePicker.svelte";
+import TextSizePicker, {
+    initialSize,
+    sizeName,
+    TEXT_SIZE_STEPS,
+    USER_CHOSEN_SIZES,
+} from "./TextSizePicker.svelte";
 
 const SIZES = ["small", "medium", "large", "x-large"];
 
@@ -595,5 +600,102 @@ describe("TextSizePicker — open state and disabled (§open)", () => {
         expect(
             screen.getByRole("button", { name: "Text size" }).getAttribute("aria-expanded"),
         ).toBe("false");
+    });
+});
+
+describe("TextSizePicker — user-chosen small text (tasks.md P96-T40)", () => {
+    test("the scale goes down to three user-chosen steps after smallest", () => {
+        expect(TEXT_SIZE_STEPS).toEqual([
+            "largest",
+            "larger",
+            "large",
+            "normal",
+            "small",
+            "smaller",
+            "smallest",
+            "tiny",
+            "tinier",
+            "tiniest",
+        ]);
+        expect(USER_CHOSEN_SIZES).toEqual(["tiny", "tinier", "tiniest"]);
+    });
+
+    test("a person can choose the smallest step, and it is kept for the next visit", async () => {
+        const sizes = [...TEXT_SIZE_STEPS];
+        const { unmount } = render(TextSizePicker, {
+            props: { label: "Text size", sizes, storageKey: "lily-text-size" },
+        });
+        await flush();
+        await pick("tiniest", sizes);
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("tiniest");
+        expect(localStorage.getItem("lily-text-size")).toBe("tiniest");
+        unmount();
+        document.documentElement.removeAttribute("data-text-size");
+        render(TextSizePicker, {
+            props: { label: "Text size", sizes, storageKey: "lily-text-size" },
+        });
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("tiniest");
+    });
+
+    test("is never the default: with nothing chosen, the fallback skips the user-chosen steps", async () => {
+        // Listed smallest first, so the old fallback (sizes[0]) would have picked "tiniest".
+        render(TextSizePicker, {
+            props: {
+                label: "Text size",
+                sizes: ["tiniest", "tinier", "tiny", "smallest", "large"],
+            },
+        });
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("smallest");
+        expect(localStorage.length).toBe(0);
+    });
+
+    test("'normal' is the default when the scale has no 'medium'", async () => {
+        render(TextSizePicker, {
+            props: { label: "Text size", sizes: [...TEXT_SIZE_STEPS].reverse() },
+        });
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("normal");
+    });
+
+    test("a scale of user-chosen steps only applies nothing, so the browser's own size stays", async () => {
+        render(TextSizePicker, { props: { label: "Text size", sizes: ["tiny", "tinier"] } });
+        await flush();
+        expect(document.documentElement.hasAttribute("data-text-size")).toBe(false);
+    });
+
+    test("an author's defaultValue among the user-chosen steps is refused", () => {
+        expect(() =>
+            render(TextSizePicker, {
+                props: { label: "Text size", sizes: [...TEXT_SIZE_STEPS], defaultValue: "tiny" },
+            }),
+        ).toThrow(RangeError);
+        expect(() => initialSize([...TEXT_SIZE_STEPS], "tiniest")).toThrow(/below 1rem/);
+        expect(initialSize([...TEXT_SIZE_STEPS], "smallest")).toBe("smallest");
+    });
+
+    test("an explicit bound value of a user-chosen step is the person's own and is applied", async () => {
+        render(TextSizePicker, {
+            props: { label: "Text size", sizes: [...TEXT_SIZE_STEPS], value: "tinier" },
+        });
+        await flush();
+        expect(document.documentElement.dataset.textSize).toBe("tinier");
+    });
+
+    test("the step names come from the consumer, never built in", async () => {
+        render(TextSizePicker, {
+            props: {
+                label: "Text size",
+                sizes: [...TEXT_SIZE_STEPS],
+                sizeLabels: { tiny: "bach iawn", tinier: "llai iawn", tiniest: "lleiaf oll" },
+            },
+        });
+        await flush();
+        const names = [...document.querySelectorAll(".text-size-picker-option")].map((o) =>
+            o.textContent?.trim(),
+        );
+        expect(names.slice(-3)).toEqual(["bach iawn", "llai iawn", "lleiaf oll"]);
     });
 });

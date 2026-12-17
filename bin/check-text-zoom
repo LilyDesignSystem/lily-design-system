@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+// bin/check-text-zoom
+//
+// Browser zoom must always enlarge text (WCAG 1.4.4; AGENTS/responsive.md, tasks.md P96-T40): the author never sets text
+// below 1rem, and a reader who wants larger or smaller text gets it from the browser or the text-size picker. Fails when a
+// tracked page, template or component:
+//   1. has a viewport <meta> whose content sets maximum-scale or user-scalable=no (or 0), which stops pinch zoom;
+//   2. sets the root's font size (html, :root, :where(html), :where(:root), with or without attribute selectors) in px or
+//      pt, which overrides the browser's own text size, so the reader's default and the picker's percentages are lost.
+// Markdown is not read: the docs name these mistakes in order to forbid them.
+//
+// Usage: bin/check-text-zoom            check the repository
+//        bin/check-text-zoom --self-test check the checker against built-in cases
+
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+
+const top = path.join(__dirname, "..");
+const MARKUP = /\.(html|njk|svelte|tsx|jsx|vue|razor|cshtml|astro|ts|js|mjs|cjs)$/;
+const STYLES = /\.(css|scss|svelte|vue|astro)$/;
+const SKIP = /(^|\/)(node_modules|dist|build|coverage|vendor)\//;
+
+/** Problems in one file's text: a list of messages. */
+function problems(name, text) {
+  const out = [];
+  if (MARKUP.test(name) && /viewport/i.test(text)) {
+    for (const m of text.matchAll(/<meta\b[^>]*>/gi)) {
+      const tag = m[0];
+      if (!/name\s*=\s*["']?viewport/i.test(tag)) continue;
+      const content = /content\s*=\s*("([^"]*)"|'([^']*)')/i.exec(tag);
+      const value = content ? (content[2] ?? content[3] ?? "") : "";
+      if (/maximum-scale\s*=/i.test(value)) out.push(`viewport sets maximum-scale: ${value}`);
+      if (/user-scalable\s*=\s*(no|0)\b/i.test(value)) out.push(`viewport sets user-scalable=no: ${value}`);
+    }
+  }
+  if (STYLES.test(name) && /font/i.test(text)) {
+    // In a component file only its <style> blocks are CSS.
+    const source = /\.(css|scss)$/.test(name)
+      ? text
+      : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((s) => s[1]).join("\n");
+    const css = source.replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const selectors = m[1].split(",").map((s) => s.trim().replace(/^@[^;]*;\s*/, ""));
+      const root = selectors.some((s) => /^(html|:root|:where\((html|:root)\))(\[[^\]]*\])*$/.test(s));
+      if (!root) continue;
+      const fixed = /(^|[;\s])font(-size)?\s*:[^;]*?(^|[\s:/])[\d.]+(px|pt)\b/i.exec(m[2]);
+      if (fixed) out.push(`root font size in ${fixed[4]}: ${m[1].trim()} { ${fixed[0].replace(/^[;\s]+/, "").trim()} }`);
+    }
+  }
+  return out;
+}
+
+if (process.argv.includes("--self-test")) {
+  const cases = [
+    ["a.html", '<meta name="viewport" content="width=device-width, initial-scale=1">', 0],
+    ["a.html", '<meta name="viewport" content="width=device-width, maximum-scale=1">', 1],
+    ["a.svelte", "<meta name='viewport' content='width=device-width, user-scalable=no'>", 1],
+    ["a.njk", '<meta content="width=device-width,user-scalable=0" name="viewport">', 1],
+    ["a.css", "html { font-size: 100%; }", 0],
+    ["a.css", ":where(html[data-text-size=\"tiny\"]) { font-size: 75%; }", 0],
+    ["a.css", "html { font-size: 16px; }", 1],
+    [":root.css", ":root { font: 14px/1.5 system-ui; }", 1],
+    ["a.css", "body { font-size: 14px; }", 0],
+    ["a.css", "/* html { font-size: 16px } */ html { line-height: 1.5 }", 0],
+    ["a.md", '<meta name="viewport" content="maximum-scale=1">', 0],
+    ["a.svelte", "<style>:global(html) { font-size: 62.5%; } html { font-size: 10px; }</style>", 1],
+    ["a.svelte", "<script>const css = 'html { font-size: 10px; }';</script>", 0],
+  ];
+  let failed = 0;
+  for (const [name, text, want] of cases) {
+    const got = problems(name, text).length;
+    if (got !== want) {
+      failed++;
+      console.error(`self-test: ${name} ${JSON.stringify(text)} gave ${got} problem(s), expected ${want}`);
+    }
+  }
+  if (failed) process.exit(1);
+  console.log(`text zoom self-test ok: ${cases.length} case(s)`);
+  process.exit(0);
+}
+
+const files = execFileSync("git", ["ls-files", "-z"], { cwd: top, maxBuffer: 1 << 28 })
+  .toString()
+  .split("\0")
+  .filter((f) => f && !SKIP.test(f) && (MARKUP.test(f) || STYLES.test(f)));
+const errors = [];
+for (const f of files) {
+  let text;
+  try {
+    text = fs.readFileSync(path.join(top, f), "utf8");
+  } catch {
+    continue; // deleted in the working tree
+  }
+  for (const p of problems(f, text)) errors.push(`${f}: ${p}`);
+}
+if (errors.length) {
+  console.error(errors.join("\n"));
+  console.error("Browser zoom must enlarge text: drop maximum-scale and user-scalable=no, and size the root in % or rem (AGENTS/responsive.md).");
+  process.exit(1);
+}
+console.log(`text zoom ok: ${files.length} file(s)`);

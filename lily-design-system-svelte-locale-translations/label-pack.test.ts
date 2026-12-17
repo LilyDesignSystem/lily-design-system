@@ -9,6 +9,7 @@ import {
     packKeys,
     SPEC,
     textSizeLabels,
+    AWAITING_DRAFTS,
     pickerBarLabels,
     pickerLabels,
     PICKER_LABEL_KEYS,
@@ -74,7 +75,11 @@ describe("label packs", () => {
             it("has exactly the English keys, every one non-empty", () => {
                 const base = leaves(english);
                 const mine = leaves(pack);
-                expect([...mine.keys()].sort()).toEqual([...base.keys()].sort());
+                // A key awaiting drafts may be missing; one that is present is checked like any other.
+                const wanted = [...base.keys()].filter(
+                    (key) => mine.has(key) || !AWAITING_DRAFTS.includes(key),
+                );
+                expect([...mine.keys()].sort()).toEqual(wanted.sort());
                 for (const [path, text] of mine) expect(text.trim(), path).not.toBe("");
             });
 
@@ -176,17 +181,28 @@ function pickSelect(pack: LabelPack, helper: LabelHelper, key: string): string {
 
 describe("textSizeLabels", () => {
     const SIZES = ["largest", "larger", "large", "normal", "small", "smaller", "smallest"];
-    it("gives the seven sizes in every pack, all different", () => {
+    // The user-chosen steps below smallest (tasks.md P96-T40); English has them, the other packs await drafts.
+    const USER_CHOSEN = ["tiny", "tinier", "tiniest"];
+    it("gives the seven sizes in every pack, all different, then any user-chosen step it has", () => {
         for (const [locale, pack] of packs) {
             const labels = textSizeLabels(pack);
-            expect(Object.keys(labels), locale).toEqual(SIZES);
+            const keys = Object.keys(labels);
+            expect(keys.slice(0, 7), locale).toEqual(SIZES);
+            expect(keys.slice(7), locale).toEqual(USER_CHOSEN.filter((size) => size in labels));
             if (locale !== "pcm-001" && locale !== "sco-001")
-                expect(new Set(Object.values(labels)).size, locale).toBe(7);
+                expect(new Set(Object.values(labels)).size, locale).toBe(keys.length);
         }
     });
     it("reads English and Spanish as specified", () => {
-        expect(Object.values(textSizeLabels(packs.get("en-001")!))).toEqual(SIZES);
+        expect(Object.values(textSizeLabels(packs.get("en-001")!))).toEqual([
+            ...SIZES,
+            ...USER_CHOSEN,
+        ]);
         expect(textSizeLabels(packs.get("es-001")!).largest).toBe("el más grande");
+    });
+    it("lists the user-chosen steps English has as awaiting drafts in the other languages", () => {
+        expect(AWAITING_DRAFTS).toEqual(USER_CHOSEN.map((size) => `text-size.${size}`));
+        for (const key of AWAITING_DRAFTS) expect(leaves(english).has(key), key).toBe(true);
     });
     it("omits a size the pack lacks", () => {
         expect(textSizeLabels({ locale: "xx", reviewed: false })).toEqual({});

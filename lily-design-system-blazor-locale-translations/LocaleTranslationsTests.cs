@@ -7,8 +7,18 @@ public class LocaleTranslationsTests
     [Fact]
     public void TextSizeLabels_has_all_seven_sizes_in_every_pack()
     {
+        string[] seven = ["largest", "larger", "large", "normal", "small", "smaller", "smallest"];
         Assert.Equal("el más grande", LocaleTranslations.TextSizeLabels("es-001")["largest"]);
-        Assert.All(LocaleTranslations.Locales, l => Assert.Equal(7, LocaleTranslations.TextSizeLabels(l).Count));
+        Assert.All(LocaleTranslations.Locales, l => Assert.All(seven, s => Assert.True(LocaleTranslations.TextSizeLabels(l).ContainsKey(s), $"{l} {s}")));
+    }
+
+    [Fact]
+    public void TextSizeLabels_names_the_user_chosen_steps_in_English()
+    {
+        // tasks.md P96-T40: the three steps below smallest; the other packs await drafts (shared/label-pack.ts AWAITING_DRAFTS).
+        var english = LocaleTranslations.TextSizeLabels("en-001");
+        Assert.Equal(10, english.Count);
+        Assert.Equal("tiniest", english["tiniest"]);
     }
 
     [Fact]

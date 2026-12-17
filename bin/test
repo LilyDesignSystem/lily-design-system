@@ -468,6 +468,10 @@ implemented_everywhere_or_err
     || check_err "an issue form breaks GitHub's limits, so it opens as a blank issue; run bin/check-issue-forms"
 "$top/bin/check-label-packs" >"$CHECKLOG" 2>&1 \
     || check_err "a label pack in shared/label-packs differs from the English pack (keys or placeholders); run bin/check-label-packs"
+"$top/bin/check-text-zoom" --self-test >"$CHECKLOG" 2>&1 \
+    || check_err "bin/check-text-zoom no longer finds what it should; run bin/check-text-zoom --self-test"
+"$top/bin/check-text-zoom" >"$CHECKLOG" 2>&1 \
+    || check_err "a page blocks browser zoom (maximum-scale, user-scalable=no) or sets the root font size in px; run bin/check-text-zoom"
 "$top/bin/generate-zone-names" --check >"$CHECKLOG" 2>&1 \
     || check_err "a zone-name pack in shared/zone-names is missing or differs from the CLDR in this Node; run bin/generate-zone-names"
 
