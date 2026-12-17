@@ -148,6 +148,23 @@ behind a partly rendered control.
 - [x] Consumer-observable state uses `data-*`; assistive-technology state uses ARIA.
 - [ ] Per-framework CSS class-name audit: 583 / 608 components in every headless subproject reference their canonical kebab-case base class (spec §11.4).
 
+## Modal stack (2026-12-17, tasks.md P96-T31, P96-T35)
+
+Every catalog with script has one modal stack (`Dialog/modal.ts` in Svelte, `modal-stack.ts` in the others, and the HTML
+drawer, sheet and slide-out drawer). Its globals are `Symbol.for` keys, so modals from several Lily catalogs on one page
+share one stack.
+
+- Modals under the top one are made `inert`, and each gets its own `inert` value back when it is on top again. Native
+  modality should do this, but WebKit lets Shift+Tab leave the top modal and reach the one opened before it. A lower
+  modal that contains the top one in the DOM (an alert inside a dialog) is left alone, since making it inert would make
+  the top one inert too.
+- Without `showModal()` (jsdom, very old browsers), the stack makes every element beside the path from `<body>` to an
+  open modal `inert` and `aria-hidden="true"`. It records each element's own values once, and gives them back only
+  after the last fallback modal closes, whatever order the modals close in. A modal inside a shadow root is P96-T54.
+- Focus return: Escape in a `dropdown-menu` returns focus to its trigger in every catalog with the code.
+- `disabledFocusable` on `button` sets `aria-disabled="true"` and refuses the click, instead of native `disabled`, so a
+  busy button keeps focus (the unsaved-changes composition). HTML and Alpine buttons are markup and write it themselves.
+
 ## Related topics
 
 - [accessibility](../accessibility/index.md) — the WCAG 2.2 AAA and WAI-ARIA contract the headless layer implements

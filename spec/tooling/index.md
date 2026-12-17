@@ -103,6 +103,27 @@ names a Lily dependency missing from the registry.
 | `smoke-packages`       | Pack and install each headless and npm helper tarball into a scratch consumer and render it.                                |
 | `publish-github-pages` | Push `lilydesignsystem.github.io/` to its own repository via git subtree (`make publish-github-pages`).                     |
 
+### Alpine generator sources (2026-12-17)
+
+Most Alpine components are generated from `lily-design-system-alpine-headless/families/*.mjs` (with shared parts in
+`families/shared/`). A hand edit to a generated component, or to its test, is lost on the next run. Put the change in the
+family source, and run the generator with `--check` before writing, to confirm there is no drift.
+
+## Merging worktree agents (2026-12-17)
+
+Parallel agents each work on a `worktree-agent-*` branch, and the main session merges them one at a time. Lessons:
+
+- A union merge of a config that holds one regex (`playwright.config.ts`) keeps both sides and produces two patterns.
+  Merge such lists by hand into one.
+- The example apps hold synced copies of headless components. Resolve a conflict in the source, then run
+  `bin/sync-example-components` again; never resolve the copies one by one. Check every merge for leftover conflict markers
+  before committing.
+- Starting an agent while a merge commits can hit `index.lock` and commit the merge under the wrong message. Never
+  force-push to fix it: add a commit that records the right message.
+- An allow list (`bin/check-port-logic.allow.json`) goes stale when a merge closes the gap it excused. Remove each entry once
+  `check-port-logic` reports it fixed.
+- Generated-file checks fail after almost every merge: regenerate after merging, not in the agent's branch.
+
 ## Verification: bin/test
 
 `bin/test` resolves the repo root via `git rev-parse --show-toplevel`, then runs its own check functions followed by the

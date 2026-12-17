@@ -120,6 +120,15 @@ axe-core / Playwright integration ships across all seven example apps. Rule set:
 - [x] Headless components do not auto-animate; reduced-motion is the consumer's CSS concern.
 - [x] axe-core (WCAG 2.0/2.1/2.2 A+AA) passes its full route baseline on all seven example apps: 31/31 for six of them, 29/29 for html-css-js-examples (spec §11.5, re-verified 2026-09-02 plan P1-T6 — see [testing](../testing/index.md) for the live table). This item was stale, not false: it named "six" apps and cited 2026-08-26-era counts (29/29 × 5, 17/17 × 1) from before angular-examples landed and nunjucks-eleventy-examples grew from 17 to 31 routes.
 
+## Hidden text separators (2026-12-17, tasks.md P96-T37, P96-T41)
+
+Visible text and the visually hidden words that follow it are separated by a no-break space, placed first inside the
+hidden span (`Change<span class="screen-reader-span">&nbsp;name</span>`). A plain space before or inside the span is lost from
+the text Chromium exposes to Orca, which reads the two words as one. The accessible name keeps the space, so a test
+of the name alone misses the bug. `e2e/exposed-text.ts` reads the exposed text instead. P96-T41 fixed this in 2,625
+files across every catalog, the 94 identifier views, the data-grid link hints and warning-text, and
+`hidden-text-separators.browser.ts` now guards it. Pattern: `docs/patterns/speech-separators`.
+
 ## Related topics
 
 - [headless](../headless/index.md) — semantic-HTML-first markup the accessibility contract builds on

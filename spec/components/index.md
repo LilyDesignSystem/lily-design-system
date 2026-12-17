@@ -426,6 +426,28 @@ adopters are recorded yet. Lily does not gate on a count of organisations.
 | `toast`              | stays `beta`  | [Adrian Roselli](https://adrianroselli.com/2020/01/defining-toast-messages.html) advises against the animated timed kind. Lily's component has no timer, so the docs now say not to add one.                                                                                                                         |
 | `accordion-checkbox` | stays `beta`  | [GOV.UK's research](https://accessibility.blog.gov.uk/2021/09/21/an-update-on-the-accessibility-of-conditionally-revealed-questions/) found reveals work when kept simple. The docs now say so. An audit there flagged the expanded state failing WCAG 4.1.2 on some assistive technology; check this on the matrix. |
 
+## Form contracts (2026-12-17, tasks.md P96-T45, T46, T47, T58)
+
+A user report found three places where the examples wired forms by hand. The contracts below replace that wiring.
+
+- **SwitchButton sends a value.** With `name`, a hidden input inside the button carries `name=value` while the switch is on,
+  and nothing while it is off or disabled, as a checkbox does. `value` defaults to `"on"`, and `form` names an outside form.
+  A form reset restores the first `checked`.
+- **Combobox sends the choice, not the words.** `selected` (bindable) is the chosen option's `data-value`, else its text;
+  typing clears it. With `name`, a hidden input sends `selected`. A form reset restores the text and the selection.
+- **Field links its words to its control.** `shared/field-control.ts` (one source, copied by `bin/sync-shared-modules`)
+  finds the control whose id the label points at, puts the description's and error's ids first in its `aria-describedby`
+  (keeping the consumer's own ids after them), and sets `aria-invalid="true"` while an error shows. A MutationObserver
+  keeps the link when the control is swapped. It runs in the browser after hydration, so server-rendered HTML that must
+  have the ids before any script runs also spreads them by hand.
+- **Angular forms.** `LilyFormControl` (`components/form-control.ts`) is a `ControlValueAccessor` that matches
+  `formControlName`, `[formControl]` and `ngModel` on 54 controls with no attribute of its own. Each control provides
+  `LILY_FORM_VALUE` (`form-value.ts`) to name its model (`value`, `checked` or `pressed`). Touched fires when focus
+  leaves the whole control. Disabled reaches every native control inside it. `reset()` writes `""`, `[]` or `false`
+  to match the model's type, never null. `@angular/forms` is a peer dependency. Example: `/angular-forms`.
+- **State.** SwitchButton, Combobox and Field: Svelte and React done; the other catalogs are P96-T45 and T46. Vue `v-model`,
+  Web Components form association (`ElementInternals`) and Blazor `InputBase<T>` are P96-T58.
+
 ## Related topics
 
 - [overview](../overview/index.md) — the design system at a glance.

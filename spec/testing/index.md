@@ -533,6 +533,17 @@ It covers all 16 composed pages, the catalog and every component page, and opens
   attribute while a `<style>` element stays blocked. Maintainer decision, 2026-11-04: keep the attribute. Moving to the CSSOM would lose the layout until a script
   runs, and static markup has no script. The catalogs are unchanged.
 
+## Local smoke, remote full suite (2026-12-17)
+
+- Locally, run the smoke checks for what changed: the touched packages' unit tests, the checks the change can break
+  (`bin/check-theme`, `bin/check-port-logic`, `bin/check-links`, the generators' `--check`) and the eslint and type checks.
+  Push with `--no-verify`, and let GitHub Actions run the whole suite. Watch it with one `gh run watch`; never poll the API.
+- A newer push to `main` cancels the run in progress (`concurrency`). During a busy merge day, hold pushes until one run
+  finishes, or no commit gets a full result.
+- What a full run caught that smoke checks missed on 2026-12-17: the coverage floors (new branches with no test), stale
+  generated files (`generate-core`, `generate-page-markdown`, `generate-framework-docs`), `check-port-logic` gaps, and
+  eslint in browser-test fixtures. After a merge, run the generators' checks locally.
+
 ## Acceptance criteria
 
 - [x] Each headless library's unit suite covers all 608 components (548 in Web Components) with its framework runner (vitest / bUnit / WebdriverIO). html-headless's WebdriverIO run itself still can't complete in this specific interactive sandbox (an unexplained early SIGINT, not the network block previously assumed — see the table above) — file-count coverage confirmed instead.
