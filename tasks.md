@@ -4949,7 +4949,7 @@ only when two applications write the same code.
       (`<data>`, `<time>` and the clinical view components: doses, units, dates, identifiers) never render below 0.75rem
       (12px) whatever the chosen size, because a misread dose or decimal point causes harm. Pairs with
       `data-density="highest"` (P96-T34). AGENTS/responsive.md's rule changes to match.
-- [ ] P96-T41 Component code that puts a plain space inside hidden text (found 2026-12-17 by P96-T37): the Nunjucks
+- [x] P96-T41 (done 2026-12-17: every catalog, the 94 identifier views, data-grid link hints, HTML and Alpine warning-text; `hidden-text-separators.browser.ts`) Component code that puts a plain space inside hidden text (found 2026-12-17 by P96-T37): the Nunjucks
       `summary-list-item` and `pagination-link` macros, and view components whose hidden label ends with a plain space
       before the visible value (`${label} `, read as "Age3 weeks"): Svelte and Solid core (AgeView, StatusTag, Kbd and
       others), Angular `KbdShortcut`, the Solid identifier views, and `france-numero-...-view` in the HTML and Alpine
@@ -5008,3 +5008,17 @@ only when two applications write the same code.
       `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
 - [ ] P96-T54 Shadow DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing
       behind it inert (found 2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
+- [ ] P96-T55 Follow-ups to P96-T41: WarningText docs and `component-demos.ts` still show "Warning" then a plain space
+      before the text (use a no-break space; the demo data is generated, so change its source); the exposed-text browser
+      test for React, Vue, Solid, Angular and Web Components (each examples app's e2e with `exposed-text.ts`); assertions on
+      the hidden text of the Angular views that have none; check the France NIR hidden label wording in HTML and Alpine.
+- [ ] P96-T56 From the 2026-12-17 refresh of external design systems (sources in docs/migrating and spec/lessons):
+      re-check the NHS themes against NHS.UK frontend v10.7.2; a "select all" checkbox recipe with `CheckboxGroup`
+      (nhsuk-frontend v10.6.0); the DHCW themes' secondary navigation focus, now a yellow fill across the whole link (DHCW
+      v1.9.0); a recipe for DHCW's flush breadcrumb and back-link spacing; each theme's state styles under forced colors;
+      a print rule so status shown only as a background colour shows on paper; a browser test that popups stay clear of
+      the on-screen keyboard; a `wheel-picker` test for notched wheels and trackpads; compare `combobox` with Bootstrap
+      6's Combobox when v6 is stable; decide on a virtualised long list or keep pointing to `data-grid`; a wizard
+      composition from `step-list` and forms.
+- [ ] P96-T57 Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
+      index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
