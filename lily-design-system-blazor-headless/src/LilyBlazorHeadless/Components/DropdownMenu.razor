@@ -30,7 +30,9 @@
     opening focuses the menu; ArrowDown/ArrowUp
     wrap, Home/End jump) go through Popover.razor.js with { menu: true },
     loaded after first render (skipped during prerender); where the Popover
-    API is missing it toggles the hidden attribute on click, and Escape closes.
+    API is missing it toggles the hidden attribute on click. Escape closes the menu
+    in either case and, with focus in it, focuses the trigger, as a chosen item
+    does (tasks.md P96-T35: WebKit gave focus to nothing after a pointer opening).
 *@
 
 <div class="@($"dropdown-menu {CssClass}".Trim())" @attributes="AdditionalAttributes">

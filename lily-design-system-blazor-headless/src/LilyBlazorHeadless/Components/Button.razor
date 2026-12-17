@@ -3,15 +3,42 @@
 @*
     Button component
     a generic clickable button element
+
+    DisabledFocusable — bool, default false. A modifier of the `disabled` attribute (tasks.md P85-T15, P96-T35): with
+        it, a disabled button stays focusable, rendering aria-disabled="true" instead of the native disabled, so a
+        keyboard user reaches it and hears its name and description (a busy action, say). A click, Enter, Space or a
+        form's implicit submission does nothing: the consumer's @onclick is not attached, and the click's default
+        action and propagation are stopped. Without `disabled` it changes nothing.
 *@
 
-<button class="@($"button {CssClass}".Trim())" aria-pressed="@(Pressed is null ? null : Pressed.Value ? "true" : "false")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@ChildContent</button>
+<button class="@($"button {CssClass}".Trim())" aria-pressed="@(Pressed is null ? null : Pressed.Value ? "true" : "false")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" aria-disabled="@(Refused ? "true" : null)" @onclick:preventDefault="Refused" @onclick:stopPropagation="Refused" @attributes="Attributes">@ChildContent</button>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
     /// <summary>A toggle button's state; null when it is not a toggle button.</summary>
     [Parameter] public bool? Pressed { get; set; }
+    /// <summary>With the `disabled` attribute, keep the button focusable: aria-disabled="true" instead of the native
+    /// disabled, and activation refused (tasks.md P85-T15, P96-T35).</summary>
+    [Parameter] public bool DisabledFocusable { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private bool Disabled =>
+        AdditionalAttributes is not null
+        && AdditionalAttributes.TryGetValue("disabled", out var value)
+        && value is not null
+        && value is not false
+        && !(value is string text && string.Equals(text, "false", StringComparison.OrdinalIgnoreCase));
+
+    private bool Refused => DisabledFocusable && Disabled;
+
+    // Refused, the native disabled and the consumer's click handler are left off the button.
+    private IReadOnlyDictionary<string, object>? Attributes =>
+        !Refused || AdditionalAttributes is null
+            ? AdditionalAttributes
+            : AdditionalAttributes
+                .Where(pair => !string.Equals(pair.Key, "disabled", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(pair.Key, "onclick", StringComparison.OrdinalIgnoreCase))
+                .ToDictionary(pair => pair.Key, pair => pair.Value);
 }

@@ -81,3 +81,32 @@ test("without openFocus a pointer opening still focuses the first item (other me
     key(trigger, "ArrowUp");
     handle.dispose();
 });
+
+// With the Popover API the browser closes the menu on Escape but, in WebKit, gives focus to nothing; the module closes it
+// and focuses the trigger itself (tasks.md P96-T35). jsdom has no Popover API, so the menu gets a stand-in.
+test("Escape with the Popover API closes the menu and focuses the trigger", () => {
+    document.body.innerHTML = `<button id="t">Language</button><div id="m" role="menu" tabindex="-1">${plain}</div>`;
+    // No popover attribute: jsdom knows it and treats a popover it never showed as unrendered, so nothing in it could
+    // take focus. The stand-in methods below are what the module tests for.
+    const trigger = document.getElementById("t");
+    const menu = document.getElementById("m");
+    let shown = false;
+    menu.showPopover = () => {
+        shown = true;
+    };
+    menu.hidePopover = () => {
+        shown = false;
+    };
+    const matches = menu.matches.bind(menu);
+    menu.matches = (selector) => (selector === ":popover-open" ? shown : matches(selector));
+    const handle = attach(menu, dotnet, true, trigger, { menu: true, openFocus: true });
+    assert.equal(shown, true);
+    const item = menu.querySelector("[role='menuitem']");
+    item.focus();
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    item.dispatchEvent(event);
+    assert.equal(shown, false);
+    assert.equal(event.defaultPrevented, true);
+    assert.equal(document.activeElement, trigger);
+    handle.dispose();
+});
