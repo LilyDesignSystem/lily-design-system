@@ -19,3 +19,18 @@ export default meta;
 type Story = StoryObj<CheckListItem>;
 
 export const Default: Story = {};
+
+export const CheckedWithDescription: Story = {
+    args: {
+        checked: true,
+        name: "roadmap",
+        value: "rm-102",
+        description: "Owned by the heart team",
+    },
+    render: (args) => ({
+        props: args,
+        moduleMetadata: { imports: [CheckListItem] },
+        template: `<ol><li lily-check-list-item [checked]="checked" [name]="name" [value]="value" [description]="description">Cardiac care</li></ol>`,
+    }),
+    tags: ["autodocs", "!dev"],
+};

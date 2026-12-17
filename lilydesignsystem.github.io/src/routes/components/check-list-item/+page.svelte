@@ -94,10 +94,10 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>checked</code>: boolean (default: false) -- whether the item is checked; bindable in Svelte (<code>bind:checked</code>, tasks.md P96-T30; the other catalogs to follow)</li>
+      <li><code>checked</code>: boolean (default: false) -- whether the item is checked; bindable (Svelte <code>bind:checked</code>, tasks.md P96-T30; since P96-T43 React and Solid <code>checked</code> + <code>onChange(checked)</code>, Vue <code>v-model:checked</code>, Angular <code>[(checked)]</code>, Blazor <code>@bind-Checked</code>, Alpine <code>x-model</code> on the checkbox; HTML and Nunjucks use the native checkbox's state)</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the checkbox is disabled</li>
-      <li><code>name</code>, <code>value</code>: string (optional, Svelte since 2026-12-17) -- the checkbox's form name and value</li>
-      <li><code>description</code>: slot (optional, Svelte since 2026-12-17) -- text after the label, outside it, in <code>.check-list-item-description</code>, linked to the checkbox with <code>aria-describedby</code></li>
+      <li><code>name</code>, <code>value</code>: string (optional; Svelte since 2026-12-17, every web catalog since P96-T43) -- the checkbox's form name and value</li>
+      <li><code>description</code>: slot (optional; Svelte since 2026-12-17, every web catalog since P96-T43: a string in Angular and Nunjucks, <code>descriptionHtml</code> too in Nunjucks; the snippet's span in HTML and Alpine) -- text after the label, outside it, in <code>.check-list-item-description</code>, linked to the checkbox with <code>aria-describedby</code></li>
       <li><code>label</code>: string (optional) -- accessible label override</li>
       <li><code>onchange</code>: callback (rest prop) -- the checkbox's <code>change</code> event bubbles to the <code>&lt;li&gt;</code>, so an <code>onchange</code> passed through reaches it</li>
       <li><code>children</code>: slot -- item content</li>

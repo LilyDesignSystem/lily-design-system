@@ -3,11 +3,20 @@
 @*
     CheckListItem component
     one check list item component with a checkbox
+
+    Checked / CheckedChanged are two-way (@bind-Checked), the Svelte bind:checked (tasks.md P96-T43, P96-T30). Name and
+    Value go on the checkbox, so a ticked item is sent with a form. Description, when given, is written after the label,
+    outside it, in .check-list-item-description, and linked to the checkbox with aria-describedby, so it is read as a
+    description and not as part of the name.
 *@
 
 <li class="@($"check-list-item {CssClass}".Trim())" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">@if (Checked is { } isChecked)
 {
-    <label><input type="checkbox" checked="@isChecked" disabled="@Disabled" />@ChildContent</label>
+    <label><input type="checkbox" disabled="@Disabled" name="@Name" value="@Value" aria-describedby="@(Description is null ? null : DescriptionId)" @bind:get="isChecked" @bind:set="SetCheckedAsync" />@ChildContent</label>
+    @if (Description is not null)
+    {
+        <span class="check-list-item-description" id="@DescriptionId">@Description</span>
+    }
 }
 else
 {
@@ -17,11 +26,28 @@ else
 @code {
     [Parameter] public string Label { get; set; } = "";
     /// <summary>Whether the item is ticked, as Svelte's <c>checked</c>: when set, the item is Svelte's label holding a checkbox and
-    /// the children. Unset (for callers from before it), the children are written as they are.</summary>
+    /// the children. Unset (for callers from before it), the children are written as they are. Two-way with
+    /// <see cref="CheckedChanged"/> (<c>@bind-Checked</c>).</summary>
     [Parameter] public bool? Checked { get; set; }
+    /// <summary>Raised with the new state when the user ticks or unticks the checkbox.</summary>
+    [Parameter] public EventCallback<bool?> CheckedChanged { get; set; }
     /// <summary>The checkbox is disabled, as Svelte's <c>disabled</c>.</summary>
     [Parameter] public bool Disabled { get; set; }
+    /// <summary>The checkbox's form field name.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The checkbox's form value, sent when ticked.</summary>
+    [Parameter] public string? Value { get; set; }
+    /// <summary>Text after the label, outside it, linked to the checkbox with <c>aria-describedby</c>.</summary>
+    [Parameter] public RenderFragment? Description { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string DescriptionId { get; } = $"check-list-item-description-{Guid.NewGuid().ToString("N")[..8]}";
+
+    private async Task SetCheckedAsync(bool value)
+    {
+        Checked = value;
+        await CheckedChanged.InvokeAsync(value);
+    }
 }

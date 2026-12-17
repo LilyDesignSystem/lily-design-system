@@ -1,4 +1,6 @@
 import { render, screen } from "@solidjs/testing-library";
+import userEvent from "@testing-library/user-event";
+import { createSignal } from "solid-js";
 import { describe, expect, test } from "vitest";
 
 import type { JSX } from "@solidjs/web";
@@ -56,5 +58,90 @@ describe("CheckListItem", () => {
         const li = document.querySelector("[data-testid='item-1']");
         expect(li).toBeTruthy();
         expect(li?.tagName).toBe("LI");
+    });
+
+    // P96-T43: the Svelte bind:checked of P96-T30, as checked + onChange.
+    function Harness(props: { initial?: boolean }) {
+        const [checked, setChecked] = createSignal(props.initial ?? false);
+        return (
+            <>
+                <ol>
+                    <CheckListItem
+                        checked={checked()}
+                        onChange={setChecked}
+                    >
+                        Cardiac care
+                    </CheckListItem>
+                </ol>
+                <p id="bound">{checked() ? "on" : "off"}</p>
+                <button
+                    type="button"
+                    onClick={() => setChecked(!checked())}
+                >
+                    Flip
+                </button>
+            </>
+        );
+    }
+
+    test("checked + onChange follow a tick by the user (P96-T43)", async () => {
+        const user = userEvent.setup();
+        render(() => <Harness />);
+        expect(document.getElementById("bound")?.textContent).toBe("off");
+        await user.click(screen.getByRole("checkbox", { name: "Cardiac care" }));
+        expect(document.getElementById("bound")?.textContent).toBe("on");
+        await user.click(screen.getByText("Cardiac care"));
+        expect(document.getElementById("bound")?.textContent).toBe("off");
+    });
+
+    test("checked sets the checkbox from the caller's state", async () => {
+        const user = userEvent.setup();
+        render(() => <Harness initial />);
+        const checkbox = screen.getByRole("checkbox") as HTMLInputElement;
+        expect(checkbox.checked).toBe(true);
+        await user.click(screen.getByRole("button", { name: "Flip" }));
+        expect(checkbox.checked).toBe(false);
+    });
+
+    test("puts name and value on the checkbox, so a ticked item is sent with a form", () => {
+        render(() => (
+            <form>
+                <ol>
+                    <CheckListItem
+                        name="roadmap"
+                        value="rm-107"
+                        checked
+                    >
+                        Eye care
+                    </CheckListItem>
+                    <CheckListItem
+                        name="roadmap"
+                        value="rm-108"
+                    >
+                        Ear care
+                    </CheckListItem>
+                </ol>
+            </form>
+        ));
+        const checkbox = screen.getByRole("checkbox", { name: "Eye care" }) as HTMLInputElement;
+        expect(checkbox.name).toBe("roadmap");
+        expect(checkbox.value).toBe("rm-107");
+        expect(new FormData(checkbox.form!).getAll("roadmap")).toEqual(["rm-107"]);
+    });
+
+    test("links a description outside the label to the checkbox", () => {
+        renderInList({ children: "Eye care", description: "Owned by the eye team" });
+        const checkbox = screen.getByRole("checkbox", { name: "Eye care" });
+        const description = document.querySelector(".check-list-item-description");
+        expect(description?.textContent).toBe("Owned by the eye team");
+        expect(description?.closest("label")).toBeNull();
+        expect(description?.id).toBeTruthy();
+        expect(checkbox.getAttribute("aria-describedby")).toBe(description?.id);
+    });
+
+    test("has no description element or aria-describedby without a description", () => {
+        renderInList({ children: "Eye care" });
+        expect(document.querySelector(".check-list-item-description")).toBeNull();
+        expect(screen.getByRole("checkbox").hasAttribute("aria-describedby")).toBe(false);
     });
 });

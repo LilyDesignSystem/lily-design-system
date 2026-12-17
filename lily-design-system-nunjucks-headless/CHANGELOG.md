@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `check-list-item` `description` / `descriptionHtml` / `descriptionId`: text after the label, linked to the checkbox with `aria-describedby` (tasks.md P96-T43, as Svelte's P96-T30).
+
 ## 0.15.0 — 2026-12-16
 
 - **Added:** `Splitter` drags with a pointer (capture, cancel and lost capture handled, listeners only while dragging), takes `data-step`, and reports the settled value once per moving key press and once per drag through a `splitter-commit` event (tasks.md P85-T9).

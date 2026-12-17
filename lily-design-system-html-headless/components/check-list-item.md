@@ -11,19 +11,30 @@ The markup to copy, as the package ships it.
 
 ```html
 <ol>
-  <li
-    class="check-list-item"
-    aria-label="Example"
-  >
-    <!-- Consumer provides child content -->
+  <li class="check-list-item">
+    <label>
+      <input
+        type="checkbox"
+        name="example"
+        value="example"
+        aria-describedby="check-list-item-description-example"
+      />
+      <!-- Consumer provides the item text -->
+    </label>
+    <span
+      class="check-list-item-description"
+      id="check-list-item-description-example"
+    >
+      <!-- Consumer provides the optional description -->
+    </span>
   </li>
 </ol>
 ```
 
 ## Keyboard
 
-none; not interactive, and any interactive children handle their own keys
+Tab moves to the checkbox; Space ticks or unticks it (native checkbox)
 
 ## Accessibility
 
-aria-label for accessible name
+a `<label>` wraps the native checkbox and the item text, which name it; name and value go on the checkbox, so a ticked item is sent with a form; an optional description sits after the label, outside it, in span.check-list-item-description, and the checkbox's aria-describedby names its id (leave both out when there is no description); the checkbox's checked state is the native one, so the page reads and sets it with input.checked and the change event (tasks.md P96-T43, the Svelte bind:checked of P96-T30)

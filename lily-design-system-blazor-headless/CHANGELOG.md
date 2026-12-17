@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `CheckListItem` `CheckedChanged` (`@bind-Checked`), `Name`, `Value` and `Description` (after the label, linked with `aria-describedby`) (tasks.md P96-T43, as Svelte's P96-T30).
+
 ## 0.15.0 — 2026-12-16
 
 - **Added:** `Splitter` drags with a pointer (capture, cancel and lost capture handled, listeners only while dragging), takes `Step`, and reports the settled value once per moving key press and once per drag through `OnCommit` (tasks.md P85-T9).

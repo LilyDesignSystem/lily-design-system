@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased — 2026-12-14
 
+- **Changed:** `check-list-item` is the HTML catalog's new markup (a label holding a native checkbox with `name` and `value`, an optional linked description); bind it with `x-model` on the checkbox (tasks.md P96-T43, as Svelte's P96-T30).
+
 ## 0.8.0 — 2026-12-16
 
 - **Changed:** `lilySplitter`'s drag listens on the separator with pointer capture, handles pointercancel, lost capture and right-to-left, and dispatches `lily:commit` once per moving key press and once per drag (tasks.md P85-T9).

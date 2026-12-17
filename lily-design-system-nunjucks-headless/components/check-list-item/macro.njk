@@ -14,6 +14,12 @@
     disabled    boolean
     label       string   Visible label text (escaped).
     labelHtml   string   Visible label raw HTML.
+    description      string  Text after the label, outside it, in span.check-list-item-description,
+                             linked to the checkbox with aria-describedby (tasks.md P96-T43).
+    descriptionHtml  string  The description as raw HTML.
+    descriptionId    string  Element id on the description. Default "{inputId}-description", or
+                             "check-list-item-description-{value}" without an inputId; pass it
+                             when two items share a value.
     classes     string
     attributes  object
 
@@ -24,6 +30,8 @@
 {%- macro checkListItem(params) -%}
 {%- set p = params | default({}) -%}
 {%- set inputId = p.inputId | default((p.id ~ "-input") if p.id else "") -%}
+{%- set hasDescription = p.description or p.descriptionHtml -%}
+{%- set descriptionId = p.descriptionId | default((inputId ~ "-description") if inputId else ("check-list-item-description-" ~ (p.value | default("on")))) -%}
 <li
   class="check-list-item{% if p.classes %} {{ p.classes }}{% endif %}"
   {%- if p.id %} id="{{ p.id }}"{% endif %}
@@ -37,6 +45,7 @@
     value="{{ p.value | default('on') }}"
     {%- if p.checked %} checked{% endif %}
     {%- if p.disabled %} disabled{% endif %}
+    {%- if hasDescription %} aria-describedby="{{ descriptionId }}"{% endif %}
   >
   <label class="check-list-item-label"{% if inputId %} for="{{ inputId }}"{% endif %}>
     {%- if p.labelHtml -%}{{ p.labelHtml | safe }}
@@ -44,5 +53,10 @@
     {%- elif caller -%}{{ caller() }}
     {%- endif -%}
   </label>
+  {%- if hasDescription %}
+  <span class="check-list-item-description" id="{{ descriptionId }}">
+    {%- if p.descriptionHtml -%}{{ p.descriptionHtml | safe }}{%- else -%}{{ p.description }}{%- endif -%}
+  </span>
+  {%- endif %}
 </li>
 {%- endmacro -%}

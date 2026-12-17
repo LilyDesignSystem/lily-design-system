@@ -7,6 +7,9 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Changed:** `check-list-item` is a label holding a native checkbox with `name` and `value`, and an optional description after the label linked with `aria-describedby`; the placeholder `aria-label` on the `<li>` is gone (tasks.md P96-T43, as Svelte's P96-T30).
+- **Fixed:** `drawer`, `sheet` and `slide-out-drawer` join the shared modal stack (the same `Symbol.for` globals as the other catalogs): modals beneath the top one are inert, and without `showModal()` the page behind is inert and `aria-hidden="true"` until the last such modal closes, each element's own values given back (tasks.md P96-T43, the port of P96-T31).
+
 ## 0.18.0 — 2026-12-16
 
 - **Added:** `Splitter` drags with a pointer (capture, cancel and lost capture handled, listeners only while dragging), takes `data-step`, and reports the settled value once per moving key press and once per drag through a `splitter-commit` event (tasks.md P85-T9).
