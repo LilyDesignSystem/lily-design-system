@@ -580,3 +580,48 @@ Lily™ and Lily Design System™ are trademarks.
 - **Expander trigger.** A shared "Expander trigger" section draws `.expander-trigger` as a text disclosure: the page's font, no
   fill, the link colour underlined, a 24px target and the theme's focus ring colour.
 - **Clinical value floor.** See [responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40).
+
+## Split theme entries and the Record Editor stylesheet (2026-12-17, tasks.md P96-T3, P96-T10)
+
+From the Roadmaps tracker ("How to deliver smaller theme imports", "Cost of adopting theme styles", "Record Editor fields",
+"Secondary actions in narrow forms"): the full Light and Dark sheets are about 60 kB gzip each, and a sign-in page with a
+search field needs a fraction of them.
+
+- **Entries.** `lily-design-system-themes/entries.js` cuts each of the 74 themes, rule by rule, into fifteen entries, in
+  one load order: `tokens`, `foundations`, `controls`, `forms`, `typography`, `layout`, `lists`, `navigation`,
+  `menus`, `alerts`, `dialogs`, `tables`, `content`, `helpers` and `record-editor`. A rule goes to the entry of
+  the hooks it names (a catalog slug's entry, a helper's, or the Record Editor's); a rule naming no hook goes to its theme
+  section's entry; a section that is one concern (print, the target-size floors, forced colours, the helper packages) goes
+  whole. A rule whose selector list names hooks of several entries is split at its commas, each part in its own entry. The
+  package build writes `dist/{theme}/{entry}.css` and `dist/entries.json`; the package exports
+  `@lilydesignsystem/themes/{theme}/{entry}.css`. Entries are generated, never edited: change the full theme.
+- **Dependencies.** `tokens` needs nothing; `foundations`, `controls`, `typography`, `layout`, `lists`, `tables` and
+  `content` need `tokens`; `forms`, `navigation`, `menus`, `alerts` and `dialogs` need `tokens` and `controls`;
+  `record-editor` needs `tokens`, `controls` and `forms`; `helpers` needs `tokens`, `controls`, `forms`, `menus`,
+  `dialogs` and `tables`. `foundations` (html and body, text size and motion preferences, focus not obscured, overflow
+  guards for bare elements, print) is the page-defaults opt-out: leave it out and the page keeps its own. A token an entry
+  reads is declared by the entry or one it needs.
+- **One cascade order, no duplicated rule.** `@layer reset, lily-theme-default, lily-theme-selected, lily, lily-shared, app,
+keyboard;`. The entries keep the full theme's cascade whatever subset loads, in whatever order: each run of consecutive
+  rules of one entry is a sub-layer, `lily.{entry}-{n}` for the component rules and `lily-shared.{entry}-{n}` for the
+  theme's unlayered shared sections, and `tokens` declares every sub-layer in source order. `lily-shared` comes after
+  `lily`, as unlayered rules beat layered ones in the full theme. Each rule is in one entry.
+- **Both schemes.** Light and Dark, and DHCW Light and Dark, differ only in `tokens`: a page offering both loads both
+  `tokens` entries and one copy of the rest. Caveat: DHCW's "Colour scheme roles" block is an unguarded `:where(:root)` rule,
+  so with both DHCW `tokens` loaded the second one's tag, statistic and details colours apply under either `data-theme`, as
+  they do with both full sheets loaded.
+- **Record Editor.** `record-editor` holds the editor's fields, control rows, actions and dialog; the field, label, hint and
+  error rules it shares with `field` are in `forms`. Below 40rem DHCW gives a form button without `data-variant` the full
+  width; a secondary action beside a field (Today beside a date in `record-editor-control-row`) opts out with
+  `data-variant="secondary"`, and `bin/check-theme` rule 33 keeps every such full-width rule exempting `[data-variant]`.
+- **Sizes.** `lily-design-system-themes/entry-sizes.tsv` has every theme's entries in bytes, gzip bytes and gzip bytes with
+  prerequisites (each file compressed on its own, as a browser fetches it); the package index shows light, dark and the two
+  DHCW themes. Entries carry no comments but the theme header. For DHCW Light, `tokens` plus `controls` is about 13 kB gzip against 73 kB
+  for the full sheet.
+- **Checks.** `bin/check-theme-entries` (in `bin/test`, with its bite test `bin/check-theme-entries.test`) fails on a
+  rule lost, changed or in two entries, an entry that does not parse, a token in a later entry, a Record Editor or helper rule
+  in `tokens` or `controls`, Light and Dark structure that differs, a stale size table or index block, or a missing
+  export; `bin/generate-theme-entries` regenerates the table. `browser-tests/theme-entries.browser.ts` (Svelte, four
+  engines) checks that every entry parses with no rule dropped, that `tokens` plus `controls` draws a search field and its
+  focus ring as the full theme does, that the entries loaded in order or backwards style a page as the full theme does, and the
+  narrow DHCW form at 320px in Welsh.

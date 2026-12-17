@@ -21,7 +21,7 @@
     "`label`: string (required) -- accessible name applied via `aria-label`",
     "`checked`: boolean (default: false) -- whether the switch is on, bindable with two-way `checked` binding",
     "`disabled`: boolean (default: false) -- whether the switch is disabled",
-    "`name`: string (optional) -- form field name; with it the form sends `name=value` while the switch is on (Svelte and React)",
+    "`name`: string (optional) -- form field name; with it the form sends `name=value` while the switch is on (every web catalog, P96-T45)",
     "`value`: string (default: `\"on\"`) -- what the form sends while the switch is on",
     "`form`: string (optional) -- the id of the form the switch belongs to, when it sits outside it",
     "`...restProps`: spread onto the `<button>` element"

@@ -218,6 +218,50 @@ Uses [button](https://lilydesignsystem.com/components/button/), [checkbox-input]
 </form>
 ```
 
+## Button: a secondary action in a narrow form keeps its width
+
+Uses [button](https://lilydesignsystem.com/components/button/), [form](https://lilydesignsystem.com/components/form/), [field](https://lilydesignsystem.com/components/field/), [date-input](https://lilydesignsystem.com/components/date-input/). Tags: form, narrow, secondary, full-width, welsh, theme-entries. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html).
+
+```html
+<!-- A form on a narrow screen (tasks.md P96-T10, from the Roadmaps tracker's "Secondary actions in narrow forms"). Below
+     40rem the DHCW themes give a form button without data-variant the full width, which suits the submit button on a
+     phone. A secondary action beside a field, such as Today beside a date, opts out with data-variant="secondary" and
+     stays beside the input; the label wraps. The submit button keeps the full width. With the split theme entries this
+     form needs tokens, controls and forms (a Record Editor form adds record-editor); browser-tests/theme-entries.browser.ts
+     checks the same form in a Record Editor control row at 320px in Welsh, in both DHCW themes. -->
+<form
+  class="form"
+  lang="cy"
+>
+  <div class="field">
+    <label
+      class="field-label"
+      for="start-date"
+      >Dyddiad dechrau'r gwasanaeth digidol newydd ar gyfer cleifion</label
+    >
+    <input
+      class="date-input"
+      id="start-date"
+      type="date"
+      name="start"
+    />
+    <button
+      class="button"
+      type="button"
+      data-variant="secondary"
+    >
+      Heddiw
+    </button>
+  </div>
+  <button
+    class="button"
+    type="submit"
+  >
+    Cadw'r newidiadau
+  </button>
+</form>
+```
+
 ## Button: Show more, only when the text is clipped
 
 Uses [button](https://lilydesignsystem.com/components/button/). Tags: long text, clamp, truncation, disclosure, measure. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html).

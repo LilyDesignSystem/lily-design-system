@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added (the Roadmaps tracker):** every theme is also published cut into fifteen entries, `{theme}/{entry}.css`: `tokens`, `foundations`, `controls`, `forms`, `typography`, `layout`, `lists`, `navigation`, `menus`, `alerts`, `dialogs`, `tables`, `content`, `helpers` and `record-editor`, generated from the full theme, with `entries.json` (each entry's prerequisites and the cascade layers) and `entry-sizes.tsv` (gzip bytes alone and with prerequisites). A search field needs `tokens` and `controls`, never the Record Editor or a data grid. Loaded in any order, the entries cascade as the full theme does (P96-T3, P96-T10). The full sheets are unchanged.
+
 ## 0.14.0 — 2026-12-16
 
 - **Fixed:** the skip link is placed at the inline start, the right in right-to-left; it used a physical `left` (P93-T7). Can move the focused skip link in a right-to-left page.

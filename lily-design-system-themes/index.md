@@ -76,6 +76,164 @@ united-states-web-design-system.
 Each file name is the slug `theme-picker` sets on
 `:root[data-theme="{slug}"]`.
 
+## Split entries (smaller imports)
+
+Each theme is also published cut into entries, so a page loads only the rules it uses: a sign-in page with a search
+field needs `tokens` and `controls`, not the Record Editor or a data grid. The entries are generated from the full
+theme by `bin/generate-theme-entries` and the package build (`entries.js`), never edited by hand, and together hold
+every rule of the full theme exactly once.
+
+```css
+/* A staff application's shared entry (DHCW Light) */
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/tokens.css";
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/foundations.css";
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/controls.css";
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/forms.css";
+
+/* Only where the workspace needs them */
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/navigation.css";
+@import "@lilydesignsystem/themes/united-kingdom-national-health-service-wales-dhcw-design-system/record-editor.css";
+```
+
+| Entry           | Needs                                           | Holds                                                                                                                                                       |
+| --------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens`        | nothing                                         | The two token layers, the derived `--lily-*` tokens and every custom-property-only rule (writing systems, brand, links, timing, density variables).         |
+| `foundations`   | tokens                                          | Page defaults: `html` and `body`, text size and motion preferences, focus not obscured, overflow guards for bare elements, print. Optional.                 |
+| `controls`      | tokens                                          | The focus ring, inputs and search fields, buttons and their density, selects, segments, toggles, checkboxes and radios, target-size floors, forced colours. |
+| `forms`         | tokens, controls                                | Form, field, fieldset, label, hint, error message and summary, character counter, structured form parts.                                                    |
+| `typography`    | tokens                                          | Links, headings and editorial text.                                                                                                                         |
+| `layout`        | tokens                                          | Containers, stacks, grids, the grail layout, header and footer, sidebars, scrollers, splitters.                                                             |
+| `lists`         | tokens                                          | Content lists: check, do and don't, summary, description, task, step, timeline, collection, sortable.                                                       |
+| `navigation`    | tokens, controls                                | Breadcrumb, pagination, contents, tree, nest and rail navigation, navigation menu, tab bar, skip and back links.                                            |
+| `menus`         | tokens, controls                                | Menus and menu items, context and dropdown menus, menu groups, action groups.                                                                               |
+| `alerts`        | tokens, controls                                | Alerts, banners, callouts, notifications, toasts, the cookie banner.                                                                                        |
+| `dialogs`       | tokens, controls                                | Dialogs, drawers, sheets, popovers, popups, tooltips, the lightbox.                                                                                         |
+| `tables`        | tokens                                          | Plain, data, calendar, kanban and gantt tables.                                                                                                             |
+| `content`       | tokens                                          | Cards, views, badges, progress, media, charts, clinical views and records, and the rest of the catalog.                                                     |
+| `helpers`       | tokens, controls, forms, tables, menus, dialogs | The helper packages: data grid, kanban board, gantt chart, calendar, filter, colour picker, editors, page-header pickers.                                   |
+| `record-editor` | tokens, controls, forms                         | The Record Editor's fields, control rows, actions and dialog.                                                                                               |
+
+`dist/entries.json` (`@lilydesignsystem/themes/entries.json`) lists the same, with each entry's full prerequisites.
+
+### One cascade order
+
+Load `tokens` first, then the entries in the order of the table. Every theme rule sits in one of four layers:
+
+```css
+@layer reset, lily-theme-default, lily-theme-selected, lily, lily-shared, app, keyboard;
+```
+
+- `reset`: the page's own reset, if any (declare it before importing a theme).
+- `lily-theme-default` and `lily-theme-selected`: the theme's tokens, the selected scheme (`data-theme`) winning.
+- `lily`: the component rules, each entry's rules in sub-layers (`lily.controls-1` ...) that `tokens` declares in the
+  full theme's source order, so the entries cascade exactly as the full theme whichever loads first.
+- `lily-shared`: the theme's shared sections (preferences, target-size floors, forced colours, density), after `lily`
+  as they are in the full theme, where they are unlayered.
+- `app`: the application's overrides; unlayered application CSS also wins.
+- `keyboard`: an application that restyles focus puts it last, so no override hides the ring.
+
+A base rule is never duplicated: each rule is in one entry. Light and Dark (and DHCW Light and Dark) differ only in
+`tokens`, so a page that offers both schemes loads both `tokens` entries and one copy of every other entry.
+
+### Opting out
+
+- **Page defaults**: leave out `foundations`. A field inherits the page's font size and line height (`font: inherit`),
+  so the page's own text defaults apply; the theme's are in `foundations`.
+- **Fonts**: the themes name a font stack and ship no font. To self-host one, declare its `@font-face` in the page's
+  CSS and set `--lily-font-body-latin` on `:root`.
+- **A full-width form button** (DHCW below 40rem): a form button without `data-variant` fills the width on a narrow
+  screen. A secondary action beside a field, such as Today beside a date in a `record-editor-control-row`, opts out
+  with `data-variant="secondary"`; the submit button keeps the full width.
+
+### Sizes
+
+<!-- entry-sizes:begin (generated by bin/generate-theme-entries; do not edit) -->
+
+Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
+fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
+
+`light` (full theme: 58912 gzip bytes)
+
+| Entry           | Needs                                           | Gzip alone | With prerequisites |
+| --------------- | ----------------------------------------------- | ---------: | -----------------: |
+| `tokens`        | nothing                                         |       3317 |               3317 |
+| `foundations`   | tokens                                          |       1758 |               5075 |
+| `controls`      | tokens                                          |       4923 |               8240 |
+| `forms`         | tokens, controls                                |       1130 |               9370 |
+| `typography`    | tokens                                          |       1336 |               4653 |
+| `layout`        | tokens                                          |       2008 |               5325 |
+| `lists`         | tokens                                          |       1962 |               5279 |
+| `navigation`    | tokens, controls                                |       2722 |              10962 |
+| `menus`         | tokens, controls                                |       2205 |              10445 |
+| `alerts`        | tokens, controls                                |       1899 |              10139 |
+| `dialogs`       | tokens, controls                                |       1590 |               9830 |
+| `tables`        | tokens                                          |       1371 |               4688 |
+| `content`       | tokens                                          |       7145 |              10462 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4064 |              18600 |
+| `record-editor` | tokens, controls, forms                         |       1427 |              10797 |
+
+`dark` (full theme: 58945 gzip bytes)
+
+| Entry           | Needs                                           | Gzip alone | With prerequisites |
+| --------------- | ----------------------------------------------- | ---------: | -----------------: |
+| `tokens`        | nothing                                         |       3346 |               3346 |
+| `foundations`   | tokens                                          |       1759 |               5105 |
+| `controls`      | tokens                                          |       4924 |               8270 |
+| `forms`         | tokens, controls                                |       1131 |               9401 |
+| `typography`    | tokens                                          |       1338 |               4684 |
+| `layout`        | tokens                                          |       2010 |               5356 |
+| `lists`         | tokens                                          |       1963 |               5309 |
+| `navigation`    | tokens, controls                                |       2724 |              10994 |
+| `menus`         | tokens, controls                                |       2206 |              10476 |
+| `alerts`        | tokens, controls                                |       1900 |              10170 |
+| `dialogs`       | tokens, controls                                |       1591 |               9861 |
+| `tables`        | tokens                                          |       1372 |               4718 |
+| `content`       | tokens                                          |       7147 |              10493 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4065 |              18635 |
+| `record-editor` | tokens, controls, forms                         |       1429 |              10830 |
+
+`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 73423 gzip bytes)
+
+| Entry           | Needs                                           | Gzip alone | With prerequisites |
+| --------------- | ----------------------------------------------- | ---------: | -----------------: |
+| `tokens`        | nothing                                         |       5468 |               5468 |
+| `foundations`   | tokens                                          |       3604 |               9072 |
+| `controls`      | tokens                                          |       7392 |              12860 |
+| `forms`         | tokens, controls                                |       2967 |              15827 |
+| `typography`    | tokens                                          |       3405 |               8873 |
+| `layout`        | tokens                                          |       4002 |               9470 |
+| `lists`         | tokens                                          |       3817 |               9285 |
+| `navigation`    | tokens, controls                                |       4602 |              17462 |
+| `menus`         | tokens, controls                                |       4122 |              16982 |
+| `alerts`        | tokens, controls                                |       4005 |              16865 |
+| `dialogs`       | tokens, controls                                |       3430 |              16290 |
+| `tables`        | tokens                                          |       3201 |               8669 |
+| `content`       | tokens                                          |       9791 |              15259 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5967 |              32547 |
+| `record-editor` | tokens, controls, forms                         |       3263 |              19090 |
+
+`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 71158 gzip bytes)
+
+| Entry           | Needs                                           | Gzip alone | With prerequisites |
+| --------------- | ----------------------------------------------- | ---------: | -----------------: |
+| `tokens`        | nothing                                         |       5088 |               5088 |
+| `foundations`   | tokens                                          |       3159 |               8247 |
+| `controls`      | tokens                                          |       6935 |              12023 |
+| `forms`         | tokens, controls                                |       2513 |              14536 |
+| `typography`    | tokens                                          |       2973 |               8061 |
+| `layout`        | tokens                                          |       3558 |               8646 |
+| `lists`         | tokens                                          |       3355 |               8443 |
+| `navigation`    | tokens, controls                                |       4162 |              16185 |
+| `menus`         | tokens, controls                                |       3690 |              15713 |
+| `alerts`        | tokens, controls                                |       3571 |              15594 |
+| `dialogs`       | tokens, controls                                |       2977 |              15000 |
+| `tables`        | tokens                                          |       2764 |               7852 |
+| `content`       | tokens                                          |       9350 |              14438 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5515 |              29482 |
+| `record-editor` | tokens, controls, forms                         |       2811 |              17347 |
+
+<!-- entry-sizes:end -->
+
 ## Conventions
 
 - Every selector is `:where(...)` or lives under `@layer lily { ... }`

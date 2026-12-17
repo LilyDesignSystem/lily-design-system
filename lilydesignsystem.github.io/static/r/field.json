@@ -5,13 +5,16 @@
   "htmlTag": "div",
   "category": "content",
   "baseClass": ".field",
-  "subClasses": [],
+  "subClasses": [
+    "field-description",
+    "field-error"
+  ],
   "interactive": false,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`<label for={fieldId}>` -- links the visible label to the input element",
-    "`aria-describedby` on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (Svelte and React, P96-T46), and passed to the children too (Svelte: `children({ id, describedBy, invalid })`) for server-rendered HTML",
-    "`aria-invalid=\"true\"` on the control -- while an error is shown (Svelte and React set it, P96-T46)",
+    "`aria-describedby` on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (every web catalog, P96-T46), and passed to the children too (Svelte: `children({ id, describedBy, invalid })`) for server-rendered HTML",
+    "`aria-invalid=\"true\"` on the control -- while an error is shown (every web catalog sets it, P96-T46)",
     "`aria-hidden=\"true\"` -- on the required asterisk in the catalogs that still render one (not Svelte)",
     "`data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling"
   ],
@@ -53,6 +56,11 @@
   "markdown": "https://lilydesignsystem.com/components/field.md",
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/field/AGENTS.md",
   "recipes": [
+    {
+      "title": "Button: a secondary action in a narrow form keeps its width",
+      "path": "recipes/button/secondary-action-in-a-narrow-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html"
+    },
     {
       "title": "Field: browser autocomplete",
       "path": "recipes/field/autocomplete.html",

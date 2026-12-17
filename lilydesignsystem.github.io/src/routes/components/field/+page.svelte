@@ -84,8 +84,8 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>&lt;label for=&#123;fieldId&#125;&gt;</code> -- links the visible label to the input element</li>
-      <li><code>aria-describedby</code> on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (Svelte and React, P96-T46), and passed to the children too (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>) for server-rendered HTML</li>
-      <li><code>aria-invalid="true"</code> on the control -- while an error is shown (Svelte and React set it, P96-T46)</li>
+      <li><code>aria-describedby</code> on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (every web catalog, P96-T46), and passed to the children too (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>) for server-rendered HTML</li>
+      <li><code>aria-invalid="true"</code> on the control -- while an error is shown (every web catalog sets it, P96-T46)</li>
       <li><code>aria-hidden="true"</code> -- on the required asterisk in the catalogs that still render one (not Svelte)</li>
       <li><code>data-required</code>, <code>data-invalid</code> -- data attributes on the wrapper for consumer CSS styling</li>
     </ul>
@@ -110,6 +110,7 @@
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Button: a secondary action in a narrow form keeps its width</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html">Field: browser autocomplete</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html">Field: checkbox</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html">Field: combobox</a></li>
