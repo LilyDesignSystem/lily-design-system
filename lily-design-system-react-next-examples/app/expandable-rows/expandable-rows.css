@@ -1,0 +1,39 @@
+/* Expandable rows and long text (tasks.md P96-T15, ported to React in P96-T42): the page's own CSS, as in the Svelte
+ * reference's <style> block. */
+
+/* The line limit is the caller's (this page's), not the composition's. */
+.clipped-text-body[data-clamped] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* The disclosure button covers its row's summary line for pointer users; the actions sit above it. */
+.expandable-list-row > .expander {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lily-space-sm, 0.5rem);
+}
+
+.expandable-list-row .expander-trigger {
+  flex: 1 1 12rem;
+  text-align: start;
+}
+
+.expandable-list-row .expander-actions,
+.expandable-list-row .expander-content {
+  position: relative;
+  z-index: 1;
+}
+
+.expandable-list-row .expander-content {
+  flex-basis: 100%;
+}
+
+.expandable-rows-flag {
+  margin-inline-start: var(--lily-space-sm, 0.5rem);
+}

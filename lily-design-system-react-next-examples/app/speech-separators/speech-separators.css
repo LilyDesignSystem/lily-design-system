@@ -1,0 +1,6 @@
+/* Speech separators (tasks.md P96-T27, ported to React in P96-T42): the page's own CSS, as in the Svelte reference's
+ * <style> block. */
+.speech-separators-caption {
+  display: block;
+  font-weight: normal;
+}

@@ -103,6 +103,20 @@ const composedPages = [
     "/timeline-and-cards",
     "/ward-board",
     "/chat-interface",
+    // The compositions ported from the SvelteKit app (tasks.md P96-T42).
+    "/searchable-checklist",
+    "/people-picker",
+    "/page-header-and-sticky-footer",
+    "/app-shell",
+    "/record-comparison",
+    "/unsaved-changes",
+    "/change-summary",
+    "/lists-and-loading",
+    "/expandable-rows",
+    "/inline-create",
+    "/tag-editor",
+    "/outline-editor",
+    "/speech-separators",
 ];
 
 test.describe("accessibility: composed-page demos", () => {

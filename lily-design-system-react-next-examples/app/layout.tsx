@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "@/assets/css/app-shell.css";
-import { SiteHeader } from "./site-header";
-import SkipLink from "@/components/SkipLink";
+import { SiteChrome } from "./site-chrome";
 
 export const metadata: Metadata = {
     title: "Lily Design System — React Next Examples",
@@ -34,15 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <script dangerouslySetInnerHTML={{ __html: prePaint }} />
             </head>
             <body>
-                <SkipLink
-                    href="#content"
-                    label="Skip to main content"
-                />
-                <SiteHeader />
-                <div id="content">{children}</div>
-                <footer className="site-footer">
-                    <p>Lily™ and Lily Design System™ are trademarks.</p>
-                </footer>
+                <SiteChrome>{children}</SiteChrome>
             </body>
         </html>
     );

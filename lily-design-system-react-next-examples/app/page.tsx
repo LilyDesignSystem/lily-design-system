@@ -206,6 +206,82 @@ const examples = [
         title: "Ward Board",
         description: "Bed states in words, one status line for changes, and a read-only snapshot",
     },
+    {
+        href: "/searchable-checklist",
+        title: "A Searchable Checklist",
+        description:
+            "Assign roadmaps: ticked choices kept while a search hides them, and no-matches apart from an empty list",
+    },
+    {
+        href: "/people-picker",
+        title: "A People Picker",
+        description:
+            "A select for a short team, a combobox for everyone; two people with one name told apart",
+    },
+    {
+        href: "/page-header-and-sticky-footer",
+        title: "A Page Header and a Sticky Footer",
+        description:
+            "One heading and its actions at every width; a footer pinned only on a tall screen, never covering a field",
+    },
+    {
+        href: "/app-shell",
+        title: "An App Shell",
+        description:
+            "A skip link, a foldable navigation column or drawer, main, a sidebar and a footer; focus kept across widths",
+    },
+    {
+        href: "/record-comparison",
+        title: "Compare Two Versions of a Record",
+        description:
+            "Two labelled values per field, stacked when narrow, and a choice that survives a resize",
+    },
+    {
+        href: "/unsaved-changes",
+        title: "A Bar of Unsaved Changes",
+        description:
+            "A labelled region with one status line; focus stays on Publish through saving, failure and retry",
+    },
+    {
+        href: "/change-summary",
+        title: "A Summary List and a Change Summary",
+        description: "Additions, removals and reorders in words; each action names what it acts on",
+    },
+    {
+        href: "/lists-and-loading",
+        title: "Lists and Loading",
+        description:
+            "Placeholders, an empty state and one status message; a single-link card; a table row and its narrow card",
+    },
+    {
+        href: "/expandable-rows",
+        title: "Expandable Rows and Long Text",
+        description:
+            "A disclosure per row with its own actions beside it; Show more only when the text is clipped",
+    },
+    {
+        href: "/inline-create",
+        title: "Inline Creation",
+        description:
+            "Add by title in place, or open the full editor; cancelling brings the title back",
+    },
+    {
+        href: "/tag-editor",
+        title: "A Controlled Tag Input",
+        description:
+            "Refused tags kept for correcting, rename and remove by keyboard, existing tags offered",
+    },
+    {
+        href: "/outline-editor",
+        title: "An Outline Editor",
+        description:
+            "Lines indented, moved with the lines under them and removed with Undo; refusals say why",
+    },
+    {
+        href: "/speech-separators",
+        title: "Speech Separators",
+        description: "No-break spaces keep hidden hints and captions apart for a screen reader",
+    },
 ];
 
 export default function HomePage() {
