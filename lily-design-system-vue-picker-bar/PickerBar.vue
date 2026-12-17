@@ -15,7 +15,7 @@ import type { Props as SearchPickerProps } from "@lilydesignsystem/vue-search-pi
 import type { Props as LinkPickerProps, LinkItem } from "@lilydesignsystem/vue-link-picker";
 
 /**
- * All 67 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
+ * All 74 Lily reference theme slugs (see `themes/` at the repo root), in one list sorted alphabetically by the name shown
  * (`DEFAULT_THEME_LABELS`, else the title-cased slug), so "IBM Carbon" sorts under I and "NHS England (patients)" under N.
  * Generic and company or public-sector themes are not grouped apart (spec/theme-picker, "Order of themes"). The theme picker
  * sorts its options the same way whatever order it is given.
@@ -26,8 +26,12 @@ export const DEFAULT_THEMES: string[] = [
     "adobe-spectrum",
     "ant-design",
     "aqua",
+    "argentina-poncho",
     "atlassian",
     "australia-agriculture-design-system",
+    "australia-health-design-system",
+    "australia-new-south-wales-design-system",
+    "australia-queensland-government-design-system",
     "autumn",
     "black",
     "brazil-padrao-digital-de-governo",
@@ -56,6 +60,7 @@ export const DEFAULT_THEMES: string[] = [
     "united-kingdom-government-digital-service",
     "halloween",
     "ibm-carbon",
+    "italy-designers-italia",
     "japan-digital-agency-design-system",
     "lemonade",
     "light",
@@ -84,6 +89,8 @@ export const DEFAULT_THEMES: string[] = [
     "sunset",
     "synthwave",
     "united-states-web-design-system",
+    "united-arab-emirates-aegov-design-system",
+    "united-nations",
     "valentine",
     "vercel",
     "winter",
@@ -104,6 +111,7 @@ export const DEFAULT_THEME_LABELS: Record<string, string> = {
     "github-primer": "GitHub Primer",
     "dark-high-contrast": "Dark High-Contrast",
     "ibm-carbon": "IBM Carbon",
+    "united-arab-emirates-aegov-design-system": "United Arab Emirates AEGOV Design System",
     "light-high-contrast": "Light High-Contrast",
     "sap-fiori": "SAP Fiori",
     "united-kingdom-government-digital-service": "GOV.UK Design System",

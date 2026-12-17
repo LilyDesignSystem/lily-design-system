@@ -4773,3 +4773,50 @@ components while the five tracks run, in this order.
 - [ ] P94-T5 Track 5, CI speed and smoke coverage: P85-T27 to T30, `bin/smoke-packages` for every published npm
       package (P73-T2), the site payload (P79-T3), and `bin/` read-only git calls hardened against an external
       `include.path`.
+
+## Phase 95 — International, United Nations and popular themes (2026-12-17)
+
+Findings: [lessons/international-government-design-systems](spec/lessons/international-government-design-systems/index.md),
+[lessons/united-nations](spec/lessons/united-nations/index.md), [lessons/popular-themes](spec/lessons/popular-themes/index.md).
+The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pack or a check, not a component.
+
+- [x] P95-T1 Seven themes from published packages. Done 2026-12-17: `australia-health-design-system`,
+      `australia-queensland-government-design-system`, `australia-new-south-wales-design-system`, `italy-designers-italia`,
+      `united-arab-emirates-aegov-design-system`, `argentina-poncho` and `united-nations`; tokens, provenance headers,
+      `references.tsv`, `fonts.tsv` and `identity-changes.tsv` rows, every pair at least 4.5:1 and muted text passing; all
+      nine picker catalogs and the site list 74 themes.
+- [ ] P95-T2 An Acknowledgement of Country recipe: a labelled `<aside>`, consumer-supplied words, the nation's name with
+      its own `lang`. Recipe and an HTML example page; no component.
+- [ ] P95-T3 A Te Reo Māori label pack, `mi-001`, as an unreviewed draft in every `*-locale-translations` package; ask for
+      a native-speaker review.
+- [ ] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
+      Accessibility Directive, Section 508, the Accessible Canada Act, Australia's DDA, Legge Stanca, Ley 26.653) to WCAG 2.2,
+      with what stays the adopter's (a statement, a feedback route).
+- [ ] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
+- [ ] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
+      suppression notes, after Canada's Guidelines for health data and dashboards.
+- [ ] P95-T7 Record each theme's transferred size with a budget, in the style of `bin/check-package-sizes`.
+- [ ] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
+      needs for 4.5:1, never colour-only meaning.
+- [ ] P95-T9 Native-speaker review of the six official UN languages' label packs (`ar-001`, `zh-001`, `fr-001`,
+      `ru-001`, `es-001`; `en-001` is reviewed).
+- [ ] P95-T10 Check that `locale-picker` shows each language's endonym with `lang` on its option in all catalogs (WCAG
+      3.1.2); fix where it does not.
+- [ ] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
+      link pattern).
+- [ ] P95-T12 One Arabic `dir="rtl"` page in the responsive sweep, loaded in every theme.
+- [ ] P95-T13 A maintainer reads https://www.un.org/styleguide/ and https://www.un.org/en/webguidelines/design.shtml in a
+      browser (both refused automated reading) and re-baselines `united-nations` if UN blue or the rules differ.
+- [ ] P95-T14 Editor-family themes, by evidence: One Dark, Catppuccin (Latte, Mocha), Tokyo Night, Solarized (light,
+      dark), Gruvbox, Rosé Pine, Night Owl, Ayu; each licence read and each pair checked.
+- [ ] P95-T15 A `--lily-theme-family` so a picker can offer a family's light and dark pair with "follow the system".
+- [ ] P95-T16 A documented accent-only brand overlay (primary, its content pair and the focus ring), the shadcn/ui and Radix
+      "pick an accent" choice without a new theme.
+- [x] P95-T17 Home page theme row. Done 2026-12-17: twelve theme buttons in the site's hero (light, dark and ten from
+      [lessons/popular-themes](spec/lessons/popular-themes/index.md)); a press applies the theme through the header's
+      theme picker, which keeps it, and `aria-pressed` marks the current one.
+- [ ] P95-T18 Bug (maintainer report, 2026-12-17): on https://lilydesignsystem.com/ the header's picker buttons first paint at the
+      wrong size and resize about a second later, a jarring layout shift. Find what sizes them late (the theme stylesheet
+      arriving after first paint, the picker CSS loaded by script, or hydration), give the buttons their final size in the
+      first paint's CSS, and add a Playwright check that their boxes do not change between first paint and hydration (no
+      layout shift, CLS 0 for the header).

@@ -101,7 +101,7 @@ Theming works exactly the same way as every other Lily catalog: the
 headless component bakes in no colour, spacing, typography, or breakpoint
 literals — it only sets the kebab-case base class, ARIA, and `data-*`
 attributes. Visual decisions live entirely in consumer CSS or in one of
-the 67 ready-to-use reference stylesheets under the root `themes/`
+the 74 ready-to-use reference stylesheets under the root `themes/`
 directory, applied at runtime by the `theme-picker` helper (see
 `lily-design-system-svelte-helpers-skill`).
 

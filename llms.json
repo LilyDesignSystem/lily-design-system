@@ -74,7 +74,7 @@
         {
           "title": "AGENTS/theme.md",
           "url": "AGENTS/theme.md",
-          "description": "Token shape, the headless forbidden-literal list, the 67 reference theme stylesheets."
+          "description": "Token shape, the headless forbidden-literal list, the 74 reference theme stylesheets."
         },
         {
           "title": "AGENTS/responsive.md",
@@ -220,7 +220,7 @@
         {
           "title": "themes/",
           "url": "themes/",
-          "description": "67 ready-to-use reference theme stylesheets (NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel)."
+          "description": "74 ready-to-use reference theme stylesheets (NHS England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel)."
         },
         {
           "title": "component-variants.json",

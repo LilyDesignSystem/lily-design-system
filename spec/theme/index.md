@@ -358,6 +358,15 @@ America, the Nordics and South Asia. These are recommendations, not yet maintain
 No open government UI system was found for Nigeria, Kenya, South Africa or Rwanda, in English searches only. That is a
 gap in the evidence, not a finding that none exists.
 
+### Seven themes added 2026-12-17 (P95-T1)
+
+From [lessons/international-government-design-systems](../lessons/international-government-design-systems/index.md) and
+[lessons/united-nations](../lessons/united-nations/index.md): `australia-health-design-system` (GPL-3.0 upstream, so colour
+values only, as for ECL), `australia-queensland-government-design-system`, `australia-new-south-wales-design-system`,
+`italy-designers-italia`, `united-arab-emirates-aegov-design-system` (the 2026-11-03 recommendation), `argentina-poncho`
+(the first Spanish-speaking public-sector theme) and `united-nations` (from the UNDP Design System). New Zealand is deferred
+(alpha, no published palette); DSFR and NL Design System stay declined. 74 themes in all.
+
 ## Focus ring contract (2026-11-07, tasks.md P22-T10)
 
 | Part         | Value                                                                                                                                                                                       | WCAG                                                    |

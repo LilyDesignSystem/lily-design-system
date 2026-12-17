@@ -4,8 +4,12 @@ acid	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing t
 adobe-spectrum	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 ant-design	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 aqua	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
+argentina-poncho	Montserrat	named, not shipped	SIL OFL 1.1	unverified	Poncho's body font in dist/css/poncho.css (headings Lora, also OFL). Licence from general knowledge on 2026-12-17; the font's licence file was not read.
 atlassian	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 australia-agriculture-design-system	Public Sans	named, not shipped	SIL OFL 1.1	unverified	From general knowledge on 2026-11-01; the licence file was not read. Verify before bundling the font.
+australia-health-design-system	Public Sans	named, not shipped	SIL OFL 1.1	unverified	Chosen for the theme; the Health Design System's own font stack was not confirmed from its Sass on 2026-12-17. Verify before bundling.
+australia-new-south-wales-design-system	Public Sans	named, not shipped	SIL OFL 1.1	unverified	From nsw-design-system 3.28.3 src/global (font-family: 'Public Sans'). Licence from general knowledge; not read.
+australia-queensland-government-design-system	Noto Sans	named, not shipped	SIL OFL 1.1	unverified	From @qld-gov-au/qgds-tokens 3.2.4 primitive.css (--font-family-body). Licence from general knowledge; not read.
 autumn	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 black	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 brazil-padrao-digital-de-governo	Rawline	named, not shipped	unknown	unknown	No licence was found on 2026-11-01 (a directory lists Rawline as commercial-use without naming a licence). Read the font's own licence file before bundling.
@@ -33,6 +37,7 @@ garden	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing
 github-primer	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 halloween	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 ibm-carbon	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
+italy-designers-italia	Titillium Web	named, not shipped	SIL OFL 1.1	unverified	From design-tokens-italia 1.4.0 (--it-font-sans). Licence from general knowledge; not read.
 japan-digital-agency-design-system	Noto Sans JP	named, not shipped	SIL OFL 1.1	unverified	From general knowledge on 2026-11-01; the licence file was not read. Verify before bundling the font.
 lemonade	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 light	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
@@ -52,6 +57,7 @@ silk	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing t
 singapore-government-design-system	Inter	named, not shipped	SIL OFL 1.1	unverified	From general knowledge on 2026-11-01; the licence file was not read. Verify before bundling the font.
 sunset	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 synthwave	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
+united-arab-emirates-aegov-design-system	Alexandria	named, not shipped	SIL OFL 1.1	unverified	AEGOV's @font-face for Arabic and Latin in @aegov/design-system 3.0.7 dist/plugin.js. Licence from general knowledge; not read.
 united-kingdom-government-digital-service	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-england-for-patients	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-england-for-practitioners	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
@@ -61,6 +67,7 @@ united-kingdom-national-health-service-wales-dhcw-design-system	Roboto	named, no
 united-kingdom-national-health-service-wales-dhcw-design-system-dark	Roboto	named, not shipped	SIL OFL 1.1 (earlier releases Apache 2.0)	unverified	Same stack as the light theme (DHCW nhsw-font-family-base, Roboto, Arial, sans-serif); the licence file was not read. Verify before bundling the font.
 united-kingdom-national-health-service-wales-for-patients	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 united-kingdom-national-health-service-wales-for-practitioners	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
+united-nations	ProximaNova	named, not shipped	commercial (Proxima Nova, Mark Simonson Studio; Adobe Fonts)	unverified	UNDP's Latin font (--undpds-font-family-proximanova). A commercial typeface: never ship it, even though the UNDP package carries webfont files. Falls back to Noto Sans (SIL OFL 1.1).
 united-states-web-design-system	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 valentine	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.
 vercel	system-ui	system	none: the viewer's own operating-system font	n/a	Nothing to ship or licence.

@@ -32,6 +32,11 @@
             "$ref": "aqua.json"
           }
         ],
+        "argentina-poncho": [
+          {
+            "$ref": "argentina-poncho.json"
+          }
+        ],
         "atlassian": [
           {
             "$ref": "atlassian.json"
@@ -40,6 +45,21 @@
         "australia-agriculture-design-system": [
           {
             "$ref": "australia-agriculture-design-system.json"
+          }
+        ],
+        "australia-health-design-system": [
+          {
+            "$ref": "australia-health-design-system.json"
+          }
+        ],
+        "australia-new-south-wales-design-system": [
+          {
+            "$ref": "australia-new-south-wales-design-system.json"
+          }
+        ],
+        "australia-queensland-government-design-system": [
+          {
+            "$ref": "australia-queensland-government-design-system.json"
           }
         ],
         "autumn": [
@@ -177,6 +197,11 @@
             "$ref": "ibm-carbon.json"
           }
         ],
+        "italy-designers-italia": [
+          {
+            "$ref": "italy-designers-italia.json"
+          }
+        ],
         "japan-digital-agency-design-system": [
           {
             "$ref": "japan-digital-agency-design-system.json"
@@ -272,6 +297,11 @@
             "$ref": "synthwave.json"
           }
         ],
+        "united-arab-emirates-aegov-design-system": [
+          {
+            "$ref": "united-arab-emirates-aegov-design-system.json"
+          }
+        ],
         "united-kingdom-government-digital-service": [
           {
             "$ref": "united-kingdom-government-digital-service.json"
@@ -315,6 +345,11 @@
         "united-kingdom-national-health-service-wales-for-practitioners": [
           {
             "$ref": "united-kingdom-national-health-service-wales-for-practitioners.json"
+          }
+        ],
+        "united-nations": [
+          {
+            "$ref": "united-nations.json"
           }
         ],
         "united-states-web-design-system": [
@@ -384,8 +419,12 @@
               "acid",
               "adobe-spectrum",
               "ant-design",
+              "argentina-poncho",
               "atlassian",
               "australia-agriculture-design-system",
+              "australia-health-design-system",
+              "australia-new-south-wales-design-system",
+              "australia-queensland-government-design-system",
               "autumn",
               "brazil-padrao-digital-de-governo",
               "bumblebee",
@@ -404,6 +443,7 @@
               "garden",
               "github-primer",
               "ibm-carbon",
+              "italy-designers-italia",
               "japan-digital-agency-design-system",
               "lemonade",
               "light",
@@ -418,6 +458,7 @@
               "sap-fiori",
               "silk",
               "singapore-government-design-system",
+              "united-arab-emirates-aegov-design-system",
               "united-kingdom-government-digital-service",
               "united-kingdom-national-health-service-england-for-patients",
               "united-kingdom-national-health-service-england-for-practitioners",
@@ -426,6 +467,7 @@
               "united-kingdom-national-health-service-wales-dhcw-design-system",
               "united-kingdom-national-health-service-wales-for-patients",
               "united-kingdom-national-health-service-wales-for-practitioners",
+              "united-nations",
               "united-states-web-design-system",
               "valentine",
               "vercel",

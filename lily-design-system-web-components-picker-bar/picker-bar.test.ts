@@ -88,8 +88,8 @@ afterEach(() => {
 });
 
 describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
-    test("has all 67 Lily reference theme slugs", () => {
-        expect(DEFAULT_THEMES).toHaveLength(67);
+    test("has all 74 Lily reference theme slugs", () => {
+        expect(DEFAULT_THEMES).toHaveLength(74);
     });
 
     const labelOf = (slug: string) =>
@@ -99,8 +99,8 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
             .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
             .join(" ");
 
-    test("lists all 67 themes in one list, alphabetically by the name shown", () => {
-        expect(new Set(DEFAULT_THEMES).size).toBe(67);
+    test("lists all 74 themes in one list, alphabetically by the name shown", () => {
+        expect(new Set(DEFAULT_THEMES).size).toBe(74);
         const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
         const names = DEFAULT_THEMES.map(labelOf);
         expect(names).toEqual([...names].sort((a, b) => collator.compare(a, b)));
@@ -123,11 +123,11 @@ describe("PickerBar — DEFAULT_THEMES (§3, §5.1)", () => {
         const shown = [...el.querySelectorAll("li.theme-picker-option")].map((o) =>
             o.textContent?.trim(),
         );
-        expect(shown).toHaveLength(67);
+        expect(shown).toHaveLength(74);
         expect(shown[0]).toBe("Abyss");
         expect(shown[2]).toBe("Adobe Spectrum");
-        expect(shown[34]).toBe("IBM Carbon");
-        expect(shown[66]).toBe("Wireframe");
+        expect(shown[38]).toBe("IBM Carbon");
+        expect(shown[73]).toBe("Wireframe");
         el.remove();
     });
 
@@ -194,11 +194,11 @@ describe("PickerBar — theme-picker wiring (§5.1, §7.3, §7.6)", () => {
         const el = mount();
         click(el.querySelector(".theme-picker-button")!);
         const options = el.querySelectorAll(".theme-picker-option");
-        expect(options).toHaveLength(67);
+        expect(options).toHaveLength(74);
         expect(options[0].textContent).toBe("Abyss");
         expect(options[2].textContent).toBe("Adobe Spectrum");
-        expect(options[34].textContent).toBe("IBM Carbon");
-        expect(options[66].textContent).toBe("Wireframe");
+        expect(options[38].textContent).toBe("IBM Carbon");
+        expect(options[73].textContent).toBe("Wireframe");
     });
 
     test("§7.6 an explicit `themes` prop overrides the default", () => {

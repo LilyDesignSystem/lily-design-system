@@ -1,6 +1,7 @@
 <script lang="ts">
   import { LILY_COMPONENTS, type LilyComponent } from '#lib/components.js';
   import HomeComponentIcons from '#lib/components/HomeComponentIcons.svelte';
+  import HomeThemeIcons from '#lib/components/HomeThemeIcons.svelte';
   import HomeTiles from '#lib/components/HomeTiles.svelte';
   import { locales } from '#lib/locales.js';
   import { firstVisitThisSession, pickLocaleRoute } from '#lib/locale-redirect.js';
@@ -137,6 +138,7 @@
       </a>
     </li>
   </ul>
+  <HomeThemeIcons label="Themes" />
   <div class="button-row">
     <a class="button button-primary" href="/tutorials/">Start the tutorial</a>
     <a class="button button-secondary" href="/components/">Browse headless components</a>

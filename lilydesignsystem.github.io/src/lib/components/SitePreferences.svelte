@@ -20,6 +20,7 @@
     import { pageHref } from "#lib/pages.js";
     import { sitePickerLabels, siteShareLabels } from "#lib/picker-labels.js";
     import { THEMES, THEME_LABELS } from "#lib/themes.js";
+    import { siteTheme } from "#lib/site-theme.svelte.js";
 
     let { locale = DEFAULT_LOCALE }: { locale?: string } = $props();
 
@@ -100,6 +101,11 @@
         // named here to keep the policy true; tests/policy-pages.spec.ts checks it.
         cookieName: "lily-theme",
         themeLabels: THEME_LABELS,
+        // Shared with the home page's theme row: a press there sets the value, and the picker applies and keeps it.
+        value: siteTheme.value,
+        onChange: (_theme: string, choice: string) => {
+            siteTheme.value = choice;
+        },
     }}
     locales={locales()}
     localeProps={{

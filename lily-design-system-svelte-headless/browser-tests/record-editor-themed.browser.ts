@@ -57,7 +57,7 @@ function load(path: string): void {
 }
 
 test("every theme is loaded", () => {
-    expect(names.length).toBe(67);
+    expect(names.length).toBe(74);
 });
 
 test.each(names)(

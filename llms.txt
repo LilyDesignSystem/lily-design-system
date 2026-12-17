@@ -36,7 +36,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
 - [AGENTS/internationalization.md](AGENTS/internationalization.md): no
   hardcoded user-facing strings, stable text-prop names.
 - [AGENTS/theme.md](AGENTS/theme.md): token shape, the headless
-  forbidden-literal list, the 67 reference theme stylesheets.
+  forbidden-literal list, the 74 reference theme stylesheets.
 - [AGENTS/responsive.md](AGENTS/responsive.md): mobile first, intrinsic
   sizing, `rem` breakpoints, reflow at 320px and 400% zoom.
 - [AGENTS/components.md](AGENTS/components.md): suffix-to-HTML-element
@@ -106,7 +106,7 @@ start in every framework: https://lilydesignsystem.com/getting-started/.
   HTML tag and category (content, forms, navigation, tables, …).
 - [css-style-sheet-template.css](css-style-sheet-template.css): one CSS
   class hook declared per catalog component.
-- [themes/](themes/): 67 ready-to-use reference theme stylesheets (NHS
+- [themes/](themes/): 74 ready-to-use reference theme stylesheets (NHS
   England/Scotland/Wales, GOV.UK, USWDS, Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel).
 - [component-variants.json](component-variants.json): hand-curated extra demo
   states rendered on every demonstration page (`bin/generate-examples`).

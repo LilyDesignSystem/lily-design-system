@@ -24,7 +24,7 @@ afterEach(() => {
 const names = Object.keys(themes).sort();
 
 test("every theme is loaded", () => {
-    expect(names.length).toBe(67);
+    expect(names.length).toBe(74);
 });
 
 test.each(names)("%s: the popup opens under its button and is the menu box", async (path) => {

@@ -920,6 +920,24 @@ Findings: [spec/roadmaps-adoption](spec/roadmaps-adoption/index.md). Tasks:
 
 Status (2026-12-16): assessed; nothing built.
 
+## Phase 95 — International, United Nations and popular themes (2026-12-17)
+
+The maintainer asked for themes from government design systems worldwide, a United Nations theme, and a row of popular
+themes on the home page. Seven themes were built from each system's published npm package: Australian Health (colour values
+only, GPL), Queensland, NSW, Italy, the UAE, Argentina and the United Nations (from UNDP's system, because the un.org style
+guide and web guidelines refused automated reading). New Zealand is deferred (alpha, no palette); France's DSFR and the NL
+Design System stay declined. A survey of VS Code, Vim, Neovim, Emacs and UI-library themes chose the home page's twelve and
+names themes Lily lacks. Ideas: an Acknowledgement of Country recipe, a Māori label pack, a map of each country's
+accessibility law to WCAG 2.2, an accessibility statement recipe, an "about the data" block for charts, a low-bandwidth
+budget, the SDG colours as a palette recipe, a review of the six UN languages' packs, endonyms in the locale picker, a
+right-to-left theme sweep, and editor-family themes (One Dark, Catppuccin, Tokyo Night, Solarized).
+
+Findings: [lessons/international-government-design-systems](spec/lessons/international-government-design-systems/index.md),
+[lessons/united-nations](spec/lessons/united-nations/index.md), [lessons/popular-themes](spec/lessons/popular-themes/index.md).
+Tasks: [tasks.md](tasks.md#phase-95--international-united-nations-and-popular-themes-2026-12-17).
+
+Status (2026-12-17): seven themes and the home page row built; the rest planned.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

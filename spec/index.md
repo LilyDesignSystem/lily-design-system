@@ -132,7 +132,7 @@ committing.
   package (since 2026-10-10) — each of the nine full-helper frameworks shipping the
   `theme-picker`, `locale-picker`, `text-size-picker`, `motion-picker`,
   `share-picker`, `search-picker`, `link-picker`, `menu-picker`, `settings-picker`, `time-zone-picker`, `date-time-picker`, and `color-picker` helpers, plus `picker-bar`, `data-grid`, `kanban-board`, `calendar`, `gantt-chart`, `filter`, `markdown-editor`, `org-editor`, and `locale-translations` (Nunjucks adds `listbox-behavior`; Alpine ships six helpers).
-- A `themes/` directory of 67 ready-to-use reference theme stylesheets.
+- A `themes/` directory of 74 ready-to-use reference theme stylesheets.
 - Tooling for listing, scaffolding, syncing, and testing components across
   subprojects (`bin/`).
 - Modular project documentation in `AGENTS/*.md`.

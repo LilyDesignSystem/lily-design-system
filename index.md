@@ -33,7 +33,7 @@ labelled field and a button, and add a theme, in any of the ten frameworks.
 
 ## How the pieces fit
 
-Lily is a stack of layers, each owning one job: the **catalog** (666 named components, `components.tsv` — 478 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (67 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
+Lily is a stack of layers, each owning one job: the **catalog** (666 named components, `components.tsv` — 478 core + 188 national identifiers), **headless** libraries (the catalog as unstyled, accessible components in ten web frameworks, plus early-stage Swift, Kotlin, and .NET MAUI libraries), **helpers** (196 packages that own a whole interaction: pickers, data grid, kanban board, calendar, Gantt chart, filter, editors, locale translations), **themes** (74 stylesheets), **examples** (styled apps, nine web + two native) and **skills** (35 instructions for AI agents). Which one to reach for: the site page [How the pieces fit](https://lilydesignsystem.com/how-the-pieces-fit/).
 
 ## AI agent support
 

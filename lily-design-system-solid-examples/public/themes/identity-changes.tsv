@@ -31,3 +31,10 @@ sap-fiori	2026-11-30	created	Provenance and non-affiliation notice recorded; ind
 vercel	2026-11-30	created	Provenance and non-affiliation notice recorded; independent colour reference only	references.tsv row
 united-kingdom-government-digital-service	2026-12-17	re-baselined	To govuk-frontend 6.6.0: base-200 #f3f2f1 to #f3f3f3, base-300 #dee0e2 to #cecece, secondary #003078 to #0f385c (the v6 light-grey, border and dark-blue)	references.tsv row; govuk-frontend 6.6.0 tarball, settings/_colours-functional.scss and _colours-palette--internal.scss
 united-kingdom-national-health-service-wales-dhcw-design-system	2026-12-17	re-baselined	To dhcw-design-system 1.9.0: header navigation links without underline, hover colour and a 4px current-page bar; tokens unchanged	references.tsv row; dhcw-design-system 1.9.0 tarball, src/components/site/_header.scss
+united-arab-emirates-aegov-design-system	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+italy-designers-italia	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+argentina-poncho	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+australia-new-south-wales-design-system	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+australia-queensland-government-design-system	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+australia-health-design-system	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row
+united-nations	2026-12-17	created	Theme created from the system's published tokens (tasks.md P95-T1)	references.tsv row

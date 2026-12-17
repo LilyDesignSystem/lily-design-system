@@ -4,7 +4,7 @@ Themes live entirely in the example subprojects' CSS and the optional `ThemeProv
 
 ### Reference palette (default examples)
 
-The example apps default to an NHS-aligned palette, one reference among the 67 themes (public-sector systems from several countries plus general-purpose ones); teams can swap any value via CSS custom properties without touching component code.
+The example apps default to an NHS-aligned palette, one reference among the 74 themes (public-sector systems from several countries plus general-purpose ones); teams can swap any value via CSS custom properties without touching component code.
 
 - primary `#2563eb`
 - NHS blue `#005eb8`
@@ -117,7 +117,7 @@ These all live in example-app CSS and consume the theme CSS custom properties. T
 
 ### Reference theme stylesheets
 
-The root [themes/](../themes) directory ships 67 standalone theme stylesheets targeting the Lily class hooks — NHS England/Scotland/Wales (patient + practitioner variants), NHS Wales DHCW Light from the DHCW Design System and NHS Wales DHCW Dark from the dark theme of DHCW's roadmaps app, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose light/dark themes. Selectors use `:where(...)` so consumer overrides win. The `theme-picker` helper (see [helpers.md](helpers.md)) loads them at runtime by swapping a managed `<link>` href and setting `data-theme` on the document root. Each theme's tokens sit in two cascade layers, `lily-theme-default` (`:where(:root)`) and `lily-theme-selected` (`:where(:root[data-theme="{slug}"])`), so with several themes loaded the one `data-theme` names wins whatever their order, and the old theme stays while a new one loads; `bin/generate-theme-tokens` writes them and `bin/check-theme` rule 4 pins them (P85-T1).
+The root [themes/](../themes) directory ships 74 standalone theme stylesheets targeting the Lily class hooks — NHS England/Scotland/Wales (patient + practitioner variants), NHS Wales DHCW Light from the DHCW Design System and NHS Wales DHCW Dark from the dark theme of DHCW's roadmaps app, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), the Australian Health, Queensland and NSW design systems, Designers Italia (Italy), AEGOV (United Arab Emirates), Poncho (Argentina), the UNDP Design System (United Nations), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose light/dark themes. Selectors use `:where(...)` so consumer overrides win. The `theme-picker` helper (see [helpers.md](helpers.md)) loads them at runtime by swapping a managed `<link>` href and setting `data-theme` on the document root. Each theme's tokens sit in two cascade layers, `lily-theme-default` (`:where(:root)`) and `lily-theme-selected` (`:where(:root[data-theme="{slug}"])`), so with several themes loaded the one `data-theme` names wins whatever their order, and the old theme stays while a new one loads; `bin/generate-theme-tokens` writes them and `bin/check-theme` rule 4 pins them (P85-T1).
 
 ### Group fieldsets
 

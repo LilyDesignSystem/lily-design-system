@@ -122,7 +122,7 @@ Nunjucks also ships `nunjucks-listbox-behavior`. Alpine ships only `alpine-{data
 
 ## Reference themes
 
-The [themes/](../themes) directory ships 67 standalone theme stylesheets (NHS England/Scotland/Wales patient + practitioner variants, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose themes) that target the Lily class hooks; the theme-picker helper loads them at runtime.
+The [themes/](../themes) directory ships 74 standalone theme stylesheets (NHS England/Scotland/Wales patient + practitioner variants, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), the Australian Health, Queensland and NSW design systems, Designers Italia (Italy), AEGOV (United Arab Emirates), Poncho (Argentina), the UNDP Design System (United Nations), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose themes) that target the Lily class hooks; the theme-picker helper loads them at runtime.
 
 ## Agent skills
 

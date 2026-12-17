@@ -39,3 +39,7 @@ enough to load into every AI session.
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+- [lessons/international-government-design-systems](international-government-design-systems/index.md): Planned work from a review of government design systems worldwide (2026-12-17): six new themes (Australian Health, Queensland, NSW, Italy, UAE, Argentina), New Zealand deferred, DSFR and NL still declined; an Acknowledgement of Country recipe, a Māori label pack, a regional accessibility-law map, an accessibility statement recipe, an "about the data" block for charts, a low-bandwidth budget.
+- [lessons/united-nations](united-nations/index.md): Planned work from a review of United Nations design guidance (2026-12-17): a `united-nations` theme from the UNDP Design System (the un.org pages refused automated reading), the SDG colours as a palette recipe, review of the six official languages' label packs, endonyms in the locale picker, publication and download card recipes, a right-to-left theme sweep.
+- [lessons/popular-themes](popular-themes/index.md): Which themes people use (2026-12-17), from VS Code installs, Vim, Neovim and Emacs theme stars, daisyUI names in public code, and Bootstrap, shadcn/ui, Skeleton and Radix theme sets: the twelve themes on the home page, and themes Lily lacks (One Dark, Catppuccin, Tokyo Night, Solarized, Gruvbox, Rosé Pine).
