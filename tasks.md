@@ -4940,7 +4940,7 @@ only when two applications write the same code.
 - [ ] P96-T38 (ports done 2026-12-17 in every catalog with the components, and Angular Button now passes `data-density`; the themed staff-density browser test for React, Swift and Kotlin is left, after P96-T34) Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
       staff-density themed browser test (P96-T6) for React, Swift and Kotlin first, and confirm each catalog's Button passes
       `data-density` through to the `<button>`.
-- [ ] P96-T39 The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
+- [x] P96-T39 (done 2026-12-17: Svelte CheckListItem bindable with name, value and description; `recipes/field/people-picker.html`; React layout CSP browser test; Swift and Kotlin combobox is native, covered by Field) The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
       checkbox; an HTML recipe for the people picker; browser tests under `style-src 'self'` for the non-Svelte catalogs'
       FlexStack and Grid.
 - [ ] P96-T40 Extreme density for clinicians (maintainer decision 2026-12-17: doctors ask for text as small as 8px). The
@@ -4958,3 +4958,7 @@ only when two applications write the same code.
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
+- [ ] P96-T43 Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
+      React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
+      Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
+      `slide-out-drawer` fallbacks.
