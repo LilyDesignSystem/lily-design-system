@@ -14,6 +14,7 @@ import {
     untracked,
 } from "@angular/core";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -63,6 +64,7 @@ function join(p: Parts, shown: Part[]): string {
  */
 @Component({
     selector: "lily-date-field",
+    providers: [provideFormValue(() => DateField, "value")],
     standalone: true,
     template: `<fieldset
         class="date-field {{ className() }}"

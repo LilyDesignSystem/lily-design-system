@@ -44,6 +44,41 @@ export class MyForm {
 }
 ```
 
+### Angular forms
+
+`LilyFormControl` is the forms adapter (`ControlValueAccessor`, tasks.md P96-T47). Import it with `ReactiveFormsModule` or
+`FormsModule` and `formControlName`, `[formControl]` and `ngModel` work on the Lily form controls: every `*Input` with a
+value, `TextAreaInput`, `Select`, `MultiSelect`, `Combobox`, `Autosuggest`, `Slider`, `DateField`, `WheelPicker`,
+`CheckboxInput`, `SwitchButton`, `AccordionCheckbox`, `ToggleButton` and the radio groups. `@angular/forms` is a peer
+dependency.
+
+```ts
+import { ReactiveFormsModule, FormControl, FormGroup } from "@angular/forms";
+import { LilyFormControl, SwitchButton, TextInput } from "@lilydesignsystem/angular-headless";
+
+@Component({
+  standalone: true,
+  imports: [ReactiveFormsModule, LilyFormControl, TextInput, SwitchButton],
+  template: `
+    <form [formGroup]="form">
+      <lily-text-input
+        label="Email"
+        formControlName="email"
+      />
+      <lily-switch-button
+        label="Reminders"
+        formControlName="reminders"
+      />
+    </form>
+  `,
+})
+export class Settings {
+  form = new FormGroup({ email: new FormControl(""), reminders: new FormControl(false) });
+}
+```
+
+Touched is set when focus leaves the control; disable through the form control, not the `disabled` input.
+
 See `AGENTS.md` for the full architecture, component pattern, testing conventions, and prohibitions.
 
 ## Keyboard

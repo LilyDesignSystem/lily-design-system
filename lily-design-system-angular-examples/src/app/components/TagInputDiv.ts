@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TagInputDiv — an input for adding and removing tags
@@ -22,6 +23,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-tag-input-div",
+    providers: [provideFormValue(() => TagInputDiv, "value")],
     standalone: true,
     template: `<div
       class="tag-input-div {{ className() }}"

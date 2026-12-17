@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * InputWithMask — an input displaying a format mask placeholder for the user to fill in
@@ -9,6 +10,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-input-with-mask",
+    providers: [provideFormValue(() => InputWithMask, "value")],
     standalone: true,
     template: `<div class="input-with-mask {{ className() }}" [attr.data-mask]="mask()">
         <span class="input-with-mask-display" aria-hidden="true">{{ mask() }}</span>

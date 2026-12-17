@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TextAreaInput — a multi-line text input area
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-text-area-input",
+    providers: [provideFormValue(() => TextAreaInput, "value")],
     standalone: true,
     template: `<textarea
       class="text-area-input {{ className() }}"

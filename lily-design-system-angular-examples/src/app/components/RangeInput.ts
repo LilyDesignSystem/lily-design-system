@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * RangeInput — a slider input for selecting a value within a range <input type="range">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-range-input",
+    providers: [provideFormValue(() => RangeInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

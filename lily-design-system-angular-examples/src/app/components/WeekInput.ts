@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * WeekInput — an input for selecting a week and year <input type="week">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-week-input",
+    providers: [provideFormValue(() => WeekInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

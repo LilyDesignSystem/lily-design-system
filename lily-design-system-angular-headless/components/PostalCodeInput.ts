@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * PostalCodeInput — an input for entering a postal or ZIP code
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-postal-code-input",
+    providers: [provideFormValue(() => PostalCodeInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

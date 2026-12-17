@@ -11,6 +11,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * MultiSelect — a native select that allows choosing several options at once
@@ -25,6 +26,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-multi-select",
+    providers: [provideFormValue(() => MultiSelect, "value")],
     standalone: true,
     template: `<select
     #select

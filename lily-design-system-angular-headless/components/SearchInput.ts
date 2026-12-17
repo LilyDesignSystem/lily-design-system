@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * SearchInput — an input for entering a search query <input type="search">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-search-input",
+    providers: [provideFormValue(() => SearchInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

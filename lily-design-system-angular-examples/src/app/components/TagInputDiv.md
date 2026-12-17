@@ -25,6 +25,23 @@ Projected content is the consumer's tags, rendered before the field.
 rejects it: `added` is not emitted and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16;
 Svelte's `onadd` returning false). An output cannot answer back, so a rejection needs this input.
 
+## Angular forms
+
+Works with `formControlName`, `[formControl]` and `ngModel` through `LilyFormControl`, the forms adapter
+(`ControlValueAccessor`) in `form-control.ts` (tasks.md P96-T47). Import it beside `ReactiveFormsModule` or `FormsModule`:
+
+```ts
+imports: [ReactiveFormsModule, TagInputDiv, LilyFormControl];
+```
+
+```html
+<lily-tag-input-div formControlName="answer"></lily-tag-input-div>
+```
+
+The form value is the component's `value` model: `writeValue` sets it, and each change the person makes reaches the form. The control is touched when focus leaves it as a whole. Disable it through the form control (`disable()`), not the
+`disabled` input: the adapter sets `disabled` on the native controls inside. `reset()` gives the model's empty value, never
+`null`.
+
 ## Files
 
 - `TagInputDiv.ts` — standalone Angular 20 component (signal inputs, OnPush)

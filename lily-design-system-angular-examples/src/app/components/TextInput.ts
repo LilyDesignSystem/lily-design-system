@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TextInput — a single-line text input field <input type="text">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-text-input",
+    providers: [provideFormValue(() => TextInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

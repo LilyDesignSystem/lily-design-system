@@ -11,6 +11,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * MultiSelectWithExtras — a multiple-choice select with additional features like search, groups, or selected-value chips
@@ -27,6 +28,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-multi-select-with-extras",
+    providers: [provideFormValue(() => MultiSelectWithExtras, "value")],
     standalone: true,
     template: `<div class="multi-select-with-extras {{ className() }}">
     <ng-content select="[before]" />

@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 /**
  * PasswordInputOrTextInputDiv — an input for entering a password <input type="password"> or text <input type="text"> with show/hide toggle
@@ -18,6 +19,7 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-password-input-or-text-input-div",
+    providers: [provideFormValue(() => PasswordInputOrTextInputDiv, "value")],
     standalone: true,
     template: `<div class="password-input-or-text-input-div {{ className() }}">
         <input

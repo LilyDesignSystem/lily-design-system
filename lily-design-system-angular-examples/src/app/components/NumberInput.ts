@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * NumberInput — an input for entering a numeric value with validation <input type="number">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-number-input",
+    providers: [provideFormValue(() => NumberInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -25,6 +26,7 @@ let nextId = 0;
  */
 @Component({
     selector: "lily-accordion-checkbox",
+    providers: [provideFormValue(() => AccordionCheckbox, "checked")],
     standalone: true,
     template: `<div class="accordion-checkbox {{ className() }}">
         <input

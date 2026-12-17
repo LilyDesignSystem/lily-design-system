@@ -13,6 +13,7 @@ import {
 import { attachMentions } from "./widget-keys";
 import { syncPopover } from "./Popover";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -28,6 +29,7 @@ let nextId = 0;
  */
 @Component({
     selector: "lily-mentions-input",
+    providers: [provideFormValue(() => MentionsInput, "value")],
     standalone: true,
     template: `<div class="mentions-input {{ className() }}" [attr.data-trigger-char]="triggerChar()">
         <input

@@ -12,6 +12,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -38,6 +39,7 @@ export interface AutosuggestSuggestion {
  */
 @Component({
     selector: "lily-autosuggest",
+    providers: [provideFormValue(() => Autosuggest, "value")],
     standalone: true,
     template: `<div class="autosuggest {{ className() }}">
     <input

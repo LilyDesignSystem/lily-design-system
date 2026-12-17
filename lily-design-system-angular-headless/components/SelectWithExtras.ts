@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 /**
  * SelectWithExtras — a select dropdown with additional features like search or groups
@@ -18,6 +19,7 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-select-with-extras",
+    providers: [provideFormValue(() => SelectWithExtras, "value")],
     standalone: true,
     template: `<div class="select-with-extras {{ className() }}">
         <ng-content select="[before]" />

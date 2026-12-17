@@ -18,6 +18,7 @@ import { warnMissingName } from "./dev-warning";
 import { syncPopover } from "./Popover";
 import { restoreOnFormReset } from "./form-reset";
 import { attachCombobox, setActiveOption } from "./combobox-keys";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -36,6 +37,7 @@ let nextId = 0;
  */
 @Component({
     selector: "lily-combobox",
+    providers: [provideFormValue(() => Combobox, "value")],
     standalone: true,
     template: `<div class="combobox {{ className() }}">
     <input

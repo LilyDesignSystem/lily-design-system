@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * Select — a dropdown select element for choosing one option
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-select",
+    providers: [provideFormValue(() => Select, "value")],
     standalone: true,
     template: `<select class="select {{ className() }}" [attr.aria-label]="label() || null" [required]="required()" [disabled]="disabled()" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
     changeDetection: ChangeDetectionStrategy.OnPush,

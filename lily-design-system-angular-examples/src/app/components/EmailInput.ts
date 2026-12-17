@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * EmailInput — an input for entering an email address <input type="email">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-email-input",
+    providers: [provideFormValue(() => EmailInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

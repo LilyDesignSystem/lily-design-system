@@ -23,6 +23,7 @@ import { RouterLink } from "@angular/router";
       <ul>
         <li><a routerLink="/book-an-appointment">Book an appointment</a></li>
         <li><a routerLink="/contact-form">Contact form</a></li>
+        <li><a routerLink="/angular-forms">Angular reactive form</a></li>
         <li><a routerLink="/dashboard">Dashboard</a></li>
         <li><a routerLink="/dialog-flow">Dialog flow</a></li>
         <li><a routerLink="/nest-nav">Nest navigation</a></li>

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
+import { provideFormValue } from "./form-value";
 
 /**
  * ToggleButton — a button that toggles between pressed and unpressed states
@@ -9,6 +10,7 @@ import { ChangeDetectionStrategy, Component, input, model } from "@angular/core"
  */
 @Component({
     selector: "lily-toggle-button",
+    providers: [provideFormValue(() => ToggleButton, "pressed")],
     standalone: true,
     template: `<button
     class="toggle-button {{ className() }}"

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TelInput — an input for entering a telephone number <input type="tel">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-tel-input",
+    providers: [provideFormValue(() => TelInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

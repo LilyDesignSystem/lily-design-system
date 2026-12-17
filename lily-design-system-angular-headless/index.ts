@@ -489,6 +489,7 @@ export { Watermark } from "./components/Watermark";
 export { WeekInput } from "./components/WeekInput";
 export { WheelPicker } from "./components/WheelPicker";
 export { AmountText, AmountRange } from "./components/amount-text";
+export { LilyFormControl } from "./components/form-control";
 export { TruncationStrategy, TruncateMiddleOptions, TruncateMiddleReason, TruncateMiddleError } from "./components/middle-truncation";
 export { NestDirection, NestOptions, NestController } from "./components/nest-nav";
 export { OverflowNavigation } from "./components/overflow-navigation";
