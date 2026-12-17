@@ -55,5 +55,12 @@
     "decision": "native",
     "uses": "<dialog> showModal() (modal) or open attribute (non-modal) via modal.ts",
     "could_use": "command=\"show-modal\"/\"close\" on consumer buttons"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Dialog: content that loads after it opens",
+      "path": "recipes/dialog/deferred-content.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html"
+    }
+  ]
 }

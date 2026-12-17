@@ -105,5 +105,9 @@
       <li>Closing (fixed): Escape closes the element and sets <code>open</code> back to false; nothing closes it on a timer. Before P86-T3, Svelte left <code>open</code> true, so on a shared workstation the next session warning never opened.</li>
       <li>Hearing of it: Angular reports it through <code>openChange</code> (<code>[(open)]</code>), since the dialog's own events do not reach the host element; Web Components does not close on Escape but sends <code>lily-cancel</code>, which the app closes it on.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Dialog: content that loads after it opens</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

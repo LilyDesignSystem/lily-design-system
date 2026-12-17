@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** two examples of the dialog parts: `examples/caller-owned-dialog.svelte` (RecordEditor in the caller's own dialog) and `examples/centred-dialog.svelte` (RecordEditorDialog with its heading, close button, scrolling body and footer), with tests. A table in the specification lists the parts it shares with the confirmation and timeout dialogs (tasks.md P96-T21).
+
 - **Added:** `readOnly` on `RecordEditor`: every field's label and value as selectable text, in `record-editor-value` named by its label (a set's chosen options as a list, each in its language; a choice by its option's label, a retired one by `unlistedLabel`), with no controls, errors, counts or actions, and `data-read-only` on the form. `confirm()` does nothing, and the confirm and cancel labels are not required. `custom` and `list` fields are drawn by `custom`, whose argument now has `readOnly` (tasks.md P86-T6).
 - **Fixed:** `RecordEditorDialog`'s first focus passed to a hidden input (so nothing took focus) and entered a radio group at its first radio even when another was checked; it now passes over hidden inputs and enters a group at its checked radio, as Tab does (tasks.md P86-T6).
 - **Added:** a `RecordEditorDialog` body that overflows is a tab stop, `role="region"` named by the heading, with `data-scrollable`, so the keyboard can scroll a body with nothing focusable in it (WCAG 2.1.1, axe `scrollable-region-focusable`). A `ResizeObserver` watches it only while the dialog is open (tasks.md P86-T6).

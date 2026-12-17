@@ -306,6 +306,87 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="dialog-deferred-content">
+        <h2 id="dialog-deferred-content">Dialog: content that loads after it opens</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/loading/">loading</a>, <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>, <a href="/components/timeout-dialog/">timeout-dialog</a>. Tags: dialog, loading, error, focus, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: content that loads after it opens markup"><code>&lt;!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, &quot;Modal keyboard behaviour&quot;). Open the shell at
+     once, as a real modal, with its heading and Close, so Escape and Close work while the content loads; the opener is
+     the place focus returns to. While loading, the body holds one polite status and the dialog is aria-busy. If the load
+     fails, replace the status with an alert that keeps Retry and Close: Retry loads again into the same shell, and Close
+     (or Escape) gives focus back to the opener. A load that ends after the person closed the dialog is dropped by the app.
+     When the content arrives, focus its first field only if this dialog is still the top modal: in Svelte,
+     isTopModal(dialog) from the headless package&#x27;s Dialog/modal. A session warning (a TimeoutDialog) opened above it in
+     the meantime keeps focus, and closing the warning returns focus to where it was in this dialog. The strings are the
+     consumer&#x27;s. Lily wraps no Tab in script: the modal keeps the browser&#x27;s own Tab order (decided 2026-12-16). --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;deferred-content-heading&quot;
+  aria-modal=&quot;true&quot;
+  aria-busy=&quot;true&quot;
+&gt;
+  &lt;h2 id=&quot;deferred-content-heading&quot;&gt;Edit product details&lt;/h2&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close
+  &lt;/button&gt;
+  &lt;div
+    class=&quot;loading&quot;
+    role=&quot;status&quot;
+    aria-live=&quot;polite&quot;
+  &gt;
+    Loading the form
+  &lt;/div&gt;
+  &lt;!-- After a failure: aria-busy comes off, the status is removed and this alert is shown. --&gt;
+  &lt;div
+    class=&quot;alert&quot;
+    data-type=&quot;error&quot;
+    role=&quot;alert&quot;
+    hidden
+  &gt;
+    &lt;p&gt;The form could not be loaded. Check your connection and try again.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Retry
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Close
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;!-- A session warning opened above the loading dialog. It is the top modal, so the form that arrives late beneath it does
+     not take focus from Stay signed in. --&gt;
+&lt;dialog
+  class=&quot;timeout-dialog&quot;
+  role=&quot;alertdialog&quot;
+  aria-modal=&quot;true&quot;
+  aria-label=&quot;Your session is about to end&quot;
+&gt;
+  &lt;p&gt;You will be signed out in 2 minutes.&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Stay signed in
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Sign out
+  &lt;/button&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="document-list-changed-files">
         <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
         <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>

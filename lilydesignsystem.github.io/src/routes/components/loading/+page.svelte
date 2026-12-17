@@ -99,5 +99,9 @@
       <li><code>children</code>: slot (optional) -- loading indicator content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Dialog: content that loads after it opens</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

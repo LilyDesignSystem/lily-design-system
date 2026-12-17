@@ -189,6 +189,9 @@ describe("modals beneath the top one are inert (P85-T22)", () => {
             true,
             false,
         ]);
+        // Taken out of the page as Svelte does, since a closed dialog still in the page is part of the page behind the
+        // fallback modals (P96-T22).
+        first.remove();
         a.destroy();
         expect(first.hasAttribute("inert")).toBe(false);
         c.destroy();
@@ -249,5 +252,117 @@ describe("the opener after a click that did not focus it (Safari)", () => {
         const inside = document.activeElement;
         action.destroy();
         expect(document.activeElement).toBe(inside);
+    });
+});
+
+describe("the page behind a fallback modal (P96-T22)", () => {
+    // The page: one element with no values of its own, one with aria-hidden="false" and one already inert.
+    function page() {
+        document.body.innerHTML =
+            '<main><button>Behind</button></main><aside aria-hidden="false"></aside><nav inert></nav>';
+        return [...document.body.children];
+    }
+    const state = (els: Element[]) =>
+        els.map((el) => [el.hasAttribute("inert"), el.getAttribute("aria-hidden")]);
+    const own = [
+        [false, null],
+        [false, "false"],
+        [true, null],
+    ];
+    const hidden = [
+        [true, "true"],
+        [true, "true"],
+        [true, "true"],
+    ];
+
+    test("is inert and aria-hidden while the modal is open, and gets its own values back", () => {
+        const els = page();
+        const node = dialog("<button>OK</button>");
+        const action = modalDialog(node, true);
+        expect(state(els)).toEqual(hidden);
+        expect(node.hasAttribute("inert")).toBe(false);
+        expect(node.hasAttribute("aria-hidden")).toBe(false);
+        action.destroy();
+        expect(state(els)).toEqual(own);
+    });
+
+    test("out of order: the lower modal removed first leaves the page hidden; the last close restores it", () => {
+        const els = page();
+        const lower = dialog("<button>Lower</button>");
+        const upper = dialog("<button>Upper</button>");
+        const a = modalDialog(lower, true);
+        const b = modalDialog(upper, true);
+        expect(state(els)).toEqual(hidden);
+        // The stack's own inert guards the lower modal; the page's aria-hidden is not put on it.
+        expect(lower.hasAttribute("inert")).toBe(true);
+        expect(lower.hasAttribute("aria-hidden")).toBe(false);
+        lower.remove();
+        a.destroy();
+        expect(state(els)).toEqual(hidden);
+        expect(upper.hasAttribute("inert")).toBe(false);
+        b.destroy();
+        expect(state(els)).toEqual(own);
+    });
+
+    test("out of order with both still in the page: the lower closed first is not hidden by the upper", () => {
+        const els = page();
+        const lower = dialog("<button>Lower</button>");
+        const upper = dialog("<button>Upper</button>");
+        const a = modalDialog(lower, true);
+        const b = modalDialog(upper, true);
+        a.destroy();
+        expect(state(els)).toEqual(hidden);
+        // Closed, the lower dialog is part of the page behind the upper one now.
+        expect(lower.hasAttribute("inert")).toBe(true);
+        expect(lower.getAttribute("aria-hidden")).toBe("true");
+        b.destroy();
+        expect(state(els)).toEqual(own);
+        expect(lower.hasAttribute("inert")).toBe(false);
+        expect(lower.hasAttribute("aria-hidden")).toBe(false);
+    });
+
+    test("in order: closing the upper keeps the page hidden behind the lower", () => {
+        const els = page();
+        const a = modalDialog(dialog("<button>Lower</button>"), true);
+        const b = modalDialog(dialog("<button>Upper</button>"), true);
+        b.destroy();
+        expect(state(els)).toEqual(hidden);
+        a.destroy();
+        expect(state(els)).toEqual(own);
+    });
+
+    test("the path to a modal nested in the page stays open; its siblings at every level are hidden", () => {
+        document.body.innerHTML =
+            '<header></header><div id="app"><p>Text</p><section id="host"></section></div>';
+        const node = dialog("<button>OK</button>");
+        document.getElementById("host")!.append(node);
+        const action = modalDialog(node, true);
+        const at = (selector: string) =>
+            document.querySelector(selector)!.getAttribute("aria-hidden");
+        expect([at("header"), at("p"), at("#app"), at("#host")]).toEqual([
+            "true",
+            "true",
+            null,
+            null,
+        ]);
+        action.destroy();
+        expect([at("header"), at("p")]).toEqual([null, null]);
+    });
+
+    test("a native modal leaves the page to the browser", () => {
+        const els = page();
+        const node = dialog("<button>OK</button>", true);
+        (node as unknown as { showModal: () => void }).showModal = () =>
+            node.setAttribute("open", "");
+        const action = modalDialog(node, true);
+        expect(state(els)).toEqual(own);
+        action.destroy();
+    });
+
+    test("a non-modal dialog leaves the page alone", () => {
+        const els = page();
+        const action = modalDialog(dialog("<button>OK</button>"), false);
+        expect(state(els)).toEqual(own);
+        action.destroy();
     });
 });
