@@ -7,6 +7,7 @@ A headless button for triggering actions, built on the native HTML `<button>` el
 - `class` — string, optional. CSS class name.
 - `type` — "button" | "submit" | "reset", default "button". HTML button type.
 - `disabled` — boolean, default false. Whether the button is disabled.
+- `disabledFocusable` — boolean, default false. With `disabled`, the button stays focusable: `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing.
 - `pressed` — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
 - `label` — string, optional. Accessible label override via aria-label.
 - `onClick` — (event: MouseEvent) => void, optional. Click event handler.

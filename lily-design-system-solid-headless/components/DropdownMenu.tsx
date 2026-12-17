@@ -109,6 +109,7 @@ export default function DropdownMenu(props: DropdownMenuProps) {
     const subjectId = () => `dropdown-menu-subject-${reactId}`;
     const [open, setOpen] = createSignal(() => p.open);
     const menuRef: { current: HTMLDivElement | null } = { current: null };
+    const triggerRef: { current: HTMLButtonElement | null } = { current: null };
 
     function change(value: boolean) {
         setOpen(value);
@@ -160,10 +161,18 @@ export default function DropdownMenu(props: DropdownMenuProps) {
         if (menuRef.current && !popoverSupported(menuRef.current)) change(!open());
     }
 
-    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    // Closing puts focus back on the trigger while it is still in the menu (APG menu button). The browser's own return
+    // goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is
+    // nothing: focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Focus an item's action moved elsewhere stays.
+    function close() {
+        if (menuRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+        change(false);
+    }
+
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
     function onMenuClick(event: MouseEvent) {
         const item = (event.target as Element | null)?.closest?.(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") change(false);
+        if (item && item.getAttribute("aria-disabled") !== "true") close();
     }
     function onMenuKeydown(event: KeyboardEvent) {
         // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
@@ -208,7 +217,7 @@ export default function DropdownMenu(props: DropdownMenuProps) {
             }
             case "Escape": {
                 event.preventDefault();
-                change(false);
+                close();
                 break;
             }
         }
@@ -220,6 +229,7 @@ export default function DropdownMenu(props: DropdownMenuProps) {
             {...restProps}
         >
             <button
+                ref={(el) => (triggerRef.current = el)}
                 type="button"
                 class="dropdown-menu-trigger"
                 aria-haspopup="true"
