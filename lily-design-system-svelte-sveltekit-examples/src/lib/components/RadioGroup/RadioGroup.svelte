@@ -9,7 +9,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, required. Accessible label for the radio group via aria-label.
+    //   label — string, optional when a <legend> inside or aria-labelledby names the group (P85-T24). Accessible label for the radio group via aria-label.
     //   children — Snippet, required. Radio button elements to render inside the fieldset.
     //   ...restProps — additional HTML attributes spread onto the <fieldset>.
     //
@@ -57,22 +57,32 @@
         children,
         ...restProps
     }: {
-        /** Accessible label for the group. */
-        label: string;
+        /** Accessible label for the group. Optional when a <legend> inside or aria-labelledby names the group; an empty label renders no aria-label (tasks.md P85-T24). */
+        label?: string;
         /** Radio button elements. */
         children: Snippet;
     } & Omit<SvelteHTMLElements["fieldset"], "label" | "children"> = $props();
 
+    // A <legend> written inside names the fieldset too (tasks.md P85-T24).
+    let element: HTMLFieldSetElement | undefined = $state();
+
     $effect(() =>
-        warnMissingName("RadioGroup", label, restProps["aria-label"], restProps["aria-labelledby"]),
+        warnMissingName(
+            "RadioGroup",
+            label,
+            restProps["aria-label"],
+            restProps["aria-labelledby"],
+            element?.querySelector(":scope > legend")?.textContent?.trim(),
+        ),
     );
 </script>
 
 <!-- RadioGroup.svelte -->
 <fieldset
+    bind:this={element}
     class={["radio-group", className]}
     role="radiogroup"
-    aria-label={label}
+    aria-label={label || undefined}
     {...restProps}
 >
     {@render children?.()}

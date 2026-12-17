@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** `RadioGroup`, `CheckboxGroup`, `ColorRadioGroup`, `EmojiCharacterRadioGroup`, `FiveFaceRatingRadioGroup`, `FiveStarRatingRadioGroup`, `NetPromoterScoreRadioGroup`, `RedAmberGreenRadioGroup` and `RedOrangeYellowGreenBlueRadioGroup` take an optional `label`: a `<legend>` written inside the group, or `aria-labelledby`, names it with visible text, and no `aria-label` overrides it. An empty `label` renders no `aria-label`; a group with no name still warns in development (tasks.md P85-T24).
+
 ## 0.20.0 — 2026-12-16
 
 - **Fixed:** closing a modal returns focus to the button that opened it even when the click did not focus the button, as in Safari, where the active element is the page body when the dialog opens. The opener is found from the click still being dispatched (`window.event`), with no listener kept. A browser test with a button that refuses focus on mousedown failed in every engine before (tasks.md P87-T14).

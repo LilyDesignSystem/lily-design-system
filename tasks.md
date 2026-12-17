@@ -4576,7 +4576,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `EmailInput`, `DateInput` and the rest) get P85-T6's treatment, in all catalogs.
       Svelte done 2026-12-16: 37 components whose root is the input, select or textarea; components/visible-names-inputs.test.ts
       (a `<label for>` names each with no aria-label and no warning; an empty label renders none; bite-checked). The
-      composite inputs (groups, pickers) and the other catalogs follow.
+      nine fieldset groups 2026-12-17 (RadioGroup, CheckboxGroup and the seven rating and colour groups): a `<legend>` inside
+      or `aria-labelledby` names them, `label` optional, no empty aria-label; components/visible-names-groups.test.ts
+      (bite-checked). Still to do: the other composite inputs (pickers, comboboxes, `*InputDiv`) and the other catalogs.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.
       Precision done 2026-12-16: the 15 Light and 3 Dark DHCW colours that drifted (navy #1b365d painted #1a355c) are
@@ -4671,10 +4673,13 @@ P1, svelte-record-editor for healthcare forms:
 
 P2, ergonomics and the rest of P85:
 
-- [ ] P86-T7 Generated subpath exports (`./Button`, …) beside "."; rest props typed from `svelte/elements`
+- [x] P86-T7 Generated subpath exports (`./Button`, …) beside "."; rest props typed from `svelte/elements`
       (HTMLButtonAttributes and the like) instead of `[key: string]: unknown`; `class={["button", className]}` so no
       trailing space. Then P85-T11, T15, T16, T24 and T26, and `defaultValue="normal"` on the SvelteKit example's
       TextSizePicker.
+      Checked done 2026-12-16: `"./*"` exports each component (`@lilydesignsystem/svelte-headless/Button`); all 486
+      components type rest props from `svelte/elements` and pass `class={["…", className]}`; the example's TextSizePicker
+      has `defaultValue="medium"` (its sizes are small, medium and large). The follow-on tasks are tracked on their own.
 
 Reported 2026-12-15 from building schematron-rust.github.io (against 0.13.1):
 
