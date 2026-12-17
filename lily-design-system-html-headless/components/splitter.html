@@ -313,6 +313,14 @@ function attachSplitter(separator             , options                  = {})  
         if (dragging || event.button !== 0) return;
         event.preventDefault();
         separator.focus();
+        // Capture first: when the pointer has already gone, setPointerCapture throws, and a drag marked active before
+        // it would stay stuck with no end listeners. Abandon that drag; the next pointerdown starts afresh (Roadmaps
+        // tracker, Splitter in 0.19.0).
+        try {
+            separator.setPointerCapture?.(event.pointerId);
+        } catch {
+            return;
+        }
         dragging = {
             id: event.pointerId,
             moved: false,
@@ -320,7 +328,6 @@ function attachSplitter(separator             , options                  = {})  
             x: event.clientX,
             y: event.clientY,
         };
-        separator.setPointerCapture?.(event.pointerId);
         separator.addEventListener("pointermove", onPointermove);
         separator.addEventListener("pointerup", endDrag);
         separator.addEventListener("pointercancel", endDrag);

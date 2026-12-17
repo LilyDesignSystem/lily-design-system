@@ -2903,7 +2903,12 @@ export default function lily(Alpine) {
                     };
                     event.preventDefault();
                     separator.focus();
-                    separator.setPointerCapture?.(id);
+                    // The pointer may already be gone: abandon the drag rather than throw.
+                    try {
+                        separator.setPointerCapture?.(id);
+                    } catch {
+                        return;
+                    }
                     separator.addEventListener("pointermove", move);
                     for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
                         separator.addEventListener(type, stop);

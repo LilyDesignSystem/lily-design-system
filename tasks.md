@@ -4625,6 +4625,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       "npm publish", not only "stage publish"), and `svelte-color-picker` 0.2.0 too. `bin/smoke-packages` packs both and
       server-renders a `RecordEditor` with a draft and a `ColorPicker` in the Svelte consumer build (fails when the draft's
       value is not rendered). `Badge` `live` shipped as P85-T5; its stale "role=status" comments are corrected.
+- [x] P85-T32 Recover when pointer capture fails (Roadmaps component tracker, 2026-12-17): in 0.19.0 `attachSplitter` marked
+      a drag active before `setPointerCapture`, so a pointer already gone threw before the end listeners attached and the
+      drag stuck. Done 2026-12-17: capture first, and on failure abandon that drag; `shared/widget-keys.ts` (synced to
+      every catalog) and Alpine's own Splitter. `shared/splitter-drag.test.ts`: a throwing capture attaches no listener,
+      moves nothing, and the next drag works (fails with the old order).
 
 ## Phase 86 — Svelte review (2026-12-15)
 

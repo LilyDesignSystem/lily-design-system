@@ -240,3 +240,23 @@ describe("--splitter-position (the Roadmaps audit, 2026-12-16)", () => {
         expect(splitterPosition(40)).toBe("40%");
     });
 });
+
+test("when pointer capture throws, the drag is abandoned and the next drag still works", () => {
+    const { separator, onChange, onCommit } = setup();
+    const capture = vi.fn(() => {
+        throw new DOMException("No active pointer", "NotFoundError");
+    });
+    separator.setPointerCapture = capture;
+    const add = vi.spyOn(separator, "addEventListener");
+    expect(() => pointer(separator, "pointerdown", { pointerId: 1, clientX: 150 })).not.toThrow();
+    expect(capture).toHaveBeenCalledWith(1);
+    expect(add).not.toHaveBeenCalled();
+    pointer(separator, "pointermove", { pointerId: 1, clientX: 160 });
+    expect(onChange).not.toHaveBeenCalled();
+    separator.setPointerCapture = vi.fn();
+    pointer(separator, "pointerdown", { pointerId: 2, clientX: 150 });
+    pointer(separator, "pointermove", { pointerId: 2, clientX: 160 });
+    pointer(separator, "pointerup", { pointerId: 2 });
+    expect(onChange.mock.calls.map((c) => c[0])).toEqual([30]);
+    expect(onCommit).toHaveBeenCalledTimes(1);
+});
