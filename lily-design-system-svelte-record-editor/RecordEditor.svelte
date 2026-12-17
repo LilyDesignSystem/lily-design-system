@@ -54,8 +54,10 @@
         type RecordEditorDone,
         type RecordEditorInvalid,
         type RecordEditorErrorSummary,
+        type RecordEditorCounter,
         type RecordField,
     } from "./record-draft.js";
+    import { measureText } from "./text-length.js";
 
     let {
         draft,
@@ -71,6 +73,7 @@
         errorPrefix = undefined,
         actions = undefined,
         errorSummary = undefined,
+        counter = undefined,
         children = undefined,
         class: className = "",
         ...restProps
@@ -93,6 +96,12 @@
          * first field (the GOV.UK and NHS pattern; tasks.md P86-T6).
          */
         errorSummary?: Snippet<[RecordEditorErrorSummary<K>]>;
+        /**
+         * Draws the character count of each field with `characterCount` (a `CharacterCounter` given `count` and `max`),
+         * below the control in `record-editor-counter`, which the control's aria-describedby names. Required when a
+         * field has `characterCount`.
+         */
+        counter?: Snippet<[RecordEditorCounter<K>]>;
         children?: Snippet;
         class?: ClassValue;
     } & Omit<
@@ -110,6 +119,7 @@
         | "errorPrefix"
         | "actions"
         | "errorSummary"
+        | "counter"
         | "children"
         | "class"
     > = $props();
@@ -124,6 +134,11 @@
         if (undrawn)
             throw new Error(
                 `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no custom snippet draws it`,
+            );
+        const uncounted = draft.fields.find((field) => field.characterCount && !counter);
+        if (uncounted)
+            throw new Error(
+                `RecordEditor: field "${uncounted.key}" has characterCount and no counter snippet draws it`,
             );
         if (!actions && (confirmLabel === undefined || cancelLabel === undefined))
             throw new Error(
@@ -160,10 +175,20 @@
     const describedBy = (field: RecordField<K>) =>
         [
             field.hint ? `${idOf(field.key)}-hint` : "",
+            field.characterCount ? `${idOf(field.key)}-counter` : "",
             snap.errors[field.key] ? `${idOf(field.key)}-error` : "",
         ]
             .filter(Boolean)
             .join(" ") || undefined;
+    // A field's count against its max: with a max, measureText always gives max and remaining.
+    const counted = (
+        key: K,
+        id: string,
+        value: string,
+        max: number,
+        options: Omit<NonNullable<RecordField<K>["characterCount"]>, "max">,
+    ): RecordEditorCounter<K> =>
+        ({ key, id, ...measureText(value, max, options) }) as RecordEditorCounter<K>;
     const listed = (field: RecordField<K>, value: string) =>
         value === "" || (field.options ?? []).some((option) => option.value === value);
     const customField = (field: RecordField<K>): RecordEditorCustomField<K> => ({
@@ -289,6 +314,17 @@
                     >{errorPrefix}</span
                 >{" "}{/if}{error}
         </p>
+    {/snippet}
+    {#snippet count(field: RecordField<K>, id: string, value: string)}
+        {#if field.characterCount && counter}
+            {@const { max, ...options } = field.characterCount}
+            <div
+                class="record-editor-counter"
+                id={`${id}-counter`}
+            >
+                {@render counter(counted(field.key, id, value, max, options))}
+            </div>
+        {/if}
     {/snippet}
     {#snippet control(field: RecordField<K>, id: string, value: string, error: string | undefined)}
         {#if field.kind === "text"}
@@ -449,6 +485,7 @@
                         {:else}
                             {@render control(field, id, value, error)}
                         {/if}
+                        {@render count(field, id, value)}
                     {/if}
                 </div>
             {/if}

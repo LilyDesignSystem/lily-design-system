@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `characterCount: { max, unit?, trim? }` on a `text` or `paragraph` field and the `counter` snippet, which draws the count (`RecordEditorCounter`: `measureText`'s count, max, remaining and over, with the key and control id) below the control in `record-editor-counter`, named by the control's `aria-describedby`. Feed it to a `CharacterCounter`; pair it with `maxLength` and the same options for the error. A field with `characterCount` and no `counter`, `characterCount` on another kind, or a bad `max` throws (tasks.md P86-T6).
+
 ## 0.3.0 — 2026-12-17
 
 - **Added:** `errorSummary`, the consumer's error summary at the top of the form while there are errors, given each error's key, label, message and control id in field order, in a focusable `record-editor-error-summary`; with it, an invalid confirm and `reject()` focus the summary instead of the first field (the GOV.UK and NHS pattern). `fieldId(key)` returns a field's control id, and `oninvalid`'s result has `fieldIds`. Types `RecordEditorErrorSummary` and `RecordEditorErrorSummaryItem` (tasks.md P86-T6).

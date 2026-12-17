@@ -31,6 +31,7 @@ export type {
     RecordEditorDone,
     RecordEditorInvalid,
     RecordEditorErrorSummary,
+    RecordEditorCounter,
     RecordEditorErrorSummaryItem,
     RecordDraftOptions,
     RecordAttributeValue,

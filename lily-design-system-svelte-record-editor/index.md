@@ -152,6 +152,30 @@ An invalid confirmation returns `{ kind: "invalid", first, errors }` and focus i
 - **Attributes read at focus.** An attribute given as a function (`attributes: { max: localToday }`) is read when the
   control renders and again when it takes focus, so a form left open over midnight offers the new today.
 
+## Character counts
+
+A `text` or `paragraph` field with `characterCount: { max }` (and `unit` or `trim` if needed) shows its count through
+the `counter` snippet. Pass the measure to a `CharacterCounter`, with words from `characterCounterMessages(pack)`, and add
+`maxLength(max, message, options)` with the same options as its validator, so the count and the error agree. The counter
+only counts; it never stops typing.
+
+```svelte
+<RecordEditor
+  {draft}
+  label="Edit note"
+  confirmLabel="Save"
+  cancelLabel="Cancel"
+>
+  {#snippet counter({ count, max })}
+    <CharacterCounter
+      {count}
+      {max}
+      {...characterCounterMessages(pack)}
+    />
+  {/snippet}
+</RecordEditor>
+```
+
 ## Validators
 
 `maxLength(limit, message, options)` counts as `measureText` does (grapheme clusters by default; `unit` and `trim` as in `textLength`), the same count a `CharacterCounter` fed by `measureText` shows, so the counter and the error agree. `RecordEditorDialog` renders only while `open`.
@@ -178,6 +202,7 @@ validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 | `adjacent`                    | `Snippet<[RecordEditorCustomField<K>]>`  | no                         | —       | After each field's control: a Today button, a swatch.                                                                                                                                                                   |
 | `errorPrefix`                 | `string`                                 | no                         | —       | Before each error, in `record-editor-error-prefix`.                                                                                                                                                                     |
 | `actions`                     | `Snippet<[RecordEditorActions]>`         | no                         | —       | Replaces the buttons (`confirm(intent?)`, `cancel`, `busy`).                                                                                                                                                            |
+| `counter`                     | `Snippet<[RecordEditorCounter<K>]>`      | with `characterCount`      | —       | Draws a field's count (`count`, `max`, `remaining`, `over`) below its control, in `record-editor-counter`, named by the control's aria-describedby. Feed a `CharacterCounter`.                                          |
 | `errorSummary`                | `Snippet<[RecordEditorErrorSummary<K>]>` | no                         | —       | The consumer's summary at the top while there are errors (`errors`: key, label, message, id, in field order), in a focusable `record-editor-error-summary`. With it, an invalid confirm and `reject` focus the summary. |
 | `children`, `class`, rest     |                                          | no                         |         | After the fields; onto the `<form>`.                                                                                                                                                                                    |
 

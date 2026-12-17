@@ -428,3 +428,37 @@ describe("maxLength (the Roadmaps audit, 2026-12-16)", () => {
         expect(() => maxLength<"t">(-1, "Too long")).toThrow(RangeError);
     });
 });
+
+describe("characterCount (P86-T6)", () => {
+    test("a text or paragraph field may count; another kind throws", () => {
+        expect(() =>
+            createRecordDraft(
+                [
+                    { key: "a", kind: "text", label: "A", characterCount: { max: 3 } },
+                    {
+                        key: "b",
+                        kind: "paragraph",
+                        label: "B",
+                        characterCount: { max: 0, unit: "utf16" },
+                    },
+                ],
+                {},
+            ),
+        ).not.toThrow();
+        expect(() =>
+            createRecordDraft(
+                [{ key: "c", kind: "choice", label: "C", options: [], characterCount: { max: 3 } }],
+                {},
+            ),
+        ).toThrow('field "c" is choice; only text and paragraph fields count characters');
+    });
+
+    test("a bad max throws when the draft is made", () => {
+        expect(() =>
+            createRecordDraft(
+                [{ key: "a", kind: "text", label: "A", characterCount: { max: -1 } }],
+                {},
+            ),
+        ).toThrow(RangeError);
+    });
+});

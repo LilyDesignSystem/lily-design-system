@@ -16,7 +16,7 @@
 //   are not saved values and so are validated and sent (P85-T2).
 // - reject() shows a refused write's field errors without touching the draft, so a retry sends the current values.
 
-import { measureText, textLength, type TextLengthOptions } from "./text-length.js";
+import { measureText, textLength, type TextLength, type TextLengthOptions } from "./text-length.js";
 
 /** The closed set of field kinds. A field descriptor cannot name an arbitrary component. */
 export type RecordFieldKind =
@@ -95,6 +95,13 @@ export interface RecordField<K extends string> {
      * editor draws none of them and passes their ids, text and the error prefix to the drawer. Any other kind throws.
      */
     ownLabel?: boolean;
+    /**
+     * A `text` or `paragraph` field shows a character count against `max`, measured as `measureText` measures (grapheme
+     * clusters unless `unit` says otherwise), through the editor's `counter` snippet. It only counts: pair it with
+     * `maxLength(max, message, options)` with the same options for the error, so the count and the error agree. Any other
+     * kind, or a `max` that is not a whole number of 0 or more, throws.
+     */
+    characterCount?: { max: number } & TextLengthOptions;
 }
 
 export type RecordValues<K extends string> = Record<K, string>;
@@ -217,6 +224,13 @@ export function createRecordDraft<K extends string>(
             throw new Error(
                 `createRecordDraft: field "${field.key}" is ${field.kind}; only custom and list fields draw their own label`,
             );
+        if (field.characterCount) {
+            if (field.kind !== "text" && field.kind !== "paragraph")
+                throw new Error(
+                    `createRecordDraft: field "${field.key}" is ${field.kind}; only text and paragraph fields count characters`,
+                );
+            measureText("", field.characterCount.max); // A bad max throws now, not at the first keystroke.
+        }
         if (keys.has(field.key))
             throw new Error(`createRecordDraft: duplicate field key "${field.key}"`);
         keys.add(field.key);
@@ -423,6 +437,15 @@ export type RecordEditorInvalid<K extends string> = Extract<
      */
     fieldIds?: Partial<Record<K, string>>;
 };
+
+/** What the `counter` snippet receives for a field with `characterCount`: pass it to a `CharacterCounter`. */
+export interface RecordEditorCounter<K extends string> extends TextLength {
+    key: K;
+    /** The field's control id. */
+    id: string;
+    max: number;
+    remaining: number;
+}
 
 /** One error in the `errorSummary` snippet, in field order. */
 export interface RecordEditorErrorSummaryItem<K extends string> {
