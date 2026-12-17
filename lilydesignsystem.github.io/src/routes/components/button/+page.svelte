@@ -111,6 +111,7 @@
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html">Alert: a page error with a heading, Retry and a dismiss button</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html">Alert: a draft restored from an earlier visit</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html">Button: seven density levels and two target sizes</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Button: a secondary action in a narrow form keeps its width</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html">Button: Show more, only when the text is clipped</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Button: staff density, a 32px compact action beside a 40px standard one</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/unsaved-changes.html">Button: a bar of unsaved changes, saving, failure and retry</a></li>

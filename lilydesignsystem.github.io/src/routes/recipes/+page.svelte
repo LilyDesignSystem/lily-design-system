@@ -249,6 +249,50 @@
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="button-secondary-action-in-a-narrow-form">
+        <h2 id="button-secondary-action-in-a-narrow-form">Button: a secondary action in a narrow form keeps its width</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/date-input/">date-input</a>. Tags: form, narrow, secondary, full-width, welsh, theme-entries. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: a secondary action in a narrow form keeps its width markup"><code>&lt;!-- A form on a narrow screen (tasks.md P96-T10, from the Roadmaps tracker&#x27;s &quot;Secondary actions in narrow forms&quot;). Below
+     40rem the DHCW themes give a form button without data-variant the full width, which suits the submit button on a
+     phone. A secondary action beside a field, such as Today beside a date, opts out with data-variant=&quot;secondary&quot; and
+     stays beside the input; the label wraps. The submit button keeps the full width. With the split theme entries this
+     form needs tokens, controls and forms (a Record Editor form adds record-editor); browser-tests/theme-entries.browser.ts
+     checks the same form in a Record Editor control row at 320px in Welsh, in both DHCW themes. --&gt;
+&lt;form
+  class=&quot;form&quot;
+  lang=&quot;cy&quot;
+&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label
+      class=&quot;field-label&quot;
+      for=&quot;start-date&quot;
+      &gt;Dyddiad dechrau&#x27;r gwasanaeth digidol newydd ar gyfer cleifion&lt;/label
+    &gt;
+    &lt;input
+      class=&quot;date-input&quot;
+      id=&quot;start-date&quot;
+      type=&quot;date&quot;
+      name=&quot;start&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      data-variant=&quot;secondary&quot;
+    &gt;
+      Heddiw
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Cadw&#x27;r newidiadau
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="button-show-more-when-clipped">
         <h2 id="button-show-more-when-clipped">Button: Show more, only when the text is clipped</h2>
         <p>Uses <a href="/components/button/">button</a>. Tags: long text, clamp, truncation, disclosure, measure. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html">Source</a>.</p>

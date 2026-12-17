@@ -45,5 +45,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/date-input/",
   "markdown": "https://lilydesignsystem.com/components/date-input.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/date-input/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/date-input/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Button: a secondary action in a narrow form keeps its width",
+      "path": "recipes/button/secondary-action-in-a-narrow-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html"
+    }
+  ]
 }

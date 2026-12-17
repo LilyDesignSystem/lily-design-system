@@ -54,6 +54,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/field/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: a secondary action in a narrow form keeps its width",
+      "path": "recipes/button/secondary-action-in-a-narrow-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html"
+    },
+    {
       "title": "Field: browser autocomplete",
       "path": "recipes/field/autocomplete.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html"

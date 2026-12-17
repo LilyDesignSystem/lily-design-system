@@ -8,12 +8,30 @@
   "type": "module",
   "files": [
     "dist",
+    "entry-sizes.tsv",
     "index.md",
     "README.md",
     "CHANGELOG.md"
   ],
   "exports": {
+    "./*/tokens.css": "./dist/*/tokens.css",
+    "./*/foundations.css": "./dist/*/foundations.css",
+    "./*/controls.css": "./dist/*/controls.css",
+    "./*/forms.css": "./dist/*/forms.css",
+    "./*/typography.css": "./dist/*/typography.css",
+    "./*/layout.css": "./dist/*/layout.css",
+    "./*/lists.css": "./dist/*/lists.css",
+    "./*/navigation.css": "./dist/*/navigation.css",
+    "./*/menus.css": "./dist/*/menus.css",
+    "./*/alerts.css": "./dist/*/alerts.css",
+    "./*/dialogs.css": "./dist/*/dialogs.css",
+    "./*/tables.css": "./dist/*/tables.css",
+    "./*/content.css": "./dist/*/content.css",
+    "./*/helpers.css": "./dist/*/helpers.css",
+    "./*/record-editor.css": "./dist/*/record-editor.css",
     "./*.css": "./dist/*.css",
+    "./entries.json": "./dist/entries.json",
+    "./entry-sizes.tsv": "./entry-sizes.tsv",
     "./package.json": "./package.json"
   },
   "scripts": {

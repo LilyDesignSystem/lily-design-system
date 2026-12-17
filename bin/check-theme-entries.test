@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# bin/check-theme-entries.test — each fault bin/check-theme-entries must refuse, planted in scratch copies of the size
+# table, the package index, package.json and two themes (tasks.md P96-T3, P96-T10).
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+top="$(dirname "$here")"
+check="$here/check-theme-entries"
+pkg="$top/lily-design-system-themes"
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+
+fail() { echo "FAIL check-theme-entries.test: $1" >&2; exit 1; }
+passes() { "$check" "$@" > "$scratch/out" 2>&1 || { cat "$scratch/out" >&2; fail "refused a clean $*"; }; }
+refuses() {
+    local want="$1" why="$2"; shift 2
+    if "$check" "$@" > "$scratch/out" 2>&1; then fail "accepted $why"; fi
+    grep -qF -- "$want" "$scratch/out" || { cat "$scratch/out" >&2; fail "refused $why without saying: $want"; }
+}
+# Insert TEXT after the banner of SECTION in FILE (python3 -I, reading nothing but its arguments).
+plant() {
+    python3 -I - "$1" "$2" "$3" <<'PY'
+import sys
+path, section, text = sys.argv[1:]
+css = open(path, encoding="utf-8").read()
+at = css.index(" * " + section + "\n")
+at = css.index("*/", at) + 2
+open(path, "w", encoding="utf-8").write(css[:at] + "\n" + text + "\n" + css[at:])
+PY
+}
+
+passes
+
+# A stale or incomplete size table.
+awk -F'\t' 'BEGIN{OFS="\t"} $1=="light" && $2=="controls" {$3=$3+1} {print}' "$pkg/entry-sizes.tsv" > "$scratch/sizes.tsv"
+refuses "light controls is stale" "a byte count that changed" --sizes "$scratch/sizes.tsv"
+awk -F'\t' '!($1=="dark" && $2=="record-editor")' "$pkg/entry-sizes.tsv" > "$scratch/sizes.tsv"
+refuses "no row for dark record-editor" "a missing row" --sizes "$scratch/sizes.tsv"
+
+# The index's sizes block edited by hand: one figure in it changed.
+python3 -I - "$pkg/index.md" "$scratch/index.md" <<'PY'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+start = text.index("entry-sizes:begin")
+m = re.compile(r"\|\s+(\d+) \|").search(text, start)
+text = text[: m.start(1)] + str(int(m.group(1)) + 1) + text[m.end(1) :]
+open(sys.argv[2], "w", encoding="utf-8").write(text)
+PY
+refuses "differs from entry-sizes.tsv" "an edited sizes block" --readme "$scratch/index.md"
+
+# An entry the package does not export.
+python3 -I - "$pkg/package.json" "$scratch/package.json" <<'PY'
+import json, sys
+p = json.load(open(sys.argv[1], encoding="utf-8"))
+del p["exports"]["./*/record-editor.css"]
+json.dump(p, open(sys.argv[2], "w", encoding="utf-8"), indent=2)
+PY
+refuses "does not export ./{theme}/record-editor.css" "a missing export" --package "$scratch/package.json"
+
+themes="$scratch/themes"
+reset_themes() { rm -rf "$themes"; mkdir -p "$themes"; cp "$top/themes/light.css" "$top/themes/dark.css" "$themes/"; }
+
+# A section the split does not classify.
+reset_themes
+printf '\n/* ==========\n * A brand new section\n * ========== */\n:where(.card) { color: red; }\n' >> "$themes/light.css"
+refuses "theme section not classified for split entries: A brand new section" "an unclassified section" --themes "$themes"
+
+# A Record Editor rule that would land in controls.
+reset_themes
+plant "$themes/light.css" "Inputs" ':where(.button) :where(.record-editor-planted) { color: red; }'
+refuses "light/controls: holds a rule for .record-editor-planted" "a Record Editor rule in controls" --themes "$themes"
+
+# A token that only a later entry declares.
+reset_themes
+plant "$themes/light.css" "Inputs" ':where(.input) { color: var(--planted-colour); }'
+plant "$themes/light.css" "Cards, panels, surfaces" ':where(.card) { --planted-colour: red; }'
+refuses "light/controls: reads --planted-colour" "a token declared in a later entry" --themes "$themes"
+
+# Light and Dark whose structure differs.
+reset_themes
+plant "$themes/dark.css" "Buttons" ':where(.button) { letter-spacing: 0.1em; }'
+refuses "light and dark: the controls entry differs" "two schemes with different structure" --themes "$themes"
+
+echo "check-theme-entries.test: OK"

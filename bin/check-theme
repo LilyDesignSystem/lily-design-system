@@ -178,6 +178,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      for rule, comments aside; a colour that differs between them is a role
      in that block, never an edit to a component rule.
 
+ 33. A secondary action can opt out of a full-width form button (tasks.md
+     P96-T10; the Roadmaps tracker, "Secondary actions in narrow forms"). A
+     rule that gives a button or submit input in a form 100% width (DHCW below
+     40rem) exempts `:not([data-variant])`, so an action beside a field, such
+     as Today beside a date, keeps its width with data-variant="secondary".
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -1171,6 +1177,14 @@ def main() -> int:
                     errors.append(f"{base}: {token} is not 0s under {label} (rule 29)")
             if len(re.findall(r"transition-property\s*:\s*none", block)) < 2:
                 errors.append(f"{base}: a running dialog or disclosure fade is not cancelled under {label} (rule 29)")
+
+        # 33. a secondary action can leave a full-width form button (tasks.md P96-T10)
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+            selector = " ".join(re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S).split())
+            if not re.search(r"(?<![\w-])form\b", selector) or not re.search(r"\.(?:button|submit-input)\b", selector):
+                continue
+            if re.search(r"(?<![\w-])(?:width|inline-size)\s*:\s*100%", m.group(2)) and ":not([data-variant])" not in selector:
+                errors.append(f"{base}: `{selector[:80]}` makes every form button full width; exempt [data-variant] so a secondary action can opt out (rule 33)")
 
         # 26. a hover that skips :disabled skips [aria-disabled="true"] too
         for m in re.finditer(r"([^{};]*)\{", css):

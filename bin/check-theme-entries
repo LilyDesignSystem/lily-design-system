@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+// bin/check-theme-entries — the split theme entries are sound and their published sizes are current (tasks.md P96-T3,
+// P96-T10). In bin/test, like bin/check-package-sizes for the packages.
+//
+// lily-design-system-themes/entries.js cuts each theme in themes/ into entries (tokens, foundations, controls, forms,
+// typography, layout, lists, navigation, menus, alerts, dialogs, tables, content, helpers, record-editor). This fails
+// when:
+//
+//   1. an entry needs one that loads after it, or the first entry is not tokens;
+//   2. a theme has a section the split does not classify (a new shared section must be given an entry);
+//   3. a rule of the full theme is lost, changed or in two entries (a rule whose selector list names hooks of several
+//      entries is split at its commas, losing and adding no selector);
+//   4. an entry does not parse back into itself;
+//   5. an entry reads a custom property, with no fallback, that only a later entry declares;
+//   6. the tokens or controls entry holds a rule for the Record Editor, a data grid or another helper (a search field
+//      must not pull them in);
+//   7. light and dark, or DHCW Light and Dark, differ in any entry but tokens (one copy of the structure serves both);
+//   8. lily-design-system-themes/entry-sizes.tsv is stale: a row missing or extra, a byte count different, or a gzip
+//      size more than 1% off (zlib may differ a little between Node releases);
+//   9. the sizes block in lily-design-system-themes/index.md differs from the table;
+//  10. the package does not export every entry (./{theme}/{entry}.css), entries.json and the table.
+//
+// Fix 8 and 9 with bin/generate-theme-entries; never edit an entry, the table or the block by hand.
+//
+// Usage: bin/check-theme-entries [--themes DIR] [--sizes FILE] [--readme FILE] [--package FILE]   (the options are for
+//        bin/check-theme-entries.test)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const gen = require("./generate-theme-entries");
+
+const arg = (name, fallback) => {
+    const i = process.argv.indexOf(name);
+    return i > 0 ? path.resolve(process.argv[i + 1]) : fallback;
+};
+const themesDir = arg("--themes", path.join(gen.top, "themes"));
+const sizesFile = arg("--sizes", gen.TSV);
+const readmeFile = arg("--readme", gen.README);
+const packageFile = arg("--package", path.join(gen.PKG, "package.json"));
+const PAIRS = [
+    ["light", "dark"],
+    ["united-kingdom-national-health-service-wales-dhcw-design-system", "united-kingdom-national-health-service-wales-dhcw-design-system-dark"],
+];
+
+(async () => {
+    const lib = await gen.load();
+    const failures = [];
+
+    // 1. The order.
+    if (lib.ENTRY_NAMES[0] !== "tokens") failures.push("entries.js: the first entry is not tokens");
+    lib.ENTRIES.forEach((e, i) => {
+        for (const n of e.needs)
+            if (!lib.ENTRY_NAMES.slice(0, i).includes(n)) failures.push("entries.js: " + e.name + " needs " + n + ", which does not load before it");
+    });
+
+    // 2 to 6. Each theme's split.
+    const { slugs } = gen.readInputs();
+    const themes = fs
+        .readdirSync(themesDir)
+        .filter((f) => f.endsWith(".css"))
+        .sort()
+        .map((f) => ({ slug: f.slice(0, -4), css: fs.readFileSync(path.join(themesDir, f), "utf-8") }));
+    const split = new Map();
+    for (const { slug, css } of themes) {
+        try {
+            failures.push(...lib.checkSplit(css, slugs, slug));
+            split.set(slug, lib.splitTheme(css, slugs, slug).entries);
+        } catch (e) {
+            failures.push(slug + ": " + e.message);
+        }
+    }
+
+    // 7. One structure for both schemes.
+    const body = (text) => (text ?? "").replace(/^[\s\S]*?\*\/\n\/\* Split entry[^\n]*\n/, "");
+    for (const [a, b] of PAIRS) {
+        if (!split.has(a) || !split.has(b)) continue;
+        for (const name of lib.ENTRY_NAMES.filter((n) => n !== "tokens"))
+            if (body(split.get(a).get(name)) !== body(split.get(b).get(name)))
+                failures.push(a + " and " + b + ": the " + name + " entry differs, so a page offering both schemes would load two copies");
+    }
+
+    // 8. The size table.
+    if (failures.length === 0 || themesDir === path.join(gen.top, "themes")) {
+        const want = lib.sizeRows(themes.filter((t) => split.has(t.slug)), slugs, gen.gzipSize);
+        const lines = fs.existsSync(sizesFile) ? fs.readFileSync(sizesFile, "utf-8").trim().split("\n") : [];
+        const recorded = new Map(lines.slice(1).map((l) => l.split("\t")).map((r) => [r[0] + "/" + r[1], r]));
+        if (lines[0] !== lib.SIZE_COLUMNS.join("\t")) failures.push(path.basename(sizesFile) + ": the header is not " + lib.SIZE_COLUMNS.join(", "));
+        const near = (a, b) => Math.abs(Number(a) - b) <= Math.max(16, b * 0.01);
+        for (const r of want) {
+            const got = recorded.get(r[0] + "/" + r[1]);
+            if (!got) failures.push(path.basename(sizesFile) + ": no row for " + r[0] + " " + r[1] + "; run bin/generate-theme-entries");
+            else if (Number(got[2]) !== r[2] || !near(got[3], r[3]) || !near(got[4], r[4]))
+                failures.push(path.basename(sizesFile) + ": " + r[0] + " " + r[1] + " is stale (" + got.slice(2).join(" ") + ", now " + r.slice(2).join(" ") + "); run bin/generate-theme-entries");
+            recorded.delete(r[0] + "/" + r[1]);
+        }
+        for (const key of recorded.keys()) failures.push(path.basename(sizesFile) + ": " + key + " is not an entry of a theme; run bin/generate-theme-entries");
+
+        // 9. The block in index.md, from the recorded table.
+        const rows = lines.slice(1).map((l) => l.split("\t").map((c, i) => (i > 1 ? Number(c) : c)));
+        const readme = fs.readFileSync(readmeFile, "utf-8");
+        try {
+            if (gen.withReadmeBlock(readme, gen.readmeBlock(lib, rows)) !== readme)
+                failures.push(path.basename(readmeFile) + ": the entry sizes block differs from entry-sizes.tsv; run bin/generate-theme-entries");
+        } catch (e) {
+            failures.push(path.basename(readmeFile) + ": " + e.message);
+        }
+    }
+
+    // 10. The exports.
+    const pkg = JSON.parse(fs.readFileSync(packageFile, "utf-8"));
+    const exportsOf = pkg.exports ?? {};
+    for (const name of lib.ENTRY_NAMES)
+        if (exportsOf["./*/" + name + ".css"] !== "./dist/*/" + name + ".css")
+            failures.push("package.json: does not export ./{theme}/" + name + ".css from ./dist/*/" + name + ".css");
+    if (exportsOf["./entries.json"] !== "./dist/entries.json") failures.push("package.json: does not export ./entries.json");
+    if (exportsOf["./entry-sizes.tsv"] !== "./entry-sizes.tsv") failures.push("package.json: does not export ./entry-sizes.tsv");
+    if (!(pkg.files ?? []).includes("entry-sizes.tsv")) failures.push("package.json: files does not publish entry-sizes.tsv");
+
+    for (const f of failures) console.log("FAIL " + f);
+    console.log(
+        "check-theme-entries: " + themes.length + " themes, " + lib.ENTRY_NAMES.length + " entries each: " + (failures.length ? failures.length + " problem(s)" : "OK"),
+    );
+    process.exit(failures.length ? 1 : 0);
+})().catch((e) => {
+    console.error(e.stack);
+    process.exit(1);
+});
