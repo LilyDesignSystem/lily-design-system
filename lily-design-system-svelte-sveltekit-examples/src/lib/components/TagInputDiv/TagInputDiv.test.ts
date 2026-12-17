@@ -80,12 +80,31 @@ describe("TagInputDiv", () => {
         expect(notPrevented).toBe(false);
     });
 
-    test("with parse, the field clears only when every tag was accepted", async () => {
-        const onadd = vi.fn((tag: string) => tag !== "b");
+    test("with parse, Enter keeps only the rejected tags, so a retry adds none twice (P96-T64)", async () => {
+        const onadd = vi.fn((tag: string) => tag !== "b" && tag !== "d");
         const parse = (text: string) => text.split(",");
-        render(Subject, { props: { label: "T", value: "a,b", onadd, parse } });
+        render(Subject, { props: { label: "T", value: "a, b ,c,d", onadd, parse } });
         await fireEvent.keyDown(field("T"), { key: "Enter" });
-        expect(onadd).toHaveBeenCalledTimes(2);
-        expect(field("T").value).toBe("a,b");
+        expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["a", "b", "c", "d"]);
+        expect(field("T").value).toBe("b ,d");
+        onadd.mockClear();
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(onadd.mock.calls.map(([tag]) => tag)).toEqual(["b", "d"]);
+    });
+
+    test("with parse, Enter keeps the text as typed when every tag is rejected", async () => {
+        const onadd = vi.fn(() => false);
+        const parse = (text: string) => text.split(",");
+        render(Subject, { props: { label: "T", value: " a, b ", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(field("T").value).toBe(" a, b ");
+    });
+
+    test("a tag parse changed falls back to the rejected tags joined by a space", async () => {
+        const onadd = vi.fn((tag: string) => tag !== "B" && tag !== "C");
+        const parse = (text: string) => text.split(",").map((tag) => tag.toUpperCase());
+        render(Subject, { props: { label: "T", value: "a,b,c", onadd, parse } });
+        await fireEvent.keyDown(field("T"), { key: "Enter" });
+        expect(field("T").value).toBe("B C");
     });
 });

@@ -3,6 +3,10 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Changed:** `TagInputDiv` with `parse`: when `onadd` rejects some of several tags added at once, by Enter or by a paste, the field keeps only the rejected tags, each followed by the separator that followed it, at the caret for a paste. Enter used to keep the whole text, so a retry added the accepted tags twice, and a paste dropped the rejected ones (tasks.md P96-T64, the Roadmaps tracker). A text whose tags were all rejected is kept as it was.
+
 ## 0.22.0 — 2026-12-17
 
 - **Added:** `SwitchButton` `name`, `value` (default `"on"`) and `form`: with `name`, a hidden input inside the button sends `name=value` while the switch is on and nothing while it is off or disabled, as a checkbox does, and a form reset restores the first state. Examples no longer add their own hidden input (tasks.md P96-T45, a user report).

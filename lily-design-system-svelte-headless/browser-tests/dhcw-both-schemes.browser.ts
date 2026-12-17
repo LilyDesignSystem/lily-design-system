@@ -87,7 +87,10 @@ test.each([
     ["Dark then Light", [DARK, LIGHT]],
     ["Light then Dark", [LIGHT, DARK]],
 ])("%s: every role follows the selected scheme, switched both ways", (_, order) => {
-    const expected = { [LIGHT]: alone(LIGHT), [DARK]: alone(DARK) };
+    const expected: Record<string, Record<string, string>> = {
+        [LIGHT]: alone(LIGHT),
+        [DARK]: alone(DARK),
+    };
     load(...order);
     for (const slug of [LIGHT, DARK, LIGHT]) {
         document.documentElement.dataset.theme = slug;

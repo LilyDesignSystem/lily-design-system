@@ -12,7 +12,8 @@
     //   label — string, required. Accessible name for the group and the field, via aria-label.
     //   value — string, default "". Current input text; bindable with bind:value.
     //   onadd — (value: string) => void | boolean, optional. Callback fired when Enter is pressed with non-empty trimmed value.
-    //     Return false to reject it: the field keeps the text, so the person can correct it.
+    //     Return false to reject it: the field keeps the text, so the person can correct it. When several tags are added
+    //     at once (parse, by Enter or a paste), the field keeps only the rejected ones, so a retry adds no tag twice.
     //   disabled — boolean, default false. Whether the field is disabled.
     //   placeholder, name, required — set on the field.
     //   inputAttributes — HTMLInputAttributes, optional. More attributes for the field; keydown and paste stay ours.
@@ -52,7 +53,7 @@
 
     import type { HTMLInputAttributes, SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { tick, type Snippet } from "svelte";
 
     let {
         class: className = "",
@@ -76,7 +77,8 @@
         /**
          * Callback when a tag is submitted. Return `false` to reject it (a duplicate, too long, not allowed): the field then
          * keeps the text instead of clearing, so the draft survives the rejection (the Roadmaps tracker, tasks.md P96-T16).
-         * With `parse`, the field clears only when every tag was accepted.
+         * With `parse`, Enter or a paste of several tags leaves only the rejected ones in the field, each followed by the
+         * separator that followed it in the text, so a retry never adds an accepted tag twice (tasks.md P96-T64).
          */
         onadd?: (value: string) => void | boolean;
         /** Whether disabled. */
@@ -127,22 +129,56 @@
         return (parse ? parse(text) : [text]).map((tag) => tag.trim()).filter(Boolean);
     }
 
+    // Offers each tag to onadd; returns the text to keep: "" when all were accepted, the text itself when all were
+    // rejected, otherwise the rejected tags as they stood in it, each followed by the separator that followed it there
+    // (tasks.md P96-T64). A tag parse changed, so not found in the text, falls back to rejected tags joined by a space.
+    function add(text: string, tags: string[]): string {
+        const refused = tags.map((tag) => onadd?.(tag) === false);
+        if (!refused.includes(true)) return "";
+        if (!refused.includes(false)) return text;
+        const spans: [number, number][] = [];
+        let at = 0;
+        for (const tag of tags) {
+            const start = text.indexOf(tag, at);
+            if (start < 0) return tags.filter((_, i) => refused[i]).join(" ");
+            spans.push([start, start + tag.length]);
+            at = start + tag.length;
+        }
+        const kept = spans.filter((_, i) => refused[i]);
+        return kept
+            .map(([start, end], n) => {
+                // a rejected tag before the last keeps the separator up to the tag after it in the text
+                return text.slice(
+                    start,
+                    n < kept.length - 1 ? spans[spans.indexOf(kept[n]) + 1][0] : end,
+                );
+            })
+            .join("");
+    }
+
     function onkeydown(event: KeyboardEvent) {
         if (event.key !== "Enter" || event.isComposing) return;
         const tags = tagsIn(value);
         if (tags.length === 0) return;
         event.preventDefault();
-        let rejected = false;
-        for (const tag of tags) if (onadd?.(tag) === false) rejected = true;
-        if (!rejected) value = "";
+        value = add(value, tags);
     }
 
     function onpaste(event: ClipboardEvent) {
         if (!parse) return;
-        const tags = tagsIn(event.clipboardData?.getData("text/plain") ?? "");
+        const text = event.clipboardData?.getData("text/plain") ?? "";
+        const tags = tagsIn(text);
         if (tags.length < 2) return;
         event.preventDefault();
-        for (const tag of tags) onadd?.(tag);
+        const rest = add(text, tags);
+        if (!rest) return;
+        // The refused text goes where the paste would have, with the caret after it.
+        const field = event.currentTarget as HTMLInputElement;
+        const start = field.selectionStart ?? value.length;
+        const end = field.selectionEnd ?? start;
+        value = value.slice(0, start) + rest + value.slice(end);
+        const caret = start + rest.length;
+        tick().then(() => field.setSelectionRange(caret, caret));
     }
 </script>
 

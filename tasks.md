@@ -5056,3 +5056,16 @@ only when two applications write the same code.
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
       "inscription"; identifier labels in a local language (the NIR one) carry no `lang`.
+- [ ] P96-T64 (Svelte done 2026-12-17: Enter and a paste keep only the rejected tags, each with the separator that followed
+      it, a paste's at the caret; unit tests) Refused tags on paste (Roadmaps component tracker, 2026-12-17, against
+      0.22.0): with `parse`, a paste split into several tags ignored `onadd` returning `false`, so a rejected tag was lost,
+      and Enter kept the whole text, so a retry added the accepted tags twice. Left: the same in React, Vue, Angular,
+      Solid, Web Components, Blazor, Nunjucks and Alpine (with P96-T38's ports).
+- [ ] P96-T65 Combined theme bundle sizes (DHCW tracker, "Cost of adopting theme styles", 2026-12-17): an example that
+      bundles both DHCW `tokens` entries together, then one copy of `controls`, `forms` and `record-editor`, and
+      publishes the extra gzip bytes at each step; `entry-sizes.tsv` measures each file alone, and a combined build
+      merges and compresses shared rules together. Roadmaps' target: its workspace CSS 1,863 bytes smaller.
+- [ ] P96-T66 Joined choices with pressed buttons (Roadmaps component tracker, P1 "Joined choices", 2026-12-17): a
+      ButtonGroup of `aria-pressed` buttons beside the SegmentGroup radio, with the caller reporting wrapping; the
+      themes join the edges and keep selection and focus visible when labels stack; the two keyboard models (Tab
+      between toggle buttons, arrows within the radio group) stay distinct.
