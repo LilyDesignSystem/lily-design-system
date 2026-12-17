@@ -14,7 +14,8 @@
 //     instead of the native disabled, and a click (pointer, Enter, Space, implicit submission) does nothing.
 //   pressed — boolean | undefined, default undefined. Toggle button state; when provided, aria-pressed is rendered.
 //   label — string, optional. Accessible label override via aria-label.
-//   Clicks: listen with @click. There is no onclick prop, and :onclick on a server-rendered page is never attached.
+//   Clicks: listen with @click (a declared click event). There is no onclick prop, and :onclick on a server-rendered
+//   page is never attached.
 //   default slot. The button content.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
@@ -85,12 +86,10 @@ const props = withDefaults(
     },
 );
 
-// The consumer's @click falls through as attrs.onClick; it is called from here, so a refused click never reaches it.
-const attrs = useAttrs();
-const rest = computed(() => {
-    const { onClick: _onClick, ...others } = attrs;
-    return others;
-});
+// The consumer's @click is a declared event, emitted from here, so a refused click never reaches it (and vue-tsc
+// accepts @click on the component, which inheritAttrs: false would otherwise reject).
+const emit = defineEmits<{ click: [event: MouseEvent] }>();
+const rest = useAttrs();
 const refused = computed(() => props.disabled && props.disabledFocusable);
 
 // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
@@ -101,9 +100,7 @@ function click(event: MouseEvent) {
         event.stopPropagation();
         return;
     }
-    const handler = attrs.onClick as
-        ((event: MouseEvent) => void) | ((event: MouseEvent) => void)[] | undefined;
-    for (const fn of Array.isArray(handler) ? handler : handler ? [handler] : []) fn(event);
+    emit("click", event);
 }
 </script>
 

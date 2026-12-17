@@ -8,6 +8,7 @@ installs each under its own licence. A dependency is allowed when its licence is
 | --- | --- | --- | --- | --- | --- |
 | npm | `@angular/common` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/angular-calendar` to `@lilydesignsystem/angular-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `@angular/core` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/angular-calendar` to `@lilydesignsystem/angular-time-zone-picker` | framework peer, installed by the consumer |
+| npm | `@angular/forms` | MIT | 2026-12-17 | `@lilydesignsystem/angular-headless` | framework peer for LilyFormControl (tasks.md P96-T47), installed by the consumer |
 | npm | `@solidjs/web` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/solid-calendar` to `@lilydesignsystem/solid-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `alpinejs` | MIT | 2026-11-28 | 8 packages, from `@lilydesignsystem/alpine-calendar` to `@lilydesignsystem/alpine-org-editor` | framework peer, installed by the consumer |
 | npm | `nunjucks` | BSD-2-Clause | 2026-11-28 | `@lilydesignsystem/nunjucks-headless`, `@lilydesignsystem/nunjucks-headless-identifiers` | the template engine of the Nunjucks packages |

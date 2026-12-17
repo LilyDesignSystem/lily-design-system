@@ -28,17 +28,23 @@ A single item within a CheckList. Renders as an `<li>` containing a checkbox `<i
 Bound to the caller's state, sent with a form, with a description:
 
 ```tsx
-const [done, setDone] = useState(false);
+import { useState } from "react";
+import CheckListItem from "./CheckListItem";
 
-<CheckListItem
-  checked={done}
-  onChange={setDone}
-  name="roadmap"
-  value="rm-102"
-  description="Owned by the heart team"
->
-  Cardiac care
-</CheckListItem>;
+export function RoadmapItem() {
+  const [done, setDone] = useState(false);
+  return (
+    <CheckListItem
+      checked={done}
+      onChange={setDone}
+      name="roadmap"
+      value="rm-102"
+      description="Owned by the heart team"
+    >
+      Cardiac care
+    </CheckListItem>
+  );
+}
 ```
 
 ## Accessibility

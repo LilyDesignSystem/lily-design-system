@@ -1,6 +1,6 @@
 # CheckListItem
 
-A single item within a CheckList. Renders as an `<li>` containing a checkbox `<input>` and a `<label>` for the item text. `v-model:checked` keeps the caller's state in step (the Svelte `bind:checked`, tasks.md P96-T43), `name` and `value` go on the checkbox, and an optional `description` slot sits after the label and describes the checkbox.
+A single item within a CheckList. Renders as an `<li>` containing a checkbox `<input>` and a `<label>` for the item text. `v-model:checked` keeps the caller's state in step (tasks.md P96-T43), `name` and `value` go on the checkbox, and an optional `description` slot sits after the label and describes the checkbox.
 
 ## Props
 

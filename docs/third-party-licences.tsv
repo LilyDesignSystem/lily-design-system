@@ -1,6 +1,7 @@
 ecosystem	package	licence	verified	note
 npm	@angular/common	MIT	2026-11-28	framework peer, installed by the consumer
 npm	@angular/core	MIT	2026-11-28	framework peer, installed by the consumer
+npm	@angular/forms	MIT	2026-12-17	framework peer for LilyFormControl (tasks.md P96-T47), installed by the consumer
 npm	@solidjs/web	MIT	2026-11-28	framework peer, installed by the consumer
 npm	alpinejs	MIT	2026-11-28	framework peer, installed by the consumer
 npm	nunjucks	BSD-2-Clause	2026-11-28	the template engine of the Nunjucks packages

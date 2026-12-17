@@ -41,7 +41,7 @@ KINDS = [
     ("http-client", re.compile(r"\b(?:new\s+HttpClient|URLSession|HttpURLConnection|OkHttpClient)\b")),
 ]
 EXTENSIONS = {".ts", ".js", ".mjs", ".svelte", ".vue", ".tsx", ".jsx", ".razor", ".cs", ".njk", ".html", ".swift", ".kt"}
-SKIP_DIRS = {"node_modules", "dist", "build", "obj", "bin", "examples", "e2e", "tests", "test", "__tests__", ".svelte-kit",
+SKIP_DIRS = {"node_modules", "dist", "build", "obj", "bin", "examples", "e2e", "tests", "test", "__tests__", "browser-tests", ".svelte-kit",
              "androidTest", "storybook-static", ".storybook", "docs", "spec", "AGENTS", "Tests", "UITests"}
 SKIP_FILE = re.compile(r"(\.test\.|\.spec\.|\.stories\.|Tests?\.cs$|Tests?\.swift$|Test\.kt$|\.d\.ts$|vite\.config|vitest|playwright\.config|build\.js$)")
 COMMENT = re.compile(r"^\s*(//|\*|/\*|#|<!--)")
