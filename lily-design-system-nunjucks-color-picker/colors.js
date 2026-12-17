@@ -4,8 +4,11 @@
 // Colours are held as lowercase "#rrggbb" hex, or the keyword "transparent". Everything here is
 // plain data and arithmetic, with no DOM, so it is SSR-safe and testable on its own.
 
-/** The CSS named colours (CSS Color Module Level 4), lowercase, as "#rrggbb". The list began as the X11 colour names. */
-export const CSS_NAMED_COLORS                                   = Object.freeze({
+/**
+ * The CSS named colours (CSS Color Module Level 4), lowercase, as "#rrggbb". The list began as the X11 colour names.
+ * Marked pure so a bundle that imports only a hex helper such as `normalizeHex` leaves the table out.
+ */
+export const CSS_NAMED_COLORS                                   = /* @__PURE__ */ Object.freeze({
     aliceblue: "#f0f8ff",
     antiquewhite: "#faebd7",
     aqua: "#00ffff",

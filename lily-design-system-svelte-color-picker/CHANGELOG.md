@@ -5,6 +5,8 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+- **Fixed:** a bundle that imports only a hex helper such as `normalizeHex` no longer carries the CSS named-colour table or the component: `CSS_NAMED_COLORS` is marked pure and the package declares `"sideEffects": false`. In a test build the import drops from 5,499 to 475 bytes. `tree-shaking.test.ts` builds a consumer bundle and checks `rebeccapurple` is absent (tasks.md P85-T33).
+
 ## 0.2.0 — 2026-12-16
 
 - **Breaking:** the `labels` prop is renamed `messages`, and its type `Labels` → `Messages` (tasks.md P87-T5). The words a component shows are messages in ICU, FormatJS and Paraglide terms, and `labels` read as visible labels only. No alias: change `labels={…}` to `messages={…}`.

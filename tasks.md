@@ -4630,6 +4630,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       drag stuck. Done 2026-12-17: capture first, and on failure abandon that drag; `shared/widget-keys.ts` (synced to
       every catalog) and Alpine's own Splitter. `shared/splitter-drag.test.ts`: a throwing capture attaches no listener,
       moves nothing, and the next drag works (fails with the old order).
+- [x] P85-T33 Let bundles omit unused named colours (Roadmaps component tracker, 2026-12-17): importing only
+      `normalizeHex` from `svelte-color-picker` 0.2.0 kept the CSS colour table. Done 2026-12-17: `CSS_NAMED_COLORS` is
+      `/* @__PURE__ */ Object.freeze(...)` in `shared/colors.ts` (all seven colour-picker copies) and `svelte-color-picker`
+      declares `"sideEffects": false`; a test build drops from 5,499 to 475 bytes. `tree-shaking.test.ts` builds a consumer
+      bundle: no `rebeccapurple` and no component for `normalizeHex`, the table kept for `nameOfColor` (bite-checked
+      without each change).
 
 ## Phase 86 — Svelte review (2026-12-15)
 
