@@ -124,15 +124,5 @@
   "blazor prop password-input-or-text-input-div.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
   "blazor prop editable.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
   "angular prop wheel-picker.labelledBy": "Not yet ported: tasks.md P85-T24 (labelledBy names the inner listbox); Svelte first.",
-  "blazor prop wheel-picker.labelledBy": "Not yet ported: tasks.md P85-T24 (labelledBy names the inner listbox); Svelte first.",
-  "angular check-list-item": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "blazor check-list-item": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "react check-list-item": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "solid check-list-item": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "angular prop check-list-item.name": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "angular prop check-list-item.value": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "angular prop check-list-item.description": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "blazor prop check-list-item.name": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "blazor prop check-list-item.value": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17.",
-  "blazor prop check-list-item.description": "Not yet ported: tasks.md P96-T43 brings the Svelte CheckListItem (bindable checked, name, value, description; P96-T39) to the other catalogs; in progress 2026-12-17."
+  "blazor prop wheel-picker.labelledBy": "Not yet ported: tasks.md P85-T24 (labelledBy names the inner listbox); Svelte first."
 }
