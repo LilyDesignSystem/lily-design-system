@@ -5,14 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-<<<<<<< HEAD
 - **Fixed:** where `showModal` is missing, a modal `Dialog`, `AlertDialog`, `TimeoutDialog` or other `modalDialog` user now makes the page behind it inert itself: every element beside the path from `<body>` to an open modal gets `inert` and `aria-hidden="true"`. Each element's own values are recorded once and come back only after the last such modal closes, in whatever order the modals close, so a lower modal closed first no longer leaves the page in the wrong state (tasks.md P96-T22; the Roadmaps tracker, "Modal keyboard behaviour").
-
-||||||| 9b0971eb38
-=======
 - **Fixed:** `DropdownMenu` returns focus to its trigger itself when Escape or a chosen item closes the menu with focus inside it. In WebKit, which never focuses a clicked button, a pointer opening then Escape left focus on the closed menu. A browser test near a viewport edge, with and without CSS anchor positioning, in every engine (tasks.md P96-T26).
 - **Added:** browser tests and examples from the Roadmaps tracker (tasks.md P96-T23, P96-T26): the actions-and-focus example (Button, a link styled as an action and an unstyled disclosure; a pending action that keeps focus through a failed request and refuses a second activation), Collapsible's closed height before and after hydration under every theme in English and Welsh, and TextAreaInput shrinking back to one row after Backspace without `field-sizing`.
->>>>>>> worktree-agent-a78ef4e1037a7bdd8
 - **Added:** `WheelPicker` `labelledBy`, the id of a visible label, as `aria-labelledby` on the listbox; `label` is optional and an empty one renders no `aria-label`.
 - **Fixed:** `WheelPicker`'s missing-name warning counted an `aria-label` or `aria-labelledby` passed through to the root `<div>`, which does not name the listbox, so an unnamed listbox went unwarned. It now counts `label` and `labelledBy` only (tasks.md P85-T24).
 - **Changed:** `label` is optional on eight composites with several controls (`AddressInput`, `CalendarRangePicker`, `DateRange`, `DateTimeNowInput`, `PinInputDiv`, `QuantityInputDiv`, `TagInputDiv`, `TextInputWithSearch`): the consumer's `aria-labelledby` names the group, and an empty label renders no `aria-label` that would override it. `TagInputDiv`'s text field is named by `inputAttributes` (an `id` for a `<label for>`, or `aria-labelledby`). A group with no name is still warned about (tasks.md P85-T24).
