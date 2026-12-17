@@ -4921,6 +4921,6 @@ only when two applications write the same code.
       examples apps (React, Swift and Kotlin first).
 - [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17): `data-target-size="minimum"` (24px, WCAG 2.5.8) and
       `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`; `data-density` takes five values, densest to roomiest, `most`, `more`, `normal`, `less` and `least` (after CSS `prefers-contrast: more | less`); `touch` and `compact` stay as deprecated aliases until 1.0,
-      and the unreleased `comfortable` is renamed with no alias. Supersedes the naming question in P96-T32.
+      and the unreleased `comfortable` is renamed with no alias. `most` is for a stylus or mouse: exempt from the coarse-pointer 44px floor but never below 24px (WCAG 2.5.8, AA), documented as giving up AAA 2.5.5; the other four keep the 44px floor. Supersedes the naming question in P96-T32.
 - [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
