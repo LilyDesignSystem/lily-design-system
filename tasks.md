@@ -4209,7 +4209,10 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Splitter done 2026-12-15: Home, End and Enter were already in `shared/widget-keys.ts`; added a pointer drag
       (capture; pointerup, pointercancel and lost capture end it; listeners only while dragging), `step` on every
       component, and `onCommit` once per moving key press and once per drag. Alpine's own drag brought in line.
-      ClipboardCopyButton and TagInputDiv remain.
+      ClipboardCopyButton and TagInputDiv remain. Svelte ClipboardCopyButton done 2026-12-17: `copy` (the text at click
+      time; wins over `text`; a throw copies nothing and reaches `onerror`), `fallback` (an element whose text is selected,
+      a field focused, when the copy fails) and `duration`; the reset timer restarts on a second copy and is cleared on
+      unmount. Eight tests, four guards bite-checked. TagInputDiv and the other catalogs remain.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.

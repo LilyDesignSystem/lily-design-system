@@ -2,14 +2,19 @@
     // ClipboardCopyButton component
     //
     // A headless button that copies specified text to the system clipboard
-    // using the Clipboard API. It tracks a `copied` state that automatically
-    // resets after 2 seconds and exposes it via a `data-copied` attribute for
+    // using the Clipboard API. It tracks a `copied` state that
+    // resets after `duration` milliseconds (2 seconds by default) and exposes it via a `data-copied` attribute for
     // CSS-based feedback. Commonly used for copy-to-clipboard buttons on code
     // snippets, URLs, or shareable content.
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   text — string, required. The text to copy to the clipboard.
+    //   text — string, optional. The text to copy to the clipboard; required unless copy is given.
+    //   copy — () => string | Promise<string>, optional. Returns the text at click time (renew a session, then copy
+    //     the latest text); wins over text.
+    //   fallback — HTMLElement, optional. When the copy fails (no Clipboard API, permission refused, copy threw), its
+    //     text is selected so the person can copy it by hand (Ctrl+C or Cmd+C).
+    //   duration — number, default 2000. Milliseconds data-copied stays "true" after a copy.
     //   label — string, required. Accessible label for the copy button via aria-label.
     //   onsuccess — () => void, default undefined. Callback invoked after a successful copy.
     //   onerror — (error: unknown) => void, default undefined. Callback invoked if the copy fails.
@@ -40,7 +45,8 @@
     //
     // Claude rules:
     //   - Headless: no CSS, no styles — consumer provides all styling
-    //   - The copied state auto-resets after 2 seconds via setTimeout
+    //   - The copied state resets after `duration` ms; the timer is replaced by a new copy and cleared on unmount
+    //     (unused means free)
     //   - Consumer can use [data-copied="true"] CSS selector for feedback styling
     //
     // References:
@@ -52,15 +58,24 @@
 
     let {
         class: className = "",
-        text,
+        text = undefined,
+        copy = undefined,
+        fallback = undefined,
+        duration = 2000,
         label,
         onsuccess = undefined,
         onerror = undefined,
         children = undefined,
         ...restProps
     }: {
-        /** The text to copy to clipboard */
-        text: string;
+        /** The text to copy to the clipboard; required unless `copy` is given */
+        text?: string;
+        /** Returns the text to copy at click time, after any work it needs (wins over `text`) */
+        copy?: () => string | Promise<string>;
+        /** An element whose text is selected for a manual copy when the copy fails */
+        fallback?: HTMLElement | null;
+        /** Milliseconds `data-copied` stays "true" after a copy (default 2000) */
+        duration?: number;
         /** Accessible label for the copy button */
         label: string;
         /** Callback on successful copy */
@@ -71,7 +86,7 @@
         children?: Snippet;
     } & Omit<
         SvelteHTMLElements["button"],
-        "text" | "label" | "onsuccess" | "onerror" | "children"
+        "text" | "copy" | "fallback" | "duration" | "label" | "onsuccess" | "onerror" | "children"
     > = $props();
 
     $effect(() =>
@@ -84,17 +99,38 @@
     );
 
     let copied = $state(false);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    // A pending reset is the only thing this button keeps; it goes when the button does.
+    $effect(() => () => clearTimeout(timer));
+
+    // Select the fallback's text, so a copy the browser refused can be made by hand.
+    function selectFallback(element: HTMLElement) {
+        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+            element.focus();
+            element.select();
+            return;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+    }
 
     async function handleClick() {
+        clearTimeout(timer);
+        copied = false;
         try {
-            await navigator.clipboard.writeText(text);
+            const value = copy ? await copy() : (text ?? "");
+            await navigator.clipboard.writeText(value);
             copied = true;
             onsuccess?.();
-            // Reset after a delay
-            setTimeout(() => {
+            timer = setTimeout(() => {
                 copied = false;
-            }, 2000);
+            }, duration);
         } catch (err) {
+            if (fallback) selectFallback(fallback);
             onerror?.(err);
         }
     }

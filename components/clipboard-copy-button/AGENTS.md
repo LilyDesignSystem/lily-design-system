@@ -15,7 +15,7 @@
 
 - Renders a `<button type="button">` with `aria-label` for the copy action
 - Uses `navigator.clipboard.writeText` for async clipboard access
-- reactive state tracks `copied` status, which auto-resets to `false` after 2 seconds via `setTimeout`
+- reactive state tracks `copied` status, which resets to `false` after `duration` milliseconds (2 seconds by default)
 - The `data-copied` attribute reflects the copied state for CSS-based feedback
 - Optional `children` slot allows custom button content
 - Callbacks `onsuccess` and `onerror` let consumers respond to copy results
@@ -31,7 +31,10 @@
 
 ## Props
 
-- `text`: string (required) -- the text to copy to the clipboard
+- `text`: string (required unless `copy` is given) -- the text to copy to the clipboard
+- `copy`: () => string | Promise<string> (optional) -- returns the text at click time, after any work it needs, such as renewing a session for a link; wins over `text`. If it throws, nothing is copied and `onerror` gets the error
+- `fallback`: HTMLElement (optional) -- when the copy fails (no Clipboard API, permission refused, or `copy` threw), this element's text is selected (a field is also focused) so the person can copy it by hand; say so in your error message
+- `duration`: number (default: 2000) -- milliseconds `data-copied` stays `"true"` after a copy; a new copy restarts it, and unmounting clears it
 - `label`: string (required) -- accessible label for the copy button via `aria-label`
 - `onsuccess`: () => void (default: undefined) -- callback invoked after a successful copy
 - `onerror`: (error: unknown) => void (default: undefined) -- callback invoked if the copy fails

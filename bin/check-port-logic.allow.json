@@ -95,5 +95,11 @@
   "angular prop dialog.closeOnBackdrop": "Not yet ported: tasks.md P85-T16 adds closeOnBackdrop to the other catalogs; Svelte first.",
   "angular prop drawer.closeOnBackdrop": "Not yet ported: tasks.md P85-T16 adds closeOnBackdrop to the other catalogs; Svelte first.",
   "blazor prop dialog.closeOnBackdrop": "Not yet ported: tasks.md P85-T16 adds closeOnBackdrop to the other catalogs; Svelte first.",
-  "blazor prop drawer.closeOnBackdrop": "Not yet ported: tasks.md P85-T16 adds closeOnBackdrop to the other catalogs; Svelte first."
+  "blazor prop drawer.closeOnBackdrop": "Not yet ported: tasks.md P85-T16 adds closeOnBackdrop to the other catalogs; Svelte first.",
+  "angular prop clipboard-copy-button.copy": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "angular prop clipboard-copy-button.fallback": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "angular prop clipboard-copy-button.duration": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "blazor prop clipboard-copy-button.copy": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "blazor prop clipboard-copy-button.fallback": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "blazor prop clipboard-copy-button.duration": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first."
 }

@@ -92,7 +92,10 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>text</code>: string (required) -- the text to copy to the clipboard</li>
+      <li><code>text</code>: string (required unless <code>copy</code> is given) -- the text to copy to the clipboard</li>
+      <li><code>copy</code>: () =&gt; string | Promise&lt;string&gt; (optional) -- returns the text at click time, after any work it needs, such as renewing a session for a link; wins over <code>text</code>. If it throws, nothing is copied and <code>onerror</code> gets the error</li>
+      <li><code>fallback</code>: HTMLElement (optional) -- when the copy fails (no Clipboard API, permission refused, or <code>copy</code> threw), this element's text is selected (a field is also focused) so the person can copy it by hand; say so in your error message</li>
+      <li><code>duration</code>: number (default: 2000) -- milliseconds <code>data-copied</code> stays <code>"true"</code> after a copy; a new copy restarts it, and unmounting clears it</li>
       <li><code>label</code>: string (required) -- accessible label for the copy button via <code>aria-label</code></li>
       <li><code>onsuccess</code>: () =&gt; void (default: undefined) -- callback invoked after a successful copy</li>
       <li><code>onerror</code>: (error: unknown) =&gt; void (default: undefined) -- callback invoked if the copy fails</li>
