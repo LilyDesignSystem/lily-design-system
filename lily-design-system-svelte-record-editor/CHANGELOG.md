@@ -5,10 +5,10 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Changed:** each field carries Field's class hooks beside its own: `field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and `field-error-prefix record-editor-error-prefix`, so every reference theme's Field rules style a record-editor field (spacing included). With `adjacent`, the control and what sits beside it are wrapped in `record-editor-control-row`. A test checks that the Field rules of all 67 themes match (tasks.md P93-T3).
-
 ## 0.3.0 — 2026-12-17
 
+- **Added:** `errorSummary`, the consumer's error summary at the top of the form while there are errors, given each error's key, label, message and control id in field order, in a focusable `record-editor-error-summary`; with it, an invalid confirm and `reject()` focus the summary instead of the first field (the GOV.UK and NHS pattern). `fieldId(key)` returns a field's control id, and `oninvalid`'s result has `fieldIds`. Types `RecordEditorErrorSummary` and `RecordEditorErrorSummaryItem` (tasks.md P86-T6).
+- **Changed:** each field carries Field's class hooks beside its own: `field record-editor-field`, `field-label record-editor-label`, `field-description record-editor-hint`, `field-error record-editor-error` and `field-error-prefix record-editor-error-prefix`, so every reference theme's Field rules style a record-editor field (spacing included). With `adjacent`, the control and what sits beside it are wrapped in `record-editor-control-row`. A test checks that the Field rules of all 67 themes match (tasks.md P93-T3).
 - **Added:** the exports every public prop and callback needs: `resolveAttributes`, and the types `RecordEditorDone`, `RecordEditorInvalid`, `RecordDraftOptions` and `RecordAttributeValue`. The specification is now one document, [spec/record-editor](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/record-editor/index.md): v1, normative, which is what this package ships, and v1.1, staged; the package's `spec/index.md` points to it. New tests for the v1 rules that had none: Enter in a paragraph is a line break, and `closeIcon` (tasks.md P86-T5).
 
 ## 0.2.0 — 2026-12-16

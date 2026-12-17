@@ -53,6 +53,7 @@
         type RecordEditorCustomField,
         type RecordEditorDone,
         type RecordEditorInvalid,
+        type RecordEditorErrorSummary,
         type RecordField,
     } from "./record-draft.js";
 
@@ -69,6 +70,7 @@
         adjacent = undefined,
         errorPrefix = undefined,
         actions = undefined,
+        errorSummary = undefined,
         children = undefined,
         class: className = "",
         ...restProps
@@ -85,6 +87,12 @@
         adjacent?: Snippet<[RecordEditorCustomField<K>]>;
         errorPrefix?: string;
         actions?: Snippet<[RecordEditorActions]>;
+        /**
+         * The consumer's error summary, shown at the top of the form while there are errors, with each error's label,
+         * message and field id for its link. With it, an invalid confirmation and reject() focus the summary, not the
+         * first field (the GOV.UK and NHS pattern; tasks.md P86-T6).
+         */
+        errorSummary?: Snippet<[RecordEditorErrorSummary<K>]>;
         children?: Snippet;
         class?: ClassValue;
     } & Omit<
@@ -101,6 +109,7 @@
         | "adjacent"
         | "errorPrefix"
         | "actions"
+        | "errorSummary"
         | "children"
         | "class"
     > = $props();
@@ -136,6 +145,18 @@
     });
 
     const idOf = (key: string) => `${uid}-${key}`;
+    // The errors for the summary, in field order.
+    const summaryItems = $derived(
+        draft.fields
+            .filter((field) => snap.errors[field.key])
+            .map((field) => ({
+                key: field.key,
+                label: field.label,
+                message: snap.errors[field.key] as string,
+                id: idOf(field.key),
+            })),
+    );
+    let summary: HTMLElement | undefined = $state();
     const describedBy = (field: RecordField<K>) =>
         [
             field.hint ? `${idOf(field.key)}-hint` : "",
@@ -177,6 +198,18 @@
         form?.querySelector<HTMLElement>(`#${CSS.escape(idOf(key))}`)?.focus();
     }
 
+    /** The DOM id of a field's control (the first checkbox of a set), for a link from an error summary. */
+    export function fieldId(key: K): string {
+        return idOf(key);
+    }
+
+    // After errors appear: the summary when the consumer draws one, else the first invalid field.
+    async function focusErrors(first: K) {
+        if (!errorSummary) return focusField(first);
+        await tick();
+        summary?.focus();
+    }
+
     /** Moves focus to the first field that is not fixed, as after "Add and start another". */
     export function focusFirst() {
         const first = draft.fields.find((field) => field.kind !== "fixed");
@@ -186,7 +219,7 @@
     /** Shows a refused write's errors (draft.reject) and focuses the first; returns its key. */
     export function reject(errors: Partial<Record<K, string>>): K | undefined {
         const first = draft.reject(errors);
-        if (first !== undefined) void focusField(first);
+        if (first !== undefined) void focusErrors(first);
         return first;
     }
 
@@ -202,8 +235,11 @@
         }
         const result = draft.confirm({ badInput });
         if (result.kind === "invalid") {
-            void focusField(result.first);
-            oninvalid?.(intent === undefined ? result : { ...result, intent });
+            void focusErrors(result.first);
+            const fieldIds = Object.fromEntries(
+                Object.keys(result.errors).map((key) => [key, idOf(key)]),
+            ) as Partial<Record<K, string>>;
+            oninvalid?.({ ...result, fieldIds, ...(intent === undefined ? {} : { intent }) });
         } else {
             onconfirm?.(intent === undefined ? result : { ...result, intent });
         }
@@ -318,6 +354,15 @@
             {@render custom(customField(field))}
         {/if}
     {/snippet}
+    {#if errorSummary && summaryItems.length > 0}
+        <div
+            class="record-editor-error-summary"
+            tabindex="-1"
+            bind:this={summary}
+        >
+            {@render errorSummary({ errors: summaryItems })}
+        </div>
+    {/if}
     <div class="record-editor-fields">
         {#each draft.fields as field (field.key)}
             {@const id = idOf(field.key)}

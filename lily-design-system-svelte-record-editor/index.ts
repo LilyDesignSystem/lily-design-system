@@ -30,6 +30,8 @@ export type {
     RecordEditorActions,
     RecordEditorDone,
     RecordEditorInvalid,
+    RecordEditorErrorSummary,
+    RecordEditorErrorSummaryItem,
     RecordDraftOptions,
     RecordAttributeValue,
 } from "./record-draft.js";

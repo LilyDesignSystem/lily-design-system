@@ -31,7 +31,7 @@ Exports from `index.ts`: `RecordEditor` (also the default), `RecordEditorDialog`
 `resolveAttributes`, `RECORD_FIELD_KINDS`, `measureText` and `textLength`; and the types `RecordDraft`,
 `RecordDraftOptions`, `RecordDraftResult`, `RecordDraftSnapshot`, `RecordField`, `RecordFieldKind`, `RecordChoice`,
 `RecordAttributeValue`, `RecordValues`, `Validator`, `ValidationContext`, `ConfirmOptions`, `RecordEditorCustomField`,
-`RecordEditorActions`, `RecordEditorDone`, `RecordEditorInvalid`, `TextLength`, `TextLengthOptions` and `TextLengthUnit`.
+`RecordEditorActions`, `RecordEditorDone`, `RecordEditorInvalid`, `RecordEditorErrorSummary`, `RecordEditorErrorSummaryItem`, `TextLength`, `TextLengthOptions` and `TextLengthUnit`.
 Every type a public prop or callback uses is exported. Props and examples: the package's
 [index.md](../../lily-design-system-svelte-record-editor/index.md).
 
@@ -80,13 +80,17 @@ errors, intent }`. `intent` names a secondary action from the `actions` snippet 
 
 ### 2.5 The form (`RecordEditor`)
 
-13. **Focus.** An invalid confirmation moves focus to the first invalid control; each error is linked with
+13. **Focus.** An invalid confirmation moves focus to the consumer's `errorSummary` when there is one (P86-T6), else to the
+    first invalid control; each error is linked with
     `aria-describedby`, prefixed with the consumer's `errorPrefix`, and is not a live region, so it is read once. Valid
     input takes no focus: an inline editor leaves focus alone on mount.
 14. **Busy.** While `busy`, confirm, cancel, Escape and Close do nothing; buttons are `aria-disabled`, not `disabled`, so
     focus stays on them; `aria-busy` is set.
 15. **Snippets.** `custom` draws `list` and `custom` fields from a `RecordEditorCustomField` (ids, value, change, error);
     `adjacent` draws something beside a field's control; `actions` replaces the default buttons.
+    `errorSummary` draws the consumer's summary at the top of the form while there are errors, with each error's key,
+    label, message and control id in field order, inside a focusable `record-editor-error-summary`; `reject()` focuses it
+    too. `fieldId(key)` returns a field's control id, and `oninvalid`'s `fieldIds` maps each invalid field to it.
 16. **Markup.** A `<form class="record-editor">` with the consumer's class and rest attributes; a label, hint and error
     per field; native controls; Enter in a single-line field confirms, Enter in a paragraph is a line break.
     Each field carries Field's hooks beside its own (P93-T3): `field record-editor-field`, `field-label
@@ -128,9 +132,9 @@ acceptance list belongs to the application.
 
 Each item names its task; each is additive, so v1 code keeps working.
 
-1. **Healthcare forms (P86-T6).** `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`, for an
-   error summary's links; an `errorSummary` snippet focused on an invalid submit (a form-level issue with no field
-   focuses it too); a `record-editor-control-row` wrapper for `adjacent`; `.record-editor` rules in the 67 themes; a
+1. **Healthcare forms (P86-T6).** Already in v1: `fieldId`, `fieldIds`, the `errorSummary` snippet (rules 13 and 15) and
+   `record-editor-control-row` (rule 16). Left: a form-level issue with no field focusing the summary (with item 6);
+   `.record-editor` rules in the 67 themes; a
    three-part date with partial precision (P29-T1); `maxLength` with a character count; checked radios in
    `focusInitial()`; a focusable scrolling body. (Already in v1: `closeIcon`, and the dialog mounted only while open.)
 2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared

@@ -51,6 +51,7 @@ describe("exports (spec 2.1)", () => {
             kind: "invalid",
             first: "title",
             errors: {},
+            fieldIds: {},
         };
         const value: RecordAttributeValue = true;
         expect([options.baseline, done.intent, invalid.first, value]).toEqual([

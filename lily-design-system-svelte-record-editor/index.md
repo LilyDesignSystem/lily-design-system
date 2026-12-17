@@ -165,23 +165,24 @@ validator is `(value, { key, changed, opened, draft }) => message | undefined`.
 
 ### RecordEditor
 
-| Prop                          | Type                                    | Required                   | Default | Purpose                                                      |
-| ----------------------------- | --------------------------------------- | -------------------------- | ------- | ------------------------------------------------------------ |
-| `draft`                       | `RecordDraft<K>`                        | yes                        | —       | From `createRecordDraft`, made when the editor opens.        |
-| `label`                       | `string`                                | yes                        | —       | Accessible name of the form.                                 |
-| `confirmLabel`, `cancelLabel` | `string`                                | without `actions`          | —       | The two buttons' text.                                       |
-| `busy`                        | `boolean`                               | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy. |
-| `onconfirm`                   | `(result) => void`                      | no                         | —       | After a valid confirmation.                                  |
-| `oninvalid`                   | `(result) => void`                      | no                         | —       | After an invalid one.                                        |
-| `oncancel`                    | `() => void`                            | no                         | —       | After Cancel; the draft is back to its opening values.       |
-| `custom`                      | `Snippet<[RecordEditorCustomField<K>]>` | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.  |
-| `adjacent`                    | `Snippet<[RecordEditorCustomField<K>]>` | no                         | —       | After each field's control: a Today button, a swatch.        |
-| `errorPrefix`                 | `string`                                | no                         | —       | Before each error, in `record-editor-error-prefix`.          |
-| `actions`                     | `Snippet<[RecordEditorActions]>`        | no                         | —       | Replaces the buttons (`confirm(intent?)`, `cancel`, `busy`). |
-| `children`, `class`, rest     |                                         | no                         |         | After the fields; onto the `<form>`.                         |
+| Prop                          | Type                                     | Required                   | Default | Purpose                                                                                                                                                                                                                 |
+| ----------------------------- | ---------------------------------------- | -------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`                       | `RecordDraft<K>`                         | yes                        | —       | From `createRecordDraft`, made when the editor opens.                                                                                                                                                                   |
+| `label`                       | `string`                                 | yes                        | —       | Accessible name of the form.                                                                                                                                                                                            |
+| `confirmLabel`, `cancelLabel` | `string`                                 | without `actions`          | —       | The two buttons' text.                                                                                                                                                                                                  |
+| `busy`                        | `boolean`                                | no                         | `false` | Ignore confirm and cancel; buttons aria-disabled; aria-busy.                                                                                                                                                            |
+| `onconfirm`                   | `(result) => void`                       | no                         | —       | After a valid confirmation.                                                                                                                                                                                             |
+| `oninvalid`                   | `(result) => void`                       | no                         | —       | After an invalid one; `result.fieldIds` has each invalid field's control id.                                                                                                                                            |
+| `oncancel`                    | `() => void`                             | no                         | —       | After Cancel; the draft is back to its opening values.                                                                                                                                                                  |
+| `custom`                      | `Snippet<[RecordEditorCustomField<K>]>`  | for `list`/`custom` fields | —       | Draws a consumer control; put `id` and `describedBy` on it.                                                                                                                                                             |
+| `adjacent`                    | `Snippet<[RecordEditorCustomField<K>]>`  | no                         | —       | After each field's control: a Today button, a swatch.                                                                                                                                                                   |
+| `errorPrefix`                 | `string`                                 | no                         | —       | Before each error, in `record-editor-error-prefix`.                                                                                                                                                                     |
+| `actions`                     | `Snippet<[RecordEditorActions]>`         | no                         | —       | Replaces the buttons (`confirm(intent?)`, `cancel`, `busy`).                                                                                                                                                            |
+| `errorSummary`                | `Snippet<[RecordEditorErrorSummary<K>]>` | no                         | —       | The consumer's summary at the top while there are errors (`errors`: key, label, message, id, in field order), in a focusable `record-editor-error-summary`. With it, an invalid confirm and `reject` focus the summary. |
+| `children`, `class`, rest     |                                          | no                         |         | After the fields; onto the `<form>`.                                                                                                                                                                                    |
 
-Instance methods: `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this),
-`reject(errors)` (a refused write: `draft.reject`, then focus on the first error).
+Instance methods: `fieldId(key)` (the id of a field's control, for a link `href="#" + id`), `focusField(key)`, `focusFirst()` (after "Add and start another": `draft.reset(…)`, then this),
+`reject(errors)` (a refused write: `draft.reject`, then focus on the error summary, or else the first error).
 
 ### RecordEditorDialog
 

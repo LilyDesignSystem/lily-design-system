@@ -417,7 +417,28 @@ export type RecordEditorInvalid<K extends string> = Extract<
     { kind: "invalid" }
 > & {
     intent?: string;
+    /**
+     * The DOM id of each invalid field's control, for an error summary's links (`href="#" + id`). The Svelte editor
+     * always sets it; the other ports follow (tasks.md P86-T6).
+     */
+    fieldIds?: Partial<Record<K, string>>;
 };
+
+/** One error in the `errorSummary` snippet, in field order. */
+export interface RecordEditorErrorSummaryItem<K extends string> {
+    key: K;
+    /** The field's visible label. */
+    label: string;
+    /** The error message (the consumer's own words). */
+    message: string;
+    /** The id of the field's control: link to it with `href="#" + id`. */
+    id: string;
+}
+
+/** What the `errorSummary` snippet receives. */
+export interface RecordEditorErrorSummary<K extends string> {
+    errors: readonly RecordEditorErrorSummaryItem<K>[];
+}
 
 /** A field's attributes with any function read now, for the control. */
 export function resolveAttributes(
