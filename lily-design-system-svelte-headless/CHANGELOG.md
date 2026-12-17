@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `TagInputDiv` `inputAttributes`, more attributes for the inner field (`id`, `autocomplete`, `maxlength`, `aria-describedby`), and `parse`, which splits text into tags: Enter adds each tag it returns, and a paste that splits into several adds them all instead of inserting the text (tasks.md P85-T9).
 - **Added:** `ClipboardCopyButton` `copy`, a callback that returns the text at click time (renew a session, then copy the latest link), `fallback`, an element whose text is selected for a manual copy when the copy fails, and `duration`, how long `data-copied` stays true (2000 ms by default). **Fixed:** a second copy restarts the reset instead of being cut short by the first, and unmounting clears the pending timer (tasks.md P85-T9).
 - **Added:** `Dialog` and `Drawer` `closeOnBackdrop`, off by default: a click on the backdrop of the modal closes it and focus returns to the opener, as with Escape. The press must start outside the box as well, so a text selection dragged out of the dialog does not close it, and `Dialog`'s `dismissible={false}` wins. `backdropDismiss` in `components/Dialog/modal`; its listeners are on the dialog only. Browser test in every engine (tasks.md P85-T16).
 - **Fixed:** `Splitter` no longer sticks in a drag when `setPointerCapture` throws because the pointer has already gone: the drag is abandoned and the next one works (tasks.md P85-T32).

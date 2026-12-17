@@ -99,6 +99,8 @@
       <li><code>placeholder</code>: string (optional) -- the field's placeholder</li>
       <li><code>name</code>: string (optional) -- the field's name</li>
       <li><code>required</code>: boolean (default: <code>false</code>) -- whether the field is required</li>
+      <li><code>inputAttributes</code>: HTML input attributes (optional) -- more attributes for the inner field, such as <code>id</code>, <code>autocomplete</code>, <code>maxlength</code>, <code>inputmode</code> or <code>aria-describedby</code>; its keydown and paste handlers stay the component's (Svelte, tasks.md P85-T9; other catalogs to follow)</li>
+      <li><code>parse</code>: <code>(text: string) =&gt; string[]</code> (optional) -- splits text into tags, such as on commas and line breaks; each item is trimmed and blanks are dropped. With it, Enter adds every tag in the field, and a paste that splits into more than one tag adds them all instead of inserting the text (a paste of one stays a paste). Without it, nothing is split (Svelte, tasks.md P85-T9)</li>
       <li><code>children</code>: slot (optional) -- the tags so far, rendered before the field</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the root <code>&lt;div&gt;</code></li>
     </ul>

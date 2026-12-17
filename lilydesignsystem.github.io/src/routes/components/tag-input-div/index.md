@@ -25,6 +25,8 @@ This component is commonly used alongside TagGroup to build tag management inter
 - `placeholder`: string (optional) -- the field's placeholder
 - `name`: string (optional) -- the field's name
 - `required`: boolean (default: `false`) -- whether the field is required
+- `inputAttributes`: HTML input attributes (optional) -- more attributes for the inner field, such as `id`, `autocomplete`, `maxlength`, `inputmode` or `aria-describedby`; its keydown and paste handlers stay the component's (Svelte, tasks.md P85-T9; other catalogs to follow)
+- `parse`: `(text: string) => string[]` (optional) -- splits text into tags, such as on commas and line breaks; each item is trimmed and blanks are dropped. With it, Enter adds every tag in the field, and a paste that splits into more than one tag adds them all instead of inserting the text (a paste of one stays a paste). Without it, nothing is split (Svelte, tasks.md P85-T9)
 - `children`: slot (optional) -- the tags so far, rendered before the field
 - `...restProps`: unknown -- additional attributes spread onto the root `<div>`
 

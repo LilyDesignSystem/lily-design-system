@@ -101,5 +101,9 @@
   "angular prop clipboard-copy-button.duration": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
   "blazor prop clipboard-copy-button.copy": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
   "blazor prop clipboard-copy-button.fallback": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
-  "blazor prop clipboard-copy-button.duration": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first."
+  "blazor prop clipboard-copy-button.duration": "Not yet ported: tasks.md P85-T9 adds copy, fallback and duration to the other catalogs; Svelte first.",
+  "angular prop tag-input-div.inputAttributes": "Not yet ported: tasks.md P85-T9 adds inputAttributes and parse to the other catalogs; Svelte first.",
+  "angular prop tag-input-div.parse": "Not yet ported: tasks.md P85-T9 adds inputAttributes and parse to the other catalogs; Svelte first.",
+  "blazor prop tag-input-div.inputAttributes": "Not yet ported: tasks.md P85-T9 adds inputAttributes and parse to the other catalogs; Svelte first.",
+  "blazor prop tag-input-div.parse": "Not yet ported: tasks.md P85-T9 adds inputAttributes and parse to the other catalogs; Svelte first."
 }
