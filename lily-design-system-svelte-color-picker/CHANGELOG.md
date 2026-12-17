@@ -5,6 +5,8 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-17
+
 - **Fixed:** a bundle that imports only a hex helper such as `normalizeHex` no longer carries the CSS named-colour table or the component: `CSS_NAMED_COLORS` is marked pure and the package declares `"sideEffects": false`. In a test build the import drops from 5,499 to 475 bytes. `tree-shaking.test.ts` builds a consumer bundle and checks `rebeccapurple` is absent (tasks.md P85-T33).
 
 ## 0.2.0 — 2026-12-16
