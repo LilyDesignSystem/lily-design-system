@@ -84,6 +84,7 @@ tags: [form, required]
 | [skeleton/loading-list](skeleton/loading-list.html)                               | A loading list: placeholders, one status message, then cards or an empty state                         |
 | [table/narrow-cards](table/narrow-cards.html)                                     | A table row on a wide screen and its card on a narrow one                                              |
 | [collection-list/independent-actions](collection-list/independent-actions.html)   | A single-link card beside an item whose actions keep their own targets                                 |
+| [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html) | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space          |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

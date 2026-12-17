@@ -2104,6 +2104,53 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="screen-reader-span-speech-separators">
+        <h2 id="screen-reader-span-speech-separators">Screen reader span: speech separators</h2>
+        <p>Uses <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: accessibility, screen-reader, internationalization, link, heading. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/screen-reader-span/speech-separators.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Screen reader span: speech separators markup"><code>&lt;!-- Keep a separator between visible text and visually hidden text that a screen reader reads with it. Orca, reading the text
+     Chromium exposes, joined a link to its hidden new-tab hint (&quot;Riverside Health app(opens in a new tab)&quot;) and a caption
+     to the heading after it. A plain space, inside the hidden span or before it, is collapsible: layout drops it at the
+     edge of the clipped box, and the exposed text loses it too. A no-break space (&amp;nbsp;) is not collapsible, so it stays.
+     Put it first inside the hint, and last inside the caption&#x27;s hidden separator. The words, the punctuation and their
+     order are the application&#x27;s, per language. Here the caption is the first span in each heading; the consumer&#x27;s CSS may
+     show it as a block above the title. In Welsh, a title that has no Welsh version keeps lang=&quot;en&quot; inside the heading.
+     Checked by e2e/speech-separators.spec.ts in the SvelteKit examples app (/speech-separators). --&gt;
+&lt;section lang=&quot;en&quot;&gt;
+  &lt;h2&gt;
+    &lt;span&gt;Medicines &amp;amp; Diagnostics&lt;span class=&quot;screen-reader-span&quot;&gt;:&amp;nbsp;&lt;/span&gt;&lt;/span
+    &gt;Product B roadmap
+  &lt;/h2&gt;
+  &lt;p&gt;
+    Also from Riverside Health:
+    &lt;a
+      href=&quot;https://example.org/riverside-health-app&quot;
+      target=&quot;_blank&quot;
+      rel=&quot;noopener noreferrer&quot;
+      &gt;Riverside Health app&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;(opens in a new tab)&lt;/span&gt;&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/section&gt;
+&lt;section lang=&quot;cy&quot;&gt;
+  &lt;h2&gt;
+    &lt;span&gt;Gwasanaethau Digidol Cyhoeddus&lt;span class=&quot;screen-reader-span&quot;&gt;:&amp;nbsp;&lt;/span&gt;&lt;/span
+    &gt;&lt;span lang=&quot;en&quot;&gt;Product A roadmap&lt;/span&gt;
+  &lt;/h2&gt;
+  &lt;p&gt;
+    Hefyd gan Iechyd Glan yr Afon:
+    &lt;a
+      href=&quot;https://example.org/riverside-health-app&quot;
+      target=&quot;_blank&quot;
+      rel=&quot;noopener noreferrer&quot;
+      &gt;Ap Iechyd Glan yr Afon&lt;span class=&quot;screen-reader-span&quot;
+        &gt;&amp;nbsp;(yn agor mewn tab newydd)&lt;/span
+      &gt;&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="sidebar-app-shell">
         <h2 id="sidebar-app-shell">Sidebar: an app shell with navigation, a drawer and complementary content</h2>
         <p>Uses <a href="/components/sidebar/">sidebar</a>, <a href="/components/skip-link/">skip-link</a>, <a href="/components/header/">header</a>, <a href="/components/navigation-menu/">navigation-menu</a>, <a href="/components/drawer/">drawer</a>, <a href="/components/footer/">footer</a>, <a href="/components/button/">button</a>. Tags: layout, navigation, drawer, landmarks, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Source</a>.</p>

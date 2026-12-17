@@ -4902,7 +4902,7 @@ only when two applications write the same code.
 - [x] P96-T26 (done 2026-12-17: closed-height SSR and browser tests in 74 themes, TextAreaInput shrinks without field-sizing, popup placement at a viewport edge in three engines; the tooltip width defect moves to P96-T24) Collapsible with a predictable closed height (a block flex summary sized to its content, English and Welsh),
       TextAreaInput that shrinks again without CSS `field-sizing`, and menu and tooltip placement without CSS anchor
       positioning near a viewport edge, in three engines.
-- [ ] P96-T27 Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
+- [x] P96-T27 (done 2026-12-17: docs/patterns/css-layers, self-hosted-fonts and speech-separators, `recipes/screen-reader-span/speech-separators.html`, `/speech-separators` in the SvelteKit examples) Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
       `lily` sit, mapping JSON tokens to local variables), self-hosted Roboto with `font-display: swap` and no preload in
       shared components, and a speech example that keeps separators around visually hidden text.
 - [ ] P96-T28 Port FlexStack and Grid's `inlineStyle` (P96-T2) to React, Vue, Solid, Angular (also `data-gap`, `data-align`,
@@ -4927,3 +4927,8 @@ only when two applications write the same code.
 - [ ] P96-T36 Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
       compositions in the other examples apps; the new SvelteKit specs in Firefox and WebKit; RecordTable without CSS shows
       both views (render one); shared surface, divider and placeholder styles as a theme section.
+- [ ] P96-T37 Correct the P93-T5 ScreenReaderSpan advice: a plain space before (or inside) the hidden span is lost from the
+      text Chromium exposes to Orca; only a no-break space survives (measured 2026-12-17). Update
+      components/screen-reader-span/AGENTS.md, the summary-card pattern in AGENTS/components.md and the pages P93-T5
+      touched, in every catalog, with a test of the exposed text, not only the accessible name; the separator example in
+      the other examples apps.

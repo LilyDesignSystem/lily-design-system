@@ -35,6 +35,7 @@ const routes = [
     "/motion-recipes",
     "/time-wheels",
     "/search-clear",
+    "/speech-separators",
     "/searchable-checklist",
     "/people-picker",
     "/page-header-and-sticky-footer",
