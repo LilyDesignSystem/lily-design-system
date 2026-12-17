@@ -108,6 +108,7 @@
       <a href="/en-001/cookie-policy/" lang="en">Cookie policy</a>
       <a href="/en-001/privacy-policy/" lang="en">Privacy policy</a>
       <a href="/en-001/terms-of-use/" lang="en">Terms of use</a>
+      <a href="/en-us/licenses/" lang="en">Licenses</a>
       <a href="/en-001/site-map/" lang="en">Site map</a>
     </nav>
   </div>

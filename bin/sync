@@ -104,6 +104,14 @@ same(top / "phi-attributes.tsv", top / "lily-design-system-web-components-headle
 same(top / "docs/best-practices/index.md", top / "lilydesignsystem.github.io/src/lib/content/best-practices.md")
 same(top / "docs/accessibility-recipes/index.md", top / "lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md")
 same(top / "locales/en-gb/migrating/dhcw-design-system/index.md", top / "lilydesignsystem.github.io/src/lib/content/migrating-dhcw-design-system.md")
+same(top / "LICENSE.md", top / "lilydesignsystem.github.io/src/lib/content/LICENSE.md")
+licenses = top / "lilydesignsystem.github.io/src/lib/content/licenses"
+for d in sorted(p for p in (top / "LICENSES").iterdir() if (p / "index.md").is_file()):
+    same(d / "index.md", licenses / f"{d.name}.md")
+if licenses.is_dir():
+    for f in licenses.glob("*.md"):
+        if not (top / "LICENSES" / f.stem / "index.md").is_file():
+            problems.append(f"not in LICENSES/: {f.relative_to(top)}")
 for name in NAMES:
     file = vendored / f"{name}.js"
     text = file.read_text(encoding="utf-8") if file.is_file() else ""
@@ -174,6 +182,14 @@ cp "$top/docs/best-practices/index.md" "$top/lilydesignsystem.github.io/src/lib/
 cp "$top/docs/accessibility-recipes/index.md" "$top/lilydesignsystem.github.io/src/lib/content/accessibility-recipes.md"
 # And /en-gb/migrating/dhcw-design-system/, the DHCW class map (2026-12-14).
 cp "$top/locales/en-gb/migrating/dhcw-design-system/index.md" "$top/lilydesignsystem.github.io/src/lib/content/migrating-dhcw-design-system.md"
+# And /en-us/licenses/, the license summary and the full text of each license (2026-12-17).
+cp "$top/LICENSE.md" "$top/lilydesignsystem.github.io/src/lib/content/LICENSE.md"
+rm -rf "$top/lilydesignsystem.github.io/src/lib/content/licenses"
+mkdir -p "$top/lilydesignsystem.github.io/src/lib/content/licenses"
+for dir in "$top"/LICENSES/*/; do
+    id="$(basename "$dir")"
+    cp "$dir/index.md" "$top/lilydesignsystem.github.io/src/lib/content/licenses/$id.md"
+done
 
 # Preserve the docs site's standalone component documentation without allowing
 # its per-route hand-off copies to drift from the canonical component docs.
