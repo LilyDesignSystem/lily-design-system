@@ -5006,3 +5006,5 @@ only when two applications write the same code.
       `open` takes effect one render late (an Escape straight after opening reaches the element behind) and has no
       `returnFocus`; TagInputDiv has no `inputAttributes`; TextAreaInput has no `autoResize`. Also
       `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
+- [ ] P96-T54 Shadow DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing
+      behind it inert (found 2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
