@@ -145,3 +145,93 @@ describe("DropdownMenu", () => {
         expect(subject.textContent).toBe("Ada Lovelace, blood pressure 3 Nov");
     });
 });
+
+describe("closing puts focus back on the trigger (tasks.md P96-T35)", () => {
+    test("Escape on an item focuses the trigger", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(
+            <Subject
+                label="Options"
+                open
+            >
+                {menuItems}
+            </Subject>,
+        );
+        screen.getAllByRole("menuitem")[1].focus();
+        await user.keyboard("{Escape}");
+        expect(document.activeElement).toBe(screen.getByRole("button", { name: "Options" }));
+    });
+
+    test("Escape on the menu itself focuses the trigger", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(
+            <Subject
+                label="Options"
+                open
+            >
+                {menuItems}
+            </Subject>,
+        );
+        screen.getByRole("menu").focus();
+        await user.keyboard("{Escape}");
+        expect(document.activeElement).toBe(screen.getByRole("button", { name: "Options" }));
+    });
+
+    test("a chosen item focuses the trigger, by Enter or by a click", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { rerender } = render(
+            <Subject
+                label="Options"
+                open
+            >
+                {menuItems}
+            </Subject>,
+        );
+        screen.getAllByRole("menuitem")[0].focus();
+        await user.keyboard("{Enter}");
+        const trigger = screen.getByRole("button", { name: "Options" });
+        expect(document.activeElement).toBe(trigger);
+        rerender(
+            <Subject
+                label="Options"
+                open={false}
+            >
+                {menuItems}
+            </Subject>,
+        );
+        rerender(
+            <Subject
+                label="Options"
+                open
+            >
+                {menuItems}
+            </Subject>,
+        );
+        await user.click(screen.getAllByRole("menuitem")[2]);
+        expect(document.activeElement).toBe(trigger);
+    });
+
+    test("focus an item's action moved elsewhere stays there", async () => {
+        const user: UserEvent = userEvent.setup();
+        const elsewhere = document.createElement("button");
+        document.body.append(elsewhere);
+        render(
+            <Subject
+                label="Options"
+                open
+            >
+                <div
+                    role="menuitem"
+                    tabIndex={-1}
+                    onClick={() => elsewhere.focus()}
+                >
+                    Rename
+                </div>
+            </Subject>,
+        );
+        screen.getByRole("menuitem").focus();
+        await user.keyboard("{Enter}");
+        expect(document.activeElement).toBe(elsewhere);
+        elsewhere.remove();
+    });
+});
