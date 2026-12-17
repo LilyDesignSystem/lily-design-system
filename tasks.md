@@ -5056,11 +5056,11 @@ only when two applications write the same code.
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
       "inscription"; identifier labels in a local language (the NIR one) carry no `lang`.
-- [ ] P96-T64 (Svelte done 2026-12-17: Enter and a paste keep only the rejected tags, each with the separator that followed
+- [x] P96-T64 (Svelte done 2026-12-17: Enter and a paste keep only the rejected tags, each with the separator that followed
       it, a paste's at the caret; unit tests) Refused tags on paste (Roadmaps component tracker, 2026-12-17, against
       0.22.0): with `parse`, a paste split into several tags ignored `onadd` returning `false`, so a rejected tag was lost,
-      and Enter kept the whole text, so a retry added the accepted tags twice. Left: the same in React, Vue, Angular,
-      Solid, Web Components, Blazor, Nunjucks and Alpine (with P96-T38's ports).
+      and Enter kept the whole text, so a retry added the accepted tags twice. Left: only Svelte has `parse` and the
+      paste handling, so the other catalogs take this behaviour when P85-T9 ports `parse` to them.
 - [x] P96-T65 (done 2026-12-17: `lily-design-system-themes/combined-sizes.tsv` and its table in the package index, from `combinedRows` in `entries.js`, checked by `bin/check-theme-entries`; the bundle of both DHCW tokens, controls, forms and record-editor is 16,713 gzip bytes, against 24,202 as separate files) Combined theme bundle sizes (DHCW tracker, "Cost of adopting theme styles", 2026-12-17): an example that
       bundles both DHCW `tokens` entries together, then one copy of `controls`, `forms` and `record-editor`, and
       publishes the extra gzip bytes at each step; `entry-sizes.tsv` measures each file alone, and a combined build
