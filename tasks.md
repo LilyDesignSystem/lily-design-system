@@ -4962,3 +4962,7 @@ only when two applications write the same code.
       React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
       Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
       `slide-out-drawer` fallbacks.
+- [ ] P96-T44 Parity and follow-ups for P96-T40: the three user-chosen text-size steps (`tiny`, `tinier`, `tiniest`) and the
+      never-the-default rule in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor; drafts of the three step
+      names in the 63 other label packs (then remove them from `AWAITING_DRAFTS`); reconcile staff density's 0.875rem
+      `small` text (P96-T6), set by the author, with the rule that the author never sets text below 1rem.
