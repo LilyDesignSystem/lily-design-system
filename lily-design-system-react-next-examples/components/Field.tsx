@@ -22,6 +22,7 @@
 //     aria-describedby, merged with yours, and aria-invalid="true" while an error is shown, in the browser
 //     (shared/field-control.ts, tasks.md P96-T46). For server-rendered HTML that has them before any script runs, also
 //     pass aria-describedby={f.describedBy} aria-invalid={f.invalid || undefined}.
+//   ref — React ref, optional. Receives the outer <div>; Field keeps its own ref to it as well.
 //   ...restProps — additional HTML attributes spread onto the outer <div>.
 //
 // Syntax:
@@ -62,7 +63,7 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import React, { useEffect, useId, useRef } from "react";
+import React, { useEffect, useId, useImperativeHandle, useRef } from "react";
 import { attachFieldLink, newFieldLinkMemory, type FieldLinkMemory } from "./field-control";
 
 /** What Field hands a function child: the id the label points at, the description and error ids, and the error state. */
@@ -86,6 +87,8 @@ export interface FieldProps {
     errorPrefix?: string;
     /** ID of the input to link the label to. */
     inputId?: string;
+    /** A ref to the wrapper <div>, shared with the ref Field keeps for linking the control. */
+    ref?: React.Ref<HTMLDivElement>;
     /** Form control, or a function that receives the field's ids and builds it. */
     children: React.ReactNode | ((field: FieldControlProps) => React.ReactNode);
     [key: string]: unknown;
@@ -100,6 +103,7 @@ export default function Field({
     required = false,
     inputId = undefined,
     children,
+    ref = undefined,
     ...restProps
 }: FieldProps) {
     const generatedId = `field-${useId()}`;
@@ -114,6 +118,8 @@ export default function Field({
     // Link the description and the error to the control the label points at (tasks.md P96-T46).
     const root = useRef<HTMLDivElement>(null);
     const memory = useRef<FieldLinkMemory>(newFieldLinkMemory());
+    // The consumer's ref gets the wrapper too; spread with restProps it would replace Field's own and leave it null.
+    useImperativeHandle(ref, () => root.current!, []);
     useEffect(
         () => attachFieldLink(root.current!, { id: fieldId, describedBy, invalid }, memory.current),
         [fieldId, describedBy, invalid],

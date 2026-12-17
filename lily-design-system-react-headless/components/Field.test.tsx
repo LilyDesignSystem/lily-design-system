@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 
@@ -213,5 +214,43 @@ describe("Field render-prop children and errorPrefix (tasks.md P96-T53, as in th
         );
         expect(container.querySelector(".field-error-prefix")).toBeNull();
         expect(container.querySelector(".field-error")?.textContent).toBe("Enter an email address");
+    });
+});
+
+// A ref the consumer passes (React 19 ref as a prop) used to replace Field's own through ...restProps, so its effect read
+// a null root and threw ("Cannot read properties of null (reading 'ownerDocument')"), and Next showed its error page.
+// That is what failed the React examples' axe check on /people-picker (CI run 50130863824).
+describe("Field with a consumer ref", () => {
+    test("hands the wrapper to the consumer's ref and still links the control", () => {
+        const ref = createRef<HTMLDivElement>();
+        const { container } = render(
+            <Subject
+                ref={ref}
+                label="Name"
+                description="Full name"
+                inputId="name"
+            >
+                <input id="name" />
+            </Subject>,
+        );
+        expect(ref.current).toBe(container.querySelector(".field"));
+        expect(container.querySelector("#name")!.getAttribute("aria-describedby")).toBe(
+            "name-desc",
+        );
+    });
+
+    test("calls a callback ref with the wrapper", () => {
+        let got: HTMLDivElement | null = null;
+        const { container } = render(
+            <Subject
+                ref={(node: HTMLDivElement | null) => {
+                    got = node;
+                }}
+                label="Name"
+            >
+                <input />
+            </Subject>,
+        );
+        expect(got).toBe(container.querySelector(".field"));
     });
 });
