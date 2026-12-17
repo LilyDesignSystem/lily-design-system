@@ -6,4 +6,12 @@ declare module "vitest" {
     }
 }
 
+// The custom commands vitest.browser.config.ts registers.
+declare module "vitest/browser" {
+    interface BrowserCommands {
+        mouseDown: () => Promise<void>;
+        mouseUp: () => Promise<void>;
+    }
+}
+
 export {};

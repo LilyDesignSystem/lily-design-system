@@ -66,3 +66,10 @@ None known.
 - HTML headless: lily-design-system-html-headless/components/navigation-menu.html
 - WAI-ARIA Navigation Landmark: https://www.w3.org/TR/wai-aria-1.2/#navigation
 - WAI-ARIA Landmarks: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
+
+## Styles
+
+- Current link (tasks.md P96-T24): a link with `aria-current` is bold in every reference theme. Inside a header's
+  navigation the NHS Wales DHCW themes colour the links with `--lily-link` at rest and `--lily-link-visited` once visited, so
+  an inverse header's `--lily-header-link-color` colours them in every state, and the current page takes
+  `--lily-header-color` with its 4px bar.

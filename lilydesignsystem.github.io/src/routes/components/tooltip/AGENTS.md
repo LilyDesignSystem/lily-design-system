@@ -76,3 +76,8 @@
 - HTML headless: lily-design-system-html-headless/components/tooltip.html
 - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
+
+## Styles
+
+- Width (2026-12-17, tasks.md P96-T24): an anchored tooltip is `box-sizing: border-box` in every reference theme, so its
+  `max-width: calc(100vw - 1rem)` counts its padding and border and a long label stays whole inside a 320px viewport.

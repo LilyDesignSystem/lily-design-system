@@ -137,9 +137,9 @@ The scale has ten steps, exported as `TEXT_SIZE_STEPS` (Svelte and React so far)
   `defaultValue` that is user-chosen throws a `RangeError` when the picker is built, on the server as in the browser.
 - **Names from the consumer.** `textSizeLabels(pack)` gives `tiny`, `tinier` and `tiniest` in English; the other 63 packs await
   drafts (`AWAITING_DRAFTS` in `shared/label-pack.ts`), so an app in another language passes its own `sizeLabels` for them.
-- **The themes map the steps** as percentages of the browser's size, so browser zoom still enlarges everything. The user-chosen
-  three are not mapped yet (`bin/check-theme` rule 13 covers the seven); until a theme maps them, choosing one leaves the text at the
-  browser's size. Clinical values keep a `0.75rem` floor (themes, separate task).
+- **The themes map the steps** as percentages of the browser's size, so browser zoom still enlarges everything, all ten of them
+  since 2026-12-17 (`bin/check-theme` rule 13). Each step also sets `--lily-text-scale`, and clinical values keep a floor of 0.75 of
+  the browser's size at every step (`bin/check-theme` rule 30; [responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40)).
 
 ## Acceptance criteria
 
@@ -151,7 +151,8 @@ The scale has ten steps, exported as `TEXT_SIZE_STEPS` (Svelte and React so far)
       decorative (`aria-hidden`), and the accessible name is the consumer's `label`.
 - [x] The user-chosen steps `tiny`, `tinier` and `tiniest` are kept per person and never the default (Svelte and React tests, P96-T40).
 - [ ] The same in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor (P96-T40 parity).
-- [ ] Every theme maps `tiny`, `tinier` and `tiniest`, with the clinical-value floor.
+- [x] Every theme maps `tiny`, `tinier` and `tiniest`, with the clinical-value floor (2026-12-17; `bin/check-theme` rules 13 and 30;
+      `browser-tests/clinical-value-floor-themed.browser.ts` in Svelte).
 - [ ] Verified in a real browser in Chromium, Firefox and WebKit for every framework (today: unit tests per package, and the
       example apps' own e2e where they use this picker).
 

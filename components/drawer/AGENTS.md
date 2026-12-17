@@ -79,3 +79,9 @@ None known.
 - CSS class: .drawer in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/drawer.html
 - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+
+## Styles
+
+- Edge (tasks.md P96-T24): every reference theme draws the edge that faces the page, `border-inline-start`, 2px in
+  `--lily-border-strong`, so the panel stands out from its dimmed `::backdrop` at 3:1 in a dark theme too, where the surface
+  and the backdrop are both dark.

@@ -387,6 +387,58 @@
 
 @layer lily {
     /* ==========================================================================
+     * Colour scheme roles (tasks.md P96-T5)
+     * --------------------------------------------------------------------------
+     * NHS Wales DHCW Light and Dark share one structure. After their token
+     * layers and this block the two stylesheets are the same rule for rule
+     * (bin/check-theme rule 31), so a button, a card, a tag or a menu has the
+     * same spacing, icon positions and geometry in both. A colour scheme is
+     * its token layers plus these roles, which switch a foreground with its
+     * fill, border, shadow and focus together. Change a colour here or in the
+     * token layers, never in a component rule below.
+     * ====================================================================== */
+    :where(:root) {
+        /* Success as text and as a tick: DHCW's notification success green. */
+        --lily-success-text: var(--color-success);
+        /* A statistic's value: the navy primary. */
+        --lily-statistic-color: var(--color-primary);
+        /* A details summary: NHS Blue, DHCW's details link colour. */
+        --lily-details-summary-color: var(--color-secondary);
+        /* Tags: DHCW's exact {fill, ink} pairs, tint fill and dark ink. */
+        /* #FFFFFF / #212B32 — 14.4:1 */
+        --lily-tag-white-fill: oklch(100% 0 0);
+        --lily-tag-white-ink: oklch(28% 0.019 239);
+        /* #DBE0E3 / #354550 — 7.5:1 */
+        --lily-tag-grey-fill: oklch(90% 0.007 234);
+        --lily-tag-grey-ink: oklch(38% 0.028 238);
+        /* #CCE5D8 / #004C23 — 7.7:1 */
+        --lily-tag-green-fill: oklch(90% 0.032 163);
+        --lily-tag-green-ink: oklch(36% 0.096 152);
+        /* #CCEDEB / #00524D — 7.3:1 */
+        --lily-tag-aqua-green-fill: oklch(92% 0.035 192);
+        --lily-tag-aqua-green-ink: oklch(40% 0.069 188);
+        /* #D1D7DF / #132641 — 10.5:1 */
+        --lily-tag-blue-fill: oklch(88% 0.013 256);
+        --lily-tag-blue-ink: oklch(27% 0.057 257);
+        /* #D6CCE3 / #240050 — 11.4:1 */
+        --lily-tag-purple-fill: oklch(86% 0.033 305);
+        --lily-tag-purple-ink: oklch(23% 0.126 294);
+        /* #EFD3E3 / #57133A — 9.7:1 */
+        --lily-tag-pink-fill: oklch(89% 0.037 343);
+        --lily-tag-pink-ink: oklch(32% 0.107 350);
+        /* #F7D4D1 / #6B140E — 8.8:1 */
+        --lily-tag-red-fill: oklch(90% 0.04 24);
+        --lily-tag-red-ink: oklch(35% 0.122 29);
+        /* #FFDC8E / #4D3708 — 8.5:1 */
+        --lily-tag-orange-fill: oklch(91% 0.104 86);
+        --lily-tag-orange-ink: oklch(35% 0.067 81);
+        /* #FFF59D / #4D4712 — 8.5:1 */
+        --lily-tag-yellow-fill: oklch(96% 0.109 103);
+        --lily-tag-yellow-ink: oklch(39% 0.071 103);
+    }
+    /* End of colour scheme roles. */
+
+    /* ==========================================================================
      * Tokens & primitives
      * --------------------------------------------------------------------------
      * Lily exposes a small, stable set of derived tokens (the `--lily-*`
@@ -1302,7 +1354,11 @@
        Focus is the yellow block above. */
     :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a) {
         padding-block: var(--lily-space-sm, 0.5rem);
+        color: var(--lily-link);
         text-decoration: none;
+    }
+    :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a):visited {
+        color: var(--lily-link-visited);
     }
     @media (hover: hover) {
         :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a):hover {
@@ -1311,7 +1367,7 @@
         }
     }
     :where(.header, .grail-layout-top-header) :where(.navigation-menu-list > li > a[aria-current="page"]) {
-        color: var(--lily-text);
+        color: var(--lily-header-color, var(--lily-text));
         box-shadow: inset 0 -4px 0 0 var(--lily-link);
     }
 
@@ -1498,11 +1554,11 @@
        generic baseline above intentionally kept that. */
     :where(.check-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.do-list-item)::marker {
         content: "✓ ";
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.dont-list-item)::marker {
         content: "✗ ";
@@ -1585,7 +1641,7 @@
 
     /* --- Validation list — pass / fail / pending status colours ------------ */
     :where(.validation-list-item[data-status="passed"]) {
-        color: var(--color-success);
+        color: var(--lily-success-text);
     }
     :where(.validation-list-item[data-status="failed"]) {
         color: var(--lily-error-text);
@@ -2868,70 +2924,57 @@
         border: var(--border) solid oklch(31% 0.07 257);
     }
 
-    /* The ten named tones. Each line is DHCW's exact {fill, border, text}
-       triplet; border and text share a value throughout, which is what
-       gives the family its consistent read. Contrast noted per tone. */
-
-    /* #FFFFFF / #212B32 — 14.4:1 */
+    /* The ten named tones. Each reads its {fill, ink} pair from the colour scheme roles at the top of the theme; the ink
+       is the border and the text, which is what gives the family its consistent read. */
     :where(.tag[data-tone="white"]) {
-        background-color: oklch(100% 0 0);
-        border-color: oklch(28% 0.019 239);
-        color: oklch(28% 0.019 239);
+        background-color: var(--lily-tag-white-fill);
+        border-color: var(--lily-tag-white-ink);
+        color: var(--lily-tag-white-ink);
     }
-    /* #DBE0E3 / #354550 — 7.5:1 */
     :where(.tag[data-tone="grey"]) {
-        background-color: oklch(90% 0.007 234);
-        border-color: oklch(38% 0.028 238);
-        color: oklch(38% 0.028 238);
+        background-color: var(--lily-tag-grey-fill);
+        border-color: var(--lily-tag-grey-ink);
+        color: var(--lily-tag-grey-ink);
     }
-    /* #CCE5D8 / #004C23 — 7.7:1 */
     :where(.tag[data-tone="green"]) {
-        background-color: oklch(90% 0.032 163);
-        border-color: oklch(36% 0.096 152);
-        color: oklch(36% 0.096 152);
+        background-color: var(--lily-tag-green-fill);
+        border-color: var(--lily-tag-green-ink);
+        color: var(--lily-tag-green-ink);
     }
-    /* #CCEDEB / #00524D — 7.3:1. The surviving trace of the NHS Aqua Green
-       this theme used to build its whole accent story on. */
     :where(.tag[data-tone="aqua-green"]) {
-        background-color: oklch(92% 0.035 192);
-        border-color: oklch(40% 0.069 188);
-        color: oklch(40% 0.069 188);
+        background-color: var(--lily-tag-aqua-green-fill);
+        border-color: var(--lily-tag-aqua-green-ink);
+        color: var(--lily-tag-aqua-green-ink);
     }
-    /* #D1D7DF / #132641 — 10.5:1 */
     :where(.tag[data-tone="blue"]) {
-        background-color: oklch(88% 0.013 256);
-        border-color: oklch(27% 0.057 257);
-        color: oklch(27% 0.057 257);
+        background-color: var(--lily-tag-blue-fill);
+        border-color: var(--lily-tag-blue-ink);
+        color: var(--lily-tag-blue-ink);
     }
-    /* #D6CCE3 / #240050 — 11.4:1 */
     :where(.tag[data-tone="purple"]) {
-        background-color: oklch(86% 0.033 305);
-        border-color: oklch(23% 0.126 294);
-        color: oklch(23% 0.126 294);
+        background-color: var(--lily-tag-purple-fill);
+        border-color: var(--lily-tag-purple-ink);
+        color: var(--lily-tag-purple-ink);
     }
-    /* #EFD3E3 / #57133A — 9.7:1 */
     :where(.tag[data-tone="pink"]) {
-        background-color: oklch(89% 0.037 343);
-        border-color: oklch(32% 0.107 350);
-        color: oklch(32% 0.107 350);
+        background-color: var(--lily-tag-pink-fill);
+        border-color: var(--lily-tag-pink-ink);
+        color: var(--lily-tag-pink-ink);
     }
-    /* #F7D4D1 / #6B140E — 8.8:1 */
     :where(.tag[data-tone="red"]) {
-        background-color: oklch(90% 0.04 24);
-        border-color: oklch(35% 0.122 29);
-        color: oklch(35% 0.122 29);
+        background-color: var(--lily-tag-red-fill);
+        border-color: var(--lily-tag-red-ink);
+        color: var(--lily-tag-red-ink);
     }
-    /* #FFDC8E / #4D3708 — 8.5:1 */
     :where(.tag[data-tone="orange"]) {
-        background-color: oklch(91% 0.104 86);
-        border-color: oklch(35% 0.067 81);
-        color: oklch(35% 0.067 81);
+        background-color: var(--lily-tag-orange-fill);
+        border-color: var(--lily-tag-orange-ink);
+        color: var(--lily-tag-orange-ink);
     }
-    /* #FFF59D / #4D4712 — 8.5:1 */
     :where(.tag[data-tone="yellow"]) {
-        background-color: oklch(96% 0.109 103);
-        border-color: oklch(39% 0.071 103);
-        color: oklch(39% 0.071 103);
+        background-color: var(--lily-tag-yellow-fill);
+        border-color: var(--lily-tag-yellow-ink);
+        color: var(--lily-tag-yellow-ink);
     }
 
     /* Tag group — DHCW does not ship one, but a catalogue that has .tag
@@ -3939,6 +3982,7 @@
             inset: auto;
             margin: 0;
             position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+            box-sizing: border-box;
             width: max-content;
             max-width: calc(100vw - 1rem);
         }
@@ -4710,7 +4754,7 @@
     :where(.statistic > [data-part="value"]) {
         font-size: 1.5rem;
         font-weight: 700;
-        color: var(--color-primary);
+        color: var(--lily-statistic-color);
     }
     /* Watermark — diagonal repeating-line pattern at 8% opacity behind content. */
     /* The root wraps the content; only the overlay is faded and laid over it. */
@@ -4830,7 +4874,7 @@
         display: inline-block;
         padding: 0;
         padding-inline-start: 1.5rem;
-        color: var(--color-secondary);
+        color: var(--lily-details-summary-color);
         font-weight: 400;
         text-decoration: underline;
         text-underline-offset: 0.12em;
@@ -6467,11 +6511,15 @@
  * sets `data-motion`; neither styles anything itself. These rules are what make
  * the choice visible.
  *
- * Text size: the seven steps scale the root font size, and every theme sizes in
+ * Text size: the ten steps scale the root font size, and every theme sizes in
  * `rem`, so the whole page follows (WCAG 1.4.4). `normal` is 100% (the viewer's
  * own browser setting), and the scale is percentages of that, never pixels, so
  * a viewer who raised their browser font size keeps it. The steps below
- * `normal` are the viewer's explicit choice.
+ * `normal` are the viewer's explicit choice; `tiny`, `tinier` and `tiniest`
+ * (75%, 62.5% and 50%, tasks.md P96-T40) only ever are: the picker never makes
+ * them the default. Each step also sets `--lily-text-scale`, its share of the
+ * browser's size, so a rule can measure against the browser's size rather than
+ * the scaled `rem`: the clinical value floor below does.
  *
  * Motion: `data-motion="reduce"` shortens every animation and transition to
  * 0.01ms instead of removing it. The end state still arrives and `animationend`
@@ -6480,13 +6528,16 @@
  * state and a toast's content are untouched. Scrolling is instant.
  * ========================================================================= */
 
-:where(html[data-text-size="smallest"]) { font-size: 80%; }
-:where(html[data-text-size="smaller"]) { font-size: 90%; }
-:where(html[data-text-size="small"]) { font-size: 95%; }
-:where(html[data-text-size="normal"]) { font-size: 100%; }
-:where(html[data-text-size="large"]) { font-size: 110%; }
-:where(html[data-text-size="larger"]) { font-size: 125%; }
-:where(html[data-text-size="largest"]) { font-size: 150%; }
+:where(html[data-text-size="tiniest"]) { font-size: 50%; --lily-text-scale: 0.5; }
+:where(html[data-text-size="tinier"]) { font-size: 62.5%; --lily-text-scale: 0.625; }
+:where(html[data-text-size="tiny"]) { font-size: 75%; --lily-text-scale: 0.75; }
+:where(html[data-text-size="smallest"]) { font-size: 80%; --lily-text-scale: 0.8; }
+:where(html[data-text-size="smaller"]) { font-size: 90%; --lily-text-scale: 0.9; }
+:where(html[data-text-size="small"]) { font-size: 95%; --lily-text-scale: 0.95; }
+:where(html[data-text-size="normal"]) { font-size: 100%; --lily-text-scale: 1; }
+:where(html[data-text-size="large"]) { font-size: 110%; --lily-text-scale: 1.1; }
+:where(html[data-text-size="larger"]) { font-size: 125%; --lily-text-scale: 1.25; }
+:where(html[data-text-size="largest"]) { font-size: 150%; --lily-text-scale: 1.5; }
 
 :where(html[data-motion="reduce"]) {
     scroll-behavior: auto;
@@ -7549,4 +7600,366 @@
 
 :where(html[data-motion="reduce"] details)::details-content {
     transition-property: none;
+}
+
+/* ============================================================================
+ * Navigation hooks — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * One set of hooks for every menu (Menu, DropdownMenu, ContextMenu, MenuGroup and
+ * the consumer's own items inside them), read from the roles and states the
+ * components and the WAI-ARIA menu pattern already render, so no new class:
+ *
+ *   item           [role="menuitem"], [role="menuitemcheckbox"] and
+ *                  [role="menuitemradio"] inside [role="menu"]
+ *   group heading  .menu-group-heading (MenuGroup)
+ *   separator      [role="separator"] or <hr> inside [role="menu"]
+ *   icon           an <svg>, <img> or aria-hidden element that is a direct
+ *                  child of an item: it keeps its size, never shrinks
+ *   selected mark  a tick drawn by ::before on aria-checked="true"; every
+ *                  checkable item keeps the mark's column, so labels line up.
+ *                  The tick is a border, not a character, so a screen reader
+ *                  hears aria-checked and nothing more. An item that draws its
+ *                  own mark sets --lily-menu-mark-display: none.
+ *
+ * States: focus (the theme's ring, and the item's fill), hover (where a pointer
+ * can hover), expanded (aria-expanded="true" on an item that opens a submenu,
+ * with a chevron that mirrors in right-to-left), disabled (aria-disabled="true":
+ * muted text at full opacity, no fill on hover) and current (aria-current on a
+ * menu item or a navigation-menu link: bold, never colour alone). A long label,
+ * as Welsh often is, wraps inside its item; a menu is never wider than the
+ * viewport (WCAG 1.4.10).
+ *
+ * Drawer edge: a drawer, slide-out drawer or sheet draws its edge in
+ * --lily-border-strong, 2px, so the panel's edge reads against the dimmed
+ * backdrop in a dark theme, where the surface and the backdrop are both dark.
+ *
+ * Splitter: the visible bar stays thin; a ::before widens what the pointer can
+ * hit to 24px (WCAG 2.5.8), and to 44px under a coarse pointer (2.5.5), without
+ * moving anything. The cursor names the direction it drags.
+ * ========================================================================= */
+
+@layer lily {
+    :where([role="menu"]) {
+        max-inline-size: calc(100vw - 1rem);
+        overflow-wrap: break-word;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        min-inline-size: 0;
+        text-align: start;
+        white-space: normal;
+        cursor: pointer;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not(.menu-item, .context-menu-item)) {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--lily-radius-md);
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):focus) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    @media (hover: hover) {
+        :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]):not([aria-disabled="true"]):hover) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img, [aria-hidden="true"]) {
+        flex: none;
+    }
+
+    :where([role="menu"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"])) > :where(svg, img) {
+        inline-size: 1.25em;
+        block-size: 1.25em;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"]))::before {
+        content: "";
+        display: var(--lily-menu-mark-display, inline-block);
+        flex: none;
+        box-sizing: border-box;
+        inline-size: 0.5em;
+        block-size: 0.9em;
+        margin-inline: 0.25em;
+        border-block-end: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: translateY(-0.1em) rotate(45deg);
+        visibility: hidden;
+    }
+
+    :where([role="menu"] :is([role="menuitemcheckbox"], [role="menuitemradio"])[aria-checked="true"])::before {
+        visibility: visible;
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"])::after {
+        content: "";
+        flex: none;
+        margin-inline-start: auto;
+        inline-size: 0.45em;
+        block-size: 0.45em;
+        border-block-start: 0.15em solid currentColor;
+        border-inline-end: 0.15em solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    :where([role="menu"] [aria-haspopup="menu"], [role="menu"] [aria-haspopup="true"]):dir(rtl)::after {
+        transform: rotate(-45deg);
+    }
+
+    :where([role="menu"] [aria-expanded="true"]) {
+        background-color: var(--lily-surface-alt);
+        color: var(--lily-text);
+    }
+
+    :where([role="menu"] [aria-disabled="true"]) {
+        color: var(--lily-text-muted);
+        cursor: not-allowed;
+    }
+
+    :where([role="menu"] [aria-current]:not([aria-current="false"]), .navigation-menu a[aria-current]:not([aria-current="false"])) {
+        font-weight: 700;
+    }
+
+    :where([role="menu"] [role="separator"], [role="menu"] hr) {
+        display: block;
+        block-size: 0;
+        margin-block: 0.25rem;
+        margin-inline: 0;
+        padding: 0;
+        border: 0;
+        border-block-start: var(--border, 1px) solid var(--lily-border);
+    }
+
+    :where(.menu-group-heading) {
+        overflow-wrap: break-word;
+    }
+
+    :where(.drawer, .slide-out-drawer, .sheet) {
+        border-inline-start: 2px solid var(--lily-border-strong);
+    }
+
+    :where(.splitter) {
+        position: relative;
+        touch-action: none;
+        cursor: col-resize;
+    }
+
+    :where(.splitter[aria-orientation="horizontal"]) {
+        cursor: row-resize;
+    }
+
+    :where(.splitter)::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline: min(0px, calc(50% - 12px));
+    }
+
+    :where(.splitter[aria-orientation="horizontal"])::before {
+        inset-inline: 0;
+        inset-block: min(0px, calc(50% - 12px));
+    }
+
+    @media (pointer: coarse) {
+        :where(.splitter)::before {
+            inset-inline: min(0px, calc(50% - 22px));
+        }
+
+        :where(.splitter[aria-orientation="horizontal"])::before {
+            inset-inline: 0;
+            inset-block: min(0px, calc(50% - 22px));
+        }
+    }
+}
+
+/* ============================================================================
+ * Expander trigger — shared verbatim by all themes (tasks.md P96-T24).
+ *
+ * Expander's toggle is a plain <button class="expander-trigger">, so without
+ * this it keeps the browser's button look: a 13.33px system font and a grey
+ * fill. It is a text disclosure, as a details summary is: the page's font, no
+ * fill or border, the link colour with an underline, at least 24px high
+ * (WCAG 2.5.8), and the theme's focus ring, with the dark inner line where a
+ * theme has one (NHS Wales DHCW), so the ring reads on any page.
+ * ========================================================================= */
+
+@layer lily {
+    :where(.expander-trigger) {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 24px;
+        margin: 0;
+        padding: 0;
+        font: inherit;
+        text-align: start;
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+        border: 0;
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    :where(.expander-trigger:not(:focus-visible)) {
+        color: var(--lily-link);
+        background: none;
+    }
+
+    @media (hover: hover) {
+        :where(.expander-trigger:hover) {
+            text-decoration-thickness: max(3px, 0.1875rem);
+        }
+    }
+
+    :where(.expander-trigger:focus-visible) {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--lily-focus-ring-inner, transparent);
+    }
+}
+
+/* ============================================================================
+ * Clinical value floor — shared verbatim by all themes (tasks.md P96-T40).
+ *
+ * A person may choose text far smaller than the author would set (the
+ * text-size picker goes down to 50%), but a clinical value never renders
+ * below 0.75rem of the browser's own size (12px at its default): a misread
+ * dose, unit, date or decimal point causes harm. That covers <data>, <time>,
+ * the clinical views (age, date and time, duration, early warning score,
+ * measurements, medication, observation), the record list items and every
+ * national identifier view. Each keeps its own size when that is larger.
+ *
+ * The text-size steps shrink the root, and `rem` with it, so the floor
+ * divides by --lily-text-scale (set by each step in "Text size and motion
+ * preferences") to measure against the browser's size, whichever step is
+ * chosen. Browser zoom still enlarges the floor with everything else.
+ * bin/check-theme (rule 30) pins it.
+ * ========================================================================= */
+
+:where(data,
+       time,
+       .age-view,
+       .date-time-view,
+       .duration-view,
+       .early-warning-score-view,
+       .measurement-instance-view,
+       .measurement-system-view,
+       .measurement-unit-view,
+       .medication-view,
+       .observation-view,
+       .allergy-record-list-item,
+       .device-record-list-item,
+       .immunization-record-list-item,
+       .medication-record-list-item,
+       .problem-record-list-item,
+       .procedure-record-list-item,
+       .record-list-item,
+       .al-imarat-raqm-al-huwiyah-view,
+       .alba-community-health-index-view,
+       .aotearoa-national-health-index-view,
+       .argentina-codigo-unico-de-identificacion-laboral-view,
+       .as-saudiyah-raqm-al-huwiyah-al-wataniyah-view,
+       .australia-individual-healthcare-identifier-view,
+       .australia-tax-file-number-view,
+       .bangladesh-national-identity-card-view,
+       .belgique-numero-de-registre-national-view,
+       .bharat-aadhaar-view,
+       .brasil-cartao-nacional-de-saude-view,
+       .bulgaria-edinen-grazhdanski-nomer-view,
+       .canada-social-insurance-number-view,
+       .cesko-cestovni-pas-view,
+       .cesko-rodne-cislo-view,
+       .chile-rol-unico-nacional-view,
+       .colombia-cedula-de-ciudadania-view,
+       .costa-rica-cedula-de-identidad-view,
+       .cymru-rhif-y-gwasanaeth-iechyd-gwladol-view,
+       .danmark-personnummer-view,
+       .deutschland-krankenversichertennummer-view,
+       .ecuador-cedula-de-identidad-view,
+       .eesti-isikukood-view,
+       .eire-individual-health-identifier-view,
+       .ellada-dematerialised-securities-system-view,
+       .england-national-health-service-number-view,
+       .espana-codigo-de-identificacion-fiscal-view,
+       .espana-tarjeta-sanitaria-individual-view,
+       .france-numero-d-identification-au-repertoire-view,
+       .ghana-card-personal-identification-number-view,
+       .guatemala-codigo-unico-de-identificacion-view,
+       .hanguk-jumin-deungnok-beonho-view,
+       .hong-kong-identity-card-view,
+       .hrvatska-osobni-identifikacijski-broj-view,
+       .iban-view,
+       .indonesia-nomor-induk-kependudukan-view,
+       .iran-kod-e-melli-view,
+       .island-kennitala-view,
+       .italia-codice-fiscale-view,
+       .ityopya-fayda-identification-number-view,
+       .kypros-national-passport-number-view,
+       .latvija-personas-kods-view,
+       .liechtenstein-national-identity-card-number-view,
+       .liechtenstein-passport-number-view,
+       .lietuva-asmens-kodas-view,
+       .lietuva-pasas-view,
+       .luxembourg-matricule-view,
+       .magyarorszag-taj-szam-view,
+       .malaysia-kad-pengenalan-view,
+       .malta-national-identification-number-view,
+       .malta-passport-number-view,
+       .mauritius-national-identity-card-number-view,
+       .mexico-clave-unica-de-registro-de-poblacion-view,
+       .misr-al-raqm-al-qawmi-view,
+       .nederland-burgerservice-nummer-view,
+       .nederland-identiteitskaart-nummer-view,
+       .nederland-paspoort-nummer-view,
+       .nigeria-national-identification-number-view,
+       .nihon-kojin-bango-view,
+       .norge-fodselsnummer-view,
+       .osterreich-sozialversicherungsnummer-view,
+       .ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view,
+       .pakistan-computerized-national-identity-card-view,
+       .peru-documento-nacional-de-identidad-view,
+       .pilipinas-philhealth-identification-number-view,
+       .polska-numer-identyfikacji-podatkowej-view,
+       .polska-pesel-view,
+       .portugal-numero-de-identificacao-fiscal-view,
+       .portugal-passaporte-view,
+       .prathet-thai-lek-prajam-tua-prachachon-view,
+       .qazaqstan-zheke-saikestendiru-nomiri-view,
+       .republica-dominicana-cedula-de-identidad-y-electoral-view,
+       .romania-cod-numeric-personal-view,
+       .romania-pasaport-view,
+       .rossiya-snils-view,
+       .schweiz-ahv-nummer-view,
+       .singapore-national-registration-identity-card-view,
+       .slovenija-emso-view,
+       .slovensko-pas-view,
+       .slovensko-rodne-cislo-view,
+       .south-africa-identity-number-view,
+       .sri-lanka-national-identity-card-view,
+       .suomi-henkilotunnus-view,
+       .sverige-personnummer-view,
+       .taiwan-guomin-shenfenzheng-tongyi-bianhao-view,
+       .tuaisceart-eireann-health-and-care-number-view,
+       .turkiye-tc-kimlik-numarasi-view,
+       .ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view,
+       .united-kingdom-national-health-service-number-view,
+       .united-kingdom-national-insurance-number-view,
+       .united-states-social-security-number-view,
+       .uruguay-cedula-de-identidad-view,
+       .viet-nam-can-cuoc-cong-dan-view,
+       .yisrael-teudat-zehut-view,
+       .zhongguo-jumin-shenfenzheng-haoma-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em);
+}
+
+:where(.record-provenance-view) {
+    font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 0.875em);
 }

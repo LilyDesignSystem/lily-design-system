@@ -72,3 +72,9 @@ None known.
 - HTML headless: lily-design-system-html-headless/components/splitter.html
 - WAI-ARIA Window Splitter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
+
+## Styles
+
+- Hit area (tasks.md P96-T24): every reference theme keeps the drawn bar thin and widens what the pointer can hit with a
+  transparent `::before`, to 24px (WCAG 2.5.8) and to 44px under `(pointer: coarse)` (2.5.5); the splitter is
+  `position: relative` for it. The cursor is `col-resize`, or `row-resize` with `aria-orientation="horizontal"`.

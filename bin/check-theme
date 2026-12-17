@@ -65,7 +65,7 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      section (rule 5) carries it, so every theme does.
 
  13. Preferences are honoured (plan P12-T12, P12-T13). Every theme styles all
-     seven `data-text-size` steps in `%` (never px or a fixed rem, so the
+     ten `data-text-size` steps (seven until tasks.md P96-T40) in `%` (never px or a fixed rem, so the
      viewer's browser size is kept; `normal` is 100%), styles
      `data-motion="reduce"` by shortening animations and transitions to
      0.01ms (never `animation: none`, `display: none` or `visibility`, which
@@ -148,6 +148,21 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      disabledFocusable) is not :disabled, so a hover rule guarded only by
      :not(:disabled) still changed its colour.
 
+ 30. Clinical values keep a floor (tasks.md P96-T40). Every theme styles all
+     ten data-text-size steps, the user-chosen tiny, tinier and tiniest
+     included, and each also sets --lily-text-scale to its percentage over
+     100. The shared "Clinical value floor" section gives <data>, <time>, the
+     clinical views, the record list items and every national identifier
+     view font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em):
+     the steps scale rem, so the floor divides by the step to stay at 0.75
+     of the browser's own size whichever step a person chooses.
+
+ 31. NHS Wales DHCW Light and Dark share one structure (tasks.md P96-T5).
+     After the "Colour scheme roles" block (ended by the comment
+     "End of colour scheme roles."), the two stylesheets are the same rule
+     for rule, comments aside; a colour that differs between them is a role
+     in that block, never an edit to a component rule.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -196,6 +211,24 @@ REQUIRED_TOKENS = [
     "--radius-box", "--radius-field", "--radius-selector",
 ]
 
+# The two NHS Wales DHCW colour schemes, which share every rule after their colour scheme roles (rule 31).
+DHCW_SCHEMES = (
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
+    "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+)
+
+# The text-size picker's ten steps (tasks.md P96-T40): the last three only ever by the person's own choice.
+TEXT_SIZE_STEPS = ("tiniest", "tinier", "tiny", "smallest", "smaller", "small", "normal", "large", "larger", "largest")
+
+# The clinical views and record list items that keep the 0.75rem floor (rule 30), besides <data>, <time> and the
+# national identifier views. measurement-system-view is the system's name, not a value, but sits with its siblings.
+CLINICAL_VALUE_HOOKS = {
+    "age-view", "date-time-view", "duration-view", "early-warning-score-view", "measurement-instance-view",
+    "measurement-system-view", "measurement-unit-view", "medication-view", "observation-view",
+    "allergy-record-list-item", "device-record-list-item", "immunization-record-list-item",
+    "medication-record-list-item", "problem-record-list-item", "procedure-record-list-item", "record-list-item",
+}
+
 # The breakpoint table (spec/responsive), in rem: Tailwind's scale. 40rem is
 # DHCW's tablet breakpoint (NHS Wales for patients); 48rem is the page shell.
 BREAKPOINTS_REM = ("40rem", "48rem", "64rem", "80rem", "96rem")
@@ -235,6 +268,9 @@ SHARED_SECTIONS = (
     "Checkbox sizes",
     "Staff density",
     "Component motion",
+    "Navigation hooks",
+    "Expander trigger",
+    "Clinical value floor",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
@@ -793,6 +829,7 @@ def main() -> int:
             national_views.add(cols[0])
     files = sorted(glob.glob(os.path.join(TOP, "themes", "*.css")))
     errors = []
+    dhcw_structure = {}
 
     # 4b. typeface licence audit (spec/visual-identity, P21-T5): one row per theme in themes/fonts.tsv
     fonts = {}
@@ -959,14 +996,33 @@ def main() -> int:
             errors.append(f"{base}: has position: fixed|sticky but no scroll-padding-block from --lily-fixed-bar-block-start/-end (WCAG 2.4.11)")
 
         # 13. text-size steps, motion reduction, forced colours, contrast
-        for step in ("smallest", "smaller", "small", "normal", "large", "larger", "largest"):
-            m = re.search(r'html\[data-text-size="%s"\]\)?\s*\{\s*font-size:\s*([^;]+);' % step, css)
+        for step in TEXT_SIZE_STEPS:
+            m = re.search(r'html\[data-text-size="%s"\]\)?\s*\{\s*font-size:\s*([^;]+);([^}]*)\}' % step, css)
             if not m:
                 errors.append(f"{base}: no font-size rule for data-text-size={step!r}")
             elif not re.fullmatch(r"[\d.]+%", m.group(1).strip()):
                 errors.append(f"{base}: data-text-size={step!r} font-size {m.group(1)!r} is not a percentage")
             elif step == "normal" and m.group(1).strip() != "100%":
                 errors.append(f"{base}: data-text-size='normal' must be 100%")
+            else:
+                # 30 (with rule 13): each step names its share of the browser's size, which the clinical floor divides by
+                scale = re.search(r"--lily-text-scale\s*:\s*([\d.]+)\s*;", m.group(2))
+                if not scale or abs(float(scale.group(1)) * 100 - float(m.group(1).strip()[:-1])) > 1e-9:
+                    errors.append(f"{base}: data-text-size={step!r} does not set --lily-text-scale to its percentage over 100 (rule 30)")
+
+        # 30. clinical values never render below 0.75rem of the browser's size, whatever step is chosen (tasks.md P96-T40):
+        # the floor divides by --lily-text-scale, since every step scales rem, and names <data>, <time>, the clinical views,
+        # the record list items and every national identifier view
+        floor = raw[raw.find("Clinical value floor —"):] if "Clinical value floor —" in raw else ""
+        floor = strip_comments(floor[:floor.find("/* ====")] if "/* ====" in floor else floor)
+        m = re.search(r":where\(([^{}]*)\)\s*\{\s*font-size:\s*max\(calc\(0\.75rem / var\(--lily-text-scale, 1\)\), 1em\);\s*\}", floor)
+        if not m:
+            errors.append(f"{base}: no clinical value floor, font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 1em) (rule 30)")
+        else:
+            names = {s.strip() for s in m.group(1).split(",")}
+            want = {"data", "time"} | {"." + v for v in national_views | CLINICAL_VALUE_HOOKS}
+            if names != want:
+                errors.append(f"{base}: the clinical value floor's list differs from data, time, the clinical views and the identifier views (e.g. {sorted(names ^ want)[:3]}) (rule 30)")
         if 'data-motion="reduce"' not in css:
             errors.append(f"{base}: no rule for data-motion=\"reduce\"")
         else:
@@ -1115,9 +1171,22 @@ def main() -> int:
         for prop in sorted(shared & theme_set):
             errors.append(f"{base}: its token layers set {prop}, which an unlayered shared section also sets and so replaces; give the theme's value its own name (--lily-theme-*) and read it there")
 
+        # 31. NHS Wales DHCW Light and Dark share one structure (tasks.md P96-T5): after the "Colour scheme roles" block,
+        # which holds every colour the two schemes do not share, the stylesheets are the same rule for rule
+        if slug in DHCW_SCHEMES:
+            marker = "/* End of colour scheme roles. */"
+            if marker not in raw:
+                errors.append(f"{base}: no colour scheme roles block ending {marker!r} (rule 31)")
+            else:
+                dhcw_structure[slug] = strip_comments(raw[raw.find(marker):])
+
         # 8. a query needs a container: without container-type it never matches
         if "@container" in css and "container-type" not in css:
             errors.append(f"{base}: uses @container but sets no container-type")
+
+    if len(set(dhcw_structure.values())) > 1:
+        errors.append("NHS Wales DHCW Light and Dark differ after their colour scheme roles: declare structure once and "
+                      "put the colour that differs in a role (rule 31)")
 
     if errors:
         for e in errors:
