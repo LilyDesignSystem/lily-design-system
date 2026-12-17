@@ -4919,9 +4919,14 @@ only when two applications write the same code.
 - [ ] P96-T33 Follow-ups to P96-T13 and T14: run the new SvelteKit specs in Firefox and WebKit; a section in
       AGENTS/components.md for the PageHeader, StickyFooter and AppShell compositions; the same pages and tests in the other
       examples apps (React, Swift and Kotlin first).
-- [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17): `data-target-size="minimum"` (24px, WCAG 2.5.8) and
-      `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`; `data-density` takes five values, densest to roomiest, `most`, `more`, `normal`, `less` and `least` (after CSS `prefers-contrast: more | less`); `touch` and `compact` stay as deprecated aliases until 1.0,
-      and the unreleased `comfortable` is renamed with no alias. `most` is for a stylus or mouse: exempt from the coarse-pointer 44px floor but never below 24px (WCAG 2.5.8, AA), documented as giving up AAA 2.5.5; the other four keep the 44px floor. `least` is an accessibility level for hand mobility, eye and cognitive disorders: targets at least 56px (3.5rem), at least 1rem between targets, and WCAG 1.4.12 text spacing; it composes with the Text Sizes picker. Supersedes the naming question in P96-T32.
+- [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17). `data-target-size="minimum"` (24px, WCAG 2.5.8)
+      and `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`. `data-density` takes seven values, densest
+      to roomiest: `highest` (stylus or mouse; 24px, exempt from the coarse-pointer 44px floor, gives up AAA 2.5.5),
+      `higher` (28px), `high` (the staff editor: 32px actions, 24px checkbox, ADR-010 type), `normal` (40px; resets a
+      region), `low` (44px; the 40px form choice), `lower` (48px) and `lowest` (an accessibility level for hand
+      mobility, eye and cognitive disorders: 56px targets, 1rem gaps, WCAG 1.4.12 text spacing). `touch` and `compact`
+      stay as deprecated aliases until 1.0; the unreleased `comfortable` becomes `low`. Supersedes the naming question
+      in P96-T32. In progress 2026-12-17 (agent S2).
 - [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
 - [ ] P96-T36 Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
