@@ -4455,8 +4455,11 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
       Progress: `shared/record-draft.ts` done; React, Vue, Solid, Angular and Web Components done 2026-12-14/15
       (`react-record-editor`, `vue-record-editor`, `solid-record-editor`, `angular-record-editor`,
       `web-components-record-editor`; no Playwright suite yet). Next: HTML, Nunjucks, Alpine.js, Blazor.
-- [ ] P84-T3 `bin/sync-special-files` writes "This is the Svelte 5 example application" into every Svelte helper
+- [x] P84-T3 `bin/sync-special-files` writes "This is the Svelte 5 example application" into every Svelte helper
       package's `INSTALL.md` and `CITATION.cff` (the Org and record editors included): give helper packages their own text.
+      Done 2026-12-17: 44 packages (markdown-editor, org-editor, record-editor, time-zone-picker and locale-translations
+      in every catalog) were missing from `HELPER_PACKAGES` and fell through to the example-app text; they have entries
+      now, and locale-translations says it ships data, not markup. Only the nine example apps keep that text.
 - [x] P84-T4 Rename `editable-form` to `inline-edit-form` in all ten catalogs (approved 2026-12-14), with
       no alias (the maintainer dropped it the same day), a redirect from /components/editable-form/, and its
       Escape fixed so a nested widget's Escape does not cancel the whole form.

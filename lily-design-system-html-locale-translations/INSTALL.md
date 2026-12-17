@@ -1,28 +1,22 @@
 # Install
 
-This is the HTML example application: a fully styled reference app demonstrating every catalog component.
+This is the HTML locale-translations package: per-locale label packs and CLDR time zone names (64 locales) for the grid-like helpers and the time zone picker.
 
 Its source is the `lily-design-system-html-locale-translations/` directory of the canonical Lily Design System™
 monorepo at <https://github.com/LilyDesignSystem/lily-design-system>. Issues and pull requests are handled there.
 
 Full documentation and the searchable component catalog: <https://lilydesignsystem.com/>
 
-## Run this example application
+## Install
 
 ```sh
-git clone https://github.com/LilyDesignSystem/lily-design-system.git
-cd lily-design-system/lily-design-system-html-locale-translations
-npm install
-npm run dev
+npm install @lilydesignsystem/html-locale-translations
 ```
 
-It ships three required routes — `/`, `/components` (the full searchable catalog),
-and `/components/{slug}` (a live demo per component) — plus composed-page
-demonstrations. The stylesheet targets Lily's kebab-case class names directly, with
-no CSS-framework dependency; the current visual reference is the NHS UK design
-system.
-
-Lily is not affiliated with or endorsed by NHS.
+It ships data and a loader, no markup and no CSS: each locale's label pack and its CLDR time zone names. A pack
+never falls back to another language. 63 of the 64 packs are unreviewed machine drafts; have a native speaker check
+screen-reader wording. Contract:
+[spec/label-packs/index.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/label-packs/index.md).
 
 ## License
 

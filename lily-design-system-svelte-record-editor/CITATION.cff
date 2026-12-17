@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-record-editor'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is the Svelte 5 example application: a fully styled reference app demonstrating every catalog component.
+  This is the Svelte 5 record-editor helper: the fields of one record in a form, a local draft that returns only what changed, and a modal or side-panel dialog.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-svelte-record-editor directory

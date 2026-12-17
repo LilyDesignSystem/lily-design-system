@@ -148,6 +148,15 @@ HELPER_PACKAGES = {
                   "visibility, pagination and APG grid keyboard navigation over the "
                   "headless DataTable family"),
     "listbox-behavior": "listbox-behavior helper: the shared listbox keyboard behaviour the picker helpers use",
+    # Added 2026-12-17 (tasks.md P84-T3): without an entry these fell through to the "examples" text.
+    "markdown-editor": "markdown-editor helper: a textarea with a toolbar of buttons that write Markdown",
+    "org-editor": "org-editor helper: a textarea with a toolbar of buttons that write Emacs Org mode text",
+    "record-editor": ("record-editor helper: the fields of one record in a form, a local draft that returns only "
+                      "what changed, and a modal or side-panel dialog"),
+    "time-zone-picker": ("time-zone-picker helper: an icon button opening a listbox of time zones ordered by UTC "
+                         "offset, each with its full name in the reader's language"),
+    "locale-translations": ("locale-translations package: per-locale label packs and CLDR time zone names (64 "
+                            "locales) for the grid-like helpers and the time zone picker"),
 }
 
 
@@ -535,6 +544,21 @@ Every user-facing string is a prop — there are no English defaults to override
 All are SSR-safe and ship no CSS. Contracts:
 [AGENTS/helpers.md]({CANONICAL}/blob/main/AGENTS/helpers.md) and
 [spec/helpers/index.md]({CANONICAL}/blob/main/spec/helpers/index.md).
+"""
+    elif kind == "package" and helper_package(name) == "locale-translations":
+        # Data, not markup: the shared "ships semantic HTML, ARIA" text would overclaim (P84-T3).
+        add = f"dotnet add package {nuget_id(name)}" if fw == "blazor" else f"npm install {npm_name(name)}"
+        body = f"""
+## Install
+
+```sh
+{add}
+```
+
+It ships data and a loader, no markup and no CSS: each locale's label pack and its CLDR time zone names. A pack
+never falls back to another language. 63 of the 64 packs are unreviewed machine drafts; have a native speaker check
+screen-reader wording. Contract:
+[spec/label-packs/index.md]({CANONICAL}/blob/main/spec/label-packs/index.md).
 """
     elif kind == "package" and fw == "blazor":
         body = f"""

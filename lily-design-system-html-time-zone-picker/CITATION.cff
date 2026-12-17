@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-html-time-zone-picker'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is the HTML example application: a fully styled reference app demonstrating every catalog component.
+  This is the HTML time-zone-picker helper: an icon button opening a listbox of time zones ordered by UTC offset, each with its full name in the reader's language.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-html-time-zone-picker directory
