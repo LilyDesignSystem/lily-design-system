@@ -88,7 +88,7 @@ O salta por completo el escribir CSS a mano: enlaza uno de los 63 temas ya hecho
 
 - Las pruebas del repositorio se ejecutan en navegadores reales: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook para cada componente: `pnpm run storybook`.
-- [La aplicación de ejemplo HTML+CSS+JS](https://lilydesignsystem.com/es-mx/examples/) muestra los 608 componentes con estilo, con búsqueda y demostrados.
+- [La aplicación de ejemplo HTML+CSS+JS](https://lilydesignsystem.com/es-mx/examples/) muestra los 674 componentes con estilo, con búsqueda y demostrados.
 
 ## Próximos pasos
 

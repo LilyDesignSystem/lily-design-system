@@ -168,5 +168,5 @@ Wènèhana pangguna kontrol tema, basa, ukuran tèks, gerakan, panelusuran, taut
 ## Sawisé tutorial
 
 - Jelajahi [katalog komponèn](https://lilydesignsystem.com/components/) — saben komponèn ndokumentasiaké properti, kontrak ARIA, lan prilaku keyboardé.
-- Kloning [aplikasi conto](https://lilydesignsystem.com/jv-001/examples/) kanggo ndeleng kabèh 608 komponèn digayani lan makarya bebarengan — CSS nargetaké pancingan kelas sing padha karo sing lagi waé sampéyan enggo, dadi salinen bagéan apa waé menyang proyèk sampéyan lan setèlen manut kekarepan.
+- Kloning [aplikasi conto](https://lilydesignsystem.com/jv-001/examples/) kanggo ndeleng kabèh 674 komponèn digayani lan makarya bebarengan — CSS nargetaké pancingan kelas sing padha karo sing lagi waé sampéyan enggo, dadi salinen bagéan apa waé menyang proyèk sampéyan lan setèlen manut kekarepan.
 - Pitakon? [Kaca bantuan](https://lilydesignsystem.com/jv-001/help/) duwé wangsulan, FAQ, lan cara tekan manungsa sing ramah. Lan yèn tutorial bisa luwih cetha, [kandhanana kita](https://github.com/LilyDesignSystem) — kita bakal seneng nambahi.

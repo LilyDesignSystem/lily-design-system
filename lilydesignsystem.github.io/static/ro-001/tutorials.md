@@ -168,5 +168,5 @@ Dă utilizatorilor control asupra temei, limbii, dimensiunii textului, mișcări
 ## După tutoriale
 
 - Răsfoiește [catalogul de componente](https://lilydesignsystem.com/components/) — fiecare componentă își documentează proprietățile, contractul ARIA și comportamentul de tastatură.
-- Clonează o [aplicație-exemplu](https://lilydesignsystem.com/ro-001/examples/) pentru a vedea toate cele 608 de componente stilizate și funcționând împreună — CSS-ul țintește aceleași cârlige de clasă pe care tocmai le-ai folosit, deci copiază orice parte în proiectul tău și ajustează-o cum dorești.
+- Clonează o [aplicație-exemplu](https://lilydesignsystem.com/ro-001/examples/) pentru a vedea toate cele 674 de componente stilizate și funcționând împreună — CSS-ul țintește aceleași cârlige de clasă pe care tocmai le-ai folosit, deci copiază orice parte în proiectul tău și ajustează-o cum dorești.
 - Ai întrebări? [Pagina de ajutor](https://lilydesignsystem.com/ro-001/help/) are răspunsuri, un FAQ și modalități de a ajunge la un om prietenos. Iar dacă un tutorial ar putea fi mai clar, [spune-ne](https://github.com/LilyDesignSystem) — îl vom îmbunătăți cu plăcere.

@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## ຂັ້ນຕອນຕໍ່ໄປ
 
-- [ແຄັດຕາລັອກອົງປະກອບ](https://lilydesignsystem.com/components/) — ການອ້າງອີງເຕັມຂອງທັງ 608 ອົງປະກອບ.
+- [ແຄັດຕາລັອກອົງປະກອບ](https://lilydesignsystem.com/components/) — ການອ້າງອີງເຕັມຂອງທັງ 674 ອົງປະກອບ.
 - [ຊ່ວຍເຫຼືອ](https://lilydesignsystem.com/lo-001/help/) — ການແກ້ໄຂບັນຫາ ແລະຄຳຖາມທີ່ພົບເລື້ອຍ.
 - [ເປັນຫຍັງຕ້ອງ Lily](https://lilydesignsystem.com/lo-001/why/) — ແລະວິທີສະໜັບສະໜູນໂຄງການ.
 

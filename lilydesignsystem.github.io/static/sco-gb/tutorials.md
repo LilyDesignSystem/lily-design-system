@@ -168,5 +168,5 @@ Gie uisers control o theme, leid, text size, motion, seek, page links, sharin, a
 ## Efter the tutorials
 
 - Brouse the [component catalog](https://lilydesignsystem.com/components/) — ilka component documents its props, ARIA contract, an keyboard behaviour.
-- Clone an [example app](https://lilydesignsystem.com/sco-gb/examples/) tae see aw 608 components styled an wirkin thegither — the CSS targets the same class hooks ye juist uised, sae copy onie pairt o it intae yer project an adjust it as ye wish.
+- Clone an [example app](https://lilydesignsystem.com/sco-gb/examples/) tae see aw 674 components styled an wirkin thegither — the CSS targets the same class hooks ye juist uised, sae copy onie pairt o it intae yer project an adjust it as ye wish.
 - Questions? The [help page](https://lilydesignsystem.com/sco-gb/help/) haes answers, an FAQ, an weys tae reach a freendly human. An if a tutorial could be clearer, [tell us](https://github.com/LilyDesignSystem) — we'll gladly improve it.

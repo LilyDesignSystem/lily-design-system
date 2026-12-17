@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-vue-headless
 pnpm install
 pnpm test        # vitest + @testing-library/vue
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Íhlutirnir eru flatar skrár í `components/` — `Button.vue`, `TextInput.vue` — hver með prófi, story og skjölum við hliðina. Afritaðu skrárnar sem þú þarft, eða taktu geymsluna inn.

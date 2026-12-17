@@ -234,7 +234,7 @@ Varje paket har sin egen spec, tester kopplade till specens klausuler, körbara 
 
 ## Nästa steg
 
-- [Komponentkatalog](https://lilydesignsystem.com/components/) — den fullständiga referensen för de 608 komponenterna.
+- [Komponentkatalog](https://lilydesignsystem.com/components/) — den fullständiga referensen för de 674 komponenterna.
 - [Hjälp](https://lilydesignsystem.com/sv-se/help/) — felsökning och vanliga frågor.
 - [Varför Lily](https://lilydesignsystem.com/sv-se/why/) — och hur du stöder projektet.
 

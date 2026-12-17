@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-vue-headless
 pnpm install
 pnpm test        # vitest + @testing-library/vue
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 组件是 `components/` 中个扁平文件—— `Button.vue`、`TextInput.vue`——每个文件旁边侪有伊个测试、story 搭文档。把侬需要个文件复制过去，或者把该仓库纳入自己个代码库。

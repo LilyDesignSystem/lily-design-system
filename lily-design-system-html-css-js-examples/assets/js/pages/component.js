@@ -5389,7 +5389,7 @@
                     {
                         slug: "page-feedback",
                         name: "PageFeedback",
-                        description: "a",
+                        description: "a short question asking whether the page was useful, with yes and no buttons",
                         tag: "section",
                         category: "navigation",
                         purpose: "collect",

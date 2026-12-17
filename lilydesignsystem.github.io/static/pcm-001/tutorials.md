@@ -168,5 +168,5 @@ Give users power to control theme, language, text size, motion, search, page lin
 ## After di tutorials
 
 - Browse di [component catalog](https://lilydesignsystem.com/components/) — every component dey document im props, ARIA contract, and keyboard behaviour.
-- Clone an [example app](https://lilydesignsystem.com/pcm-001/examples/) to see all 608 components styled and dey work together — di CSS dey target di same class hooks wey you just use, so copy any part of am enter your project and adjust am as you like.
+- Clone an [example app](https://lilydesignsystem.com/pcm-001/examples/) to see all 674 components styled and dey work together — di CSS dey target di same class hooks wey you just use, so copy any part of am enter your project and adjust am as you like.
 - Questions? Di [help page](https://lilydesignsystem.com/pcm-001/help/) get answers, FAQ, and ways to reach friendly human. And if tutorial fit clearer, [tell us](https://github.com/LilyDesignSystem) — we go gladly improve am.

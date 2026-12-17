@@ -234,7 +234,7 @@ Mỗi gói có spec riêng, các bài kiểm thử gắn với điều khoản c
 
 ## Các bước tiếp theo
 
-- [Danh mục thành phần](https://lilydesignsystem.com/components/) — tài liệu tham chiếu đầy đủ của 608 thành phần.
+- [Danh mục thành phần](https://lilydesignsystem.com/components/) — tài liệu tham chiếu đầy đủ của 674 thành phần.
 - [Trợ giúp](https://lilydesignsystem.com/vi-001/help/) — khắc phục sự cố và câu hỏi thường gặp.
 - [Vì sao chọn Lily](https://lilydesignsystem.com/vi-001/why/) — và cách ủng hộ dự án.
 

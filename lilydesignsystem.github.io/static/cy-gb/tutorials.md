@@ -168,5 +168,5 @@ Rhowch reolaeth i ddefnyddwyr dros thema, iaith, maint testun, symudiad, chwilio
 ## Ar ôl y tiwtorialau
 
 - Porwch y [catalog cydrannau](https://lilydesignsystem.com/components/) — mae pob cydran yn dogfennu ei phropiau, ei chontract ARIA, ac ymddygiad y bysellfwrdd.
-- Clonwch [ap enghreifftiol](https://lilydesignsystem.com/cy-gb/examples/) i weld pob un o'r 608 cydran wedi'u harddullio ac yn gweithio gyda'i gilydd — mae'r CSS yn targedu'r un bachau dosbarth ag y gwnaethoch eu defnyddio, felly copïwch unrhyw ran ohono i'ch prosiect a'i addasu fel y mynnwch.
+- Clonwch [ap enghreifftiol](https://lilydesignsystem.com/cy-gb/examples/) i weld pob un o'r 674 cydran wedi'u harddullio ac yn gweithio gyda'i gilydd — mae'r CSS yn targedu'r un bachau dosbarth ag y gwnaethoch eu defnyddio, felly copïwch unrhyw ran ohono i'ch prosiect a'i addasu fel y mynnwch.
 - Cwestiynau? Mae gan y [dudalen gymorth](https://lilydesignsystem.com/cy-gb/help/) atebion, cwestiynau cyffredin, a ffyrdd o gysylltu â pherson cyfeillgar. Ac os gallai tiwtorial fod yn gliriach, [dywedwch wrthym](https://github.com/LilyDesignSystem) — byddwn yn falch o'i wella.

@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - களஞ்சியத்தின் சோதனைகள் உண்மையான உலாவிகளில் இயங்குகின்றன: `pnpm install && pnpm test` (WebDriverIO).
 - ஒவ்வொரு கூறுக்கும் Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS எடுத்துக்காட்டுப் பயன்பாடு](https://lilydesignsystem.com/ta-001/examples/) அனைத்து 608 கூறுகளையும் பாணியுடனும், தேடக்கூடியதாகவும், செயல்விளக்கத்துடனும் காட்டுகிறது.
+- [HTML+CSS+JS எடுத்துக்காட்டுப் பயன்பாடு](https://lilydesignsystem.com/ta-001/examples/) அனைத்து 674 கூறுகளையும் பாணியுடனும், தேடக்கூடியதாகவும், செயல்விளக்கத்துடனும் காட்டுகிறது.
 
 ## அடுத்த படிகள்
 

@@ -22,7 +22,7 @@ Servono git, Node 22 o successivo e pnpm 10 o successivo. Va bene qualsiasi prog
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-angular-headless
 pnpm install
-pnpm test        # vitest + TestBed, all 608 components
+pnpm test        # vitest + TestBed, all 674 components
 pnpm run build-storybook
 ```
 

@@ -88,7 +88,7 @@ Po omholyewgh a skrifa CSS dre leuv yn tien — kevrewgh onan a'n 63 tebel parys
 
 - Previow an gwithva a gerdh yn gwiaskodhoryon gwir: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook rag pub darn: `pnpm run storybook`.
-- An [App ensampel HTML+CSS+JS](https://lilydesignsystem.com/kw-001/examples/) a dhyskwedh oll an 608 darn stylys, hwelasadow, ha displetys.
+- An [App ensampel HTML+CSS+JS](https://lilydesignsystem.com/kw-001/examples/) a dhyskwedh oll an 674 darn stylys, hwelasadow, ha displetys.
 
 ## Kammow nessa
 

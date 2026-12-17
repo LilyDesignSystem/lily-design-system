@@ -234,7 +234,7 @@ Saben paket nduwé spec dhéwé, tes sing dipetakaké menyang klausa spec, conto
 
 ## Langkah sabanjuré
 
-- [Katalog komponen](https://lilydesignsystem.com/components/) — rujukan lengkap 608 komponen.
+- [Katalog komponen](https://lilydesignsystem.com/components/) — rujukan lengkap 674 komponen.
 - [Pitulung](https://lilydesignsystem.com/jv-001/help/) — ngatasi masalah lan FAQ.
 - [Kenapa Lily](https://lilydesignsystem.com/jv-001/why/) — lan carané ndhukung proyek.
 

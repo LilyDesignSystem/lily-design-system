@@ -168,5 +168,5 @@ Thoir smachd do chleachdaichean air ùrlar, cànan, meud teacsa, gluasad, lorg, 
 ## An dèidh nan oideachaidhean
 
 - Brabhsaich an [catalog cho-phàirtean](https://lilydesignsystem.com/components/) — tha gach co-phàirt a’ clàradh a props, a cùmhnant ARIA agus giùlan a’ chlàr-iuchrach.
-- Dèan lethbhreac de [thagradh eisimpleir](https://lilydesignsystem.com/gd-001/examples/) gus na 608 co-phàirt fhaicinn le stoidhle is ag obair còmhla — tha an CSS a’ targaideachadh nan aon chrochaidhean clas a chleachd thu dìreach, agus mar sin dèan lethbhreac de phàirt sam bith dheth dhan phròiseact agad is atharraich e mar a thogras tu.
+- Dèan lethbhreac de [thagradh eisimpleir](https://lilydesignsystem.com/gd-001/examples/) gus na 674 co-phàirt fhaicinn le stoidhle is ag obair còmhla — tha an CSS a’ targaideachadh nan aon chrochaidhean clas a chleachd thu dìreach, agus mar sin dèan lethbhreac de phàirt sam bith dheth dhan phròiseact agad is atharraich e mar a thogras tu.
 - Ceistean? Tha freagairtean, ceistean cumanta agus dòighean air ruighinn air neach càirdeil air an [duilleag chuideachaidh](https://lilydesignsystem.com/gd-001/help/) . Agus nam b’ urrainn oideachadh a bhith nas soilleire, [innis dhuinn](https://github.com/LilyDesignSystem) — nì sinn toilichte nas fheàrr e.

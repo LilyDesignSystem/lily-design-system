@@ -234,7 +234,7 @@ Minden csomagnak saját specje, a spec-szakaszokhoz rendelt tesztjei, futtathat�
 
 ## További lépések
 
-- [Komponenskatalógus](https://lilydesignsystem.com/components/) — mind az 608 komponens teljes referenciája.
+- [Komponenskatalógus](https://lilydesignsystem.com/components/) — mind az 674 komponens teljes referenciája.
 - [Súgó](https://lilydesignsystem.com/hu-hu/help/) — hibaelhárítás és GYIK.
 - [Miért a Lily](https://lilydesignsystem.com/hu-hu/why/) — és hogyan támogathatod a projektet.
 

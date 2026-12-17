@@ -88,7 +88,7 @@ Or skip to write CSS by hand completely — link one of di 63 ready-made themes 
 
 - Di repo tests dey run for real browsers: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook for every component: `pnpm run storybook`.
-- Di [HTML+CSS+JS example app](https://lilydesignsystem.com/pcm-001/examples/) show all 608 components styled, searchable, and demoed.
+- Di [HTML+CSS+JS example app](https://lilydesignsystem.com/pcm-001/examples/) show all 674 components styled, searchable, and demoed.
 
 ## Next steps
 

@@ -168,5 +168,5 @@ Dê aos usuários o controle de tema, idioma, tamanho do texto, movimento, busca
 ## Depois dos tutoriais
 
 - Explore o [catálogo de componentes](https://lilydesignsystem.com/components/) — cada componente documenta suas propriedades, seu contrato ARIA e seu comportamento de teclado.
-- Clone um [aplicativo de exemplo](https://lilydesignsystem.com/pt-001/examples/) para ver os 608 componentes estilizados e funcionando juntos — o CSS mira as mesmas classes de gancho que você acabou de usar, então copie o que quiser para o seu projeto e ajuste como preferir.
+- Clone um [aplicativo de exemplo](https://lilydesignsystem.com/pt-001/examples/) para ver os 674 componentes estilizados e funcionando juntos — o CSS mira as mesmas classes de gancho que você acabou de usar, então copie o que quiser para o seu projeto e ajuste como preferir.
 - Dúvidas? A [página de ajuda](https://lilydesignsystem.com/pt-001/help/) tem respostas, um FAQ e formas de falar com uma pessoa simpática. E se algum tutorial puder ficar mais claro, [conte para nós](https://github.com/LilyDesignSystem) — vamos melhorá-lo com prazer.

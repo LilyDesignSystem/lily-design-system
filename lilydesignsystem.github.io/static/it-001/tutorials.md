@@ -168,5 +168,5 @@ Dai agli utenti il controllo di tema, lingua, dimensione del testo, movimento, r
 ## Dopo i tutorial
 
 - Sfoglia il [catalogo dei componenti](https://lilydesignsystem.com/components/) – ogni componente documenta le sue prop, il contratto ARIA e il comportamento da tastiera.
-- Clona un' [app di esempio](https://lilydesignsystem.com/it-001/examples/) per vedere tutti i 608 componenti con gli stili e al lavoro insieme – il CSS punta agli stessi hook di classe che hai appena usato, quindi copia qualsiasi parte nel tuo progetto e adattala come preferisci.
+- Clona un' [app di esempio](https://lilydesignsystem.com/it-001/examples/) per vedere tutti i 674 componenti con gli stili e al lavoro insieme – il CSS punta agli stessi hook di classe che hai appena usato, quindi copia qualsiasi parte nel tuo progetto e adattala come preferisci.
 - Domande? La [pagina di aiuto](https://lilydesignsystem.com/it-001/help/) ha risposte, una FAQ e modi per raggiungere un essere umano gentile. E se un tutorial potesse essere più chiaro, [faccelo sapere](https://github.com/LilyDesignSystem) – lo miglioreremo volentieri.

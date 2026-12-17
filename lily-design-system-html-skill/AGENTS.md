@@ -24,7 +24,7 @@
 
 A Claude Skill that ties together the three plain-HTML layers in
 this monorepo — [`@lilydesignsystem/html-headless`](../lily-design-system-html-headless/)
-(the full-catalog, 608/608 headless component library and reference
+(the full-catalog, 674/674 headless component library and reference
 implementation), [the HTML helper packages](../spec/helpers/index.md#html-helper-packages)
 (the `*-picker` custom elements and the other helper packages), and
 [`lily-design-system-html-css-js-examples`](../lily-design-system-html-css-js-examples/)

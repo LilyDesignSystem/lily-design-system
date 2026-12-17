@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-react-headless
 pnpm install
 pnpm test        # vitest + @testing-library/react
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 An darnow yw restrennow plat yn `components/` — `Button.tsx`, `TextInput.tsx` — pub onan gans y brov, story, ha dhogynnans ryb. Kopiewgh an restrennow a'n jeves othom dhe'th app, po vendorewgh an gwithva hag enporthewgh dhiworto.

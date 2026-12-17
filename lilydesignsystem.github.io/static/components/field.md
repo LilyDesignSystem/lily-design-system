@@ -23,7 +23,7 @@ The component auto-generates IDs for linking the label to its input and for asso
 - `error`: string (default: undefined) -- error message displayed below the input
 - `required`: boolean (default: false) -- whether the field is required, adds a visual asterisk
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
-- `children`: slot (required) -- form control (input, select, text-area-input, etc.). Give it the field's id; Field puts the description and error ids in its `aria-describedby`, merged with yours, and `aria-invalid="true"` while an error is shown (Svelte and React, tasks.md P96-T46)
+- `children`: slot (required) -- form control (input, select, text-area-input, etc.). Give it the field's id; Field puts the description and error ids in its `aria-describedby`, merged with yours, and `aria-invalid="true"` while an error is shown (every web catalog, tasks.md P96-T46; in HTML, Alpine and Nunjucks the field reads its own markup: the control its `<label for>` names, and each `.field-description` and `.field-error` with an id that is not hidden)
 
 ## Usage
 

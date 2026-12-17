@@ -234,7 +234,7 @@ Elk pakket heeft zijn eigen spec, tests gekoppeld aan de specclausules, uitvoerb
 
 ## Volgende stappen
 
-- [Componentencatalogus](https://lilydesignsystem.com/components/) — de volledige referentie van de 608 componenten.
+- [Componentencatalogus](https://lilydesignsystem.com/components/) — de volledige referentie van de 674 componenten.
 - [Help](https://lilydesignsystem.com/nl-nl/help/) — probleemoplossing en veelgestelde vragen.
 - [Waarom Lily](https://lilydesignsystem.com/nl-nl/why/) — en hoe je het project steunt.
 

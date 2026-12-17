@@ -88,7 +88,7 @@ Nó scipeáil scríobh CSS de láimh go hiomlán — nasc ceann de na 63 téama 
 
 - Ritheann tástálacha an stórais i mbrabhsálaithe fíora: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook do gach comhpháirt: `pnpm run storybook`.
-- [App samplach HTML+CSS+JS](https://lilydesignsystem.com/ga-ie/examples/) taispeánann sé na 608 comhpháirt ar fad stíl-chóirithe, inchuardaithe agus léirithe.
+- [App samplach HTML+CSS+JS](https://lilydesignsystem.com/ga-ie/examples/) taispeánann sé na 674 comhpháirt ar fad stíl-chóirithe, inchuardaithe agus léirithe.
 
 ## Na chéad chéimeanna eile
 

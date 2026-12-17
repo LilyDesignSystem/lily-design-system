@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## 下一步
 
-- [组件目录](https://lilydesignsystem.com/components/)——完整的 608 个组件参考。
+- [组件目录](https://lilydesignsystem.com/components/)——完整的 674 个组件参考。
 - [帮助](https://lilydesignsystem.com/zh-001/help/)——故障排除与常见问题。
 - [为什么选择 Lily](https://lilydesignsystem.com/zh-001/why/)——以及如何支持这个项目。
 

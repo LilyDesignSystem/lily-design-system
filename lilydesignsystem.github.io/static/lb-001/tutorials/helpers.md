@@ -234,7 +234,7 @@ All Package huet seng eege Spec, Tester, déi un d'Spec-Klauselen gebonne sinn, 
 
 ## Nächst Schrëtt
 
-- [Komponentekatalog](https://lilydesignsystem.com/components/) — déi komplett Referenz vun de 608 Komponenten.
+- [Komponentekatalog](https://lilydesignsystem.com/components/) — déi komplett Referenz vun de 674 Komponenten.
 - [Hëllef](https://lilydesignsystem.com/lb-001/help/) — Feelersich an FAQ.
 - [Firwat Lily](https://lilydesignsystem.com/lb-001/why/) — a wéi Dir de Projet ënnerstëtzt.
 

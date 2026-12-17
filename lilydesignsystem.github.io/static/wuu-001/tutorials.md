@@ -168,5 +168,5 @@ Svelte 5 runes、代码片段搭 `bind:value` 双向绑定。
 ## 教程之后
 
 - 浏览[组件目录](https://lilydesignsystem.com/components/)——每个组件侪记录了伊个属性、ARIA 契约搭键盘行为。
-- 克隆一个[示例应用](https://lilydesignsystem.com/wuu-001/examples/)，查看全部 608 个组件带样式并协同工作个样子——其 CSS 针对个正是侬刚用过个那些类钩子，所以随意复制其中任何内容到侬个项目里，并按需调整。
+- 克隆一个[示例应用](https://lilydesignsystem.com/wuu-001/examples/)，查看全部 674 个组件带样式并协同工作个样子——其 CSS 针对个正是侬刚用过个那些类钩子，所以随意复制其中任何内容到侬个项目里，并按需调整。
 - 有疑问？[帮助页面](https://lilydesignsystem.com/wuu-001/help/)有答案、常见问题，以及联系友善真人个方式。如果某个教程可以更清楚，请[告诉阿拉](https://github.com/LilyDesignSystem)——阿拉乐意改进。

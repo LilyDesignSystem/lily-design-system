@@ -234,7 +234,7 @@ Kila kifurushi kina spec yake, majaribio yaliyounganishwa na vifungu vya spec, m
 
 ## Hatua zinazofuata
 
-- [Orodha ya vipengele](https://lilydesignsystem.com/components/) — marejeo kamili ya vipengele 608.
+- [Orodha ya vipengele](https://lilydesignsystem.com/components/) — marejeo kamili ya vipengele 674.
 - [Msaada](https://lilydesignsystem.com/sw-tz/help/) — utatuzi wa matatizo na maswali yanayoulizwa mara kwa mara.
 - [Kwa nini Lily](https://lilydesignsystem.com/sw-tz/why/) — na jinsi ya kuunga mkono mradi.
 

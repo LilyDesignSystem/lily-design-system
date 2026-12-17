@@ -88,7 +88,7 @@ Oder iwwersprang d'Handschreiwe vu CSS ganz — verlinkt ee vun de 63 fäerdege 
 
 - D'Tester vum Repo lafen a richtege Browser: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook fir all Komponent: `pnpm run storybook`.
-- [HTML+CSS+JS Beispill-App](https://lilydesignsystem.com/lb-lu/examples/) weist all 608 Komponenten gestalt, duerchsichbar an demonstréiert.
+- [HTML+CSS+JS Beispill-App](https://lilydesignsystem.com/lb-lu/examples/) weist all 674 Komponenten gestalt, duerchsichbar an demonstréiert.
 
 ## Nächst Schrëtt
 

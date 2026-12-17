@@ -234,7 +234,7 @@ Fiecare pachet are propriul spec, teste asociate clauzelor spec-ului, exemple ex
 
 ## Pașii următori
 
-- [Catalogul de componente](https://lilydesignsystem.com/components/) — referința completă a celor 608 de componente.
+- [Catalogul de componente](https://lilydesignsystem.com/components/) — referința completă a celor 674 de componente.
 - [Ajutor](https://lilydesignsystem.com/ro-001/help/) — depanare și întrebări frecvente.
 - [De ce Lily](https://lilydesignsystem.com/ro-001/why/) — și cum sprijini proiectul.
 

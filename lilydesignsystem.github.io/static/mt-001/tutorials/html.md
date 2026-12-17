@@ -88,7 +88,7 @@ Jew aqbeż għalkollox il-kitba tas-CSS bl-id — evita wieħed mill-63 tema les
 
 - It-testijiet tar-repożitorju jmexxu fuq browsers veri: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook għal kull komponent: `pnpm run storybook`.
-- [L-app eżempju HTML+CSS+JS](https://lilydesignsystem.com/mt-001/examples/) turi l-607 komponent kollha bi stil, li jistgħu jiġu mfittxija u murija.
+- [L-app eżempju HTML+CSS+JS](https://lilydesignsystem.com/mt-001/examples/) turi l-674 komponent kollha bi stil, li jistgħu jiġu mfittxija u murija.
 
 ## Passi li jmiss
 

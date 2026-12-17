@@ -234,7 +234,7 @@ Jedes Paket hat seine eigene Spec, Tests, die den Spec-Klauseln zugeordnet sind,
 
 ## Nächste Schritte
 
-- [Komponentenkatalog](https://lilydesignsystem.com/components/) — die vollständige Referenz der 608 Komponenten.
+- [Komponentenkatalog](https://lilydesignsystem.com/components/) — die vollständige Referenz der 674 Komponenten.
 - [Hilfe](https://lilydesignsystem.com/de-de/help/) — Fehlerbehebung und FAQ.
 - [Warum Lily](https://lilydesignsystem.com/de-de/why/) — und wie du das Projekt unterstützen kannst.
 

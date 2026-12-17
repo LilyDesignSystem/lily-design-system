@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## ਅਗਲੇ ਕਦਮ
 
-- [ਕੰਪੋਨੈਂਟ ਕੈਟਾਲਾਗ](https://lilydesignsystem.com/components/) — ਪੂਰੇ 608 ਕੰਪੋਨੈਂਟਾਂ ਦਾ ਹਵਾਲਾ।
+- [ਕੰਪੋਨੈਂਟ ਕੈਟਾਲਾਗ](https://lilydesignsystem.com/components/) — ਪੂਰੇ 674 ਕੰਪੋਨੈਂਟਾਂ ਦਾ ਹਵਾਲਾ।
 - [ਮਦਦ](https://lilydesignsystem.com/pa-001/help/) — ਸਮੱਸਿਆ-ਨਿਵਾਰਨ ਅਤੇ FAQ।
 - [Lily ਕਿਉਂ](https://lilydesignsystem.com/pa-001/why/) — ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਦੀ ਹਮਾਇਤ ਕਿਵੇਂ ਕਰੀਏ।
 

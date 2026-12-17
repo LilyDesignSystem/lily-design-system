@@ -332,10 +332,11 @@
             "status": "met",
             "met": true,
             "testFiles": [
+              "lily-design-system-nunjucks-headless/components/field/field.test.js",
               "lily-design-system-nunjucks-headless/components/field/macro.test.js"
             ],
             "keyEvent": "not required (AGENTS.md: no keyboard interactions)",
-            "ariaAssertion": "lily-design-system-nunjucks-headless/components/field/macro.test.js"
+            "ariaAssertion": "lily-design-system-nunjucks-headless/components/field/field.test.js"
           },
           "blazor": {
             "status": "met",

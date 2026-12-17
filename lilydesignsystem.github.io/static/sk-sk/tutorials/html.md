@@ -88,7 +88,7 @@ Alebo ručné písanie CSS úplne preskočte — pripojte jednu zo 63 hotových 
 
 - Testy repozitára bežia v skutočných prehliadačoch: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook pre každý komponent: `pnpm run storybook`.
-- [Ukážková aplikácia HTML+CSS+JS](https://lilydesignsystem.com/sk-sk/examples/) ukazuje všetkých 608 komponentov ostylovaných, prehľadávateľných a predvedených.
+- [Ukážková aplikácia HTML+CSS+JS](https://lilydesignsystem.com/sk-sk/examples/) ukazuje všetkých 674 komponentov ostylovaných, prehľadávateľných a predvedených.
 
 ## Ďalšie kroky
 

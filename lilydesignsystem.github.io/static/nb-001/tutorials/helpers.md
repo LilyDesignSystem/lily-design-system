@@ -234,7 +234,7 @@ Hver pakke har sin egen spec, tester knyttet til spec-klausulene, kjørbare ekse
 
 ## Neste steg
 
-- [Komponentkatalog](https://lilydesignsystem.com/components/) — hele referansen for alle 608 komponenter.
+- [Komponentkatalog](https://lilydesignsystem.com/components/) — hele referansen for alle 674 komponenter.
 - [Hjelp](https://lilydesignsystem.com/nb-001/help/) — feilsøking og vanlige spørsmål.
 - [Hvorfor Lily](https://lilydesignsystem.com/nb-001/why/) — og hvordan støtte prosjektet.
 

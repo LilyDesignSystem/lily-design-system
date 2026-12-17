@@ -6,7 +6,7 @@ Living specification. Project-wide rules: [root spec](../../spec/index.md); the 
 
 ### In scope
 
-- A static site of 578 pages: home, the components index, one page per catalog component (608), the helpers index and four helper pages.
+- A static site of 578 pages: home, the components index, one page per catalog component (674), the helpers index and four helper pages.
 - Live demos of every component under real Alpine; the shipped snippet shown unchanged beneath each.
 - Demo pages for `alpine-data-grid`, `alpine-kanban-board`, `alpine-calendar` and `alpine-gantt-chart`.
 - A theme selector over the root `themes/` that persists in `localStorage`.

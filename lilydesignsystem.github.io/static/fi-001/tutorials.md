@@ -168,5 +168,5 @@ Anna käyttäjille hallinta teemaan, kieleen, tekstikokoon, liikkeeseen, hakuun,
 ## Opetusohjelmien jälkeen
 
 - Selaa [komponenttiluetteloa](https://lilydesignsystem.com/components/) – jokainen komponentti dokumentoi ominaisuutensa, ARIA-sopimuksensa ja näppäimistökäyttäytymisensä.
-- Kloonaa [esimerkkisovellus](https://lilydesignsystem.com/fi-001/examples/) nähdäksesi kaikki 608 komponenttia tyyliteltyinä ja toimimassa yhdessä – CSS kohdistuu samoihin luokkakoukkuihin, joita juuri käytit, joten kopioi siitä mitä tahansa projektiisi ja muokkaa haluamallasi tavalla.
+- Kloonaa [esimerkkisovellus](https://lilydesignsystem.com/fi-001/examples/) nähdäksesi kaikki 674 komponenttia tyyliteltyinä ja toimimassa yhdessä – CSS kohdistuu samoihin luokkakoukkuihin, joita juuri käytit, joten kopioi siitä mitä tahansa projektiisi ja muokkaa haluamallasi tavalla.
 - Kysyttävää? [Ohjesivulla](https://lilydesignsystem.com/fi-001/help/) on vastauksia, UKK ja tapoja tavoittaa ystävällinen ihminen. Ja jos jokin opetusohjelma voisi olla selkeämpi, [kerro meille](https://github.com/LilyDesignSystem) – parannamme sitä mielellämme.

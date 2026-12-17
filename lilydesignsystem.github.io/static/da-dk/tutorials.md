@@ -168,5 +168,5 @@ ca. 15 minutter
 ## Efter vejledningerne
 
 - Gennemse [komponentkataloget](https://lilydesignsystem.com/components/) – hver komponent dokumenterer sine props, ARIA-kontrakt og tastaturadfærd.
-- Klon en [eksempelapp](https://lilydesignsystem.com/da-dk/examples/) for at se alle 608 komponenter stilet og samarbejde – CSS'en retter sig mod de samme klassekroge, som du netop har brugt, så kopiér hvad som helst af den ind i dit projekt og tilpas den, som du vil.
+- Klon en [eksempelapp](https://lilydesignsystem.com/da-dk/examples/) for at se alle 674 komponenter stilet og samarbejde – CSS'en retter sig mod de samme klassekroge, som du netop har brugt, så kopiér hvad som helst af den ind i dit projekt og tilpas den, som du vil.
 - Spørgsmål? [Hjælpesiden](https://lilydesignsystem.com/da-dk/help/) har svar, en FAQ og måder at nå et venligt menneske på. Og hvis en vejledning kunne være tydeligere, [så fortæl os det](https://github.com/LilyDesignSystem) – vi forbedrer den gerne.

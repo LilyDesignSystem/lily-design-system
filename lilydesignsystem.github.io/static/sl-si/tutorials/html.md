@@ -88,7 +88,7 @@ Ali pa ročno pisanje CSS povsem preskočite — povežite eno od 63 pripravljen
 
 - Testi repozitorija tečejo v pravih brskalnikih: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook za vsako komponento: `pnpm run storybook`.
-- [Vzorčna aplikacija HTML+CSS+JS](https://lilydesignsystem.com/sl-si/examples/) prikazuje vseh 608 komponent oblikovanih, z iskanjem in predstavljenih.
+- [Vzorčna aplikacija HTML+CSS+JS](https://lilydesignsystem.com/sl-si/examples/) prikazuje vseh 674 komponent oblikovanih, z iskanjem in predstavljenih.
 
 ## Naslednji koraki
 

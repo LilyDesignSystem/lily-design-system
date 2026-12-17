@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 కాంపోనెంట్లు ఇక్కడ ఉంటాయి: `src/lib/components/&#123;Name&#125;/`, ప్రతి కాంపోనెంట్‌కు ఒక డైరెక్టరీ, దానిలో `.svelte` ఫైల్, దాని పరీక్షలు, story లు మరియు డాక్యుమెంటేషన్ పక్కపక్కనే. మీకు కావలసిన డైరెక్టరీలను మీ యాప్‌లోకి కాపీ చేయండి, లేదా రిపోపై ఆధారపడి నేరుగా దిగుమతి చేసుకోండి.

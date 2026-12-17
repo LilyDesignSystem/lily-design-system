@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - การทดสอบของรีโพรันบนเบราว์เซอร์จริง: `pnpm install && pnpm test` (WebDriverIO)
 - Storybook สำหรับทุกคอมโพเนนต์: `pnpm run storybook`.
-- [แอปตัวอย่าง HTML+CSS+JS](https://lilydesignsystem.com/th-001/examples/) แสดงทั้ง 608 คอมโพเนนต์พร้อมสไตล์ ค้นหาได้ และมีเดโม
+- [แอปตัวอย่าง HTML+CSS+JS](https://lilydesignsystem.com/th-001/examples/) แสดงทั้ง 674 คอมโพเนนต์พร้อมสไตล์ ค้นหาได้ และมีเดโม
 
 ## ขั้นต่อไป
 

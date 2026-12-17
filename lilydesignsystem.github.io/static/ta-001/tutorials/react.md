@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-react-headless
 pnpm install
 pnpm test        # vitest + @testing-library/react
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 கூறுகள் இங்கே தட்டையான கோப்புகளாக உள்ளன: `components/` — `Button.tsx`, `TextInput.tsx` — ஒவ்வொன்றும் அதன் சோதனை, story மற்றும் ஆவணங்களுடன் அருகிலேயே. தேவையான கோப்புகளை உங்கள் பயன்பாட்டில் நகலெடுங்கள், அல்லது களஞ்சியத்தைக் கொண்டுவந்து அதிலிருந்து இறக்குமதி செய்யுங்கள்.

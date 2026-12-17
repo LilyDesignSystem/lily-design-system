@@ -30,9 +30,9 @@ Lily 附带有针对性的技能——通用的、按框架的、按子项目的
 | Solid | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-helpers-skill) |
 | Svelte | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-helpers-skill) |
 | Vue | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
-| Web Components | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (573/608) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
+| Web Components | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components 是双向的唯一例外：其 headless 目录刻意限定为 608 个中的 573 个（原生自定义元素，无框架运行时；另外 35 个组件被永久排除），并且目前还没有 Web Components 示例应用——它的总览技能如实说明了这一点，而不是暗示存在一个。
+Web Components 是双向的唯一例外：其 headless 目录刻意限定为 674 个中的 639 个（原生自定义元素，无框架运行时；另外 35 个组件被永久排除），并且目前还没有 Web Components 示例应用——它的总览技能如实说明了这一点，而不是暗示存在一个。
 
 ## 添加一项技能
 

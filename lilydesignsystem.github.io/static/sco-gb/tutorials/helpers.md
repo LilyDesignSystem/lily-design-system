@@ -234,7 +234,7 @@ Ilka package haes its ain spec, tests mappit tae the spec clauses, runnable exam
 
 ## Neist steps
 
-- [Component catalog](https://lilydesignsystem.com/components/) — the full 609-component reference.
+- [Component catalog](https://lilydesignsystem.com/components/) — the full 674-component reference.
 - [Help](https://lilydesignsystem.com/sco-gb/help/) — troubleshootin an FAQ.
 - [Why Lily](https://lilydesignsystem.com/sco-gb/why/) — an hoo tae support the project.
 

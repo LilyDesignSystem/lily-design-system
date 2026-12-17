@@ -184,19 +184,19 @@ pnpm run storybook                            # run Storybook
 
 - [x] Project infrastructure (`package.json`, `wdio.conf.js`).
 - [x] AGENTS.md, CLAUDE.md, index.md, README.md (symlink), plan.md, tasks.md.
-- [x] All 608 components have a `{kebab-case}.html` file (canonical reference).
+- [x] All 674 components have a `{kebab-case}.html` file (canonical reference).
 - [x] Storybook integration with `*.stories.ts` files.
 - [x] Catalog rename: `medical-record-red-box` → `medical-banner-box-for-danger`.
 
 ### 8.2 Verified
 
 - [x] Every component has a corresponding `*.test.js` WebDriverIO spec
-      (**608 / 608**).
+      (**674 / 674**).
 - [x] `pnpm exec wdio run wdio.conf.js` passes: **490 / 490 spec files,
       zero failures** (parallel with `maxInstances: 8`, ~3 min).
-- [x] CSS class-name audit: **608 / 608** components reference their canonical
+- [x] CSS class-name audit: **674 / 674** components reference their canonical
       kebab-case base class.
-- [x] Storybook story coverage: **608 / 608** components have a
+- [x] Storybook story coverage: **674 / 674** components have a
       `*.stories.ts` file.
 
 ### 8.3 Open backlog
@@ -226,6 +226,6 @@ pnpm run storybook                            # run Storybook
 - Package manager: pnpm (dev-only)
 - License: MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or BSD-3-Clause or CECILL-B
 - Contact: Joel Parker Henderson <joel@joelparkerhenderson.com>
-- Canonical catalog: [../components.tsv](../../components.tsv) — 608 components
+- Canonical catalog: [../components.tsv](../../components.tsv) — 674 components
 - Root spec: [../spec/index.md](../../spec/index.md)
 - Sibling example app: [../lily-design-system-html-css-js-examples/](../../lily-design-system-html-css-js-examples/)

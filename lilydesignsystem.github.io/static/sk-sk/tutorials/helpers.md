@@ -234,7 +234,7 @@ Každý balík má vlastný spec, testy naviazané na klauzuly specu, spustiteľ
 
 ## Ďalšie kroky
 
-- [Katalóg komponentov](https://lilydesignsystem.com/components/) — úplná referencia 608 komponentov.
+- [Katalóg komponentov](https://lilydesignsystem.com/components/) — úplná referencia 674 komponentov.
 - [Pomocník](https://lilydesignsystem.com/sk-sk/help/) — riešenie problémov a FAQ.
 - [Prečo Lily](https://lilydesignsystem.com/sk-sk/why/) — a ako projekt podporiť.
 

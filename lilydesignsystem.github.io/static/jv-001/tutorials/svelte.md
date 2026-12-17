@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Komponen manggon ing `src/lib/components/&#123;Name&#125;/`, siji direktori saben komponen kanthi berkas `.svelte` , tesé, story-né lan dokumentasiné bebarengan. Salin direktori sing dibutuhaké menyang aplikasi sampeyan, utawa gumantung ing repositori lan impor langsung.

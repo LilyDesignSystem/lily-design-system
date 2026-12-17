@@ -88,7 +88,7 @@ Eller spring håndskrevet CSS helt over — link et af de 63 færdige temaer, og
 
 - Repoets tests kører i rigtige browsere: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook for hver komponent: `pnpm run storybook`.
-- [HTML+CSS+JS eksempelapp](https://lilydesignsystem.com/da-dk/examples/) viser alle 608 komponenter formgivet, søgbare og demonstreret.
+- [HTML+CSS+JS eksempelapp](https://lilydesignsystem.com/da-dk/examples/) viser alle 674 komponenter formgivet, søgbare og demonstreret.
 
 ## Næste skridt
 

@@ -168,5 +168,5 @@ Rewgh dhe'n devnydhyoryon governans a deb, yeth, myns an skrif, gwayans, whelas,
 ## Wosa an dyskansow
 
 - Whelewgh an [rolyans darnow](https://lilydesignsystem.com/components/) — pub darn a ddisplet y berthynasow, y gevambos ARIA, ha'y hwedhel klavyer.
-- Klonewgh [app ensampel](https://lilydesignsystem.com/kw-gb/examples/) rag gweles oll an 608 darn stylys hag ow ’ober warbarth — an CSS a hwel an keth krogow klass a wrussowgh devnydh anedha, rag henna kopiewgh peub rann anodho dhe'th raglen ha chanjewgh herwydh dha vodh.
+- Klonewgh [app ensampel](https://lilydesignsystem.com/kw-gb/examples/) rag gweles oll an 674 darn stylys hag ow ’ober warbarth — an CSS a hwel an keth krogow klass a wrussowgh devnydh anedha, rag henna kopiewgh peub rann anodho dhe'th raglen ha chanjewgh herwydh dha vodh.
 - Govynnow? An [folen skoodhya](https://lilydesignsystem.com/kw-gb/help/) a'n jeves gorthebow, FAQ, ha fordhow dhe dhelergh den hegar. Ha mar pe dyskans moy splann, [leverewgh dhyn](https://github.com/LilyDesignSystem) — ni a vynn y wellhe yn lowen.

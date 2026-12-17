@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 An darnow a drig yn `src/lib/components/&#123;Name&#125;/`, unn kuntelleth dre bub darn gans an restren `.svelte` , y brovow, y stories, ha'y dhogynnans ryb ryb. Kopiewgh an kuntellethow a'n jeves othom dhe'th app, po dhelyewgh orth an gwithva hag enporthewgh yn tevri.

@@ -88,7 +88,7 @@ O laktawan na ang pagsusulat ng CSS nang mano-mano — mag-link ng isa sa 63 han
 
 - Tumatakbo ang mga pagsusuri ng repo sa tunay na mga browser: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook para sa bawat component: `pnpm run storybook`.
-- Ang [HTML+CSS+JS na halimbawang app](https://lilydesignsystem.com/tl-001/examples/) ay nagpapakita ng lahat ng 608 component na may istilo, mahahanap, at may demo.
+- Ang [HTML+CSS+JS na halimbawang app](https://lilydesignsystem.com/tl-001/examples/) ay nagpapakita ng lahat ng 674 component na may istilo, mahahanap, at may demo.
 
 ## Mga susunod na hakbang
 

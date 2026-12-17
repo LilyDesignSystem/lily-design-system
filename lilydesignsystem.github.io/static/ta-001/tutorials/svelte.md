@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 கூறுகள் இங்கே உள்ளன: `src/lib/components/&#123;Name&#125;/`, ஒவ்வொரு கூறுக்கும் ஒரு அடைவு, அதில் `.svelte` கோப்பு, அதன் சோதனைகள், story கள் மற்றும் ஆவணங்கள் அருகருகே. தேவையான அடைவுகளை உங்கள் பயன்பாட்டில் நகலெடுங்கள், அல்லது களஞ்சியத்தைச் சார்ந்து நேரடியாக இறக்குமதி செய்யுங்கள்.

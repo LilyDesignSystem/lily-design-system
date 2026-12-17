@@ -168,5 +168,5 @@ theme-picker、locale-picker、text-size-picker、motion-picker、search-picker�
 ## チュートリアルのあとは
 
 - [コンポーネントカタログ](https://lilydesignsystem.com/components/)を見てみましょう。すべてのコンポーネントに、プロパティ、ARIA の約束事、キーボード操作が文書化されています。
-- [サンプルアプリ](https://lilydesignsystem.com/ja-001/examples/)をクローンして、608 個すべてのコンポーネントがスタイル付きで連携する様子を見てください。 CSS は先ほど使ったクラスフックと同じものを対象にしているので、どの部分でもプロジェクトにコピーして、好きなように調整できます。
+- [サンプルアプリ](https://lilydesignsystem.com/ja-001/examples/)をクローンして、674 個すべてのコンポーネントがスタイル付きで連携する様子を見てください。 CSS は先ほど使ったクラスフックと同じものを対象にしているので、どの部分でもプロジェクトにコピーして、好きなように調整できます。
 - ご質問は？[ヘルプのページ](https://lilydesignsystem.com/ja-001/help/)に、回答、FAQ、親切な人間に連絡する方法があります。チュートリアルをもっと分かりやすくできそうなら、 [ぜひ教えてください](https://github.com/LilyDesignSystem)。喜んで改善します。

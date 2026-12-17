@@ -234,7 +234,7 @@ Tha spec, deuchainnean air am mapadh gu clàsan an spec, eisimpleirean a ghabhas
 
 ## Na ceumannan a leanas
 
-- [Catalog cho-phàirtean](https://lilydesignsystem.com/components/) — an tùs-iùl slàn de na 608 co-phàirt.
+- [Catalog cho-phàirtean](https://lilydesignsystem.com/components/) — an tùs-iùl slàn de na 674 co-phàirt.
 - [Cuideachadh](https://lilydesignsystem.com/gd-gb/help/) — fuasgladh dhuilgheadasan is ceistean cumanta.
 - [Carson Lily](https://lilydesignsystem.com/gd-gb/why/) — agus ciamar a chuireas tu taic ris a’ phròiseact.
 

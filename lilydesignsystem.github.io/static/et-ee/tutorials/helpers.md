@@ -234,7 +234,7 @@ Igal paketil on oma spec, speci klauslitega seotud testid, käivitatavad näited
 
 ## Järgmised sammud
 
-- [Komponentide kataloog](https://lilydesignsystem.com/components/) — kõigi 608 komponendi täielik viide.
+- [Komponentide kataloog](https://lilydesignsystem.com/components/) — kõigi 674 komponendi täielik viide.
 - [Abi](https://lilydesignsystem.com/et-ee/help/) — tõrkeotsing ja KKK.
 - [Miks Lily](https://lilydesignsystem.com/et-ee/why/) — ja kuidas projekti toetada.
 

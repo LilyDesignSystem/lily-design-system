@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## 下一步
 
-- [元件目錄](https://lilydesignsystem.com/components/) — 完整嘅 608 個元件參考。
+- [元件目錄](https://lilydesignsystem.com/components/) — 完整嘅 674 個元件參考。
 - [幫助](https://lilydesignsystem.com/yue-001/help/) — 疑難排解同常見問題。
 - [點解揀 Lily](https://lilydesignsystem.com/yue-001/why/) — 同埋點樣支持呢個項目。
 

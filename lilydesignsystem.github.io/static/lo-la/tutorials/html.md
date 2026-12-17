@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - ການທົດສອບຂອງຄັງແລ່ນໃນບຣາວເຊີຈິງ: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook ສຳລັບທຸກອົງປະກອບ: `pnpm run storybook`.
-- [ແອັບຕົວຢ່າງ HTML+CSS+JS](https://lilydesignsystem.com/lo-la/examples/) ສະແດງທັງ 608 ອົງປະກອບທີ່ມີຮູບແບບ, ຄົ້ນຫາໄດ້ ແລະສາທິດ.
+- [ແອັບຕົວຢ່າງ HTML+CSS+JS](https://lilydesignsystem.com/lo-la/examples/) ສະແດງທັງ 674 ອົງປະກອບທີ່ມີຮູບແບບ, ຄົ້ນຫາໄດ້ ແລະສາທິດ.
 
 ## ຂັ້ນຕອນຕໍ່ໄປ
 

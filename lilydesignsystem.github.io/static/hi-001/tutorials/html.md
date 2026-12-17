@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - रेपो के परीक्षण असली ब्राउज़रों में चलते हैं: `pnpm install && pnpm test` (WebDriverIO)।
 - हर घटक के लिए Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS उदाहरण ऐप](https://lilydesignsystem.com/hi-001/examples/) सभी 608 घटक शैली, खोज योग्य और प्रदर्शन के साथ दिखाता है।
+- [HTML+CSS+JS उदाहरण ऐप](https://lilydesignsystem.com/hi-001/examples/) सभी 674 घटक शैली, खोज योग्य और प्रदर्शन के साथ दिखाता है।
 
 ## अगले चरण
 

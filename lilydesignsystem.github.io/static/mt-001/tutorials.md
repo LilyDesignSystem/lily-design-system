@@ -168,5 +168,5 @@ Agħti lill-utenti kontroll tat-tema, il-lingwa, id-daqs tat-test, il-moviment, 
 ## Wara t-tutorjals
 
 - Esplora l- [katalgu tal-komponenti](https://lilydesignsystem.com/components/) — kull komponent jiddokumenta l-proprjetajiet tiegħu, il-kuntratt ARIA u l-imġieba tat-tastiera.
-- Ikklona [applikazzjoni ta’ eżempju](https://lilydesignsystem.com/mt-001/examples/) biex tara l-607 komponent kollha stilizzati u jaħdmu flimkien — is-CSS jimmira lejn l-istess ganċijiet tal-klassi li għadek kif użajt, għalhekk ikkopja kwalunkwe parti minnu fil-proġett tiegħek u aġġustaha kif trid.
+- Ikklona [applikazzjoni ta’ eżempju](https://lilydesignsystem.com/mt-001/examples/) biex tara l-674 komponent kollha stilizzati u jaħdmu flimkien — is-CSS jimmira lejn l-istess ganċijiet tal-klassi li għadek kif użajt, għalhekk ikkopja kwalunkwe parti minnu fil-proġett tiegħek u aġġustaha kif trid.
 - Mistoqsijiet? Il- [paġna tal-għajnuna](https://lilydesignsystem.com/mt-001/help/) għandha tweġibiet, FAQ u modi biex tilħaq bniedem ħbiberi. U jekk tutorja tista’ tkun aktar ċara, [għidilna](https://github.com/LilyDesignSystem) — nitjiebuha bil-ferħ.

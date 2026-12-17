@@ -81,7 +81,7 @@ lily-design-system-angular-headless/
 
 - [x] Decide on Angular version target — Angular 20 baseline (peer range extended to `<23`).
 - [x] Set up build infra (package.json, tsconfig, ng-package, vitest).
-- [x] Generate the component scaffold (now 608 components) from templates.
+- [x] Generate the component scaffold (now 674 components) from templates.
 - [x] Index barrel that re-exports every component.
 - [x] Run `pnpm install` end-to-end.
 - [x] Verify `vitest run` passes (every component has a spec; see `spec/testing` in the root spec for counts).

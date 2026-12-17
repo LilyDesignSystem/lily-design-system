@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Every headless library has a per-framework unit suite asserting DOM and ARIA output, every example app has Playwright e2e plus an axe-core accessibility baseline and a responsive viewport sweep, and six of seven full-catalog headless libraries ship 608/608 Storybook stories (the Web Components catalog ships 573/573, its full achievable scope). Example apps run their e2e subset in Chromium, Firefox and WebKit since 2026-10-29.
+**Summary.** Every headless library has a per-framework unit suite asserting DOM and ARIA output, every example app has Playwright e2e plus an axe-core accessibility baseline and a responsive viewport sweep, and six of seven full-catalog headless libraries ship 674/674 Storybook stories (the Web Components catalog ships 639/639, its full achievable scope). Example apps run their e2e subset in Chromium, Firefox and WebKit since 2026-10-29.
 
 ## Scope
 
@@ -10,7 +10,7 @@ Covers test coverage across the nine headless libraries and eight example apps (
 
 ## Principles and rules
 
-- **Every component is covered in every subproject.** Each headless library's unit suite and each example app's e2e suite reach all 608 catalog components (548 in Web Components); `bin/check-coverage` gates implementation, test and story presence.
+- **Every component is covered in every subproject.** Each headless library's unit suite and each example app's e2e suite reach all 674 catalog components (639 in Web Components); `bin/check-coverage` gates implementation, test and story presence.
 - **Tests assert semantics, not pixels.** Headless suites check the rendered DOM and ARIA attributes (label, role, `aria-expanded`, `aria-pressed`, `aria-valuenow`, etc.) — never colour or layout, which belong to the [examples](../examples/index.md) layer.
 - **Accessibility is gated, not aspirational.** axe-core runs via Playwright against each example app's full route baseline; the rule set is WCAG 2.0 A+AA, 2.1 A+AA, 2.2 AA. WCAG 2.2 AAA remains the [accessibility](../accessibility/index.md) target.
 - **A green suite is not evidence for the helper pickers.** Two defect classes in the `*-helpers` catalogs were invisible to every unit suite. Re-entrant apply (a consumer's change callback writing reactive state, looping back into the apply effect until Svelte gave up updating the component) needs a real consumer to trigger, so jsdom never saw it; the picker froze mid-open with a stale `aria-expanded` over a hidden list. And an unasserted contract — the pointer selection's close — was correct in all seven catalogs while nothing tested it. When changing a picker, drive it in a real browser and assert the DOM state after the interaction, not just the value it produced.
@@ -68,7 +68,7 @@ Nunjucks 3,569 (P18-T13), Alpine.js 1,389 (P18-T11, P18-T13). The table below is
 
 `lily-design-system-svelte-headless` has component tests in a real browser (tasks.md P75-T1): `pnpm run test:browser` runs `browser-tests/*.browser.ts` in Vitest browser mode with Playwright Chromium (`vitest.browser.config.ts`). They assert what jsdom cannot: `dialog` is `:modal` and the page behind it is inert, `popover` and `dropdown-menu` are `:popover-open` in the top layer, Escape and a press outside close them, the consumer's `open` follows, focus returns to the opener, and `:focus-visible` matches after Tab. Every file runs twice with the locale and time zone pinned, in en-GB and UTC and in Arabic and Asia/Kolkata, and a test fails if the machine's own leak in. `bin/ci --job headless` runs them after the jsdom suite. Each test was seen to fail with its behaviour removed (2026-12-10). Not yet: Firefox and WebKit, React, and the other overlays.
 
-`lily-design-system-angular-headless` has a second Vitest project, `prerender`: a real server render of all 608 components, closed, open and populated, in plain Node, because jsdom defines the `document` a prerender does not have (tasks.md P23-T17). `vitest run` runs both projects, and `bin/test` runs `prerender` when the package is installed. The Angular example hydrates, so its e2e suite sees what a hydrating consumer sees.
+`lily-design-system-angular-headless` has a second Vitest project, `prerender`: a real server render of all 674 components, closed, open and populated, in plain Node, because jsdom defines the `document` a prerender does not have (tasks.md P23-T17). `vitest run` runs both projects, and `bin/test` runs `prerender` when the package is installed. The Angular example hydrates, so its e2e suite sees what a hydrating consumer sees.
 
 | Library                 | Runner      | Count (spec/index.md §11.4)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ----------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -91,12 +91,12 @@ Six of seven full-catalog headless libraries ship Storybook (the Web Components 
 
 | Library           | Storybook     | Stories     |
 | ----------------- | ------------- | ----------- |
-| html-headless     | yes (vite)    | 608 / 608   |
-| svelte-headless   | yes (vite)    | 608 / 608   |
-| react-headless    | yes (vite)    | 608 / 608   |
-| vue-headless      | yes (vite)    | 608 / 608   |
-| nunjucks-headless | yes (vite)    | 608 / 608   |
-| angular-headless  | yes (webpack) | 608 / 608   |
+| html-headless     | yes (vite)    | 674 / 674   |
+| svelte-headless   | yes (vite)    | 674 / 674   |
+| react-headless    | yes (vite)    | 674 / 674   |
+| vue-headless      | yes (vite)    | 674 / 674   |
+| nunjucks-headless | yes (vite)    | 674 / 674   |
+| angular-headless  | yes (webpack) | 674 / 674   |
 | blazor-headless   | no            | not planned |
 
 ## Playwright e2e on example apps
@@ -524,7 +524,7 @@ It covers all 16 composed pages, the catalog and every component page, and opens
 
 - **Result.** The picker helpers needed no change. All 13 first-run violations were the demo app's own inline scripts and style attributes,
   now moved to `assets/js/pages/` and `app-shell.css`.
-- **Component pages.** The catalog page and all 608 `/components` pages run under it too. Their scripts and data moved to
+- **Component pages.** The catalog page and all 674 `/components` pages run under it too. Their scripts and data moved to
   `assets/js/pages/`, which the generators now write. Nineteen demos hold `style=`: the page renames that attribute inside real tags and
   applies it through the CSSOM, and a test proves both the applied style and the unchanged code sample. No demo has an inline event handler.
 - **The no-flash snippet.** Serve it as a file, as `assets/js/theme-boot.js` does, or add its hash to `script-src`.
@@ -546,9 +546,9 @@ It covers all 16 composed pages, the catalog and every component page, and opens
 
 ## Acceptance criteria
 
-- [x] Each headless library's unit suite covers all 608 components (548 in Web Components) with its framework runner (vitest / bUnit / WebdriverIO). html-headless's WebdriverIO run itself still can't complete in this specific interactive sandbox (an unexplained early SIGINT, not the network block previously assumed — see the table above) — file-count coverage confirmed instead.
+- [x] Each headless library's unit suite covers all 674 components (639 in Web Components) with its framework runner (vitest / bUnit / WebdriverIO). html-headless's WebdriverIO run itself still can't complete in this specific interactive sandbox (an unexplained early SIGINT, not the network block previously assumed — see the table above) — file-count coverage confirmed instead.
 - [x] Headless tests assert DOM + ARIA output, not visual styling.
-- [x] Six headless libraries ship 608/608 Storybook stories and Web Components 573/573; Blazor is intentionally excluded.
+- [x] Six headless libraries ship 674/674 Storybook stories and Web Components 639/639; Blazor is intentionally excluded.
 - [x] Each example app has a Playwright e2e suite covering the catalog.
 - [x] axe-core runs against every example app and hits its full route baseline clean (31/31, or 29/29 for html-css-js-examples).
 - [x] The responsive viewport sweep runs on all seven example apps across the four viewport sizes, and in Chromium, Firefox and WebKit (P18-T1).

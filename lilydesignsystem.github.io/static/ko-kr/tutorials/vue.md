@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-vue-headless
 pnpm install
 pnpm test        # vitest + @testing-library/vue
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 컴포넌트는 다음 위치에 평평한 파일로 있습니다: `components/` — `Button.vue`, `TextInput.vue` — 각각 테스트, 스토리, 문서가 바로 옆에 있습니다. 필요한 파일을 복사하거나 저장소를 가져오세요.

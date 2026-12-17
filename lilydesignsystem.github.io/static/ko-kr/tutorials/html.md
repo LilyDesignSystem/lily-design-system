@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - 이 저장소의 테스트는 실제 브라우저에서 실행됩니다: `pnpm install && pnpm test` (WebDriverIO).
 - 모든 컴포넌트의 Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS 예제 앱](https://lilydesignsystem.com/ko-kr/examples/) 은 609개 컴포넌트 모두를 스타일이 적용되고 검색 가능하며 데모와 함께 보여 줍니다.
+- [HTML+CSS+JS 예제 앱](https://lilydesignsystem.com/ko-kr/examples/) 은 674개 컴포넌트 모두를 스타일이 적용되고 검색 가능하며 데모와 함께 보여 줍니다.
 
 ## 다음 단계
 

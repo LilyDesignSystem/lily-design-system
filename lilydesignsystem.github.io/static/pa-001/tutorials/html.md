@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - ਰਿਪੋ ਦੇ ਟੈਸਟ ਅਸਲੀ ਬ੍ਰਾਊਜ਼ਰਾਂ ਵਿੱਚ ਚੱਲਦੇ ਹਨ: `pnpm install && pnpm test` (WebDriverIO)।
 - ਹਰ ਕੰਪੋਨੈਂਟ ਲਈ Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS ਉਦਾਹਰਨ ਐਪ](https://lilydesignsystem.com/pa-001/examples/) ਸਾਰੇ 608 ਕੰਪੋਨੈਂਟ ਸਟਾਈਲ ਕੀਤੇ, ਖੋਜਣਯੋਗ ਅਤੇ ਡੈਮੋ ਸਮੇਤ ਦਿਖਾਉਂਦੀ ਹੈ।
+- [HTML+CSS+JS ਉਦਾਹਰਨ ਐਪ](https://lilydesignsystem.com/pa-001/examples/) ਸਾਰੇ 674 ਕੰਪੋਨੈਂਟ ਸਟਾਈਲ ਕੀਤੇ, ਖੋਜਣਯੋਗ ਅਤੇ ਡੈਮੋ ਸਮੇਤ ਦਿਖਾਉਂਦੀ ਹੈ।
 
 ## ਅਗਲੇ ਕਦਮ
 

@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Vipengele viko katika `src/lib/components/&#123;Name&#125;/`, saraka moja kwa kila kipengele ikiwa na faili ya `.svelte` , majaribio yake, hadithi zake, na nyaraka zake kando kwa kando. Nakili saraka unazohitaji kwenye programu yako, au tegemea hifadhi na uingize moja kwa moja.

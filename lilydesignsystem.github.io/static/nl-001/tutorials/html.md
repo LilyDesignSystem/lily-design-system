@@ -88,7 +88,7 @@ Of sla het met de hand schrijven van CSS helemaal over — koppel een van de 63 
 
 - De tests van de repo draaien in echte browsers: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook voor elke component: `pnpm run storybook`.
-- [HTML+CSS+JS voorbeeld-app](https://lilydesignsystem.com/nl-001/examples/) toont alle 608 componenten vormgegeven, doorzoekbaar en gedemonstreerd.
+- [HTML+CSS+JS voorbeeld-app](https://lilydesignsystem.com/nl-001/examples/) toont alle 674 componenten vormgegeven, doorzoekbaar en gedemonstreerd.
 
 ## Volgende stappen
 

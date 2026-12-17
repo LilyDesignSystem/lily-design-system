@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## 다음 단계
 
-- [컴포넌트 카탈로그](https://lilydesignsystem.com/components/) — 609개 컴포넌트의 전체 레퍼런스.
+- [컴포넌트 카탈로그](https://lilydesignsystem.com/components/) — 674개 컴포넌트의 전체 레퍼런스.
 - [도움말](https://lilydesignsystem.com/ko-001/help/) — 문제 해결과 FAQ.
 - [Lily를 쓰는 이유](https://lilydesignsystem.com/ko-001/why/) — 그리고 프로젝트를 후원하는 방법.
 

@@ -168,5 +168,5 @@ Geef gebruikers controle over thema, taal, tekstgrootte, beweging, zoeken, pagin
 ## Na de handleidingen
 
 - Blader door de [componentencatalogus](https://lilydesignsystem.com/components/) – elke component documenteert zijn props, ARIA-contract en toetsenbordgedrag.
-- Kloon een [voorbeeldapp](https://lilydesignsystem.com/nl-nl/examples/) om alle 608 componenten opgemaakt en samenwerkend te zien – de CSS richt zich op dezelfde klassenhaken die je zojuist gebruikte, dus kopieer wat je wilt naar je project en pas het aan zoals je wilt.
+- Kloon een [voorbeeldapp](https://lilydesignsystem.com/nl-nl/examples/) om alle 674 componenten opgemaakt en samenwerkend te zien – de CSS richt zich op dezelfde klassenhaken die je zojuist gebruikte, dus kopieer wat je wilt naar je project en pas het aan zoals je wilt.
 - Vragen? De [helppagina](https://lilydesignsystem.com/nl-nl/help/) heeft antwoorden, een FAQ en manieren om een vriendelijk mens te bereiken. En als een handleiding duidelijker kan, [laat het ons weten](https://github.com/LilyDesignSystem) – we verbeteren hem graag.

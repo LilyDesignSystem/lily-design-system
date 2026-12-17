@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## اگلے مراحل
 
-- [جزو کیٹلاگ](https://lilydesignsystem.com/components/) — تمام 608 اجزاء کا مکمل حوالہ۔
+- [جزو کیٹلاگ](https://lilydesignsystem.com/components/) — تمام 674 اجزاء کا مکمل حوالہ۔
 - [مدد](https://lilydesignsystem.com/ur-001/help/) — مسائل کا حل اور FAQ۔
 - [Lily کیوں](https://lilydesignsystem.com/ur-001/why/) — اور منصوبے کی حمایت کیسے کریں۔
 

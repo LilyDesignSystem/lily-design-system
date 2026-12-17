@@ -168,5 +168,5 @@ Tabhair rialú d’úsáideoirí ar théama, teanga, méid téacs, gluaiseacht, 
 ## Tar éis na dteagasc
 
 - Brabhsáil an [chatalóg comhpháirteanna](https://lilydesignsystem.com/components/) — déanann gach comhpháirt a hairíonna, a conradh ARIA agus a hiompar méarchláir a dhoiciméadú.
-- Cloin [aip shamplach](https://lilydesignsystem.com/ga-ie/examples/) chun na 608 comhpháirt go léir a fheiceáil stílithe agus ag obair le chéile — díríonn an CSS ar na crúcaí aicme céanna a d’úsáid tú díreach, mar sin cóipeáil aon chuid de isteach i do thionscadal agus coigeartaigh é mar is mian leat.
+- Cloin [aip shamplach](https://lilydesignsystem.com/ga-ie/examples/) chun na 674 comhpháirt go léir a fheiceáil stílithe agus ag obair le chéile — díríonn an CSS ar na crúcaí aicme céanna a d’úsáid tú díreach, mar sin cóipeáil aon chuid de isteach i do thionscadal agus coigeartaigh é mar is mian leat.
 - Ceisteanna? Tá freagraí, CC, agus bealaí chun teagmháil a dhéanamh le duine cairdiúil ar an [leathanach cabhrach](https://lilydesignsystem.com/ga-ie/help/) . Agus más féidir le teagasc a bheith níos soiléire, [inis dúinn](https://github.com/LilyDesignSystem) — feabhsóimid é go sásta.

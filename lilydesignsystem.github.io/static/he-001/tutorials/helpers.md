@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## השלבים הבאים
 
-- [קטלוג הרכיבים](https://lilydesignsystem.com/components/) — ההפניה המלאה של כל 608 הרכיבים.
+- [קטלוג הרכיבים](https://lilydesignsystem.com/components/) — ההפניה המלאה של כל 674 הרכיבים.
 - [עזרה](https://lilydesignsystem.com/he-001/help/) — פתרון בעיות ושאלות נפוצות.
 - [למה Lily](https://lilydesignsystem.com/he-001/why/) — ואיך לתמוך בפרויקט.
 

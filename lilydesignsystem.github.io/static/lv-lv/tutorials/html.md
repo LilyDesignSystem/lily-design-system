@@ -88,7 +88,7 @@ Vai arī pavisam izlaidiet CSS rakstīšanu ar rokām — saistiet vienu no 63 g
 
 - Repozitorija testi darbojas īstos pārlūkos: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook katrai komponentei: `pnpm run storybook`.
-- [HTML+CSS+JS paraugu lietotne](https://lilydesignsystem.com/lv-lv/examples/) rāda visas 608 komponentes noformētas, meklējamas un demonstrētas.
+- [HTML+CSS+JS paraugu lietotne](https://lilydesignsystem.com/lv-lv/examples/) rāda visas 674 komponentes noformētas, meklējamas un demonstrētas.
 
 ## Nākamie soļi
 

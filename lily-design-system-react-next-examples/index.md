@@ -4,7 +4,7 @@ React 19 + Next.js 16 example application demonstrating all 666 components from 
 
 ## Features
 
-- 608 components imported from the headless library
+- 674 components imported from the headless library
 - 13 interactive example pages demonstrating realistic usage patterns
 - NHS UK design system styling via CSS custom properties
 - WCAG 2.2 AAA accessibility compliance
@@ -121,7 +121,7 @@ All visual styling comes from `assets/css/nhs.css`, which provides:
 - **Typography**: Frutiger W01 font family with 8-point size scale
 - **Spacing**: 10-point spacing scale (0-9)
 - **Focus states**: Yellow outline (#ffeb3b) with black text for WCAG contrast
-- **Component styles**: All 608 component CSS classes with NHS-appropriate styling
+- **Component styles**: All 674 component CSS classes with NHS-appropriate styling
 
 Components are headless (unstyled) by default. Each component renders a semantic CSS class (e.g., `button`, `alert`, `badge`) that the NHS stylesheet targets.
 

@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - このリポジトリのテストは、本物のブラウザーで実行されます: `pnpm install && pnpm test` (WebDriverIO)。
 - すべてのコンポーネントの Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS サンプルアプリ](https://lilydesignsystem.com/ja-001/examples/) は、608 のコンポーネントすべてを、スタイル付きで、検索可能に、デモ付きで表示します。
+- [HTML+CSS+JS サンプルアプリ](https://lilydesignsystem.com/ja-001/examples/) は、674 のコンポーネントすべてを、スタイル付きで、検索可能に、デモ付きで表示します。
 
 ## 次のステップ
 

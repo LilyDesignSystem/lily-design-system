@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Mae'r cydrannau'n byw yn `src/lib/components/&#123;Name&#125;/`, un cyfeiriadur i bob cydran gyda'r ffeil `.svelte` , ei phrofion, ei storïau a'i dogfennaeth ochr yn ochr. Copïwch y cyfeiriaduron sydd eu hangen arnoch i'ch ap, neu dibynnwch ar y gadwrfa a mewnforio'n uniongyrchol.

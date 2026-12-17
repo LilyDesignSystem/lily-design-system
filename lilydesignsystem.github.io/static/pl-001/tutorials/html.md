@@ -88,7 +88,7 @@ Albo w ogóle pomiń ręczne pisanie CSS — podlinkuj jeden z 63 gotowych motyw
 
 - Testy repozytorium działają w prawdziwych przeglądarkach: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook dla każdego komponentu: `pnpm run storybook`.
-- [Aplikacja przykładowa HTML+CSS+JS](https://lilydesignsystem.com/pl-001/examples/) pokazuje wszystkie 608 komponentów ostylowane, przeszukiwalne i zademonstrowane.
+- [Aplikacja przykładowa HTML+CSS+JS](https://lilydesignsystem.com/pl-001/examples/) pokazuje wszystkie 674 komponentów ostylowane, przeszukiwalne i zademonstrowane.
 
 ## Następne kroki
 

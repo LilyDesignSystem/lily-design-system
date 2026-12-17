@@ -234,7 +234,7 @@ Setiap pakej mempunyai spec sendiri, ujian yang dipetakan kepada klausa spec, co
 
 ## Langkah seterusnya
 
-- [Katalog komponen](https://lilydesignsystem.com/components/) — rujukan penuh 608 komponen.
+- [Katalog komponen](https://lilydesignsystem.com/components/) — rujukan penuh 674 komponen.
 - [Bantuan](https://lilydesignsystem.com/ms-001/help/) — penyelesaian masalah dan FAQ.
 - [Mengapa Lily](https://lilydesignsystem.com/ms-001/why/) — dan cara menyokong projek.
 

@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - 仓库个测试在真实浏览器中运行：`pnpm install && pnpm test`（WebDriverIO）。
 - 每个组件侪有 Storybook：`pnpm run storybook`。
-- [HTML+CSS+JS 示例应用](https://lilydesignsystem.com/wuu-001/examples/)展示全部 608 个组件，带样式、可搜索并有演示。
+- [HTML+CSS+JS 示例应用](https://lilydesignsystem.com/wuu-001/examples/)展示全部 674 个组件，带样式、可搜索并有演示。
 
 ## 下一步
 

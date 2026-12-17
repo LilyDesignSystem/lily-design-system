@@ -57,7 +57,7 @@ Each follows the WAI-ARIA APG pattern and the matching `components/{slug}/AGENTS
 ## 5. Acceptance criteria
 
 - [x] Package scaffolded with the required files (`index.md`, `README.md` symlink, `AGENTS.md`, `spec/index.md`) and synced special files.
-- [x] 608 components, each with snippet, test and story. Static components are tested for element, base class and role only.
+- [x] 674 components, each with snippet, test and story. Static components are tested for element, base class and role only.
 - [x] `pnpm test` passes (1,313 tests).
 - [x] Registered in `bin/sync-special-files`, CI and Dependabot.
 - [x] Every behavioural component has a hand-written `Alpine.data` behaviour and tests that bite (spot-checked by mutation).

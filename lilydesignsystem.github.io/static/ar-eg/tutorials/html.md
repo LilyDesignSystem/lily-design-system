@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - تعمل اختبارات المستودع في متصفحات حقيقية: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook لكل مكوّن: `pnpm run storybook`.
-- [تطبيق المثال HTML+CSS+JS](https://lilydesignsystem.com/ar-eg/examples/) يعرض المكوّنات الـ 608 كلها منسَّقة وقابلة للبحث ومعروضة.
+- [تطبيق المثال HTML+CSS+JS](https://lilydesignsystem.com/ar-eg/examples/) يعرض المكوّنات الـ 674 كلها منسَّقة وقابلة للبحث ومعروضة.
 
 ## الخطوات التالية
 

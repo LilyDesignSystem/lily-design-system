@@ -168,5 +168,5 @@ theme-picker, locale-picker, text-size-picker, motion-picker, search-picker, lin
 ## 튜토리얼 이후
 
 - [컴포넌트 카탈로그](https://lilydesignsystem.com/components/)를 둘러보세요. 모든 컴포넌트가 속성, ARIA 규약, 키보드 동작을 문서화합니다.
-- [예제 앱](https://lilydesignsystem.com/ko-kr/examples/)을 복제해서 609개 컴포넌트가 스타일과 함께 어우러져 동작하는 모습을 보세요. CSS는 방금 사용한 것과 같은 클래스 훅을 겨냥하므로, 어느 부분이든 프로젝트에 복사해서 원하는 대로 조정하면 됩니다.
+- [예제 앱](https://lilydesignsystem.com/ko-kr/examples/)을 복제해서 674개 컴포넌트가 스타일과 함께 어우러져 동작하는 모습을 보세요. CSS는 방금 사용한 것과 같은 클래스 훅을 겨냥하므로, 어느 부분이든 프로젝트에 복사해서 원하는 대로 조정하면 됩니다.
 - 질문이 있나요? [도움말 페이지](https://lilydesignsystem.com/ko-kr/help/)에 답변, FAQ, 친절한 사람에게 연락하는 방법이 있습니다. 튜토리얼이 더 명확할 수 있다면 [알려 주세요](https://github.com/LilyDesignSystem). 기꺼이 개선하겠습니다.

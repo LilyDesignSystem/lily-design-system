@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-vue-headless
 pnpm install
 pnpm test        # vitest + @testing-library/vue
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 கூறுகள் இங்கே தட்டையான கோப்புகளாக உள்ளன: `components/` — `Button.vue`, `TextInput.vue` — ஒவ்வொன்றும் அதன் சோதனை, story மற்றும் ஆவணங்களுடன் அருகிலேயே. தேவையான கோப்புகளை நகலெடுங்கள், அல்லது களஞ்சியத்தைக் கொண்டுவாருங்கள்.

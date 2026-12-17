@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## அடுத்த படிகள்
 
-- [கூறுப் பட்டியல்](https://lilydesignsystem.com/components/) — 608 கூறுகளின் முழு குறிப்பு.
+- [கூறுப் பட்டியல்](https://lilydesignsystem.com/components/) — 674 கூறுகளின் முழு குறிப்பு.
 - [உதவி](https://lilydesignsystem.com/ta-001/help/) — சிக்கல் தீர்வு மற்றும் FAQ.
 - [ஏன் Lily](https://lilydesignsystem.com/ta-001/why/) — மற்றும் திட்டத்தை எப்படி ஆதரிப்பது.
 

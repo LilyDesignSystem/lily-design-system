@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## Следващи стъпки
 
-- [Каталог на компонентите](https://lilydesignsystem.com/components/) — пълната справка за 609-те компонента.
+- [Каталог на компонентите](https://lilydesignsystem.com/components/) — пълната справка за 674-те компонента.
 - [Помощ](https://lilydesignsystem.com/bg-001/help/) — отстраняване на неизправности и често задавани въпроси.
 - [Защо Lily](https://lilydesignsystem.com/bg-001/why/) — и как да подкрепите проекта.
 

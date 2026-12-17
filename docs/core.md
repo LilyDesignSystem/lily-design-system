@@ -107,7 +107,7 @@ Catalog component; keyboard contract: none declared in AGENTS.md.
   - Angular: met. [lily-design-system-angular-headless/components/Field.spec.ts](../lily-design-system-angular-headless/components/Field.spec.ts)
   - HTML: met. [lily-design-system-html-headless/components/field.test.js](../lily-design-system-html-headless/components/field.test.js)
   - Web Components: met. [lily-design-system-web-components-headless/components/field.test.ts](../lily-design-system-web-components-headless/components/field.test.ts)
-  - Nunjucks: met. [lily-design-system-nunjucks-headless/components/field/macro.test.js](../lily-design-system-nunjucks-headless/components/field/macro.test.js)
+  - Nunjucks: met. [lily-design-system-nunjucks-headless/components/field/field.test.js](../lily-design-system-nunjucks-headless/components/field/field.test.js), [lily-design-system-nunjucks-headless/components/field/macro.test.js](../lily-design-system-nunjucks-headless/components/field/macro.test.js)
   - Blazor: met. [lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/FieldTests.cs](../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/FieldTests.cs)
 - (b) met; browsers: Chromium, Firefox, WebKit; 8 covering spec(s):
   - [lily-design-system-svelte-sveltekit-examples/e2e/components/field.spec.ts](../lily-design-system-svelte-sveltekit-examples/e2e/components/field.spec.ts) (Chromium)
