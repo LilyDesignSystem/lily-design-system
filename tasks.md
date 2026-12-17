@@ -4943,3 +4943,9 @@ only when two applications write the same code.
 - [ ] P96-T39 The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
       checkbox; an HTML recipe for the people picker; browser tests under `style-src 'self'` for the non-Svelte catalogs'
       FlexStack and Grid.
+- [ ] P96-T40 Extreme density for clinicians (maintainer decision 2026-12-17: doctors ask for text as small as 8px). The
+      author never sets text below 1rem; a user may choose smaller for themselves: the text-size picker gains steps down to
+      0.5rem, chosen per person, kept and never the default, with browser zoom still working (WCAG 1.4.4). Clinical values
+      (`<data>`, `<time>` and the clinical view components: doses, units, dates, identifiers) never render below 0.75rem
+      (12px) whatever the chosen size, because a misread dose or decimal point causes harm. Pairs with
+      `data-density="highest"` (P96-T34). AGENTS/responsive.md's rule changes to match.
