@@ -108,6 +108,7 @@
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html">Alert: a page error with a heading, Retry and a dismiss button</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html">Alert: a draft restored from an earlier visit</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Card: the whole card as one link</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Check list: searchable, with ticks a search cannot lose</a></li>

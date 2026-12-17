@@ -38,6 +38,22 @@
 - `value`: string (default: undefined) -- value attribute for form submission
 - `...restProps`: unknown -- additional attributes spread onto the input element
 
+## Styles
+
+The headless component ships no CSS. Every reference theme's shared "Checkbox sizes" section (tasks.md P96-T9) draws the
+browser's own checkbox (`appearance: auto`), so its tick shows when checked, when disabled and checked, and under forced
+colours, where the system draws it; `accent-color` tints it. The size follows the nearest `data-density` on any
+ancestor:
+
+| `data-density` | Box                                       | For                                                                          |
+| -------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| none           | the theme's own (1.125rem in most themes) | a checkbox whose label is part of its target                                 |
+| `compact`      | 1.5rem (24px)                             | a dense row, such as a table, where the box is the whole target (WCAG 2.5.8) |
+| `comfortable`  | 2.5rem (40px)                             | a form choice with a large box                                               |
+
+Under a coarse pointer, or inside `data-density="touch"`, every box is at least 44px. Recipe:
+`recipes/checkbox-input/sizes.html`.
+
 ## Acceptance Criteria
 
 - [ ] Renders <input> element with class="checkbox-input"

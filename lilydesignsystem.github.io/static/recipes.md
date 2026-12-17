@@ -3,6 +3,86 @@
 Small copy-paste compositions of Lily catalog components, between one component and a whole page.
 Replace the placeholder words with your own. Generated from the repository's `recipes/` directory.
 
+## Alert: a page error with a heading, Retry and a dismiss button
+
+Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://lilydesignsystem.com/components/button/). Tags: error, status, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html).
+
+```html
+<!-- The themes' shared "Alert layout" section lays out each optional part by its class, never by its element type: the
+     icon (.alert-icon, decorative, so aria-hidden), the heading (.alert-heading), the message (every other child), the
+     actions (.alert-actions) and the dismiss button (.alert-dismiss). The actions sit beside the message, and under it
+     when the alert is narrower than 30rem; leave out any part and it takes no room. Who announces it is the caller's
+     choice: role="alert" for a failure the person must hear now. Dismissing and retrying are the app's own code. -->
+<div
+  class="alert"
+  data-type="error"
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+>
+  <svg
+    class="alert-icon"
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 16 16"
+  >
+    <circle
+      cx="8"
+      cy="8"
+      r="7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+    />
+    <path
+      d="M8 4.5v4M8 11v.5"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+  </svg>
+  <h2 class="alert-heading">The roadmap could not be saved</h2>
+  <p>
+    The service is not available at the moment. Try again in a few minutes; your changes are kept on
+    this page.
+  </p>
+  <div class="alert-actions">
+    <button
+      class="button"
+      type="button"
+    >
+      Try again
+    </button>
+  </div>
+  <button
+    class="alert-dismiss"
+    type="button"
+    aria-label="Dismiss this message"
+  >
+    ×
+  </button>
+</div>
+```
+
+## Alert: a short inline message
+
+Uses [alert](https://lilydesignsystem.com/components/alert/). Tags: status, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/inline-message.html).
+
+```html
+<!-- A short message beside the thing it is about, such as "Saved" under a form. No heading, actions or dismiss button,
+     so the themes' "Alert layout" section gives the message the whole width: an omitted part leaves no gap. A polite
+     status, because nothing is wrong and the person need not stop. -->
+<div
+  class="alert"
+  data-type="success"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  <p>Your changes were saved.</p>
+</div>
+```
+
 ## Alert: a draft restored from an earlier visit
 
 Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://lilydesignsystem.com/components/button/). Tags: form, draft, status. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html).
@@ -247,6 +327,93 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
     class="label"
     for="allergy-latex"
     >Latex</label
+  >
+</fieldset>
+```
+
+## Checkbox input: standard, compact and comfortable sizes
+
+Uses [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [table](https://lilydesignsystem.com/components/table/). Tags: form, choice, density. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html).
+
+```html
+<!-- The themes draw the browser's own checkbox, so its tick shows when checked, when disabled and checked, and under
+     forced colours. Its size follows the nearest data-density: none for the theme's own box (1.125rem in most themes),
+     where the label is part of the target; "compact" for a 24px box in a dense row whose box is the whole target;
+     "comfortable" for a 40px form choice. Under a coarse pointer every box is at least 44px. -->
+<input
+  class="checkbox-input"
+  type="checkbox"
+  id="reminders"
+  name="reminders"
+  value="yes"
+/>
+<label
+  class="label"
+  for="reminders"
+  >Send me reminders</label
+>
+
+<table
+  class="table"
+  data-density="compact"
+>
+  <caption>
+    Team members
+  </caption>
+  <tr>
+    <th scope="col">Member</th>
+    <th scope="col">Editor</th>
+  </tr>
+  <tr>
+    <td id="member-rhian">Rhian Evans</td>
+    <td>
+      <input
+        class="checkbox-input"
+        type="checkbox"
+        aria-labelledby="member-rhian"
+        checked
+      />
+    </td>
+  </tr>
+  <tr>
+    <td id="member-owain">Owain Price (the owner, who stays an editor)</td>
+    <td>
+      <input
+        class="checkbox-input"
+        type="checkbox"
+        aria-labelledby="member-owain"
+        checked
+        disabled
+      />
+    </td>
+  </tr>
+</table>
+
+<fieldset data-density="comfortable">
+  <legend>Which teams does this roadmap belong to?</legend>
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="team-digital"
+    name="teams"
+    value="digital"
+  />
+  <label
+    class="label"
+    for="team-digital"
+    >Digital services</label
+  >
+  <input
+    class="checkbox-input"
+    type="checkbox"
+    id="team-data"
+    name="teams"
+    value="data"
+  />
+  <label
+    class="label"
+    for="team-data"
+    >Data and analytics</label
   >
 </fieldset>
 ```

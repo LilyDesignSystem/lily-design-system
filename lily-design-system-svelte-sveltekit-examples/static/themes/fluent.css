@@ -6251,3 +6251,156 @@
     background: var(--lily-surface);
     resize: vertical;
 }
+
+/* ============================================================================
+ * Alert layout — shared verbatim by all themes (tasks.md P96-T8).
+ *
+ * An alert lays out five parts. Each optional part is found by its class, never
+ * by its element type, so an svg in the message or a button in the actions is
+ * not mistaken for the icon or the dismiss button:
+ *
+ *   .alert-icon     optional: a decorative svg or img (aria-hidden) at the start
+ *   .alert-heading  optional: Alert's headingLevel renders it; without it the
+ *                   heading is the message's first part
+ *   the message     every other child, in order, in one column
+ *   .alert-actions  optional: Retry and the like, beside the message
+ *   .alert-dismiss  optional: a close button at the end of the first line
+ *
+ * A part that is not there takes no room: its column exists only when the part
+ * does (:has), and the space between parts is the parts' own margin, never a
+ * column gap. The alert is an inline-size container, so its actions move under
+ * the message when the alert itself is narrower than 30rem, in a narrow column
+ * on a wide screen as on a phone. The icon, actions and dismiss span the first
+ * nine rows, which keeps a bare text node (Alert's heading prop followed by
+ * plain text) in the message column. Colours, the rail and the tint stay each
+ * theme's, through data-type; who announces what (role, aria-live) stays the
+ * caller's. :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.alert) {
+    --lily-alert-icon-track: ;
+    --lily-alert-actions-track: ;
+    --lily-alert-dismiss-track: ;
+    container: lily-alert / inline-size;
+    display: grid;
+    grid-template-columns: var(--lily-alert-icon-track) [message-start] minmax(0, 1fr) [message-end] var(--lily-alert-actions-track) var(--lily-alert-dismiss-track);
+    align-items: start;
+    gap: 0;
+}
+
+:where(.alert:has(> .alert-icon)) {
+    --lily-alert-icon-track: auto;
+}
+
+:where(.alert:has(> .alert-actions)) {
+    --lily-alert-actions-track: auto;
+}
+
+:where(.alert:has(> .alert-dismiss)) {
+    --lily-alert-dismiss-track: auto;
+}
+
+:where(.alert) > * {
+    grid-column: message;
+    min-inline-size: 0;
+    margin-block: 0;
+}
+
+:where(.alert) > * + * {
+    margin-block-start: 0.25rem;
+}
+
+:where(.alert) > :where(.alert-icon) {
+    grid-column: 1 / 2;
+    grid-row: 1 / span 9;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    margin-inline-end: 0.75rem;
+}
+
+:where(.alert) > :where(.alert-actions) {
+    grid-column: message-end / span 1;
+    grid-row: 1 / span 9;
+    align-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    margin-inline-start: 0.75rem;
+}
+
+:where(.alert) > :where(.alert-actions:empty) {
+    display: none;
+}
+
+:where(.alert) > :where(.alert-dismiss) {
+    grid-column: -2 / -1;
+    grid-row: 1 / span 9;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    margin: 0;
+    margin-inline-start: 0.75rem;
+}
+
+@container lily-alert (max-width: 30rem) {
+    :where(.alert:has(> .alert-actions)) > :where(:not(.alert-icon, .alert-dismiss)) {
+        grid-column: message-start / span 2;
+    }
+
+    :where(.alert) > :where(.alert-actions) {
+        grid-column: message-start / span 2;
+        grid-row: auto;
+        align-self: start;
+        margin-inline-start: 0;
+        margin-block-start: 0.75rem;
+    }
+}
+
+/* ============================================================================
+ * Checkbox sizes — shared verbatim by all themes (tasks.md P96-T9).
+ *
+ * A checkbox is the browser's own control (appearance: auto), so its tick is
+ * always drawn: in every theme, disabled and checked together, and under forced
+ * colours, where the system draws it in system colours. The inputs baseline
+ * above removes native chrome from every *-input hook, which left a checked
+ * checkbox looking exactly like an unchecked one. accent-color still tints it.
+ *
+ * Three sizes. The theme's own box (1.125rem in most themes) is the standard,
+ * for a checkbox whose label is part of its target. data-density on any element
+ * picks another size for everything inside it, and the nearest data-density
+ * wins, as for "touch" above:
+ *
+ *   data-density="compact"      1.5rem (24px): a dense row, such as a table of
+ *                               people, where the box is the whole target and
+ *                               so meets WCAG 2.5.8's 24px alone
+ *   data-density="comfortable"  2.5rem (40px): a form choice, the box itself a
+ *                               large target (the NHS and GOV.UK size)
+ *
+ * Under a coarse pointer, or inside data-density="touch", the 44px floor above
+ * still applies. The focus ring is the themes' ring (Highlight under forced
+ * colours). :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.checkbox-input, .radio-input) {
+    appearance: auto;
+}
+
+:where(.checkbox-input:disabled, .radio-input:disabled) {
+    cursor: not-allowed;
+}
+
+@scope ([data-density="compact"]) to ([data-density]:not([data-density="compact"])) {
+    :where(.checkbox-input) {
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+    }
+}
+
+@scope ([data-density="comfortable"]) to ([data-density]:not([data-density="comfortable"])) {
+    :where(.checkbox-input) {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+    }
+}

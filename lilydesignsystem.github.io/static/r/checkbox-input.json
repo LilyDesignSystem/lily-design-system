@@ -57,6 +57,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"
     },
     {
+      "title": "Checkbox input: standard, compact and comfortable sizes",
+      "path": "recipes/checkbox-input/sizes.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"
+    },
+    {
       "title": "Field: checkbox",
       "path": "recipes/field/checkbox.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html"

@@ -4851,10 +4851,10 @@ only when two applications write the same code.
       full size outside the scope; never below 44 under a coarse pointer.
 - [ ] P96-T7 Component motion tokens: shared durations for disclosure, loading and dialog transitions; with reduced
       motion an animation ends with no travelling icon, invisible dialog or stale placeholder.
-- [ ] P96-T8 Alert layout: one example per DHCW theme for an optional icon, heading, message, dismiss and wrapping
+- [x] P96-T8 (done 2026-12-17: a shared "Alert layout" section in all 74 themes, container query at 30rem, `.alert-icon`/`.alert-heading`/`.alert-actions`/`.alert-dismiss`, two recipes) Alert layout: one example per DHCW theme for an optional icon, heading, message, dismiss and wrapping
       actions through the existing `data-type`, `.alert-heading` and `.alert-actions` hooks; actions under the message
       at narrow widths; no gap when omitted; a long Welsh error with Retry at 320px.
-- [ ] P96-T9 Compact and standard checkbox examples (1.125rem default, a 24px member checkbox, a 40px form choice) with a
+- [x] P96-T9 (done 2026-12-17: a shared "Checkbox sizes" section, `data-density="compact"` 24px and `"comfortable"` 40px; checked checkboxes and radios draw a tick again in every theme, which none did) Compact and standard checkbox examples (1.125rem default, a 24px member checkbox, a 40px form choice) with a
       visible tick and focus ring under forced colours, disabled and checked together.
 - [ ] P96-T10 A Record Editor stylesheet with its token dependencies; secondary actions that opt out of full-width
       buttons; `.record-editor-control-row` wrapping (a date with Today, a choice with a swatch and chevron) at 320px and
@@ -4913,3 +4913,6 @@ only when two applications write the same code.
 - [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
       `CheckListItem`'s checkbox bindable so the searchable checklist can use it; an HTML recipe for the people picker.
+- [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
+      Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
+      examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.
