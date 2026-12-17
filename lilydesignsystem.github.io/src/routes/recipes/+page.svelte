@@ -129,6 +129,89 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="check-list-searchable-checklist">
+        <h2 id="check-list-searchable-checklist">Check list: searchable, with ticks a search cannot lose</h2>
+        <p>Uses <a href="/components/check-list/">check-list</a>, <a href="/components/fieldset/">fieldset</a>, <a href="/components/search-input/">search-input</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/button/">button</a>. Tags: search, filter, checklist, assign, counts. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Check list: searchable, with ticks a search cannot lose markup"><code>&lt;!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker&#x27;s &quot;Finding and assigning records&quot;).
+     Keep the ticked ids apart from the visible results: a choice the search hides stays ticked, and with a form it is
+     still sent, here as a hidden input. An empty collection has its own words (&quot;There are no roadmaps yet.&quot;), never
+     &quot;No roadmaps match your search.&quot;, which is only for a search that hides every item. The status line&#x27;s words and
+     plural forms are yours, built from four counts: total, matches, selected and selected-but-hidden. The clear button
+     shows while the field has text and puts focus back in the field (Escape in the field does the same). A short list,
+     about seven items or fewer, needs no search: leave the field out. Svelte: the /searchable-checklist example. --&gt;
+&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend&gt;Assigned roadmaps&lt;/legend&gt;
+  &lt;div&gt;
+    &lt;label for=&quot;roadmap-search&quot;&gt;Search roadmaps&lt;/label&gt;
+    &lt;input
+      class=&quot;search-input&quot;
+      type=&quot;search&quot;
+      id=&quot;roadmap-search&quot;
+      aria-controls=&quot;roadmap-list&quot;
+      autocomplete=&quot;off&quot;
+      value=&quot;care&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Clear search
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ol
+    class=&quot;check-list&quot;
+    role=&quot;list&quot;
+    id=&quot;roadmap-list&quot;
+  &gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-102&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-102&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-102&quot;
+        /&gt;
+        Cardiac care&lt;/label
+      &gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-105&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-105&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-105&quot;
+        /&gt;
+        Diabetes care&lt;/label
+      &gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-107&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-107&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-107&quot;
+          checked
+        /&gt;
+        Eye care&lt;/label
+      &gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;input
+    type=&quot;hidden&quot;
+    name=&quot;roadmap&quot;
+    value=&quot;rm-108&quot;
+  /&gt;
+  &lt;p role=&quot;status&quot;&gt;3 of 12 roadmaps shown. 2 selected, 1 hidden by the search.&lt;/p&gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="checkbox-group-select-all-that-apply">
         <h2 id="checkbox-group-select-all-that-apply">Checkbox group: select all that apply</h2>
         <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Source</a>.</p>

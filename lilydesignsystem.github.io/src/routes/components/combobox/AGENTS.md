@@ -48,6 +48,8 @@ This is the APG combobox with list autocomplete and manual selection, in every c
 ## Props
 
 - `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
+- `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as `Field`'s description and error (its `describedBy`); rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17; Svelte so far, the other catalogs to follow).
+- `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown, such as `Field`'s `invalid` (tasks.md P96-T17; Svelte so far).
 - `value`: string (default: `""`) -- bindable current text input value.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
 - `resultCount`: number (optional) -- how many options match the text, as the consumer counts them (the consumer filters the options)

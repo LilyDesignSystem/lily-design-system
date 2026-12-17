@@ -47,6 +47,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/checkbox-input/AGENTS.md",
   "recipes": [
     {
+      "title": "Check list: searchable, with ticks a search cannot lose",
+      "path": "recipes/check-list/searchable-checklist.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
+    },
+    {
       "title": "Checkbox group: select all that apply",
       "path": "recipes/checkbox-group/select-all-that-apply.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"

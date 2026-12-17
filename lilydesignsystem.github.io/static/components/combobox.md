@@ -22,6 +22,8 @@ The component manages the input value and dropdown open state as bindable props,
 
 - `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name applied via `aria-label` on both the input and listbox. An empty label renders no `aria-label`.
 - `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
+- `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as `Field`'s description and error (its `describedBy`); rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17; Svelte so far, the other catalogs to follow).
+- `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown, such as `Field`'s `invalid` (tasks.md P96-T17; Svelte so far).
 - `value`: string (default: `""`) -- bindable current text input value.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
 - `resultCount`: number (optional) -- how many options match the text, as the consumer counts them (the consumer filters the options)

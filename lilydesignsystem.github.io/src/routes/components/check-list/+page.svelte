@@ -95,5 +95,9 @@
       <li><code>label</code>: string (default: undefined) -- accessible name for the checklist via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- list items to render inside the <code>&lt;ul&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Check list: searchable, with ticks a search cannot lose</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

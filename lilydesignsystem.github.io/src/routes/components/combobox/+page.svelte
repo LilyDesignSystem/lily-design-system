@@ -104,6 +104,8 @@
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code> on both the input and listbox.</li>
+      <li><code>describedBy</code>: string (optional) -- ids for <code>aria-describedby</code> on the inner <code>&lt;input&gt;</code>, such as <code>Field</code>'s description and error (its <code>describedBy</code>); rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17; Svelte so far, the other catalogs to follow).</li>
+      <li><code>invalid</code>: boolean (default: <code>false</code>) -- <code>aria-invalid="true"</code> on the inner <code>&lt;input&gt;</code> while an error is shown, such as <code>Field</code>'s <code>invalid</code> (tasks.md P96-T17; Svelte so far).</li>
       <li><code>value</code>: string (default: <code>""</code>) -- bindable current text input value.</li>
       <li><code>open</code>: boolean (default: <code>false</code>) -- bindable dropdown visibility state.</li>
       <li><code>resultCount</code>: number (optional) -- how many options match the text, as the consumer counts them (the consumer filters the options)</li>

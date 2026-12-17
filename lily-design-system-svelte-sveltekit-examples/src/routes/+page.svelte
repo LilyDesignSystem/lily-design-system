@@ -287,6 +287,18 @@
                 "A clear button in the page's language, focus back in the field, ticks kept while filtering",
         },
         {
+            href: "/searchable-checklist",
+            title: "A Searchable Checklist",
+            description:
+                "Ticks kept while a search hides them, no matches apart from an empty list, counts in your words",
+        },
+        {
+            href: "/people-picker",
+            title: "A People Picker",
+            description:
+                "A select for a short team, a combobox for everyone, two people with one name told apart",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",
