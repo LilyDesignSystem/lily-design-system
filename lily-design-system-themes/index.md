@@ -232,6 +232,17 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5515 |              29494 |
 | `record-editor` | tokens, controls, forms                         |       2811 |              17359 |
 
+Both DHCW schemes in one application bundle (`combined-sizes.tsv`): both `tokens` entries in one
+file, then one copy of each shared entry, the whole compressed as one file. A combined build compresses shared
+rules together, so it costs less than the same files fetched one by one.
+
+| Bundle                 |  Gzip | Gzip added | Gzip as separate files |
+| ---------------------- | ----: | ---------: | ---------------------: |
+| tokens of both schemes |  6980 |       6980 |                  10580 |
+| + `controls`           | 13340 |       6360 |                  17972 |
+| + `forms`              | 15991 |       2651 |                  20939 |
+| + `record-editor`      | 16713 |        722 |                  24202 |
+
 <!-- entry-sizes:end -->
 
 ## Conventions

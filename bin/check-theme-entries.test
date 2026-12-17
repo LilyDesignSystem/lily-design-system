@@ -36,6 +36,10 @@ refuses "light controls is stale" "a byte count that changed" --sizes "$scratch/
 awk -F'\t' '!($1=="dark" && $2=="record-editor")' "$pkg/entry-sizes.tsv" > "$scratch/sizes.tsv"
 refuses "no row for dark record-editor" "a missing row" --sizes "$scratch/sizes.tsv"
 
+# A stale combined bundle table (P96-T65): one step's bytes changed.
+awk -F'\t' 'BEGIN{OFS="\t"} $1=="+ forms" {$2=$2+1} {print}' "$pkg/combined-sizes.tsv" > "$scratch/combined.tsv"
+refuses "+ forms is stale" "a combined bundle size that changed" --combined "$scratch/combined.tsv"
+
 # The index's sizes block edited by hand: one figure in it changed.
 python3 -I - "$pkg/index.md" "$scratch/index.md" <<'PY'
 import re, sys

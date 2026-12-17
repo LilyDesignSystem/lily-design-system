@@ -9,6 +9,7 @@
   "files": [
     "dist",
     "entry-sizes.tsv",
+    "combined-sizes.tsv",
     "index.md",
     "README.md",
     "CHANGELOG.md"

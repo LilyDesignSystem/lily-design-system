@@ -36,6 +36,7 @@ const arg = (name, fallback) => {
 };
 const themesDir = arg("--themes", path.join(gen.top, "themes"));
 const sizesFile = arg("--sizes", gen.TSV);
+const combinedFile = arg("--combined", gen.COMBINED);
 const readmeFile = arg("--readme", gen.README);
 const packageFile = arg("--package", path.join(gen.PKG, "package.json"));
 const PAIRS = [
@@ -96,11 +97,29 @@ const PAIRS = [
         }
         for (const key of recorded.keys()) failures.push(path.basename(sizesFile) + ": " + key + " is not an entry of a theme; run bin/generate-theme-entries");
 
-        // 9. The block in index.md, from the recorded table.
+        // 8b. Both DHCW schemes in one bundle (tasks.md P96-T65), when the themes hold the pair.
+        const combinedWant = gen.combinedFrom(lib, themes.filter((t) => split.has(t.slug)), slugs);
+        const combinedLines = fs.existsSync(combinedFile) ? fs.readFileSync(combinedFile, "utf-8").trim().split("\n") : [];
+        let combined = [];
+        if (combinedWant.length) {
+            combined = combinedLines.slice(1).map((l) => l.split("\t").map((c, i) => (i > 0 ? Number(c) : c)));
+            if (combinedLines[0] !== lib.COMBINED_COLUMNS.join("\t"))
+                failures.push(path.basename(combinedFile) + ": the header is not " + lib.COMBINED_COLUMNS.join(", "));
+            else if (combined.length !== combinedWant.length)
+                failures.push(path.basename(combinedFile) + ": " + combined.length + " steps, not " + combinedWant.length + "; run bin/generate-theme-entries");
+            else
+                combinedWant.forEach((r, i) => {
+                    const got = combined[i];
+                    if (got[0] !== r[0] || got[1] !== r[1] || !near(got[2], r[2]) || !near(got[4], r[4]))
+                        failures.push(path.basename(combinedFile) + ": " + r[0] + " is stale (" + got.slice(1).join(" ") + ", now " + r.slice(1).join(" ") + "); run bin/generate-theme-entries");
+                });
+        }
+
+        // 9. The block in index.md, from the recorded tables.
         const rows = lines.slice(1).map((l) => l.split("\t").map((c, i) => (i > 1 ? Number(c) : c)));
         const readme = fs.readFileSync(readmeFile, "utf-8");
         try {
-            if (gen.withReadmeBlock(readme, gen.readmeBlock(lib, rows)) !== readme)
+            if (gen.withReadmeBlock(readme, gen.readmeBlock(lib, rows, combined)) !== readme)
                 failures.push(path.basename(readmeFile) + ": the entry sizes block differs from entry-sizes.tsv; run bin/generate-theme-entries");
         } catch (e) {
             failures.push(path.basename(readmeFile) + ": " + e.message);

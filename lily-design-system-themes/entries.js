@@ -810,6 +810,39 @@ export function sizeRows(themes, slugs, gzipSize) {
 }
 const byteLength = (text) => new TextEncoder().encode(text).length;
 
+// One application bundle offering both schemes of a pair (tasks.md P96-T65, the DHCW tracker's "Cost of adopting theme
+// styles"): both schemes' tokens in one file, then one copy of each shared entry (check-theme-entries rule 7 keeps the
+// two schemes' copies the same), each step compressed as one file. "gzip added" is what the step costs on top of the
+// one before; "gzip as separate files" is the same entries fetched one file each, so the two columns show what bundling
+// saves. entry-sizes.tsv measures each file alone.
+export const COMBINED_COLUMNS = [
+    "bundle",
+    "bytes",
+    "gzip bytes",
+    "gzip added",
+    "gzip as separate files",
+];
+export const COMBINED_STEPS = ["controls", "forms", "record-editor"];
+export function combinedRows(first, second, gzipSize) {
+    const steps = [
+        ["tokens of both schemes", [first.get("tokens"), second.get("tokens")]],
+        ...COMBINED_STEPS.map((name) => ["+ " + name, [first.get(name)]]),
+    ];
+    const parts = [];
+    const rows = [];
+    let before = 0;
+    let separate = 0;
+    for (const [name, texts] of steps) {
+        parts.push(...texts);
+        separate += texts.reduce((sum, text) => sum + gzipSize(text), 0);
+        const bundle = parts.join("\n");
+        const gz = gzipSize(bundle);
+        rows.push([name, byteLength(bundle), gz, gz - before, separate]);
+        before = gz;
+    }
+    return rows;
+}
+
 // What dist/entries.json publishes: the cascade layers and each entry with its prerequisites, in load order.
 export function manifest() {
     return {

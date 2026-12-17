@@ -5061,7 +5061,7 @@ only when two applications write the same code.
       0.22.0): with `parse`, a paste split into several tags ignored `onadd` returning `false`, so a rejected tag was lost,
       and Enter kept the whole text, so a retry added the accepted tags twice. Left: the same in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine (with P96-T38's ports).
-- [ ] P96-T65 Combined theme bundle sizes (DHCW tracker, "Cost of adopting theme styles", 2026-12-17): an example that
+- [x] P96-T65 (done 2026-12-17: `lily-design-system-themes/combined-sizes.tsv` and its table in the package index, from `combinedRows` in `entries.js`, checked by `bin/check-theme-entries`; the bundle of both DHCW tokens, controls, forms and record-editor is 16,713 gzip bytes, against 24,202 as separate files) Combined theme bundle sizes (DHCW tracker, "Cost of adopting theme styles", 2026-12-17): an example that
       bundles both DHCW `tokens` entries together, then one copy of `controls`, `forms` and `record-editor`, and
       publishes the extra gzip bytes at each step; `entry-sizes.tsv` measures each file alone, and a combined build
       merges and compresses shared rules together. Roadmaps' target: its workspace CSS 1,863 bytes smaller.
