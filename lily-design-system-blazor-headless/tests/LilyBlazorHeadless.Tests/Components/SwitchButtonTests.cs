@@ -106,4 +106,43 @@ public class SwitchButtonTests : TestContext
         Assert.False(changed);
         Assert.True(cut.Find("input[type=hidden]").HasAttribute("disabled"));
     }
+
+    [Fact]
+    public void A_disabled_switch_does_not_toggle()
+    {
+        bool? changed = null;
+        var cut = RenderComponent<SwitchButton>(p => p
+            .Add(x => x.Label, "Reminders")
+            .Add(x => x.Disabled, true)
+            .Add(x => x.CheckedChanged, v => changed = v));
+        cut.Find(".switch-button").Click();
+        Assert.Equal("false", cut.Find(".switch-button").GetAttribute("aria-checked"));
+        Assert.Null(changed);
+    }
+
+    [Fact]
+    public async Task A_form_reset_of_an_unchanged_switch_reports_no_change()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        bool? changed = null;
+        var cut = RenderComponent<SwitchButton>(p => p
+            .Add(x => x.Label, "Reminders")
+            .Add(x => x.Name, "reminders")
+            .Add(x => x.Checked, true)
+            .Add(x => x.CheckedChanged, v => changed = v));
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Null(changed);
+        Assert.Equal("true", cut.Find(".switch-button").GetAttribute("aria-checked"));
+    }
+
+    [Fact]
+    public async Task Disposing_releases_the_form_reset_handle_and_a_gone_circuit_is_not_an_error()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        var handle = module.SetupModule("attachFormReset", _ => true);
+        handle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        var cut = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "Reminders").Add(x => x.Name, "reminders"));
+        await cut.Instance.DisposeAsync();
+        Assert.Single(handle.Invocations, i => i.Identifier == "dispose");
+    }
 }
