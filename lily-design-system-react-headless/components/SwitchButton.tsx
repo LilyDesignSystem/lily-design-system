@@ -11,6 +11,10 @@
 //   label — string, required. Accessible name via aria-label.
 //   checked — boolean, default false. Whether the switch is on; controlled via checked + onChange.
 //   disabled — boolean, default false. Whether the switch is disabled.
+//   name — string, optional. When set, a hidden input inside the button sends name=value while the switch is on, and
+//     nothing while it is off or disabled, as a checkbox; a form reset puts it back to its first state (P96-T45).
+//   value — string, default "on". What the form sends while the switch is on.
+//   form — string, optional. The id of the form the switch belongs to, when it sits outside it.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:
@@ -42,7 +46,7 @@
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { warnMissingName } from "./dev-warning";
 
 export interface SwitchButtonProps {
@@ -55,6 +59,12 @@ export interface SwitchButtonProps {
     disabled?: boolean;
     /** Callback when checked changes. */
     onChange?: (value: boolean) => void;
+    /** Form field name: with it, the form sends name=value while the switch is on (tasks.md P96-T45). */
+    name?: string;
+    /** What the form sends while the switch is on. Default "on", as a checkbox. */
+    value?: string;
+    /** The id of the form the switch belongs to, when it sits outside it. */
+    form?: string;
     [key: string]: unknown;
 }
 
@@ -64,6 +74,9 @@ export default function SwitchButton({
     checked: checkedProp = false,
     disabled = false,
     onChange,
+    name,
+    value = "on",
+    form,
     ...restProps
 }: SwitchButtonProps) {
     warnMissingName("SwitchButton", label, restProps["aria-label"], restProps["aria-labelledby"]);
@@ -73,6 +86,30 @@ export default function SwitchButton({
     useEffect(() => {
         setChecked(checkedProp);
     }, [checkedProp]);
+
+    // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled.
+    const field = useRef<HTMLInputElement>(null);
+    const initial = useRef(checkedProp);
+    const latestOnChange = useRef(onChange);
+    latestOnChange.current = onChange;
+    useEffect(() => {
+        const owner = field.current?.form;
+        if (!owner) return;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (event.defaultPrevented) return;
+                setChecked(initial.current);
+                latestOnChange.current?.(initial.current);
+            }, 0);
+        };
+        owner.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            owner.removeEventListener("reset", onReset);
+        };
+    }, [name, form]);
 
     function toggle() {
         if (!disabled) {
@@ -100,6 +137,17 @@ export default function SwitchButton({
             onClick={toggle}
             onKeyDown={handleKeydown}
             {...restProps}
-        ></button>
+        >
+            {name ? (
+                <input
+                    ref={field}
+                    type="hidden"
+                    name={name}
+                    value={value}
+                    form={form}
+                    disabled={!checked || disabled}
+                />
+            ) : null}
+        </button>
     );
 }

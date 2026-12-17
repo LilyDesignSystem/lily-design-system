@@ -18,6 +18,9 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 - `label`: string (required) -- accessible name applied via `aria-label`
 - `checked`: boolean (default: false) -- whether the switch is on; controlled
 - `disabled`: boolean (default: false) -- whether the switch is disabled
+- `name`: string (optional) -- form field name: a hidden input inside the button sends `name=value` while the switch is on, nothing while it is off or disabled; a form reset restores the first state and calls `onChange` (tasks.md P96-T45)
+- `value`: string (default: `"on"`) -- what the form sends while the switch is on
+- `form`: string (optional) -- the id of the form the switch belongs to, when it sits outside it
 - `...restProps`: spread onto the `<button>` element
 
 ## Usage

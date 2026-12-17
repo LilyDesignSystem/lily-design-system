@@ -18,6 +18,7 @@
 - Click handler toggles `checked` when not disabled
 - Custom `onkeydown` handler processes the Space key to toggle state, with `preventDefault()` to avoid scrolling
 - The `type="button"` prevents accidental form submission
+- Form value (tasks.md P96-T45; Svelte and React, 2026-12-17; the other catalogs follow): with `name`, a hidden `<input name value>` inside the button carries `value` (default `"on"`, as a checkbox) while the switch is on; it is disabled, so not sent, while the switch is off or disabled, as an unchecked checkbox. A hidden input is not interactive content, so it may sit inside the button and the root stays one `<button>`. A form reset puts `checked` back to the state it was given first, one tick after `reset`, unless the reset was cancelled. Web Components should use `ElementInternals` (`formAssociated`) instead of a hidden input
 - Supports rest props via `...restProps` for extensibility (e.g., `id`, `class`)
 
 ## ARIA
@@ -36,6 +37,9 @@
 - `label`: string (required) -- accessible name applied via `aria-label`
 - `checked`: boolean (default: false) -- whether the switch is on, bindable with two-way `checked` binding
 - `disabled`: boolean (default: false) -- whether the switch is disabled
+- `name`: string (optional) -- form field name; with it the form sends `name=value` while the switch is on (Svelte and React)
+- `value`: string (default: `"on"`) -- what the form sends while the switch is on
+- `form`: string (optional) -- the id of the form the switch belongs to, when it sits outside it
 - `...restProps`: spread onto the `<button>` element
 
 ## Acceptance Criteria
@@ -44,6 +48,7 @@
 - [ ] Has aria-label attribute
 - [ ] Has role="switch"
 - [ ] Keyboard navigation works correctly
+- [ ] With `name`, a form sends `name=value` while on and nothing while off or disabled, and a form reset restores the first state
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
 

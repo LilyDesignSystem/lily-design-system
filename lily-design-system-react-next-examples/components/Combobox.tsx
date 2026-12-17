@@ -67,6 +67,8 @@ export interface ComboboxProps {
     className?: string;
     /** Accessible label. */
     label: string;
+    /** The id of the inner input, for a <label for> such as Field's (its inputId). */
+    inputId?: string;
     /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
     describedBy?: string;
     /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
@@ -83,6 +85,14 @@ export interface ComboboxProps {
     onOpenChange?: (value: boolean) => void;
     /** Called with the chosen option's value. */
     onSelect?: (value: string) => void;
+    /** The chosen option's value (data-value, else its text); "" while nothing is chosen. Typing clears it. */
+    selected?: string;
+    /** Called when the chosen option's value changes, "" when typing clears it. */
+    onSelectedChange?: (value: string) => void;
+    /** Form field name: a hidden input sends the chosen option's value, not the words in the field (tasks.md P96-T45). */
+    name?: string;
+    /** The id of the form the hidden input belongs to, when the combobox is outside it. */
+    form?: string;
     /** How many options match the text, as the consumer counts them. */
     resultCount?: number;
     /** The count in the consumer's words, announced politely when typing pauses. */
@@ -97,6 +107,7 @@ export interface ComboboxProps {
 export default function Combobox({
     className = "",
     label,
+    inputId,
     describedBy,
     invalid = false,
     value = "",
@@ -104,6 +115,10 @@ export default function Combobox({
     onChange,
     onOpenChange,
     onSelect,
+    selected: selectedProp = "",
+    onSelectedChange,
+    name,
+    form,
     resultCount,
     resultsLabel,
     noResultsLabel,
@@ -118,8 +133,38 @@ export default function Combobox({
 
     const inputRef = React.useRef<HTMLInputElement>(null);
     // The module's listeners stay for the component's life, so they read the latest props from here.
-    const latest = React.useRef({ open, onChange, onOpenChange, onSelect });
-    latest.current = { open, onChange, onOpenChange, onSelect };
+    const [selected, setSelectedState] = React.useState(selectedProp);
+    React.useEffect(() => setSelectedState(selectedProp), [selectedProp]);
+    const latest = React.useRef({ open, onChange, onOpenChange, onSelect, onSelectedChange });
+    latest.current = { open, onChange, onOpenChange, onSelect, onSelectedChange };
+    const setSelected = (next: string) => {
+        setSelectedState(next);
+        latest.current.onSelectedChange?.(next);
+    };
+
+    // Form reset: put the text and the selection back to what they were given first, one tick after `reset`, unless the
+    // reset was cancelled (tasks.md P96-T45).
+    const field = React.useRef<HTMLInputElement>(null);
+    const initial = React.useRef({ value, selected: selectedProp });
+    React.useEffect(() => {
+        const owner = field.current?.form;
+        if (!owner) return;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (event.defaultPrevented) return;
+                setSelectedState(initial.current.selected);
+                latest.current.onSelectedChange?.(initial.current.selected);
+                latest.current.onChange?.(initial.current.value);
+            }, 0);
+        };
+        owner.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            owner.removeEventListener("reset", onReset);
+        };
+    }, [name, form]);
 
     React.useEffect(
         () =>
@@ -127,6 +172,8 @@ export default function Combobox({
                 open: () => latest.current.open,
                 setOpen: (next) => latest.current.onOpenChange?.(next),
                 choose: (chosen) => {
+                    setSelectedState(chosen);
+                    latest.current.onSelectedChange?.(chosen);
                     latest.current.onChange?.(chosen);
                     latest.current.onSelect?.(chosen);
                 },
@@ -166,15 +213,28 @@ export default function Combobox({
                 ref={inputRef}
                 type="text"
                 role="combobox"
-                aria-label={label}
+                id={inputId}
+                aria-label={label || undefined}
                 aria-describedby={describedBy || undefined}
                 aria-invalid={invalid || undefined}
                 aria-expanded={open}
                 aria-controls={listboxId}
                 aria-autocomplete="list"
                 value={value}
-                onChange={(e) => onChange?.(e.target.value)}
+                onChange={(e) => {
+                    if (selected !== "") setSelected("");
+                    onChange?.(e.target.value);
+                }}
             />
+            {name ? (
+                <input
+                    ref={field}
+                    type="hidden"
+                    name={name}
+                    value={selected}
+                    form={form}
+                />
+            ) : null}
             <div
                 ref={listboxRef}
                 role="listbox"

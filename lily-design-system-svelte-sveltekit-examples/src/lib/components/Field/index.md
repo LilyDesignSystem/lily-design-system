@@ -29,9 +29,13 @@ A form field wrapper that pairs a visible label with a form control, optional de
 
 ## How to use it
 
-Render the control in Field's `children` snippet and spread what Field gives it: the id its label points at, the ids
-that describe it, and whether it is invalid. Field generates the id, so do not give the control one of your own (or pass
-`inputId` to choose it). A native control works best; a Lily input component that renders its own label (`TextInput`)
+Render the control in Field's `children` snippet and give it the id Field's label points at. Field then links the rest
+itself (tasks.md P96-T46): the description and error ids go first in the control's `aria-describedby`, followed by any
+ids you put there (a character counter's), and `aria-invalid="true"` goes on it while an error is shown. This works for a
+native control and for a Lily component's inner control, such as `Combobox`'s input by its `inputId`. Field sets them in
+the browser; for server-rendered HTML that has them before any script runs, also spread `describedBy` and `invalid`, as
+the usage examples below do. Field generates the id, so do not give the control one of your own (or pass `inputId` to
+choose it). A native control works best; a Lily input component that renders its own label (`TextInput`)
 would label the control twice.
 
 ```svelte
@@ -49,7 +53,6 @@ would label the control twice.
       id={f.id}
       name="name"
       autocomplete="name"
-      aria-describedby={f.describedBy}
       bind:value={name}
     />
   {/snippet}

@@ -18,12 +18,22 @@
     //   value — string, default "". Bindable current text input value.
     //   open — boolean, default false. Bindable dropdown visibility state.
     //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
+    //   selected — string, default "". Bindable. The chosen option's data-value (else its text); typing clears it, since
+    //     the text then names no chosen option.
+    //   name — string, optional. When set, a hidden input carries `selected` for a form: the chosen option's value, not the
+    //     words in the field. A form reset puts the text and the selection back to what they were given first (P96-T45).
+    //   form — string, optional. The id of the form the hidden input belongs to, when the combobox sits outside it.
     //   children — Snippet, required. Option elements rendered inside the listbox dropdown.
     //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
     //
     // Syntax:
     //   <Combobox label="Search" bind:value bind:open>
     //     <div role="option">Option 1</div>
+    //   </Combobox>
+    //
+    //   <!-- In a form: sends medicine=amoxicillin, not the words shown -->
+    //   <Combobox label="Medicine" name="medicine" bind:value bind:selected bind:open>
+    //     <div role="option" data-value="amoxicillin">Amoxicillin</div>
     //   </Combobox>
     //
     // Examples:
@@ -63,7 +73,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
-    import type { Snippet } from "svelte";
+    import { untrack, type Snippet } from "svelte";
 
     const uid = $props.id();
     const listboxId = `combobox-listbox-${uid}`;
@@ -80,6 +90,9 @@
         value = $bindable(""),
         open = $bindable(false),
         onSelect = undefined,
+        selected = $bindable(""),
+        name = undefined,
+        form = undefined,
         resultCount = undefined,
         resultsLabel = undefined,
         noResultsLabel = undefined,
@@ -101,6 +114,12 @@
         open?: boolean;
         /** Called with the chosen option's value. */
         onSelect?: (value: string) => void;
+        /** The chosen option's data-value, else its text; "" while nothing is chosen. Bindable. */
+        selected?: string;
+        /** Form field name: a hidden input sends `selected`, the chosen option's value (tasks.md P96-T45). */
+        name?: string;
+        /** The id of the form the hidden input belongs to, when the combobox is outside it. */
+        form?: string;
         /** How many options match the text, as the consumer counts them (the consumer filters the options). */
         resultCount?: number;
         /** The count in the consumer's words ("4 matches"), announced politely when typing pauses. */
@@ -119,6 +138,9 @@
         | "value"
         | "open"
         | "onSelect"
+        | "selected"
+        | "name"
+        | "form"
         | "resultCount"
         | "resultsLabel"
         | "noResultsLabel"
@@ -145,6 +167,7 @@
             setOpen: (next) => (open = next),
             choose: (chosen) => {
                 value = chosen;
+                selected = chosen;
                 onSelect?.(chosen);
             },
         });
@@ -172,6 +195,32 @@
         return () => clearTimeout(timer);
     });
 
+    // Form reset: the hidden input's value is its default, so a reset leaves it as the user left it, and the text box goes
+    // back to its default attribute, which the framework may not have written. Put the text and the selection back to
+    // what they were given first, one tick after `reset`, and not when the reset was cancelled (as WheelPicker does).
+    let field = $state<HTMLInputElement>();
+    const initialValue = untrack(() => value);
+    const initialSelected = untrack(() => selected);
+    $effect(() => {
+        const owner = field?.form;
+        if (!owner) return;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const onReset = (event: Event) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (event.defaultPrevented) return;
+                value = initialValue;
+                selected = initialSelected;
+                if (input && input.value !== initialValue) input.value = initialValue;
+            }, 0);
+        };
+        owner.addEventListener("reset", onReset);
+        return () => {
+            clearTimeout(timer);
+            owner.removeEventListener("reset", onReset);
+        };
+    });
+
     // Closed from outside: no highlight survives into the next opening.
     $effect(() => {
         if (!open && input && list) setActiveOption(input, list, null);
@@ -195,7 +244,17 @@
         aria-autocomplete="list"
         bind:this={input}
         bind:value
+        oninput={() => (selected = "")}
     />
+    {#if name}
+        <input
+            bind:this={field}
+            type="hidden"
+            {name}
+            value={selected}
+            {form}
+        />
+    {/if}
     <div
         bind:this={list}
         role="listbox"

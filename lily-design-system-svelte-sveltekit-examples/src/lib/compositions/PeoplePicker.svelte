@@ -14,7 +14,8 @@
     // - Each choice is named by the caller's optionLabel(person), which carries the distinguishing text, so a screen
     //   reader hears "Sam Jones, Cardiff" and "Sam Jones, Swansea", not "Sam Jones" twice.
     // - The error is the caller's: a failed assignment leaves the value as it was and the caller passes the message,
-    //   which Field links to the control with aria-describedby and marks with aria-invalid.
+    //   which Field links to the control with aria-describedby and marks with aria-invalid itself (tasks.md P96-T46).
+    // - With a name, the person's id goes with the form: the select's own value, or the combobox's (its name, P96-T45).
     // - Eligibility, confirmation, permissions and what happens when people remove themselves stay with the app.
     import Field from "#lib/components/Field/Field.svelte";
     import Select from "#lib/components/Select/Select.svelte";
@@ -55,7 +56,7 @@
         resultsLabel?: (count: number) => string;
         /** The combobox's words when nobody matches. */
         noResultsLabel?: string;
-        /** A form field name for the id (a hidden input in the combobox). */
+        /** A form field name for the id. */
         name?: string;
     } = $props();
 
@@ -100,14 +101,14 @@
     class="people-picker"
     data-mode={long ? "combobox" : "select"}
 >
-    {#snippet children({ id, describedBy, invalid })}
+    {#snippet children({ id })}
         {#if long}
             <Combobox
                 inputId={id}
                 bind:value={text}
+                bind:selected={value}
                 bind:open
-                {describedBy}
-                {invalid}
+                {name}
                 onSelect={choose}
                 {oninput}
                 resultCount={shown.length}
@@ -124,20 +125,11 @@
                     </div>
                 {/each}
             </Combobox>
-            {#if name}
-                <input
-                    type="hidden"
-                    {name}
-                    {value}
-                />
-            {/if}
         {:else}
             <Select
                 {id}
                 bind:value
                 {name}
-                aria-describedby={describedBy}
-                aria-invalid={invalid || undefined}
             >
                 <option value="">{chooseText}</option>
                 {#each people as person (person.id)}
