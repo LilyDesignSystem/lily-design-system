@@ -9,6 +9,9 @@
 // Props:
 //   class — string, optional. CSS class name.
 //   label — string, required. Accessible name via aria-label on both input and listbox.
+//   describedBy — string, optional. Ids put in aria-describedby on the inner input, such as Field's description and
+//     error (its describedBy), which restProps cannot reach because they go to the wrapper (tasks.md P96-T17).
+//   invalid — boolean, default false. Sets aria-invalid="true" on the inner input while an error is shown.
 //   value — string, default "". Bindable current text input value.
 //   open — boolean, default false. Bindable dropdown visibility state: pass onOpenChange too, the keys ask through it.
 //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
@@ -67,6 +70,10 @@ export interface ComboboxProps {
     class?: string;
     /** Accessible label. */
     label: string;
+    /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
+    describedBy?: string;
+    /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
+    invalid?: boolean;
     /** Current input value. Bindable. */
     value?: string;
     /** Whether dropdown is open. Bindable. */
@@ -99,6 +106,8 @@ export default function Combobox(props: ComboboxProps) {
         p,
         "class",
         "label",
+        "describedBy",
+        "invalid",
         "value",
         "open",
         "onChange",
@@ -183,6 +192,8 @@ export default function Combobox(props: ComboboxProps) {
                 type="text"
                 role="combobox"
                 aria-label={p.label}
+                aria-describedby={p.describedBy || undefined}
+                aria-invalid={attr(p.invalid || undefined)}
                 aria-expanded={attr(p.open)}
                 aria-controls={listboxId}
                 aria-autocomplete="list"

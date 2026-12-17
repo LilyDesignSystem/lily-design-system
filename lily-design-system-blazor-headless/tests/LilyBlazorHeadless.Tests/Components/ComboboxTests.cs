@@ -283,4 +283,30 @@ public class ComboboxTests : TestContext
         var sync = Assert.Single(keysHandle.Invocations.Where(i => i.Identifier == "sync"));
         Assert.Equal(true, sync.Arguments[0]);
     }
+
+    // tasks.md P96-T17: a field's description and error describe the input, not the wrapper.
+    [Fact]
+    public void DescribedBy_and_Invalid_reach_the_input_not_the_wrapper()
+    {
+        var cut = RenderComponent<Combobox>(p => p
+            .Add(x => x.Label, "Person")
+            .Add(x => x.DescribedBy, "person-desc person-error")
+            .Add(x => x.Invalid, true)
+            .AddChildContent("body"));
+        var input = cut.Find("input[role=combobox]");
+        Assert.Equal("person-desc person-error", input.GetAttribute("aria-describedby"));
+        Assert.Equal("true", input.GetAttribute("aria-invalid"));
+        var wrapper = cut.Find(".combobox");
+        Assert.False(wrapper.HasAttribute("aria-describedby"));
+        Assert.False(wrapper.HasAttribute("aria-invalid"));
+    }
+
+    [Fact]
+    public void No_DescribedBy_or_Invalid_renders_neither_attribute()
+    {
+        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").AddChildContent("body"));
+        var input = cut.Find("input[role=combobox]");
+        Assert.False(input.HasAttribute("aria-describedby"));
+        Assert.False(input.HasAttribute("aria-invalid"));
+    }
 }

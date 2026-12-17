@@ -192,6 +192,19 @@ The markup to copy, as the package ships it, with the script that adds its behav
 
 when the consumer filters the options, a `<p class="combobox-status" role="status">` after the listbox says how many match in the consumer's words, or that nothing matches, after typing pauses. It never goes inside the listbox, which holds only options.
 
+## Field wiring
+
+A field's description and error ids go in `aria-describedby` on the `<input>`, and `aria-invalid="true"` goes on the
+`<input>` while an error is shown, never on the wrapper `<div>` (tasks.md P96-T17):
+
+```html
+<input
+  …
+  aria-describedby="person-hint person-error"
+  aria-invalid="true"
+/>
+```
+
 ## Keyboard
 
 ArrowDown and ArrowUp open on the first or last option, then move and wrap; Home and End jump while open; Enter chooses the highlighted option; Escape closes while open and is left alone while closed (so an enclosing dialog still gets it); Alt+ArrowDown opens without a highlight; Alt+ArrowUp closes. Typing opens the list, blur closes it, and clicking an option chooses it. Focus stays in the input.

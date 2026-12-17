@@ -14,6 +14,7 @@ A CSS grid layout container with a configurable column count or a custom `grid-t
 - `columns`: `number | string` (default: `12`)
 - `minColumnWidth`: string (optional) -- fluid mode: as many columns as fit, each at least this wide
 - `gap`: string (default: `"1rem"`) -- CSS gap value
+- `inlineStyle`: boolean (default: `true`) -- `false` writes no `style` attribute; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28)
 - `children`: ReactNode (required) -- grid items
 - `...restProps`: Any additional HTML attributes passed to the `<div>`
 

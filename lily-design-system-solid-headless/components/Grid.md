@@ -8,6 +8,7 @@ A headless CSS grid layout container with a configurable column count or custom 
 - `columns` — number | string, default 12.
 - `minColumnWidth` — string, optional. CSS length; when set, template is repeat(auto-fit, minmax(min(<W>, 100%), 1fr)) and wins over `columns`.
 - `gap` — string, default "1rem". CSS gap value.
+- `inlineStyle` — boolean, default true. `false` writes no `style` attribute; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28).
 - `children` — JSX.Element, required. Grid items.
 - `...restProps` — additional HTML attributes spread onto the `<div>`.
 

@@ -25,6 +25,7 @@ From the Storybook story, `components/grid.stories.ts`.
 - `columns` — number or custom grid-template-columns string, default "12". Exposed via data-columns verbatim (NOT expanded into `repeat(N, minmax(0, 1fr))` inline style — see above).
 - `min-column-width` — optional CSS length. When set, the generated template `repeat(auto-fit, minmax(min(<W>, 100%), 1fr))` is exposed as the CSS custom property `--grid-template-columns` (a custom property is the sanctioned inline-style channel; no raw property is set) and data-min-column-width mirrors <W>. Consumer CSS applies it with `grid-template-columns: var(--grid-template-columns)`. Wins over columns.
 - `gap` — default "1rem". Exposed via data-gap.
+- `inline-style` — default true. `inline-style="false"` writes no `style` attribute, not even the `--grid-template-columns` custom property that `min-column-width` sets; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a server-rendered page under a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28).
 
 ## References
 

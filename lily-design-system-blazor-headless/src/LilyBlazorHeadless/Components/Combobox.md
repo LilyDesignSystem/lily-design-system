@@ -7,6 +7,8 @@ See `components/combobox/index.md` for canonical documentation.
 ## Parameters
 
 - `Label`: string (required) — accessible label set on `aria-label` for both the input and the listbox
+- `DescribedBy`: string (optional) — ids for `aria-describedby` on the inner `<input>`, such as a field's description and error; `AdditionalAttributes` go to the wrapper and cannot reach the input (tasks.md P96-T17)
+- `Invalid`: bool, default `false` — `aria-invalid="true"` on the inner `<input>` while an error is shown
 - `StatusDelay`: int (default 500) — milliseconds before the count is announced; 0 announces at once
 - `Value`: string, default `""` — current text input value; bindable via `@bind-Value`
 - `Open`: bool, default `false` — dropdown visibility state; bindable via `@bind-Open`

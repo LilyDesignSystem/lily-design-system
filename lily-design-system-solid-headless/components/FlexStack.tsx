@@ -10,6 +10,9 @@
 //   gap       — string, default "1rem". CSS gap value.
 //   align     — string, optional. align-items value.
 //   justify   — string, optional. justify-content value.
+//   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+//             data-direction, data-gap, data-align and data-justify for the consumer's own stylesheet, so the
+//             component renders under a Content Security Policy without 'unsafe-inline' styles.
 //   children  — JSX.Element, required. Items to stack.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
@@ -39,6 +42,7 @@
 //
 // Claude rules:
 //   - Headless: only inline style is the functional flex layout
+//   - inlineStyle={false}: no style attribute at all; the same values go to data-* attributes instead
 //
 // References:
 //   - CSS Flexbox: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
@@ -57,6 +61,8 @@ export interface FlexStackProps {
     align?: string;
     /** justify-content value */
     justify?: string;
+    /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP) */
+    inlineStyle?: boolean;
     /** Items to stack */
     children: JSX.Element;
     [key: string]: unknown;
@@ -64,10 +70,24 @@ export interface FlexStackProps {
 
 export default function FlexStack(props: FlexStackProps) {
     const p = withDefaults(
-        { class: "" as const, direction: "column" as const, gap: "1rem" as const },
+        {
+            class: "" as const,
+            direction: "column" as const,
+            gap: "1rem" as const,
+            inlineStyle: true,
+        },
         props,
     );
-    const restProps = omit(p, "class", "direction", "gap", "align", "justify", "children");
+    const restProps = omit(
+        p,
+        "class",
+        "direction",
+        "gap",
+        "align",
+        "justify",
+        "inlineStyle",
+        "children",
+    );
     const style = (): JSX.CSSProperties => ({
         display: "flex",
         "flex-direction": p.direction,
@@ -79,7 +99,10 @@ export default function FlexStack(props: FlexStackProps) {
         <div
             class={`flex-stack ${p.class}`}
             data-direction={attr(p.direction)}
-            style={style()}
+            data-gap={attr(p.inlineStyle ? undefined : p.gap)}
+            data-align={attr(p.inlineStyle ? undefined : p.align || undefined)}
+            data-justify={attr(p.inlineStyle ? undefined : p.justify || undefined)}
+            style={p.inlineStyle ? style() : undefined}
             {...restProps}
         >
             {p.children}

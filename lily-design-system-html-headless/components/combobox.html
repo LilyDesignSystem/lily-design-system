@@ -22,6 +22,9 @@
         <div role="option">Apple</div>
       </div>
     </div>
+  Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,
+    and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:
+      <input ... aria-describedby="person-hint person-error" aria-invalid="true" />
   Filtering is the consumer's: hide or replace the options on the input's input event. The value is an option's
   data-value, else its text. The script is shared/combobox-client.js, inlined.
 -->

@@ -30,6 +30,9 @@
 //   gap — default "1rem". Exposed via data-gap.
 //   align — optional. Exposed via data-align when present.
 //   justify — optional. Exposed via data-justify when present.
+//   inline-style — accepted for parity with the other catalogs (tasks.md P96-T28). This element never writes a
+//     style attribute, so inline-style="false" changes nothing: the layout is always data-* for the consumer's
+//     stylesheet, which suits a Content Security Policy without 'unsafe-inline' styles.
 //
 // References:
 //   - components/flex-stack/index.md (canonical contract)

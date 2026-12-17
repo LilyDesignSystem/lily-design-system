@@ -19,6 +19,24 @@ The markup to copy, as the package ships it.
 </div>
 ```
 
+## Without a style attribute
+
+Under a Content Security Policy whose `style-src` has no `'unsafe-inline'`, a `style` attribute is dropped. Leave it out and
+write the layout as `data-*` for your own stylesheet (the `inlineStyle` false of the other catalogs, tasks.md P96-T28):
+
+```html
+<div
+  class="grid"
+  data-columns="cards"
+  data-gap="md"
+>
+  …
+</div>
+```
+
+with rules such as `.grid[data-columns="cards"] { display: grid; grid-template-columns: minmax(0, 1fr); }` and
+`.grid[data-gap="md"] { gap: var(--theme-space-md); }`. Recipe: `recipes/grid/without-style-attribute.html`.
+
 ## Keyboard
 
 None (passive element)

@@ -26,6 +26,7 @@ value is used verbatim — useful for custom track lists.
 - `minColumnWidth` — string. A CSS length. Fluid mode: the template is
   `repeat(auto-fit, minmax(min(W, 100%), 1fr))` and wins over `columns`.
 - `gap` — string. Gap CSS value. Default `"1rem"`.
+- `inlineStyle` — boolean. Default `true`. `false` writes no `style` attribute; the layout is `data-columns`, `data-min-column-width` and `data-gap` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28).
 - `id` — string.
 - `classes` — string. Consumer-provided extra CSS classes.
 - `attributes` — object. Extra HTML attributes as key/value pairs.

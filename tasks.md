@@ -4905,7 +4905,7 @@ only when two applications write the same code.
 - [x] P96-T27 (done 2026-12-17: docs/patterns/css-layers, self-hosted-fonts and speech-separators, `recipes/screen-reader-span/speech-separators.html`, `/speech-separators` in the SvelteKit examples) Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
       `lily` sit, mapping JSON tokens to local variables), self-hosted Roboto with `font-display: swap` and no preload in
       shared components, and a speech example that keeps separators around visually hidden text.
-- [ ] P96-T28 Port FlexStack and Grid's `inlineStyle` (P96-T2) to React, Vue, Solid, Angular (also `data-gap`, `data-align`,
+- [x] P96-T28 (done 2026-12-17: React, Vue, Solid, Angular, Web Components, Blazor and Nunjucks props; HTML and Alpine documented; unit tests in each) Port FlexStack and Grid's `inlineStyle` (P96-T2) to React, Vue, Solid, Angular (also `data-gap`, `data-align`,
       `data-justify`), Blazor (`InlineStyle`; both write `style` today), Web Components, HTML, Nunjucks and Alpine
       (`inline-style`); then update the table in `docs/content-security-policy.md` and the Status lines in both AGENTS.md.
 - [ ] P96-T29 Follow-ups to P96-T4: the NHS Wales patients and practitioners themes still cite `#F5BB66` (DHCW 1.9.0 has

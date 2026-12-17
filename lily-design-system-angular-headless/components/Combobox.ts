@@ -43,6 +43,8 @@ let nextId = 0;
       type="text"
       role="combobox"
       [attr.aria-label]="label()"
+      [attr.aria-describedby]="describedBy() || null"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
       [attr.aria-expanded]="open() ? 'true' : 'false'"
       [attr.aria-controls]="listboxId"
       aria-autocomplete="list"
@@ -73,6 +75,13 @@ export class Combobox implements OnInit, AfterViewInit {
     });
     /** Accessible label, on both the input and the listbox. */
     readonly label = input<string>("");
+    /**
+     * Ids for aria-describedby on the inner input, such as Field's description and error; attributes on the host
+     * cannot reach the input (tasks.md P96-T17).
+     */
+    readonly describedBy = input<string>("");
+    /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
+    readonly invalid = input<boolean>(false);
     /** Current input value. Two-way bindable. */
     readonly value = model<string>("");
     /** Whether the listbox is shown. Two-way bindable; Escape sets it to false. */

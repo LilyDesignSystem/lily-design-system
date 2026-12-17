@@ -14,6 +14,7 @@ A flex layout container for vertical or horizontal stacking of children with a c
 - `gap`: string (default: `"1rem"`) -- CSS gap value
 - `align`: string (optional) -- `align-items` value
 - `justify`: string (optional) -- `justify-content` value
+- `inlineStyle`: boolean (default: `true`) -- `false` writes no `style` attribute; the layout is `data-direction`, `data-gap`, `data-align` and `data-justify` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28)
 - `children`: ReactNode (required) -- items to stack
 - `...restProps`: Any additional HTML attributes passed to the `<div>`
 

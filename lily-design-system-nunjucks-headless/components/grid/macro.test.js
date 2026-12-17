@@ -84,4 +84,31 @@ describe("grid", () => {
         const { document } = render("grid", { label: "Ignored" }, "x");
         expect(document.querySelector(".grid").hasAttribute("aria-label")).toBe(false);
     });
+    // Without a style attribute (Roadmaps' tracker, 2026-12-17; tasks.md P96-T28): under a Content Security Policy
+    // without 'unsafe-inline' styles a style attribute is dropped, so inlineStyle false writes none and exposes the
+    // layout as data-* for the consumer's own stylesheet.
+    it("inlineStyle false writes no style attribute", () => {
+        const { document } = render("grid", { inlineStyle: false, columns: "cards", gap: "md" });
+        const el = document.querySelector("div.grid");
+        expect(el.hasAttribute("style")).toBe(false);
+        expect(el.getAttribute("data-columns")).toBe("cards");
+        expect(el.getAttribute("data-gap")).toBe("md");
+        expect(el.hasAttribute("data-min-column-width")).toBe(false);
+    });
+
+    it("inlineStyle false keeps data-min-column-width", () => {
+        const { document } = render("grid", { inlineStyle: false, minColumnWidth: "12rem" });
+        const el = document.querySelector("div.grid");
+        expect(el.hasAttribute("style")).toBe(false);
+        expect(el.getAttribute("data-min-column-width")).toBe("12rem");
+        expect(el.getAttribute("data-columns")).toBe("12");
+        expect(el.getAttribute("data-gap")).toBe("1rem");
+    });
+
+    it("by default writes the inline style and no data-gap", () => {
+        const { document } = render("grid", { columns: 3 });
+        const el = document.querySelector("div.grid");
+        expect(el.getAttribute("style")).toContain("display: grid");
+        expect(el.hasAttribute("data-gap")).toBe(false);
+    });
 });

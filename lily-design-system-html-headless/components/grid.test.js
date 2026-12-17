@@ -34,4 +34,9 @@ describe("Grid", function () {
         expect(text).toContain("repeat(auto-fit, minmax(min(12rem, 100%), 1fr))");
         expect(text).toContain("data-min-column-width");
     });
+    it("should document the layout without a style attribute (P96-T28)", async function () {
+        const text = require("fs").readFileSync(path.resolve(__dirname, "grid.html"), "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-columns="cards" data-gap="md"');
+    });
 });

@@ -16,4 +16,19 @@ describe("FlexStack", () => {
         await mount("flex-stack");
         expect(el().tagName.toLowerCase()).toBe("div");
     });
+    it("documents the layout without a style attribute (P96-T28)", async () => {
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync("components/flex-stack.html", "utf8");
+        expect(text).toContain("Without a style attribute");
+        expect(text).toContain('data-gap="md"');
+    });
+
+    it("a stack written without a style attribute keeps none once Alpine starts", async () => {
+        await mount(
+            "flex-stack",
+            '<div class="flex-stack" data-direction="row" data-gap="md"><span>A</span></div>',
+        );
+        expect(el().hasAttribute("style")).toBe(false);
+        expect(el().getAttribute("data-gap")).toBe("md");
+    });
 });

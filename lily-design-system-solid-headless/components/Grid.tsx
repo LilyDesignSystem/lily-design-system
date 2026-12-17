@@ -11,6 +11,9 @@
 //   minColumnWidth — string, optional. CSS length; when set, template is
 //             repeat(auto-fit, minmax(min(<W>, 100%), 1fr)) and wins over `columns`.
 //   gap       — string, default "1rem". CSS gap value.
+//   inlineStyle — boolean, default true. When false, no style attribute is written: the layout is exposed as
+//             data-columns, data-min-column-width and data-gap for the consumer's own stylesheet, so the
+//             component renders under a Content Security Policy without 'unsafe-inline' styles.
 //   children  — JSX.Element, required. Grid items.
 //   ...restProps — additional HTML attributes spread onto the <div>.
 //
@@ -40,6 +43,7 @@
 //
 // Claude rules:
 //   - Headless: only inline style is the functional grid layout
+//   - inlineStyle={false}: no style attribute at all; the same values go to data-* attributes instead
 //
 // References:
 //   - CSS Grid: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
@@ -56,14 +60,27 @@ export interface GridProps {
     minColumnWidth?: string;
     /** Gap between cells (CSS value) */
     gap?: string;
+    /** false: write no style attribute; expose the layout as data-* for the consumer's stylesheet (strict CSP) */
+    inlineStyle?: boolean;
     /** Grid items */
     children: JSX.Element;
     [key: string]: unknown;
 }
 
 export default function Grid(props: GridProps) {
-    const p = withDefaults({ class: "" as const, columns: 12, gap: "1rem" as const }, props);
-    const restProps = omit(p, "class", "columns", "minColumnWidth", "gap", "children");
+    const p = withDefaults(
+        { class: "" as const, columns: 12, gap: "1rem" as const, inlineStyle: true },
+        props,
+    );
+    const restProps = omit(
+        p,
+        "class",
+        "columns",
+        "minColumnWidth",
+        "gap",
+        "inlineStyle",
+        "children",
+    );
     const gridTemplateColumns = (): string =>
         p.minColumnWidth
             ? `repeat(auto-fit, minmax(min(${p.minColumnWidth}, 100%), 1fr))`
@@ -75,7 +92,16 @@ export default function Grid(props: GridProps) {
             class={`grid ${p.class}`}
             data-columns={attr(String(p.columns))}
             data-min-column-width={attr(p.minColumnWidth || undefined)}
-            style={{ display: "grid", "grid-template-columns": gridTemplateColumns(), gap: p.gap }}
+            data-gap={attr(p.inlineStyle ? undefined : p.gap)}
+            style={
+                p.inlineStyle
+                    ? {
+                          display: "grid",
+                          "grid-template-columns": gridTemplateColumns(),
+                          gap: p.gap,
+                      }
+                    : undefined
+            }
             {...restProps}
         >
             {p.children}

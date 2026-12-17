@@ -86,4 +86,37 @@ describe("Grid follows its attributes (P50-T28)", () => {
         host.setAttribute("min-column-width", "12rem");
         expect(host.style.getPropertyValue("--grid-template-columns")).toContain("12rem");
     });
+    // Without a style attribute (Roadmaps' tracker, 2026-12-17; tasks.md P96-T28): under a Content Security Policy
+    // without 'unsafe-inline' styles a style attribute is dropped, so inline-style="false" writes none, not even the
+    // --grid-template-columns custom property.
+    test('inline-style="false" writes no style attribute, even with min-column-width', () => {
+        const host = render(
+            '<lily-grid inline-style="false" min-column-width="12rem" columns="cards" gap="md"></lily-grid>',
+        );
+
+        expect(host.hasAttribute("style")).toBe(false);
+        expect(host.getAttribute("data-min-column-width")).toBe("12rem");
+        expect(host.getAttribute("data-columns")).toBe("cards");
+        expect(host.getAttribute("data-gap")).toBe("md");
+    });
+
+    test('inline-style="false" stays without a style attribute when its attributes change', () => {
+        const host = render('<lily-grid inline-style="false" columns="3"></lily-grid>');
+        host.setAttribute("min-column-width", "10rem");
+        host.setAttribute("columns", "4");
+        host.setAttribute("gap", "lg");
+
+        expect(host.hasAttribute("style")).toBe(false);
+        expect(host.getAttribute("data-columns")).toBe("4");
+        expect(host.getAttribute("data-gap")).toBe("lg");
+        expect(host.getAttribute("data-min-column-width")).toBe("10rem");
+    });
+
+    test("by default min-column-width still sets the custom property", () => {
+        const host = render('<lily-grid min-column-width="12rem"></lily-grid>');
+
+        expect(host.style.getPropertyValue("--grid-template-columns")).toBe(
+            "repeat(auto-fit, minmax(min(12rem, 100%), 1fr))",
+        );
+    });
 });

@@ -17,6 +17,11 @@
 // Attributes:
 //   label — REQUIRED. Accessible name, via aria-label on both the input
 //     and the listbox.
+//   described-by — optional. Ids put in aria-describedby on the inner input, such as Field's description and
+//     error (its describedBy); an aria-describedby on the host would describe the wrapper, not the input
+//     (tasks.md P96-T17).
+//   invalid — presence-based boolean (invalid="false" counts as absent). Sets aria-invalid="true" on the inner
+//     input while an error is shown.
 //   value — bindable current input text; also a live `value` property.
 //   open — presence-based boolean; bindable dropdown visibility. Also a
 //     live `open` property.
@@ -44,7 +49,16 @@ import { syncManualPopover } from "./popover.js";
 
 export class Combobox extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "value", "open", "result-count", "results-label", "no-results-label"];
+        return [
+            "label",
+            "described-by",
+            "invalid",
+            "value",
+            "open",
+            "result-count",
+            "results-label",
+            "no-results-label",
+        ];
     }
 
     #built = false;
@@ -157,6 +171,13 @@ export class Combobox extends HTMLElement {
             input.setAttribute("aria-label", label);
             listbox.setAttribute("aria-label", label);
         }
+
+        const describedBy = this.getAttribute("described-by");
+        if (describedBy) input.setAttribute("aria-describedby", describedBy);
+        else input.removeAttribute("aria-describedby");
+        const invalid = this.hasAttribute("invalid") && this.getAttribute("invalid") !== "false";
+        if (invalid) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
 
         const value = this.getAttribute("value");
         // defaultValue too: a form reset restores an input to its default, so the initial value must be it.

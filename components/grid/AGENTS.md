@@ -36,7 +36,8 @@
 - `minColumnWidth`: string (optional CSS length) -- fluid mode; replaces `columns` when set
 - `gap`: string (default: "1rem") -- gap CSS value
 - `inlineStyle`: boolean (default: true) -- false writes no `style` attribute and exposes the layout as `data-*`
-  (`inline-style` in Web Components and HTML-attribute catalogs, `InlineStyle` in Blazor)
+  (`inline-style` in Web Components, `InlineStyle` in Blazor, the `inlineStyle` param in Nunjucks; in HTML and Alpine,
+  write the element without `style`)
 - `children`: slot -- laid-out content
 - `...restProps`: any additional HTML attributes
 
@@ -98,7 +99,10 @@ two at 36rem and three at 64rem of the space the grid is given, with a column li
 dragged Splitter, in `browser-tests/layout-recipes.browser.ts`.
 
 Status: Svelte (2026-12-17, tested under `style-src 'self'` in Chromium, Firefox and WebKit, at first render and on
-resize). Other catalogs to follow.
+resize). React, Vue, Solid, Angular, Blazor (`InlineStyle`) and Nunjucks (the `inlineStyle` param) on 2026-12-17 (tasks.md P96-T28), unit-tested
+for no `style` attribute at first render and after a prop change, not yet in a browser under a policy. Web Components takes `inline-style="false"`, which leaves out the `--grid-template-columns` custom
+property `min-column-width` sets. HTML and Alpine are markup the consumer writes: their files document the same element
+without `style`. Swift and Kotlin need none.
 
 ## Known limitations
 

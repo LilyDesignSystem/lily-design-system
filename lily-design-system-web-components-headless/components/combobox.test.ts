@@ -36,6 +36,35 @@ describe("Combobox", () => {
         expect(host.querySelector('[role="listbox"]')!.getAttribute("aria-label")).toBe("Fruit");
     });
 
+    test("described-by and invalid reach the input, not the wrapper (P96-T17)", () => {
+        const host = render(
+            '<lily-combobox label="Person" described-by="person-desc person-error" invalid></lily-combobox>',
+        );
+
+        const input = host.querySelector("input")!;
+        expect(input.getAttribute("aria-describedby")).toBe("person-desc person-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+        expect(host.hasAttribute("aria-describedby")).toBe(false);
+        expect(host.hasAttribute("aria-invalid")).toBe(false);
+    });
+
+    test("no described-by or invalid renders neither attribute, and a change is shown", () => {
+        const host = render('<lily-combobox label="Fruit"></lily-combobox>');
+        const input = host.querySelector("input")!;
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+
+        host.setAttribute("described-by", "fruit-error");
+        host.setAttribute("invalid", "");
+        expect(input.getAttribute("aria-describedby")).toBe("fruit-error");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
+
+        host.removeAttribute("described-by");
+        host.setAttribute("invalid", "false");
+        expect(input.hasAttribute("aria-describedby")).toBe(false);
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+    });
+
     test("listbox is hidden by default, aria-expanded false; open attribute reveals it", () => {
         const closed = render('<lily-combobox label="Fruit"></lily-combobox>');
         expect(closed.querySelector('[role="listbox"]')!.hidden).toBe(true);

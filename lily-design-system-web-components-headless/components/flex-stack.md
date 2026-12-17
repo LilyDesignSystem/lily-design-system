@@ -24,6 +24,7 @@ From the Storybook story, `components/flex-stack.stories.ts`.
 - `gap` — default "1rem". Exposed via data-gap.
 - `align` — optional. Exposed via data-align when present.
 - `justify` — optional. Exposed via data-justify when present.
+- `inline-style` — accepted for parity (tasks.md P96-T28). This element never writes a `style` attribute, so `inline-style="false"` changes nothing: the layout is always `data-*` for your stylesheet.
 
 ## References
 

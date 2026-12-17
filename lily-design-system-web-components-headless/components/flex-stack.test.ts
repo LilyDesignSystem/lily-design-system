@@ -87,4 +87,17 @@ describe("FlexStack follows its attributes (P50-T28)", () => {
         expect(host.getAttribute("data-justify")).toBe("end");
         expect(host.className).toBe("flex-stack wide");
     });
+    // Without a style attribute (tasks.md P96-T28): this element never writes one, and inline-style="false" keeps it
+    // so, with the layout in data-* for the consumer's stylesheet.
+    test('inline-style="false" writes no style attribute and keeps the layout in data-*', () => {
+        const host = render(
+            '<lily-flex-stack inline-style="false" direction="row" gap="md" align="center" justify="space-between"></lily-flex-stack>',
+        );
+
+        expect(host.hasAttribute("style")).toBe(false);
+        expect(host.getAttribute("data-direction")).toBe("row");
+        expect(host.getAttribute("data-gap")).toBe("md");
+        expect(host.getAttribute("data-align")).toBe("center");
+        expect(host.getAttribute("data-justify")).toBe("space-between");
+    });
 });

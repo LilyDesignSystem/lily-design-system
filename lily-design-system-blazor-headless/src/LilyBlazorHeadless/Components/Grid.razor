@@ -5,7 +5,7 @@
     a CSS grid layout container with configurable columns and gap
 *@
 
-<div class="@($"grid {CssClass}".Trim())" data-columns="@Columns" data-min-column-width="@(string.IsNullOrEmpty(MinColumnWidth) ? null : MinColumnWidth)" style="@Style" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"grid {CssClass}".Trim())" data-columns="@Columns" data-min-column-width="@(string.IsNullOrEmpty(MinColumnWidth) ? null : MinColumnWidth)" data-gap="@(InlineStyle ? null : Gap)" style="@(InlineStyle ? Style : null)" @attributes="AdditionalAttributes">@ChildContent</div>
 
 @code {
     /// <summary>Number of equal columns ("3") OR a custom grid-template-columns string.</summary>
@@ -13,6 +13,12 @@
     /// <summary>CSS length: fit as many columns as fit, each at least this wide. Wins over Columns.</summary>
     [Parameter] public string MinColumnWidth { get; set; } = "";
     [Parameter] public string Gap { get; set; } = "1rem";
+    /// <summary>
+    /// false: write no style attribute; the layout is data-columns, data-min-column-width and data-gap for the
+    /// consumer's stylesheet, so the component renders under a Content Security Policy without 'unsafe-inline' styles
+    /// (tasks.md P96-T28). Default true.
+    /// </summary>
+    [Parameter] public bool InlineStyle { get; set; } = true;
     public string GridTemplateColumns =>
         !string.IsNullOrEmpty(MinColumnWidth) ? $"repeat(auto-fit, minmax(min({MinColumnWidth}, 100%), 1fr))"
         : int.TryParse(Columns, out var n) ? $"repeat({n}, minmax(0, 1fr))"

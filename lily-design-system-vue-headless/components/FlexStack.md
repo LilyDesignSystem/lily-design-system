@@ -13,6 +13,7 @@ A flex layout container for stacking children vertically or horizontally with a 
 - `gap`: string (default `"1rem"`)
 - `align`: string (optional) — `align-items`
 - `justify`: string (optional) — `justify-content`
+- `inlineStyle`: boolean (default `true`) — `false` writes no `style` attribute; the layout is `data-direction`, `data-gap`, `data-align` and `data-justify` for your stylesheet, for a Content Security Policy without `'unsafe-inline'` styles (tasks.md P96-T28)
 - default slot — children
 - `...$attrs` — additional HTML attributes
 

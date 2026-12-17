@@ -6,6 +6,9 @@
   CSS class: combobox
   Keyboard: type to filter; ArrowDown/ArrowUp open and move (wrapping); Enter chooses; Escape closes
   Accessibility: role="combobox" on the input with aria-expanded, aria-controls, aria-autocomplete="list" and aria-activedescendant; the popup is role="listbox"
+  Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,
+    and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:
+      <input ... aria-describedby="person-hint person-error" aria-invalid="true" />
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
