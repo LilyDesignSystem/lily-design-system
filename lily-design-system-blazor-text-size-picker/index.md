@@ -124,20 +124,20 @@ See [docs/styling.md](./docs/styling.md).
 
 ## Parameters
 
-| Parameter              | Type                                     | Required | Default                                |
-| ---------------------- | ---------------------------------------- | -------- | -------------------------------------- |
-| `Label`                | `string`                                 | yes      | —                                      |
-| `Sizes`                | `IReadOnlyList<string>`                  | yes      | —                                      |
-| `Value`                | `string`                                 | no       | `""`                                   |
-| `ValueChanged`         | `EventCallback<string>`                  | no       | —                                      |
-| `DefaultValue`         | `string?`                                | no       | `"medium"` if present, else `Sizes[0]` |
-| `StorageKey`           | `string?`                                | no       | `null`                                 |
-| `Name`                 | `string`                                 | no       | `"text-size"`                          |
-| `SizeLabels`           | `IReadOnlyDictionary<string,string>`     | no       | empty                                  |
-| `ChildContent`         | `RenderFragment<TextSizePickerContext>?` | no       | the `"A"` glyph                        |
-| `OnChange`             | `EventCallback<string>`                  | no       | —                                      |
-| `CssClass`             | `string`                                 | no       | `""`                                   |
-| `AdditionalAttributes` | `Dictionary<string,object>?`             | no       | —                                      |
+| Parameter              | Type                                     | Required | Default                                                 |
+| ---------------------- | ---------------------------------------- | -------- | ------------------------------------------------------- |
+| `Label`                | `string`                                 | yes      | —                                                       |
+| `Sizes`                | `IReadOnlyList<string>`                  | yes      | —                                                       |
+| `Value`                | `string`                                 | no       | `""`                                                    |
+| `ValueChanged`         | `EventCallback<string>`                  | no       | —                                                       |
+| `DefaultValue`         | `string?`                                | no       | `"medium"`, else `"normal"`, else first non-user-chosen |
+| `StorageKey`           | `string?`                                | no       | `null`                                                  |
+| `Name`                 | `string`                                 | no       | `"text-size"`                                           |
+| `SizeLabels`           | `IReadOnlyDictionary<string,string>`     | no       | empty                                                   |
+| `ChildContent`         | `RenderFragment<TextSizePickerContext>?` | no       | the `"A"` glyph                                         |
+| `OnChange`             | `EventCallback<string>`                  | no       | —                                                       |
+| `CssClass`             | `string`                                 | no       | `""`                                                    |
+| `AdditionalAttributes` | `Dictionary<string,object>?`             | no       | —                                                       |
 
 `CssClass` and `AdditionalAttributes` land on the root `<div>`, not on a
 form control.

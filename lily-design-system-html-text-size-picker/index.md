@@ -126,8 +126,13 @@ The default slug is `"medium"` whenever `"medium"` appears in your
 2. `localStorage[storage-key]` (if `storage-key` is set and readable)
 3. `default-value` attribute
 4. `"medium"` (if present in `sizes`)
-5. `sizes[0]`
-6. `""` — nothing is applied; the picker waits for user interaction
+5. `"normal"` (if present in `sizes`)
+6. the first size that is not user-chosen
+7. `""` — nothing is applied; the browser's own size stays
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `default-value` among them throws a `RangeError` when the element connects (reported, nothing rendered), and setting the `defaultValue` property to one throws. `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)` are exported.
 
 ## Attributes
 

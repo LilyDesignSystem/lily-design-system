@@ -154,7 +154,10 @@ receives `{ value, open, labelFor }`; it does **not** render options.
 ## Behaviour
 
 Initial value resolves from `value` > storage > `defaultValue` >
-`"medium"` (if present) > `sizes[0]`. All DOM writes happen inside an
+`"medium"` (if present) > `"normal"` (if present) > the first size that
+is not user-chosen (`tiny`, `tinier`, `tiniest` are never the default;
+a `defaultValue` among them throws a `RangeError`, tasks.md P96-T40).
+All DOM writes happen inside an
 `effect()` guarded on `typeof document`, so the component is SSR-safe.
 
 `labelFor(slug)` returns `sizeLabels[slug]` if present, else delegates

@@ -787,6 +787,130 @@ public class TextSizePickerTests : TestContext
     }
 
     /// <summary>True when some eval interop call applied the given slug.</summary>
+    // =================================================================
+    // User-chosen small text — tasks.md P96-T40
+    // =================================================================
+
+    [Fact]
+    public void P96_T40_The_Scale_Goes_Down_To_Three_User_Chosen_Steps_After_Smallest()
+    {
+        Assert.Equal(10, TextSizePicker.TextSizeSteps.Count);
+        Assert.Equal(new[] { "smallest", "tiny", "tinier", "tiniest" }, TextSizePicker.TextSizeSteps.Skip(6));
+        Assert.Equal(new[] { "tiny", "tinier", "tiniest" }, TextSizePicker.UserChosenSizes);
+    }
+
+    [Fact]
+    public async Task P96_T40_A_Person_Can_Choose_The_Smallest_Step_And_It_Is_Kept()
+    {
+        var sizes = TextSizePicker.TextSizeSteps.ToArray();
+        var cut = RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, sizes)
+            .Add(x => x.StorageKey, "lily-text-size"));
+        await Task.Yield();
+        cut.Find("button").Click();
+        cut.FindAll("li")[Array.IndexOf(sizes, "tiniest")].Click();
+        Assert.True(SawEvalApplying("tiniest"), "Expected the chosen size to be applied");
+        Assert.True(SawEvalContaining("localStorage.setItem(\"lily-text-size\",\"tiniest\")"),
+            "Expected the user-chosen size to be kept for the next visit");
+    }
+
+    [Fact]
+    public async Task P96_T40_A_Stored_User_Chosen_Step_Is_Restored()
+    {
+        JSInterop.Setup<string?>("eval", inv => inv.Arguments.Count > 0
+                && inv.Arguments[0] is string s && s.Contains("localStorage.getItem"))
+            .SetResult("tiniest");
+        var observed = "";
+        RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
+            .Add(x => x.StorageKey, "lily-text-size")
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
+        await Task.Yield();
+        Assert.Equal("tiniest", observed);
+        Assert.True(SawEvalApplying("tiniest"));
+    }
+
+    [Fact]
+    public async Task P96_T40_Is_Never_The_Default_The_Fallback_Skips_User_Chosen_Steps()
+    {
+        // Listed smallest first, so the old fallback (Sizes[0]) would have picked "tiniest".
+        var observed = "";
+        RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, new[] { "tiniest", "tinier", "tiny", "smallest", "large" })
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
+        await Task.Yield();
+        Assert.Equal("smallest", observed);
+        Assert.False(SawEvalApplying("tiniest"));
+    }
+
+    [Fact]
+    public async Task P96_T40_Normal_Is_The_Default_When_The_Scale_Has_No_Medium()
+    {
+        var observed = "";
+        RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.Reverse().ToArray())
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
+        await Task.Yield();
+        Assert.Equal("normal", observed);
+    }
+
+    [Fact]
+    public async Task P96_T40_A_Scale_Of_User_Chosen_Steps_Only_Applies_Nothing()
+    {
+        var observed = "";
+        RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, new[] { "tiny", "tinier" })
+            .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
+        await Task.Yield();
+        Assert.Equal("", observed);
+        Assert.False(SawEvalContaining("setAttribute('data-text-size'"));
+    }
+
+    [Fact]
+    public void P96_T40_An_Authors_DefaultValue_Among_The_User_Chosen_Steps_Is_Refused()
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
+            .Add(x => x.DefaultValue, "tiny")));
+        Assert.Contains("below 1rem", error.Message);
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => TextSizePicker.InitialSize(TextSizePicker.TextSizeSteps, "tiniest"));
+        Assert.Equal("smallest", TextSizePicker.InitialSize(TextSizePicker.TextSizeSteps, "smallest"));
+    }
+
+    [Fact]
+    public async Task P96_T40_A_Bound_Value_Of_A_User_Chosen_Step_Is_Applied()
+    {
+        RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
+            .Add(x => x.Value, "tinier"));
+        await Task.Yield();
+        Assert.True(SawEvalApplying("tinier"));
+    }
+
+    [Fact]
+    public void P96_T40_The_Step_Names_Come_From_The_Consumer()
+    {
+        var cut = RenderComponent<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
+            .Add(x => x.SizeLabels, new Dictionary<string, string>
+            {
+                ["tiny"] = "bach iawn",
+                ["tinier"] = "llai iawn",
+                ["tiniest"] = "lleiaf oll",
+            }));
+        var names = cut.FindAll("li").Select(li => li.TextContent.Trim()).ToArray();
+        Assert.Equal(new[] { "bach iawn", "llai iawn", "lleiaf oll" }, names.TakeLast(3));
+    }
+
     private bool SawEvalApplying(string slug)
         => SawEvalContaining($"setAttribute('data-text-size',\"{slug}\")");
 

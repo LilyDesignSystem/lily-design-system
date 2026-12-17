@@ -86,20 +86,20 @@ Give a Blazor application a drop-in, headless text-size picker that:
 
 ### 4.1 Parameters
 
-| Parameter              | Type                                     | Required | Default                                | Purpose                                                              |
-| ---------------------- | ---------------------------------------- | -------- | -------------------------------------- | -------------------------------------------------------------------- |
-| `Label`                | `string`                                 | yes      | —                                      | Accessible name for the button **and** the listbox.                  |
-| `Sizes`                | `IReadOnlyList<string>`                  | yes      | —                                      | Available size slugs.                                                |
-| `Value`                | `string`                                 | no       | `""`                                   | Currently selected size slug. Two-way bindable via `@bind-Value`.    |
-| `ValueChanged`         | `EventCallback<string>`                  | no       | —                                      | Two-way binding callback.                                            |
-| `DefaultValue`         | `string?`                                | no       | `"medium"` if present, else `Sizes[0]` | Initial size when nothing else is supplied.                          |
-| `StorageKey`           | `string?`                                | no       | `null`                                 | If set, persist selection to `localStorage`.                         |
-| `Name`                 | `string`                                 | no       | `"text-size"`                          | `name` set on the hidden `<input>`.                                  |
-| `SizeLabels`           | `IReadOnlyDictionary<string,string>`     | no       | empty                                  | Optional pretty labels per size slug.                                |
-| `ChildContent`         | `RenderFragment<TextSizePickerContext>?` | no       | the default SVG icon                   | **Replaces the icon inside the button.** It does not render options. |
-| `OnChange`             | `EventCallback<string>`                  | no       | —                                      | Fires after the control applies a new size.                          |
-| `CssClass`             | `string`                                 | no       | `""`                                   | Extra CSS class merged into the root `<div>`.                        |
-| `AdditionalAttributes` | `Dictionary<string,object>?`             | no       | —                                      | Captures unmatched attributes; spread onto the root `<div>`.         |
+| Parameter              | Type                                     | Required | Default                                                 | Purpose                                                              |
+| ---------------------- | ---------------------------------------- | -------- | ------------------------------------------------------- | -------------------------------------------------------------------- |
+| `Label`                | `string`                                 | yes      | —                                                       | Accessible name for the button **and** the listbox.                  |
+| `Sizes`                | `IReadOnlyList<string>`                  | yes      | —                                                       | Available size slugs.                                                |
+| `Value`                | `string`                                 | no       | `""`                                                    | Currently selected size slug. Two-way bindable via `@bind-Value`.    |
+| `ValueChanged`         | `EventCallback<string>`                  | no       | —                                                       | Two-way binding callback.                                            |
+| `DefaultValue`         | `string?`                                | no       | `"medium"`, else `"normal"`, else first non-user-chosen | Initial size when nothing else is supplied.                          |
+| `StorageKey`           | `string?`                                | no       | `null`                                                  | If set, persist selection to `localStorage`.                         |
+| `Name`                 | `string`                                 | no       | `"text-size"`                                           | `name` set on the hidden `<input>`.                                  |
+| `SizeLabels`           | `IReadOnlyDictionary<string,string>`     | no       | empty                                                   | Optional pretty labels per size slug.                                |
+| `ChildContent`         | `RenderFragment<TextSizePickerContext>?` | no       | the default SVG icon                                    | **Replaces the icon inside the button.** It does not render options. |
+| `OnChange`             | `EventCallback<string>`                  | no       | —                                                       | Fires after the control applies a new size.                          |
+| `CssClass`             | `string`                                 | no       | `""`                                                    | Extra CSS class merged into the root `<div>`.                        |
+| `AdditionalAttributes` | `Dictionary<string,object>?`             | no       | —                                                       | Captures unmatched attributes; spread onto the root `<div>`.         |
 
 ### 4.2 `TextSizePickerContext`
 
@@ -211,8 +211,13 @@ the first non-empty value of:
 1. `Value` (if a consumer supplied a non-empty string).
 2. `localStorage.getItem(StorageKey)` (only if `StorageKey` is set).
 3. `DefaultValue`.
-4. `"medium"` if present in `Sizes`, else `Sizes[0]`.
-5. `""` (no apply happens — the control waits for user interaction).
+4. `"medium"` if present in `Sizes`, else `"normal"` if present, else
+   the first size not in `UserChosenSizes`.
+5. `""` (no apply happens — the browser's own size stays).
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `DefaultValue` among them throws an `ArgumentOutOfRangeException` in `OnParametersSet`, on the server as in the browser. `TextSizeSteps` (the ten-step scale, `largest` to `tiniest`), `UserChosenSizes` and `InitialSize(sizes, defaultValue)` are exported.
 
 There is no detection step: see §2.
 
@@ -381,7 +386,8 @@ an option does not blur the listbox before the click handler runs.
 ### Application and lifecycle
 
 18. §7.18 — Initial value resolves to `"medium"` if present, else
-    `Sizes[0]`, and `ValueChanged` fires with it.
+    `"normal"`, else the first size that is not user-chosen, and
+    `ValueChanged` fires with it (P96-T40).
 19. §7.19 — `data-text-size` is applied on first render;
     `BuildApplyScript` embeds the slug.
 20. §7.20 — When `StorageKey` is set, the apply script writes to

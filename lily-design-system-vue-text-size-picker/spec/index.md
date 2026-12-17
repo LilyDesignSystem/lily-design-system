@@ -76,17 +76,17 @@ helper deliberately ships no `detectFrom*` prop.
 
 ### 4.1 Props
 
-| Prop           | Type                       | Required | Default                                           | Purpose                                                                                                     |
-| -------------- | -------------------------- | -------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `label`        | `string`                   | yes      | —                                                 | Accessible name for **both** the button and the listbox. The button is icon-only, so this is its only name. |
-| `sizes`        | `string[]`                 | yes      | —                                                 | Available size slugs, e.g. `["small","medium","large","x-large"]`.                                          |
-| `value`        | `string` (`v-model:value`) | no       | `""`                                              | Currently selected size slug.                                                                               |
-| `defaultValue` | `string`                   | no       | `"medium"` if present in `sizes`, else `sizes[0]` | Initial size.                                                                                               |
-| `storageKey`   | `string`                   | no       | `undefined`                                       | If set, persist the selection to `localStorage` under this key.                                             |
-| `name`         | `string`                   | no       | `"text-size"`                                     | `name` of the hidden input that carries the value in a form.                                                |
-| `target`       | `HTMLElement \| null`      | no       | `document.documentElement`                        | Element that receives `data-text-size`.                                                                     |
-| `sizeLabels`   | `Record<string, string>`   | no       | `{}`                                              | Optional pretty labels per slug.                                                                            |
-| `class`        | `string`                   | no       | `""`                                              | Extra CSS class on the root `<div>`.                                                                        |
+| Prop           | Type                       | Required | Default                                                      | Purpose                                                                                                     |
+| -------------- | -------------------------- | -------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `label`        | `string`                   | yes      | —                                                            | Accessible name for **both** the button and the listbox. The button is icon-only, so this is its only name. |
+| `sizes`        | `string[]`                 | yes      | —                                                            | Available size slugs, e.g. `["small","medium","large","x-large"]`.                                          |
+| `value`        | `string` (`v-model:value`) | no       | `""`                                                         | Currently selected size slug.                                                                               |
+| `defaultValue` | `string`                   | no       | `"medium"`, else `"normal"`, else first non-user-chosen item | Initial size.                                                                                               |
+| `storageKey`   | `string`                   | no       | `undefined`                                                  | If set, persist the selection to `localStorage` under this key.                                             |
+| `name`         | `string`                   | no       | `"text-size"`                                                | `name` of the hidden input that carries the value in a form.                                                |
+| `target`       | `HTMLElement \| null`      | no       | `document.documentElement`                                   | Element that receives `data-text-size`.                                                                     |
+| `sizeLabels`   | `Record<string, string>`   | no       | `{}`                                                         | Optional pretty labels per slug.                                                                            |
+| `class`        | `string`                   | no       | `""`                                                         | Extra CSS class on the root `<div>`.                                                                        |
 
 There is no `placeholder` prop — it was removed with the `<select>` —
 and no detection prop, per §2.
@@ -233,14 +233,19 @@ value of:
 2. `localStorage.getItem(storageKey)` (only if `storageKey` is set).
 3. `defaultValue`.
 4. `"medium"` (if `"medium"` is in `sizes`).
-5. `sizes[0]`.
-6. `""` (no apply happens — the picker waits for user interaction).
+5. `"normal"` (if `"normal"` is in `sizes`).
+6. The first size not in `USER_CHOSEN_SIZES`.
+7. `""` (no apply happens — the browser's own size stays).
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `defaultValue` among them throws a `RangeError` when the picker is built. `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)` are exported.
 
 There is no detection step, so the chain is the `theme-picker` chain
 minus its step 3:
 
 ```
-value > storage > defaultValue > "medium" > first
+value > storage > defaultValue > "medium" > "normal" > first not user-chosen
 ```
 
 Resolution emits `update:value` so consumers binding via
@@ -363,7 +368,9 @@ run under vitest + jsdom + `@vue/test-utils`.
    the title-cased slug otherwise.
 6. After mount with no consumer-supplied value/storage/`defaultValue`,
    the resolved initial value is `"medium"` when present in `sizes`,
-   otherwise `sizes[0]`; `defaultValue` wins over that fallback.
+   otherwise `"normal"`, otherwise the first size that is not
+   user-chosen; `defaultValue` wins over that fallback, and a
+   user-chosen `defaultValue` throws (P96-T40).
 7. Applies `data-text-size` to `document.documentElement`, or to
    `target` when supplied — and then not to `<html>`.
 8. Clicking a different option updates `data-text-size`, emits

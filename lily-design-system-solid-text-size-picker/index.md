@@ -210,7 +210,10 @@ outside, or moving focus out all close without changing the value.
 ## Behaviour
 
 Initial value resolves from `value` > storage > `defaultValue` >
-`"medium"` (if present) > `sizes[0]`. All DOM writes happen inside
+`"medium"` (if present) > `"normal"` (if present) > the first size that
+is not user-chosen (`tiny`, `tinier`, `tiniest` are never the default;
+a `defaultValue` among them throws a `RangeError`, tasks.md P96-T40).
+All DOM writes happen inside
 `createEffect`, so the component is SSR-safe. Option and list ids come
 from Solid's `createUniqueId`, so they survive hydration.
 

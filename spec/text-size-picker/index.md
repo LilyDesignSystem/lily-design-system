@@ -121,7 +121,7 @@ List items:
 ## User-chosen small text (2026-12-17, tasks.md P96-T40)
 
 The author never sets text below `1rem`; a person may choose a smaller size for themselves ([responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40)).
-The scale has ten steps, exported as `TEXT_SIZE_STEPS` (Svelte and React so far):
+The scale has ten steps, exported as `TEXT_SIZE_STEPS` in all nine catalogs (`TextSizeSteps` in Blazor):
 
 | Step                                              | Share of the browser's size   | Who may make it the default |
 | ------------------------------------------------- | ----------------------------- | --------------------------- |
@@ -135,6 +135,10 @@ The scale has ten steps, exported as `TEXT_SIZE_STEPS` (Svelte and React so far)
 - **Never the default.** `initialSize(sizes, defaultValue)` resolves the starting size: `defaultValue`, else `"medium"`, else
   `"normal"`, else the first size that is not user-chosen, else none (no `data-text-size`, so the browser's own size). A
   `defaultValue` that is user-chosen throws a `RangeError` when the picker is built, on the server as in the browser.
+  Per catalog: Angular throws in `ngOnInit`; Solid's error reaches the consumer's `Errored` boundary; the HTML and Web
+  Components elements throw when they connect (reported, nothing rendered) and from the `defaultValue` setter; the Nunjucks
+  macro fails the render (it calls a name that is never defined, as Nunjucks has no `throw`) and `initTextSizePicker` throws for
+  hand-written markup; Blazor throws `ArgumentOutOfRangeException` in `OnParametersSet` (`InitialSize`, `UserChosenSizes`).
 - **Names from the consumer.** `textSizeLabels(pack)` gives `tiny`, `tinier` and `tiniest` in English; the other 63 packs await
   drafts (`AWAITING_DRAFTS` in `shared/label-pack.ts`), so an app in another language passes its own `sizeLabels` for them.
 - **The themes map the steps** as percentages of the browser's size, so browser zoom still enlarges everything. The user-chosen
@@ -150,7 +154,8 @@ The scale has ten steps, exported as `TEXT_SIZE_STEPS` (Svelte and React so far)
 - [x] The page-header rules in [AGENTS/helpers.md](../../AGENTS/helpers.md) apply: no English default text, the icon is
       decorative (`aria-hidden`), and the accessible name is the consumer's `label`.
 - [x] The user-chosen steps `tiny`, `tinier` and `tiniest` are kept per person and never the default (Svelte and React tests, P96-T40).
-- [ ] The same in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor (P96-T40 parity).
+- [x] The same in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor (P96-T44 parity, each with tests that fail
+      against the old fallback).
 - [ ] Every theme maps `tiny`, `tinier` and `tiniest`, with the clinical-value floor.
 - [ ] Verified in a real browser in Chromium, Firefox and WebKit for every framework (today: unit tests per package, and the
       example apps' own e2e where they use this picker).

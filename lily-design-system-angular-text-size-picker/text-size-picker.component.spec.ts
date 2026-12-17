@@ -6,7 +6,10 @@ import {
     TextSizePicker,
     TextSizePickerIcon,
     nextTextSizePickerId,
+    initialSize,
     sizeName,
+    TEXT_SIZE_STEPS,
+    USER_CHOSEN_SIZES,
 } from "./text-size-picker.component";
 
 const SIZES = ["small", "medium", "large", "x-large"];
@@ -827,5 +830,67 @@ describe("TextSizePicker — open state and disabled", () => {
         await settle();
         fixture.detectChanges();
         expect(button(fixture).getAttribute("aria-expanded")).toBe("false");
+    });
+});
+
+describe("TextSizePicker — user-chosen small text (tasks.md P96-T40)", () => {
+    const root = () => document.documentElement.getAttribute("data-text-size");
+
+    test("the scale goes down to three user-chosen steps after smallest", () => {
+        expect(TEXT_SIZE_STEPS.slice(-4)).toEqual(["smallest", "tiny", "tinier", "tiniest"]);
+        expect(TEXT_SIZE_STEPS).toHaveLength(10);
+        expect(USER_CHOSEN_SIZES).toEqual(["tiny", "tinier", "tiniest"]);
+    });
+
+    test("a person can choose the smallest step, and it is kept for the next visit", async () => {
+        const sizes = [...TEXT_SIZE_STEPS];
+        const first = await mountSettled({ sizes, storageKey: "lily-text-size" });
+        await pick(first, "tiniest", sizes);
+        expect(root()).toBe("tiniest");
+        expect(localStorage.getItem("lily-text-size")).toBe("tiniest");
+        first.destroy();
+        fixtures = fixtures.filter((f) => f !== first);
+        resetRoot();
+        await mountSettled({ sizes, storageKey: "lily-text-size" });
+        expect(root()).toBe("tiniest");
+    });
+
+    test("is never the default: with nothing chosen, the fallback skips the user-chosen steps", async () => {
+        // Listed smallest first, so the old fallback (sizes[0]) would have picked "tiniest".
+        await mountSettled({ sizes: ["tiniest", "tinier", "tiny", "smallest", "large"] });
+        expect(root()).toBe("smallest");
+        expect(localStorage.length).toBe(0);
+    });
+
+    test("'normal' is the default when the scale has no 'medium'", async () => {
+        await mountSettled({ sizes: [...TEXT_SIZE_STEPS].reverse() });
+        expect(root()).toBe("normal");
+    });
+
+    test("a scale of user-chosen steps only applies nothing, so the browser's own size stays", async () => {
+        await mountSettled({ sizes: ["tiny", "tinier"] });
+        expect(document.documentElement.hasAttribute("data-text-size")).toBe(false);
+    });
+
+    test("an author's defaultValue among the user-chosen steps is refused", () => {
+        expect(() => mount({ sizes: [...TEXT_SIZE_STEPS], defaultValue: "tiny" })).toThrow(
+            RangeError,
+        );
+        expect(() => initialSize([...TEXT_SIZE_STEPS], "tiniest")).toThrow(/below 1rem/);
+        expect(initialSize([...TEXT_SIZE_STEPS], "smallest")).toBe("smallest");
+    });
+
+    test("a bound value of a user-chosen step is the person's own and is applied", async () => {
+        await mountSettled({ sizes: [...TEXT_SIZE_STEPS], value: "tinier" });
+        expect(root()).toBe("tinier");
+    });
+
+    test("the step names come from the consumer, never built in", async () => {
+        const fixture = await mountSettled({
+            sizes: [...TEXT_SIZE_STEPS],
+            sizeLabels: { tiny: "bach iawn", tinier: "llai iawn", tiniest: "lleiaf oll" },
+        });
+        const names = options(fixture).map((o) => o.textContent?.trim());
+        expect(names.slice(-3)).toEqual(["bach iawn", "llai iawn", "lleiaf oll"]);
     });
 });

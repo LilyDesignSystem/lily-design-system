@@ -4,7 +4,14 @@ import nunjucks from "nunjucks";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { autoInit, initTextSizePicker, sizeName } from "./text-size-picker.client.js";
+import {
+    autoInit,
+    initialSize,
+    initTextSizePicker,
+    sizeName,
+    TEXT_SIZE_STEPS,
+    USER_CHOSEN_SIZES,
+} from "./text-size-picker.client.js";
 
 // ---------------------------------------------------------------------
 // Nunjucks env that can resolve `./text-size-picker.njk` from this dir.
@@ -1013,5 +1020,98 @@ describe("text-size-picker (Nunjucks) — open state and disabled", () => {
         expect(calls).toEqual([true, false]);
         api.setDisabled(false);
         expect(button.disabled).toBe(false);
+    });
+});
+
+describe("TextSizePicker — user-chosen small text (tasks.md P96-T40)", () => {
+    const root = () => document.documentElement.getAttribute("data-text-size");
+    const selected = (html: string) =>
+        mountIntoBody(html).querySelector('[aria-selected="true"]')?.getAttribute("data-value");
+
+    test("the scale goes down to three user-chosen steps after smallest", () => {
+        expect(TEXT_SIZE_STEPS.slice(-4)).toEqual(["smallest", "tiny", "tinier", "tiniest"]);
+        expect(TEXT_SIZE_STEPS).toHaveLength(10);
+        expect(USER_CHOSEN_SIZES).toEqual(["tiny", "tinier", "tiniest"]);
+    });
+
+    test("a person can choose the smallest step, and it is kept for the next visit", () => {
+        const sizes = [...TEXT_SIZE_STEPS];
+        const first = setup({ sizes, storageKey: "lily-text-size" });
+        click(first.button);
+        click(first.options[sizes.indexOf("tiniest")]);
+        expect(root()).toBe("tiniest");
+        expect(localStorage.getItem("lily-text-size")).toBe("tiniest");
+        first.controller.destroy();
+        resetRoot();
+        setup({ sizes, storageKey: "lily-text-size" });
+        expect(root()).toBe("tiniest");
+    });
+
+    test("is never the default: with nothing chosen, the fallback skips the user-chosen steps", () => {
+        // Listed smallest first, so the old fallback (sizes[0]) would have picked "tiniest".
+        const sizes = ["tiniest", "tinier", "tiny", "smallest", "large"];
+        expect(selected(renderMacro({ label: "Text size", sizes }))).toBe("smallest");
+        setup({ sizes });
+        expect(root()).toBe("smallest");
+        expect(localStorage.length).toBe(0);
+    });
+
+    test("'normal' is the default when the scale has no 'medium', on the server and in the browser", () => {
+        const sizes = [...TEXT_SIZE_STEPS].reverse();
+        expect(selected(renderMacro({ label: "Text size", sizes }))).toBe("normal");
+        setup({ sizes });
+        expect(root()).toBe("normal");
+    });
+
+    test("a scale of user-chosen steps only applies nothing, so the browser's own size stays", () => {
+        const sizes = ["tiny", "tinier"];
+        expect(selected(renderMacro({ label: "Text size", sizes }))).toBeUndefined();
+        setup({ sizes });
+        expect(document.documentElement.hasAttribute("data-text-size")).toBe(false);
+    });
+
+    test("an author's defaultValue among the user-chosen steps fails the server render", () => {
+        expect(() =>
+            renderMacro({ label: "Text size", sizes: [...TEXT_SIZE_STEPS], defaultValue: "tiny" }),
+        ).toThrow(/defaultValueIsUserChosen/);
+        expect(() =>
+            renderMacro({
+                label: "Text size",
+                sizes: [...TEXT_SIZE_STEPS],
+                defaultValue: "smallest",
+            }),
+        ).not.toThrow();
+    });
+
+    test("hand-written markup with a user-chosen default is refused by the client, and nothing is applied", () => {
+        const root_ = mountIntoBody(
+            renderMacro({ label: "Text size", sizes: [...TEXT_SIZE_STEPS] }),
+        );
+        root_.setAttribute("data-lily-text-size-picker-default-value", "tiniest");
+        expect(() => initTextSizePicker(root_)).toThrow(RangeError);
+        expect(document.documentElement.hasAttribute("data-text-size")).toBe(false);
+        expect(() => initialSize([...TEXT_SIZE_STEPS], "tiniest")).toThrow(/below 1rem/);
+        expect(initialSize([...TEXT_SIZE_STEPS], "smallest")).toBe("smallest");
+    });
+
+    test("a value of a user-chosen step is the person's own and is applied", () => {
+        const sizes = [...TEXT_SIZE_STEPS];
+        expect(selected(renderMacro({ label: "Text size", sizes, value: "tinier" }))).toBe(
+            "tinier",
+        );
+        setup({ sizes, value: "tinier" });
+        expect(root()).toBe("tinier");
+    });
+
+    test("the step names come from the consumer, never built in", () => {
+        const { options } = setup({
+            sizes: [...TEXT_SIZE_STEPS],
+            sizeLabels: { tiny: "bach iawn", tinier: "llai iawn", tiniest: "lleiaf oll" },
+        });
+        expect(options.slice(-3).map((o) => o.textContent?.trim())).toEqual([
+            "bach iawn",
+            "llai iawn",
+            "lleiaf oll",
+        ]);
     });
 });

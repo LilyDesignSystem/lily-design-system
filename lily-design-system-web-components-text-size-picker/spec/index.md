@@ -99,16 +99,16 @@ the app remembers.
 All observed attributes are kebab-case. `attributeChangedCallback`
 re-renders / re-applies as needed.
 
-| Attribute       | Type            | Required | Default                           | Purpose                                                                                                                                                    |
-| --------------- | --------------- | -------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`         | `string`        | yes      | —                                 | Accessible name. Applied as `aria-label` on both the button and the listbox. The control is icon-only, so this is the _entire_ accessible name — see §6.5. |
-| `sizes`         | `string` (CSV)  | yes      | —                                 | Available size slugs, comma-separated. The JS property `el.sizes` accepts `string[]`.                                                                      |
-| `value`         | `string`        | no       | `""`                              | Currently selected slug.                                                                                                                                   |
-| `default-value` | `string`        | no       | `"medium"` if present, else first | Initial slug when nothing else is supplied.                                                                                                                |
-| `storage-key`   | `string`        | no       | `undefined`                       | If set, persist the selection to `localStorage` under this key.                                                                                            |
-| `name`          | `string`        | no       | `"text-size"`                     | `name` on the rendered hidden `<input>`.                                                                                                                   |
-| `size-labels`   | `string` (JSON) | no       | `"{}"`                            | Pretty labels per slug, JSON-encoded object. The JS property `el.sizeLabels` accepts `Record<string, string>`.                                             |
-| `class`         | `string`        | no       | `""`                              | Extra CSS class on the rendered root `<div>` (in addition to `text-size-picker`).                                                                          |
+| Attribute       | Type            | Required | Default                                                 | Purpose                                                                                                                                                    |
+| --------------- | --------------- | -------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `string`        | yes      | —                                                       | Accessible name. Applied as `aria-label` on both the button and the listbox. The control is icon-only, so this is the _entire_ accessible name — see §6.5. |
+| `sizes`         | `string` (CSV)  | yes      | —                                                       | Available size slugs, comma-separated. The JS property `el.sizes` accepts `string[]`.                                                                      |
+| `value`         | `string`        | no       | `""`                                                    | Currently selected slug.                                                                                                                                   |
+| `default-value` | `string`        | no       | `"medium"`, else `"normal"`, else first non-user-chosen | Initial slug when nothing else is supplied.                                                                                                                |
+| `storage-key`   | `string`        | no       | `undefined`                                             | If set, persist the selection to `localStorage` under this key.                                                                                            |
+| `name`          | `string`        | no       | `"text-size"`                                           | `name` on the rendered hidden `<input>`.                                                                                                                   |
+| `size-labels`   | `string` (JSON) | no       | `"{}"`                                                  | Pretty labels per slug, JSON-encoded object. The JS property `el.sizeLabels` accepts `Record<string, string>`.                                             |
+| `class`         | `string`        | no       | `""`                                                    | Extra CSS class on the rendered root `<div>` (in addition to `text-size-picker`).                                                                          |
 
 ### 4.2 JS properties
 
@@ -356,8 +356,13 @@ first non-empty value of:
 2. `localStorage.getItem(storageKey)` (only if `storage-key` is set and
    the read does not throw).
 3. The `default-value` attribute.
-4. `"medium"` if present in `sizes`, else `sizes[0]`.
-5. `""` (no apply happens — the control waits for user interaction).
+4. `"medium"` if present in `sizes`, else `"normal"` if present, else
+   the first size not in `USER_CHOSEN_SIZES`.
+5. `""` (no apply happens — the browser's own size stays).
+
+The user-chosen steps (`tiny`, `tinier`, `tiniest`, tasks.md P96-T40) are
+below `1rem`: a person may choose one, and a stored or bound choice is
+kept, but they are never the default. A `default-value` among them throws a `RangeError` when the element connects (reported, nothing rendered), and setting the `defaultValue` property to one throws. `TEXT_SIZE_STEPS` (the ten-step scale, `largest` to `tiniest`), `USER_CHOSEN_SIZES` and `initialSize(sizes, defaultValue)` are exported.
 
 There is no detection step: the platform exposes no preferred-text-size
 signal (§2).
@@ -566,7 +571,9 @@ and are not numbered here.
 
 6. After mount with no consumer-supplied value / storage /
    `default-value`, the resolved initial value is `"medium"` when
-   present in `sizes`, otherwise `sizes[0]`.
+   present in `sizes`, otherwise `"normal"`, otherwise the first size
+   that is not user-chosen; a user-chosen `default-value` is refused
+   (P96-T40).
 7. The resolved value is written to
    `document.documentElement`'s `data-text-size`.
 8. Choosing a different option updates `data-text-size` and fires a

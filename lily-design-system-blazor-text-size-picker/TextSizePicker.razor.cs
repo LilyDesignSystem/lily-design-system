@@ -114,6 +114,10 @@ public partial class TextSizePicker : ComponentBase
     /// <summary>Applies <c>Open</c> and <c>Disabled</c> from the parent: state only, focus stays put.</summary>
     protected override void OnParametersSet()
     {
+        // An author's default below 1rem is refused when the picker is built, on the server as in the browser
+        // (tasks.md P96-T40).
+        if (!string.IsNullOrEmpty(DefaultValue)) InitialSize(Sizes, DefaultValue);
+
         if (Disabled && Open)
         {
             Open = false;
@@ -166,6 +170,46 @@ public partial class TextSizePicker : ComponentBase
         if (string.IsNullOrEmpty(slug)) return slug;
         return string.Join(" ", slug.Split('-')
             .Select(word => word.Length == 0 ? word : char.ToUpperInvariant(word[0]) + word[1..]));
+    }
+
+    /// <summary>
+    /// The reference themes' text-size scale, largest first (tasks.md P96-T40). <c>normal</c> is the browser's own
+    /// size (100%); the three steps after <c>smallest</c> (75%, 62.5% and 50%) are for people who want extreme
+    /// density, and the themes map each slug to a percentage of the browser's size, so browser zoom keeps working.
+    /// </summary>
+    public static readonly IReadOnlyList<string> TextSizeSteps = Array.AsReadOnly(new[]
+    {
+        "largest", "larger", "large", "normal", "small", "smaller", "smallest", "tiny", "tinier", "tiniest",
+    });
+
+    /// <summary>
+    /// Steps a person may choose for themselves but an author may never make the default (tasks.md P96-T40): text
+    /// below 1rem is the reader's choice, never the page's. A <see cref="DefaultValue"/> among them throws an
+    /// <see cref="ArgumentOutOfRangeException"/>, and the fallback when nothing is chosen skips them. A stored or
+    /// bound choice of one of them is kept like any other.
+    /// </summary>
+    public static readonly IReadOnlyList<string> UserChosenSizes = Array.AsReadOnly(new[] { "tiny", "tinier", "tiniest" });
+
+    /// <summary>
+    /// The size used when the person has chosen none: <paramref name="defaultValue"/>, else "medium", else "normal",
+    /// else the first size that is not one of <see cref="UserChosenSizes"/>, else none ("": no
+    /// <c>data-text-size</c>, the browser's own size).
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The default is a user-chosen size.</exception>
+    public static string InitialSize(IReadOnlyList<string> sizes, string? defaultValue = null)
+    {
+        if (!string.IsNullOrEmpty(defaultValue))
+        {
+            if (UserChosenSizes.Contains(defaultValue))
+                throw new ArgumentOutOfRangeException(
+                    nameof(DefaultValue),
+                    defaultValue,
+                    $"TextSizePicker: DefaultValue \"{defaultValue}\" is a user-chosen size; an author never sets text below 1rem");
+            return defaultValue;
+        }
+        if (sizes.Contains("medium")) return "medium";
+        if (sizes.Contains("normal")) return "normal";
+        return sizes.FirstOrDefault(size => !UserChosenSizes.Contains(size)) ?? "";
     }
 
     /// <summary>Instance label resolution: consumer override first, then
@@ -255,14 +299,7 @@ public partial class TextSizePicker : ComponentBase
             catch { /* prerender / interop unavailable */ }
         }
 
-        if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
-        if (Sizes.Count == 0) return "";
-
-        foreach (var s in Sizes)
-        {
-            if (s == "medium") return "medium";
-        }
-        return Sizes[0];
+        return InitialSize(Sizes, DefaultValue);
     }
 
     // -------------------------------------------------------------------
