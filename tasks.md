@@ -4388,7 +4388,8 @@ P1, svelte-record-editor for healthcare forms:
       a `closeIcon` snippet instead of the built-in SVG, checked radios in `focusInitial()`, and a focusable scrolling body.
       Svelte progress 2026-12-17: `fieldId(key)`, `fieldIds` and the `errorSummary` snippet (focused on an invalid submit
       and by `reject()`; five tests in `error-summary.test.ts`, three bite checks), `record-editor-control-row` (P93-T3);
-      `closeIcon` and mounting only while open were already in. Left: theme rules, the three-part date, maxLength with a
+      `closeIcon` and mounting only while open were already in; the 67 themes style `record-editor-control-row` and
+      give `record-editor-error-summary` the error summary's look. Left: the three-part date, maxLength with a
       count, `RecordEditorFields`, sections, visibleWhen, readOnly, record validators, radios, the scrolling body.
 
 P2, ergonomics and the rest of P85:

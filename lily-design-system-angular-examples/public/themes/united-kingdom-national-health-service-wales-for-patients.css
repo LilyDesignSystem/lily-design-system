@@ -2283,7 +2283,7 @@
     :where(
         .alert[data-type="error"],
         .error-message,
-        .error-summary,
+        .error-summary, .record-editor-error-summary,
         .super-banner
     ) {
         border-inline-start-color: var(--color-error);
@@ -2358,7 +2358,7 @@
     }
     /* Error summary — heavyweight 4px border (GOV.UK pattern) so users
        scrolling back to the top of a form see it immediately. */
-    :where(.error-summary) {
+    :where(.error-summary, .record-editor-error-summary) {
         padding: 1rem;
         border: 0.25rem solid var(--color-error);
     }
@@ -3912,6 +3912,21 @@
         box-sizing: border-box;
         inline-size: 100%;
         max-inline-size: 100%;
+        min-inline-size: 0;
+    }
+    /* A field's control and what sits beside it (`adjacent`: a Today button, a swatch) on one row that wraps; the
+       control takes the room that is left. */
+    :where(.record-editor-control-row) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--lily-space-sm);
+        min-inline-size: 0;
+    }
+    :where(.record-editor-control-row)
+        > :where(.record-editor-input, .record-editor-textarea, .record-editor-select) {
+        flex: 1 1 12rem;
+        inline-size: auto;
         min-inline-size: 0;
     }
     :where(.record-editor-option) {
