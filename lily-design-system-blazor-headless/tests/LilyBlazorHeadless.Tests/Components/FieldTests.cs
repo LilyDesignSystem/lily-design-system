@@ -53,4 +53,25 @@ public class FieldTests : TestContext
         Assert.Equal("Help", cut.Find("#n-desc").TextContent);
         Assert.Equal("alert", cut.Find("#n-error").GetAttribute("role"));
     }
+
+    // P96-T46: Field links its description and error to the control through Field.razor.js, after each change.
+    [Fact]
+    public void Links_the_description_and_error_to_the_control_and_again_when_the_error_goes()
+    {
+        var module = JSInterop.SetupModule(Field.ModulePath);
+        var handle = module.SetupModule("attach", _ => true);
+        handle.SetupVoid("set", _ => true);
+        var cut = Make(p => p
+            .Add(x => x.InputId, "medicine")
+            .Add(x => x.Description, "As on the label")
+            .Add(x => x.Error, "Choose a medicine"));
+        var first = Assert.Single(handle.Invocations, i => i.Identifier == "set");
+        Assert.Equal(new object?[] { "medicine", "medicine-desc medicine-error", true }, first.Arguments);
+
+        cut.SetParametersAndRender(p => p.Add(x => x.Error, (string?)null));
+        var calls = handle.Invocations.Where(i => i.Identifier == "set").ToList();
+        Assert.Equal(2, calls.Count);
+        Assert.Equal(new object?[] { "medicine", "medicine-desc", false }, calls[1].Arguments);
+        Assert.Equal("medicine-desc", cut.Instance.DescribedBy);
+    }
 }

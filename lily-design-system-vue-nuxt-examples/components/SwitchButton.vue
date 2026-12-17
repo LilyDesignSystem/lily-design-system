@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useAttrs } from "vue";
+import { ref, useAttrs } from "vue";
+import { useFormResetOf } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 // SwitchButton component
 //
@@ -14,6 +15,11 @@ import { warnMissingName } from "./dev-warning";
 //   label — string, required. Accessible name via aria-label.
 //   checked — boolean, default false. Whether the switch is on; bindable with v-model.
 //   disabled — boolean, default false. Whether the switch is disabled.
+//   name — string, optional. When set, the switch is a form field: a hidden input inside the button carries name=value
+//     while the switch is on, and nothing while it is off or disabled, as a checkbox does. A form reset puts the switch
+//     back to the state it was given first (tasks.md P96-T45).
+//   value — string, default "on". What the form sends while the switch is on, as a checkbox's value.
+//   form — string, optional. The id of the form the switch belongs to, when it sits outside it.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:
@@ -22,6 +28,9 @@ import { warnMissingName } from "./dev-warning";
 // Examples:
 //   <!-- Dark mode switch with conditional disabled -->
 //   <SwitchButton label="Dark mode" v-model="darkMode" :disabled="locked" />
+//
+//   <!-- In a form: sends reminders=yes while on -->
+//   <SwitchButton label="Text message reminders" name="reminders" value="yes" v-model:checked="reminders" />
 //
 // Keyboard:
 //   - Space: toggles the switch between on and off states (custom handler with preventDefault)
@@ -40,6 +49,8 @@ import { warnMissingName } from "./dev-warning";
 //   - Headless: no CSS, no styles -- consumer provides all styling
 //   - Uses defineModel() for two-way data binding on checked prop
 //   - type="button" prevents accidental form submission
+//   - With name, a hidden <input> inside the button is the form value (a hidden input is not interactive content, so it
+//     may sit in a button); it is disabled, so not sent, while the switch is off or disabled
 //
 // References:
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
@@ -51,9 +62,18 @@ const props = withDefaults(
         label: string;
         /** Whether disabled. */
         disabled?: boolean;
+        /** Form field name: with it, the form sends name=value while the switch is on (tasks.md P96-T45). */
+        name?: string;
+        /** What the form sends while the switch is on. Default "on", as a checkbox. */
+        value?: string;
+        /** The id of the form the switch belongs to, when it sits outside it. */
+        form?: string;
     }>(),
     {
         disabled: false,
+        name: undefined,
+        value: "on",
+        form: undefined,
     },
 );
 
@@ -65,6 +85,13 @@ warnMissingName(
 );
 
 const checked = defineModel<boolean>("checked", { default: false });
+
+// Form reset: back to the state it was given first, one tick after `reset`, unless the reset was cancelled.
+const field = ref<HTMLInputElement | null>(null);
+const initialChecked = checked.value;
+useFormResetOf(field, () => {
+    checked.value = initialChecked;
+});
 
 function handleKeydown(event: KeyboardEvent) {
     if (event.key === " " && !props.disabled) {
@@ -91,5 +118,15 @@ function handleKeydown(event: KeyboardEvent) {
             }
         "
         @keydown="handleKeydown"
-    ></button>
+    >
+        <input
+            v-if="name"
+            ref="field"
+            type="hidden"
+            :name="name"
+            :value="value"
+            :form="form"
+            :disabled="!checked || disabled"
+        />
+    </button>
 </template>

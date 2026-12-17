@@ -80,3 +80,41 @@ describe("SwitchButton keyboard", function () {
         expect(await attr(".switch-button", "aria-checked")).toBe("false");
     });
 });
+
+// Form value (tasks.md P96-T45): a hidden input inside the button, sent only while the switch is on and enabled.
+describe("SwitchButton form value", function () {
+    const sent = () =>
+        browser.execute(() => new FormData(document.getElementById("f")).get("reminders"));
+
+    beforeEach(async function () {
+        await browser.url("file://" + path.resolve(__dirname, "switch-button.html"));
+        await browser.execute(() => {
+            const code = Array.from(document.querySelectorAll("script"), (s) => s.textContent).join(
+                "\n",
+            );
+            document.body.innerHTML =
+                '<form id="f"><button class="switch-button" type="button" role="switch" aria-label="Reminders" aria-checked="false"><input type="hidden" name="reminders" value="yes" disabled></button></form>';
+            new Function(code)();
+        });
+    });
+
+    it("sends name=value while on and nothing while off or disabled", async function () {
+        expect(await sent()).toBeNull();
+        await $("button.switch-button").click();
+        expect(await sent()).toBe("yes");
+        await browser.execute(
+            () => (document.querySelector("button.switch-button").disabled = true),
+        );
+        await browser.pause(20);
+        expect(await sent()).toBeNull();
+    });
+
+    it("a form reset puts the switch back to the state it had when the page loaded", async function () {
+        await $("button.switch-button").click();
+        expect(await $("button.switch-button").getAttribute("aria-checked")).toBe("true");
+        await browser.execute(() => document.getElementById("f").reset());
+        await browser.pause(50);
+        expect(await $("button.switch-button").getAttribute("aria-checked")).toBe("false");
+        expect(await sent()).toBeNull();
+    });
+});

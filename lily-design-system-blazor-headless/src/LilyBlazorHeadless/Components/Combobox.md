@@ -37,3 +37,7 @@ pressed more keys, so the component does not render `aria-expanded` from it or p
 chooses the second option however slow the connection. A change to `Open` that your own code makes is sent to the
 browser as before. A key pressed before the module has loaded, in the first moments after the circuit starts, does
 nothing.
+
+## Form value (tasks.md P96-T45)
+
+`Name`, `Form`, `InputId` and `@bind-Selected`: the chosen option's `data-value` (else its text), cleared when the person types; a hidden input sends it, never the words in the field, and a form reset puts `Value` and `Selected` back (`wwwroot/form-reset.js`; not under static rendering).

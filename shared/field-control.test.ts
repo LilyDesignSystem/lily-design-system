@@ -6,7 +6,9 @@ import {
     applyFieldLink,
     attachFieldLink,
     findFieldControl,
+    linkFieldMarkup,
     newFieldLinkMemory,
+    readFieldMarkup,
 } from "./field-control";
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -115,4 +117,58 @@ test("attach with no control yet does nothing until one appears", async () => {
     expect(root.querySelector("textarea")!.getAttribute("aria-describedby")).toBe("f-desc");
     expect(root.querySelector("textarea")!.hasAttribute("aria-invalid")).toBe(false);
     detach();
+});
+
+// The markup catalogs (HTML, Alpine, Nunjucks): the field's own markup says what to link.
+test("reads a markup field: the label's control, shown descriptions first, then shown errors", () => {
+    const root = mount(`<label for="f">Name</label>
+        <p class="field-description" id="f-desc">As on the label</p>
+        <p class="hint" id="f-hint">Hint</p>
+        <p class="field-description">No id, not linked</p>
+        <input id="f" />
+        <p class="error-message" id="f-error">Enter a name</p>
+        <p class="field-error" id="f-old" hidden>Old error</p>`);
+    expect(readFieldMarkup(root)).toEqual({
+        id: "f",
+        describedBy: "f-desc f-hint f-error",
+        invalid: true,
+    });
+});
+
+test("a markup field with nothing to say, or with no control, asks for nothing", () => {
+    expect(readFieldMarkup(mount('<label for="f">Name</label><input id="f" />'))).toEqual({
+        id: "f",
+        describedBy: undefined,
+        invalid: false,
+    });
+    expect(readFieldMarkup(mount("<label>Name</label><input />"))).toBeNull();
+    expect(readFieldMarkup(mount('<label for="missing">Name</label>'))).toBeNull();
+});
+
+test("a markup field follows its error as it is shown and hidden, keeping the consumer's ids", async () => {
+    const root = mount(`<label for="f">Name</label>
+        <p class="field-description" id="f-desc">Hint</p>
+        <input id="f" aria-describedby="counter" />
+        <p class="field-error" id="f-error" hidden>Enter a name</p>`);
+    const control = document.getElementById("f")!;
+    const stop = linkFieldMarkup(root);
+    expect(control.getAttribute("aria-describedby")).toBe("f-desc counter");
+    expect(control.hasAttribute("aria-invalid")).toBe(false);
+
+    document.getElementById("f-error")!.hidden = false;
+    await tick();
+    expect(control.getAttribute("aria-describedby")).toBe("f-desc f-error counter");
+    expect(control.getAttribute("aria-invalid")).toBe("true");
+
+    stop();
+    document.getElementById("f-error")!.hidden = true;
+    await tick();
+    expect(control.getAttribute("aria-invalid")).toBe("true");
+});
+
+test("a markup field whose label names no control links nothing", () => {
+    const root = mount('<label for="nothing">Name</label><input id="f" />');
+    const stop = linkFieldMarkup(root);
+    expect(document.getElementById("f")!.hasAttribute("aria-describedby")).toBe(false);
+    stop();
 });

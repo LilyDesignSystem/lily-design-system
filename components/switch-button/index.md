@@ -20,7 +20,7 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 - `label`: string (required) -- accessible name applied via `aria-label`
 - `checked`: boolean (default: false) -- whether the switch is on, bindable with two-way `checked` binding
 - `disabled`: boolean (default: false) -- whether the switch is disabled
-- `name`: string (optional) -- form field name: a hidden input inside the button sends `name=value` while the switch is on, and nothing while it is off or disabled, as a checkbox; a form reset restores the first state (Svelte and React, tasks.md P96-T45)
+- `name`: string (optional) -- form field name: a hidden input inside the button sends `name=value` while the switch is on, and nothing while it is off or disabled, as a checkbox; a form reset restores the first state (tasks.md P96-T45, every web catalog; Web Components use `ElementInternals` instead of the hidden input, and in HTML and Alpine you write the hidden input and the script keeps it in step)
 - `value`: string (default: `"on"`) -- what the form sends while the switch is on
 - `form`: string (optional) -- the id of the form the switch belongs to, when it sits outside it
 - `...restProps`: spread onto the `<button>` element

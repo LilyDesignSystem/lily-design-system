@@ -172,6 +172,12 @@ let callbacks = [];
         tag: "button",
         keyboard: "Tab to focus, Enter or Space to toggle",
         aria: 'role="switch", aria-checked reflects the state',
+        notes: [
+            "Form value (tasks.md P96-T45): to send the switch with a form, put a hidden input inside the button,",
+            '  <input type="hidden" name="reminders" value="yes" x-bind="field">: it is disabled, so not sent, while the',
+            "  switch is off, as an unchecked checkbox, and a form reset puts the switch back to its first state. A hidden",
+            "  input is not interactive content, so it may sit in a button.",
+        ],
         markup: `<button
   class="switch-button"
   x-data="lilySwitchButton(false)"
@@ -190,8 +196,54 @@ let callbacks = [];
     await mount("switch-button");
     el().click(); await tick();
     expect(el().getAttribute("aria-checked")).toBe("true");
+  });
+  it("with a hidden field, the form sends its value only while on, and a reset restores the first state", async () => {
+    await mount(
+      "switch-button",
+      '<form id="f"><button class="switch-button" x-data="lilySwitchButton(false)" x-bind="button" aria-label="Reminders"><input type="hidden" name="reminders" value="yes" x-bind="field"></button></form>',
+    );
+    const form = document.getElementById("f");
+    expect(new FormData(form).get("reminders")).toBeNull();
+    el().click(); await tick();
+    expect(new FormData(form).get("reminders")).toBe("yes");
+    form.reset(); await tick(); await tick();
+    expect(el().getAttribute("aria-checked")).toBe("false");
+    expect(new FormData(form).get("reminders")).toBeNull();
   });`,
         sel: "button.switch-button",
+    },
+    field: {
+        tag: "div",
+        keyboard: "None (passive element)",
+        aria: "none of its own: a <div> cannot take a name",
+        notes: [
+            "Links its words to its control (tasks.md P96-T46; shared/field-control.ts): the control is the element its",
+            "  <label for> names; each .field-description and .field-error with an id that is not hidden goes first in the",
+            "  control's aria-describedby, the description before the error, after none of the ids you wrote there are lost,",
+            '  and the control is aria-invalid="true" while an error is shown. Show or hide the error with the hidden',
+            "  attribute (x-show leaves it in place, so use :hidden) and the link follows.",
+        ],
+        markup: `<div
+  class="field"
+  data-required="true"
+  x-data="lilyField"
+>
+  <!-- Consumer provides content -->
+</div>`,
+        test: `
+  it("links the description and the shown error to the label's control, keeping the consumer's ids", async () => {
+    await mount(
+      "field",
+      '<div class="field" x-data="lilyField"><label for="name">Full name</label><p class="field-description" id="name-desc">As on your passport</p><input id="name" aria-describedby="name-counter"><p class="field-error" id="name-error" hidden>Enter your full name</p></div>',
+    );
+    const input = document.getElementById("name");
+    expect(input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
+    expect(input.hasAttribute("aria-invalid")).toBe(false);
+    document.getElementById("name-error").hidden = false; await tick();
+    expect(input.getAttribute("aria-describedby")).toBe("name-desc name-error name-counter");
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+  });`,
+        sel: "div.field",
     },
     collapsible: {
         tag: "details",
@@ -604,7 +656,9 @@ function testFile(slug, sel, body = "", extra = "") {
         "vi",
         ...(hooks ? ["beforeEach", "afterEach"] : []),
     ];
-    const harness = ["mount", "tick"];
+    // A test that reads a snippet imports it, unless its extra code imports it already.
+    const reads = /\bsnippet\(/.test(body + extra) && !/\bimport \{ snippet \}/.test(extra);
+    const harness = ["mount", ...(reads ? ["snippet"] : []), "tick"];
     return `// ${slug}.test.js
 // ${pascal(slug)} component test (vitest + jsdom + Alpine)
 import { ${vitest.join(", ")} } from "vitest";

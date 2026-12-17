@@ -66,3 +66,7 @@ A headless combobox combining a text input with a dropdown listbox of suggestion
 ## References
 
 - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+
+## Form value (tasks.md P96-T45)
+
+`name`, `form`, `inputId`, `selected` and `onSelectedChange`: the chosen option's `data-value` (else its text), cleared when the person types; a hidden input sends it, never the words in the field, and a form reset puts the text (through `onChange`) and the selection back.

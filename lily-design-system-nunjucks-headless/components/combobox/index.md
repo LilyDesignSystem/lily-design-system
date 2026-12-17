@@ -39,3 +39,7 @@ dispatches a bubbling `combobox-select` event with `detail.value`; closing dispa
 ---
 
 Lily™ and Lily Design System™ are trademarks.
+
+## Form value (tasks.md P96-T45)
+
+`name` goes on a hidden input inside the combobox (it was on the text input, which sent the typed words), with `selected` as its first value and `form`. `combobox.js` writes the chosen option's `data-value` (else its text) into it, clears it when the person types, and puts back its first value on a form reset.

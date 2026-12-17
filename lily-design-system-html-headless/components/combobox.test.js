@@ -181,3 +181,36 @@ describe("Combobox keyboard", function () {
         expect((await facts()).expanded).toBe("false");
     });
 });
+
+// Form value (tasks.md P96-T45): a hidden input inside the combobox carries the chosen option's value, not the words.
+describe("Combobox form value", function () {
+    const sent = () =>
+        browser.execute(() => new FormData(document.getElementById("f")).get("fruit"));
+
+    beforeEach(async function () {
+        await browser.url("file://" + path.resolve(__dirname, "combobox.html"));
+        await browser.execute(() => {
+            const code = Array.from(document.querySelectorAll("script"), (s) => s.textContent).join(
+                "\n",
+            );
+            document.body.innerHTML =
+                '<form id="f"><div class="combobox"><input type="text" role="combobox" aria-label="Fruit" aria-expanded="false" aria-controls="fruit-list" aria-autocomplete="list"><input type="hidden" name="fruit" value=""><div role="listbox" id="fruit-list" aria-label="Fruit" popover="manual"><div role="option" data-value="apple">Apple</div></div></div></form>';
+            new Function(code)();
+        });
+    });
+
+    it("sends the chosen option's value, clears it when the person types, and a reset restores it", async function () {
+        const input = await $('[role="combobox"]');
+        await input.click();
+        await browser.keys(["ArrowDown", "Enter"]);
+        expect(await sent()).toBe("apple");
+        expect(await input.getValue()).toBe("apple");
+        await browser.keys(["x"]);
+        expect(await sent()).toBe("");
+        await browser.keys(["ArrowDown", "Enter"]);
+        expect(await sent()).toBe("apple");
+        await browser.execute(() => document.getElementById("f").reset());
+        await browser.pause(50);
+        expect(await sent()).toBe("");
+    });
+});

@@ -23,6 +23,27 @@ import { attach as attachLightbox } from "./lightbox-dialog.js";
 import { attach as attachSortableList } from "./sortable-list.js";
 import { attach as attachPageFeedback } from "./page-feedback.js";
 import { truncateMiddle } from "./middle-truncation.js";
+import { linkFieldMarkup } from "./field-control.js";
+
+// A form reset for a hidden form field the component renders (SwitchButton's and Combobox's, tasks.md P96-T45): a hidden
+// input keeps its value through a reset, so one tick after it, unless it was cancelled, put the component's state back.
+// Returns the cleanup. The form is the field's own, so a form attribute counts.
+function onOwnFormReset(field, restore) {
+    const form = field?.form;
+    if (!form) return () => {};
+    let timer;
+    const onReset = (event) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (!event.defaultPrevented) restore();
+        }, 0);
+    };
+    form.addEventListener("reset", onReset);
+    return () => {
+        clearTimeout(timer);
+        form.removeEventListener("reset", onReset);
+    };
+}
 import { setupOverflowNavigation } from "./overflow-navigation.js";
 import {
     isWheelRtl,
@@ -406,9 +427,27 @@ export default function lily(Alpine) {
         },
     }));
 
-    // SwitchButton: <button role="switch" aria-checked>
+    // SwitchButton: <button role="switch" aria-checked>. With a name, a hidden input inside the button, bound with
+    // x-bind="field", is sent only while the switch is on and enabled, and a form reset puts the switch back (P96-T45).
     Alpine.data("lilySwitchButton", (checked = false) => ({
         checked,
+        init() {
+            const initial = this.checked;
+            this.stopReset = onOwnFormReset(
+                this.$root.querySelector('input[type="hidden"]'),
+                () => {
+                    this.checked = initial;
+                },
+            );
+        },
+        destroy() {
+            this.stopReset?.();
+        },
+        field: {
+            ":disabled"() {
+                return !this.checked || this.$root.disabled;
+            },
+        },
         button: {
             type: "button",
             role: "switch",
@@ -418,6 +457,17 @@ export default function lily(Alpine) {
             "@click"() {
                 this.checked = !this.checked;
             },
+        },
+    }));
+
+    // Field: links its description (.field-description, .hint) and error (.field-error, .error-message) to the control
+    // its <label for> names, through shared/field-control.ts (tasks.md P96-T46). The link follows an error shown or hidden.
+    Alpine.data("lilyField", () => ({
+        init() {
+            this.stopLink = linkFieldMarkup(this.$root);
+        },
+        destroy() {
+            this.stopLink?.();
         },
     }));
 
@@ -1761,15 +1811,32 @@ export default function lily(Alpine) {
     // DOM focus; the highlighted option is aria-activedescendant. Options are
     // filtered by the typed text (case-insensitive substring); ArrowDown/Up
     // move (wrapping), Enter chooses, Escape closes, an outside click closes.
-    Alpine.data("lilyCombobox", (value = "", open = false) => ({
+    // With a name, a hidden input bound with x-bind="field" sends `selected`, the chosen option's data-value (else its
+    // text), never the words typed; typing clears it, and a form reset puts the text and the selection back (P96-T45).
+    Alpine.data("lilyCombobox", (value = "", open = false, selected = "") => ({
         value,
         open,
+        selected,
         active: "",
         init() {
             this.outside = closeOnOutsideClick(this, () => this.$root);
+            const initial = { value: this.value, selected: this.selected };
+            this.stopReset = onOwnFormReset(
+                this.$root.querySelector('input[type="hidden"]'),
+                () => {
+                    this.value = initial.value;
+                    this.selected = initial.selected;
+                },
+            );
         },
         destroy() {
             this.outside?.();
+            this.stopReset?.();
+        },
+        field: {
+            ":value"() {
+                return this.selected;
+            },
         },
         visible() {
             return Array.from(this.$root.querySelectorAll('[role="option"]')).filter(
@@ -1781,6 +1848,7 @@ export default function lily(Alpine) {
         },
         choose(el) {
             this.value = el.textContent.trim();
+            this.selected = el.dataset.value ?? this.value;
             this.open = false;
             this.active = "";
             this.$dispatch("lily:select", { value: this.value });
@@ -1805,6 +1873,7 @@ export default function lily(Alpine) {
             },
             "@input"(event) {
                 this.value = event.target.value;
+                this.selected = "";
                 this.open = true;
                 this.active = "";
             },

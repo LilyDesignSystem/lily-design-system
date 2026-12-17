@@ -24,6 +24,17 @@
                @bind-Open.
         OnSelect — EventCallback<string>. The chosen option's data-value,
                    else its text.
+        Selected — string, default "". Bindable via @bind-Selected: the
+                   chosen option's value, cleared when the person types
+                   (tasks.md P96-T45).
+        Name — string, optional. With it, a hidden input sends Selected with
+               the form, the option's value, never the words in the field. A
+               form reset puts Value and Selected back to what they were given
+               first (wwwroot/form-reset.js; not under static rendering).
+        Form — string, optional. The id of the form the hidden input belongs
+               to, when the combobox sits outside it.
+        InputId — string, optional. The id of the inner input, for a
+                  <label for> such as Field's.
         ChildContent — RenderFragment, required. Option elements rendered
                        inside the listbox dropdown.
         CssClass — string, optional. Extra CSS classes appended to
@@ -55,7 +66,8 @@
         @ref="_input"
         type="text"
         role="combobox"
-        aria-label="@Label"
+        id="@(string.IsNullOrEmpty(InputId) ? null : InputId)"
+        aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
         aria-describedby="@(string.IsNullOrEmpty(DescribedBy) ? null : DescribedBy)"
         aria-invalid="@(Invalid ? "true" : null)"
         aria-expanded="@_expanded.ToString().ToLowerInvariant()"
@@ -65,6 +77,10 @@
         @bind:set="@(v => HandleInput(new ChangeEventArgs { Value = v }))" @bind:event="oninput"
         @onkeydown="HandleKeyDown"
     />
+    @if (!string.IsNullOrEmpty(Name))
+    {
+        <input @ref="_hidden" type="hidden" name="@Name" value="@Selected" form="@(string.IsNullOrEmpty(Form) ? null : Form)" />
+    }
     <div role="listbox" id="@ListboxId" aria-label="@Label" popover="manual" @ref="_listbox">
         @ChildContent
     </div>
@@ -88,6 +104,15 @@
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     [Parameter] public EventCallback<string> OnSelect { get; set; }
+    /// <summary>The chosen option's value (data-value, else its text); "" while nothing is chosen. Typing clears it.</summary>
+    [Parameter] public string Selected { get; set; } = "";
+    [Parameter] public EventCallback<string> SelectedChanged { get; set; }
+    /// <summary>Form field name: a hidden input sends Selected, never the words in the field (tasks.md P96-T45).</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form the hidden input belongs to, when the combobox sits outside it.</summary>
+    [Parameter] public string? Form { get; set; }
+    /// <summary>The id of the inner input, for a &lt;label for&gt; such as Field's (its InputId).</summary>
+    [Parameter] public string? InputId { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>How many options match the text, as the consumer counts them.</summary>
     [Parameter] public int? ResultCount { get; set; }
@@ -105,6 +130,11 @@
 
     protected override void OnParametersSet()
     {
+        if (!_parametersSeen)
+        {
+            _initialValue = Value;
+            _initialSelected = Selected;
+        }
         if (!_parametersSeen || Open != _openParameter)
         {
             _parametersSeen = true;
@@ -144,6 +174,11 @@
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/Combobox.razor.js";
 
     private ElementReference _listbox;
+    private ElementReference _hidden;
+    private string _initialValue = "";
+    private string _initialSelected = "";
+    private IJSObjectReference? _resetModule;
+    private IJSObjectReference? _reset;
     private ElementReference _input;
     private IJSObjectReference? _keysModule;
     private IJSObjectReference? _keys;
@@ -180,6 +215,11 @@
             _synced = Open;
             _keysModule = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
             _keys = await _keysModule.InvokeAsync<IJSObjectReference>("attachDotNet", _input, _listbox, _self);
+            if (!string.IsNullOrEmpty(Name))
+            {
+                _resetModule = await JS.InvokeAsync<IJSObjectReference>("import", SwitchButton.FormResetModulePath);
+                _reset = await _resetModule.InvokeAsync<IJSObjectReference>("attachFormReset", _hidden, _self, nameof(OnFormReset));
+            }
         }
         else if (_handle is not null && _synced != Open)
         {
@@ -214,8 +254,29 @@
     {
         Value = value;
         await ValueChanged.InvokeAsync(value);
+        await SetSelected(value);
         await OnSelect.InvokeAsync(value);
         StateHasChanged();
+    }
+
+    /// <summary>Called from JS after the form resets: the text and the selection go back to what they were given first.</summary>
+    [JSInvokable]
+    public async Task OnFormReset()
+    {
+        if (Value != _initialValue)
+        {
+            Value = _initialValue;
+            await ValueChanged.InvokeAsync(Value);
+        }
+        await SetSelected(_initialSelected);
+        StateHasChanged();
+    }
+
+    private async Task SetSelected(string next)
+    {
+        if (Selected == next) return;
+        Selected = next;
+        await SelectedChanged.InvokeAsync(next);
     }
 
     public async ValueTask DisposeAsync()
@@ -223,6 +284,12 @@
         _statusTimer?.Cancel();
         try
         {
+            if (_reset is not null)
+            {
+                await _reset.InvokeVoidAsync("dispose");
+                await _reset.DisposeAsync();
+            }
+            if (_resetModule is not null) await _resetModule.DisposeAsync();
             if (_keys is not null)
             {
                 await _keys.InvokeVoidAsync("dispose");
@@ -245,6 +312,8 @@
     private async Task HandleInput(ChangeEventArgs e)
     {
         var next = e.Value?.ToString() ?? "";
+        // Typed words name no chosen option (P96-T45).
+        await SetSelected("");
         if (Value != next)
         {
             Value = next;

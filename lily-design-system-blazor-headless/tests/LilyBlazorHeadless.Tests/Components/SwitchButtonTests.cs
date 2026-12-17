@@ -51,4 +51,59 @@ public class SwitchButtonTests : TestContext
         root = cut.Find(".switch-button");
         Assert.Equal("true", root.GetAttribute("aria-checked"));
     }
+
+    // P96-T45: with a Name, the switch is a form field, as a checkbox is.
+    [Fact]
+    public void With_a_Name_a_hidden_input_sends_Value_only_while_on_and_enabled()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<SwitchButton>(p => p
+            .Add(x => x.Label, "Reminders")
+            .Add(x => x.Name, "reminders")
+            .Add(x => x.Value, "yes")
+            .Add(x => x.Form, "settings"));
+        var hidden = cut.Find("button.switch-button > input[type=hidden]");
+        Assert.Equal("reminders", hidden.GetAttribute("name"));
+        Assert.Equal("yes", hidden.GetAttribute("value"));
+        Assert.Equal("settings", hidden.GetAttribute("form"));
+        Assert.True(hidden.HasAttribute("disabled"));
+
+        cut.Find(".switch-button").Click();
+        Assert.False(cut.Find("input[type=hidden]").HasAttribute("disabled"));
+
+        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        Assert.True(cut.Find("input[type=hidden]").HasAttribute("disabled"));
+        Assert.True(cut.Find(".switch-button").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void The_Value_defaults_to_on_and_no_Name_renders_no_input()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        var named = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "R").Add(x => x.Name, "r").Add(x => x.Checked, true));
+        Assert.Equal("on", named.Find("input[type=hidden]").GetAttribute("value"));
+        Assert.False(named.Find("input[type=hidden]").HasAttribute("disabled"));
+        var plain = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "R"));
+        Assert.Empty(plain.FindAll("input"));
+    }
+
+    [Fact]
+    public async Task A_form_reset_puts_Checked_back_to_its_first_state()
+    {
+        var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
+        module.SetupModule("attachFormReset", _ => true);
+        bool? changed = null;
+        var cut = RenderComponent<SwitchButton>(p => p
+            .Add(x => x.Label, "Reminders")
+            .Add(x => x.Name, "reminders")
+            .Add(x => x.CheckedChanged, v => changed = v));
+        Assert.Single(module.Invocations, i => i.Identifier == "attachFormReset");
+        cut.Find(".switch-button").Click();
+        Assert.Equal("true", cut.Find(".switch-button").GetAttribute("aria-checked"));
+
+        await cut.InvokeAsync(() => cut.Instance.OnFormReset());
+        Assert.Equal("false", cut.Find(".switch-button").GetAttribute("aria-checked"));
+        Assert.False(changed);
+        Assert.True(cut.Find("input[type=hidden]").HasAttribute("disabled"));
+    }
 }

@@ -82,6 +82,17 @@ The markup to copy, as the package ships it, with the script that adds its behav
       var input = root.querySelector('[role="combobox"]');
       var list = input && document.getElementById(input.getAttribute("aria-controls"));
       if (!list) return;
+      var field = root.querySelector('input[type="hidden"]');
+      var initial = field ? field.value : "";
+      var resetTimer;
+      if (field && field.form) {
+        field.form.addEventListener("reset", function (e) {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            if (!e.defaultPrevented) field.value = initial;
+          }, 0);
+        });
+      }
 
       function allOptions() {
         return Array.from(list.querySelectorAll('[role="option"]'));
@@ -119,6 +130,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
         var value =
           option.dataset.value !== undefined ? option.dataset.value : option.textContent.trim();
         input.value = value;
+        if (field) field.value = value;
         root.dispatchEvent(
           new CustomEvent("combobox-select", { bubbles: true, detail: { value: value } }),
         );
@@ -169,6 +181,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
         }
       });
       input.addEventListener("input", function () {
+        if (field) field.value = "";
         setActive(null);
         if (!isOpen()) setOpen(true);
       });
@@ -216,3 +229,7 @@ a bubbling "combobox-select" with detail.value when an option is chosen, and "co
 ## Accessibility
 
 role="combobox" on the `<input>`, with aria-label, aria-expanded, aria-controls (the listbox id) and aria-autocomplete="list"; the listbox is role="listbox" with the same aria-label, hidden while closed
+
+## Form value
+
+To send the chosen option with a form (tasks.md P96-T45), put `<input type="hidden" name="fruit" value="" />` inside the `.combobox` and give the text input no name. The script writes the option's value into it on choosing (`data-value`, else its text, never the words typed), clears it when the person types, and puts back its first value on a form reset.

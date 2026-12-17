@@ -9,7 +9,7 @@
 // (the consumer hears it through update:modelValue) and the control is rewritten
 // to match, so the field is right even when the model did not change.
 
-import { onBeforeUnmount, onMounted, type Ref } from "vue";
+import { onBeforeUnmount, onMounted, watch, type Ref } from "vue";
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -66,4 +66,30 @@ export function useFormResetToProp(field: Ref<Field | null>, current: () => unkn
         clearTimeout(timer);
         form?.removeEventListener("reset", onReset);
     });
+}
+
+// For a hidden form field the component renders itself (SwitchButton's and Combobox's, tasks.md P96-T45): one tick
+// after its form resets, and not when a listener cancelled the reset, call restore to put the component's state back.
+// The form is the field's own (a form attribute counts), found again whenever the field comes or goes.
+export function useFormResetOf(field: Ref<HTMLInputElement | null>, restore: () => void): void {
+    watch(
+        field,
+        (el, _previous, onCleanup) => {
+            const owner = el?.form;
+            if (!owner) return;
+            let timer: ReturnType<typeof setTimeout> | undefined;
+            const onReset = (event: Event): void => {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    if (!event.defaultPrevented) restore();
+                }, 0);
+            };
+            owner.addEventListener("reset", onReset);
+            onCleanup(() => {
+                clearTimeout(timer);
+                owner.removeEventListener("reset", onReset);
+            });
+        },
+        { immediate: true, flush: "post" },
+    );
 }

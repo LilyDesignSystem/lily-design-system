@@ -39,3 +39,7 @@ Fires a bubbling, composed "lily-change" CustomEvent<{ value: string }> when an 
 
 - `components/combobox/index.md` (canonical contract)
 - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
+
+## Form value (tasks.md P96-T45)
+
+`<lily-combobox>` is a form-associated custom element (`ElementInternals`): with `name` the form sends `selected` (attribute and property), the chosen option's `data-value` (else its text), never the words in the field; typing clears it, and a form reset puts the text and the selection back. `input-id` names the inner input.

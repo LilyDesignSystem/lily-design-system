@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
 import { SwitchButton } from "./SwitchButton";
@@ -64,5 +65,62 @@ describe("SwitchButton — switch semantics", () => {
         const { button } = create();
         expect(button.tagName).toBe("BUTTON");
         expect(button.tabIndex).toBe(0);
+    });
+});
+
+// P96-T45: with a name, the switch is a form field, as a checkbox is.
+@Component({
+    standalone: true,
+    imports: [SwitchButton],
+    template: `<form>
+        <lily-switch-button label="Reminders" name="reminders" [value]="value()" [disabled]="disabled()" [(checked)]="on" />
+    </form>`,
+})
+class SwitchInForm {
+    readonly value = signal("yes");
+    readonly disabled = signal(false);
+    on = false;
+}
+
+describe("SwitchButton as a form field (P96-T45)", () => {
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+    test("sends name=value while on and nothing while off or disabled", async () => {
+        const fixture = TestBed.createComponent(SwitchInForm);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const form = fixture.nativeElement.querySelector("form") as HTMLFormElement;
+        expect(new FormData(form).get("reminders")).toBeNull();
+        (form.querySelector('[role="switch"]') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        expect(new FormData(form).get("reminders")).toBe("yes");
+        fixture.componentInstance.disabled.set(true);
+        fixture.detectChanges();
+        expect(new FormData(form).get("reminders")).toBeNull();
+    });
+
+    test("the value defaults to on, and a form reset puts the switch back to its first state", async () => {
+        const fixture = TestBed.createComponent(SwitchInForm);
+        fixture.componentInstance.value.set("on");
+        fixture.detectChanges();
+        await fixture.whenStable();
+        const form = fixture.nativeElement.querySelector("form") as HTMLFormElement;
+        const sw = form.querySelector('[role="switch"]') as HTMLButtonElement;
+        sw.click();
+        fixture.detectChanges();
+        expect(new FormData(form).get("reminders")).toBe("on");
+        form.reset();
+        await settle();
+        fixture.detectChanges();
+        expect(sw.getAttribute("aria-checked")).toBe("false");
+        expect(fixture.componentInstance.on).toBe(false);
+        expect(new FormData(form).get("reminders")).toBeNull();
+    });
+
+    test("without a name there is no form field inside the button", () => {
+        const fixture = TestBed.createComponent(SwitchButton);
+        fixture.componentRef.setInput("label", "Reminders");
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector("button input")).toBeNull();
     });
 });

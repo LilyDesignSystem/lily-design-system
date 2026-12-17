@@ -12,8 +12,17 @@ describe("Field", () => {
         expect(el().classList.contains("field")).toBe(true);
     });
 
-    it("uses the div element", async () => {
-        await mount("field");
-        expect(el().tagName.toLowerCase()).toBe("div");
+    it("links the description and the shown error to the label's control, keeping the consumer's ids", async () => {
+        await mount(
+            "field",
+            '<div class="field" x-data="lilyField"><label for="name">Full name</label><p class="field-description" id="name-desc">As on your passport</p><input id="name" aria-describedby="name-counter"><p class="field-error" id="name-error" hidden>Enter your full name</p></div>',
+        );
+        const input = document.getElementById("name");
+        expect(input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
+        expect(input.hasAttribute("aria-invalid")).toBe(false);
+        document.getElementById("name-error").hidden = false;
+        await tick();
+        expect(input.getAttribute("aria-describedby")).toBe("name-desc name-error name-counter");
+        expect(input.getAttribute("aria-invalid")).toBe("true");
     });
 });

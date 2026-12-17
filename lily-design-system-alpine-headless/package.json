@@ -48,6 +48,7 @@
   "files": [
     "index.js",
     "lily-alpine.js",
+    "field-control.js",
     "amount-text.js",
     "nest-nav.js",
     "tooltip-trigger.js",

@@ -15,6 +15,12 @@
 //   value — string, default "". Bindable current text input value.
 //   open — boolean, default false. Bindable dropdown visibility state: pass onOpenChange too, the keys ask through it.
 //   onSelect — function, optional. Called with the chosen option's data-value, else its text.
+//   inputId — string, optional. The id of the inner input, for a <label for> such as Field's.
+//   selected — string, default "". The chosen option's data-value (else its text); typing clears it. Pass
+//     onSelectedChange to hear it change.
+//   name — string, optional. When set, a hidden input carries `selected` for a form: the chosen option's value, not the
+//     words in the field. A form reset puts the text and the selection back to what they were given first (P96-T45).
+//   form — string, optional. The id of the form the hidden input belongs to, when the combobox sits outside it.
 //   children — JSX.Element, required. Option elements rendered inside the listbox dropdown.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
@@ -60,6 +66,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createSignal, createUniqueId, onSettled, untrack } from "solid-js";
+import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { usePopoverState } from "./Popover";
@@ -70,6 +77,16 @@ export interface ComboboxProps {
     class?: string;
     /** Accessible label. */
     label: string;
+    /** The id of the inner input, for a <label for> such as Field's (its inputId). */
+    inputId?: string;
+    /** The chosen option's value (data-value, else its text); "" while nothing is chosen. Typing clears it. */
+    selected?: string;
+    /** Called when the chosen option's value changes, "" when typing clears it. */
+    onSelectedChange?: (value: string) => void;
+    /** Form field name: a hidden input sends the chosen option's value, not the words in the field (tasks.md P96-T45). */
+    name?: string;
+    /** The id of the form the hidden input belongs to, when the combobox is outside it. */
+    form?: string;
     /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
     describedBy?: string;
     /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
@@ -99,13 +116,24 @@ export interface ComboboxProps {
 
 export default function Combobox(props: ComboboxProps) {
     const p = withDefaults(
-        { class: "" as const, value: "" as const, open: false, statusDelay: 500 },
+        {
+            class: "" as const,
+            value: "" as const,
+            selected: "" as const,
+            open: false,
+            statusDelay: 500,
+        },
         props,
     );
     const restProps = omit(
         p,
         "class",
         "label",
+        "inputId",
+        "selected",
+        "onSelectedChange",
+        "name",
+        "form",
         "describedBy",
         "invalid",
         "value",
@@ -138,12 +166,31 @@ export default function Combobox(props: ComboboxProps) {
         },
     };
 
+    // The chosen option's value, cleared when the person types; a hidden input sends it with a form (P96-T45).
+    const [selected, setSelectedState] = createSignal(() => p.selected);
+    const setSelected = (next: string) => {
+        setSelectedState(next);
+        p.onSelectedChange?.(next);
+    };
+    let field: HTMLInputElement | undefined;
+    const initial = untrack(() => ({ value: p.value, selected: p.selected }));
+    useFormReset(
+        () => field,
+        () => {
+            setSelected(initial.selected);
+            p.onChange?.(initial.value);
+            if (inputRef.current && inputRef.current.value !== initial.value)
+                inputRef.current.value = initial.value;
+        },
+    );
+
     onSettled(() =>
         untrack(() =>
             attachCombobox(inputRef.current!, listboxRef.current!, {
                 open: () => latest.current.open,
                 setOpen: (next) => latest.current.onOpenChange?.(next),
                 choose: (chosen) => {
+                    setSelected(chosen);
                     latest.current.onChange?.(chosen);
                     latest.current.onSelect?.(chosen);
                 },
@@ -191,7 +238,8 @@ export default function Combobox(props: ComboboxProps) {
                 ref={(el) => (inputRef.current = el)}
                 type="text"
                 role="combobox"
-                aria-label={p.label}
+                id={p.inputId}
+                aria-label={p.label || undefined}
                 aria-describedby={p.describedBy || undefined}
                 aria-invalid={attr(p.invalid || undefined)}
                 aria-expanded={attr(p.open)}
@@ -199,8 +247,20 @@ export default function Combobox(props: ComboboxProps) {
                 aria-autocomplete="list"
                 value={p.value}
                 defaultValue={p.value}
-                onInput={(e) => p.onChange?.(e.currentTarget.value)}
+                onInput={(e) => {
+                    if (selected() !== "") setSelected("");
+                    p.onChange?.(e.currentTarget.value);
+                }}
             />
+            {p.name ? (
+                <input
+                    ref={(el) => (field = el)}
+                    type="hidden"
+                    name={p.name}
+                    value={selected()}
+                    form={p.form}
+                />
+            ) : null}
             <div
                 ref={(el) => (listboxRef.current = el)}
                 role="listbox"

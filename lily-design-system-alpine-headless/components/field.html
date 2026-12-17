@@ -6,12 +6,18 @@
   CSS class: field
   Keyboard: None (passive element)
   Accessibility: none of its own: a <div> cannot take a name
+  Links its words to its control (tasks.md P96-T46; shared/field-control.ts): the control is the element its
+    <label for> names; each .field-description and .field-error with an id that is not hidden goes first in the
+    control's aria-describedby, the description before the error, after none of the ids you wrote there are lost,
+    and the control is aria-invalid="true" while an error is shown. Show or hide the error with the hidden
+    attribute (x-show leaves it in place, so use :hidden) and the link follows.
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 
 <div
   class="field"
   data-required="true"
+  x-data="lilyField"
 >
   <!-- Consumer provides content -->
 </div>

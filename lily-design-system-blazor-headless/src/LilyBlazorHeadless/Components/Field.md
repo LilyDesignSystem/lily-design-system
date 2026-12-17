@@ -20,3 +20,7 @@ Give the control the same id as `InputId`, so the label names it. Point its `ari
     <EmailInput id="email" Label="Email" @bind-Value="email" />
 </Field>
 ```
+
+## Linking the field's words (tasks.md P96-T46)
+
+Give the control the field's `InputId`; Field puts `{InputId}-desc` and `{InputId}-error` first in its `aria-describedby`, keeping yours, and `aria-invalid="true"` while an error is shown (`Field.razor.js` with `shared/field-control.ts`; not under static rendering, where you write them yourself).

@@ -11,6 +11,10 @@
 //   label — string, required. Accessible name via aria-label.
 //   checked — boolean, default false. Whether the switch is on; controlled via checked + onChange.
 //   disabled — boolean, default false. Whether the switch is disabled.
+//   name — string, optional. When set, a hidden input inside the button sends name=value while the switch is on, and
+//     nothing while it is off or disabled, as a checkbox; a form reset puts it back to its first state (P96-T45).
+//   value — string, default "on". What the form sends while the switch is on.
+//   form — string, optional. The id of the form the switch belongs to, when it sits outside it.
 //   ...restProps — additional HTML attributes spread onto the <button>.
 //
 // Syntax:
@@ -19,6 +23,8 @@
 // Examples:
 //
 //   <SwitchButton label="Dark mode" checked={darkMode} onChange={setDarkMode} disabled={locked} />
+//
+//   <SwitchButton label="Text message reminders" name="reminders" value="yes" checked={on()} onChange={setOn} />
 //
 // Keyboard:
 //   - Space: toggles the switch between on and off states (custom handler with preventDefault)
@@ -42,7 +48,8 @@
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, untrack } from "solid-js";
+import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -57,16 +64,44 @@ export interface SwitchButtonProps {
     disabled?: boolean;
     /** Callback when checked changes. */
     onChange?: (value: boolean) => void;
+    /** Form field name: with it, the form sends name=value while the switch is on (tasks.md P96-T45). */
+    name?: string;
+    /** What the form sends while the switch is on. Default "on", as a checkbox. */
+    value?: string;
+    /** The id of the form the switch belongs to, when it sits outside it. */
+    form?: string;
     [key: string]: unknown;
 }
 
 export default function SwitchButton(props: SwitchButtonProps) {
-    const p = withDefaults({ class: "" as const, checked: false, disabled: false }, props);
-    const restProps = omit(p, "class", "label", "checked", "disabled", "onChange");
+    const p = withDefaults(
+        { class: "" as const, checked: false, disabled: false, value: "on" as const },
+        props,
+    );
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "checked",
+        "disabled",
+        "onChange",
+        "name",
+        "value",
+        "form",
+    );
     warnMissingName("SwitchButton", p.label, p["aria-label"], p["aria-labelledby"]);
     const [checked, setChecked] = createSignal(() => p.checked);
 
-    // Sync internal state when the prop changes externally.
+    // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled (P96-T45).
+    let field: HTMLInputElement | undefined;
+    const initial = untrack(() => p.checked);
+    useFormReset(
+        () => field,
+        () => {
+            setChecked(initial);
+            p.onChange?.(initial);
+        },
+    );
 
     function toggle() {
         if (!p.disabled) {
@@ -94,6 +129,17 @@ export default function SwitchButton(props: SwitchButtonProps) {
             onClick={toggle}
             onKeyDown={handleKeydown}
             {...restProps}
-        ></button>
+        >
+            {p.name ? (
+                <input
+                    ref={(el) => (field = el)}
+                    type="hidden"
+                    name={p.name}
+                    value={p.value}
+                    form={p.form}
+                    disabled={!checked() || p.disabled}
+                />
+            ) : null}
+        </button>
     );
 }

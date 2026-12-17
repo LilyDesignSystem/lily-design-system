@@ -31,3 +31,7 @@ role="switch", aria-checked reflects the state
 ## Requires
 
 Alpine.js with the Lily plugin (lily-alpine.js)
+
+## Form value
+
+To send the switch with a form (tasks.md P96-T45), put `<input type="hidden" name="reminders" value="yes" x-bind="field" />` inside the button: it is disabled, so not sent, while the switch is off, and a form reset puts the switch back to its first state.

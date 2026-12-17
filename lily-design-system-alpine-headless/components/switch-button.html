@@ -6,6 +6,10 @@
   CSS class: switch-button
   Keyboard: Tab to focus, Enter or Space to toggle
   Accessibility: role="switch", aria-checked reflects the state
+  Form value (tasks.md P96-T45): to send the switch with a form, put a hidden input inside the button,
+    <input type="hidden" name="reminders" value="yes" x-bind="field">: it is disabled, so not sent, while the
+    switch is off, as an unchecked checkbox, and a form reset puts the switch back to its first state. A hidden
+    input is not interactive content, so it may sit in a button.
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

@@ -9,6 +9,10 @@
   Field wiring (tasks.md P96-T17): a field's description and error ids go in aria-describedby on the <input>,
     and aria-invalid="true" goes on the <input> while an error is shown; never on the wrapper <div>:
       <input ... aria-describedby="person-hint person-error" aria-invalid="true" />
+  Form value (tasks.md P96-T45): to send the chosen option with a form, put
+    <input type="hidden" name="fruit" x-bind="field"> inside the combobox and give the text input no name: it
+    sends the option's data-value (else its text), never the words typed; typing clears it, and a form reset puts
+    the text and the selection back to what they were first (lilyCombobox(value, open, selected)).
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

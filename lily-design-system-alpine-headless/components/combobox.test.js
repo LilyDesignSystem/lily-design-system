@@ -95,4 +95,25 @@ describe("Combobox", () => {
         expect(input().getAttribute("aria-invalid")).toBe("true");
         expect(el().hasAttribute("aria-describedby")).toBe(false);
     });
+    it("with a hidden field, sends the chosen option's value, clears it on typing, and a reset restores it", async () => {
+        await mount(
+            "combobox",
+            '<form id="f"><div class="combobox" x-data="lilyCombobox()" x-bind="root"><input class="combobox-input" type="text" aria-label="Fruit" aria-controls="fruit-list" x-bind="input"><input type="hidden" name="fruit" x-bind="field"><div class="combobox-listbox" id="fruit-list" aria-label="Fruit" x-bind="listbox"><div class="combobox-option" data-value="apple" x-bind="option(\'fruit-1\')">Apple</div></div></div></form>',
+        );
+        const form = document.getElementById("f");
+        expect(new FormData(form).get("fruit")).toBe("");
+        await press(input(), "ArrowDown");
+        await press(input(), "Enter");
+        expect(input().value).toBe("Apple");
+        expect(new FormData(form).get("fruit")).toBe("apple");
+        await type("x");
+        expect(new FormData(form).get("fruit")).toBe("");
+        await press(input(), "ArrowDown");
+        await press(input(), "Enter");
+        form.reset();
+        await tick();
+        await tick();
+        expect(new FormData(form).get("fruit")).toBe("");
+        expect(input().value).toBe("");
+    });
 });

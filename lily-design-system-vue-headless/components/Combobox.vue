@@ -19,12 +19,23 @@ import { usePopoverState } from "./popover";
 //   value — string, default "". Bindable current text input value.
 //   open — boolean, default false. Bindable dropdown visibility state.
 //   select event. The chosen option's data-value, else its text.
+//   inputId — string, optional. The id of the inner input, for a <label for> such as Field's.
+//   selected — string, default "". v-model:selected. The chosen option's data-value (else its text); typing clears it,
+//     since the text then names no chosen option.
+//   name — string, optional. When set, a hidden input carries `selected` for a form: the chosen option's value, not the
+//     words in the field. A form reset puts the text and the selection back to what they were given first (P96-T45).
+//   form — string, optional. The id of the form the hidden input belongs to, when the combobox sits outside it.
 //   default slot. Option elements rendered inside the listbox dropdown.
 //   ...restProps — additional HTML attributes spread onto the wrapper <div>.
 //
 // Syntax:
 //   <Combobox label="Search" v-model v-model:open>
 //     <div role="option">Option 1</div>
+//   </Combobox>
+//
+//   <!-- In a form: sends medicine=amoxicillin, not the words shown -->
+//   <Combobox label="Medicine" name="medicine" v-model v-model:selected="medicine" v-model:open>
+//     <div role="option" data-value="amoxicillin">Amoxicillin</div>
 //   </Combobox>
 //
 // Examples:
@@ -61,13 +72,19 @@ import { usePopoverState } from "./popover";
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { useId, ref } from "vue";
-import { useFormReset } from "./form-reset";
+import { useFormReset, useFormResetOf } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
 
 const props = withDefaults(
     defineProps<{
         /** Accessible label. */
         label: string;
+        /** The id of the inner input, for a <label for> such as Field's. */
+        inputId?: string;
+        /** Form field name: a hidden input sends the chosen option's value, not the words in the field (tasks.md P96-T45). */
+        name?: string;
+        /** The id of the form the hidden input belongs to, when the combobox is outside it. */
+        form?: string;
         /** Ids for aria-describedby on the inner input, such as Field's describedBy (tasks.md P96-T17). */
         describedBy?: string;
         /** aria-invalid="true" on the inner input while an error is shown, such as Field's invalid. */
@@ -82,6 +99,9 @@ const props = withDefaults(
         statusDelay?: number;
     }>(),
     {
+        inputId: undefined,
+        name: undefined,
+        form: undefined,
         describedBy: undefined,
         invalid: false,
         resultCount: undefined,
@@ -101,6 +121,14 @@ useFormReset(modelValue, field);
 
 const open = defineModel<boolean>("open", { default: false });
 
+// The chosen option's value, cleared when the person types; a hidden input sends it with a form (P96-T45).
+const selected = defineModel<string>("selected", { default: "" });
+const hidden = ref<HTMLInputElement | null>(null);
+const initialSelected = selected.value;
+useFormResetOf(hidden, () => {
+    selected.value = initialSelected;
+});
+
 const listboxId = `combobox-${useId()}`;
 
 const panelEl = shallowRef<HTMLElement | null>(null);
@@ -115,6 +143,7 @@ onMounted(() => {
         },
         choose: (chosen) => {
             modelValue.value = chosen;
+            selected.value = chosen;
             emit("select", chosen);
         },
     });
@@ -159,7 +188,8 @@ watch(open, (isOpen) => {
         <input
             type="text"
             role="combobox"
-            :aria-label="label"
+            :id="inputId"
+            :aria-label="label || undefined"
             :aria-describedby="describedBy || undefined"
             :aria-invalid="invalid || undefined"
             :aria-expanded="open"
@@ -167,6 +197,15 @@ watch(open, (isOpen) => {
             aria-autocomplete="list"
             ref="field"
             v-model="modelValue"
+            @input="selected = ''"
+        />
+        <input
+            v-if="name"
+            ref="hidden"
+            type="hidden"
+            :name="name"
+            :value="selected"
+            :form="form"
         />
         <div
             ref="panelEl"

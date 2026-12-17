@@ -10,6 +10,11 @@
 //   checked — presence-based boolean; toggled on click, reflected back
 //     onto the host attribute.
 //   disabled — presence-based boolean.
+//   name — optional. With it the switch is a form field (tasks.md P96-T45): a form-associated custom element
+//     (ElementInternals), so the form sends name=value while the switch is on and enabled, and nothing while it is off
+//     or disabled, as a checkbox. A form reset puts `checked` back to what it was when the element first connected;
+//     a disabled <fieldset> disables it. The native `form` attribute names a form elsewhere.
+//   value — what the form sends while on; default "on", as a checkbox.
 //
 // Fires a bubbling, composed "lily-change" CustomEvent<{ checked: boolean }>
 // whenever the state changes by user interaction.
@@ -23,17 +28,25 @@
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
 
-const HANDLED = new Set(["label", "checked", "disabled"]);
+const HANDLED = new Set(["label", "checked", "disabled", "name", "value", "form"]);
 
 export class SwitchButton extends HTMLElement {
+    static formAssociated = true;
+
     static get observedAttributes(): string[] {
-        return ["checked", "disabled", "label"];
+        return ["checked", "disabled", "label", "name", "value"];
     }
 
     #button: HTMLButtonElement | null = null;
+    // The form value goes through ElementInternals (tasks.md P96-T45); a browser without it sends nothing.
+    #internals: ElementInternals | null =
+        typeof this.attachInternals === "function" ? this.attachInternals() : null;
+    #initialChecked: boolean | null = null;
+    #formDisabled = false;
 
     connectedCallback(): void {
         if (this.#button) return;
+        this.#initialChecked = this.hasAttribute("checked");
 
         const button = document.createElement("button");
         button.type = "button";
@@ -58,7 +71,22 @@ export class SwitchButton extends HTMLElement {
         const label = this.getAttribute("label");
         if (label !== null) button.setAttribute("aria-label", label);
         button.setAttribute("aria-checked", this.hasAttribute("checked") ? "true" : "false");
-        button.disabled = this.hasAttribute("disabled");
+        const disabled = this.hasAttribute("disabled") || this.#formDisabled;
+        button.disabled = disabled;
+        // Sent only while on and enabled, as a checkbox; a switch with no name is no form field.
+        const on = this.hasAttribute("checked") && !disabled && this.hasAttribute("name");
+        this.#internals?.setFormValue?.(on ? (this.getAttribute("value") ?? "on") : null);
+    }
+
+    /** The form was reset: back to the state the switch had when it first connected. */
+    formResetCallback(): void {
+        this.toggleAttribute("checked", this.#initialChecked ?? false);
+    }
+
+    /** A disabled <fieldset> around the switch disables it, and it sends nothing. */
+    formDisabledCallback(disabled: boolean): void {
+        this.#formDisabled = disabled;
+        this.#sync();
     }
 
     #onClick = (): void => {
