@@ -4282,8 +4282,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       components/visible-names-composites.test.ts (33 tests, three bite checks). Eight composites with several controls
       2026-12-17 (AddressInput, CalendarRangePicker, DateRange, DateTimeNowInput, PinInputDiv, QuantityInputDiv, TagInputDiv,
       TextInputWithSearch): `aria-labelledby` names the group, `label` optional, no empty aria-label;
-      components/visible-names-composite-groups.test.ts (33 tests, bite-checked). Still to do: WheelPicker (its name is on
-      an inner listbox), the consumer's `aria-labelledby` reaching the inner control of the eleven `inputId` composites
+      components/visible-names-composite-groups.test.ts (33 tests, bite-checked). WheelPicker 2026-12-17: `labelledBy` on its
+      listbox, `label` optional, and a warning that no longer counts root attributes (three tests, bite-checked). Still to
+      do: the consumer's `aria-labelledby` reaching the inner control of the eleven `inputId` composites
       (it lands on the wrapper), and the other catalogs.
 - [x] P85-T25 Theme additions [55, 56, 57]: OKLCH precision that round-trips a theme's stated hex, with a test; button
       block size and padding variables; a recipe for an inverse header and a neutral phase banner.

@@ -127,5 +127,7 @@
   "blazor prop multi-select-with-extras.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
   "blazor prop tree-select.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
   "blazor prop password-input-or-text-input-div.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
-  "blazor prop editable.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first."
+  "blazor prop editable.inputId": "Not yet ported: tasks.md P85-T24 (inputId on the inner control, for a <label for>); Svelte first.",
+  "angular prop wheel-picker.labelledBy": "Not yet ported: tasks.md P85-T24 (labelledBy names the inner listbox); Svelte first.",
+  "blazor prop wheel-picker.labelledBy": "Not yet ported: tasks.md P85-T24 (labelledBy names the inner listbox); Svelte first."
 }

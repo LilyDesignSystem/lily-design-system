@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/svelte";
+import { resetDevWarnings } from "../dev-warning";
 import WheelPicker from "./WheelPicker.svelte";
 
 const months = [
@@ -340,5 +341,38 @@ describe("WheelPicker and modifier keys", () => {
         for (const modifier of ["altKey", "ctrlKey", "metaKey"])
             expect(press("ArrowDown", { [modifier]: true })).toBe(false);
         expect(press("ArrowDown")).toBe(true);
+    });
+});
+
+describe("WheelPicker names (tasks.md P85-T24)", () => {
+    it("labelledBy names the listbox by a visible label: no label, no aria-label, no warning", () => {
+        resetDevWarnings();
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const page = document.createElement("div");
+        page.innerHTML = '<span id="hours-label">Hours</span>';
+        document.body.append(page);
+        render(WheelPicker, {
+            target: page,
+            props: { labelledBy: "hours-label", options: months },
+        });
+        const listbox = page.querySelector('[role="listbox"]')!;
+        expect(listbox.getAttribute("aria-labelledby")).toBe("hours-label");
+        expect(listbox.hasAttribute("aria-label")).toBe(false);
+        expect(warn.mock.calls.flat().join(" ")).not.toContain("has no accessible name");
+        warn.mockRestore();
+        page.remove();
+    });
+
+    it("an empty label renders no aria-label", () => {
+        make({ label: "", labelledBy: "elsewhere" });
+        expect(list().hasAttribute("aria-label")).toBe(false);
+    });
+
+    it("aria-labelledby in restProps lands on the root, so it does not count as the listbox's name", () => {
+        resetDevWarnings();
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        render(WheelPicker, { props: { "aria-labelledby": "x", options: months } });
+        expect(warn.mock.calls.flat().join(" ")).toContain("has no accessible name");
+        warn.mockRestore();
     });
 });

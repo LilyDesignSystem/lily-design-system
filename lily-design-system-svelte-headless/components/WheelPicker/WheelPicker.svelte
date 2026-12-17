@@ -8,7 +8,10 @@
     //
     // Props:
     //   class — string, optional. Consumer class appended after the base class.
-    //   label — string, required. Accessible name of the listbox.
+    //   label — string, optional. Accessible name of the listbox; an empty label renders no aria-label.
+    //   labelledBy — string, optional. The id of a visible label (a heading, a legend), as aria-labelledby on the listbox.
+    //     One of label and labelledBy names it. aria-label or aria-labelledby passed through restProps land on the root
+    //     <div>, not the listbox, so they do not name it (tasks.md P85-T24).
     //   options — { value: string; label: string; disabled?: boolean }[], required.
     //   value — string, bindable, default "". The selected option's value; "" or an unknown value selects nothing.
     //   loop — boolean, default false. Arrow keys wrap from the last enabled option to the first and back.
@@ -59,7 +62,8 @@
 
     let {
         class: className = "",
-        label,
+        label = undefined,
+        labelledBy = undefined,
         options,
         value = $bindable(""),
         loop = false,
@@ -72,7 +76,9 @@
         ...restProps
     }: {
         /** Accessible name. */
-        label: string;
+        label?: string;
+        /** The id of a visible label, as aria-labelledby on the listbox (tasks.md P85-T24). */
+        labelledBy?: string;
         /** The choices. */
         options: WheelOption[];
         /** The selected option's value. Bindable. */
@@ -94,6 +100,7 @@
     } & Omit<
         SvelteHTMLElements["div"],
         | "label"
+        | "labelledBy"
         | "options"
         | "value"
         | "loop"
@@ -106,12 +113,8 @@
     > = $props();
 
     $effect(() =>
-        warnMissingName(
-            "WheelPicker",
-            label,
-            restProps["aria-label"],
-            restProps["aria-labelledby"],
-        ),
+        // Only what reaches the listbox names it: aria-label or aria-labelledby in restProps land on the root.
+        warnMissingName("WheelPicker", label, labelledBy),
     );
 
     const uid = $props.id();
@@ -221,7 +224,8 @@
         bind:this={list}
         class="wheel-picker-list"
         role="listbox"
-        aria-label={label}
+        aria-label={label || undefined}
+        aria-labelledby={labelledBy}
         aria-orientation={orientation}
         aria-disabled={disabled ? "true" : undefined}
         aria-activedescendant={selectedIndex >= 0 ? `${uid}-option-${selectedIndex}` : undefined}
