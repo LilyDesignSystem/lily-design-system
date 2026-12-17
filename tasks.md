@@ -4815,7 +4815,7 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [x] P95-T17 Home page theme row. Done 2026-12-17: twelve theme buttons in the site's hero (light, dark and ten from
       [lessons/popular-themes](spec/lessons/popular-themes/index.md)); a press applies the theme through the header's
       theme picker, which keeps it, and `aria-pressed` marks the current one.
-- [ ] P95-T18 Bug (maintainer report, 2026-12-17): on https://lilydesignsystem.com/ the header's picker buttons first paint at the
+- [x] P95-T18 (done 2026-12-17: the theme stylesheet is linked in the head and a small script picks the kept theme before first paint; `tests/picker-first-paint.spec.ts` checks the boxes and a header CLS under 0.01) Bug (maintainer report, 2026-12-17): on https://lilydesignsystem.com/ the header's picker buttons first paint at the
       wrong size and resize about a second later, a jarring layout shift. Find what sizes them late (the theme stylesheet
       arriving after first paint, the picker CSS loaded by script, or hydration), give the buttons their final size in the
       first paint's CSS, and add a Playwright check that their boxes do not change between first paint and hydration (no
