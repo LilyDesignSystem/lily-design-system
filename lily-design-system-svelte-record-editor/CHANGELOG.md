@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** the exports every public prop and callback needs: `resolveAttributes`, and the types `RecordEditorDone`, `RecordEditorInvalid`, `RecordDraftOptions` and `RecordAttributeValue`. The specification is now one document, [spec/record-editor](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/record-editor/index.md): v1, normative, which is what this package ships, and v1.1, staged; the package's `spec/index.md` points to it. New tests for the v1 rules that had none: Enter in a paragraph is a line break, and `closeIcon` (tasks.md P86-T5).
+
 ## 0.2.0 — 2026-12-16
 
 - **Changed:** `RecordEditorDialog` joins the open-modal stack it shares with the headless package's dialogs (`isTopModal`, through the global `Symbol.for("lily.openModals")`, so it needs no dependency). A modal opened above it before its first field is focused, such as a session warning, keeps focus (tasks.md P87-T14).

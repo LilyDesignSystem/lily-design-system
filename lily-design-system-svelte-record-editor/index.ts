@@ -11,6 +11,7 @@ export {
     itemsOf,
     valueOf,
     RECORD_FIELD_KINDS,
+    resolveAttributes,
 } from "./record-draft.js";
 export { measureText, textLength } from "./text-length.js";
 export type { TextLength, TextLengthOptions, TextLengthUnit } from "./text-length.js";
@@ -27,4 +28,8 @@ export type {
     ConfirmOptions,
     RecordEditorCustomField,
     RecordEditorActions,
+    RecordEditorDone,
+    RecordEditorInvalid,
+    RecordDraftOptions,
+    RecordAttributeValue,
 } from "./record-draft.js";

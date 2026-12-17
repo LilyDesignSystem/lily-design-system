@@ -948,6 +948,13 @@ _Moved 2026-11-29 (tasks.md P48-T17), word for word; true as of the dates it giv
   disclosure of page links the app defines (Home, About Us, Contact Us, Privacy Policy, …), in all eight catalogs, with
   `picker-bar` 0.3.0 rendering it first when given `links`. See [link-picker](../link-picker/index.md).
 
+## Record editor: one spec (2026-12-17, tasks.md P86-T5)
+
+`spec/record-editor/index.md` described a design that was never built (typed values, `createRecordEditor`, `diffRecord`,
+`validateRecord`, inline, dialog and drawer placements), while the package's own `spec/index.md` described what ships
+(string values, `createRecordDraft`, a minimal patch, `RecordEditorDialog`). The two were merged: the shipped rules became
+the normative v1, the unbuilt design a staged v1.1 under the shipped names, and the package's spec became a pointer.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

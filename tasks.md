@@ -4369,11 +4369,18 @@ P0, critical:
 
 P1, svelte-record-editor for healthcare forms:
 
-- [ ] P86-T5 One spec: `spec/record-editor/index.md` (typed values, sections, visibleWhen, readOnly, cross-field
+- [x] P86-T5 One spec: `spec/record-editor/index.md` (typed values, sections, visibleWhen, readOnly, cross-field
       validators, issue codes) and the package's own string-only `createRecordDraft` spec disagree; write one normative v1
       and a staged v1.1. Export `RecordEditorDone`, `RecordEditorInvalid`, `RecordDraftOptions`, `RecordAttributeValue` and
       `resolveAttributes`. List record-editor in README.md, AGENTS/helpers.md and spec/helpers, and correct the misfiled
       entries in AGENTS/lily.md.
+      Done 2026-12-17: `spec/record-editor/index.md` is the one spec, v1 normative (what ships: string values,
+      `createRecordDraft`, the minimal patch, `RecordEditorDialog`, 21 numbered rules) and v1.1 staged (the earlier unbuilt
+      design under the shipped names: P86-T6, P93-T3, `RecordEditorFields`, sections, visibleWhen, readOnly, record
+      validators, issue codes, typed values); the package's `spec/index.md` points to it, and spec/history records why. The
+      five exports are in `index.ts`; `spec-v1.test.ts` covers them and the two v1 rules that had no test. README (the
+      helper lists and a wrong "21 per framework") and AGENTS/helpers.md list `record-editor`; AGENTS/lily.md was already
+      right (P94-T1).
 - [ ] P86-T6 Healthcare forms: `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`; an
       `errorSummary` snippet focused on an invalid submit; a `record-editor-control-row` wrapper and `.record-editor` rules
       in the 67 themes; a three-part date with partial precision (P29-T1), maxLength with a character count, a form-less

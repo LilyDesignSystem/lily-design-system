@@ -106,8 +106,9 @@ Headless versions if you want to use components with all your own styles (each s
 Small, opinionated helper packages for every framework, one top-level
 subproject each.
 Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Web Components, Solid) ships twelve `*-picker` helpers (including `color-picker`) plus `picker-bar`, the grid-like `data-grid`, `kanban-board`,
-`gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, and `locale-translations` (21 per framework; with
-`nunjucks-listbox-behavior` and the six Alpine.js packages, 202 helper packages in all), and each owns one complete interaction end to end:
+`gantt-chart`, `calendar` and `filter`, the `markdown-editor` and `org-editor`, and `locale-translations` (21 per framework). Svelte, React, Vue, Angular,
+Web Components and Solid also ship the `record-editor` (with it, `nunjucks-listbox-behavior` and the six Alpine.js
+packages, 202 helper packages in all), and each owns one complete interaction end to end:
 
 - **theme-picker**, **locale-picker**, **text-size-picker**, **motion-picker**
   and **time-zone-picker** own a user preference: selection, DOM application (`data-theme`,
@@ -165,6 +166,7 @@ Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blaz
   - [`menu-picker`](lily-design-system-svelte-menu-picker)
   - [`motion-picker`](lily-design-system-svelte-motion-picker)
   - [`org-editor`](lily-design-system-svelte-org-editor)
+  - [`record-editor`](lily-design-system-svelte-record-editor)
   - [`picker-bar`](lily-design-system-svelte-picker-bar)
   - [`search-picker`](lily-design-system-svelte-search-picker)
   - [`settings-picker`](lily-design-system-svelte-settings-picker)
@@ -186,6 +188,7 @@ Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blaz
   - [`menu-picker`](lily-design-system-react-menu-picker)
   - [`motion-picker`](lily-design-system-react-motion-picker)
   - [`org-editor`](lily-design-system-react-org-editor)
+  - [`record-editor`](lily-design-system-react-record-editor)
   - [`picker-bar`](lily-design-system-react-picker-bar)
   - [`search-picker`](lily-design-system-react-search-picker)
   - [`settings-picker`](lily-design-system-react-settings-picker)
@@ -207,6 +210,7 @@ Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blaz
   - [`menu-picker`](lily-design-system-vue-menu-picker)
   - [`motion-picker`](lily-design-system-vue-motion-picker)
   - [`org-editor`](lily-design-system-vue-org-editor)
+  - [`record-editor`](lily-design-system-vue-record-editor)
   - [`picker-bar`](lily-design-system-vue-picker-bar)
   - [`search-picker`](lily-design-system-vue-search-picker)
   - [`settings-picker`](lily-design-system-vue-settings-picker)
@@ -228,6 +232,7 @@ Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blaz
   - [`menu-picker`](lily-design-system-angular-menu-picker)
   - [`motion-picker`](lily-design-system-angular-motion-picker)
   - [`org-editor`](lily-design-system-angular-org-editor)
+  - [`record-editor`](lily-design-system-angular-record-editor)
   - [`picker-bar`](lily-design-system-angular-picker-bar)
   - [`search-picker`](lily-design-system-angular-search-picker)
   - [`settings-picker`](lily-design-system-angular-settings-picker)
@@ -292,6 +297,7 @@ Each of the nine full-helper frameworks (HTML, Svelte, React, Vue, Angular, Blaz
   - [`menu-picker`](lily-design-system-web-components-menu-picker)
   - [`motion-picker`](lily-design-system-web-components-motion-picker)
   - [`org-editor`](lily-design-system-web-components-org-editor)
+  - [`record-editor`](lily-design-system-web-components-record-editor)
   - [`picker-bar`](lily-design-system-web-components-picker-bar)
   - [`search-picker`](lily-design-system-web-components-search-picker)
   - [`settings-picker`](lily-design-system-web-components-settings-picker)

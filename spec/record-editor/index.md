@@ -1,274 +1,162 @@
-# Lily Record Editor
+# Record editor
 
-## 1. Purpose
+The one specification of the record editor helper (tasks.md P86-T5): **v1**, which is normative and is what ships, and
+**v1.1**, which is staged and not yet built. Every rule in v1 is exercised by a test; anything in neither part is out of
+scope. Package: [`@lilydesignsystem/svelte-record-editor`](../../lily-design-system-svelte-record-editor/index.md) (the
+reference), with React, Vue, Solid, Angular and Web Components ports that follow it.
 
-Build a headless Svelte 5 form editor for structured records. A developer
-describes the fields and supplies an initial record. A person edits a private
-draft, corrects errors and applies or cancels the changes as a single action.
+Origin: the reusable form of the Roadmaps staff editor specification (a draft of 2026-12-14, "A reusable form with
+Roadmaps-specific fields"): its `EditorForm` is `RecordEditor` with `createRecordDraft`, its `EditorSurface` is
+`RecordEditorDialog`. Named `record-editor` because Lily's `*-editor` names say what is edited (Markdown, Org text, a
+record), and `*Dialog` because the suffix table maps it to `<dialog>`. The 1.0 API is whatever ships here (P87-T1).
 
-For example, an event organiser can change a workshop's title, start time,
-end time and capacity in one form. The editor validates that the event ends
-after it starts. If the organiser changes only the capacity, the application
-receives just that change alongside the complete validated record.
+An earlier design on this page (typed values, `createRecordEditor`, `diffRecord`, `validateRecord`, `placement` with
+inline, dialog and drawer) was never built and disagreed with the package's own spec. It is folded into v1.1 below under
+the shipped names; [spec/history](../history/index.md) keeps the decision.
 
-## 2. Package and public API
+## 1. Goal and non-goals
 
-Create `@lilydesignsystem/svelte-record-editor` in
-`lily-design-system-svelte-record-editor/`. Ship typed Svelte components and
-framework-independent TypeScript functions.
+Edit one record's fields in a local draft, and hand back exactly what changed, without ever touching a data source.
 
-| Export                         | Responsibility                                                                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `RecordEditor`                 | A complete labelled form with fields, validation, Apply and Cancel. Offer inline, dialog and drawer presentations.             |
-| `RecordEditorFields`           | The same fields and errors inside a consumer's existing form. Render no form element or action bar.                            |
-| `createRecordEditor`           | Create an independent editing session for either component or a custom interface. Expose reactive state and explicit commands. |
-| `validateRecord`, `diffRecord` | Pure functions for validating typed values and comparing records using the field definitions.                                  |
+Not the package's: reading, saving, retrying, conflict resolution, permissions, publication or tenancy (the
+application's); autosave of any kind or a global save shortcut; rendering arbitrary components by name or writing dotted
+paths into domain objects; bundled CSS, fonts or English.
 
-Compose the controls from `@lilydesignsystem/svelte-headless`. Reuse the
-[shared typed fields](../../shared/typed-fields.ts) for compatible parsing,
-validation and formatting. Keep the editor usable in SvelteKit and standalone
-Svelte applications without a router, network client or storage provider.
+## 2. v1 (normative)
 
-### Example
+### 2.1 Public API
 
-The consumer supplies the text and owns the accepted record. The editor
-owns the draft until the consumer accepts it.
+Exports from `index.ts`: `RecordEditor` (also the default), `RecordEditorDialog`, `createRecordDraft`, the validators
+`required`, `maxCodePoints`, `maxLength`, `maxItemCodePoints` and `notAfterToday`, `localToday`, `itemsOf`, `valueOf`,
+`resolveAttributes`, `RECORD_FIELD_KINDS`, `measureText` and `textLength`; and the types `RecordDraft`,
+`RecordDraftOptions`, `RecordDraftResult`, `RecordDraftSnapshot`, `RecordField`, `RecordFieldKind`, `RecordChoice`,
+`RecordAttributeValue`, `RecordValues`, `Validator`, `ValidationContext`, `ConfirmOptions`, `RecordEditorCustomField`,
+`RecordEditorActions`, `RecordEditorDone`, `RecordEditorInvalid`, `TextLength`, `TextLengthOptions` and `TextLengthUnit`.
+Every type a public prop or callback uses is exported. Props and examples: the package's
+[index.md](../../lily-design-system-svelte-record-editor/index.md).
 
-```svelte
-<script>
-  import { RecordEditor } from "@lilydesignsystem/svelte-record-editor";
+### 2.2 Values and fields
 
-  let workshop = $state({ title: "Printmaking", capacity: 12, online: false });
+1. **Values are strings.** A record is `Record<K, string>`. A `set` or `list` value is one item per line
+   (`itemsOf`, `valueOf`); a date is `YYYY-MM-DD`. Typed values are v1.1.
+2. **Kinds**: `text`, `paragraph`, `date`, `choice`, `set`, `list`, `custom` and `fixed` (`RECORD_FIELD_KINDS`). A
+   `fixed` field is shown, never edited, validated or patched.
+3. **A field** has a `key`, `kind` and visible `label` (its accessible name), and may have a `hint`, `options` (with an
+   optional `lang` per option), `unlistedLabel` for a retired choice, `trim`, `validate`, `badInputMessage`, `equals`,
+   `attributes` (a function is read when the control renders and again when it takes focus) and `ownLabel` (a `custom`
+   or `list` field that draws its own label, hint and error; any other kind throws).
+4. **Equality by kind.** `text` after trimming, `set` ignoring order and duplicates, `list` by items in order,
+   otherwise exact; a field's `equals` overrides.
 
-  const fields = [
-    { id: "title", type: "text", label: "Title", required: true },
-    { id: "capacity", type: "number", label: "Places", min: 1, step: 1 },
-    { id: "online", type: "checkbox", label: "Online" },
-  ];
+### 2.3 The draft
 
-  function apply({ values }) {
-    workshop = values;
-    return { accepted: true };
-  }
-</script>
+5. **Three boundaries.** Typing changes the draft; Done returns a patch (the caller stages it); a separate, confirmed
+   action of the caller writes. Nothing in the package writes.
+6. **The draft is captured once**, by `createRecordDraft(fields, values, options)`, when the caller opens the editor.
+   Incoming data never changes it; a refresh is shown beside it by the caller, and `opened` stays the base.
+7. **The patch is minimal.** Only fields whose value differs from the baseline by the field's equality, after trimming
+   where the field trims. A deliberate clear of a populated field is `""` in the patch. `base` holds the opening value of
+   each patched field. The baseline is the opening values unless `options.baseline` gives others (a new record's
+   defaults are validated as changes and returned in the patch with `baseline: {}`).
+8. **Commands.** `change(key, value)` (a fixed field or unknown key is ignored), `confirm(options)`, `cancel()`,
+   `reset(values, options)` ("Add and start another"), `reject(errors)` (a refused write's field errors, the draft
+   kept; returns the first field for focus), `accept(values)` (part of the draft was saved; what did not save stays
+   changed), `snapshot()` and `subscribe(listener)`. `reject` and `accept` throw on a key that is not a field.
+9. **Configuration errors throw**: duplicate field keys; a `list` or `custom` field with no `custom` snippet; the default
+   buttons without `confirmLabel` and `cancelLabel`; `ownLabel` on another kind.
 
-<RecordEditor
-  label="Edit workshop"
-  values={workshop}
-  {fields}
-  labels={{
-    confirmLabel: "Apply",
-    cancelLabel: "Cancel",
-    loadingLabel: "Applying changes",
-    error: (issue) => (issue.code === "required" ? "Enter a value." : "Check this value."),
-  }}
-  onconfirm={apply}
-/>
-```
+### 2.4 Validation and confirmation
 
-Changing the capacity to 16 produces `changes: { capacity: 16 }` and
-`changedKeys: ["capacity"]`. Cancelling leaves the capacity at 12 and
-never calls `apply`.
+10. **On confirmation, in field order.** Each field's validators run in order and the first message wins; a fixed field
+    is not validated. Validators are told whether the value changed, the opening value, the baseline and the whole draft,
+    so limits can apply to new or changed values only, and rules can span fields. A field the browser reports as bad
+    input (`validity.badInput`, an incomplete date) gets its `badInputMessage`; a field without one is a defect and
+    throws. The result names the first invalid field.
+11. **Messages are the consumer's.** Validators take the message; the package ships no English. Lengths count code
+    points or grapheme clusters as asked (`maxLength`, `textLength`).
+12. **Results.** `onconfirm` gets `{ kind: "done", patch, base, intent }`; `oninvalid` gets `{ kind: "invalid", first,
+errors, intent }`. `intent` names a secondary action from the `actions` snippet ("another"); Enter always confirms
+    with none.
 
-## 3. Form definition
+### 2.5 The form (`RecordEditor`)
 
-Accept an ordered list of fields and sections. Use a stable field ID for
-identity, independent of the visible label, locale and position. A field
-owns the record key matching its ID by default. A custom field can instead
-declare an ordered `keys` array. A section has its own ID, label,
-ordered list of field IDs and optional `collapsible` flag. Check the
-definition when creating a session. Report duplicate IDs, duplicate ownership
-of a record key and unknown section members as configuration errors.
+13. **Focus.** An invalid confirmation moves focus to the first invalid control; each error is linked with
+    `aria-describedby`, prefixed with the consumer's `errorPrefix`, and is not a live region, so it is read once. Valid
+    input takes no focus: an inline editor leaves focus alone on mount.
+14. **Busy.** While `busy`, confirm, cancel, Escape and Close do nothing; buttons are `aria-disabled`, not `disabled`, so
+    focus stays on them; `aria-busy` is set.
+15. **Snippets.** `custom` draws `list` and `custom` fields from a `RecordEditorCustomField` (ids, value, change, error);
+    `adjacent` draws something beside a field's control; `actions` replaces the default buttons.
+16. **Markup.** A `<form class="record-editor">` with the consumer's class and rest attributes; a label, hint and error
+    per field; native controls; Enter in a single-line field confirms, Enter in a paragraph is a line break.
 
-| Field type                                | Value and control                                                                                               |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `text`, `textarea`, `email`, `url`, `tel` | String. Use the corresponding native text control. Preserve line breaks in a textarea.                          |
-| `number`                                  | Finite number or `null`. Support minimum, maximum and step. Keep incomplete input available for correction.     |
-| `date`, `time`                            | Calendar date or local time string, or `null`. Preserve the entered date and time without time-zone conversion. |
-| `checkbox`                                | Boolean. An unchecked control supplies `false`.                                                                 |
-| `select`, `radio`                         | One stable option ID or `null`. Each option has a localised label and an optional disabled state.               |
-| `checkbox-group`                          | A list of unique option IDs. Compare membership independently of display order.                                 |
-| `custom`                                  | A typed Svelte snippet that edits one or more declared record keys.                                             |
+### 2.6 The surface (`RecordEditorDialog`)
 
-Each field accepts a visible `label`, optional `description`, `required`,
-`readOnly`, `disabled`, `visibleWhen(values)` and `validate(value, values)`.
-Allow a field to provide `parse`, `format` and `equals` functions. Keep the
-stored value separate from its display text. Treat an ID as a literal key.
+17. **A real modal, mounted only while open.** Nothing renders while `open` is false; open, it is a `<dialog>` opened
+    with `showModal()`, in the shared modal stack, with first-field focus.
+18. **It never closes itself.** Escape and the close button call `onrequestclose(reason)`; the caller closes. No light
+    dismiss. A nested widget that prevents its Escape keydown keeps the dialog from cancelling.
+19. **Focus return.** On close, focus goes to `opener` (default: the element focused at opening, never `<body>`); if it
+    is gone, to `returnFocus()`.
+20. **Same DOM across widths.** `placement` (`center` or `side`) is an attribute; switching it re-renders nothing.
+    `heading`, `headingLevel` and `closeLabel` are the consumer's; `closeIcon` replaces the built-in icon.
+21. **Unused means free.** No timers, observers or document listeners; the dialog's own events only.
 
-- **Sections** group related controls under a legend or heading. A collapsible
-  section preserves its fields, errors and draft values while closed.
-- **Conditional fields** retain their draft while hidden. Exclude hidden,
-  disabled and read-only fields from validation and changes. Use their
-  opening values in the submitted record. Restore their draft when editable
-  again. Validate fields in collapsed sections normally.
-- **Custom controls** receive stable IDs, the declared values, help and error
-  associations, a typed update callback and a way to register a focus target.
-  A time-range control can update `start` and `end` together. Report the
-  individual keys that changed and associate a range error with the control.
-- **Read-only mode** renders labelled values using the field formatters.
-  Keep values selectable and omit editing actions. A modal read-only view
-  requires a consumer-provided close label.
+### 2.7 Tests
 
-## 4. Editing session
+- `record-draft.test.ts`: the worked example (a clear plus a concurrent refresh gives `{ statusLabel: "" }`), minimal
+  patches, baselines, equality by kind, fixed fields, field-order validation, legacy over-limit values, code points,
+  midnight, bad input, cancel, reset, reject, accept, subscriptions, duplicate keys, `resolveAttributes`.
+- `RecordEditor.test.ts`: names and links, retired choices, the patch from real typing, focus on the first invalid
+  field, Enter, Cancel, busy by keyboard and pointer, external changes, the snippets, the missing drawer, intent, no
+  style and no English.
+- `RecordEditorDialog.test.ts` and `e2e/dialog.spec.ts` (Chromium, Firefox, WebKit): modal and inert, first-field
+  focus, Escape and Close as requests, nested Escape, busy, width switching, focus return and its fallback.
+- `ssr.test.ts`: server rendering; `examples.test.ts`: the guide's examples run.
 
-`RecordEditor` creates a session from `values` and `fields`, or accepts an existing
-`session` instead. `RecordEditorFields` requires a session. Two components sharing
-one session observe the same draft, errors and busy state. Each rendered
-instance generates unique DOM IDs.
+### 2.8 Roadmaps acceptance it serves
 
-| Command                                            | Behaviour                                                                                                   |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `createRecordEditor({ values, fields, validate })` | Capture an immutable opening record and create an independent draft. The record validator is optional.      |
-| `setValue(key, value)`                             | Update one editable value. Recalculate affected visibility and dirty state.                                 |
-| `setValues(patch)`                                 | Apply a group of edits in one update. Evaluate dependent rules against the resulting draft once.            |
-| `validate()`                                       | Return the typed candidate and issues without calling the consumer's confirmation handler.                  |
-| `confirm(handler)`                                 | Validate, focus the first error if necessary, otherwise offer the validated change set to the handler once. |
-| `reset()`                                          | Restore opening values and clear touched state and errors. Keep the editor open.                            |
-| `cancel()`                                         | Reset the draft and emit one cancellation. Close a modal presentation.                                      |
-| `replace(values)`                                  | Explicitly begin a new session with these values, discarding the previous draft and errors.                 |
+A2 (draft stable across refresh, Cancel keeps earlier pending edits, Done changes only edited fields, legacy limits,
+intentional clears) and the form-surface parts of A8 (Escape, validation, return focus). The rest of the Roadmaps
+acceptance list belongs to the application.
 
-Expose read-only snapshots of `initial`, `draft`, `dirty`, `changedKeys`,
-`touched`, `issues` and `busy`. A temporarily invalid edit is still dirty.
-Reverting all fields to their opening values clears the dirty state. Compare
-typed values using each field's equality rule. Distinguish a deliberate clear
-from an omitted key. Preserve `0`, `false`, `""`, `null` and empty lists.
+## 3. v1.1 (staged, not built)
 
-Never mutate values supplied by the consumer, including arrays and nested
-plain objects. An incoming record refresh replaces a pristine draft. While
-dirty or busy, preserve the current draft and opening record and notify the
-consumer through `onexternalchange` once per distinct replacement.
-Ignore a consumer echo of the accepted values. Let the
-consumer decide when to call `replace`. Updating labels, options or the
-presentation alone must preserve the draft, focus and selection.
+Each item names its task; each is additive, so v1 code keeps working.
 
-## 5. Validation and confirmation
+1. **Healthcare forms (P86-T6).** `fieldId(key)` on the component and `fieldIds` in `RecordEditorInvalid`, for an
+   error summary's links; an `errorSummary` snippet focused on an invalid submit (a form-level issue with no field
+   focuses it too); a `record-editor-control-row` wrapper for `adjacent`; `.record-editor` rules in the 67 themes; a
+   three-part date with partial precision (P29-T1); `maxLength` with a character count; checked radios in
+   `focusInitial()`; a focusable scrolling body. (Already in v1: `closeIcon`, and the dialog mounted only while open.)
+2. **Field's hooks (P93-T3, P86-T10).** Each field renders `field record-editor-field`, `field-label record-editor-label`,
+   `field-description record-editor-hint`, `field-error record-editor-error` and the error prefix pair, a `<fieldset>`
+   for a set, so a theme's Field rule styles it; one implementation of label, hint, error and ids shared with `Field`.
+3. **`RecordEditorFields`.** The same fields and errors inside a consumer's existing form, with no `<form>` or action
+   bar, on a shared draft; two components on one draft see the same draft, errors and busy state.
+4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps
+   its draft and errors and expands to reveal its first invalid field.
+5. **`visibleWhen(draft)` and `readOnly`.** A hidden, disabled or read-only field keeps its draft, is not validated and is
+   not patched; showing it again restores the draft. A read-only editor renders labelled, selectable values and no
+   actions; a modal read-only view needs the consumer's close label.
+6. **Record validators.** A validator on the whole draft that can name a field or the form, run after the field
+   validators.
+7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's
+   `labels.error(issue)`, so changing language reformats errors without losing the draft.
+8. **Typed values.** `number`, `checkbox`, `time`, `email`, `url` and `tel` kinds with typed values (`0`, `false` and
+   `null` preserved), `parse` and `format`, and the shared [typed fields](../../shared/typed-fields.ts); string
+   values stay the default.
+9. **Multi-key custom fields.** A custom control declaring several keys (a time range updating `start` and `end`
+   together), with one associated range error and only the changed keys in the patch.
+10. **Pending confirmation.** An async `onconfirm` that may refuse with issues: one call for repeated clicks and Enter,
+    the draft kept on refusal, the baseline reset on acceptance, errors propagated, no automatic retry.
 
-Run parsing and field constraints first, then field validators, then the
-record validator on the complete typed candidate. The record validator can
-associate an issue with a specific field or the whole form. Keep issue codes
-and parameters independent of translated messages. A required value check
-must allow zero and false. Offer a separate constraint for a checkbox that
-must be checked.
+Acceptance tests for v1.1, one per numbered case of the earlier design: an edited nested value leaves the supplied
+record unchanged; reverting clears dirty; a range reports only its changed keys; hiding omits changes and showing
+restores the draft; a refresh preserves unsent typing; one handler call during async confirmation; a modal traps focus
+and respects a nested popup's Escape; an embedded form has one `<form>`; labels change language without losing the
+draft, and a right-to-left example reflows at 320 CSS pixels and 400% zoom; hydration has no id collisions.
 
-Use `diffRecord(fields, initial, values)` to return `changes` and `changedKeys`.
-Use `validateRecord(fields, values, validate?)` to return an ordered list of
-issues. A field validator returns one issue or `undefined`. A record validator
-returns a list of issues, empty on success.
+---
 
-Validate a touched field on blur. After an unsuccessful confirmation,
-revalidate affected errors as the person edits. On confirmation, validate
-every eligible field, reveal the first invalid control in form order and
-focus it. For a form-level issue with no field, focus the error summary.
-Keep all entered text available for correction.
-
-```ts
-type ChangeSet<T extends object> = {
-  initial: Readonly<T>;
-  values: T;
-  changes: Partial<T>;
-  changedKeys: readonly (keyof T)[];
-};
-
-type Issue = {
-  fieldId?: string;
-  code: string;
-  params?: Record<string, string | number>;
-};
-
-type Confirmation<T extends object> =
-  { accepted: true; values?: T } | { accepted: false; issues: readonly Issue[] };
-
-type Confirm<T extends object> = (
-  result: ChangeSet<T>,
-) => Confirmation<T> | Promise<Confirmation<T>>;
-```
-
-- `onchange` reports a user edit once with the affected keys and draft.
-  Initialisation, formatting, reset and translation changes emit no edit.
-- `onconfirm` receives independent snapshots. Order `changedKeys` by field
-  definition. Permit an unchanged valid record to be confirmed with an empty
-  patch, including a new record populated with defaults.
-- While confirmation is pending, expose `aria-busy`, announce the supplied
-  loading label and prevent further edits, duplicate submissions, reset,
-  replacement and dismissal. Preserve the focused control.
-- On acceptance, use the returned values when supplied, otherwise the
-  submitted values, as the next baseline. Clear errors and dirty state.
-  Leave an inline editor open and close a modal editor.
-- On refusal, retain the draft, present the supplied issues and allow
-  correction. On a thrown error, clear busy state, retain the draft and
-  propagate the error to the consumer. Never retry automatically.
-- `oncancel` receives the dismissal reason, either `cancel`, `close` or
-  `escape`. A disposed session ignores late results.
-
-## 6. Presentation and keyboard interaction
-
-Accept `placement="inline" | "dialog" | "drawer"`, defaulting to inline.
-Provide bindable `open` for modal presentations. Use a native form with
-one submit path. Keep the action area replaceable through a Svelte snippet
-receiving session state and commands. An embedded `RecordEditorFields` must work
-inside an existing form without nesting another form.
-
-- Give the form a visible heading or accessible name from `label`. Associate
-  each label, description and error with its control. Use a fieldset and
-  legend for related choices. Set `aria-invalid` on invalid controls.
-- Inline rendering leaves focus alone. Open a dialog or drawer with
-  `showModal()`, remember the invoking element and focus the first enabled
-  editable control, falling back to the heading. Restore focus to the
-  invoker on close or a consumer-supplied fallback if it has disappeared.
-- Keep Tab and Shift+Tab in document order. Preserve native input shortcuts,
-  multiline Enter and input method composition. Escape closes an active
-  child popup first. An unhandled Escape cancels a modal edit. Clicking
-  outside the modal leaves the draft open.
-- Announce validation and confirmation outcomes once. Keep focus visible
-  when content scrolls, including with a keyboard open on a small screen.
-  Release listeners, observers and pending work on close or destruction.
-
-## 7. Styling and localisation
-
-Provide `record-editor` and `record-editor-fields` root classes, retain consumer classes
-and forward remaining HTML attributes to the root. Expose stable hooks for
-the heading, sections, fields, descriptions, errors, summary and actions.
-Expose `data-placement`, `data-dirty`, `data-invalid`, `data-readonly` and
-`data-busy` for styling. Ship no CSS, fonts, icons or theme dependency.
-
-Require consumer-provided labels for all rendered actions, messages and
-announcements. The `labels.error(issue)` formatter supplies validation text.
-Inherit language and text direction. Accept a locale for display formatting.
-Changing locale must reformat displayed values and errors without changing
-the underlying record. Use logical placement for drawers in both directions.
-
-Support server rendering and hydration with stable IDs. Defer browser APIs
-until mount. Keep each instance independent, including when several editors
-appear on one page.
-
-## 8. Deliverables and acceptance tests
-
-Ship the package, generated TypeScript declarations, API documentation and
-a SvelteKit example page. Demonstrate an inline record, a modal edit, a
-drawer, a custom time range and an embedded form. Include a consumer that
-refuses an edit asynchronously and accepts the corrected submission.
-
-Provide an automated test for every numbered case. Use pure unit tests
-for values and validation, component tests for the form and browser tests
-for keyboard, focus, reflow and hydration.
-
-1. Editing a nested value leaves the supplied record unchanged. Cancel
-   restores all opening values without invoking confirmation.
-2. Changing a field and reverting it clears the dirty state. Clearing a
-   populated field emits its empty value. Zero and false survive submission.
-3. A custom range reports only the changed member keys. An end before the
-   start produces a single associated error.
-4. Hiding an edited field omits its changes. Showing it again restores the
-   draft. A collapsed section expands to reveal its first invalid field.
-5. An incoming record refresh preserves unsent typing. Explicit replacement
-   starts clean. Two editor instances never share state accidentally.
-6. Repeated clicks and Enter during an asynchronous confirmation invoke the
-   handler once. A refusal retains edits. Acceptance resets the baseline.
-7. A modal traps focus, respects a nested popup's Escape handling and
-   returns focus to the opener. Inline editing takes no focus on mount.
-8. An embedded form contains one form element. Native submission validates
-   once. Enter inside a textarea inserts a line break.
-9. Labels and errors change language without losing the draft. A right-to-left
-   example reflows at 320 CSS pixels and 400% zoom with no clipped actions.
-10. Server-rendered markup hydrates without ID collisions. Closing and
-    reopening repeatedly leaves no stale subscriptions or duplicate events.
+Lily™ and Lily Design System™ are trademarks.
