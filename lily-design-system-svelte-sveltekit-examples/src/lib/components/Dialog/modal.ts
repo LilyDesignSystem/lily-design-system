@@ -99,14 +99,76 @@ function restoreInert(node: HTMLDialogElement): void {
     ownInert.delete(node);
 }
 
+// The modals opened by the fallback, without showModal (jsdom, very old browsers), on a global like the stack. Nothing
+// makes the page behind them inert natively, so this module does: every element beside the path from <body> to an open
+// modal gets `inert` and `aria-hidden="true"` (tasks.md P96-T22; the Roadmaps tracker, "Modal keyboard behaviour").
+const fallbackModals = ((globalThis as Record<symbol, unknown>)[
+    Symbol.for("lily.openModals.fallback")
+] ??= new Set()) as Set<HTMLDialogElement>;
+
+// Each page element's own `inert` and `aria-hidden`, recorded the first time the fallback hid it and given back only
+// when no open modal needs it hidden: after the last fallback modal closes, whatever order they close in. One record per
+// element, shared by every modal, so a modal opened above another never records the values the first one set.
+const pageOwn = ((globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals.page")] ??=
+    new Map()) as Map<Element, { inert: boolean; ariaHidden: string | null }>;
+
+const UNRENDERED = new Set(["script", "style", "template", "link", "meta", "noscript"]);
+
+/** The elements beside the paths from `<body>` to the open modals: the page behind them. */
+function pageBehind(): Set<Element> {
+    const outside = new Set<Element>();
+    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
+    // Every open modal's path is kept, a native one's too, so neither a lower modal nor its container is hidden: the
+    // stack's own inert (syncInert) guards a lower modal.
+    const kept = new Set<Element>();
+    for (const node of openModals) {
+        if (!node.isConnected) continue;
+        for (let el: Element | null = node; el && el !== document.body; el = el.parentElement)
+            kept.add(el);
+    }
+    for (const el of kept) {
+        const parent = el.parentElement;
+        if (!parent) continue;
+        for (const sibling of parent.children)
+            if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
+    }
+    return outside;
+}
+
+function syncPage(): void {
+    const outside = pageBehind();
+    for (const [el, own] of pageOwn) {
+        if (outside.has(el)) continue;
+        el.toggleAttribute("inert", own.inert);
+        if (own.ariaHidden === null) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", own.ariaHidden);
+        pageOwn.delete(el);
+    }
+    for (const el of outside) {
+        if (pageOwn.has(el)) continue;
+        pageOwn.set(el, {
+            inert: el.hasAttribute("inert"),
+            ariaHidden: el.getAttribute("aria-hidden"),
+        });
+        el.setAttribute("inert", "");
+        el.setAttribute("aria-hidden", "true");
+    }
+}
+
+function sync(): void {
+    syncInert();
+    syncPage();
+}
+
 // The record editor's dialog, which keeps the same stack without this module, calls it after it changes the stack.
-(globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals.sync")] = syncInert;
+(globalThis as Record<symbol, unknown>)[Symbol.for("lily.openModals.sync")] = sync;
 
 function forget(node: HTMLDialogElement): void {
     const at = openModals.indexOf(node);
     if (at >= 0) openModals.splice(at, 1);
+    fallbackModals.delete(node);
     restoreInert(node);
-    syncInert();
+    sync();
 }
 
 /** The element marked autofocus, else the first that can take focus. */
@@ -151,7 +213,8 @@ export function modalDialog(node: HTMLDialogElement, enabled: boolean | ModalOpt
         if (modal) {
             forget(node);
             openModals.push(node);
-            syncInert();
+            if (!native) fallbackModals.add(node);
+            sync();
         }
         const chosen = resolve(options.initialFocus);
         if (chosen && node.contains?.(chosen)) {

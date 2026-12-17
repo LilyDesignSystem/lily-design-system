@@ -98,6 +98,7 @@
       <li><code>rows</code>: number (default: undefined) -- number of visible text rows (browser default if unset)</li>
       <li><code>required</code>: boolean (default: false) -- whether the text-area-input is required for form submission</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the text-area-input is disabled</li>
+      <li><code>autoResize</code>: boolean (default: false) -- grow and shrink with the text: CSS <code>field-sizing: content</code> where the browser has it, else a height fitted on each change and when the width changes (<code>rows</code> is the floor); sets <code>data-auto-resize</code>. Without <code>field-sizing</code>, a field that grew with pasted lines shrinks back to one row when they are deleted with Backspace (<code>browser-tests/text-area-auto-resize.browser.ts</code>, every engine; tasks.md P87-T16, P96-T26). Svelte first</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the text-area-input element</li>
     </ul>
     <h3>Recipes</h3>

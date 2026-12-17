@@ -4890,7 +4890,7 @@ only when two applications write the same code.
       closes it while loading; Retry and Close after a failure; a late form leaves focus in a warning above it).
 - [x] P96-T22 (done 2026-12-17 in Svelte: shared records in `Dialog/modal.ts`, seven tests) Out-of-order modal cleanup in the fallback without `showModal()`: open two, remove the lower first, close the
       upper; the page's original `inert` and `aria-hidden` come back only after the last closes. Tests that bite.
-- [ ] P96-T23 Actions and focus example: Button, a link styled as an action and an unstyled disclosure, in compact,
+- [x] P96-T23 (done 2026-12-17 in Svelte: an "Actions and focus" fixture and story, `actions-and-focus.browser.ts` in three engines; DropdownMenu returns focus to its trigger on Escape in WebKit) Actions and focus example: Button, a link styled as an action and an unstyled disclosure, in compact,
       standard and icon-only sizes with leading and trailing icons; a pending action with `aria-busy`, `aria-disabled` and
       focus kept through a failed request and retry, a second activation refused.
 - [ ] P96-T24 Navigation hooks: one set of item, group heading, separator, icon and selected-mark hooks for menus; current,
@@ -4899,7 +4899,7 @@ only when two applications write the same code.
       touch target.
 - [ ] P96-T25 Lists and loading: a single-link card beside an item with independent actions, a table row and its narrow
       card, Skeleton and EmptyState with one status message for the list; reusable surface, divider and placeholder styles.
-- [ ] P96-T26 Collapsible with a predictable closed height (a block flex summary sized to its content, English and Welsh),
+- [x] P96-T26 (done 2026-12-17: closed-height SSR and browser tests in 74 themes, TextAreaInput shrinks without field-sizing, popup placement at a viewport edge in three engines; the tooltip width defect moves to P96-T24) Collapsible with a predictable closed height (a block flex summary sized to its content, English and Welsh),
       TextAreaInput that shrinks again without CSS `field-sizing`, and menu and tooltip placement without CSS anchor
       positioning near a viewport edge, in three engines.
 - [ ] P96-T27 Adoption docs: incremental adoption with CSS layers (where `lily-theme-default`, `lily-theme-selected` and
@@ -4922,3 +4922,5 @@ only when two applications write the same code.
 - [ ] P96-T34 Density and target size (maintainer decisions 2026-12-17): `data-target-size="minimum"` (24px, WCAG 2.5.8) and
       `"enhanced"` (44px, 2.5.5) take hit-area size out of `data-density`; `data-density` takes five values, densest to roomiest, `most`, `more`, `normal`, `less` and `least` (after CSS `prefers-contrast: more | less`); `touch` and `compact` stay as deprecated aliases until 1.0,
       and the unreleased `comfortable` is renamed with no alias. Supersedes the naming question in P96-T32.
+- [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
+      Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).

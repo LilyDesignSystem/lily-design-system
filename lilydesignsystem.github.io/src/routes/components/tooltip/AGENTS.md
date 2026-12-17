@@ -62,7 +62,12 @@
 
 ## Known limitations
 
-None known.
+- The reference themes give an anchored tooltip `max-width: calc(100vw - 1rem)` on a content box, so with its padding a long
+  label is wider than a 320px viewport and, with no fallback position that fits, runs off the edge (Chromium, Firefox and
+  WebKit, 2026-12-17). Until the themes size it as a border box, `.tooltip { box-sizing: border-box; }` in the consumer's
+  CSS keeps it whole; `browser-tests/popup-placement-edge.browser.ts` pins both (tasks.md P96-T26). Without anchor
+  positioning it is whole but not beside its trigger. Hovering across the gap onto it and Escape with focus kept on the
+  trigger hold in every engine.
 
 ## References
 

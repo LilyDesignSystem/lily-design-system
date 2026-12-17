@@ -205,10 +205,18 @@
         if (!popoverSupported(menuRef!)) open = !open;
     }
 
-    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+    // Closing puts focus back on the trigger while it is still in the menu (APG menu button). The browser's own return
+    // goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is
+    // nothing: focus stayed on the closed menu (tasks.md P96-T26). Focus an item's action moved elsewhere stays there.
+    function close() {
+        if (menuRef?.contains(document.activeElement)) triggerRef?.focus();
+        open = false;
+    }
+
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
     function onMenuClick(event: MouseEvent) {
         const item = (event.target as Element).closest(ITEMS);
-        if (item && item.getAttribute("aria-disabled") !== "true") open = false;
+        if (item && item.getAttribute("aria-disabled") !== "true") close();
     }
 
     function onMenuKeydown(event: KeyboardEvent) {
@@ -261,7 +269,7 @@
             }
             case "Escape": {
                 event.preventDefault();
-                open = false;
+                close();
                 break;
             }
             default: {
