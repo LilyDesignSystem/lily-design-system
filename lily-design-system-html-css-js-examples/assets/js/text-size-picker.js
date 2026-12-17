@@ -1,7 +1,32 @@
-// Vendored by bin/sync from lily-design-system-html-text-size-picker: source 1eaa23e5d1597b0d, text 6fec2aa9e45fa915. Do not edit.
+// Vendored by bin/sync from lily-design-system-html-text-size-picker: source e5371ae942f159ac, text f7802c4920e5394b. Do not edit.
 // text-size-picker.ts
 import { ListboxController } from "./listbox-controller.js";
 var SVG_NS = "http://www.w3.org/2000/svg";
+var TEXT_SIZE_STEPS = [
+    "largest",
+    "larger",
+    "large",
+    "normal",
+    "small",
+    "smaller",
+    "smallest",
+    "tiny",
+    "tinier",
+    "tiniest",
+];
+var USER_CHOSEN_SIZES = ["tiny", "tinier", "tiniest"];
+function initialSize(sizes, defaultValue) {
+    if (defaultValue) {
+        if (USER_CHOSEN_SIZES.includes(defaultValue))
+            throw new RangeError(
+                `TextSizePicker: defaultValue "${defaultValue}" is a user-chosen size; an author never sets text below 1rem`,
+            );
+        return defaultValue;
+    }
+    if (sizes.includes("medium")) return "medium";
+    if (sizes.includes("normal")) return "normal";
+    return sizes.find((size) => !USER_CHOSEN_SIZES.includes(size)) ?? "";
+}
 function sizeName(size) {
     return size
         .split("-")
@@ -90,6 +115,7 @@ var TextSizePicker = class extends HTMLElement {
         return this.getAttribute("default-value") ?? "";
     }
     set defaultValue(v) {
+        if (v) initialSize(this.#sizes, v);
         if (v) this.setAttribute("default-value", v);
         else this.removeAttribute("default-value");
     }
@@ -229,6 +255,7 @@ var TextSizePicker = class extends HTMLElement {
         if (labelsAttr !== null && Object.keys(this.#sizeLabels).length === 0) {
             this.#sizeLabels = parseJsonObject(labelsAttr);
         }
+        if (this.defaultValue) initialSize(this.#sizes, this.defaultValue);
         if (!this.#initialised) {
             this.#initialised = true;
             this.#resolveInitialValue();
@@ -281,12 +308,7 @@ var TextSizePicker = class extends HTMLElement {
                 if (this.#sizes.includes(stored)) initial = stored;
             } catch {}
         }
-        if (!initial) {
-            initial =
-                this.defaultValue ||
-                (this.#sizes.includes("medium") ? "medium" : this.#sizes[0]) ||
-                "";
-        }
+        if (!initial) initial = initialSize(this.#sizes, this.defaultValue || void 0);
         this.#keptValue = initial;
         if (initial && initial !== this.value) {
             this.setAttribute("value", initial);
@@ -597,4 +619,11 @@ function createTooltip(button, className, id, getLabel, isOpen) {
 if (typeof customElements !== "undefined" && !customElements.get("text-size-picker")) {
     customElements.define("text-size-picker", TextSizePicker);
 }
-export { TextSizePicker, nextTextSizePickerId, sizeName };
+export {
+    TEXT_SIZE_STEPS,
+    TextSizePicker,
+    USER_CHOSEN_SIZES,
+    initialSize,
+    nextTextSizePickerId,
+    sizeName,
+};

@@ -10,7 +10,8 @@
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`<label for={fieldId}>` -- links the visible label to the input element",
-    "`aria-describedby` on the control -- the description and the error shown, passed to the control by the component (Svelte: `children({ id, describedBy, invalid })`)",
+    "`aria-describedby` on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (Svelte and React, P96-T46), and passed to the children too (Svelte: `children({ id, describedBy, invalid })`) for server-rendered HTML",
+    "`aria-invalid=\"true\"` on the control -- while an error is shown (Svelte and React set it, P96-T46)",
     "`aria-hidden=\"true\"` -- on the required asterisk in the catalogs that still render one (not Svelte)",
     "`data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling"
   ],
@@ -29,7 +30,7 @@
     "`optionalText`: string (optional) -- your words after the label of a field that is not required, such as \"(optional)\", in a `field-optional` span (Svelte first)",
     "`as`: \"div\" | \"fieldset\" (default: \"div\") -- `\"fieldset\"` for a group of controls: the root is a `<fieldset>`, the label its `<legend>`, and the description and error describe the fieldset instead of each control (Svelte first)",
     "`inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted",
-    "`children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }` to spread onto the control"
+    "`children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it `{ id, describedBy, invalid }`; give the control the `id`, and Field links the rest (spread `describedBy` and `invalid` as well only for server-rendered HTML)"
   ],
   "related": [
     "form",

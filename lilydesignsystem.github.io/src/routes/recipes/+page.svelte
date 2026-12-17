@@ -1552,7 +1552,7 @@ Happy birthday!&lt;/textarea&gt;
      that tells them apart (&quot;Sam Jones, Cardiff&quot; and &quot;Sam Jones, Swansea&quot;), in your words and punctuation. A failed
      assignment keeps the value as it was and shows your message: the error is linked from aria-describedby only while
      it is shown, and aria-invalid goes on the control itself, never on the wrapper. The combobox writes the chosen
-     option&#x27;s data-value (the id) into a hidden input for the form, and shows the person&#x27;s words in the field; filtering
+     option&#x27;s data-value (the id) into a hidden input inside it for the form (Svelte: Combobox&#x27;s name, P96-T45), and shows the person&#x27;s words in the field; filtering
      the options as the person types is yours. Who may be chosen, asking for confirmation, permissions and what happens
      when people remove themselves stay with your app. Svelte: the PeoplePicker composition and the /people-picker
      example. --&gt;
@@ -1648,12 +1648,12 @@ Happy birthday!&lt;/textarea&gt;
     &gt;
       2 people match.
     &lt;/p&gt;
+    &lt;input
+      type=&quot;hidden&quot;
+      name=&quot;clinical-lead&quot;
+      value=&quot;person-42&quot;
+    /&gt;
   &lt;/div&gt;
-  &lt;input
-    type=&quot;hidden&quot;
-    name=&quot;clinical-lead&quot;
-    value=&quot;person-42&quot;
-  /&gt;
 &lt;/div&gt;
 </code></pre>
     </article>

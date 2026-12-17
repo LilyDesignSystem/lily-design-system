@@ -97,6 +97,9 @@
       <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
       <li><code>checked</code>: boolean (default: false) -- whether the switch is on, bindable with two-way <code>checked</code> binding</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the switch is disabled</li>
+      <li><code>name</code>: string (optional) -- form field name; with it the form sends <code>name=value</code> while the switch is on (Svelte and React)</li>
+      <li><code>value</code>: string (default: <code>"on"</code>) -- what the form sends while the switch is on</li>
+      <li><code>form</code>: string (optional) -- the id of the form the switch belongs to, when it sits outside it</li>
       <li><code>...restProps</code>: spread onto the <code>&lt;button&gt;</code> element</li>
     </ul>
     <h3>Recipes</h3>

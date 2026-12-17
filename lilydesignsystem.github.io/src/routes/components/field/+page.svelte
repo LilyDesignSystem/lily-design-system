@@ -84,7 +84,8 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>&lt;label for=&#123;fieldId&#125;&gt;</code> -- links the visible label to the input element</li>
-      <li><code>aria-describedby</code> on the control -- the description and the error shown, passed to the control by the component (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>)</li>
+      <li><code>aria-describedby</code> on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (Svelte and React, P96-T46), and passed to the children too (Svelte: <code>children(&#123; id, describedBy, invalid &#125;)</code>) for server-rendered HTML</li>
+      <li><code>aria-invalid="true"</code> on the control -- while an error is shown (Svelte and React set it, P96-T46)</li>
       <li><code>aria-hidden="true"</code> -- on the required asterisk in the catalogs that still render one (not Svelte)</li>
       <li><code>data-required</code>, <code>data-invalid</code> -- data attributes on the wrapper for consumer CSS styling</li>
     </ul>
@@ -105,7 +106,7 @@
       <li><code>optionalText</code>: string (optional) -- your words after the label of a field that is not required, such as "(optional)", in a <code>field-optional</code> span (Svelte first)</li>
       <li><code>as</code>: "div" | "fieldset" (default: "div") -- <code>"fieldset"</code> for a group of controls: the root is a <code>&lt;fieldset&gt;</code>, the label its <code>&lt;legend&gt;</code>, and the description and error describe the fieldset instead of each control (Svelte first)</li>
       <li><code>inputId</code>: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted</li>
-      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it <code>&#123; id, describedBy, invalid &#125;</code> to spread onto the control</li>
+      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.). Svelte passes it <code>&#123; id, describedBy, invalid &#125;</code>; give the control the <code>id</code>, and Field links the rest (spread <code>describedBy</code> and <code>invalid</code> as well only for server-rendered HTML)</li>
     </ul>
     <h3>Recipes</h3>
     <ul>

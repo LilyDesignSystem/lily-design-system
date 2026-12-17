@@ -100,7 +100,7 @@ The consumer provides the visually-hidden CSS. The component renders with a `.sc
 ## Advice
 
 - **Designers**: Identify icon-only controls that need supplementary text for screen readers. Document the intended screen reader text alongside visual designs.
-- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers. Separate visible and hidden text with a no-break space first inside the span (`Read more<ScreenReaderSpan>{"\u00a0"}about…</ScreenReaderSpan>`; `&nbsp;` in HTML and Razor). A plain space, before the span or inside it, is lost from the text Chromium exposes to Orca, which read the two words as one; the accessible name keeps it, so a test of the name alone misses it (tasks.md P96-T37, correcting P93-T5). See [speech separators](../../docs/patterns/speech-separators/index.md).
+- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers. Separate visible and hidden text with a no-break space first inside the span (`Read more<ScreenReaderSpan>{"\u00a0"}about…</ScreenReaderSpan>`; `&nbsp;` in HTML and Razor). A plain space, before the span or inside it, is lost from the text Chromium exposes to Orca, which read the two words as one; the accessible name keeps it, so a test of the name alone misses it (tasks.md P96-T37, correcting P93-T5). See [speech separators](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/patterns/speech-separators/index.md).
 
 ## Related components
 

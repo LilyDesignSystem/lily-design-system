@@ -1422,7 +1422,7 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
      that tells them apart ("Sam Jones, Cardiff" and "Sam Jones, Swansea"), in your words and punctuation. A failed
      assignment keeps the value as it was and shows your message: the error is linked from aria-describedby only while
      it is shown, and aria-invalid goes on the control itself, never on the wrapper. The combobox writes the chosen
-     option's data-value (the id) into a hidden input for the form, and shows the person's words in the field; filtering
+     option's data-value (the id) into a hidden input inside it for the form (Svelte: Combobox's name, P96-T45), and shows the person's words in the field; filtering
      the options as the person types is yours. Who may be chosen, asking for confirmation, permissions and what happens
      when people remove themselves stay with your app. Svelte: the PeoplePicker composition and the /people-picker
      example. -->
@@ -1518,12 +1518,12 @@ Uses [field](https://lilydesignsystem.com/components/field/), [label](https://li
     >
       2 people match.
     </p>
+    <input
+      type="hidden"
+      name="clinical-lead"
+      value="person-42"
+    />
   </div>
-  <input
-    type="hidden"
-    name="clinical-lead"
-    value="person-42"
-  />
 </div>
 ```
 
