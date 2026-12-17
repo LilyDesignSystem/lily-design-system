@@ -22,7 +22,7 @@ Potrebujete git, Node 22 alebo novší a pnpm 10 alebo novší. Hodí sa akýko�
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-angular-headless
 pnpm install
-pnpm test        # vitest + TestBed, all 608 components
+pnpm test        # vitest + TestBed, all 674 components
 pnpm run build-storybook
 ```
 

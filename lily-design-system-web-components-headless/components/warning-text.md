@@ -12,14 +12,14 @@ From the Storybook story, `components/warning-text.stories.ts`.
 
 ```html
 <lily-warning-text
-  ><span slot="icon">!</span><span class="screen-reader-span">Warning</span> You can be fined up to
-  £5,000 if you do not register.</lily-warning-text
+  ><span slot="icon">!</span><span class="screen-reader-span">Warning&nbsp;</span>You can be fined
+  up to £5,000 if you do not register.</lily-warning-text
 >
 ```
 
 ## Usage notes
 
-- `<lily-warning-text>` `<span slot="icon">`!`</span>` `<span class="screen-reader-span">`Warning`</span>` You can be fined if you do not register.
+- `<lily-warning-text>` `<span slot="icon">`!`</span>` `<span class="screen-reader-span">`Warning&nbsp;`</span>`You can be fined if you do not register.
 - `</lily-warning-text>`
 
 ## References

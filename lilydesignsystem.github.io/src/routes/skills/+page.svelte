@@ -124,7 +124,7 @@
             href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill"
             >skill</a
           >
-          (573/608)
+          (639/674)
         </td>
         <td><a aria-label="Web Components helpers skill" href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill">skill</a></td>
       </tr>
@@ -132,11 +132,11 @@
   </table>
   <p>
     Web Components is the one exception in both directions: its headless
-    catalog is a deliberate 574-of-607 scope (native custom elements, no
+    catalog is a deliberate 639-of-674 scope (native custom elements, no
     framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its
     umbrella skill says so rather than implying one exists. A ninth catalog,
     Alpine.js, is covered by a headless skill
-    (lily-design-system-alpine-headless-skill) for all 608 components, but it
+    (lily-design-system-alpine-headless-skill) for all 674 components, but it
     has no helpers or example app yet, so it has no umbrella or helpers skill.
   </p>
 

@@ -127,7 +127,10 @@ hidden span (`Change<span class="screen-reader-span">&nbsp;name</span>`). A plai
 the text Chromium exposes to Orca, which reads the two words as one. The accessible name keeps the space, so a test
 of the name alone misses the bug. `e2e/exposed-text.ts` reads the exposed text instead. P96-T41 fixed this in 2,625
 files across every catalog, the 94 identifier views, the data-grid link hints and warning-text, and
-`hidden-text-separators.browser.ts` now guards it. Pattern: `docs/patterns/speech-separators`.
+`hidden-text-separators.browser.ts` now guards it. Pattern: `docs/patterns/speech-separators`. Since P96-T55 the SvelteKit,
+Next.js, Nuxt and Angular examples apps each have a `/hidden-text-separators` page of their own views and `warning-text`,
+read by `e2e/hidden-text-separators.spec.ts` (Chromium); Solid waits for a `solid-headless` release after 0.7.0, whose
+views still end the label with a plain space, and Web Components has no examples app.
 
 ## Related topics
 

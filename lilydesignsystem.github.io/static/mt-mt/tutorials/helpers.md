@@ -234,7 +234,7 @@ Kull pakkett għandu l-ispec tiegħu, testijiet immappjati mal-klawżoli tal-isp
 
 ## Passi li jmiss
 
-- [Katalogu tal-komponenti](https://lilydesignsystem.com/components/) — ir-referenza sħiħa tal-607 komponent.
+- [Katalogu tal-komponenti](https://lilydesignsystem.com/components/) — ir-referenza sħiħa tal-674 komponent.
 - [Għajnuna](https://lilydesignsystem.com/mt-mt/help/) — issolvi l-problemi u mistoqsijiet frekwenti.
 - [Għaliex Lily](https://lilydesignsystem.com/mt-mt/why/) — u kif tappoġġja l-proġett.
 

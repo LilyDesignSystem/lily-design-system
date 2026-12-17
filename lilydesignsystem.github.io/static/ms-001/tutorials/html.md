@@ -88,7 +88,7 @@ Atau langkau menulis CSS sepenuhnya — pautkan salah satu daripada 63 tema siap
 
 - Ujian repo dijalankan dalam pelayar sebenar: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook bagi setiap komponen: `pnpm run storybook`.
-- [Aplikasi contoh HTML+CSS+JS](https://lilydesignsystem.com/ms-001/examples/) menunjukkan kesemua 608 komponen digayakan, boleh dicari dan didemonstrasikan.
+- [Aplikasi contoh HTML+CSS+JS](https://lilydesignsystem.com/ms-001/examples/) menunjukkan kesemua 674 komponen digayakan, boleh dicari dan didemonstrasikan.
 
 ## Langkah seterusnya
 

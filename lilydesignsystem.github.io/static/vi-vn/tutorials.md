@@ -168,5 +168,5 @@ Trao cho người dùng quyền kiểm soát giao diện, ngôn ngữ, cỡ ch�
 ## Sau các hướng dẫn
 
 - Duyệt [danh mục thành phần](https://lilydesignsystem.com/components/) — mỗi thành phần đều ghi rõ prop, hợp đồng ARIA và hành vi bàn phím của nó.
-- Sao chép một [ứng dụng ví dụ](https://lilydesignsystem.com/vi-vn/examples/) để xem cả 608 thành phần được tạo kiểu và cùng hoạt động — CSS nhắm vào đúng các móc lớp bạn vừa dùng, nên hãy sao chép bất kỳ phần nào vào dự án và điều chỉnh tùy ý.
+- Sao chép một [ứng dụng ví dụ](https://lilydesignsystem.com/vi-vn/examples/) để xem cả 674 thành phần được tạo kiểu và cùng hoạt động — CSS nhắm vào đúng các móc lớp bạn vừa dùng, nên hãy sao chép bất kỳ phần nào vào dự án và điều chỉnh tùy ý.
 - Có câu hỏi? Trang [trợ giúp](https://lilydesignsystem.com/vi-vn/help/) có câu trả lời, phần hỏi đáp và cách liên hệ một người thân thiện. Và nếu một hướng dẫn có thể rõ ràng hơn, hãy [cho chúng tôi biết](https://github.com/LilyDesignSystem) — chúng tôi sẵn lòng cải thiện.

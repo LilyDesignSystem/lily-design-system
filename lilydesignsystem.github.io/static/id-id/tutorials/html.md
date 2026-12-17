@@ -88,7 +88,7 @@ Atau lewati sama sekali penulisan CSS secara manual — tautkan salah satu dari 
 
 - Pengujian repositori berjalan di peramban sungguhan: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook untuk setiap komponen: `pnpm run storybook`.
-- [Aplikasi contoh HTML+CSS+JS](https://lilydesignsystem.com/id-id/examples/) menampilkan semua 608 komponen yang bergaya, dapat dicari, dan didemonstrasikan.
+- [Aplikasi contoh HTML+CSS+JS](https://lilydesignsystem.com/id-id/examples/) menampilkan semua 674 komponen yang bergaya, dapat dicari, dan didemonstrasikan.
 
 ## Langkah berikutnya
 

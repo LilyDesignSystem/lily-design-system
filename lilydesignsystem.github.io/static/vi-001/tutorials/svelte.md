@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Các thành phần nằm trong `src/lib/components/&#123;Name&#125;/`, mỗi thành phần một thư mục với tệp `.svelte` , các bài kiểm thử, story và tài liệu của nó nằm cạnh nhau. Sao chép các thư mục bạn cần vào ứng dụng, hoặc phụ thuộc vào kho mã và nhập trực tiếp.

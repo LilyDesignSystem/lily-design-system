@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## આગળનાં પગલાં
 
-- [ઘટક કેટલોગ](https://lilydesignsystem.com/components/) — બધા 608 ઘટકોનો સંપૂર્ણ સંદર્ભ.
+- [ઘટક કેટલોગ](https://lilydesignsystem.com/components/) — બધા 674 ઘટકોનો સંપૂર્ણ સંદર્ભ.
 - [મદદ](https://lilydesignsystem.com/gu-001/help/) — સમસ્યા નિવારણ અને FAQ.
 - [Lily શા માટે](https://lilydesignsystem.com/gu-001/why/) — અને પ્રોજેક્ટને કેવી રીતે ટેકો આપવો.
 

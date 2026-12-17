@@ -234,7 +234,7 @@ Setiap paket memiliki spec sendiri, pengujian yang dipetakan ke klausa spec, con
 
 ## Langkah berikutnya
 
-- [Katalog komponen](https://lilydesignsystem.com/components/) — referensi lengkap 608 komponen.
+- [Katalog komponen](https://lilydesignsystem.com/components/) — referensi lengkap 674 komponen.
 - [Bantuan](https://lilydesignsystem.com/id-id/help/) — pemecahan masalah dan FAQ.
 - [Mengapa Lily](https://lilydesignsystem.com/id-id/why/) — dan cara mendukung proyek.
 

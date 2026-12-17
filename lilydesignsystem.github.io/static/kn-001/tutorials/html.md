@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - ರೆಪೊದ ಪರೀಕ್ಷೆಗಳು ನಿಜವಾದ ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ ನಡೆಯುತ್ತವೆ: `pnpm install && pnpm test` (WebDriverIO).
 - ಪ್ರತಿ ಘಟಕಕ್ಕೆ Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್](https://lilydesignsystem.com/kn-001/examples/) ಎಲ್ಲಾ 608 ಘಟಕಗಳನ್ನು ಶೈಲೀಕೃತ, ಹುಡುಕಬಹುದಾದ ಮತ್ತು ಪ್ರದರ್ಶಿತವಾಗಿ ತೋರಿಸುತ್ತದೆ.
+- [HTML+CSS+JS ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್](https://lilydesignsystem.com/kn-001/examples/) ಎಲ್ಲಾ 674 ಘಟಕಗಳನ್ನು ಶೈಲೀಕೃತ, ಹುಡುಕಬಹುದಾದ ಮತ್ತು ಪ್ರದರ್ಶಿತವಾಗಿ ತೋರಿಸುತ್ತದೆ.
 
 ## ಮುಂದಿನ ಹಂತಗಳು
 

@@ -234,7 +234,7 @@ Vsak paket ima svoj spec, teste, povezane s klavzulami specifikacije, izvedljive
 
 ## Naslednji koraki
 
-- [Katalog komponent](https://lilydesignsystem.com/components/) — popolna referenca 608 komponent.
+- [Katalog komponent](https://lilydesignsystem.com/components/) — popolna referenca 674 komponent.
 - [Pomoč](https://lilydesignsystem.com/sl-si/help/) — odpravljanje težav in pogosta vprašanja.
 - [Zakaj Lily](https://lilydesignsystem.com/sl-si/why/) — in kako podpreti projekt.
 

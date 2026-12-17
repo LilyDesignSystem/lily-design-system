@@ -88,7 +88,7 @@ Edo saltatu CSSa eskuz idaztea osorik — lotu prest dauden 63 gaietako bat eta 
 
 - Biltegiko probak benetako nabigatzaileetan exekutatzen dira: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook osagai bakoitzeko: `pnpm run storybook`.
-- [HTML+CSS+JS adibide-aplikazioak](https://lilydesignsystem.com/eu-001/examples/) 608 osagaiak erakusten ditu estilatuta, bilagarri eta demostratuta.
+- [HTML+CSS+JS adibide-aplikazioak](https://lilydesignsystem.com/eu-001/examples/) 674 osagaiak erakusten ditu estilatuta, bilagarri eta demostratuta.
 
 ## Hurrengo pausoak
 

@@ -234,7 +234,7 @@ Pub pakkya a'n jeves y spec y honan, previow mappys dhe gleusow spec, ensamplow 
 
 ## Kammow nessa
 
-- [Rolyans darnow](https://lilydesignsystem.com/components/) — an dhogynnans kowl a'n 608 darn.
+- [Rolyans darnow](https://lilydesignsystem.com/components/) — an dhogynnans kowl a'n 674 darn.
 - [Skoodhya](https://lilydesignsystem.com/kw-gb/help/) — kudynnow ha FAQ.
 - [Prag Lily](https://lilydesignsystem.com/kw-gb/why/) — ha fatell yllir skoodhya an raglen.
 

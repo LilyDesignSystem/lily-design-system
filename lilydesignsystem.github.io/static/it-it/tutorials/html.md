@@ -88,7 +88,7 @@ Oppure salta del tutto la scrittura a mano del CSS — collega uno dei 63 temi p
 
 - I test del repository girano su browser reali: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook per ogni componente: `pnpm run storybook`.
-- [App di esempio HTML+CSS+JS](https://lilydesignsystem.com/it-it/examples/) mostra tutti i 608 componenti stilizzati, ricercabili e dimostrati.
+- [App di esempio HTML+CSS+JS](https://lilydesignsystem.com/it-it/examples/) mostra tutti i 674 componenti stilizzati, ricercabili e dimostrati.
 
 ## Prossimi passi
 

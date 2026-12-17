@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - Тесты репозитория запускаются в настоящих браузерах: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook для каждого компонента: `pnpm run storybook`.
-- [Пример приложения HTML+CSS+JS](https://lilydesignsystem.com/ru-001/examples/) показывает все 608 компонента оформленными, с поиском и демонстрацией.
+- [Пример приложения HTML+CSS+JS](https://lilydesignsystem.com/ru-001/examples/) показывает все 674 компонента оформленными, с поиском и демонстрацией.
 
 ## Дальнейшие шаги
 

@@ -168,5 +168,5 @@ Dajte používateľom kontrolu nad témou, jazykom, veľkosťou textu, pohybom, 
 ## Po návodoch
 
 - Prezrite si [katalóg komponentov](https://lilydesignsystem.com/components/) — každý komponent dokumentuje svoje vlastnosti, zmluvu ARIA a správanie klávesnice.
-- Naklonujte [ukážkovú aplikáciu](https://lilydesignsystem.com/sk-sk/examples/) , aby ste videli všetkých 608 komponentov naštýlovaných a spolupracujúcich — CSS cieli na rovnaké háčiky tried, ktoré ste práve použili, takže skopírujte ľubovoľnú časť do svojho projektu a upravte ju podľa chuti.
+- Naklonujte [ukážkovú aplikáciu](https://lilydesignsystem.com/sk-sk/examples/) , aby ste videli všetkých 674 komponentov naštýlovaných a spolupracujúcich — CSS cieli na rovnaké háčiky tried, ktoré ste práve použili, takže skopírujte ľubovoľnú časť do svojho projektu a upravte ju podľa chuti.
 - Otázky? [Stránka pomocníka](https://lilydesignsystem.com/sk-sk/help/) má odpovede, často kladené otázky a spôsoby, ako sa spojiť s priateľským človekom. A ak by niektorý návod mohol byť jasnejší, [povedzte nám](https://github.com/LilyDesignSystem) — radi ho vylepšíme.

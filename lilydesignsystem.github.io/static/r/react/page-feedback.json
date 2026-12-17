@@ -3,7 +3,7 @@
   "name": "page-feedback",
   "type": "registry:component",
   "title": "PageFeedback",
-  "description": "A.",
+  "description": "A short question asking whether the page was useful, with yes and no buttons.",
   "author": "Lily Design System <https://lilydesignsystem.com>",
   "registryDependencies": [
     "@lily/dev-warning-utils"

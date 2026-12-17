@@ -30,9 +30,9 @@ Lily は、一般向け、フレームワークごと、サブプロジェクト
 | Solid | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-headless-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-helpers-skill) |
 | Svelte | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-headless-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-helpers-skill) |
 | Vue | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
-| Web Components | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (573/608) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
+| Web Components | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [スキル](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components は、両方向での唯一の例外です。ヘッドレスカタログは意図的に 608 個中 573 個の範囲で（ネイティブのカスタム要素で、フレームワークのランタイムはなく、 残りの 35 個のコンポーネントは恒久的に対象外です）、Web Components のサンプルアプリもまだありません。総合スキルは、あるかのようにほのめかさず、ありのままにそう述べています。
+Web Components は、両方向での唯一の例外です。ヘッドレスカタログは意図的に 674 個中 639 個の範囲で（ネイティブのカスタム要素で、フレームワークのランタイムはなく、 残りの 35 個のコンポーネントは恒久的に対象外です）、Web Components のサンプルアプリもまだありません。総合スキルは、あるかのようにほのめかさず、ありのままにそう述べています。
 
 ## スキルを 1 つ追加する
 

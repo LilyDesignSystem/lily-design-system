@@ -30,9 +30,9 @@ Lily는 일반, 프레임워크별, 하위 프로젝트별로 초점을 맞춘 �
 | Solid | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-headless-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-helpers-skill) |
 | Svelte | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-headless-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-helpers-skill) |
 | Vue | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
-| Web Components | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (573/608) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
+| Web Components | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [스킬](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components는 양쪽 모두에서 유일한 예외입니다. 헤드리스 카탈로그는 의도적으로 608개 중 573개 범위이며(네이티브 커스텀 엘리먼트이고 프레임워크 런타임이 없으며, 나머지 35개 컴포넌트는 영구적으로 제외됩니다), Web Components 예제 앱은 아직 없습니다. 통합 스킬은 있는 것처럼 암시하지 않고 그대로 그렇게 밝힙니다.
+Web Components는 양쪽 모두에서 유일한 예외입니다. 헤드리스 카탈로그는 의도적으로 674개 중 639개 범위이며(네이티브 커스텀 엘리먼트이고 프레임워크 런타임이 없으며, 나머지 35개 컴포넌트는 영구적으로 제외됩니다), Web Components 예제 앱은 아직 없습니다. 통합 스킬은 있는 것처럼 암시하지 않고 그대로 그렇게 밝힙니다.
 
 ## 스킬 하나 추가하기
 

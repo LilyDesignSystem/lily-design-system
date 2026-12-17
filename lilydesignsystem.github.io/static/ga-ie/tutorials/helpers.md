@@ -234,7 +234,7 @@ Tá a spec féin ag gach pacáiste, tástálacha mapáilte ar chlásail an spec,
 
 ## Na chéad chéimeanna eile
 
-- [Catalóg na gcomhpháirteanna](https://lilydesignsystem.com/components/) — tagairt iomlán na 608 comhpháirt.
+- [Catalóg na gcomhpháirteanna](https://lilydesignsystem.com/components/) — tagairt iomlán na 674 comhpháirt.
 - [Cabhair](https://lilydesignsystem.com/ga-ie/help/) — fabhtcheartú agus ceisteanna coitianta.
 - [Cén fáth Lily](https://lilydesignsystem.com/ga-ie/why/) — agus conas tacú leis an tionscadal.
 

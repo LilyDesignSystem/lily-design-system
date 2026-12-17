@@ -88,7 +88,7 @@ Au ruka kuandika CSS kwa mkono kabisa — unganisha mojawapo ya mandhari 63 yali
 
 - Majaribio ya hifadhi hii huendeshwa kwenye vivinjari halisi: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook kwa kila kipengele: `pnpm run storybook`.
-- [Programu ya mifano ya HTML+CSS+JS](https://lilydesignsystem.com/sw-001/examples/) inaonyesha vipengele vyote 608 vikiwa na mapambo, vinavyotafutika, na vyenye maonyesho.
+- [Programu ya mifano ya HTML+CSS+JS](https://lilydesignsystem.com/sw-001/examples/) inaonyesha vipengele vyote 674 vikiwa na mapambo, vinavyotafutika, na vyenye maonyesho.
 
 ## Hatua zinazofuata
 

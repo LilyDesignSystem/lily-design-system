@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## 次のステップ
 
-- [コンポーネントカタログ](https://lilydesignsystem.com/components/) — 608 コンポーネントの完全なリファレンス。
+- [コンポーネントカタログ](https://lilydesignsystem.com/components/) — 674 コンポーネントの完全なリファレンス。
 - [ヘルプ](https://lilydesignsystem.com/ja-jp/help/) — トラブルシューティングと FAQ。
 - [Lily を選ぶ理由](https://lilydesignsystem.com/ja-jp/why/) — そしてプロジェクトを支援する方法。
 

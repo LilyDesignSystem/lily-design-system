@@ -168,5 +168,5 @@ Wape watumiaji udhibiti wa mandhari, lugha, ukubwa wa maandishi, mwendo, utafuta
 ## Baada ya mafunzo
 
 - Pitia [orodha ya vipengele](https://lilydesignsystem.com/components/) — kila kipengele kinaeleza sifa zake, mkataba wa ARIA, na tabia ya kibodi.
-- Nakili [programu ya mifano](https://lilydesignsystem.com/sw-001/examples/) ili kuona vipengele vyote 608 vikiwa na mapambo na vinafanya kazi pamoja — CSS inalenga vishikio vilevile vya darasa ulivyotumia sasa, hivyo nakili sehemu yoyote kwenye mradi wako na uirekebishe upendavyo.
+- Nakili [programu ya mifano](https://lilydesignsystem.com/sw-001/examples/) ili kuona vipengele vyote 674 vikiwa na mapambo na vinafanya kazi pamoja — CSS inalenga vishikio vilevile vya darasa ulivyotumia sasa, hivyo nakili sehemu yoyote kwenye mradi wako na uirekebishe upendavyo.
 - Maswali? [Ukurasa wa msaada](https://lilydesignsystem.com/sw-001/help/) una majibu, maswali yanayoulizwa mara kwa mara, na njia za kumfikia binadamu rafiki. Na kama somo linaweza kuwa wazi zaidi, [tuambie](https://github.com/LilyDesignSystem) — tutafurahi kuliboresha.

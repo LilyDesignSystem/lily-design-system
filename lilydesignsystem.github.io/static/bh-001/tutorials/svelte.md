@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 घटक इहाँ रहेलें: `src/lib/components/&#123;Name&#125;/`, हर घटक खातिर एगो निर्देशिका जेहमें `.svelte` फाइल, ओकर परीक्षण, story आ दस्तावेज साथे-साथ बाड़ें। जवन निर्देशिका चाहीं ओकरा के आपन ऐप में कॉपी करीं, भा रेपो पर निर्भर रहीं आ सीधे आयात करीं।

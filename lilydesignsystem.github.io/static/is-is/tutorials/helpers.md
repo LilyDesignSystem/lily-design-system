@@ -234,7 +234,7 @@ Hver pakki hefur sína eigin spec, próf varpað á spec-ákvæði, keyranleg d�
 
 ## Næstu skref
 
-- [Íhlutasafn](https://lilydesignsystem.com/components/) — full viðmiðun allra 608 íhlutanna.
+- [Íhlutasafn](https://lilydesignsystem.com/components/) — full viðmiðun allra 674 íhlutanna.
 - [Hjálp](https://lilydesignsystem.com/is-is/help/) — bilanaleit og algengar spurningar.
 - [Af hverju Lily](https://lilydesignsystem.com/is-is/why/) — og hvernig á að styðja verkefnið.
 

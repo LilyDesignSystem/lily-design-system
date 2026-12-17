@@ -168,5 +168,5 @@ Dodiet lietotājiem kontroli pār tēmu, valodu, teksta izmēru, kustību, mekl�
 ## Pēc apmācībām
 
 - Pārlūkojiet [komponenšu katalogu](https://lilydesignsystem.com/components/) — katra komponente dokumentē savas īpašības, ARIA līgumu un tastatūras uzvedību.
-- Klonējiet [paraugu lietotni](https://lilydesignsystem.com/lv-001/examples/) , lai redzētu visas 608 komponentes stilizētas un darbojamies kopā — CSS mērķē uz tiem pašiem klases āķiem, ko tikko izmantojāt, tāpēc kopējiet jebkuru daļu savā projektā un pielāgojiet, kā vēlaties.
+- Klonējiet [paraugu lietotni](https://lilydesignsystem.com/lv-001/examples/) , lai redzētu visas 674 komponentes stilizētas un darbojamies kopā — CSS mērķē uz tiem pašiem klases āķiem, ko tikko izmantojāt, tāpēc kopējiet jebkuru daļu savā projektā un pielāgojiet, kā vēlaties.
 - Jautājumi? [Palīdzības lapā](https://lilydesignsystem.com/lv-001/help/) ir atbildes, BUJ un veidi, kā sasniegt draudzīgu cilvēku. Un ja kāda apmācība varētu būt skaidrāka, [pastāstiet mums](https://github.com/LilyDesignSystem) — mēs to ar prieku uzlabosim.

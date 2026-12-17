@@ -168,5 +168,5 @@ Adj a felhasználóknak kontrollt a téma, a nyelv, a szövegméret, a mozgás, 
 ## Az oktatóanyagok után
 
 - Böngészd a [komponenskatalógust](https://lilydesignsystem.com/components/) – minden komponens dokumentálja a tulajdonságait, az ARIA-szerződését és a billentyűzetes viselkedését.
-- Klónozz egy [példaalkalmazást](https://lilydesignsystem.com/hu-001/examples/) , hogy mind az 608 komponenst stílusozva és együttműködve lásd – a CSS ugyanazokat az osztályhorgokat célozza, amelyeket az imént használtál, így másold át bármelyik részét a projektedbe, és igazítsd kedved szerint.
+- Klónozz egy [példaalkalmazást](https://lilydesignsystem.com/hu-001/examples/) , hogy mind az 674 komponenst stílusozva és együttműködve lásd – a CSS ugyanazokat az osztályhorgokat célozza, amelyeket az imént használtál, így másold át bármelyik részét a projektedbe, és igazítsd kedved szerint.
 - Kérdésed van? A [súgóoldalon](https://lilydesignsystem.com/hu-001/help/) válaszokat, GYIK-et és a barátságos emberekhez vezető utakat találsz. És ha egy oktatóanyag világosabb lehetne, [szólj nekünk](https://github.com/LilyDesignSystem) – szívesen javítjuk.

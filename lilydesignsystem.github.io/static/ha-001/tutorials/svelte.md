@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Abubuwan suna cikin `src/lib/components/&#123;Name&#125;/`, kundin adireshi ɗaya ga kowane abu mai fayil ɗin `.svelte` , gwaje-gwajensa, story da takardunsa tare. Kwafi kundin adireshin da kake buƙata zuwa app ɗinka, ko dogara da ma'ajiyar ka shigo kai tsaye.

@@ -168,5 +168,5 @@ Kullanıcılara tema, dil, metin boyutu, hareket, arama, sayfa bağlantıları, 
 ## Öğreticilerden sonra
 
 - [Bileşen kataloğuna](https://lilydesignsystem.com/components/) göz atın — her bileşen prop'larını, ARIA sözleşmesini ve klavye davranışını belgeler.
-- [Bir örnek uygulamayı](https://lilydesignsystem.com/tr-tr/examples/) klonlayarak 608 bileşenin tümünü biçimlendirilmiş ve birlikte çalışır halde görün — CSS, az önce kullandığınız sınıf kancalarını hedefler; dilediğiniz kısmı projenize kopyalayıp istediğiniz gibi ayarlayın.
+- [Bir örnek uygulamayı](https://lilydesignsystem.com/tr-tr/examples/) klonlayarak 674 bileşenin tümünü biçimlendirilmiş ve birlikte çalışır halde görün — CSS, az önce kullandığınız sınıf kancalarını hedefler; dilediğiniz kısmı projenize kopyalayıp istediğiniz gibi ayarlayın.
 - Sorunuz mu var? [Yardım sayfasında](https://lilydesignsystem.com/tr-tr/help/) cevaplar, bir SSS ve dost canlısı bir insana ulaşma yolları var. Ve bir öğretici daha açık olabilirse, [bize söyleyin](https://github.com/LilyDesignSystem) — memnuniyetle iyileştiririz.

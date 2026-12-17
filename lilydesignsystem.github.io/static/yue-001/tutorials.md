@@ -168,5 +168,5 @@ Razor 元件,附帶參數、 `ChildContent`,同 bUnit 測試。
 ## 教學之後
 
 - 瀏覽 [元件目錄](https://lilydesignsystem.com/components/) — 每個元件都記錄咗佢嘅屬性、ARIA 合約同鍵盤行為。
-- 複製一個 [範例應用程式](https://lilydesignsystem.com/yue-001/examples/) 睇吓全部 608 個元件加咗樣式並一齊運作 — CSS 針對你啱啱用過嘅同一批類別掛鉤,所以可以將任何部分複製入你嘅項目,隨意調整。
+- 複製一個 [範例應用程式](https://lilydesignsystem.com/yue-001/examples/) 睇吓全部 674 個元件加咗樣式並一齊運作 — CSS 針對你啱啱用過嘅同一批類別掛鉤,所以可以將任何部分複製入你嘅項目,隨意調整。
 - 有問題? [幫助頁面](https://lilydesignsystem.com/yue-001/help/) 有答案、常見問題,同聯絡一個友善嘅真人嘅方法。如果教學可以更清晰, [話畀我哋知](https://github.com/LilyDesignSystem) — 我哋好樂意改進。

@@ -88,7 +88,7 @@ Tai ohita CSS:n käsin kirjoittaminen kokonaan — linkitä yksi 63 valmiista te
 
 - Repon testit ajetaan oikeilla selaimilla: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook jokaiselle komponentille: `pnpm run storybook`.
-- [HTML+CSS+JS-esimerkkisovellus](https://lilydesignsystem.com/fi-fi/examples/) näyttää kaikki 608 komponenttia tyyliteltyinä, haettavina ja esiteltyinä.
+- [HTML+CSS+JS-esimerkkisovellus](https://lilydesignsystem.com/fi-fi/examples/) näyttää kaikki 674 komponenttia tyyliteltyinä, haettavina ja esiteltyinä.
 
 ## Seuraavat askeleet
 

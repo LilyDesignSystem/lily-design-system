@@ -18,7 +18,7 @@ Lily 幫你搞掂最難嘅部分 — 語義、無障礙、鍵盤行為、國際�
 
 - **預設無障礙。** WCAG 2.2 AAA 係每個元件嘅目標。模式跟隨 WAI-ARIA Authoring Practices;每個互動元件都可以用鍵盤操作,有文件記錄嘅合約;範例應用程式保持乾淨嘅 axe-core 基線。
 - **設計上就可國際化。** 每個使用者睇到嘅字串 — 每個標籤、錯誤同公告 — 都係跨框架名稱穩定嘅屬性,所以翻譯自然流動。RTL 同雙向文字繼承自你嘅 `dir`。感知地區設定嘅元件將地區設定當作屬性,永遠係明確指定。
-- **一個目錄,八個框架。** 同樣嘅 608 個元件(573 個係原生 Web Components),喺 HTML、Svelte、React、Vue、Angular、Blazor、Nunjucks 同 Web Components 入面有相同嘅類別掛鉤同屬性慣例。你嘅 CSS 同團隊嘅知識可以跨技術棧轉移。
+- **一個目錄,八個框架。** 同樣嘅 674 個元件(639 個係原生 Web Components),喺 HTML、Svelte、React、Vue、Angular、Blazor、Nunjucks 同 Web Components 入面有相同嘅類別掛鉤同屬性慣例。你嘅 CSS 同團隊嘅知識可以跨技術棧轉移。
 - **唔揀 CSS 策略。** 每個元件根元素一個穩定嘅 kebab-case 類別。語義化 CSS、Tailwind 工具類、CSS-in-JS,或者 63 個現成主題之一 — Lily 全部歡迎,並且優雅咁讓路。
 - **永遠免費,由你話事。** 開源授權由你揀:BSD、MIT、Apache-2.0、OGL-UK-3.0、CC-BY-SA-4.0、GPL-2.0 或 GPL-3.0。冇專業版、冇席位授權、冇遙測。
 

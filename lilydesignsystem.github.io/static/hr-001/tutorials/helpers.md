@@ -234,7 +234,7 @@ Svaki paket ima vlastiti spec, testove povezane s klauzulama specifikacije, izvr
 
 ## Sljedeći koraci
 
-- [Katalog komponenti](https://lilydesignsystem.com/components/) — potpuna referenca 608 komponente.
+- [Katalog komponenti](https://lilydesignsystem.com/components/) — potpuna referenca 674 komponente.
 - [Pomoć](https://lilydesignsystem.com/hr-001/help/) — rješavanje problema i FAQ.
 - [Zašto Lily](https://lilydesignsystem.com/hr-001/why/) — i kako podržati projekt.
 

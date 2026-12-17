@@ -168,5 +168,5 @@ Gefðu notendum stjórn á þema, tungumáli, textastærð, hreyfingu, leit, sí
 ## Eftir kennsluefnin
 
 - Skoðaðu [íhlutasafnið](https://lilydesignsystem.com/components/) — hver íhlutur skjalfestir eiginleika sína, ARIA-samning og lyklaborðshegðun.
-- Afritaðu [dæmaforrit](https://lilydesignsystem.com/is-001/examples/) til að sjá alla 608 íhlutina stílaða og vinna saman — CSS-ið miðar á sömu klasakróka og þú varst að nota, svo afritaðu hvaða hluta sem er í verkefnið þitt og aðlagaðu að vild.
+- Afritaðu [dæmaforrit](https://lilydesignsystem.com/is-001/examples/) til að sjá alla 674 íhlutina stílaða og vinna saman — CSS-ið miðar á sömu klasakróka og þú varst að nota, svo afritaðu hvaða hluta sem er í verkefnið þitt og aðlagaðu að vild.
 - Spurningar? [hjálparsíðan](https://lilydesignsystem.com/is-001/help/) hefur svör, algengar spurningar og leiðir til að ná í vingjarnlega manneskju. Og ef kennsluefni gæti verið skýrara, [segðu okkur](https://github.com/LilyDesignSystem) — við bætum það með ánægju.

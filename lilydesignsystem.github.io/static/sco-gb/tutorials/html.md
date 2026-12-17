@@ -88,7 +88,7 @@ Or skip scrievin CSS bi haund entirely — link ane o the 63 ready-made themes a
 
 - The repo's tests rin real browsers: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook for ilka component: `pnpm run storybook`.
-- The [HTML+CSS+JS example app](https://lilydesignsystem.com/sco-gb/examples/) shaws aw 608 components styled, searchable, an demoed.
+- The [HTML+CSS+JS example app](https://lilydesignsystem.com/sco-gb/examples/) shaws aw 674 components styled, searchable, an demoed.
 
 ## Neist steps
 

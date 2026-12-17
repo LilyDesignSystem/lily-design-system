@@ -234,7 +234,7 @@ Mae gan bob pecyn ei spec ei hun, profion wedi'u mapio i gymalau'r spec, enghrei
 
 ## Y camau nesaf
 
-- [Catalog cydrannau](https://lilydesignsystem.com/components/) — cyfeirnod llawn y 608 cydran.
+- [Catalog cydrannau](https://lilydesignsystem.com/components/) — cyfeirnod llawn y 674 cydran.
 - [Cymorth](https://lilydesignsystem.com/cy-ar/help/) — datrys problemau a chwestiynau cyffredin.
 - [Pam Lily](https://lilydesignsystem.com/cy-ar/why/) — a sut i gefnogi'r prosiect.
 

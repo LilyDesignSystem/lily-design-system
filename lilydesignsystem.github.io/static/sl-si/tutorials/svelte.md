@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-headless
 pnpm install
 pnpm test        # vitest — thousands of component cases
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Komponente so v `src/lib/components/&#123;Name&#125;/`, ena mapa na komponento z datoteko `.svelte` , njenimi testi, storyji in dokumentacijo drug ob drugem. Kopirajte potrebne mape v svojo aplikacijo ali se zanesite na repozitorij in uvažajte neposredno.

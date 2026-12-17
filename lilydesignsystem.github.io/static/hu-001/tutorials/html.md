@@ -88,7 +88,7 @@ Vagy hagyd ki teljesen a CSS kézzel írását — hivatkozz a 63 kész téma eg
 
 - A tároló tesztjei valódi böngészőkben futnak: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook minden komponenshez: `pnpm run storybook`.
-- [A HTML+CSS+JS példaalkalmazás](https://lilydesignsystem.com/hu-001/examples/) mind az 608 komponenst stílusosan, kereshetően és bemutatva mutatja.
+- [A HTML+CSS+JS példaalkalmazás](https://lilydesignsystem.com/hu-001/examples/) mind az 674 komponenst stílusosan, kereshetően és bemutatva mutatja.
 
 ## További lépések
 

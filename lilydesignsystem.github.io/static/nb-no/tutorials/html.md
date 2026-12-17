@@ -88,7 +88,7 @@ Eller hopp over håndskrevet CSS helt — lenk til ett av de 63 ferdige temaene,
 
 - Repoets tester kjører i ekte nettlesere: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook for hver komponent: `pnpm run storybook`.
-- [HTML+CSS+JS-eksempelappen](https://lilydesignsystem.com/nb-no/examples/) viser alle 608 komponentene stilet, søkbare og demonstrert.
+- [HTML+CSS+JS-eksempelappen](https://lilydesignsystem.com/nb-no/examples/) viser alle 674 komponentene stilet, søkbare og demonstrert.
 
 ## Neste steg
 

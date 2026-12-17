@@ -234,7 +234,7 @@ Bawat package ay may sariling spec, mga pagsusuring nakamapa sa mga clause ng sp
 
 ## Mga susunod na hakbang
 
-- [Catalog ng component](https://lilydesignsystem.com/components/) — ang buong reference ng 608 component.
+- [Catalog ng component](https://lilydesignsystem.com/components/) — ang buong reference ng 674 component.
 - [Tulong](https://lilydesignsystem.com/tl-001/help/) — pag-troubleshoot at FAQ.
 - [Bakit Lily](https://lilydesignsystem.com/tl-001/why/) — at paano suportahan ang proyekto.
 

@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## الخطوات التالية
 
-- [فهرس المكوّنات](https://lilydesignsystem.com/components/) — المرجع الكامل للمكوّنات الـ 608.
+- [فهرس المكوّنات](https://lilydesignsystem.com/components/) — المرجع الكامل للمكوّنات الـ 674.
 - [المساعدة](https://lilydesignsystem.com/ar-001/help/) — استكشاف الأخطاء والأسئلة الشائعة.
 - [لماذا Lily](https://lilydesignsystem.com/ar-001/why/) — وكيف تدعم المشروع.
 

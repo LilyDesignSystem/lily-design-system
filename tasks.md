@@ -5008,7 +5008,7 @@ only when two applications write the same code.
       `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
 - [ ] P96-T54 Shadow DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing
       behind it inert (found 2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
-- [ ] P96-T55 Follow-ups to P96-T41: WarningText docs and `component-demos.ts` still show "Warning" then a plain space
+- [x] P96-T55 (done 2026-12-17: WarningText in every catalog; `/hidden-text-separators` with an exposed-text e2e in the SvelteKit, Next.js, Nuxt and Angular apps; the 82 Angular identifier views assert their hidden label; France NIR reads "Numéro d'inscription au répertoire" in HTML and Alpine; Solid waits for a solid-headless release after 0.7.0) Follow-ups to P96-T41: WarningText docs and `component-demos.ts` still show "Warning" then a plain space
       before the text (use a no-break space; the demo data is generated, so change its source); the exposed-text browser
       test for React, Vue, Solid, Angular and Web Components (each examples app's e2e with `exposed-text.ts`); assertions on
       the hidden text of the Angular views that have none; check the France NIR hidden label wording in HTML and Alpine.
@@ -5020,7 +5020,7 @@ only when two applications write the same code.
       the on-screen keyboard; a `wheel-picker` test for notched wheels and trackpads; compare `combobox` with Bootstrap
       6's Combobox when v6 is stable; decide on a virtualised long list or keep pointing to `data-grid`; a wizard
       composition from `step-list` and forms.
-- [ ] P96-T57 Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
+- [x] P96-T57 (done 2026-12-17: current counts read 674, or 639 for Web Components, with dated counts kept; `page-feedback` described; the compare date left as 28 October 2026, since nothing was re-read) Remaining "608 components" counts (about 13 files: why, skills, tutorials, spec topics) and the compare
       index's "Read on 28 October 2026" in all 64 languages; `components.tsv` gives `page-feedback` the description "a".
 - [ ] P96-T58 Framework form contracts beyond Angular (from P96-T47): check Vue's `v-model` on every value-holding
       component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
@@ -5061,3 +5061,7 @@ only when two applications write the same code.
       dropping duplicated header comments); an entries browser test in the HTML or React examples; and, for the Roadmaps
       project to do, production builds against the entries, sign-in without the record-editor entry, the Light to Dark
       switch trial and 200% zoom checked by hand.
+- [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
+      0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
+      lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
+      "inscription"; identifier labels in a local language (the NIR one) carry no `lang`.

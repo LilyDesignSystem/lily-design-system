@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## ขั้นต่อไป
 
-- [แคตตาล็อกคอมโพเนนต์](https://lilydesignsystem.com/components/) — เอกสารอ้างอิงครบทั้ง 608 คอมโพเนนต์
+- [แคตตาล็อกคอมโพเนนต์](https://lilydesignsystem.com/components/) — เอกสารอ้างอิงครบทั้ง 674 คอมโพเนนต์
 - [ช่วยเหลือ](https://lilydesignsystem.com/th-th/help/) — การแก้ปัญหาและคำถามที่พบบ่อย
 - [ทำไมต้อง Lily](https://lilydesignsystem.com/th-th/why/) — และวิธีสนับสนุนโครงการ
 

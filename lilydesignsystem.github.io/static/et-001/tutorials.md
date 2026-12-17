@@ -168,5 +168,5 @@ Anna kasutajatele kontroll teema, keele, teksti suuruse, liikumise, otsingu, leh
 ## Pärast õpetusi
 
 - Sirvi [komponentide kataloogi](https://lilydesignsystem.com/components/) – iga komponent dokumenteerib oma atribuudid, ARIA lepingu ja klaviatuurikäitumise.
-- Klooni [näiterakendus](https://lilydesignsystem.com/et-001/examples/) , et näha kõiki 608 komponenti kujundatuna ja koos töötamas – CSS sihib samu klassihaake, mida just kasutasid, nii et kopeeri sellest ükskõik mis oma projekti ja kohanda, nagu soovid.
+- Klooni [näiterakendus](https://lilydesignsystem.com/et-001/examples/) , et näha kõiki 674 komponenti kujundatuna ja koos töötamas – CSS sihib samu klassihaake, mida just kasutasid, nii et kopeeri sellest ükskõik mis oma projekti ja kohanda, nagu soovid.
 - Küsimusi? [Abileht](https://lilydesignsystem.com/et-001/help/) sisaldab vastuseid, KKK-d ja viise sõbraliku inimeseni jõuda. Ja kui mõni õpetus võiks olla selgem, [anna meile teada](https://github.com/LilyDesignSystem) – parandame seda hea meelega.

@@ -88,7 +88,7 @@ Eller hoppa över att skriva CSS för hand helt — länka ett av de 63 färdiga
 
 - Förvarets tester körs i riktiga webbläsare: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook för varje komponent: `pnpm run storybook`.
-- [Exempelappen HTML+CSS+JS](https://lilydesignsystem.com/sv-001/examples/) visar alla 608 komponenter formgivna, sökbara och demonstrerade.
+- [Exempelappen HTML+CSS+JS](https://lilydesignsystem.com/sv-001/examples/) visar alla 674 komponenter formgivna, sökbara och demonstrerade.
 
 ## Nästa steg
 

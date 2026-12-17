@@ -168,5 +168,5 @@ Bigyan ang mga user ng kontrol sa tema, wika, laki ng teksto, galaw, paghahanap,
 ## Pagkatapos ng mga tutorial
 
 - Mag-browse sa [catalog ng component](https://lilydesignsystem.com/components/) — idinodokumento ng bawat component ang mga prop, kontrata ng ARIA, at gawi ng keyboard nito.
-- I-clone ang isang [halimbawang app](https://lilydesignsystem.com/tl-001/examples/) para makita ang lahat ng 608 component na may istilo at gumagana nang magkakasama — tinututukan ng CSS ang parehong class hook na ginamit mo lang, kaya kopyahin ang anumang bahagi nito sa proyekto mo at ayusin ayon sa gusto mo.
+- I-clone ang isang [halimbawang app](https://lilydesignsystem.com/tl-001/examples/) para makita ang lahat ng 674 component na may istilo at gumagana nang magkakasama — tinututukan ng CSS ang parehong class hook na ginamit mo lang, kaya kopyahin ang anumang bahagi nito sa proyekto mo at ayusin ayon sa gusto mo.
 - May mga tanong? Ang [pahina ng tulong](https://lilydesignsystem.com/tl-001/help/) ay may mga sagot, FAQ, at paraan para makontak ang isang magiliw na tao. At kung maaaring maging mas malinaw ang isang tutorial, [sabihin sa amin](https://github.com/LilyDesignSystem) — masaya naming pagbubutihin ito.

@@ -168,5 +168,5 @@ Dajte korisnicima kontrolu nad temom, jezikom, veličinom teksta, kretanjem, pre
 ## Nakon vodiča
 
 - Pregledajte [katalog komponenti](https://lilydesignsystem.com/components/) — svaka komponenta dokumentira svoja svojstva, ARIA ugovor i ponašanje tipkovnice.
-- Klonirajte [primjer aplikacije](https://lilydesignsystem.com/hr-hr/examples/) da vidite svih 608 komponentu stiliziranu i kako rade zajedno — CSS cilja iste kuke klasa koje ste upravo koristili, pa kopirajte bilo koji njegov dio u svoj projekt i prilagodite ga kako želite.
+- Klonirajte [primjer aplikacije](https://lilydesignsystem.com/hr-hr/examples/) da vidite svih 674 komponentu stiliziranu i kako rade zajedno — CSS cilja iste kuke klasa koje ste upravo koristili, pa kopirajte bilo koji njegov dio u svoj projekt i prilagodite ga kako želite.
 - Pitanja? [Stranica pomoći](https://lilydesignsystem.com/hr-hr/help/) ima odgovore, česta pitanja i načine da dođete do ljubaznog čovjeka. A ako bi neki vodič mogao biti jasniji, [recite nam](https://github.com/LilyDesignSystem) — rado ćemo ga poboljšati.

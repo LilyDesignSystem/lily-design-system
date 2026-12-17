@@ -13,6 +13,6 @@ A short warning: an optional decorative icon and one bold line of text (the GOV.
 
 ```tsx
 <WarningText icon="!">
-  <span class="screen-reader-span">Warning</span> You can be fined if you do not register.
+  <span class="screen-reader-span">Warning{"\u00a0"}</span>You can be fined if you do not register.
 </WarningText>
 ```

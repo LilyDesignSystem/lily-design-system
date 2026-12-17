@@ -88,7 +88,7 @@ Arba visai praleiskite CSS rašymą rankomis — susiekite vieną iš 63 paruoš
 
 - Saugyklos testai vykdomi tikrose naršyklėse: `pnpm install && pnpm test` (WebDriverIO).
 - „Storybook“ kiekvienam komponentui: `pnpm run storybook`.
-- [HTML+CSS+JS pavyzdinė programa](https://lilydesignsystem.com/lt-lt/examples/) rodo visus 608 komponentus apipavidalintus, ieškomus ir pademonstruotus.
+- [HTML+CSS+JS pavyzdinė programa](https://lilydesignsystem.com/lt-lt/examples/) rodo visus 674 komponentus apipavidalintus, ieškomus ir pademonstruotus.
 
 ## Tolesni žingsniai
 

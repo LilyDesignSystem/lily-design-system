@@ -168,5 +168,5 @@ ca 15 minuter
 ## Efter handledningarna
 
 - Bläddra i [komponentkatalogen](https://lilydesignsystem.com/components/) – varje komponent dokumenterar sina egenskaper, ARIA-kontrakt och tangentbordsbeteende.
-- Klona en [exempelapp](https://lilydesignsystem.com/sv-001/examples/) för att se alla 608 komponenter formgivna och fungera tillsammans – CSS:en riktar sig mot samma klasskrokar som du just använde, så kopiera vad du vill till ditt projekt och justera det som du önskar.
+- Klona en [exempelapp](https://lilydesignsystem.com/sv-001/examples/) för att se alla 674 komponenter formgivna och fungera tillsammans – CSS:en riktar sig mot samma klasskrokar som du just använde, så kopiera vad du vill till ditt projekt och justera det som du önskar.
 - Frågor? [Hjälpsidan](https://lilydesignsystem.com/sv-001/help/) har svar, vanliga frågor och sätt att nå en vänlig människa. Och om en handledning kunde vara tydligare, [berätta för oss](https://github.com/LilyDesignSystem) – vi förbättrar den gärna.

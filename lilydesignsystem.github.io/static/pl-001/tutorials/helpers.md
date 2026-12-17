@@ -234,7 +234,7 @@ Każdy pakiet ma własny spec, testy odwzorowane na klauzule specu, uruchamialne
 
 ## Następne kroki
 
-- [Katalog komponentów](https://lilydesignsystem.com/components/) — pełna dokumentacja 608 komponentów.
+- [Katalog komponentów](https://lilydesignsystem.com/components/) — pełna dokumentacja 674 komponentów.
 - [Pomoc](https://lilydesignsystem.com/pl-001/help/) — rozwiązywanie problemów i FAQ.
 - [Dlaczego Lily](https://lilydesignsystem.com/pl-001/why/) — i jak wesprzeć projekt.
 

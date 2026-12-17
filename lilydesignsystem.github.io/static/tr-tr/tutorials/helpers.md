@@ -234,7 +234,7 @@ Her paketin kendi spec'i, spec maddelerine eşlenmiş testleri, çalıştırıla
 
 ## Sonraki adımlar
 
-- [Bileşen kataloğu](https://lilydesignsystem.com/components/) — 608 bileşenin tam başvurusu.
+- [Bileşen kataloğu](https://lilydesignsystem.com/components/) — 674 bileşenin tam başvurusu.
 - [Yardım](https://lilydesignsystem.com/tr-tr/help/) — sorun giderme ve SSS.
 - [Neden Lily](https://lilydesignsystem.com/tr-tr/why/) — ve projeyi nasıl destekleyeceğiniz.
 

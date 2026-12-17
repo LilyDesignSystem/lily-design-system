@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## पुढील पायऱ्या
 
-- [घटक कॅटलॉग](https://lilydesignsystem.com/components/) — सर्व 608 घटकांचा संपूर्ण संदर्भ.
+- [घटक कॅटलॉग](https://lilydesignsystem.com/components/) — सर्व 674 घटकांचा संपूर्ण संदर्भ.
 - [मदत](https://lilydesignsystem.com/mr-001/help/) — समस्या निवारण आणि FAQ.
 - [Lily का](https://lilydesignsystem.com/mr-001/why/) — आणि प्रकल्पाला कसे पाठबळ द्यावे.
 

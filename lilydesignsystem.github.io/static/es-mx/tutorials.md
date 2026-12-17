@@ -168,5 +168,5 @@ Da a los usuarios el control del tema, el idioma, el tamaño del texto, el movim
 ## Después de los tutoriales
 
 - Explora el [catálogo de componentes](https://lilydesignsystem.com/components/): cada componente documenta sus propiedades, su contrato ARIA y su comportamiento con el teclado.
-- Clona una [aplicación de ejemplo](https://lilydesignsystem.com/es-mx/examples/) para ver los 608 componentes con estilo y funcionando juntos: el CSS apunta a las mismas clases de enlace que acabas de usar, así que copia lo que quieras a tu proyecto y ajústalo a tu gusto.
+- Clona una [aplicación de ejemplo](https://lilydesignsystem.com/es-mx/examples/) para ver los 674 componentes con estilo y funcionando juntos: el CSS apunta a las mismas clases de enlace que acabas de usar, así que copia lo que quieras a tu proyecto y ajústalo a tu gusto.
 - ¿Preguntas? La [página de ayuda](https://lilydesignsystem.com/es-mx/help/) tiene respuestas, preguntas frecuentes y formas de contactar con una persona amable. Y si algún tutorial pudiera ser más claro, [cuéntanoslo](https://github.com/LilyDesignSystem): lo mejoraremos con gusto.

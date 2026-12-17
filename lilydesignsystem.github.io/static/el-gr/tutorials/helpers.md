@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## Επόμενα βήματα
 
-- [Κατάλογος στοιχείων](https://lilydesignsystem.com/components/) — ο πλήρης οδηγός αναφοράς των 608 στοιχείων.
+- [Κατάλογος στοιχείων](https://lilydesignsystem.com/components/) — ο πλήρης οδηγός αναφοράς των 674 στοιχείων.
 - [Βοήθεια](https://lilydesignsystem.com/el-gr/help/) — αντιμετώπιση προβλημάτων και συχνές ερωτήσεις.
 - [Γιατί Lily](https://lilydesignsystem.com/el-gr/why/) — και πώς να στηρίξετε το έργο.
 

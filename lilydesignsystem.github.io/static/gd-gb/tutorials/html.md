@@ -88,7 +88,7 @@ No leum thairis air sgrìobhadh CSS gu tur — ceangail fear dhe na 63 ùrlar de
 
 - Bidh deuchainnean an stòir a’ ruith ann am fìor bhrabhsairean: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook airson gach co-phàirt: `pnpm run storybook`.
-- Tha an [tagradh eisimpleir HTML+CSS+JS](https://lilydesignsystem.com/gd-gb/examples/) a’ sealltainn nan 608 co-phàirt le stoidhle, ri an lorg agus air an taisbeanadh.
+- Tha an [tagradh eisimpleir HTML+CSS+JS](https://lilydesignsystem.com/gd-gb/examples/) a’ sealltainn nan 674 co-phàirt le stoidhle, ri an lorg agus air an taisbeanadh.
 
 ## Na ceumannan a leanas
 

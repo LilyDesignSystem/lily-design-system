@@ -168,5 +168,5 @@ Daj użytkownikom kontrolę nad motywem, językiem, rozmiarem tekstu, ruchem, wy
 ## Po samouczkach
 
 - Przeglądaj [katalog komponentów](https://lilydesignsystem.com/components/) — każdy komponent dokumentuje swoje właściwości, kontrakt ARIA i zachowanie klawiatury.
-- Sklonuj [aplikację przykładową](https://lilydesignsystem.com/pl-pl/examples/) , aby zobaczyć wszystkie 608 komponentów ostylowanych i współpracujących — CSS celuje w te same haki klas, których właśnie użyłeś, więc skopiuj dowolną jego część do swojego projektu i dostosuj ją, jak chcesz.
+- Sklonuj [aplikację przykładową](https://lilydesignsystem.com/pl-pl/examples/) , aby zobaczyć wszystkie 674 komponentów ostylowanych i współpracujących — CSS celuje w te same haki klas, których właśnie użyłeś, więc skopiuj dowolną jego część do swojego projektu i dostosuj ją, jak chcesz.
 - Pytania? [Strona pomocy](https://lilydesignsystem.com/pl-pl/help/) zawiera odpowiedzi, FAQ i sposoby dotarcia do życzliwego człowieka. A jeśli któryś samouczek mógłby być jaśniejszy, [powiedz nam](https://github.com/LilyDesignSystem) — chętnie go poprawimy.

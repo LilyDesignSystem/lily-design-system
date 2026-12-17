@@ -88,7 +88,7 @@ Ou sautez entièrement l'écriture du CSS à la main — liez l'un des 63 thème
 
 - Les tests du dépôt s'exécutent dans de vrais navigateurs : `pnpm install && pnpm test` (WebDriverIO).
 - Storybook pour chaque composant : `pnpm run storybook`.
-- [L'application d'exemple HTML+CSS+JS](https://lilydesignsystem.com/fr-ca/examples/) montre les 608 composants stylés, interrogeables et démontrés.
+- [L'application d'exemple HTML+CSS+JS](https://lilydesignsystem.com/fr-ca/examples/) montre les 674 composants stylés, interrogeables et démontrés.
 
 ## Étapes suivantes
 

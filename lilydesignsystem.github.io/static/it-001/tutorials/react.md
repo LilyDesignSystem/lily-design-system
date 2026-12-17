@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-react-headless
 pnpm install
 pnpm test        # vitest + @testing-library/react
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 I componenti sono file piatti in `components/` — `Button.tsx`, `TextInput.tsx` — ognuno con il suo test, la sua story e la sua documentazione accanto. Copia i file che ti servono nella tua app, oppure integra il repository e importa da lì.

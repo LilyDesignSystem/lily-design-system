@@ -234,7 +234,7 @@ Katrai paketei ir savs spec, testi, kas piesaistīti spec klauzulām, izpildāmi
 
 ## Nākamie soļi
 
-- [Komponenšu katalogs](https://lilydesignsystem.com/components/) — pilna 608 komponentes atsauce.
+- [Komponenšu katalogs](https://lilydesignsystem.com/components/) — pilna 674 komponentes atsauce.
 - [Palīdzība](https://lilydesignsystem.com/lv-001/help/) — problēmu novēršana un biežāk uzdotie jautājumi.
 - [Kāpēc Lily](https://lilydesignsystem.com/lv-001/why/) — un kā atbalstīt projektu.
 

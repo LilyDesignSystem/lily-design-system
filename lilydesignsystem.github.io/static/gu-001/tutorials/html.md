@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - રિપોના પરીક્ષણો સાચા બ્રાઉઝરમાં ચાલે છે: `pnpm install && pnpm test` (WebDriverIO).
 - દરેક ઘટક માટે Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS ઉદાહરણ એપ](https://lilydesignsystem.com/gu-001/examples/) બધા 608 ઘટકો શૈલીબદ્ધ, શોધી શકાય તેવા અને નિદર્શન સાથે દર્શાવે છે.
+- [HTML+CSS+JS ઉદાહરણ એપ](https://lilydesignsystem.com/gu-001/examples/) બધા 674 ઘટકો શૈલીબદ્ધ, શોધી શકાય તેવા અને નિદર્શન સાથે દર્શાવે છે.
 
 ## આગળનાં પગલાં
 

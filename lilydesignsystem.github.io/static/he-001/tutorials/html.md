@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - הבדיקות של המאגר רצות בדפדפנים אמיתיים: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook לכל רכיב: `pnpm run storybook`.
-- [אפליקציית הדוגמה HTML+CSS+JS](https://lilydesignsystem.com/he-001/examples/) מציגה את כל 608 הרכיבים מעוצבים, ניתנים לחיפוש ומודגמים.
+- [אפליקציית הדוגמה HTML+CSS+JS](https://lilydesignsystem.com/he-001/examples/) מציגה את כל 674 הרכיבים מעוצבים, ניתנים לחיפוש ומודגמים.
 
 ## השלבים הבאים
 

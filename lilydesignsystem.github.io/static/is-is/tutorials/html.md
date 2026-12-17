@@ -88,7 +88,7 @@ Eða slepptu handskrifuðu CSS alveg — tengdu eitt af 63 tilbúnu þemunum og 
 
 - Próf geymslunnar keyra í raunverulegum vöfrum: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook fyrir hvern íhlut: `pnpm run storybook`.
-- [HTML+CSS+JS dæmaforritið](https://lilydesignsystem.com/is-is/examples/) sýnir alla 608 íhlutina stílaða, leitarhæfa og sýnda.
+- [HTML+CSS+JS dæmaforritið](https://lilydesignsystem.com/is-is/examples/) sýnir alla 674 íhlutina stílaða, leitarhæfa og sýnda.
 
 ## Næstu skref
 

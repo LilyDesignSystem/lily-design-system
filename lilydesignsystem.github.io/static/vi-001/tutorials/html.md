@@ -88,7 +88,7 @@ Hoặc bỏ hẳn việc tự viết CSS — liên kết một trong 63 chủ đ
 
 - Các bài kiểm thử của kho mã chạy trên trình duyệt thật: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook cho mọi thành phần: `pnpm run storybook`.
-- [Ứng dụng ví dụ HTML+CSS+JS](https://lilydesignsystem.com/vi-001/examples/) hiển thị tất cả 608 thành phần có kiểu dáng, tìm kiếm được và có bản demo.
+- [Ứng dụng ví dụ HTML+CSS+JS](https://lilydesignsystem.com/vi-001/examples/) hiển thị tất cả 674 thành phần có kiểu dáng, tìm kiếm được và có bản demo.
 
 ## Các bước tiếp theo
 

@@ -168,5 +168,5 @@ Gi brukerne kontroll over tema, språk, tekststørrelse, bevegelse, søk, sidele
 ## Etter veiledningene
 
 - Bla gjennom [komponentkatalogen](https://lilydesignsystem.com/components/) — hver komponent dokumenterer sine egenskaper, ARIA-kontrakt og tastaturoppførsel.
-- Klon en [eksempelapp](https://lilydesignsystem.com/nb-001/examples/) for å se alle 608 komponentene stilet og i samspill — CSS-en retter seg mot de samme klassekrokene du nettopp brukte, så kopier hvilken som helst del inn i prosjektet ditt og juster som du vil.
+- Klon en [eksempelapp](https://lilydesignsystem.com/nb-001/examples/) for å se alle 674 komponentene stilet og i samspill — CSS-en retter seg mot de samme klassekrokene du nettopp brukte, så kopier hvilken som helst del inn i prosjektet ditt og juster som du vil.
 - Spørsmål? [hjelpesiden](https://lilydesignsystem.com/nb-001/help/) har svar, vanlige spørsmål og måter å nå et vennlig menneske på. Og hvis en veiledning kan bli tydeligere, [fortell oss](https://github.com/LilyDesignSystem) — vi forbedrer den gjerne.

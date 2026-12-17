@@ -28,7 +28,7 @@ The component renders a `<div>` holding an optional icon and a `<strong>` line. 
 ```svelte
 <WarningText>
   {#snippet icon()}!{/snippet}
-  <ScreenReaderSpan>Warning</ScreenReaderSpan>
+  <ScreenReaderSpan>Warning{"\u00a0"}</ScreenReaderSpan>
   You can be fined up to £5,000 if you do not register.
 </WarningText>
 ```

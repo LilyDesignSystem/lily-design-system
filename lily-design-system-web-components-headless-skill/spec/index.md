@@ -35,7 +35,7 @@ library.
 ### In scope
 
 - `SKILL.md` — the skill: the catalog's scope and exact component
-  list (573 of 608 — its full achievable scope, spanning every category
+  list (639 of 674 — its full achievable scope, spanning every category
   in the canonical catalog), the two architecture decisions made before
   any component was written (autonomous custom elements over customized
   built-ins, light-DOM-only), the two structural patterns components use
@@ -57,7 +57,7 @@ library.
   `spec/index.md` in full — `SKILL.md` points at them so the root and
   subproject files stay the single source of truth.
 - Any component implementation, example page, or helper package.
-- **Claiming or implying full 608/608 catalog parity.** The 456-component
+- **Claiming or implying full 674/674 catalog parity.** The 456-component
   scope, and the 35 components this catalog permanently does not ship
   (and will not — a real architectural limitation, not backlog), are
   stated plainly wherever this skill discusses coverage — never softened
@@ -103,7 +103,7 @@ HTMLButtonElement`, `<button is="lily-button">`) would avoid an extra DOM
       names concrete trigger phrases, per Claude Skill authoring practice.
 - [x] `SKILL.md` states the 626/661 scope plainly and lists which 35
       components this catalog permanently excludes and why, without
-      implying it will ever reach 608/608.
+      implying it will ever reach 674/674.
 - [x] `SKILL.md` cites both architecture decisions (autonomous custom
       elements over customized built-ins; light-DOM-only) accurately,
       including the WebKit rationale.

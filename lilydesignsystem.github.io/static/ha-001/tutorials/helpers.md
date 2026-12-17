@@ -234,7 +234,7 @@ Kowane fakiti yana da spec ɗinsa, gwaje-gwajen da aka daidaita da sassan spec, 
 
 ## Matakai na gaba
 
-- [Kundin abubuwa](https://lilydesignsystem.com/components/) — cikakken bayanin abubuwa 608.
+- [Kundin abubuwa](https://lilydesignsystem.com/components/) — cikakken bayanin abubuwa 674.
 - [Taimako](https://lilydesignsystem.com/ha-001/help/) — warware matsaloli da FAQ.
 - [Me ya sa Lily](https://lilydesignsystem.com/ha-001/why/) — da yadda za a goyi bayan aikin.
 

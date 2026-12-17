@@ -88,7 +88,7 @@ Ya da CSS'i elle yazmayı tamamen atlayın — hazır 63 temadan birini bağlay�
 
 - Deponun testleri gerçek tarayıcılarda çalışır: `pnpm install && pnpm test` (WebDriverIO).
 - Her bileşen için Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS örnek uygulaması](https://lilydesignsystem.com/tr-tr/examples/) 608 bileşenin hepsini biçimli, aranabilir ve demolu olarak gösterir.
+- [HTML+CSS+JS örnek uygulaması](https://lilydesignsystem.com/tr-tr/examples/) 674 bileşenin hepsini biçimli, aranabilir ve demolu olarak gösterir.
 
 ## Sonraki adımlar
 

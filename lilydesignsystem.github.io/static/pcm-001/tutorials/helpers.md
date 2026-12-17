@@ -234,7 +234,7 @@ Each package get im own spec, tests wey map to di spec clauses, runnable example
 
 ## Next steps
 
-- [Component catalog](https://lilydesignsystem.com/components/) — di full 609-component reference.
+- [Component catalog](https://lilydesignsystem.com/components/) — di full 674-component reference.
 - [Help](https://lilydesignsystem.com/pcm-001/help/) — troubleshooting and FAQ.
 - [Why Lily](https://lilydesignsystem.com/pcm-001/why/) — and how to support di project.
 

@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## ಮುಂದಿನ ಹಂತಗಳು
 
-- [ಘಟಕ ಕ್ಯಾಟಲಾಗ್](https://lilydesignsystem.com/components/) — ಎಲ್ಲಾ 608 ಘಟಕಗಳ ಪೂರ್ಣ ಉಲ್ಲೇಖ.
+- [ಘಟಕ ಕ್ಯಾಟಲಾಗ್](https://lilydesignsystem.com/components/) — ಎಲ್ಲಾ 674 ಘಟಕಗಳ ಪೂರ್ಣ ಉಲ್ಲೇಖ.
 - [ಸಹಾಯ](https://lilydesignsystem.com/kn-001/help/) — ಸಮಸ್ಯೆ ನಿವಾರಣೆ ಮತ್ತು FAQ.
 - [ಏಕೆ Lily](https://lilydesignsystem.com/kn-001/why/) — ಮತ್ತು ಯೋಜನೆಯನ್ನು ಹೇಗೆ ಬೆಂಬಲಿಸುವುದು.
 

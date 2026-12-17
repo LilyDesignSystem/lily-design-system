@@ -115,6 +115,7 @@ const composedPages = [
     "/time-wheels",
     "/search-clear",
     "/speech-separators",
+    "/hidden-text-separators",
     "/searchable-checklist",
     "/people-picker",
     "/page-header-and-sticky-footer",

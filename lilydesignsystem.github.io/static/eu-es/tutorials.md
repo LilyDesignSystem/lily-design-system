@@ -168,5 +168,5 @@ Eman erabiltzaileei gaia, hizkuntza, testu-tamaina, mugimendua, bilaketa, orri-e
 ## Tutorialen ondoren
 
 - Arakatu [osagai-katalogoa](https://lilydesignsystem.com/components/) — osagai bakoitzak bere propak, ARIA kontratua eta teklatuaren portaera dokumentatzen ditu.
-- Klonatu [adibide-aplikazio bat](https://lilydesignsystem.com/eu-es/examples/) 608 osagaiak estilatuta eta elkarrekin lanean ikusteko — CSSak oraintxe erabili dituzun klase-gako berdinak ditu helburu, beraz kopiatu edozein zati zure proiektura eta egokitu nahi duzun moduan.
+- Klonatu [adibide-aplikazio bat](https://lilydesignsystem.com/eu-es/examples/) 674 osagaiak estilatuta eta elkarrekin lanean ikusteko — CSSak oraintxe erabili dituzun klase-gako berdinak ditu helburu, beraz kopiatu edozein zati zure proiektura eta egokitu nahi duzun moduan.
 - Galderarik? Honek [laguntza-orria](https://lilydesignsystem.com/eu-es/help/) erantzunak, ohiko galderak eta pertsona hurbil bati iristeko bideak ditu. Eta tutorial bat argiagoa izan badaiteke, [esan iezaguzu](https://github.com/LilyDesignSystem) — pozik hobetuko dugu.

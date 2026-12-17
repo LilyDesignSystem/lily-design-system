@@ -232,11 +232,11 @@ pnpm run storybook                   # run Storybook
 
 ### 8.2 Verified
 
-- [x] All 608 components have `{PascalCase}.vue` and compile.
+- [x] All 674 components have `{PascalCase}.vue` and compile.
 - [x] `pnpm exec vitest run` passes: **2,187 / 2,187 tests, zero failures**.
-- [x] CSS class-name audit: **608 / 608** components reference their canonical
+- [x] CSS class-name audit: **674 / 674** components reference their canonical
       kebab-case base class.
-- [x] Storybook story coverage: **608 / 608** components have a
+- [x] Storybook story coverage: **674 / 674** components have a
       `*.stories.ts` file.
 
 ### 8.3 Open backlog
@@ -264,6 +264,6 @@ pnpm run storybook                   # run Storybook
 - Package manager: pnpm
 - License: MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or BSD-3-Clause or CECILL-B
 - Contact: Joel Parker Henderson <joel@joelparkerhenderson.com>
-- Canonical catalog: [../components.tsv](../../components.tsv) — 608 components
+- Canonical catalog: [../components.tsv](../../components.tsv) — 674 components
 - Root spec: [../spec/index.md](../../spec/index.md)
 - Sibling example app: [../lily-design-system-vue-nuxt-examples/](../../lily-design-system-vue-nuxt-examples/)

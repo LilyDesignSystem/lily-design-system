@@ -88,7 +88,7 @@ Neu hepgorwch ysgrifennu CSS â llaw yn gyfan gwbl — cysylltwch un o'r 63 them
 
 - Mae profion y gadwrfa yn rhedeg mewn porwyr go iawn: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook ar gyfer pob cydran: `pnpm run storybook`.
-- [Ap enghreifftiol HTML+CSS+JS](https://lilydesignsystem.com/cy-ar/examples/) yn dangos pob un o'r 608 cydran wedi'u steilio, yn chwiliadwy ac wedi'u dangos.
+- [Ap enghreifftiol HTML+CSS+JS](https://lilydesignsystem.com/cy-ar/examples/) yn dangos pob un o'r 674 cydran wedi'u steilio, yn chwiliadwy ac wedi'u dangos.
 
 ## Y camau nesaf
 

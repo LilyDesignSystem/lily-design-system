@@ -168,5 +168,5 @@ Donnez aux utilisateurs le contrôle du thème, de la langue, de la taille du te
 ## Après les tutoriels
 
 - Parcourez le [catalogue de composants](https://lilydesignsystem.com/components/) — chaque composant documente ses propriétés, son contrat ARIA et son comportement au clavier.
-- Clonez une [application d'exemple](https://lilydesignsystem.com/fr-ca/examples/) pour voir les 608 composants stylés et fonctionnant ensemble — le CSS cible les mêmes classes d'accroche que celles que vous venez d'utiliser ; copiez-en ce que vous voulez dans votre projet et adaptez-le à votre guise.
+- Clonez une [application d'exemple](https://lilydesignsystem.com/fr-ca/examples/) pour voir les 674 composants stylés et fonctionnant ensemble — le CSS cible les mêmes classes d'accroche que celles que vous venez d'utiliser ; copiez-en ce que vous voulez dans votre projet et adaptez-le à votre guise.
 - Des questions ? La [page d'aide](https://lilydesignsystem.com/fr-ca/help/) contient des réponses, une FAQ et des moyens de joindre un humain bienveillant. Et si un tutoriel pouvait être plus clair, [dites-le-nous](https://github.com/LilyDesignSystem) — nous l'améliorerons volontiers.

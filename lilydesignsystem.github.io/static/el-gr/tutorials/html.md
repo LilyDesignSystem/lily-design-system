@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - Οι δοκιμές του αποθετηρίου τρέχουν σε πραγματικά προγράμματα περιήγησης: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook για κάθε στοιχείο: `pnpm run storybook`.
-- [Η εφαρμογή-παράδειγμα HTML+CSS+JS](https://lilydesignsystem.com/el-gr/examples/) δείχνει και τα 608 στοιχεία μορφοποιημένα, αναζητήσιμα και επιδεδειγμένα.
+- [Η εφαρμογή-παράδειγμα HTML+CSS+JS](https://lilydesignsystem.com/el-gr/examples/) δείχνει και τα 674 στοιχεία μορφοποιημένα, αναζητήσιμα και επιδεδειγμένα.
 
 ## Επόμενα βήματα
 

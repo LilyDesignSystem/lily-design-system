@@ -234,7 +234,7 @@ Každý balíček má vlastní spec, testy navázané na klauzule specu, spustit
 
 ## Další kroky
 
-- [Katalog komponent](https://lilydesignsystem.com/components/) — úplná reference 608 komponent.
+- [Katalog komponent](https://lilydesignsystem.com/components/) — úplná reference 674 komponent.
 - [Nápověda](https://lilydesignsystem.com/cs-001/help/) — řešení potíží a FAQ.
 - [Proč Lily](https://lilydesignsystem.com/cs-001/why/) — a jak projekt podpořit.
 

@@ -168,5 +168,5 @@ Suteikite vartotojams temos, kalbos, teksto dydžio, judesio, paieškos, puslapi
 ## Po mokymų
 
 - Naršykite [komponentų katalogą](https://lilydesignsystem.com/components/) — kiekvienas komponentas dokumentuoja savo savybes, ARIA sutartį ir klaviatūros elgseną.
-- Klonuokite [pavyzdinę programą](https://lilydesignsystem.com/lt-lt/examples/) , kad pamatytumėte visus 608 komponentus stilizuotus ir veikiančius kartu — CSS taikosi į tuos pačius klasės kabliukus, kuriuos ką tik naudojote, todėl kopijuokite bet kurią dalį į savo projektą ir koreguokite kaip norite.
+- Klonuokite [pavyzdinę programą](https://lilydesignsystem.com/lt-lt/examples/) , kad pamatytumėte visus 674 komponentus stilizuotus ir veikiančius kartu — CSS taikosi į tuos pačius klasės kabliukus, kuriuos ką tik naudojote, todėl kopijuokite bet kurią dalį į savo projektą ir koreguokite kaip norite.
 - Klausimų? [Pagalbos puslapis](https://lilydesignsystem.com/lt-lt/help/) turi atsakymus, DUK ir būdus pasiekti draugišką žmogų. O jei koks nors mokymas galėtų būti aiškesnis, [pasakykite mums](https://github.com/LilyDesignSystem) — mielai jį patobulinsime.

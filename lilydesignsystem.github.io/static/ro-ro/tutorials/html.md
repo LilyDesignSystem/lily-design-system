@@ -88,7 +88,7 @@ Sau sari complet peste scrisul CSS-ului de mână — leagă una dintre cele 63 
 
 - Testele depozitului rulează în browsere reale: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook pentru fiecare componentă: `pnpm run storybook`.
-- [Aplicația-exemplu HTML+CSS+JS](https://lilydesignsystem.com/ro-ro/examples/) arată toate cele 608 de componente stilizate, căutabile și demonstrate.
+- [Aplicația-exemplu HTML+CSS+JS](https://lilydesignsystem.com/ro-ro/examples/) arată toate cele 674 de componente stilizate, căutabile și demonstrate.
 
 ## Pașii următori
 

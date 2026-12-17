@@ -168,5 +168,5 @@ ca. 15 Minuten
 ## Nach den Anleitungen
 
 - Stöbern Sie im [Komponentenkatalog](https://lilydesignsystem.com/components/) – jede Komponente dokumentiert ihre Props, ihren ARIA-Vertrag und ihr Tastaturverhalten.
-- Klonen Sie eine [Beispiel-App](https://lilydesignsystem.com/de-001/examples/) um alle 608 Komponenten gestaltet und zusammenarbeitend zu sehen – das CSS zielt auf dieselben Klassen-Hooks, die Sie gerade benutzt haben, also kopieren Sie davon, was Sie wollen, in Ihr Projekt und passen Sie es nach Belieben an.
+- Klonen Sie eine [Beispiel-App](https://lilydesignsystem.com/de-001/examples/) um alle 674 Komponenten gestaltet und zusammenarbeitend zu sehen – das CSS zielt auf dieselben Klassen-Hooks, die Sie gerade benutzt haben, also kopieren Sie davon, was Sie wollen, in Ihr Projekt und passen Sie es nach Belieben an.
 - Fragen? Die [Hilfeseite](https://lilydesignsystem.com/de-001/help/) hat Antworten, eine FAQ und Wege, einen freundlichen Menschen zu erreichen. Und wenn eine Anleitung klarer sein könnte, [sagen Sie es uns](https://github.com/LilyDesignSystem) – wir verbessern sie gern.

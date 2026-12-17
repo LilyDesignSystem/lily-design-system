@@ -88,7 +88,7 @@ Ko ka tsallake rubuta CSS da hannu gaba ɗaya — haɗa ɗaya daga cikin jigogi 
 
 - Gwaje-gwajen ma'ajiyar suna gudana a masu bincike na gaske: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook ga kowane abu: `pnpm run storybook`.
-- [App ɗin misali na HTML+CSS+JS](https://lilydesignsystem.com/ha-001/examples/) yana nuna dukan abubuwa 608 da tsari, masu bincikuwa da nuni.
+- [App ɗin misali na HTML+CSS+JS](https://lilydesignsystem.com/ha-001/examples/) yana nuna dukan abubuwa 674 da tsari, masu bincikuwa da nuni.
 
 ## Matakai na gaba
 

@@ -168,5 +168,5 @@ Gitt de Benotzer Kontroll iwwer Thema, Sprooch, Textgréisst, Bewegung, Sich, S�
 ## No den Tutorialen
 
 - Duerchstéiert de [Komponentekatalog](https://lilydesignsystem.com/components/) — all Komponent dokumentéiert hir Eegenschaften, hire ARIA-Kontrakt a hiert Tastaturverhalen.
-- Klonéiert eng [Beispillapplikatioun](https://lilydesignsystem.com/lb-lu/examples/) , fir all 608 Komponenten gestylt a zesumme schaffend ze gesinn — de CSS zielt op déiselwecht Klassenhaken, déi Dir grad benotzt hutt, also kopéiert iergendeen Deel dovunner an Äre Projet a passt en un, wéi Dir wëllt.
+- Klonéiert eng [Beispillapplikatioun](https://lilydesignsystem.com/lb-lu/examples/) , fir all 674 Komponenten gestylt a zesumme schaffend ze gesinn — de CSS zielt op déiselwecht Klassenhaken, déi Dir grad benotzt hutt, also kopéiert iergendeen Deel dovunner an Äre Projet a passt en un, wéi Dir wëllt.
 - Froen? Op der [Hëllefssäit](https://lilydesignsystem.com/lb-lu/help/) fannt Dir Äntwerten, eng FAQ a Weeër, e frëndleche Mënsch z’erreechen. An wann en Tutorial méi kloer kéint sinn, [sot et eis](https://github.com/LilyDesignSystem) — mir verbessere en gär.

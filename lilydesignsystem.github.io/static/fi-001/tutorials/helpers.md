@@ -234,7 +234,7 @@ Jokaisella paketilla on oma specinsä, spec-lausekkeisiin kytketyt testit, ajett
 
 ## Seuraavat askeleet
 
-- [Komponenttiluettelo](https://lilydesignsystem.com/components/) — kaikkien 608 komponentin täysi viite.
+- [Komponenttiluettelo](https://lilydesignsystem.com/components/) — kaikkien 674 komponentin täysi viite.
 - [Ohje](https://lilydesignsystem.com/fi-001/help/) — vianmääritys ja usein kysytyt kysymykset.
 - [Miksi Lily](https://lilydesignsystem.com/fi-001/why/) — ja miten tuet projektia.
 

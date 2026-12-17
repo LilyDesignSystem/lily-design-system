@@ -211,7 +211,7 @@ through their model (`EditForm` with a fresh model object, or the bound values s
 ### 7.1 Catalog parity
 
 - [ ] All 583 canonical components have a `{PascalCase}.razor`.
-- [ ] All 608 components have a `{PascalCase}Tests.cs` bUnit test.
+- [ ] All 674 components have a `{PascalCase}Tests.cs` bUnit test.
 - [x] Per-component docs live in the root `../components/{kebab-case}/`
       (shared canonical, not duplicated per subproject).
 - [ ] Every component uses the canonical HTML tag.
@@ -249,7 +249,7 @@ through their model (`EditForm` with a fresh model object, or the bound values s
 ### 8.2 Verified
 
 - [x] `dotnet test` passes: **1,245 / 1,245 bUnit tests, zero failures**.
-- [x] CSS class-name audit: **608 / 608** components reference their canonical
+- [x] CSS class-name audit: **674 / 674** components reference their canonical
       kebab-case base class.
 - [x] All 583 canonical components have a `{PascalCase}.razor` and a
       `{PascalCase}Tests.cs`.
@@ -279,6 +279,6 @@ through their model (`EditForm` with a fresh model object, or the bound values s
 - Build: `dotnet build`
 - License: MIT or Apache-2.0 or OGL-UK-3.0 or CC-BY-SA-4.0 or GPL-2.0 or GPL-3.0 or BSD-3-Clause or CECILL-B
 - Contact: Joel Parker Henderson <joel@joelparkerhenderson.com>
-- Canonical catalog: [../components.tsv](../../components.tsv) — 608 components
+- Canonical catalog: [../components.tsv](../../components.tsv) — 674 components
 - Root spec: [../spec/index.md](../../spec/index.md)
 - Sibling example app: [../lily-design-system-blazor-web-examples/](../../lily-design-system-blazor-web-examples/)

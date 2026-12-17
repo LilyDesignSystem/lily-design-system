@@ -88,7 +88,7 @@ Oder spar dir das Handschreiben von CSS ganz — binde eines der 63 fertigen The
 
 - Die Tests des Repos laufen in echten Browsern: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook für jede Komponente: `pnpm run storybook`.
-- [HTML+CSS+JS-Beispiel-App](https://lilydesignsystem.com/de-001/examples/) zeigt alle 608 Komponenten gestaltet, durchsuchbar und vorgeführt.
+- [HTML+CSS+JS-Beispiel-App](https://lilydesignsystem.com/de-001/examples/) zeigt alle 674 Komponenten gestaltet, durchsuchbar und vorgeführt.
 
 ## Nächste Schritte
 

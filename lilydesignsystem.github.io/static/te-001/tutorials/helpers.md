@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## తదుపరి దశలు
 
-- [కాంపోనెంట్ కేటలాగ్](https://lilydesignsystem.com/components/) — మొత్తం 608 కాంపోనెంట్ల పూర్తి సూచన.
+- [కాంపోనెంట్ కేటలాగ్](https://lilydesignsystem.com/components/) — మొత్తం 674 కాంపోనెంట్ల పూర్తి సూచన.
 - [సహాయం](https://lilydesignsystem.com/te-001/help/) — సమస్యల పరిష్కారం మరియు FAQ.
 - [Lily ఎందుకు](https://lilydesignsystem.com/te-001/why/) — మరియు ప్రాజెక్ట్‌కు ఎలా మద్దతివ్వాలి.
 

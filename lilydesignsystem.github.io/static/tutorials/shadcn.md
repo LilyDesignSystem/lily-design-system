@@ -54,7 +54,7 @@ Components that use React hooks start with `"use client"`, so they work in the N
 
 ## The registry
 
-- `https://lilydesignsystem.com/r/react/registry.json` lists every item (608 components and the shared helper modules) in shadcn's [registry.json](https://ui.shadcn.com/docs/registry/registry-json) schema.
+- `https://lilydesignsystem.com/r/react/registry.json` lists every item (674 components and the shared helper modules) in shadcn's [registry.json](https://ui.shadcn.com/docs/registry/registry-json) schema.
 - `https://lilydesignsystem.com/r/react/&lbrace;slug&rbrace;.json` is one [registry item](https://ui.shadcn.com/docs/registry/registry-item-json), with the file's content inlined. You can also add one by URL, with no `components.json` entry: `npx shadcn add https://lilydesignsystem.com/r/react/button.json` (an item with a dependency still needs the `@lily` entry).
 - `https://lilydesignsystem.com/r/&lbrace;slug&rbrace;.json`, without `react/`, is a different file: Lily's own per-component metadata (ARIA, keyboard, props, related components). It is not a shadcn item.
 

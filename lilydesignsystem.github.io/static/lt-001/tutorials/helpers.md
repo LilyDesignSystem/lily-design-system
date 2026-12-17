@@ -234,7 +234,7 @@ Kiekvienas paketas turi savo spec, testus, susietus su spec sąlygomis, vykdomus
 
 ## Tolesni žingsniai
 
-- [Komponentų katalogas](https://lilydesignsystem.com/components/) — visas 608 komponento žinynas.
+- [Komponentų katalogas](https://lilydesignsystem.com/components/) — visas 674 komponento žinynas.
 - [Pagalba](https://lilydesignsystem.com/lt-001/help/) — trikčių šalinimas ir DUK.
 - [Kodėl „Lily“](https://lilydesignsystem.com/lt-001/why/) — ir kaip paremti projektą.
 

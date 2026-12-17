@@ -234,7 +234,7 @@ Chaque paquet a sa propre spec, des tests associés aux clauses de la spec, des 
 
 ## Étapes suivantes
 
-- [Catalogue de composants](https://lilydesignsystem.com/components/) — la référence complète des 608 composants.
+- [Catalogue de composants](https://lilydesignsystem.com/components/) — la référence complète des 674 composants.
 - [Aide](https://lilydesignsystem.com/fr-ca/help/) — dépannage et FAQ.
 - [Pourquoi Lily](https://lilydesignsystem.com/fr-ca/why/) — et comment soutenir le projet.
 

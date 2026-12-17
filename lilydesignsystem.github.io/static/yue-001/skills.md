@@ -30,9 +30,9 @@ Lily 附帶專注嘅技能 — 通用、每個框架同每個子項目 — 等�
 | Solid | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-solid-helpers-skill) |
 | Svelte | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-svelte-helpers-skill) |
 | Vue | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
-| Web Components | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (573/608) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
+| Web Components | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [技能](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components 係兩個方向上唯一嘅例外:佢嘅無頭目錄係刻意嘅 608 個中嘅 573 個範圍(原生自訂元素,冇框架運行時;其餘 35 個元件永久排除),而且仲未有 Web Components 範例應用程式 — 佢嘅總覽技能會直接講明,而唔係暗示有一個。
+Web Components 係兩個方向上唯一嘅例外:佢嘅無頭目錄係刻意嘅 674 個中嘅 639 個範圍(原生自訂元素,冇框架運行時;其餘 35 個元件永久排除),而且仲未有 Web Components 範例應用程式 — 佢嘅總覽技能會直接講明,而唔係暗示有一個。
 
 ## 加入一個技能
 

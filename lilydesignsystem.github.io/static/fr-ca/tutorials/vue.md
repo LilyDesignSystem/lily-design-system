@@ -23,7 +23,7 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-vue-headless
 pnpm install
 pnpm test        # vitest + @testing-library/vue
-pnpm run storybook   # browse all 608 components
+pnpm run storybook   # browse all 674 components
 ```
 
 Les composants sont des fichiers à plat dans `components/` — `Button.vue`, `TextInput.vue` — chacun avec son test, sa story et sa documentation à côté. Copiez les fichiers dont vous avez besoin, ou ramenez le dépôt.

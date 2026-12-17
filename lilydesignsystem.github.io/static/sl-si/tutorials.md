@@ -168,5 +168,5 @@ Uporabnikom dajte nadzor nad temo, jezikom, velikostjo besedila, gibanjem, iskan
 ## Po vodičih
 
 - Prebrskajte [katalog komponent](https://lilydesignsystem.com/components/) — vsaka komponenta dokumentira svoje lastnosti, pogodbo ARIA in vedenje tipkovnice.
-- Klonirajte [vzorčno aplikacijo](https://lilydesignsystem.com/sl-si/examples/) , da vidite vseh 608 komponent stiliziranih in delujočih skupaj — CSS cilja na iste kavlje razredov, ki ste jih pravkar uporabili, zato kopirajte katerikoli del v svoj projekt in ga prilagodite po želji.
+- Klonirajte [vzorčno aplikacijo](https://lilydesignsystem.com/sl-si/examples/) , da vidite vseh 674 komponent stiliziranih in delujočih skupaj — CSS cilja na iste kavlje razredov, ki ste jih pravkar uporabili, zato kopirajte katerikoli del v svoj projekt in ga prilagodite po želji.
 - Vprašanja? [Stran s pomočjo](https://lilydesignsystem.com/sl-si/help/) ima odgovore, pogosta vprašanja in načine, kako priti do prijaznega človeka. In če bi bil kakšen vodič lahko jasnejši, [povejte nam](https://github.com/LilyDesignSystem) — z veseljem ga bomo izboljšali.

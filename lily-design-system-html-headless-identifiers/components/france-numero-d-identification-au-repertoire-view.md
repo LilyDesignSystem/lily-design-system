@@ -17,7 +17,7 @@ The markup to copy, as the package ships it.
 
 ```html
 <span class="france-numero-d-identification-au-repertoire-view"
-  ><span class="screen-reader-span">Numéro d'identification au répertoire (NIR)&nbsp;</span></span
+  ><span class="screen-reader-span">Numéro d'inscription au répertoire (NIR)&nbsp;</span></span
 >
 ```
 

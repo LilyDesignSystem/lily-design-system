@@ -168,5 +168,5 @@ Beri pengguna kawalan tema, bahasa, saiz teks, gerakan, carian, pautan halaman, 
 ## Selepas tutorial
 
 - Layari [katalog komponen](https://lilydesignsystem.com/components/) — setiap komponen mendokumenkan prop, kontrak ARIA dan tingkah laku papan kekunci.
-- Klon [aplikasi contoh](https://lilydesignsystem.com/ms-001/examples/) untuk melihat kesemua 608 komponen digayakan dan berfungsi bersama — CSS menyasarkan cangkuk kelas yang sama seperti yang baru anda gunakan, jadi salin mana-mana bahagiannya ke projek anda dan ubah suai sesuka hati.
+- Klon [aplikasi contoh](https://lilydesignsystem.com/ms-001/examples/) untuk melihat kesemua 674 komponen digayakan dan berfungsi bersama — CSS menyasarkan cangkuk kelas yang sama seperti yang baru anda gunakan, jadi salin mana-mana bahagiannya ke projek anda dan ubah suai sesuka hati.
 - Soalan? [halaman bantuan](https://lilydesignsystem.com/ms-001/help/) mempunyai jawapan, FAQ dan cara untuk menghubungi manusia yang mesra. Dan jika tutorial boleh dijelaskan lagi, [beritahu kami](https://github.com/LilyDesignSystem) — kami dengan senang hati akan memperbaikinya.

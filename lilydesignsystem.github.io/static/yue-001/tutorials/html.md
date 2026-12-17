@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - 倉庫嘅測試喺真實瀏覽器入面運行: `pnpm install && pnpm test` (WebDriverIO)。
 - 每個元件嘅 Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS 範例應用程式](https://lilydesignsystem.com/yue-001/examples/) 展示全部 608 個元件,附樣式、可搜尋同示範。
+- [HTML+CSS+JS 範例應用程式](https://lilydesignsystem.com/yue-001/examples/) 展示全部 674 個元件,附樣式、可搜尋同示範。
 
 ## 下一步
 

@@ -168,5 +168,5 @@ Ba masu amfani iko akan jigo, harshe, girman rubutu, motsi, bincike, hanyoyin sh
 ## Bayan koyarwar
 
 - Bincika [jerin abubuwan](https://lilydesignsystem.com/components/) — kowane ɓangare yana rubuta kadarorinsa, yarjejeniyar ARIA da halin madannai.
-- Kwafa [aikace-aikacen misali](https://lilydesignsystem.com/ha-001/examples/) don ganin dukkan abubuwa 608 da aka yi wa ado kuma suna aiki tare — CSS yana nufin ƙugiyoyin aji da kuka yi amfani da su yanzu, don haka kwafi kowane ɓangare zuwa aikinka ka daidaita yadda kake so.
+- Kwafa [aikace-aikacen misali](https://lilydesignsystem.com/ha-001/examples/) don ganin dukkan abubuwa 674 da aka yi wa ado kuma suna aiki tare — CSS yana nufin ƙugiyoyin aji da kuka yi amfani da su yanzu, don haka kwafi kowane ɓangare zuwa aikinka ka daidaita yadda kake so.
 - Tambayoyi? Shafin [taimako](https://lilydesignsystem.com/ha-001/help/) yana da amsoshi, FAQ, da hanyoyin isa ga mutum mai abokantaka. Idan koyarwa za ta iya zama mafi bayyanawa, [gaya mana](https://github.com/LilyDesignSystem) — za mu inganta ta da farin ciki.

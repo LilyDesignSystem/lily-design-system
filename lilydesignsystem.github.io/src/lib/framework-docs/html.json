@@ -2141,7 +2141,7 @@
    "story": "lily-design-system-html-headless-identifiers/components/france-numero-d-identification-au-repertoire-view.stories.ts",
    "use": "node_modules/@lilydesignsystem/html-headless-identifiers/components/france-numero-d-identification-au-repertoire-view.html",
    "docPath": "lily-design-system-html-headless-identifiers/components/france-numero-d-identification-au-repertoire-view.md",
-   "doc": "# FranceNumeroDIdentificationAuRepertoireView\n\nA read-only display of a France NIR unique national healthcare identifier.\n\n- HTML tag: `<span>`\n- CSS class: `france-numero-d-identification-au-repertoire-view`\n\n## Usage\n\n```html\n<span class=\"france-numero-d-identification-au-repertoire-view\">1 85 05 75 012 345 67</span>\n```\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span class=\"france-numero-d-identification-au-repertoire-view\"\n  ><span class=\"screen-reader-span\">Numéro d'identification au répertoire (NIR)&nbsp;</span></span\n>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\na visible caption names the value, or the screen-reader-span does. A plain span cannot take aria-label\n"
+   "doc": "# FranceNumeroDIdentificationAuRepertoireView\n\nA read-only display of a France NIR unique national healthcare identifier.\n\n- HTML tag: `<span>`\n- CSS class: `france-numero-d-identification-au-repertoire-view`\n\n## Usage\n\n```html\n<span class=\"france-numero-d-identification-au-repertoire-view\">1 85 05 75 012 345 67</span>\n```\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<span class=\"france-numero-d-identification-au-repertoire-view\"\n  ><span class=\"screen-reader-span\">Numéro d'inscription au répertoire (NIR)&nbsp;</span></span\n>\n```\n\n## Keyboard\n\nNone (passive element)\n\n## Accessibility\n\na visible caption names the value, or the screen-reader-span does. A plain span cannot take aria-label\n"
   },
   "gantt-table": {
    "name": "GanttTable",
@@ -7414,7 +7414,7 @@
   },
   "page-feedback": {
    "name": "PageFeedback",
-   "description": "a",
+   "description": "a short question asking whether the page was useful, with yes and no buttons",
    "national": false,
    "impl": "lily-design-system-html-headless/components/page-feedback.html",
    "test": "lily-design-system-html-headless/components/page-feedback.test.js",

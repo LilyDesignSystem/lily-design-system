@@ -117,6 +117,7 @@ const composedPages = [
     "/tag-editor",
     "/outline-editor",
     "/speech-separators",
+    "/hidden-text-separators",
 ];
 
 test.describe("accessibility: composed-page demos", () => {

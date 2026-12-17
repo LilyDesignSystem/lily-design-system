@@ -234,7 +234,7 @@ Pakete bakoitzak bere spec-a, spec-klausuletara mapatutako probak, exekuta daite
 
 ## Hurrengo pausoak
 
-- [Osagai-katalogoa](https://lilydesignsystem.com/components/) — 608 osagaien erreferentzia osoa.
+- [Osagai-katalogoa](https://lilydesignsystem.com/components/) — 674 osagaien erreferentzia osoa.
 - [Laguntza](https://lilydesignsystem.com/eu-es/help/) — arazoen konponbidea eta ohiko galderak.
 - [Zergatik Lily](https://lilydesignsystem.com/eu-es/why/) — eta proiektua nola lagundu.
 

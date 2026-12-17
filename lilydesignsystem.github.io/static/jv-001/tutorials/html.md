@@ -88,7 +88,7 @@ Utawa lompati nulis CSS kanthi tangan babar pisan — sambungna siji saka 63 tem
 
 - Tes repositori mlaku ing browser nyata: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook kanggo saben komponen: `pnpm run storybook`.
-- [Aplikasi conto HTML+CSS+JS](https://lilydesignsystem.com/jv-001/examples/) nampilaké kabèh 608 komponen kanthi gaya, bisa digoleki lan didemonstrasiaké.
+- [Aplikasi conto HTML+CSS+JS](https://lilydesignsystem.com/jv-001/examples/) nampilaké kabèh 674 komponen kanthi gaya, bisa digoleki lan didemonstrasiaké.
 
 ## Langkah sabanjuré
 

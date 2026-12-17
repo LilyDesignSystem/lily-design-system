@@ -168,5 +168,5 @@ Beri pengguna kendali atas tema, bahasa, ukuran teks, gerak, pencarian, tautan h
 ## Setelah tutorial
 
 - Jelajahi [katalog komponen](https://lilydesignsystem.com/components/) — setiap komponen mendokumentasikan properti, kontrak ARIA, dan perilaku papan ketiknya.
-- Klon sebuah [aplikasi contoh](https://lilydesignsystem.com/id-my/examples/) untuk melihat ke-607 komponen bertata dan bekerja bersama — CSS-nya menargetkan kelas pengait yang sama dengan yang baru Anda gunakan, jadi salin bagian mana pun ke proyek Anda dan sesuaikan sesuka Anda.
+- Klon sebuah [aplikasi contoh](https://lilydesignsystem.com/id-my/examples/) untuk melihat ke-674 komponen bertata dan bekerja bersama — CSS-nya menargetkan kelas pengait yang sama dengan yang baru Anda gunakan, jadi salin bagian mana pun ke proyek Anda dan sesuaikan sesuka Anda.
 - Ada pertanyaan? [Halaman bantuan](https://lilydesignsystem.com/id-my/help/) memuat jawaban, FAQ, dan cara menghubungi orang yang ramah. Dan jika ada tutorial yang bisa lebih jelas, [beri tahu kami](https://github.com/LilyDesignSystem) — kami akan dengan senang hati memperbaikinya.

@@ -88,7 +88,7 @@ Või jäta CSS-i käsitsi kirjutamine üldse vahele — lingi üks 63 valmis tee
 
 - Repo testid jooksevad päris brauserites: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook igale komponendile: `pnpm run storybook`.
-- [HTML+CSS+JS näiterakendus](https://lilydesignsystem.com/et-ee/examples/) näitab kõiki 608 komponenti kujundatuna, otsitavana ja demonstreeritult.
+- [HTML+CSS+JS näiterakendus](https://lilydesignsystem.com/et-ee/examples/) näitab kõiki 674 komponenti kujundatuna, otsitavana ja demonstreeritult.
 
 ## Järgmised sammud
 
