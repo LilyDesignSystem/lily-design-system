@@ -2,11 +2,11 @@
 
 Title: Lily Design System and DHCW Design System — Lily Design System
 
-Description: DHCW is a small, styled NHS Wales design system in private beta; Lily is a large unstyled component catalog in eight frameworks, with NHS Wales themes.
+Description: DHCW is a small, styled NHS Wales design system in private beta; Lily is a large unstyled component catalog in nine frameworks, with NHS Wales themes.
 
 # Lily Design System and DHCW Design System
 
-The DHCW Design System is a small, finished, styled NHS Wales system of 28 components in private beta, whereas Lily Design System is a 609-component unstyled catalog in eight frameworks that treats the NHS Wales look as one of 63 themes. This matters because the first gives a Welsh health service a ready visual identity and official standing but only HTML and Nunjucks, while the second gives breadth and framework choice but no organisation behind it and no outside accessibility audit. Choose DHCW if you build an NHS Wales service in plain HTML or Nunjucks and want its look and page templates, and choose Lily if you need a framework other than those or components DHCW does not have.
+The DHCW Design System is a small, finished, styled NHS Wales system of 28 components in private beta, whereas Lily Design System is a 674-component unstyled catalog in nine frameworks that treats the NHS Wales look as one of 74 themes. This matters because the first gives a Welsh health service a ready visual identity and official standing but only HTML and Nunjucks, while the second gives breadth and framework choice but no organisation behind it and no outside accessibility audit. Choose DHCW if you build an NHS Wales service in plain HTML or Nunjucks and want its look and page templates, and choose Lily if you need a framework other than those or components DHCW does not have.
 
 ## Who is behind it, and how mature it is
 
@@ -26,13 +26,13 @@ Lily's catalog is implemented as headless libraries for HTML, Svelte, React, Vue
 
 DHCW is a styled system. It gives you navy `#1B365D` buttons, a link colour of `#005AA8`, a yellow `#FFEB3B` focus colour, Roboto with an Arial fallback ("Default to Arial if Roboto is not available"), a stated type scale from 48 px headings to 14 px small text, breakpoints at 320, 641, 769 and 990 px, and eight inline SVG icons. It also offers page templates: public-facing ones for patients and carers, and dashboard templates for staff with left-hand navigation. A team using it gets a recognisable NHS Wales page with little design work. Its colours page lists no dark mode or alternative theme.
 
-Lily's components carry no colour, font or spacing, so the page looks like nothing until you add CSS. It ships 63 reference theme stylesheets, two of which are NHS Wales themes (for patients and for practitioners). Those themes took their link, hover, visited and active colours from the DHCW site after the 23 October 2026 beta, with the navy, gold rail and yellow focus alongside. They are an independent implementation against Lily's class hooks, not DHCW code, and not endorsed by it. If you want the DHCW look on Lily, the theme gives you a head start, but DHCW's own CSS is the authority and a theme can lag it.
+Lily's components carry no colour, font or spacing, so the page looks like nothing until you add CSS. It ships 74 reference theme stylesheets, two of which are NHS Wales themes (for patients and for practitioners). Those themes took their link, hover, visited and active colours from the DHCW site after the 23 October 2026 beta, with the navy, gold rail and yellow focus alongside. They are an independent implementation against Lily's class hooks, not DHCW code, and not endorsed by it. If you want the DHCW look on Lily, the theme gives you a head start, but DHCW's own CSS is the authority and a theme can lag it.
 
 ## Scope: 28 components against 583
 
 DHCW lists 28 components, from action link and back link through date input, file upload, header, summary list, tabs and warning callouts. That is a deliberately small set for forms and content pages. It also documents a patient header (a section with its own `nhsw-patient-header` classes). Lily has no single patient-header component; since 2026-10-29 it documents a patient banner as a composition of a labelled section, a description list and the national identifier view components, with the rule that no field is truncated or hidden at a narrow width. Its date input guidance is adapted from the GOV.UK Design System, and says "Never automatically move users between the day, month and year fields."
 
-Lily's catalog (components.tsv) has 608 rows, including data grids, charts, calendars, Gantt and kanban helpers and 164 national identifier components. Lily's own comparison survey has 429 rows, and 53 of them match a DHCW component. By construction Lily covers all 429, because the survey is built from Lily's catalog, so that count says nothing about quality. For a typical NHS Wales form-and-content service, 28 components may be all you need, and a smaller set is easier to learn and to review.
+Lily's catalog (components.tsv) has 674 rows, including data grids, charts, calendars, Gantt and kanban helpers and 188 national identifier components. Lily's own comparison survey has 429 rows, and 53 of them match a DHCW component. By construction Lily covers all 429, because the survey is built from Lily's catalog, so that count says nothing about quality. For a typical NHS Wales form-and-content service, 28 components may be all you need, and a smaller set is easier to learn and to review.
 
 ## Accessibility evidence and Welsh-language support
 
@@ -72,5 +72,9 @@ DHCW's terms of use say its code is under the MIT licence. Its content, such as 
 - [Lily spec: internationalization](https://github.com/lilydesignsystem/lily-design-system/blob/main/spec/internationalization/index.md)
 - [Lily AGENTS/theme.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/AGENTS/theme.md)
 - [Lily NHS Wales patients theme](https://github.com/lilydesignsystem/lily-design-system/blob/main/themes/united-kingdom-national-health-service-wales-for-patients.css)
+
+## Refreshed 17 December 2026
+
+Read on 17 December 2026: The [components page](https://dhcw-design-system.nhs.wales/components/) (the site moved to dhcw-design-system.nhs.wales) still lists 28 components and is still marked beta. Its source is public: the [releases page](https://github.com/dhcw-digital-health-and-care-wales/dhcw-design-system/releases) lists v1.9.0, dated 16 December, after v1.8.0 moved the code into a monorepo.
 
 [All comparisons](https://lilydesignsystem.com/compare/)

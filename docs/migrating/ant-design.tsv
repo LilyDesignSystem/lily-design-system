@@ -47,7 +47,7 @@ Collapse	accordion-list;accordion-list-item;details	One section is `details`; a 
 Descriptions	description-list;summary-list	Terms and values: `description-list`, or `summary-list` for a record with change links.
 Empty	empty-state;info-state	Why a list is empty and what to do next; `info-state` adds an illustration you supply.
 Image	picture	A plain `img` with your alt text; `picture` when the browser should choose among sources. Preview is a `dialog`.
-List	icon-list;description-list	Use plain `ul` or `ol`; Ant's List with pagination and actions is your composition.
+List	icon-list;description-list	Use plain `ul` or `ol`; Ant's List with pagination and actions is your composition. List is deprecated in Ant Design 6 (read 2026-12-17).
 Popover	popover;contextual-help	The Popover API: light dismiss and focus return from the browser. A help button beside a field is `contextual-help`.
 QRCode	qr-code-image	Your QR image with a text alternative; Lily does not draw the code.
 Statistic, Statistic.Countdown	statistic;timer	One headline number with its title and change; a countdown is a `timer`, never used to pressure a decision.
@@ -67,3 +67,4 @@ Result	info-state	A success or error page: an `info-state` with your illustratio
 Skeleton	skeleton	Placeholder blocks hidden from assistive technology; announce the wait with `loading`.
 Spin	loading	A status region for an unknown wait, with your text.
 Watermark	watermark	A decorative repeating mark; never the only place a status such as Draft is said.
+Masonry	masonry	A CSS layout wrapper; reading order stays the source order. Added in Ant Design 6.0 (read 2026-12-17).

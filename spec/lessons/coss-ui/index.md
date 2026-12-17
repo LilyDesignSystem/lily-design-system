@@ -186,6 +186,10 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 - [x] 7. The "How the pieces fit" page exists (2026-10-21; English only, `/how-the-pieces-fit/`, plus a section in the root `index.md`).
 - [x] 8. The predictability principle is in `AGENTS/headless.md` and the headless topic (2026-10-21).
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from [cossui-svelte.com](https://cossui-svelte.com/) (v1.7.2, no dates shown): Carousel, Chat, Composer, Questionnaire, Places Autocomplete and Segmented Control are marked new, and Split Pane is "To do". Lily has `carousel`, `chat-composer`, `segment-group` and `splitter`; a questionnaire is a form composition. Item 1 is partly done: `recipes/` exists and `bin/check-recipes` runs in `bin/test`, with 14 Field recipes, not 15.
+
 ## Related topics
 
 [components](../../components/index.md),

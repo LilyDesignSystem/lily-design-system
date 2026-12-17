@@ -6,21 +6,21 @@ Description: Adobe Spectrum is a design language with Adobe-maintained React and
 
 # Lily Design System and Adobe Spectrum
 
-Adobe Spectrum is a design language with visuals, tokens and Adobe-maintained React and Web Components code, whereas Lily Design System is an unstyled component contract implemented in eight headless framework libraries plus Alpine snippets, with no visual language of its own. It matters because choosing Spectrum means taking Adobe's look and release schedule, while choosing Lily means your team owns every visual decision and relies on one unaudited maintainer. Choose Spectrum if you want a ready-made design language, and Lily if you need the same accessible structure across many frameworks under your own design.
+Adobe Spectrum is a design language with visuals, tokens and Adobe-maintained React and Web Components code, whereas Lily Design System is an unstyled component contract implemented in nine headless framework libraries plus Alpine snippets, with no visual language of its own. It matters because choosing Spectrum means taking Adobe's look and release schedule, while choosing Lily means your team owns every visual decision and relies on one unaudited maintainer. Choose Spectrum if you want a ready-made design language, and Lily if you need the same accessible structure across many frameworks under your own design.
 
 ## A design language versus a component contract
 
 Spectrum's home page calls it "the system behind Adobe experiences, a shared language for turning ideas into products", and says it offers foundations, tokens, patterns and guidance. Its code page covers typography for Spectrum Web, iOS and Android. The decisions are visual as well as structural: hierarchy, type styles, scales and colour.
 
-Lily makes no visual decisions in its headless layer. It ships semantic HTML, ARIA, focus and keyboard behaviour, and a kebab-case class hook per component. Lily does include a theme called `adobe-spectrum.css` among the 63 stylesheets in its `themes/` directory. That is a reference stylesheet aimed at Lily's class hooks. It is not Spectrum, it carries no endorsement from Adobe, and it is not a substitute for Spectrum's guidance.
+Lily makes no visual decisions in its headless layer. It ships semantic HTML, ARIA, focus and keyboard behaviour, and a kebab-case class hook per component. Lily does include a theme called `adobe-spectrum.css` among the 74 stylesheets in its `themes/` directory. That is a reference stylesheet aimed at Lily's class hooks. It is not Spectrum, it carries no endorsement from Adobe, and it is not a substitute for Spectrum's guidance.
 
-Lily's own survey (429 rows, `compare/compare.tsv`) marks 152 rows as matching an Adobe component. Lily is 429 of 429 by construction, because the survey is built from Lily's catalog (608 rows in `components.tsv`). Read the 152 as overlap, not as a score for Spectrum.
+Lily's own survey (429 rows, `compare/compare.tsv`) marks 152 rows as matching an Adobe component. Lily is 429 of 429 by construction, because the survey is built from Lily's catalog (674 rows in `components.tsv`). Read the 152 as overlap, not as a score for Spectrum.
 
 ## Implementations and who maintains them
 
 Spectrum's home page says dedicated React and Web Components areas are "available in beta", and that iOS, Android and other platforms are planned. Two repositories matter for code. The Spectrum Web Components README calls it "a library of web components implementing Adobe's Spectrum design system", developed by "a core team in Adobe Design Engineering", under Apache-2.0. The React Spectrum repository contains React Spectrum (ready-made components), React Aria (unstyled hooks and components), React Stately (state hooks) and Internationalized, also under Apache-2.0. The pages I read did not name who maintains the iOS or Android work, and did not state a maintenance or support commitment for any of them.
 
-Lily has seven full-catalog headless libraries (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks), a Web Components library covering a subset of the catalog, and an Alpine.js library of markup snippets plus one plugin. Each follows the same names and class hooks. Maintenance is one person, per Lily's own `COMPARE.md`, which says there is no vendor relationship, SLA or support contract.
+Lily has eight full-catalog headless libraries (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), a Web Components library covering a subset of the catalog, and an Alpine.js library of markup snippets plus one plugin. Each follows the same names and class hooks. Maintenance is one person, per Lily's own `COMPARE.md`, which says there is no vendor relationship, SLA or support contract.
 
 The practical difference: Spectrum has a corporate team behind two web implementations, but nothing for Vue, Angular, Blazor or server-rendered templates in what I read. Lily covers more frameworks, with a much smaller team and far less production history.
 
@@ -28,7 +28,7 @@ The practical difference: Spectrum has a corporate team behind two web implement
 
 In Spectrum Web Components, an `sp-theme` element supplies design tokens to its DOM scope; the docs say "these tokens are made available as CSS Custom Properties". It takes a scale (`medium` or `large`), a colour (`light` or `dark`) and a system (`spectrum`, `express` or `spectrum-two`). So theming changes within Adobe's own language, and the component styling comes with the package.
 
-Lily's headless components carry no styles. Its theming is a flat token object that becomes `--theme-*` custom properties through an optional `ThemeProvider`, plus `data-theme` variants. Its 63 reference stylesheets target the class hooks, and the `theme-picker` helper swaps them at runtime. You write or adapt the stylesheet. If you want a finished, consistent look, Spectrum gives you more; if you need a look that is not Adobe's, Lily gets in the way less.
+Lily's headless components carry no styles. Its theming is a flat token object that becomes `--theme-*` custom properties through an optional `ThemeProvider`, plus `data-theme` variants. Its 74 reference stylesheets target the class hooks, and the `theme-picker` helper swaps them at runtime. You write or adapt the stylesheet. If you want a finished, consistent look, Spectrum gives you more; if you need a look that is not Adobe's, Lily gets in the way less.
 
 ## Accessibility and internationalisation
 
@@ -38,7 +38,7 @@ Lily targets WCAG 2.2 AAA and follows the APG patterns, with automated axe check
 
 ## Scope, maturity and licence
 
-Spectrum's pages I read list beta areas for React and Web Components, and the Web Components docs list 91 navigation entries under Components, some of which may be utilities. The Web Components migration guide is dated "2024/10/31 (v1.0.0)". The spectrum.adobe.com home page gives no component count. Lily lists 608 components in its catalog, a wider surface than a typical design system, but each is newer and less proven in real use.
+Spectrum's pages I read list beta areas for React and Web Components, and the Web Components docs list 91 navigation entries under Components, some of which may be utilities. The Web Components migration guide is dated "2024/10/31 (v1.0.0)". The spectrum.adobe.com home page gives no component count. Lily lists 674 components in its catalog, a wider surface than a typical design system, but each is newer and less proven in real use.
 
 Both Spectrum code repositories I checked show Apache-2.0. Lily's licence is a choice among several, expressed as `MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B`. The Spectrum design language itself (foundations, guidance) has no licence stated on the pages I read, so check Adobe's terms before reusing anything beyond the code.
 
@@ -56,5 +56,9 @@ Both Spectrum code repositories I checked show Apache-2.0. Lily's licence is a c
 - [Lily comparisons.tsv](https://github.com/lilydesignsystem/lily-design-system/blob/main/compare/compare.tsv)
 - [Lily adobe-spectrum.css](https://github.com/lilydesignsystem/lily-design-system/blob/main/themes/adobe-spectrum.css)
 - [Lily internationalization.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/AGENTS/internationalization.md)
+
+## Refreshed 17 December 2026
+
+Read on 17 December 2026: The [react-spectrum releases page](https://github.com/adobe/react-spectrum/releases) lists React Aria Components 1.23.0 and React Spectrum S2 1.9.0, both dated 2 December, adding ProgressList, Wizard and LightboxCarousel; the October releases added Sheet and SideNavPanel. The [Spectrum Web Components](https://opensource.adobe.com/spectrum-web-components/) home page shows no version beyond its v1.0.0 migration guide.
 
 [All comparisons](https://lilydesignsystem.com/compare/)

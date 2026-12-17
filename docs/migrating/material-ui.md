@@ -1,6 +1,7 @@
 # Migrating from Material UI to Lily
 
-_Prepared 2026-11-29 (tasks.md P50-T15) against Material UI v7 and MUI X. This is a naming and structure map, not a
+_Prepared 2026-11-29 (tasks.md P50-T15) against Material UI v7 and MUI X; refreshed 2026-12-17 against Material UI
+v9.6.0 and its [component list](https://mui.com/material-ui/all-components/), read 2026-12-17. This is a naming and structure map, not a
 compatibility layer: Lily is not a drop-in replacement for `@mui/material`. See [COMPARE.md](../../COMPARE.md)._
 
 ## What is different
@@ -93,6 +94,8 @@ The Lily component links lead to each one's contract (element, ARIA, keyboard, p
 | Transfer list                                     | [`transfer-list`](../../components/transfer-list/index.md)                                                                                                                                                                                                                                                     | Two listboxes with move buttons named in your words.                                                                                                                                  |
 | Masonry (MUI Lab)                                 | [`masonry`](../../components/masonry/index.md)                                                                                                                                                                                                                                                                 | A CSS layout wrapper; reading order stays the source order.                                                                                                                           |
 | Visually hidden text                              | [`screen-reader-span`](../../components/screen-reader-span/index.md)                                                                                                                                                                                                                                           | Text for assistive technology only, such as "Change name" after a visible "Change".                                                                                                   |
+| NumberField                                       | [`number-input`](../../components/number-input/index.md)                                                                                                                                                                                                                                                       | A native number input; stepper buttons and locale formatting are yours. New in Material UI 9 (read 2026-12-17).                                                                       |
+| Menubar                                           | [`menu-bar`](../../components/menu-bar/index.md), [`menu-bar-button`](../../components/menu-bar-button/index.md)                                                                                                                                                                                               | The APG menubar: one tab stop, arrow keys between the top items, each opening a menu. New in Material UI 9 (read 2026-12-17).                                                         |
 
 <!-- library-mapping:end -->
 

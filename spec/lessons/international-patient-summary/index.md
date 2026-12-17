@@ -214,3 +214,7 @@ None of the eleven is started. The consumers' workarounds are in place: the view
 computes the meter scale itself (`meterOf` in `src/lib/fhir/models.ts`), opens `<details>` for print in `Viewer.svelte`, and uses a
 `minmax(0, 1fr)` column in `static/assets/style.css`; the website sets `color: inherit` on the hero's links and
 `margin-inline: auto` on its intro (`static/assets/style.css`).
+
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17: the [repository page](https://github.com/international-patient-summary/international-patient-summary) shows no releases or dated changes. Nothing to add.

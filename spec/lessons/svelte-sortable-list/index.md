@@ -112,3 +112,7 @@ the results in the component's `AGENTS.md` and lift the "experimental" status on
 
 The repository was read at `126fd81` (2026-12-08): the README, the root and item components, the accessibility utilities
 and the list of end-to-end specs. The demos were not run.
+
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17: the [releases page](https://github.com/rodrigodagostino/svelte-sortable-list/releases) shows v3.0.0 (8 December) as the newest, before this review; no later change.

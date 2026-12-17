@@ -103,6 +103,10 @@ recorded, as here.
 - [x] Menus take `subjectLabel` (item 7); `sparkline` takes `breaks` and `minimumPoints` (item 8). `breaks` is a prop only in the Nunjucks macro, the one sparkline that draws its own line; elsewhere the consumer draws one path per comparable run (tasks.md P31-T7).
 - [x] The guide has the consequence-tier, passage-source and denominator rules (items 7, 9, 10).
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from [zoblocks.design](https://zoblocks.design/) (v0.1.0, no dates): a Data Grid is marked new, with sorting, row selection and arrow-key cell navigation. The site says axe runs in CI in light and dark, found four violations (three in its clinical status tokens), and that density can be switched at any container. Lily's `data-density` scope (P96-T6, P96-T34) already does the last; nothing new to adopt.
+
 ## Related topics
 
 - [healthcare-ui](../../healthcare-ui/index.md) — the components these items extend.

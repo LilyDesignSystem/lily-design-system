@@ -321,6 +321,15 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 - [ ] 11. The integration guides build in CI; the playground runs fully client-side.
 - [ ] The components-to-evaluate table is decided row by row.
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [changelog](https://daisyui.com/docs/changelog/) and the [components page](https://daisyui.com/components/):
+
+- daisyUI 5.8.0 (2026-11-12) to 5.8.3 (2026-11-26). Megamenu, OTP and Aura are new; Modal, Tooltip, Calendar, Range and Rating are marked updated. Still 68 components.
+- 5.8.0 added missing `prefers-reduced-motion` guards and forced-colors fixes in button, calendar, card, dock, menu, modal, progress, select and tab. 5.8.2 and 5.8.3 made the avatar status dot and the radial progress ring print, since printing drops background colours.
+- For Lily: the migration guide now maps OTP to `pin-input-div` and a megamenu to `navigation-menu` ([docs/migrating/daisyui.md](../../../docs/migrating/daisyui.md)); Aura is decoration and stays out of scope. Two candidate checks follow: a forced-colors pass over the themes' state styles, and a print rule so a status drawn only as a background fill still shows on paper.
+- Status of the items, checked 2026-12-17: item 5's theme half is done, since the themes style `:user-invalid` and `[aria-invalid="true"]` ([AGENTS/theme.md](../../../AGENTS/theme.md), Invalid state); the bootstrap and coss validation items were not re-checked. Item 9's gate is done (`bin/check-theme --contrast --gate` in `bin/test`); no colour-token page was found.
+
 ## Related topics
 
 [theme](../../theme/index.md), [theme-picker](../../theme-picker/index.md),

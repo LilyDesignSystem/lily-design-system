@@ -116,6 +116,10 @@ already a wheel, and it is the answer for a closed picker ([native-primitives.ts
 - [x] 6. The several-wheels pattern is documented, and `date-time-picker` uses `wheel-picker` or records why not. _(2026-11-10: it records why not.)_
 - [x] 7. The animated-text rule is in `AGENTS/accessibility.md`. _(2026-11-10; `timer` and `character-counter` met it the same day, P26-T8 and P26-T9.)_
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17 from the [detent README](https://github.com/hayderkg/detent) (pre-release, no releases or dates): a `wheelMode` option tells a notched mouse wheel from a trackpad, the indicator gained material and refraction effects (refraction needs `data:` in a strict CSP's `img-src`), and `DetentText` and `DetentNumber` keep the real text in the DOM, as the animated-text rule in [AGENTS/accessibility.md](../../AGENTS/accessibility.md) already requires. Candidate: test `wheel-picker` with a notched wheel and a trackpad, one step per notch. The effects stay declined.
+
 ## Related topics
 
 - [chanhdai-lessons](../lessons/chanhdai/index.md): item 12 added `wheel-picker` to the catalog.

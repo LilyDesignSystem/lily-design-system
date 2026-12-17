@@ -6,7 +6,7 @@ Description: shadcn/ui puts component source in your project through a CLI and r
 
 # Lily Design System and shadcn/ui
 
-shadcn/ui is a code distribution platform that copies styled component source into your project through a command-line tool, while Lily Design System publishes unstyled, accessible components as packages for eight frameworks and leaves every visual decision to you. The difference matters because it decides who maintains the component code, how much design you get on day one, and which frameworks you can use. Choose shadcn/ui when you want a good-looking, editable React-based starting point quickly, and choose Lily when you need one accessibility and naming contract across several frameworks or a design-free base for your own look.
+shadcn/ui is a code distribution platform that copies styled component source into your project through a command-line tool, while Lily Design System publishes unstyled, accessible components as packages for nine frameworks and leaves every visual decision to you. The difference matters because it decides who maintains the component code, how much design you get on day one, and which frameworks you can use. Choose shadcn/ui when you want a good-looking, editable React-based starting point quickly, and choose Lily when you need one accessibility and naming contract across several frameworks or a design-free base for your own look.
 
 ## Code you copy versus packages you install
 
@@ -24,17 +24,17 @@ With a Lily package, you upgrade by changing a version number, and a fix to a ke
 
 shadcn/ui's changelog says its newer components are "available for Base UI, React Aria and Radix across all eight styles", which shows that it supports more than one primitive library underneath. The pages I read do not say which is the default for a new project or how you choose, and they do not state that Tailwind CSS is required, although the theming docs map tokens to Tailwind utilities such as `bg-background` and the `components.json` docs have a Tailwind section. Treat the Tailwind and primitive-library choices as something to confirm in its documentation before you commit.
 
-The components arrive with "beautiful defaults": considered default styles that look good alone and together. Lily has no styling opinion in its headless layer. It ships semantic HTML, ARIA, focus management and keyboard behaviour, plus a stable kebab-case class hook on every element, and no CSS framework dependency. Its `themes/` directory holds 63 reference stylesheets, but those are references, not a design language. If you want something that looks finished this week, shadcn/ui does more for you.
+The components arrive with "beautiful defaults": considered default styles that look good alone and together. Lily has no styling opinion in its headless layer. It ships semantic HTML, ARIA, focus management and keyboard behaviour, plus a stable kebab-case class hook on every element, and no CSS framework dependency. Its `themes/` directory holds 74 reference stylesheets, but those are references, not a design language. If you want something that looks finished this week, shadcn/ui does more for you.
 
 ## Framework coverage
 
 shadcn/ui's installation page lists Next.js, Vite, TanStack Start, Laravel, React Router and Astro, plus a manual setup. Its registry page says a registry "works with any framework, not only React", and its home page says it "works with your favorite frameworks". The pages I read do not name the component frameworks (React, Vue, Svelte and so on) its own components are written for. Its `components.json` has an `rsc` option for React Server Components, which suggests a React centre of gravity, but I could not confirm that from the docs.
 
-Lily publishes the same catalogue as full headless libraries for HTML, Svelte, React, Vue, Angular, Blazor and Nunjucks, plus a Web Components library covering 573 of the 608 components and an Alpine.js set of markup snippets with one plugin. If your organisation mixes frameworks, or uses .NET (Blazor) or server-rendered Nunjucks templates, that is the main practical reason to prefer Lily.
+Lily publishes the same catalogue as full headless libraries for HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks and Solid, plus a Web Components library covering 639 of the 674 components and an Alpine.js set of markup snippets with one plugin. If your organisation mixes frameworks, or uses .NET (Blazor) or server-rendered Nunjucks templates, that is the main practical reason to prefer Lily.
 
 ## Catalogue size, theming and the registry format
 
-shadcn/ui's components page lists 66 components, from Accordion to Typography, including newer ones such as Trace, Code Block and Questionnaire. Lily's `components.tsv` has 608 rows. That count is not a measure of quality: Lily counts every table part, identifier input and chart as its own entry, and a larger catalogue is also more to keep correct. In Lily's own survey (`compare/compare.tsv`, 429 rows), 152 rows match a shadcn/ui component, and Lily covers all 429 by construction, because the survey is built from Lily's catalogue. So that figure shows where shadcn/ui overlaps Lily, not who has more.
+shadcn/ui's components page lists 66 components, from Accordion to Typography, including newer ones such as Trace, Code Block and Questionnaire. Lily's `components.tsv` has 674 rows. That count is not a measure of quality: Lily counts every table part, identifier input and chart as its own entry, and a larger catalogue is also more to keep correct. In Lily's own survey (`compare/compare.tsv`, 429 rows), 152 rows match a shadcn/ui component, and Lily covers all 429 by construction, because the survey is built from Lily's catalogue. So that figure shows where shadcn/ui overlaps Lily, not who has more.
 
 Theming in shadcn/ui is CSS variables: semantic tokens such as `background`, `foreground` and `primary` under `:root` and `.dark`, with `oklch()` colour values and a single `--radius` base. You can host your own registry, and the docs mention private and authenticated registries, so a team can distribute its own components the same way. Lily themes are plain stylesheets that target the class hooks, swapped at runtime by its `theme-picker`, and it has no installable registry. Lily's planned lessons from a related review (`spec/coss-ui-lessons`) include per-component JSON manifests, and the docs site already publishes `/r/slug.json` manifests, but Lily has no CLI that installs from them.
 
@@ -69,5 +69,9 @@ Lily is released under a choice of licences (MIT, Apache-2.0, GPL-2.0-only, GPL-
 - [Lily bin/sync-example-components](https://github.com/lilydesignsystem/lily-design-system/blob/main/bin/sync-example-components)
 - [Lily AGENTS/lily.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/AGENTS/lily.md)
 - [Lily spec/coss-ui-lessons/index.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/spec/coss-ui-lessons/index.md)
+
+## Refreshed 17 December 2026
+
+Read on 17 December 2026: The [components page](https://ui.shadcn.com/docs/components) still lists 66 components, and the [changelog](https://ui.shadcn.com/docs/changelog)'s newest entry, October 2026, adds Trace, Code Block and a set of 21 AI Elements patterns that replace AI SDK Elements.
 
 [All comparisons](https://lilydesignsystem.com/compare/)

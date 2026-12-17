@@ -4117,6 +4117,9 @@
       "title": "Field",
       "description": "A form field wrapper with label, input, and error message.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/field-control-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -4125,6 +4128,20 @@
           "path": "lily-design-system-react-headless/components/Field.tsx",
           "type": "registry:component",
           "target": "@components/lily/Field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-control-utils",
+      "type": "registry:lib",
+      "title": "field-control.ts",
+      "description": "Shared helper module field-control.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/field-control.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/field-control.ts"
         }
       ]
     },

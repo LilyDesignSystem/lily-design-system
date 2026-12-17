@@ -87,6 +87,10 @@ an internal tool and dangerous in a clinical one.
 - [ ] The multi-select listbox is built or declined with a reason here (item 4).
 - [ ] The guide has the formatted-number and long-list patterns, and the two declines are stated in the validation guidance (items 5, 6).
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17: the [source post](https://retool.com/blog/new-input-ui-component-library) is dated 2021-10-14 and unchanged. Status: `combobox` documents `noResultsLabel` and `file-upload` documents a drop zone (items 2 and 3); the nine-catalog tests were not re-checked.
+
 ## Related topics
 
 - [components](../../components/index.md) — the suffix table that names item 1.

@@ -92,6 +92,10 @@ to get wrong (the copies and the pause are what people forget). Leave **7** to t
       (2026-11-17). The motion recipe's CSS marquee, with its pause control and hidden copies, covers the need without a component.
 - [ ] The registry listing is decided (item 7).
 
+## Upstream refresh, 2026-12-17
+
+Read 2026-12-17: the [GitHub releases page](https://github.com/magicuidesign/magicui/releases) has no releases, so no dated change was found. Nothing to add.
+
 ## Related topics
 
 - [accessibility](../../accessibility/index.md) — the reduced-motion and animated-text rules.
