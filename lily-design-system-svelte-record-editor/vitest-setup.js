@@ -11,3 +11,21 @@ if (typeof HTMLDialogElement !== "undefined") {
         this.dispatchEvent(new Event("close"));
     };
 }
+
+// jsdom has no ResizeObserver: a stub whose callbacks a test can run (globalThis.resizeObservers), after it sets the
+// sizes jsdom leaves at 0.
+if (typeof ResizeObserver === "undefined") {
+    globalThis.resizeObservers = new Set();
+    globalThis.ResizeObserver = class {
+        constructor(callback) {
+            this.callback = callback;
+        }
+        observe() {
+            globalThis.resizeObservers.add(this);
+        }
+        unobserve() {}
+        disconnect() {
+            globalThis.resizeObservers.delete(this);
+        }
+    };
+}

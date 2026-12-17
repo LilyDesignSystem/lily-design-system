@@ -104,14 +104,18 @@ record-editor-error-prefix`, a `<fieldset>` with a `<legend>` for a set, so ever
 ### 2.6 The surface (`RecordEditorDialog`)
 
 17. **A real modal, mounted only while open.** Nothing renders while `open` is false; open, it is a `<dialog>` opened
-    with `showModal()`, in the shared modal stack, with first-field focus.
+    with `showModal()`, in the shared modal stack, with first-field focus: the element with `autofocus`, else the body's
+    first control, passing over hidden inputs, and a radio group's checked radio rather than its first (P86-T6). A body
+    that overflows is a tab stop, `role="region"` named by the heading, with `data-scrollable`, so the keyboard can
+    scroll it (WCAG 2.1.1); it stops being one when it no longer overflows.
 18. **It never closes itself.** Escape and the close button call `onrequestclose(reason)`; the caller closes. No light
     dismiss. A nested widget that prevents its Escape keydown keeps the dialog from cancelling.
 19. **Focus return.** On close, focus goes to `opener` (default: the element focused at opening, never `<body>`); if it
     is gone, to `returnFocus()`.
 20. **Same DOM across widths.** `placement` (`center` or `side`) is an attribute; switching it re-renders nothing.
     `heading`, `headingLevel` and `closeLabel` are the consumer's; `closeIcon` replaces the built-in icon.
-21. **Unused means free.** No timers, observers or document listeners; the dialog's own events only.
+21. **Unused means free.** No timers or document listeners; the dialog's own events, and one `ResizeObserver` on the
+    body, which exists only while the dialog is open, since nothing renders while it is closed.
 
 ### 2.7 Tests
 
@@ -137,9 +141,11 @@ Each item names its task; each is additive, so v1 code keeps working.
 
 1. **Healthcare forms (P86-T6).** Already in v1: `fieldId`, `fieldIds`, the `errorSummary` snippet (rules 13 and 15) and
    `record-editor-control-row` (rule 16). Left: a form-level issue with no field focusing the summary (with item 6);
-   `.record-editor` rules in the 67 themes; a
-   three-part date with partial precision (P29-T1); checked radios in
-   `focusInitial()`; a focusable scrolling body. (Already in v1: `closeIcon`, and the dialog mounted only while open.)
+   a three-part date with partial precision (P29-T1). (Already in v1: `closeIcon`, the dialog mounted only while open,
+   the theme rules, `characterCount`, checked radios in the first focus and the focusable scrolling body.) The date is
+   open: `date-field`'s parts are `{id}-day`, `-month` and `-year`, so nothing carries the editor's control id and
+   neither `focusField` nor a summary link reaches it as a `custom` field. Either `date-field` gives its first part a
+   given id (a contract change in nine catalogs) or the editor gets a `date-parts` kind (in six ports).
 2. **One implementation with Field (P86-T10).** Field's hooks are in v1 (rule 16); what remains is one shared
    implementation of label, hint, error, error position and ids, so `RecordEditor` and `Field` never drift.
 3. **`RecordEditorFields`.** The same fields and errors inside a consumer's existing form, with no `<form>` or action

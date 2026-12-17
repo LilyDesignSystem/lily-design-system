@@ -23,6 +23,9 @@
     //   actions — Snippet. A footer of actions outside the body.
     //   class, ...restProps — onto the <dialog>.
     //
+    // Focus: on open, the element with autofocus, else the body's first control (a radio group's checked radio). A
+    // body that overflows is itself a tab stop, role="region" named by the heading, with data-scrollable.
+    //
     // Native platform: a real <dialog> with showModal(), so the page behind is inert and Tab stays inside. Outside
     // clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
     // dialog from seeing it.
@@ -127,12 +130,49 @@
         await tick();
         // Another modal opened above it in the meantime (a session warning): focus stays there (tasks.md P87-T14).
         if (!onTop(dialog)) return;
-        const target =
+        const body = dialog?.querySelector<HTMLElement>(".record-editor-dialog-body");
+        const first =
             dialog?.querySelector<HTMLElement>("[autofocus]") ??
-            dialog?.querySelector<HTMLElement>(
-                ".record-editor-dialog-body :is(input, textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])",
+            body?.querySelector<HTMLElement>(
+                ":is(input:not([type='hidden']), textarea, select, button, [tabindex]):not([disabled], [tabindex='-1'])",
             );
-        target?.focus();
+        // A radio group is entered at its checked radio, as Tab enters it (tasks.md P86-T6).
+        const checked =
+            first instanceof HTMLInputElement &&
+            first.type === "radio" &&
+            first.name &&
+            !first.checked
+                ? body?.querySelector<HTMLElement>(
+                      `input[type='radio'][name="${CSS.escape(first.name)}"]:checked:not([disabled])`,
+                  )
+                : null;
+        (checked ?? first)?.focus();
+    }
+
+    // A body that scrolls is a tab stop while it overflows, a region named by the heading, so the keyboard can scroll
+    // it when nothing inside can take focus (WCAG 2.1.1; axe scrollable-region-focusable; tasks.md P86-T6). It is
+    // checked when the body or its content changes size; the observer goes with the dialog, rendered only while open.
+    function scrollable(node: HTMLElement) {
+        const check = () => {
+            const overflows =
+                node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth;
+            if (overflows) {
+                node.tabIndex = 0;
+                node.setAttribute("role", "region");
+                node.setAttribute("aria-labelledby", `${uid}-heading`);
+                node.dataset.scrollable = "";
+            } else {
+                node.removeAttribute("tabindex");
+                node.removeAttribute("role");
+                node.removeAttribute("aria-labelledby");
+                delete node.dataset.scrollable;
+            }
+        };
+        const observer = new ResizeObserver(check);
+        observer.observe(node);
+        for (const child of node.children) observer.observe(child);
+        check();
+        return { destroy: () => observer.disconnect() };
     }
 
     function restoreFocus() {
@@ -209,7 +249,10 @@
                 {/if}
             </button>
         </div>
-        <div class="record-editor-dialog-body">
+        <div
+            class="record-editor-dialog-body"
+            use:scrollable
+        >
             {@render children()}
         </div>
         {#if actions}

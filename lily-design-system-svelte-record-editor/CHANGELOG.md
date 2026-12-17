@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** `RecordEditorDialog`'s first focus passed to a hidden input (so nothing took focus) and entered a radio group at its first radio even when another was checked; it now passes over hidden inputs and enters a group at its checked radio, as Tab does (tasks.md P86-T6).
+- **Added:** a `RecordEditorDialog` body that overflows is a tab stop, `role="region"` named by the heading, with `data-scrollable`, so the keyboard can scroll a body with nothing focusable in it (WCAG 2.1.1, axe `scrollable-region-focusable`). A `ResizeObserver` watches it only while the dialog is open (tasks.md P86-T6).
 - **Added:** `characterCount: { max, unit?, trim? }` on a `text` or `paragraph` field and the `counter` snippet, which draws the count (`RecordEditorCounter`: `measureText`'s count, max, remaining and over, with the key and control id) below the control in `record-editor-counter`, named by the control's `aria-describedby`. Feed it to a `CharacterCounter`; pair it with `maxLength` and the same options for the error. A field with `characterCount` and no `counter`, `characterCount` on another kind, or a bad `max` throws (tasks.md P86-T6).
 
 ## 0.3.0 — 2026-12-17
