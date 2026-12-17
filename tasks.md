@@ -4874,7 +4874,7 @@ only when two applications write the same code.
 - [ ] P96-T16 Editing compositions: InlineEditForm as inline creation (title and focus return to the input after the full
       editor is cancelled), a controlled tag input whose draft survives a rejection, and an outline editor trial (rows
       with stable IDs, depth, allowed actions and refusal reasons; the caller accepts each request).
-- [ ] P96-T17 SearchableChecklist (SearchInput, CheckList, CheckboxInput: hidden choices survive a search, empty versus
+- [x] P96-T17 (done 2026-12-17: `/searchable-checklist` and `/people-picker` in the SvelteKit examples, recipe `recipes/check-list/searchable-checklist.html`, Playwright specs; Svelte Combobox gained `describedBy` and `invalid`) SearchableChecklist (SearchInput, CheckList, CheckboxInput: hidden choices survive a search, empty versus
       no-matches, counts for caller plurals) and a PeoplePicker example (Select for short lists, Combobox for long ones,
       two people with the same name).
 - [ ] P96-T18 Review compositions: RecordComparison on Diff (two labelled values per field and a choice, stacked at narrow
@@ -4910,3 +4910,6 @@ only when two applications write the same code.
       (`inline-style`); then update the table in `docs/content-security-policy.md` and the Status lines in both AGENTS.md.
 - [ ] P96-T29 Follow-ups to P96-T4: the NHS Wales patients and practitioners themes still cite `#F5BB66` (DHCW 1.9.0 has
       `#f5bb6b`), and many DHCW token descriptions cite old Sass key names; rewrite them from `themes/dhcw-role-mapping.tsv`.
+- [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
+      HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
+      `CheckListItem`'s checkbox bindable so the searchable checklist can use it; an HTML recipe for the people picker.
