@@ -36,6 +36,11 @@ This is deliberate: moving to the CSSOM would lose the layout until a script run
   attributes.
 - **Size them from your stylesheet.** Leave the prop unset and set the value on your own class. `clamp-text` reads
   `--clamp-text-lines`, so a rule on your class is enough.
+- **Turn the style attribute off.** In Svelte, `flex-stack` and `grid` take `inlineStyle={false}`: they write no `style`
+  attribute, and expose the layout as `data-*` (`data-direction`, `data-gap`, `data-columns`, ...) for your stylesheet,
+  which can then say what the props cannot, such as a column limit and container-query breakpoints. Tested under
+  `style-src 'self'` at first render and on resize (`browser-tests/layout-without-style.browser.ts`); recipe
+  `recipes/grid/without-style-attribute.html`. The other catalogs are to follow.
 
 ## The no-flash theme snippet
 

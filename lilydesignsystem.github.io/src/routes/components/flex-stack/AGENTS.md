@@ -17,6 +17,9 @@
 - Optional `align-items` and `justify-content` applied when provided
 - `data-direction` attribute mirrors the direction prop for consumer CSS hooks
 - No width, sizing, or visual treatment is applied
+- With `inlineStyle` false, no `style` attribute at all: the layout is exposed as `data-direction`, `data-gap`, and
+  `data-align` / `data-justify` (each only when its prop is set), and the consumer's stylesheet lays it out (see
+  "Without a style attribute")
 
 ## ARIA
 
@@ -32,6 +35,8 @@
 - `gap`: string (default: "1rem") -- gap CSS value
 - `align`: string (optional) -- align-items value
 - `justify`: string (optional) -- justify-content value
+- `inlineStyle`: boolean (default: true) -- false writes no `style` attribute and exposes the layout as `data-*`
+  (`inline-style` in Web Components and HTML-attribute catalogs, `InlineStyle` in Blazor)
 - `children`: slot -- laid-out content
 - `...restProps`: any additional HTML attributes
 
@@ -44,8 +49,24 @@
 - [ ] align-items applied when align prop provided
 - [ ] justify-content applied when justify prop provided
 - [ ] data-direction attribute matches direction prop
+- [ ] With inlineStyle false: no style attribute on the server-rendered or client-rendered root, or after a prop change
+- [ ] With inlineStyle false: data-gap, and data-align / data-justify when set, mirror their props
+- [ ] By default (inlineStyle true) the output is unchanged: the inline style, and no data-gap, data-align or data-justify
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS — fully headless
+
+## Without a style attribute
+
+A server-rendered `style` attribute is dropped by a Content Security Policy whose `style-src` has no
+`'unsafe-inline'` (see `docs/content-security-policy.md`). Pass `inlineStyle={false}` and the component writes the
+class hook and the chosen layout as `data-*` attributes, never a `style` attribute, on the first render and after any
+prop change. The values are then names for the consumer's stylesheet, not CSS: `gap="sm"` becomes `data-gap="sm"`,
+which a rule such as `.flex-stack[data-gap="sm"] { gap: var(--theme-space-sm); }` reads. In this mode the component
+sets no `display`, so the stylesheet says `.flex-stack { display: flex; }`. No `!important` is needed: a class and
+attribute selector meets no inline style to override. The same rules style any element that carries the hook, such as a
+`<ul class="flex-stack">`. Recipe: `recipes/grid/without-style-attribute.html`.
+
+Status: Svelte (2026-12-17, tested under `style-src 'self'` in Chromium, Firefox and WebKit). Other catalogs to follow.
 
 ## Known limitations
 

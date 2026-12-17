@@ -65,6 +65,7 @@ tags: [form, required]
 | [line-chart/points-on-the-table](line-chart/points-on-the-table.html)             | A chart stepped through on its data table, the point ringed                                |
 | [sortable-list/drag](sortable-list/drag.html)                                     | Dragging by a handle on top of the move buttons, with its limits                           |
 | [tool-call/permission-request](tool-call/permission-request.html)                 | An agent asks before acting: the action and target named, Allow and Deny, a timeout denies |
+| [grid/without-style-attribute](grid/without-style-attribute.html)                 | A card grid and a semantic list laid out from `data-*`, under a strict style policy        |
 
 Each component's page on the site lists the recipes that use it, and its `/r/{slug}.json` manifest has a `recipes`
 array, and the site's `/recipes/` page (with its `/recipes.md` twin) lists them all; `bin/generate-api-docs` writes

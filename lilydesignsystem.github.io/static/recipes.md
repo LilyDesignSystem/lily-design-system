@@ -876,6 +876,60 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
 </form>
 ```
 
+## Grid: without a style attribute
+
+Uses [grid](https://lilydesignsystem.com/components/grid/), [flex-stack](https://lilydesignsystem.com/components/flex-stack/). Tags: layout, list, content-security-policy. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html).
+
+```html
+<!-- Grid and FlexStack with inlineStyle={false} write no style attribute, so the page runs under a Content Security
+     Policy whose style-src has no 'unsafe-inline'. They write the class hook and the chosen layout as data-*, and the
+     consumer's own stylesheet, served from 'self', lays them out. "cards" is the consumer's name for a layout that
+     minColumnWidth alone cannot say: one column, two from 40rem of container width, never more than three. No
+     !important: nothing inline is left to override. The same rules style the component's <div> and this semantic
+     <ul>, which a screen reader announces with its item count; role="list" keeps WebKit doing so after list-style: none.
+
+     :has(> .grid[data-columns="cards"]) { container-type: inline-size; }
+     .grid[data-columns="cards"] { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+     @container (min-width: 40rem) { .grid[data-columns="cards"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+     @container (min-width: 64rem) { .grid[data-columns="cards"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+     .grid[data-gap="md"] { gap: var(--theme-space-md); }
+     .flex-stack { display: flex; flex-direction: column; }
+     .flex-stack[data-gap="sm"] { gap: var(--theme-space-sm); }
+
+     In Svelte: <Grid inlineStyle={false} columns="cards" gap="md"> renders the same attributes on a <div>. -->
+<ul
+  class="grid"
+  data-columns="cards"
+  data-gap="md"
+  role="list"
+>
+  <li
+    class="flex-stack"
+    data-direction="column"
+    data-gap="sm"
+  >
+    <h3>Online booking</h3>
+    <p>Now: patients book and change appointments online.</p>
+  </li>
+  <li
+    class="flex-stack"
+    data-direction="column"
+    data-gap="sm"
+  >
+    <h3>Repeat prescriptions</h3>
+    <p>Next: requests go straight to the practice pharmacist.</p>
+  </li>
+  <li
+    class="flex-stack"
+    data-direction="column"
+    data-gap="sm"
+  >
+    <h3>Test results</h3>
+    <p>Later: results shown with what they mean and what happens next.</p>
+  </li>
+</ul>
+```
+
 ## Line chart: step through the points on the table
 
 Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](https://lilydesignsystem.com/components/table/). Tags: chart, keyboard, table. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html).
