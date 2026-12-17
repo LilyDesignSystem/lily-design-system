@@ -20,7 +20,7 @@
   ],
   "props": [
     "`href`: string (required) -- the URL or anchor the link points to",
-    "`current`: boolean (default: false) -- whether this is the currently active section",
+    "`aria-current`: string (rest prop) -- `\"true\"` for the section in view (a `ContentsNav` with `spy` sets it), or `\"page\"` for the current page",
     "`count`: number -- tasks (or items) to show a count for; sets `data-count`, and `data-complete` when 0",
     "`countLabel`: string -- visible, localised count text, rendered inside the link after the text",
     "`children`: slot (required) -- link text content",

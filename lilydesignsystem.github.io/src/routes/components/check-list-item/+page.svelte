@@ -97,7 +97,7 @@
       <li><code>checked</code>: boolean (default: false) -- whether the item is checked</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the checkbox is disabled</li>
       <li><code>label</code>: string (optional) -- accessible label override</li>
-      <li><code>onchange</code>: callback (optional) -- change handler</li>
+      <li><code>onchange</code>: callback (rest prop) -- the checkbox's <code>change</code> event bubbles to the <code>&lt;li&gt;</code>, so an <code>onchange</code> passed through reaches it</li>
       <li><code>children</code>: slot -- item content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>

@@ -10,7 +10,7 @@
   "status": "beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows",
   "aria": [
     "Native anchor accessibility",
-    "`aria-current=\"page\"` when `current` is true"
+    "`aria-current=\"page\"` when the consumer passes it"
   ],
   "keyboard": [
     "Tab moves focus onto the link",
@@ -18,7 +18,7 @@
   ],
   "props": [
     "`href`: string (required) (default: —) — Link target",
-    "`current`: boolean (default: false) — Whether this link represents the current page",
+    "`aria-current`: string (rest prop) — `\"page\"` on the link to the current page",
     "`children`: slot (required) (default: —) — Link text",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<a>`"
   ],

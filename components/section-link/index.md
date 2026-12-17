@@ -7,24 +7,24 @@ One section link in the navigation.
 ## Implementation Notes
 
 - Renders an `<a>` linking to a section page
-- When `current` is true, sets `aria-current="page"` to mark the active section
+- Pass `aria-current="page"` (a rest prop) to mark the link to the current section
 - Spreads `restProps` onto the root `<a>`
 
 ## Props
 
-| Prop           | Type              | Default | Description                                   |
-| -------------- | ----------------- | ------- | --------------------------------------------- |
-| `href`         | string (required) | —       | Link target                                   |
-| `current`      | boolean           | false   | Whether this link represents the current page |
-| `children`     | slot (required)   | —       | Link text                                     |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<a>`                    |
+| Prop           | Type               | Default | Description                              |
+| -------------- | ------------------ | ------- | ---------------------------------------- |
+| `href`         | string (required)  | —       | Link target                              |
+| `aria-current` | string (rest prop) | —       | `"page"` on the link to the current page |
+| `children`     | slot (required)    | —       | Link text                                |
+| `...restProps` | HTML attributes    | —       | Spread onto the root `<a>`               |
 
 ## Usage
 
 ```html
 <SectionLink
   href="/section-a"
-  current
+  aria-current="page"
   >Section A</SectionLink
 >
 ```
@@ -37,7 +37,7 @@ One section link in the navigation.
 ## ARIA
 
 - Native anchor accessibility
-- `aria-current="page"` when `current` is true
+- `aria-current="page"` when the consumer passes it
 
 ## When to Use
 

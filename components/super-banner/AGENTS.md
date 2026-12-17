@@ -15,7 +15,7 @@
 
 - Uses `<div>` element with `role="alert"` for immediate screen reader announcement
 - `aria-live="assertive"` interrupts current speech
-- May include a dismiss button
+- Renders no dismiss button; a banner the user may hide holds the consumer's own `<button>`
 
 ## ARIA
 
@@ -25,26 +25,22 @@
 
 ## Keyboard
 
-- Tab: Focus the dismiss button (if dismissable)
-- Enter/Space: Dismiss the banner (if dismissable)
+- None of its own; a consumer's close button is a native `<button>` (Tab to reach it, Enter or Space to press it)
 
 ## Props
 
 - `label`: string (optional) -- accessible label for the super banner
-- `dismissable`: boolean (default: false) -- whether the banner can be dismissed
-- `ondismiss`: callback (optional) -- handler called when dismissed
 - `live`: `"polite"` | `"assertive"` | `"off"` (default: `"assertive"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- banner content
 - `...restProps`: Any additional HTML attributes
-- Closing (fixed): the React, Vue, Solid and Web Components versions render a dismiss button; in the others nothing closes it (tasks.md P65-T30).
+- Closing (fixed): the Svelte reference, Angular, Blazor and Nunjucks render no dismiss button; the consumer's own button removes the banner. The React, Vue, Solid and Web Components versions still render one, and are to follow the reference (tasks.md P65-T30, P94-T3).
 
 ## Acceptance Criteria
 
 - [ ] Renders <div> element with class="super-banner"
 - [ ] Has role="alert"
 - [ ] Has aria-live="assertive"
-- [ ] Dismiss functionality works when dismissable
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS -- fully headless
 

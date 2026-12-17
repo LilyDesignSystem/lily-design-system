@@ -94,7 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>href</code>: string (required) -- the URL or anchor the link points to</li>
-      <li><code>current</code>: boolean (default: false) -- whether this is the currently active section</li>
+      <li><code>aria-current</code>: string (rest prop) -- <code>"true"</code> for the section in view (a <code>ContentsNav</code> with <code>spy</code> sets it), or <code>"page"</code> for the current page</li>
       <li><code>count</code>: number -- tasks (or items) to show a count for; sets <code>data-count</code>, and <code>data-complete</code> when 0</li>
       <li><code>countLabel</code>: string -- visible, localised count text, rendered inside the link after the text</li>
       <li><code>children</code>: slot (required) -- link text content</li>

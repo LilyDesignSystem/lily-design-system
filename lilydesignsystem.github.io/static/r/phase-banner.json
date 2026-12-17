@@ -17,7 +17,7 @@
     "Native anchor keyboard behaviour applies for any feedback link inside the banner"
   ],
   "props": [
-    "`phase`: string (required) (default: —) — Phase label, e.g. \"Alpha\", \"Beta\", \"Live\"",
+    "`label`: string (default: —) — Accessible name; with it the root is `role=\"group\"`",
     "`children`: slot (required) (default: —) — Descriptive text and feedback link",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`"
   ],

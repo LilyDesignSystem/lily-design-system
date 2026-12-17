@@ -11,22 +11,17 @@
   "aria": [
     "`role=\"region\"` makes the banner a labeled landmark",
     "`aria-label` (from `label`) names the region",
-    "`aria-live=\"polite\"` (when `live=true`) announces content changes without interrupting the user",
-    "Dismiss button has `aria-label` for the close action"
+    "`aria-live=\"polite\"` (when the consumer passes it) announces content changes without interrupting the user",
+    "A consumer's close button needs visible text, or an `aria-label`, that says what it closes"
   ],
   "keyboard": [
-    "Tab moves focus to the dismiss button when present",
-    "Enter or Space activates the dismiss button (native browser behaviour)"
+    "None of its own; a close button the consumer puts inside is a native `<button>` (Tab to reach it, Enter or Space to press it)"
   ],
   "props": [
     "`label`: string (required) (default: —) — Accessible region label",
-    "`live`: boolean (default: false) — Whether the region announces dynamic changes via `aria-live=\"polite\"`",
-    "`dismissible`: boolean (default: false) — Whether to render a dismiss button",
-    "`dismissLabel`: string (default: \"Dismiss\") — Accessible label for the dismiss button",
-    "`onDismiss`: callback (default: —) — Fired when the user dismisses the banner",
     "`children`: slot (required) (default: —) — Banner content",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`",
-    "Closing (fixed): the component renders no dismiss button and closes nothing, whatever the dismiss props above say (tasks.md P65-T30)."
+    "Closing (fixed): the component renders no dismiss button and closes nothing; the consumer's own button removes the banner (tasks.md P65-T30)."
   ],
   "related": [
     "banner",

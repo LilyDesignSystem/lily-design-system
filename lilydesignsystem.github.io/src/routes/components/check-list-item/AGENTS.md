@@ -34,7 +34,7 @@
 - `checked`: boolean (default: false) -- whether the item is checked
 - `disabled`: boolean (default: false) -- whether the checkbox is disabled
 - `label`: string (optional) -- accessible label override
-- `onchange`: callback (optional) -- change handler
+- `onchange`: callback (rest prop) -- the checkbox's `change` event bubbles to the `<li>`, so an `onchange` passed through reaches it
 - `children`: slot -- item content
 - `...restProps`: Any additional HTML attributes
 

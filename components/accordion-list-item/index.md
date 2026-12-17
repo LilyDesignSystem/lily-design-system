@@ -13,44 +13,44 @@ The component leverages the browser's native disclosure widget to deliver access
 
 ## Help
 
-Use AccordionListItem for each individual collapsible section within an AccordionList. Common scenarios include FAQ question/answer pairs, expandable settings groups, and collapsible content panels. For more granular control over the header and body, use AccordionSummary and AccordionDetails as children.
+Use AccordionListItem for each individual collapsible section within an AccordionList. Common scenarios include FAQ question/answer pairs, expandable settings groups, and collapsible content panels. Write a `<summary>` first in its children, then the content.
 
 ## Syntax
 
 ```html
-<AccordionListItem summary="...">
+<AccordionListItem>
+  <summary>...</summary>
   <!-- expandable content -->
 </AccordionListItem>
 ```
 
 ## Usage
 
-Simple with summary prop:
+Simple, with a summary and content:
 
 ```html
-<AccordionListItem summary="What is your return policy?">
+<AccordionListItem>
+  <summary>What is your return policy?</summary>
   <p>You can return items within 30 days of purchase for a full refund.</p>
 </AccordionListItem>
 ```
 
-With explicit summary and details children:
+With the content wrapped in its own element:
 
 ```html
 <AccordionListItem>
-  <AccordionSummary>Shipping information</AccordionSummary>
-  <AccordionDetails>
+  <summary>Shipping information</summary>
+  <div>
     <p>Free standard shipping on orders over $50. Express shipping available for $9.99.</p>
-  </AccordionDetails>
+  </div>
 </AccordionListItem>
 ```
 
 With bindable open state:
 
-```html
-<AccordionListItem
-  summary="Advanced options"
-  open="{showAdvanced}"
->
+```svelte
+<AccordionListItem bind:open={showAdvanced}>
+  <summary>Advanced options</summary>
   <p>Configure advanced notification preferences, API access, and data export settings.</p>
 </AccordionListItem>
 ```
@@ -59,9 +59,8 @@ With bindable open state:
 
 | Prop           | Type            | Default    | Description                                                        |
 | -------------- | --------------- | ---------- | ------------------------------------------------------------------ |
-| `summary`      | `string`        | (required) | Text for the summary/header line                                   |
 | `open`         | `boolean`       | `false`    | Whether the item is expanded; bindable with two-way `open` binding |
-| `children`     | `slot`          | (required) | Detail content rendered when expanded                              |
+| `children`     | `slot`          | (required) | A `<summary>`, then the content                                    |
 | `...restProps` | HTML attributes |            | Additional attributes passed to the `<li>` element                 |
 
 ## Examples
@@ -70,10 +69,12 @@ FAQ item:
 
 ```html
 <AccordionList>
-  <AccordionListItem summary="What is your return policy?">
+  <AccordionListItem>
+    <summary>What is your return policy?</summary>
     <p>You can return items within 30 days of purchase.</p>
   </AccordionListItem>
-  <AccordionListItem summary="Do you offer free shipping?">
+  <AccordionListItem>
+    <summary>Do you offer free shipping?</summary>
     <p>Free shipping on orders over $50.</p>
   </AccordionListItem>
 </AccordionList>
@@ -131,7 +132,10 @@ AccordionListItem follows the Nav / List / ListItem composition pattern:
 ```html
 <AccordionNav label="FAQ">
   <AccordionList>
-    <AccordionListItem summary="Question 1">Answer 1</AccordionListItem>
+    <AccordionListItem>
+      <summary>Question 1</summary>
+      Answer 1
+    </AccordionListItem>
   </AccordionList>
 </AccordionNav>
 ```

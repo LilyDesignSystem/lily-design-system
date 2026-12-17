@@ -3220,7 +3220,7 @@ need a changelog entry; publishing waits for the maintainer.
       template put `:toggleLabel="toggleLabel"` between the `<button>` tags, so that string was displayed; `aria-label` kept the
       accessible name right, which is why the tests passed. It shows the label now, as React and Svelte do, with a test of the
       button's text that failed first. No other Vue template has the slip. In the published package until the next release.
-- [ ] **P65-T30 Contracts document props that are not there (maintainer decision).** Found 2026-12-05 by P22-T25 and then
+- [x] **P65-T30 Contracts document props that are not there (maintainer decision).** Found 2026-12-05 by P22-T25 and then
       measured: 39 props of 21 components are listed under Props in `components/{slug}/AGENTS.md` (and usually
       `index.md`) but never named by the Svelte reference. `bin/check-documented-props` (in bin/test) now stops new ones;
       the known ones are in `bin/check-documented-props.allow.json`. For each: build it, or take it out of the contract.
@@ -3241,7 +3241,15 @@ need a changelog entry; publishing waits for the maintainer.
       fallback, which the docs had claimed), `related-content` and `success-panel` (the consumer writes the heading;
       success-panel is `role="status"`, not the `role="alert"` its docs said), `share-page` (a labelled group of the
       consumer's links; no Clipboard code), `code-block` (line numbers and highlights are the consumer's markup) and
-      `task-list-item` (`label`, bindable `checked`, `data-checked`): 15 gaps left.
+      `task-list-item` (`label`, bindable `checked`, `data-checked`): 15 gaps left. Done 2026-12-17: the last ten match the
+      Svelte reference, the 1.0 contract. `accordion-list-item` takes a `<summary>` (or `AccordionSummary`) in its children;
+      `announcement-banner` and `super-banner` render no dismiss button (the consumer's own button), and
+      `aria-live` is a rest prop; `check-list-item` `onchange` and `contents-link` / `section-link` `aria-current` are
+      rest props; `contents-list` is an `<ol>` with no landmark (`ContentsNav` is named); `phase-banner`'s tag is the
+      consumer's; `tile` is never itself a control (a link or `<button>` inside, not `role="button"` on a `<div>`);
+      `tile-map` takes no `data`. The allow list is empty. Left for P94-T3: the React, Vue, Solid and Web Components
+      `super-banner` still render a dismiss button, and some catalogs keep `summary`, `label`, `current`, `phase` or
+      `data` props the reference does not have.
 - [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
 

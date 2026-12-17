@@ -15,21 +15,21 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Band                              | Components | What it means                                                                      |
 | --------------------------------- | ---------- | ---------------------------------------------------------------------------------- |
 | 1. axe failure                    | 0          | Listed in `e2e/axe-sweep.allow.json`: a WCAG A or AA rule fails on its Nunjucks page |
-| 2. Key evidence incomplete        | 103        | Its contract names keys, and fewer than eight libraries have a test that sends one |
+| 2. Key evidence incomplete        | 102        | Its contract names keys, and fewer than eight libraries have a test that sends one |
 | 3. ARIA evidence incomplete       | 335        | Its contract names ARIA, and fewer than eight libraries assert it                  |
-| 4. Automated evidence complete    | 236        | Nothing above. This is a floor, not a pass                                         |
+| 4. Automated evidence complete    | 237        | Nothing above. This is a floor, not a pass                                         |
 
 | Measure                                                   | Result     |
 | --------------------------------------------------------- | ---------- |
-| Key contracts with a key test in all eight libraries      | 78 of 181  |
+| Key contracts with a key test in all eight libraries      | 78 of 180  |
 | Custom-key widgets (arrows, Home, End, Escape), all eight | 71 of 108  |
 | Custom-key cells (widget by library): tested              | 452        |
 | Custom-key cells: the browser's, or another part's        | 402        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 2          |
-| ARIA contracts asserted in all eight libraries            | 180 of 578 |
+| ARIA contracts asserted in all eight libraries            | 180 of 577 |
 | End-to-end evidence in Chromium, Firefox and WebKit       | 67 of 674  |
-| No keyboard or ARIA contract at all                       | 81 of 674  |
+| No keyboard or ARIA contract at all                       | 82 of 674  |
 <!-- END generated: bin/generate-core -->
 <!-- prettier-ignore-end -->
 

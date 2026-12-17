@@ -20,16 +20,12 @@ This headless component uses a `<div>` element with `role="group"` and `aria-lab
 
 - `label`: string (required) -- accessible label describing the map
 - `children`: slot (required) -- map layer content (tile-map-layer components or custom)
-- `data`: array (optional) -- geographic tile data
 - `...restProps`: Any additional HTML attributes
 
 ## Usage
 
 ```html
-<TileMap
-  label="US election results by state"
-  data="{stateData}"
->
+<TileMap label="US election results by state">
   <div
     class="tile"
     style="grid-column: 11; grid-row: 1"

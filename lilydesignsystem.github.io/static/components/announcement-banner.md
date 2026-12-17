@@ -6,53 +6,49 @@ A persistent, page-level banner for service-wide messages — scheduled maintena
 
 The component renders a `<div role="region">` so the banner is a labeled landmark in the page outline, named by the required `label` prop. Two optional behaviours layer on top:
 
-- `dismissible` adds a close `<button>` so users can hide a non-critical banner once they have read it; the consumer decides whether the dismissal is remembered (cookie, local storage, server flag).
-- `live` promotes the region to `aria-live="polite"` so screen readers announce content changes (e.g. updated maintenance ETA) without interrupting the user.
+- A close button is the consumer's: put a `<button>` inside the banner and remove the banner from the page when it is pressed; the consumer decides whether the dismissal is remembered (cookie, local storage, server flag).
+- Pass `aria-live="polite"` (a rest prop) when the content changes while the page is open (e.g. an updated maintenance ETA), so screen readers announce it without interrupting the user.
 
 Reach for `AnnouncementBanner` when the message is broad and persistent. Use `Alert` for status tied to a specific section or action, `Notification` / `Toast` for transient confirmations, and `PhaseBanner` specifically for alpha/beta service phase messaging.
 
 ## Implementation Notes
 
 - Renders a `<div role="region">` with an `aria-label` so screen readers announce the banner as a labeled landmark
-- Optional `dismissible` mode renders a close `<button>` that hides the banner when activated
+- Renders no close button; a dismissible banner puts its own `<button>` inside
 - Accepts `children` slot for the announcement content (text, links, icons composed by the consumer)
-- When `live` is true, the region also gets `aria-live="polite"` so dynamic content changes are announced
+- `aria-live="polite"`, passed as a rest prop, announces dynamic content changes
 - Spreads `restProps` onto the root `<div>` for consumer customization
 
 ## Props
 
-| Prop           | Type              | Default   | Description                                                           |
-| -------------- | ----------------- | --------- | --------------------------------------------------------------------- |
-| `label`        | string (required) | —         | Accessible region label                                               |
-| `live`         | boolean           | false     | Whether the region announces dynamic changes via `aria-live="polite"` |
-| `dismissible`  | boolean           | false     | Whether to render a dismiss button                                    |
-| `dismissLabel` | string            | "Dismiss" | Accessible label for the dismiss button                               |
-| `onDismiss`    | callback          | —         | Fired when the user dismisses the banner                              |
-| `children`     | slot (required)   | —         | Banner content                                                        |
-| `...restProps` | HTML attributes   | —         | Spread onto the root `<div>`                                          |
+| Prop           | Type              | Default | Description                  |
+| -------------- | ----------------- | ------- | ---------------------------- |
+| `label`        | string (required) | —       | Accessible region label      |
+| `children`     | slot (required)   | —       | Banner content               |
+| `...restProps` | HTML attributes   | —       | Spread onto the root `<div>` |
 
 ## Usage
 
-```html
-<AnnouncementBanner
-  label="Service announcement"
-  dismissible
->
+```svelte
+<AnnouncementBanner label="Service announcement">
   <p>Maintenance is scheduled for Sunday between 2am and 4am.</p>
+  <button
+    type="button"
+    onclick={hideBanner}>Hide this message</button
+  >
 </AnnouncementBanner>
 ```
 
 ## Keyboard Interactions
 
-- Tab moves focus to the dismiss button when present
-- Enter or Space activates the dismiss button (native browser behaviour)
+- None of its own; a close button the consumer puts inside is a native `<button>` (Tab to reach it, Enter or Space to press it)
 
 ## ARIA
 
 - `role="region"` makes the banner a labeled landmark
 - `aria-label` (from `label`) names the region
-- `aria-live="polite"` (when `live=true`) announces content changes without interrupting the user
-- Dismiss button has `aria-label` for the close action
+- `aria-live="polite"` (when the consumer passes it) announces content changes without interrupting the user
+- A consumer's close button needs visible text, or an `aria-label`, that says what it closes
 
 ## When to Use
 

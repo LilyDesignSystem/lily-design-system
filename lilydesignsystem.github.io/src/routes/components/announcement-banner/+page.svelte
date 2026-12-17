@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"announcement-banner\" role=\"region\" aria-label=\"a banner highlighting important messages for all users\">AnnouncementBanner</div>";
   const svelteSource: string = "// In your Svelte component:\nimport AnnouncementBanner from \"lily-design-system-svelte-headless/components/AnnouncementBanner/AnnouncementBanner.svelte\";\n\n<AnnouncementBanner>\n  <!-- content -->\n</AnnouncementBanner>\n";
-  const usageCode: string = "<AnnouncementBanner\n  label=\"Service announcement\"\n  dismissible\n>\n  <p>Maintenance is scheduled for Sunday between 2am and 4am.</p>\n</AnnouncementBanner>\n";
+  const usageCode: string = "<AnnouncementBanner label=\"Service announcement\">\n  <p>Maintenance is scheduled for Sunday between 2am and 4am.</p>\n  <button\n    type=\"button\"\n    onclick={hideBanner}>Hide this message</button\n  >\n</AnnouncementBanner>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -85,24 +85,19 @@
     <ul>
       <li><code>role="region"</code> makes the banner a labeled landmark</li>
       <li><code>aria-label</code> (from <code>label</code>) names the region</li>
-      <li><code>aria-live="polite"</code> (when <code>live=true</code>) announces content changes without interrupting the user</li>
-      <li>Dismiss button has <code>aria-label</code> for the close action</li>
+      <li><code>aria-live="polite"</code> (when the consumer passes it) announces content changes without interrupting the user</li>
+      <li>A consumer's close button needs visible text, or an <code>aria-label</code>, that says what it closes</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Tab moves focus to the dismiss button when present</li>
-      <li>Enter or Space activates the dismiss button (native browser behaviour)</li>
+      <li>None of its own; a close button the consumer puts inside is a native <code>&lt;button&gt;</code> (Tab to reach it, Enter or Space to press it)</li>
     </ul>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) (default: —) — Accessible region label</li>
-      <li><code>live</code>: boolean (default: false) — Whether the region announces dynamic changes via <code>aria-live="polite"</code></li>
-      <li><code>dismissible</code>: boolean (default: false) — Whether to render a dismiss button</li>
-      <li><code>dismissLabel</code>: string (default: "Dismiss") — Accessible label for the dismiss button</li>
-      <li><code>onDismiss</code>: callback (default: —) — Fired when the user dismisses the banner</li>
       <li><code>children</code>: slot (required) (default: —) — Banner content</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
-      <li>Closing (fixed): the component renders no dismiss button and closes nothing, whatever the dismiss props above say (tasks.md P65-T30).</li>
+      <li>Closing (fixed): the component renders no dismiss button and closes nothing; the consumer's own button removes the banner (tasks.md P65-T30).</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -14,33 +14,28 @@
 ## Key Behaviors
 
 - Renders a `<div role="region">` with an `aria-label` so screen readers announce the banner as a labeled landmark
-- Optional `dismissible` mode renders a close `<button>` that hides the banner when activated
+- Renders no close button; a dismissible banner puts its own `<button>` inside
 - Accepts `children` slot for the announcement content (text, links, icons composed by the consumer)
-- When `live` is true, the region also gets `aria-live="polite"` so dynamic content changes are announced
+- `aria-live="polite"`, passed as a rest prop, announces dynamic content changes
 - Spreads `restProps` onto the root `<div>` for consumer customization
 
 ## ARIA
 
 - `role="region"` makes the banner a labeled landmark
 - `aria-label` (from `label`) names the region
-- `aria-live="polite"` (when `live=true`) announces content changes without interrupting the user
-- Dismiss button has `aria-label` for the close action
+- `aria-live="polite"` (when the consumer passes it) announces content changes without interrupting the user
+- A consumer's close button needs visible text, or an `aria-label`, that says what it closes
 
 ## Keyboard
 
-- Tab moves focus to the dismiss button when present
-- Enter or Space activates the dismiss button (native browser behaviour)
+- None of its own; a close button the consumer puts inside is a native `<button>` (Tab to reach it, Enter or Space to press it)
 
 ## Props
 
 - `label`: string (required) (default: —) — Accessible region label
-- `live`: boolean (default: false) — Whether the region announces dynamic changes via `aria-live="polite"`
-- `dismissible`: boolean (default: false) — Whether to render a dismiss button
-- `dismissLabel`: string (default: "Dismiss") — Accessible label for the dismiss button
-- `onDismiss`: callback (default: —) — Fired when the user dismisses the banner
 - `children`: slot (required) (default: —) — Banner content
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<div>`
-- Closing (fixed): the component renders no dismiss button and closes nothing, whatever the dismiss props above say (tasks.md P65-T30).
+- Closing (fixed): the component renders no dismiss button and closes nothing; the consumer's own button removes the banner (tasks.md P65-T30).
 
 ## Acceptance Criteria
 

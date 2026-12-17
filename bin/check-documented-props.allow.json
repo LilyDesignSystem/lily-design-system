@@ -1,15 +1,4 @@
 {
   "note": "Documented but not in the Svelte reference, found 2026-12-05. Remove an entry when the prop is built or its documentation removed (tasks.md P65-T30).",
-  "missing": {
-    "accordion-list-item": ["summary"],
-    "announcement-banner": ["live", "dismissible", "dismissLabel", "onDismiss"],
-    "check-list-item": ["onchange"],
-    "contents-link": ["current"],
-    "contents-list": ["label"],
-    "phase-banner": ["phase"],
-    "section-link": ["current"],
-    "super-banner": ["dismissable", "ondismiss"],
-    "tile": ["interactive", "onclick"],
-    "tile-map": ["data"]
-  }
+  "missing": {}
 }

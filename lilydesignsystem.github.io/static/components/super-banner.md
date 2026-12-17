@@ -11,13 +11,11 @@ This headless component uses a `<div>` element with `role="alert"` for immediate
 - Uses `<div>` element with `role="alert"` for immediate screen reader announcement
 - `aria-live="assertive"` interrupts current speech to announce the message
 - Positioned at the top of the page above all other content
-- May include a dismiss button for user-dismissable banners
+- Renders no dismiss button; a banner the user may hide holds the consumer's own `<button>`
 
 ## Props
 
 - `label`: string (optional) -- accessible label for the super banner
-- `dismissable`: boolean (default: false) -- whether the banner can be dismissed
-- `ondismiss`: callback (optional) -- handler called when banner is dismissed
 - `live`: `"polite"` | `"assertive"` | `"off"` (default: `"assertive"`) -- the live region's `aria-live`: `"assertive"` interrupts the screen reader, for a message the user must hear at once; `"off"` announces nothing
 - `atomic`: boolean (optional) -- the live region's `aria-atomic`: `true` reads the whole region when it changes, `false` only the part that changed; left out by default
 - `children`: slot (required) -- banner content
@@ -31,13 +29,13 @@ This headless component uses a `<div>` element with `role="alert"` for immediate
 </SuperBanner>
 ```
 
-```html
-<SuperBanner
-  label="Scheduled maintenance"
-  dismissable
-  ondismiss="{handleDismiss}"
->
+```svelte
+<SuperBanner label="Scheduled maintenance">
   Planned maintenance on Saturday 12 April from 02:00 to 06:00 UTC. Save your work before then.
+  <button
+    type="button"
+    onclick={hideBanner}>Hide this message</button
+  >
 </SuperBanner>
 ```
 
@@ -50,8 +48,7 @@ This headless component uses a `<div>` element with `role="alert"` for immediate
 
 ## Keyboard Interactions
 
-- Tab: Focus the dismiss button (if dismissable)
-- Enter/Space: Dismiss the banner (if dismissable)
+- None of its own; a consumer's close button is a native `<button>` (Tab to reach it, Enter or Space to press it)
 
 ## ARIA
 
@@ -87,7 +84,6 @@ The consumer provides all CSS styling. The component renders with a `.super-bann
 - Verify the component renders a `<div>` element with class `super-banner`
 - Verify `role="alert"` is present
 - Verify `aria-live="assertive"` is present
-- Verify dismiss functionality works when dismissable
 - Verify pass-through attributes are applied
 
 ## Advice

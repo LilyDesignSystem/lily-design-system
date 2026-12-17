@@ -35,7 +35,6 @@
 
 - `label`: string (required) -- accessible label describing the map
 - `children`: slot (required) -- map layer content (tile-map-layer components or custom)
-- `data`: array (optional) -- geographic tile data
 - `...restProps`: Any additional HTML attributes
 
 ## Acceptance Criteria

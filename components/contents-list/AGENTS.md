@@ -28,7 +28,7 @@
 
 ## ARIA
 
-- `aria-label={label}` -- provides an accessible name for the `<nav>` landmark, distinguishing it from other navigation regions on the page
+- The `<ol>` has no landmark of its own; the surrounding `ContentsNav` is the named `<nav>`
 
 ## Keyboard
 
@@ -36,7 +36,6 @@
 
 ## Props
 
-- `label`: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")
 - `children`: slot (required) -- list items, typically ContentsListItem components or `<li>` elements with links
 - `...restProps`: any additional HTML attributes spread onto the `<nav>` element
 

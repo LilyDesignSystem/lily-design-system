@@ -37,9 +37,8 @@
 
 | Prop           | Type            | Default    | Description                                                        |
 | -------------- | --------------- | ---------- | ------------------------------------------------------------------ |
-| `summary`      | `string`        | (required) | Text for the summary/header line                                   |
 | `open`         | `boolean`       | `false`    | Whether the item is expanded; bindable with two-way `open` binding |
-| `children`     | `slot`          | (required) | Detail content rendered when expanded                              |
+| `children`     | `slot`          | (required) | A `<summary>`, then the content                                    |
 | `...restProps` | HTML attributes |            | Additional attributes passed to the `<li>` element                 |
 
 - Closing (fixed): only the summary (or the consumer's `open`) closes it; Escape and a click outside do not.

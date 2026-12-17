@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"phase-banner\" aria-label=\"a banner showing service development phase and inviting feedback\">PhaseBanner</div>";
   const svelteSource: string = "// In your Svelte component:\nimport PhaseBanner from \"lily-design-system-svelte-headless/components/PhaseBanner/PhaseBanner.svelte\";\n\n<PhaseBanner>\n  <!-- content -->\n</PhaseBanner>\n";
-  const usageCode: string = "<PhaseBanner phase=\"Beta\">\n  This is a new service – your <a href=\"/feedback\">feedback</a> will help us improve it.\n</PhaseBanner>\n";
+  const usageCode: string = "<PhaseBanner>\n  <strong class=\"tag\">Beta</strong>\n  This is a new service – your <a href=\"/feedback\">feedback</a> will help us improve it.\n</PhaseBanner>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>phase</code>: string (required) (default: —) — Phase label, e.g. "Alpha", "Beta", "Live"</li>
+      <li><code>label</code>: string (default: —) — Accessible name; with it the root is <code>role="group"</code></li>
       <li><code>children</code>: slot (required) (default: —) — Descriptive text and feedback link</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;div&gt;</code></li>
     </ul>

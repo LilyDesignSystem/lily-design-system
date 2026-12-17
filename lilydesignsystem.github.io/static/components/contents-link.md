@@ -16,7 +16,7 @@ This headless component uses an `<a>` element for native link semantics and keyb
 ## Props
 
 - `href`: string (required) -- the URL or anchor the link points to
-- `current`: boolean (default: false) -- whether this is the currently active section
+- `aria-current`: string (rest prop) -- `"true"` for the section in view (a `ContentsNav` with `spy` sets it), or `"page"` for the current page
 - `children`: slot (required) -- link text content
 - `...restProps`: Any additional HTML attributes
 
@@ -76,7 +76,7 @@ The consumer provides all CSS styling. The component renders with a `.contents-l
 
 - Verify the component renders an `<a>` element with class `contents-link`
 - Verify `href` attribute is applied
-- Verify `aria-current` is set when `current` is true
+- Verify an `aria-current` passed through reaches the `<a>`
 - Verify keyboard interactions work correctly
 - Verify pass-through attributes are applied
 

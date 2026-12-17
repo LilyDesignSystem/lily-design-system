@@ -17,7 +17,6 @@ This component is commonly used at the top of documentation pages, articles, or 
 
 ## Props
 
-- `label`: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")
 - `children`: slot (required) -- list items, typically ContentsListItem components or `<li>` elements with links
 - `...restProps`: any additional HTML attributes spread onto the `<nav>` element
 
@@ -45,7 +44,7 @@ None -- this component is a passive navigation container. Keyboard navigation is
 
 ## ARIA
 
-- `aria-label={label}` -- provides an accessible name for the `<nav>` landmark, distinguishing it from other navigation regions on the page
+- The `<ol>` has no landmark of its own; the surrounding `ContentsNav` is the named `<nav>`
 
 ## When to Use
 
@@ -68,13 +67,13 @@ The consumer provides all CSS styling. The component renders with a `.contents-l
 ## Testing
 
 - Verify the component renders a `<ol>` element with class `contents-list`
-- Verify aria-label={label}`-- provides an accessible name for the`<nav>` landmark, distinguishing it from other navigation regions on the page
+- Verify the component renders an `<ol>` with class `contents-list`
 - Verify pass-through attributes are applied
 
 ## Advice
 
 - **Designers**: Position the contents list prominently at the top of the page or as a sticky sidebar. Use indentation to show section hierarchy.
-- **Developers**: Use the `label` prop (e.g., "Contents" or "On this page") to distinguish this navigation from other `<nav>` elements. Populate with ContentsListItem components or `<li>` elements containing anchor links.
+- **Developers**: Give the surrounding `ContentsNav` its `label` (e.g., "Contents" or "On this page") to distinguish it from other `<nav>` elements. Populate the list with ContentsListItem components or `<li>` elements containing anchor links.
 
 ## Composition
 

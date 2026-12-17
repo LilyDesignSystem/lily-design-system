@@ -83,7 +83,7 @@
     </ul>
     <h3>ARIA</h3>
     <ul>
-      <li><code>aria-label=&#123;label&#125;</code> -- provides an accessible name for the <code>&lt;nav&gt;</code> landmark, distinguishing it from other navigation regions on the page</li>
+      <li>The <code>&lt;ol&gt;</code> has no landmark of its own; the surrounding <code>ContentsNav</code> is the named <code>&lt;nav&gt;</code></li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -91,7 +91,6 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name for the navigation landmark (e.g., "Contents", "On this page")</li>
       <li><code>children</code>: slot (required) -- list items, typically ContentsListItem components or <code>&lt;li&gt;</code> elements with links</li>
       <li><code>...restProps</code>: any additional HTML attributes spread onto the <code>&lt;nav&gt;</code> element</li>
     </ul>

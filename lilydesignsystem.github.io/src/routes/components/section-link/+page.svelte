@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"section-link\" aria-label=\"one section link in the navigation\">SectionLink</div>";
   const svelteSource: string = "// In your Svelte component:\nimport SectionLink from \"lily-design-system-svelte-headless/components/SectionLink/SectionLink.svelte\";\n\n<SectionLink>SectionLink</SectionLink>\n";
-  const usageCode: string = "<SectionLink\n  href=\"/section-a\"\n  current\n  >Section A</SectionLink\n>\n";
+  const usageCode: string = "<SectionLink\n  href=\"/section-a\"\n  aria-current=\"page\"\n  >Section A</SectionLink\n>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li>Native anchor accessibility</li>
-      <li><code>aria-current="page"</code> when <code>current</code> is true</li>
+      <li><code>aria-current="page"</code> when the consumer passes it</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -94,7 +94,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>href</code>: string (required) (default: —) — Link target</li>
-      <li><code>current</code>: boolean (default: false) — Whether this link represents the current page</li>
+      <li><code>aria-current</code>: string (rest prop) — <code>"page"</code> on the link to the current page</li>
       <li><code>children</code>: slot (required) (default: —) — Link text</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;a&gt;</code></li>
     </ul>

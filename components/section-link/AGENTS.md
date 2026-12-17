@@ -14,13 +14,13 @@
 ## Key Behaviors
 
 - Renders an `<a>` linking to a section page
-- When `current` is true, sets `aria-current="page"` to mark the active section
+- Pass `aria-current="page"` (a rest prop) to mark the link to the current section
 - Spreads `restProps` onto the root `<a>`
 
 ## ARIA
 
 - Native anchor accessibility
-- `aria-current="page"` when `current` is true
+- `aria-current="page"` when the consumer passes it
 
 ## Keyboard
 
@@ -30,7 +30,7 @@
 ## Props
 
 - `href`: string (required) (default: —) — Link target
-- `current`: boolean (default: false) — Whether this link represents the current page
+- `aria-current`: string (rest prop) — `"page"` on the link to the current page
 - `children`: slot (required) (default: —) — Link text
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<a>`
 

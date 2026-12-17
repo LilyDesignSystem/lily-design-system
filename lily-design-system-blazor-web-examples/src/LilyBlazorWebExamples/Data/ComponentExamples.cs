@@ -26,7 +26,7 @@ public static class ComponentExamples
         ["alert"] = new("razor", "<Alert>\n    Content\n</Alert>\n", new List<ExampleVariant> { }),
         ["alert-dialog"] = new("razor", "<AlertDialog>\n    Content\n</AlertDialog>\n", new List<ExampleVariant> { }),
         ["angle-slider-range-input"] = new("razor", "<AngleSliderRangeInput Label=\"...\">\n    Content\n</AngleSliderRangeInput>\n", new List<ExampleVariant> { }),
-        ["announcement-banner"] = new("html", "<AnnouncementBanner\n  label=\"Service announcement\"\n  dismissible\n>\n  <p>Maintenance is scheduled for Sunday between 2am and 4am.</p>\n</AnnouncementBanner>\n", new List<ExampleVariant> { }),
+        ["announcement-banner"] = new("html", "<div class=\"announcement-banner\" role=\"region\" aria-label=\"a banner highlighting important messages for all users\">AnnouncementBanner</div>\n", new List<ExampleVariant> { }),
         ["answer"] = new("razor", "<Answer>\n    Content\n</Answer>\n", new List<ExampleVariant> { }),
         ["area-chart"] = new("html", "<div class=\"area-chart\" aria-label=\"an area chart visualization showing sized components in continuous data\">AreaChart</div>\n", new List<ExampleVariant> { }),
         ["article-layout"] = new("razor", "<ArticleLayout>\n    Content\n</ArticleLayout>\n", new List<ExampleVariant> { }),

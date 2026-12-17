@@ -10,24 +10,23 @@ For service-wide announcements that aren't about development phase, use `Announc
 
 ## Implementation Notes
 
-- Renders a `<div>` with an embedded phase tag (e.g. "Alpha", "Beta") and a feedback link
-- The phase tag is rendered as a `<strong>` so it is semantically emphasised
-- Children slot is reserved for the descriptive text (often containing the feedback link)
+- Renders a `<div>` around its children: the consumer writes the phase tag (e.g. a `<strong>` reading "Alpha" or "Beta"), the text and the feedback link
 - Renders no role by default — the banner is meta-information about the service, not a landmark
 - Spreads `restProps` onto the root `<div>` for consumer customization
 
 ## Props
 
-| Prop           | Type              | Default | Description                               |
-| -------------- | ----------------- | ------- | ----------------------------------------- |
-| `phase`        | string (required) | —       | Phase label, e.g. "Alpha", "Beta", "Live" |
-| `children`     | slot (required)   | —       | Descriptive text and feedback link        |
-| `...restProps` | HTML attributes   | —       | Spread onto the root `<div>`              |
+| Prop           | Type            | Default | Description                                                     |
+| -------------- | --------------- | ------- | --------------------------------------------------------------- |
+| `label`        | string          | —       | Accessible name; with it the root is `role="group"`             |
+| `children`     | slot (required) | —       | The phase tag ("Alpha", "Beta"), the text and the feedback link |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<div>`                                    |
 
 ## Usage
 
 ```html
-<PhaseBanner phase="Beta">
+<PhaseBanner>
+  <strong class="tag">Beta</strong>
   This is a new service – your <a href="/feedback">feedback</a> will help us improve it.
 </PhaseBanner>
 ```

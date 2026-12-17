@@ -9,32 +9,25 @@
 - Status: beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows
 - HTML tag: <div>
 - CSS class: .tile
-- Interactive: yes
+- Interactive: no
 
 ## Key Behaviors
 
 - Uses `<div>` element for flexible content grouping
-- May be interactive (clickable) or static (informational)
-- When interactive, manages focus and click behavior
+- Static: the tile itself is never a click target; to make it act, put a link or `<button>` inside
 
 ## ARIA
 
 - With a `label`, the root is `role="group"`, because a plain `<div>` cannot be named
 - `aria-label` -- describes the tile for screen readers
-- `tabindex="0"` when interactive
-- `role="button"` when interactive
 
 ## Keyboard
 
-- Tab: Focus the tile (when interactive)
-- Enter: Activate the tile (when interactive)
-- Space: Activate the tile (when interactive)
+- None of its own: links and buttons inside the tile take focus and keys natively
 
 ## Props
 
 - `label`: string (optional) -- accessible label for the tile
-- `interactive`: boolean (default: false) -- whether the tile is clickable
-- `onclick`: callback (optional) -- click handler
 - `children`: slot (required) -- tile content
 - `...restProps`: Any additional HTML attributes
 
@@ -42,7 +35,7 @@
 
 - [ ] Renders <div> element with class="tile"
 - [ ] Has aria-label attribute when provided
-- [ ] Interactive tiles have tabindex and role="button"
+- [ ] The tile itself has no tabindex and no button role
 - [ ] Keyboard navigation works correctly
 - [ ] WCAG 2.2 AAA compliant
 - [ ] Zero CSS -- fully headless

@@ -79,26 +79,20 @@
       <li>Status: beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows</li>
       <li>HTML tag: &lt;div&gt;</li>
       <li>CSS class: .tile</li>
-      <li>Interactive: yes</li>
+      <li>Interactive: no</li>
     </ul>
     <h3>ARIA</h3>
     <ul>
       <li>With a <code>label</code>, the root is <code>role="group"</code>, because a plain <code>&lt;div&gt;</code> cannot be named</li>
       <li><code>aria-label</code> -- describes the tile for screen readers</li>
-      <li><code>tabindex="0"</code> when interactive</li>
-      <li><code>role="button"</code> when interactive</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Tab: Focus the tile (when interactive)</li>
-      <li>Enter: Activate the tile (when interactive)</li>
-      <li>Space: Activate the tile (when interactive)</li>
+      <li>None of its own: links and buttons inside the tile take focus and keys natively</li>
     </ul>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (optional) -- accessible label for the tile</li>
-      <li><code>interactive</code>: boolean (default: false) -- whether the tile is clickable</li>
-      <li><code>onclick</code>: callback (optional) -- click handler</li>
       <li><code>children</code>: slot (required) -- tile content</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>
