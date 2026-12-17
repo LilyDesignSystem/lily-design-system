@@ -16,7 +16,7 @@
 - Uses `<span>` element with visually-hidden CSS pattern
 - Content is visible only to screen readers
 - Remains in the accessibility tree
-- Put the space between visible text and the hidden text outside the span, as a literal space (`Change{" "}<ScreenReaderSpan>name</ScreenReaderSpan>`, or `Change <span class="screen-reader-span">name</span>` in HTML). A space inside the span is dropped by some screen readers: Orca read "Changename" (tasks.md P93-T5).
+- Separate visible text from the hidden text with a no-break space first inside the span (`Change<ScreenReaderSpan>{"\u00a0"}name</ScreenReaderSpan>` in Svelte and JSX, `Change<span class="screen-reader-span">&nbsp;name</span>` in HTML and Razor). A plain space, before the span or inside it, is dropped from the text Chromium exposes, so Orca read "Changename"; only the no-break space survives (measured 2026-12-17, tasks.md P96-T37, correcting P93-T5; [speech separators](../../docs/patterns/speech-separators/index.md)). The component adds no separator of its own.
 
 ## ARIA
 

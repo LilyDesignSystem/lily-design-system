@@ -8,7 +8,7 @@ A keyword label for categorizing content.
 ## Usage
 
 ```html
-<span class="tag">High<span class="screen-reader-span"> priority</span></span>
+<span class="tag">High<span class="screen-reader-span">&nbsp;priority</span></span>
 <span
   class="tag"
   role="status"

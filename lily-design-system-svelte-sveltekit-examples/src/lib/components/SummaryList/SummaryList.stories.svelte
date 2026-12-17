@@ -38,7 +38,7 @@
                 </address>
             </dd>
             <dd class="summary-list-item-actions">
-                <a href="#address">Change<ScreenReaderSpan>{" "}address</ScreenReaderSpan></a>
+                <a href="#address">Change<ScreenReaderSpan>{"\u00a0"}address</ScreenReaderSpan></a>
             </dd>
         </div>
     </SummaryList>

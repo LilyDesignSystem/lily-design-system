@@ -4932,7 +4932,7 @@ only when two applications write the same code.
 - [ ] P96-T36 Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
       compositions in the other examples apps; the new SvelteKit specs in Firefox and WebKit; RecordTable without CSS shows
       both views (render one); shared surface, divider and placeholder styles as a theme section.
-- [ ] P96-T37 Correct the P93-T5 ScreenReaderSpan advice: a plain space before (or inside) the hidden span is lost from the
+- [x] P96-T37 (done 2026-12-17: a no-break space first inside the hidden span, in the docs, recipes and eight examples apps; `e2e/screen-reader-span-separators.spec.ts` checks the exposed text) Correct the P93-T5 ScreenReaderSpan advice: a plain space before (or inside) the hidden span is lost from the
       text Chromium exposes to Orca; only a no-break space survives (measured 2026-12-17). Update
       components/screen-reader-span/AGENTS.md, the summary-card pattern in AGENTS/components.md and the pages P93-T5
       touched, in every catalog, with a test of the exposed text, not only the accessible name; the separator example in
@@ -4949,3 +4949,8 @@ only when two applications write the same code.
       (`<data>`, `<time>` and the clinical view components: doses, units, dates, identifiers) never render below 0.75rem
       (12px) whatever the chosen size, because a misread dose or decimal point causes harm. Pairs with
       `data-density="highest"` (P96-T34). AGENTS/responsive.md's rule changes to match.
+- [ ] P96-T41 Component code that puts a plain space inside hidden text (found 2026-12-17 by P96-T37): the Nunjucks
+      `summary-list-item` and `pagination-link` macros, and view components whose hidden label ends with a plain space
+      before the visible value (`${label} `, read as "Age3 weeks"): Svelte and Solid core (AgeView, StatusTag, Kbd and
+      others), Angular `KbdShortcut`, the Solid identifier views, and `france-numero-...-view` in the HTML and Alpine
+      identifier packages. Use a no-break space; test the exposed text in a browser; every catalog.

@@ -569,13 +569,13 @@ Uses [collection-list](https://lilydesignsystem.com/components/collection-list/)
       class="button"
       type="button"
     >
-      Edit<span class="screen-reader-span"> Dental services</span>
+      Edit<span class="screen-reader-span">&nbsp;Dental services</span>
     </button>
     <button
       class="button"
       type="button"
     >
-      Move<span class="screen-reader-span"> Dental services</span>
+      Move<span class="screen-reader-span">&nbsp;Dental services</span>
     </button>
   </li>
 </ul>
@@ -2164,7 +2164,7 @@ Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [t
       class="button"
       type="button"
     >
-      Revoke<span class="screen-reader-span"> Pixel 8</span>
+      Revoke<span class="screen-reader-span">&nbsp;Pixel 8</span>
     </button>
   </li>
   <li class="collection-list-item">
@@ -2174,7 +2174,7 @@ Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [t
       class="button"
       type="button"
     >
-      Revoke<span class="screen-reader-span"> Kitchen tablet</span>
+      Revoke<span class="screen-reader-span">&nbsp;Kitchen tablet</span>
     </button>
   </li>
 </ul>
@@ -2792,7 +2792,7 @@ Uses [summary-list](https://lilydesignsystem.com/components/summary-list/), [sum
       </address>
     </dd>
     <dd class="summary-list-item-actions">
-      <a href="/invitation/address">Change<span class="screen-reader-span"> address</span></a>
+      <a href="/invitation/address">Change<span class="screen-reader-span">&nbsp;address</span></a>
     </dd>
   </div>
   <div class="summary-list-item">
@@ -2806,7 +2806,7 @@ Uses [summary-list](https://lilydesignsystem.com/components/summary-list/), [sum
   </li>
   <li data-change="removed">
     <span>Dental services</span> <span>Removed</span>
-    <a href="/review/rm-104">Review<span class="screen-reader-span"> Dental services</span></a>
+    <a href="/review/rm-104">Review<span class="screen-reader-span">&nbsp;Dental services</span></a>
   </li>
   <li data-change="added"><span>Community pharmacy prescribing</span> <span>Added</span></li>
 </ol>

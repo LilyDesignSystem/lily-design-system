@@ -68,14 +68,14 @@
                 </address>
             </dd>
             <dd class="summary-list-item-actions">
-                <a href="#address">Change<ScreenReaderSpan>{" "}address</ScreenReaderSpan></a>
+                <a href="#address">Change<ScreenReaderSpan>{"\u00a0"}address</ScreenReaderSpan></a>
             </dd>
         </div>
         <div class="summary-list-item">
             <dt>Role</dt>
             <dd>Editor: can change and publish roadmaps</dd>
             <dd class="summary-list-item-actions">
-                <a href="#role">Change<ScreenReaderSpan>{" "}role</ScreenReaderSpan></a>
+                <a href="#role">Change<ScreenReaderSpan>{"\u00a0"}role</ScreenReaderSpan></a>
             </dd>
         </div>
         <SummaryListItem term="Expires">

@@ -671,7 +671,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> reason</span>
+                                <span className="screen-reader-span">{"\u00a0"}reason</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Date">
@@ -684,7 +684,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> date</span>
+                                <span className="screen-reader-span">{"\u00a0"}date</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Time of day">
@@ -697,7 +697,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> time of day</span>
+                                <span className="screen-reader-span">{"\u00a0"}time of day</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Full name">
@@ -710,7 +710,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> full name</span>
+                                <span className="screen-reader-span">{"\u00a0"}full name</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Email address">
@@ -723,7 +723,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> email address</span>
+                                <span className="screen-reader-span">{"\u00a0"}email address</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Phone number">
@@ -736,7 +736,7 @@ export default function BookAnAppointmentPage() {
                                 }}
                             >
                                 Change
-                                <span className="screen-reader-span"> phone number</span>
+                                <span className="screen-reader-span">{"\u00a0"}phone number</span>
                             </a>
                         </SummaryListItem>
                         <SummaryListItem term="Interpreter or additional support">
@@ -750,7 +750,7 @@ export default function BookAnAppointmentPage() {
                             >
                                 Change
                                 <span className="screen-reader-span">
-                                    {" "}
+                                    {"\u00a0"}
                                     interpreter or additional support
                                 </span>
                             </a>

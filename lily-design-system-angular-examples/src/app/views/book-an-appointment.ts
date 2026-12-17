@@ -217,28 +217,28 @@ function todayIso(): string {
             [attr.aria-current]="step() === 1 ? 'step' : null"
             [attr.data-status]="statusFor(1)"
           >
-            Reason<span class="screen-reader-span"> ({{ statusText(statusFor(1)) }})</span>
+            Reason<span class="screen-reader-span">&nbsp;({{ statusText(statusFor(1)) }})</span>
           </li>
           <li
             lily-step-list-item
             [attr.aria-current]="step() === 2 ? 'step' : null"
             [attr.data-status]="statusFor(2)"
           >
-            Date and time<span class="screen-reader-span"> ({{ statusText(statusFor(2)) }})</span>
+            Date and time<span class="screen-reader-span">&nbsp;({{ statusText(statusFor(2)) }})</span>
           </li>
           <li
             lily-step-list-item
             [attr.aria-current]="step() === 3 ? 'step' : null"
             [attr.data-status]="statusFor(3)"
           >
-            Your details<span class="screen-reader-span"> ({{ statusText(statusFor(3)) }})</span>
+            Your details<span class="screen-reader-span">&nbsp;({{ statusText(statusFor(3)) }})</span>
           </li>
           <li
             lily-step-list-item
             [attr.aria-current]="step() === 4 ? 'step' : null"
             [attr.data-status]="statusFor(4)"
           >
-            Check your answers<span class="screen-reader-span"> ({{ statusText(statusFor(4)) }})</span>
+            Check your answers<span class="screen-reader-span">&nbsp;({{ statusText(statusFor(4)) }})</span>
           </li>
         </lily-step-list>
       }
@@ -463,23 +463,23 @@ function todayIso(): string {
                   <br /><span>{{ reasonOther() }}</span>
                 }
               </span>
-              <a href="#reason" (click)="goToStep(1, $event)">Change<span class="screen-reader-span"> reason</span></a>
+              <a href="#reason" (click)="goToStep(1, $event)">Change<span class="screen-reader-span">&nbsp;reason</span></a>
             </div>
             <div lily-summary-list-item term="Date">
               <span>{{ appointmentDate() || "Not answered" }}</span>
-              <a href="#date" (click)="goToStep(2, $event)">Change<span class="screen-reader-span"> date</span></a>
+              <a href="#date" (click)="goToStep(2, $event)">Change<span class="screen-reader-span">&nbsp;date</span></a>
             </div>
             <div lily-summary-list-item term="Time of day">
               <span>{{ timeSummary() }}</span>
-              <a href="#time" (click)="goToStep(2, $event)">Change<span class="screen-reader-span"> time of day</span></a>
+              <a href="#time" (click)="goToStep(2, $event)">Change<span class="screen-reader-span">&nbsp;time of day</span></a>
             </div>
             <div lily-summary-list-item term="Full name">
               <span>{{ fullName() || "Not answered" }}</span>
-              <a href="#name" (click)="goToStep(3, $event)">Change<span class="screen-reader-span"> full name</span></a>
+              <a href="#name" (click)="goToStep(3, $event)">Change<span class="screen-reader-span">&nbsp;full name</span></a>
             </div>
             <div lily-summary-list-item term="Email address">
               <span>{{ email() || "Not answered" }}</span>
-              <a href="#email-review" (click)="goToStep(3, $event)">Change<span class="screen-reader-span"> email address</span></a>
+              <a href="#email-review" (click)="goToStep(3, $event)">Change<span class="screen-reader-span">&nbsp;email address</span></a>
             </div>
             <div lily-summary-list-item term="Phone number">
               <span>
@@ -489,12 +489,12 @@ function todayIso(): string {
                   <lily-status-tag>Not provided</lily-status-tag>
                 }
               </span>
-              <a href="#phone-review" (click)="goToStep(3, $event)">Change<span class="screen-reader-span"> phone number</span></a>
+              <a href="#phone-review" (click)="goToStep(3, $event)">Change<span class="screen-reader-span">&nbsp;phone number</span></a>
             </div>
             <div lily-summary-list-item term="Interpreter or additional support">
               <span>{{ needsSupport() ? "Yes" : "No" }}</span>
               <a href="#support-review" (click)="goToStep(3, $event)"
-                >Change<span class="screen-reader-span"> interpreter or additional support</span></a
+                >Change<span class="screen-reader-span">&nbsp;interpreter or additional support</span></a
               >
             </div>
           </lily-summary-list>
@@ -533,10 +533,10 @@ function todayIso(): string {
           </lily-success-panel>
 
           <ol class="step-list" aria-label="Booking progress">
-            <li class="step-list-item" data-status="finished">Reason<span class="screen-reader-span"> (completed)</span></li>
-            <li class="step-list-item" data-status="finished">Date and time<span class="screen-reader-span"> (completed)</span></li>
-            <li class="step-list-item" data-status="finished">Your details<span class="screen-reader-span"> (completed)</span></li>
-            <li class="step-list-item" data-status="finished">Check your answers<span class="screen-reader-span"> (completed)</span></li>
+            <li class="step-list-item" data-status="finished">Reason<span class="screen-reader-span">&nbsp;(completed)</span></li>
+            <li class="step-list-item" data-status="finished">Date and time<span class="screen-reader-span">&nbsp;(completed)</span></li>
+            <li class="step-list-item" data-status="finished">Your details<span class="screen-reader-span">&nbsp;(completed)</span></li>
+            <li class="step-list-item" data-status="finished">Check your answers<span class="screen-reader-span">&nbsp;(completed)</span></li>
           </ol>
 
           <lily-panel label="What happens next">

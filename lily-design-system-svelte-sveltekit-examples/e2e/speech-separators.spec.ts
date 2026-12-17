@@ -1,4 +1,5 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import { exposedText, spoken } from "./exposed-text";
 
 // Speech separators around visually hidden text (tasks.md P96-T27). Orca reads the text Chromium exposes, and joined a link
 // to its hidden new-tab hint and a block caption to its heading when the space between them was a plain one: layout drops
@@ -37,29 +38,6 @@ async function open(page: Page, lang: "en" | "cy") {
     return section;
 }
 
-// The text Chromium exposes for an element, as a screen reader that reads text runs (Orca) joins it: every StaticText
-// node under the element, in order, with nothing added between them. Chromium only (the DevTools protocol).
-async function exposedText(page: Page, target: Locator) {
-    const marker = "speech-separators-probe";
-    await target.evaluate((el, m) => el.setAttribute("data-probe", m), marker);
-    const client = await page.context().newCDPSession(page);
-    try {
-        const { root } = await client.send("DOM.getDocument", { depth: 0 });
-        const { nodeId } = await client.send("DOM.querySelector", {
-            nodeId: root.nodeId,
-            selector: `[data-probe="${marker}"]`,
-        });
-        const { nodes } = await client.send("Accessibility.queryAXTree", {
-            nodeId,
-            role: "StaticText",
-        });
-        return nodes.map((node) => String(node.name?.value ?? "")).join("");
-    } finally {
-        await target.evaluate((el) => el.removeAttribute("data-probe"));
-        await client.detach();
-    }
-}
-
 // "Caption: title" as an accessible name: engines may add a space where the hidden separator starts (it is clipped, so
 // they treat it as its own box), but the words, the colon and the space after it must all be there, in that order.
 function looseName(heading: string) {
@@ -67,9 +45,6 @@ function looseName(heading: string) {
     const [caption, title] = heading.split(": ");
     return new RegExp(`^${escape(caption)}\\s*:\\s+${escape(title)}$`);
 }
-
-// The exposed text with a no-break space read as a space, as speech does.
-const spoken = (text: string) => text.split(NBSP).join(" ");
 
 for (const lang of ["en", "cy"] as const) {
     test(`${lang}: the exposed text keeps the space before the hint and after the caption`, async ({
