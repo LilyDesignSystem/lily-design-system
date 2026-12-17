@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 /**
  * TextInputWithSearch — a single-line text input field <input type="text"> with search capability
@@ -19,6 +20,7 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-text-input-with-search",
+    providers: [provideFormValue(() => TextInputWithSearch, "value")],
     standalone: true,
     template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || null">
         <input

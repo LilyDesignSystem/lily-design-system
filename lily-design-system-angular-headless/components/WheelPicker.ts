@@ -26,6 +26,7 @@ import {
     type WheelTypeahead,
 } from "./wheel-picker";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 export type { WheelOption, WheelOrientation };
 
@@ -48,6 +49,7 @@ let nextUid = 0;
  */
 @Component({
     selector: "lily-wheel-picker",
+    providers: [provideFormValue(() => WheelPicker, "value")],
     standalone: true,
     template: `<div class="wheel-picker {{ className() }}"><div #list class="wheel-picker-list" role="listbox" [attr.aria-label]="label()" [attr.aria-orientation]="orientation()" [attr.aria-disabled]="disabled() ? 'true' : null" [attr.aria-activedescendant]="selectedIndex() >= 0 ? uid + '-option-' + selectedIndex() : null" [attr.tabindex]="disabled() ? -1 : 0" (keydown)="onKeydown($event)" (click)="onClick($event)">@for (option of options(); track option.value; let i = $index) {<div class="wheel-picker-option" role="option" [attr.id]="uid + '-option-' + i" [attr.aria-selected]="i === selectedIndex()" [attr.aria-disabled]="option.disabled ? 'true' : null" [attr.data-value]="option.value" [attr.data-index]="i">{{ option.label }}</div>}</div>@if (name()) {<input type="hidden" [attr.name]="name()" [value]="value()" [attr.form]="form() ?? null" [disabled]="disabled()" />}</div>`,
     changeDetection: ChangeDetectionStrategy.OnPush,

@@ -14,6 +14,7 @@ import {
     viewChildren,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 /**
  * PinInputDiv — a series of single-digit inputs for entering a PIN or OTP code
@@ -24,6 +25,7 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-pin-input-div",
+    providers: [provideFormValue(() => PinInputDiv, "value")],
     standalone: true,
     template: `<div class="pin-input-div {{ className() }}" role="group" [attr.aria-label]="label() || null">
     @for (i of indexes(); track i) {

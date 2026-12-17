@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * AngleSliderRangeInput — a range input for selecting an angle in degrees
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-angle-slider-range-input",
+    providers: [provideFormValue(() => AngleSliderRangeInput, "value")],
     standalone: true,
     template: `<input
       class="angle-slider-range-input {{ className() }}"

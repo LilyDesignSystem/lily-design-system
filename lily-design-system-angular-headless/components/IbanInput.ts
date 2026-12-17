@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * IbanInput — an input for entering an International Bank Account Number (IBAN)
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-iban-input",
+    providers: [provideFormValue(() => IbanInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

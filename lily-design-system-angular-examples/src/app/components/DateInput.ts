@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * DateInput — an input for entering a date value <input type="date">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-date-input",
+    providers: [provideFormValue(() => DateInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

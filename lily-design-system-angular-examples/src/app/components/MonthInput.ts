@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * MonthInput — an input for selecting a month and year <input type="month">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-month-input",
+    providers: [provideFormValue(() => MonthInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

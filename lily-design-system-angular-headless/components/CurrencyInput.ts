@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { readCurrencyText, watchAmountRange } from "./amount-text";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * CurrencyInput component
@@ -43,6 +44,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-currency-input",
+    providers: [provideFormValue(() => CurrencyInput, "value")],
     standalone: true,
     template: `<input
       #field

@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * OneTimePasswordInput — a single one-time-password input with a numeric keypad, SMS autofill, and a fixed length
@@ -28,6 +29,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-one-time-password-input",
+    providers: [provideFormValue(() => OneTimePasswordInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * ThemeSelect — a select dropdown for choosing a theme
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-theme-select",
+    providers: [provideFormValue(() => ThemeSelect, "value")],
     standalone: true,
     template: `<select class="theme-select {{ className() }}" [attr.aria-label]="label() || null" [value]="value()" (change)="value.set($any($event.target).value)"><ng-content /></select>`,
     changeDetection: ChangeDetectionStrategy.OnPush,

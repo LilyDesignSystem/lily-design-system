@@ -190,6 +190,10 @@ export const routes: Routes = [
         loadComponent: () => import("./views/timeline-and-cards").then((m) => m.default),
     },
     {
+        path: "angular-forms",
+        loadComponent: () => import("./views/angular-forms").then((m) => m.default),
+    },
+    {
         path: "ward-board",
         loadComponent: () => import("./views/ward-board").then((m) => m.default),
     },

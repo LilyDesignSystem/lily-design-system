@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * CheckboxInput — a checkbox input for toggling a boolean value <input type="checkbox">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-checkbox-input",
+    providers: [provideFormValue(() => CheckboxInput, "checked")],
     standalone: true,
     template: `<input
       class="checkbox-input {{ className() }}"

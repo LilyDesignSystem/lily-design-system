@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * HiddenInput — a hidden input for including data in form submission <input type="hidden">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-hidden-input",
+    providers: [provideFormValue(() => HiddenInput, "value")],
     standalone: true,
     template: `<input
       class="hidden-input {{ className() }}"

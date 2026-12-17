@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TimePickerInput — an input with a dropdown for picking a time
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-time-picker-input",
+    providers: [provideFormValue(() => TimePickerInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

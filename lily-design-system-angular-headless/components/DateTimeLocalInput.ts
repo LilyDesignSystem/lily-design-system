@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * DateTimeLocalInput — an input for entering a date and time without time zone <input type="datetime-local">
@@ -19,6 +20,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-date-time-local-input",
+    providers: [provideFormValue(() => DateTimeLocalInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

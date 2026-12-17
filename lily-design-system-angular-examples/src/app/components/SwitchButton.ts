@@ -8,6 +8,7 @@ import {
     inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 /**
  * SwitchButton — a toggle switch for turning a setting on or off
@@ -18,6 +19,7 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-switch-button",
+    providers: [provideFormValue(() => SwitchButton, "checked")],
     standalone: true,
     template: `<button
     class="switch-button {{ className() }}"

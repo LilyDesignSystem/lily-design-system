@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * PasswordInput — an input for entering a password with obscured text <input type="password">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-password-input",
+    providers: [provideFormValue(() => PasswordInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

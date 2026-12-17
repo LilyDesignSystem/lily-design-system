@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * MeasurementInstanceInput — an input for entering a measurement value and unit
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-measurement-instance-input",
+    providers: [provideFormValue(() => MeasurementInstanceInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * Input — a generic HTML input element
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-input",
+    providers: [provideFormValue(() => Input, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

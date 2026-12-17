@@ -114,6 +114,7 @@ const composedPages = [
     "/task-management",
     "/timeline-and-cards",
     "/ward-board",
+    "/angular-forms",
 ];
 
 test.describe("accessibility: composed-page demos", () => {

@@ -25,6 +25,7 @@ const PAGES = [
     "/tabbed-interface",
     "/task-management",
     "/timeline-and-cards",
+    "/angular-forms",
 ];
 
 for (const path of PAGES) {

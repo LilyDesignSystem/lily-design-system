@@ -13,6 +13,7 @@ import {
 } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -26,6 +27,7 @@ let nextId = 0;
  */
 @Component({
     selector: "lily-text-area-input-with-character-counter",
+    providers: [provideFormValue(() => TextAreaInputWithCharacterCounter, "value")],
     standalone: true,
     template: `<div class="text-area-input-with-character-counter {{ className() }}">
         <textarea

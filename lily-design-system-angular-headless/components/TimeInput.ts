@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * TimeInput — an input for entering a time value <input type="time">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-time-input",
+    providers: [provideFormValue(() => TimeInput, "value")],
     standalone: true,
     template: `<input
       [attr.id]="id() ?? null"

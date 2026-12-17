@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { provideFormValue } from "./form-value";
 
 /**
  * ColorInput — an input for selecting a color value <input type="color">
@@ -10,6 +11,7 @@ import { restoreOnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-color-input",
+    providers: [provideFormValue(() => ColorInput, "value")],
     standalone: true,
     template: `<input
       class="color-input {{ className() }}"
