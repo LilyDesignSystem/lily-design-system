@@ -60,7 +60,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog, popupTakesEscape, type FocusTarget } from "./modal.js";
+    import { backdropDismiss, modalDialog, popupTakesEscape, type FocusTarget } from "./modal.js";
 
     let {
         class: className = "",
@@ -70,6 +70,7 @@
         dismissible = true,
         initialFocus = undefined,
         returnFocus = undefined,
+        closeOnBackdrop = false,
         children,
         ...restProps
     }: {
@@ -85,11 +86,23 @@
         initialFocus?: FocusTarget;
         /** Where focus goes on closing, instead of the element that opened it. */
         returnFocus?: FocusTarget;
+        /**
+         * When true, a click on the backdrop of a modal dialog closes it, as Escape does (and not when `dismissible` is
+         * false). Off by default: a stray click must not lose what the person typed (tasks.md P85-T16).
+         */
+        closeOnBackdrop?: boolean;
         /** Dialog content. */
         children: Snippet;
     } & Omit<
         SvelteHTMLElements["dialog"],
-        "open" | "label" | "modal" | "dismissible" | "initialFocus" | "returnFocus" | "children"
+        | "open"
+        | "label"
+        | "modal"
+        | "dismissible"
+        | "initialFocus"
+        | "returnFocus"
+        | "closeOnBackdrop"
+        | "children"
     > = $props();
 
     $effect(() =>
@@ -130,6 +143,10 @@
         aria-label={label || undefined}
         aria-modal={modal || undefined}
         use:modalDialog={{ modal, initialFocus, returnFocus }}
+        use:backdropDismiss={{
+            enabled: closeOnBackdrop && dismissible,
+            close: () => (open = false),
+        }}
         {onkeydown}
         {oncancel}
         {onclose}

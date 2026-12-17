@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `Dialog` and `Drawer` `closeOnBackdrop`, off by default: a click on the backdrop of the modal closes it and focus returns to the opener, as with Escape. The press must start outside the box as well, so a text selection dragged out of the dialog does not close it, and `Dialog`'s `dismissible={false}` wins. `backdropDismiss` in `components/Dialog/modal`; its listeners are on the dialog only. Browser test in every engine (tasks.md P85-T16).
 - **Fixed:** `Splitter` no longer sticks in a drag when `setPointerCapture` throws because the pointer has already gone: the drag is abandoned and the next one works (tasks.md P85-T32).
 - **Changed:** `RadioGroup`, `CheckboxGroup`, `ColorRadioGroup`, `EmojiCharacterRadioGroup`, `FiveFaceRatingRadioGroup`, `FiveStarRatingRadioGroup`, `NetPromoterScoreRadioGroup`, `RedAmberGreenRadioGroup` and `RedOrangeYellowGreenBlueRadioGroup` take an optional `label`: a `<legend>` written inside the group, or `aria-labelledby`, names it with visible text, and no `aria-label` overrides it. An empty `label` renders no `aria-label`; a group with no name still warns in development (tasks.md P85-T24).
 

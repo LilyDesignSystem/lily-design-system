@@ -4232,6 +4232,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       browser projects), both bite-checked. The other catalogs follow.
 - [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
+      Svelte done 2026-12-17: `initialFocus`, `returnFocus` and `headingLevel` (2026-12-16), and `closeOnBackdrop` on Dialog
+      and Drawer: off by default, closes only when the press starts and ends outside the box (a selection dragged out does
+      not), never when `dismissible` is false; `backdropDismiss` in `Dialog/modal.ts`, listeners on the dialog only. Nine
+      unit tests and a three-engine browser test (backdrop click closes and focus returns to the opener; a click inside
+      does not); each guard bite-checked. Left: the other nine catalogs.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
 - [ ] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution

@@ -21,6 +21,7 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 - `open`: boolean (default: false) -- whether the drawer is visible, two-way bindable via `open`
 - `label`: string (required) -- accessible name for the drawer
 - `side`: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from
+- `closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does. The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)
 - `children`: slot (required) -- drawer content
 
 ## Usage

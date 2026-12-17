@@ -3722,6 +3722,7 @@
             "testFiles": [
               "lily-design-system-svelte-headless/components/Dialog/Dialog.pattern.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/Dialog.test.ts",
+              "lily-design-system-svelte-headless/components/Dialog/backdrop.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/modal-focus.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/modal.test.ts",
               "lily-design-system-svelte-headless/components/Dialog/popup-escape.test.ts"

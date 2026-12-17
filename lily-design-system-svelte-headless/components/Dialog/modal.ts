@@ -217,3 +217,50 @@ export function popupTakesEscape(dialog: Element): boolean {
     }
     return false;
 }
+
+/** The options of {@link backdropDismiss}. */
+export interface BackdropOptions {
+    /** Whether a click on the backdrop closes the dialog. Off unless the consumer opts in (tasks.md P85-T16). */
+    enabled: boolean;
+    /** Closes the dialog; the component sets its bindable `open` to false. */
+    close: () => void;
+}
+
+/**
+ * Close a modal dialog when its backdrop is clicked, if the consumer opted in. A click on the backdrop reaches the
+ * `<dialog>` itself, at a point outside its box. The press must start there too: a text selection dragged from inside
+ * the dialog and released outside it ends with the same click, and must not close it. The listeners are on the dialog
+ * only, so they go with it when it closes (unused means free).
+ */
+export function backdropDismiss(node: HTMLDialogElement, options: BackdropOptions) {
+    let current = options;
+    let pressedOutside = false;
+    const outside = (event: MouseEvent) => {
+        if (event.target !== node) return false;
+        const box = node.getBoundingClientRect();
+        return (
+            event.clientX < box.left ||
+            event.clientX > box.right ||
+            event.clientY < box.top ||
+            event.clientY > box.bottom
+        );
+    };
+    const onpointerdown = (event: PointerEvent) => {
+        pressedOutside = current.enabled && outside(event);
+    };
+    const onclick = (event: MouseEvent) => {
+        if (current.enabled && pressedOutside && outside(event)) current.close();
+        pressedOutside = false;
+    };
+    node.addEventListener("pointerdown", onpointerdown);
+    node.addEventListener("click", onclick);
+    return {
+        update(next: BackdropOptions) {
+            current = next;
+        },
+        destroy() {
+            node.removeEventListener("pointerdown", onpointerdown);
+            node.removeEventListener("click", onclick);
+        },
+    };
+}

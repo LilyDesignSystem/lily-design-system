@@ -14,6 +14,7 @@
     //   open — boolean, default false. Whether the drawer is visible; bindable.
     //   label — string, required. Accessible name for the drawer.
     //   side — "left" | "right" | "top" | "bottom", default "left". Edge the drawer enters from.
+    //   closeOnBackdrop — boolean, default false. A click on the backdrop closes the drawer.
     //   children — Snippet, required. Drawer content.
     //   ...restProps — additional HTML attributes spread onto the <dialog>.
     //
@@ -60,13 +61,14 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
-    import { modalDialog, popupTakesEscape } from "../Dialog/modal.js";
+    import { backdropDismiss, modalDialog, popupTakesEscape } from "../Dialog/modal.js";
 
     let {
         class: className = "",
         open = $bindable(false),
         label,
         side = "left",
+        closeOnBackdrop = false,
         children,
         ...restProps
     }: {
@@ -76,9 +78,14 @@
         label: string;
         /** Edge the drawer enters from. */
         side?: "left" | "right" | "top" | "bottom";
+        /** When true, a click on the backdrop closes the drawer, as Escape does. Off by default (tasks.md P85-T16). */
+        closeOnBackdrop?: boolean;
         /** Drawer content. */
         children: Snippet;
-    } & Omit<SvelteHTMLElements["dialog"], "open" | "label" | "side" | "children"> = $props();
+    } & Omit<
+        SvelteHTMLElements["dialog"],
+        "open" | "label" | "side" | "closeOnBackdrop" | "children"
+    > = $props();
 
     $effect(() =>
         warnMissingName("Drawer", label, restProps["aria-label"], restProps["aria-labelledby"]),
@@ -121,6 +128,7 @@
         aria-modal="true"
         data-side={side}
         use:modal
+        use:backdropDismiss={{ enabled: closeOnBackdrop, close: () => (open = false) }}
         {onkeydown}
         {oncancel}
         {onclose}

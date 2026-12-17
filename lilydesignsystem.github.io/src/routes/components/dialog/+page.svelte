@@ -91,7 +91,7 @@
     <h3>Keyboard</h3>
     <ul>
       <li>Escape: closes the dialog by setting <code>open</code> to false (not when <code>dismissible</code> is false), unless something inside already handled it (<code>defaultPrevented</code>) — except while a popup inside it (a <code>popover="auto"</code> such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)</li>
-      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside. Focus returns only when it was inside the dialog that closed: closing a dialog beneath another one leaves focus in the dialog on top (P85-T19). The table is in <code>components/popover/spec/index.md</code>.</li>
+      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside, unless <code>closeOnBackdrop</code> is set, when it closes and focus returns to the trigger. Focus returns only when it was inside the dialog that closed: closing a dialog beneath another one leaves focus in the dialog on top (P85-T19). The table is in <code>components/popover/spec/index.md</code>.</li>
     </ul>
     <h3>Props</h3>
     <ul>
@@ -101,9 +101,10 @@
       <li><code>dismissible</code>: boolean (default: true) -- when false, Escape and the native <code>cancel</code> request leave the dialog open, for a mandatory action such as a refresh or sign-in; the caller closes it by setting <code>open</code> to false. A browser may still close a modal on a second Escape with no user activation between, and <code>close</code> then sets <code>open</code> to false (all ten catalogs, P85-T19 and P85-T20: <code>dismissible=&#123;false&#125;</code> in the component catalogs, <code>data-dismissible="false"</code> in HTML and Nunjucks, <code>lilyDialog(open, false)</code> in Alpine.js)</li>
       <li><code>initialFocus</code>: element or function returning one (optional) -- where focus goes on opening, instead of the first element that can take focus (the Roadmaps audit, 2026-12-16)</li>
       <li><code>returnFocus</code>: element or function returning one (optional) -- where focus goes on closing, instead of the opener; an opener re-rendered while open is found again by its id</li>
+      <li><code>closeOnBackdrop</code>: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets <code>open</code> to false, as Escape does (not when <code>dismissible</code> is false). The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)</li>
       <li>Initial focus skips disabled elements and anything hidden, inert or in a closed <code>&lt;details&gt;</code> (its summary excepted), and is moved in by script wherever <code>showModal</code> is missing</li>
       <li><code>children</code>: slot (required) -- dialog body content</li>
-      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false, unless something inside already handled the key.</li>
+      <li>Closing (fixed): Escape closes it and sets <code>open</code> to false, unless something inside already handled the key; a backdrop click closes it only with <code>closeOnBackdrop</code>.</li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

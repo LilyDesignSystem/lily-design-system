@@ -16,7 +16,7 @@
   ],
   "keyboard": [
     "Escape: closes the dialog by setting `open` to false (not when `dismissible` is false), unless something inside already handled it (`defaultPrevented`) — except while a popup inside it (a `popover=\"auto\"` such as a dropdown menu or popover) is open: the browser closes the popup on that Escape and the modal stays open, so a second Escape closes it (tasks.md P76-T4, P76-T4a; every catalog)",
-    "Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside. Focus returns only when it was inside the dialog that closed: closing a dialog beneath another one leaves focus in the dialog on top (P85-T19). The table is in `components/popover/spec/index.md`."
+    "Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press outside a modal dialog leaves it open with focus inside, unless `closeOnBackdrop` is set, when it closes and focus returns to the trigger. Focus returns only when it was inside the dialog that closed: closing a dialog beneath another one leaves focus in the dialog on top (P85-T19). The table is in `components/popover/spec/index.md`."
   ],
   "props": [
     "`open`: boolean (default: false) -- whether the dialog is visible; bindable",
@@ -25,9 +25,10 @@
     "`dismissible`: boolean (default: true) -- when false, Escape and the native `cancel` request leave the dialog open, for a mandatory action such as a refresh or sign-in; the caller closes it by setting `open` to false. A browser may still close a modal on a second Escape with no user activation between, and `close` then sets `open` to false (all ten catalogs, P85-T19 and P85-T20: `dismissible={false}` in the component catalogs, `data-dismissible=\"false\"` in HTML and Nunjucks, `lilyDialog(open, false)` in Alpine.js)",
     "`initialFocus`: element or function returning one (optional) -- where focus goes on opening, instead of the first element that can take focus (the Roadmaps audit, 2026-12-16)",
     "`returnFocus`: element or function returning one (optional) -- where focus goes on closing, instead of the opener; an opener re-rendered while open is found again by its id",
+    "`closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does (not when `dismissible` is false). The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)",
     "Initial focus skips disabled elements and anything hidden, inert or in a closed `<details>` (its summary excepted), and is moved in by script wherever `showModal` is missing",
     "`children`: slot (required) -- dialog body content",
-    "Closing (fixed): Escape closes it and sets `open` to false, unless something inside already handled the key."
+    "Closing (fixed): Escape closes it and sets `open` to false, unless something inside already handled the key; a backdrop click closes it only with `closeOnBackdrop`."
   ],
   "related": [
     "alert-dialog",
