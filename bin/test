@@ -437,6 +437,10 @@ implemented_everywhere_or_err
     || check_err "theme token blocks drift from themes/tokens/*.json; run bin/generate-theme-tokens"
 "$top/bin/check-dtcg-tokens" >"$CHECKLOG" 2>&1 \
     || check_err "themes/tokens/*.json or lily.resolver.json is not strict DTCG 2025.10; run bin/check-dtcg-tokens"
+"$top/bin/check-dhcw-role-mapping.test" >"$CHECKLOG" 2>&1 \
+    || check_err "bin/check-dhcw-role-mapping no longer refuses what it should; see bin/check-dhcw-role-mapping.test"
+"$top/bin/check-dhcw-role-mapping" >"$CHECKLOG" 2>&1 \
+    || check_err "a DHCW theme colour differs from its documented source, or themes/dhcw-role-mapping.tsv is out of step; run bin/check-dhcw-role-mapping"
 "$top/bin/check-class-names" >"$CHECKLOG" 2>&1 \
     || check_err "a headless implementation lacks its base class hook; run bin/check-class-names"
 "$top/bin/check-html-tags" >"$CHECKLOG" 2>&1 \

@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""bin/check-dhcw-role-mapping — DHCW colour parity and the DHCW-to-role mapping (tasks.md P96-T20, P96-T4).
+
+themes/dhcw-role-mapping.tsv maps each Lily token the two DHCW themes set to its semantic role and its source: a DHCW
+design system JSON key with its alias chain, a value DHCW publishes only in component Sass, a value from DHCW's
+roadmaps app (Dark), or a Lily extension, which has no DHCW source. Each row is pinned to the release it was read from.
+
+Offline (the default, in bin/test), for both DHCW themes:
+
+  1. The TSV has the header COLUMNS; theme is one of the two DHCW slugs; kind is one of KINDS; a DHCW or roadmaps row
+     names its pin, source and alias chain; a Lily extension names none of them.
+  2. Every colour the theme declares in its token block has exactly one row, and no row names a token it does not
+     declare (lily-derived rows excepted, see 5).
+  3. Parity: the colour the generated CSS paints, converted to 8-bit sRGB as a browser paints it (oklch is converted
+     and gamut-clipped), equals the row's documented value. Zero tolerance.
+  4. A colour with a DHCW or roadmaps source is written as its source hex in the token JSON and in the CSS, so it
+     cannot drift in conversion (DHCW navy #1b365d once painted #1a355c), and the alias chain ends in that hex.
+     A dimension's chain ends in px, which equals the row's rem value at 16px.
+  5. A lily-derived row's token is declared with var(<alias>) in the theme, or read as var(<token>, <fallback>); any
+     fallback the row records appears in the theme as var(<token>, <fallback>.
+  6. A row with no Lily token (a DHCW value Lily does not use) is a dhcw-sass row whose note says so.
+
+At upgrade time, against an unpacked release (npm pack dhcw-design-system@<version>, then tar xzf; never run it):
+
+  --upstream DIR   resolves each dhcw-token row's key through its aliases in DIR/src/tokens and fails when the key is
+                   gone, the value differs, or the alias chain differs even though the value matches (a role whose
+                   source changed); each dhcw-sass row's declaration must still be in DIR/<file>.
+  --roadmaps DIR   each roadmaps row's declaration must still be in DIR/<file> (a roadmaps checkout).
+  --mapping FILE   read another mapping (the bite test).
+
+Exit 0 when clean, 1 with one line per finding.
+"""
+
+import json
+import math
+import os
+import re
+import sys
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAPPING = os.path.join(TOP, "themes", "dhcw-role-mapping.tsv")
+THEMES = (
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
+    "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+)
+COLUMNS = ["theme", "lily_token", "role", "kind", "pinned", "source", "alias_chain", "fallback", "value", "note"]
+KINDS = ("dhcw-token", "dhcw-sass", "roadmaps", "lily-extension", "lily-derived")
+SOURCED = ("dhcw-token", "dhcw-sass", "roadmaps")
+ROLES = ("surface", "text", "link", "control-border", "focus", "status", "header", "sidebar", "action", "decoration",
+         "geometry", "elevation", "overlay")
+HEX = re.compile(r"^#[0-9a-f]{6}$")
+OKLCH = re.compile(r"^oklch\(\s*([\d.]+)%\s+([\d.]+)\s+([\d.]+)\s*\)$")
+
+
+def oklch_hex(L, C, H):
+    """An oklch colour as the #rrggbb a browser paints (gamut-clipped, 8-bit). L is 0..1."""
+    a, b = C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+    l_ = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m_ = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s_ = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    lin = (4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+           -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+           -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_)
+
+    def gamma(x):
+        x = min(1.0, max(0.0, x))
+        return 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
+
+    return "#" + "".join(f"{round(gamma(x) * 255):02x}" for x in lin)
+
+
+def painted(css_value):
+    """The #rrggbb a token-block colour literal paints, or None when it is not a colour literal."""
+    v = css_value.strip().lower()
+    if HEX.match(v):
+        return v
+    m = OKLCH.match(v)
+    if m:
+        return oklch_hex(float(m.group(1)) / 100, float(m.group(2)), float(m.group(3)))
+    return None
+
+
+def token_block(slug):
+    """The declarations of the theme's selected token layer: {--name: value}."""
+    css = re.sub(r"/\*.*?\*/", "", open(os.path.join(TOP, "themes", slug + ".css"), encoding="utf-8").read(), flags=re.S)
+    m = re.search(r':where\(:root\[data-theme="' + re.escape(slug) + r'"\]\) \{(.*?)\n    \}', css, re.S)
+    if not m:
+        return css, {}
+    return css, dict(re.findall(r"(--[\w-]+):\s*([^;]+);", m.group(1)))
+
+
+def json_values(slug):
+    """{--name: $value} for the theme's token JSON (groups color and lily map to --color-* and --lily-*)."""
+    doc = json.load(open(os.path.join(TOP, "themes", "tokens", slug + ".json"), encoding="utf-8"))
+    out = {}
+    for group, tokens in doc.items():
+        if group.startswith("$"):
+            continue
+        for name, tok in tokens.items():
+            out[f"--{group}-{name}" if group != name else f"--{name}"] = tok.get("$value")
+    return out
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s).replace("( ", "(").replace(" )", ")")
+
+
+def px_to_rem(v):
+    m = re.fullmatch(r"([\d.]+)px", v)
+    return f"{float(m.group(1)) / 16:g}rem" if m else None
+
+
+def read_rows(path, err):
+    lines = open(path, encoding="utf-8").read().splitlines()
+    if not lines or lines[0].split("\t") != COLUMNS:
+        err(f"{os.path.relpath(path, TOP)}: the header must be: {' '.join(COLUMNS)}")
+        return []
+    rows = []
+    for n, line in enumerate(lines[1:], 2):
+        cells = line.split("\t")
+        if len(cells) != len(COLUMNS):
+            err(f"line {n}: {len(cells)} cells, want {len(COLUMNS)}")
+            continue
+        row = dict(zip(COLUMNS, cells))
+        row["line"] = n
+        rows.append(row)
+    return rows
+
+
+def check_row_shape(r, err):
+    where = f"line {r['line']} ({r['theme']} {r['lily_token']})"
+    if r["theme"] not in THEMES:
+        err(f"{where}: theme is not one of the DHCW themes")
+    if r["kind"] not in KINDS:
+        err(f"{where}: kind {r['kind']!r} is not one of {', '.join(KINDS)}")
+    if r["role"] not in ROLES:
+        err(f"{where}: role {r['role']!r} is not one of {', '.join(ROLES)}")
+    if r["kind"] in SOURCED:
+        for col in ("pinned", "source", "alias_chain"):
+            if r[col] == "-":
+                err(f"{where}: a {r['kind']} row names its {col}")
+        if "#" not in r["source"]:
+            err(f"{where}: source is <file>#<key>")
+    if r["kind"] == "lily-extension":
+        if (r["pinned"], r["source"], r["alias_chain"]) != ("-", "-", "-"):
+            err(f"{where}: a Lily extension has no DHCW pin, source or alias chain")
+        if r["note"] == "-":
+            err(f"{where}: a Lily extension says what it is in its note")
+    if r["lily_token"] == "-" and (r["kind"] != "dhcw-sass" or "Not used by Lily" not in r["note"]):
+        err(f"{where}: a row with no Lily token is a dhcw-sass value whose note says 'Not used by Lily'")
+
+
+def check_theme(slug, rows, err):
+    css, block = token_block(slug)
+    if not block:
+        err(f"{slug}: no selected token layer found in themes/{slug}.css")
+        return
+    flat = norm(css)
+    values = json_values(slug)
+    colours = {k for k, v in block.items() if painted(v)}
+    mine = [r for r in rows if r["theme"] == slug and r["lily_token"] != "-"]
+    seen = {}
+    for r in mine:
+        seen.setdefault(r["lily_token"], []).append(r)
+    for tok in sorted(colours):
+        if tok not in seen:
+            err(f"{slug}: {tok} has no row in the mapping")
+    for tok, rs in sorted(seen.items()):
+        if len(rs) > 1:
+            err(f"{slug}: {tok} has {len(rs)} rows")
+    for r in mine:
+        tok, where = r["lily_token"], f"{slug} {r['lily_token']}"
+        if r["kind"] == "lily-derived":
+            decl = re.search(re.escape(tok) + r":\s*([^;]+);", css)
+            alias = r["alias_chain"]
+            if decl:
+                if f"var({alias}" not in norm(decl.group(1)):
+                    err(f"{where}: declared as {norm(decl.group(1))!r}, not from var({alias}); its role changed")
+            elif f"var({tok}, var({alias}))" not in flat:
+                err(f"{where}: neither declared nor read as var({tok}, var({alias}))")
+            if r["fallback"] != "-" and f"var({tok}, {r['fallback']}" not in flat:
+                err(f"{where}: the theme does not read var({tok}, {r['fallback']})")
+            continue
+        if tok not in block:
+            err(f"{where}: the theme does not declare it")
+            continue
+        if r["fallback"] != "-" and f"var({tok}, {r['fallback']}" not in flat:
+            err(f"{where}: the theme does not read var({tok}, {r['fallback']})")
+        shown = block[tok].strip()
+        got = painted(shown)
+        if got is None:
+            if shown != r["value"]:
+                err(f"{where}: the theme sets {shown}, the mapping documents {r['value']}")
+            tail = r["alias_chain"].split(" > ")[-1]
+            if r["kind"] in SOURCED and px_to_rem(tail) != r["value"]:
+                err(f"{where}: the source {tail} is not {r['value']} at 16px")
+            continue
+        if got != r["value"]:
+            err(f"{where}: paints {got} ({shown}), the mapping documents {r['value']}")
+        if r["kind"] in SOURCED:
+            if shown.lower() != r["value"]:
+                err(f"{where}: written {shown}; a sourced colour is written as its source hex {r['value']}")
+            v = values.get(tok)
+            if not (isinstance(v, dict) and (v.get("hex") or "").lower() == r["value"]):
+                err(f"{where}: the token JSON does not store hex {r['value']}")
+            if r["alias_chain"].split(" > ")[-1].lower() != r["value"]:
+                err(f"{where}: the alias chain does not end in {r['value']}")
+
+
+def resolve(tokens, key):
+    """Follow {alias} references from key: the chain of keys and the final literal."""
+    chain = []
+    while True:
+        if key in chain:
+            return chain + [key], None
+        chain.append(key)
+        tok = tokens.get(key)
+        if not isinstance(tok, dict) or "$value" not in tok:
+            return chain, None
+        v = tok["$value"]
+        m = re.fullmatch(r"\{([^}]+)\}", str(v))
+        if not m:
+            return chain, str(v).lower()
+        key = m.group(1)
+
+
+def check_upstream(rows, up, err):
+    files = {}
+    for r in rows:
+        if r["kind"] not in ("dhcw-token", "dhcw-sass"):
+            continue
+        where = f"{r['theme']} {r['lily_token']} ({r['source']})"
+        file, key = r["source"].split("#", 1)
+        recorded = r["alias_chain"].split(" > ")
+        if r["kind"] == "dhcw-token":
+            path = os.path.join(up, "src", "tokens", file)
+            if path not in files:
+                try:
+                    files[path] = json.load(open(path, encoding="utf-8"))
+                except OSError:
+                    files[path] = {}
+                    err(f"{where}: {os.path.join('src', 'tokens', file)} is missing from the release")
+            chain, literal = resolve(files[path], key)
+            if literal is None:
+                err(f"{where}: the release has no value for {' > '.join(chain)}")
+                continue
+            if chain != recorded[:-1]:
+                err(f"{where}: the alias chain is now {' > '.join(chain + [literal])}, "
+                    f"recorded {r['alias_chain']}: the role's source changed")
+            if literal != recorded[-1].lower():
+                err(f"{where}: the release has {literal}, recorded {recorded[-1]}")
+        else:
+            path = os.path.join(up, file)
+            try:
+                text = norm(open(path, encoding="utf-8").read())
+            except OSError:
+                err(f"{where}: {file} is missing from the release")
+                continue
+            prop, value = recorded[0], " > ".join(recorded[1:])
+            if f"{prop}: {value};" not in text:
+                found = re.findall(re.escape(prop) + r":\s*([^;]+);", text)
+                err(f"{where}: the release no longer declares {prop}: {value}"
+                    + (f" (it has {', '.join(sorted(set(found)))})" if found else ""))
+
+
+def check_roadmaps(rows, rm, err):
+    for r in rows:
+        if r["kind"] != "roadmaps":
+            continue
+        file, key = r["source"].split("#", 1)
+        try:
+            text = norm(open(os.path.join(rm, file), encoding="utf-8").read())
+        except OSError:
+            err(f"{r['theme']} {r['lily_token']}: {file} is missing from the roadmaps checkout")
+            continue
+        if f"{key}: {r['value']};" not in text.lower():
+            err(f"{r['theme']} {r['lily_token']}: the roadmaps app no longer declares {key}: {r['value']}")
+
+
+def main(argv):
+    opts, i = {}, 0
+    while i < len(argv):
+        if argv[i] in ("--upstream", "--roadmaps", "--mapping") and i + 1 < len(argv):
+            opts[argv[i]] = argv[i + 1]
+            i += 2
+        else:
+            print(__doc__)
+            return 2
+    errors = []
+    err = errors.append
+    rows = read_rows(opts.get("--mapping", MAPPING), err)
+    for r in rows:
+        check_row_shape(r, err)
+    for slug in THEMES:
+        check_theme(slug, rows, err)
+    if "--upstream" in opts:
+        check_upstream(rows, opts["--upstream"], err)
+    if "--roadmaps" in opts:
+        check_roadmaps(rows, opts["--roadmaps"], err)
+    for e in errors:
+        print(f"check-dhcw-role-mapping: {e}", file=sys.stderr)
+    if errors:
+        return 1
+    print(f"check-dhcw-role-mapping: {len(rows)} rows, both DHCW themes paint their documented colours")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

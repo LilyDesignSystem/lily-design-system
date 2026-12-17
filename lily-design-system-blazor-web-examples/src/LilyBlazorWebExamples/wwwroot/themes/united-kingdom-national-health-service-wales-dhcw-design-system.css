@@ -101,7 +101,7 @@
            service. * ------------------------------------------------
            ------------------ */ /* #FFFFFF — pure white, NHS Identity
            primary surface (`$nhsw-colour-background-white`) */
-        --color-base-100: oklch(100% 0 0);
+        --color-base-100: #ffffff;
         /* #F0F4F5 — DHCW background grey (`$nhsw-colour-background-
            grey`) — card backs, panel fills, alternating table rows */
         --color-base-200: #f0f4f5;
@@ -127,7 +127,7 @@
            emphasis, the practitioner header band. * -----------------
            ------------------------------------------------- */
         --color-primary: #1b365d;
-        --color-primary-content: oklch(100% 0 0);
+        --color-primary-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * Secondary — NHS Blue (#005EB8 / Pantone 300) *
            * Demoted from primary, but not diminished. Research cited
@@ -142,7 +142,7 @@
            hovered * primary surfaces. * -----------------------------
            ------------------------------------- */
         --color-secondary: #005eb8;
-        --color-secondary-content: oklch(100% 0 0);
+        --color-secondary-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * Accent — DHCW Gold (#AA8630) * * `$nhsw-colour-
            border-gold`. The only hue DHCW introduces that is not * in
@@ -161,7 +161,10 @@
            -----------------------------------------------------------
            - */
         --color-accent: #aa8630;
-        --color-accent-content: oklch(23% 0.005 30);
+        /* #231F20 — NHS Black (NHS Identity), for the rare fill with
+           the gold accent. A Lily extension: DHCW publishes no text-
+           on-gold token. */
+        --color-accent-content: #231f20;
         /* -----------------------------------------------------------
            --------- * Neutral — DHCW text secondary (#4C6272) * *
            `$nhsw-colour-text-secondary` and `$nhsw-colour-border-
@@ -175,7 +178,7 @@
            -----------------------------------------------------------
            - */
         --color-neutral: #4c6272;
-        --color-neutral-content: oklch(100% 0 0);
+        --color-neutral-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * Info — DHCW notification blue (#004281) * *
            `$nhsw-colour-notification-blue` in DHCW's notification *
@@ -186,7 +189,7 @@
            ----------------------------------------------------
            -------------- */
         --color-info: #004281;
-        --color-info-content: oklch(100% 0 0);
+        --color-info-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * Success — DHCW notification success (#00703C) *
            * `$nhsw-colour-notification-success`. Darker than NHS
@@ -198,7 +201,7 @@
            confirmed" states. * --------------------------------------
            ---------------------------- */
         --color-success: #00703c;
-        --color-success-content: oklch(100% 0 0);
+        --color-success-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * Warning — DHCW warning yellow (#FFEB3B) * *
            `nhsw-colour-warning-callout-heading`, the same yellow as
@@ -212,7 +215,7 @@
            size. * ------
            -----------------------------------------------------------
            - */
-        --color-warning: oklch(92.8% 0.18 102.5);
+        --color-warning: #ffeb3b;
         --color-warning-content: #212b32;
         /* -----------------------------------------------------------
            --------- * Error — DHCW delete red (#D5281B) * * `$nhsw-
@@ -230,7 +233,7 @@
            input borders. * ------------------------------------------
            ------------------------ */
         --color-error: #d5281b;
-        --color-error-content: oklch(100% 0 0);
+        --color-error-content: #ffffff;
         /* -----------------------------------------------------------
            --------- * DHCW supporting colours * * Values the
            published NHSW library needs that have no slot in the *
@@ -244,7 +247,7 @@
         /* #212B32 — `nhswales-focus-text-colour`. The bar under a
            focused link, and the text colour inside a focus block.
            11.8:1 on the yellow. */
-        --lily-focus-text: oklch(28.3% 0.019 238.9);
+        --lily-focus-text: #212b32;
         /* #554318 — `$nhsw-colour-shadow-exceptional-button`. The
            dark gold. Stands in for --color-accent anywhere small text
            must sit on the accent, because bright gold cannot carry
@@ -252,18 +255,18 @@
         --lily-accent-deep: #554318;
         /* #32598A — `nhsw-colour-button-primary-hover`. The hovered
            primary button. 7.2:1 with white. */
-        --lily-primary-hover: oklch(45.9% 0.092 255);
-        /* #F5BB66 — `$nhsw-colour-button-exceptional-light`. DHCW's
+        --lily-primary-hover: #32598a;
+        /* #F5BB6B — `nhswales-exceptional-button-light`. DHCW's
            "exceptional" button: a warm gold fill with dark text, used
            for the one action on a page that is neither primary nor
            destructive but still must be found. 8.4:1 with text-
            primary. */
-        --lily-accent-soft: #f5bb66;
+        --lily-accent-soft: #f5bb6b;
         /* #FFF9C4 — `nhsw-colour-warning-callout-background`. The
            pale panel behind a warning callout. Kept separate from
            --color-warning because DHCW does not derive one from the
            other. */
-        --lily-warning-surface: oklch(97.4% 0.068 102.2);
+        --lily-warning-surface: #fff9c4;
         /* #007F3B — the DHCW action-link green. Not NHS Green: it is
            a shade darker so the 36px chevron reads at 5.1:1 on white. */
         --lily-action-green: oklch(52% 0.141 151);
@@ -271,16 +274,16 @@
            (private beta, 2026-10-23). 6.94:1 on white, 6.26:1 on
            #F0F4F5: AA, just short of AAA. NHS Blue #005EB8 stays on
            --color-secondary for the header band and brand chrome. */
-        --lily-theme-link: oklch(46.8% 0.145 253.1);
+        --lily-theme-link: #005aa8;
         /* #002F5C — `$nhswales-link-active-colour`. 13.45:1 on white. */
-        --lily-theme-link-active: oklch(30.5% 0.093 252.7);
+        --lily-theme-link-active: #002f5c;
         /* #330072 — `$nhswales-link-visited-colour`. 15.18:1 on
            white. (Until 2026-10-28 this was #7C2855, which the DHCW
            Design System uses for hover.) */
-        --lily-theme-link-visited: oklch(29% 0.162 292.2);
+        --lily-theme-link-visited: #330072;
         /* #7C2855 — `$nhswales-link-hover-colour`. 9.16:1 on white.
            (Until 2026-10-28 this was NHS Dark Blue #003087.) */
-        --lily-theme-link-hover: oklch(41.8% 0.126 350.8);
+        --lily-theme-link-hover: #7c2855;
         /* #00A499 — NHS Aqua Green / Pantone 3272. Demoted from the
            accent slot but retained: DHCW ships an `aqua-green` tag
            tone, and Public Health Wales and the Welsh Ambulance
@@ -325,37 +328,37 @@
 @layer lily-theme-selected {
     :where(:root[data-theme="united-kingdom-national-health-service-wales-dhcw-design-system"]) {
         color-scheme: light;
-        --color-base-100: oklch(100% 0 0);
+        --color-base-100: #ffffff;
         --color-base-200: #f0f4f5;
         --color-base-300: #d8dde0;
         --color-base-content: #212b32;
         --color-primary: #1b365d;
-        --color-primary-content: oklch(100% 0 0);
+        --color-primary-content: #ffffff;
         --color-secondary: #005eb8;
-        --color-secondary-content: oklch(100% 0 0);
+        --color-secondary-content: #ffffff;
         --color-accent: #aa8630;
-        --color-accent-content: oklch(23% 0.005 30);
+        --color-accent-content: #231f20;
         --color-neutral: #4c6272;
-        --color-neutral-content: oklch(100% 0 0);
+        --color-neutral-content: #ffffff;
         --color-info: #004281;
-        --color-info-content: oklch(100% 0 0);
+        --color-info-content: #ffffff;
         --color-success: #00703c;
-        --color-success-content: oklch(100% 0 0);
-        --color-warning: oklch(92.8% 0.18 102.5);
+        --color-success-content: #ffffff;
+        --color-warning: #ffeb3b;
         --color-warning-content: #212b32;
         --color-error: #d5281b;
-        --color-error-content: oklch(100% 0 0);
+        --color-error-content: #ffffff;
         --lily-focus-ring: #ffeb3b;
-        --lily-focus-text: oklch(28.3% 0.019 238.9);
+        --lily-focus-text: #212b32;
         --lily-accent-deep: #554318;
-        --lily-primary-hover: oklch(45.9% 0.092 255);
-        --lily-accent-soft: #f5bb66;
-        --lily-warning-surface: oklch(97.4% 0.068 102.2);
+        --lily-primary-hover: #32598a;
+        --lily-accent-soft: #f5bb6b;
+        --lily-warning-surface: #fff9c4;
         --lily-action-green: oklch(52% 0.141 151);
-        --lily-theme-link: oklch(46.8% 0.145 253.1);
-        --lily-theme-link-active: oklch(30.5% 0.093 252.7);
-        --lily-theme-link-visited: oklch(29% 0.162 292.2);
-        --lily-theme-link-hover: oklch(41.8% 0.126 350.8);
+        --lily-theme-link: #005aa8;
+        --lily-theme-link-active: #002f5c;
+        --lily-theme-link-visited: #330072;
+        --lily-theme-link-hover: #7c2855;
         --lily-support-aqua: #00a499;
         --lily-page-width: 60rem;
         --radius-selector: 0.25rem;
@@ -1038,7 +1041,7 @@
     /* Exceptional — the warm gold fill. DHCW's name for "the one action on
        this page that is neither the primary path nor destructive, but must
        still be found": re-book, request an interpreter, escalate. Dark text
-       on #F5BB66 is 8.4:1, so unlike the bright gold rail this one can
+       on #F5BB6B is 8.4:1, so unlike the bright gold rail this one can
        safely carry a label. */
     :where(:is([class$="-button"], [class*="-button "]), .button)[data-variant="exceptional"] {
         background-color: var(--lily-accent-soft);

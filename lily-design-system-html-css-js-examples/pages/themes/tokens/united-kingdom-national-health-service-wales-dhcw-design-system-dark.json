@@ -53,24 +53,26 @@
     "base-100": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.222,
-          0.043,
-          258.7
-        ]
+          0.0549,
+          0.1059,
+          0.1843
+        ],
+        "hex": "#0e1b2f"
       },
       "$description": "#0E1B2F — the page: DHCW `nhswales-primary-button-shadow`, the darkest navy, as the roadmaps app's dark `--background`."
     },
     "base-200": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.256,
-          0.052,
-          259
-        ]
+          0.0745,
+          0.1373,
+          0.2353
+        ],
+        "hex": "#13233c"
       },
       "$description": "#13233C — cards and menus, a step above the page: the roadmaps app's `--app-dark-surface`."
     },
@@ -89,12 +91,13 @@
     "base-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.964,
-          0.004,
-          214.3
-        ]
+          0.9412,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f0f4f5"
       },
       "$description": "#F0F4F5 — body text: DHCW background grey `nhswales-page-background-grey`, the roadmaps app's dark `--foreground`. 15.6:1 on the page."
     },
@@ -113,84 +116,91 @@
     "primary-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — DHCW `nhswales-exceptional-text-colour`."
     },
     "secondary": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.489,
-          0.161,
-          254.9
-        ]
+          0,
+          0.3686,
+          0.7216
+        ],
+        "hex": "#005eb8"
       },
       "$description": "#005EB8 — NHS Blue, the header band and brand chrome, as in the light theme. White 6.4:1."
     },
     "secondary-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — white on NHS Blue."
     },
     "accent": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.638,
-          0.111,
-          85.5
-        ]
+          0.6667,
+          0.5255,
+          0.1882
+        ],
+        "hex": "#aa8630"
       },
       "$description": "#AA8630 — DHCW gold, a rail and border colour only: 5.1:1 on the page."
     },
     "accent-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.244,
-          0.006,
-          0.6
-        ]
+          0.1373,
+          0.1216,
+          0.1255
+        ],
+        "hex": "#231f20"
       },
       "$description": "#231F20 — NHS Black, for the rare fill with the accent."
     },
     "neutral": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.484,
-          0.037,
-          240.1
-        ]
+          0.298,
+          0.3843,
+          0.4471
+        ],
+        "hex": "#4c6272"
       },
       "$description": "#4C6272 — DHCW secondary slate as a fill; white 6.4:1."
     },
     "neutral-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — white on slate."
     },
@@ -210,84 +220,91 @@
     "info-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — white on notification blue."
     },
     "success": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.478,
-          0.121,
-          154.1
-        ]
+          0,
+          0.4392,
+          0.2353
+        ],
+        "hex": "#00703c"
       },
       "$description": "#00703C — DHCW notification success, a fill with white (6.2:1). Success text on the page mixes it into the body text, as error text does."
     },
     "success-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — white on success green."
     },
     "warning": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.928,
-          0.18,
-          102.5
-        ]
+          1,
+          0.9216,
+          0.2314
+        ],
+        "hex": "#ffeb3b"
       },
       "$description": "#FFEB3B — DHCW warning yellow, the same in both themes."
     },
     "warning-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.283,
-          0.019,
-          238.9
-        ]
+          0.1294,
+          0.1686,
+          0.1961
+        ],
+        "hex": "#212b32"
       },
       "$description": "#212B32 — DHCW text primary on the yellow."
     },
     "error": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.565,
-          0.209,
-          29.6
-        ]
+          0.8353,
+          0.1569,
+          0.1059
+        ],
+        "hex": "#d5281b"
       },
       "$description": "#D5281B — DHCW delete red, the solid destructive fill in both themes (the roadmaps app's `--destructive-fill`). White 5.1:1."
     },
     "error-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "#FFFFFF — white on delete red."
     }
@@ -296,62 +313,67 @@
     "focus-ring": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.928,
-          0.18,
-          102.5
-        ]
+          1,
+          0.9216,
+          0.2314
+        ],
+        "hex": "#ffeb3b"
       },
       "$description": "#FFEB3B — DHCW focus yellow. Kept from the light theme: on navy the yellow is the part that contrasts (14.1:1 on the page)."
     },
     "focus-text": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.283,
-          0.019,
-          238.9
-        ]
+          0.1294,
+          0.1686,
+          0.1961
+        ],
+        "hex": "#212b32"
       },
       "$description": "#212B32 — DHCW focus text, the text in a focus block and the bar under it."
     },
     "accent-deep": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.393,
-          0.064,
-          86.1
-        ]
+          0.3333,
+          0.2627,
+          0.0941
+        ],
+        "hex": "#554318"
       },
       "$description": "#554318 — DHCW dark gold, behind small white text where the bright gold cannot carry it."
     },
     "primary-hover": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.459,
-          0.092,
-          255
-        ]
+          0.1961,
+          0.349,
+          0.5412
+        ],
+        "hex": "#32598a"
       },
       "$description": "#32598A — DHCW `nhsw-colour-button-primary-hover`. On navy a hovered button darkens, as in the roadmaps app, where the light theme lightens. White 7.2:1."
     },
     "accent-soft": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.828,
-          0.122,
-          75.2
-        ]
+          0.9608,
+          0.7333,
+          0.4196
+        ],
+        "hex": "#f5bb6b"
       },
-      "$description": "#F5BB66 — DHCW exceptional button, a warm gold fill with dark text."
+      "$description": "#F5BB6B — DHCW exceptional button, a warm gold fill with dark text."
     },
     "warning-surface": {
       "$type": "color",
@@ -381,48 +403,52 @@
     "theme-link": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.767,
-          0.083,
-          248.9
-        ]
+          0.5412,
+          0.7216,
+          0.902
+        ],
+        "hex": "#8ab8e6"
       },
       "$description": "#8AB8E6 — DHCW link blue lightened to read on navy: the roadmaps app's `--app-dark-link`. 8.3:1 on the page."
     },
     "theme-link-active": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.895,
-          0.032,
-          246.7
-        ]
+          0.8,
+          0.8745,
+          0.9451
+        ],
+        "hex": "#ccdff1"
       },
       "$description": "#CCDFF1 — DHCW blue tag tint, for a pressed link."
     },
     "theme-link-visited": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.86,
-          0.033,
-          305.3
-        ]
+          0.8392,
+          0.8,
+          0.8902
+        ],
+        "hex": "#d6cce3"
       },
       "$description": "#D6CCE3 — DHCW purple tag tint, the light counterpart of visited #330072."
     },
     "theme-link-hover": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.895,
-          0.037,
-          342.5
-        ]
+          0.9373,
+          0.8275,
+          0.8902
+        ],
+        "hex": "#efd3e3"
       },
       "$description": "#EFD3E3 — DHCW pink tag tint, the roadmaps app's dark `--link-hover`, the light counterpart of hover #7C2855."
     },

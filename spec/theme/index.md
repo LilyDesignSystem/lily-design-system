@@ -505,6 +505,42 @@ The shared "Link colour" rule is unlayered, so it beats anything in the token la
 
 Found by the Roadmaps team ([spec/lessons/roadmaps-integration](../lessons/roadmaps-integration/index.md), findings 53, 54).
 
+## DHCW colour parity and the DHCW-to-role mapping (2026-12-17, tasks.md P96-T4, P96-T20)
+
+The two NHS Wales DHCW themes promise DHCW's exact colours. Two-digit OKLCH had painted navy `#1b365d` as `#1a355c`
+(fixed 2026-12-16, P85-T25), so every colour with a DHCW or roadmaps source is now written as its source hex, in the token
+JSON and in the CSS, and cannot drift in conversion. Checking against the published release, not the token descriptions,
+found two more: the exceptional button was `#f5bb66` for DHCW's `nhswales-exceptional-button-light` `#f5bb6b` (both themes),
+and Light's text on the gold accent painted `#1f1c1b` for the NHS Black `#231f20` it names.
+
+[`themes/dhcw-role-mapping.tsv`](../../themes/dhcw-role-mapping.tsv) is the mapping, one row per token per theme:
+
+- `role`: surface, text, link, control-border, focus, status, header, sidebar, action, decoration, geometry, elevation
+  or overlay.
+- `kind`: `dhcw-token` (a key in the release's JSON tokens), `dhcw-sass` (a value DHCW publishes only in component Sass),
+  `roadmaps` (DHCW's roadmaps app, the source of the Dark palette), `lily-extension` (Lily's own value, with no DHCW
+  source; an application can replace it when DHCW publishes a token) or `lily-derived` (a Lily role read from another
+  token, such as `--lily-link` and `--lily-border-strong`).
+- `pinned`, `source` and `alias_chain`: the release (`dhcw-design-system@1.9.0`, `roadmaps@2ced396`), the file and key,
+  and each alias down to the literal, such as `nhsw-colour-input-border > nhswales-secondary-border-colour > #4c6272`.
+- `fallback`: what Lily reads when the token is unset, such as `var(--lily-link)` for the link states.
+- `value`: the documented value, which the theme must paint exactly.
+
+The five values DHCW publishes only in component Sass have rows with their file and declaration: the dashboard active
+colour `#0056b3` and divider, the date picker popup shadow and the timeout modal backdrop, which Lily does not use (their
+rows have no Lily token), and the 4px button radius, which is `--radius-field`. `--lily-action-green` `#007f3b` is a Lily
+extension: the release has that hex under two keys, but its action link uses neither, so the source is unknown.
+
+[`bin/check-dhcw-role-mapping`](../../bin/check-dhcw-role-mapping) (in `bin/test`, with its bite test) fails when a
+colour a DHCW theme declares has no row, paints anything but its documented value, or has a source but is not stored as its
+hex, and when a derived role reads a different token. At upgrade time, unpack the release beside the repository
+(`npm pack dhcw-design-system@<version>`, then `tar xzf`; never run it) and run
+`bin/check-dhcw-role-mapping --upstream <dir>/package`, and `--roadmaps <checkout>` for the Dark sources. It resolves
+each key through its aliases and fails when a key is gone, a value changed, or the alias chain changed while the value
+did not, which is a role whose source changed. Update the rows, the token JSON and `themes/references.tsv` together.
+
+Found by the Roadmaps team's DHCW tracker (P0 · DHCW foundations; NHS Wales DHCW theme measurements).
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.

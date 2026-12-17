@@ -53,12 +53,13 @@
     "base-100": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       },
       "$description": "----------------------------------------------------------- --------- * Base surfaces * * Taken from the DHCW greys rather than the NHS Identity greys. DHCW * ships `$nhsw- colour-background-grey: #F0F4F5` and * `$nhsw-colour- border-grey: #D8DDE0`, both a shade cooler and lighter * than NHS Pale Grey #E8EDEE. The difference is small in isolation but * visible when a DHCW-styled panel sits next to an England-styled one, * and matching the published value is what makes a Wales service look * like a Wales service. * ------------------------------------------------ ------------------ */ /* #FFFFFF — pure white, NHS Identity primary surface (`$nhsw-colour-background-white`)"
     },
@@ -117,12 +118,13 @@
     "primary-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     },
     "secondary": {
@@ -141,12 +143,13 @@
     "secondary-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     },
     "accent": {
@@ -165,13 +168,15 @@
     "accent-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.23,
-          0.005,
-          30
-        ]
-      }
+          0.1373,
+          0.1216,
+          0.1255
+        ],
+        "hex": "#231f20"
+      },
+      "$description": "#231F20 — NHS Black (NHS Identity), for the rare fill with the gold accent. A Lily extension: DHCW publishes no text-on-gold token."
     },
     "neutral": {
       "$type": "color",
@@ -189,12 +194,13 @@
     "neutral-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     },
     "info": {
@@ -213,12 +219,13 @@
     "info-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     },
     "success": {
@@ -237,23 +244,25 @@
     "success-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     },
     "warning": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.928,
-          0.18,
-          102.5
-        ]
+          1,
+          0.9216,
+          0.2314
+        ],
+        "hex": "#ffeb3b"
       },
       "$description": "----------------------------------------------------------- --------- * Warning — DHCW warning yellow (#FFEB3B) * * `nhsw-colour-warning-callout-heading`, the same yellow as DHCW's focus colour. A cooler, more lemon yellow * than NHS Warm Yellow #FFB81C. DHCW pairs it * with a very pale #FFF9C4 panel fill rather than tinting the panel * with the heading colour, which is why --lily-warning-surface is * declared separately below instead of being mixed from this token. * * Content colour is DHCW text-primary, never white: yellow this bright * cannot carry white text at any size. * ------ ----------------------------------------------------------- -"
     },
@@ -285,12 +294,13 @@
     "error-content": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
           1,
-          0,
-          0
-        ]
+          1,
+          1
+        ],
+        "hex": "#ffffff"
       }
     }
   },
@@ -311,12 +321,13 @@
     "focus-text": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.283,
-          0.019,
-          238.9
-        ]
+          0.1294,
+          0.1686,
+          0.1961
+        ],
+        "hex": "#212b32"
       },
       "$description": "#212B32 — `nhswales-focus-text-colour`. The bar under a focused link, and the text colour inside a focus block. 11.8:1 on the yellow."
     },
@@ -336,12 +347,13 @@
     "primary-hover": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.459,
-          0.092,
-          255
-        ]
+          0.1961,
+          0.349,
+          0.5412
+        ],
+        "hex": "#32598a"
       },
       "$description": "#32598A — `nhsw-colour-button-primary-hover`. The hovered primary button. 7.2:1 with white."
     },
@@ -352,21 +364,22 @@
         "components": [
           0.9608,
           0.7333,
-          0.4
+          0.4196
         ],
-        "hex": "#f5bb66"
+        "hex": "#f5bb6b"
       },
-      "$description": "#F5BB66 — `$nhsw-colour-button-exceptional-light`. DHCW's \"exceptional\" button: a warm gold fill with dark text, used for the one action on a page that is neither primary nor destructive but still must be found. 8.4:1 with text- primary."
+      "$description": "#F5BB6B — `nhswales-exceptional-button-light`. DHCW's \"exceptional\" button: a warm gold fill with dark text, used for the one action on a page that is neither primary nor destructive but still must be found. 8.4:1 with text- primary."
     },
     "warning-surface": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.974,
-          0.068,
-          102.2
-        ]
+          1,
+          0.9765,
+          0.7686
+        ],
+        "hex": "#fff9c4"
       },
       "$description": "#FFF9C4 — `nhsw-colour-warning-callout-background`. The pale panel behind a warning callout. Kept separate from --color-warning because DHCW does not derive one from the other."
     },
@@ -385,48 +398,52 @@
     "theme-link": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.468,
-          0.145,
-          253.1
-        ]
+          0,
+          0.3529,
+          0.6588
+        ],
+        "hex": "#005aa8"
       },
       "$description": "#005AA8 — `$nhswales-link-colour`, DHCW Design System (private beta, 2026-10-23). 6.94:1 on white, 6.26:1 on #F0F4F5: AA, just short of AAA. NHS Blue #005EB8 stays on --color-secondary for the header band and brand chrome."
     },
     "theme-link-active": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.305,
-          0.093,
-          252.7
-        ]
+          0,
+          0.1843,
+          0.3608
+        ],
+        "hex": "#002f5c"
       },
       "$description": "#002F5C — `$nhswales-link-active-colour`. 13.45:1 on white."
     },
     "theme-link-visited": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.29,
-          0.162,
-          292.2
-        ]
+          0.2,
+          0,
+          0.4471
+        ],
+        "hex": "#330072"
       },
       "$description": "#330072 — `$nhswales-link-visited-colour`. 15.18:1 on white. (Until 2026-10-28 this was #7C2855, which the DHCW Design System uses for hover.)"
     },
     "theme-link-hover": {
       "$type": "color",
       "$value": {
-        "colorSpace": "oklch",
+        "colorSpace": "srgb",
         "components": [
-          0.418,
-          0.126,
-          350.8
-        ]
+          0.4863,
+          0.1569,
+          0.3333
+        ],
+        "hex": "#7c2855"
       },
       "$description": "#7C2855 — `$nhswales-link-hover-colour`. 9.16:1 on white. (Until 2026-10-28 this was NHS Dark Blue #003087.)"
     },

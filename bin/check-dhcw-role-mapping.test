@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# bin/check-dhcw-role-mapping.test — each drift bin/check-dhcw-role-mapping must refuse, planted in a scratch copy of the
+# mapping and in a fake DHCW release built from the mapping itself (no download, nothing run from a package).
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+top="$(dirname "$here")"
+check="$here/check-dhcw-role-mapping"
+scratch="$(mktemp -d)"
+trap 'rm -rf "$scratch"' EXIT
+mapping="$scratch/mapping.tsv"
+up="$scratch/release"
+
+fail() { echo "FAIL check-dhcw-role-mapping.test: $1" >&2; exit 1; }
+passes() { "$check" "$@" > "$scratch/out" 2>&1 || { cat "$scratch/out" >&2; fail "refused a clean $*"; }; }
+refuses() {
+    local want="$1" why="$2"; shift 2
+    if "$check" "$@" > "$scratch/out" 2>&1; then fail "accepted $why"; fi
+    grep -qF -- "$want" "$scratch/out" || { cat "$scratch/out" >&2; fail "refused $why without saying: $want"; }
+}
+
+# A release that agrees with every dhcw-token and dhcw-sass row, built from their alias chains.
+build_release() {
+    rm -rf "$up"
+    python3 -I - "$top/themes/dhcw-role-mapping.tsv" "$up" <<'PY'
+import json, os, sys
+lines = open(sys.argv[1], encoding="utf-8").read().splitlines()
+cols = lines[0].split("\t")
+tokens, sass = {}, {}
+for line in lines[1:]:
+    r = dict(zip(cols, line.split("\t")))
+    file, key = r["source"].split("#", 1) if "#" in r["source"] else ("", "")
+    chain = r["alias_chain"].split(" > ")
+    if r["kind"] == "dhcw-token":
+        t = tokens.setdefault(file, {})
+        for a, b in zip(chain, chain[1:-1]):
+            t[a] = {"$value": "{" + b + "}"}
+        t[chain[-2]] = {"$value": chain[-1]}
+    elif r["kind"] == "dhcw-sass":
+        sass.setdefault(file, set()).add(f"{chain[0]}: {' > '.join(chain[1:])};")
+for file, t in tokens.items():
+    os.makedirs(os.path.join(sys.argv[2], "src", "tokens"), exist_ok=True)
+    json.dump(t, open(os.path.join(sys.argv[2], "src", "tokens", file), "w"), indent=2)
+for file, decls in sass.items():
+    os.makedirs(os.path.dirname(os.path.join(sys.argv[2], file)), exist_ok=True)
+    open(os.path.join(sys.argv[2], file), "w").write("\n".join(sorted(decls)) + "\n")
+PY
+}
+edit_json() { # file key new-$value
+    python3 -I - "$up/src/tokens/$1" "$2" "$3" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+d[sys.argv[2]] = {"$value": sys.argv[3]}
+json.dump(d, open(sys.argv[1], "w"), indent=2)
+PY
+}
+
+# The repository as committed.
+passes
+cp "$top/themes/dhcw-role-mapping.tsv" "$mapping"
+passes --mapping "$mapping"
+
+# Parity: a documented colour the theme does not paint (the exceptional button was #f5bb66 for DHCW's #f5bb6b).
+sed 's/#f5bb6b/#f5bb66/g' "$top/themes/dhcw-role-mapping.tsv" > "$mapping"
+refuses "the mapping documents #f5bb66" "a colour that differs from its documented value" --mapping "$mapping"
+# A declared colour with no row.
+grep -v $'\t--lily-support-aqua\t' "$top/themes/dhcw-role-mapping.tsv" > "$mapping"
+refuses "--lily-support-aqua has no row in the mapping" "a colour missing from the mapping" --mapping "$mapping"
+# A Lily extension that claims a DHCW source.
+awk -F'\t' 'BEGIN{OFS="\t"} $2=="--lily-action-green"{$5="dhcw-design-system@1.9.0"} {print}' \
+    "$top/themes/dhcw-role-mapping.tsv" > "$mapping"
+refuses "a Lily extension has no DHCW pin" "a Lily extension with a pin" --mapping "$mapping"
+# A derived role whose Lily source changed.
+awk -F'\t' 'BEGIN{OFS="\t"} $2=="--lily-surface-alt"{$7="--color-base-300"} {print}' \
+    "$top/themes/dhcw-role-mapping.tsv" > "$mapping"
+refuses "its role changed" "a derived role read from another token" --mapping "$mapping"
+
+# Upgrade time: a release that matches.
+build_release
+passes --upstream "$up"
+# The role's source changed while the value did not: the input border now aliases the text slate, also #4c6272.
+build_release
+edit_json colours.tokens.json nhsw-colour-input-border "{nhswales-secondary-text-colour}"
+edit_json colours.tokens.json nhswales-secondary-text-colour "#4c6272"
+refuses "the role's source changed" "a re-pointed alias with the same value" --upstream "$up"
+# A changed value.
+build_release
+edit_json colours.tokens.json nhswales-link-colour "#005eb8"
+refuses "the release has #005eb8" "a changed upstream value" --upstream "$up"
+# A key the release no longer has.
+build_release
+python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d.pop("nhswales-focus-colour"); json.dump(d, open(p,"w"))' \
+    "$up/src/tokens/colours.tokens.json"
+refuses "the release has no value" "a removed key" --upstream "$up"
+# A Sass-only value that changed.
+build_release
+sed -i.bak 's/#0056b3/#005eb8/' "$up/src/components/site/_dashboard.scss"
+refuses "no longer declares \$nhsw-dashboard-nav-active: #0056b3" "a changed component Sass value" --upstream "$up"
+
+echo "check-dhcw-role-mapping.test: ok"
