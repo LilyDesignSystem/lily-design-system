@@ -5,8 +5,13 @@
     import { LocalePicker } from "@lilydesignsystem/svelte-locale-picker";
     import { TextSizePicker } from "@lilydesignsystem/svelte-text-size-picker";
     import { pickerName } from "#lib/picker-names.ts";
+    import { page } from "$app/state";
 
     let { children } = $props();
+
+    // A route that brings its own shell (skip link, header, footer) renders alone, so its skip link is the first Tab
+    // stop and it has one banner and one contentinfo (tasks.md P96-T14). The theme still loads from app.html.
+    const ownShell = $derived(page.route.id === "/app-shell");
 
     // Curated switchable themes (plan P3-T1): NHS England for patients is
     // the default visual reference; the rest demonstrate the runtime-swap
@@ -68,43 +73,47 @@
     };
 </script>
 
-<SkipLink
-    href="#content"
-    label="Skip to main content"
-/>
-
-<div class="site-header">
-    <span>Lily Design System — SvelteKit examples</span>
-    <div class="site-header-pickers">
-        <ThemePicker
-            label={pickerName("theme")}
-            themesUrl="/themes/"
-            {themes}
-            {themeLabels}
-            defaultValue="united-kingdom-national-health-service-england-for-patients"
-            storageKey="lily-theme"
-        />
-        <LocalePicker
-            label={pickerName("locale")}
-            {locales}
-            {localeLabels}
-            defaultValue="en-GB"
-            storageKey="lily-locale"
-        />
-        <TextSizePicker
-            label={pickerName("textSize")}
-            {sizes}
-            {sizeLabels}
-            defaultValue="medium"
-            storageKey="lily-text-size"
-        />
-    </div>
-</div>
-
-<div id="content">
+{#if ownShell}
     {@render children()}
-</div>
+{:else}
+    <SkipLink
+        href="#content"
+        label="Skip to main content"
+    />
 
-<footer class="site-footer">
-    <p>Lily™ and Lily Design System™ are trademarks.</p>
-</footer>
+    <div class="site-header">
+        <span>Lily Design System — SvelteKit examples</span>
+        <div class="site-header-pickers">
+            <ThemePicker
+                label={pickerName("theme")}
+                themesUrl="/themes/"
+                {themes}
+                {themeLabels}
+                defaultValue="united-kingdom-national-health-service-england-for-patients"
+                storageKey="lily-theme"
+            />
+            <LocalePicker
+                label={pickerName("locale")}
+                {locales}
+                {localeLabels}
+                defaultValue="en-GB"
+                storageKey="lily-locale"
+            />
+            <TextSizePicker
+                label={pickerName("textSize")}
+                {sizes}
+                {sizeLabels}
+                defaultValue="medium"
+                storageKey="lily-text-size"
+            />
+        </div>
+    </div>
+
+    <div id="content">
+        {@render children()}
+    </div>
+
+    <footer class="site-footer">
+        <p>Lily™ and Lily Design System™ are trademarks.</p>
+    </footer>
+{/if}

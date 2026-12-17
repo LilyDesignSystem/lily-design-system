@@ -53,5 +53,12 @@
     "decision": "hand-rolled because the More list is an APG disclosure-navigation list in normal flow and degrades to wrapped links without JS",
     "uses": "<nav>; ResizeObserver overflow into a \"More\" disclosure",
     "could_use": "popover=\"auto\" for the More list; anchor positioning"
-  }
+  },
+  "recipes": [
+    {
+      "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
+      "path": "recipes/sidebar/app-shell.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"
+    }
+  ]
 }

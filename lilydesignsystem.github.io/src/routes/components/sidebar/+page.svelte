@@ -96,5 +96,9 @@
       <li><code>children</code>: slot (required) -- content to render inside the sidebar</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;aside&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Sidebar: an app shell with navigation, a drawer and complementary content</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

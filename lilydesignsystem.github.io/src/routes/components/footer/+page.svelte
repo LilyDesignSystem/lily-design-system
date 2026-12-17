@@ -95,5 +95,10 @@
       <li><code>label</code>: string (default: undefined) -- optional accessible name via <code>aria-label</code>, useful when multiple footers exist</li>
       <li><code>children</code>: slot (required) -- footer content</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html">Footer: a sticky footer with notices and a form&#x27;s actions</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Sidebar: an app shell with navigation, a drawer and complementary content</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

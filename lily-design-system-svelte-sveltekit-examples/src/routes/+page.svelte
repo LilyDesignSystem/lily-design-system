@@ -299,6 +299,18 @@
                 "A select for a short team, a combobox for everyone, two people with one name told apart",
         },
         {
+            href: "/page-header-and-sticky-footer",
+            title: "A Page Header and a Sticky Footer",
+            description:
+                "One heading and one tab stop per action at every width; a footer that collapses, scrolls its notices and steps aside on short screens",
+        },
+        {
+            href: "/app-shell",
+            title: "An App Shell",
+            description:
+                "Skip link, header, navigation in a column or a drawer, main, sidebar and footer; the app supplies the saved width and measured bars",
+        },
+        {
             href: "/popups-in-a-modal",
             title: "Popups Inside a Modal",
             description: "A list, menu, note and tooltip opened inside a dialog and a drawer",

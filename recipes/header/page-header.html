@@ -1,0 +1,50 @@
+---
+title: "Header: a page header with actions and a notice"
+components: [header, button]
+tags: [layout, heading, actions, administration]
+---
+
+<!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker's "Layouts for
+     administration screens"): a native heading, a summary, one primary action, the secondary actions and a notice, in
+     that source order. The heading is yours: an h1 for the page, or section-heading (levels 2 to 6) for a part of it.
+     The consumer's CSS arranges the parts with a container query on the header: narrow, they stack and the actions
+     stretch; wider, the actions sit beside the heading and wrap. Never render an action twice (once for narrow, once
+     for wide) or move it with script: each action is one tab stop, and the page has one heading, at every width.
+     Inside main, a header is not the banner landmark. Svelte: the PageHeader composition, /page-header-and-sticky-footer. -->
+<header class="header page-header">
+  <div class="header-layout">
+    <div class="header-text">
+      <h1>Edit the cardiac care roadmap</h1>
+      <p class="header-summary">
+        Owned by the cardiac network team. Last changed on 14 December 2026.
+      </p>
+    </div>
+    <div class="header-actions">
+      <div class="header-primary">
+        <button
+          class="button"
+          type="button"
+        >
+          Publish
+        </button>
+      </div>
+      <div class="header-secondary">
+        <button
+          class="button"
+          type="button"
+        >
+          Preview
+        </button>
+        <button
+          class="button"
+          type="button"
+        >
+          Share
+        </button>
+      </div>
+    </div>
+    <div class="header-notices">
+      <p>Draft: changes are seen only by your team until you publish.</p>
+    </div>
+  </div>
+</header>

@@ -94,14 +94,29 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
     },
     {
+      "title": "Footer: a sticky footer with notices and a form's actions",
+      "path": "recipes/footer/sticky-footer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html"
+    },
+    {
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
     },
     {
+      "title": "Header: a page header with actions and a notice",
+      "path": "recipes/header/page-header.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html"
+    },
+    {
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html"
+    },
+    {
+      "title": "Sidebar: an app shell with navigation, a drawer and complementary content",
+      "path": "recipes/sidebar/app-shell.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html"
     },
     {
       "title": "Tool call: ask before acting",

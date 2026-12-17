@@ -4863,10 +4863,10 @@ only when two applications write the same code.
       that wrap in source order, no empty spacer for one button, plain HTML with the same classes in a list or form.
 - [x] P96-T12 (done 2026-12-17: `recipes/grid/columns-by-container-width.html` and `recipes/splitter/static-and-resizable-split.html`, a real Splitter narrowing the grid in the browser test) Grid, Container and Split recipes: one to three columns by container width (sidebar drag), optional
       equal rows, a maximum column count, a long Welsh heading at the narrowest width.
-- [ ] P96-T13 PageHeader and StickyFooter compositions on Header and Footer: heading, summary, primary and secondary
+- [x] P96-T13 (done 2026-12-17: compositions and `/page-header-and-sticky-footer` in the SvelteKit examples, two recipes) PageHeader and StickyFooter compositions on Header and Footer: heading, summary, primary and secondary
       actions and notices; an empty footer collapses; notices that grow scroll; short screens return to normal flow; the
       last focusable field stays visible (WCAG 2.4.11).
-- [ ] P96-T14 An AppShell example: skip link, Header, navigation landmark, main, collapsible Sidebar, drawer and footer;
+- [x] P96-T14 (done 2026-12-17: `/app-shell`, `recipes/sidebar/app-shell.html`) An AppShell example: skip link, Header, navigation landmark, main, collapsible Sidebar, drawer and footer;
       the app supplies the saved width and measured header and footer heights; focus kept across the desktop-to-drawer
       change.
 - [ ] P96-T15 Expandable rows and long text: a native list with a disclosure button per row and independent row actions;
@@ -4916,3 +4916,6 @@ only when two applications write the same code.
 - [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
       examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.
+- [ ] P96-T33 Follow-ups to P96-T13 and T14: run the new SvelteKit specs in Firefox and WebKit; a section in
+      AGENTS/components.md for the PageHeader, StickyFooter and AppShell compositions; the same pages and tests in the other
+      examples apps (React, Swift and Kotlin first).
