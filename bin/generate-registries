@@ -493,7 +493,11 @@ const htmlEntry = (c, indent) => {
     const slugOfName = Object.fromEntries(components.map((c) => [c.name, c.slug]));
     const imports = (src) =>
       [...src.matchAll(/^\s*(?:import|export)\b[^'"]*?\bfrom\s+["']([^"']+)["']/gm)].map((m) => m[1]);
-    const usesHook = (src) => /\buse[A-Z]\w*\s*\(/.test(src);
+    const usesHook = (src) =>
+      /\buse[A-Z]\w*\s*\(/.test(src) ||
+      // A component that hands the DOM a function of its own (Button's click, which refuses a
+      // disabledFocusable click) is interactive too: a server component cannot pass it.
+      /\bon[A-Z]\w*=\{\s*(?!on[A-Z]|undefined\b)(?:[a-z]\w*\s*\}|\([^)]*\)\s*=>)/.test(src);
     // shadcn add (CLI 4.x) drops the comments that lead a file, which is
     // where each Lily component documents its props, keyboard and ARIA. A
     // comment that follows a statement survives, so the header goes after
