@@ -7250,3 +7250,62 @@
 :where(.record-provenance-view) {
     font-size: max(calc(0.75rem / var(--lily-text-scale, 1)), 0.875em);
 }
+
+/* ============================================================================
+ * Joined buttons — shared verbatim by all themes (tasks.md P96-T66).
+ *
+ * A button-group whose buttons carry aria-pressed is one set of toggle
+ * buttons, drawn as a single joined control: no gap, the inner corners square,
+ * neighbouring borders overlapping, so the outer edge reads as one shape. It is
+ * not a segment-group: each button is its own Tab stop and is pressed or not on
+ * its own (Space, Enter), where a segment-group is one radio group moved
+ * through with the arrow keys. A pressed button takes the primary pair and a
+ * bar inside its lower edge, so the state is not shown by colour alone. Labels may wrap
+ * onto two lines, and the set may wrap onto two rows, at any width: the joins
+ * stay, and the focused button is raised above its neighbours so its focus
+ * ring is never covered. Who is pressed, and whether several may be, stays the
+ * caller's. :where() keeps specificity at zero, so any consumer rule wins.
+ * ========================================================================= */
+
+:where(.button-group:has(> [aria-pressed])) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+    max-inline-size: 100%;
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(*) {
+    position: relative;
+    margin: 0;
+    border-radius: 0;
+    background-color: var(--lily-surface);
+    border: var(--border, 1px) solid var(--lily-border-strong);
+    box-shadow: none;
+    color: var(--lily-text);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(* + *) {
+    margin-inline-start: calc(-1 * var(--border, 1px));
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:first-child) {
+    border-start-start-radius: var(--lily-radius-md);
+    border-end-start-radius: var(--lily-radius-md);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:last-child) {
+    border-start-end-radius: var(--lily-radius-md);
+    border-end-end-radius: var(--lily-radius-md);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where([aria-pressed="true"]) {
+    z-index: 1;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-content);
+    box-shadow: inset 0 -0.1875rem 0 0 var(--color-primary-content);
+}
+
+:where(.button-group:has(> [aria-pressed])) > :where(:focus-visible) {
+    z-index: 2;
+}

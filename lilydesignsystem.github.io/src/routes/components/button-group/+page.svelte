@@ -99,6 +99,7 @@
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html">Button group: joined toggle buttons, beside a segment group</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Tool call: ask before acting</a></li>
     </ul>
 </section>

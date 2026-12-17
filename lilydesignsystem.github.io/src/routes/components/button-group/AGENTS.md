@@ -28,6 +28,15 @@
 - Tab: moves focus across child buttons
 - All other key handling is delegated to the buttons inside the group
 
+## Joined toggle buttons
+
+When every button in the group carries `aria-pressed`, the reference themes draw the group as one joined control
+("Joined buttons" section, tasks.md P96-T66): no gap, square inner corners, one outer edge, and a pressed button in the
+primary pair with a bar inside its lower edge, so the state is not shown by colour alone. Labels may wrap and the set may
+wrap onto rows; the focused button is raised above its neighbours so its ring is never covered. Each button stays its own
+Tab stop, toggled with Space or Enter. For exactly one of a few options moved through with the arrow keys, use
+`segment-group` (a radio group) instead. Recipe: `recipes/button-group/joined-pressed-buttons.html`.
+
 ## Props
 
 - `label`: string (REQUIRED) -- aria-label for the group

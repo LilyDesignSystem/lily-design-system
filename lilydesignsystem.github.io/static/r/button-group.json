@@ -43,6 +43,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/button-group/AGENTS.md",
   "recipes": [
     {
+      "title": "Button group: joined toggle buttons, beside a segment group",
+      "path": "recipes/button-group/joined-pressed-buttons.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html"
+    },
+    {
       "title": "Tool call: ask before acting",
       "path": "recipes/tool-call/permission-request.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html"

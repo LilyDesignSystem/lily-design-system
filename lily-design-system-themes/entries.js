@@ -312,6 +312,7 @@ const SECTIONS = [
     [/^Bilingual/, "typography"],
     [/^Print/, "foundations", true],
     [/^Group fieldsets/, "controls"],
+    [/^Joined buttons/, "controls", true],
     [/^WCAG 2\.2 target-size/, "controls", true],
     [/^Coarse pointer targets/, "controls", true],
     [/^(Brand colour|Link colour)/, "tokens"],

@@ -11,6 +11,9 @@ anything that can change how an existing page lays out. The monorepo's root
   colours, success text, statistic and details summary colours followed the last one imported, whichever scheme
   `data-theme` selected (23 of 25 roles wrong). The "Colour scheme roles" now also match `:root[data-theme="{slug}"]`, so
   the selected scheme wins in either import order; a theme loaded alone is unchanged (P96-T62).
+- **Added (the Roadmaps tracker):** a shared "Joined buttons" section in all 74 themes: a `.button-group` whose buttons
+  carry `aria-pressed` is drawn as one joined control, with the pressed button in the primary pair and a bar inside its
+  lower edge, and the focused button raised so its ring is never covered (P96-T66). Changes how such a group looks.
 - **Added (the Roadmaps tracker):** `combined-sizes.tsv` and a table in the package index: both DHCW schemes' `tokens`
   in one bundle, then one copy of `controls`, `forms` and `record-editor`, with the gzip bytes each step adds and the
   same files fetched one by one (P96-T65).

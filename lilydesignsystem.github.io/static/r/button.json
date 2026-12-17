@@ -89,6 +89,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/unsaved-changes.html"
     },
     {
+      "title": "Button group: joined toggle buttons, beside a segment group",
+      "path": "recipes/button-group/joined-pressed-buttons.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html"
+    },
+    {
       "title": "Card: the whole card as one link",
       "path": "recipes/card/whole-card-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"

@@ -5065,7 +5065,7 @@ only when two applications write the same code.
       bundles both DHCW `tokens` entries together, then one copy of `controls`, `forms` and `record-editor`, and
       publishes the extra gzip bytes at each step; `entry-sizes.tsv` measures each file alone, and a combined build
       merges and compresses shared rules together. Roadmaps' target: its workspace CSS 1,863 bytes smaller.
-- [ ] P96-T66 Joined choices with pressed buttons (Roadmaps component tracker, P1 "Joined choices", 2026-12-17): a
+- [x] P96-T66 (done 2026-12-17: a shared "Joined buttons" section in 74 themes, keyed on `.button-group:has(> [aria-pressed])`, no new attribute; the caller need not report wrapping, since the joins hold when labels and rows wrap; `browser-tests/button-group-joined-themed.browser.ts` in four engines; recipe `recipes/button-group/joined-pressed-buttons.html`) Joined choices with pressed buttons (Roadmaps component tracker, P1 "Joined choices", 2026-12-17): a
       ButtonGroup of `aria-pressed` buttons beside the SegmentGroup radio, with the caller reporting wrapping; the
       themes join the edges and keep selection and focus visible when labels stack; the two keyboard models (Tab
       between toggle buttons, arrows within the radio group) stay distinct.

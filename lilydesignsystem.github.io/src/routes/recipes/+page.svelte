@@ -411,6 +411,94 @@
 &lt;/section&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="button-group-joined-pressed-buttons">
+        <h2 id="button-group-joined-pressed-buttons">Button group: joined toggle buttons, beside a segment group</h2>
+        <p>Uses <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>, <a href="/components/segment-group/">segment-group</a>. Tags: toggle, pressed, segmented, joined, filter, view. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.22.0</code>, <code>@lilydesignsystem/themes@0.15.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ButtonGroup</code>, <code>Button</code>, <code>SegmentGroup</code>, <code>SegmentGroupItem</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Joined buttons</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/button-group-joined-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/button-group-joined-themed.browser.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>the &quot;Joined buttons&quot; theme section is in the themes after 0.15.0</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button group: joined toggle buttons, beside a segment group markup"><code>&lt;!-- Joined choices (tasks.md P96-T66, from the Roadmaps tracker&#x27;s &quot;Joined choices&quot;). Two controls that look alike and
+     behave differently; pick by what the choice is.
+
+     Toggle buttons in a button-group: each button is pressed or not on its own (aria-pressed), each is its own Tab
+     stop, and Space or Enter toggles it. Use it for independent switches, or for a choice of one the caller enforces
+     (pressing one releases the others), where every option should be one Tab away. The themes&#x27; &quot;Joined buttons&quot;
+     section joins a button-group whose buttons carry aria-pressed: no gap, square inner corners, one outer edge, and
+     the pressed button in the primary pair with a bar inside its lower edge, so the state is not colour alone. A long
+     label wraps inside its button and a narrow set wraps onto rows; the focused button is raised so its ring is never
+     covered.
+
+     A segment group: one radio group (role=&quot;radiogroup&quot;, each item role=&quot;radio&quot; with aria-checked), one Tab stop, the
+     arrow keys move the choice. Use it for exactly one of a few options that belong together, such as a view.
+
+     Host provides: the labels in its own words, which buttons are pressed, and the rule (one or several). Emits: the
+     buttons&#x27; clicks. --&gt;
+
+&lt;div
+  class=&quot;button-group&quot;
+  role=&quot;group&quot;
+  aria-label=&quot;Show roadmap items&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;true&quot;
+  &gt;
+    Now
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;false&quot;
+  &gt;
+    Next
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;true&quot;
+  &gt;
+    Later
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div
+  class=&quot;segment-group&quot;
+  role=&quot;radiogroup&quot;
+  aria-label=&quot;View&quot;
+&gt;
+  &lt;button
+    class=&quot;segment-group-item&quot;
+    type=&quot;button&quot;
+    role=&quot;radio&quot;
+    aria-checked=&quot;true&quot;
+    tabindex=&quot;0&quot;
+  &gt;
+    Cards
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;segment-group-item&quot;
+    type=&quot;button&quot;
+    role=&quot;radio&quot;
+    aria-checked=&quot;false&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Table
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="card-whole-card-link">
         <h2 id="card-whole-card-link">Card: the whole card as one link</h2>
         <p>Uses <a href="/components/card/">card</a>, <a href="/components/button/">button</a>. Tags: card, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Source</a>.</p>

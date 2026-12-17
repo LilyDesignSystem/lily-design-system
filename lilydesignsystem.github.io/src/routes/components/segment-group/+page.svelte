@@ -99,5 +99,9 @@
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
       <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html">Button group: joined toggle buttons, beside a segment group</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

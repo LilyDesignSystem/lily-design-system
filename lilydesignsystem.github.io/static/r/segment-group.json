@@ -39,5 +39,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/segment-group/",
   "markdown": "https://lilydesignsystem.com/components/segment-group.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/segment-group/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/segment-group/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Button group: joined toggle buttons, beside a segment group",
+      "path": "recipes/button-group/joined-pressed-buttons.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html"
+    }
+  ]
 }

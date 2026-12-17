@@ -293,6 +293,7 @@ SHARED_SECTIONS = (
     "Navigation hooks",
     "Expander trigger",
     "Clinical value floor",
+    "Joined buttons",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
