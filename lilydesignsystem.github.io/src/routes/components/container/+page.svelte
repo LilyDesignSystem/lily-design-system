@@ -94,5 +94,11 @@
       <li><code>className</code>: string (optional) — extra CSS classes appended to <code>container</code></li>
       <li><code>children</code>: slot — content rendered inside the container</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html">Flex stack: stack, cluster and inset</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html">Grid: columns by container width</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html">Splitter: a static split and a resizable one</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

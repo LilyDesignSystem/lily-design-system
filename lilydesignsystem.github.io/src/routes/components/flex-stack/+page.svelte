@@ -104,6 +104,8 @@
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html">Flex stack: on a list or a form</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html">Flex stack: stack, cluster and inset</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Grid: without a style attribute</a></li>
     </ul>
 </section>

@@ -21,6 +21,9 @@
 - Dragging (tasks.md P85-T9): pressing the main button on the separator focuses it and takes pointer capture; the position is the pointer's place across the separator's parent element, as a percentage, from the inline start (the right in right-to-left) for a vertical separator and from the top for a horizontal one, kept within `min` and `max`. The move, up, cancel and lost-capture listeners are on the separator and exist only while a drag is under way
 - The settled value (`onCommit`, the `commit` event in Vue and Angular, `OnCommit` in Blazor, `splitter-commit` in Web Components and HTML, `lily:commit` in Alpine): once per key press that moves it, and once at the end of a drag that moved it, whether it ends by pointerup, pointercancel or lost capture. Save the layout there, not on every change
 - Spreads `restProps` onto the div for consumer customization
+- Layout: `recipes/splitter/static-and-resizable-split.html` sets a static two-column split beside a resizable one,
+  whose value the app copies to `--split-start` on the layout through the CSSOM; the card grid in its content pane
+  drops columns as the pane is dragged wider (tasks.md P96-T12, tested in `browser-tests/layout-recipes.browser.ts`)
 
 ## ARIA
 

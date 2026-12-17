@@ -35,5 +35,22 @@
   },
   "docs": "https://lilydesignsystem.com/components/container/",
   "markdown": "https://lilydesignsystem.com/components/container.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/container/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/container/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
+      "title": "Grid: columns by container width",
+      "path": "recipes/grid/columns-by-container-width.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html"
+    },
+    {
+      "title": "Splitter: a static split and a resizable one",
+      "path": "recipes/splitter/static-and-resizable-split.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html"
+    }
+  ]
 }

@@ -1,0 +1,61 @@
+---
+title: "Grid: columns by container width"
+components: [grid, container, card]
+tags: [layout, responsive, container-query]
+---
+
+<!-- One column, two from 36rem of the space the grid is given, three from 64rem: a container query, not a viewport
+     one, so a sidebar dragged wider makes the grid narrower and it drops a column while the window stays the same size.
+     The grid's parent is the query container, whatever it is: a Container, a fixed- or fluid-width container, a <main>
+     or a split's pane (recipes/splitter/static-and-resizable-split.html).
+
+     - data-max-columns="2" (or "1") is the column limit: a grid of wide panels never goes to three.
+     - data-equal-rows makes every row as tall as the tallest, once there are two columns; in one column each item keeps
+       its own height.
+     - Every track is minmax(0, 1fr) and long words break (overflow-wrap: break-word), so a long Welsh heading wraps in
+       its card at 320px instead of widening the page (WCAG 1.4.10). lang="cy" names its language, for the screen
+       reader's voice and the theme's writing-system fonts.
+
+     The same rules style the component's <div> and this semantic <ul>, which a screen reader announces with its item
+     count; role="list" keeps WebKit doing so after list-style: none.
+
+     /* Stylesheet */
+     :has(> .grid[data-columns="by-width"]) { container-type: inline-size; }
+     .grid[data-columns="by-width"] { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+     .grid[data-columns="by-width"] > * { min-inline-size: 0; overflow-wrap: break-word; }
+     .grid[data-gap="sm"] { gap: var(--lily-space-sm, 0.5rem); }
+     .grid[data-gap="md"] { gap: var(--lily-space-md, 1rem); }
+     .grid[data-gap="lg"] { gap: var(--lily-space-lg, 1.5rem); }
+     @container (width >= 36rem) {
+       .grid[data-columns="by-width"]:not([data-max-columns="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+       .grid[data-columns="by-width"][data-equal-rows] { grid-auto-rows: 1fr; }
+     }
+     @container (width >= 64rem) {
+       .grid[data-columns="by-width"]:not([data-max-columns="1"], [data-max-columns="2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+     }
+     /* End of stylesheet */
+
+     In Svelte: <Grid inlineStyle={false} columns="by-width" gap="md" data-max-columns="2" data-equal-rows> renders the
+     same attributes on a <div>. -->
+<div class="container">
+  <ul
+    class="grid"
+    data-columns="by-width"
+    data-gap="md"
+    data-equal-rows
+    role="list"
+  >
+    <li class="card">
+      <h3>Online booking</h3>
+      <p>Now: patients book and change appointments online.</p>
+    </li>
+    <li class="card">
+      <h3 lang="cy">Clinig brechu Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</h3>
+      <p lang="cy">Nesaf: apwyntiadau brechu yn y clinig newydd, ar agor bob dydd Iau.</p>
+    </li>
+    <li class="card">
+      <h3>Test results</h3>
+      <p>Later: results shown with what they mean and what happens next.</p>
+    </li>
+  </ul>
+</div>

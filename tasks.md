@@ -4859,9 +4859,9 @@ only when two applications write the same code.
 - [ ] P96-T10 A Record Editor stylesheet with its token dependencies; secondary actions that opt out of full-width
       buttons; `.record-editor-control-row` wrapping (a date with Today, a choice with a swatch and chevron) at 320px and
       200% zoom with Welsh labels; a scrolling body with visible actions at 40rem by 500px.
-- [ ] P96-T11 Stack, Cluster and Inset recipes on FlexStack and Container: named spacing choices from the theme, actions
+- [x] P96-T11 (done 2026-12-17: `recipes/flex-stack/stack-cluster-inset.html` and `on-a-list-or-form.html`, stories, `browser-tests/layout-recipes.browser.ts`) Stack, Cluster and Inset recipes on FlexStack and Container: named spacing choices from the theme, actions
       that wrap in source order, no empty spacer for one button, plain HTML with the same classes in a list or form.
-- [ ] P96-T12 Grid, Container and Split recipes: one to three columns by container width (sidebar drag), optional
+- [x] P96-T12 (done 2026-12-17: `recipes/grid/columns-by-container-width.html` and `recipes/splitter/static-and-resizable-split.html`, a real Splitter narrowing the grid in the browser test) Grid, Container and Split recipes: one to three columns by container width (sidebar drag), optional
       equal rows, a maximum column count, a long Welsh heading at the narrowest width.
 - [ ] P96-T13 PageHeader and StickyFooter compositions on Header and Footer: heading, summary, primary and secondary
       actions and notices; an empty footer collapses; notices that grow scroll; short screens return to normal flow; the

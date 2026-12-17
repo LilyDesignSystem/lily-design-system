@@ -1,0 +1,90 @@
+---
+title: "Flex stack: on a list or a form"
+components: [flex-stack, label, text-input, button]
+tags: [layout, spacing, list, form]
+---
+
+<!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a <form> is the stack of
+     its fields, and a <ul> is the stack of its rows, so the list keeps its items as direct children and a screen reader
+     still announces how many there are (role="list" keeps WebKit doing so after list-style: none). Each row is a cluster
+     whose action wraps under the name at a narrow width.
+
+     It uses the stylesheet of recipes/flex-stack/stack-cluster-inset.html, unchanged: .flex-stack:is(ul, ol) removes
+     the list's bullets and indent, and .flex-stack > * the margins of its children. -->
+<form
+  class="flex-stack"
+  data-direction="column"
+  data-gap="md"
+  action="/members"
+  method="post"
+>
+  <ul
+    class="flex-stack"
+    data-direction="column"
+    data-gap="sm"
+    role="list"
+  >
+    <li
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+    >
+      <span>Siân Hughes, editor</span>
+      <button
+        class="button"
+        type="submit"
+        name="remove"
+        value="sian-hughes"
+      >
+        Remove Siân Hughes
+      </button>
+    </li>
+    <li
+      class="flex-stack"
+      data-direction="row"
+      data-gap="sm"
+    >
+      <span>Rhys Morgan, viewer</span>
+      <button
+        class="button"
+        type="submit"
+        name="remove"
+        value="rhys-morgan"
+      >
+        Remove Rhys Morgan
+      </button>
+    </li>
+  </ul>
+  <div
+    class="flex-stack"
+    data-direction="column"
+    data-gap="xs"
+  >
+    <label
+      class="label"
+      for="member-email"
+      >Add a member by email address</label
+    >
+    <input
+      class="text-input"
+      type="email"
+      id="member-email"
+      name="email"
+      autocomplete="email"
+    />
+  </div>
+  <div
+    class="flex-stack"
+    data-direction="row"
+    data-gap="sm"
+    data-justify="end"
+  >
+    <button
+      class="button"
+      type="submit"
+      name="add"
+    >
+      Add member
+    </button>
+  </div>
+</form>

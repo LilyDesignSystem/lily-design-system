@@ -1,0 +1,99 @@
+---
+title: "Splitter: a static split and a resizable one"
+components: [splitter, grid, container]
+tags: [layout, responsive, container-query, resize]
+---
+
+<!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.
+
+     - A static split (data-columns="split"): one third and two thirds, nothing to drag. Reach for this first.
+     - A resizable split (data-columns="resizable-split"): a Splitter between the panes, which a person drags or moves
+       with the arrow keys, Home and End (the WAI-ARIA window splitter). The app copies its value to --split-start on
+       the layout through the CSSOM, which a strict style-src policy allows, and saves it where it likes:
+
+         layout.addEventListener("splitter-change", (event) =>
+           layout.style.setProperty("--split-start", event.detail.value + "px"));
+
+       In Svelte: <Splitter unitSize={1} min={208} max={480} bind:value={width} />, and an $effect that sets the same
+       property. The pane never takes more than half the layout, whatever the value. Below 40rem the panes stack and the
+       splitter is not shown, so it leaves the tab order too.
+
+     The content pane is itself a query container, so the card grid inside it (recipes/grid/columns-by-container-width.html,
+     whose stylesheet it also uses) drops from three columns to two, then one, as the pane is dragged wider. Its long
+     Welsh heading wraps inside the narrowest card.
+
+     /* Stylesheet */
+     :has(> .grid[data-columns="split"]), :has(> .grid[data-columns="resizable-split"]) { container-type: inline-size; }
+     .grid:is([data-columns="split"], [data-columns="resizable-split"]) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lily-space-md, 1rem); }
+     .grid[data-columns="resizable-split"] > .splitter { display: none; }
+     @container (width >= 40rem) {
+       .grid[data-columns="split"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+       .grid[data-columns="resizable-split"] { grid-template-columns: min(var(--split-start, 16rem), 50%) auto minmax(0, 1fr); gap: 0; }
+       .grid[data-columns="resizable-split"] > .splitter { display: block; inline-size: var(--lily-space-sm, 0.5rem); cursor: col-resize; touch-action: none; }
+     }
+     /* End of stylesheet */ -->
+<div class="container">
+  <div
+    class="grid"
+    data-columns="split"
+    data-gap="md"
+  >
+    <nav aria-label="Roadmap sections">
+      <ul>
+        <li><a href="/roadmaps/now">Now</a></li>
+        <li><a href="/roadmaps/next">Next</a></li>
+        <li><a href="/roadmaps/later">Later</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="static-split-heading">
+      <h2 id="static-split-heading">Now</h2>
+      <p>Work under way this quarter.</p>
+    </section>
+  </div>
+</div>
+<div class="container">
+  <div
+    class="grid"
+    data-columns="resizable-split"
+  >
+    <nav
+      id="resizable-split-nav"
+      aria-label="Roadmap sections, resizable"
+    >
+      <ul>
+        <li><a href="/roadmaps/now">Now</a></li>
+        <li><a href="/roadmaps/next">Next</a></li>
+        <li><a href="/roadmaps/later">Later</a></li>
+      </ul>
+    </nav>
+    <div
+      class="splitter"
+      role="separator"
+      aria-label="Resize the roadmap sections"
+      aria-orientation="vertical"
+      aria-controls="resizable-split-nav"
+      aria-valuenow="256"
+      aria-valuemin="208"
+      aria-valuemax="480"
+      tabindex="0"
+    ></div>
+    <section aria-labelledby="resizable-split-heading">
+      <h2
+        id="resizable-split-heading"
+        lang="cy"
+      >
+        Nawr: gwaith ar y gweill y chwarter hwn
+      </h2>
+      <ul
+        class="grid"
+        data-columns="by-width"
+        data-gap="md"
+        role="list"
+      >
+        <li>Online booking</li>
+        <li>Repeat prescriptions</li>
+        <li>Test results</li>
+      </ul>
+    </section>
+  </div>
+</div>

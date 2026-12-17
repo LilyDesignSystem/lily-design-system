@@ -17,6 +17,10 @@
 - Accepts `className` for additional CSS classes
 - Accepts a `children` slot for arbitrary content
 - Spreads `restProps` onto the `<div>` for consumer customization
+- Inset: a consumer's `data-inset` (such as `"md"`) names the theme spacing step its stylesheet applies on every
+  side; it is also the query container for a grid laid out by container width. Recipes:
+  `recipes/flex-stack/stack-cluster-inset.html` and `recipes/grid/columns-by-container-width.html` (tasks.md P96-T11,
+  P96-T12)
 
 ## ARIA
 

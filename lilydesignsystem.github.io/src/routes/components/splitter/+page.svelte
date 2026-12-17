@@ -108,5 +108,9 @@
       <li><code>onCommit</code>: (value) =&gt; void (optional) -- the settled value, after a moving key press or at the end of a drag (tasks.md P85-T9)</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;div&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html">Splitter: a static split and a resizable one</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
