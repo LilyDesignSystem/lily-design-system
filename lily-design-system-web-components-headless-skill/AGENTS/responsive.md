@@ -25,7 +25,13 @@ Full topic: [spec/responsive/index.md](../spec/responsive/index.md).
 - **Clinical values are never split.** A `<time>`, a `<data>` and the clinical view components keep their words and numbers whole in
   a data cell, and inside a `horizontal-scroller` every data cell does. From 48rem every data cell does too; on a narrower screen a
   plain number in a cell outside a scroller can still break, so put a clinical table in a scroller, and its times in `<time>`.
-- **Text does not shrink below `1rem`** and is never sized in `vw` alone. Fluid values are for spacing, not text.
+- **The author never sets text below `1rem`; a reader may choose smaller for themselves** (tasks.md P96-T40). No author rule,
+  default or density scope puts text under `1rem`, and text is never sized in `vw` alone; fluid values are for spacing, not text.
+  A person who wants extreme density chooses a smaller size through the `text-size-picker` (its steps go down to `tiniest`, 50%,
+  8px on a 16px browser), and that choice is kept per person, never the default. Clinical values (`<time>`, `<data>` and the
+  clinical view components: doses, units, dates, identifiers) have a `0.75rem` (12px) floor whatever size is chosen, set by the
+  themes, because a misread dose or decimal point causes harm. Browser zoom must always enlarge text: no `maximum-scale` or
+  `user-scalable=no` in a viewport `<meta>`, and no `px` font size on the root (`bin/check-text-zoom`).
 - **Text expansion.** Layouts must survive labels 30 percent longer than English (Welsh runs 20 to 30 percent longer); the sweep tests it at 320px.
 - **Touch and hover are queries, not guesses.** Use `(hover: none)` and `(pointer: coarse)`, never a viewport width, to
   decide on target size or hover-only affordances. Every `:hover` rule in the themes sits inside `@media (hover: hover)`, its

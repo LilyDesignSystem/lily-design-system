@@ -61,6 +61,48 @@
     };
 
     /**
+     * The reference themes' text-size scale, largest first (tasks.md P96-T40). `normal` is the browser's own size
+     * (100%); the three steps after `smallest` (75%, 62.5% and 50%) are for people who want extreme density, and
+     * the themes map each slug to a percentage of the browser's size, so browser zoom keeps working.
+     */
+    export const TEXT_SIZE_STEPS: readonly string[] = [
+        "largest",
+        "larger",
+        "large",
+        "normal",
+        "small",
+        "smaller",
+        "smallest",
+        "tiny",
+        "tinier",
+        "tiniest",
+    ];
+
+    /**
+     * Steps a person may choose for themselves but an author may never make the default (tasks.md P96-T40): text
+     * below 1rem is the reader's choice, never the page's. A `defaultValue` among them throws a RangeError, and the
+     * fallback when nothing is chosen skips them. A stored or bound choice of one of them is kept like any other.
+     */
+    export const USER_CHOSEN_SIZES: readonly string[] = ["tiny", "tinier", "tiniest"];
+
+    /**
+     * The size used when the person has chosen none: `defaultValue`, else "medium", else "normal", else the first
+     * size that is not one of {@link USER_CHOSEN_SIZES}, else none (no `data-text-size`, the browser's own size).
+     */
+    export function initialSize(sizes: string[], defaultValue?: string): string {
+        if (defaultValue) {
+            if (USER_CHOSEN_SIZES.includes(defaultValue))
+                throw new RangeError(
+                    `TextSizePicker: defaultValue "${defaultValue}" is a user-chosen size; an author never sets text below 1rem`,
+                );
+            return defaultValue;
+        }
+        if (sizes.includes("medium")) return "medium";
+        if (sizes.includes("normal")) return "normal";
+        return sizes.find((size) => !USER_CHOSEN_SIZES.includes(size)) ?? "";
+    }
+
+    /**
      * Resolve a size slug to its display label: each hyphen-separated word
      * title-cased, so "x-large" renders as "X Large". Mirrors `themeName`
      * in theme-picker and `localeName` in locale-picker.
@@ -95,6 +137,11 @@
 
     // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
     // across server requests while the browser started again at 1 (P86-T1).
+    // An author's default below 1rem is refused when the picker is built, on the server as in the browser.
+    untrack(() => {
+        if (defaultValue) initialSize(sizes, defaultValue);
+    });
+
     const instanceId = $props.id();
     const baseId = `text-size-picker-${instanceId}`;
     const listId = `${baseId}-list`;
@@ -309,9 +356,7 @@
                     // ignore privacy errors
                 }
             }
-            if (!initial) {
-                initial = defaultValue ?? (sizes.includes("medium") ? "medium" : sizes[0]) ?? "";
-            }
+            if (!initial) initial = initialSize(sizes, defaultValue);
             keptValue = initial;
             if (initial && initial !== current) {
                 value = initial;

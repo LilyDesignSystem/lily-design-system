@@ -2,7 +2,7 @@
 // bin/check-label-packs
 //
 // Every label pack in shared/label-packs/<locale>.json must be valid JSON that names its own locale, says whether it is
-// reviewed, has exactly the English pack's keys (none empty), and keeps each string's {placeholders} (none invented or lost).
+// reviewed, has exactly the English pack's keys (none empty; a key in shared/label-pack.ts AWAITING_DRAFTS may be missing), and keeps each string's {placeholders} (none invented or lost).
 // shared/label-pack.test.ts checks the same and builds every label; this needs no test runner, so bin/test runs it.
 //
 // It also checks the packs against the helpers: for Svelte and the five TypeScript ports (React, Vue, Angular, HTML, Web
@@ -40,7 +40,13 @@ const names = (s) =>
     .join(",");
 const isEmpty = (t) => (typeof t === "string" ? t.trim() === "" : Object.values(t).some((f) => typeof f !== "string" || f.trim() === ""));
 
+// Keys English has that the other packs may lack until drafted: shared/label-pack.ts AWAITING_DRAFTS (tasks.md P96-T40).
+const labelPackSource = fs.readFileSync(path.join(__dirname, "..", "shared", "label-pack.ts"), "utf8");
+const awaitingMatch = /export const AWAITING_DRAFTS[^=]*=\s*(\[[^\]]*\])/.exec(labelPackSource);
+const AWAITING_DRAFTS = awaitingMatch ? [...awaitingMatch[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : null;
+
 const errors = [];
+if (!AWAITING_DRAFTS) errors.push("shared/label-pack.ts: no AWAITING_DRAFTS list");
 const packs = {};
 for (const f of files) {
   try {
@@ -64,7 +70,7 @@ else {
     }
     if (!pack.exonyms || !pack.exonyms[locale]) errors.push(`${locale}: "exonyms" must name the language in its own pack language`);
     const mine = leaves(pack);
-    for (const k of base.keys()) if (!mine.has(k)) errors.push(`${locale}: missing ${k}`);
+    for (const k of base.keys()) if (!mine.has(k) && !AWAITING_DRAFTS.includes(k)) errors.push(`${locale}: missing ${k}`);
     for (const [k, t] of mine) {
       if (!base.has(k)) errors.push(`${locale}: unknown key ${k}`);
       else if (isEmpty(t)) errors.push(`${locale}: empty ${k}`);
@@ -79,6 +85,11 @@ else {
       else if (names(t) !== names(base.get(k))) errors.push(`${locale}: ${k} has placeholders {${names(t)}}, English has {${names(base.get(k))}}`);
     }
   }
+}
+// A key awaiting drafts must be one English has, and comes off the list once every pack has it.
+for (const k of AWAITING_DRAFTS ?? []) {
+  if (!english || !leaves(english).has(k)) errors.push(`AWAITING_DRAFTS lists ${k}, which the English pack does not have`);
+  else if (Object.values(packs).every((pack) => leaves(pack).has(k))) errors.push(`AWAITING_DRAFTS lists ${k}, which every pack now has: take it off the list`);
 }
 // ---- the packs against the helpers' labels types ----
 const top = path.join(__dirname, "..");

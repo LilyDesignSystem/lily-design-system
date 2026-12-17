@@ -19,7 +19,7 @@ It does **not** cover: the headless markup rules (see [headless](../headless/ind
 - **Logical properties** so right-to-left needs no second stylesheet.
 - **No `100vw` widths** on `body` or full-width blocks.
 - **Reflow (WCAG 1.4.10) and resize (1.4.4).** No horizontal page scroll at 320 CSS pixels; usable at 400% zoom. Wide content scrolls inside its own labelled, focusable region.
-- **Text stays at or above `1rem`;** fluid values are for spacing only.
+- **The author never sets text below `1rem`; a reader may choose smaller.** Fluid values are for spacing only. Smaller text is a person's own choice through the text-size picker, kept per person and never the default, and clinical values keep a `0.75rem` floor: see [User-chosen small text](#user-chosen-small-text-2026-12-17-tasksmd-p96-t40).
 - **Text expansion.** Layouts must survive labels 30 percent longer than English (Welsh runs 20 to 30 percent longer); the sweep tests it at 320px (`lang="cy"`, no document-level scroll, no clipped label).
 - **Fluid spacing tokens.** `--space-fluid-gutter` (container and main padding) and `--space-fluid-section` (stack and grid gaps) are `clamp()` values with a `1rem` floor that grow with the viewport. They are DTCG 2025.10 `dimension` tokens in `themes/tokens/*.json` whose `$value` is the floor, with the fluid parameters under `$extensions["com.lilydesignsystem"]`, emitted by `bin/generate-theme-tokens`; `bin/check-theme` rule 11 requires every `clamp()` in a theme to start with a `rem` floor. The three practitioner NHS themes keep their dense fixed spacing.
 - **`(hover: none)` and `(pointer: coarse)`** decide touch affordances, not viewport width.
@@ -59,6 +59,7 @@ full-width blocks). Moving the themes to `min-width` queries is not planned: the
 | `container-type` set    | `bin/check-theme` rule 8; the section is pinned across all 65 themes                                                                                                                                                                                                                                                      | none                                 |
 | Fluid values have floor | `bin/check-theme` rule 11; `bin/generate-theme-tokens --check`                                                                                                                                                                                                                                                            | none                                 |
 | No `100vw` on `body`    | none                                                                                                                                                                                                                                                                                                                      | `bin/check-theme` (P15-T1 follow-up) |
+| Text zoom not blocked   | `bin/check-text-zoom`: no `maximum-scale` / `user-scalable=no` viewport, no `px` root font size (P96-T40)                                                                                                                                                                                                                 | none                                 |
 | Headless has no queries | Forbidden-literal list in [AGENTS/theme.md](../../AGENTS/theme.md), reviewed by hand                                                                                                                                                                                                                                      | none                                 |
 
 ## Acceptance criteria
@@ -90,6 +91,35 @@ compact action. Only the `--lily-button-*` variables are set, never a size, so u
 `data-density="touch"` the 44px floor still wins (`bin/check-theme` rule 28). Outside the scope nothing changes, so public
 pages keep the theme's full sizes. A nested `data-density` of another value ends the scope for targets; text it inherits
 keeps the scope's size. Recipe: `recipes/button/staff-density.html`.
+
+## User-chosen small text (2026-12-17, tasks.md P96-T40)
+
+Doctors ask for extreme density, text as small as 8px, so a whole ward list fits on one screen. The maintainer's decision
+(2026-12-17): **the author never sets text below `1rem`; a user may choose a smaller size for themselves.**
+
+- **Author.** No theme rule, page default, density scope (`data-density`, P96-T6 and P96-T34) or component sets body text
+  under `1rem`. The staff scale's `small` (0.875rem, P96-T6) was set before this decision and is left for the theme work to
+  reconcile; nothing new goes below `1rem` by the author's hand.
+- **Reader.** The `text-size-picker` offers ten steps, `largest` to `tiniest` (`TEXT_SIZE_STEPS`). The three after `smallest`
+  are `tiny` (75%), `tinier` (62.5%) and `tiniest` (50%, 8px on a 16px browser). They are `USER_CHOSEN_SIZES`: a person
+  chooses one and it is kept like any other choice (`storageKey`, or the app's cookie), but an author's `defaultValue` among
+  them throws a `RangeError`, and with nothing chosen the picker skips them (`"medium"`, then `"normal"`, then the first other
+  size, else none). Their names come from the consumer: `textSizeLabels(pack)` gives them in English; the other 63 packs await
+  drafts ([label-packs](../label-packs/index.md#text-size-names)).
+- **Clinical values.** `<time>`, `<data>` and the clinical view components (doses, units, dates, identifiers) never render below
+  `0.75rem` (12px at the browser's default), whatever step is chosen, because a misread dose or decimal point causes harm. The
+  themes set this floor (a separate task); a theme must measure it against the browser's size, not against a root the picker
+  has already shrunk: a user-chosen step that scales the root `font-size` also shrinks `rem`, so `max(0.75rem, …)` would fall to
+  6px at `tiniest`. Either apply the user-chosen steps below the root (a `--lily-text-scale` on `body`, leaving `rem` alone) or
+  write the floor in a unit the step does not scale.
+- **Zoom.** Browser zoom must still enlarge everything (WCAG 1.4.4): no `maximum-scale` or `user-scalable=no` in a viewport
+  `<meta>`, and no root `font-size` in `px` (the steps are percentages of the browser's size, `bin/check-theme` rule 13).
+  `bin/check-text-zoom`, in `bin/test`, fails either in any tracked page, template or stylesheet.
+- **Pairs with** `data-density="highest"` (P96-T34): the density level packs the layout; the text step is the person's.
+
+Not yet done: the themes map only the seven steps `smallest` to `largest` (`bin/check-theme` rule 13); `tiny`, `tinier` and
+`tiniest` need a rule in every theme, with the clinical floor, before an app offers them. Until then a chosen user step leaves the
+text at the browser's size.
 
 ## Related topics
 
