@@ -24,7 +24,10 @@
 //   <SearchInput label="Search articles" value={value} onChange={setValue} placeholder="Type to search..." name="q" />
 //
 // Keyboard:
-//   - Escape: clears the search field (browser-native behavior for search inputs)
+//   - Escape: clears text that is there, in every browser (Firefox does not natively), firing `input` (so onChange gets
+//     ""), and stops there so a parent dialog or popup stays open; Escape on an empty field passes through, so a second
+//     Escape closes the dialog (tasks.md P96-T53, as in the Svelte catalog). Not when disabled or read-only, or when the
+//     consumer's onKeyDown prevented it.
 //   - Enter: submits the containing form (standard input behavior)
 //
 // Accessibility:
@@ -59,6 +62,8 @@ export interface SearchInputProps {
     disabled?: boolean;
     /** Callback when value changes. */
     onChange?: (value: string) => void;
+    /** Called first on each key press; preventing the default keeps Escape from clearing. */
+    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     [key: string]: unknown;
 }
 
@@ -69,9 +74,25 @@ export default function SearchInput({
     required = false,
     disabled = false,
     onChange,
+    onKeyDown,
     ...restProps
 }: SearchInputProps) {
     warnMissingName("SearchInput", label, restProps["aria-label"], restProps["aria-labelledby"]);
+
+    function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+        onKeyDown?.(event);
+        const input = event.currentTarget;
+        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing)
+            return;
+        if (input.value === "" || input.disabled || input.readOnly) return;
+        event.preventDefault();
+        event.stopPropagation();
+        // The prototype's setter, not `input.value = ""`: React tracks the value through the element's own setter, and
+        // would see no change and call no onChange.
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
     return (
         <input
             className={`search-input ${className}`}
@@ -79,6 +100,7 @@ export default function SearchInput({
             aria-label={label}
             value={value}
             onChange={(e) => onChange?.(e.target.value)}
+            onKeyDown={handleKeyDown}
             required={required}
             disabled={disabled}
             {...restProps}

@@ -11,6 +11,7 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 - The `open` HTML attribute is set directly on the dialog element (not using `.showModal()`)
 - `tabindex="-1"` is set on the dialog to ensure it can receive focus and keyboard events
 - Escape key handler sets `open` to false and prevents default browser behavior
+- A changed `open` prop is applied in the same render and the dialog is shown before paint (`useLayoutEffect`), so a key press straight after opening, such as Escape, is the dialog's, never the page's behind it (tasks.md P96-T53)
 - The `modal` prop controls whether `aria-modal` is set (defaults to true)
 - When `modal` is false, `aria-modal` is omitted entirely (set to `undefined`)
 - Accepts a `children` ReactNode for dialog content including buttons, forms, or text
@@ -21,6 +22,8 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 - `open`: boolean (default: false) -- whether the dialog is visible; controlled
 - `label`: string (required) -- accessible name for the dialog
 - `modal`: boolean (default: true) -- whether the dialog behaves as a modal
+- `initialFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on opening, instead of the first focusable element
+- `returnFocus`: HTMLElement or `() => HTMLElement` (optional) -- where focus goes on closing, instead of the element that opened it (tasks.md P96-T53)
 - `children`: ReactNode (required) -- dialog body content
 
 ## Usage

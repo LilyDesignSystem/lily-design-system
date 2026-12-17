@@ -19,7 +19,8 @@ This component is commonly used alongside TagGroup to build tag management inter
 - `value`: string (default: `""`) -- current input text; controlled with `value + onChange`
 - `onAdd`: `(value: string) => void | boolean` (optional) -- callback fired when Enter is pressed with a non-empty trimmed value. Return `false` to reject the tag: `onChange("")` is not called, so the field keeps the text (tasks.md P96-T16)
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
-- `...restProps`: unknown -- additional attributes spread onto the `<input>` element
+- `inputAttributes`: `React.InputHTMLAttributes<HTMLInputElement>` (optional) -- more attributes for the inner `<input>` (`id`, `autoComplete`, `maxLength`, `aria-describedby`, `inputMode`); its `value`, `onChange` and `onKeyDown` stay the component's (tasks.md P96-T53)
+- `...restProps`: unknown -- additional attributes spread onto the root `<div>`
 
 ## Usage
 

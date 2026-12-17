@@ -19,6 +19,7 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 - `rows`: number (default: undefined) -- number of visible text rows (browser default if unset)
 - `required`: boolean (default: false) -- whether the text-area-input is required for form submission
 - `disabled`: boolean (default: false) -- whether the text-area-input is disabled
+- `autoResize`: boolean (default: false) -- grow and shrink with the text: CSS `field-sizing: content` where the browser has it, else the height is fitted to the text on each change and when the width changes (`rows` stays the smallest height). Sets `data-auto-resize`. Nothing runs while it is off (tasks.md P96-T53)
 - `...restProps`: unknown -- additional attributes spread onto the text-area-input element
 
 ## Usage

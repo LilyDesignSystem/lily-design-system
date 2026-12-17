@@ -10,9 +10,6 @@
 //   returns focus to the inline field with the title as it was; an addition from the editor (its done callback)
 //   closes the editor and returns focus to the field for a fresh draft.
 // - Every word is the caller's.
-//
-// React difference from the Svelte reference: the React Dialog has no returnFocus, and returns focus to the element
-// that opened it ("More details"); the field takes focus after that, on the next frame.
 
 import { useId, useState, type ReactNode } from "react";
 import Button from "@lily/Button";
@@ -92,10 +89,9 @@ export default function InlineCreateForm({
         focus(fieldId);
     }
 
-    // The field takes focus, not "More details", whether the editor was cancelled or added.
+    // The Dialog returns focus to the field, not to "More details", whether the editor was cancelled or added.
     function closeEditor() {
         setEditorOpen(false);
-        focus(fieldId);
     }
 
     return (
@@ -148,17 +144,14 @@ export default function InlineCreateForm({
                     {cancelLabel}
                 </Button>
             </InlineEditForm>
-            {/* Mounted open, so it is modal at once: the React Dialog copies a changed open prop into its own state an
-                effect later, and an Escape pressed in between would reach the inline form behind it. */}
-            {editorOpen && (
-                <Dialog
-                    open
-                    label={editorLabel}
-                    onChange={(open: boolean) => (open ? setEditorOpen(true) : closeEditor())}
-                >
-                    {editor(title, closeEditor)}
-                </Dialog>
-            )}
+            <Dialog
+                open={editorOpen}
+                label={editorLabel}
+                onChange={setEditorOpen}
+                returnFocus={() => document.getElementById(fieldId)}
+            >
+                {editor(title, closeEditor)}
+            </Dialog>
         </div>
     );
 }

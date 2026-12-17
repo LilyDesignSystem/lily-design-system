@@ -5000,7 +5000,7 @@ only when two applications write the same code.
 - [ ] P96-T52 Identifier digits beyond ASCII (fold into P43-T4): decide whether identifier inputs accept Eastern Arabic,
       Persian and Devanagari digits and store them as ASCII (a mapping, not a correction); it affects the existing Arabic
       script and Indian identifiers too. Consider an Aadhaar Virtual ID option (16 digits, Verhoeff) on `bharat-aadhaar`.
-- [ ] P96-T53 React headless gaps found porting the compositions (P96-T42): Combobox loses the first keystroke (the
+- [x] P96-T53 (done 2026-12-17: Combobox first keystroke, Dialog `open` in the same render with `returnFocus`/`initialFocus`, SearchInput Escape, Expander `trigger`/`actions`/`region`, Field render-function children and `errorPrefix`, TagInputDiv `inputAttributes`, TextAreaInput `autoResize`; the React examples drop their workarounds; ports to the other catalogs and the other React modals' late `open` are P96-T60) React headless gaps found porting the compositions (P96-T42): Combobox loses the first keystroke (the
       open-on-input render resets the controlled value); SearchInput does not clear on Escape; Field has no render-prop ids
       or `errorPrefix`; Expander has no trigger, actions or region props and does not return focus on close; Dialog's
       `open` takes effect one render late (an Escape straight after opening reaches the element behind) and has no
@@ -5031,3 +5031,10 @@ only when two applications write the same code.
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so
       the Roadmaps project would have to copy them. Ask whether Roadmaps copies them, or Lily publishes them as a package
       (for example `@lilydesignsystem/svelte-compositions`), and record the decision here before any release that Roadmaps adopts.
+- [ ] P96-T60 Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
+      render late (only Dialog was fixed); React Field still renders its error with `role="alert"` and an asterisk where Svelte
+      uses static text and `requiredText`/`optionalText`, and lacks `as="fieldset"` and `errorPosition`; check Vue, Solid and
+      Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
+      `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
+      `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
+      `popups-in-a-modal` axe test should wait for animations as the React one now does.

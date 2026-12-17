@@ -14,6 +14,8 @@
 //     Return false to reject it: the field keeps the text, so the person can correct it.
 //   disabled — boolean, default false. Whether the field is disabled.
 //   placeholder, name, required — set on the field.
+//   inputAttributes — React.InputHTMLAttributes, optional. More attributes for the field (id, autoComplete, maxLength,
+//     aria-describedby, inputMode); its value, onChange and onKeyDown stay the component's (tasks.md P96-T53).
 //   children — ReactNode, optional. The tags so far.
 //   ...restProps — additional HTML attributes spread onto the root <div>.
 //
@@ -69,6 +71,11 @@ export interface TagInputDivProps {
     name?: string;
     /** Whether the field is required. */
     required?: boolean;
+    /**
+     * More attributes for the inner `<input>` (id, autoComplete, maxLength, aria-describedby, inputMode). Its value,
+     * onChange and onKeyDown stay the component's (tasks.md P96-T53, as Svelte's inputAttributes).
+     */
+    inputAttributes?: React.InputHTMLAttributes<HTMLInputElement>;
     /** The tags so far. */
     children?: React.ReactNode;
     [key: string]: unknown;
@@ -84,6 +91,7 @@ export default function TagInputDiv({
     placeholder,
     name,
     required = false,
+    inputAttributes,
     children,
     ...restProps
 }: TagInputDivProps) {
@@ -106,14 +114,15 @@ export default function TagInputDiv({
             <input
                 className="tag-input-div-field"
                 type="text"
-                aria-label={label}
-                value={value}
-                onChange={(e) => onChange?.(e.target.value)}
-                onKeyDown={handleKeyDown}
+                aria-label={label || undefined}
                 disabled={disabled}
                 placeholder={placeholder}
                 name={name}
                 required={required}
+                {...inputAttributes}
+                value={value}
+                onChange={(e) => onChange?.(e.target.value)}
+                onKeyDown={handleKeyDown}
             />
         </div>
     );

@@ -14,11 +14,8 @@
 //   keeps it too.
 // - ref.focusRow(id) puts focus in a line's field, for the caller's Undo.
 // - Every word is the caller's.
-//
-// React difference from the Svelte reference: the React TextAreaInput has no autoResize, so each line grows here:
-// CSS field-sizing where the browser has it, else its scroll height.
 
-import { useId, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
+import { useId, useImperativeHandle, useRef, useState, type Ref } from "react";
 import Button from "@lily/Button";
 import TextAreaInput from "@lily/TextAreaInput";
 
@@ -48,46 +45,6 @@ function toTree(rows: OutlineRow[]): Node[] {
         stack.push(node);
     });
     return top;
-}
-
-// A line that grows with its text.
-function Line({
-    id,
-    label,
-    text,
-    onText,
-}: {
-    id: string;
-    label: string;
-    text: string;
-    onText: (text: string) => void;
-}) {
-    const field = useRef<HTMLTextAreaElement | null>(null);
-    useLayoutEffect(() => {
-        const node = field.current;
-        if (!node) return;
-        if (typeof CSS !== "undefined" && CSS.supports("field-sizing", "content")) {
-            node.style.setProperty("field-sizing", "content");
-            return;
-        }
-        node.style.height = "auto";
-        const style = getComputedStyle(node);
-        const borders =
-            style.boxSizing === "border-box"
-                ? parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
-                : 0;
-        node.style.height = `${node.scrollHeight + borders}px`;
-    }, [text]);
-    return (
-        <TextAreaInput
-            ref={field}
-            id={id}
-            label={label}
-            value={text}
-            rows={1}
-            onChange={onText}
-        />
-    );
 }
 
 export default function OutlineEditor({
@@ -165,11 +122,14 @@ export default function OutlineEditor({
                     data-depth={row.depth}
                 >
                     <label htmlFor={fieldId(row.id)}>{rowLabel(row, index)}</label>
-                    <Line
+                    {/* autoResize: a line grows with its text. */}
+                    <TextAreaInput
                         id={fieldId(row.id)}
                         label={rowLabel(row, index)}
-                        text={row.text}
-                        onText={(text) => onRequest({ action: "text", id: row.id, text })}
+                        value={row.text}
+                        rows={1}
+                        autoResize
+                        onChange={(text: string) => onRequest({ action: "text", id: row.id, text })}
                     />
                     <div className="outline-editor-actions">
                         {ACTIONS.map((action) => {

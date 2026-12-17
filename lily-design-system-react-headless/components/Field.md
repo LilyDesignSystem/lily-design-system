@@ -21,7 +21,8 @@ The component auto-generates IDs for linking the label to its input and for asso
 - `error`: string (default: undefined) -- error message displayed below the input
 - `required`: boolean (default: false) -- whether the field is required, adds a visual asterisk
 - `inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted
-- `children`: ReactNode (required) -- form control (input, select, text-area-input, etc.). Give it the field's id (`inputId`); Field puts the description and error ids in its `aria-describedby`, before any of yours, and `aria-invalid="true"` while an error is shown, in the browser (tasks.md P96-T46)
+- `errorPrefix`: string (optional) -- words read before the error ("Error:", "Gwall:"), in a `field-error-prefix` span inside the `field-error` paragraph, for the consumer's CSS to hide visually (tasks.md P96-T53)
+- `children`: ReactNode or `(f: { id, describedBy, invalid }) => ReactNode` (required) -- as a function it receives the id the label points at, the description and error ids shown (or undefined) and whether there is an error, as Svelte's children snippet does (tasks.md P96-T53); the form control (input, select, text-area-input, etc.). Give it the field's id (`inputId`); Field puts the description and error ids in its `aria-describedby`, before any of yours, and `aria-invalid="true"` while an error is shown, in the browser (tasks.md P96-T46)
 
 ## Usage
 

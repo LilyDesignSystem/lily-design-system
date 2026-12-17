@@ -7,12 +7,12 @@
 //   a change to the visible ones and a cleared search.
 // - An empty collection (emptyText) is not "no matches" (noMatchesText).
 // - Every count is handed to the caller's status function, so the words and plural rules are the caller's.
-// - Clearing (the clear button, or Escape in the field) leaves focus in the search field. Escape is handled here, as
-//   the Svelte SearchInput does, because Firefox does not clear a search field on Escape natively.
+// - Clearing (the clear button, or Escape in the field, which SearchInput clears in every browser) leaves focus in the
+//   search field.
 // - A short list (fewer items than searchFrom) has no search at all.
 // - With a name, the hidden ticked ids still go with the form, as hidden inputs.
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useState } from "react";
 import Fieldset from "@lily/Fieldset";
 import SearchInput from "@lily/SearchInput";
 import CheckList from "@lily/CheckList";
@@ -114,15 +114,6 @@ export default function SearchableChecklist({
         document.getElementById(searchId)?.focus();
     }
 
-    function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-        if (event.key !== "Escape" || event.defaultPrevented || event.nativeEvent.isComposing)
-            return;
-        if (event.currentTarget.value === "") return;
-        event.preventDefault();
-        event.stopPropagation();
-        setQuery("");
-    }
-
     return (
         <Fieldset
             legend={legend}
@@ -139,7 +130,6 @@ export default function SearchableChecklist({
                         label={searchLabel}
                         value={query}
                         onChange={setQuery}
-                        onKeyDown={onSearchKeyDown}
                         aria-controls={listId}
                         autoComplete="off"
                         data-lily-own-clear=""

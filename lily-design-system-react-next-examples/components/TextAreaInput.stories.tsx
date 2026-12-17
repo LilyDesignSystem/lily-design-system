@@ -11,3 +11,8 @@ export default meta;
 type Story = StoryObj<typeof TextAreaInput>;
 
 export const Default: Story = {};
+
+// Grows and shrinks with the text, from one row (tasks.md P96-T53).
+export const AutoResize: Story = {
+    args: { label: "Details", rows: 1, autoResize: true },
+};
