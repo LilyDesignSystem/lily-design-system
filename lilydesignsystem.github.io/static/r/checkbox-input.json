@@ -47,6 +47,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/checkbox-input/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: seven density levels and two target sizes",
+      "path": "recipes/button/density-levels.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html"
+    },
+    {
       "title": "Check list: searchable, with ticks a search cannot lose",
       "path": "recipes/check-list/searchable-checklist.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html"
@@ -57,7 +62,7 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"
     },
     {
-      "title": "Checkbox input: standard, compact and comfortable sizes",
+      "title": "Checkbox input: standard, dense and roomy sizes",
       "path": "recipes/checkbox-input/sizes.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"
     },

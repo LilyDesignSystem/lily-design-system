@@ -4224,6 +4224,18 @@
  * fail the 24px floor under typographic sizing alone, so the link-shaped
  * hooks become inline-block with a minimum box. :where() keeps specificity
  * at zero, so any consumer rule still wins. Shared verbatim by all themes.
+ *
+ * data-target-size="minimum" on <html> or on any element (tasks.md P96-T34)
+ * asks for the same 24x24 floor on every interactive hook inside it, buttons,
+ * tabs, options, menu items, checkboxes and radios included. So does
+ * data-density="highest", the densest level, which never goes below it. This
+ * floor never lowers a larger one: a coarse pointer's 44px, an "enhanced"
+ * target size or a roomier density still wins, and neither does it lower a
+ * theme's own minimum (a 40px button stays 40px): it is written without
+ * @scope, whose nearer root would beat them, and in a layer nested in lily,
+ * target-floor, which the theme's own rules in the lily layer beat. A
+ * checkbox or radio, whose theme rule resets its minimum to 0, gets the floor
+ * outside the layer.
  * ========================================================================= */
 
 :where(.action-link,
@@ -4245,6 +4257,38 @@
     min-block-size: 24px;
 }
 
+@layer lily {
+    @layer target-floor {
+        :where(button,
+               [role="button"],
+               [role="tab"],
+               [role="option"],
+               [role="menuitem"],
+               [class*="-picker-button"],
+               summary,
+               input:not([type="hidden"]),
+               select,
+               textarea,
+               .action-link,
+               .back-link,
+               .breadcrumb-list-item > a,
+               .pagination-list-item > a,
+               .contents-list-item > a,
+               .section-list-item > a):where([data-target-size="minimum"],
+               [data-target-size="minimum"] *,
+               [data-density="highest"],
+               [data-density="highest"] *) {
+            min-inline-size: 24px;
+            min-block-size: 24px;
+        }
+    }
+}
+
+:where(input[type="checkbox"], input[type="radio"]):where([data-target-size="minimum"] *, [data-density="highest"] *) {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+}
+
 /* ============================================================================
  * Coarse pointer targets — WCAG 2.2 2.5.5 (AAA), shared verbatim by all themes.
  *
@@ -4255,15 +4299,68 @@
  * query is the capability, never a viewport width. :where() keeps specificity
  * at zero, so any consumer rule still wins.
  *
- * A page can force the same sizes (tasks.md P76-T2): data-density="touch" on
- * <html> or on any element gives everything inside it 44x44 targets, for a
+ * Every data-density keeps this floor but one (tasks.md P96-T34).
+ * data-density="highest" is an adopter's opt-in for staff tools used with a
+ * stylus or a mouse, where a pen tablet still reports a coarse pointer: inside
+ * it the 44px floor is lifted and targets keep their dense sizes, never below
+ * the 24px of WCAG 2.5.8 (AA). Such a region gives up AAA 2.5.5, so it is not
+ * for public pages. Any other data-density inside it brings the floor back.
+ *
+ * A page can force the same 44x44 targets whatever the pointer:
+ * data-target-size="enhanced" (WCAG 2.5.5) on <html> or on any element, for a
  * laptop with a touch screen or a person who wants larger targets. The nearest
- * data-density wins: a "compact" (or any other value) inside a "touch" region
- * ends it there, which @scope's lower boundary expresses. "compact" never takes
- * a target below 44x44 under a coarse pointer: the query above still applies.
+ * data-target-size wins: "minimum" inside an "enhanced" region ends it there,
+ * which @scope's lower boundary expresses. Target size is apart from density,
+ * so a dense region can keep its type scale with enhanced targets.
+ * data-density="touch" is the deprecated alias of data-target-size="enhanced"
+ * until 1.0; as a data-density value it ends at the nearest other data-density.
  * ========================================================================= */
 
 @media (pointer: coarse) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a):where(:not([data-density="highest"], [data-density="highest"] *)) {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+    }
+
+    @scope ([data-density="highest"] [data-density]:not([data-density="highest"])) to ([data-density="highest"]) {
+        :where(button,
+               [role="button"],
+               [role="tab"],
+               [role="option"],
+               [role="menuitem"],
+               [class*="-picker-button"],
+               summary,
+               input:not([type="hidden"]),
+               select,
+               textarea,
+               .action-link,
+               .back-link,
+               .breadcrumb-list-item > a,
+               .pagination-list-item > a,
+               .contents-list-item > a,
+               .section-list-item > a) {
+            min-inline-size: 44px;
+            min-block-size: 44px;
+        }
+    }
+}
+
+@scope ([data-target-size="enhanced"]) to ([data-target-size]:not([data-target-size="enhanced"])) {
     :where(button,
            [role="button"],
            [role="tab"],
@@ -6357,7 +6454,7 @@
 }
 
 /* ============================================================================
- * Checkbox sizes — shared verbatim by all themes (tasks.md P96-T9).
+ * Checkbox sizes — shared verbatim by all themes (tasks.md P96-T9, P96-T34).
  *
  * A checkbox is the browser's own control (appearance: auto), so its tick is
  * always drawn: in every theme, disabled and checked together, and under forced
@@ -6365,20 +6462,24 @@
  * above removes native chrome from every *-input hook, which left a checked
  * checkbox looking exactly like an unchecked one. accent-color still tints it.
  *
- * Three sizes. The theme's own box (1.125rem in most themes) is the standard,
- * for a checkbox whose label is part of its target. data-density on any element
- * picks another size for everything inside it, and the nearest data-density
- * wins, as for "touch" above:
+ * The theme's own box (1.125rem in most themes) is the standard, for a checkbox
+ * whose label is part of its target. data-density on any element picks another
+ * size for everything inside it, and the nearest data-density wins:
  *
- *   data-density="compact"      1.5rem (24px): a dense row, such as a table of
- *                               people, where the box is the whole target and
- *                               so meets WCAG 2.5.8's 24px alone
- *   data-density="comfortable"  2.5rem (40px): a form choice, the box itself a
- *                               large target (the NHS and GOV.UK size)
+ *   data-density="high"    1.5rem (24px, and never less at a small root
+ *                          size): a dense row, such as a table of people,
+ *                          where the box is the whole target and so meets
+ *                          WCAG 2.5.8's 24px alone; also inside
+ *                          data-density="higher", "highest" and the deprecated
+ *                          "compact"
+ *   data-density="low"     2.5rem (40px): a form choice, the box itself a
+ *                          large target (the NHS and GOV.UK size)
+ *   data-density="lower"   and data-density="lowest" make every target at
+ *                          least 48px and 56px, the box included (below)
  *
- * Under a coarse pointer, or inside data-density="touch", the 44px floor above
- * still applies. The focus ring is the themes' ring (Highlight under forced
- * colours). :where() keeps specificity at zero, so any consumer rule wins.
+ * Under a coarse pointer, or inside data-target-size="enhanced", the 44px floor
+ * above still applies. The focus ring is the themes' ring (Highlight under
+ * forced colours). :where() keeps specificity at zero, so any consumer rule wins.
  * ========================================================================= */
 
 :where(.checkbox-input, .radio-input) {
@@ -6389,14 +6490,14 @@
     cursor: not-allowed;
 }
 
-@scope ([data-density="compact"]) to ([data-density]:not([data-density="compact"])) {
+@scope ([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"]) to ([data-density]:not([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"])) {
     :where(.checkbox-input) {
-        inline-size: 1.5rem;
-        block-size: 1.5rem;
+        inline-size: max(24px, 1.5rem);
+        block-size: max(24px, 1.5rem);
     }
 }
 
-@scope ([data-density="comfortable"]) to ([data-density]:not([data-density="comfortable"])) {
+@scope ([data-density="low"]) to ([data-density]:not([data-density="low"])) {
     :where(.checkbox-input) {
         inline-size: 2.5rem;
         block-size: 2.5rem;
@@ -6404,14 +6505,27 @@
 }
 
 /* ============================================================================
- * Staff density — shared verbatim by all themes (tasks.md P96-T6).
+ * Staff density — shared verbatim by all themes (tasks.md P96-T6, P96-T34).
  *
  * Staff applications edit several fields on one page, so they opt into a denser
- * type scale and smaller actions: data-density="compact" on <html>, on an editor
- * or on any region. Public pages carry no data-density and keep every size the
- * theme gives them. The scale is DHCW's mobile scale at every width (the Roadmaps
- * ADR-010), as relative sizes with paired, unitless line heights, so it follows
- * the viewer's text size (rem) and a Welsh line that wraps keeps its leading:
+ * type scale and smaller actions with data-density on <html>, on an editor or on
+ * any region. Public pages carry no data-density and keep every size the theme
+ * gives them. Three levels share the type scale and differ in their actions;
+ * read each with the attribute, densest first:
+ *
+ *   data-density="highest"  actions 1.75rem (28px), compact 1.5rem (24px), each
+ *                           never below 24px at a small root size; for a
+ *                           stylus or a mouse, and the one level exempt from
+ *                           the coarse-pointer 44px floor
+ *   data-density="higher"   actions 2rem (32px), compact 1.75rem (28px)
+ *   data-density="high"     actions 2.5rem (40px), compact 2rem (32px): the
+ *                           staff editor. data-density="compact" is its
+ *                           deprecated alias until 1.0.
+ *
+ * The scale is DHCW's mobile scale at every width (the Roadmaps ADR-010), as
+ * relative sizes with paired, unitless line heights, so it follows the viewer's
+ * text size (rem) and a Welsh line that wraps keeps its leading. Text never goes
+ * below 1rem, so the three levels share it:
  *
  *   body             1rem on 1.5       (16 on 24)
  *   largest heading  2rem on 1.1875    (32 on 38), given to h1
@@ -6423,14 +6537,15 @@
  * font-size: var(--lily-staff-font-size-heading) and
  * line-height: var(--lily-staff-line-height-heading).
  *
- * Actions: a standard button in the scope is 2.5rem (40px); a button that itself
- * carries data-density="compact" is a compact action, 2rem (32px), so the two
- * can sit side by side in a header or a bar of pending changes. Only the
- * button's own variables (--lily-button-*, rule 27) are set, never its size, so
- * under a coarse pointer, or inside data-density="touch", the 44px floor of the
- * "Coarse pointer targets" section still applies. A data-density of any other
- * value inside the scope ends it there, as for the other densities; text it
- * inherits stays the scope's size.
+ * Actions: a button that itself carries one of these values is a compact action,
+ * so a compact one can sit beside a standard one in a header or a bar of pending
+ * changes. Only the button's own variables (--lily-button-*, rule 27) are set,
+ * never its size, so under a coarse pointer, or inside
+ * data-target-size="enhanced", the 44px floor of the coarse-pointer section
+ * still applies (except inside "highest"). A theme may tune the sizes through
+ * the --lily-staff-* variables below; bin/check-theme keeps "highest" at 24px or
+ * more. A data-density of another value inside the scope ends it there; on
+ * <html> the scale leaves the root font size to the Text Sizes picker.
  * ========================================================================= */
 
 :where(:root) {
@@ -6442,13 +6557,44 @@
     --lily-staff-line-height-small: calc(20 / 14);
     --lily-staff-action-block-size: 2.5rem;
     --lily-staff-compact-action-block-size: 2rem;
+    --lily-staff-higher-action-block-size: 2rem;
+    --lily-staff-higher-compact-action-block-size: 1.75rem;
+    --lily-staff-highest-action-block-size: max(24px, 1.75rem);
+    --lily-staff-highest-compact-action-block-size: max(24px, 1.5rem);
 }
 
-@scope ([data-density="compact"]) to ([data-density]:not([data-density="compact"])) {
+:where([data-density="high"], [data-density="compact"]) {
+    --lily-staff-level-action: var(--lily-staff-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-compact-action-block-size);
+    --lily-staff-level-padding-block: 0.375rem;
+    --lily-staff-level-compact-padding-block: 0.125rem;
+    --lily-staff-level-action-line-height: 1.5;
+}
+
+:where([data-density="higher"]) {
+    --lily-staff-level-action: var(--lily-staff-higher-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-higher-compact-action-block-size);
+    --lily-staff-level-padding-block: 0.125rem;
+    --lily-staff-level-compact-padding-block: 0;
+    --lily-staff-level-action-line-height: 1.25;
+}
+
+:where([data-density="highest"]) {
+    --lily-staff-level-action: var(--lily-staff-highest-action-block-size);
+    --lily-staff-level-compact-action: var(--lily-staff-highest-compact-action-block-size);
+    --lily-staff-level-padding-block: 0;
+    --lily-staff-level-compact-padding-block: 0;
+    --lily-staff-level-action-line-height: 1.25;
+}
+
+@scope ([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"]) to ([data-density]:not([data-density="highest"], [data-density="higher"], [data-density="high"], [data-density="compact"])) {
     :where(:scope:not(button, .button)) {
-        --lily-button-min-height: var(--lily-staff-action-block-size);
-        --lily-button-padding-block: 0.375rem;
+        --lily-button-min-height: var(--lily-staff-level-action);
+        --lily-button-padding-block: var(--lily-staff-level-padding-block);
         --lily-button-font-size: var(--lily-staff-font-size-body);
+    }
+
+    :where(:scope:not(button, .button, :root), :root:scope > body) {
         font-size: var(--lily-staff-font-size-body);
         line-height: var(--lily-staff-line-height-body);
     }
@@ -6468,12 +6614,165 @@
         line-height: var(--lily-staff-line-height-small);
     }
 
-    :where([data-density="compact"]:is(button, .button)) {
-        --lily-button-min-height: var(--lily-staff-compact-action-block-size);
-        --lily-button-padding-block: 0.125rem;
-        --lily-button-padding-inline: 0.75rem;
-        line-height: 1.5;
+    :where(button, .button) {
+        line-height: var(--lily-staff-level-action-line-height);
     }
+
+    :where([data-density]:is(button, .button)) {
+        --lily-button-min-height: var(--lily-staff-level-compact-action);
+        --lily-button-padding-block: var(--lily-staff-level-compact-padding-block);
+        --lily-button-padding-inline: 0.75rem;
+    }
+}
+
+/* ============================================================================
+ * Normal and roomier densities — shared verbatim by all themes (tasks.md P96-T34).
+ *
+ * data-density takes seven values; read each with the attribute, densest first:
+ * data-density="highest", "higher" and "high" (the staff section above),
+ * data-density="normal" (the theme's own sizes), and the roomier three here.
+ * Each step differs from its neighbours in size or spacing, and the nearest
+ * data-density wins, through @scope's lower boundary:
+ *
+ *   data-density="normal"  the theme's own sizes: on <html> it changes nothing,
+ *                          and inside a denser or roomier region it brings the
+ *                          theme's actions, text and spacing back (the body's
+ *                          text size, which --lily-body-font-size keeps as a
+ *                          length)
+ *   data-density="low"     every target at least 44px (2.75rem), a 40px
+ *                          checkbox whose label is part of its target: roomy
+ *                          form choices
+ *   data-density="lower"   every target at least 48px (3rem), the box included
+ *   data-density="lowest"  an accessibility level for people with hand
+ *                          mobility, eye or cognitive disorders: every target
+ *                          at least 56px (3.5rem), at least 1rem between
+ *                          adjacent targets, and WCAG 1.4.12 text spacing
+ *                          (line height at least 1.5, paragraph spacing twice
+ *                          the font size, letter spacing 0.12em, word spacing
+ *                          0.16em). Text size is unchanged: the Text Sizes
+ *                          picker composes with it, and every rem size grows
+ *                          with it.
+ *
+ * Each size is max(px, rem), so it is never below its pixel floor at a small
+ * root size and grows with a larger one. A theme may tune the --lily-density-*
+ * variables below; bin/check-theme keeps "low" at 44px or more, "lower" at 48px,
+ * "lowest" at 56px and its gap at 1rem. Under a coarse pointer every one of
+ * them keeps the 44px floor.
+ * ========================================================================= */
+
+:where(:root) {
+    --lily-density-low-target-size: max(44px, 2.75rem);
+    --lily-density-lower-target-size: max(48px, 3rem);
+    --lily-density-lowest-target-size: max(56px, 3.5rem);
+    --lily-density-lowest-gap: 1rem;
+}
+
+@property --lily-body-font-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:where(body) {
+    --lily-body-font-size: 1em;
+}
+
+:where([data-density="normal"]) {
+    --lily-button-min-height: initial;
+    --lily-button-padding-block: initial;
+    --lily-button-padding-inline: initial;
+    --lily-button-font-size: initial;
+}
+
+:where([data-density="normal"]:not(:root)) {
+    font-size: var(--lily-body-font-size);
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+@scope ([data-density="low"]) to ([data-density]:not([data-density="low"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"], [type="checkbox"], [type="radio"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-low-target-size);
+        min-block-size: var(--lily-density-low-target-size);
+    }
+}
+
+@scope ([data-density="lower"]) to ([data-density]:not([data-density="lower"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-lower-target-size);
+        min-block-size: var(--lily-density-lower-target-size);
+    }
+}
+
+@scope ([data-density="lowest"]) to ([data-density]:not([data-density="lowest"])) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: var(--lily-density-lowest-target-size);
+        min-block-size: var(--lily-density-lowest-target-size);
+        margin-block: var(--lily-density-lowest-gap);
+        margin-inline-end: var(--lily-density-lowest-gap);
+        max-inline-size: calc(100% - var(--lily-density-lowest-gap));
+    }
+
+    :where(:scope, *) {
+        line-height: max(1.5, var(--lily-line-height-body));
+        letter-spacing: 0.12em;
+        word-spacing: 0.16em;
+    }
+
+    :where(p) {
+        margin-block-end: 2em;
+    }
+}
+
+:where([data-density="lowest"] [data-density]:not([data-density="lowest"])) {
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: var(--lily-line-height-body);
 }
 
 /* ============================================================================

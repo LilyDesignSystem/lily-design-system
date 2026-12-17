@@ -7,7 +7,8 @@
 //
 // Checkbox: the shared "Checkbox sizes" section draws the browser's own checkbox, so a checked one looks different
 // from an unchecked one (the inputs baseline once removed its chrome, tick included), also disabled and under forced
-// colours, and data-density picks a 24px compact or a 40px comfortable box.
+// colours, and data-density picks a 24px box (data-density="high") or a 40px one (data-density="low"; P96-T34 renamed
+// "compact" and "comfortable").
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
 import { createRawSnippet, flushSync, mount, unmount } from "svelte";
 import { cdp, page, server, userEvent } from "vitest/browser";
@@ -227,31 +228,38 @@ describe("checkbox sizes", () => {
         expect(getComputedStyle(document.querySelector("input")!).appearance).toBe("auto");
     });
 
-    test.each(names)("%s: data-density picks a 24px compact and a 40px comfortable box", (path) => {
-        theme(path);
-        const size = checkboxes(
-            '<input class="checkbox-input" type="checkbox" id="standard" aria-label="Safonol">' +
-                '<div data-density="compact"><input class="checkbox-input" type="checkbox" id="compact" aria-label="Cryno"></div>' +
-                '<div data-density="comfortable"><input class="checkbox-input" type="checkbox" id="comfortable" aria-label="Cyfforddus">' +
-                '<div data-density="compact"><input class="checkbox-input" type="checkbox" id="nested" aria-label="Cryno"></div></div>',
-        );
-        // 1.5rem and 2.5rem: 24px and 40px at the browser's default size (a practitioner theme's root is smaller).
-        // Under a coarse pointer the 44px floor wins; the test machine's pointer is fine.
-        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        expect(size("compact").width).toBeCloseTo(1.5 * rem, 0);
-        expect(size("compact").height).toBeCloseTo(1.5 * rem, 0);
-        expect(size("comfortable").width).toBeCloseTo(2.5 * rem, 0);
-        expect(size("comfortable").height).toBeCloseTo(2.5 * rem, 0);
-        expect(size("nested").width, "the nearest data-density wins").toBeCloseTo(1.5 * rem, 0);
-        expect(size("standard").width, "the theme's own size outside a scope").toBeLessThan(
-            1.5 * rem,
-        );
-    });
+    test.each(names)(
+        '%s: data-density="high" picks a 24px box and data-density="low" a 40px one',
+        (path) => {
+            theme(path);
+            const size = checkboxes(
+                '<input class="checkbox-input" type="checkbox" id="standard" aria-label="Safonol">' +
+                    '<div data-density="high"><input class="checkbox-input" type="checkbox" id="compact" aria-label="Cryno"></div>' +
+                    '<div data-density="low"><input class="checkbox-input" type="checkbox" id="comfortable" aria-label="Cyfforddus">' +
+                    '<div data-density="high"><input class="checkbox-input" type="checkbox" id="nested" aria-label="Cryno"></div></div>',
+            );
+            // 1.5rem and 2.5rem: 24px and 40px at the browser's default size (a practitioner theme's root is smaller).
+            // Under a coarse pointer the 44px floor wins; the test machine's pointer is fine.
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            // Never below 24px (WCAG 2.5.8), also at a practitioner theme's smaller root.
+            expect(size("compact").width).toBeCloseTo(Math.max(24, 1.5 * rem), 0);
+            expect(size("compact").height).toBeCloseTo(Math.max(24, 1.5 * rem), 0);
+            expect(size("comfortable").width).toBeCloseTo(2.5 * rem, 0);
+            expect(size("comfortable").height).toBeCloseTo(2.5 * rem, 0);
+            expect(size("nested").width, "the nearest data-density wins").toBeCloseTo(
+                Math.max(24, 1.5 * rem),
+                0,
+            );
+            expect(size("standard").width, "the theme's own size outside a scope").toBeLessThan(
+                Math.max(24, 1.5 * rem),
+            );
+        },
+    );
 
     // A checked box and an unchecked one, drawn: they must differ, also when both are disabled.
     async function drawnDifferently(): Promise<[boolean, boolean]> {
         document.body.innerHTML =
-            '<div data-density="comfortable" style="display: flex; gap: 8px; padding: 8px">' +
+            '<div data-density="low" style="display: flex; gap: 8px; padding: 8px">' +
             '<input class="checkbox-input" type="checkbox" id="on" aria-label="Ymlaen" checked>' +
             '<input class="checkbox-input" type="checkbox" id="off" aria-label="I ffwrdd">' +
             '<input class="checkbox-input" type="checkbox" id="on-disabled" aria-label="Ymlaen" checked disabled>' +

@@ -1,8 +1,9 @@
 import { test, expect, devices, type Page } from "@playwright/test";
 
-// tasks.md P76-T2: data-density="touch" on <html> or any element gives the 44 by 44 targets of the themes' "Coarse pointer
-// targets" section to everything inside it, the nearest data-density winning, and "compact" never goes below 44 under a
-// coarse pointer.
+// tasks.md P76-T2, P96-T34: data-target-size="enhanced" on <html> or any element gives the 44 by 44 targets of the themes'
+// "Coarse pointer targets" section to everything inside it, the nearest data-target-size winning; data-density="touch"
+// is its deprecated alias. data-density="high" (and its alias "compact") never goes below 44 under a coarse pointer;
+// data-density="highest", the stylus level, does, and never below 24.
 
 const button = (page: Page) => page.locator("main button.button").first();
 const size = (page: Page) =>
@@ -17,19 +18,47 @@ async function open(page: Page) {
     await expect(button(page)).toBeVisible();
 }
 
-const setDensity = (page: Page, where: "html" | "parent", value: string | null) =>
+const setAttribute = (
+    page: Page,
+    name: "data-density" | "data-target-size",
+    where: "html" | "parent",
+    value: string | null,
+) =>
     button(page).evaluate(
-        (b, [where, value]) => {
+        (b, [name, where, value]) => {
             const target = where === "html" ? document.documentElement : b.parentElement!;
-            if (value === null) target.removeAttribute("data-density");
-            else target.setAttribute("data-density", value);
+            if (value === null) target.removeAttribute(name);
+            else target.setAttribute(name, value);
         },
-        [where, value] as const,
+        [name, where, value] as const,
     );
+const setDensity = (page: Page, where: "html" | "parent", value: string | null) =>
+    setAttribute(page, "data-density", where, value);
+const setTargetSize = (page: Page, where: "html" | "parent", value: string | null) =>
+    setAttribute(page, "data-target-size", where, value);
 
-test("with a mouse, a button is smaller than a touch target until the page asks for touch", async ({
+test("with a mouse, a button is smaller than a touch target until the page asks for enhanced targets", async ({
     page,
 }) => {
+    await open(page);
+    expect((await size(page)).block).toBeLessThan(44);
+
+    await setTargetSize(page, "html", "enhanced");
+    expect((await size(page)).block).toBeGreaterThanOrEqual(44);
+    expect((await size(page)).inline).toBeGreaterThanOrEqual(44);
+
+    // The nearest data-target-size wins: minimum inside the enhanced page ends it there.
+    await setTargetSize(page, "parent", "minimum");
+    expect((await size(page)).block).toBeLessThan(44);
+    expect((await size(page)).block).toBeGreaterThanOrEqual(24);
+
+    // A density does not end a target size.
+    await setTargetSize(page, "parent", null);
+    await setDensity(page, "parent", "high");
+    expect((await size(page)).block).toBeGreaterThanOrEqual(44);
+});
+
+test("the deprecated data-density=touch still asks for touch targets", async ({ page }) => {
     await open(page);
     expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(false);
     expect((await size(page)).block).toBeLessThan(44);
@@ -48,7 +77,9 @@ test("with a mouse, a button is smaller than a touch target until the page asks 
     expect((await size(page)).block).toBeGreaterThanOrEqual(44);
 });
 
-test("compact never takes a target below 44 under a coarse pointer", async ({ browser }) => {
+test("high and compact never take a target below 44 under a coarse pointer; highest does, never below 24", async ({
+    browser,
+}) => {
     const context = await browser.newContext({ ...devices["Pixel 7"] });
     const page = await context.newPage();
     try {
@@ -56,6 +87,11 @@ test("compact never takes a target below 44 under a coarse pointer", async ({ br
         expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
         await setDensity(page, "html", "compact");
         expect((await size(page)).block).toBeGreaterThanOrEqual(44);
+        await setDensity(page, "html", "high");
+        expect((await size(page)).block).toBeGreaterThanOrEqual(44);
+        await setDensity(page, "html", "highest");
+        expect((await size(page)).block).toBeLessThan(44);
+        expect((await size(page)).block).toBeGreaterThanOrEqual(24);
     } finally {
         await context.close();
     }

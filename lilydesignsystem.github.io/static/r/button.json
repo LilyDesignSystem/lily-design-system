@@ -64,6 +64,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html"
     },
     {
+      "title": "Button: seven density levels and two target sizes",
+      "path": "recipes/button/density-levels.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html"
+    },
+    {
       "title": "Button: Show more, only when the text is clipped",
       "path": "recipes/button/show-more-when-clipped.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html"

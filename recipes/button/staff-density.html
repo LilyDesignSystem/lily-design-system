@@ -4,19 +4,20 @@ components: [button, header]
 tags: [density, staff, layout]
 ---
 
-<!-- data-density="compact" opts a staff page or region into the themes' shared "Staff density" section: body text
+<!-- data-density="high" opts a staff page or region into the themes' shared "Staff density" section: body text
      1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
-     standard buttons. A button that itself carries data-density="compact" is a 2rem (32px) compact action. Public
+     standard buttons. A button that itself carries data-density="high" is a 2rem (32px) compact action. Public
      pages carry no data-density and keep the theme's full sizes. Under a coarse pointer every action is still at
-     least 44px. Heading level is the page's choice; the size follows the h1, or the --lily-staff-font-size-heading
+     least 44px; add data-target-size="enhanced" to keep 44px targets with a mouse too. data-density="compact" is a
+     deprecated alias of data-density="high" until 1.0. Heading level is the page's choice; the size follows the h1, or the --lily-staff-font-size-heading
      variable on any element. -->
-<div data-density="compact">
+<div data-density="high">
   <header class="header">
     <a href="/">Roadmaps editor</a>
     <button
       class="button"
       type="button"
-      data-density="compact"
+      data-density="high"
       aria-label="More actions"
     >
       …
@@ -34,7 +35,7 @@ tags: [density, staff, layout]
   <button
     class="button"
     type="button"
-    data-density="compact"
+    data-density="high"
   >
     Discard
   </button>

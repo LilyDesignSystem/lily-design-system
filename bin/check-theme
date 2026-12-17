@@ -100,11 +100,16 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      elsewhere, so an unguarded hover style sticks and reads as a state. A
      `:focus-visible` or `[aria-selected]` twin stays outside the query.
 
- 22. A density the page can force (tasks.md P76-T2). The shared "Coarse
-     pointer targets" section also gives 44x44 targets inside
-     `data-density="touch"`, scoped with `@scope` so the nearest
-     `data-density` wins. Rule 5 keeps the section identical across themes;
-     this keeps the switch in it.
+ 22. A target size the page can force (tasks.md P76-T2, P96-T34). The
+     shared "Coarse pointer targets" section gives 44x44 targets inside
+     `data-target-size="enhanced"` (WCAG 2.5.5) and its deprecated alias
+     `data-density="touch"`, scoped with `@scope` so the nearest value
+     wins; its coarse-pointer floor exempts `data-density="highest"` and no
+     other density, and brings the floor back inside a nested one; and
+     `data-target-size="minimum"` and `data-density="highest"` get the 24px
+     floor of WCAG 2.5.8 without `@scope`, so it never lowers a larger one.
+     Rule 5 keeps the sections identical across themes; this keeps the
+     switches in them.
 
  23. A field's boundary is the strong border (WCAG 1.4.11, tasks.md P76-T1).
      A text field is identified by its boundary, so a rule for a field hook
@@ -134,7 +139,7 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      "Staff density" section sizes actions only through the button's own
      --lily-button-* variables, never with a size property, so the 44px floor
      of "Coarse pointer targets" (a real property) still wins under a coarse
-     pointer and inside data-density="touch".
+     pointer and inside data-target-size="enhanced".
 
  29. Component motion ends at once under reduced motion (tasks.md P96-T7).
      The shared "Component motion" section sets --lily-duration-disclosure,
@@ -142,6 +147,16 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      data-motion="reduce", and cancels a running dialog or disclosure fade
      (transition-property: none) in both, since a running transition keeps
      its old duration.
+
+ 30. Seven densities within their bounds (tasks.md P96-T34). Wherever a
+     theme declares them, --lily-staff-highest-action-block-size and
+     --lily-staff-highest-compact-action-block-size are at least 24px, and
+     --lily-density-low-target-size, -lower- and -lowest- at least 44px, 48px
+     and 56px, in pixels (a rem alone shrinks with a practitioner theme's
+     smaller root, so a max() needs a px part that meets the bound); --lily-density-lowest-gap is at
+     least 1rem. The low, lower and lowest scopes read those variables, the
+     lowest scope sets the gap as margins and WCAG 1.4.12 text spacing, and
+     no theme names the unreleased data-density="comfortable" (renamed "low").
 
  26. A hover that skips :disabled skips [aria-disabled="true"] too (the
      Roadmaps audit, 2026-12-16). A focusable disabled button (Button
@@ -234,6 +249,7 @@ SHARED_SECTIONS = (
     "Alert layout",
     "Checkbox sizes",
     "Staff density",
+    "Normal and roomier densities",
     "Component motion",
 )
 
@@ -1017,9 +1033,62 @@ def main() -> int:
                 continue
             errors.append(f"{base}: `.{cls}[{attr}]` styles an attribute no Svelte component or helper renders on it")
 
-        # 22. a density the page can force (tasks.md P76-T2)
-        if not re.search(r'@scope\s*\(\[data-density="touch"\]\)\s*to\s*\(\[data-density\]:not\(\[data-density="touch"\]\)\)\s*\{[^}]*min-block-size:\s*44px', css):
-            errors.append(f"{base}: no @scope ([data-density=\"touch\"]) rule giving 44px targets (Coarse pointer targets section)")
+        # 22. a target size the page can force (tasks.md P76-T2, P96-T34)
+        for attr, value in (("data-target-size", "enhanced"), ("data-density", "touch")):
+            if not re.search(rf'@scope\s*\(\[{attr}="{value}"\]\)\s*to\s*\(\[{attr}\]:not\(\[{attr}="{value}"\]\)\)\s*\{{[^}}]*min-block-size:\s*44px', css):
+                errors.append(f"{base}: no @scope ([{attr}=\"{value}\"]) rule giving 44px targets (Coarse pointer targets section)")
+        coarse = re.search(r"@media\s*\(pointer:\s*coarse\)\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*[^{}]*\}", css)
+        coarse = coarse.group(0) if coarse else ""
+        exempt = sorted(set(re.findall(r'data-density="([a-z-]+)"', coarse)))
+        if exempt != ["highest"] or not re.search(
+            r':where\(:not\(\[data-density="highest"\],\s*\[data-density="highest"\]\s*\*\)\)\s*\{[^}]*min-block-size:\s*44px', coarse
+        ) or not re.search(
+            r'@scope\s*\(\[data-density="highest"\]\s*\[data-density\]:not\(\[data-density="highest"\]\)\)\s*to\s*\(\[data-density="highest"\]\)\s*\{[^}]*\{[^}]*min-block-size:\s*44px', coarse
+        ):
+            errors.append(f"{base}: the coarse-pointer 44px floor must exempt data-density=\"highest\" alone and come back inside a nested density (rule 22); names {exempt}")
+        if not re.search(
+            r'\[data-target-size="minimum"\],\s*\[data-target-size="minimum"\]\s*\*,\s*\[data-density="highest"\],\s*\[data-density="highest"\]\s*\*\)\s*\{[^}]*min-block-size:\s*24px', css
+        ):
+            errors.append(f"{base}: no 24px floor for data-target-size=\"minimum\" and data-density=\"highest\" (rule 22)")
+
+        # 30. seven densities within their bounds (tasks.md P96-T34)
+        def px_floor(value, rem_counts):
+            """The pixel size a value is sure to reach: a px part, or a rem part at 16px when rem_counts."""
+            parts = re.findall(r"([0-9.]+)(px|rem)", value)
+            sizes = [float(n) * (16 if unit == "rem" else 1) for n, unit in parts if unit == "px" or rem_counts]
+            return max(sizes) if sizes else 0.0
+        for variable, bound, rem_counts in (
+            ("--lily-staff-highest-action-block-size", 24, False),
+            ("--lily-staff-highest-compact-action-block-size", 24, False),
+            ("--lily-density-low-target-size", 44, False),
+            ("--lily-density-lower-target-size", 48, False),
+            ("--lily-density-lowest-target-size", 56, False),
+            ("--lily-density-lowest-gap", 16, True),
+        ):
+            values = re.findall(rf"{re.escape(variable)}\s*:\s*([^;]+);", css)
+            if not values:
+                errors.append(f"{base}: {variable} is not declared (rule 30)")
+            for value in values:
+                if px_floor(value, rem_counts) < bound:
+                    errors.append(f"{base}: {variable}: {value.strip()} is below {bound}px (rule 30)")
+        for level in ("low", "lower", "lowest"):
+            scopes = list(re.finditer(rf'@scope\s*\(\[data-density="{level}"\]\)\s*to\s*\(\[data-density\]:not\(\[data-density="{level}"\]\)\)\s*\{{[^}}]*\{{([^}}]*)\}}', css))
+            body = " ".join(s.group(1) for s in scopes)
+            m = scopes[-1] if scopes else None
+            for prop in ("min-inline-size", "min-block-size"):
+                if not re.search(rf"{prop}:\s*var\(--lily-density-{level}-target-size\)", body):
+                    errors.append(f"{base}: the data-density=\"{level}\" scope does not set {prop} from --lily-density-{level}-target-size (rule 30)")
+            if level == "lowest":
+                for prop in ("margin-block", "margin-inline-end"):
+                    if not re.search(rf"{prop}:\s*var\(--lily-density-lowest-gap\)", body):
+                        errors.append(f"{base}: the data-density=\"lowest\" scope does not set {prop} from --lily-density-lowest-gap (rule 30)")
+                lowest = css[m.end():] if m else ""
+                for decl in (r"letter-spacing:\s*0\.12em", r"word-spacing:\s*0\.16em",
+                             r"line-height:\s*max\(1\.5,", r"margin-block-end:\s*2em"):
+                    if not re.search(decl, lowest[:1500]):
+                        errors.append(f"{base}: the data-density=\"lowest\" scope lacks WCAG 1.4.12 text spacing {decl!r} (rule 30)")
+        if 'data-density="comfortable"' in css:
+            errors.append(f"{base}: data-density=\"comfortable\" was renamed data-density=\"low\" (rule 30)")
 
         # 21. hover only where a pointer can hover (tasks.md P76-T3)
         for sel in bare_hover_rules(css):

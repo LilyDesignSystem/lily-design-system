@@ -70,7 +70,7 @@ tags: [form, required]
 | [dialog/deferred-content](dialog/deferred-content.html)                           | A dialog that opens at once and loads its content: Escape while loading, Retry and Close               |
 | [alert/error-with-retry](alert/error-with-retry.html)                             | A page error with an icon, a heading, Try again and a dismiss button, laid out by the themes           |
 | [alert/inline-message](alert/inline-message.html)                                 | A short inline message with no actions, which leave no gap                                             |
-| [checkbox-input/sizes](checkbox-input/sizes.html)                                 | The theme's checkbox, a 24px compact one in a table and a 40px comfortable form choice                 |
+| [checkbox-input/sizes](checkbox-input/sizes.html)                                 | The theme's checkbox, a 24px one in a dense table and a 40px roomy form choice                         |
 | [flex-stack/stack-cluster-inset](flex-stack/stack-cluster-inset.html)             | Named theme gaps: a tight field stack, actions that wrap in order, an inset panel                      |
 | [flex-stack/on-a-list-or-form](flex-stack/on-a-list-or-form.html)                 | The same classes on a form and a list, with no wrapper                                                 |
 | [grid/columns-by-container-width](grid/columns-by-container-width.html)           | One to three columns by container width, a column limit, equal rows, a long Welsh heading              |
@@ -86,6 +86,7 @@ tags: [form, required]
 | [collection-list/independent-actions](collection-list/independent-actions.html)   | A single-link card beside an item whose actions keep their own targets                                 |
 | [screen-reader-span/speech-separators](screen-reader-span/speech-separators.html) | A link and its hidden new-tab hint, a heading and its caption, kept apart by a no-break space          |
 | [button/staff-density](button/staff-density.html)                                 | Staff density: a 32px compact action beside a 40px standard one, and the staff type scale              |
+| [button/density-levels](button/density-levels.html)                               | Seven density levels, from a stylus-dense staff tool to 56px targets, and two target sizes             |
 | [expander/expandable-rows](expander/expandable-rows.html)                         | Rows that open by their summary, with Move and Edit beside the button, never inside it                 |
 | [button/show-more-when-clipped](button/show-more-when-clipped.html)               | Show more only when the clamp clips the text, measured again on resize, language and font load         |
 | [inline-edit-form/inline-create](inline-edit-form/inline-create.html)             | Add in place: a fresh draft after success; cancel the full editor and the title and focus come back    |

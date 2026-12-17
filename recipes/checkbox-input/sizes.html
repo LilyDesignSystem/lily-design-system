@@ -1,13 +1,15 @@
 ---
-title: "Checkbox input: standard, compact and comfortable sizes"
+title: "Checkbox input: standard, dense and roomy sizes"
 components: [checkbox-input, label, table]
 tags: [form, choice, density]
 ---
 
 <!-- The themes draw the browser's own checkbox, so its tick shows when checked, when disabled and checked, and under
      forced colours. Its size follows the nearest data-density: none for the theme's own box (1.125rem in most themes),
-     where the label is part of the target; "compact" for a 24px box in a dense row whose box is the whole target;
-     "comfortable" for a 40px form choice. Under a coarse pointer every box is at least 44px. -->
+     where the label is part of the target; data-density="high" for a 24px box in a dense row whose box is the whole
+     target; data-density="low" for a 40px form choice. data-density="lower" and data-density="lowest" make every
+     target, the box included, at least 48px and 56px. Under a coarse pointer every box is at least 44px. data-density="compact"
+     still works as a deprecated alias of data-density="high" until 1.0. -->
 <input
   class="checkbox-input"
   type="checkbox"
@@ -23,7 +25,7 @@ tags: [form, choice, density]
 
 <table
   class="table"
-  data-density="compact"
+  data-density="high"
 >
   <caption>
     Team members
@@ -57,7 +59,7 @@ tags: [form, choice, density]
   </tr>
 </table>
 
-<fieldset data-density="comfortable">
+<fieldset data-density="low">
   <legend>Which teams does this roadmap belong to?</legend>
   <input
     class="checkbox-input"

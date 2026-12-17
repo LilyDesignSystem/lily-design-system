@@ -43,15 +43,20 @@
 The headless component ships no CSS. Every reference theme's shared "Checkbox sizes" section (tasks.md P96-T9) draws the
 browser's own checkbox (`appearance: auto`), so its tick shows when checked, when disabled and checked, and under forced
 colours, where the system draws it; `accent-color` tints it. The size follows the nearest `data-density` on any
-ancestor:
+ancestor (tasks.md P96-T34; see [spec/responsive](../../spec/responsive/index.md)):
 
-| `data-density` | Box                                       | For                                                                          |
-| -------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
-| none           | the theme's own (1.125rem in most themes) | a checkbox whose label is part of its target                                 |
-| `compact`      | 1.5rem (24px)                             | a dense row, such as a table, where the box is the whole target (WCAG 2.5.8) |
-| `comfortable`  | 2.5rem (40px)                             | a form choice with a large box                                               |
+| Ancestor                                                             | Box                                          | For                                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------- |
+| none, or `data-density="normal"`                                     | the theme's own (1.125rem in most themes)    | a checkbox whose label is part of its target                                 |
+| `data-density="high"` (also `data-density="higher"` and `"highest"`) | 1.5rem (24px), never below 24px              | a dense row, such as a table, where the box is the whole target (WCAG 2.5.8) |
+| `data-density="low"`                                                 | 2.5rem (40px)                                | a form choice with a large box                                               |
+| `data-density="lower"`                                               | at least 3rem (48px)                         | roomier still                                                                |
+| `data-density="lowest"`                                              | at least 3.5rem (56px), 1rem from neighbours | hand mobility, eye and cognitive disorders                                   |
+| `data-target-size="minimum"`                                         | at least 24px                                | WCAG 2.5.8 for every box in the region                                       |
 
-Under a coarse pointer, or inside `data-density="touch"`, every box is at least 44px. Recipe:
+`data-density="compact"` is a deprecated alias of `data-density="high"` until 1.0; `data-density="comfortable"` (never
+released) is now `data-density="low"`. Under a coarse pointer, or inside `data-target-size="enhanced"` (its deprecated alias
+`data-density="touch"`), every box is at least 44px, except inside `data-density="highest"`, where it stays 24px. Recipe:
 `recipes/checkbox-input/sizes.html`.
 
 ## Acceptance Criteria

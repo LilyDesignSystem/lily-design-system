@@ -81,6 +81,9 @@ and identifier views are), so a long unbroken value belongs in one of those.
 
 ## Staff density (2026-12-17, tasks.md P96-T6)
 
+Renamed the same day by P96-T34 (below): the staff density is now `data-density="high"`, with `data-density="compact"` its
+deprecated alias until 1.0, and `data-target-size="enhanced"` replaces `data-density="touch"` in what follows.
+
 Staff applications edit several fields on one page. `data-density="compact"` on a page or region opts it into the themes'
 shared "Staff density" section: DHCW's mobile type scale at every width (the Roadmaps ADR-010), as rem sizes with unitless
 line heights: body 1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), `small` 0.875rem on 20/14 (14 on 20). The sizes
@@ -90,6 +93,62 @@ compact action. Only the `--lily-button-*` variables are set, never a size, so u
 `data-density="touch"` the 44px floor still wins (`bin/check-theme` rule 28). Outside the scope nothing changes, so public
 pages keep the theme's full sizes. A nested `data-density` of another value ends the scope for targets; text it inherits
 keeps the scope's size. Recipe: `recipes/button/staff-density.html`.
+
+## Density and target size (2026-12-17, tasks.md P96-T34)
+
+Maintainer decisions, 2026-12-17. `data-density` mixed two things: spacing density (`data-density="compact"`, the staff
+density above, and `data-density="comfortable"`, added the same day for 40px checkboxes) and hit-area size
+(`data-density="touch"`, forcing 44px targets). A page could not ask for a dense staff editor with touch-sized targets,
+and a stylus user on a pen tablet, which reports `(pointer: coarse)`, could not have a dense screen at all. So they are now
+two attributes, each on `<html>` or on any element, the nearest value of each winning through `@scope`'s lower boundary.
+
+**Target size.** `data-target-size` is named after WCAG 2.2: `data-target-size="minimum"` is SC 2.5.8 Target Size
+(Minimum), 24 by 24 CSS pixels on every interactive hook, checkboxes and radios included; `data-target-size="enhanced"` is
+SC 2.5.5 Target Size (Enhanced), 44 by 44, whatever the pointer. `minimum` never lowers a larger floor (a coarse pointer, an
+`enhanced` region, a roomier density): it is written without `@scope`, in a layer nested in `lily`, so the theme's own sizes
+and every scoped floor beat it. `data-density="touch"` is a deprecated alias of `data-target-size="enhanced"` until 1.0.
+
+**Density.** `data-density` takes seven values, densest to roomiest, read with the attribute, never bare
+(`data-density="high"` is denser, as `data-text-size="large"` is larger):
+
+| value                    | for                                                                                                       | smallest interactive target                                                                                                                                                | under `(pointer: coarse)`                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `data-density="highest"` | a stylus or a mouse, extreme clinical density                                                             | 24px (2.5.8 minimum): 1.75rem actions, 1.5rem compact actions, each at least 24px                                                                                          | exempt from the 44px floor; never below 24px |
+| `data-density="higher"`  | very dense clinical screens                                                                               | 28px: 2rem actions, 1.75rem compact                                                                                                                                        | 44px floor                                   |
+| `data-density="high"`    | the staff editor: 32px compact actions, a 24px checkbox, the ADR-010 type scale (the staff density above) | 32px: 2.5rem actions, 2rem compact                                                                                                                                         | 44px floor                                   |
+| `data-density="normal"`  | the theme's default; an explicit value resets a region inside a denser or roomier one                     | the theme's own (40px buttons in most themes)                                                                                                                              | 44px floor                                   |
+| `data-density="low"`     | roomy form choices: the 40px checkbox (the unreleased `comfortable`, renamed with no alias)               | 44px (2.75rem)                                                                                                                                                             | 44px                                         |
+| `data-density="lower"`   | roomier still                                                                                             | 48px (3rem), the checkbox included                                                                                                                                         | 48px                                         |
+| `data-density="lowest"`  | an accessibility level for hand mobility, eye and cognitive disorders                                     | 56px (3.5rem, grows with text size), at least 1rem between adjacent targets, WCAG 1.4.12 text spacing (line height 1.5, paragraph spacing 2em, letter 0.12em, word 0.16em) | 56px                                         |
+
+Rationale:
+
+- **Each step is visibly different** from its neighbours, in size or spacing; the browser test compares every pair.
+- **Text never shrinks.** The three dense levels share the staff type scale (body 1rem), because text below 1rem is
+  forbidden; they differ in their actions. `lowest` leaves the text size alone, so the Text Sizes picker composes with it,
+  and every size in it is a rem that grows with the text.
+- **Sizes are `max(px, rem)`** where a pixel bound matters, so a practitioner theme's smaller root (14px) never takes a
+  target below its floor: `low` is `max(44px, 2.75rem)`, a dense checkbox `max(24px, 1.5rem)`.
+- **`data-density="highest"` is an adopter's opt-in** that gives up AAA SC 2.5.5 for stylus precision: staff tools on pen
+  devices, never public pages. It is the one level the coarse-pointer floor exempts, never below 24px (AA SC 2.5.8). Any
+  other `data-density` inside it brings the floor back, and `data-target-size="enhanced"` still applies inside it.
+- **Dense levels change only the button's variables** (`--lily-button-*`), never a size property, so a real floor always
+  wins (`bin/check-theme` rule 28). The roomier levels set real `min-inline-size` and `min-block-size`, since they only
+  raise targets.
+- **`lowest`'s gaps** are margins (`margin-block` and `margin-inline-end` of 1rem), with `max-inline-size` reduced by the
+  same 1rem so a full-width field never overflows; at 320px with a 200% text size nothing scrolls sideways.
+- **Nearest wins for text too:** `data-density="normal"` brings back the body's text size (kept as a length in
+  `--lily-body-font-size`), the theme's buttons and normal letter and word spacing; a level nested in `lowest` drops its
+  text spacing.
+- **Themes may tune** the sizes through `--lily-staff-*` and `--lily-density-*` variables. `bin/check-theme` rule 22 keeps the
+  `enhanced`, `touch` and coarse floors (exempting `highest` alone) and the 24px `minimum` floor; rule 30 keeps `highest` at
+  24px or more, `low`, `lower` and `lowest` at 44, 48 and 56px in pixels, `lowest`'s gap at 1rem with its text spacing, and
+  fails `data-density="comfortable"`.
+
+Aliases until 1.0: `data-density="compact"` (published) for `data-density="high"`, and `data-density="touch"` for
+`data-target-size="enhanced"`. Recipes: `recipes/button/staff-density.html`, `recipes/checkbox-input/sizes.html` and
+`recipes/button/density-levels.html`. Tests: `lily-design-system-svelte-headless/browser-tests/density-target-size-themed.browser.ts`
+(every level in every theme, coarse pointers in light, dark and both DHCW themes).
 
 ## Related topics
 

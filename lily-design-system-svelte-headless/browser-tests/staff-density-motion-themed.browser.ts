@@ -1,10 +1,11 @@
 // Staff density and component motion in every reference theme (the Roadmaps trackers, 2026-12-17; tasks.md P96-T6,
 // P96-T7).
 //
-// Staff density: data-density="compact" opts a region into DHCW's mobile type scale at every width (body 16/24, the
-// largest heading 32/38, small 14/20, as rem with unitless line heights) and 40px standard actions, with a 32px compact
-// action beside them (a button that itself carries data-density="compact"). Outside the scope nothing changes, and under
-// a coarse pointer the 44px floor still wins.
+// Staff density: data-density="high" (P96-T34; "compact" until then, now its deprecated alias) opts a region into DHCW's
+// mobile type scale at every width (body 16/24, the largest heading 32/38, small 14/20, as rem with unitless line
+// heights) and 40px standard actions, with a 32px compact action beside them (a button that itself carries
+// data-density="high"). Outside the scope nothing changes, and under a coarse pointer, or inside
+// data-target-size="enhanced", the 44px floor still wins. The other levels: density-target-size-themed.browser.ts.
 //
 // Motion: --lily-duration-disclosure, -dialog and -loading in every theme. A dialog and a details panel fade in as they
 // open; under reduced motion they are fully shown at once, and a preference that changes during a fade cancels it.
@@ -60,13 +61,13 @@ const px = (el: Element, property: "fontSize" | "lineHeight") =>
 const height = (id: string) => document.getElementById(id)!.getBoundingClientRect().height;
 
 const staffMarkup =
-    '<div lang="cy" data-density="compact" id="staff">' +
+    '<div lang="cy" data-density="high" id="staff">' +
     '<h1 id="h1">Golygydd mapiau trywydd</h1>' +
     '<p id="p">Newidiadau sy’n aros i’w cyhoeddi</p>' +
     '<p><small id="small">Cadwyd 2 funud yn ôl</small></p>' +
     '<button class="button" type="button" id="standard">Cyhoeddi</button>' +
-    '<button class="button" type="button" id="compact" data-density="compact">Mwy</button>' +
-    '<div data-density="touch"><button class="button" type="button" id="touch">Cyhoeddi</button></div>' +
+    '<button class="button" type="button" id="compact" data-density="high">Mwy</button>' +
+    '<div data-target-size="enhanced"><button class="button" type="button" id="touch">Cyhoeddi</button></div>' +
     "</div>" +
     '<p id="public-p">Gwasanaeth cyhoeddus</p>' +
     '<button class="button" type="button" id="public">Dechrau nawr</button>';
@@ -96,9 +97,7 @@ describe("staff density", () => {
         const r = rem();
         expect(height("standard"), "standard: 2.5rem").toBeCloseTo(2.5 * r, 0);
         expect(height("compact"), "compact: 2rem").toBeCloseTo(2 * r, 0);
-        expect(height("touch"), "data-density=touch ends the scope: 44px").toBeGreaterThanOrEqual(
-            44,
-        );
+        expect(height("touch"), "data-target-size=enhanced: 44px").toBeGreaterThanOrEqual(44);
     });
 
     test.each(names)("%s: outside the scope every size is the theme's own", (path) => {
