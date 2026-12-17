@@ -1,0 +1,11 @@
+/* An outline editor trial (tasks.md P96-T16, ported to React in P96-T42): the page's own CSS, as in the Svelte
+ * reference's <style> block. */
+.outline-editor-list .outline-editor-list {
+  padding-inline-start: var(--lily-space-lg, 2rem);
+}
+
+.outline-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lily-space-xs, 0.25rem);
+}
