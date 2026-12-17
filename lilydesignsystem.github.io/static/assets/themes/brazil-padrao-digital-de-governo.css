@@ -2027,7 +2027,9 @@
         background-color: var(--lily-surface-alt);
         border-radius: var(--lily-radius-md);
     }
-    /* Segment items — transparent until pressed; then primary fill. */
+    /* Segment items — transparent until selected (pressed, selected, or a
+       checked radio, as SegmentGroupItem renders); then primary fill and a
+       heavier weight, so the state is not shown by colour alone. */
     :where(.segment-group-item) {
         padding: 0.375rem 0.75rem;
         background: transparent;
@@ -2038,10 +2040,12 @@
     }
     :where(
         .segment-group-item[aria-pressed="true"],
-        .segment-group-item[aria-selected="true"]
+        .segment-group-item[aria-selected="true"],
+        .segment-group-item[aria-checked="true"]
     ) {
         background-color: var(--color-primary);
         color: var(--color-primary-content);
+        font-weight: 600;
     }
     /* Avatar group — overlap each subsequent avatar by 0.5rem, with a
        contrast ring for separation. */
