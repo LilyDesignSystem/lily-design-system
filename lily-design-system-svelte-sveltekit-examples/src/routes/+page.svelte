@@ -281,6 +281,12 @@
                 "A Welsh page previewing an English message, or both, each language loaded on demand",
         },
         {
+            href: "/hidden-text-separators",
+            title: "Hidden Text Separators",
+            description:
+                "Each view's visually hidden label kept apart from its value for a screen reader, in English and Welsh",
+        },
+        {
             href: "/speech-separators",
             title: "Speech Separators",
             description:

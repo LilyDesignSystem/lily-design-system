@@ -170,6 +170,10 @@ export const routes: Routes = [
     },
     { path: "rtl-demo", loadComponent: () => import("./views/rtl-demo").then((m) => m.default) },
     {
+        path: "hidden-text-separators",
+        loadComponent: () => import("./views/hidden-text-separators").then((m) => m.default),
+    },
+    {
         path: "search-and-filter",
         loadComponent: () => import("./views/search-and-filter").then((m) => m.default),
     },

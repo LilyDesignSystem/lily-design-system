@@ -13,7 +13,7 @@
 //
 // Syntax:
 //   <WarningText icon="!">
-//     <span class="screen-reader-span">Warning</span> You can be fined if you do not register.
+//     <span class="screen-reader-span">Warning{"\u00a0"}</span>You can be fined if you do not register.
 //   </WarningText>
 
 import type { JSX } from "@solidjs/web";

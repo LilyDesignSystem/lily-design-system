@@ -53,6 +53,7 @@ import { RouterLink } from "@angular/router";
         <li><a routerLink="/rating-and-feedback">Rating and feedback</a></li>
         <li><a routerLink="/results-inbox">Results inbox</a></li>
         <li><a routerLink="/rtl-demo">RTL demo</a></li>
+        <li><a routerLink="/hidden-text-separators">Hidden text separators</a></li>
         <li><a routerLink="/search-and-filter">Search and filter</a></li>
         <li><a routerLink="/settings-page">Settings page</a></li>
         <li><a routerLink="/tabbed-interface">Tabbed interface</a></li>

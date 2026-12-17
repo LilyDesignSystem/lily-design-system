@@ -23,4 +23,17 @@ describe("PeruDocumentoNacionalDeIdentidadView", () => {
         expect(el).toBeTruthy();
         expect(el.classList.contains("extra")).toBe(true);
     });
+
+    test("ends the hidden label with a no-break space before the value", () => {
+        const fixture = TestBed.createComponent(PeruDocumentoNacionalDeIdentidadView);
+        fixture.componentRef.setInput("label", "Number");
+        fixture.componentRef.setInput("value", "abc123");
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector(
+            "span.peru-documento-nacional-de-identidad-view",
+        );
+        // A plain space at the edge of the hidden span is lost from the text a screen reader reads (tasks.md P96-T41).
+        expect(el.querySelector(".screen-reader-span")?.textContent).toBe("Number\u00a0");
+        expect(el.textContent).toBe("Number\u00a0abc123");
+    });
 });

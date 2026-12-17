@@ -282,6 +282,11 @@ const examples = [
         title: "Speech Separators",
         description: "No-break spaces keep hidden hints and captions apart for a screen reader",
     },
+    {
+        href: "/hidden-text-separators",
+        title: "Hidden Text Separators",
+        description: "Each view's hidden label kept apart from its value for a screen reader",
+    },
 ];
 
 export default function HomePage() {

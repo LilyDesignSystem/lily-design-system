@@ -170,6 +170,11 @@ const examples = [
         description: 'A real dir="rtl" page in Arabic proving components mirror, not just localize',
     },
     {
+        href: "/hidden-text-separators",
+        title: "Hidden Text Separators",
+        description: "Each view's hidden label kept apart from its value for a screen reader",
+    },
+    {
         href: "/search-and-filter",
         title: "Search and Filter",
         description: "Combobox, SearchInput, TagInputDiv, DataTable",

@@ -62,6 +62,7 @@ const composedPages = [
     "/timeline-and-cards",
     "/ward-board",
     "/angular-forms",
+    "/hidden-text-separators",
 ];
 
 const prerenderRoutes = [

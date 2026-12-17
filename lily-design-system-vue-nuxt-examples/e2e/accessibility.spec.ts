@@ -119,6 +119,7 @@ const composedPages = [
     "/rating-and-feedback",
     "/results-inbox",
     "/rtl-demo",
+    "/hidden-text-separators",
     "/search-and-filter",
     "/settings-page",
     "/tabbed-interface",
