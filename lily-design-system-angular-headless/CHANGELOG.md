@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `CheckListItem` two-way `[(checked)]`, `name`, `value` and `description` (after the label, linked with `aria-describedby`) (tasks.md P96-T43, as Svelte's P96-T30).
 - **Added:** `Button` `disabledFocusable`, a modifier of `disabled`: the button stays focusable with `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing; without `disabled` it changes nothing (tasks.md P96-T35, as Svelte's P85-T15).
 - **Fixed:** `DropdownMenu` focuses its trigger when Escape or a chosen item closes the menu with focus inside. In WebKit, which never focuses a clicked button, a pointer opening then Escape left focus on the closed menu (tasks.md P96-T35).
 - **Fixed:** without `showModal()` (jsdom, very old browsers), a modal dialog now makes the page behind it inert and `aria-hidden="true"`: every element beside the path from `<body>` to an open modal, each element's own values given back only after the last such modal closes, in any order. Modals beneath the top one are inert, each keeping its own value (`modal-stack.ts`, used by the `ModalDialog` directive; tasks.md P96-T31, as Svelte's P96-T22 and P85-T22).

@@ -1900,6 +1900,9 @@
       "title": "CheckListItem",
       "description": "One check list item component with a checkbox.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/form-reset-utils"
+      ],
       "categories": [
         "lists"
       ],

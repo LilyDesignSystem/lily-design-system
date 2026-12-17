@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased — 2026-12-14
 
+- **Added:** `CheckListItem` `name`, `value` and `description` (after the label, linked with `aria-describedby`); `checked` follows the prop and the user's ticks, reported through `onChange(checked)`, and a form reset restores it. **Breaking:** an `onChange` now gets the boolean, not the event, and no longer goes on the `<li>` (tasks.md P96-T43, as Svelte's P96-T30).
 - **Added:** `Button` `disabledFocusable`, a modifier of `disabled`: the button stays focusable with `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing; without `disabled` it changes nothing (tasks.md P96-T35, as Svelte's P85-T15).
 - **Fixed:** `DropdownMenu` focuses its trigger when Escape or a chosen item closes the menu with focus inside. In WebKit, which never focuses a clicked button, a pointer opening then Escape left focus on the closed menu (tasks.md P96-T35; browser tests in all three engines).
 - **Fixed:** without `showModal()` (jsdom, very old browsers), a modal dialog now makes the page behind it inert and `aria-hidden="true"`: every element beside the path from `<body>` to an open modal, each element's own values given back only after the last such modal closes, in any order. Modals beneath the top one are inert, each keeping its own value (`modal-stack.ts`, used by every modal; tasks.md P96-T31, as Svelte's P96-T22 and P85-T22).

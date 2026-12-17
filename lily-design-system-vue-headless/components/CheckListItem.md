@@ -1,15 +1,18 @@
 # CheckListItem
 
-A single item within a CheckList. Renders as an `<li>` containing a checkbox `<input>` and a `<label>` for the item text.
+A single item within a CheckList. Renders as an `<li>` containing a checkbox `<input>` and a `<label>` for the item text. `v-model:checked` keeps the caller's state in step (the Svelte `bind:checked`, tasks.md P96-T43), `name` and `value` go on the checkbox, and an optional `description` slot sits after the label and describes the checkbox.
 
 ## Props
 
-| Prop         | Type            | Default  | Description                      |
-| ------------ | --------------- | -------- | -------------------------------- |
-| checked      | boolean         | false    | Whether the checkbox is checked  |
-| disabled     | boolean         | false    | Whether the checkbox is disabled |
-| default slot | slot            | required | Label content for this item      |
-| ...restProps | HTML attributes | —        | Spread onto the `<li>`           |
+| Prop             | Type            | Default  | Description                                                     |
+| ---------------- | --------------- | -------- | --------------------------------------------------------------- |
+| checked          | boolean         | false    | Whether the checkbox is checked; `v-model:checked`              |
+| disabled         | boolean         | false    | Whether the checkbox is disabled                                |
+| name             | string          | —        | The checkbox's form field name                                  |
+| value            | string          | —        | The checkbox's form value, sent when ticked                     |
+| default slot     | slot            | required | Label content for this item                                     |
+| description slot | slot            | —        | Text after the label, linked to the checkbox as its description |
+| ...restProps     | HTML attributes | —        | Spread onto the `<li>`                                          |
 
 ## Usage
 
@@ -21,11 +24,21 @@ A single item within a CheckList. Renders as an `<li>` containing a checkbox `<i
 </CheckList>
 ```
 
+Bound to the caller's state, sent with a form, with a description:
+
+```vue
+<CheckListItem v-model:checked="done" name="roadmap" value="rm-102">
+  Cardiac care
+  <template #description>Owned by the heart team</template>
+</CheckListItem>
+```
+
 ## Accessibility
 
 - Native `<input type="checkbox">` provides built-in keyboard and screen reader support
 - `<label>` wraps checkbox and text for a larger click target
 - `disabled` attribute prevents interaction when set
+- The description is outside the `<label>`, so the checkbox's name stays short; `aria-describedby` reads it after the name
 
 ## References
 

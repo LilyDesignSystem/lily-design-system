@@ -77,4 +77,58 @@ describe("check-list-item", () => {
         expect(html).not.toContain("<style");
         expect(html).not.toContain("<script");
     });
+
+    // P96-T43: the Svelte CheckListItem's description (P96-T30), linked with aria-describedby.
+    it("links a description outside the label to the checkbox", () => {
+        const { document } = render("check-list-item", {
+            id: "x",
+            label: "Eye care",
+            description: "Owned by the eye team",
+        });
+        const description = document.querySelector(".check-list-item-description");
+        expect(description.textContent).toBe("Owned by the eye team");
+        expect(description.closest("label")).toBeNull();
+        expect(description.id).toBe("x-input-description");
+        expect(document.querySelector("input").getAttribute("aria-describedby")).toBe(
+            description.id,
+        );
+    });
+
+    it("escapes description and renders descriptionHtml raw", () => {
+        const escaped = render("check-list-item", {
+            id: "x",
+            label: "x",
+            description: "<b>No</b>",
+        });
+        expect(escaped.document.querySelector(".check-list-item-description b")).toBeNull();
+        const raw = render("check-list-item", {
+            id: "x",
+            label: "x",
+            descriptionHtml: "<b>Yes</b>",
+            descriptionId: "own",
+        });
+        expect(raw.document.querySelector(".check-list-item-description b").textContent).toBe(
+            "Yes",
+        );
+        expect(raw.document.querySelector("input").getAttribute("aria-describedby")).toBe("own");
+    });
+
+    it("has no description element or aria-describedby without a description", () => {
+        const { document } = render("check-list-item", { id: "x", label: "x" });
+        expect(document.querySelector(".check-list-item-description")).toBeNull();
+        expect(document.querySelector("input").hasAttribute("aria-describedby")).toBe(false);
+    });
+
+    it("a ticked item is sent with a form", () => {
+        const { document } = render("check-list-item", {
+            id: "x",
+            label: "x",
+            name: "roadmap",
+            value: "rm-107",
+            checked: true,
+        });
+        const form = document.createElement("form");
+        form.append(document.querySelector("li"));
+        expect(new document.defaultView.FormData(form).getAll("roadmap")).toEqual(["rm-107"]);
+    });
 });

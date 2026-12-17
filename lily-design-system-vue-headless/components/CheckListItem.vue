@@ -7,8 +7,14 @@
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   checked — boolean, default false. Whether the checkbox is checked.
+//   checked — boolean, default false, v-model:checked. Whether the checkbox is checked; v-model:checked
+//             follows the user's ticks back into the caller's state (tasks.md P96-T43, the Svelte
+//             bind:checked of P96-T30).
 //   disabled — boolean, default false. Whether the checkbox is disabled.
+//   name — string, optional. The checkbox's form field name.
+//   value — string, optional. The checkbox's form value (sent when ticked).
+//   description slot, optional. Text after the label, outside it, linked to the checkbox with
+//             aria-describedby, so it is read as a description and not as part of the name.
 //   default slot. The label content for this item.
 //   ...restProps — additional HTML attributes spread onto the <li>.
 //
@@ -21,6 +27,12 @@
 //
 //   <!-- Disabled item -->
 //   <CheckListItem disabled>Locked step</CheckListItem>
+//
+//   <!-- Bound to the caller's state, sent with a form, with a description -->
+//   <CheckListItem v-model:checked="done" name="roadmap" value="rm-102">
+//       Cardiac care
+//       <template #description>Owned by the heart team</template>
+//   </CheckListItem>
 //
 // Keyboard:
 //   - Space: toggles the checkbox when focused
@@ -41,24 +53,32 @@
 // References:
 //   - MDN checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
-import { ref } from "vue";
-import { useFormResetToProp } from "./form-reset";
+import { computed, ref, useId, useSlots } from "vue";
+import { useFormReset } from "./form-reset";
 
-const props = withDefaults(
+withDefaults(
     defineProps<{
-        /** Whether the checkbox is checked. */
-        checked?: boolean;
         /** Whether the checkbox is disabled. */
         disabled?: boolean;
+        /** The checkbox's form field name. */
+        name?: string;
+        /** The checkbox's form value. */
+        value?: string;
     }>(),
     {
-        checked: false,
         disabled: false,
+        name: undefined,
+        value: undefined,
     },
 );
 
+/** Whether the checkbox is checked. v-model:checked. */
+const checked = defineModel<boolean>("checked", { default: false });
+const slots = useSlots();
+const descriptionId = `check-list-item-description-${useId()}`;
+const hasDescription = computed(() => Boolean(slots.description));
 const field = ref<HTMLInputElement | null>(null);
-useFormResetToProp(field, () => props.checked);
+useFormReset(checked, field);
 </script>
 
 <template>
@@ -68,10 +88,19 @@ useFormResetToProp(field, () => props.checked);
             <input
                 type="checkbox"
                 ref="field"
-                :checked="checked"
+                v-model="checked"
                 :disabled="disabled"
+                :name="name"
+                :value="value"
+                :aria-describedby="hasDescription ? descriptionId : undefined"
             />
             <slot />
         </label>
+        <span
+            v-if="hasDescription"
+            class="check-list-item-description"
+            :id="descriptionId"
+            ><slot name="description"
+        /></span>
     </li>
 </template>

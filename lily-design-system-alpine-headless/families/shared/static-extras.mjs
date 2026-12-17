@@ -15,6 +15,45 @@ const convertPart = (slug) => ({
 });
 
 export default {
+    // The HTML catalog's markup; x-model on the native checkbox is the binding (tasks.md P96-T43, the Svelte
+    // bind:checked of P96-T30).
+    "check-list-item": {
+        notes: [
+            "",
+            'Binding: put x-model on the checkbox (x-model="done" for one flag, or x-model="selected" on every',
+            "  item's checkbox, each with its own value, for an array of ticked ids). Leave out the description span and",
+            "  aria-describedby when there is no description; give each item its own description id.",
+        ],
+        test: `
+  it("holds a native checkbox in a label, named and valued for a form", async () => {
+    await mount("check-list-item");
+    const box = el().querySelector(":scope > label > input[type=checkbox]");
+    expect(box).not.toBeNull();
+    expect(box.getAttribute("name")).not.toBeNull();
+    expect(box.getAttribute("value")).not.toBeNull();
+  });
+  it("links the description, outside the label, to the checkbox", async () => {
+    await mount("check-list-item");
+    const description = el().querySelector(":scope > .check-list-item-description");
+    expect(description.closest("label")).toBeNull();
+    expect(description.id).not.toBe("");
+    expect(el().querySelector("input").getAttribute("aria-describedby")).toBe(description.id);
+  });
+  it("x-model on the checkbox binds it both ways", async () => {
+    const { readFileSync } = await import("node:fs");
+    const markup = readFileSync("components/check-list-item.html", "utf8").replace('type="checkbox"', 'type="checkbox" x-model="done"');
+    await mount("check-list-item", \`<div x-data="{ done: false }">\${markup}<p id="bound" x-text="done ? 'on' : 'off'"></p><button type="button" @click="done = !done">Flip</button></div>\`);
+    const box = el().querySelector("input");
+    expect(document.getElementById("bound").textContent).toBe("off");
+    box.click();
+    await tick();
+    expect(document.getElementById("bound").textContent).toBe("on");
+    document.querySelector("button").click();
+    await tick();
+    expect(box.checked).toBe(false);
+  });`,
+    },
+
     "convert-div": {
         test: `
   it("is a named group", async () => {
