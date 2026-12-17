@@ -1132,7 +1132,7 @@
       <tr><td><code>--color-base-content</code></td><td><code>--color-base-300</code></td><td>10.53:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-primary-content</code></td><td><code>--color-primary</code></td><td>12.12:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-secondary-content</code></td><td><code>--color-secondary</code></td><td>6.38:1</td><td>yes</td><td>no</td></tr>
-      <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>4.97:1</td><td>yes</td><td>no</td></tr>
+      <tr><td><code>--color-accent-content</code></td><td><code>--color-accent</code></td><td>4.78:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--color-neutral-content</code></td><td><code>--color-neutral</code></td><td>6.37:1</td><td>yes</td><td>no</td></tr>
       <tr><td><code>--color-info-content</code></td><td><code>--color-info</code></td><td>10.02:1</td><td>yes</td><td>yes</td></tr>
       <tr><td><code>--color-success-content</code></td><td><code>--color-success</code></td><td>6.21:1</td><td>yes</td><td>no</td></tr>

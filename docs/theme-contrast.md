@@ -1450,7 +1450,7 @@ contrast of non-text parts (1.4.11), are checked by the axe sweeps.
 | `--color-base-content` | `--color-base-300` | 10.53:1 | yes | yes |
 | `--color-primary-content` | `--color-primary` | 12.12:1 | yes | yes |
 | `--color-secondary-content` | `--color-secondary` | 6.38:1 | yes | no |
-| `--color-accent-content` | `--color-accent` | 4.97:1 | yes | no |
+| `--color-accent-content` | `--color-accent` | 4.78:1 | yes | no |
 | `--color-neutral-content` | `--color-neutral` | 6.37:1 | yes | no |
 | `--color-info-content` | `--color-info` | 10.02:1 | yes | yes |
 | `--color-success-content` | `--color-success` | 6.21:1 | yes | no |
