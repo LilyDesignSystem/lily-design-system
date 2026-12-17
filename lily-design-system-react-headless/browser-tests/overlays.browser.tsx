@@ -156,6 +156,28 @@ test("dropdown-menu: a pointer opening focuses the menu, and ArrowDown reaches t
     expect(document.activeElement?.textContent).toBe("Edit");
 });
 
+// In WebKit a click never focuses the button, so the browser's own return left focus on the closed menu; the component
+// focuses its trigger itself (tasks.md P96-T26, P96-T35).
+test("dropdown-menu: after a pointer opening, Escape puts focus on the menu button", async () => {
+    show(DropdownMenuPage);
+    const button = $(".dropdown-menu > button");
+    await userEvent.click(button);
+    await expect.poll(() => document.activeElement?.getAttribute("role")).toBe("menu");
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(() => $("[role='menu']").matches(":popover-open")).toBe(false);
+    await expect.poll(() => document.activeElement).toBe(button);
+});
+
+test("dropdown-menu: a chosen item closes it and focus returns to the menu button", async () => {
+    show(DropdownMenuPage);
+    const button = $(".dropdown-menu > button");
+    await userEvent.click(button);
+    await expect.poll(() => document.activeElement?.getAttribute("role")).toBe("menu");
+    await userEvent.click($("[role='menuitem']"));
+    await expect.poll(() => $("[role='menu']").matches(":popover-open")).toBe(false);
+    await expect.poll(() => document.activeElement).toBe(button);
+});
+
 test("dropdown-menu: Escape closes it and focus returns to the menu button", async () => {
     show(DropdownMenuPage);
     const button = $(".dropdown-menu > button");

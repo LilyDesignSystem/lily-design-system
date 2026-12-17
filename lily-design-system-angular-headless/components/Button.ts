@@ -1,6 +1,7 @@
 import {
     ChangeDetectionStrategy,
     Component,
+    computed,
     HostAttributeToken,
     inject,
     input,
@@ -19,12 +20,13 @@ import {
     template: `<button
         class="button {{ className() }}"
         [attr.type]="type()"
-        [disabled]="disabled()"
+        [disabled]="disabled() && !disabledFocusable()"
         [attr.aria-pressed]="pressed() ?? null"
         [attr.aria-label]="label() || null"
         [attr.aria-busy]="ariaBusy() ?? null"
-        [attr.aria-disabled]="ariaDisabled() ?? null"
+        [attr.aria-disabled]="refused() ? 'true' : (ariaDisabled() ?? null)"
         [attr.data-density]="density() || hostDensity || null"
+        (click)="onClick($event)"
     >
         <ng-content />
     </button>`,
@@ -55,4 +57,22 @@ export class Button {
     protected readonly hostDensity = inject(new HostAttributeToken("data-density"), {
         optional: true,
     });
+
+    /**
+     * How `disabled` disables: with this, the button stays focusable, so a keyboard user can reach it and hear its
+     * name and description (a busy action, say): aria-disabled="true" instead of the native disabled attribute, and
+     * a click, Enter, Space or a form's implicit submission does nothing; a (click) on <lily-button> never hears it.
+     * Without `disabled` it changes nothing (tasks.md P85-T15, P96-T35).
+     */
+    readonly disabledFocusable = input<boolean>(false);
+
+    protected readonly refused = computed(() => this.disabled() && this.disabledFocusable());
+
+    // Cancelling the click cancels what it would do: a submit or reset, including the click a browser sends to a form's
+    // default button when Enter is pressed in one of its fields. Stopping it keeps it from the host's (click) listeners.
+    protected onClick(event: MouseEvent): void {
+        if (!this.refused()) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
 }

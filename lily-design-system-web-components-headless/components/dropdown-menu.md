@@ -46,7 +46,7 @@ From the Storybook story, `components/dropdown-menu.stories.ts`.
 - `ArrowUp` — move focus to the previous menu item (wraps to last)
 - `Home` — move focus to the first menu item
 - `End` — move focus to the last menu item
-- `Escape` — close the menu and return focus to the trigger button, firing a bubbling, composed "lily-close" CustomEvent (matching Dialog's contract in this catalog)
+- `Escape` — close the menu and, while focus is in it, return focus to the trigger button (as a chosen item does; focus an item's action moved elsewhere stays there), firing a bubbling, composed "lily-close" CustomEvent (matching Dialog's contract in this catalog)
 
 ## Accessibility
 

@@ -59,6 +59,7 @@ import { createEffect, createSignal, omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
+import { popModal, pushModal } from "./modal-stack";
 
 /**
  * Open a `<dialog>` while `active`: with `showModal()` when `modal` (top layer, inert page behind, Tab trapped,
@@ -78,10 +79,14 @@ export function useModalDialog(
             const node = ref.current;
             if (!isActive || !node) return;
             const opener = document.activeElement as HTMLElement | null;
+            const native = isModal && typeof node.showModal === "function";
             if (!node.open) {
-                if (isModal && typeof node.showModal === "function") node.showModal();
+                if (native) node.showModal();
                 else node.setAttribute("open", "");
             }
+            // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert and
+            // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
+            if (isModal) pushModal(node, native);
             // showModal() focuses the first focusable descendant itself; where it is missing do the same, else the dialog.
             if (!node.contains(document.activeElement)) {
                 const first = node.querySelector<HTMLElement>(
@@ -90,6 +95,7 @@ export function useModalDialog(
                 (first ?? node).focus();
             }
             return () => {
+                if (isModal) popModal(node);
                 if (node.open) {
                     if (typeof node.close === "function") node.close();
                     else node.removeAttribute("open");

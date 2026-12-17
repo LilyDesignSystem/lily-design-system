@@ -7,15 +7,20 @@
 // attribute when `modal()` is false or showModal is missing (jsdom). Focus moves to the first focusable descendant
 // (as showModal does), else the dialog; when the element unmounts it is closed and focus returns to the opener.
 import { nextTick } from "vue";
+import { popModal, pushModal } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /** Open `node`: modally where possible, then move focus inside. */
 export function showDialog(node: HTMLDialogElement, modal = true): void {
+    const native = modal && typeof node.showModal === "function";
     if (!node.open) {
-        if (modal && typeof node.showModal === "function") node.showModal();
+        if (native) node.showModal();
         else node.setAttribute("open", "");
     }
+    // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert and
+    // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
+    if (modal) pushModal(node, native);
     if (!node.contains(document.activeElement)) {
         (node.querySelector<HTMLElement>(FOCUSABLE) ?? node).focus();
     }
@@ -23,6 +28,7 @@ export function showDialog(node: HTMLDialogElement, modal = true): void {
 
 /** Close `node` if it is open. */
 export function hideDialog(node: HTMLDialogElement): void {
+    popModal(node);
     if (!node.open) return;
     if (typeof node.close === "function") node.close();
     else node.removeAttribute("open");

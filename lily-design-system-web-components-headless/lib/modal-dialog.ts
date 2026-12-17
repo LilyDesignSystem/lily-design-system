@@ -7,11 +7,15 @@
 // (jsdom). Opening moves focus to the first focusable descendant (as showModal does), else the dialog; closing
 // returns focus to the element that had it when the dialog opened.
 
+import { popModal, pushModal } from "./modal-stack.js";
+
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export class ModalDialogState {
     readonly #dialog: HTMLDialogElement;
     #opener: HTMLElement | null = null;
+    // Whether this dialog is open as a modal, and whether showModal() opened it, for the stack (modal-stack.ts).
+    #modal: { native: boolean } | null = null;
 
     constructor(dialog: HTMLDialogElement) {
         this.#dialog = dialog;
@@ -21,9 +25,15 @@ export class ModalDialogState {
         const dialog = this.#dialog;
         if (open && !dialog.open) {
             this.#opener = document.activeElement as HTMLElement | null;
-            if (modal && dialog.isConnected && typeof dialog.showModal === "function")
-                dialog.showModal();
+            const native = modal && dialog.isConnected && typeof dialog.showModal === "function";
+            if (native) dialog.showModal();
             else dialog.setAttribute("open", "");
+            // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert and
+            // aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
+            if (modal) {
+                this.#modal = { native };
+                pushModal(dialog, native);
+            }
             if (!dialog.contains(document.activeElement)) {
                 (dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog).focus();
             }
@@ -32,6 +42,8 @@ export class ModalDialogState {
             // beneath must leave focus where it is (tasks.md P85-T20).
             const active = document.activeElement;
             const hadFocus = !active || active === document.body || dialog.contains(active);
+            this.#modal = null;
+            popModal(dialog);
             if (typeof dialog.close === "function") dialog.close();
             else dialog.removeAttribute("open");
             const opener = this.#opener;
@@ -39,6 +51,19 @@ export class ModalDialogState {
             if (hadFocus && opener && opener !== document.body && opener.isConnected)
                 opener.focus();
         }
+    }
+
+    /**
+     * Take an open modal off the stack while its element is out of the document (disconnectedCallback), so the page
+     * behind gets its own values back; {@link restore} puts it back when the element returns.
+     */
+    release(): void {
+        popModal(this.#dialog);
+    }
+
+    /** Put an open modal back on the stack after {@link release} (connectedCallback). */
+    restore(): void {
+        if (this.#modal && this.#dialog.open) pushModal(this.#dialog, this.#modal.native);
     }
 }
 

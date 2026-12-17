@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 import { Button } from "./button.js";
 
@@ -130,5 +130,63 @@ describe("Button", () => {
         const host = render('<lily-button data-density="more">Save</lily-button>');
 
         expect(host.querySelector("button")!.getAttribute("data-density")).toBe("more");
+    });
+});
+
+describe("disabled-focusable (tasks.md P85-T15, P96-T35)", () => {
+    test("stays focusable: aria-disabled, never the native disabled", () => {
+        const host = render("<lily-button disabled disabled-focusable>Publish</lily-button>");
+        const button = host.querySelector("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(false);
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        expect(button.hasAttribute("disabled-focusable")).toBe(false);
+        button.focus();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click does nothing: listeners on the host and the button never hear it", () => {
+        const host = render("<lily-button disabled disabled-focusable>Publish</lily-button>");
+        const button = host.querySelector("button") as HTMLButtonElement;
+        const onHost = vi.fn();
+        const onButton = vi.fn();
+        host.addEventListener("click", onHost);
+        button.addEventListener("click", onButton);
+        button.focus();
+        button.click();
+        expect(onHost).not.toHaveBeenCalled();
+        expect(onButton).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a submit button does not submit its form", () => {
+        document.body.innerHTML =
+            '<form><lily-button type="submit" disabled disabled-focusable>Send</lily-button></form>';
+        const form = document.querySelector("form")!;
+        const submit = vi.fn((event: Event) => event.preventDefault());
+        form.addEventListener("submit", submit);
+        (document.querySelector("button") as HTMLButtonElement).click();
+        expect(submit).not.toHaveBeenCalled();
+    });
+
+    test("it only modifies disabled: without disabled the button is ordinary, and it follows disabled back", () => {
+        const host = render("<lily-button disabled disabled-focusable>Publish</lily-button>");
+        const button = host.querySelector("button") as HTMLButtonElement;
+        const onHost = vi.fn();
+        host.addEventListener("click", onHost);
+        host.removeAttribute("disabled");
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
+        expect(button.disabled).toBe(false);
+        button.click();
+        expect(onHost).toHaveBeenCalledOnce();
+        host.setAttribute("disabled", "");
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        expect(button.disabled).toBe(false);
+    });
+
+    test("without it a disabled button is natively disabled", () => {
+        const host = render("<lily-button disabled>Publish</lily-button>");
+        const button = host.querySelector("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(true);
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
     });
 });

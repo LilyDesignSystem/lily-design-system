@@ -38,7 +38,10 @@ export class Dialog extends HTMLElement {
     #modal: ModalDialogState | null = null;
 
     connectedCallback(): void {
-        if (this.#dialog) return;
+        if (this.#dialog) {
+            this.#modal?.restore();
+            return;
+        }
 
         const dialog = document.createElement("dialog");
         dialog.className = rootClassName(this, "dialog");
@@ -52,6 +55,11 @@ export class Dialog extends HTMLElement {
         this.#dialog = dialog;
         this.#modal = new ModalDialogState(dialog);
         this.#sync();
+    }
+
+    // Out of the document, an open modal leaves the stack, so the page behind it is given back (tasks.md P96-T31).
+    disconnectedCallback(): void {
+        this.#modal?.release();
     }
 
     attributeChangedCallback(): void {

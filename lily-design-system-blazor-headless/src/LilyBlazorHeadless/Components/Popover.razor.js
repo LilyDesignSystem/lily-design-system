@@ -155,11 +155,16 @@ export function attach(node, dotnet, open, trigger, options) {
             event.preventDefault();
             list[index].click();
             return;
-        } else if (event.key === "Escape" && !supported(node) && !node.hidden) {
+        } else if (event.key === "Escape" && isOpen()) {
+            // Escape closes the menu and focus goes back to the trigger, with the Popover API too: the browser's own
+            // return goes to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked
+            // button, that is nothing, so focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Handled here, the
+            // Escape is prevented, so a dialog around the menu stays open (Drawer.razor.js guardEscape).
             event.preventDefault();
+            const hadFocus = node.contains(document.activeElement);
             sync(node, false);
-            opened(false);
-            trigger?.focus();
+            if (!supported(node)) opened(false);
+            if (hadFocus) trigger?.focus();
             return;
         } else return;
         event.preventDefault();

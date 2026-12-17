@@ -84,7 +84,7 @@ A dropdown menu triggered by a button that reveals a list of actions or options.
 - ArrowUp: moves focus to the previous menu item (wraps to last)
 - Home: moves focus to the first menu item
 - End: moves focus to the last menu item
-- Escape: closes the menu
+- Escape: closes the menu and focuses the trigger
 
 ## Accessibility
 

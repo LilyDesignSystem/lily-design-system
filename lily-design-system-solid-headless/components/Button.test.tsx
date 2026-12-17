@@ -1,5 +1,6 @@
 import { render, screen } from "@solidjs/testing-library";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
+import { createSignal, flush } from "solid-js";
 import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./Button";
@@ -160,5 +161,91 @@ describe("Button", () => {
         expect(screen.getByRole("button", { name: "Save" }).getAttribute("data-density")).toBe(
             "more",
         );
+    });
+});
+
+describe("disabledFocusable (tasks.md P85-T15, P96-T35)", () => {
+    test("stays focusable: aria-disabled, never the native disabled", () => {
+        render(() => (
+            <Subject
+                disabled
+                disabledFocusable
+            >
+                Publish
+            </Subject>
+        ));
+        const button = screen.getByRole("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(false);
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        button.focus();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click, Enter or Space does nothing and focus stays", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onClick = vi.fn();
+        render(() => (
+            <Subject
+                disabled
+                disabledFocusable
+                onClick={onClick}
+            >
+                Publish
+            </Subject>
+        ));
+        const button = screen.getByRole("button");
+        await user.click(button);
+        button.focus();
+        await user.keyboard("{Enter}");
+        await user.keyboard(" ");
+        expect(onClick).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a submit button does not submit its form", async () => {
+        const user: UserEvent = userEvent.setup();
+        const submit = vi.fn((event: Event) => event.preventDefault());
+        render(() => (
+            <form onSubmit={submit}>
+                <Subject
+                    type="submit"
+                    disabled
+                    disabledFocusable
+                >
+                    Send
+                </Subject>
+            </form>
+        ));
+        await user.click(screen.getByRole("button"));
+        expect(submit).not.toHaveBeenCalled();
+    });
+
+    test("it only modifies disabled: without disabled the button is ordinary, and it follows disabled back", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onClick = vi.fn();
+        const [disabled, setDisabled] = createSignal(true);
+        render(() => (
+            <Subject
+                disabled={disabled()}
+                disabledFocusable
+                onClick={onClick}
+            >
+                Publish
+            </Subject>
+        ));
+        const button = screen.getByRole("button");
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        setDisabled(false);
+        flush();
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
+        await user.click(button);
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+
+    test("without it a disabled button is natively disabled", () => {
+        render(() => <Subject disabled>Publish</Subject>);
+        const button = screen.getByRole("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(true);
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
     });
 });

@@ -3335,7 +3335,8 @@
       "description": "A modal or non-modal dialog window.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/modal-stack-utils"
       ],
       "categories": [
         "overlays"
@@ -7283,6 +7284,20 @@
           "path": "lily-design-system-react-headless/components/MockupWindow.tsx",
           "type": "registry:component",
           "target": "@components/lily/MockupWindow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "modal-stack-utils",
+      "type": "registry:lib",
+      "title": "modal-stack.ts",
+      "description": "Shared helper module modal-stack.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/modal-stack.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/modal-stack.ts"
         }
       ]
     },

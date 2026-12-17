@@ -12,8 +12,43 @@ import { attachMenu } from "./menu-keys.js";
  * click it (tasks.md P75-T2a, the APG menu button). Focus goes back to the trigger that names the menu, when focus was
  * in the menu: WebKit does not hand it back when script hides a popover. A submenu's parent item does not close it.
  */
+function triggerOf(root) {
+    const id = root.id;
+    return id
+        ? root.ownerDocument.querySelector(
+              `[commandfor="${CSS.escape(id)}"], [popovertarget="${CSS.escape(id)}"]`,
+          )
+        : null;
+}
+
+function popoverOpen(root) {
+    try {
+        return root.matches(":popover-open");
+    } catch {
+        return false;
+    }
+}
+
 function closeOnChoose(root) {
     if (!root.hasAttribute("popover")) return () => {};
+    // Escape closes the menu and, with focus in it, focuses the trigger: the browser's own close hands focus back to
+    // whatever had it before the menu opened, and in WebKit, which never focuses a clicked button, that is nothing, so
+    // focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Prevented, the Escape leaves a dialog around the
+    // menu open. A menu with no trigger naming it (a context menu) is left to the browser.
+    const onKeydown = (event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (typeof root.hidePopover !== "function" || !popoverOpen(root)) return;
+        const trigger = triggerOf(root);
+        if (!trigger) return;
+        event.preventDefault();
+        const hadFocus = root.contains(document.activeElement);
+        try {
+            root.hidePopover();
+        } catch {
+            // Already closed.
+        }
+        if (hadFocus) trigger.focus();
+    };
     const onClick = (event) => {
         if (typeof root.hidePopover !== "function") return;
         const item = event.target.closest(ITEMS);
@@ -29,16 +64,14 @@ function closeOnChoose(root) {
         } catch {
             // Already closed.
         }
-        const id = root.id;
-        const trigger = id
-            ? root.ownerDocument.querySelector(
-                  `[commandfor="${CSS.escape(id)}"], [popovertarget="${CSS.escape(id)}"]`,
-              )
-            : null;
-        if (hadFocus) trigger?.focus();
+        if (hadFocus) triggerOf(root)?.focus();
     };
     root.addEventListener("click", onClick);
-    return () => root.removeEventListener("click", onClick);
+    root.addEventListener("keydown", onKeydown);
+    return () => {
+        root.removeEventListener("click", onClick);
+        root.removeEventListener("keydown", onKeydown);
+    };
 }
 
 const ITEMS = '[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"]';

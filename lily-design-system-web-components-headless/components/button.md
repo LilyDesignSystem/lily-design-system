@@ -6,6 +6,7 @@ Attributes (read once, at connect):
 
 - `type` — "button" | "submit" | "reset", default "button".
 - `disabled` — presence-based boolean.
+- `disabled-focusable` — presence-based boolean. With `disabled`, the button stays focusable: `aria-disabled="true"` instead of the native `disabled`, and a click, Enter, Space or a form's implicit submission does nothing.
 - `pressed` — "true" | "false"; aria-pressed is rendered ONLY when this attribute is present at all (toggle-button pattern), matching every other framework's `pressed: boolean | undefined` prop.
 - `label` — accessible name override, rendered as aria-label.
 - `...rest` — any other attribute is spread onto the inner `<button>`.

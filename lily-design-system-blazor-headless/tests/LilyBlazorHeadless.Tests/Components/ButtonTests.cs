@@ -79,4 +79,61 @@ public class ButtonTests : TestContext
             .AddUnmatched("data-density", "more"));
         Assert.Equal("more", cut.Find("button").GetAttribute("data-density"));
     }
+
+    [Fact]
+    public void DisabledFocusable_stays_focusable_with_aria_disabled_never_native_disabled()
+    {
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Publish")
+            .Add(x => x.DisabledFocusable, true)
+            .AddUnmatched("disabled", true));
+        var button = cut.Find("button");
+        Assert.False(button.HasAttribute("disabled"));
+        Assert.Equal("true", button.GetAttribute("aria-disabled"));
+    }
+
+    [Fact]
+    public void DisabledFocusable_refuses_the_click_and_stops_it()
+    {
+        var clicks = 0;
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Publish")
+            .Add(x => x.DisabledFocusable, true)
+            .AddUnmatched("disabled", true)
+            .AddUnmatched("onclick", EventCallback.Factory.Create(this, () => clicks++)));
+        var button = cut.Find("button");
+        // No handler is attached at all, so bUnit has nothing to trigger.
+        Assert.Throws<MissingEventHandlerException>(() => button.Click());
+        Assert.Equal(0, clicks);
+        // A click's default action (a form submission, implicit or not) and its propagation are stopped.
+        Assert.True(button.HasAttribute("blazor:onclick:preventdefault"));
+        Assert.True(button.HasAttribute("blazor:onclick:stoppropagation"));
+    }
+
+    [Fact]
+    public void DisabledFocusable_only_modifies_disabled()
+    {
+        var clicks = 0;
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Publish")
+            .Add(x => x.DisabledFocusable, true)
+            .AddUnmatched("onclick", EventCallback.Factory.Create(this, () => clicks++)));
+        var button = cut.Find("button");
+        Assert.False(button.HasAttribute("aria-disabled"));
+        Assert.False(button.HasAttribute("disabled"));
+        Assert.False(button.HasAttribute("blazor:onclick:preventdefault"));
+        button.Click();
+        Assert.Equal(1, clicks);
+    }
+
+    [Fact]
+    public void Without_DisabledFocusable_a_disabled_button_is_natively_disabled()
+    {
+        var cut = RenderComponent<Button>(p => p
+            .AddChildContent("Publish")
+            .AddUnmatched("disabled", true));
+        var button = cut.Find("button");
+        Assert.True(button.HasAttribute("disabled"));
+        Assert.False(button.HasAttribute("aria-disabled"));
+    }
 }

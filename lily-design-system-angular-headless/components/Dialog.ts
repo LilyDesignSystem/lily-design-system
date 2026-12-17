@@ -13,6 +13,7 @@ import {
 } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { warnMissingName } from "./dev-warning";
+import { popModal, pushModal } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -41,12 +42,17 @@ export class ModalDialog implements OnDestroy {
             if (this.lilyModalDialog()) {
                 if (node.open) return;
                 this.opener = document.activeElement as HTMLElement | null;
-                if (this.modal() && typeof node.showModal === "function") node.showModal();
+                const native = this.modal() && typeof node.showModal === "function";
+                if (native) node.showModal();
                 else node.setAttribute("open", "");
+                // One stack for every modal: the ones beneath are inert, and without showModal the page behind is inert
+                // and aria-hidden until the last such modal closes (modal-stack.ts; tasks.md P96-T31).
+                if (this.modal()) pushModal(node, native);
                 if (!node.contains(document.activeElement)) {
                     (node.querySelector<HTMLElement>(FOCUSABLE) ?? node).focus();
                 }
             } else if (node.open) {
+                popModal(node);
                 const hadFocus = this.hasFocus(node);
                 if (typeof node.close === "function") node.close();
                 else node.removeAttribute("open");
@@ -60,7 +66,9 @@ export class ModalDialog implements OnDestroy {
 
     ngOnDestroy(): void {
         const node = this.host.nativeElement;
-        if (!this.browser || !node.open) return;
+        if (!this.browser) return;
+        popModal(node);
+        if (!node.open) return;
         const hadFocus = this.hasFocus(node);
         if (typeof node.close === "function") node.close();
         else node.removeAttribute("open");

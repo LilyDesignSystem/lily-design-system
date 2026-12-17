@@ -140,3 +140,58 @@ describe("DropdownMenu — button and open state", () => {
         expect(subject.textContent).toBe("Ada Lovelace, blood pressure 3 Nov");
     });
 });
+
+describe("DropdownMenu — closing puts focus back on the trigger (tasks.md P96-T35)", () => {
+    function create() {
+        const fixture = TestBed.createComponent(DropdownMenu);
+        fixture.componentRef.setInput("label", "Actions");
+        fixture.componentRef.setInput("open", true);
+        fixture.detectChanges();
+        const menu = fixture.nativeElement.querySelector("[role='menu']") as HTMLElement;
+        menu.innerHTML = ITEMS;
+        return {
+            fixture,
+            menu,
+            trigger: fixture.nativeElement.querySelector(
+                ".dropdown-menu-trigger",
+            ) as HTMLButtonElement,
+            items: [...menu.querySelectorAll<HTMLElement>("[role='menuitem']")],
+        };
+    }
+
+    test("Escape on an item focuses the trigger", () => {
+        const { fixture, trigger, items } = create();
+        items[1].focus();
+        key(items[1], "Escape");
+        fixture.detectChanges();
+        expect(fixture.componentInstance.open()).toBe(false);
+        expect(document.activeElement).toBe(trigger);
+    });
+
+    test("Escape on the menu itself focuses the trigger", () => {
+        const { trigger, menu } = create();
+        menu.focus();
+        key(menu, "Escape");
+        expect(document.activeElement).toBe(trigger);
+    });
+
+    test("a chosen item focuses the trigger", () => {
+        const { fixture, trigger, items } = create();
+        items[2].focus();
+        items[2].click();
+        fixture.detectChanges();
+        expect(fixture.componentInstance.open()).toBe(false);
+        expect(document.activeElement).toBe(trigger);
+    });
+
+    test("focus an item's action moved elsewhere stays there", () => {
+        const { items } = create();
+        const elsewhere = document.createElement("button");
+        document.body.append(elsewhere);
+        items[0].addEventListener("click", () => elsewhere.focus());
+        items[0].focus();
+        items[0].click();
+        expect(document.activeElement).toBe(elsewhere);
+        elsewhere.remove();
+    });
+});

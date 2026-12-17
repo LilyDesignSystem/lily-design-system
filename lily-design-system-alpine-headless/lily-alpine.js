@@ -271,6 +271,90 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
     };
 }
 
+// One modal stack, shared with the other Lily catalogs on the page through the same globals (tasks.md P96-T31,
+// P85-T22; the Svelte catalog's Dialog/modal.ts). Modals beneath the top one are inert, each keeping its own value to
+// get back: WebKit lets Shift+Tab from a modal reach the modal opened before it. Without showModal() nothing makes the
+// page behind a modal inert, so every element beside the path from <body> to an open modal gets `inert` and
+// `aria-hidden="true"`: each element's own values are recorded once and given back only after the last fallback
+// modal closes, whatever order they close in.
+const openModals = (globalThis[Symbol.for("lily.openModals")] ??= []);
+const fallbackModals = (globalThis[Symbol.for("lily.openModals.fallback")] ??= new Set());
+const pageOwn = (globalThis[Symbol.for("lily.openModals.page")] ??= new Map());
+const ownInert = (globalThis[Symbol.for("lily.openModals.inert")] ??= new WeakMap());
+const UNRENDERED = new Set(["script", "style", "template", "link", "meta", "noscript"]);
+
+function restoreInert(node) {
+    if (!ownInert.has(node)) return;
+    node.toggleAttribute("inert", ownInert.get(node));
+    ownInert.delete(node);
+}
+
+function syncInert() {
+    const live = openModals.filter((node) => node.isConnected);
+    const top = live[live.length - 1];
+    for (const node of live) {
+        const below = node !== top && !(top && node.contains(top));
+        if (below && !ownInert.has(node)) {
+            ownInert.set(node, node.hasAttribute("inert"));
+            node.setAttribute("inert", "");
+        } else if (!below) restoreInert(node);
+    }
+}
+
+function pageBehind() {
+    const outside = new Set();
+    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
+    const kept = new Set();
+    for (const node of openModals) {
+        if (!node.isConnected) continue;
+        for (let el = node; el && el !== document.body; el = el.parentElement) kept.add(el);
+    }
+    for (const el of kept) {
+        const parent = el.parentElement;
+        if (!parent) continue;
+        for (const sibling of parent.children)
+            if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
+    }
+    return outside;
+}
+
+function syncPage() {
+    const outside = pageBehind();
+    for (const [el, own] of pageOwn) {
+        if (outside.has(el)) continue;
+        el.toggleAttribute("inert", own.inert);
+        if (own.ariaHidden === null) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", own.ariaHidden);
+        pageOwn.delete(el);
+    }
+    for (const el of outside) {
+        if (pageOwn.has(el)) continue;
+        pageOwn.set(el, {
+            inert: el.hasAttribute("inert"),
+            ariaHidden: el.getAttribute("aria-hidden"),
+        });
+        el.setAttribute("inert", "");
+        el.setAttribute("aria-hidden", "true");
+    }
+}
+
+function popModal(node) {
+    const at = openModals.indexOf(node);
+    if (at >= 0) openModals.splice(at, 1);
+    fallbackModals.delete(node);
+    restoreInert(node);
+    syncInert();
+    syncPage();
+}
+
+function pushModal(node, native) {
+    popModal(node);
+    openModals.push(node);
+    if (!native) fallbackModals.add(node);
+    syncInert();
+    syncPage();
+}
+
 export default function lily(Alpine) {
     // An image cropper, on its root: the crop rectangle's keys.
     Alpine.directive("lily-cropper", (el, _, { cleanup }) => {
@@ -801,17 +885,24 @@ export default function lily(Alpine) {
             this.$watch("open", (value) => this.sync(value));
             if (open) this.$nextTick(() => this.sync(true));
         },
+        destroy() {
+            if (this.$refs.dialog) popModal(this.$refs.dialog);
+        },
         sync(value) {
             const dialog = this.$refs.dialog;
             if (!dialog) return;
             if (value && !dialog.open) {
-                typeof dialog.showModal === "function"
-                    ? dialog.showModal()
-                    : dialog.setAttribute("open", "");
-            } else if (!value && dialog.open) {
-                typeof dialog.close === "function"
-                    ? dialog.close()
-                    : dialog.removeAttribute("open");
+                const native = typeof dialog.showModal === "function";
+                native ? dialog.showModal() : dialog.setAttribute("open", "");
+                // One stack for every modal: the ones beneath are inert, and without showModal the page behind is
+                // inert and aria-hidden until the last such modal closes (tasks.md P96-T31).
+                pushModal(dialog, native);
+            } else if (!value) {
+                popModal(dialog);
+                if (dialog.open)
+                    typeof dialog.close === "function"
+                        ? dialog.close()
+                        : dialog.removeAttribute("open");
             }
         },
         trigger: {
@@ -1225,9 +1316,12 @@ export default function lily(Alpine) {
             target?.focus();
             this.openFocus = "first";
         },
+        // Focus goes back to the trigger only while it is in the menu (APG menu button): focus an item's action moved
+        // elsewhere, such as a dialog it opened, stays there (tasks.md P96-T26, P96-T35).
         close(returnFocus = true) {
+            const inside = this.$refs.menu?.contains(document.activeElement);
             this.open = false;
-            if (returnFocus) this.$refs.trigger?.focus();
+            if (returnFocus && inside) this.$refs.trigger?.focus();
         },
         root: {
             ":data-open"() {

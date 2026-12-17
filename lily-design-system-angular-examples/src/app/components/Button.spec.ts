@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
 import { Button } from "./Button";
@@ -82,5 +82,69 @@ describe("Button", () => {
         ) as NodeListOf<HTMLButtonElement>;
         expect(save.getAttribute("data-density")).toBe("more");
         expect(go.getAttribute("data-density")).toBe("touch");
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [Button],
+    template: `<form (submit)="submits = submits + 1; $event.preventDefault()">
+        <lily-button
+            [type]="type()"
+            [disabled]="disabled()"
+            [disabledFocusable]="true"
+            (click)="clicks = clicks + 1"
+            >Publish</lily-button
+        >
+    </form>`,
+})
+class FocusableHost {
+    disabled = signal(true);
+    type = signal<"button" | "submit">("button");
+    clicks = 0;
+    submits = 0;
+}
+
+describe("Button — disabledFocusable (tasks.md P85-T15, P96-T35)", () => {
+    function create(type: "button" | "submit" = "button") {
+        const fixture = TestBed.createComponent(FocusableHost);
+        fixture.componentInstance.type.set(type);
+        fixture.detectChanges();
+        return {
+            fixture,
+            button: fixture.nativeElement.querySelector("button") as HTMLButtonElement,
+        };
+    }
+
+    test("stays focusable: aria-disabled, never the native disabled", () => {
+        const { button } = create();
+        expect(button.disabled).toBe(false);
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        button.focus();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click does nothing: the host's (click) never hears it, and focus stays", () => {
+        const { fixture, button } = create();
+        button.focus();
+        button.click();
+        expect(fixture.componentInstance.clicks).toBe(0);
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a submit button does not submit its form", () => {
+        const { fixture, button } = create("submit");
+        button.click();
+        expect(fixture.componentInstance.submits).toBe(0);
+    });
+
+    test("it only modifies disabled: without disabled the button is ordinary", () => {
+        const { fixture, button } = create();
+        fixture.componentInstance.disabled.set(false);
+        fixture.detectChanges();
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
+        expect(button.disabled).toBe(false);
+        button.click();
+        expect(fixture.componentInstance.clicks).toBe(1);
     });
 });

@@ -126,3 +126,42 @@ describe("DropdownMenu", () => {
         expect(menu.getAttribute("aria-labelledby")).toBe(subject.id);
     });
 });
+
+describe("closing puts focus back on the trigger only from inside the menu (tasks.md P96-T35)", () => {
+    test("Escape on an item focuses the trigger", () => {
+        const host = render(
+            `<lily-dropdown-menu label="Options" open>${ITEMS}</lily-dropdown-menu>`,
+        );
+        const item = host.querySelector<HTMLElement>("[role='menuitem']")!;
+        item.focus();
+        item.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        expect(document.activeElement).toBe(host.querySelector("button"));
+    });
+
+    test("a chosen item focuses the trigger", () => {
+        const host = render(
+            `<lily-dropdown-menu label="Options" open>${ITEMS}</lily-dropdown-menu>`,
+        );
+        const item = host.querySelector<HTMLElement>("[role='menuitem']")!;
+        item.focus();
+        item.click();
+        expect(host.hasAttribute("open")).toBe(false);
+        expect(document.activeElement).toBe(host.querySelector("button"));
+    });
+
+    test("focus an item's action moved elsewhere stays there, and lily-close still fires", () => {
+        const host = render(
+            `<lily-dropdown-menu label="Options" open>${ITEMS}</lily-dropdown-menu>`,
+        );
+        const elsewhere = document.body.appendChild(document.createElement("button"));
+        const handler = vi.fn();
+        host.addEventListener("lily-close", handler);
+        const item = host.querySelector<HTMLElement>("[role='menuitem']")!;
+        item.addEventListener("click", () => elsewhere.focus());
+        item.focus();
+        item.click();
+        expect(host.hasAttribute("open")).toBe(false);
+        expect(document.activeElement).toBe(elsewhere);
+        expect(handler).toHaveBeenCalledOnce();
+    });
+});

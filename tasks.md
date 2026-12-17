@@ -4927,7 +4927,7 @@ only when two applications write the same code.
       mobility, eye and cognitive disorders: 56px targets, 1rem gaps, WCAG 1.4.12 text spacing). `touch` and `compact`
       stay as deprecated aliases until 1.0; the unreleased `comfortable` becomes `low`. Supersedes the naming question
       in P96-T32. In progress 2026-12-17 (agent S2).
-- [ ] P96-T35 Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
+- [x] P96-T35 (done 2026-12-17: DropdownMenu focus return and Button `disabledFocusable` in every catalog with the code; not HTML or Alpine Button, which are markup) Port P96-T23's DropdownMenu Escape focus fix and `disabledFocusable` to React, Vue, Solid, Angular, Web
       Components, Blazor, HTML, Alpine and Nunjucks, with the matching browser tests; plus P96-T31 (modal fallback cleanup).
 - [x] P96-T36 (done 2026-12-17: recipe metadata on all 41 older recipes; RecordTable renders one view) Follow-ups to P96-T18, T19 and T25: the metadata header on the 30 older recipes; the review and list
       compositions in the other examples apps; the new SvelteKit specs in Firefox and WebKit; RecordTable without CSS shows

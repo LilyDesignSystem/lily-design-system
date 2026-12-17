@@ -13,7 +13,7 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 - Menu items are discovered dynamically via `querySelectorAll("[role='menuitem']")`
 - ArrowDown/ArrowUp navigation wraps around from last to first and first to last
 - Home and End keys jump to first and last menu items respectively
-- Escape key closes the menu
+- Escape key closes the menu; when Escape or a chosen item closes it with focus inside, focus goes to the trigger
 - The trigger button displays the `label` text and uses it as `aria-label`
 - Spreads `restProps` onto the outer wrapper `<div>`
 
@@ -96,7 +96,7 @@ export function ItemActions({ onAction }: { onAction: (action: string) => void }
 - ArrowUp: moves focus to the previous menu item, wraps from first to last
 - Home: moves focus to the first menu item
 - End: moves focus to the last menu item
-- Escape: closes the menu
+- Escape: closes the menu and focuses the trigger
 
 ## ARIA
 

@@ -14,6 +14,8 @@
   open without script). The arrow keys over the items come from menu/menu.js (autoInit),
   and so does the opening focus (tasks.md P85-T8): Enter, Space and ArrowDown on the trigger open on the checked item
   or the first, ArrowUp on the last, and a pointer opening focuses the menu itself (tabindex="-1", not a tab stop).
+  With menu.js, Escape or a chosen item closes the menu and, with focus in it, focuses the trigger (tasks.md P96-T35:
+  WebKit gave focus to nothing after a pointer opening and the browser's own Escape).
   The trigger's content is the consumer's: text, an icon, or an endonym with its own lang; class="dropdown-menu-trigger"
   gives it the other catalogs' hook.
 

@@ -19,7 +19,7 @@
 //   ArrowUp — move focus to the previous menu item (wraps to last)
 //   Home — move focus to the first menu item
 //   End — move focus to the last menu item
-//   Escape — close the menu and return focus to the trigger button, firing
+//   Escape — close the menu and, while focus is in it, return focus to the trigger button, firing
 //     a bubbling, composed "lily-close" CustomEvent (matching Dialog's
 //     contract in this catalog)
 //
@@ -184,13 +184,19 @@ export class DropdownMenu extends HTMLElement {
         this.toggleAttribute("open", toggleOpened(event));
     };
 
-    // A chosen item closes the menu, by pointer or key, and focus goes back to the button (tasks.md P75-T2a).
+    // Closing puts focus back on the trigger while it is still in the menu (APG menu button), then fires lily-close.
+    // Focus an item's action moved elsewhere, such as a dialog it opened, stays there (tasks.md P96-T26, P96-T35).
+    #close(): void {
+        if (this.#menu?.contains(document.activeElement)) this.#button?.focus();
+        this.removeAttribute("open");
+        this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
+    }
+
+    // A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
     #onMenuClick = (event: MouseEvent): void => {
         const item = (event.target as Element | null)?.closest?.(ITEMS);
         if (!item || item.getAttribute("aria-disabled") === "true") return;
-        this.removeAttribute("open");
-        this.#button?.focus();
-        this.dispatchEvent(new CustomEvent("lily-close", { bubbles: true, composed: true }));
+        this.#close();
     };
 
     #onKeydown = (event: KeyboardEvent): void => {
@@ -232,11 +238,7 @@ export class DropdownMenu extends HTMLElement {
             }
             case "Escape": {
                 event.preventDefault();
-                this.removeAttribute("open");
-                this.#button?.focus();
-                this.dispatchEvent(
-                    new CustomEvent("lily-close", { bubbles: true, composed: true }),
-                );
+                this.#close();
                 break;
             }
         }
