@@ -86,6 +86,7 @@ const uid = useId();
 const menuId = `dropdown-menu-${uid}`;
 const subjectId = `dropdown-menu-subject-${uid}`;
 const menuRef = ref<HTMLElement | undefined>(undefined);
+const triggerRef = ref<HTMLButtonElement | undefined>(undefined);
 
 // popover="auto": the trigger's command="toggle-popover" opens and closes the menu, Escape and light dismiss come
 // from the browser, and @toggle writes `open` back. Without the API the click toggles `open` and `hidden` follows.
@@ -125,10 +126,18 @@ function toggleMenu(event: MouseEvent) {
     if (menuRef.value && !popoverSupported(menuRef.value)) open.value = !open.value;
 }
 
-// A chosen item closes the menu, by pointer or key (tasks.md P75-T2a). The browser hands focus back to the opener.
+// Closing puts focus back on the trigger while it is still in the menu (APG menu button). The browser's own return goes
+// to whatever had focus before the menu opened, and in WebKit, which never focuses a clicked button, that is nothing:
+// focus stayed on the closed menu (tasks.md P96-T26, P96-T35). Focus an item's action moved elsewhere stays there.
+function close() {
+    if (menuRef.value?.contains(document.activeElement)) triggerRef.value?.focus();
+    open.value = false;
+}
+
+// A chosen item closes the menu, by pointer or key (tasks.md P75-T2a).
 function onMenuClick(event: MouseEvent) {
     const item = (event.target as Element | null)?.closest?.(ITEMS);
-    if (item && item.getAttribute("aria-disabled") !== "true") open.value = false;
+    if (item && item.getAttribute("aria-disabled") !== "true") close();
 }
 function onMenuKeydown(event: KeyboardEvent) {
     // Alt, Ctrl and Meta arrows are the browser's, Back and Forward among them (tasks.md P69-T2).
@@ -173,7 +182,7 @@ function onMenuKeydown(event: KeyboardEvent) {
         }
         case "Escape": {
             event.preventDefault();
-            open.value = false;
+            close();
             break;
         }
     }
@@ -188,6 +197,7 @@ watchEffect(() => {
     <!-- DropdownMenu.vue -->
     <div class="dropdown-menu">
         <button
+            ref="triggerRef"
             type="button"
             class="dropdown-menu-trigger"
             aria-haspopup="true"

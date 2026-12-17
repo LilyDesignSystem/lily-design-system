@@ -145,3 +145,77 @@ describe("Button", () => {
         expect(start).toHaveBeenCalledOnce();
     });
 });
+
+describe("disabledFocusable (tasks.md P85-T15, P96-T35)", () => {
+    test("stays focusable: aria-disabled, never the native disabled", () => {
+        render(Subject, {
+            props: { disabled: true, disabledFocusable: true },
+            slots: { default: "Publish" },
+        });
+        const button = screen.getByRole("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(false);
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        button.focus();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a click, Enter or Space does nothing and focus stays", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onClick = vi.fn();
+        render(Subject, {
+            props: { disabled: true, disabledFocusable: true, onClick },
+            slots: { default: "Publish" },
+        });
+        const button = screen.getByRole("button");
+        await user.click(button);
+        button.focus();
+        await user.keyboard("{Enter}");
+        await user.keyboard(" ");
+        expect(onClick).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(button);
+    });
+
+    test("a submit button does not submit its form", async () => {
+        const user: UserEvent = userEvent.setup();
+        const form = document.createElement("form");
+        const submit = vi.fn((event: Event) => event.preventDefault());
+        form.addEventListener("submit", submit);
+        document.body.append(form);
+        render(Subject, {
+            container: form,
+            props: { type: "submit", disabled: true, disabledFocusable: true },
+            slots: { default: "Send" },
+        });
+        await user.click(screen.getByRole("button"));
+        expect(submit).not.toHaveBeenCalled();
+        form.remove();
+    });
+
+    test("it only modifies disabled: without disabled the button is ordinary, and it follows disabled back", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onClick = vi.fn();
+        const { rerender } = render(Subject, {
+            props: { disabled: true, disabledFocusable: true, onClick },
+            slots: { default: "Publish" },
+        });
+        const button = screen.getByRole("button");
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        await rerender({ disabled: false, disabledFocusable: true, onClick });
+        expect(button.hasAttribute("aria-disabled")).toBe(false);
+        await user.click(button);
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+
+    test("without it a click reaches the consumer and attributes pass through", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onClick = vi.fn();
+        render(Subject, {
+            props: { onClick, class: "primary", "data-testid": "b" },
+            slots: { default: "Publish" },
+        });
+        const button = screen.getByTestId("b");
+        expect(button.className).toBe("button primary");
+        await user.click(button);
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+});

@@ -147,3 +147,56 @@ describe("DropdownMenu", () => {
         expect(subject.textContent?.trim()).toBe("Ada Lovelace, blood pressure 3 Nov");
     });
 });
+
+describe("closing puts focus back on the trigger (tasks.md P96-T35)", () => {
+    const items =
+        "<li role='menuitem' tabindex='-1'>Edit</li><li role='menuitem' tabindex='-1'>Copy</li><li role='menuitem' tabindex='-1'>Delete</li>";
+
+    test("Escape on an item focuses the trigger", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Options", open: true }, slots: { default: items } });
+        screen.getAllByRole("menuitem")[1].focus();
+        await user.keyboard("{Escape}");
+        expect(document.activeElement).toBe(screen.getByRole("button", { name: "Options" }));
+    });
+
+    test("Escape on the menu itself focuses the trigger", async () => {
+        const user: UserEvent = userEvent.setup();
+        render(Subject, { props: { label: "Options", open: true }, slots: { default: items } });
+        screen.getByRole("menu").focus();
+        await user.keyboard("{Escape}");
+        expect(document.activeElement).toBe(screen.getByRole("button", { name: "Options" }));
+    });
+
+    test("a chosen item focuses the trigger, by Enter or by a click", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { rerender } = render(Subject, {
+            props: { label: "Options", open: true },
+            slots: { default: items },
+        });
+        screen.getAllByRole("menuitem")[0].focus();
+        await user.keyboard("{Enter}");
+        const trigger = screen.getByRole("button", { name: "Options" });
+        expect(document.activeElement).toBe(trigger);
+        await rerender({ label: "Options", open: false });
+        await rerender({ label: "Options", open: true });
+        await user.click(screen.getAllByRole("menuitem")[2]);
+        expect(document.activeElement).toBe(trigger);
+    });
+
+    test("focus an item's action moved elsewhere stays there", async () => {
+        const user: UserEvent = userEvent.setup();
+        const elsewhere = document.createElement("button");
+        document.body.append(elsewhere);
+        render(Subject, {
+            props: { label: "Options", open: true },
+            slots: { default: "<li role='menuitem' tabindex='-1' id='rename'>Rename</li>" },
+        });
+        const item = screen.getByRole("menuitem");
+        item.addEventListener("click", () => elsewhere.focus());
+        item.focus();
+        await user.keyboard("{Enter}");
+        expect(document.activeElement).toBe(elsewhere);
+        elsewhere.remove();
+    });
+});
