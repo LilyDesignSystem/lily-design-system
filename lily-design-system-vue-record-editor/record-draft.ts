@@ -409,6 +409,8 @@ export interface RecordEditorCustomField<K extends string> {
     errorId: string;
     /** The editor's `errorPrefix`, for an `ownLabel` field's error ("Error:", "Gwall:"). */
     errorPrefix: string | undefined;
+    /** The editor is read-only: draw the value as text, with no control (tasks.md P86-T6). */
+    readOnly?: boolean;
 }
 
 export interface RecordEditorActions {

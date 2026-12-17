@@ -153,8 +153,12 @@ Each item names its task; each is additive, so v1 code keeps working.
 4. **Sections.** An ordered list of fields under a legend or heading, optionally collapsible; a collapsed section keeps
    its draft and errors and expands to reveal its first invalid field.
 5. **`visibleWhen(draft)` and `readOnly`.** A hidden, disabled or read-only field keeps its draft, is not validated and is
-   not patched; showing it again restores the draft. A read-only editor renders labelled, selectable values and no
-   actions; a modal read-only view needs the consumer's close label.
+   not patched; showing it again restores the draft. A modal read-only view needs the consumer's close label. Already in
+   v1 (P86-T6, 2026-12-17): `readOnly` on the whole editor, which renders each field's label and value as selectable
+   text (`record-editor-value`, a set as a list, a choice by its option's label), with no controls, errors, counts or
+   actions, `data-read-only` on the form, and a `confirm()` that does nothing; `custom` is told `readOnly`. Left: a
+   read-only or hidden single field and `visibleWhen`, which change what `confirm()` validates and patches in the
+   shared draft, so all six ports at once.
 6. **Record validators.** A validator on the whole draft that can name a field or the form, run after the field
    validators.
 7. **Issue codes.** Validators may return `{ code, params }` instead of a message, formatted by the consumer's

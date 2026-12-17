@@ -26,6 +26,10 @@
     //     consumer's CSS can hide visually ("Error:", "Gwall:"); the error keeps its link to the control.
     //   actions — Snippet<[RecordEditorActions]>. Replaces the two default buttons. Pinned outside the fields.
     //   children — Snippet. Content after the fields, inside `record-editor-fields`.
+    //   readOnly — boolean, default false. Every field shows its label and value as selectable text
+    //     (`record-editor-value`, named by its label; a set's chosen options as a list; a choice by its option's
+    //     label), with no controls, errors, counts or actions, and `data-read-only` on the form. `custom` and `list`
+    //     fields are drawn by `custom`, told `readOnly`. The labels are no longer required (tasks.md P86-T6).
     //
     // The fields (and children) are in `<div class="record-editor-fields">`, the actions after it, so the consumer's
     // CSS can scroll the fields under a pinned footer inside the form.
@@ -74,6 +78,7 @@
         actions = undefined,
         errorSummary = undefined,
         counter = undefined,
+        readOnly = false,
         children = undefined,
         class: className = "",
         ...restProps
@@ -102,6 +107,8 @@
          * field has `characterCount`.
          */
         counter?: Snippet<[RecordEditorCounter<K>]>;
+        /** Show the values as text, with no controls or actions (tasks.md P86-T6). */
+        readOnly?: boolean;
         children?: Snippet;
         class?: ClassValue;
     } & Omit<
@@ -120,6 +127,7 @@
         | "actions"
         | "errorSummary"
         | "counter"
+        | "readOnly"
         | "children"
         | "class"
     > = $props();
@@ -135,12 +143,14 @@
             throw new Error(
                 `RecordEditor: field "${undrawn.key}" is ${undrawn.kind} and no custom snippet draws it`,
             );
-        const uncounted = draft.fields.find((field) => field.characterCount && !counter);
+        const uncounted = readOnly
+            ? undefined
+            : draft.fields.find((field) => field.characterCount && !counter);
         if (uncounted)
             throw new Error(
                 `RecordEditor: field "${uncounted.key}" has characterCount and no counter snippet draws it`,
             );
-        if (!actions && (confirmLabel === undefined || cancelLabel === undefined))
+        if (!readOnly && !actions && (confirmLabel === undefined || cancelLabel === undefined))
             throw new Error(
                 "RecordEditor: confirmLabel and cancelLabel are required without an actions snippet",
             );
@@ -204,7 +214,12 @@
         hintId: `${idOf(field.key)}-hint`,
         errorId: `${idOf(field.key)}-error`,
         errorPrefix,
+        readOnly,
     });
+    // A choice's value as its option's label; a retired value by unlistedLabel, else as it is.
+    const choiceLabel = (field: RecordField<K>, value: string) =>
+        field.options?.find((option) => option.value === value)?.label ??
+        (value === "" ? "" : (field.unlistedLabel?.(value) ?? value));
 
     // An attribute given as a function is read again when its control takes focus: a date's `max` left open over
     // midnight becomes the new today before the person picks.
@@ -249,7 +264,7 @@
     }
 
     function confirm(intent?: string) {
-        if (busy) return;
+        if (busy || readOnly) return;
         // Passed straight to onclick, confirm receives the click event: that is no intent.
         if (typeof intent !== "string") intent = undefined;
         const badInput: K[] = [];
@@ -301,6 +316,7 @@
     class={["record-editor", className]}
     aria-label={label}
     aria-busy={busy ? "true" : undefined}
+    data-read-only={readOnly ? "" : undefined}
     novalidate
     {onsubmit}
     {...restProps}
@@ -390,7 +406,7 @@
             {@render custom(customField(field))}
         {/if}
     {/snippet}
-    {#if errorSummary && summaryItems.length > 0}
+    {#if errorSummary && summaryItems.length > 0 && !readOnly}
         <div
             class="record-editor-error-summary"
             tabindex="-1"
@@ -404,7 +420,46 @@
             {@const id = idOf(field.key)}
             {@const value = snap.draft[field.key]}
             {@const error = snap.errors[field.key]}
-            {#if field.kind === "set"}
+            {#if readOnly}
+                <div
+                    class="field record-editor-field"
+                    data-key={field.key}
+                    data-kind={field.kind}
+                >
+                    {#if (field.kind === "custom" || field.kind === "list") && custom}
+                        {@render custom(customField(field))}
+                    {:else}
+                        <span
+                            class="field-label record-editor-label"
+                            id={`${id}-label`}>{field.label}</span
+                        >
+                        {#if field.kind === "set"}
+                            <ul
+                                class="record-editor-value"
+                                {id}
+                                aria-labelledby={`${id}-label`}
+                            >
+                                {#each (field.options ?? []).filter( (option) => itemsOf(value).includes(option.value) ) as option (option.value)}
+                                    <li lang={option.lang}>{option.label}</li>
+                                {/each}
+                            </ul>
+                        {:else}
+                            <span
+                                class="record-editor-value"
+                                {id}
+                                aria-labelledby={`${id}-label ${id}`}
+                                >{field.kind === "choice" ? choiceLabel(field, value) : value}</span
+                            >
+                        {/if}
+                        {#if field.hint}<p
+                                class="field-description record-editor-hint"
+                                id={`${id}-hint`}
+                            >
+                                {field.hint}
+                            </p>{/if}
+                    {/if}
+                </div>
+            {:else if field.kind === "set"}
                 <fieldset
                     class="field record-editor-field"
                     data-key={field.key}
@@ -492,7 +547,9 @@
         {/each}
         {@render children?.()}
     </div>
-    {#if actions}
+    {#if readOnly}
+        <!-- A read-only editor has no actions: the surrounding dialog's close button closes it. -->
+    {:else if actions}
         {@render actions({ busy, confirm, cancel })}
     {:else}
         <div class="record-editor-actions">
