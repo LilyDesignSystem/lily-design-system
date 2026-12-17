@@ -271,7 +271,7 @@ A composition of `Card` and `SummaryList`, not a component: the card title, opti
 <Card>
   <h3>Personal details</h3>
   <a href="/name">
-    Change<ScreenReaderSpan> name</ScreenReaderSpan>
+    Change <ScreenReaderSpan>name</ScreenReaderSpan>
   </a>
   <SummaryList label="Personal details">
     <SummaryListItem>…</SummaryListItem>

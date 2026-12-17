@@ -4699,8 +4699,12 @@ P88-T2, P90-T1 and P90-T3.
 - [ ] **P93-T4 Two label helpers.** `timeoutDialogMessages(pack)` (needs a pack section for the warning's words), and an
       optional number formatter passed to `labelsFor`, used for numeric placeholders after the plural form is chosen.
       Coverage stays at 100%.
-- [ ] **P93-T5 The space before ScreenReaderSpan.** Its docs and recipes keep a literal space (`{" "}`) between visible text
+- [x] **P93-T5 The space before ScreenReaderSpan.** Its docs and recipes keep a literal space (`{" "}`) between visible text
       and the hidden text, which Orca joined into one word without it; a test that the accessible name has the space.
+      Done 2026-12-17: the space moved out of the hidden span in AGENTS/components.md (summary card), the
+      screen-reader-span example and advice, the SvelteKit appointment and device-pairing pages and the Blazor appointment
+      page; `accessible-name.test.ts` checks the names "Change name" and "Revoke Living room speaker" (fails without the
+      space).
 - [x] **P93-T6 A search field's clear button in a dialog.** A SvelteKit example: `SearchInput` with one translated clear
       button shown while there is text, the native clear icon hidden in the theme when the consumer adds their own,
       focus back on the field after clearing, checked items kept while filtering; English and Welsh; a disabled field.

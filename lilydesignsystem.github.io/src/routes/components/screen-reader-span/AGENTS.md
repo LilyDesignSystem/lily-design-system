@@ -16,6 +16,7 @@
 - Uses `<span>` element with visually-hidden CSS pattern
 - Content is visible only to screen readers
 - Remains in the accessibility tree
+- Put the space between visible text and the hidden text outside the span, as a literal space (`Change{" "}<ScreenReaderSpan>name</ScreenReaderSpan>`, or `Change <span class="screen-reader-span">name</span>` in HTML). A space inside the span is dropped by some screen readers: Orca read "Changename" (tasks.md P93-T5).
 
 ## ARIA
 

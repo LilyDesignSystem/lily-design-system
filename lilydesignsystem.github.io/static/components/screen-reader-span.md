@@ -53,7 +53,8 @@ Adding context to a "Read more" link:
   <h3>Understanding ARIA landmarks</h3>
   <p>ARIA landmarks help assistive technology users navigate...</p>
   <a href="/articles/aria-landmarks">
-    Read more<ScreenReaderSpan> about understanding ARIA landmarks</ScreenReaderSpan>
+    Read more{" "}
+    <ScreenReaderSpan>about understanding ARIA landmarks</ScreenReaderSpan>
   </a>
 </article>
 ```
@@ -99,7 +100,7 @@ The consumer provides the visually-hidden CSS. The component renders with a `.sc
 ## Advice
 
 - **Designers**: Identify icon-only controls that need supplementary text for screen readers. Document the intended screen reader text alongside visual designs.
-- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers.
+- **Developers**: Prefer `aria-label` on interactive elements where possible. Use ScreenReaderSpan when you need inline text that participates in the DOM flow for screen readers. Keep the space between visible and hidden text outside the span (`Read more{" "}<ScreenReaderSpan>about…</ScreenReaderSpan>`): a space inside it is dropped by some screen readers, and Orca joined the two words (tasks.md P93-T5).
 
 ## Related components
 
